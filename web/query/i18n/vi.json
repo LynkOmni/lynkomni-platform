@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Khách ghé thăm đã làm gì",
   "qy_ac_away": "Sang trang web khác",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Ngôn ngữ trình duyệt của họ",
   "qy_wl_no": "Trang web của bạn không có trang nào bằng ngôn ngữ này.",
   "qy_wl_sub": "Quốc gia được suy ra từ cài đặt đồng hồ của thiết bị nên chỉ là phỏng đoán. Hiện từ 5 lượt truy cập trở lên.",
+  "qy_wo": "Mọi việc cần làm lúc này",
+  "qy_wo_sub": "Một danh sách gồm tất cả những gì tìm thấy. Việc đã xong sẽ tự rời khỏi danh sách.",
   "qy_work_out": "Tính",
   "qy_worth": "Đáng khoảng {money} mỗi tháng, ước tính. Mất {n} phút.",
   "qy_wp": "Viết gì, và khi nào",

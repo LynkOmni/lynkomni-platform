@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Šta su posjetioci uradili",
   "qy_ac_away": "Otišli na drugi sajt",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Jezici njihovih preglednika",
   "qy_wl_no": "Vaš sajt nema stranicu na ovom jeziku.",
   "qy_wl_sub": "Država se vidi po postavci sata na uređaju, pa je to procjena. Prikazuje se od 5 posjeta.",
+  "qy_wo": "Sve što sada treba uraditi",
+  "qy_wo_sub": "Jedna lista svega što je pronađeno. Ono što je urađeno samo nestaje s liste.",
   "qy_work_out": "Izračunaj",
   "qy_worth": "Vrijedi oko {money} mjesečno, procjena. Traje {n} min.",
   "qy_wp": "Šta pisati i kada",

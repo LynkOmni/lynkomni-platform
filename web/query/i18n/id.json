@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Bahasa browser mereka",
   "qy_wl_no": "Tidak ada halaman situs Anda dalam bahasa ini.",
   "qy_wl_sub": "Negara diketahui dari pengaturan jam perangkat, jadi ini perkiraan. Ditampilkan mulai dari 5 kunjungan.",
+  "qy_wo": "Semua yang perlu dilakukan sekarang",
+  "qy_wo_sub": "Satu daftar berisi semua yang ditemukan. Yang sudah selesai keluar sendiri dari daftar.",
   "qy_work_out": "Hitung",
   "qy_worth": "Bernilai sekitar {money} sebulan, perkiraan. Perlu {n} mnt.",
   "qy_wp": "Apa yang ditulis, dan kapan",

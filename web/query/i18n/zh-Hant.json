@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -990,6 +990,8 @@
   "qy_wl_l": "他們瀏覽器的語言",
   "qy_wl_no": "您的網站沒有這種語言的頁面。",
   "qy_wl_sub": "國家依裝置的時鐘設定判斷，因此只是推測。滿 5 次造訪才顯示。",
+  "qy_wo": "現在要做的所有事",
+  "qy_wo_sub": "把發現的一切放在一張清單裡。做完的會自動從清單中消失。",
   "qy_work_out": "計算",
   "qy_worth": "每月約值 {money}，為估算。需要 {n} 分鐘。",
   "qy_wp": "寫什麼，什麼時候寫",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Apa yang dilakukan pelawat",
   "qy_ac_away": "Pergi ke laman web lain",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Bahasa pelayar web mereka",
   "qy_wl_no": "Tiada halaman laman web anda dalam bahasa ini.",
   "qy_wl_sub": "Negara diketahui daripada tetapan jam peranti, jadi ini satu anggaran. Dipaparkan mulai 5 lawatan.",
+  "qy_wo": "Semua yang perlu dibuat sekarang",
+  "qy_wo_sub": "Satu senarai bagi semua yang ditemui. Yang sudah selesai keluar sendiri daripada senarai.",
   "qy_work_out": "Kira",
   "qy_worth": "Bernilai sekitar {money} sebulan, anggaran. Perlu {n} min.",
   "qy_wp": "Apa yang perlu ditulis, dan bila",

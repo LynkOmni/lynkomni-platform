@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -990,6 +990,8 @@
   "qy_wl_l": "他们浏览器的语言",
   "qy_wl_no": "您的网站没有这种语言的页面。",
   "qy_wl_sub": "国家根据设备的时钟设置判断，因此只是推测。满 5 次访问才显示。",
+  "qy_wo": "现在要做的所有事",
+  "qy_wo_sub": "把发现的一切放在一张清单里。做完的会自动从清单中消失。",
   "qy_work_out": "计算",
   "qy_worth": "每月约值 {money}，为估算。需要 {n} 分钟。",
   "qy_wp": "写什么，什么时候写",

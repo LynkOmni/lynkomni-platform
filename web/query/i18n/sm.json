@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Gagana a latou polokalama suʻe",
   "qy_wl_no": "E leai se itulau o lau upega tafailagi i lenei gagana.",
   "qy_wl_sub": "E maua le atunuʻu mai le seti o le uati o le masini, o lona uiga o se tau faʻatatau. E faʻaalia mai i asiasiga e 5 ma luga atu.",
+  "qy_wo": "Mea uma e tatau ona fai nei",
+  "qy_wo_sub": "Se lisi e tasi o mea uma na maua. O le mea ua uma ona fai e alu ese lava ia mai le lisi.",
   "qy_work_out": "Faʻatatau",
   "qy_worth": "E tusa ma le {money} i le masina, o se faʻatatau. E {n} minute e alu ai.",
   "qy_wp": "O le ā e tusia, ma le taimi",

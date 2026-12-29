@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Che cosa hanno fatto i visitatori",
   "qy_ac_away": "Sono andati su un altro sito",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Lingue dei loro browser",
   "qy_wl_no": "Nessuna pagina del Suo sito è in questa lingua.",
   "qy_wl_sub": "Il paese si ricava dall’impostazione dell’ora del dispositivo, quindi è una stima. Mostrato da 5 visite in su.",
+  "qy_wo": "Tutto ciò che c'è da fare ora",
+  "qy_wo_sub": "Un solo elenco di tutto ciò che è stato trovato. Quello che è fatto esce da solo dall'elenco.",
   "qy_work_out": "Calcola",
   "qy_worth": "Vale circa {money} al mese, una stima. Richiede {n} min.",
   "qy_wp": "Che cosa scrivere, e quando",

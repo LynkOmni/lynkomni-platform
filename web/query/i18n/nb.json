@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Hva besøkende gjorde",
   "qy_ac_away": "Gikk til et annet nettsted",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Språk i nettleserne deres",
   "qy_wl_no": "Ingen side på nettstedet ditt er på dette språket.",
   "qy_wl_sub": "Landet kommer fra klokkeinnstillingen på enheten, så det er et anslag. Vises fra 5 besøk og oppover.",
+  "qy_wo": "Alt som bør gjøres nå",
+  "qy_wo_sub": "Én liste over alt som ble funnet. Det som er gjort, forsvinner av seg selv.",
   "qy_work_out": "Regn ut",
   "qy_worth": "Verdt omtrent {money} i måneden, et anslag. Tar {n} min.",
   "qy_wp": "Hva du skal skrive, og når",

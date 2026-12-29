@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Walichofanya wageni",
   "qy_ac_away": "Walienda tovuti nyingine",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Lugha za vivinjari vyao",
   "qy_wl_no": "Hakuna ukurasa wa tovuti yako katika lugha hii.",
   "qy_wl_sub": "Nchi hutokana na mpangilio wa saa ya kifaa, kwa hiyo ni makadirio. Huonyeshwa kuanzia ziara 5.",
+  "qy_wo": "Yote ya kufanya sasa",
+  "qy_wo_sub": "Orodha moja ya yote yaliyopatikana. Lililokamilika huondoka lenyewe kwenye orodha.",
   "qy_work_out": "Hesabu",
   "qy_worth": "Thamani yake ni kama {money} kwa mwezi, makadirio. Dakika {n}.",
   "qy_wp": "Nini cha kuandika, na lini",

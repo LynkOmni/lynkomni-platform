@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Co zrobili odwiedzający",
   "qy_ac_away": "Przeszli na inną witrynę",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Języki ich przeglądarek",
   "qy_wl_no": "Żadna strona Twojej witryny nie jest w tym języku.",
   "qy_wl_sub": "Kraj wynika z ustawienia zegara w urządzeniu, więc to szacunek. Pokazywane od 5 wizyt.",
+  "qy_wo": "Wszystko, co jest teraz do zrobienia",
+  "qy_wo_sub": "Jedna lista wszystkiego, co znaleziono. To, co zrobione, samo znika z listy.",
   "qy_work_out": "Oblicz",
   "qy_worth": "Warte około {money} miesięcznie, to szacunek. Zajmuje {n} min.",
   "qy_wp": "Co pisać i kiedy",

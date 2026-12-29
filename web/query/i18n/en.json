@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "What visitors did",
   "qy_ac_away": "Went to another website",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Languages of their browsers",
   "qy_wl_no": "No page of your website is in this language.",
   "qy_wl_sub": "The country comes from the clock setting of the device, so it is a guess. Shown from 5 visits up.",
+  "qy_wo": "Everything to do now",
+  "qy_wo_sub": "One list of all that was found. What is done leaves the list by itself.",
   "qy_work_out": "Work it out",
   "qy_worth": "Worth about {money} a month, an estimate. Takes {n} min.",
   "qy_wp": "What to write, and when",

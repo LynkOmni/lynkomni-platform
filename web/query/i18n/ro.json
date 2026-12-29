@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Ce au făcut vizitatorii",
   "qy_ac_away": "Au mers pe alt site",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Limbile browserelor lor",
   "qy_wl_no": "Nicio pagină a site-ului dumneavoastră nu este în această limbă.",
   "qy_wl_sub": "Țara reiese din setarea ceasului de pe dispozitiv, deci este o estimare. Se afișează de la 5 vizite în sus.",
+  "qy_wo": "Tot ce este de făcut acum",
+  "qy_wo_sub": "O singură listă cu tot ce s-a găsit. Ce este făcut iese singur din listă.",
   "qy_work_out": "Calculează",
   "qy_worth": "Valorează circa {money} pe lună, o estimare. Durează {n} min.",
   "qy_wp": "Ce să scrieți și când",

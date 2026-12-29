@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Watukuqkuna ima rurasqanku",
   "qy_ac_away": "Huk web p'anqaman rirqanku",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Navegadorninkupa siminkuna",
   "qy_wl_no": "Manam web p'anqaykipi kay simipi p'anqa kanchu.",
   "qy_wl_sub": "Suyuqa yachakun aparatopa reloj churasqanmanta, chayrayku yuyaylla. 5 watukuykunamanta rikuchisqa.",
+  "qy_wo": "Tukuy kunan ruwanakuna",
+  "qy_wo_sub": "Tukuy tarisqamanta huk listalla. Ruwasqañaqa kikillanmanta listamanta lluqsin.",
   "qy_work_out": "Yupay",
   "qy_worth": "Killapi {money} hina chaniyuq, yuyasqalla. {n} minutota apan.",
   "qy_wp": "Imatam qillqana, haykaqtaq",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Sprachen ihrer Browser",
   "qy_wl_no": "Keine Seite Ihrer Website ist in dieser Sprache.",
   "qy_wl_sub": "Das Land ergibt sich aus der Uhreinstellung des Geräts, ist also eine Schätzung. Angezeigt ab 5 Besuchen.",
+  "qy_wo": "Alles, was jetzt zu tun ist",
+  "qy_wo_sub": "Eine Liste mit allem, was gefunden wurde. Erledigtes verschwindet von selbst.",
   "qy_work_out": "Ausrechnen",
   "qy_worth": "Etwa {money} im Monat wert, eine Schätzung. Dauert {n} Min.",
   "qy_wp": "Was schreiben, und wann",

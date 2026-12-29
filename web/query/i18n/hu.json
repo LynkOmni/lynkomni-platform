@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Mit tettek a látogatók",
   "qy_ac_away": "Másik webhelyre mentek",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Böngészőik nyelve",
   "qy_wl_no": "A webhelyének nincs oldala ezen a nyelven.",
   "qy_wl_sub": "Az országot az eszköz órabeállítása mutatja, ezért ez becslés. 5 látogatástól látható.",
+  "qy_wo": "Minden, amit most érdemes megtenni",
+  "qy_wo_sub": "Egyetlen lista mindenről, ami kiderült. Ami elkészült, magától lekerül a listáról.",
   "qy_work_out": "Kiszámítás",
   "qy_worth": "Havonta körülbelül {money} értékű, becslés. {n} percig tart.",
   "qy_wp": "Mit írjon, és mikor",

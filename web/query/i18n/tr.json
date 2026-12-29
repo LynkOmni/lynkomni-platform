@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Ziyaretçiler ne yaptı",
   "qy_ac_away": "Başka bir siteye gitti",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Tarayıcılarının dilleri",
   "qy_wl_no": "Sitenizde bu dilde sayfa yok.",
   "qy_wl_sub": "Ülke, cihazın saat ayarından anlaşılır; bu yüzden bir tahmindir. 5 ziyaretten itibaren gösterilir.",
+  "qy_wo": "Şu anda yapılacak her şey",
+  "qy_wo_sub": "Bulunan her şeyin tek listesi. Yapılan iş listeden kendiliğinden çıkar.",
   "qy_work_out": "Hesapla",
   "qy_worth": "Ayda yaklaşık {money} değerinde, tahmini. {n} dakika sürer.",
   "qy_wp": "Ne yazılacak ve ne zaman",

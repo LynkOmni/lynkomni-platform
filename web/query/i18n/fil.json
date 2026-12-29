@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Mga wika ng browser nila",
   "qy_wl_no": "Walang pahina ng website mo sa wikang ito.",
   "qy_wl_sub": "Galing ang bansa sa setting ng orasan ng device, kaya hula lang ito. Ipinapakita mula 5 pagbisita pataas.",
+  "qy_wo": "Lahat ng dapat gawin ngayon",
+  "qy_wo_sub": "Isang listahan ng lahat ng nakita. Kusang naaalis sa listahan ang tapos na.",
   "qy_work_out": "Kalkulahin",
   "qy_worth": "Mga {money} kada buwan ang halaga, tantiya. {n} min ang kailangan.",
   "qy_wp": "Ano ang isusulat, at kailan",

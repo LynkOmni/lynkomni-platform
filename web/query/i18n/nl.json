@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Talen van hun browsers",
   "qy_wl_no": "Geen pagina van uw website is in deze taal.",
   "qy_wl_sub": "Het land volgt uit de klokinstelling van het apparaat en is dus een schatting. Getoond vanaf 5 bezoeken.",
+  "qy_wo": "Alles wat nu te doen is",
+  "qy_wo_sub": "Eén lijst van alles wat is gevonden. Wat klaar is, verdwijnt vanzelf van de lijst.",
   "qy_work_out": "Uitrekenen",
   "qy_worth": "Ongeveer {money} per maand waard, een schatting. Kost {n} min.",
   "qy_wp": "Wat schrijven, en wanneer",

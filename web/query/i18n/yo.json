@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Èdè àwọn aṣàwákiri wọn",
   "qy_wl_no": "Kò sí ojú ìwé kankan ní ojúlé yín ní èdè yìí.",
   "qy_wl_sub": "A ń mọ orílẹ̀-èdè láti inú ètò aago ẹ̀rọ náà, nítorí náà àbá ni. A ń fi hàn láti ìbẹ̀wò 5 lọ sókè.",
+  "qy_wo": "Gbogbo ohun tó yẹ ní ṣíṣe báyìí",
+  "qy_wo_sub": "Àkójọ kan ṣoṣo fún gbogbo ohun tí a rí. Èyí tó bá ti parí yóò kúrò nínú àkójọ fúnra rẹ̀.",
   "qy_work_out": "Ẹ ṣírò",
   "qy_worth": "Ó tó nǹkan bíi {money} lóṣù, àfojúdá ni. Ó gba ìṣẹ́jú {n}.",
   "qy_wp": "Ohun tí ẹ máa kọ, àti ìgbà tí ẹ máa kọ ọ́",

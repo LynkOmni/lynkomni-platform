@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
+ "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -990,6 +990,8 @@
   "qy_wl_l": "Harsunan burauzarsu",
   "qy_wl_no": "Babu wani shafi na gidan yanar gizonka a wannan harshe.",
   "qy_wl_sub": "Ana gane ƙasar daga saitin agogon na'urar, don haka kimantawa ce. Ana nuna shi daga ziyara 5 zuwa sama.",
+  "qy_wo": "Duk abin da ya kamata a yi yanzu",
+  "qy_wo_sub": "Jeri ɗaya na duk abin da aka samu. Abin da aka gama yana fita daga jerin da kansa.",
   "qy_work_out": "Lissafa",
   "qy_worth": "Darajarsa kusan {money} a wata, kimantawa ce. Yana ɗaukar minti {n}.",
   "qy_wp": "Abin da za a rubuta, da lokacin",
