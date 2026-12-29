@@ -1,6 +1,6 @@
 /** Breadcrumbs and the public page head (MASTER UPDATE, master blueprint section 57; build section 1).
  *  Trails come from the one address map, by the rule of core/breadcrumbs.py (checked by contract/vectors/parts.v1.json): every
- *  address's parent is the nearest shorter address on its host, Storefront trails start at /external, a shop's at its page.
+ *  address's parent is the nearest shorter address on its host, Storefront trails start at /e, a shop's at its page.
  *  Labels come from the translated menu names through the caller; addresses themselves never change by language. */
 import { ADDRESS_HOSTS, STOREFRONT_PREFIX } from "./parts.generated.js";
 import { esc } from "./shell.js";
