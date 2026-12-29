@@ -31,7 +31,7 @@ class BookingOrders:
         s.b, s.p = live, live.p; db = s.p.c.store.db
         s.o, s.pages, s.asks, s.kept = Table(db, "bo_orders"), Table(db, "bo_pages"), Table(db, "bo_asks"), Table(db, "bo_saved")
         s.ops = {"order": s._order, "order_pay": s._pay, "order_book": s._book, "cost": s._cost, "order_cancel": s._cancel, "seen_change": s._change, "add": s._add, "tip": s._tip, "ticket": s._ticket,
-                 "page": s._page, "ask_first": s._ask_first, "answers_first": s._answers, "answer_first": s._answer, "asked_first": s._asked}
+                 "adds": lambda e, m, who, a: e.set_adds(a["service"], a["adds"], who), "page": s._page, "ask_first": s._ask_first, "answers_first": s._answers, "answer_first": s._answer, "asked_first": s._asked}
 
     # ---- several bookings, one order
     def _mine(s, e, m, who, a):
@@ -155,8 +155,8 @@ class BookingOrders:
     def _page(s, e, m, who, a):
         """Kept beside the service. Its price, times and places are never written here: those are the service's own."""
         if not e.may(who, "set_up") or not e.service(a["service"]): return B.no("not_allowed")
-        x, w = a["page"], (e.service(a["service"]).get("listed") or {}).get("svc") or a.get("svc")
-        if set(x) - {*PAGE, *LISTS, "from_age", "minutes_lead"} or any(not isinstance(x.get(k, ""), str) or len(x.get(k, "")) > n for k, n in PAGE.items()): return B.no("page")
+        x, w = a["page"], (e.service(a["service"]).get("listed") or {}).get("svc") or a.get("svc") or a["page"].get("svc")
+        if set(x) - {*PAGE, *LISTS, "from_age", "svc"} or any(not isinstance(x.get(k, ""), str) or len(x.get(k, "")) > n for k, n in PAGE.items()): return B.no("page")
         if any(not isinstance(x.get(k, []), list) or len(x.get(k, [])) > n or any(not isinstance(y, str) or not y.strip() or len(y) > 200 for y in x.get(k, [])) for k, n in LISTS.items()): return B.no("page")
         if w not in OF["ways"] or (x.get("cat") and x["cat"] not in OF["cats"][w]) or set(x.get("facts", [])) - set(OF["facts"][w]) or not B.whole(x.get("from_age", 0)) or x.get("from_age", 0) > 21: return B.no("page")
         s.pages.put(f"{m}|{a['service']}", {**x, "svc": w}); return {"ok": True}
@@ -180,7 +180,8 @@ class BookingOrders:
     def _asked(s, e, m, who, a):
         """What waits for an answer, for a desk."""
         if not e.may(who, "desk"): return B.no("not_allowed")
-        return {"ok": True, "asks": [{"id": i, "service": r["service"], **s._words(r)} for i, r in s.asks.items() if r["m"] == m and not r["a"]][-ASKS_MOST:]}
+        return {"ok": True, "asks": s.waiting(m)}
+    def waiting(s, m): return [{"id": i, "service": r["service"], **s._words(r)} for i, r in s.asks.items() if r["m"] == m and not r["a"]][-ASKS_MOST:]
 
     def _answer(s, e, m, who, a):
         r, w = s.asks.get(a["id"]), str(a["words"]).strip()

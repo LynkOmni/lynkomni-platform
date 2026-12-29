@@ -18,6 +18,7 @@ export interface BkPlace { id: string; name: string; zone: string }
 /** hours: for each weekday (0 is Monday) the open stretches in minutes of the place's own day; an empty list is a day off. */
 export interface BkUnit { id: string; place: string; name: string; kind: (typeof R.unit_kinds)[number]; fits: number; hours: readonly (readonly (readonly [number, number])[])[] | null; stopped: boolean }
 export interface BkSeason { from: string; to: string; days: readonly number[] | null; minutes: readonly [number, number] | null; bp: number }
+const bkAddsOk = (l: readonly BkAdd[]): boolean => l.length <= 30 && new Set(l.map((x) => x.kind)).size === l.length && !l.some((x) => Object.keys(x).length !== 5 || !x.kind.trim() || x.kind === "thanks" || !x.name.trim() || !bkWhole(x.price) || !["guest", "order", "night"].includes(x.per) || !bkWhole(x.most) || x.most < 1 || x.most > 99);
 export interface BkService {
   adds?: readonly BkAdd[];
   id: string; place: string; name: string; way: BkWay; kind: BkKind; per: (typeof R.per)[number]; price: number; currency: string;
@@ -135,11 +136,10 @@ export class LiveBooking {
     const s: BkService = { id: "", place: x.place, name: x.name.trim(), way: x.way, kind: x.kind, per: x.per ?? (x.way === "nights" ? "night" : x.way === "seats" || x.way === "tickets" || x.way === "class" ? "guest" : "booking"), price: x.price, currency: x.currency,
       minutes: x.minutes ?? 60, before: x.before ?? 0, after: x.after ?? 0, step: x.step ?? 15, needs: x.needs ?? [], joins: x.joins ?? [], rule: x.rule ?? "flexible", late_bp: x.late_bp ?? 0, no_show_bp: x.no_show_bp ?? 0, deposit_bp: x.deposit_bp ?? 0,
       cash: x.cash ?? true, approve: x.approve ?? false, long_hold_s: x.long_hold_s ?? 0, per_person: x.per_person ?? null, groups: x.groups ?? {}, seasons: x.seasons ?? [], codes: x.codes ?? {}, enter: x.enter ?? 900, leave: x.leave ?? 660, adds: x.adds ?? [] };
-    const adds = s.adds!;
     if (![s.price, s.minutes, s.before, s.after, s.step].every(bkWhole) || s.step < 5 || s.minutes < 5) return bkRefuse("not_whole");
     const bps = [s.late_bp, s.no_show_bp, s.deposit_bp, ...Object.values(s.codes)];
     if (bps.some((b) => !bkWhole(b) || b > 10000) || [...Object.values(s.groups), ...s.seasons.map((y) => y.bp)].some((b) => !bkWhole(b!) || b! > 100000)) return bkRefuse("share");
-    if (adds.length > 30 || new Set(adds.map((x) => x.kind)).size !== adds.length || adds.some((x) => Object.keys(x).length !== 5 || !x.kind.trim() || x.kind === "thanks" || !x.name.trim() || !bkWhole(x.price) || !["guest", "order", "night"].includes(x.per) || !bkWhole(x.most) || x.most < 1 || x.most > 99)) return bkRefuse("adds");
+    if (!bkAddsOk(s.adds!)) return bkRefuse("adds");
     if (s.seasons.some((y) => !goodDate(y.from) || !goodDate(y.to) || y.to < y.from)) return bkRefuse("season");
     if (s.long_hold_s > R.hold.ask_max_s || (s.per_person !== null && (s.per_person < 1 || s.per_person > R.fair.per_person_max))) return bkRefuse("limit");
     if (s.needs.some((n) => !n.length || n.some((u) => this.unit(u)?.place !== s.place)) || s.joins.some((j) => j.length < 2 || j.some((u) => !s.needs.some((n) => n.includes(u))))) return bkRefuse("units");
@@ -152,6 +152,8 @@ export class LiveBooking {
     if (svc === null) delete s.listed; else s.listed = { svc, needs: [...needs] }; return { ok: true };
   }
   /** One departure, showing or class: a set number of places, or named seats. */
+  /** What the business sells with this service. What was booked before keeps what it has and its price. */
+  setAdds(service: string, adds: readonly BkAdd[], by: string): BkRes { if (!this.may(by, "set_up")) return bkRefuse("not_allowed"); const s = this.service(service); if (!s) return bkRefuse("no_service"); if (!bkAddsOk(adds)) return bkRefuse("adds"); s.adds = adds; return { ok: true }; }
   addSession(x: { service: string; from: number; minutes?: number; room?: number; seats?: readonly string[]; by: string }): BkRes {
     const s = this.service(x.service);
     if (!this.may(x.by, "set_up")) return bkRefuse("not_allowed");

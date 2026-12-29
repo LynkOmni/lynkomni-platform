@@ -88,6 +88,13 @@ class Orders(Base):
         for n in range(9): self.ok("cu1", "ask_first", service=self.tour, words="More?", key=f"m{n}")
         self.assertEqual(self.do("cu1", "ask_first", service=self.tour, words="More?", key="m9")["why"], "too_many"); self.t += 200 * D; self.b.tick(self.t); self.assertEqual(self.ok("dee", "asked_first")["asks"], [])
 
+    def test_a_desk_writes_the_page_sells_more_and_answers_also_after_it_was_offline(self):
+        i = self.ok("cu1", "ask_first", service=self.tour, words="Is it flat?", key="q1")["id"]; d = self.ok("max", "desk")["plus"]; self.assertEqual([(q["id"], q["service"], q["q"]) for q in d["asks"]], [(i, self.tour, "Is it flat?")]); self.assertNotIn("cu1", json.dumps(d["asks"]))
+        act = lambda k, op, by="max", **a: {"key": k, "t": self.t, "by": by, "op": op, "a": a}; new = [{"kind": "xhat", "name": "Hat", "price": 900, "per": "guest", "most": 1}]
+        r = self.ok("max", "acts", list=[act("a1", "offer", service=self.tour, svc="tour"), act("a2", "page", service=self.tour, page={"svc": "tour", "cat": "walk", "about": "Two hours."}), act("a3", "adds", service=self.tour, adds=new), act("a4", "answer_first", id=i, words="Yes."), act("a5", "adds", by="dee", service=self.tour, adds=[]), act("a6", "adds", service=self.tour, adds=[{**new[0], "price": -1}])])["done"]
+        self.assertEqual([x["why"] for x in r], [None, None, None, None, "not_allowed", "adds"]); d = self.ok("max", "desk")["plus"]; self.assertEqual((d["pages"][self.tour]["about"], d["asks"]), ("Two hours.", [])); self.assertEqual(self.ok("cu2", "answers_first", service=self.tour)["asks"][0]["a"], "Yes.")
+        self.assertEqual(self.ok("cu1", "order", list=[self.ask(0, adds=[{"kind": "xhat", "n": 2}])], key="z")["total"], 7800)
+
     def test_what_is_saved_is_the_persons_own(self):
         self.ok("cu1", "save", kind="tour", id="x/sv1"); self.ok("cu1", "save", kind="tour", id="x/sv2"); self.ok("cu1", "save", kind="tour", id="x/sv1", on=False)
         self.assertEqual(self.ok("cu1", "saved")["saved"], [{"kind": "tour", "id": "x/sv2"}]); self.assertEqual(self.ok("cu2", "saved")["saved"], []); self.b.orders.forget("cu1"); self.assertEqual(self.ok("cu1", "saved")["saved"], [])

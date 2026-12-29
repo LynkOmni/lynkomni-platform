@@ -101,11 +101,22 @@ class Bookings:
         if any(not whole(b) or b > 10000 for b in [v["late_bp"], v["no_show_bp"], v["deposit_bp"], *v["codes"].values()]) or any(not whole(b) or b > 100000 for b in [*v["groups"].values(), *(y["bp"] for y in v["seasons"])]): return no("share")
         if any(not good_date(y["from"]) or not good_date(y["to"]) or y["to"] < y["from"] for y in v["seasons"]): return no("season")
         if v["long_hold_s"] > R["hold"]["ask_max_s"] or (v["per_person"] is not None and not 1 <= v["per_person"] <= R["fair"]["per_person_max"]): return no("limit")
-        if len(v["adds"]) > 30 or len({x["kind"] for x in v["adds"]}) != len(v["adds"]) or any(set(x) != {"kind", "name", "price", "per", "most"} or not str(x["kind"]).strip() or x["kind"] == "thanks" or not str(x["name"]).strip() or not whole(x["price"]) or x["per"] not in ("guest", "order", "night") or not whole(x["most"]) or not 1 <= x["most"] <= 99 for x in v["adds"]): return no("adds")
+        if not s._adds_ok(v["adds"]): return no("adds")
         U = s.s["units"]
         if any(not n or any(u not in U or U[u]["place"] != place for u in n) for n in v["needs"]) or any(len(j) < 2 or any(not any(u in n for n in v["needs"]) for u in j) for j in v["joins"]): return no("units")
         if way in ("time", "nights", "table", "thing") and not v["needs"]: return no("units")
         v["id"] = s._id("sv"); s.s["services"][v["id"]] = v; return {"ok": True, "id": v["id"]}
+
+    @staticmethod
+    def _adds_ok(l): return len(l) <= 30 and len({x["kind"] for x in l}) == len(l) and not any(set(x) != {"kind", "name", "price", "per", "most"} or not str(x["kind"]).strip() or x["kind"] == "thanks" or not str(x["name"]).strip() or not whole(x["price"]) or x["per"] not in ("guest", "order", "night") or not whole(x["most"]) or not 1 <= x["most"] <= 99 for x in l)
+
+    def set_adds(s, service, adds, by):
+        """What the business sells with this service. What was booked before keeps what it has and its price."""
+        if not s.may(by, "set_up"): return no("not_allowed")
+        v = s.service(service)
+        if not v: return no("no_service")
+        if not s._adds_ok(adds): return no("adds")
+        v["adds"] = adds; return {"ok": True}
 
     def add_session(s, by, service, start, minutes=None, room=0, seats=None):
         v = s.service(service)
