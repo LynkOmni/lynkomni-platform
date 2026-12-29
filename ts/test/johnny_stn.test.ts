@@ -11,6 +11,9 @@ import { FuChargers } from "../src/stationcharge.js";
 import type { FuCharge, FuPoint } from "../src/stationcharge.js";
 import { FuFleet, fuPinCode } from "../src/stationfleet.js";
 import type { FuFleetCard } from "../src/stationfleet.js";
+import { FuBasket, FuHeadOffice } from "../src/stationbasket.js";
+import type { FuBranch } from "../src/stationbasket.js";
+import { LiveTill } from "../src/tilllive.js";
 import { fuAmount, fuStopAt } from "../src/station.js";
 
 const T0 = Date.UTC(2026, 11, 28, 6) / 1000, H = 3_600;
@@ -226,4 +229,43 @@ test("STN-19: a shortage, with the same daily limit for each vehicle at every pu
   must(fa.rationed("P1", "code-1", "petrol", "abe")); assert.equal(a.s.now_["P1"]!.stop, 20_000); drive(a.s, "P1", 1, 12_000, 1); must(fa.rationed("P3", "code-1", "diesel", "abe")); assert.equal(a.s.now_["P3"]!.stop, 8_000, "another pump, another fuel, the same limit"); drive(a.s, "P3", 2, 8_000, 1); assert.equal(fa.rationed("P2", "code-1", "petrol", "abe").why, "fu_why_limit");
   fb.heard(fa.uses); assert.equal(fb.rationed("P1", "code-1", "petrol", "abe").why, "fu_why_limit", "the next station knows"); must(fb.rationed("P1", "code-2", "petrol", "abe")); drive(b.s, "P1", 1, 20_000, 1); must(fa.rationed("P1", "code-2", "petrol", "abe")); drive(a.s, "P1", 1, 5_000, 2); assert.equal(a.s.flags.length, 0);
   fa.heard(fb.uses); fb.heard(fa.uses); assert.deepEqual([a.s.flags.map((x) => x.flag), b.s.flags.map((x) => x.flag)], [["ration_over"], ["ration_over"]], "25 of 20, sold while they could not hear each other"); a.go(86_400); must(fa.rationed("P2", "code-1", "petrol", "abe")); assert.equal(a.s.now_["P2"]!.stop, 20_000, "a new day");
+});
+
+const SHOP = { labels: [], id: "S1", currency: "EUR", cash_step: 1, taxes: { included: true, bp: { full: 2_000, food: 1_000 } }, offers: [], offset_min: 0, people: [{ id: "cy", role: "cashier" as const }, { id: "max", role: "manager" as const }],
+  items: [{ sku: "fuel", name: "Petrol", tax: "full" }, { sku: "diesel", name: "Diesel", tax: "full" }, { sku: "coffee", name: "Coffee", tax: "food" }, { sku: "wash", name: "Wash", tax: "full" }, { sku: "smoke", name: "Cigarettes", tax: "full", age: 18 }], prices: [["coffee", 350], ["wash", 1_200], ["smoke", 1_000]].map(([sku, price]) => ({ sku: String(sku), price: Number(price), from: 0 })) };
+
+test("STN-18: fuel, a coffee, a wash and something age-checked in one basket, then a part of it back", () => {
+  const { s, now } = world(), till = new LiveTill(SHOP, "K1", now), b = new FuBasket(s, till, { petrol: "fuel", diesel: "diesel" }, { unit: 2, money: 100 }, ["smoke"]); must(till.start("cy", 10_000) as FuRes);
+  drive(s, "P1", 1, 40_000, 1); const f = s.fills[0]!, sale = must(till.open("cy")  as FuRes).id; must(b.add(sale, f.id)); assert.equal(b.add(sale, f.id).why, "fu_why_twice"); const line: Record<string, string> = {}; for (const [k, n] of [["coffee", 2], ["wash", 1], ["smoke", 1]] as const) line[k] = must(till.add(sale, k, n * 1000) as FuRes).id;
+  assert.equal(till.total(sale).total, 10_900);            // 80.00 + 7.00 + 12.00 + 10.00
+  assert.equal(till.pay(sale, "cash", 10_900).why, "tl_why_age"); must(till.age(sale, "looked", "cy") as FuRes); const card = must(till.pay(sale, "card", 9_000) as FuRes).id; assert.deepEqual(b.settle(sale), [], "the card is not confirmed yet"); assert.equal(s.due(f), 8_000);
+  must(till.answer(sale, card, "confirmed") as FuRes); must(till.pay(sale, "cash", 1_900, { given: 2_000 }) as FuRes); assert.deepEqual(b.settle(sale), [f.id]); assert.deepEqual(b.settle(sale), []); assert.equal(s.due(f), 0);
+  // tax inside: 102.00 at 20 % = 17.00; 7.00 at 10 % = 0.6364. Points: 40 litres x 2 = 80, and 29.00 in the shop = 29
+  assert.deepEqual([b.tax(sale), b.earned(sale), b.left(sale)], [{ full: 1_700, food: 64 }, 109, { coffee: 2_000, wash: 1_000, smoke: 1_000 }]);
+  const back = till.giveBack(sale, { [line["coffee"]!]: 1000, [line["smoke"]!]: 1000 }, "max", "changed his mind"); assert.deepEqual([back.ok, back.amount, back.ways!.map((w) => [w.way, w.amount])], [true, 1_350, [["card", 1_350]]]);
+  // left: 80.00 + 3.50 + 12.00; tax 92.00 / 6 = 15.3333 and 3.50 / 11 = 0.3182; points 80 + 15; the coffee was drunk, the packet is back on the shelf
+  assert.deepEqual([b.tax(sale), b.earned(sale), b.left(sale)], [{ full: 1_533, food: 32 }, 95, { coffee: 2_000, wash: 1_000 }]); assert.equal(s.fills[0]!.amount, 8_000, "the fill itself never changes");
+});
+
+test("STN-02 (shop): the till next to the pumps goes on without the internet too", () => {
+  const { s, now } = world(), till = new LiveTill(SHOP, "K1", now), b = new FuBasket(s, till, { petrol: "fuel" }, { unit: 1, money: 100 }); must(till.start("cy", 0) as FuRes); for (let k = 0; k < 100; k++) { drive(s, "P2", 1, 10_000, k); const x = must(till.open("cy") as FuRes).id; must(b.add(x, s.fills.at(-1)!.id)); must(till.add(x, "coffee") as FuRes); must(till.pay(x, "cash", 2_350) as FuRes); assert.equal(b.settle(x).length, 1); }
+  const cloud = new LiveStation(setup(), "cloud", now); cloud.join(s.log); assert.deepEqual([cloud.fills.length, cloud.unpaid().length, cloud.takings()["basket"]], [100, 0, 200_000]); assert.equal(till.count(235_000, "cy").diff, 0);       // 100 x (20.00 + 3.50)
+});
+
+test("STN-20: head office closes a month: 300 stations, own, dealer and consignment fuel", () => {
+  let t = T0; const now = (): number => t, kinds = ["company", "dealer", "consignment"] as const, br: FuBranch[] = Array.from({ length: 300 }, (_, i) => { const s = new LiveStation(setup({ id: `S${i}`, pumps: pumps(1) }), `k${i}`, now), kind = kinds[i % 3]!; return { station: s, tanks: new FuTanks(s, [{ id: "T2", grade: "diesel", size: 60_000_000, level: 30_000_000, factor: null, base: false, owner: kind === "consignment" ? "consignment" : "own" }]), kind, dealer: kind === "dealer" ? `d${i}` : null, commission: 5_000, cost: { diesel: 120_000 }, tax_bp: 2_000 }; });
+  // station i sells 1,000 + i litres a week at 1.80 and loses one litre a week; 2,000 litres come in the second week
+  const posted: string[] = [], hq = new FuHeadOffice(br, ["ona"], (k, l) => { posted.push(k); return { ok: l.reduce((a, x) => a + x.debit - x.credit, 0) === 0 }; });
+  for (let w = 0; w < 4; w++) { t = T0 + (w + 1) * 7 * 86_400; br.forEach((b, i) => { drive(b.station, "P1", 2, 1_000_000 + 1_000 * i, w); if (w === 1) { const q = (n: number): { qty: number; water: number; tenths: number } => ({ qty: n, water: 0, tenths: 150 }), v = b.tanks.book("T2"); must(b.tanks.order("D", "Depot", [{ id: "1", tank: "T2", noted: 2_000_000, noted_tenths: 150 }], "max")); must(b.tanks.quality("D", "1", { water: 0, density_ok: true, colour_ok: true }, "max")); must(b.tanks.begin("D", "1", q(v), "max")); must(b.tanks.end("D", "1", q(v + 2_000_000), "max")); must(b.tanks.finish("D", "max")); } if (w < 3 || i !== 7) must(b.tanks.closeDay("T2", { qty: b.tanks.book("T2") - 1_000, water: 0, tenths: 150 }, "max")); }); }
+  assert.deepEqual(hq.close("2027-01", T0, t, "ona").open, ["S7"], "one station is still open: named, never guessed"); must(br[7]!.tanks.closeDay("T2", { qty: br[7]!.tanks.book("T2") - 1_000, water: 0, tenths: 150 }, "max")); assert.equal(hq.close("2027-01", T0, t, "d1").why, "fu_why_role"); must(hq.close("2027-01", T0, t, "ona")); assert.equal(hq.close("2027-01", T0, t, "ona").why, "fu_why_twice"); assert.deepEqual(posted, ["station:2027-01"]);
+  const m = hq.closed.get("2027-01")!;
+  // litres: 4 x (300,000 + 44,850) = 1,379,400; at 1.80 = 2,482,920.00; five sixths without tax = 2,069,100.00
+  assert.deepEqual([m.sold, m.gross, m.net, m.tax], [1_379_400_000, 248_292_000, 206_910_000, 41_382_000]);
+  // dealers (i = 1, 4 ... 298, together 14,950): 4 x (100,000 + 14,950) x 0.05 = 22,990.00. Own fuel left: 200 x 27,996 - 4 x (14,850 + 14,950) = 5,480,000 litres at 1.20
+  assert.deepEqual([m.commission, m.stock], [2_299_000, 657_600_000]); const j = Object.fromEntries(m.journal.map((l) => [l.account, l.debit - l.credit]));
+  // cost: 1,379,400 x 1.20; lost: 300 x 4 litres x 1.20; the supplier is owed for the third group: 460,200 x 1.20 + 100 x 4.80; dealers owe their takings: 459,800 x 1.80
+  assert.deepEqual(j, { "1000": 165_528_000, "1100": 82_764_000, "1200": -110_400_000, "2000": -55_272_000, "2100": -41_382_000, "2460": -2_299_000, "4000": -206_910_000, "5000": 165_528_000, "5010": 144_000, "6370": 2_299_000 });
+  // the stock account moved by what came (200 x 2,000 x 1.20) less this: 720,000,000 opening + 48,000,000 - 110,400,000
+  assert.equal(200 * 30_000 * 120 + 200 * 2_000 * 120 - 110_400_000, m.stock);
+  assert.deepEqual(hq.see("2027-01", "d1").map((r) => r.station), ["S1"]); assert.deepEqual(hq.see("2027-01", "d1", "S4"), []); assert.deepEqual(hq.see("2027-01", "nobody"), []); assert.equal(hq.see("2027-01", "ona").length, 300); assert.deepEqual(hq.looks.map((l) => l.ok), [true, false, false, true]);
 });
