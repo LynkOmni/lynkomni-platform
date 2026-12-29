@@ -276,3 +276,57 @@ def _p_old(p):
 def _p_lake(p):
     s = Sky(p)
     return small("pf", s, path("M0 300L130 170 250 280 380 150 520 290 640 210V420H0z", fill=s.far) + path("M0 420V300C180 260 440 270 640 290V420z", fill=s.leaf2) + rr(0, 306, 640, 114, 0, s.water) + "".join(rr((i * 83) % 600, 318 + (i * 19) % 84, 46, 4, 2, s.wave, opacity=".7") for i in range(13)) + at(330, 320, path("M-14 -86L80 -140 174 -86z", fill=s.brand) + rr(0, -88, 160, 76, 4, s.wall) + rr(18, -70, 34, 34, 4, s.window) + rr(108, -70, 34, 34, 4, s.window) + rr(64, -60, 32, 48, 4, s.lamp) + rr(-30, -14, 220, 10, 4, s.deep) + "".join(rr(x, -6, 8, 34, 2, s.deep) for x in (-16, 40, 110, 168))) + at(120, 366, path("M0 0h110l-20 20H20z", fill=s.lamp) + path("M34 -2l44 -40", stroke=s.deep, stroke_width="5", stroke_linecap="round")) + tree(40, 312, .9, s) + tree(600, 310, 1, s, s.leaf), 250, 100, 42)
+
+
+# ---- vehicles to rent, one picture for each size (640 x 420)
+def _road(k, s, back, body):
+    """A quiet street of the same town, with the vehicle standing in front."""
+    return small(k, s, back + rr(0, 330, 640, 90, 0, s.dark) + rr(0, 326, 640, 6, 0, s.under) + "".join(rr(-30 + i * 130, 376, 70, 6, 3, s.sun) for i in range(6)) + el("ellipse", cx="320", cy="352", rx="240", ry="12", fill=s.deep, opacity=".35") + body)
+
+
+def _hills(s): return path("M0 340L120 220 230 310 350 190 480 310 640 210V340z", fill=s.far) + path("M0 340V300C160 250 460 330 640 280V340z", fill=s.leaf2) + tree(70, 328, .8, s) + tree(586, 328, .95, s, s.leaf)
+def _town(s): return city(s, 330, [(70, 110, ""), (60, 170, "step"), (80, 90, "dome"), (56, 190, "spire"), (76, 130, ""), (66, 160, "step"), (90, 100, "")], [s.hill, s.soft], 40)
+def _shore(s): return rr(0, 250, 640, 80, 0, s.water) + "".join(rr((i * 91) % 600, 262 + (i * 17) % 56, 46, 4, 2, s.wave, opacity=".7") for i in range(11)) + palm(70, 330, .85, s) + palm(590, 330, .7, s)
+
+
+def _small_car(s, c): return path("M8 92C8 62 22 54 52 50L84 14C92 4 104 0 120 0h66c20 0 32 8 42 22l24 32c34 4 48 16 50 42v12c0 8-4 10-12 10H20C10 118 8 110 8 92z", fill=c) + path("M98 20c4-6 10-8 20-8h30v38H72z", fill=s.glass) + path("M158 12h26c14 0 24 6 32 18l14 20h-72z", fill=s.glass) + path("M82 48l26-34h10L94 48z", fill=s.body, opacity=".35") + rr(168, 62, 26, 6, 3, s.dark, opacity=".4") + path("M280 66c12 2 18 6 20 16h-26z", fill=s.sun) + rr(10, 66, 13, 18, 4, s.red) + wheel(74, 116, 31, s) + wheel(240, 116, 31, s)
+
+
+def _suv(s, c): return path("M8 100V60C8 48 16 42 30 40L58 2C64 -6 74 -10 88 -10h176c16 0 26 6 36 18l30 32c40 4 58 14 60 40v34c0 8-4 10-12 10H22C10 126 8 118 8 100z", fill=c) + path("M76 6c4-4 8-6 16-6h46v40H52z", fill=s.glass) + path("M148 0h54v40h-54z", fill=s.glass) + path("M212 0h48c12 0 20 4 28 12l26 28H212z", fill=s.glass) + rr(70, -22, 190, 7, 3, s.dark) + rr(90, -18, 6, 10, 2, s.dark) + rr(234, -18, 6, 10, 2, s.dark) + rr(224, 54, 28, 6, 3, s.dark, opacity=".4") + path("M360 62c16 2 26 8 28 20h-30z", fill=s.sun) + rr(10, 60, 13, 24, 4, s.red) + rr(8, 108, 382, 16, 5, s.dark, opacity=".45") + wheel(88, 124, 40, s) + wheel(312, 124, 40, s)
+
+
+def _van(s, c): return path("M6 110V-14C6 -28 14 -34 28 -34h210c22 0 36 8 46 24l34 52c32 6 46 18 48 42v26c0 8-4 12-12 12H18C10 122 6 118 6 110z", fill=c) + path("M222 -18h18c14 0 22 4 30 16l26 44h-74z", fill=s.glass) + "".join(rr(28 + i * 64, -14, 50, 38, 5, s.glass) for i in range(3)) + rr(216, 58, 28, 6, 3, s.dark, opacity=".4") + path("M340 66c14 2 22 8 24 18h-28z", fill=s.sun) + rr(8, 50, 12, 30, 4, s.red) + rr(6, 100, 360, 14, 5, s.dark, opacity=".35") + wheel(84, 118, 36, s) + wheel(296, 118, 36, s)
+
+
+def _plug(s): return rr(0, -120, 58, 124, 9, s.body) + rr(10, -106, 38, 34, 5, s.window) + path("M32 -64l-14 26h10l-6 20 18-28H30l8-18z", fill=s.brand) + path("M58 -80C96 -80 70 -20 112 -26", stroke=s.deep, stroke_width="6", fill="none", stroke_linecap="round")
+
+
+def _lorry(s, c): return rr(0, -92, 268, 190, 8, s.body) + rr(0, -92, 268, 26, 8, c) + rr(14, 84, 390, 18, 4, s.dark) + path("M276 98V-22c0-10 6-16 16-16h58c12 0 18 6 24 16l26 50c12 4 18 12 18 26v44z", fill=c) + path("M296 -22h46c8 0 12 4 16 12l18 36h-80z", fill=s.glass) + path("M396 60c12 0 18 4 20 14h-20z", fill=s.sun) + wheel(74, 108, 34, s) + wheel(150, 108, 34, s) + wheel(346, 108, 34, s)
+
+
+def _moto(s, c): return path("M60 90L118 30h92l40 60", stroke=s.dark, stroke_width="12", fill="none", stroke_linejoin="round") + path("M104 34C112 8 150 4 190 10l24 22-20 26h-68z", fill=c) + path("M40 24h72c8 0 10 14 0 16H64z", fill=s.deep) + rr(120, 56, 66, 40, 10, s.under) + path("M206 30L262 100M206 30l-6-34h28", stroke=s.dark, stroke_width="9", fill="none", stroke_linecap="round") + circ(222, 12, 13, s.sun) + path("M60 100h84", stroke=s.under, stroke_width="11", stroke_linecap="round") + wheel(50, 100, 42, s) + wheel(264, 100, 42, s)
+
+
+def _bike(s, c):
+    rim = lambda x: circ(x, 84, 56, "none", stroke=s.dark, stroke_width="8") + "".join(path(f"M{n(x + 52 * math.cos(a))} {n(84 + 52 * math.sin(a))}L{n(x - 52 * math.cos(a))} {n(84 - 52 * math.sin(a))}", stroke=s.under, stroke_width="2") for a in (0, .8, 1.6, 2.4)) + circ(x, 84, 8, s.dark)
+    return rim(62) + rim(258) + path("M62 84L118 6h104L142 84zM118 6l24 78M222 6l36 78", stroke=c, stroke_width="10", fill="none", stroke_linejoin="round") + path("M96 -16h42M118 -14v20M222 6l-6-30h34", stroke=s.dark, stroke_width="9", fill="none", stroke_linecap="round") + circ(142, 84, 14, s.deep)
+
+
+@scene("car-small")
+def _c_small(p): s = Sky(p); return _road("ca", s, _town(s), at(150, 214, _small_car(s, s.lamp), 1.1))
+@scene("car-family")
+def _c_family(p): s = Sky(p); return _road("cb", s, _hills(s), at(110, 208, car(s, s.brand), 1.06))
+@scene("car-suv")
+def _c_suv(p): s = Sky(p); return _road("cc", s, _hills(s), at(108, 192, _suv(s, s.leaf), 1.04))
+@scene("car-van")
+def _c_van(p): s = Sky(p); return _road("cd", s, _shore(s), at(118, 196, _van(s, s.body), 1.1))
+@scene("car-electric")
+def _c_electric(p): s = Sky(p); return _road("ce", s, _town(s), at(500, 332, _plug(s)) + at(96, 212, car(s, s.teal), 1.02))
+@scene("car-premium")
+def _c_premium(p): s = Sky(p); return _road("cf", s, _shore(s), at(110, 208, car(s, s.near), 1.06))
+@scene("car-truck")
+def _c_truck(p): s = Sky(p); return _road("cg", s, _town(s), at(110, 224, _lorry(s, s.brand), 1))
+@scene("car-motorbike")
+def _c_moto(p): s = Sky(p); return _road("ch", s, _hills(s), at(156, 206, _moto(s, s.red), 1.05))
+@scene("car-bicycle")
+def _c_bike(p): s = Sky(p); return _road("ci", s, _shore(s), at(160, 206, _bike(s, s.brand), 1.02))

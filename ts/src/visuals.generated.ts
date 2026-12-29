@@ -117,4 +117,13 @@ export const VISUALS: Record<string, { kind: string; alt: string; files: Record<
   "place-savannah": { kind: "place", alt: "Grassland with acacia trees and two giraffes at sunset", files: { "light": "heroes/place-savannah.light.svg", "dark": "heroes/place-savannah.dark.svg" }, png: {  } },
   "place-oldtown": { kind: "place", alt: "An old town with coloured houses and a clock tower", files: { "light": "heroes/place-oldtown.light.svg", "dark": "heroes/place-oldtown.dark.svg" }, png: {  } },
   "place-lake": { kind: "place", alt: "A wooden house on a lake below the hills", files: { "light": "heroes/place-lake.light.svg", "dark": "heroes/place-lake.dark.svg" }, png: {  } },
+  "car-small": { kind: "place", alt: "A small car on a town street", files: { "light": "heroes/car-small.light.svg", "dark": "heroes/car-small.dark.svg" }, png: {  } },
+  "car-family": { kind: "place", alt: "A family car on a road below the hills", files: { "light": "heroes/car-family.light.svg", "dark": "heroes/car-family.dark.svg" }, png: {  } },
+  "car-suv": { kind: "place", alt: "A high car with a roof rack on a country road", files: { "light": "heroes/car-suv.light.svg", "dark": "heroes/car-suv.dark.svg" }, png: {  } },
+  "car-van": { kind: "place", alt: "A van with three rows of windows on a road by the sea", files: { "light": "heroes/car-van.light.svg", "dark": "heroes/car-van.dark.svg" }, png: {  } },
+  "car-electric": { kind: "place", alt: "A car beside a charging post", files: { "light": "heroes/car-electric.light.svg", "dark": "heroes/car-electric.dark.svg" }, png: {  } },
+  "car-premium": { kind: "place", alt: "A large car on a road by the sea", files: { "light": "heroes/car-premium.light.svg", "dark": "heroes/car-premium.dark.svg" }, png: {  } },
+  "car-truck": { kind: "place", alt: "A truck with a closed body on a town street", files: { "light": "heroes/car-truck.light.svg", "dark": "heroes/car-truck.dark.svg" }, png: {  } },
+  "car-motorbike": { kind: "place", alt: "A motorbike on a country road", files: { "light": "heroes/car-motorbike.light.svg", "dark": "heroes/car-motorbike.dark.svg" }, png: {  } },
+  "car-bicycle": { kind: "place", alt: "A bicycle on a road by the sea", files: { "light": "heroes/car-bicycle.light.svg", "dark": "heroes/car-bicycle.dark.svg" }, png: {  } },
 };

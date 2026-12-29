@@ -28,6 +28,22 @@
  "accident": ["help", "safe", "report", "replacement", "insurer"],
  "stolen": ["stopped", "position", "police", "insurer", "customer"],
  "position_for": ["police", "manager", "owner"],
+ "shop": {
+  "sizes": ["small", "family", "suv", "seven", "premium", "van", "truck", "motorbike", "bicycle"],
+  "gears": ["automatic", "manual"],
+  "fuels": ["petrol", "diesel", "hybrid", "electric"],
+  "places": ["terminal", "shuttle", "town"],
+  "protect": {"basic": [], "glass": ["glass", "tyres"], "full": ["excess", "glass", "tyres", "roadside", "theft"]},
+  "extras": ["baby_seat", "child_seat", "booster", "more_driver", "unlimited_km", "deliver", "collect", "wifi", "charge_card", "roof_box", "bike_rack", "winter_tyres", "snow_chains", "toll_box", "helmet"],
+  "scores": ["car", "clean", "desk", "speed", "price"],
+  "sorts": ["best", "price", "score", "size", "near"],
+  "compare_max": 3,
+  "score_min": 5,
+  "drivers_max": 4,
+  "later_before_s": 172800,
+  "long_from_days": 28,
+  "rule": "The first price is the whole price: every day, every tax and every set fee. What is really in it stands beside it: kilometres, cover, what damage can cost and the deposit. Yes and No to a cover are equal and nothing is chosen. A full cover means that damage, glass, tyres and theft cost nothing more. Nobody pays to come first."
+ },
  "clean_proof": 2,
  "say": "Automatic decisions never touch a person: a stopped booking, a claim and a hidden review are always looked at by a person when asked."
 }

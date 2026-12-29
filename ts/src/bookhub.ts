@@ -4,10 +4,11 @@ import { FamilyPart } from "./bookfamily.js";
 import { MixPart } from "./bookmixed.js";
 import { SellPart } from "./booksell.js";
 import { MoreHub } from "./bookmore.js";
-import type { MpHost } from "./bookmore.js";
 import { OutPart } from "./bookout.js";
 import { RoomPart } from "./bookroom.js";
 import { ShowPart } from "./bookshow.js";
 import { SleepPart } from "./stayshopview.js";
+import { WheelPart } from "./wheelview.js";
+import type { WvHost } from "./wheelview.js";
 
-export const mpOpen = (h: MpHost): MoreHub => new MoreHub([new SleepPart(h), new ShowPart(h), new OutPart(h), new CarePart(h), new RoomPart(h), new FamilyPart(h), new SellPart(h), ...(h.find ? [new MixPart(h)] : [])], h);
+export const mpOpen = (h: WvHost): MoreHub => new MoreHub([new SleepPart(h), new WheelPart(h), new ShowPart(h), new OutPart(h), new CarePart(h), new RoomPart(h), new FamilyPart(h), new SellPart(h), ...(h.find ? [new MixPart(h)] : [])], h);

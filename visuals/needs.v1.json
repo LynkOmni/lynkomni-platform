@@ -2181,6 +2181,150 @@
     "booking-card"
    ],
    "budget_kb": 20
+  },
+  {
+   "id": "car-small",
+   "kind": "place",
+   "scene": "car-small",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A small car on a town street",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-family",
+   "kind": "place",
+   "scene": "car-family",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A family car on a road below the hills",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-suv",
+   "kind": "place",
+   "scene": "car-suv",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A high car with a roof rack on a country road",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-van",
+   "kind": "place",
+   "scene": "car-van",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A van with three rows of windows on a road by the sea",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-electric",
+   "kind": "place",
+   "scene": "car-electric",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A car beside a charging post",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-premium",
+   "kind": "place",
+   "scene": "car-premium",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A large car on a road by the sea",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-truck",
+   "kind": "place",
+   "scene": "car-truck",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A truck with a closed body on a town street",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-motorbike",
+   "kind": "place",
+   "scene": "car-motorbike",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A motorbike on a country road",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "car-bicycle",
+   "kind": "place",
+   "scene": "car-bicycle",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A bicycle on a road by the sea",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
   }
  ]
 }

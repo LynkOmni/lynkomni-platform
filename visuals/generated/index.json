@@ -3450,6 +3450,213 @@
      "bytes": 4894
     }
    ]
+  },
+  "car-small": {
+   "kind": "place",
+   "alt": "A small car on a town street",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-small.light.svg",
+     "sha256": "5df860fd71b9a55838375c2d681bc0cc9b4f6bc240834a251d51a46c76185dad",
+     "bytes": 7963
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-small.dark.svg",
+     "sha256": "b83abc033970d1047bd9d61d021d1c6837f4a81def15666b8edd004cfa85ceaa",
+     "bytes": 9333
+    }
+   ]
+  },
+  "car-family": {
+   "kind": "place",
+   "alt": "A family car on a road below the hills",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-family.light.svg",
+     "sha256": "5ef48fa15292779b17a2deb1dcf137827a1af0b13146e733264d8280e15e6024",
+     "bytes": 3802
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-family.dark.svg",
+     "sha256": "f2dfdde3b073dc15524026321f28197c7b4fbc74a91da62ba5209e635e299c80",
+     "bytes": 5172
+    }
+   ]
+  },
+  "car-suv": {
+   "kind": "place",
+   "alt": "A high car with a roof rack on a country road",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-suv.light.svg",
+     "sha256": "a078f5c5f8bd7f8ad819410b1ba59176cde4c98fe7972308d38edf3a4a3a6f5b",
+     "bytes": 4003
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-suv.dark.svg",
+     "sha256": "52ee95426d1b65f3d7b01b8cd15a6c1299b4b501e0952060b88e6303fc7a3fb2",
+     "bytes": 5373
+    }
+   ]
+  },
+  "car-van": {
+   "kind": "place",
+   "alt": "A van with three rows of windows on a road by the sea",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-van.light.svg",
+     "sha256": "9b4b7eb0cdad23207600dd19fc7d9ef961750d420c257b82d2d91b12265503e8",
+     "bytes": 5544
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-van.dark.svg",
+     "sha256": "cf042fee99c652fd030d601ccafc78ad2efc49f714a74a20c1143425aac897ab",
+     "bytes": 6914
+    }
+   ]
+  },
+  "car-electric": {
+   "kind": "place",
+   "alt": "A car beside a charging post",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-electric.light.svg",
+     "sha256": "247b2cf6f69626e64b5f30deb5119c3290b518567d4c739542639b09fddc7c34",
+     "bytes": 8393
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-electric.dark.svg",
+     "sha256": "5baed1f53545ece3763bddda284457c919aa7f7b02e530ce631d9eaec7e950f1",
+     "bytes": 9763
+    }
+   ]
+  },
+  "car-premium": {
+   "kind": "place",
+   "alt": "A large car on a road by the sea",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-premium.light.svg",
+     "sha256": "2052b90964f1c57dbedab5bac61c963c0bc760dbb05021c4ace35076fe5df499",
+     "bytes": 5449
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-premium.dark.svg",
+     "sha256": "a2e083ccb4912b52fe11b51509ad62039b6916a2c7865f61e4bc16db5cda73de",
+     "bytes": 6819
+    }
+   ]
+  },
+  "car-truck": {
+   "kind": "place",
+   "alt": "A truck with a closed body on a town street",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-truck.light.svg",
+     "sha256": "b53b520d3d228a923786b6c5288b11447e6b93801dd7e5fb2a09e6b1b791733d",
+     "bytes": 8312
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-truck.dark.svg",
+     "sha256": "c6e8405a1742ceab322a276293eb31164bab917f90274bd4c48adde4d21a70d4",
+     "bytes": 9682
+    }
+   ]
+  },
+  "car-motorbike": {
+   "kind": "place",
+   "alt": "A motorbike on a country road",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-motorbike.light.svg",
+     "sha256": "2bec4f7f94213a7e590d8b5423aa694a68f782e6f0c1c77ab0248382787864f7",
+     "bytes": 3720
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-motorbike.dark.svg",
+     "sha256": "e7f182483d91a40188d6cda0a53ce2b0bdea338b42148da064b8c5d974a7f1b7",
+     "bytes": 5090
+    }
+   ]
+  },
+  "car-bicycle": {
+   "kind": "place",
+   "alt": "A bicycle on a road by the sea",
+   "purpose": "A size of vehicle on LynkBooking's cards until a company's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/car-bicycle.light.svg",
+     "sha256": "a73fe43824814c3c7eb4bd68dc76e3b777bae5e2f933285747a9243ce3b0608d",
+     "bytes": 5025
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/car-bicycle.dark.svg",
+     "sha256": "406a790ab02457c2e64bb89f236a4b0a269abeddbe0cb76159c85cdf74b7953b",
+     "bytes": 6395
+    }
+   ]
   }
  }
 }
