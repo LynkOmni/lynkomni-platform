@@ -370,7 +370,7 @@
   "owp_received": "Natanggap",
   "owp_reopen": "Hindi pa pala nalutas? Sumulat dito bago ang {when} at muling bubuksan ang parehong kahilingan.",
   "owp_search": "Maghanap sa tulong",
-  "owp_sent": "Naipadala. May sagot ka bago ang {day}.",
+  "owp_sent": "Naipadala. May sagot ka nang hindi lalampas sa {day}.",
   "owp_sign_in": "Mag-sign in",
   "owp_thanks": "Salamat.",
   "owp_visitor": "Magtanong nang walang account",

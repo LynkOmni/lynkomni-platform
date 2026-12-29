@@ -125,7 +125,7 @@
   "es_not_tax": "No es un recibo fiscal",
   "es_offline": "Está sin conexión. Puede mirar, y comprar cuando se conecte.",
   "es_other_amount": "Escribir otro importe",
-  "es_p_asked": "Hemos preguntado al proveedor. Le respondemos antes del {day}.",
+  "es_p_asked": "Hemos preguntado al proveedor. Le respondemos a más tardar el {day}.",
   "es_p_back": "El proveedor está de acuerdo. Todo su dinero está de camino.",
   "es_p_stands": "El proveedor demostró que se entregó. Aún puede hablar con LynkSupport.",
   "es_pay": "Pagar {amount}",

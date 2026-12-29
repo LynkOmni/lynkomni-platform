@@ -10,7 +10,7 @@
   "td_book_follow_up": "Boek het vervolgbezoek",
   "td_book_inspection": "Er is een inspectie nodig: boek die",
   "td_books_line": "De verzekeraar heeft beslist: zet het in de boeken",
-  "td_by": "Vóór {date}",
+  "td_by": "Uiterlijk {date}",
   "td_claim_needs": "De verzekeraar heeft nog iets nodig",
   "td_claim_refused": "De verzekeraar wees een aanvraag af",
   "td_contact_changed": "Nieuw adres of telefoonnummer: controleer het met de persoon",

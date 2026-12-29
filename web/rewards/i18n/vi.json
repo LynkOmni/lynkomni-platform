@@ -243,7 +243,7 @@
   "rw_trial_do": "Dùng thử",
   "rw_trial_rule": "Doanh số đã qua của bạn với mức điểm khác. Không có gì thay đổi và không ai được báo.",
   "rw_u_owed": "Cần trả cho việc thiện",
-  "rw_until": "Dùng trước {day}",
+  "rw_until": "Dùng chậm nhất {day}",
   "rw_until_col": "Dùng trước",
   "rw_use": "Dùng ngay",
   "rw_use_rule": "Mỗi phiếu chỉ dùng một lần.",

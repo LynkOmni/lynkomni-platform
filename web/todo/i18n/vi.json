@@ -10,7 +10,7 @@
   "td_book_follow_up": "Đặt lịch tái khám",
   "td_book_inspection": "Đến hạn thanh tra: hãy đặt lịch",
   "td_books_line": "Bên bảo hiểm đã quyết định: ghi vào sổ sách",
-  "td_by": "Trước {date}",
+  "td_by": "Chậm nhất {date}",
   "td_claim_needs": "Bên bảo hiểm cần thêm một thứ",
   "td_claim_refused": "Bên bảo hiểm từ chối một yêu cầu",
   "td_contact_changed": "Địa chỉ hoặc điện thoại mới: xác nhận với người đó",

@@ -139,7 +139,7 @@
   "ds_sample": "Voorbeelddocumenten. De uwe verschijnen hier zodra iemand u er een stuurt.",
   "ds_shared": "Met u gedeeld",
   "ds_to_sign": "Te ondertekenen",
-  "ds_until": "Onderteken voor {day}",
+  "ds_until": "Onderteken uiterlijk {day}",
   "dv_clear": "Mijn instellingen wissen",
   "dv_cleared": "Uw instellingen op dit apparaat zijn gewist.",
   "dv_d_messages": "Berichten",

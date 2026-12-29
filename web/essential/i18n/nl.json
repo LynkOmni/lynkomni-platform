@@ -125,7 +125,7 @@
   "es_not_tax": "Geen fiscale bon",
   "es_offline": "U bent offline. U kunt rondkijken, en kopen zodra u verbonden bent.",
   "es_other_amount": "Ander bedrag typen",
-  "es_p_asked": "Wij hebben het de aanbieder gevraagd. U hoort van ons voor {day}.",
+  "es_p_asked": "Wij hebben het de aanbieder gevraagd. U hoort van ons uiterlijk {day}.",
   "es_p_back": "De aanbieder ging akkoord. Al uw geld is onderweg.",
   "es_p_stands": "De aanbieder toonde aan dat het geleverd is. U kunt nog steeds met LynkSupport praten.",
   "es_pay": "{amount} betalen",

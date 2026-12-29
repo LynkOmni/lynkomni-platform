@@ -243,7 +243,7 @@
   "rw_trial_do": "Jaribu",
   "rw_trial_rule": "Mauzo yako yaliyopita kwa pointi nyingine. Hakuna kinachobadilika na hakuna anayeambiwa.",
   "rw_u_owed": "Ya kulipa kwa jambo jema",
-  "rw_until": "Tumia kabla ya {day}",
+  "rw_until": "Tumia kufikia {day}",
   "rw_until_col": "Tumia kabla ya",
   "rw_use": "Tumia sasa",
   "rw_use_rule": "Vocha hutumika mara moja.",

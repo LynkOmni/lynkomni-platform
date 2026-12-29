@@ -370,7 +370,7 @@
   "owp_received": "Đã nhận",
   "owp_reopen": "Vẫn chưa xong? Viết ở đây trước {when} và yêu cầu này sẽ được mở lại.",
   "owp_search": "Tìm trong trợ giúp",
-  "owp_sent": "Đã gửi. Bạn sẽ có câu trả lời trước {day}.",
+  "owp_sent": "Đã gửi. Bạn sẽ có câu trả lời chậm nhất {day}.",
   "owp_sign_in": "Đăng nhập",
   "owp_thanks": "Cảm ơn.",
   "owp_visitor": "Hỏi mà không cần tài khoản",

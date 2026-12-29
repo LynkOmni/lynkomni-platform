@@ -168,7 +168,7 @@
   "drv_attached": "Matériel branché",
   "drv_current": "À jour ({v})",
   "drv_done": "LynkDriver est à jour.",
-  "drv_due": "Mettre à jour avant le {date}",
+  "drv_due": "Mettre à jour au plus tard le {date}",
   "drv_install": "Installer LynkDriver",
   "drv_installed": "Sur cet appareil",
   "drv_k_barcode_scanner": "Lecteur de codes-barres",

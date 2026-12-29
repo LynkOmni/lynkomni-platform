@@ -61,7 +61,7 @@
   "stu_r_done": "Chúng tôi đã làm gì",
   "stu_r_effect": "Ảnh hưởng",
   "stu_review": "Điều gì đã xảy ra",
-  "stu_review_due": "Phần giải thích sự việc sẽ được đăng trước {day}.",
+  "stu_review_due": "Phần giải thích sự việc sẽ được đăng chậm nhất {day}.",
   "stu_s_down": "Ngừng hoạt động",
   "stu_s_none": "Không có dữ liệu",
   "stu_s_normal": "Bình thường",

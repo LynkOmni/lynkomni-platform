@@ -10,7 +10,7 @@
   "td_book_follow_up": "Réservez la visite de suivi",
   "td_book_inspection": "Une inspection est à faire : réservez-la",
   "td_books_line": "L'assureur a décidé : inscrivez-le dans les comptes",
-  "td_by": "Avant le {date}",
+  "td_by": "Au plus tard le {date}",
   "td_claim_needs": "L'assureur a besoin d'une chose de plus",
   "td_claim_refused": "L'assureur a refusé une demande",
   "td_contact_changed": "Nouvelle adresse ou nouveau téléphone : vérifiez avec la personne",

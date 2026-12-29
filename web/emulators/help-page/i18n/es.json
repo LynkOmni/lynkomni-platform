@@ -117,7 +117,7 @@
   "owp_received": "Recibida",
   "owp_reopen": "¿Al final no se resolvió? Escriba aquí antes del {when} y se vuelve a abrir la misma solicitud.",
   "owp_search": "Buscar en la ayuda",
-  "owp_sent": "Enviado. Tendrás respuesta antes del {day}.",
+  "owp_sent": "Enviado. Tendrás respuesta a más tardar el {day}.",
   "owp_sign_in": "Iniciar sesión",
   "owp_thanks": "Gracias.",
   "owp_yes": "Sí",

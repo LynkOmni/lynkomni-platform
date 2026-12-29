@@ -33,7 +33,7 @@
   "sfr_f_own_check": "Ukaguzi wetu wenyewe uliipata. Uamuzi huu ulifanywa na binadamu.",
   "sfr_f_report": "Mtu aliripoti. Uamuzi huu ulifanywa na binadamu.",
   "sfr_facts": "Tulichokipata: {facts}",
-  "sfr_first": "Mtu ataiangalia kabla ya {when}.",
+  "sfr_first": "Mtu ataiangalia kufikia {when}.",
   "sfr_h_hide_from_search": "Tunapoangalia ripoti, hii haionekani kwenye utafutaji: {what}",
   "sfr_h_pause_orders": "Tunapoangalia ripoti, hii haipokei oda mpya: {what}",
   "sfr_heading": "Usalama",

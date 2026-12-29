@@ -125,7 +125,7 @@
   "es_not_tax": "Hindi resibo para sa buwis",
   "es_offline": "Offline ka. Puwede kang tumingin, at bumili kapag nakakonekta na.",
   "es_other_amount": "Mag-type ng ibang halaga",
-  "es_p_asked": "Tinanong na namin ang provider. May balita ka sa amin bago ang {day}.",
+  "es_p_asked": "Tinanong na namin ang provider. May balita ka sa amin nang hindi lalampas sa {day}.",
   "es_p_back": "Pumayag ang provider. Pabalik na ang lahat ng pera mo.",
   "es_p_stands": "Ipinakita ng provider na naihatid ito. Puwede ka pa ring makipag-usap sa LynkSupport.",
   "es_pay": "Bayaran ang {amount}",

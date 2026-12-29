@@ -139,7 +139,7 @@
   "ds_sample": "Dokumen contoh. Milik Anda muncul di sini saat seseorang mengirimkannya.",
   "ds_shared": "Dibagikan kepada Anda",
   "ds_to_sign": "Untuk ditandatangani",
-  "ds_until": "Tanda tangani sebelum {day}",
+  "ds_until": "Tanda tangani paling lambat {day}",
   "dv_clear": "Hapus pengaturan saya",
   "dv_cleared": "Pengaturan Anda di perangkat ini sudah dihapus.",
   "dv_d_messages": "Pesan",

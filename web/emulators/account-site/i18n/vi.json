@@ -132,7 +132,7 @@
   "done": "Xong",
   "download_hint": "Sẵn sàng trong 30 ngày, sau đó có thể tải trong 7 ngày.",
   "download_records": "Tải dữ liệu của tôi",
-  "download_requested": "Đã yêu cầu. Sẵn sàng trước {when}.",
+  "download_requested": "Đã yêu cầu. Sẵn sàng chậm nhất {when}.",
   "ds_from": "Từ {name}",
   "ds_none": "Hiện không có gì để ký.",
   "ds_rules": "Nội quy nhà",

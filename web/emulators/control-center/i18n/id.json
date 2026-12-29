@@ -244,7 +244,7 @@
   "crv_back": "Anda menahannya terlalu lama, jadi dikembalikan.",
   "crv_before": "Sebelum memutuskan, centang setiap poin.",
   "crv_choose": "Pilih jawaban.",
-  "crv_due": "Sebelum {when}",
+  "crv_due": "Paling lambat {when}",
   "crv_hint": "Sekolah mengonfirmasi sertifikatnya",
   "crv_k_both": "Saya membaca apa kata orangnya.",
   "crv_k_registry": "Pemeriksaan registri usaha lulus.",

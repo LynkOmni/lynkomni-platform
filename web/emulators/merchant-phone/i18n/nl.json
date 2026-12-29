@@ -168,7 +168,7 @@
   "drv_attached": "Aangesloten hardware",
   "drv_current": "Bijgewerkt ({v})",
   "drv_done": "LynkDriver is bijgewerkt.",
-  "drv_due": "Bijwerken vóór {date}",
+  "drv_due": "Bijwerken uiterlijk {date}",
   "drv_install": "LynkDriver installeren",
   "drv_installed": "Op dit apparaat",
   "drv_k_barcode_scanner": "Streepjescodescanner",

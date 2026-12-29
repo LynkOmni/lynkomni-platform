@@ -168,7 +168,7 @@
   "drv_attached": "الأجهزة الموصولة",
   "drv_current": "محدَّث ({v})",
   "drv_done": "LynkDriver محدَّث.",
-  "drv_due": "حدّث قبل {date}",
+  "drv_due": "حدّث في موعد أقصاه {date}",
   "drv_install": "ثبّت LynkDriver",
   "drv_installed": "على هذا الجهاز",
   "drv_k_barcode_scanner": "ماسح الرموز الشريطية",

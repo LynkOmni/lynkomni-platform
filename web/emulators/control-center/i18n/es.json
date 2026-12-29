@@ -244,7 +244,7 @@
   "crv_back": "Lo tuvo demasiado tiempo, así que volvió a la lista.",
   "crv_before": "Antes de decidir, marque cada punto.",
   "crv_choose": "Elija una respuesta.",
-  "crv_due": "Antes de {when}",
+  "crv_due": "A más tardar el {when}",
   "crv_hint": "La escuela confirmó el certificado",
   "crv_k_both": "He leído lo que dice la persona.",
   "crv_k_registry": "La comprobación en el registro mercantil está superada.",

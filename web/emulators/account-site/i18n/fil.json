@@ -139,7 +139,7 @@
   "ds_sample": "Mga halimbawang dokumento. Lalabas dito ang sa iyo kapag may nagpadala.",
   "ds_shared": "Ibinahagi sa iyo",
   "ds_to_sign": "Pipirmahan",
-  "ds_until": "Pirmahan bago ang {day}",
+  "ds_until": "Pirmahan nang hindi lalampas sa {day}",
   "dv_clear": "Burahin ang aking mga setting",
   "dv_cleared": "Nabura na ang iyong mga setting sa device na ito.",
   "dv_d_messages": "Mga mensahe",

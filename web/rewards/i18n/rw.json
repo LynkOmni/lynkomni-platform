@@ -243,7 +243,7 @@
   "rw_trial_do": "Gerageza",
   "rw_trial_rule": "Ibyo wagurishije mbere ukoresheje andi manota. Nta gihinduka kandi nta muntu ubwirwa.",
   "rw_u_owed": "Ibigomba kwishyurwa igikorwa cyiza",
-  "rw_until": "Koresha mbere ya {day}",
+  "rw_until": "Koresha bitarenze {day}",
   "rw_until_col": "Koresha mbere ya",
   "rw_use": "Koresha ubu",
   "rw_use_rule": "Vuce ikoreshwa rimwe.",

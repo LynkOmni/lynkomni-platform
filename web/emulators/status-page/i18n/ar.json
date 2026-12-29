@@ -61,7 +61,7 @@
   "stu_r_done": "ما الذي فعلناه",
   "stu_r_effect": "الأثر",
   "stu_review": "ما الذي حدث",
-  "stu_review_due": "سيُنشر شرح ما حدث قبل {day}.",
+  "stu_review_due": "سيُنشر شرح ما حدث في موعد أقصاه {day}.",
   "stu_s_down": "متوقف",
   "stu_s_none": "لا توجد بيانات",
   "stu_s_normal": "طبيعي",

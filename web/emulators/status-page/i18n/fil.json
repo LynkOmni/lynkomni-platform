@@ -61,7 +61,7 @@
   "stu_r_done": "Ang ginawa namin",
   "stu_r_effect": "Epekto",
   "stu_review": "Ano ang nangyari",
-  "stu_review_due": "Ilalathala ang paliwanag sa nangyari bago ang {day}.",
+  "stu_review_due": "Ilalathala ang paliwanag sa nangyari nang hindi lalampas sa {day}.",
   "stu_s_down": "Hindi gumagana",
   "stu_s_none": "Walang data",
   "stu_s_normal": "Normal",

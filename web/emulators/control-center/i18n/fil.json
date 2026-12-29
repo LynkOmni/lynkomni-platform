@@ -244,7 +244,7 @@
   "crv_back": "Matagal mo itong hinawakan, kaya ibinalik ito.",
   "crv_before": "Bago magpasya, lagyan ng tsek ang bawat isa.",
   "crv_choose": "Pumili ng sagot.",
-  "crv_due": "Bago ang {when}",
+  "crv_due": "Hindi lalampas sa {when}",
   "crv_hint": "Kinumpirma ng paaralan ang sertipiko",
   "crv_k_both": "Binasa ko ang sinasabi ng tao.",
   "crv_k_registry": "Pumasa ang check sa rehistro ng negosyo.",

@@ -168,7 +168,7 @@
   "drv_attached": "Ibikoresho byacometswe",
   "drv_current": "Bigezweho ({v})",
   "drv_done": "LynkDriver irigezweho.",
-  "drv_due": "Vugurura mbere ya {date}",
+  "drv_due": "Vugurura bitarenze {date}",
   "drv_install": "Shyiramo LynkDriver",
   "drv_installed": "Kuri iki gikoresho",
   "drv_k_barcode_scanner": "Sikaneri ya kode y'imirongo",

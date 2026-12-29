@@ -243,7 +243,7 @@
   "rw_trial_do": "Probar",
   "rw_trial_rule": "Sus ventas pasadas con otros puntos. Nada cambia y no se avisa a nadie.",
   "rw_u_owed": "A pagar a la causa",
-  "rw_until": "Usar antes del {day}",
+  "rw_until": "Usar a más tardar el {day}",
   "rw_until_col": "Usar antes del",
   "rw_use": "Usar ahora",
   "rw_use_rule": "Un vale se usa una sola vez.",

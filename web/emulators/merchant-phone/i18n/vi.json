@@ -168,7 +168,7 @@
   "drv_attached": "Phần cứng đã kết nối",
   "drv_current": "Đã cập nhật ({v})",
   "drv_done": "LynkDriver đã được cập nhật.",
-  "drv_due": "Cập nhật trước {date}",
+  "drv_due": "Cập nhật chậm nhất {date}",
   "drv_install": "Cài LynkDriver",
   "drv_installed": "Trên thiết bị này",
   "drv_k_barcode_scanner": "Máy quét mã vạch",

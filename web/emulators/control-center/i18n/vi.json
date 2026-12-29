@@ -244,7 +244,7 @@
   "crv_back": "Bạn giữ quá lâu nên nó đã được trả lại.",
   "crv_before": "Trước khi quyết định, hãy đánh dấu từng mục.",
   "crv_choose": "Chọn một câu trả lời.",
-  "crv_due": "Trước {when}",
+  "crv_due": "Chậm nhất {when}",
   "crv_hint": "Trường đã xác nhận chứng chỉ",
   "crv_k_both": "Tôi đã đọc điều người đó nói.",
   "crv_k_registry": "Kiểm tra đăng ký kinh doanh đã đạt.",

@@ -168,7 +168,7 @@
   "pt_payments": "Betalingen",
   "pt_payments_rule": "Verzonden betekent dat de provider haar heeft; ze telt zodra ze bevestigd is.",
   "pt_promise": "Datum beloven",
-  "pt_promised": "Beloofd vóór {day}",
+  "pt_promised": "Beloofd uiterlijk {day}",
   "pt_q_accepted": "Geaccepteerd",
   "pt_q_converted": "Besteld",
   "pt_q_expired": "Verlopen",

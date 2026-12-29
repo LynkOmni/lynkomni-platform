@@ -244,7 +244,7 @@
   "crv_back": "Vous l’avez gardé trop longtemps, il est donc reparti.",
   "crv_before": "Avant de décider, cochez chaque point.",
   "crv_choose": "Choisissez une réponse.",
-  "crv_due": "Avant {when}",
+  "crv_due": "Au plus tard le {when}",
   "crv_hint": "L’école a confirmé le certificat",
   "crv_k_both": "J’ai lu ce que dit la personne.",
   "crv_k_registry": "Le contrôle au registre des entreprises est réussi.",

@@ -168,7 +168,7 @@
   "drv_attached": "Perangkat keras terpasang",
   "drv_current": "Terbaru ({v})",
   "drv_done": "LynkDriver sudah terbaru.",
-  "drv_due": "Perbarui sebelum {date}",
+  "drv_due": "Perbarui paling lambat {date}",
   "drv_install": "Pasang LynkDriver",
   "drv_installed": "Di perangkat ini",
   "drv_k_barcode_scanner": "Pemindai kode batang",

@@ -130,7 +130,7 @@
   "aw_r_unsafe": "Podría hacer daño a alguien",
   "aw_right": "La respuesta es correcta",
   "aw_second": "Debe decidir otra persona.",
-  "aw_when": "Una persona lo revisa antes de: {when}.",
+  "aw_when": "Una persona lo revisa a más tardar el {when}.",
   "aw_why": "Escriba el motivo."
  }
 }

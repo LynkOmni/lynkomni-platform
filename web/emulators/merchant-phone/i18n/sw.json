@@ -168,7 +168,7 @@
   "drv_attached": "Vifaa vilivyounganishwa",
   "drv_current": "Imesasishwa ({v})",
   "drv_done": "LynkDriver imesasishwa.",
-  "drv_due": "Sasisha kabla ya {date}",
+  "drv_due": "Sasisha kufikia {date}",
   "drv_install": "Sakinisha LynkDriver",
   "drv_installed": "Kwenye kifaa hiki",
   "drv_k_barcode_scanner": "Skana ya msimbopau",

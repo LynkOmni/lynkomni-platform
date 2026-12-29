@@ -1504,7 +1504,7 @@
   "sn_title": "Majina kwenye skrini za pamoja",
   "spm_again": "Halijatatuliwa? Andika tena ndani ya siku {days} na litafunguka tena.",
   "spm_answered": "{name} amejibu ombi lako",
-  "spm_number": "Namba ya ombi lako ni {id}. Mtu atajibu kabla ya {when}.",
+  "spm_number": "Namba ya ombi lako ni {id}. Mtu atajibu kufikia {when}.",
   "spm_open": "Maombi yako",
   "spm_reason": "Umepata ujumbe huu kwa sababu uliomba msaada wa LynkSupport.",
   "spm_received": "Tumepokea ombi lako",

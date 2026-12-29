@@ -1504,7 +1504,7 @@
   "sn_title": "Tên trên màn hình dùng chung",
   "spm_again": "Chưa giải quyết xong? Viết lại trong vòng {days} ngày và yêu cầu sẽ mở lại.",
   "spm_answered": "{name} đã trả lời yêu cầu của bạn",
-  "spm_number": "Số yêu cầu của bạn là {id}. Có người trả lời trước {when}.",
+  "spm_number": "Số yêu cầu của bạn là {id}. Có người trả lời chậm nhất {when}.",
   "spm_open": "Yêu cầu của bạn",
   "spm_reason": "Bạn nhận được thư này vì đã nhờ LynkSupport trợ giúp.",
   "spm_received": "Chúng tôi đã nhận yêu cầu của bạn",

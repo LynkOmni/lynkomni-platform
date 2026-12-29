@@ -370,7 +370,7 @@
   "owp_received": "Diterima",
   "owp_reopen": "Masih belum selesai? Tulis di sini sebelum {when} dan permintaan yang sama dibuka semula.",
   "owp_search": "Cari dalam bantuan",
-  "owp_sent": "Dihantar. Anda dapat jawapan sebelum {day}.",
+  "owp_sent": "Dihantar. Anda dapat jawapan selewat-lewatnya {day}.",
   "owp_sign_in": "Log masuk",
   "owp_thanks": "Terima kasih.",
   "owp_visitor": "Tanya tanpa akaun",

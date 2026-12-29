@@ -33,7 +33,7 @@
   "sfr_f_own_check": "Chúng tôi tự kiểm tra và phát hiện. Quyết định này do con người đưa ra.",
   "sfr_f_report": "Có người đã báo cáo. Quyết định này do con người đưa ra.",
   "sfr_facts": "Điều chúng tôi thấy: {facts}",
-  "sfr_first": "Một người sẽ xem trước {when}.",
+  "sfr_first": "Một người sẽ xem chậm nhất {when}.",
   "sfr_h_hide_from_search": "Trong khi chúng tôi xem một báo cáo, mục này không hiện khi tìm kiếm: {what}",
   "sfr_h_pause_orders": "Trong khi chúng tôi xem một báo cáo, mục này không nhận đơn mới: {what}",
   "sfr_heading": "An toàn",

@@ -243,7 +243,7 @@
   "rw_trial_do": "Subukan",
   "rw_trial_rule": "Ang dati ninyong benta gamit ang ibang puntos. Walang nagbabago at walang sinasabihan.",
   "rw_u_owed": "Babayaran sa adhikain",
-  "rw_until": "Gamitin bago ang {day}",
+  "rw_until": "Gamitin nang hindi lalampas sa {day}",
   "rw_until_col": "Gamitin bago ang",
   "rw_use": "Gamitin ngayon",
   "rw_use_rule": "Isang beses lang magagamit ang voucher.",

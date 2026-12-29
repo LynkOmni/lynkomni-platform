@@ -243,7 +243,7 @@
   "rw_trial_do": "Coba",
   "rw_trial_rule": "Penjualan lalu Anda dengan poin lain. Tidak ada yang berubah dan tidak ada yang diberi tahu.",
   "rw_u_owed": "Yang harus dibayar ke tujuan baik",
-  "rw_until": "Pakai sebelum {day}",
+  "rw_until": "Pakai paling lambat {day}",
   "rw_until_col": "Pakai sebelum",
   "rw_use": "Pakai sekarang",
   "rw_use_rule": "Voucer dipakai satu kali.",

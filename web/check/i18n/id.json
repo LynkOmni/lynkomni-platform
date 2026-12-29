@@ -60,7 +60,7 @@
   "kc_wait": "Menunggu dikirim: {n}.",
   "kd_ask": "Minta pemeriksaan",
   "kd_asked": "Diminta. Tidak ada yang mulai sebelum ia setuju.",
-  "kd_by": "Jawab sebelum {day}",
+  "kd_by": "Jawab paling lambat {day}",
   "kd_decided": "Diputuskan. Orangnya diberi tahu.",
   "kd_dispute": "Orang itu bilang ini salah",
   "kd_empty": "Tidak ada yang perlu dilihat",

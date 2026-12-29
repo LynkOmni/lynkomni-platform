@@ -329,7 +329,7 @@
   "mc_yours": "Ukaguzi wako",
   "mm_check_access_paused": "Ruhusa yako imesitishwa kwa sababu hakuna aliyeithibitisha. Muulize meneja wako.",
   "mm_check_dispute_answer": "Mtu ameangalia tena. Hili hapa jibu na sababu.",
-  "mm_check_dispute_open": "Tumepata maneno yako. Utapata jibu kabla ya {day}.",
+  "mm_check_dispute_open": "Tumepata maneno yako. Utapata jibu kufikia {day}.",
   "mm_check_mark_removed": "Hati yako moja imeisha, hivyo alama yako imesimama leo.",
   "mm_check_not_passed": "Ukaguzi haukupita. Tazama cha kufanya sasa.",
   "mm_check_paper_ending": "Hati yako moja inaisha {day}.",

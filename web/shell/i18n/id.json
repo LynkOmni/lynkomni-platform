@@ -1504,7 +1504,7 @@
   "sn_title": "Nama di layar bersama",
   "spm_again": "Belum selesai? Tulis lagi dalam {days} hari dan permintaan terbuka kembali.",
   "spm_answered": "{name} menjawab permintaan Anda",
-  "spm_number": "Nomor permintaan Anda {id}. Seseorang menjawab sebelum {when}.",
+  "spm_number": "Nomor permintaan Anda {id}. Seseorang menjawab paling lambat {when}.",
   "spm_open": "Permintaan Anda",
   "spm_reason": "Anda menerima ini karena meminta bantuan LynkSupport.",
   "spm_received": "Permintaan Anda kami terima",

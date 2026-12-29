@@ -10,7 +10,7 @@
   "td_book_follow_up": "Pesan kunjungan lanjutan",
   "td_book_inspection": "Sudah waktunya inspeksi: pesanlah",
   "td_books_line": "Perusahaan asuransi telah memutuskan: catat di pembukuan",
-  "td_by": "Sebelum {date}",
+  "td_by": "Paling lambat {date}",
   "td_claim_needs": "Perusahaan asuransi perlu satu hal lagi",
   "td_claim_refused": "Perusahaan asuransi menolak sebuah klaim",
   "td_contact_changed": "Alamat atau telepon baru: pastikan dengan orangnya",

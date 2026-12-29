@@ -33,7 +33,7 @@
   "sfr_f_own_check": "Nakita ito ng sarili naming pagsusuri. Tao ang nagpasya nito.",
   "sfr_f_report": "May nag-ulat nito. Tao ang nagpasya nito.",
   "sfr_facts": "Ang nakita namin: {facts}",
-  "sfr_first": "Titingnan ito ng isang tao bago ang {when}.",
+  "sfr_first": "Titingnan ito ng isang tao nang hindi lalampas sa {when}.",
   "sfr_h_hide_from_search": "Habang tinitingnan namin ang isang ulat, hindi ito lumalabas sa paghahanap: {what}",
   "sfr_h_pause_orders": "Habang tinitingnan namin ang isang ulat, hindi ito tumatanggap ng bagong order: {what}",
   "sfr_heading": "Kaligtasan",

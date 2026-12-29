@@ -1504,7 +1504,7 @@
   "sn_title": "Mga pangalan sa mga pinagsasaluhang screen",
   "spm_again": "Hindi pa nalutas? Sumulat muli sa loob ng {days} araw at magbubukas ito ulit.",
   "spm_answered": "Sinagot ni {name} ang hiling mo",
-  "spm_number": "Ang numero ng hiling mo ay {id}. May taong sasagot bago ang {when}.",
+  "spm_number": "Ang numero ng hiling mo ay {id}. May taong sasagot nang hindi lalampas sa {when}.",
   "spm_open": "Ang mga kahilingan mo",
   "spm_reason": "Natanggap mo ito dahil humingi ka ng tulong sa LynkSupport.",
   "spm_received": "Natanggap namin ang hiling mo",

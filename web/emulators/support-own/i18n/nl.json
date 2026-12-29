@@ -370,7 +370,7 @@
   "owp_received": "Ontvangen",
   "owp_reopen": "Toch niet opgelost? Schrijf hier vóór {when} en dezelfde vraag gaat weer open.",
   "owp_search": "Zoeken in hulp",
-  "owp_sent": "Verstuurd. U krijgt antwoord voor {day}.",
+  "owp_sent": "Verstuurd. U krijgt uiterlijk {day} antwoord.",
   "owp_sign_in": "Inloggen",
   "owp_thanks": "Dank u.",
   "owp_visitor": "Vragen zonder account",

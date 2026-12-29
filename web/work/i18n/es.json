@@ -29,7 +29,7 @@
   "agr_docs": "Documentos generados",
   "agr_empty": "Aún no hay acuerdos. Cargue el ejemplo o añada uno en Contratos.",
   "agr_f_agreement": "Acuerdo",
-  "agr_f_auto_renewal": "Se renueva solo salvo que se dé aviso antes del {day}.",
+  "agr_f_auto_renewal": "Se renueva solo salvo que se dé aviso a más tardar el {day}.",
   "agr_f_body": "Texto con campos entre llaves",
   "agr_f_change": "Plantilla que cambiar",
   "agr_f_ends_soon": "Termina el {day}.",

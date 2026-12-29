@@ -33,7 +33,7 @@
   "sfr_f_own_check": "Lo encontró nuestra propia revisión. Una persona tomó esta decisión.",
   "sfr_f_report": "Alguien lo denunció. Una persona tomó esta decisión.",
   "sfr_facts": "Lo que encontramos: {facts}",
-  "sfr_first": "Una persona lo revisa antes de: {when}.",
+  "sfr_first": "Una persona lo revisa a más tardar el {when}.",
   "sfr_h_hide_from_search": "Mientras revisamos una denuncia, esto no aparece en la búsqueda: {what}",
   "sfr_h_pause_orders": "Mientras revisamos una denuncia, esto no recibe pedidos nuevos: {what}",
   "sfr_heading": "Seguridad",

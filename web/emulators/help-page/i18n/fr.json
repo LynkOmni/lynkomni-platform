@@ -117,7 +117,7 @@
   "owp_received": "Reçue",
   "owp_reopen": "Pas résolu finalement ? Écrivez ici avant le {when} et la même demande se rouvre.",
   "owp_search": "Rechercher dans l'aide",
-  "owp_sent": "Envoyé. Vous aurez une réponse avant le {day}.",
+  "owp_sent": "Envoyé. Vous aurez une réponse au plus tard le {day}.",
   "owp_sign_in": "Se connecter",
   "owp_thanks": "Merci.",
   "owp_yes": "Oui",

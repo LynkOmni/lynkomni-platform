@@ -1504,7 +1504,7 @@
   "sn_title": "Nombres en pantallas compartidas",
   "spm_again": "¿No está resuelta? Escriba de nuevo en {days} días y se abrirá otra vez.",
   "spm_answered": "{name} respondió a su solicitud",
-  "spm_number": "El número de su solicitud es {id}. Una persona responde antes de {when}.",
+  "spm_number": "El número de su solicitud es {id}. Una persona responde a más tardar el {when}.",
   "spm_open": "Sus solicitudes",
   "spm_reason": "Recibe esto porque pidió ayuda a LynkSupport.",
   "spm_received": "Tenemos su solicitud",

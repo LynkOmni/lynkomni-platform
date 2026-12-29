@@ -130,7 +130,7 @@
   "aw_r_unsafe": "Điều này có thể gây hại cho ai đó",
   "aw_right": "Câu trả lời đúng",
   "aw_second": "Người khác phải quyết định.",
-  "aw_when": "Một người sẽ xem trước {when}.",
+  "aw_when": "Một người sẽ xem chậm nhất {when}.",
   "aw_why": "Hãy viết lý do."
  }
 }

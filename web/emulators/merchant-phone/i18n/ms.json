@@ -168,7 +168,7 @@
   "drv_attached": "Perkakasan disambung",
   "drv_current": "Terkini ({v})",
   "drv_done": "LynkDriver sudah terkini.",
-  "drv_due": "Kemas kini sebelum {date}",
+  "drv_due": "Kemas kini selewat-lewatnya {date}",
   "drv_install": "Pasang LynkDriver",
   "drv_installed": "Pada peranti ini",
   "drv_k_barcode_scanner": "Pengimbas kod bar",

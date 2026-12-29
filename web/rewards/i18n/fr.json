@@ -243,7 +243,7 @@
   "rw_trial_do": "Essayer",
   "rw_trial_rule": "Vos ventes passées avec d'autres points. Rien ne change et personne n'est averti.",
   "rw_u_owed": "À payer à la cause",
-  "rw_until": "À utiliser avant le {day}",
+  "rw_until": "À utiliser au plus tard le {day}",
   "rw_until_col": "À utiliser avant le",
   "rw_use": "Utiliser maintenant",
   "rw_use_rule": "Un bon s'utilise une seule fois.",

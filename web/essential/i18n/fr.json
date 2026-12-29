@@ -125,7 +125,7 @@
   "es_not_tax": "Ceci n'est pas un reçu fiscal",
   "es_offline": "Vous êtes hors ligne. Vous pouvez regarder, et acheter une fois connecté.",
   "es_other_amount": "Saisir un autre montant",
-  "es_p_asked": "Nous avons interrogé le prestataire. Vous aurez de nos nouvelles d'ici le {day}.",
+  "es_p_asked": "Nous avons interrogé le prestataire. Vous aurez de nos nouvelles au plus tard le {day}.",
   "es_p_back": "Le prestataire est d'accord. Tout votre argent est en route.",
   "es_p_stands": "Le prestataire a montré que cela a été livré. Vous pouvez toujours parler à LynkSupport.",
   "es_pay": "Payer {amount}",

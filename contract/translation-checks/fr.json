@@ -38,7 +38,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "766c39351ed27fb09dfd7998ad24bfdb2bc545b373125de27a0b6e26e6859295",
+   "fingerprint": "ac2476573fde8958a248045d5457ed14e7650783fa3f12757374e454e0489223",
    "retranslated": 462,
    "texts": 462
   },
@@ -51,9 +51,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "2eaac59d8a8676d2bbed55637491c020bd3a03564fd2032c0f2686f2da132804",
-   "retranslated": 0,
+   "date": "2026-12-29",
+   "fingerprint": "aab6578cfb4f74151b20c15c449f27c11e27fdfe38c81804724eced08be7fb9e",
+   "retranslated": 652,
    "texts": 652
   },
   "alerts": {
@@ -178,7 +178,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "63af32095ccac52711695f08116bde3e7c51fc63f28e57c0ed68810821314906",
+   "fingerprint": "3172eb4cc7080ed95b319876980c517e0cf0589510f92d45c1d24bcd3aa6ae48",
    "retranslated": 893,
    "texts": 893
   },
@@ -430,7 +430,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "dfaf2a095e072706808da60edcbc05cffb401b4513e773ea000d2c31d8e9e3e7",
+   "fingerprint": "67578610c118e939728ce118efff5eb0ce917548a96b78685b040df1a8774a0b",
    "retranslated": 358,
    "texts": 358
   },
@@ -472,7 +472,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "9c8924b7e5e5ca86313729b8b2a2a75a55d507c6704d20dcb3e3a922f6fe6a4f",
+   "fingerprint": "aedf1c64dda56dbdb9221dfec1c0dc61f18ae0346f0dcd1f83234d3b9ff4d564",
    "retranslated": 523,
    "texts": 523
   },
@@ -542,7 +542,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "48eeb20a2d77c476eebfabafd462add4b6786c4c21947a55667eeb90eda40dbe",
+   "fingerprint": "844f1ed7665846d10faee612ca7d12d72013138f3e5bad427b0973aebba9fa77",
    "retranslated": 197,
    "texts": 197
   },
@@ -948,7 +948,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "3d813875a8c6dbdf5b72e80e0d6e41c062c25a130d5ea7c615f447dd42c30fcd",
+   "fingerprint": "cf572160175c7fd84d7ffb147a49988f42589ff97be45de39986f4059d1ce42a",
    "retranslated": 143,
    "texts": 143
   },
@@ -1101,9 +1101,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "76b52fa87316d20ef51ccc1eb9cabee67b8210ed88f6fae38f7ec06333b3e41d",
-   "retranslated": 0,
+   "date": "2026-12-29",
+   "fingerprint": "bd35b11efea635811b578006d3d3477d95411f8d56c2275ff3d56f15441fe130",
+   "retranslated": 810,
    "texts": 810
   },
   "mesh-relay": {
@@ -1676,7 +1676,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "df25891002f0a5207505c6e0920063e43dd65e8607d7aa578ec2923507b87d8b",
+   "fingerprint": "449a0976129c728a972be094789db4eace7ad5281278d1cebacea541fee7fec8",
    "retranslated": 282,
    "texts": 282
   },
@@ -1844,8 +1844,8 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "9588a4a5848f43c3b58178ff92c4e76302be0d269a01a3f94d1d684ef2fb25c6",
-   "retranslated": 0,
+   "fingerprint": "1c9a6fc31deaccae9156c417141e38a46e93910d0627754cae367e52d1ec772d",
+   "retranslated": 1591,
    "texts": 1591
   },
   "shop-page": {
@@ -1942,7 +1942,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "fa64bf70c5932030af6876b1f75bee960cdd4a1564558cb9b4fc13733eb5e38b",
+   "fingerprint": "f9801cbb5bdb91541f28c35bc62d1c2e5707aab8f73994dee3bad567b9ce827f",
    "retranslated": 504,
    "texts": 504
   },
@@ -1998,7 +1998,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "7f371d85cf11abede64b07aaec5a13e765a0770b7d621e564fadc8073738a342",
+   "fingerprint": "474e9fb5facd1848ae6306991c1d6419c644a19065e6f62c44de71134cce1839",
    "retranslated": 48,
    "texts": 48
   },

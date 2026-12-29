@@ -168,7 +168,7 @@
   "drv_attached": "Nakakabit na hardware",
   "drv_current": "Updated ({v})",
   "drv_done": "Updated na ang LynkDriver.",
-  "drv_due": "Mag-update bago ang {date}",
+  "drv_due": "Mag-update nang hindi lalampas sa {date}",
   "drv_install": "I-install ang LynkDriver",
   "drv_installed": "Sa device na ito",
   "drv_k_barcode_scanner": "Barcode scanner",

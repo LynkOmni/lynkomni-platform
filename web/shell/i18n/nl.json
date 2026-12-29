@@ -1504,7 +1504,7 @@
   "sn_title": "Namen op gedeelde schermen",
   "spm_again": "Niet opgelost? Schrijf binnen {days} dagen opnieuw en het gaat weer open.",
   "spm_answered": "{name} heeft uw verzoek beantwoord",
-  "spm_number": "Uw verzoeknummer is {id}. Een mens antwoordt vóór {when}.",
+  "spm_number": "Uw verzoeknummer is {id}. Een mens antwoordt uiterlijk {when}.",
   "spm_open": "Uw vragen",
   "spm_reason": "U krijgt dit omdat u LynkSupport om hulp vroeg.",
   "spm_received": "We hebben uw verzoek",
