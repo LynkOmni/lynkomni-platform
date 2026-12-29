@@ -137,7 +137,7 @@ function ohvTalk(L: OhvLook, st: OhvState, t: OhTicket): ChatMsg[] {
 function ohvWaits(L: OhvLook, st: OhvState, t: OhTicket): string {
   const list = st.wait.on(st.me, t.id), word = (x: OwWait): string => (x.what === "solve" ? L.t("sud_solve") : x.what === "wait" ? L.t("sud_wait") : x.text), going = list.filter((x) => !x.why);
   return list.filter((x) => x.why).map((x) => noticeHtml(L.t, { level: "warning", text: `${L.t("ohj_held")} ${word(x)}`, fix: { label: L.t("ohv_change"), act: `ohv:again:${x.key}` } })).join("")
-    + (going.length ? `<div role="status"><h3>${L.esc(L.t("ch_find_offline"))}</h3><ul class="sup-list" data-order="fixed" data-why="time_size">${going.map((x) => `<li class="sup-row sup-k"><span dir="auto">${L.esc(word(x))}</span><div class="sup-btns">${ohvBtn(L, `ohv:again:${x.key}`, x.what === "say" || x.what === "note" ? "ohv_change" : "olv_remove")}</div></li>`).join("")}</ul></div>` : "");
+    + (going.length ? `<div role="status" class="ohv-waits"><h3>${L.esc(L.t("ch_find_offline"))}</h3><ul class="sup-list" data-order="fixed" data-why="time_size">${going.map((x) => `<li class="sup-row sup-k"><span dir="auto">${L.esc(word(x))}</span><div class="sup-btns">${ohvBtn(L, `ohv:again:${x.key}`, x.what === "say" || x.what === "note" ? "ohv_change" : "olv_remove")}</div></li>`).join("")}</ul></div>` : "");
 }
 /** Who may be asked while the ticket stays: other teams, and from Pro one colleague, first those who know this kind of question. */
 function ohvAsked(L: OhvLook, D: OwnHelpDesk, t: OhTicket, me: string): Opt[] { return [...ohvTeams(L, D, t.team), ...(spHas(D.tier, "ask_an_expert") ? D.experts(me, t.id).slice(0, 50).map((id) => ({ value: `person:${id}`, label: ohvName(D, id) })) : [])]; }

@@ -207,3 +207,4 @@
 .ohi-large { max-inline-size: 100%; margin: 8px 0 0; } .ohi-keys kbd { font: 700 13px var(--font-body); border: 1px solid var(--border-strong, var(--border-subtle)); border-radius: var(--radius-small); padding: 2px 8px; background: var(--bg-subtle); color: var(--text-primary); } .ohi-keys { margin-block-start: 16px; }
 @media (hover: none) { .ohi-keys { display: none; } }
 .ch-text .oat { gap: 6px; } .ch-text .oat a { color: inherit; }
+.ohv-waits { display: grid; gap: 8px; margin-block: 12px; } .ohv-waits h3 { margin: 0; }
