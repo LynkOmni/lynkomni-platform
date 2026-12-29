@@ -1,6 +1,8 @@
 /** The Business app's place for LynkMarket orders on sample data: the desk (ts/src/marketdesk.ts) with a sandbox that answers as the
  *  cloud would, on the same rules (services/market.py). A page's later part: the first screen never waits for it. */
 import { MARKET } from "./market.generated.js";
+import type { MpdPage } from "./marketpagedesk.js";
+import { tokens } from "./tokens.js";
 import { mpoOrders } from "./marketpayouts.js";
 import { mkCoach, mkMayMove, mkStanding } from "./market.js";
 import type { MkCoachFacts, MkStep } from "./market.js";
@@ -21,7 +23,7 @@ const ddLook = (o: DdLook): MsLook => ({ ...o, parse: (x) => parseAmount(x, o.de
 const DD_CODE = "123456";                                       // the sample code the page names as a sample
 
 /** The words of the sample shirt, in the reader's language. */
-export interface DdWords { shirt: string; blue: string; white: string; ask: string; gift: string; note: string; firm: string }
+export interface DdWords { contents: string; keep: string; head: string; how: string; shirt: string; blue: string; white: string; ask: string; gift: string; note: string; firm: string }
 /** Sample orders, problems, returns, reviews and figures made from the shop's own sample goods, now. */
 export function ddSample(goods: readonly DdGoods[], currency: string, now: number, said: string, w: DdWords): MsDesk {
   const g = (i: number): DdGoods => goods[i % goods.length]!, min = 60, hour = 3600, day = 86400, answer = MARKET.orders.answer_minutes * min, ask = MARKET.problems.answer_hours * hour;
@@ -40,7 +42,9 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
   const sold = orders.map((x) => x.lines.map((l): MoLine => [items.find((y) => y.name === l.name) ?? { id: l.name, category: "pantry", price: l.price }, l.qty * 1000]));
   const offers: OdOffer[] = [run({ id: "f1", kind: "percent", bp: 2000, skus: ["g0"], orders: 6, given: 6 * Math.round(g(0).price / 5) }), run({ id: "f2", kind: "spend", least: g(5).price * 5, off: g(5).price, code: "WELCOME", once: true, orders: 2, given: 2 * g(5).price }), run({ id: "f3", kind: "n_pay", n: 3, pay: 2, skus: ["g3"], from: now - 20 * day, to: now - 6 * day, state: "over", orders: 9, given: 9 * g(3).price })];
   const today = Math.floor(now / day), first = orders[0]!; first.wish = { slot: [today + 1, 600, 660], gift: { words: w.gift, wrap: true }, note: w.note, reward: g(1).name, firm: { name: w.firm, number: "P051234567X" } };
-  const shelf: MidItem[] = goods.slice(0, 8).map((x, i) => ({ id: `g${i}`, name: x.name, text: i < 5 ? said : "", category: "pantry", price: x.price, live: i !== 7, on_hand_milli: i === 6 ? null : i === 3 ? 0 : (i + 4) * 1000, unit: i === 0 ? { qty_milli: 1000, per: "kg" } : null, ways: null, code: null })), spare = goods[8] ?? goods[0]!;
+  const face = (back: string, front: string): string => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${back}"/><path d="M36 44h48l8 56a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z" fill="${front}"/><path d="M40 44c0-20 40-20 40 0" fill="none" stroke="${front}" stroke-width="6"/></svg>`)}`, L = tokens.light;
+  const page = (): MpdPage => ({ details: { contents: w.contents, keep: w.keep }, parts: [{ head: w.head, text: w.how, picture: "s2" }], pictures: [{ id: "s1", src: face(L["accent-essential"], L["brand-primary"]), print: "" }, { id: "s2", src: face(L["accent-booking"], L["brand-ink"]), print: "" }], test: null });
+  const shelf: MidItem[] = goods.slice(0, 8).map((x, i) => ({ id: `g${i}`, name: x.name, text: i < 5 ? said : "", category: "pantry", price: x.price, live: i !== 7, on_hand_milli: i === 6 ? null : i === 3 ? 0 : (i + 4) * 1000, unit: i === 0 ? { qty_milli: 1000, per: "kg" } : null, ways: null, code: null, ...(i < 2 ? { page: { ...page(), ...(i ? { test: { v: { what: "name", name: `${x.name} +` }, a: { seen: 412, orders: 21 }, b: { seen: 405, orders: 46 } } } : {}) } } : {}) })), spare = goods[8] ?? goods[0]!;
   const doing = mkStanding(Array.from({ length: 42 }, (_, i) => ({ step: i % 14 === 3 ? "refused" : "received", late: i % 9 === 1, problem: i === 20 })));
   // SANDBOX: the payment partner's own report and its fee; real figures come only from the partner
   const dayOf = (ago: number): string => new Date((now - ago * day) * 1000).toISOString().slice(0, 10), past: Record<string, string> = { h1: "LOORD-1174-8036-4498", h2: "LOORD-5530-2918-7745", h3: "LOORD-8126-4470-9931" };

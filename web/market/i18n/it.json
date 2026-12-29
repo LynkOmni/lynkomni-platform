@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Accetta",
   "mk_add": "Aggiungi al cestino",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Un’altra prima immagine",
   "mkp_two_same": "La differenza è ancora troppo piccola per dirlo.",
   "mkp_use": "Come si usa",
-  "mkp_warranty": "Garanzia"
+  "mkp_warranty": "Garanzia",
+  "mkp_x_contents": "Riso bianco, nient’altro",
+  "mkp_x_head": "Come si cuoce",
+  "mkp_x_keep": "In un luogo asciutto, ben chiuso",
+  "mkp_x_text": "Sciacqui il riso, aggiunga due parti d’acqua e lo cuocia lentamente finché l’acqua non c’è più."
  }
 }

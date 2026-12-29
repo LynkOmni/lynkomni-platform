@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Legg i kurven",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Et annet første bilde",
   "mkp_two_same": "Forskjellen er fortsatt for liten til å si noe.",
   "mkp_use": "Slik brukes den",
-  "mkp_warranty": "Garanti"
+  "mkp_warranty": "Garanti",
+  "mkp_x_contents": "Hvit ris, ikke noe annet",
+  "mkp_x_head": "Slik koker du den",
+  "mkp_x_keep": "På et tørt sted, godt lukket",
+  "mkp_x_text": "Skyll risen, ha i to deler vann, og kok den sakte til vannet er borte."
  }
 }

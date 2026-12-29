@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "수락",
   "mk_add": "바구니에 담기",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "다른 첫 사진",
   "mkp_two_same": "차이가 아직 너무 작아 알 수 없습니다.",
   "mkp_use": "사용 방법",
-  "mkp_warranty": "보증"
+  "mkp_warranty": "보증",
+  "mkp_x_contents": "백미만 들어 있음",
+  "mkp_x_head": "조리 방법",
+  "mkp_x_keep": "건조한 곳에 잘 닫아서",
+  "mkp_x_text": "쌀을 씻고 물을 두 배로 넣은 다음 물이 없어질 때까지 약한 불로 익히세요."
  }
 }

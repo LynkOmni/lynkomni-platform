@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Kabul et",
   "mk_add": "Sepete ekle",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Başka bir ilk görsel",
   "mkp_two_same": "Fark hâlâ anlaşılamayacak kadar küçük.",
   "mkp_use": "Nasıl kullanılır",
-  "mkp_warranty": "Garanti"
+  "mkp_warranty": "Garanti",
+  "mkp_x_contents": "Beyaz pirinç, başka bir şey yok",
+  "mkp_x_head": "Nasıl pişirilir",
+  "mkp_x_keep": "Kuru bir yerde, iyice kapalı",
+  "mkp_x_text": "Pirinci yıkayın, iki ölçü su ekleyin ve suyu çekene kadar kısık ateşte pişirin."
  }
 }

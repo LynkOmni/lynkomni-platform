@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Prihvati",
   "mk_add": "Dodaj u korpu",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Druga prva slika",
   "mkp_two_same": "Razlika je još premala za ocenu.",
   "mkp_use": "Kako se koristi",
-  "mkp_warranty": "Garancija"
+  "mkp_warranty": "Garancija",
+  "mkp_x_contents": "Beli pirinač, ništa drugo",
+  "mkp_x_head": "Kako se kuva",
+  "mkp_x_keep": "Na suvom mestu, dobro zatvoreno",
+  "mkp_x_text": "Isperite pirinač, dodajte dva dela vode i kuvajte polako dok voda ne nestane."
  }
 }

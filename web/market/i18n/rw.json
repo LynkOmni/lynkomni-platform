@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Emera",
   "mk_add": "Shyira mu gaseke",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Indi foto ya mbere",
   "mkp_two_same": "Itandukaniro riracyari rito cyane.",
   "mkp_use": "Uko gikoreshwa",
-  "mkp_warranty": "Garanti"
+  "mkp_warranty": "Garanti",
+  "mkp_x_contents": "Umuceri wera, nta kindi",
+  "mkp_x_head": "Uko uteka",
+  "mkp_x_keep": "Ahantu humutse, bifunze neza",
+  "mkp_x_text": "Oza umuceri, ongeramo amazi akubye kabiri, uwuteke buhoro kugeza amazi ashize."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "موافق",
   "mk_add": "أضف إلى السلة",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "صورة أولى أخرى",
   "mkp_two_same": "الفرق ما زال أصغر من أن يُحكم عليه.",
   "mkp_use": "كيفية استخدامه",
-  "mkp_warranty": "الضمان"
+  "mkp_warranty": "الضمان",
+  "mkp_x_contents": "أرز أبيض ولا شيء آخر",
+  "mkp_x_head": "كيفية طهيه",
+  "mkp_x_keep": "في مكان جاف ومغلق جيدًا",
+  "mkp_x_text": "اغسل الأرز، وأضف ضعفه ماءً، واطهه ببطء حتى يجف الماء."
  }
 }

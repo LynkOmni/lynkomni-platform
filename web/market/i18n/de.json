@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Annehmen",
   "mk_add": "In den Warenkorb",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Ein anderes erstes Bild",
   "mkp_two_same": "Der Unterschied ist noch zu klein für eine Aussage.",
   "mkp_use": "Wie man es benutzt",
-  "mkp_warranty": "Garantie"
+  "mkp_warranty": "Garantie",
+  "mkp_x_contents": "Weißer Reis, sonst nichts",
+  "mkp_x_head": "So wird er gekocht",
+  "mkp_x_keep": "Trocken und gut verschlossen",
+  "mkp_x_text": "Spülen Sie den Reis, geben Sie zwei Teile Wasser dazu und kochen Sie ihn langsam, bis das Wasser weg ist."
  }
 }

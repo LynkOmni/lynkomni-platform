@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Tanggapin",
   "mk_add": "Idagdag sa basket",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Ibang unang larawan",
   "mkp_two_same": "Napakaliit pa ng pagkakaiba para masabi.",
   "mkp_use": "Paano ito gamitin",
-  "mkp_warranty": "Warranty"
+  "mkp_warranty": "Warranty",
+  "mkp_x_contents": "Puting bigas, wala nang iba",
+  "mkp_x_head": "Paano ito lutuin",
+  "mkp_x_keep": "Sa tuyong lugar, saradong mabuti",
+  "mkp_x_text": "Hugasan ang bigas, lagyan ng dalawang bahagi ng tubig, at lutuin nang mahina hanggang maubos ang tubig."
  }
 }

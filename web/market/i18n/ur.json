@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "قبول ہے",
   "mk_add": "ٹوکری میں ڈالیں",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "دوسری پہلی تصویر",
   "mkp_two_same": "فرق ابھی اتنا کم ہے کہ بتایا نہیں جا سکتا۔",
   "mkp_use": "اسے کیسے استعمال کریں",
-  "mkp_warranty": "وارنٹی"
+  "mkp_warranty": "وارنٹی",
+  "mkp_x_contents": "سفید چاول، اور کچھ نہیں",
+  "mkp_x_head": "اسے کیسے پکائیں",
+  "mkp_x_keep": "خشک جگہ میں، اچھی طرح بند",
+  "mkp_x_text": "چاول دھوئیں، دگنا پانی ڈالیں اور پانی خشک ہونے تک ہلکی آنچ پر پکائیں۔"
  }
 }

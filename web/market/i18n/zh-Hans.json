@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入购物篮",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "另一张首图",
   "mkp_two_same": "差别仍然太小，无法判断。",
   "mkp_use": "如何使用",
-  "mkp_warranty": "保修"
+  "mkp_warranty": "保修",
+  "mkp_x_contents": "纯白米，不含其他成分",
+  "mkp_x_head": "如何烹煮",
+  "mkp_x_keep": "放在干燥处，密封好",
+  "mkp_x_text": "将米洗净，加入两倍的水，用小火煮至水分收干。"
  }
 }

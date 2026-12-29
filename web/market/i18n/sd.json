@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "قبول آهي",
   "mk_add": "ٽوڪري ۾ وجهو",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "ٻي پهرين تصوير",
   "mkp_two_same": "فرق اڃا تمام گهٽ آهي.",
   "mkp_use": "ڪيئن استعمال ڪجي",
-  "mkp_warranty": "وارنٽي"
+  "mkp_warranty": "وارنٽي",
+  "mkp_x_contents": "اڇا چانور، ٻيو ڪجهه نه",
+  "mkp_x_head": "ڪيئن پچائجي",
+  "mkp_x_keep": "سڪي جاءِ تي، چڱيءَ طرح بند",
+  "mkp_x_text": "چانور ڌوئو، ٻيڻو پاڻي وجهو، ۽ پاڻي ختم ٿيڻ تائين ڍرو پچايو."
  }
 }

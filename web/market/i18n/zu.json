@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Yamukela",
   "mk_add": "Faka kubhasikidi",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Esinye isithombe sokuqala",
   "mkp_two_same": "Umehluko usemncane kakhulu ukusho.",
   "mkp_use": "Isetshenziswa kanjani",
-  "mkp_warranty": "Iwaranti"
+  "mkp_warranty": "Iwaranti",
+  "mkp_x_contents": "Irayisi emhlophe, akukho okunye",
+  "mkp_x_head": "Ukuyipheka",
+  "mkp_x_keep": "Endaweni eyomile, ivalwe kahle",
+  "mkp_x_text": "Geza irayisi, engeza amanzi aphindwe kabili, uyipheke kancane kuze kuphele amanzi."
  }
 }

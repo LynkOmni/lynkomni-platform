@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Adăugați în coș",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Altă primă imagine",
   "mkp_two_same": "Diferența este încă prea mică pentru a ști.",
   "mkp_use": "Cum se folosește",
-  "mkp_warranty": "Garanție"
+  "mkp_warranty": "Garanție",
+  "mkp_x_contents": "Orez alb, nimic altceva",
+  "mkp_x_head": "Cum se gătește",
+  "mkp_x_keep": "Într-un loc uscat, bine închis",
+  "mkp_x_text": "Clătiți orezul, adăugați două părți de apă și fierbeți încet până dispare apa."
  }
 }

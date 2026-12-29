@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Akceptuję",
   "mk_add": "Dodaj do koszyka",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Inne pierwsze zdjęcie",
   "mkp_two_same": "Różnica jest jeszcze za mała, by ocenić.",
   "mkp_use": "Jak go używać",
-  "mkp_warranty": "Gwarancja"
+  "mkp_warranty": "Gwarancja",
+  "mkp_x_contents": "Biały ryż, nic więcej",
+  "mkp_x_head": "Jak go ugotować",
+  "mkp_x_keep": "W suchym miejscu, dobrze zamknięty",
+  "mkp_x_text": "Opłucz ryż, dodaj dwie części wody i gotuj powoli, aż woda zniknie."
  }
 }

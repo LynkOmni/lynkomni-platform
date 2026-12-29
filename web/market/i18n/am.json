@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "ተቀበል",
   "mk_add": "ወደ ቅርጫት ጨምር",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "ሌላ የመጀመሪያ ሥዕል",
   "mkp_two_same": "ልዩነቱ ገና ለመለየት በጣም ትንሽ ነው።",
   "mkp_use": "እንዴት እንደሚጠቀሙበት",
-  "mkp_warranty": "ዋስትና"
+  "mkp_warranty": "ዋስትና",
+  "mkp_x_contents": "ነጭ ሩዝ፣ ሌላ ምንም የለም",
+  "mkp_x_head": "እንዴት እንደሚበስል",
+  "mkp_x_keep": "በደረቅ ቦታ፣ በደንብ ተዘግቶ",
+  "mkp_x_text": "ሩዙን ያጠቡ፣ ሁለት እጥፍ ውሃ ይጨምሩ፣ ውሃው እስኪያልቅ በቀስታ ያብስሉት።"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Talia",
   "mk_add": "Tuʻu i le ato",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Se isi ata muamua",
   "mkp_two_same": "O loʻo laʻitiiti tele pea le eseesega.",
   "mkp_use": "Pe faʻafefea ona faʻaaoga",
-  "mkp_warranty": "Faʻamaoniga"
+  "mkp_warranty": "Faʻamaoniga",
+  "mkp_x_contents": "Araisa paʻepaʻe, leai se isi mea",
+  "mkp_x_head": "Pe faʻafefea ona kuka",
+  "mkp_x_keep": "I se nofoaga mago, tapuni lelei",
+  "mkp_x_text": "Faʻamama le araisa, faʻaopoopo vai e faʻaluaina, ona kuka lemu lea seʻia uma le vai."
  }
 }

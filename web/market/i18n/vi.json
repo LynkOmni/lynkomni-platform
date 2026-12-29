@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Chấp nhận",
   "mk_add": "Thêm vào giỏ",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Hình đầu tiên khác",
   "mkp_two_same": "Khác biệt vẫn quá nhỏ để kết luận.",
   "mkp_use": "Cách sử dụng",
-  "mkp_warranty": "Bảo hành"
+  "mkp_warranty": "Bảo hành",
+  "mkp_x_contents": "Gạo trắng, không có gì khác",
+  "mkp_x_head": "Cách nấu",
+  "mkp_x_keep": "Nơi khô ráo, đậy kín",
+  "mkp_x_text": "Vo gạo, thêm hai phần nước và nấu nhỏ lửa đến khi cạn nước."
  }
 }

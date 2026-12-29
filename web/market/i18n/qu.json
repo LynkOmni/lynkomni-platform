@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Chaskiy",
   "mk_add": "Canastaman churay",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Huk ñawpaq rikch'ay",
   "mkp_two_same": "Huk niraq kayninqa huch'uyllaraqmi.",
   "mkp_use": "Imayna llamk'achina",
-  "mkp_warranty": "Garantía"
+  "mkp_warranty": "Garantía",
+  "mkp_x_contents": "Yuraq arroz, mana imayuq",
+  "mkp_x_head": "Imayna wayk'uy",
+  "mkp_x_keep": "Ch'aki kitipi, allin wisq'asqa",
+  "mkp_x_text": "Arrozta mayllay, iskay kuti yakuta churay, hinaspa allillamanta wayk'uy yaku tukukunankama."
  }
 }

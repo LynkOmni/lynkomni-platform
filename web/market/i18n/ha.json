@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Karɓa",
   "mk_add": "Saka a kwando",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Wani hoton farko",
   "mkp_two_same": "Bambancin har yanzu ya yi ƙanƙanta.",
   "mkp_use": "Yadda ake amfani da shi",
-  "mkp_warranty": "Garanti"
+  "mkp_warranty": "Garanti",
+  "mkp_x_contents": "Farar shinkafa, ba komai kuma",
+  "mkp_x_head": "Yadda ake dafa ta",
+  "mkp_x_keep": "A wuri busasshe, a rufe sosai",
+  "mkp_x_text": "Ka wanke shinkafar, ka zuba ruwa ninki biyu, ka dafa ta a hankali har ruwan ya ƙare."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "ยอมรับ",
   "mk_add": "ใส่ตะกร้า",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "รูปแรกแบบอื่น",
   "mkp_two_same": "ความต่างยังน้อยเกินไปที่จะบอกได้",
   "mkp_use": "วิธีใช้",
-  "mkp_warranty": "การรับประกัน"
+  "mkp_warranty": "การรับประกัน",
+  "mkp_x_contents": "ข้าวขาวล้วน",
+  "mkp_x_head": "วิธีหุง",
+  "mkp_x_keep": "เก็บในที่แห้ง ปิดให้สนิท",
+  "mkp_x_text": "ล้างข้าว เติมน้ำสองส่วน แล้วหุงไฟอ่อนจนน้ำแห้ง"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Lägg i korgen",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "En annan första bild",
   "mkp_two_same": "Skillnaden är fortfarande för liten för att avgöra.",
   "mkp_use": "Så använder du den",
-  "mkp_warranty": "Garanti"
+  "mkp_warranty": "Garanti",
+  "mkp_x_contents": "Vitt ris, inget annat",
+  "mkp_x_head": "Så kokar du det",
+  "mkp_x_keep": "På en torr plats, väl stängt",
+  "mkp_x_text": "Skölj riset, tillsätt två delar vatten och koka det långsamt tills vattnet är borta."
  }
 }

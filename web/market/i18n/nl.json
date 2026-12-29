@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Een andere eerste afbeelding",
   "mkp_two_same": "Het verschil is nog te klein om iets te zeggen.",
   "mkp_use": "Hoe u het gebruikt",
-  "mkp_warranty": "Garantie"
+  "mkp_warranty": "Garantie",
+  "mkp_x_contents": "Witte rijst, verder niets",
+  "mkp_x_head": "Hoe u hem kookt",
+  "mkp_x_keep": "Op een droge plek, goed gesloten",
+  "mkp_x_text": "Spoel de rijst, voeg twee delen water toe en kook hem langzaam tot het water weg is."
  }
 }

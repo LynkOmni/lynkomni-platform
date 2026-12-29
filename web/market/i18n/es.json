@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Aceptar",
   "mk_add": "Añadir a la cesta",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Otra primera imagen",
   "mkp_two_same": "La diferencia aún es demasiado pequeña para saberlo.",
   "mkp_use": "Cómo se usa",
-  "mkp_warranty": "Garantía"
+  "mkp_warranty": "Garantía",
+  "mkp_x_contents": "Arroz blanco, nada más",
+  "mkp_x_head": "Cómo cocinarlo",
+  "mkp_x_keep": "En un lugar seco, bien cerrado",
+  "mkp_x_text": "Lave el arroz, añada dos partes de agua y cocínelo despacio hasta que no quede agua."
  }
 }

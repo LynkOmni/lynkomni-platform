@@ -824,5 +824,9 @@
  "mkp_head": "Heading",
  "mkp_sug": "Suggestion",
  "mkp_e_contact": "Leave out email addresses, phone numbers and links.",
- "mkp_start": "Start"
+ "mkp_start": "Start",
+ "mkp_x_contents": "White rice, nothing else",
+ "mkp_x_keep": "In a dry place, well closed",
+ "mkp_x_head": "How to cook it",
+ "mkp_x_text": "Rinse the rice, add two parts of water, and cook it slowly until the water is gone."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "20f2a709141fe00f387c06d0b1c7d6e553d14acc00abc49351e4d91a4c8ca90f",
+ "source_sha256": "35de6a4b0e36de3f8940e719e6a5f8f4bdf2c8050ad8bc912540af7c325d7a7d",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -831,6 +831,10 @@
   "mkp_two_pic": "Àwòrán àkọ́kọ́ mìíràn",
   "mkp_two_same": "Ìyàtọ̀ náà ṣì kéré jù láti sọ.",
   "mkp_use": "Bí a ṣe ń lò ó",
-  "mkp_warranty": "Àtìlẹyìn ọjà"
+  "mkp_warranty": "Àtìlẹyìn ọjà",
+  "mkp_x_contents": "Ìrẹsì funfun, kò sí ohun mìíràn",
+  "mkp_x_head": "Bí a ṣe ń sè é",
+  "mkp_x_keep": "Ní ibi gbígbẹ, kí a dé e dáadáa",
+  "mkp_x_text": "Ẹ fọ ìrẹsì náà, ẹ fi omi ìlọ́po méjì sí i, kí ẹ sì sè é pẹ̀lú iná kékeré títí omi yóò fi gbẹ."
  }
 }
