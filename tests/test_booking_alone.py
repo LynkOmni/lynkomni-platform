@@ -60,6 +60,14 @@ class Alone(unittest.TestCase):
         tap("bc:svc:hotel", 1800); tap("bc:item:lakeview"); tap("bc:pay", 2200); tap("pay:send", 3000); t = text(); self.assertIn("The payment is confirmed", t); self.assertRegex(t, r"Total\s+\$65\.00", "what was paid stays on the page"); tap("pay:close"); self.assertIn("Paid: $65.00", text())
         tap("bc:keep:", 4000); self.assertIn("Deposit blocked by your bank: $50.00", text(), "only once the partner said so"); g.evaluate("()=>{const x=[...document.querySelectorAll('#panel input')].find(e=>e.dataset.ctl==='online');x.click()}"); g.wait_for_timeout(400); self.assertIn("Paid: $65.00", text(), "the ticket works without internet"); self.assertIn("Your tickets still work", text()); self.assertEqual(self.bad, [])
 
+    def test_a_bus_and_an_event_on_the_live_bookings(self):
+        g = self.open("booking-page", viewport={"width": 1300, "height": 950}); g.click("#cLiveTry"); g.wait_for_timeout(1500); text = lambda: g.evaluate("()=>document.querySelector('#screen').innerText")
+        def tap(a, w=1300): g.evaluate("a=>{const e=[...document.querySelectorAll('#screen [data-act]')].find(x=>x.dataset.act.startsWith(a));if(!e)throw new Error('nothing to tap: '+a);e.click()}", a); g.wait_for_timeout(w)
+        def choose(k, v): g.evaluate("([k,v])=>{const e=[...document.querySelectorAll('#screen [data-in]')].find(x=>x.dataset.in===k);e.value=v??e.options[1].value;e.dispatchEvent(new Event('change',{bubbles:true}))}", [k, v]); g.wait_for_timeout(500)
+        tap("bc:svc:bus", 2500); choose("lr:from", "Central"); choose("lr:to", "Hillview"); choose("lr:day", None); tap("lr:trip:"); tap("lr:pay", 2500); self.assertIn("$9.00", text()); tap("pay:send", 3000); self.assertIn("The payment is confirmed", text()); tap("pay:close", 1600); self.assertIn("Seat 2A", text())
+        tap("lr:cancelling"); tap("lr:cancel", 2500); self.assertIn("$6.30 is coming back to you", text()); g.wait_for_timeout(7000); self.assertIn("$6.30 came back to you", text(), "only once the partner said so")
+        g.click("#cLiveTry"); g.wait_for_timeout(500); g.click("#cLiveTry"); g.wait_for_timeout(1200); tap("bc:svc:event", 2500); tap("mp:one:hall"); tap("mp:pay", 2800); self.assertIn("$30.00", text()); tap("pay:send", 3000); tap("pay:close", 1600); self.assertIn("A1, A2", text()); self.assertEqual(g.evaluate("()=>document.querySelectorAll('#screen .bc-qr svg').length"), 2, "a code for each ticket"); self.assertEqual(self.bad, [])
+
     # ---- the owner with one phone
     def tap(self, act):
         self.g.evaluate("a=>{const e=[...document.querySelectorAll('#app [data-act]')].find(x=>x.dataset.act===a)||[...document.querySelectorAll('#app [data-act]')].find(x=>x.dataset.act.startsWith(a));if(!e)throw new Error('nothing to tap: '+a);e.scrollIntoView();e.click()}", act)

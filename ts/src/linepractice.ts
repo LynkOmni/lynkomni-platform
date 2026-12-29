@@ -84,7 +84,7 @@ export class PracticeLines {
   async paid(order: string, amount: number, reference: string): Promise<boolean> {
     if (this.h.fails()) return false; const L = this.T.L, p = this.packs.get(order); let ok = false; if (p) { if (!p.paid && amount === p.price) { p.pass = L.sellPass(this.h.me, p.trips, p.price, this.h.by).id!; p.paid = amount; ok = true; } } else { ok = L.paid(order, amount, reference).ok; const w = L.orders.get(order)?.way; if (w) this.W.paid(w); } await this.C.codes(order); return ok;
   }
-  async back(id: string): Promise<void> { if (this.h.fails()) return; const p = this.packs.get(id), o = this.T.L.orders.get(id), n = p?.owed ?? o?.owed_back ?? 0; if (!n) return; if (p) { p.owed = 0; p.back += n; } else this.T.L.refunded(id, n, `back-${id}-${o!.back.length}`); await this.C.open(YP_M); }
+  async back(id: string): Promise<void> { if (this.h.fails()) return; const p = this.packs.get(id), o = this.T.L.orders.get(id), n = p?.owed ?? o?.owed_back ?? 0; if (!n) return; if (p) { p.owed = 0; p.back += n; } else this.T.L.refunded(id, n, `back-${id}-${o!.back.length}`); await this.C.open(YP_M); this.h.after(); }
 }
 /** Opened once the later part has arrived. */
 export const yqOpen = (T: RidePart, h: YqHost): PracticeLines => new PracticeLines(T, h);
