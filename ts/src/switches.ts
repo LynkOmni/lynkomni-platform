@@ -4,7 +4,7 @@ import { SWITCHES } from "./switches.generated.js";
 
 export type SwPosition = (typeof SWITCHES.positions)[number];
 export type SwOpen = (typeof SWITCHES.opens)[number];
-export interface SwAsk { by: string; what: string; to: string; why: string; minutes: number; second?: string; countries?: readonly string[]; emergency?: boolean }
+export interface SwAsk { by: string; what: string; to: string; why: string; minutes: number; countries?: readonly string[]; emergency?: boolean }
 export interface SwRow { what: string; to: SwPosition; why: string; from: number; until: number; by: string; second: string | null; countries: string[]; open: "" | SwOpen; open_country: string }
 export interface SwLog { act: string; by: string; at: number; what: string; to: string; why: string; countries: string[] }
 export type SwRes = { ok: true } | { ok: false; why: string[] };
@@ -13,7 +13,8 @@ export interface SwPage { what: string; position: SwPosition; why: string; back_
 const swRank = (p: string): number => (SWITCHES.positions as readonly string[]).indexOf(p);
 const swNo = (...why: string[]): SwRes => ({ ok: false, why });
 export class LiveSwitches {
-  readonly now = new Map<string, SwRow>(); readonly log: SwLog[] = [];
+  /** What is not fully on, and what waits for a second person. */
+  readonly now = new Map<string, SwRow>(); readonly asked = new Map<string, SwRow>(); readonly log: SwLog[] = [];
   constructor(private readonly staff: Readonly<Record<string, string>>, readonly services: readonly string[], private readonly running: (what: string) => number = () => 0) {}
   private can(who: string | undefined, right: string): boolean { return ((SWITCHES.roles as Readonly<Record<string, readonly string[]>>)[this.staff[who ?? ""] ?? ""] ?? []).includes(right); }
   /** Everything still to fill in or put right, all at once, in the order of the form. */
@@ -23,15 +24,25 @@ export class LiveSwitches {
     if (swRank(x.to) < 1) out.push("position");
     if (!x.why.trim()) out.push("why");
     if (!Number.isInteger(x.minutes) || x.minutes < 1) out.push("until"); else if (x.minutes > SWITCHES.longest_minutes) out.push("too_long");
-    if (!x.emergency) { if (!x.second) out.push("second"); else if (x.second === x.by) out.push("second_same"); else if (!this.can(x.second, "agree")) out.push("second_right"); }
-    for (const [service, thing] of Object.entries(SWITCHES.never_while)) if ((x.what === service || x.what === "everything") && this.services.includes(service) && this.running(thing) > 0) out.push(thing);
-    return out;
+    return [...out, ...this.stoppedBy(x.what)];
   }
+  /** What is running now that this switch must not cut off. */
+  private stoppedBy(what: string): string[] { return Object.entries(SWITCHES.never_while).filter(([service, thing]) => (what === service || what === "everything") && this.services.includes(service) && this.running(thing) > 0).map(([, thing]) => thing); }
+  /** Asks for off or look only; it counts once a second person agreed, or at once in an emergency. */
   switch(x: SwAsk, at: number): SwRes {
     if (!this.can(x.by, "ask")) return swNo("right");
     const wrong = this.missing(x); if (wrong.length) return swNo(...wrong);
-    const row: SwRow = { what: x.what, to: x.to as SwPosition, why: x.why.trim(), from: at, until: at + x.minutes, by: x.by, second: x.emergency ? null : x.second!, countries: [...(x.countries ?? [])].sort(), open: "", open_country: "" };
-    this.now.set(x.what, row); this.write("switched", x.by, at, row); return { ok: true };
+    const row: SwRow = { what: x.what, to: x.to as SwPosition, why: x.why.trim(), from: at, until: at + x.minutes, by: x.by, second: null, countries: [...(x.countries ?? [])].sort(), open: "", open_country: "" };
+    if (x.emergency) { this.asked.delete(x.what); this.now.set(x.what, row); this.write("emergency", x.by, at, row); } else { this.asked.set(x.what, row); this.write("asked", x.by, at, row); } return { ok: true };
+  }
+  /** The requests a second person can still answer. */
+  waiting(at: number): string[] { return [...this.asked.values()].filter((r) => at - r.from <= SWITCHES.ask_keeps_minutes).map((r) => r.what).sort(); }
+  /** The second person agrees or declines, from their own sign-in. The minutes count from the moment it is switched. */
+  answer(what: string, who: string, yes: boolean, at: number): SwRes {
+    const row = this.waiting(at).includes(what) ? this.asked.get(what) : undefined; if (!row) return swNo("nothing");
+    if (who === row.by && yes) return swNo("second_same"); if (who !== row.by && !this.can(who, "agree")) return swNo("second_right");
+    if (yes) { const running = this.stoppedBy(what); if (running.length) return swNo(...running); row.until = at + row.until - row.from; row.from = at; row.second = who; this.now.set(what, row); }
+    this.asked.delete(what); this.write(yes ? "switched" : "declined", who, at, row); return { ok: true };
   }
   /** The second person after an emergency. */
   confirm(what: string, who: string, at: number): SwRes {

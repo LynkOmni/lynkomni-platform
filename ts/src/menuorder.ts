@@ -96,6 +96,8 @@ function moHeadings(box: HTMLElement, items: HTMLElement[], lang: string): strin
   // Headings and the strip belong to long lists of things (countries, contacts, items, Names A to Z: a ul or ol); a side bar or
   // menu of links keeps its rows together and uses Find, Pinned and Recent.
   if (items.length <= MO.headings_over || (box.tagName !== "UL" && box.tagName !== "OL")) return [];
+  // One letter for the whole list (every service starts with Lynk) helps nobody: no heading and no strip.
+  if (new Set(items.filter((el) => !moPlace(el)).map((el) => menuLetter(moLabel(el), lang))).size < 2) return [];
   const doc = box.ownerDocument;
   let last = "";
   const letters: string[] = [];

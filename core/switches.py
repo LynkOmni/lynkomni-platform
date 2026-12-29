@@ -13,7 +13,7 @@ class Switches:
     """staff: who works at LynkOmni and in which role. services: the services there are. running(what): how many of a thing run now."""
     def __init__(self, staff, services, running=lambda what: 0):
         self.staff, self.services, self.running = dict(staff), tuple(services), running
-        self.now, self.log = {}, []                                       # what is not fully on, by its id; and every act, never changed
+        self.now, self.asked, self.log = {}, {}, []                       # what is not fully on, what waits for a second person, by its id; and every act, never changed
 
     def _may(self, who, right):
         return right in RULES["roles"].get(self.staff.get(who, ""), [])
@@ -35,30 +35,52 @@ class Switches:
             out.append("until")
         elif minutes > RULES["longest_minutes"]:
             out.append("too_long")
-        second = x.get("second")
-        if not x.get("emergency"):
-            if not second:
-                out.append("second")
-            elif second == x.get("by"):
-                out.append("second_same")
-            elif not self._may(second, "agree"):
-                out.append("second_right")
-        for service, thing in RULES["never_while"].items():
-            if service in self._covers(x.get("what")) and self.running(thing) > 0:
-                out.append(thing)
-        return out
+        return out + self._stopped_by(x.get("what"))
+
+    def _stopped_by(self, what):
+        """What is running now that this switch must not cut off."""
+        return [thing for service, thing in RULES["never_while"].items() if service in self._covers(what) and self.running(thing) > 0]
 
     def switch(self, x, at):
-        """Off or look only. x: by, what, to, why, minutes, second, countries (none = the world), emergency."""
+        """Asks for off or look only; it counts once a second person agreed. x: by, what, to, why, minutes, countries (none = the world), emergency."""
         if not self._may(x.get("by"), "ask"):
             return {"ok": False, "why": ["right"]}
         wrong = self.missing(x)
         if wrong:
             return {"ok": False, "why": wrong}
         row = {"what": x["what"], "to": x["to"], "why": x["why"].strip(), "from": at, "until": at + x["minutes"], "by": x["by"],
-               "second": None if x.get("emergency") else x["second"], "countries": sorted(x.get("countries") or []), "open": "", "open_country": ""}
-        self.now[x["what"]] = row
-        self._write("switched", x["by"], at, row)
+               "second": None, "countries": sorted(x.get("countries") or []), "open": "", "open_country": ""}
+        if x.get("emergency"):
+            self.asked.pop(x["what"], None)
+            self.now[x["what"]] = row
+            self._write("emergency", x["by"], at, row)
+        else:
+            self.asked[x["what"]] = row
+            self._write("asked", x["by"], at, row)
+        return {"ok": True}
+
+    def waiting(self, at):
+        """The requests a second person can still answer."""
+        return [w for w, r in sorted(self.asked.items()) if at - r["from"] <= RULES["ask_keeps_minutes"]]
+
+    def answer(self, what, who, yes, at):
+        """The second person agrees or declines, from their own sign-in. The person who asked
+        may only take the request back. The minutes count from the moment it is switched."""
+        if what not in self.waiting(at):
+            return {"ok": False, "why": ["nothing"]}
+        row = self.asked[what]
+        if who == row["by"] and yes:
+            return {"ok": False, "why": ["second_same"]}
+        if who != row["by"] and not self._may(who, "agree"):
+            return {"ok": False, "why": ["second_right"]}
+        if yes:
+            running = self._stopped_by(what)
+            if running:
+                return {"ok": False, "why": running}
+            row.update({"from": at, "until": at + row["until"] - row["from"], "second": who})
+            self.now[what] = row
+        del self.asked[what]
+        self._write("switched" if yes else "declined", who, at, row)
         return {"ok": True}
 
     def confirm(self, what, who, at):
