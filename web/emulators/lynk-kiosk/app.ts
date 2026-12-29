@@ -52,6 +52,9 @@ import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { VisitEnd } from "../../../ts/src/visitend.js";
 import type { VeLook } from "../../../ts/src/visitend.js";
 import { watchNames } from "../../../ts/src/names.js";
+import type { VsLook } from "../../../ts/src/votestationview.js";
+import type { VtLook } from "../../../ts/src/voteview.js";
+import type { VoteBooth } from "../../../ts/src/votebooth.js";
 import { AccessGate } from "../../../ts/src/permissions.js";
 import { ScanCam } from "../../../ts/src/scancam.js";
 import { CkScan } from "../../../ts/src/scanview.js";
@@ -66,7 +69,7 @@ import { betAdultAge } from "../../../ts/src/betting.js";
 import { BetSelfView, bfSample } from "../../../ts/src/betself.js";
 
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask" | "track" | "chat" | "real" | "learn" | "gate" | "library" | "check" | "provider" | "bet";
+type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask" | "track" | "chat" | "real" | "learn" | "gate" | "library" | "booth" | "sheet" | "check" | "provider" | "bet";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -125,6 +128,15 @@ const skAll = (): KgSample => (SKS ??= late<typeof kgSample>("kgSample")(Date.no
 const skView = (): SchoolKioskView | null => (S.mode === "gate" || S.mode === "library" ? skAll()[S.mode] : null);
 const skLook = (): KgLook => ({ t, esc, icon: (id) => icon(id), day: (d) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "long" }).format(Date.parse(d)), time: clock, name: skAll().name });
 function skHtml(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("form", t("loading")); } return skView()!.html(skLook()); }
+/** LynkVote at a polling place (ts/src/votebooth.ts, row 68.14): the booth, and the result sheet the agents sign. The helper stands beside the kiosk in this demo. */
+let VB_ON = false, VB: VoteBooth | null = null;
+const vbAll = (): VoteBooth => (VB ??= new (late<typeof VoteBooth>("VoteBooth"))({ now: Date.now, pick: randomBelow, draw: () => draw(), emit: (type) => { LOG.emit(type, { vote_id: "sample-vote", ...(type === "BallotCast" ? { way: "polling_place" } : {}) }, "server"); } }, t("vs_s_place")));
+const vbNum = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
+const vbPct = (bp: number): string => new Intl.NumberFormat(C.locale(), { style: "percent", maximumFractionDigits: 1 }).format(bp / 10000);
+const vsLook = (): VsLook => ({ t, esc, icon: (id) => icon(id), num: vbNum, pct: vbPct, time: clock, clock: (s) => String(s) });
+const vtLook = (): VtLook => ({ t, esc, icon: (id) => icon(id), num: vbNum, online: S.online, when: clock, pct: vbPct });
+function vbHtml(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("form", t("loading")); } return S.mode === "sheet" ? vbAll().sheetHtml(vsLook()) : vbAll().html(vsLook(), vtLook(), t("vs_s_vote")); }
+const vbHelper = (): string => (lateReady() ? `<div dir="${SPEAK.dir(S.lang)}">${S.mode === "booth" ? vbAll().helper(vsLook()) : ""}<section class="kg-office"><p class="kg-row"><button type="button" class="secondary" data-act="go:${S.mode === "sheet" ? "booth" : "sheet"}">${esc(t(S.mode === "sheet" ? "vs_booth" : "vs_sheet"))}</button></p></section></div>` : "");
 /** The office stands beside the kiosk in this demo, with the sample codes. */
 function skOffice(): string {
   const V = lateReady() ? skView() : null; if (!V) return ""; const s = skAll(), code = (w: string, x: string): string => `<p class="note">${esc(t("ah_sample"))} · ${esc(t(w))}: <bdi dir="ltr">${esc(x)}</bdi></p>`;
@@ -194,14 +206,14 @@ const askHtml = (): string => ASK.html({ t, icon: (id) => icon(id), sample: true
 /** One visit at a time (ts/src/visitend.ts): asks "Are you still there?", ends a forgotten visit, and shows the welcome when nobody is here. */
 let ownLang = "en";
 const finished = (): boolean => (S.mode === "tickets" && PH.q.kioskDone !== null) || (S.mode === "answer" && PH.s.kiosk.done) || (S.mode === "visitor" && VISIT.kiosk.step === "done") || (S.mode === "door" && PH.att.door.step === "done");
-const VE = new VisitEnd({ now: Date.now, place: () => (S.mode === "home" ? "start" : finished() ? "finished" : "visit"), busy: () => false, patience: () => (S.mode === "learn" && LEARNER ? ACADEMY_RULES.station.reading_extra_seconds : 0), draw: () => draw(), end: () => { S.lang = ownLang; act("go:home"); panel(); } });
+const VE = new VisitEnd({ now: Date.now, place: () => (S.mode === "home" ? "start" : finished() ? "finished" : "visit"), busy: () => false, patience: () => (S.mode === "learn" && LEARNER ? ACADEMY_RULES.station.reading_extra_seconds : S.mode === "booth" || S.mode === "sheet" ? 120 : 0), draw: () => draw(), end: () => { S.lang = ownLang; act("go:home"); panel(); } });
 const veLook = (): VeLook => ({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: reducedMotion(),
   cards: [["product-attend", "k_attend", "k_attend_sub"], ["ui-user", "vp_k_visitor", "vp_k_type"], ["product-queue", "k_ticket", "k_ticket_sub"], ["product-survey", "k_answer", "k_answer_sub"], ["ui-qr", "kth_title", "kt_sub"], ["ui-check", "rh_title", "rh_sub"], ["product-assist", "ah_title", "ah_sub"], ["product-chat", "pl_title", "pl_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
 /** The person's own language, for this visit only. */
 const langPick = (): string => `<label class="klang"><span>${esc(t("language"))}</span><select data-klang data-own="${esc(ownLang)}">${Object.keys(DATA.i18n).map((l) => `<option value="${esc(l)}" ${S.lang === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>`;
 function home(): string {
   return `<div class="khome" data-wait-area data-shape="tiles">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>${langPick()}
-    ${SK_ON ? `<button type="button" class="kchoice" data-act="go:gate">${icon("product-school")}<span><strong>${esc(t("kg_gate"))}</strong><span>${esc(t("kg_collect"))}</span></span></button><button type="button" class="kchoice" data-act="go:library">${icon("product-school")}<span><strong>${esc(t("kg_library"))}</strong><span>${esc(t("kg_borrow"))} · ${esc(t("kg_bring"))}</span></span></button>` : ""}
+    ${VB_ON ? `<button type="button" class="kchoice" data-act="go:booth">${icon("product-vote")}<span><strong>${esc(t("vs_booth"))}</strong><span>${esc(t("vs_booth_sub"))}</span></span></button>` : ""}${SK_ON ? `<button type="button" class="kchoice" data-act="go:gate">${icon("product-school")}<span><strong>${esc(t("kg_gate"))}</strong><span>${esc(t("kg_collect"))}</span></span></button><button type="button" class="kchoice" data-act="go:library">${icon("product-school")}<span><strong>${esc(t("kg_library"))}</strong><span>${esc(t("kg_borrow"))} · ${esc(t("kg_bring"))}</span></span></button>` : ""}
     <button type="button" class="kchoice" data-act="go:door">${icon("product-attend")}<span><strong>${esc(t("k_attend"))}</strong><span>${esc(t("k_attend_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:visitor">${icon("ui-user")}<span><strong>${esc(t("vp_k_visitor"))}</strong><span>${esc(t("vp_k_type"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:tickets">${icon("product-queue")}<span><strong>${esc(t("k_ticket"))}</strong><span>${esc(t("k_ticket_sub"))}</span></span></button>
@@ -234,6 +246,7 @@ function screen(): string {
   if (S.mode === "ask") return bar(t("ah_title")) + askHtml();
   if (S.mode === "chat") return bar(t("pl_title")) + chatHtml();
   if (S.mode === "near") return bar(t("mp_h_near")) + nearHtml();
+  if (S.mode === "booth" || S.mode === "sheet") return bar(t(S.mode === "booth" ? "vs_booth" : "vs_sheet")) + vbHtml();
   if (S.mode === "learn") return bar(t("rm_st_title")) + stationHtml();
   if (S.mode === "gate" || S.mode === "library") return bar(t(S.mode === "gate" ? "kg_gate" : "kg_library")) + skHtml();
   return home();
@@ -266,10 +279,10 @@ function skSample(k: string): void {
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "provider") wireFields($("#screen"), pvFields()); if (S.mode !== "check") CAM.off(); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"), typing = document.activeElement?.id === "chIn"; DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true }); if (S.mode === "chat") { chatToEnd(el); if (typing) { const box = el.querySelector<HTMLInputElement>("#chIn"); box?.focus({ preventScroll: true }); box?.setSelectionRange(box.value.length, box.value.length); } }
-  $("#hint").innerHTML = S.mode === "gate" || S.mode === "library" ? skOffice() : S.mode === "learn" ? stationTeach() : S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "visitor" ? VISIT.visits.map((v) => esc(`${v.name}: ${v.code}`)).join("<br>")  : S.mode === "track" ? `${esc(t("ah_sample"))}: <bdi dir="ltr">${esc(SAMPLE.order)}</bdi>` : "";
+  $("#hint").innerHTML = S.mode === "booth" || S.mode === "sheet" ? vbHelper() : S.mode === "gate" || S.mode === "library" ? skOffice() : S.mode === "learn" ? stationTeach() : S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "visitor" ? VISIT.visits.map((v) => esc(`${v.name}: ${v.code}`)).join("<br>")  : S.mode === "track" ? `${esc(t("ah_sample"))}: <bdi dir="ltr">${esc(SAMPLE.order)}</bdi>` : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
-  const slip = S.mode === "provider" ? pvView().slip() : S.mode === "bet" ? bfView().slip() : null;                                  // the code comes out of the slot once the provider has delivered
+  const slip = S.mode === "provider" ? pvView().slip() : S.mode === "bet" ? bfView().slip() : S.mode === "booth" && lateReady() ? vbAll().slip(t) : null;                                  // the code comes out of the slot once the provider has delivered
   paper.hidden = !tk && !slip; paper.innerHTML = tk ? quPaper(PH.q, tk, { ...quLook(), paper: true }) : slip ? `<strong>${esc(slip[0]!)}</strong>${slip.slice(1).map((x) => `<div>${esc(x)}</div>`).join("")}` : "";
 }
 function act(a: string): void {
@@ -299,10 +312,12 @@ function act(a: string): void {
   else if (a === "go:gate" || a === "go:library") { S.mode = a.slice(3) as Mode; SK_PASS = ""; if (lateReady()) skView()!.clear(); }
   else if (a.startsWith("kg:")) { const V = lateReady() ? skView() : null; V?.act(a); if (S.mode === "gate" && V?.page === "wait") SK_PASS = ""; }
   else if (a.startsWith("kgs:")) { const V = lateReady() ? skView() : null; if (V) late<typeof kgOfficeAct>("kgOfficeAct")(a, V, V.mode === "gate" ? "omar" : "tia"); }
+  else if (a === "go:booth" || a === "go:sheet") { S.mode = a.slice(3) as Mode; if (lateReady()) { vbAll().clear(); if (S.mode === "sheet" && !vbAll().S.sheets.length) vbAll().sheet(); } }
+  else if (/^v[st]:/.test(a)) { if (lateReady()) { const V = vbAll(); if (S.mode === "sheet") V.sheetAct(a); else if (!V.helperAct(a)) V.act(a); } }
   else if (a === "go:learn") { S.mode = "learn"; SF = stNew(); LEARNER = ""; }
   else if (a.startsWith("st:")) { if (a === "st:open") stationOpen(); else if (a === "st:close") STN.close(T_BY, STATION); else if (a.startsWith("st:give:")) { const id = a.slice(8), r = STN.give(T_BY, id); FRESH = r.code ? { id, code: r.code } : null; } else { const who = stAct(a, STN, STATION, SF); if (who) { FRESH = null; stationIn(who); } } }
   else if (a.startsWith("al:")) { if (LEARNER) LV.act(a); }
-  else if (a === "go:home") { S.mode = "home"; SKS?.gate.clear(); SKS?.library.clear(); SF = stNew(); if (LEARNER) { LV.reset(); LEARNER = ""; } S.lang = ownLang; ASK.clear(); TH.clear(); RH.clear(); PL.clear(); ANSWERS = 0; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); CHECK.reset(); pvReset(); bfReset(); }
+  else if (a === "go:home") { S.mode = "home"; VB?.clear(); SKS?.gate.clear(); SKS?.library.clear(); SF = stNew(); if (LEARNER) { LV.reset(); LEARNER = ""; } S.lang = ownLang; ASK.clear(); TH.clear(); RH.clear(); PL.clear(); ANSWERS = 0; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); CHECK.reset(); pvReset(); bfReset(); }
   draw();
 }
 function panel(): void {
@@ -311,15 +326,16 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "learn", "learn-wrong", "learn-wait", "learn-closed", "learn-in", "learn-lesson", "home-school", "gate", "gate-code", "gate-wrong", "gate-wait", "gate-yes", "gate-no", "gate-late", "gate-closed", "library", "library-card", "library-books", "library-lent", "library-most", "library-back", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "learn", "learn-wrong", "learn-wait", "learn-closed", "learn-in", "learn-lesson", "home-school", "gate", "gate-code", "gate-wrong", "gate-wait", "gate-yes", "gate-no", "gate-late", "gate-closed", "library", "library-card", "library-books", "library-lent", "library-most", "library-back", "home-vote", "booth", "booth-wrong", "booth-pause", "booth-closed", "booth-ballot", "booth-none", "booth-review", "booth-read", "booth-done", "sheet", "sheet-no", "sheet-signed", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
     if (k.startsWith("visitor")) {
       VISIT.visits = []; VISIT.list = []; act("go:visitor"); const v = VISIT.visits[k === "visitor-waits" ? 1 : 0]; if (k === "visitor" || !v) return;
       VISIT.enter(k === "visitor-ask" ? "" : v.code); if (k !== "visitor-paper" && k !== "visitor-ask") { VISIT.kiosk.agree = true; VISIT.kiosk.sign = v.name; VISIT.sign(); } if (k === "visitor-welcome" || k === "visitor-waits") VISIT.arrive("official"); draw(); return;
-    } BF_SHOP = /bet/.test(k); SK_ON = /school|^gate|^library/.test(k); SKS = null; SK_PASS = "";                          // only a betting shop's own kiosk offers it
-    if (k === "home" || k === "home-bet" || k === "home-school") S.mode = "home";
+    } BF_SHOP = /bet/.test(k); SK_ON = /school|^gate|^library/.test(k); SKS = null; SK_PASS = ""; VB_ON = /vote|^booth|^sheet/.test(k); VB?.clear(); VB = null;                          // only a betting shop's own kiosk offers it
+    if (k === "home" || k === "home-bet" || k === "home-school" || k === "home-vote") S.mode = "home";
+    else if (k.startsWith("booth") || k.startsWith("sheet")) { S.mode = k.startsWith("booth") ? "booth" : "sheet"; whenLate(() => { vbAll().sample(k); draw(); }); return; }
     else if (k.startsWith("gate") || k.startsWith("library")) { S.mode = k.startsWith("gate") ? "gate" : "library"; whenLate(() => { skSample(k); draw(); }); return; }
     else if (k === "near") S.mode = "near";
     else if (k.startsWith("learn")) { S.mode = "learn"; SF = stNew(); LEARNER = ""; whenLate(() => { STN.close(T_BY, STATION); FRESH = null; if (k !== "learn-closed") stationOpen(); if (k === "learn-wrong") for (let i = 0; i < 6; i++) stAct("st:d:1", STN, STATION, SF); if (k === "learn-wait") for (let i = 0; i < 30; i++) stAct("st:d:1", STN, STATION, SF); if (k.startsWith("learn-in") || k === "learn-lesson") { FRESH = null; stationIn("amina"); if (k === "learn-lesson") { LV.act("al:open:" + (ACA.courses[0]?.id ?? "")); LV.act("al:lesson:" + (ACA.courses[0]?.id ?? "") + ".l2"); } } draw(); }); return; }
@@ -350,7 +366,7 @@ function main(): void {
   for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
   document.addEventListener("click", (e) => { if (e.isTrusted && Date.now() - WOKE < 700 && (e.target as HTMLElement).closest("#screen")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("kg:")) { skView()?.input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("bf:")) { bfView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("es:")) { pvView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("al:")) { if (LEARNER && !LV.redraws(el.dataset["in"]!)) LV.input(el.dataset["in"]!, el.value); } else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); else if (S.mode === "chat") PL.input(el.dataset["in"] ?? "", el.value); else if (!ASK.input(el.dataset["in"] ?? "", el.value) && !TH.input(el.dataset["in"] ?? "", el.value) && !RH.input(el.dataset["in"] ?? "", el.value)) vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("kg:")) { skView()?.input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("vs:")) { VB?.input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("bf:")) { bfView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("es:")) { pvView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("al:")) { if (LEARNER && !LV.redraws(el.dataset["in"]!)) LV.input(el.dataset["in"]!, el.value); } else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); else if (S.mode === "chat") PL.input(el.dataset["in"] ?? "", el.value); else if (!ASK.input(el.dataset["in"] ?? "", el.value) && !TH.input(el.dataset["in"] ?? "", el.value) && !RH.input(el.dataset["in"] ?? "", el.value)) vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (LEARNER && el.dataset["in"]?.startsWith("al:") && LV.redraws(el.dataset["in"])) { LV.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["klang"] !== undefined) { S.lang = el.value; draw(); return; } if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (S.mode === "real") { RH.look("lynkomn1.com/pay"); draw(); return; } if (S.mode === "track") { TH.look("https://shop.lynkomni.com/track/" + SAMPLE.order); draw(); return; } if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });

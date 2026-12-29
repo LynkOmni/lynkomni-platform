@@ -51,5 +51,10 @@
  "vs_keys_how": "Each trustee makes one part of the key. No part is ever shown.",
  "vs_part": "Part given",
  "vs_waiting": "Waiting",
- "vs_ready": "The key is ready. Any {n} of the {all} trustees can open the count together."
+ "vs_ready": "The key is ready. Any {n} of the {all} trustees can open the count together.",
+ "vs_s_vote": "Choose the new chair",
+ "vs_s_motion": "A new playground",
+ "vs_s_place": "Sample place",
+ "vs_end": "End now",
+ "vs_reason": "Write a reason first."
 }

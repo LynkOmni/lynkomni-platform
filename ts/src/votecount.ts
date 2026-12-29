@@ -6,14 +6,14 @@ import { sha256 } from "./sha256.js";
 import { VOTE } from "./vote.generated.js";
 
 // ---- exact fractions ---------------------------------------------------------------------------------------------------------
-const gcd = (a: bigint, b: bigint): bigint => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const vcGcd = (a: bigint, b: bigint): bigint => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
 export class Frac {
   readonly n: bigint; readonly d: bigint;
   constructor(n: bigint | number, d: bigint | number = 1n) {
     let nn = BigInt(n), dd = BigInt(d);
     if (dd === 0n) throw new Error("division by zero");
     if (dd < 0n) { nn = -nn; dd = -dd; }
-    const g = gcd(nn, dd) || 1n; this.n = nn / g; this.d = dd / g;
+    const g = vcGcd(nn, dd) || 1n; this.n = nn / g; this.d = dd / g;
   }
   add(o: Frac): Frac { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
   sub(o: Frac): Frac { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
