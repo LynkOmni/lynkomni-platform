@@ -3,10 +3,9 @@
  * every day, which lies in another database, so nobody can quietly write the whole record anew either. The words of an email are never in it, only
  * their print: whoever holds a copy of the email can check that it is the same one. */
 import { blake2b } from "./argon2.js";
-import { hex, randomName, sha256Hex, utf8 } from "./bytes.js";
+import { hex, randomName, utf8 } from "./bytes.js"; export { printOf } from "./print.js";
 import { one, shape, type Sql } from "./store.js";
 import type { Person } from "./address.js";
-import type { Mail } from "./mime.js";
 import type { Trip } from "./letter.js";
 
 export interface SentFacts { mid: string; from: Person; subject: string; to: Person[]; cc: Person[]; hidden: Person[]; print: string; files: { name: string; size: number }[]; /** What travelled differs from person to person, so a copy that arrived has another print: a notice about a locked email, or a poll with links of its own. */ apart?: "lock" | "poll" }
@@ -16,12 +15,6 @@ export interface ProofSeen extends Omit<SentFacts, "hidden"> { hidden: number | 
 interface Line { n: number; at: number; family: string; kind: "sent" | "step"; body: string; before: string; seal: string }
 export const PROOF_YEAR = 365 * 86_400_000;
 
-const even = (s: string): string => s.replace(/\r\n?/g, "\n").replace(/[ \t\u00a0]+$/gm, "").replace(/\n+$/, "").trim();
-/** The print of an email: the same for the sender's own copy and for the copy that arrived, because it leaves out what is added on the way. */
-export async function printOf(m: Mail): Promise<string> {
-  const files = await Promise.all(m.files.map(async (f) => [f.name, await sha256Hex(f.bytes)]));
-  return sha256Hex(utf8(JSON.stringify(["mail-print-1", m.mid, m.from[0]?.address.toLowerCase() ?? "", m.date, m.subject.trim(), even(m.text), even(m.html), files])));
-}
 const sealOf = (before: string, l: Pick<Line, "n" | "at" | "family" | "kind" | "body">): string => hex(blake2b(utf8(JSON.stringify([before, l.n, l.at, l.family, l.kind, l.body])), 32));
 
 export class SealBook {
