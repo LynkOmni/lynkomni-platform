@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Béèrè báyìí",
   "pm_card_next": "Lẹ́yìn náà fóònù tàbí aṣàwákiri yín yóò béèrè. Ẹ lè yí i padà nígbàkúùgbà nínú Àṣẹ.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Láti yan olùbásọ̀rọ̀ dípò títẹ̀ ẹ́.",
   "pm_why_files": "Láti so àwọn ìwé àti àwòrán tí ẹ yàn mọ́ ọn.",
   "pm_why_location": "Láti fi ohun tó wà nítòsí yín hàn, tẹ̀lé ìfijíṣẹ́ àti pín ìrìn àjò yín nígbà tí ẹ bá béèrè.",
-  "pm_why_microphone": "Láti gba ohùn sílẹ̀, pe ìpè àti wá nǹkan pẹ̀lú ohùn.",
+  "pm_why_microphone": "Láti pe ìpè àti wá nǹkan pẹ̀lú ohùn.",
   "pm_why_motion": "Láti tẹ̀lé bí ẹ ṣe ń yí fóònù yín.",
   "pm_why_nfc": "Láti fi káàdì tàbí fóònù kàn láti sanwó tàbí wọlé.",
   "pm_why_not_allowed": "Olùní tàbí alábòójútó nìkan ló ń yí èyí padà.",

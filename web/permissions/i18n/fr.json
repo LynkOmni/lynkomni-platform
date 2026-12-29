@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Demander maintenant",
   "pm_card_next": "Votre téléphone ou navigateur vous demande ensuite. Vous pouvez le changer à tout moment dans Autorisations.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Pour choisir un contact au lieu de le taper.",
   "pm_why_files": "Pour joindre les documents et images que vous choisissez.",
   "pm_why_location": "Pour montrer ce qui est près de vous, suivre une livraison et partager votre trajet quand vous le demandez.",
-  "pm_why_microphone": "Pour enregistrer des messages vocaux, passer des appels et chercher à la voix.",
+  "pm_why_microphone": "Pour passer des appels et chercher à la voix.",
   "pm_why_motion": "Pour suivre la façon dont vous tournez votre téléphone.",
   "pm_why_nfc": "Pour toucher avec une carte ou un téléphone afin de payer ou de vous enregistrer.",
   "pm_why_not_allowed": "Seul le propriétaire ou un responsable change cela.",
