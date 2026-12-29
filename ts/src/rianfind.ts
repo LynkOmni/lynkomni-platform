@@ -28,11 +28,17 @@ export function rzWords(text: string): string[] {
   }
   return out;
 }
+/** A letter of Korean or Ethiopic (Amharic) writing holds a consonant and its vowel. */
+const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text: string): Map<string, number> {
   const out = new Map<string, number>();
   for (const w of rzWords(text)) {
     out.set("=" + w, RZ.word_counts); const edge = Array.from("^" + w + "$");
     for (let i = 0; i + 2 < edge.length; i++) { const k = edge.slice(i, i + 3).join(""); if (!out.has(k)) out.set(k, 1); }
+    if (RZ_SYLLABLE.test(w)) {   // a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+      const bare = edge.map((c) => { const n = c.codePointAt(0)!; return n >= 0x1200 && n <= 0x135f ? String.fromCodePoint(n & ~7) : c; });
+      for (let i = 0; i + 1 < bare.length; i++) { const k = "~" + bare[i]! + bare[i + 1]!; if (!out.has(k)) out.set(k, 1); }
+    }
   }
   return out;
 }

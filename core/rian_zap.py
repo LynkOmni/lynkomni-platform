@@ -34,6 +34,11 @@ def words(text):
     return out
 
 
+def _syllable(c):
+    """A letter of Korean or Ethiopic (Amharic) writing: it holds a consonant and its vowel."""
+    return "\uac00" <= c <= "\ud7a3" or "\u1200" <= c <= "\u135f"
+
+
 def _marks(text):
     """Every word, and its pieces of three letters so that another ending of the word still counts: {mark: how much}."""
     out = {}
@@ -42,6 +47,10 @@ def _marks(text):
         edge = "^" + w + "$"
         for i in range(len(edge) - 2):
             out.setdefault(edge[i:i + 3], 1)
+        if any(_syllable(c) for c in w):                                     # a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+            bare = "".join(chr(ord(c) & ~7) if 0x1200 <= ord(c) <= 0x135f else c for c in edge)
+            for i in range(len(bare) - 1):
+                out.setdefault("~" + bare[i:i + 2], 1)
     return out
 
 
