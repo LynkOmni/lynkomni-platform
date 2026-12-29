@@ -5,7 +5,7 @@ import { CHAT_WORLD } from "./chatworld.generated.js";
 import { findBusiness } from "./chatreach.js";
 import type { ReBusiness } from "./chatreach.js";
 import { ChatCards, catchUp } from "./chatdeal.js";
-import { takeBack } from "./chattrust.js";
+import { trTakeBack } from "./chattrust.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { cwEsc } from "./cwview.js";
 import { CwCare } from "./cwcare.js";
@@ -63,7 +63,7 @@ export class CwReach extends CwCare {
     else if (k === "seek") this.found = findBusiness(f["need"] ?? CW_NEEDS[0], CW_NEAR);
     else if (k === "give") { const list = (n: string): string[] => [...new Set(text(n).split(",").map((x) => x.trim()).filter(Boolean))], p = this.amount("gprice"), size = list("gsizes"), colour = list("gcolours"); if (!text("gwhat")) return no("empty"); if (p < 0) return no("number"); this.gift = { what: text("gwhat"), price: p, choices: { ...(size.length ? { size } : {}), ...(colour.length ? { colour } : {}) }, picked: {}, place: "" }; }
     else if (k === "pickgift") { const g = this.gift; if (!g) return no("missing"); if (!text("gplace")) return no("empty"); for (const [c, all] of Object.entries(g.choices)) g.picked[c] = all.includes(f[`pick_${c}`] ?? "") ? f[`pick_${c}`]! : all[0]!; g.place = text("gplace"); f["gplace"] = ""; this.said({ ok: true }, "cw_chosen"); }
-    else { const m = this.c.inbox().messages.find((x) => x.id === v); if (!m || m.fromCustomer) return no("missing"); if (this.said(takeBack({ id: m.id, by: CW_STAFF, kind: "text", text: m.text, at: m.at }, CW_STAFF, this.c.now()), "cw_removed")) m.text = this.t("cw_removed"); }
+    else { const m = this.c.inbox().messages.find((x) => x.id === v); if (!m || m.fromCustomer) return no("missing"); if (this.said(trTakeBack({ id: m.id, by: CW_STAFF, kind: "text", text: m.text, at: m.at }, CW_STAFF, this.c.now()), "cw_removed")) m.text = this.t("cw_removed"); }
     return true;
   }
 }

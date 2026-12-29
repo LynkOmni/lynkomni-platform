@@ -1316,7 +1316,7 @@
    "name": "Take a message back",
    "group": "trust",
    "state": "screen",
-   "where": "chattrust.ts takeBack"
+   "where": "chattrust.ts trTakeBack"
   },
   {
    "n": 68,

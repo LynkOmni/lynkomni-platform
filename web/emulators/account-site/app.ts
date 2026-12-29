@@ -184,7 +184,7 @@ const S = {
   app: null as null | { status: ApplicationStatus; steps: Record<RegistrationStep, boolean>; lynkoid?: string },
   restrictedUntil: 0,
   // INTERFACE UPDATE 73.9 (section 7): the one Scan and the pay focus frame
-  scan: { text: "", read: null as CodeRead | null, camera: "off" as "off" | "on" | "none" }, pay: { step: "review" as PayStep, way: "", ref: "", at: 0, trip: "", amount: 1850 }, payRefused: false,
+  scan: { text: "", read: null as CodeRead | null, camera: "off" as "off" | "on" | "none" }, pay: { step: "review" as PayStep, way: "", ref: "", at: 0, trip: "", amount: 1850 } as { step: PayStep; way: string; ref: string; at: number; trip: string; amount: number; /** A bill in a chat. */ bill?: string }, payRefused: false,
   workspaces: [] as { entity: "person" | "company" | "organisation" }[],
   testSize: "auto", override: null as string | null, choice: null as Choice | null,
   idCheck: null as null | "sent" | "confirmed", cases: [] as { side: "internal" | "external"; ref: string }[],
@@ -662,7 +662,7 @@ const statePic = (kind: StateKind): Pic | null => {
 };
 // ---- Chats (CHAT UPDATE 74; section 7 row 74.9): a person's one inbox with businesses and LynkSupport, on the shared chat part ----
 /** A sample conversation. Its business words are the business's own; a text that is a word name is translated when drawn. */
-interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; /** The helper who is in this chat now. */ helper?: string; startedBy: "me" | "business"; orders: number; unread: number; msgs: ChatMsg[]; /** LynkSupport: someone is looked for, or here. */ person?: "asked" | "here"; sign?: { sign: string; author: string; vars?: Record<string, string | number> } }
+interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; /** The helper who is in this chat now. */ helper?: string; startedBy: "me" | "business"; orders: number; unread: number; msgs: (ChatMsg & { /** The language it was written in, when it is another one than the business's own page shows. */ lang?: string })[]; /** LynkSupport: someone is looked for, or here. */ person?: "asked" | "here"; /** The business lets its own assistant answer first. */ assist?: boolean; sign?: { sign: string; author: string; vars?: Record<string, string | number> } }
 const PC_AGO = (minutes: number): number => Date.now() - minutes * 60_000;
 const pcSample = (id: string, out: boolean, author: string, text: string, minutes: number): ChatMsg => { const at = PC_AGO(minutes);
   return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
@@ -672,12 +672,17 @@ setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profil
 const PC = {
   threads: [
     { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
-    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, helper: "Ama", startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90), pcSample("k3", false, "business", "https://mamas-kitchen.example/menu", 89)] },
-    { id: "coop", business: "hillside.coop", name: "Hillside Cooperative", startedBy: "business", orders: 1, unread: 1, msgs: [{ ...pcSample("h1", false, "business", "", 40), card: { kind: "vote_invitation", label: "v1" } }] },
+    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, helper: "Ama", startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90), pcSample("k3", false, "business", "https://mamas-kitchen.example/menu", 89), { ...pcSample("k4", false, "business", "", 88), card: { kind: "invoice", label: "b1" } }] },
+    { id: "coop", business: "hillside.coop", name: "Hillside Cooperative", startedBy: "business", assist: true, orders: 1, unread: 1, msgs: [{ ...pcSample("h2", false, "business", "pc_sample_open", 42), lang: "fr" }, { ...pcSample("h1", false, "business", "", 40), card: { kind: "vote_invitation", label: "v1" } }] },
     { id: "copy", business: "mamas_kitchen", name: "Mamas Kitchen", startedBy: "business", orders: 0, unread: 1, msgs: [pcSample("c1", false, "business", "pc_sample_open", 30), pcSample("c2", false, "business", "https://lynk-omni.example/pay", 29)] },
   ] as PcThread[],
   muted: {} as Record<string, string | null>, stopped: new Set<string>(), blocked: new Set<string>(), reported: new Set<string>(), seq: 0,
 };
+/** Bills sent into a chat (samples): paid only when the payment provider says so. */
+const PC_BILLS: Record<string, { amount: number; what: string; paid: boolean; name: string; handle: string }> = { b1: { amount: 1850, what: "pn_sample_item", paid: false, name: "Mama's Kitchen", handle: "mamas.kitchen" } };
+/** A message as the person reads it: in their own language when it came in another. A sample comes from its own word pack, read here as LynkOmni's own servers would. */
+const pcRead = (m: ChatMsg & { lang?: string }): { text: string; note: string } => { if (!m.lang || !lateReady()) return { text: pcText(m.text), note: "" }; const own = PACKS[m.lang]?.texts[m.text] ?? pcText(m.text); PC_FROM.set(own, m.text); return OCV.read(m.id, own, m.lang); };
+const PC_FROM = new Map<string, string>();
 const pcText = (x: string): string => (/^(ch|pc)_[a-z_]+$/.test(x) ? t(x) : x);
 /** A person corrects or takes back their own message for a short time (ts/src/chatdesk.ts), never once the other side has answered it. */
 const pcSaid = (th: PcThread, m: ChatMsg): DkMsg => ({ mine: m.out, words: !m.card, at: m.at / 60_000, removed: !!m.removed, answered: th.msgs.slice(th.msgs.indexOf(m) + 1).some((x) => !x.out && x.author !== "assistant") });
@@ -694,13 +699,13 @@ function pcChange(th: PcThread, m: ChatMsg | undefined, text: string | null): vo
 const pcOnline = (): boolean => S.link !== "offline";
 const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const pcLook = (): PcLook => ({ words: (x) => chatWords(x, t("ol_new_tab")), t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
-  card: (kind, label) => (kind === "photo" || kind === "file") && lateReady() && OCV.files.has(label) ? OCV.fileHtml(OCV.files.get(label)!) : kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon("ui-doc")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
+  card: (kind, label) => (kind === "photo" || kind === "file") && lateReady() && OCV.files.has(label) ? OCV.fileHtml(OCV.files.get(label)!) : kind === "place" && lateReady() ? OCV.placeHtml(label) : kind === "invoice" && lateReady() && PC_BILLS[label] ? OCV.billHtml(label, { amount: money(PC_BILLS[label]!.amount), what: t(PC_BILLS[label]!.what), paid: PC_BILLS[label]!.paid }) : kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon("ui-doc")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
   reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
 /** What the person can do in their own chats beside writing (ts/src/ownchatview.ts): find, mark, answer one, send a photo or a file, archive, delete, lock, end, rate, keep a copy. */
 const pcName = (m: ChatMsg, conv: string): string => m.out ? t("oc_you") : m.author === "assistant" ? "LynkAssist" : PC.threads.find((x) => x.id === conv)?.name ?? "";
 const pcBytes = (n: number): string => { const k = n < 1048576 ? "kilobyte" : "megabyte", v = n / (k === "kilobyte" ? 1024 : 1048576); return new Intl.NumberFormat(locale(), { style: "unit", unit: k, maximumFractionDigits: v < 10 ? 1 : 0 }).format(v); };
 const OCV: OwnChatView = madeLater((): OwnChatView => new (late<typeof OwnChatView>("OwnChatView"))({ t, icon: (id, cls) => icon(id, cls), esc, lang: () => (isTest() ? "en" : S.lang), clock: (at) => whenOf(at / 1000), bytes: pcBytes, now: () => Date.now(), draw: () => draw(), online: pcOnline,
-  emit: (type, origin, payload) => record(type, origin, payload), words: (m) => pcText(m.text), by: pcName, check: (conv) => act(`oc:opened:${conv}`), save: deliverOutput, dir: () => (document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr") }));
+  emit: (type, origin, payload) => record(type, origin, payload), words: (m) => pcRead(m).text, here: async () => { const x = await hereNow(); return "why" in x ? `${t("pm_k_location")}: ${t(`pm_st_${await accessState("location")}`)}` : ""; }, reads: (text) => { const k = PC_FROM.get(text); return k ? t(k) : undefined; }, by: pcName, check: (conv) => act(`oc:opened:${conv}`), save: deliverOutput, dir: () => (document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr") }));
 const pcLeft = (x: PcThread): ChatMsg[] => (lateReady() ? OCV.own.left(x.id, x.msgs, 60_000) : x.msgs);
 /** The marks, archives and photos of the person's own chats: what the part asks of the page is done here. */
 function ocAct(rest: string): void {
@@ -709,17 +714,19 @@ function ocAct(rest: string): void {
   const th = pcOpen(), g = OCV.act(rest, th?.id ?? "");
   if (g.go) { S.pcThread = ""; pcAct(`open:${g.go.conv}`); OCV.here = g.go.msg; draw(); return; }
   if (g.put) { S.pcDraft = `${S.pcDraft}${S.pcDraft && !/\s$/.test(S.pcDraft) ? " " : ""}${g.put}`; draw(); document.getElementById("chIn")?.focus(); return; }
+  if (k === "pay") { const b = PC_BILLS[id]; if (b && !b.paid && pcOnline()) { S.pay = { step: "review", way: "", ref: `chat-${id}-${Date.now()}`, at: 0, trip: "", amount: b.amount, bill: id }; S.screen = "pay"; } draw(); return; }
+  if (k === "share" && th && pcOnline()) { void OCV.share(th.id, th.name, Number(id)).then((got) => { if (!got) return; pcSend({ kind: "place", label: got }); window.setTimeout(() => { if (S.screen === "messages") draw(); }, Number(id) * 60_000 + 500); }); return; }
   if (g.save && th) deliverOutput(OCV.doc(th.id, th.name, pcLeft(th)), g.save);
   if (g.back) { S.pcThread = ""; S.pcDetails = ""; }
   if (k === "reply" || k === "mark" || k === "word") S.pcDetails = "";
   draw(); if (k === "reply") document.getElementById("chIn")?.focus();
 }
-/** Asking LynkSupport for a person: someone is looked for, joins, and is seen writing. */
+/** Asking for a person, at LynkSupport or at a business whose assistant answers first: someone is looked for, joins, and is seen writing. */
 function pcPerson(th: PcThread): void {
-  if (th.person || !pcOnline()) return; th.person = "asked"; const name = "Daniel", again = (): void => { if (S.screen === "messages") draw(); };
+  if (th.person || !pcOnline()) return; th.person = "asked"; const name = th.support ? "Daniel" : "Nadia", author = th.support ? "support" : "business", again = (): void => { if (S.screen === "messages") draw(); };
   record("ConversationRouted", "server", { conversation_id: th.id, to: "person", reason: "assistant_first" }); again();
-  setTimeout(() => { th.person = "here"; th.msgs.push({ id: `p${++PC.seq}`, author: "support", out: false, text: "", at: Date.now(), state: "accepted", line: { kind: "joined", values: { name } } }); th.sign = { sign: "typing", author: "support" }; again(); }, 2500);
-  setTimeout(() => { th.sign = undefined; const at = Date.now(); th.msgs.push({ id: `p${++PC.seq}`, author: "support", out: false, text: "ch_sample_agent", at, state: "accepted", from: { name }, times: { written: at, accepted: at } }); again(); }, 5000);
+  setTimeout(() => { th.person = "here"; if (!th.support) th.helper = name; th.msgs.push({ id: `p${++PC.seq}`, author, out: false, text: "", at: Date.now(), state: "accepted", line: { kind: th.support ? "joined" : "business_joined", values: { name } } }); th.sign = { sign: "typing", author }; again(); }, 2500);
+  setTimeout(() => { th.sign = undefined; const at = Date.now(); th.msgs.push({ id: `p${++PC.seq}`, author, out: false, text: "ch_sample_agent", at, state: "accepted", from: { name, ...(th.support ? {} : { business: th.name }) }, times: { written: at, accepted: at } }); again(); }, 5000);
 }
 const pcOpen = (): PcThread | undefined => PC.threads.find((x) => x.id === S.pcThread);
 /** Online, a queued message leaves the device (sent); the cloud alone then says it reached the other side (accepted). */
@@ -737,7 +744,7 @@ function pcSend(card?: { kind: string; label: string }, confirmed = false): void
   const got = card || !lateReady() ? { file: null, replyTo: "" } : OCV.takeOut(), f = got.file; if (f) card = { kind: f.kind, label: f.id };
   const now = Date.now(), m: ChatMsg = { id: `p${++PC.seq}`, author: "customer", out: true, text, at: now, state: "queued", card, ...(got.replyTo ? { replyTo: got.replyTo } : {}), times: { written: now } };
   th.msgs.push(m); if (!card || f) S.pcDraft = ""; if (lateReady()) OCV.own.came(th.id, !!PC.muted[th.id]); S.pcWarn = [];
-  record("MessagePosted", "device", { message_id: m.id, conversation_id: th.id, author: "customer", body: card ? card.kind : "text", ...(m.replyTo ? { reply_to: m.replyTo } : {}), masked: found.length > 0, content_sha256: f?.print ?? chatDigest(text || `${card?.kind ?? ""}:${m.id}`) });
+  record("MessagePosted", "device", { message_id: m.id, conversation_id: th.id, author: "customer", body: !card ? "text" : card.kind === "photo" || card.kind === "file" ? card.kind : "card", ...(m.replyTo ? { reply_to: m.replyTo } : {}), masked: found.length > 0, content_sha256: f?.print ?? chatDigest(text || `${card?.kind ?? ""}:${m.id}`) });
   pcDeliver(m); draw();
 }
 function pcAct(rest: string): void {
@@ -762,22 +769,22 @@ function pcAct(rest: string): void {
     case "mute": PC.muted[th.id] = id; draw(); return;
     case "unmute": PC.muted[th.id] = null; draw(); return;
     case "stop": if (change && pcMay("stop", !!th.support)) { if (!PC.stopped.delete(th.business)) PC.stopped.add(th.business); record("ConsentChanged", "server", { business: th.business, optional: !PC.stopped.has(th.business) }); } draw(); return;
-    case "block": if (change && pcMay("block", !!th.support)) { const on = !PC.blocked.delete(th.business); if (on) PC.blocked.add(th.business); record(on ? "BusinessBlocked" : "BusinessUnblocked", "server", { business: th.business }); } draw(); return;
+    case "block": if (change && pcMay("block", !!th.support)) { const on = !PC.blocked.delete(th.business); if (on) { PC.blocked.add(th.business); if (lateReady()) OCV.stopHere(th.id); } record(on ? "BusinessBlocked" : "BusinessUnblocked", "server", { business: th.business }); } draw(); return;
     case "report": S.pcReport = !S.pcReport; draw(); return;
     case "reason": { const desk = pcDesk(id); if (!change || !desk || !pcMay("report", !!th.support)) { draw(); return; }
-      PC.reported.add(th.business); PC.blocked.add(th.business); S.pcReport = false; record("BusinessReported", "server", { business: th.business, reason: id, desk }); draw(); return; }
+      PC.reported.add(th.business); PC.blocked.add(th.business); if (lateReady()) OCV.stopHere(th.id); S.pcReport = false; record("BusinessReported", "server", { business: th.business, reason: id, desk }); draw(); return; }
   }
 }
 /** Who is there at a business: its helper by name while they are in this chat, looking while the person waits for a first answer, else nothing. */
 function pcWho(th: PcThread): { state?: string; values?: Record<string, string> } {
   const last = th.msgs[th.msgs.length - 1]; if (!pcOnline()) return { state: "offline" };
-  return th.helper ? { state: "online", values: { name: th.helper } } : last?.out && last.state !== "queued" ? { state: "looking" } : {};
+  return th.person === "asked" ? { state: "looking" } : th.helper ? { state: "online", values: { name: th.helper } } : last?.out && last.state !== "queued" ? { state: "looking" } : {};
 }
 /** The Chats part of Messages: the one inbox, or one conversation with who it is, the warnings and the person's choices. */
 function pcPage(): string {
   const look = pcLook(), th = pcOpen();
   if (!th) {
-    const rest = lateReady(), rows = PC.threads.map((x) => { const got = pcLeft(x).filter((m) => !m.line), last = got[got.length - 1]; return { id: x.id, business: x.business, name: x.name, support: x.support, verified: x.verified, last: ((w: string): string => (rest ? OCV.last(x.id, w) : w))(last ? last.removed ? t("ch_removed") : last.card ? t(`pc_card_${last.card.kind}`) : pcText(last.text) : ""), at: last?.at ?? null, unread: x.unread, muted: !!PC.muted[x.id] }; });
+    const rest = lateReady(), rows = PC.threads.map((x) => { const got = pcLeft(x).filter((m) => !m.line), last = got[got.length - 1]; return { id: x.id, business: x.business, name: x.name, support: x.support, verified: x.verified, last: ((w: string): string => (rest ? OCV.last(x.id, w) : w))(last ? last.removed ? t("ch_removed") : last.card ? t(`pc_card_${last.card.kind}`) : pcRead(last).text : ""), at: last?.at ?? null, unread: x.unread, muted: !!PC.muted[x.id] }; });
     return `<section class="card pc" aria-labelledby="pc-h"><h2 id="pc-h">${esc(t("pc_chats"))}</h2>${rest ? OCV.topHtml(PC.threads.flatMap((x): OcMsg[] => pcLeft(x).filter((m) => !m.line).map((m) => ({ ...m, conv: x.id })))) : ""}${rest && OCV.q.trim() ? "" : pcInboxHtml(CHAT, rest ? OCV.shown(rows) : rows, rest && OCV.list !== "all" ? [] : [...PC.blocked], { ...look, clock: pcShort }, t("pc_pinned"))}</section>`;
   }
   for (const m of th.msgs) if (m.out && m.state === "queued") pcDeliver(m);
@@ -788,7 +795,7 @@ function pcPage(): string {
   const blocked = !th.support && PC.blocked.has(th.business);
   const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, whoHtml: th.support ? "" : chatHeaderHtml(CHAT, look, { who: "business", business: th.name, ...pcWho(th) }), firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
   const fixing = blocked ? "" : `${S.pcNo ? noticeHtml(t, { level: "warning", text: S.pcNo }) : ""}${S.pcFix ? `<p class="pc-fix" role="status"><strong>${esc(t("ch_fix"))}</strong> <button type="button" class="secondary" data-act="pc:fixoff">${esc(t("ch_cancel"))}</button></p>` : more ? OCV.beforeHtml(th.id, seen) : ""}`;
-  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: seen.map((m) => ({ ...m, text: m.removed ? t("ch_removed") : pcText(m.text), mine: pcMine(th, m), ...(more ? { noteHtml: OCV.noteOf(m) } : {}) })), ...(more ? { moreFor: (m: ChatMsg) => OCV.moreFor(m), here: OCV.here } : {}), sign: th.sign, assistFirst: !!th.support && !th.person,
+  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: seen.map((m) => ({ ...m, text: m.removed ? t("ch_removed") : pcRead(m).text, mine: pcMine(th, m), ...(more ? { noteHtml: `${pcRead(m).note}${OCV.noteOf(m)}` } : {}) })), ...(more ? { moreFor: (m: ChatMsg) => OCV.moreFor(m), here: OCV.here } : {}), sign: th.sign, assistFirst: !!(th.support || th.assist) && !th.person,
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
     warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", beforeCompose: fixing, ...(th.support ? { identity: th.person === "here" ? { who: "support" as const, name: "Daniel" } : th.person ? { who: "support" as const, state: "looking" } : { who: "assistant" as const } } : {}) });
   const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
@@ -897,7 +904,7 @@ function paySend(): void {
   window.setTimeout(() => {   // the sandbox provider's answer: written by the cloud, never by the device
     if (S.pay.ref !== ref || S.pay.step !== "waiting") return;
     S.pay.step = payMove("waiting", S.payRefused ? "failed" : "done"); S.pay.at = T_NOW();
-    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); if (S.pay.trip && S.pay.step === "done") MW.answered(true); draw();
+    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); if (S.pay.trip && S.pay.step === "done") MW.answered(true); const b = S.pay.bill ? PC_BILLS[S.pay.bill] : undefined; if (b && S.pay.step === "done") b.paid = true; draw();
   }, 1200);
 }
 
@@ -934,7 +941,7 @@ function page(): string {
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
     case "pay": {
       if (!ready("paylinks")) return `<div class="card pn-pay">${comingSoon(t("pn_k_pay"), t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
-      return payHtml(personLook(), { step: S.pay.step, ...(S.pay.trip ? { name: t(S.pay.trip), handle: "corner.shop", what: t("wl_bag"), amount: mrMoney(S.pay.amount) } : { name: t("shop_name"), handle: "mamas.kitchen", what: t("pn_sample_item"), amount: money(1850) }), ways: payWays(), way: S.pay.way || payWays()[0]?.id || "", online: S.link !== "offline", ...(S.pay.at ? { when: whenOf(S.pay.at) } : {}) });
+      return payHtml(personLook(), { step: S.pay.step, ...(S.pay.trip ? { name: t(S.pay.trip), handle: "corner.shop", what: t("wl_bag"), amount: mrMoney(S.pay.amount) } : S.pay.bill && PC_BILLS[S.pay.bill] ? { name: PC_BILLS[S.pay.bill]!.name, handle: PC_BILLS[S.pay.bill]!.handle, what: t(PC_BILLS[S.pay.bill]!.what), amount: money(S.pay.amount) } : { name: t("shop_name"), handle: "mamas.kitchen", what: t("pn_sample_item"), amount: money(1850) }), ways: payWays(), way: S.pay.way || payWays()[0]?.id || "", online: S.link !== "offline", ...(S.pay.at ? { when: whenOf(S.pay.at) } : {}) });
     }
     case "overview": {
       const todo = S.passkeys.length < 2;
@@ -1326,7 +1333,7 @@ function act(a: string): void {
       if (v === "send") paySend();
       if (v === "again") S.pay.step = payMove("failed", "review");
       if (v === "back") { if (TRAIL?.canBack()) TRAIL.back(); else { S.screen = "scan"; draw(); } return; }
-      if (v === "close") S.screen = S.pay.trip ? "shopping" : "transactions";
+      if (v === "close") S.screen = S.pay.trip ? "shopping" : S.pay.bill ? "messages" : "transactions";
       draw(); return;
     }
     case "pc": pcAct(v); return;

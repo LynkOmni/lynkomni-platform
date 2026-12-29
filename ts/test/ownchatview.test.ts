@@ -5,8 +5,9 @@ import { OC_SIGNS, OwnChatView } from "../src/ownchatview.js";
 import type { OcMsg } from "../src/ownchatview.js";
 import type { ChatMsg } from "../src/chatview.js";
 
+let no = "", door: ((x: string, f: string, to: string) => string | null | undefined) | null = null;
 const T0 = Date.parse("2026-12-29T10:00:00Z"), said: string[] = [], checks: string[] = [];
-const view = (): OwnChatView => new OwnChatView({ t: (k, v) => (v ? `${k}(${Object.values(v).join(",")})` : k), icon: () => "", esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: () => "en", clock: () => "today", bytes: (n) => `${n} B`, now: () => T0, draw: () => undefined, online: () => true, emit: (x) => said.push(x), words: (m) => m.text, by: (m) => (m.out ? "you" : "shop"), check: (c) => checks.push(c), save: () => undefined, dir: () => "ltr" });
+const view = (): OwnChatView => new OwnChatView({ t: (k, v) => (v ? `${k}(${Object.values(v).join(",")})` : k), icon: () => "", esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: () => "en", clock: () => "today", bytes: (n) => `${n} B`, now: () => T0, draw: () => undefined, online: () => true, emit: (x) => said.push(x), words: (m) => m.text, by: (m) => (m.out ? "you" : "shop"), check: (c) => checks.push(c), save: () => undefined, dir: () => "ltr", here: async () => no, reads: (x, f, to) => (door ? door(x, f, to) : undefined) });
 const msg = (id: string, conv: string, text: string, out = false): OcMsg => ({ id, conv, author: out ? "customer" : "business", out, text, at: T0 - 3600_000, state: "accepted" });
 const file = (name: string, bytes: number[]): { name: string; size: number; type: string; arrayBuffer: () => Promise<ArrayBuffer> } => ({ name, size: bytes.length, type: "", arrayBuffer: async () => new Uint8Array(bytes).buffer });
 const JPEG = [0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1];
@@ -38,3 +39,13 @@ test("ending, rating, deleting and a copy", () => {
   const rows = v.doc("b", "Shop", [msg("1", "b", "Hi"), { ...msg("2", "b", "", true), removed: true }, { ...msg("3", "b", ""), line: { kind: "joined" } } as ChatMsg]).sections[0]!.table!.rows; assert.deepEqual(rows, [["today", "shop", "Hi"], ["today", "you", "ch_removed"]]); assert.equal(v.act("save:b:pdf", "b").save, "pdf"); assert.equal(v.act("save:b:exe", "b").save, undefined);
 });
 test("every small picture has its name on the page", () => { const w = JSON.parse(readFileSync("../web/emulators/account-site/strings.en.json", "utf8")) as Record<string, unknown>, s = (w["texts"] ?? w) as Record<string, unknown>; for (const [id] of OC_SIGNS) assert.ok(s[`oc_e_${id}`], id); });
+test("a message in another language is read in one's own; a changed number is never shown", () => {
+  const v = view(); door = () => "We open at 8."; const r = v.read("m", "Nous ouvrons à 8 h.", "fr"); assert.equal(r.text, "We open at 8."); assert.ok(r.note.includes("oc:orig:m")); v.act("orig:m", "a"); assert.equal(v.read("m", "Nous ouvrons à 8 h.", "fr").text, "Nous ouvrons à 8 h.");
+  door = () => "We open at 9."; const bad = v.read("n", "Nous ouvrons à 8 h.", "fr"); assert.equal(bad.text, "Nous ouvrons à 8 h."); assert.ok(bad.note.includes("could_not_translate")); assert.deepEqual(v.read("k", "Hello", undefined), { text: "Hello", note: "" }); assert.equal(v.read("k", "Hello", "en").note, ""); door = null;
+});
+test("a bill offers Pay until the provider says it is paid", () => { const v = view(); assert.ok(v.billHtml("b", { amount: "18.50", what: "Bread", paid: false }).includes("oc:pay:b")); const p = v.billHtml("b", { amount: "18.50", what: "Bread", paid: true }); assert.ok(p.includes("oc_paid") && !p.includes("oc:pay")); });
+test("sharing a place needs the person's yes, has an end, and stops at once", async () => {
+  const v = view(); no = "blocked"; assert.equal(await v.share("a", "Shop", 15), ""); assert.equal(v.places.size, 0); no = ""; assert.equal(await v.share("a", "Shop", 17), "", "only the set times");
+  v.act("why:meeting", "a"); const id = await v.share("a", "Shop", 15); assert.ok(v.isShared(id)); assert.ok(v.placeHtml(id).includes("oc_here_who(Shop)")); const two = await v.share("a", "Shop", 60); assert.deepEqual([v.isShared(id), v.isShared(two)], [false, true], "one at a time"); v.act(`unshare:${two}`, "a"); assert.equal(v.isShared(two), false);
+  const three = await v.share("a", "Shop", 60); v.act("end:a", "a"); assert.equal(v.isShared(three), false); assert.ok(v.placeHtml(three).includes("oc_here_over"));
+});

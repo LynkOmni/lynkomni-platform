@@ -8,7 +8,7 @@ import { Branches, ChatPaths, openAtClose, week } from "../src/chatteam.js";
 import type { ChatPath } from "../src/chatteam.js";
 import { Agreements, RefundMirror, SharedBaskets, ShopRequests, zoneDayEnd } from "../src/chatdeal.js";
 import type { DeTerms } from "../src/chatdeal.js";
-import { Senders, closeBusiness, fairHour, scam, takeBack } from "../src/chattrust.js";
+import { Senders, closeBusiness, fairHour, scam, trTakeBack } from "../src/chattrust.js";
 import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { OfflineDesk } from "../src/chatreach.js";
@@ -46,7 +46,7 @@ test("answers written offline go, wait and settle the same questions", () => {
   }
 });
 test("taking back, linked senders and the day's limit agree", () => {
-  for (const c of V["take_back"] as unknown as Case<[TrMsg["kind"], number, string, boolean], string>[]) assert.equal(takeBack({ id: "m", by: "ana", kind: c.in[0], text: "x", at: 1000, removed: c.in[3] }, c.in[2], 1000 + c.in[1]).why ?? "", c.out);
+  for (const c of V["take_back"] as unknown as Case<[TrMsg["kind"], number, string, boolean], string>[]) assert.equal(trTakeBack({ id: "m", by: "ana", kind: c.in[0], text: "x", at: 1000, removed: c.in[3] }, c.in[2], 1000 + c.in[1]).why ?? "", c.out);
   for (const c of V["linked"] as unknown as { marks: Record<string, string[]>; out: string[] }[]) { const S = new Senders(); for (const [k, m] of Object.entries(c.marks)) S.add(k, m, 0); assert.deepEqual(S.linked("s0"), c.out); }
   const S = new Senders(); S.add("a", [], 0); for (const c of V["daily"] as unknown as { days: number; out: number | null }[]) assert.equal(S.daily("a", c.days * 1440), c.out);
 });

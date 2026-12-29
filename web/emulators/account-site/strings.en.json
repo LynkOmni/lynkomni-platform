@@ -705,5 +705,19 @@
  "oc_rate_2": "Bad",
  "oc_rate_3": "Okay",
  "oc_rate_4": "Good",
- "oc_rate_5": "Very good"
+ "oc_rate_5": "Very good",
+ "oc_here_who": "Only {name} sees where you are, and only until then.",
+ "oc_here_else": "You can also write where you are.",
+ "oc_translation": "Translation",
+ "oc_bill": "Invoice",
+ "oc_paid": "Paid",
+ "oc_here": "Share where I am",
+ "oc_until": "Shared until {time}",
+ "oc_here_stop": "Stop sharing",
+ "oc_here_over": "Sharing stopped",
+ "oc_w_delivery": "Delivery",
+ "oc_w_meeting": "Meeting",
+ "oc_w_shared_trip": "Trip",
+ "pc_card_invoice": "Invoice",
+ "pc_card_place": "Share where I am"
 }

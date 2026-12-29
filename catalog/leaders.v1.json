@@ -1515,14 +1515,14 @@
     },
     {
      "id": "own_chats",
-     "leader": "The customer's own chats: search, photos and files, small pictures, answer to one message, quick signs, marks, archive, delete, lock, end, rate, a copy (WhatsApp Business, Zendesk)",
+     "leader": "The customer's own chats: search, photos and files, small pictures, answer to one message, quick signs, marks, archive, delete, lock, end, rate, a copy, own language, a person, the writing sign, paying, sharing a place (WhatsApp Business, Zendesk)",
      "lynkomni": "The same on the account page, private to the person; where a photo was taken is removed before it is sent; a locked chat is left out of search and opens only after password, passkey or 2FA",
      "built": true,
      "where": "ts/src/ownchatview.ts, ts/src/chatown.ts"
     },
     {
      "id": "files_and_order",
-     "leader": "For the team: photos and files in an answer, small pictures, answer to one message, join two chats, own lists, save one chat, remove a sensitive part; for the customer: own language, paying, sharing a place, a guest's details",
+     "leader": "For the team: photos and files in an answer, small pictures, answer to one message, join two chats, own lists, save one chat, remove a sensitive part",
      "lynkomni": "Still to build, piece 3 of claude/lynkomni-options-lynkchat.md",
      "built": false,
      "build_in": "14",
@@ -1538,7 +1538,7 @@
     },
     {
      "id": "chat_button",
-     "leader": "The website button's picture, side and words, asking the name first, writing first, sending a message on",
+     "leader": "A guest's name, email, phone and privacy yes; the website button's picture, side and words, asking the name first, writing first, sending a message on",
      "lynkomni": "Still to build, piece 5",
      "built": false,
      "build_in": "14",

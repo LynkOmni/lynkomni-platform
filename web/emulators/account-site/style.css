@@ -235,3 +235,7 @@ button, input, select { font: inherit; color: inherit; }
 .oc-more { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 8px; }
 .oc-chat { display: grid; gap: 10px; margin-block-end: 14px; }
 .oc-find input { min-block-size: 48px; padding: 8px 12px; }
+.oc-bill { display: grid; gap: 6px; justify-items: start; }
+.oc-bill strong { display: inline-flex; align-items: center; gap: 6px; }
+.oc-sum { font: 700 18px/1.3 var(--font-heading); }
+.oc-notes { align-items: center; }
