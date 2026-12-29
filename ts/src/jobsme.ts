@@ -4,11 +4,12 @@
  *  Without internet the last seen jobs stay readable and an application waits on the phone, shown as queued. Words jo_ in web/jobs;
  *  acts jo:<what>:<id>; boxes jo:<name>. */
 import { JOBS } from "./jobs.generated.js";
-import type { JbApp, JbJob, JbKind, JbOffer, JbRes, LiveJobs } from "./jobslive.js";
+import type { JbApp, JbJob, JbOffer, JbRes, LiveJobs } from "./jobslive.js";
 import type { JsProfile, LiveSeek } from "./jobseek.js";
 import type { JwShift, JwTake, JwWork, LiveWork } from "./jobwork.js";
 import { juBtn, juCard, juP, juPay, juPlace, juRow } from "./jobsui.js";
 import type { JuLook } from "./jobsui.js";
+import { jfAlerts, jfAsked, jfBusiness, jfChoices, jfGuide, jfHidden, jfLook, jfRateWork, jfSame, jfWishDone, jfWished, jfWishes } from "./jobsfind.js";
 import type { JyTime } from "./jobsway.js";
 import { jnDraft } from "./jobsnote.js";
 import { noticeHtml } from "./errorbox.js";
@@ -21,6 +22,10 @@ export interface JmLook extends JuLook { km: (metres: number) => string;
   chip: (s: "queued" | "sent" | "confirmed") => string;
   /** Seconds the place is ahead of UTC: hours worked are typed in the place's own time. */
   ahead: number;
+  /** Pay as the person types it, in the money of the country they look in; whole numbers in any script; and a kept amount back as typed. */
+  currency: string; amount: (text: string, currency: string) => number | null; whole: (text: string) => number | null; typed: (minor: number, currency: string) => string;
+  /** Languages a person can add. */
+  langs: readonly string[];
   /** The country a new profile starts from; the person changes it. */
   here: string;
   /** How long the way to a job takes from the person's home, worked out on this device from LynkMap's roads; not there without them. */
@@ -31,9 +36,9 @@ export interface JmLook extends JuLook { km: (metres: number) => string;
   calendar?: (meet: string) => void; letter?: { state: (offer: string) => "none" | "waits" | "signed"; sign: (offer: string) => JbRes };
   /** The report form for this job, handed in by the page; empty while closed. */
   report?: (id: string) => string }
-export interface JmState { person: string; tab: JmTab; open: string; q: string; kind: string; remote: boolean; mine: boolean; map: boolean; only: string[]; way: string; answers: Record<string, string>; read: boolean; missing: string[]; more: string; words: string; to: string; days: string; pick: string[]; hours: { from: string; to: string };
+export interface JmState { person: string; tab: JmTab; open: string; q: string; kind: string; remote: boolean; mine: boolean; map: boolean; only: string[]; /** Choices for finding work, each as typed. */ f: Record<string, string>; /** The business whose page is open. */ biz: string; stars: number; said: string; bid: string; way: string; answers: Record<string, string>; read: boolean; missing: string[]; more: string; words: string; to: string; days: string; pick: string[]; hours: { from: string; to: string };
   note: { ok: boolean; key: string } | null; queue: { job: string; answers: Record<string, string>; read: string | null }[] }
-export const newJmState = (person: string, tab: JmTab = "find"): JmState => ({ person, tab, open: "", q: "", kind: "", remote: false, mine: false, map: false, only: [], way: "", answers: {}, read: false, missing: [], more: "", words: "", to: "", days: "14", pick: [], hours: { from: "", to: "" }, note: null, queue: [] });
+export const newJmState = (person: string, tab: JmTab = "find"): JmState => ({ person, tab, open: "", q: "", kind: "", remote: false, mine: false, map: false, only: [], f: {}, biz: "", stars: 0, said: "", bid: "", way: "", answers: {}, read: false, missing: [], more: "", words: "", to: "", days: "14", pick: [], hours: { from: "", to: "" }, note: null, queue: [] });
 export interface JmEngines { H: LiveJobs; S: LiveSeek; W: LiveWork }
 
 const jmBtn = juBtn, jmP = juP, jmRow = juRow, jmCard = juCard, jmPay = juPay, jmPlace = juPlace;
@@ -46,30 +51,31 @@ function jmJobCard(L: JmLook, E: JmEngines, st: JmState, id: string, far: number
   const j = E.H.job(id)!, f = E.S.fit(st.person, id), saved = E.S.saved.some((s) => s.person === st.person && s.job === id), sent = E.H.apps.some((a) => a.job === id && a.person === st.person && a.end !== "withdrawn");
   return jmCard(`${featured ? jmP(L, L.t("jo_featured"), "jo-tag") : ""}<h3 data-names="off" dir="auto">${L.esc(j.title)}</h3><p>${jmOrg(L, E, j)}</p><p class="jo-pay">${L.esc(jmPay(L, j))}</p>${jmP(L, [jmPlace(L, j), ...(far !== null ? [L.km(far)] : []), L.t(`jo_k_${j.kind}`)].join(" · "))}
     ${f && j.must.length ? jmP(L, f.missing.length ? L.t("jo_have_of", { n: L.num(f.has.length), of: L.num(j.must.length) }) : L.t("jo_have_all"), "") : ""}${jmP(L, L.t("jo_until", { day: L.date(j.last) }))}
-    ${jmRow([jmBtn(L, `jo:job:${id}`, sent ? "jo_see" : "jo_look", "jo-main", j.title), jmBtn(L, `jo:save:${id}`, saved ? "jo_unsave" : "jo_save", "", j.title)])}`);
+    ${jmRow([jmBtn(L, `jo:job:${id}`, sent ? "jo_see" : "jo_look", "jo-main", j.title), jmBtn(L, `jo:save:${id}`, saved ? "jo_unsave" : "jo_save", "", j.title), ...(sent ? [] : [jmBtn(L, `jo:hide:${id}`, "jf_hide", "", j.title)])])}`);
 }
 
 function jmFind(L: JmLook, E: JmEngines, st: JmState): string {
-  const used = [...new Set(E.H.jobs.filter((j) => E.S.open(j, st.person)).map((j) => j.kind))], kinds = menuOrder(used.map((k) => ({ id: k as string, label: L.t(`jo_k_${k}`) })), L.lang), p = E.S.profile(st.person);
-  const r = E.S.find({ words: st.q, ...(st.kind ? { kinds: [st.kind as JbKind] } : {}), remote: st.remote, near: p?.spot ?? null }, st.person), kept = E.S.saved.filter((s) => s.person === st.person).map((s) => s.job), me = E.S.forMe(st.person), list = r.jobs.filter((x) => (!st.mine || kept.includes(x.id)) && (!st.only.length || st.only.includes(x.id))), plain = !st.q && !st.kind && !st.remote && !st.mine && !st.only.length;
-  const alert = E.S.alerts.find((a) => a.person === st.person && (a.look.words ?? "") === st.q && (a.look.kinds?.[0] ?? "") === st.kind && !!a.look.remote === st.remote);
+  const used = [...new Set(E.H.jobs.filter((j) => E.S.open(j, st.person)).map((j) => j.kind))], kinds = menuOrder(used.map((k) => ({ id: k as string, label: L.t(`jo_k_${k}`) })), L.lang);
+  const want = jfLook(L, E, st), r = E.S.find(want, st.person), kept = E.S.saved.filter((s) => s.person === st.person).map((s) => s.job), me = E.S.forMe(st.person), list = r.jobs.filter((x) => (!st.mine || kept.includes(x.id)) && (!st.only.length || st.only.includes(x.id))), plain = Object.keys(want).every((k) => k === "near" || !want[k as keyof typeof want]) && !st.mine && !st.only.length;
+  const alert = E.S.alerts.find((a) => a.person === st.person && jfSame(a, want));
   return `${jmP(L, L.t("jo_free"), "")}<label class="jo-field" for="joQ"><span>${L.esc(L.t("jo_search"))}</span><input id="joQ" type="search" data-in="jo:q" data-recents="jobs" value="${L.esc(st.q)}" placeholder="${L.esc(L.t("jo_search_hint"))}" autocomplete="off"></label>
     <label class="jo-field" for="joKind"><span>${L.esc(L.t("jo_kind"))}</span><select id="joKind" data-in="jo:kind"><option value="">${L.esc(L.t("jo_any"))}</option>${kinds.map((k) => `<option value="${k.id}"${k.id === st.kind ? " selected" : ""}>${L.esc(k.label)}</option>`).join("")}</select></label>
-    <label class="jo-tick"><input type="checkbox" data-in="jo:remote"${st.remote ? " checked" : ""}><span>${L.esc(L.t("jo_w_remote"))}</span></label><label class="jo-tick"><input type="checkbox" data-in="jo:mine"${st.mine ? " checked" : ""}><span>${L.esc(L.t("jo_only_saved"))}</span></label>
+    <label class="jo-tick"><input type="checkbox" data-in="jo:remote"${st.remote ? " checked" : ""}><span>${L.esc(L.t("jo_w_remote"))}</span></label><label class="jo-tick"><input type="checkbox" data-in="jo:mine"${st.mine ? " checked" : ""}><span>${L.esc(L.t("jo_only_saved"))}</span></label>${jfChoices(L, E, st)}
     ${plain && me.length ? `<h2>${L.esc(L.t("jo_for_you"))}</h2>${jmP(L, L.t("jo_for_you_why"))}${me.slice(0, 3).map((id) => jmJobCard(L, E, st, id, E.S.fit(st.person, id)?.far ?? null)).join("")}` : ""}
     ${L.map?.any() ? jmRow([jmBtn(L, "jo:map", st.map ? "jo_map_hide" : "jo_map_show")]) + (st.map ? `<section aria-label="${L.esc(L.t("jo_map"))}">${L.map.list()}</section>` : "") : ""}
     <h2>${L.esc(L.t("jo_found", { n: L.num(list.length) }))}</h2>${list.length ? `${plain ? r.featured.filter((id) => !me.slice(0, 3).includes(id)).map((id) => jmJobCard(L, E, st, id, null, true)).join("") : ""}${list.filter((x) => !plain || (!r.featured.includes(x.id) && !me.slice(0, 3).includes(x.id))).map((x) => jmJobCard(L, E, st, x.id, x.far)).join("")}` : jmEmpty(L, "jo_none_found", "jo:clear", "jo_clear")}
-    ${plain ? "" : jmCard(alert ? jmP(L, L.t("jo_alert_on"), "") + jmRow([jmBtn(L, `jo:unalert:${alert.id}`, "jo_alert_stop")]) : jmP(L, L.t("jo_alert_why"), "") + jmRow([jmBtn(L, "jo:alert", "jo_alert")]))}`;
+    ${plain ? "" : jmCard(alert ? jmP(L, L.t("jo_alert_on"), "") + jmRow([jmBtn(L, `jo:unalert:${alert.id}`, "jo_alert_stop")]) : jmP(L, L.t("jo_alert_why"), "") + jmRow([jmBtn(L, "jo:alert", "jo_alert")]))}${jfHidden(L, E, st)}${jfAlerts(L, E, st)}`;
 }
 
 function jmJob(L: JmLook, E: JmEngines, st: JmState): string {
   const j = E.H.job(st.open)!, f = E.S.fit(st.person, j.id), a = E.H.apps.find((x) => x.job === j.id && x.person === st.person && x.end !== "withdrawn"), waits = st.queue.some((q) => q.job === j.id), shut = E.H.shut(st.person, j.id, E.S.profile(st.person)?.worksAt ?? null), rate = E.H.answerRate(j.org), stars = E.S.rating(j.org), g = E.S.gives(st.person);
   const list = (key: string, xs: string[]): string => (xs.length ? `<h3>${L.esc(L.t(key))}</h3><ul class="jo-list" data-names="off">${xs.map((x) => `<li><bdi>${L.esc(x)}</bdi></li>`).join("")}</ul>` : "");
   const head = `${jmRow([jmBtn(L, "jo:back", "jo_back")])}${jmCard(`<h2 data-names="off" dir="auto">${L.esc(j.title)}</h2><p>${jmOrg(L, E, j)}</p>${j.client ? jmP(L, L.t("jo_client", { name: j.client }), "") : ""}<p class="jo-pay">${L.esc(jmPay(L, j))}</p>${jmP(L, [jmPlace(L, j), L.t(`jo_k_${j.kind}`), ...(j.hours !== null ? [L.t("jo_hours_week", { n: L.num(j.hours) })] : [])].join(" · "))}<p data-names="off" dir="auto">${L.esc(j.words)}</p>${j.start ? jmP(L, L.t("jo_starts", { day: L.date(j.start) }), "") : ""}${jmP(L, L.t("jo_until", { day: L.date(j.last) }), "")}
-    ${rate !== null ? jmP(L, L.t("jo_answers_rate", { n: L.num(rate) }), "") : ""}${stars ? jmP(L, L.t("jo_stars", { n: L.num(stars.all / 100), of: L.num(stars.from) }), "") : ""}`)}`;
+    ${rate !== null ? jmP(L, L.t("jo_answers_rate", { n: L.num(rate) }), "") : ""}${stars ? jmP(L, L.t("jo_stars", { n: L.num(stars.all / 100), of: L.num(stars.from) }), "") : ""}${jmRow([jmBtn(L, `jo:biz:${j.org}`, "jf_biz", "", E.H.org(j.org)!.name)])}`)}`;
   const why = f ? jmCard(`<h2>${L.esc(L.t("jo_fit"))}</h2>${list("jo_have", f.has.map((x) => (f.proved.includes(x) ? `${x} · ${L.t("jo_proved")}` : x)))}${list("jo_missing", f.missing)}${list("jo_nice", f.nice)}${list("jo_fits", f.fits.map((x) => L.t(`jo_f_${x}`)))}${list("jo_not_fits", f.not.map((x) => L.t(`jo_f_${x}`)))}${jmP(L, L.t("jo_fit_rule"))}`) : "";
   const go = L.way?.(j) ?? [], now = go.find((x) => x.way === st.way) ?? go[0], way = go.length ? jmCard(`<h2>${L.esc(L.t("jo_go"))}</h2><div class="jo-btns" role="group" aria-label="${L.esc(L.t("jo_go"))}">${go.map((x) => `<button type="button" data-act="jo:way:${x.way}" aria-pressed="${x === now}">${L.esc(L.t(`jo_go_${x.way}`))}: ${L.esc(L.t("jo_go_min", { n: L.num(x.minutes) }))}</button>`).join("")}</div>${L.map ? L.map.way() : ""}${jmP(L, L.t("jo_go_rule"))}`) : "";
   const abroad = j.abroad ? jmCard(`<h2>${L.esc(L.t("jo_abroad"))}</h2>${JOBS.abroad.must_say.map((k) => `<h3>${L.esc(L.t(`jo_ab_${k}`))}</h3><p data-names="off" dir="auto">${L.esc(j.abroad!.says[k] ?? "")}</p>`).join("")}<label class="jo-tick"><input type="checkbox" id="joRead" data-in="jo:read"${st.read ? " checked" : ""}><span>${L.esc(L.t("jo_ab_read"))}</span></label>`) : "";
+  const guide = jfGuide(L, E, j);
   if (a) return head + jmApp(L, E, st, a) + (a.end ? "" : way) + jmReport(L, j.id);
   if (waits) return head + jmCard(`<p>${L.chip("queued")}</p>${jmP(L, L.t("jo_waits"), "")}${jmRow([jmBtn(L, `jo:unqueue:${j.id}`, "jo_withdraw")])}`);
   if (shut) return head + jmCard(jmP(L, L.t(shut === "staff_first" ? "jo_staff_first" : "jo_closed"), "")) + jmReport(L, j.id);
@@ -77,7 +83,7 @@ function jmJob(L: JmLook, E: JmEngines, st: JmState): string {
     return q.kind === "yes_no" || q.kind === "choice" ? `<label class="jo-field" for="${id}"><span data-names="off" dir="auto">${L.esc(q.text)}</span><select id="${id}" data-in="jo:a:${L.esc(q.id)}"><option value="">${L.esc(L.t("jo_choose"))}</option>${opts.map(([k, w]) => `<option value="${L.esc(k!)}"${k === v ? " selected" : ""}>${L.esc(w!)}</option>`).join("")}</select></label>` : `<label class="jo-field" for="${id}"><span data-names="off" dir="auto">${L.esc(q.text)}</span><input id="${id}" data-in="jo:a:${L.esc(q.id)}"${q.kind === "number" ? ' inputmode="numeric"' : ""} value="${L.esc(v)}" placeholder="${L.esc(L.t(q.kind === "number" ? "jo_number_hint" : "jo_answer_hint"))}" autocomplete="off"></label>`; }).join("");
   const goes = g ? `<h3>${L.esc(L.t("jo_goes"))}</h3><ul class="jo-list" data-names="off">${[g.name, ...(g.school ? [g.school] : []), g.skills.join(", "), g.langs.map((x) => L.language(x)).join(", "), g.note].filter(Boolean).map((x) => `<li><bdi>${L.esc(x)}</bdi></li>`).join("")}</ul>${j.blind ? jmP(L, L.t("jo_blind")) : ""}` : jmP(L, L.t("jo_no_profile"), "");
   const miss = st.missing.map((id) => (id === "read" ? { id: "joRead", label: L.t("jo_abroad"), text: L.t("jo_ab_read") } : { id: `joA_${id}`, label: (j.asks.find((q) => q.id === id)?.text ?? "").replace(/[?？؟:.;]+\s*$/, ""), text: L.t("jo_answer_first") }));
-  return head + why + way + abroad + jmCard(`<h2>${L.esc(L.t("jo_apply"))}</h2>${asks}${goes}${miss.length ? sendListHtml(L.t, miss) : ""}${jmRow([g ? jmBtn(L, "jo:apply", "jo_send", "jo-main") : jmBtn(L, "jo:tab:me", "jo_tab_me", "jo-main")])}${jmP(L, L.t("jo_due", { n: L.num(E.H.org(j.org)!.answerDays) }))}`) + jmReport(L, j.id);
+  return head + why + way + guide + abroad + jmCard(`<h2>${L.esc(L.t("jo_apply"))}</h2>${asks}${goes}${miss.length ? sendListHtml(L.t, miss) : ""}${jmRow([g ? jmBtn(L, "jo:apply", "jo_send", "jo-main") : jmBtn(L, "jo:tab:me", "jo_tab_me", "jo-main")])}${jmP(L, L.t("jo_due", { n: L.num(E.H.org(j.org)!.answerDays) }))}`) + jmCard(jmRow([jmBtn(L, `jo:hide:${j.id}`, "jf_hide", "", j.title)]) + jmP(L, L.t("jf_hide_why"))) + jmReport(L, j.id);
 }
 const jmReport = (L: JmLook, id: string): string => (L.report ? L.report(id) || jmRow([jmBtn(L, `jo:report:${id}`, "jo_report")]) : "");
 
@@ -114,13 +120,14 @@ function jmTake(L: JmLook, E: JmEngines, st: JmState, s: JwShift, k: JwTake): st
 function jmDeal(L: JmLook, E: JmEngines, st: JmState, w: JwWork): string {
   const me = w.worker === st.person, sums = E.W.sums(w.id), cur = w.terms.currency;
   return jmCard(`<h3 data-names="off" dir="auto">${L.esc(w.terms.what)}</h3><p>${L.esc(L.t("jo_whole", { pay: L.money(sums.whole, cur) }))}</p>${w.state === "asked" ? (w.yes[me ? "worker" : "client"] === w.version ? jmP(L, L.t("jo_other_yes"), "") : jmRow([jmBtn(L, `jo:agree:${w.id}:${w.version}`, "jo_agree", "jo-main", w.terms.what)])) : ""}
-    <ul class="jo-parts">${w.miles.map((m, i) => `<li><strong data-names="off" dir="auto">${L.esc(m.name)}</strong><span>${L.esc(L.money(m.amount, cur))} · ${L.esc(L.t(m.asked ? "jo_m_asked" : `jo_m_${m.state}`))}</span>${m.due ? `<span class="jo-note">${L.esc(L.t("jo_until", { day: L.date(m.due) }))}</span>` : ""}${me && !m.asked && (m.state === "held" || m.state === "changes") ? `${jmBox(L, `joN${w.id}${i}`, "jo_deliver_note", `note:${w.id}:${i}`, st.more === `${w.id}:${i}` ? st.words : "", L.t("jo_deliver_hint"), true)}${jmRow([jmBtn(L, `jo:deliver:${w.id}:${i}`, "jo_deliver", "jo-main", m.name)])}` : ""}${me && !m.asked && m.state === "delivered" ? jmRow([jmBtn(L, `jo:argue:${w.id}:${i}`, "jo_argue", "", m.name)]) : ""}</li>`).join("")}</ul>${jmP(L, L.t("jo_held_rule"))}`);
+    <ul class="jo-parts">${w.miles.map((m, i) => `<li><strong data-names="off" dir="auto">${L.esc(m.name)}</strong><span>${L.esc(L.money(m.amount, cur))} · ${L.esc(L.t(m.asked ? "jo_m_asked" : `jo_m_${m.state}`))}</span>${m.due ? `<span class="jo-note">${L.esc(L.t("jo_until", { day: L.date(m.due) }))}</span>` : ""}${me && !m.asked && (m.state === "held" || m.state === "changes") ? `${jmBox(L, `joN${w.id}${i}`, "jo_deliver_note", `note:${w.id}:${i}`, st.more === `${w.id}:${i}` ? st.words : "", L.t("jo_deliver_hint"), true)}${jmRow([jmBtn(L, `jo:deliver:${w.id}:${i}`, "jo_deliver", "jo-main", m.name)])}` : ""}${me && !m.asked && m.state === "delivered" ? jmRow([jmBtn(L, `jo:argue:${w.id}:${i}`, "jo_argue", "", m.name)]) : ""}</li>`).join("")}</ul>${jmP(L, L.t("jo_held_rule"))}${jfRateWork(L, E, st, w)}`);
 }
 function jmWork(L: JmLook, E: JmEngines, st: JmState): string {
   const mine = E.W.takes.filter((k) => k.person === st.person && k.state !== "back").map((k) => ({ k, s: E.W.shifts.find((s) => s.id === k.shift)! })).sort((a, b) => a.s.from - b.s.from), now = E.H.now();
   const free = E.W.shifts.filter((s) => s.off === null && s.from > now && !mine.some((x) => x.s.id === s.id) && E.W.takes.filter((k) => k.shift === s.id && !["back", "off"].includes(k.state)).length < s.places), deals = E.W.works.filter((w) => w.worker === st.person || w.client === st.person);
   return `<h2>${L.esc(L.t("jo_my_shifts"))}</h2>${mine.length ? mine.map(({ k, s }) => jmTake(L, E, st, s, k)).join("") : jmP(L, L.t("jo_shifts_none"), "")}
     <h2>${L.esc(L.t("jo_shifts_free"))}</h2>${free.length ? free.map((s) => jmCard(`${jmShiftLine(L, E, s)}${jmRow([jmBtn(L, `jo:take:${s.id}`, "jo_take", "jo-main", s.what)])}`)).join("") : jmP(L, L.t("jo_shifts_none_free"), "")}
+    ${jfAsked(L, E, st)}
     ${deals.length ? `<h2>${L.esc(L.t("jo_freelance"))}</h2>${deals.map((w) => jmDeal(L, E, st, w)).join("")}` : ""}`;
 }
 
@@ -138,22 +145,25 @@ function jmMe(L: JmLook, E: JmEngines, st: JmState): string {
   const draft = st.more === "note" ? jnDraft(L, E.H, E.S, st.person, { skills: jmSkills(v("skills")), langs: p?.langs ?? [] }) : "";
   const help = draft ? `<div class="jo-help" role="status"><strong>${L.esc(L.t("jh_by"))}</strong><p data-names="off" dir="auto">${L.esc(draft)}</p>${jmP(L, L.t("jh_me_from"))}${jmRow([jmBtn(L, "jo:usenote", "jh_use", "jo-main"), jmBtn(L, "jo:more:", "jh_leave")])}</div>` : `${st.more === "note" ? noticeHtml(L.t, { level: "info", text: L.t("jh_me_first") }) : ""}${jmRow([jmBtn(L, "jo:more:note", "jh_write")])}`;
   return `${notes.map((n) => jmCard(`<p><strong><bdi data-names="off">${L.esc(E.H.org(n.org)!.name)}</bdi></strong></p><p data-names="off" dir="auto">${L.esc(n.words)}</p>${jmP(L, L.t("jo_ask_rule"))}${jmRow([jmBtn(L, `jo:say:${n.id}:yes`, "jo_say_yes", "jo-main"), jmBtn(L, `jo:say:${n.id}:no`, "jo_say_no")])}`)).join("")}
-    ${jmCard(`${JM_FIELDS.map(([k, key]) => jmBox(L, `joM_${k}`, key, `me:${k}`, v(k), L.t(`${key}_hint`), k === "note")).join("")}${help}<label class="jo-field" for="joOpen"><span>${L.esc(L.t("jo_me_open"))}</span><select id="joOpen" data-in="jo:me:open">${JOBS.seeker.open_to.map((o) => `<option value="${o}"${o === open ? " selected" : ""}>${L.esc(L.t(`jo_o_${o}`))}</option>`).join("")}</select></label>${jmP(L, L.t("jo_me_rule"))}${jmRow([jmBtn(L, "jo:keepme", "jo_keep_changes", "jo-main")])}`)}
+    ${jmCard(`${JM_FIELDS.map(([k, key]) => jmBox(L, `joM_${k}`, key, `me:${k}`, v(k), L.t(`${key}_hint`), k === "note")).join("")}${help}<label class="jo-field" for="joOpen"><span>${L.esc(L.t("jo_me_open"))}</span><select id="joOpen" data-in="jo:me:open">${JOBS.seeker.open_to.map((o) => `<option value="${o}"${o === open ? " selected" : ""}>${L.esc(L.t(`jo_o_${o}`))}</option>`).join("")}</select></label>${jmP(L, L.t("jo_me_rule"))}${jmRow([jmBtn(L, "jo:keepme", "jo_keep_changes", "jo-main")])}`)}${jfWishes(L, E, st)}
     ${p ? jmCard(`${jmP(L, L.t("jo_forget_why"), "")}${st.more === "forget" ? jmRow([jmBtn(L, "jo:forget", "jo_forget_yes", "jo-danger"), jmBtn(L, "jo:more:", "jo_back")]) : jmRow([jmBtn(L, "jo:more:forget", "jo_forget")])}`) : ""}`;
 }
 
 export function jobsMeHtml(L: JmLook, E: JmEngines, st: JmState): string {
   const tabs = `<nav class="jo-tabs" aria-label="${L.esc(L.t("jo_title"))}" data-order="fixed" data-why="most_used">${JM_TABS.map((k) => `<button type="button" data-act="jo:tab:${k}" aria-current="${k === st.tab ? "page" : "false"}">${L.esc(L.t(`jo_tab_${k}`))}</button>`).join("")}</nav>`;
   const said = st.note ? noticeHtml(L.t, st.note.ok ? { level: "success", text: L.t(st.note.key) } : { level: "error", text: L.t(st.note.key), how: L.t(L.online ? "jo_how" : "jo_how_offline") }) : "", off = L.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("jo_offline") });
-  const body = st.open && E.H.job(st.open) ? jmJob(L, E, st) : { find: jmFind, apps: jmApps, work: jmWork, passport: jmPassport, me: jmMe }[st.tab](L, E, st);
+  const body = st.open && E.H.job(st.open) ? jmJob(L, E, st) : st.biz && E.H.org(st.biz) ? jfBusiness(L, E, st, (id) => jmJobCard(L, E, st, id, E.S.fit(st.person, id)?.far ?? null)) : { find: jmFind, apps: jmApps, work: jmWork, passport: jmPassport, me: jmMe }[st.tab](L, E, st);
   return `<div class="jo">${tabs}${off}${said}${body}</div>`;
 }
 
 /** Why something was refused, in the person's own words; anything else is said plainly as not possible now. */
-const JM_WHY: Record<string, string> = { closed: "jo_x_closed", gone: "jo_x_closed", full: "jo_x_full", busy: "jo_x_busy", rest: "jo_x_rest", too_late: "jo_x_late", twice: "jo_x_twice", contact: "jo_x_contact", times: "jo_x_times", words: "jo_x_words", days: "jo_x_days", what: "jo_x_what", name: "jo_x_name", expired: "jo_x_expired", changed: "jo_x_changed", too_many: "jo_x_many" };
+const JM_WHY: Record<string, string> = { closed: "jo_x_closed", gone: "jo_x_closed", full: "jo_x_full", busy: "jo_x_busy", rest: "jo_x_rest", too_late: "jo_x_late", twice: "jo_x_twice", contact: "jo_x_contact", times: "jo_x_times", words: "jo_x_words", days: "jo_x_days", what: "jo_x_what", name: "jo_x_name", expired: "jo_x_expired", changed: "jo_x_changed", too_many: "jo_x_many", marks: "jf_x_stars", amount: "jf_x_amount", no_profile: "jf_x_profile" };
 export function jobsMeInput(st: JmState, box: string, value: string, checked: boolean): boolean {
   if (!box.startsWith("jo:")) return false; const [, k = "", id = "", i = ""] = box.split(":");
   if (["q", "kind", "remote", "mine"].includes(k)) st.only = [];
+  if (k === "f") { st.f[id] = /^(checked|permit|today)$/.test(id) ? (checked ? "1" : "") : value; st.only = []; return id === "sort"; }
+  if (k === "wish") { const now = (st.answers[`me:${id}`] ?? i).split(",").filter(Boolean); if (value) st.answers[`me:${id}`] = [...new Set([...now, value])].join(); return true; }
+  if (k === "me" && (id === "remote" || id === "may")) { st.answers[`me:${id}`] = checked ? "1" : ""; return false; } if (k === "said") { st.said = value; return false; } if (k === "bid") { st.bid = value; return false; }
   if (k === "q") st.q = value; else if (k === "kind") st.kind = value; else if (k === "remote") st.remote = checked; else if (k === "mine") st.mine = checked; else if (k === "read") st.read = checked; else if (k === "words") st.words = value; else if (k === "to") st.to = value; else if (k === "days") st.days = value; else if (k === "hf") st.hours.from = value; else if (k === "ht") st.hours.to = value;
   else if (k === "a") st.answers[id] = value; else if (k === "me") st.answers[`me:${id}`] = value; else if (k === "note") { st.more = `${id}:${i}`; st.words = value; } else if (k === "line") st.pick = checked ? [...new Set([...st.pick, id])] : st.pick.filter((x) => x !== id); else if (k === "share") st.pick = checked ? [...st.pick, "share"] : st.pick.filter((x) => x !== "share"); else return false;
   return ["kind", "remote", "mine", "line"].includes(k);   // typing never redraws
@@ -170,9 +180,15 @@ export function jobsMeAct(L: JmLook, E: JmEngines, st: JmState, act: string): bo
   if (k === "map") { st.map = !st.map; st.only = []; return true; } if (k === "way") { st.way = id; return true; }
   if (k === "spot") { const ids = id.split("+"); if (ids.length === 1) { if (st.open !== ids[0]) { st.answers = {}; st.read = false; st.missing = []; } st.open = ids[0]!; } else st.only = ids.join() === st.only.join() ? [] : ids; return true; }
   if (k === "cal") { L.calendar?.(id); return false; } if (k === "letter") { st.more = `letter:${id}`; return true; } if (k === "sign") { if (net() && L.letter) go(L.letter.sign(id), "jo_signed"); return true; }
-  if (k === "tab") { st.tab = (JM_TABS as readonly string[]).includes(id) ? (id as JmTab) : "find"; st.open = ""; st.more = ""; st.missing = []; } else if (k === "job") { if (st.open !== id) { st.answers = {}; st.read = false; st.missing = []; } st.open = id; } else if (k === "back") { st.open = ""; st.missing = []; }
-  else if (k === "clear") { st.q = ""; st.kind = ""; st.remote = false; st.mine = false; st.only = []; } else if (k === "save") E.S.save(me, id, !E.S.saved.some((s) => s.person === me && s.job === id)); else if (k === "more") { st.more = id; st.words = ""; }
-  else if (k === "alert") { if (net()) go(E.S.alert(me, { words: st.q, ...(st.kind ? { kinds: [st.kind as JbKind] } : {}), remote: st.remote }), "jo_alert_on"); } else if (k === "unalert") E.S.stop(me, id);
+  if (k === "tab") { st.biz = ""; st.tab = (JM_TABS as readonly string[]).includes(id) ? (id as JmTab) : "find"; st.open = ""; st.more = ""; st.missing = []; } else if (k === "job") { if (st.open !== id) { st.answers = {}; st.read = false; st.missing = []; } st.open = id; } else if (k === "back") { if (st.open) st.open = ""; else st.biz = ""; st.missing = []; } else if (k === "biz") { st.biz = id; st.open = ""; st.stars = 0; st.said = ""; }
+  else if (k === "choices") st.f["open"] = st.f["open"] ? "" : "1"; else if (k === "show") st.f["open"] = ""; else if (k === "off") { st.only = []; if (id === "q") st.q = ""; else if (id === "kind") st.kind = ""; else if (id === "remote") st.remote = false; else st.f[id] = ""; }
+  else if (k === "hide" || k === "unhide") { E.S.hide(me, id, k === "hide"); if (k === "hide") { if (st.open === id) st.open = ""; st.note = { ok: true, key: "jf_hidden_now" }; } } else if (k === "never") go(E.S.never(me, id, i === "1"), i === "1" ? "jf_never_now" : "jo_kept");
+  else if (k === "often") { if (net()) E.S.often(me, id, i as "day" | "week"); } else if (k === "stars") st.stars = Number(id); else if (k === "rate" || k === "ratework") { if (net()) { const r = k === "rate" ? E.S.rate(me, id, st.stars, st.said) : E.W.rate(me, id, st.stars, st.said); go(r, "jf_rated"); if (r.ok) { st.stars = 0; st.said = ""; } } }
+  else if (k === "tobid") { st.more = `bid:${id}`; st.words = ""; st.bid = ""; } else if (k === "bid") { if (net()) { const b = E.W.briefs.find((x) => x.id === id), r = b ? E.W.bid(me, id, L.amount(st.bid, b.currency) ?? 0, st.words) : ({ ok: false, why: "gone" } as JbRes); go(r, "jf_bid_sent"); if (r.ok) st.bid = ""; } }
+  else if (k === "unkind" || k === "unlang") { const p = E.S.profile(me), n = k === "unkind" ? "kinds" : "langs", now = (st.answers[`me:${n}`] ?? p?.[n].join() ?? "").split(",").filter((x) => x && x !== id); st.answers[`me:${n}`] = now.join(); }
+  else if (k === "keepwish") { const p = E.S.profile(me), w = p && jfWished(L, st, p); if (net()) { if (!p) st.note = { ok: false, key: "jf_x_profile" }; else if (!w) st.note = { ok: false, key: "jf_x_amount" }; else { const r = E.S.keep(w); go(r, "jo_kept"); if (r.ok) jfWishDone(st); } } }
+  else if (k === "clear") { st.q = ""; st.kind = ""; st.remote = false; st.mine = false; st.only = []; st.f = {}; } else if (k === "save") E.S.save(me, id, !E.S.saved.some((s) => s.person === me && s.job === id)); else if (k === "more") { st.more = id; st.words = ""; }
+  else if (k === "alert") { if (net()) go(E.S.alert(me, jfLook(L, E, st)), "jo_alert_on"); } else if (k === "unalert") E.S.stop(me, id);
   else if (k === "apply") {
     const j = E.H.job(st.open); if (!j) return true; const bad = j.asks.filter((q) => { const v = (st.answers[q.id] ?? "").trim(); return !v || (q.kind === "number" && !/^\d{1,9}$/.test(v)); }).map((q) => q.id); st.missing = [...(j.abroad && !st.read ? ["read"] : []), ...bad]; if (st.missing.length) return true;
     const answers = Object.fromEntries(j.asks.map((q) => [q.id, st.answers[q.id]!.trim()])), read = j.abroad ? j.abroad.lang : null; if (!L.online) { st.queue.push({ job: j.id, answers, read }); return true; }

@@ -306,7 +306,7 @@ def language_packs(emulator):
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder in (os.path.join("web", "jobs"), os.path.join("web", "jobhelp")):   # LynkJobs' pages share these words: each carries only those its own code names, whole or by their beginning (`jo_k_${kind}`)
             import re
-            whole, begins = imported_literals(emulator), tuple(set(re.findall(r"`(j[oh]_[a-z0-9_]*)\$\{", imported_sources(emulator))) | set(re.findall(r'"(jo_[a-z0-9]+_)"', imported_sources(emulator))))
+            whole, begins = imported_literals(emulator), tuple(set(re.findall(r"`(j[ohf]_[a-z0-9_]*)\$\{", imported_sources(emulator))) | set(re.findall(r'"(j[of]_[a-z0-9]+_)"', imported_sources(emulator))))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in whole or (begins and k.startswith(begins)) or (k.endswith("_hint") and k[:-5] in whole)}} for lang, v in shared.items()}
         if folder.endswith("blog"):   # LynkBlog's pages carry the blog's words, Saved posts (ts/src/savedposts.ts) only its own: neither carries the other's (size budget)
             texts = shared.get("en", {}).get("texts", {})

@@ -15,7 +15,7 @@ import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { sampleRate } from "../../../ts/src/samplefx.js";
-import { jobSample, jobSampleOffer, JB_ME } from "../../../ts/src/jobsample.js";
+import { jobSample, jobSampleMore, jobSampleOffer, JB_ME } from "../../../ts/src/jobsample.js";
 import type { JbSample } from "../../../ts/src/jobsample.js";
 import { jobsMeAct, jobsMeHtml, jobsMeInput, jobsMeOnline, newJmState } from "../../../ts/src/jobsme.js";
 import type { JmLook } from "../../../ts/src/jobsme.js";
@@ -23,13 +23,15 @@ import { mwCountry, mwLand } from "../../../ts/src/mapworld.js";
 import { JobMap } from "../../../ts/src/jobsmap.js";
 import { jobCalendar, jobCalendarKeep, jobWay } from "../../../ts/src/jobsway.js";
 import type { JyTime } from "../../../ts/src/jobsway.js";
-import type { JbJob, JbKind } from "../../../ts/src/jobslive.js";
+import type { JbJob } from "../../../ts/src/jobslive.js";
+import { jfLook } from "../../../ts/src/jobsfind.js";
+import { ckParseAmount } from "../../../ts/src/checkout.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ReportHost } from "../../../ts/src/reportform.js";
 
 declare const DATA: Build & { jobsShareBp: number };
-const STAGES = ["find", "jobs_map", "job_open", "apply_missing", "work_abroad", "applications", "interview_time", "interview_set", "offer", "offer_letter", "not_chosen", "work", "passport", "profile", "profile_help", "no_profile", "waits_offline"] as const;
+const STAGES = ["find", "find_choices", "jobs_map", "job_open", "business", "apply_missing", "work_abroad", "applications", "interview_time", "interview_set", "offer", "offer_letter", "not_chosen", "work", "passport", "profile", "profile_help", "no_profile", "waits_offline"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "find", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -46,7 +48,7 @@ function amounts(): { currency: string; amt: (cents: number) => number } {
   const cur = C.pack().currency, r = cur === "USD" ? null : sampleRate("USD", cur, digits); if (!r) return { currency: "USD", amt: (c) => c };
   return { currency: cur, amt: (c) => { const n = Math.floor((c * r[0] * 2 + r[1]) / (r[1] * 2)), step = 10 ** Math.max(0, String(n).length - 2); return Math.max(1, Math.floor((n + step / 2) / step) * step); } };
 }
-let X: JbSample;
+let X: JbSample, CUR = "USD";
 /** The offer letters signed on this sample page. */
 const SIGNED = new Set<string>();
 const HOME = { lat: -1_301_250, lon: 36_830_680 };
@@ -54,21 +56,22 @@ const ST = newJmState(JB_ME);   // one state for the page's whole life: the trai
 /** Real streets of LynkMap's sample city around the sample home. The way to a job is worked out once for each job. */
 const WAYS = new Map<string, JyTime[]>();
 const ways = (j: JbJob): JyTime[] => { const me = X.S.profile(JB_ME)?.spot; if (!me || !j.spot || j.where === "remote") return []; const k = `${j.id}/${me.lat}/${me.lon}`, had = WAYS.get(k); if (had) return had; const l = jobWay(mwLand().city().net, me, j.spot, NOW()); WAYS.set(k, l); return l; };
-const MAP = new JobMap({ t: (k, v) => t(k, v), look: () => look(), H: () => X.H, S: () => X.S, person: JB_ME, ways, now: () => ({ find: { words: ST.q, ...(ST.kind ? { kinds: [ST.kind as JbKind] } : {}), remote: ST.remote }, only: ST.only, open: ST.open, way: ST.way }) });
-function sample(): void { const a = amounts(); X = jobSample({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, spot: HOME }); }
+const MAP = new JobMap({ t: (k, v) => t(k, v), look: () => look(), H: () => X.H, S: () => X.S, person: JB_ME, ways, now: () => ({ find: jfLook(look(), X, ST), only: ST.only, open: ST.open, way: ST.way }) });
+function sample(): void { const a = amounts(); X = jobSample({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, spot: HOME }); jobSampleMore(X, a); CUR = a.currency; }
 const names = (type: "region" | "language", c: string): string => { try { return new Intl.DisplayNames([W.htmlLang()], { type }).of(c) ?? c; } catch { return c; } };
 const ahead = (): number => { const d = new Date(), at = (z: string): number => Date.parse(`${d.toLocaleString("sv", { timeZone: z }).replace(" ", "T")}Z`); return Math.round((at(C.pack().tz) - at("UTC")) / 1000); };
 const REPORT = new ReportHost({ look: () => ({ t, esc, lang: W.htmlLang(), when: (m) => C.date(m * 60_000) }), account: () => JB_ME, online: () => S.online, mint: () => Math.random().toString(36).slice(2, 10).toUpperCase(), redraw: () => draw(), sent: () => undefined });
 const look = (): JmLook => ({ t, esc, lang: W.htmlLang(), online: S.online, money: (m, cur) => C.money(m, cur), date: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)),
   when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(n),
-  chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code,
+  chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, langs: [...new Set(["en", ...Object.keys(DATA.i18n)])].filter((x) => x !== "sr-Latn"),
+  currency: CUR, amount: (s, cur) => ckParseAmount(s, digits(cur)), whole: (s) => ckParseAmount(s, 0), typed: (m, cur) => { const d = digits(cur), s = String(m).padStart(d + 1, "0"); return d ? `${s.slice(0, -d)}${/^0+$/.test(s.slice(-d)) ? "" : `.${s.slice(-d)}`}` : s; },
   way: ways, map: { any: () => MAP.any(), list: () => MAP.list.html(), way: () => MAP.one.html() },
   calendar: (i) => { const m = X.H.meets.find((y) => y.id === i), j = m && X.H.job(X.H.app(m.app)!.job); if (m && j && m.picked !== null) jobCalendarKeep(jobCalendar({ ref: `interview-${i}`, title: `${j.title}, ${X.H.org(j.org)!.name}`, ...m.times[m.picked]! }, NOW())); },
   letter: { state: (o) => (SIGNED.has(o) ? "signed" : "waits"), sign: (o) => { SIGNED.add(o); return { ok: true }; } }, report: (id) => REPORT.isOpen(id) ? REPORT.html(false) : "" });
 
 const TAB = { find: "", apps: "/applications", work: "/work", passport: "/passport", me: "/profile" } as const;
 /** Back and Forward (NAVIGATION UPDATE 102): each part of the page is a place, and so is an open job. */
-const where = (): { id: string; path: string; step?: string } => (ST.open ? { id: "job", path: `/jobs${TAB[ST.tab]}`, step: ST.open } : { id: ST.tab, path: `/jobs${TAB[ST.tab]}` });
+const where = (): { id: string; path: string; step?: string } => (ST.open ? { id: "job", path: `/jobs${TAB[ST.tab]}`, step: ST.open } : ST.biz ? { id: "business", path: `/jobs${TAB[ST.tab]}`, step: ST.biz } : { id: ST.tab, path: `/jobs${TAB[ST.tab]}` });
 let TRAIL: ScreenTrail<Partial<typeof ST>> | null = null;
 const place = (): string => { const w = where(); return `account.lynkomni.com${w.path}${w.step ? `?step=${w.step}` : ""}`; };
 function page(): string {
@@ -89,13 +92,13 @@ function draw(): void {
 function act(a: string): void {
   if (REPORT.act(a)) { draw(); return; }
   if (a.startsWith("jo:report:")) { const j = X.H.job(a.slice(10)); if (j) REPORT.start({ kind: "job", ref: j.id, label: j.title, owner: j.org, lang: "en" }); draw(); return; }
-  if (a === "jo:back" && ST.open && TRAIL?.canBack()) { TRAIL.back(); return; }
+  if (a === "jo:back" && (ST.open || ST.biz) && TRAIL?.canBack()) { TRAIL.back(); return; }
   if (a.startsWith("jo:spot:")) (ST.open ? MAP.one : MAP.list).pressed(a.slice(8).split("+"));
   if (jobsMeAct(look(), X, ST, a)) draw();
 }
 function stage(k: Stage): void {
   S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); SIGNED.clear(); sample(); Object.assign(ST, newJmState(JB_ME)); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
-  if (k === "jobs_map") ST.map = true; if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
+  if (k === "jobs_map") ST.map = true; if (k === "find_choices") { ST.f = { open: "1", sort: "pay", within: "25", checked: "1" }; } if (k === "business") ST.biz = "umu"; if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
   if (k === "applications" || k === "not_chosen" || k === "interview_time" || k === "interview_set" || k === "offer" || k === "offer_letter") ST.tab = "apps"; if (k === "interview_time" || k === "interview_set") ST.open = job("Shop"); if (k === "interview_set") { const m = X.H.meets.find((y) => !y.off && X.H.app(y.app)!.person === JB_ME); if (m) X.H.pick(JB_ME, m.id, 0); } if (k === "not_chosen") ST.open = job("Van");
   if (k === "offer" || k === "offer_letter") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); } if (k === "offer_letter") jobsMeAct(L, X, ST, `jo:letter:${X.H.offers.at(-1)?.id ?? ""}`);
   if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
@@ -120,7 +123,7 @@ function main(): void {
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
 }
 main();
-TRAIL = deviceTrail(HISTORY_RULES, { where, state: ST, keys: ["open", "tab"], draw: () => draw(), scroll: () => document.querySelector<HTMLElement>("#screen .tbody"), device: "phone" });
+TRAIL = deviceTrail(HISTORY_RULES, { where, state: ST, keys: ["open", "biz", "tab"], draw: () => draw(), scroll: () => document.querySelector<HTMLElement>("#screen .tbody"), device: "phone" });
 TRAIL.seen();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);

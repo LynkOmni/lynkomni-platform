@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { jobSample, jobSampleOffer, JB_ME } from "../src/jobsample.js";
+import { jobSample, jobSampleMore, jobSampleOffer, JB_ME } from "../src/jobsample.js";
 import type { JbSample } from "../src/jobsample.js";
 import { JM_TABS, jobsMeAct, jobsMeHtml, jobsMeInput, jobsMeOnline, newJmState } from "../src/jobsme.js";
 import type { JmLook, JmState } from "../src/jobsme.js";
@@ -10,7 +10,7 @@ import type { JmLook, JmState } from "../src/jobsme.js";
 const ROOT = existsSync("web") ? "." : "..", EN = JSON.parse(readFileSync(`${ROOT}/web/jobs/strings.en.json`, "utf8")) as Record<string, string>, MORE = JSON.parse(readFileSync(`${ROOT}/web/fields/strings.en.json`, "utf8")) as Record<string, string>, HELP = JSON.parse(readFileSync(`${ROOT}/web/jobhelp/strings.en.json`, "utf8")) as Record<string, string>;
 const t = (k: string, v: Record<string, string | number> = {}): string => { const w = EN[k] ?? MORE[k] ?? HELP[k]; if (w === undefined) throw new Error(`no word ${k}`); return w.replace(/\{(\w+)\}/g, (m, x: string) => String(v[x] ?? m)); };
 const NOW = 1_798_545_600;   // 29 December 2026, 12:00 UTC
-const look = (online = true): JmLook => ({ t, esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: "en", online, money: (m, c) => `${m} ${c}`, date: (d) => d, when: (s) => new Date(s * 1000).toISOString().slice(0, 16), km: (m) => `${m} m`, num: String, chip: (s) => `[${s}]`, country: (c) => c, language: (c) => c, ahead: 7200, here: "RW" });
+const look = (online = true): JmLook => ({ t, esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: "en", online, money: (m, c) => `${m} ${c}`, date: (d) => d, when: (s) => new Date(s * 1000).toISOString().slice(0, 16), km: (m) => `${m} m`, num: String, chip: (s) => `[${s}]`, country: (c) => c, language: (c) => c, ahead: 7200, here: "RW", langs: ["en", "fr", "rw"], currency: "USD", amount: (s) => (/^\d+$/.test(s) ? Number(s) * 100 : null), whole: (s) => (/^\d+$/.test(s) ? Number(s) : null), typed: (m) => String(m / 100) });
 const make = (): { X: JbSample; st: JmState } => ({ X: jobSample({ now: () => NOW, country: "RW", other: "KE", currency: "USD", lang: "en", amt: (c) => c, shareBp: 500, spot: { lat: 1_000_000, lon: 1_000_000 } }), st: newJmState(JB_ME) });
 const jobId = (X: JbSample, title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))!.id;
 
@@ -53,4 +53,32 @@ test("the passport is shared line by line with one receiver until a day, and a l
 test("a profile is made from nothing, kept with its skills apart, and deleted only after a second yes", () => {
   const { X, st } = make(), L = look(); st.tab = "me"; assert.ok(!jobsMeHtml(L, X, st).includes('data-act="jo:forget"')); jobsMeAct(L, X, st, "jo:more:forget"); assert.ok(jobsMeHtml(L, X, st).includes('data-act="jo:forget"')); jobsMeAct(L, X, st, "jo:forget"); assert.equal(X.S.profile(JB_ME), undefined);
   jobsMeAct(L, X, st, "jo:keepme"); assert.equal(X.S.profile(JB_ME), undefined, "a name first"); jobsMeInput(st, "jo:me:name", "Amina", false); jobsMeInput(st, "jo:me:skills", "Baking، Till, ", false); jobsMeAct(L, X, st, "jo:keepme"); assert.deepEqual(X.S.profile(JB_ME)!.skills, ["Baking", "Till"]); assert.equal(X.S.profile(JB_ME)!.open, "nobody");
+});
+
+// ---- finding work like the leaders do (claude/lynkomni-options-lynkjobs.md piece 1) ----
+const cards = (h: string): string[] => [...h.matchAll(/data-act="jo:job:([^"]+)"/g)].map((m) => m[1]!);
+test("a choice narrows the list, shows as a chip and is taken off again", () => {
+  const { X, st } = make(), L = look(), all = X.S.find({ near: X.S.profile(JB_ME)!.spot }, JB_ME).jobs.length; jobsMeInput(st, "jo:f:where", "remote", false); let h = jobsMeHtml(L, X, st);
+  assert.deepEqual(cards(h), [jobId(X, "Customer support")], "one job of the sample is done from home"); assert.match(h, /data-act="jo:off:where"/); jobsMeAct(L, X, st, "jo:off:where"); assert.equal(st.f["where"], ""); assert.ok(new Set(cards(jobsMeHtml(L, X, st))).size >= all - 1);
+  jobsMeInput(st, "jo:f:least", "700", false); jobsMeInput(st, "jo:f:per", "month", false); h = jobsMeHtml(L, X, st); assert.deepEqual(new Set(cards(h)), new Set([jobId(X, "Customer support"), jobId(X, "Hotel cook")]), "at least 700 a month: 600 to 750 and 1,100 to 1,300 reach it, 420 to 560 does not");
+  jobsMeInput(st, "jo:f:least", "seven", false); assert.ok(!jobsMeHtml(L, X, st).includes("jo:off:least"), "what is no number is never guessed"); jobsMeAct(L, X, st, "jo:clear"); assert.deepEqual(st.f, {});
+});
+test("not for me puts a job aside, and it comes back only when asked", () => {
+  const { X, st } = make(), L = look(), id = jobId(X, "Baker"); st.open = id; jobsMeAct(L, X, st, `jo:hide:${id}`); assert.equal(st.open, ""); assert.ok(!cards(jobsMeHtml(L, X, st)).includes(id)); jobsMeAct(L, X, st, "jo:more:hidden"); assert.ok(jobsMeHtml(L, X, st).includes(`jo:unhide:${id}`)); jobsMeAct(L, X, st, `jo:unhide:${id}`); assert.ok(cards(jobsMeHtml(L, X, st)).includes(id));
+});
+test("the page of a business: its jobs, never seeing it again, and a rating only from who worked there", () => {
+  const { X, st } = make(), L = look(); jobsMeAct(L, X, st, "jo:biz:umu"); let h = jobsMeHtml(L, X, st); assert.ok(h.includes("Umber Bakery") && h.includes("Baker, early shift") && !h.includes("Van driver")); assert.ok(h.includes("jo:rate:umu"), "the passport says she worked there");
+  jobsMeAct(L, X, st, "jo:rate:umu"); assert.equal(st.note!.key, "jf_x_stars"); jobsMeAct(L, X, st, "jo:stars:4"); jobsMeAct(L, X, st, "jo:rate:umu"); assert.equal(st.note!.ok, true); assert.ok(!jobsMeHtml(L, X, st).includes("jo:rate:umu"), "once a year");
+  jobsMeAct(L, X, st, "jo:biz:hal"); assert.ok(!jobsMeHtml(L, X, st).includes("jo:rate:hal")); jobsMeAct(L, X, st, "jo:never:umu:1"); jobsMeAct(L, X, st, "jo:tab:find"); h = jobsMeHtml(L, X, st); assert.ok(!cards(h).includes(jobId(X, "Baker"))); jobsMeAct(L, X, st, "jo:never:umu:0"); assert.ok(cards(jobsMeHtml(L, X, st)).includes(jobId(X, "Baker")));
+});
+test("what the person looks for is kept, and a wrong number keeps nothing", () => {
+  const { X, st } = make(), L = look(); st.tab = "me"; jobsMeInput(st, "jo:me:far", "20", false); jobsMeInput(st, "jo:me:pay", "500", false); jobsMeInput(st, "jo:wish:langs:en,fr", "rw", false); jobsMeAct(L, X, st, "jo:unkind:seasonal"); jobsMeInput(st, "jo:me:may", "", false); jobsMeAct(L, X, st, "jo:keepwish");
+  const p = X.S.profile(JB_ME)!; assert.deepEqual([p.far, p.pay!.least, p.langs, p.kinds, p.permits], [20_000, 50_000, ["en", "fr", "rw"], ["full_time", "part_time"], []]); jobsMeInput(st, "jo:me:hours", "many", false); jobsMeAct(L, X, st, "jo:keepwish"); assert.equal(st.note!.key, "jf_x_amount"); assert.equal(X.S.profile(JB_ME)!.hours, 40);
+});
+test("an alert is the search on screen, told every day or once a week", () => {
+  const { X, st } = make(), L = look(); jobsMeInput(st, "jo:f:where", "remote", false); jobsMeAct(L, X, st, "jo:alert"); const a = X.S.alerts.at(-1)!; assert.deepEqual(a.look.where, ["remote"]); assert.ok(jobsMeHtml(L, X, st).includes(`jo:often:${a.id}:week`)); jobsMeAct(L, X, st, `jo:often:${a.id}:week`); assert.equal(a.every, "week"); jobsMeAct(L, X, st, `jo:unalert:${a.id}`); assert.equal(X.S.alerts.length, 0);
+});
+test("work that clients ask for: one offer each, and a rating after the work ended", () => {
+  const { X, st } = make(), L = look(); jobSampleMore(X, { amt: (c) => c, currency: "USD" }); st.tab = "work"; const b = X.W.briefs[0]!; jobsMeAct(L, X, st, `jo:tobid:${b.id}`); assert.ok(jobsMeHtml(L, X, st).includes("jfBid")); jobsMeAct(L, X, st, `jo:bid:${b.id}`); assert.equal(st.note!.key, "jf_x_amount"); st.bid = "150"; jobsMeAct(L, X, st, `jo:bid:${b.id}`); assert.equal(X.W.bids.at(-1)!.amount, 15_000); assert.ok(!jobsMeHtml(L, X, st).includes(`jo:bid:${b.id}`));
+  const w = X.W.works.find((x) => x.state === "ended")!; jobsMeAct(L, X, st, "jo:stars:5"); jobsMeAct(L, X, st, `jo:ratework:${w.id}`); assert.equal(w.ratings.length, 1); assert.ok(!jobsMeHtml(L, X, st).includes(`jo:ratework:${w.id}`)); assert.equal(X.S.rating("umu")!.all, 420, "5+4+4+3+5 = 21 of 5 people is 4.2");
 });

@@ -29,8 +29,9 @@ def walk(seed, steps):
     for o in ("una", "duo", "solo"): do("H.add_org", {"id": o, "name": o.title(), "country": "RW"}); do("H.set_checked", o, o != "solo", [])
     def look():
         p = spot(); x = {"words": r.choice(["", "bak", "BÄCK", "una bread"]), "kinds": r.choice([[], ["full_time"]]), "remote": r.random() < .2}
-        for k, v in (("country", "RW"), ("by", "2027-02-01"), ("hours", 30), ("pay", {"least": 4000, "currency": "USD", "per": "month"}), ("permit", True), ("access", ["ramp"]), ("today", True)):
+        for k, v in (("country", "RW"), ("by", "2027-02-01"), ("hours", 30), ("pay", {"least": 4000, "currency": "USD", "per": "month"}), ("permit", True), ("access", ["ramp"]), ("today", True), ("where", ["on_site", "hybrid"]), ("fresh", 7), ("checked", True), ("org", "una")):
             if r.random() < .1: x[k] = v
+        if r.random() < .4: x["sort"] = r.choice(["best", "near", "new", "pay"])
         if p: x["near"] = p; x["within"] = r.choice([5_000, 12_000])
         return x
     for _ in range(steps):
@@ -44,7 +45,9 @@ def walk(seed, steps):
         elif k < .3: do("find", look(), r.choice([None, who]))
         elif k < .38: do("fit", who, r.choice(H.jobs)["id"] if H.jobs else "zz"); do("for_me", who)
         elif k < .42: do("save_job", who, r.choice(H.jobs)["id"] if H.jobs else "zz", r.random() < .7)
-        elif k < .48: do("alert", who, look())
+        elif k < .44: do("hide", who, r.choice(H.jobs)["id"] if H.jobs else "zz", r.random() < .7); do("never", who, r.choice(["una", "duo", "zz"]), r.random() < .5)
+        elif k < .49: do("alert", who, look(), r.choice(["day", "day", "week", "hour"]))
+        elif k < .495 and S.alerts: a = r.choice(S.alerts); do("often", r.choice([a["person"], who]), a["id"], r.choice(["day", "week"]))
         elif k < .5 and S.alerts: a = r.choice(S.alerts); do("stop", r.choice([a["person"], who]), a["id"])
         elif k < .55: do("ring")
         elif k < .6: do("people", boss, org, {"skills": r.sample(SKILLS, r.randint(0, 1)), **({"country": "RW"} if r.random() < .3 else {})})
@@ -60,6 +63,8 @@ def walk(seed, steps):
         elif k < .95: do("rate", who, org, r.randint(1, 6), r.choice(["", "Fair hours", "Good team"])); do("rating", org); do("reply", f"{org}-owner" if org != "solo" else "solo", org, r.choice(["Fair hours", "Good team"]), r.choice(["Thank you", ""]))
         elif k < .96: do("gives", who); do("forget", who) if r.random() < .3 else None
         else: at["now"] += r.randint(1, 30) * 43_200
+    for w in people[:5]:
+        for o in (None, "best", "near", "new", "pay"): do("find", {"sort": o, "near": {"lat": 1_000_000, "lon": 30_000_000}} if o else {}, w)
     for p in people: do("rate", p, "una", 4, "Fair hours")
     do("rating", "una"); do("reply", "una-owner", "una", "Fair hours", "Thank you"); do("rating", "una")
     return {"seed": seed, "steps": log, "told": told, "end": S.save()}

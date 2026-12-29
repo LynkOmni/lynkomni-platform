@@ -6541,7 +6541,8 @@
      "id": "fraud_signals",
      "leader": "Finds fake and mass applications",
      "lynkomni": "Signs shown to the hiring team as Please check, never an accusation and never a refusal",
-     "built": true, "where": "ts/src/jobslive.ts signs"
+     "built": true,
+     "where": "ts/src/jobslive.ts signs"
     },
     {
      "id": "other_sites",
@@ -6570,6 +6571,76 @@
      "lynkomni": "LynkBooking, LynkFiles, LynkHR, LynkCheck and LynkMap through their doors",
      "built": true,
      "where": "services/job_links.py, ts/src/jobslinks.ts and ts/src/jobsway.ts (tests/test_job_links.py)"
+    },
+    {
+     "id": "search_choices",
+     "leader": "Filters for place, pay, day, hours and business, and a chosen order",
+     "lynkomni": "All of them on one screen, each taken off in one tap, and no business can pay to stand higher",
+     "built": true,
+     "where": "ts/src/jobsfind.ts (ts/test/jobsme.test.ts)"
+    },
+    {
+     "id": "put_aside",
+     "leader": "Hide a job or a business",
+     "lynkomni": "Both come back whenever the person asks, and a business that was put aside cannot find the person either",
+     "built": true,
+     "where": "ts/src/jobsfind.ts (ts/test/jobsme.test.ts)"
+    },
+    {
+     "id": "business_page",
+     "leader": "Company pages with reviews",
+     "lynkomni": "Only people whose passport says they worked there rate, the business answers and removes nothing",
+     "built": true,
+     "where": "ts/src/jobsfind.ts (ts/test/jobsme.test.ts)"
+    },
+    {
+     "id": "client_requests",
+     "leader": "Freelancers send offers on work that clients ask for",
+     "lynkomni": "Sending an offer costs nothing, and ratings open for both sides at the same moment",
+     "built": true,
+     "where": "ts/src/jobsfind.ts (ts/test/jobsme.test.ts)"
+    },
+    {
+     "id": "cv",
+     "leader": "Send a CV file, make one from the profile, a letter for one job",
+     "lynkomni": "The CV is made on the person's own device and what somebody confirmed stands apart from what the person wrote",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "ask_change",
+     "leader": "Ask for other interview times or to change an offer",
+     "lynkomni": "Both sides see one request and its answer; nothing changes without a yes",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "going_further",
+     "leader": "Groups of jobs, following a business, courses, interview practice, skill tests",
+     "lynkomni": "No count of views and no pressure; courses and tests come from LynkAcademy",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "freelance_more",
+     "leader": "Work paid by the hour, services at a fixed price, a portfolio, tips and bills",
+     "lynkomni": "Hours are written and agreed by both, never filmed",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "hiring_tools",
+     "leader": "Templates, search and sorting, notes, labels, ready messages, interview questions, kept people, referrals, agencies, files out",
+     "lynkomni": "A named person decides every step; labels never say who a person is",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "video_interview",
+     "leader": "Interviews by video",
+     "lynkomni": "A room for the people invited, never recorded",
+     "built": false,
+     "build_in": "8B"
     }
    ],
    "tasks_target": 20,

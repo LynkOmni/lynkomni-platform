@@ -11,15 +11,15 @@ export interface JsProfile {
   person: string; name: string; school: string; skills: string[]; langs: string[]; note: string; country: string; spot: JbSpot | null; far: number | null; kinds: JbKind[]; remote: boolean; pay: { least: number; currency: string; per: JbPer } | null;
   from: string | null; hours: number | null; permits: string[]; access: string[]; open: (typeof JS.open_to)[number]; hide: string[]; worksAt: string | null;
 }
-export interface JsLook { words?: string; country?: string; kinds?: JbKind[]; remote?: boolean; near?: JbSpot | null; within?: number; pay?: { least: number; currency: string; per: JbPer } | null; by?: string; hours?: number; access?: string[]; permit?: boolean; today?: boolean }
+export interface JsLook { words?: string; country?: string; kinds?: JbKind[]; remote?: boolean; near?: JbSpot | null; within?: number; pay?: { least: number; currency: string; per: JbPer } | null; by?: string; hours?: number; access?: string[]; permit?: boolean; today?: boolean; where?: JbJob["where"][]; /** Shown for fewer days than this. */ fresh?: number; checked?: boolean; org?: string; sort?: (typeof JS.sorts)[number] }
 export interface JsFit { has: string[]; missing: string[]; nice: string[]; proved: string[]; far: number | null; fits: string[]; not: string[] }
 export interface JsLine { id: string; person: string; kind: (typeof JP.kinds)[number]; what: string; from: string; to: string | null; by: string; org: string | null; proof: (typeof JS.proofs)[number]; fixes: string | null; says: string }
 export interface JsShare { id: string; person: string; to: string; lines: string[]; until: string; off: boolean }
-export interface JsAlert { id: string; person: string; look: JsLook; told: string[]; day: string; today: number }
+export interface JsAlert { id: string; person: string; look: JsLook; told: string[]; day: string; today: number; every: (typeof JS.every)[number]; made: string }
 export interface JsNote { id: string; org: string; person: string; by: string; day: string; words: string; state: "sent" | "yes" | "no" }
 
 export class LiveSeek {
-  profiles: JsProfile[] = []; saved: { person: string; job: string }[] = []; alerts: JsAlert[] = []; lines: JsLine[] = []; shares: JsShare[] = []; notes: JsNote[] = [];
+  profiles: JsProfile[] = []; saved: { person: string; job: string }[] = []; hidden: { person: string; job: string }[] = []; alerts: JsAlert[] = []; lines: JsLine[] = []; shares: JsShare[] = []; notes: JsNote[] = [];
   rated: { org: string; line: string; stars: number; day: string; words: string; answer: string }[] = [];
   constructor(readonly H: LiveJobs, public told: (person: string, what: string, about: string) => void = () => undefined) {}
 
@@ -30,7 +30,7 @@ export class LiveSeek {
   }
   profile(person: string): JsProfile | undefined { return this.profiles.find((p) => p.person === person); }
   /** Everything about the person goes: profile, saved jobs, alerts, passport, shares and letters. Running applications are taken back first. */
-  forget(person: string): void { for (const a of this.H.apps) if (a.person === person && !a.end && a.stage !== "hired") this.H.withdraw(person, a.id); const not = <T extends { person: string }>(l: T[]): T[] => l.filter((x) => x.person !== person); this.profiles = not(this.profiles); this.saved = not(this.saved); this.alerts = not(this.alerts); this.shares = not(this.shares); this.notes = not(this.notes); this.lines = not(this.lines); }
+  forget(person: string): void { for (const a of this.H.apps) if (a.person === person && !a.end && a.stage !== "hired") this.H.withdraw(person, a.id); const not = <T extends { person: string }>(l: T[]): T[] => l.filter((x) => x.person !== person); this.profiles = not(this.profiles); this.saved = not(this.saved); this.hidden = not(this.hidden); this.alerts = not(this.alerts); this.shares = not(this.shares); this.notes = not(this.notes); this.lines = not(this.lines); }
   /** What goes with an application: the saved profile, with the skills that somebody proved. */
   gives(person: string): JbShares | null { const p = this.profile(person); return p ? { name: p.name, ...(p.school ? { school: p.school } : {}), skills: [...p.skills], proved: this.proved(person), langs: [...p.langs], note: p.note } : null; }
   private proved(person: string): string[] { const wrong = new Set(this.lines.flatMap((l) => (l.fixes ? [l.fixes] : []))); return [...new Set(this.lines.filter((l) => l.person === person && l.kind === "skill" && !wrong.has(l.id)).map((l) => l.what))]; }
@@ -39,16 +39,22 @@ export class LiveSeek {
   open(j: JbJob, person: string | null = null): boolean { const p = person ? this.profile(person) : undefined, t = this.H.today(); return j.state === "open" && j.last >= t && !(j.staffFirst && t <= j.staffFirst && p?.worksAt !== j.org); }
   private far(j: JbJob, near: JbSpot | null | undefined): number | null { return near && j.spot && j.where !== "remote" ? locDistanceM([near.lat, near.lon], [j.spot.lat, j.spot.lon]) : null; }
   private paid(j: JbJob, w: { least: number; currency: string; per: JbPer }): boolean { return j.pay.currency === w.currency && j.pay.per === w.per && j.pay.max >= w.least; }
-  /** Nearest first when a place is given, otherwise the newest; featured ones come apart and carry their label. The order never comes from who pays. */
+  /** A job the person put aside, or one of a business they never want to see. */
+  private away(j: JbJob, person: string | null): boolean { return !!person && (this.hidden.some((x) => x.person === person && x.job === j.id) || !!this.profile(person)?.hide.includes(j.org)); }
+  /** Nearest first when a place is given, otherwise the newest, unless another order was chosen; featured ones come apart and carry their label.
+   *  The order never comes from who pays. By pay: only jobs paid in one currency and for one time are put against each other (the one asked for,
+   *  otherwise the one most of the jobs found have); the others follow, newest first. */
   find(look: JsLook, person: string | null = null): { jobs: { id: string; far: number | null }[]; featured: string[] } {
     const words = jbKey(look.words ?? "").split(" ").filter(Boolean), t = this.H.today(), out: { id: string; far: number | null; day: string }[] = [];
     for (const j of this.H.jobs) {
-      if (!this.open(j, person)) continue; const text = jbKey([j.title, j.words, j.town, this.H.org(j.org)!.name, ...j.must, ...j.nice].join(" ")), far = this.far(j, look.near);
+      if (!this.open(j, person) || this.away(j, person) || (look.checked && !this.H.org(j.org)!.checked) || (look.org && j.org !== look.org) || (look.where?.length && !look.where.includes(j.where)) || (look.fresh && jbDays(j.opened!, t) >= look.fresh)) continue; const text = jbKey([j.title, j.words, j.town, this.H.org(j.org)!.name, ...j.must, ...j.nice].join(" ")), far = this.far(j, look.near);
       if (!words.every((w) => text.includes(w)) || (look.country && j.country !== look.country && !(look.remote && j.where === "remote")) || (look.kinds?.length && !look.kinds.includes(j.kind)) || (look.remote && j.where !== "remote")) continue;
       if ((look.near && look.within !== undefined && (far === null || far > look.within)) || (look.pay && !this.paid(j, look.pay)) || (look.by && j.start !== null && j.start > look.by) || (look.hours !== undefined && j.hours !== null && j.hours > look.hours)) continue;
       if (look.access?.some((x) => !j.access.includes(x)) || (look.permit && !j.permit) || (look.today && !((j.kind === "day" || j.kind === "shift") && j.start === t))) continue; out.push({ id: j.id, far, day: j.opened! });
     }
-    out.sort((a, b) => (look.near ? (a.far ?? Infinity) - (b.far ?? Infinity) || 0 : 0) || (a.day < b.day ? 1 : a.day > b.day ? -1 : a.id < b.id ? -1 : 1)); return { jobs: out.map(({ id, far }) => ({ id, far })), featured: out.filter((x) => { const f = this.H.job(x.id)!.featuredTo; return !!f && f >= t; }).map((x) => x.id) };
+    const by = new Map<string, number>(), key = (id: string): string => { const p = this.H.job(id)!.pay; return `${p.currency} ${p.per}`; }; if (look.sort === "pay") for (const x of out) if (this.H.job(x.id)!.pay.per !== "none") by.set(key(x.id), (by.get(key(x.id)) ?? 0) + 1);
+    const one = look.pay ? `${look.pay.currency} ${look.pay.per}` : [...by].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0], pay = (id: string): number => (key(id) === one ? -this.H.job(id)!.pay.max : 1), best = look.sort === "best" && person && this.profile(person) ? new Map(out.map((x) => { const f = this.fit(person, x.id)!; return [x.id, f.missing.length * 1_000 + f.not.length] as const; })) : null;
+    out.sort((a, b) => (look.sort === "pay" ? pay(a.id) - pay(b.id) : best ? best.get(a.id)! - best.get(b.id)! : look.near && look.sort !== "new" ? (a.far === b.far ? 0 : (a.far ?? Infinity) - (b.far ?? Infinity)) : 0) || (a.day < b.day ? 1 : a.day > b.day ? -1 : a.id < b.id ? -1 : 1)); return { jobs: out.map(({ id, far }) => ({ id, far })), featured: out.filter((x) => { const f = this.H.job(x.id)!.featuredTo; return !!f && f >= t; }).map((x) => x.id) };
   }
   /** Why a job fits, and what does not, in words for the person. Never a number that says how good they are. */
   fit(person: string, id: string): JsFit | null {
@@ -58,16 +64,21 @@ export class LiveSeek {
     return { has: j.must.filter((s) => has.has(jbKey(s))), missing: j.must.filter((s) => !has.has(jbKey(s))), nice: j.nice.filter((s) => has.has(jbKey(s))), proved: j.must.filter((s) => pr.has(jbKey(s))), far, fits, not };
   }
   /** Jobs that ask for at least one thing the person has, or that ask for nothing: fewest missing first, then the nearest. */
-  forMe(person: string): string[] { const p = this.profile(person); if (!p) return []; return this.H.jobs.filter((j) => this.open(j, person) && !this.H.apps.some((a) => a.job === j.id && a.person === person)).map((j) => ({ j, f: this.fit(person, j.id)! })).filter(({ j, f }) => (!j.must.length || f.has.length > 0) && !f.not.includes("kind") && !f.not.includes("far")).sort((a, b) => a.f.missing.length - b.f.missing.length || (a.f.far ?? Infinity) - (b.f.far ?? Infinity) || (a.j.id < b.j.id ? -1 : 1)).map(({ j }) => j.id); }
+  forMe(person: string): string[] { const p = this.profile(person); if (!p) return []; return this.H.jobs.filter((j) => this.open(j, person) && !this.away(j, person) && !this.H.apps.some((a) => a.job === j.id && a.person === person)).map((j) => ({ j, f: this.fit(person, j.id)! })).filter(({ j, f }) => (!j.must.length || f.has.length > 0) && !f.not.includes("kind") && !f.not.includes("far")).sort((a, b) => a.f.missing.length - b.f.missing.length || (a.f.far ?? Infinity) - (b.f.far ?? Infinity) || (a.j.id < b.j.id ? -1 : 1)).map(({ j }) => j.id); }
   save(person: string, id: string, on: boolean): JbRes { if (!this.H.job(id)) return jsNo("closed"); this.saved = this.saved.filter((s) => !(s.person === person && s.job === id)); if (on) this.saved.push({ person, job: id }); return { ok: true }; }
+  /** Not for me: the job is not shown again until the person brings it back. */
+  hide(person: string, id: string, on: boolean): JbRes { if (!this.H.job(id)) return jsNo("closed"); this.hidden = this.hidden.filter((s) => !(s.person === person && s.job === id)); if (on) this.hidden.push({ person, job: id }); return { ok: true }; }
+  /** A business the person never wants to see here, and that never finds them. */
+  never(person: string, org: string, on: boolean): JbRes { const p = this.profile(person); if (!p) return jsNo("no_profile"); if (!this.H.org(org)) return jsNo("gone"); p.hide = p.hide.filter((x) => x !== org); if (on) p.hide.push(org); return { ok: true }; }
 
   // ---- alerts ----
-  alert(person: string, look: JsLook): JbRes { if (this.alerts.filter((a) => a.person === person).length >= JS.alerts_most) return jsNo("too_many"); const id = this.H.next("w"); this.alerts.push({ id, person, look: structuredClone(look), told: this.find(look, person).jobs.map((j) => j.id), day: this.H.today(), today: 0 }); return { ok: true, id }; }
+  alert(person: string, look: JsLook, every: JsAlert["every"] = "day"): JbRes { if (!jbIsIn(JS.every, every)) return jsNo("what"); if (this.alerts.filter((a) => a.person === person).length >= JS.alerts_most) return jsNo("too_many"); const id = this.H.next("w"); this.alerts.push({ id, person, look: structuredClone(look), told: this.find(look, person).jobs.map((j) => j.id), day: this.H.today(), today: 0, every, made: this.H.today() }); return { ok: true, id }; }
+  often(person: string, id: string, every: JsAlert["every"]): JbRes { const a = this.alerts.find((x) => x.id === id && x.person === person); if (!a || !jbIsIn(JS.every, every)) return jsNo("not_yours"); a.every = every; return { ok: true }; }
   stop(person: string, id: string): JbRes { const n = this.alerts.length; this.alerts = this.alerts.filter((a) => !(a.id === id && a.person === person)); return n === this.alerts.length ? jsNo("not_yours") : { ok: true }; }
   /** New jobs since last time: each once for a person, however many searches find it, and never more in a day than allowed; the rest wait for tomorrow. */
   ring(): number {
     const t = this.H.today(); let n = 0; for (const a of this.alerts) if (a.day !== t) { a.day = t; a.today = 0; }
-    for (const a of this.alerts) for (const { id } of this.find(a.look, a.person).jobs) { const mine = this.alerts.filter((x) => x.person === a.person); if (mine.some((x) => x.told.includes(id) && x !== a)) { if (!a.told.includes(id)) a.told.push(id); continue; } if (a.told.includes(id) || this.H.apps.some((x) => x.job === id && x.person === a.person)) continue; if (mine.reduce((s, x) => s + x.today, 0) >= JS.alerts_day) break; a.told.push(id); a.today++; n++; this.told(a.person, "alert", id); }
+    for (const a of this.alerts) if (a.every !== "week" || jbDays(a.made, t) % 7 === 0) for (const { id } of this.find(a.look, a.person).jobs) { const mine = this.alerts.filter((x) => x.person === a.person); if (mine.some((x) => x.told.includes(id) && x !== a)) { if (!a.told.includes(id)) a.told.push(id); continue; } if (a.told.includes(id) || this.H.apps.some((x) => x.job === id && x.person === a.person)) continue; if (mine.reduce((s, x) => s + x.today, 0) >= JS.alerts_day) break; a.told.push(id); a.today++; n++; this.told(a.person, "alert", id); }
     return n;
   }
 

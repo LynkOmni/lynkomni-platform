@@ -14,11 +14,11 @@ FAR = math.inf
 
 class Seek:
     """H: core.jobs.Jobs. told(person, what, about) hands a line to the person's own way of hearing."""
-    KEPT = ("profiles", "saved", "alerts", "lines", "shares", "notes", "rated", "keys")
+    KEPT = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "rated", "keys")
 
     def __init__(s, H, told=lambda *a: None):
         s.H, s.told = H, told
-        s.profiles, s.saved, s.alerts, s.lines, s.shares, s.notes, s.rated, s.keys = [], [], [], [], [], [], [], {}
+        s.profiles, s.saved, s.hidden, s.alerts, s.lines, s.shares, s.notes, s.rated, s.keys = [], [], [], [], [], [], [], [], {}
 
     # ---- the profile
     def keep(s, p):
@@ -36,7 +36,7 @@ class Seek:
         """Everything about the person goes. Running applications are taken back first."""
         for a in s.H.apps:
             if a["person"] == person and not a["end"] and a["stage"] != "hired": s.H.withdraw(person, a["id"])
-        for k in ("profiles", "saved", "alerts", "shares", "notes", "lines"): setattr(s, k, [x for x in getattr(s, k) if x["person"] != person])
+        for k in ("profiles", "saved", "hidden", "alerts", "shares", "notes", "lines"): setattr(s, k, [x for x in getattr(s, k) if x["person"] != person])
 
     def gives(s, person):
         """What goes with an application: the saved profile, with the skills that somebody proved."""
@@ -57,18 +57,34 @@ class Seek:
     @staticmethod
     def _paid(j, w): return j["pay"]["currency"] == w["currency"] and j["pay"]["per"] == w["per"] and j["pay"]["max"] >= w["least"]
 
+    def _away(s, j, person):
+        """A job the person put aside, or one of a business they never want to see."""
+        p = s.profile(person) if person else None
+        return any(x["person"] == person and x["job"] == j["id"] for x in s.hidden) or bool(p and j["org"] in p["hide"])
+
     def find(s, look, person=None):
-        """Nearest first when a place is given, otherwise the newest; featured ones come apart. The order never comes from who pays."""
+        """Nearest first when a place is given, otherwise the newest, unless another order was chosen; featured ones come apart. The order never
+        comes from who pays. By pay: only jobs paid in one currency and for one time are put against each other (the one asked for, otherwise
+        the one most of the jobs found have); the others follow, newest first."""
         g, t, out = look.get, s.H.today(), []; words = key(g("words") or "").split(" ")
         for j in s.H.jobs:
-            if not s.open(j, person): continue
+            if not s.open(j, person) or s._away(j, person) or (g("checked") and not s.H.org(j["org"])["checked"]) or (g("org") and j["org"] != g("org")): continue
+            if (g("where") and j["where"] not in g("where")) or (g("fresh") and days(j["opened"], t) >= g("fresh")): continue
             text, far = key(" ".join([j["title"], j["words"], j["town"], s.H.org(j["org"])["name"], *j["must"], *j["nice"]])), s._far(j, g("near"))
             if any(w and w not in text for w in words) or (g("country") and j["country"] != g("country") and not (g("remote") and j["where"] == "remote")) or (g("kinds") and j["kind"] not in g("kinds")) or (g("remote") and j["where"] != "remote"): continue
             if (g("near") and g("within") is not None and (far is None or far > g("within"))) or (g("pay") and not s._paid(j, g("pay"))) or (g("by") and j["start"] is not None and j["start"] > g("by")) or (g("hours") is not None and j["hours"] is not None and j["hours"] > g("hours")): continue
             if any(x not in j["access"] for x in g("access") or []) or (g("permit") and not j["permit"]) or (g("today") and not (j["kind"] in ("day", "shift") and j["start"] == t)): continue
             out.append((j, far))
         out.sort(key=lambda x: x[0]["id"]); out.sort(key=lambda x: x[0]["opened"], reverse=True)
-        if g("near"): out.sort(key=lambda x: FAR if x[1] is None else x[1])
+        if g("sort") == "pay" and out:
+            by = {}
+            for j, _ in out:
+                if j["pay"]["per"] != "none": by[(j["pay"]["currency"], j["pay"]["per"])] = by.get((j["pay"]["currency"], j["pay"]["per"]), 0) + 1
+            one = (g("pay")["currency"], g("pay")["per"]) if g("pay") else min(by, key=lambda x: (-by[x], x)) if by else None
+            out.sort(key=lambda x: -x[0]["pay"]["max"] if (x[0]["pay"]["currency"], x[0]["pay"]["per"]) == one else 1)
+        elif g("sort") == "best" and person and s.profile(person):
+            fits = {j["id"]: s.fit(person, j["id"]) for j, _ in out}; out.sort(key=lambda x: (len(fits[x[0]["id"]]["missing"]), len(fits[x[0]["id"]]["not"])))
+        elif g("near") and g("sort") != "new": out.sort(key=lambda x: FAR if x[1] is None else x[1])
         return {"jobs": [{"id": j["id"], "far": far} for j, far in out], "featured": [j["id"] for j, _ in out if j.get("featuredTo") and j["featuredTo"] >= t]}
 
     def fit(s, person, i):
@@ -86,7 +102,7 @@ class Seek:
 
     def for_me(s, person):
         if not s.profile(person): return []
-        l = [(j, s.fit(person, j["id"])) for j in s.H.jobs if s.open(j, person) and not any(a["job"] == j["id"] and a["person"] == person for a in s.H.apps)]
+        l = [(j, s.fit(person, j["id"])) for j in s.H.jobs if s.open(j, person) and not s._away(j, person) and not any(a["job"] == j["id"] and a["person"] == person for a in s.H.apps)]
         l = [(j, f) for j, f in l if (not j["must"] or f["has"]) and "kind" not in f["not"] and "far" not in f["not"]]
         return [j["id"] for j, f in sorted(l, key=lambda x: (len(x[1]["missing"]), FAR if x[1]["far"] is None else x[1]["far"], x[0]["id"]))]
 
@@ -94,13 +110,31 @@ class Seek:
         if not s.H.job(i): return no("closed")
         s.saved = [x for x in s.saved if not (x["person"] == person and x["job"] == i)] + ([{"person": person, "job": i}] if on else []); return yes()
 
+    def hide(s, person, i, on):
+        """Not for me: the job is not shown again until the person brings it back."""
+        if not s.H.job(i): return no("closed")
+        s.hidden = [x for x in s.hidden if not (x["person"] == person and x["job"] == i)] + ([{"person": person, "job": i}] if on else []); return yes()
+
+    def never(s, person, org, on):
+        """A business the person never wants to see here, and that never finds them."""
+        p = s.profile(person)
+        if not p: return no("no_profile")
+        if not s.H.org(org): return no("gone")
+        p["hide"] = [x for x in p["hide"] if x != org] + ([org] if on else []); return yes()
+
     # ---- alerts
-    def alert(s, person, look):
+    def alert(s, person, look, every="day"):
+        if every not in SEEK["every"]: return no("what")
         if sum(a["person"] == person for a in s.alerts) >= SEEK["alerts_most"]: return no("too_many")
-        i = s.H.next("w"); s.alerts.append({"id": i, "person": person, "look": copy.deepcopy(look), "told": [j["id"] for j in s.find(look, person)["jobs"]], "day": s.H.today(), "today": 0}); return yes(id=i)
+        i = s.H.next("w"); s.alerts.append({"id": i, "person": person, "look": copy.deepcopy(look), "told": [j["id"] for j in s.find(look, person)["jobs"]], "day": s.H.today(), "today": 0, "every": every, "made": s.H.today()}); return yes(id=i)
 
     def stop(s, person, i):
         n = len(s.alerts); s.alerts = [a for a in s.alerts if not (a["id"] == i and a["person"] == person)]; return no("not_yours") if n == len(s.alerts) else yes()
+
+    def often(s, person, i, every):
+        a = next((a for a in s.alerts if a["id"] == i and a["person"] == person), None)
+        if not a or every not in SEEK["every"]: return no("not_yours")
+        a["every"] = every; return yes()
 
     def ring(s):
         """New jobs since last time: each once for a person, and never more in a day than allowed; the rest wait for tomorrow."""
@@ -108,6 +142,7 @@ class Seek:
         for a in s.alerts:
             if a["day"] != t: a["day"] = t; a["today"] = 0
         for a in s.alerts:
+            if a.get("every") == "week" and days(a["made"], t) % 7: continue        # once a week, on the day it was made
             for x in s.find(a["look"], a["person"])["jobs"]:
                 i, mine = x["id"], [y for y in s.alerts if y["person"] == a["person"]]
                 if any(i in y["told"] and y is not a for y in mine):
@@ -218,5 +253,5 @@ class Seek:
 
     def save(s): return copy.deepcopy({k: getattr(s, k) for k in s.KEPT})
     def load(s, x):
-        for k in s.KEPT: setattr(s, k, copy.deepcopy(x[k]))
+        for k in s.KEPT: setattr(s, k, copy.deepcopy(x.get(k, [])))
         return s

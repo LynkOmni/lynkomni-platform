@@ -20,6 +20,7 @@
 .jo-field input, .jo-field select, .jo-field textarea { inline-size: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px var(--font-body); }
 .jo-field textarea { resize: vertical; }
 .jo-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.jo-two .jo-field { justify-content: flex-end; }
 .jo-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 15px/1.4 var(--font-body); }
 .jo-tick input { flex: none; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--brand-primary); }
 .jo-tick span { min-width: 0; overflow-wrap: anywhere; }
@@ -31,3 +32,4 @@
 .jo-steps li.jo-done { border-inline-start-color: var(--brand-ink); font-weight: 600; }
 .jo-help { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-control); background: var(--brand-subtle); min-width: 0; }
 .jo-help p { white-space: pre-line; } .jo-help .jo-note { color: var(--text-primary); }
+.jo-btns button.jo-chosen { background: var(--brand-subtle); }

@@ -18,7 +18,7 @@ from services import six_partners
 from services.jobs import _now, _who
 
 LINKS = J.JOBS["links"]
-MINE = ("profiles", "saved", "alerts", "lines", "shares", "notes")
+MINE = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes")
 
 
 class Board:
@@ -54,7 +54,7 @@ class JobLinks:
         rows = s.db.execute("select box from jobs_seek" + (" where who=?" if who else " order by who"), (_who(who),) if who else ()).fetchall()
         boxes = [json.loads(secretbox.unseal(r[0])) for r in rows]; e = K.Seek(Board(s.jobs, t, [who] if who else [b["person"] for b in boxes]), told=(lambda *a: told.append(a)) if told is not None else lambda *a: None)
         for b in boxes:
-            for k in MINE: getattr(e, k).extend(b[k])
+            for k in MINE: getattr(e, k).extend(b.get(k, []))
             if b["key"]: e.keys[b["person"]] = b["key"]
         for r in s.db.execute("select box from jobs_rated where m=?", (org,)) if org else (): e.rated = json.loads(secretbox.unseal(r[0]))
         return e, {b["person"] for b in boxes}
@@ -80,7 +80,10 @@ class JobLinks:
     def fit(s, person, ref, now=None): return s._seek(_now(now), person)[0].fit(person, ref)
     def for_me(s, person, now=None): return s._seek(_now(now), person)[0].for_me(person)
     def save_job(s, person, ref, on=True, now=None): return s._mine(person, "save_job", person, ref, on, now=now)
-    def alert(s, person, look, now=None): return s._mine(person, "alert", person, look, now=now)
+    def hide(s, person, ref, on=True, now=None): return s._mine(person, "hide", person, ref, on, now=now)
+    def never(s, person, m, on=True, now=None): return s._mine(person, "never", person, m, on, now=now)
+    def alert(s, person, look, every="day", now=None): return s._mine(person, "alert", person, look, every, now=now)
+    def often(s, person, i, every, now=None): return s._mine(person, "often", person, i, every, now=now)
     def stop(s, person, i, now=None): return s._mine(person, "stop", person, i, now=now)
     def passport(s, person, now=None): return s._seek(_now(now), person)[0].passport(person)
     def wrong(s, person, i, words, now=None): return s._mine(person, "wrong", person, i, words, now=now)

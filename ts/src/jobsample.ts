@@ -36,3 +36,11 @@ export function jobSampleOffer(X: JbSample, amount: number): void {
   const a = X.H.apps.find((y) => y.person === JB_ME && y.stage === "interview"), m = a && X.H.meets.find((y) => y.app === a.id); if (!a || !m) return;
   X.H.pick(JB_ME, m.id, 0); m.times[0]!.from -= 180_000; m.times[0]!.to -= 180_000; X.H.mark("eve", a.id, [4, 5]); X.H.move("rui", a.id, "offer"); const o = X.H.offer("rui", a.id, amount, jbAdd(X.H.today(), 10)); if (o.ok) X.H.approveOffer("bo", o.id!);
 }
+/** More for the person's own page: work a client asks for, freelance work that ended and waits to be rated, and what people say about the bakery. */
+export function jobSampleMore(X: JbSample, x: Pick<JbSampleAt, "amt" | "currency">): void {
+  const { H, S, W } = X, t = H.today(), ok = (r: { ok: boolean; why?: string }): void => { if (!r.ok) throw new Error(`sample: ${r.why}`); };
+  ok(W.need("bo", { what: "Photos of our bread for the shop page", currency: x.currency, last: jbAdd(t, 9) })); ok(W.need("tia", { what: "A new menu for our seaside kitchen", currency: x.currency, last: jbAdd(t, 15) }));
+  const w = W.agree("bo", "bo", JB_ME, { what: "Ten recipes for the bakery's page", currency: x.currency, parts: [{ name: "Ten recipes", amount: x.amt(9_000), due: null }], lookDays: 14 }), id = w.id!; ok(W.yes(JB_ME, id, 1)); ok(W.hold("bo", id, 0)); ok(W.answer(id, 0, "hold", true)); ok(W.deliver(JB_ME, id, 0, "All ten recipes are written.")); ok(W.accept("bo", id, 0)); ok(W.answer(id, 0, "release", true));
+  ([["Mira T.", 5, "Fair hours and always paid on time."], ["Sam D.", 4, "Good team. The mornings are early."], ["Rosa L.", 4, ""], ["Ivo P.", 3, "Hot in summer."], ["Vera B.", 5, ""]] as const).forEach(([n, stars, words]) => { ok(S.confirm({ person: n, kind: "shift", what: "Shop help", from: jbAdd(t, -90), to: jbAdd(t, -80), by: "bo", org: "umu", proof: "employer", fixes: null })); ok(S.rate(n, "umu", stars, words)); });
+  ok(S.reply("bo", "umu", "Hot in summer.", "Two new fans came in June."));
+}
