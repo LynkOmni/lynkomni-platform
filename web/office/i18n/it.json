@@ -1578,11 +1578,7 @@
   "bo_shelf_needs": "Utile per i clienti",
   "bo_shelf_off": "Toglilo",
   "bo_shelf_put": "Mettilo su LynkBooking",
-<<<<<<< HEAD
-  "bo_shelf_rule": "I clienti trovano qui quello che offri, per tipo. Puoi toglierlo quando vuoi; le prenotazioni già fatte restano.",
-=======
   "bo_shelf_rule": "I clienti trovano qui quello che offre, per tipo. Può toglierlo quando vuole; le prenotazioni già fatte restano.",
->>>>>>> origin/t17b
   "bo_show": "Mostra",
   "bo_stars": "Stelle",
   "bo_stars_n": "{n} stelle su 5",

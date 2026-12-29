@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "Własny adres internetowy",
   "mp_ow_bad": "To nie jest kod koloru. Wpisz # i sześć liter lub cyfr.",
   "mp_ow_code": "Kod koloru",
-  "mp_ow_copy": "Kopiuj kod",
   "mp_ow_h": "Twój kolor na mapie",
   "mp_ow_moved": "Na niektórych mapach trochę go przyciemniliśmy lub rozjaśniliśmy, żeby każdy go widział.",
   "mp_ow_paste": "Wklej ten kod na swoją stronę:",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "预订",
   "mp_a_collection": "取货",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "专属网址",
   "mp_ow_bad": "这不是颜色代码。请输入 # 和六个字母或数字。",
   "mp_ow_code": "颜色代码",
-  "mp_ow_copy": "复制代码",
   "mp_ow_h": "您在地图上的颜色",
   "mp_ow_moved": "在部分地图上，我们把它稍微调深或调浅，让每个人都看得见。",
   "mp_ow_paste": "请把这段代码粘贴到您的网页中：",

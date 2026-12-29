@@ -1,6 +1,7 @@
 /** The organisation's side of LynkMap (MAP): its team, its areas with their delivery prices, a day of stops for several vans, where its
  *  customers are and who can be reached in time, its files and every change. All rules are the engine's (maplive, mapwork, mapnet); this
  *  only draws them. A person is on the map only after agreeing and only on shift. Nothing from a file joins before a person has looked. */
+import { copyFieldHtml } from "./copyfield.js";
 import { LiveOwn, owCode } from "./mapown.js";
 import type { OwStyle } from "./mapown.js";
 import { mpOpen } from "./maplive.js";
@@ -26,7 +27,7 @@ import type { LocPlace } from "./location.js";
 export const MT_PAGES = ["team", "areas", "day", "promise", "sales", "files", "shop", "inside", "check", "changes", "visit"] as const;
 type Page = (typeof MT_PAGES)[number]; type Tx = (k: string, v?: Record<string, string | number>) => string;
 export interface MtHost {
-  /** The style the map shows now, and a text put on the clipboard. */ style: () => OwStyle; copy: (text: string, done: (ok: boolean) => void) => void;
+  /** The style the map shows now. */ style: () => OwStyle;
   /** Maps inside buildings (insideview.ts), for the places of the team. */ inside: (places: readonly { id: string; name: string }[]) => string; sampleInside: (place: string) => void;
   more?: () => string;
   t: Tx; esc: (s: string) => string; locale: () => string; now: () => number; money: (at: LocPlace) => string; /** The same amount in the reader's own money, with its rate; empty without a rate of today. */ also?: (minor: number, currency: string) => string; live: LiveMap; city: () => MlRoads; km: (m: number) => string; long: (s: number) => string; clock: (p: LocPlace, t: number) => string;
@@ -70,17 +71,16 @@ export class MapTeam {
     return `${out.map((o) => `<div class="mp-line"><span>${this.h.esc(o)}</span></div>`).join("")}${fixes.join("")}${out.length || fixes.length ? "" : `<p>${this.X("mp_c_none")}</p>`}`;
   }
   /** The organisation's own colour and its map on its own website (the Pro plan). */
-  readonly own = new LiveOwn((w) => this.h.live.people.find((p) => p.id === w)?.role ?? (w === "me" ? "owner" : ""), () => true); private code = false; /** Said beside the box it is about. */ private told = { at: "", text: "" };
+  readonly own = new LiveOwn((w) => this.h.live.people.find((p) => p.id === w)?.role ?? (w === "me" ? "owner" : ""), () => true); /** Said beside the box it is about. */ private told = { at: "", text: "" };
   private ownHtml(): string {
-    const O = this.own, c = O.colour, T = this.h.t; return `<h3>${this.X("mp_ow_h")}</h3><p class="mp-sub">${this.X("mp_ow_s")}</p>${this.h.field("w-colour", T("mp_ow_code"), "#0A7D4B")}${this.tells("paint")}<div class="mp-row">${this.h.btn("w-ow-paint", T("mp_k_save_area"), { main: true })}${c ? this.h.btn("w-ow-plain", T("mp_k_remove")) : ""}</div>${c ? `<p class="ow-now"><i style="background:${O.on(this.h.style())}"></i><span>${this.h.esc(c.colour)}${c.moved ? ` · ${this.X("mp_ow_moved")}` : ""}</span></p>` : ""}<h3>${this.X("mp_ow_site")}</h3><p class="mp-sub">${this.X("mp_ow_site_s")}</p>${O.sites.map((x) => `<div class="mp-line"><span><b dir="ltr">${this.h.esc(x)}</b></span>${this.h.btn(`w-ow-drop:${x}`, T("mp_k_remove"))}</div>`).join("")}${this.h.field("w-site", T("mp_ow_addr"), "www.safi.co.ke")}${this.tells("site")}<div class="mp-row">${this.h.btn("w-ow-site", T("mp_k_save_area"))}</div>${O.sites.length ? `<label for="mp-ow-code">${this.X("mp_ow_paste")}</label><textarea id="mp-ow-code" class="mp-inp mp-area" dir="ltr" readonly rows="5">${this.h.esc(this.embed())}</textarea><div class="mp-row">${this.h.btn("w-ow-copy", T(this.code ? "mp_copied" : "mp_ow_copy"))}</div>` : ""}`;
+    const O = this.own, c = O.colour, T = this.h.t; return `<h3>${this.X("mp_ow_h")}</h3><p class="mp-sub">${this.X("mp_ow_s")}</p>${this.h.field("w-colour", T("mp_ow_code"), "#0A7D4B")}${this.tells("paint")}<div class="mp-row">${this.h.btn("w-ow-paint", T("mp_k_save_area"), { main: true })}${c ? this.h.btn("w-ow-plain", T("mp_k_remove")) : ""}</div>${c ? `<p class="ow-now"><i style="background:${O.on(this.h.style())}"></i><span>${this.h.esc(c.colour)}${c.moved ? ` · ${this.X("mp_ow_moved")}` : ""}</span></p>` : ""}<h3>${this.X("mp_ow_site")}</h3><p class="mp-sub">${this.X("mp_ow_site_s")}</p>${O.sites.map((x) => `<div class="mp-line"><span><b dir="ltr">${this.h.esc(x)}</b></span>${this.h.btn(`w-ow-drop:${x}`, T("mp_k_remove"))}</div>`).join("")}${this.h.field("w-site", T("mp_ow_addr"), "www.safi.co.ke")}${this.tells("site")}<div class="mp-row">${this.h.btn("w-ow-site", T("mp_k_save_area"))}</div>${O.sites.length ? `<p>${this.X("mp_ow_paste")}</p>${copyFieldHtml(this.h.t, { name: T("mp_ow_site"), value: this.embed(), long: true, id: "mp-ow-code" })}` : ""}`;
   }
   private tells(at: string): string { return this.told.at === at && this.told.text ? `<p role="status" class="mp-said">${this.h.esc(this.told.text)}</p>` : ""; }
   private embed(): string { return owCode("safi.shop", SHOP); }
   private ownAct(k: string, v: string): void {
-    const T = this.h.typed, t = this.h.t; this.code = false; this.told = { at: k === "ow-paint" ? "paint" : "site", text: "" };
+    const T = this.h.typed, t = this.h.t; this.told = { at: k === "ow-paint" ? "paint" : "site", text: "" };
     if (k === "ow-paint") { const r = this.own.paint(T["w-colour"] ?? "", "me"); this.told.text = t(r.ok ? "mp_k_saved_area" : "mp_ow_bad"); if (r.ok) delete T["w-colour"]; } else if (k === "ow-plain") this.own.paint(null, "me"); else if (k === "ow-drop") this.own.drop(v, "me");
     else if (k === "ow-site") { const r = this.own.add(T["w-site"] ?? "", "me"); this.told.text = r.ok ? t("mp_k_saved_area") : r.why === "many" ? t("mp_k_full") : t("mp_ow_site_bad", { site: "www.safi.co.ke" }); if (r.ok) delete T["w-site"]; }
-    else this.h.copy(this.embed(), (ok) => { this.code = ok; if (!ok) this.told.text = t("mp_no_copy"); });
   }
   private shopHtml(): string { return `<p class="mp-sub">${this.X("mp_k_shop_s")}</p>${this.h.live.places.map((p) => `<div class="mp-line"><span><b>${this.h.esc(p.name)}</b><small>${this.X(p.public ? "mp_v_shown" : "mp_v_hidden")}</small></span>${this.h.btn(`w-public:${p.id}`, this.h.t(p.public ? "mp_v_hide" : "mp_v_show"))}</div>`).join("")}<div class="mp-row">${this.h.btn("w-page:visit", this.h.t("mp_k_visit"), { main: true })}</div>${this.ownHtml()}`; }
   /** The answer at a customer's door. */

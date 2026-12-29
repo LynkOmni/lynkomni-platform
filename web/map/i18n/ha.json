@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "Ajiyar wuri",
   "mp_a_collection": "Ɗaukar kaya",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "Adireshin yanar gizo naka",
   "mp_ow_bad": "Wannan ba lambar launi ba ce. Rubuta # da haruffa ko lambobi shida.",
   "mp_ow_code": "Lambar launi",
-  "mp_ow_copy": "Kwafi lambar",
   "mp_ow_h": "Launinka a kan taswira",
   "mp_ow_moved": "A wasu taswirori mun ɗan duhunta shi ko mun haskaka shi, don kowa ya gan shi.",
   "mp_ow_paste": "Manna wannan lambar a shafinka:",

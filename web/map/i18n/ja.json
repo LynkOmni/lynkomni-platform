@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "独自のウェブアドレス",
   "mp_ow_bad": "色のコードではありません。# と 6 文字の英数字を入力してください。",
   "mp_ow_code": "カラーコード",
-  "mp_ow_copy": "コードをコピー",
   "mp_ow_h": "地図でのあなたの色",
   "mp_ow_moved": "だれにでも見えるように、一部の地図では少し暗く、または明るくしました。",
   "mp_ow_paste": "このコードをページに貼り付けてください：",

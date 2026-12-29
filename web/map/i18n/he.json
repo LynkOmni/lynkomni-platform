@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "הזמנת מקום",
   "mp_a_collection": "איסוף סחורה",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "כתובת אינטרנט משלכם",
   "mp_ow_bad": "זה לא קוד צבע. הקלד # ושש אותיות או ספרות.",
   "mp_ow_code": "קוד צבע",
-  "mp_ow_copy": "העתקת הקוד",
   "mp_ow_h": "הצבע שלכם במפה",
   "mp_ow_moved": "בחלק מהמפות הכהינו או הבהרנו אותו מעט, כדי שכולם יראו אותו.",
   "mp_ow_paste": "הדביקו את הקוד הזה בדף שלכם:",

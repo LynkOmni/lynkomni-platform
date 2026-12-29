@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "Rezervasyon",
   "mp_a_collection": "Mal teslim alma",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "Kendi web adresiniz",
   "mp_ow_bad": "Bu bir renk kodu değil. # ve altı harf ya da rakam yazın.",
   "mp_ow_code": "Renk kodu",
-  "mp_ow_copy": "Kodu kopyala",
   "mp_ow_h": "Haritadaki renginiz",
   "mp_ow_moved": "Herkes görebilsin diye bazı haritalarda biraz koyulttuk ya da açtık.",
   "mp_ow_paste": "Bu kodu sayfanıza yapıştırın:",

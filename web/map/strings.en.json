@@ -630,7 +630,6 @@
  "mp_ow_site_s": "Only the sites you name here can show it. It shows what your customers may see and keeps nothing on their devices.",
  "mp_ow_site_bad": "Type the address of a site, such as {site}.",
  "mp_ow_paste": "Paste this code into your page:",
- "mp_ow_copy": "Copy the code",
  "mp_ow_code": "Colour code",
  "mp_ow_addr": "Your own web address",
  "mp_ow_bad": "This is not a colour code. Type # and six letters or numbers.",

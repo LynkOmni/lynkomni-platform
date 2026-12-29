@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "Réservation",
   "mp_a_collection": "Retrait de marchandises",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "Votre propre adresse web",
   "mp_ow_bad": "Ce n'est pas un code couleur. Tapez # puis six lettres ou chiffres.",
   "mp_ow_code": "Code couleur",
-  "mp_ow_copy": "Copier le code",
   "mp_ow_h": "Votre couleur sur la carte",
   "mp_ow_moved": "Sur certaines cartes, nous l'avons un peu foncée ou éclaircie pour que tout le monde la voie.",
   "mp_ow_paste": "Collez ce code dans votre page :",

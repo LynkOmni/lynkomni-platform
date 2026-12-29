@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
-<<<<<<< HEAD
  "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
-=======
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
->>>>>>> origin/t17b
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-about-facts": "Az oldal minden számadata a saját nyilvántartásainkból származik. Az oldal szabadon idézhető.",
@@ -345,16 +341,11 @@
   "ws_ck_kind_your_choice": "A saját választásai",
   "ws_ck_kind_your_choice_about": "Ezek megjegyzik a választásait, hogy ezen az eszközön ne kelljen újra megtennie őket. A Beállításaim törlése eltávolítja őket.",
   "ws_ck_layout_films": "Hogy látta-e a rövid filmeket az elrendezésekről",
-<<<<<<< HEAD
   "ws_ck_layouts_waiting": "Az Ön által készített elrendezések, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
-=======
-  "ws_ck_layouts_waiting": "Az általad készített elrendezések, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
->>>>>>> origin/t17b
   "ws_ck_lead": "A LynkOmni senkit sem követ, ezért nincs sütisáv. Itt van minden, amit a LynkOmni az eszközén tárol, és hogy miért.",
   "ws_ck_map": "Az Ön térképszínei, távolságai és hangválasztása",
   "ws_ck_map_areas": "A térképen megrajzolt vagy internet nélküli használatra mentett területek",
   "ws_ck_map_mine": "Saját helyei és listái a térképen",
-  "ws_ck_map_wait": "A térképen módosított helyei és területei, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
   "ws_ck_menu_pins": "Mely elemeket tűzte ki a hosszú menükben",
   "ws_ck_menu_recent": "Mutassák-e a menük, mit nyitott meg nemrég",
   "ws_ck_menu_seen": "Bezárta-e az A-tól Z-ig rendezett menükről szóló értesítést és a pontokat",
@@ -1248,6 +1239,7 @@
   "ws_wo_title": "A LynkOmni rendszerrel működő eszközök",
   "ws_wo_used": "Ki használja",
   "ws_year": "{price} évente",
-  "ws_yearly": "Éves"
+  "ws_yearly": "Éves",
+  "ws_ck_map_wait": "A térképen módosított helyei és területei, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket"
  }
 }

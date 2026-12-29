@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
-<<<<<<< HEAD
  "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
-=======
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
->>>>>>> origin/t17b
  "texts": {
   "seo_desc_www-about": "LynkOmniqa yanapasunki qhatuyniykita, qullqiykita, kawsayniykitapas kamachinaykipaq, llapanta huk aplicaciónllamanta, internetwan mana kaptinpas. CruxOmni Groupmi ruwan.",
   "seo_desc_www-about-facts": "Kay p'anqapi llapan yupayqa kikiykup qillqasqaykumantam hamun. Kay p'anqata willakuyta atinki.",
@@ -350,7 +346,6 @@
   "ws_ck_map": "Mapaykipa llimp'inkuna, karu kaynin, akllasqayki kunkapas",
   "ws_ck_map_areas": "Mapapi siq'isqayki utaq mana internetwan llamk'anapaq waqaychasqayki k'itikuna",
   "ws_ck_map_mine": "Mapapi kikiykip kitiykikuna qillqaykikunapas",
-  "ws_ck_map_wait": "Mapapi tikrasqayki kitikuna suyukunapas, kay aparatopi waqaychasqa phuyu chaskinankama",
   "ws_ck_menu_pins": "Suni menukunapi takyachisqayki imakuna",
   "ws_ck_menu_recent": "Akllanakuna qayna kichasqaykita rikuchinqachus manachus",
   "ws_ck_menu_seen": "A nisqamanta Z nisqakama menukunamanta willakuyta chiqchinkunatapas wichqarqankichu",
@@ -1244,6 +1239,7 @@
   "ws_wo_title": "LynkOmni nisqawan llamk'aq herramientakuna",
   "ws_wo_used": "Kaykuna llamk'achin",
   "ws_year": "Watapi {price}",
-  "ws_yearly": "Watanpa"
+  "ws_yearly": "Watanpa",
+  "ws_ck_map_wait": "Mapapi tikrasqayki kitikuna suyukunapas, kay aparatopi waqaychasqa phuyu chaskinankama"
  }
 }

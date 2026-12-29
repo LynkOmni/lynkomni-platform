@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "Reservasi",
   "mp_a_collection": "Mengambil barang",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "Alamat web Anda sendiri",
   "mp_ow_bad": "Ini bukan kode warna. Ketik # lalu enam huruf atau angka.",
   "mp_ow_code": "Kode warna",
-  "mp_ow_copy": "Salin kodenya",
   "mp_ow_h": "Warna Anda di peta",
   "mp_ow_moved": "Di beberapa peta kami membuatnya sedikit lebih gelap atau terang, supaya semua orang bisa melihatnya.",
   "mp_ow_paste": "Tempelkan kode ini di halaman Anda:",

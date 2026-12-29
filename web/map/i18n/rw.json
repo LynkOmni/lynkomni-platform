@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "Gufata umwanya",
   "mp_a_collection": "Gufata ibicuruzwa",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "Aderesi yawe bwite ya interineti",
   "mp_ow_bad": "Iyi si kode y'ibara. Andika # n'inyuguti cyangwa imibare itandatu.",
   "mp_ow_code": "Kode y'ibara",
-  "mp_ow_copy": "Koporora kode",
   "mp_ow_h": "Ibara ryawe ku ikarita",
   "mp_ow_moved": "Ku makarita amwe twaryijimishije cyangwa turyerurutsa gato, kugira ngo buri wese aribone.",
   "mp_ow_paste": "Shyira iyi kode ku rupapuro rwawe:",

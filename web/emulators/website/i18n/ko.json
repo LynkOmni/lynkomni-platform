@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
-<<<<<<< HEAD
  "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
-=======
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
->>>>>>> origin/t17b
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",
@@ -350,7 +346,6 @@
   "ws_ck_map": "지도 색상, 거리 단위, 음성 선택",
   "ws_ck_map_areas": "직접 그렸거나 인터넷 없이 쓰려고 저장한 지도 구역",
   "ws_ck_map_mine": "지도에 있는 나의 장소와 목록",
-  "ws_ck_map_wait": "지도에서 바꾼 장소와 구역, 클라우드가 받을 때까지 이 기기에 보관",
   "ws_ck_menu_pins": "긴 메뉴에서 고정한 항목",
   "ws_ck_menu_recent": "최근에 연 항목을 메뉴에 표시할지 여부",
   "ws_ck_menu_seen": "가나다순 메뉴 안내와 점을 닫았는지 여부",
@@ -1244,6 +1239,7 @@
   "ws_wo_title": "LynkOmni와 함께 작동하는 기기",
   "ws_wo_used": "사용하는 곳",
   "ws_year": "연 {price}",
-  "ws_yearly": "연간"
+  "ws_yearly": "연간",
+  "ws_ck_map_wait": "지도에서 바꾼 장소와 구역, 클라우드가 받을 때까지 이 기기에 보관"
  }
 }

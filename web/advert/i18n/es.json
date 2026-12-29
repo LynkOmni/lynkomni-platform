@@ -147,11 +147,7 @@
   "adp_bl_never": "Palabras que ningún anuncio puede tener",
   "adp_bl_title": "Palabras fijas",
   "adp_bo_book": "Reserva hasta el {n}",
-<<<<<<< HEAD
-  "adp_bo_cancel": "Puedes cancelar hasta el {n}",
-=======
   "adp_bo_cancel": "Puede cancelar hasta el {n}",
->>>>>>> origin/t17b
   "adp_bo_cancel_b": "Cancelar la reserva",
   "adp_bo_keep": "Mantenerla",
   "adp_bo_late": "Ya es tarde para cancelar.",
@@ -163,15 +159,6 @@
   "adp_bt_feels": "Lo que aconsejan las plataformas para este vídeo",
   "adp_bt_fill": "Rellenar las opciones",
   "adp_bt_fits": "Esto funciona bien aquí: {n}.",
-<<<<<<< HEAD
-  "adp_bt_from": "Tus pedidos vienen sobre todo de",
-  "adp_bt_left": "No se entendió: {n}.",
-  "adp_bt_start": "Un comienzo listo para tu negocio",
-  "adp_bt_tired": "Estas personas ya vieron bastante el anuncio: {n}. Ayuda una imagen nueva o palabras nuevas.",
-  "adp_bt_use": "Usar este público",
-  "adp_bt_words": "Di con tus palabras quién debe verlo",
-  "adp_bt_worked": "Lo que te funcionó antes",
-=======
   "adp_bt_from": "Sus pedidos vienen sobre todo de",
   "adp_bt_left": "No se entendió: {n}.",
   "adp_bt_start": "Un comienzo listo para su negocio",
@@ -179,7 +166,6 @@
   "adp_bt_use": "Usar este público",
   "adp_bt_words": "Diga con sus palabras quién debe verlo",
   "adp_bt_worked": "Lo que le funcionó antes",
->>>>>>> origin/t17b
   "adp_budget": "Cambiar el presupuesto",
   "adp_by_and": "y",
   "adp_by_area": "repart, entreg",

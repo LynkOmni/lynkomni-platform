@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
+ "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
  "texts": {
   "mp_a_booking": "Đặt chỗ",
   "mp_a_collection": "Lấy hàng",
@@ -414,7 +414,6 @@
   "mp_ow_addr": "Địa chỉ web riêng",
   "mp_ow_bad": "Đây không phải mã màu. Hãy gõ # và sáu chữ cái hoặc chữ số.",
   "mp_ow_code": "Mã màu",
-  "mp_ow_copy": "Sao chép mã",
   "mp_ow_h": "Màu của bạn trên bản đồ",
   "mp_ow_moved": "Trên một số bản đồ, chúng tôi làm màu đậm hoặc nhạt hơn một chút để ai cũng nhìn thấy.",
   "mp_ow_paste": "Dán mã này vào trang của bạn:",
