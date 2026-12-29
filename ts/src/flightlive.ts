@@ -23,9 +23,9 @@ export interface TvTerms {
 export interface TvOffer {
   id: string; supplier: string; slices: readonly TvSlice[]; currency: string; terms: TvTerms; /** Bags in the price for each person, and what one more costs for each person and direction. */ bags: number; bag_price: number;
   hold: { until: number; price_kept: boolean } | null; ends: number; /** The airline or supplier takes the card itself (option A). */ card: boolean; /** The youngest age this airline takes alone; null when it takes no child alone. */ alone_age: number | null;
-  /** The airline's fare of this name, the cabin, what can be added and which cover the insurer offers with it. */ brand?: TvBrand; cabin?: TvCabin; adds?: readonly TvMore[]; covers?: readonly TvCover[];
+  /** The airline's fare of this name, the cabin, what can be added and which cover the insurer offers with it. */ brand?: TvBrand; cabin?: TvCabin; /** What each person may carry on board: kilograms (0 where only a small bag under the seat is free) and the largest size in centimetres; the weight of a checked bag. */ hand?: { kg: number; cm: readonly [number, number, number] }; bag_kg?: number; /** A fare only for some people, who show their proof at check-in. */ special?: TvSpecial; adds?: readonly TvMore[]; covers?: readonly TvCover[];
 }
-export type TvBrand = (typeof TV.brands)[number]; export type TvCabin = (typeof TV.cabins)[number]; export type TvAddKind = "seat" | "bag" | "sports" | "priority" | "lounge" | "meal" | "wifi"; export type TvCoverKind = (typeof TV.covers.kinds)[number];
+export type TvSpecial = (typeof TV.specials.kinds)[number]; export type TvBrand = (typeof TV.brands)[number]; export type TvCabin = (typeof TV.cabins)[number]; export type TvAddKind = "seat" | "bag" | "sports" | "music" | "pet" | "priority" | "lounge" | "meal" | "wifi"; export type TvCoverKind = (typeof TV.covers.kinds)[number];
 /** Something the airline sells with this fare: its price for one person and one direction, or for one person and one flight (a meal, internet). */
 export interface TvMore { kind: Exclude<TvAddKind, "seat">; price: number }
 /** What the licensed insurer offers: the price for one person, the most it pays, and who it is. */
@@ -96,6 +96,14 @@ export function tvAdds(o: TvOffer, ages: readonly (readonly TvAge[])[], picks: r
 }
 /** The cover the person said yes to, at the insurer's price for everyone on the booking. */
 export function tvCovers(o: TvOffer, people: number, yes: readonly TvCoverKind[]): TvSafe[] { return (o.covers ?? []).filter((c) => yes.includes(c.kind)).map((c) => ({ kind: c.kind, amount: c.price * people, insurer: c.insurer })); }
+
+/** How many letters differ between two names, accents and spaces left out. */
+export function tvLetters(a: string, b: string): number {
+  const s = (x: string): string[] => [...x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[\s'’-]/g, "")], p = s(a), q = s(b); let row = q.map((_, i) => i + 1); row.unshift(0);
+  p.forEach((c, i) => { const next = [i + 1]; q.forEach((d, j) => { next.push(Math.min(row[j + 1]! + 1, next[j]! + 1, row[j]! + (c === d ? 0 : 1))); }); row = next; }); return row.at(-1)!;
+}
+/** Whether a name may be put right on a ticket: a spelling mistake, never another person. */
+export const tvMayFix = (was: string, now: string): boolean => { const n = tvLetters(was, now); return now.trim().length > 1 && n > 0 && n <= TV.names.most_letters && n * 2 < [...was].length; };
 
 // ---- time on the way
 /** The minutes from the first take-off to the last landing, whatever the clocks on the ground say. */
