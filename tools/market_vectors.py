@@ -206,6 +206,10 @@ def vectors():
     from core import market_pay as MP
     out["paying"] = {"company": [{"name": n, "number": x, "out": MP.company_problem(n, x)} for n, x in (("Kilimo Foods Ltd", "P051234567X"), ("Kilimo", ""), ("K", "1"), ("  a  ", ""), ("x" * 121, ""), ("Foods", "12-345/6.7 8"), ("Foods", "<b>"), ("Foods", "1" * 31), ("Foods", "1--2"), ("食品", "九一"))],
                      "back": [{"amount": a, "left": b, "out": MP.back_split(a, b)} for a, b in ((500, 1000), (500, 200), (500, 0), (0, 5), (500, -3))]}
+    from core import market_ahead as MA
+    w3 = [{"id": "a", "at": 5, "qty_milli": 2000}, {"id": "b", "at": 3, "qty_milli": 3000}, {"id": "c", "at": 9, "qty_milli": 1000}, {"id": "d", "at": 3, "qty_milli": 1000}]
+    out["ahead"] = {"not_yet": [{"day": d, "today": 100, "out": MA.not_yet(d, 100)} for d in (None, 99, 100, 101)], "day": [{"day": d, "today": 100, "moved": m, "out": MA.day_problem(d, 100, m)} for d, m in ((101, False), (100, False), (100, True), (99, True), (465, False), (466, False), (1.5, False))],
+                    "price": [{"asked": a, "now": b, "out": MA.price(a, b)} for a, b in ((500, 700), (500, 300))], "serve": [{"waiting": w3, "free": f, "out": MA.serve(w3, f)} for f in (None, 0, 3000, 3999, 4000, 6500, 9000)]}
     from core import market_helps as MH
     hg = [{"id": i, "name": n, "title": t, "group": g, "category": c, "shop": sh, "price": 100, "currency": "KES", "live": True, "in_stock": st, "listed": li} for i, n, t, g, c, sh, st, li in (
         ("a", "Rice 5 kg", None, None, "pantry", "s", True, 1), ("b", "Red rice", None, None, "pantry", "s", True, 5), ("c", "Shirt (M, Blue)", "Shirt", "g", "fashion", "s", True, 2), ("d", "Shirt (L, Blue)", "Shirt", "g", "fashion", "s", True, 3),

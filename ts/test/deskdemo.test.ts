@@ -5,7 +5,7 @@ import type { MsLook } from "../src/marketdesk.js";
 
 const goods = Array.from({ length: 12 }, (_, i) => ({ name: `Good ${i}`, price: 100 * (i + 1) }));
 const L: MsLook = { t: (k, v) => (v ? `${k}(${Object.values(v).join(",")})` : k), esc: (s) => s, icon: () => "", lang: "en", dir: "ltr", money: (n, c) => `${c} ${n}`, num: (n) => String(n), clock: (s) => `@${s}`, parse: (x) => Number(x), decimals: 0, online: true, now: 1e6, country: "KE", countries: [{ code: "KE", name: "Kenya" }] };
-const W = { shirt: "Shirt", blue: "Blue", white: "White", ask: "Is it warm?", gift: "Enjoy", note: "Ring" };
+const W = { shirt: "Shirt", blue: "Blue", white: "White", ask: "Is it warm?", gift: "Enjoy", note: "Ring", firm: "Corner Shop" };
 const make = (): DeskDemo => new DeskDemo(goods, "KES", 1e6, "Open box.", W, () => undefined);
 
 test("the sample adds up: an order's total is its lines, and what waits is counted", () => {

@@ -13,6 +13,7 @@ export interface MkListing {
   id: string; shop: string; name: string; text?: string; category: string; price: number; currency: string; live: boolean; in_stock: boolean; listed: number;
   ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; slug?: string; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
   /** One of an item's sizes, colours and the like (ts/src/marketchoice.ts): the same group for all of them, the name without the choice, and the choice itself. */ group?: string; title?: string; pick?: Record<string, string>; /** More pictures than the first one. */ pics?: readonly string[];
+  /** Its first day of sale, while it can only be ordered ahead (ts/src/marketahead.ts). */ from_day?: number | null;
   /** What the shop says goes well with it (ts/src/markethelps.ts). */ goes?: readonly string[];
   /** Prices for larger numbers, and every earlier price with the day it ended (ts/src/marketoffers.ts). */ steps?: readonly { from: number; price: number }[]; prices?: readonly (readonly number[])[];
   /** What it holds, by weight, how long it stays hot (ts/src/marketrules.ts); `open` and `rule`: what the cloud says of alcohol and pharmacy items now. */ facts?: MrFacts; open?: boolean; rule?: { no?: MrNo | null; delivery?: boolean; age?: number };

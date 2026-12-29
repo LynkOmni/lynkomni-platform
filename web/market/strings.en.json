@@ -678,5 +678,18 @@
  "mko_p_e_number": "Use only letters and digits, as on the company's papers.",
  "mko_p_later": "The bill comes when you have received the order.",
  "mko_p_for": "Bill for",
- "mko_p_bill": "Bill number"
+ "mko_p_bill": "Bill number",
+ "mko_a_from": "On sale from {date}",
+ "mko_a_do": "Order it ahead",
+ "mko_a_how": "You pay nothing now. When it is here, the shop keeps it for you for {n} days, at today's price or a lower one.",
+ "mko_a_done": "You ordered it ahead. You hear when it is here.",
+ "mko_a_title": "Ordered ahead",
+ "mko_a_drop": "Let it go",
+ "mko_a_here": "It is here, and kept for you until {date}.",
+ "mkd_a_tab": "On sale from a later day",
+ "mkd_a_day": "First day of sale",
+ "mkd_a_how": "Buyers can order it ahead and pay when it is here. If you move the day, everybody waiting is told.",
+ "mkd_a_n": "Ordered ahead: {n}",
+ "mkd_a_now": "On sale now",
+ "mkd_a_e": "Choose a day after today, at most {n} days ahead."
 }

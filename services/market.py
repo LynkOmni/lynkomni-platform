@@ -96,7 +96,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True, **({"open": True} if X.kind_of(category) else {}),
              "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0, "facts": s.p.market_rules.facts(category, facts if facts is not None else (old or {}).get("facts") if old and old["category"] == category else None)}
         if old:
-            x.update({k: old[k] for k in ("stars_sum", "reviews", "fits", "group", "title", "pick", "steps", "goes") if k in old})          # a changed listing keeps what buyers said
+            x.update({k: old[k] for k in ("stars_sum", "reviews", "fits", "group", "title", "pick", "steps", "goes", "from_day") if k in old})          # a changed listing keeps what buyers said
             x["prices"] = old.get("prices", []) if old["price"] == price else s._prices(old, _now(now))
         if x.get("steps") and MO.steps_problem(price, x["steps"]): x.pop("steps")              # a new price under them: prices for larger numbers would no longer be lower
         if not M.ways_of(x): raise ValueError("say how this item is received")
@@ -198,7 +198,9 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             x = s.listings.get(i["listing"])
             if not x or x["merchant"] != m or not M.shown(x): return {"why": "unknown_item", "listing": i["listing"]}
             if not M.whole(i["qty_milli"]) or not i["qty_milli"]: raise ValueError("a quantity is a positive whole number of thousandths")
-            free = s._free(x, t)
+            x = s.p.market_ahead.at(buyer, x, t)                                              # not on sale yet, or kept for this person at the price they saw
+            if "why" in x: return x
+            free = s._free(x, t); free = None if free is None else free - s.p.market_ahead.kept(buyer, x["id"], t)
             if free is not None and free < i["qty_milli"]: return {"why": "out_of_stock", "listing": x["id"], "left_milli": max(0, free)}
             lines.append((x, i["qty_milli"]))
         if way not in M.basket_ways([x for x, _ in lines])["ways"]: return {"why": "other_way"}
@@ -247,7 +249,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"], "wrap": q["wrap"], "typed": code if q["code"] == "ok" else None,
              "currency": q["currency"], "choice": q["choice"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
              "stored": sp["parts"], "rest": sp["rest"], "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
-        s._hold(o, t); s.p.market_wishes.keep(o, slot, gift, note); s.p.market_pay.keep(o, reward, company)
+        s._hold(o, t); s.p.market_wishes.keep(o, slot, gift, note); s.p.market_pay.keep(o, reward, company); s.p.market_ahead.ordered(buyer, o["lines"], t)
         s.orders[oid], s.asked[(buyer, key)] = o, oid
         if way == "delivery" and address is not None: s.p.my_addresses.lend(buyer, address, oid)      # the order's own copy: a later change never moves it
         if pay == "online":
@@ -391,7 +393,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             if o["step"] == "placed" and t >= o["placed_at"] + M.ANSWER_S: s._end(o, "lapsed", None, t); out.append(o["id"])
             elif M.order_late(o["step"], o.get("ready_by"), t) and o.get("late_told") != o["ready_by"]:          # once for each time the shop gave
                 o["late_told"] = o["ready_by"]; s._signal(o["merchant"], "MarketOrderLate", {"order_id": o["id"], "minutes": int((t - o["ready_by"]) // 60)}, t)
-        s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t); s.p.market_wishes.tick(t); s.p.market_pay.tick(t)
+        s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t); s.p.market_wishes.tick(t); s.p.market_pay.tick(t); s.p.market_ahead.tick(t)
         for i, p in s.problems.items():
             if p["step"] == "open" and M.overdue(p["at"], t): s._problem_to(i, "with_support", "cloud", t)      # the shop did not answer in time
         return out

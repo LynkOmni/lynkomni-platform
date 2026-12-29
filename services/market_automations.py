@@ -49,6 +49,21 @@ def register(flow, platform):
 
     flow.handle("item-question-told", question_asked); flow.handle("item-answer-told", question_answered)
 
+    ahead = platform.market_ahead
+
+    def ahead_here(f, m, p, now):
+        x = ahead.all.get(p["pre_order"])
+        if not x or p["state"] != "arrived": return None
+        platform.notifier.notify("ahead_item_here", x["person"], f"{x['id']}:here", now, facts={"item": k.listings[x["listing"]]["name"], "until": x["until"]}, record=x["listing"])
+        return {"why": "an item this person ordered ahead is here and kept for them"}
+
+    def ahead_moved(f, m, p, now):
+        who = [x for x in ahead.all.values() if x["listing"] == p["listing"] and x["state"] == "waiting"]
+        for x in who: platform.notifier.notify("ahead_day_moved", x["person"], f"{x['id']}:{p['day']}", now, facts={"item": k.listings[x["listing"]]["name"], "day": p["day"]}, record=x["listing"])
+        return {"told": len(who), "why": "the shop moved the day an item goes on sale"} if who else None
+
+    flow.handle("ahead-item-here", ahead_here); flow.handle("ahead-day-moved", ahead_moved)
+
     c = platform.brand_care
 
     def staff(m, kind, ref, now, facts, record):

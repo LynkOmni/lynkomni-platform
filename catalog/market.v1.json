@@ -136,6 +136,13 @@
  },
  "wishes": {"note": "What a buyer may add to an order, and changing one (LynkMarket options, piece 5). A day and time is only one the shop really offers, in the shop's own clock. A gift says so to the shop, carries the buyer's own words and never a price; wrapping costs what the shop says, shown in the full amount. A note goes to the shop and is deleted with the order's address; a note for who brings it lives with the address (catalog/my-data.v1.json). Somebody else receives an order with a link of their own (catalog/track-links.v1.json), so no name or number of theirs is ever asked. An order changes only until the shop accepts it; the new amount is shown and asked again; one paid online never becomes dearer, and what is less goes back at once.",
   "note_longest": 200, "gift_longest": 200, "slot_minutes": [30, 60, 120, 240], "days_ahead": [1, 3, 7, 14], "hours_most": 3, "per_slot_most": 500, "away_longest_days": 90, "away_ahead_days": 365, "change_steps": ["placed"], "delete_after_end_days": 14},
+ "ahead": {
+  "note": "Ordering an item before it is on sale (LynkMarket options, piece 6). The shop says the day. Nothing is paid or taken before that day: when the item is here it is kept for the person for some days, at the price they saw or a lower one, and they order it in the usual way. Whoever asked first is served first. When the shop moves the day everybody waiting is told and may let it go; letting go is one tap at any time. Who waits is never shown to the shop and never in an event.",
+  "latest_days": 365,
+  "most_each": 10,
+  "most_open": 20,
+  "kept_days": 3
+ },
  "paying": {
   "note": "Paying part or all of an order with the shop's own gift cards and store credit, using a reward from LynkRewards, and a bill on a company's name (LynkMarket options, piece 6). A card is only held while the order runs and is used when the buyer has received it, so an order that ends takes nothing off it. Money goes back first to where money came from, then as store credit of the shop. The company's name and tax number live in the vault with the order; the bill comes from LynkInv once the order is received, and it is called a tax invoice only where the country's workflow is confirmed. What was sold reaches LynkAcc once, when it is received.",
   "wrong_tries_a_day": 10,

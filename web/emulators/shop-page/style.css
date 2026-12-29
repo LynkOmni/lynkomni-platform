@@ -134,3 +134,4 @@
 .mk-lines .mk-inrow { grid-column: 1; }
 /* a button keeps its distance from the words above and below it */
 .mk [data-form] { display: grid; gap: 10px; align-content: start; } .mk [data-form] > * { margin-block: 0; min-inline-size: 0; } .mk [data-form] > button { justify-self: start; }
+.mk-block { display: block; font-weight: 400; }

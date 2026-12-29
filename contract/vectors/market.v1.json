@@ -28464,6 +28464,291 @@
    }
   ]
  },
+ "ahead": {
+  "not_yet": [
+   {
+    "day": null,
+    "today": 100,
+    "out": false
+   },
+   {
+    "day": 99,
+    "today": 100,
+    "out": false
+   },
+   {
+    "day": 100,
+    "today": 100,
+    "out": false
+   },
+   {
+    "day": 101,
+    "today": 100,
+    "out": true
+   }
+  ],
+  "day": [
+   {
+    "day": 101,
+    "today": 100,
+    "moved": false,
+    "out": null
+   },
+   {
+    "day": 100,
+    "today": 100,
+    "moved": false,
+    "out": "day"
+   },
+   {
+    "day": 100,
+    "today": 100,
+    "moved": true,
+    "out": null
+   },
+   {
+    "day": 99,
+    "today": 100,
+    "moved": true,
+    "out": "day"
+   },
+   {
+    "day": 465,
+    "today": 100,
+    "moved": false,
+    "out": null
+   },
+   {
+    "day": 466,
+    "today": 100,
+    "moved": false,
+    "out": "day"
+   },
+   {
+    "day": 1.5,
+    "today": 100,
+    "moved": false,
+    "out": "day"
+   }
+  ],
+  "price": [
+   {
+    "asked": 500,
+    "now": 700,
+    "out": 500
+   },
+   {
+    "asked": 500,
+    "now": 300,
+    "out": 300
+   }
+  ],
+  "serve": [
+   {
+    "waiting": [
+     {
+      "id": "a",
+      "at": 5,
+      "qty_milli": 2000
+     },
+     {
+      "id": "b",
+      "at": 3,
+      "qty_milli": 3000
+     },
+     {
+      "id": "c",
+      "at": 9,
+      "qty_milli": 1000
+     },
+     {
+      "id": "d",
+      "at": 3,
+      "qty_milli": 1000
+     }
+    ],
+    "free": null,
+    "out": [
+     "b",
+     "d",
+     "a",
+     "c"
+    ]
+   },
+   {
+    "waiting": [
+     {
+      "id": "a",
+      "at": 5,
+      "qty_milli": 2000
+     },
+     {
+      "id": "b",
+      "at": 3,
+      "qty_milli": 3000
+     },
+     {
+      "id": "c",
+      "at": 9,
+      "qty_milli": 1000
+     },
+     {
+      "id": "d",
+      "at": 3,
+      "qty_milli": 1000
+     }
+    ],
+    "free": 0,
+    "out": []
+   },
+   {
+    "waiting": [
+     {
+      "id": "a",
+      "at": 5,
+      "qty_milli": 2000
+     },
+     {
+      "id": "b",
+      "at": 3,
+      "qty_milli": 3000
+     },
+     {
+      "id": "c",
+      "at": 9,
+      "qty_milli": 1000
+     },
+     {
+      "id": "d",
+      "at": 3,
+      "qty_milli": 1000
+     }
+    ],
+    "free": 3000,
+    "out": [
+     "b"
+    ]
+   },
+   {
+    "waiting": [
+     {
+      "id": "a",
+      "at": 5,
+      "qty_milli": 2000
+     },
+     {
+      "id": "b",
+      "at": 3,
+      "qty_milli": 3000
+     },
+     {
+      "id": "c",
+      "at": 9,
+      "qty_milli": 1000
+     },
+     {
+      "id": "d",
+      "at": 3,
+      "qty_milli": 1000
+     }
+    ],
+    "free": 3999,
+    "out": [
+     "b"
+    ]
+   },
+   {
+    "waiting": [
+     {
+      "id": "a",
+      "at": 5,
+      "qty_milli": 2000
+     },
+     {
+      "id": "b",
+      "at": 3,
+      "qty_milli": 3000
+     },
+     {
+      "id": "c",
+      "at": 9,
+      "qty_milli": 1000
+     },
+     {
+      "id": "d",
+      "at": 3,
+      "qty_milli": 1000
+     }
+    ],
+    "free": 4000,
+    "out": [
+     "b",
+     "d"
+    ]
+   },
+   {
+    "waiting": [
+     {
+      "id": "a",
+      "at": 5,
+      "qty_milli": 2000
+     },
+     {
+      "id": "b",
+      "at": 3,
+      "qty_milli": 3000
+     },
+     {
+      "id": "c",
+      "at": 9,
+      "qty_milli": 1000
+     },
+     {
+      "id": "d",
+      "at": 3,
+      "qty_milli": 1000
+     }
+    ],
+    "free": 6500,
+    "out": [
+     "b",
+     "d",
+     "a"
+    ]
+   },
+   {
+    "waiting": [
+     {
+      "id": "a",
+      "at": 5,
+      "qty_milli": 2000
+     },
+     {
+      "id": "b",
+      "at": 3,
+      "qty_milli": 3000
+     },
+     {
+      "id": "c",
+      "at": 9,
+      "qty_milli": 1000
+     },
+     {
+      "id": "d",
+      "at": 3,
+      "qty_milli": 1000
+     }
+    ],
+    "free": 9000,
+    "out": [
+     "b",
+     "d",
+     "a",
+     "c"
+    ]
+   }
+  ]
+ },
  "helps": {
   "goods": [
    {

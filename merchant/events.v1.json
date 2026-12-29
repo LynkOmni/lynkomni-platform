@@ -1129,6 +1129,14 @@
    ],
    "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
   },
+  "PreOrderDayMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "listing",
+    "day"
+   ],
+   "note": "The shop moved the day an item goes on sale; everybody who ordered it ahead is told. Never who."
+  },
   "ItemQuestionAsked": {
    "written_by": "cloud",
    "payload": [

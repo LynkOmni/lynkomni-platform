@@ -8,19 +8,21 @@ import { MARKET } from "./market.generated.js";
 import { TILL_RULES } from "./till.generated.js";
 import { moCodeOf, moEstimate, moProblem, moShown, moStepsProblem, moTakesPart } from "./marketoffers.js";
 import type { MoBad, MoItem, MoLine, MoOffer, MoStep } from "./marketoffers.js";
+import { maDayProblem } from "./marketahead.js";
 import { mxGoesProblem } from "./markethelps.js";
 import { mofPct, mofSays } from "./marketofferview.js";
 import type { CwDeskLook } from "./marketchoicedesk.js";
 
-export type OdItem = MoItem & { name: string; group?: string; /** What the shop says goes well with it. */ goes?: readonly string[] };
+export type OdItem = MoItem & { name: string; group?: string; /** What the shop says goes well with it. */ goes?: readonly string[]; /** Its first day of sale, and how many people ordered it ahead. */ day?: number | null; ahead?: number };
 export interface OdOffer extends MoOffer { state: "later" | "on" | "over"; orders: number; given: number }
 export interface OdDesk { currency: string; items: OdItem[]; offers: OdOffer[]; orders: readonly (readonly MoLine[])[] }
-export type OdAsk = { what: "offer"; offer: MoOffer } | { what: "offer_end"; id: string } | { what: "steps"; id: string; steps: MoStep[] } | { what: "goes"; id: string; ids: string[] };
+export type OdAsk = { what: "offer"; offer: MoOffer } | { what: "offer_end"; id: string } | { what: "steps"; id: string; steps: MoStep[] } | { what: "goes"; id: string; ids: string[] } | { what: "day"; id: string; day: number | null };
 export type OdLook = CwDeskLook & { now: number };
 type OdKind = MoOffer["kind"];
 const OD_KIND: Record<OdKind, string> = { percent: "mkd_f_k_percent", amount: "mkd_f_off", n_pay: "mkd_f_k_n_pay", n_for: "mkd_f_k_n_for", together: "mkd_f_k_together", spend: "mkd_f_k_spend" };
 const OD_WHY: Record<MoBad, string> = { kind: "mkd_choose", days: "mkd_choose", code: "mkd_f_e_code", most: "mkd_f_e_whole", amount: "mkd_f_e_amount", percent: "mkd_f_e_percent", items: "mkd_choose", price: "mkd_f_e_amount", no_saving: "mkd_f_e_saves", group: "mkd_f_e_group" };
 const OD_AT: Record<MoBad, string> = { kind: "", days: "", code: "odCode", most: "odMost", amount: "odOff", percent: "odBp", items: "", price: "odPrice", no_saving: "odPrice", group: "odN" };
+const odDay = (v: string): number => { const n = Date.parse(`${v}T00:00:00Z`); return Number.isNaN(n) ? -1 : n / 86_400_000; };
 const OD_ORDER: readonly OdKind[] = ["percent", "amount", "n_pay", "n_for", "together", "spend"], OD_DAYS = [1, 3, 7, 14, 30, 90];
 
 /** The offers of a shop: what runs, a new one with what it would cost, and prices for larger numbers. */
@@ -47,9 +49,10 @@ export class OfferDesk {
     const { t, esc } = l, off = l.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`, said = this.told ? noticeHtml(t, { level: this.told.level, text: this.told.text } as Parameters<typeof noticeHtml>[1]) : "", back = `<button type="button" class="ghost inline" data-act="ms:f:close"><span>${esc(t("nv_back"))}</span></button>`;
     if (this.open === "new") return back + this.form(l, off);
     if (this.open === "steps") return back + this.steps(l, off);
+    if (this.open === "day") return back + this.dayForm(l, off);
     if (this.open === "goes") return back + this.goes(l, off);
     const card = (o: OdOffer): string => `<section class="card"><h2>${esc(this.says(o, l))}</h2>${o.code ? `<p>${esc(t("mko_code"))}: <strong dir="ltr">${esc(o.code)}</strong></p>` : ""}<p>${esc(o.state === "over" ? t("mkd_f_over") : t("mko_until", { date: new Intl.DateTimeFormat(l.lang, { dateStyle: "medium" }).format(new Date(o.to * 1000)) }))}</p><p class="sub">${esc(t("mkd_f_done", { n: l.num(o.orders), off: l.money(o.given, this.d.currency) }))}</p>${o.state === "over" ? "" : `<div class="ms-acts"><button type="button" class="ghost inline" data-act="ms:f:end:${esc(o.id)}"${off}><span>${esc(t("mkd_f_end"))}</span></button></div>`}</section>`;
-    return `${said}<section class="card"><h2>${esc(t("mkd_f_tab"))}</h2><p>${esc(t("mkd_f_note"))}</p><div class="ms-acts"><button type="button" class="primary inline" data-act="ms:f:open:new"><span>${esc(t("mkd_f_add"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:steps"><span>${esc(t("mkd_f_more"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:goes"><span>${esc(t("mko_x_goes"))}</span></button></div></section>${[...this.d.offers].sort((a, b) => Number(a.state === "over") - Number(b.state === "over") || b.from - a.from).map(card).join("")}`;
+    return `${said}<section class="card"><h2>${esc(t("mkd_f_tab"))}</h2><p>${esc(t("mkd_f_note"))}</p><div class="ms-acts"><button type="button" class="primary inline" data-act="ms:f:open:new"><span>${esc(t("mkd_f_add"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:steps"><span>${esc(t("mkd_f_more"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:goes"><span>${esc(t("mko_x_goes"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:day"><span>${esc(t("mkd_a_tab"))}</span></button></div></section>${[...this.d.offers].sort((a, b) => Number(a.state === "over") - Number(b.state === "over") || b.from - a.from).map(card).join("")}`;
   }
   private form(l: OdLook, off: string): string {
     const { t, esc } = l, o = this.offer(l), no = moProblem(o, this.d.items), k = this.kind, days = (n: number): string => new Intl.NumberFormat(l.lang, { style: "unit", unit: "day", unitDisplay: "long" }).format(n);
@@ -78,17 +81,25 @@ export class OfferDesk {
       <fieldset class="ms-choose ms-many" data-order="alpha" data-label="span"><legend>${esc(t("mko_x_goes"))}</legend>${can.filter((x) => !mxGoesProblem(this.d.items, this.item, [x.id])).map((x) => `<label><input type="checkbox" data-act="toggle:ms:f:mate:${esc(x.id)}"${this.mate.includes(x.id) ? " checked" : full ? ' disabled data-why="shown"' : ""}><span data-names="off">${esc(x.name)}</span></label>`).join("")}</fieldset>
       <div class="ms-acts"><button type="button" class="primary inline" data-send data-act="ms:f:savegoes"${off}><span>${esc(t("mkd_o_save"))}</span></button></div></section>`;
   }
+  /** An item that comes on sale later: its first day, and how many wait for it (never who). */
+  private dayForm(l: OdLook, off: string): string {
+    const { t, esc } = l, x = this.d.items.find((y) => y.id === this.item), today = Math.floor(l.now / 86_400), iso = (d: number): string => new Date(d * 86_400_000).toISOString().slice(0, 10), bad = this.tried && maDayProblem(odDay(this.typed["day"] ?? ""), today, !!x?.ahead);
+    return `<section class="card" data-form><h2>${esc(t("mkd_a_tab"))}</h2><p>${esc(t("mkd_a_how"))}</p><label class="ms-field" for="odItem"><span>${esc(t("mk_which"))}</span><select class="text" id="odItem" data-in="ms:f:item" data-order="alpha">${this.d.items.map((y) => `<option value="${esc(y.id)}"${y.id === this.item ? " selected" : ""}>${esc(y.name)}</option>`).join("")}</select></label>
+      <label class="ms-field" for="odDay"><span>${esc(t("mkd_a_day"))}</span><input class="text" id="odDay" type="date" min="${iso(today + 1)}" max="${iso(today + MARKET.ahead.latest_days)}" data-in="ms:f:day" placeholder="2027-01-31" value="${esc(this.typed["day"] ?? "")}"></label>${bad ? noticeHtml(t, { level: "error", text: t("mkd_a_e", { n: l.num(MARKET.ahead.latest_days) }), field: "odDay", how: t("fd_type_again") }) : ""}${x?.ahead ? `<p><strong>${esc(t("mkd_a_n", { n: l.num(x.ahead) }))}</strong></p>` : ""}
+      <div class="ms-acts"><button type="button" class="primary inline" data-send data-act="ms:f:saveday"${off}><span>${esc(t("mkd_o_save"))}</span></button>${typeof x?.day === "number" ? `<button type="button" class="ghost inline" data-act="ms:f:onsale"${off}><span>${esc(t("mkd_a_now"))}</span></button>` : ""}</div></section>`;
+  }
+  private pickDay(id: string): void { this.item = id; const d = this.d.items.find((x) => x.id === id)?.day; this.typed = { ...this.typed, day: typeof d === "number" ? new Date(d * 86_400_000).toISOString().slice(0, 10) : "" }; this.tried = false; }
   private pickGoes(id: string): void { this.item = id; this.mate = [...(this.d.items.find((x) => x.id === id)?.goes ?? [])]; }
   private show(id: string, l: OdLook): void {
     this.item = id; const x = this.d.items.find((y) => y.id === id), c: GridCol[] = [{ key: "from", label: "mkd_f_from", kind: "amount", eg: l.num(10) }, { key: "price", label: "mk_price", kind: "amount", eg: l.num(5) }]; this.grid = new DataGrid("ods", c, 0); this.bad = []; this.tried = false;
     this.grid.rows = [...(x?.steps ?? []).map((s) => ({ from: String(s.from), price: (s.price / 10 ** l.decimals).toFixed(l.decimals) })), { from: "", price: "" }];
   }
   /** Typing keeps what is typed; true for a choice in a list, which draws the page again. */
-  input(k: string, v: string): boolean { if (k === "item") { if (this.open === "goes") this.pickGoes(v); else if (this.last) this.show(v, this.last); return true; } if (!this.grid.input(k, v)) this.typed[k] = v; this.taken = false; return false; }
+  input(k: string, v: string): boolean { if (k === "item") { if (this.open === "goes") this.pickGoes(v); else if (this.open === "day") this.pickDay(v); else if (this.last) this.show(v, this.last); return true; } if (!this.grid.input(k, v)) this.typed[k] = v; this.taken = false; return false; }
   act(rest: string, l: OdLook): OdAsk | null {
     const [what = "", id = ""] = rest.split(":"), flip = (list: string[]): string[] => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]); if (this.grid.act(rest) >= 0) return null; if (what !== "see") this.seen = false;
     switch (what) {
-      case "open": this.open = id; this.told = null; this.tried = false; this.taken = false; if (id === "steps") this.show(this.item || this.d.items[0]!.id, l); else if (id === "goes") { const can = this.d.items.filter(moTakesPart); this.pickGoes(can.some((x) => x.id === this.item) ? this.item : can[0]?.id ?? ""); } else { this.typed = {}; this.skus = []; this.mate = []; this.some = false; this.days = 7; this.once = false; this.kind = "percent"; } return null;
+      case "open": this.open = id; this.told = null; this.tried = false; this.taken = false; if (id === "steps") this.show(this.item || this.d.items[0]!.id, l); else if (id === "day") this.pickDay(this.item || this.d.items[0]!.id); else if (id === "goes") { const can = this.d.items.filter(moTakesPart); this.pickGoes(can.some((x) => x.id === this.item) ? this.item : can[0]?.id ?? ""); } else { this.typed = {}; this.skus = []; this.mate = []; this.some = false; this.days = 7; this.once = false; this.kind = "percent"; } return null;
       case "close": this.open = ""; this.told = null; return null;
       case "kind": this.kind = id as OdKind; this.tried = false; return null;
       case "some": this.some = id === "yes"; return null;
@@ -99,6 +110,8 @@ export class OfferDesk {
       case "see": this.tried = true; this.seen = true; return null;
       case "end": return l.online ? { what: "offer_end", id } : null;
       case "save": { this.tried = true; const offer = this.offer(l); return l.online && !moProblem(offer, this.d.items) ? { what: "offer", offer } : null; }
+      case "saveday": { this.tried = true; const day = odDay(this.typed["day"] ?? ""); return l.online && !maDayProblem(day, Math.floor(l.now / 86_400), !!this.d.items.find((x) => x.id === this.item)?.ahead) ? { what: "day", id: this.item, day } : null; }
+      case "onsale": return l.online ? { what: "day", id: this.item, day: null } : null;
       case "savegoes": return l.online && !mxGoesProblem(this.d.items, this.item, this.mate) ? { what: "goes", id: this.item, ids: [...this.mate] } : null;
       case "savesteps": {
         this.tried = true; const x = this.d.items.find((y) => y.id === this.item), rows = this.grid.filled(); if (!x) return null; if (rows.length) this.grid.rows = rows;
