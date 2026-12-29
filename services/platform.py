@@ -165,6 +165,8 @@ class Platform(_Base):
         s.mail_names = MailNames()                            # a business's automatic emails, from its own address (mail/src/named.ts)
         from services.mail_checked import MailChecked
         s.mail_checked = MailChecked(s)                       # the mark of a checked business in email (mail/src/checked.ts)
+        from services.mail_plans import MailPlans
+        s.mail_plans = MailPlans()                            # the plans of the mail service; the price list and the payment engine are given when it opens (mail/src/plans.ts)
         from services.mail_work import MailWork
         s.mail_work = MailWork(s)                             # an email becomes an order, an invoice, a booking, a ticket or a task (mail/src/works.ts)
         from services.tracking import PlatformTracking

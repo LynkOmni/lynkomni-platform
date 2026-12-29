@@ -55,6 +55,7 @@ export interface ApiWorld {
   /** The services an email can become work in. */ work?(company: string): Promise<WorkHouse | null>;
   wake(company: string, mailbox: string): Promise<void>; tier(company: string): Promise<Tier>;
   /** Lets an email in that was written on a page of ours, by the same way as every other. */ letIn(m: Incoming): Promise<Reply>;
+  /** The key that only the desk at LynkOmni that runs the sold app knows. Empty: there is no such desk. */ deskKey?: string;
   /** The key that only this company's other services and its mail know. Empty: they are not joined. */ sideKey?(company: string): Promise<string>;
   /** Sends an automatic email of another service in the business's own name. */ inName(company: string, m: AutoMail, now: number, most: { day: number | null; month: number | null }): Promise<AutoSaid>;
   /** Puts a warning into one mailbox of the person, once, however often it is asked. */
@@ -970,6 +971,14 @@ export class Api {
     const no = (why: string): Response => say({ status: 200, body: { sent: false, no: why } }); if (!await this.may(company, "own_name_on_automatic_emails")) return no("off"); const m = readAuto(q); if (!m) return no("wrong");
     const tier = this.kind === "own" ? null : await this.w.tier(company), most2 = (k: "emails_a_day" | "emails_a_month"): number | null => tier === null ? null : TIER_LIMITS[k][tier]!; return say({ status: 200, body: { ...await this.w.inName(company, m, now, { day: most2("emails_a_day"), month: most2("emails_a_month") }) } });
   }
+  /** The people at LynkOmni who run the sold app: the sums, and the linked accounts that wait for a look. Over a sealed line with a key of its own, never from a browser, and no answer names a customer. */
+  private async desk(r: Request, wrong: (status: number, error: string) => Response, say: (g: Given) => Response): Promise<Response> {
+    const key = this.kind === "sold" ? this.w.deskKey ?? "" : "", now = this.w.now(), body = (await r.text()).slice(0, 4000), head = { time: r.headers.get("x-mail-time") ?? "", seal: r.headers.get("x-mail-seal") ?? "" }; if (key.length < 32 || !await sealed(key, body, head, now)) return wrong(403, "not_from_here");
+    let q: Record<string, unknown>; try { q = JSON.parse(body) as Record<string, unknown>; } catch { return wrong(400, "asked_wrong"); } const reg = this.w.registry();
+    if (q?.["do"] === "figures") return say({ status: 200, body: { v: await reg.figureSums(now) } }); if (q?.["do"] === "rings") return say({ status: 200, body: { v: await reg.ringList() } });
+    if (q?.["do"] === "ring" && typeof q["id"] === "string" && (q["says"] === "free" || q["says"] === "shut") && typeof q["by"] === "string" && /^[\w-]{1,80}$/.test(q["by"])) { const l = await reg.ringDecide(q["id"], q["says"], q["by"], now); for (const c of l) await this.w.company(c).growHold(q["says"] !== "free"); return say({ status: 200, body: { v: { accounts: l.length } } }); }
+    return wrong(400, "asked_wrong");
+  }
   async lookOf(company: string): Promise<{ name: string; light: string; dark: string; both: boolean } | null> { if (!await this.may(company, "company_look")) return null; const co = this.w.company(company), l = await co.logo(); return l ? { name: await co.named(), ...l } : null; }
   /** Whose web address this is, or null: then we don't answer under that name. */
   /** The files other mail services fetch: a logo, or its certificate. Anybody may read them, and their name says nothing about whose they are. */
@@ -982,7 +991,7 @@ export class Api {
     const u = new URL(r.url), path = pathOf(o.site), hold1 = holds(path), at = u.pathname.slice(path.length), sent = r.headers.get("cookie"), token = held(sent, hold1.token), where: Where = { device: o.device, known: held(sent, hold1.device), net: o.ip, ...(o.country ? { country: o.country } : {}), site: o.site, place: o.own ? `@${o.own.host}` : path, ...(o.own ? { own: o.own } : {}) }, head = { "cache-control": "private, no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "cross-origin-resource-policy": "same-origin" }, say = (g: Given): Response => { const h = new Headers({ ...head, "content-type": "application/json; charset=utf-8" }), hold = (n: string, v: string, age: number): void => h.append("set-cookie", `${n}=${v}; Path=${hold1.path}; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`); if (g.token !== undefined) hold(hold1.token, g.token, g.token ? 180 * 86_400 : 0); if (g.known) hold(hold1.device, g.known, 400 * 86_400); return new Response(JSON.stringify(g.body), { status: g.status, headers: h }); };
     const wrong = (status: number, error: string): Response => say({ status, body: { error, detail: "" } });
     if (at.startsWith("/api/scim/v2/")) return scim(this.w, r, at.slice(12), u.searchParams, o.site, (c) => this.may(c, "company_sign_in"), (co, d) => this.note(co, { who: "", what: d.what, about: d.about, device: "" }, this.w.now()));
-    if (r.method === "POST" && at === "/api/side/send") return this.side(r, wrong, say);
+    if (r.method === "POST" && at === "/api/side/send") return this.side(r, wrong, say); if (r.method === "POST" && at === "/api/side/desk") return this.desk(r, wrong, say);
     if (r.method === "GET" && at === "/api/file") { const g = await this.file(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
     if (r.method === "GET" && at === "/api/copy") { const g = await this.copy(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
     if (r.method === "GET" && at === "/api/case") { const g = await this.caseCopy(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
