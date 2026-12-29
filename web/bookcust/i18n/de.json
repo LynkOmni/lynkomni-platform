@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Funktioniert mein Ticket ohne Internet?",
   "bs_q_sure": "Wann ist meine Buchung sicher?",
   "bs_sample": "Dies ist eine Vorschau mit Beispieldaten. Hier kann noch nichts gekauft werden.",
+  "bs_search": "Alles durchsuchen",
   "bs_w_calm": "Kein Druck",
   "bs_w_calm_p": "Keine Countdowns, und nichts wird für Sie ausgewählt.",
   "bs_w_change": "Selbst ändern",

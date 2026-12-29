@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Add something",
   "bc_a_alone": "If you cancel one part, the others stay.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Does my ticket work without internet?",
   "bs_q_sure": "When is my booking certain?",
   "bs_sample": "This is a preview with sample data. Nothing can be bought here yet.",
+  "bs_search": "Search everything",
   "bs_w_calm": "No pressure",
   "bs_w_calm_p": "No countdowns, and nothing is chosen for you.",
   "bs_w_change": "Change it yourself",

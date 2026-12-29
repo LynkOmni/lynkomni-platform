@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Legg til noe",
   "bc_a_alone": "Hvis du avbestiller én del, blir de andre stående.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Virker billetten min uten internett?",
   "bs_q_sure": "Når er bestillingen min sikker?",
   "bs_sample": "Dette er en forhåndsvisning med eksempeldata. Ingenting kan kjøpes her ennå.",
+  "bs_search": "Søk i alt",
   "bs_w_calm": "Ikke noe press",
   "bs_w_calm_p": "Ingen nedtelling, og ingenting er valgt for deg.",
   "bs_w_change": "Endre det selv",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Engeza okuthile",
   "bc_a_alone": "Uma ukhansela ingxenye eyodwa, ezinye ziyasala.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Ingabe ithikithi lami lisebenza ngaphandle kwe-inthanethi?",
   "bs_q_sure": "Ukubhukha kwami kuqiniseka nini?",
   "bs_sample": "Lokhu ukubuka kuqala okunedatha yesampula. Akukho okungathengwa lapha okwamanje.",
+  "bs_search": "Sesha kukho konke",
   "bs_w_calm": "Akukho ngcindezi",
   "bs_w_calm_p": "Akukho ukubala okuya emuva, futhi akukho okukhethelwa wena.",
   "bs_w_change": "Zishintshele ngokwakho",

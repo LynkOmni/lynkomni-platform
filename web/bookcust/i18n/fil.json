@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Gumagana ba ang tiket ko nang walang internet?",
   "bs_q_sure": "Kailan tiyak ang booking ko?",
   "bs_sample": "Ito ay preview na may halimbawang datos. Wala pang mabibili rito.",
+  "bs_search": "Hanapin sa lahat",
   "bs_w_calm": "Walang pamimilit",
   "bs_w_calm_p": "Walang countdown, at walang pinipili para sa iyo.",
   "bs_w_change": "Ikaw mismo ang magbago",

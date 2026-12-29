@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Lägg till något",
   "bc_a_alone": "Om du avbokar en del finns de andra kvar.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Fungerar min biljett utan internet?",
   "bs_q_sure": "När är min bokning säker?",
   "bs_sample": "Det här är en förhandsvisning med exempeldata. Inget kan köpas här ännu.",
+  "bs_search": "Sök i allt",
   "bs_w_calm": "Ingen press",
   "bs_w_calm_p": "Inga nedräkningar, och inget är valt åt dig.",
   "bs_w_change": "Ändra det själv",

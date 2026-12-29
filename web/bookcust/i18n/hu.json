@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Működik a jegyem internet nélkül?",
   "bs_q_sure": "Mikor biztos a foglalásom?",
   "bs_sample": "Ez egy előnézet mintaadatokkal. Itt még semmit sem lehet megvenni.",
+  "bs_search": "Keresés mindenben",
   "bs_w_calm": "Nincs nyomás",
   "bs_w_calm_p": "Nincs visszaszámlálás, és semmit sem választunk Ön helyett.",
   "bs_w_change": "Módosítsa saját maga",

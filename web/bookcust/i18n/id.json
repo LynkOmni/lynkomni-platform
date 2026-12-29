@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Tambahkan sesuatu",
   "bc_a_alone": "Jika satu bagian dibatalkan, yang lain tetap ada.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Apakah tiket saya berfungsi tanpa internet?",
   "bs_q_sure": "Kapan pesanan saya pasti?",
   "bs_sample": "Ini pratinjau dengan data contoh. Belum ada yang bisa dibeli di sini.",
+  "bs_search": "Cari di semua layanan",
   "bs_w_calm": "Tanpa tekanan",
   "bs_w_calm_p": "Tanpa hitung mundur, dan tidak ada yang dipilihkan untuk Anda.",
   "bs_w_change": "Ubah sendiri",

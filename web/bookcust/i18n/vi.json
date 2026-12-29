@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Vé của tôi có dùng được khi không có mạng không?",
   "bs_q_sure": "Khi nào đặt chỗ của tôi chắc chắn?",
   "bs_sample": "Đây là bản xem trước với dữ liệu mẫu. Chưa thể mua gì ở đây.",
+  "bs_search": "Tìm trong tất cả",
   "bs_w_calm": "Không gây áp lực",
   "bs_w_calm_p": "Không đếm ngược, và không có gì được chọn sẵn cho bạn.",
   "bs_w_change": "Tự thay đổi",

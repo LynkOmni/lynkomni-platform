@@ -44,7 +44,7 @@ class Alone(unittest.TestCase):
         self.g.keyboard.press("Enter"); self.g.wait_for_timeout(700); h = self.hears(); self.assertTrue(h, f"silence instead of {then}"); self.assertRegex(h, then)
 
     def test_a_blind_guest_books_checks_in_and_finds_the_room_alone(self):
-        g = self.open("booking-page", at=datetime.datetime(2026, 12, 29, 14, 30, tzinfo=datetime.timezone.utc), viewport={"width": 1300, "height": 950}); g.evaluate("()=>document.querySelector('#screen input').focus()"); self.assertRegex(self.hears(), "What are you looking for")
+        g = self.open("booking-page", at=datetime.datetime(2026, 12, 29, 14, 30, tzinfo=datetime.timezone.utc), viewport={"width": 1300, "height": 950}); g.evaluate("()=>document.querySelector('#screen [data-act=\"bk:search\"]').focus()"); g.keyboard.press("Enter"); g.wait_for_timeout(500); self.assertLessEqual(self.reach("What are you looking for"), 30)
         g.keyboard.type("hotel for 2 today"); self.press("Hotels")                                      # the page of results says its name
         self.assertLessEqual(self.reach(r"Lake View Hotel"), 25); self.assertRegex(self.hears(), r"4\.7 of 5 stars"); self.press("Lake View Hotel")
         self.assertLessEqual(self.reach(r"Book and pay there"), 25); self.press("Your details"); self.assertLessEqual(self.reach(r"Fill in my details"), 25); g.keyboard.press("Enter"); g.wait_for_timeout(700); self.assertLessEqual(self.reach(r"button .Continue"), 40); self.press("Your ticket"); said = g.locator("#screen").aria_snapshot(); self.assertIn("Booked", said); self.assertRegex(said, r"You pay \$\S+ there")
@@ -67,7 +67,7 @@ class Alone(unittest.TestCase):
         def choose(k, v): g.evaluate("([k,v])=>{const e=[...document.querySelectorAll('#screen [data-in]')].find(x=>x.dataset.in===k);e.value=v??e.options[1].value;e.dispatchEvent(new Event('change',{bubbles:true}))}", [k, v]); g.wait_for_timeout(500)
         tap("bc:svc:bus", 2500); choose("lr:from", "Central"); choose("lr:to", "Hillview"); choose("lr:day", None); tap("lr:trip:"); tap("lr:pay", 900); tap("wd:mine", 500); tap("wd:go", 2500); self.assertIn("$9.00", text()); tap("pay:send", 3000); self.assertIn("The payment is confirmed", text()); tap("pay:close", 1600); self.assertIn("Seat 2A", text())
         tap("lr:cancelling"); tap("lr:cancel", 2500); self.assertIn("$6.30 is coming back to you", text()); g.wait_for_timeout(7000); self.assertIn("$6.30 came back to you", text(), "only once the partner said so")
-        g.click("#cLiveTry"); g.wait_for_timeout(500); g.click("#cLiveTry"); g.wait_for_timeout(1200); tap("bc:svc:event", 2500); tap("mp:one:hall"); tap("mp:pay", 900); tap("wd:mine", 500); tap("wd:go", 2800); self.assertIn("$30.00", text()); tap("pay:send", 3000); tap("pay:close", 1600); self.assertIn("A1, A2", text()); self.assertEqual(g.evaluate("()=>document.querySelectorAll('#screen .bc-qr svg').length"), 2, "a code for each ticket"); self.assertEqual(self.bad, [])
+        g.click("#cLiveTry"); g.wait_for_timeout(500); g.click("#cLiveTry"); g.wait_for_timeout(1200); tap("bc:svc:event", 2500); tap("mp:one:hall"); tap("mp:pay", 900); tap("wd:go", 2800); self.assertIn("$30.00", text()); tap("pay:send", 3000); tap("pay:close", 1600); self.assertIn("A1, A2", text()); self.assertEqual(g.evaluate("()=>document.querySelectorAll('#screen .bc-qr svg').length"), 2, "a code for each ticket"); self.assertEqual(self.bad, [])
 
     # ---- the owner with one phone
     def tap(self, act):

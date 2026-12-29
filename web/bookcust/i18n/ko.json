@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "티켓은 인터넷 없이도 되나요?",
   "bs_q_sure": "예약은 언제 확정되나요?",
   "bs_sample": "샘플 데이터로 만든 미리보기입니다. 아직 여기서는 아무것도 살 수 없습니다.",
+  "bs_search": "전체에서 검색",
   "bs_w_calm": "재촉하지 않습니다",
   "bs_w_calm_p": "카운트다운이 없고, 대신 골라 두는 것도 없습니다.",
   "bs_w_change": "직접 바꾸기",

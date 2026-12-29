@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Dodaj nešto",
   "bc_a_alone": "Ako otkažete jedan dio, ostali ostaju.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Radi li moja karta bez interneta?",
   "bs_q_sure": "Kada je moja rezervacija sigurna?",
   "bs_sample": "Ovo je pregled s uzorkom podataka. Ovdje se još ništa ne može kupiti.",
+  "bs_search": "Pretraži sve",
   "bs_w_calm": "Bez pritiska",
   "bs_w_calm_p": "Bez odbrojavanja, i ništa nije izabrano umjesto vas.",
   "bs_w_change": "Promijenite sami",

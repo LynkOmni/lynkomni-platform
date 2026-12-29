@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Tambah sesuatu",
   "bc_a_alone": "Jika satu bahagian dibatalkan, yang lain kekal.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Adakah tiket saya berfungsi tanpa internet?",
   "bs_q_sure": "Bilakah tempahan saya pasti?",
   "bs_sample": "Ini pratonton dengan data contoh. Belum ada apa yang boleh dibeli di sini.",
+  "bs_search": "Cari dalam semua perkhidmatan",
   "bs_w_calm": "Tiada tekanan",
   "bs_w_calm_p": "Tiada kira detik, dan tiada yang dipilih bagi pihak anda.",
   "bs_w_change": "Ubah sendiri",

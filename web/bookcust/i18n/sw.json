@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Ongeza kitu",
   "bc_a_alone": "Ukighairi sehemu moja, nyingine zinabaki.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Je, tiketi yangu inafanya kazi bila intaneti?",
   "bs_q_sure": "Nafasi yangu ni ya uhakika lini?",
   "bs_sample": "Huu ni mwonekano wa awali wenye data ya mfano. Hakuna kinachoweza kununuliwa hapa bado.",
+  "bs_search": "Tafuta kila mahali",
   "bs_w_calm": "Hakuna shinikizo",
   "bs_w_calm_p": "Hakuna kuhesabu kurudi nyuma, na hakuna kinachochaguliwa kwa ajili yako.",
   "bs_w_change": "Badilisha mwenyewe",

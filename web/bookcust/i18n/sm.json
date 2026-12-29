@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "E aoga laʻu pepa malaga e aunoa ma le initaneti?",
   "bs_q_sure": "O afea e mautinoa ai laʻu faʻapolopologa?",
   "bs_sample": "O se vaʻaiga muamua lenei ma faʻataʻitaʻiga. E leʻi mafai ona faʻatau se mea iinei.",
+  "bs_search": "Saili i mea uma",
   "bs_w_calm": "Leai se faʻamalosi",
   "bs_w_calm_p": "Leai se faitau i lalo, ma e leai se mea e filifilia mo oe.",
   "bs_w_change": "Sui lava e oe",

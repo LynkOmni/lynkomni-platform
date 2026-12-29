@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Iets toevoegen",
   "bc_a_alone": "Als u een deel annuleert, blijven de andere.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Werkt mijn ticket zonder internet?",
   "bs_q_sure": "Wanneer is mijn boeking zeker?",
   "bs_sample": "Dit is een voorbeeld met voorbeeldgegevens. Hier kan nog niets worden gekocht.",
+  "bs_search": "Alles doorzoeken",
   "bs_w_calm": "Geen druk",
   "bs_w_calm_p": "Geen afteltijden, en niets is voor u gekozen.",
   "bs_w_change": "Wijzig het zelf",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Dodaj coś",
   "bc_a_alone": "Jeśli odwołasz jedną część, pozostałe zostają.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Czy mój bilet działa bez internetu?",
   "bs_q_sure": "Kiedy moja rezerwacja jest pewna?",
   "bs_sample": "To jest podgląd z przykładowymi danymi. Niczego nie można tu jeszcze kupić.",
+  "bs_search": "Szukaj wszędzie",
   "bs_w_calm": "Bez presji",
   "bs_w_calm_p": "Bez odliczania, i nic nie jest wybrane za ciebie.",
   "bs_w_change": "Zmień to samodzielnie",

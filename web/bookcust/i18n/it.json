@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Aggiungi qualcosa",
   "bc_a_alone": "Se annulla una parte, le altre restano.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Il mio biglietto funziona senza internet?",
   "bs_q_sure": "Quando è certa la mia prenotazione?",
   "bs_sample": "Questa è un’anteprima con dati di esempio. Qui non si può ancora comprare nulla.",
+  "bs_search": "Cerca ovunque",
   "bs_w_calm": "Nessuna pressione",
   "bs_w_calm_p": "Nessun conto alla rovescia, e nulla è scelto al posto suo.",
   "bs_w_change": "Lo cambi da solo",

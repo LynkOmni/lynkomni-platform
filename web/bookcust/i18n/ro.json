@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Biletul meu funcționează fără internet?",
   "bs_q_sure": "Când este sigură rezervarea mea?",
   "bs_sample": "Aceasta este o previzualizare cu date de exemplu. Încă nu se poate cumpăra nimic aici.",
+  "bs_search": "Căutați peste tot",
   "bs_w_calm": "Fără presiune",
   "bs_w_calm_p": "Fără numărătoare inversă, și nimic nu este ales pentru dvs.",
   "bs_w_change": "Schimbați singur",

@@ -1477,5 +1477,6 @@
  "bc_st_w_same": "That is what you have now.",
  "bc_st_w_beds": "Choose one large bed or two beds, not both.",
  "bc_st_w_near": "It is too near the day to pay later.",
- "bc_st_cover_how": "Pays back up to {most} if you cancel, whatever the reason. Not paid: cancelling in the last 48 hours."
+ "bc_st_cover_how": "Pays back up to {most} if you cancel, whatever the reason. Not paid: cancelling in the last 48 hours.",
+ "bs_search": "Search everything"
 }

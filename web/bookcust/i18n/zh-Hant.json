@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "新增其他",
   "bc_a_alone": "取消其中一項，其他的仍然保留。",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "沒有網路，我的票能用嗎？",
   "bs_q_sure": "我的預訂什麼時候算確定？",
   "bs_sample": "這是使用範例資料的預覽。這裡還不能購買任何東西。",
+  "bs_search": "搜尋全部",
   "bs_w_calm": "沒有壓力",
   "bs_w_calm_p": "沒有倒數計時，也不會替您預先選擇。",
   "bs_w_change": "自己更改",

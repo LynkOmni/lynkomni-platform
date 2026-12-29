@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Ongeraho ikindi",
   "bc_a_alone": "Nuhagarika igice kimwe, ibindi bigumaho.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "Ese itike yanjye ikora nta interineti?",
   "bs_q_sure": "Ni ryari umwanya nafashe uba wemejwe?",
   "bs_sample": "Iyi ni igaragaza ry’ibanze rifite amakuru y’icyitegererezo. Nta kintu gishobora kugurwa hano kugeza ubu.",
+  "bs_search": "Shakisha hose",
   "bs_w_calm": "Nta gitutu",
   "bs_w_calm_p": "Nta kubara igihe gisigaye, kandi nta kintu duhitamo mu mwanya wawe.",
   "bs_w_change": "Bihindure ubwawe",

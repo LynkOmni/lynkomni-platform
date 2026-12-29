@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "ሌላ ነገር ያክሉ",
   "bc_a_alone": "አንዱን ክፍል ከሰረዙ ሌሎቹ ይቀራሉ።",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "ትኬቴ ያለ ኢንተርኔት ይሠራል?",
   "bs_q_sure": "ቦታ ማስያዜ መቼ ነው የተረጋገጠ የሚሆነው?",
   "bs_sample": "ይህ የናሙና መረጃ ያለው ቅድመ እይታ ነው። እዚህ ገና ምንም መግዛት አይቻልም።",
+  "bs_search": "በሁሉም ውስጥ ይፈልጉ",
   "bs_w_calm": "ጫና የለም",
   "bs_w_calm_p": "የኋሊት ቆጠራ የለም፣ በእርስዎ ምትክም ምንም አይመረጥም።",
   "bs_w_change": "ራስዎ ይቀይሩት",

@@ -505,7 +505,7 @@ function page(): string {
 /** Opens a service on its own page and leaves whatever was open. */
 function goSvc(svc: string): void {
   if (P.step === "waiting") return; P.step = null; P.flight = P.ride = P.car = P.cab = P.more = P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; if (WD) WD.at = null; WD_FOR = null; WD_GO = ""; SITE_MENU = false; B.place = { at: "home" };
-  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else { act(`bc:svc:${svc}`); B.again = true; if (!B.ask.date) B.ask.date = bkDay(bkDate(now(), C.pack().tz), 1); } draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
+  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "search") act("bc:go:home"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else { act(`bc:svc:${svc}`); B.again = true; if (!B.ask.date) B.ask.date = bkDay(bkDate(now(), C.pack().tz), 1); } draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
 }
 type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null; more: { now: string; S: object } | null; who: WhoPart["at"] };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "", drawn = "";
@@ -524,7 +524,7 @@ function draw(): void {
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
-  if (k === "bk") { const x = rest.slice(1).join(":"); if (rest[0] === "page") goSvc(bsPage(x)?.opens ?? "flight"); else if (rest[0] === "svc") goSvc(x); else if (rest[0] === "house") { goSvc(F.listing(x)?.svc ?? "hotel"); const p = more()?.part(); if (p && "house" in p) (p as unknown as { house(id: string): boolean }).house(x); draw(); } else if (rest[0] === "mine") goSvc("mine"); else { if (rest[0] === "theme") { S.dark = !S.dark; panel(); } if (rest[0] === "menu") SITE_MENU = !SITE_MENU; draw(); } return; }
+  if (k === "bk") { const x = rest.slice(1).join(":"); if (rest[0] === "page") goSvc(bsPage(x)?.opens ?? "flight"); else if (rest[0] === "svc") goSvc(x); else if (rest[0] === "house") { goSvc(F.listing(x)?.svc ?? "hotel"); const p = more()?.part(); if (p && "house" in p) (p as unknown as { house(id: string): boolean }).house(x); draw(); } else if (rest[0] === "mine") goSvc("mine"); else if (rest[0] === "search") goSvc("search"); else { if (rest[0] === "theme") { S.dark = !S.dark; panel(); } if (rest[0] === "menu") SITE_MENU = !SITE_MENU; draw(); } return; }
   if (k === "wd") { const V = who(), r = V?.act(v); if (V && r?.do === "go") { WD_FOR = { x: { need: whoNeed(r.act)!, set: structuredClone(V.S) }, was: openBooking() }; WD_GO = r.act; act(r.act); whoKeep(); if (!LIVE) WD_FOR = null; draw(); return; } draw(); if (V?.at?.tried) document.querySelector("#screen [data-bad]")?.scrollIntoView({ block: "center" }); return; }
   if (a !== WD_GO) { whoKeep(); WD_FOR = null; }
   if (whoFirst(a)) { draw(); return; }

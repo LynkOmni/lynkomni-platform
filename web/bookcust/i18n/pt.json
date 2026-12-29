@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "bcf69fda30a13b3e5d7daacc8bb034a00d846f911f74fd9cd92976336a602c61",
+ "source_sha256": "bb9d2388613196ab411e5409b7acea315efe70112f90bdc2aa1099f85beb82da",
  "texts": {
   "bc_a_add": "Acrescentar algo",
   "bc_a_alone": "Se cancelar uma parte, as outras ficam.",
@@ -1476,6 +1476,7 @@
   "bs_q_offline": "O meu bilhete funciona sem internet?",
   "bs_q_sure": "Quando é que a minha reserva é certa?",
   "bs_sample": "Esta é uma pré-visualização com dados de amostra. Ainda não se pode comprar nada aqui.",
+  "bs_search": "Procurar em tudo",
   "bs_w_calm": "Sem pressão",
   "bs_w_calm_p": "Sem contagens decrescentes, e nada é escolhido por si.",
   "bs_w_change": "Altere sozinho",
