@@ -173,7 +173,7 @@ class QueryCheck:
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
         if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
-        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "to": a["address"], "was": json.loads((s.db.execute("select kept from qy_print where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])).fetchone() or ["null"])[0]), "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))], "rules": [dict(zip(("id", "part", "how", "words"), r)) for r in s.db.execute("select id, part, how, words from qy_rule where owner=? and site=? order by id", (x["owner"], x["site"]))]}
+        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "to": a["address"], "was": json.loads((s.db.execute("select kept from qy_print where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])).fetchone() or ["null"])[0]), "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))], "rules": s._rules_for(x["owner"], x["site"], x["address"])}
         got = s.reader(ask)
         seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
         if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
@@ -241,7 +241,8 @@ class QueryCheck:
     # ---- a business's own checks (through query_keep.apply)
     def _rule(s, owner, d, at, now):
         site, R = s.q.keep._own(owner, d["site"]), Q.REG["rules"]; part, words = d["part"].strip(), " ".join(d["words"].split())
-        if d["how"] not in R["ways"] or not words or len(words) > R["letters"] or len(part) > R["letters"] or (part and not part.startswith("/")): raise Refused("not_complete")
+        if d["how"] not in R["ways"] or not words or len(words) > R["letters"] or len(part) > R["letters"] or (part and not part.startswith(("/", "group:"))): raise Refused("not_complete")
+        if part.startswith("group:") and not s.db.execute("select 1 from qy_bunch where owner=? and site=? and name=?", (owner, site, part[6:])).fetchone(): raise Refused("not_found")
         if s.db.execute("select count(*) from qy_rule where owner=? and site=?", (owner, site)).fetchone()[0] >= R["most"]: raise Refused("plan_limit")
         s.db.execute("insert or ignore into qy_rule(owner, site, part, how, words, at) values(?,?,?,?,?,?)", (owner, site, part, d["how"], words, now)); return site
 
@@ -249,6 +250,17 @@ class QueryCheck:
         site = s.q.keep._own(owner, d["site"]); r = s.db.execute("select id from qy_rule where owner=? and site=? and part=? and how=? and words=?", (owner, site, d["part"], d["how"], d["words"])).fetchone()
         if not r: raise Refused("not_found")
         s.db.execute("delete from qy_rule where id=?", r); s.db.execute("delete from qy_rulehit where owner=? and site=? and rule=?", (owner, site, r[0])); return site
+
+    def _rules_for(s, owner, site, address):
+        """The own checks to ask of one page. A check for an own group of pages goes along only with a page of that group, then as a check for every page."""
+        path, out = urllib.parse.urlsplit(address).path or "/", []
+        for i, part, how, words in s.db.execute("select id, part, how, words from qy_rule where owner=? and site=? order by id", (owner, site)).fetchall():
+            if part.startswith("group:"):
+                g = s.db.execute("select begins from qy_bunch where owner=? and site=? and name=?", (owner, site, part[6:])).fetchone()
+                if not g or not path.startswith(tuple(json.loads(g[0]))): continue
+                part = ""
+            out.append({"id": i, "part": part, "how": how, "words": words})
+        return out
 
     def rules(s, owner, site):
         """Each own check with how many pages it was asked of and how many break it, a few of them by name; before the next website check nothing is known."""

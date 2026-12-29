@@ -127,6 +127,14 @@ class Check(unittest.TestCase):
         self.assertEqual(go(how="not_say", words="cakes"), "accepted"); self.assertEqual(see()[-1], (None, None, [])); self.assertEqual(go("rule_out", part="/nowhere", words="x"), "accepted"); del self.w.pages["/sale"]; self.t += 86400; self.run_all()
         self.assertEqual(see()[0], (3, 3, ["/", "/cakes", "/rye"])); self.assertEqual(see()[-1][:2], (3, 2)); self.assertEqual(len(see()), 6); self.c.forget("m"); self.assertEqual(self.q.db.execute("select (select count(*) from qy_rule) + (select count(*) from qy_rulehit)").fetchone(), (0,))
 
+    def test_an_own_check_for_one_group_of_pages(self):
+        """The group holds /rye and /cakes of the three pages that open; /cakes alone says cakes. Without the group the check goes too."""
+        n = [0]
+        def go(kind, **d): n[0] += 1; r = self.q.keep.apply("m", "Keza", "staff", "phone", [{"seq": n[0], "at": self.t, "kind": kind, "data": {"site": SITE, **d}}], self.t)[0]; return r["why"] or r["state"]
+        rule = lambda part: go("rule", part=part, how="say", words="cakes"); self.assertEqual(rule("group:Sweet"), "not_found"); self.assertEqual(go("bunch", name="Sweet", begins=["/rye", "/cakes"]), "accepted"); self.assertEqual(rule("group:Sweet"), "accepted")
+        self.run_all(); r = self.c.rules("m", SITE)[0]; self.assertEqual((r["part"], r["pages"], r["broken"], r["shown"]), ("group:Sweet", 2, 1, ["/rye"])); self.assertEqual(go("bunch", name="Sweet", begins=["/cakes"]), "accepted"); self.t += 86400; self.run_all(); self.assertEqual([(x["pages"], x["broken"]) for x in self.c.rules("m", SITE)], [(1, 0)])
+        self.assertEqual(go("bunch_out", name="Sweet"), "accepted"); self.assertEqual(self.c.rules("m", SITE), []); self.assertEqual(self.q.db.execute("select count(*) from qy_rulehit").fetchone(), (0,))
+
     def test_what_a_check_reads(self):
         """Leaving /r out: /rye is not read again and its findings go, nothing is called fixed or gone; at most 2 pages; and how often it runs by itself."""
         n = [0]

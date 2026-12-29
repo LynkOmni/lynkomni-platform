@@ -75,7 +75,9 @@ class QuerySee:
     def _bunch_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_bunch where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
-        s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='group' and word=?", (at, owner, site, d["name"])); s.q.keep.anew(owner, site); return site
+        s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='group' and word=?", (at, owner, site, d["name"]))
+        for r in s.db.execute("select id from qy_rule where owner=? and site=? and part=?", (owner, site, "group:" + d["name"])).fetchall(): s.db.execute("delete from qy_rule where id=?", r); s.db.execute("delete from qy_rulehit where owner=? and site=? and rule=?", (owner, site, r[0]))
+        s.q.keep.anew(owner, site); return site
 
     def bunches(s, owner, site, today, hour=None):
         """Each own group with its pages, visits in 28 days and in the 28 before, visits from search and things to fix. before, search: None when it is not known.
