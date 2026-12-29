@@ -69,7 +69,7 @@ async function put(s: Smart, q: SmartAsk): Promise<SmartGiven> {
 /** A draft, or the person's own text made shorter, correct or of another tone. */
 export async function helpWrite(s: Smart, w: Wish): Promise<Helped> {
   const v = new Veil(), told = v.hide(w.told.trim()), text = v.hide(w.text.trim()), read = readable(v, w.read).text, tone = w.tone ? ` Write it ${TONE[w.tone]}.` : "";
-  need(w.how === "write" ? told : w.how === "reply" ? read : text, "words_missing"); need(told.length <= 4000 && text.length <= READS, "too_large");
+  need(w.how === "write" ? told : w.how === "reply" ? read : text, w.how === "reply" ? "smart_nothing" : "words_missing"); need(told.length <= 4000 && text.length <= READS, "smart_long");
   const what: Record<Writes, string> = {
     write: `Write the email the person describes.${tone} Write in the language of their wish.`, reply: `Write the answer to the last email below, for ${w.name || "the person"} to send.${tone} Say what the person wants to say${told ? "" : "; they gave no wish, so thank the sender, say what you understood and leave open what only the person can decide"}. Write in the language of that email.`,
     shorter: `Make the person's text shorter. Keep its meaning, every fact and its language.${tone}`, correct: "Put right the spelling, grammar and punctuation of the person's text and change nothing else: not its words, tone or language.", tone: `Write the person's text again, ${TONE[w.tone || "friendly"]}. Keep every fact and its language.` };
@@ -78,13 +78,13 @@ export async function helpWrite(s: Smart, w: Wish): Promise<Helped> {
 }
 /** A long talk in a few lines, each its own point. `cut`: it was too long to be read from its beginning. */
 export async function helpShort(s: Smart, l: { from: string; words: string; code: string }[], lang: string): Promise<{ points: string[]; check: string[]; cut: boolean }> {
-  const v = new Veil(), r = readable(v, l); need(r.text.trim(), "words_missing");
+  const v = new Veil(), r = readable(v, l); need(l.some((m) => m.words.trim()), "smart_nothing");
   const g = await put(s, { task: "summary", rules: `${ALWAYS(v.mark)}\nSay in at most five short lines what this talk came to: what was decided, what is still open and who has to do what by when. One thing on each line, no signs in front. Write in the language "${lang}".`, person: "", read: between(v.mark, r.text), most: 2000 });
   const points = v.show(g.text).split("\n").map((x) => x.replace(/^\s*(?:[-*•–]|\d{1,2}[.)])\s+/, "").trim()).filter(Boolean).slice(0, 7).map((x) => x.slice(0, 500)); need(points.length, "smart_later"); return { points, check: strange(points.join("\n"), ...l.flatMap((m) => [m.words, m.from])), cut: r.cut };
 }
 /** The words of an email in another language. `check`: figures that came out differently, or got lost. */
 export async function helpWords(s: Smart, m: { subject: string; words: string }, to: string): Promise<{ subject: string; text: string; from: string; check: string[] }> {
-  need((LANGS as readonly string[]).includes(to), "asked_wrong", "to"); const v = new Veil(), whole = `${m.subject.replace(/\s+/g, " ").trim() || "..."}\n\n${m.words.trim()}`, code = codeIn(m.subject, m.words); need(m.words.trim() || m.subject.trim(), "words_missing"); need(whole.length <= READS, "too_large");
+  need((LANGS as readonly string[]).includes(to), "asked_wrong", "to"); const v = new Veil(), whole = `${m.subject.replace(/\s+/g, " ").trim() || "..."}\n\n${m.words.trim()}`, code = codeIn(m.subject, m.words); need(m.words.trim() || m.subject.trim(), "smart_nothing"); need(whole.length <= READS, "smart_long");
   const g = await put(s, { task: "translate", rules: `${ALWAYS(v.mark)}\nPut all of it into the language "${to}". Keep the first line as the first line, keep every paragraph, name and figure, and leave nothing out. Never explain.`, person: "", read: between(v.mark, v.hide(whole, code)), most: Math.max(4000, whole.length * 3) }), out = v.show(g.text), k = out.indexOf("\n");
   need(out, "smart_later"); return { subject: m.subject.trim() ? (k < 0 ? out : out.slice(0, k)).trim() : "", text: k < 0 ? "" : out.slice(k).trim(), from: /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(g.from ?? "") ? g.from! : "", check: [...new Set([...apart(out, whole), ...apart(whole, out)])].slice(0, 10) };
 }
