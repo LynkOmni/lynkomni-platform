@@ -59,7 +59,9 @@ def path_problems(path):
 
 
 def redirect(host, path):
-    """Where an old address lives now, in one step, or None when it never moved. A retired host forwards as a whole."""
+    """Where an old address lives now, in one step, or None when it never moved. A retired host forwards as a whole. An app
+    address under a retired side prefix (/external, /ext) moves to /e, and its own word moves in the same step. The ? part and
+    the # part go along. The answer is always a path on the same host, so an address never leads out of LynkOmni."""
     for h in ADDR["hosts"]:
         if h["host"] == host and h.get("retired"):
             return h["forward"]
@@ -67,11 +69,15 @@ def redirect(host, path):
     if path in table:
         return table[path]
     if host == "app.lynkomni.com":                                    # an app path moves with everything below it, on both sides
-        side = PREFIX if path == PREFIX or path.startswith(PREFIX + "/") else ""
-        rest = path[len(side):] if side else path
+        from core import sides
+        now = sides.current_path(path)
+        bare, tail = sides.cut(now)
+        side = PREFIX if sides.under(PREFIX, bare) else ""
+        rest = bare[len(side):]
         for old, new in sorted(table.items(), key=lambda kv: -len(kv[0])):
-            if rest == old or rest.startswith(old + "/"):
-                return side + new + rest[len(old):]
+            if sides.under(old, rest):
+                return side + new + rest[len(old):] + tail
+        return now if now != path else None
     return None
 
 
@@ -140,6 +146,13 @@ def problems():
         if not prod or prod["page"] != f["now"] or _app_word(prod["app"]) != f["now"]:
             out.append(f"{f['family']}: word fix to {f['now']} not applied")
     from core import sides
+    for old in sides.RETIRED:                                         # a retired side prefix is only a redirect, never a page or a link
+        named = [("app_paths", p) for p in ADDR["app_paths"]] + [("app_redirects", p) for kv in ADDR["app_redirects"].items() for p in kv]
+        named += [("storefront", p) for k in ("mirrors", "storefront_only", "shared", "workspace_only") for p in ADDR["storefront"][k]]
+        named += [(p["family"], _app_word(a)) for p in PRODUCTS for a in [p.get("app"), *(p.get("sides") or {}).values()] if isinstance(a, str)]
+        out += [f"{where}: {p} is under the retired side prefix {old}, write {PREFIX}" for where, p in named if sides.under(old, p)]
+        if old == PREFIX:
+            out.append(f"{old}: the side prefix in use is also listed as retired")
     for ap in ADDR["app_paths"]:
         try:
             sides.kind(ap)

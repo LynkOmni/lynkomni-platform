@@ -70,7 +70,7 @@ class Sides(unittest.TestCase):
                 self.assertTrue(s.get("external_reason"), p["family"])
             else:
                 path = s["external"][len("app.lynkomni.com"):]
-                self.assertTrue(path.startswith("/external/"), p["family"])
+                self.assertTrue(path.startswith("/e/"), p["family"])
                 self.assertIn(path, ADDR["app_paths"], p["family"])
             self.assertIn(s["external_section"], ORDER[1:], p["family"])
 
