@@ -378,6 +378,20 @@
    "retranslated": 0,
    "texts": 119
   },
+  "check": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "dfaf2a095e072706808da60edcbc05cffb401b4513e773ea000d2c31d8e9e3e7",
+   "retranslated": 358,
+   "texts": 358
+  },
   "check-phone": {
    "checks": [
     "counts",
@@ -447,6 +461,20 @@
    "fingerprint": "8eb98d7fc0d7b5464fcb3171eca879ca8a8070de4fd4ed561c72b0b1599ee486",
    "retranslated": 118,
    "texts": 118
+  },
+  "exchange": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "607e7a1ed6a2e2ea3675858b73719485f1ec943face0be59b9bc5ff69a30e56c",
+   "retranslated": 282,
+   "texts": 282
   },
   "exchange-phone": {
    "checks": [
@@ -685,6 +713,20 @@
    "fingerprint": "44398eae7795eb15147e43488f5f7d40a878382133b361adf17944bce3fb6dd2",
    "retranslated": 53,
    "texts": 53
+  },
+  "health-clinic": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "41b99c1858d857dca463f38a6b825b97c295f719b0b3ae5a1fa1381dd2849f3f",
+   "retranslated": 222,
+   "texts": 222
   },
   "health-community": {
    "checks": [
