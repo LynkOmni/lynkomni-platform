@@ -2,9 +2,6 @@ name: lynkrian
 # Tries LynkRian Crux on a real free open model, on GitHub's free machine for public repositories. Testing only: it never serves people.
 on:
   workflow_dispatch:
-  push:
-    branches: ["lynkomni-rian-**"]
-    paths: [core/rian.py, catalog/rian.v1.json, services/rian_runner.py, "tools/assist/crux_*", tools/assist/install_model.py, .github/workflows/lynkrian.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-${{ github.ref }}", cancel-in-progress: true}
 jobs:

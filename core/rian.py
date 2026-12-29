@@ -132,10 +132,15 @@ def unclear(text, decimal="."):
     return re.fullmatch(r"[-−]?\s*[1-9][0-9]{0,2}" + re.escape(decimal) + "000", digits(text).strip()) is not None
 
 
+def unsure(text, decimal="."):
+    """The figures of a text nobody can read for sure, as they are written."""
+    return [m.group() for m in _NUM.finditer(digits(text)) if unclear(m.group(), decimal)]
+
+
 def strange(text, stands, decimal="."):
     """Whether a text holds a figure nobody can read for sure (90.000) that does not stand in the other text written the same way."""
     there = {m.group() for m in _NUM.finditer(digits(stands))}
-    return any(unclear(m.group(), decimal) and m.group() not in there for m in _NUM.finditer(digits(text)))
+    return any(x not in there for x in unsure(text, decimal))
 
 
 def number(text, decimal="."):

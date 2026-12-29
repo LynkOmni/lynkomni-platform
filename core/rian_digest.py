@@ -118,7 +118,7 @@ def _unsaid(job, p, quotes):
         for s in rian_chat.sentences(line, True)[0]:
             s = rian._SPACES.sub(" ", s).strip()
             close = re.search("[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]", s)
-            if rian.numbers_in(s, job["decimal"]) and (close or len(s.split(" ")) >= DIGEST["unsaid_words_min"]) and not any(q in s or s.strip(" .,;:!?\u3002\u061f\u0964") in q for q in quotes):
+            if (rian.numbers_in(s, job["decimal"]) or rian.unsure(s, job["decimal"])) and (close or len(s.split(" ")) >= DIGEST["unsaid_words_min"]) and not any(q in s or s.strip(" .,;:!?\u3002\u061f\u0964") in q for q in quotes):
                 out.append({"page": p["page"], "text": s})
     return out
 

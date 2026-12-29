@@ -344,12 +344,15 @@ def _named(text, names):
     return out
 
 
-def other_person(chat, i, records=()):
+def other_person(chat, i, records=(), everyone=()):
     """An answer that puts a paper or an amount with someone it does not belong to, above all a message to one customer about another's invoice:
-    {"value", "name", "line"} the record's own line, or None. Whose a paper is comes only from a line LynkOmni wrote itself ("Invoice INV-201 · Contoso · ...")."""
+    {"value", "name", "line"} the record's own line, or None. Whose a paper is comes only from a line LynkOmni wrote itself ("Invoice INV-201 · Contoso · ...").
+    everyone: the names of all customers, also of those no record given here speaks of."""
     dec, t = _decimal(chat, [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)), chat["turns"][i]
     rows = [(r["name"], x.strip(), set(_CODE.findall(p[0])), p[1].strip()) for r in records for x in r["text"].split("\n") for p in [x.split(" \u00b7 ")] if len(p) > 2 and _CODE.search(p[0]) and p[1].strip()]
-    names = sorted({x[3] for x in rows})
+    if not rows:
+        return None
+    names = sorted({x[3] for x in rows} | {n.strip() for n in everyone if n.strip()})
     shown = lambda x, v: {"value": v, "name": x[0], "line": x[1][:CHAT["where_chars"]]}  # noqa: E731
     whole = _named(t["text"], names)
     if not whole:

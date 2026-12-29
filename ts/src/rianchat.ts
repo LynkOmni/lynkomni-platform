@@ -187,11 +187,11 @@ export function rhNamed(text: string, names: readonly string[]): Set<string> {
   }
   return out;
 }
-/** An answer that puts a paper or an amount with someone it does not belong to, above all a message to one customer about another's invoice: the record's own line, or null. */
-export function rhOtherPerson(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
+/** An answer that puts a paper or an amount with someone it does not belong to, above all a message to one customer about another's invoice: the record's own line, or null. everyone: the names of all customers, also of those no record given here speaks of. */
+export function rhOtherPerson(chat: RhChat, i: number, records: readonly RhSource[] = [], everyone: readonly string[] = []): RhWhere | null {
   const dec = rhDecimal(chat, [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records]), t = chat.turns[i] as RhAnswer, bare = (x: string): string => x.replace(RH_CODE, " "), has = (vs: readonly RiFrac[], v: RiFrac): boolean => vs.some((x) => riSame(x, v));
   const rows = records.flatMap((r) => r.text.split("\n").flatMap((x) => { const p = x.split(" \u00b7 "); return p.length > 2 && rhCodesIn(p[0]!).length && p[1]!.trim() ? [{ name: r.name, line: x.trim(), codes: rhCodesIn(p[0]!), who: p[1]!.trim() }] : []; }));
-  const names = [...new Set(rows.map((x) => x.who))].sort(), whole = rhNamed(t.text, names), show = (x: { name: string; line: string }, value: string): RhWhere => ({ value, name: x.name, line: Array.from(x.line).slice(0, RIAN_CHAT.where_chars).join("") }); if (!whole.size) return null;
+  if (!rows.length) return null; const names = [...new Set([...rows.map((x) => x.who), ...everyone.map((n) => n.trim()).filter((n) => n)])].sort(), whole = rhNamed(t.text, names), show = (x: { name: string; line: string }, value: string): RhWhere => ({ value, name: x.name, line: Array.from(x.line).slice(0, RIAN_CHAT.where_chars).join("") }); if (!whole.size) return null;
   for (const s of rhSentences(t.text, true)[0]) {
     const here = rhNamed(s, names), whom = here.size === 1 ? here : whole;
     for (const c of [...new Set(rhCodesIn(s))].sort()) { const own = rows.filter((x) => x.codes.includes(c)); if (own.length && !own.some((x) => whom.has(x.who))) return show(own[0]!, c); }

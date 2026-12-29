@@ -20,6 +20,8 @@ CASES = [
     (*WEEK, "pt", [C((1, "O vendedor entrega todo o domingo antes das 9 horas.", "O vendedor entrega todo o domingo antes das 11 horas."), (2, "Ele paga em março.", "Ele paga em maio."))]),      # Monday said as Sunday
     (*WEEK, "en", [C((1, "The seller delivers every Monday before 9.", "The seller delivers every Thursday before 11."), (2, "He pays in March.", "He pays in March."))]),
     (" ".join(f"Item {i} costs {i * 10} RWF." for i in range(1, 9)), " ".join(f"Item {i} costs {i * 10 + 5} RWF." for i in range(1, 9)), "en", [C((1, "Item 1 cost 10 RWF.", "Item 1 costs 15 RWF.")), C((3, "Item 8 cost 80 RWF.", "Item 8 costs 85 RWF."))]),
+    ("The rent is 90.000 RWF. A key costs 2.50 EUR.", "The rent is 80.000 RWF. A key costs 2.50 EUR.", "en", [C((1, "The rent was 90.000 RWF.", "The rent is 80.000 RWF."))]),
+    ("The rent is 90.000 RWF. A key costs 2.50 EUR.", "The rent is 80.000 RWF. A key costs 2.50 EUR.", "en", [C((1, "The rent was higher.", "The rent is 80.000 RWF."))]),      # a figure nobody can read for sure is still a figure
 ]
 
 
