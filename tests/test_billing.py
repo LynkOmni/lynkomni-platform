@@ -52,7 +52,8 @@ class T(unittest.TestCase):
         self.b.set_plan("a", "lynkpos", "pro"); self.b.set_plan("a", "lynkrewards", "plus")
         self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(35)); self.assertEqual(self.b.tier("a", "lynkrewards"), "plus")
         self.b.set_plan("a", "lynkrewards", "max")                                                          # above what POS includes: only the difference
-        self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(35) + self.rwf(22 - 3))
+        bill = self.b.bill("a"); self.assertEqual(bill["saver"]["count"], 2)       # two plans: LynkSaver, 10% off what is paid
+        self.assertEqual(bill["total_minor"], ((self.rwf(35) + self.rwf(22) - self.rwf(3)) * 90 + 50) // 100)
 
     def test_each_school_tier_includes_the_same_academy_tier_without_billing_twice(self):
         """Blueprint 78.17: a LynkSchool tier includes the same LynkAcademy tier, at no extra price."""

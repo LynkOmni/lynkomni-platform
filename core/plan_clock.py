@@ -24,9 +24,10 @@ def month_on(start, n):
 
 
 class PlanClock:
-    def __init__(s, prices, rules=(), steps=None, least=saver.LEAST, coin=1, deals=None):
-        """prices: {plan: {tier: whole minor units a month}} in the entity's own currency; deals: {plan: basis points it has anyway}."""
-        s.prices, s.rules, s.least, s.coin, s.deals = prices, rules, least, coin, deals or {}
+    def __init__(s, prices, rules=(), steps=None, least=saver.LEAST, coin=1, deals=None, includes=None):
+        """prices: {plan: {tier: whole minor units a month}} in the entity's own currency; deals: {plan: basis points it has anyway};
+        includes: {(plan, tier): {plan: tier}}, what a plan carries inside it: that plan is not counted, only what is above it is paid."""
+        s.prices, s.rules, s.least, s.coin, s.deals, s.includes = prices, rules, least, coin, deals or {}, includes or {}
         s.steps = steps or saver.REGISTER["own"]["plans"]["steps"]
         s.plans = {}                                                          # plan: start, end, n (periods done), tier, next_tier, every, on, due
         s.days = {}                                                           # day: {plan: (tier, every)} held that day
@@ -36,13 +37,18 @@ class PlanClock:
         s._memo = {}
 
     # ---- the price of one day's set, as a month's price
+    def price(s, held, parts=12, soft=0):
+        """The set of a day on the one sum, a month's price in so many parts (a multiple of 12)."""
+        things = [{"id": p, "tier": t, "deal": s.deals.get(p, 0), "tiers": {k: v * (parts * YEAR_PAYS // YEAR_HAS if e == "year" else parts) for k, v in s.prices[p].items()}}
+                  for p, (t, e) in sorted(held.items())]
+        steps = [[max(1, at - soft), bps] for at, bps in s.steps]
+        steps = [x for i, x in enumerate(steps) if i + 1 == len(steps) or steps[i + 1][0] != x[0]]
+        return saver.plans(things, steps, s.least, s.rules, s.includes, 1 if parts == FINE else parts)
+
     def _q(s, held, soft=0):
         key = (tuple(sorted(held.items())), soft)
         if key not in s._memo:
-            items = [{"id": p, "price": s.prices[p][t] * (FINE * YEAR_PAYS // YEAR_HAS if every == "year" else FINE), "deal": s.deals.get(p, 0)} for p, (t, every) in key[0]]
-            steps = [[max(1, at - soft), bps] for at, bps in s.steps]
-            steps = [x for i, x in enumerate(steps) if i + 1 == len(steps) or steps[i + 1][0] != x[0]]
-            s._memo[key] = Fraction(saver.price(items, steps, s.least, s.rules)["pay"], FINE)
+            s._memo[key] = Fraction(s.price(held, FINE, soft)["pay"], FINE)
         return s._memo[key]
 
     def _span(s, start, a, b):
@@ -199,13 +205,16 @@ class PlanClock:
         elif not s.soft.get(day):
             s.since = None
 
+    def _full(s, held):
+        return Fraction(s.price(held, FINE)["normal"], FINE)
+
     # ---- what the person sees
     def look(s, day):
         """The state on a day: off, on, late, going_down or landing, with the real saving a month and the next step."""
         held = s.days.get(day, {})
-        n, soft = len(held), s.soft.get(day, 0)
+        n, soft = s.price(held, FINE)["count"], s.soft.get(day, 0)
         pay = s._q(held, soft) if held else Fraction(0)
-        full = sum(Fraction(s.prices[p][t] * (YEAR_PAYS if e == "year" else YEAR_HAS), YEAR_HAS) for p, (t, e) in held.items())
+        full = s._full(held)
         c = Fraction(s.coin)
         pay_c, full_c = (int((x / c + Fraction(1, 2)).__floor__()) * s.coin for x in (pay, full))
         late = sorted((p["due"]["until"], k) for k, p in s.plans.items() if p["due"])
@@ -221,6 +230,6 @@ class PlanClock:
         elif state == "going_down":
             end = going[0][0]
             left = {k: v for k, v in held.items() if k not in {x for e, x in going if e == end}}
-            f = sum(Fraction(s.prices[p][t] * (YEAR_PAYS if e == "year" else YEAR_HAS), YEAR_HAS) for p, (t, e) in left.items())
+            f = s._full(left)
             out.update(until=end, then_saved=int(((f - (s._q(left) if left else 0)) / c + Fraction(1, 2)).__floor__()) * s.coin)
         return out

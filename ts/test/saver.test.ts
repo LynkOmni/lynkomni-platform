@@ -1,12 +1,13 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
-import { svCut, svGiveBack, svPercent, svPrice, svProblems, svUnits, type SvItem, type SvPrice, type SvRule, type SvSteps } from "../src/saver.js";
+import { svCut, svGiveBack, svPercent, svPlans, svPrice, svProblems, svUnits, type SvIncludes, type SvItem, type SvPlan, type SvPrice, type SvRule, type SvSteps } from "../src/saver.js";
 import { SAVER_REGISTER } from "../src/saver.generated.js";
-const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/saver.v1.json", import.meta.url), "utf8")) as { deals: SvRule[]; cases: { of: string; items: SvItem[]; steps: SvSteps; least: number; coin: number; price: SvPrice; cuts: number[] }[]; units: { n: number; each: number; steps: SvSteps; units: unknown }[]; problems: { steps: SvSteps; least: number; problems: string[] }[] };
+const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/saver.v1.json", import.meta.url), "utf8")) as { deals: SvRule[]; includes: SvIncludes; sets: { held: SvPlan[]; price: unknown }[]; cases: { of: string; items: SvItem[]; steps: SvSteps; least: number; coin: number; price: SvPrice; cuts: number[] }[]; units: { n: number; each: number; steps: SvSteps; units: unknown }[]; problems: { steps: SvSteps; least: number; problems: string[] }[] };
 test("LynkSaver gives the same figures on the device as in the cloud", () => {
   for (const c of V.cases) {
     const p = svPrice(c.items, c.steps, c.least, c.of === "plans" ? V.deals : [], c.coin); assert.deepEqual(p, c.price);
     assert.deepEqual((["goods", "regular"] as const).flatMap((g) => (["free", "plus", "pro", "max"] as const).map((t) => svCut(p, g, t, 2500))), c.cuts);
   }
+  for (const x of V.sets) assert.deepEqual(svPlans(x.held, SAVER_REGISTER.own.plans.steps, undefined, V.deals, V.includes), x.price);
   for (const u of V.units) assert.deepEqual(svUnits(u.n, u.each, u.steps), u.units);
   for (const b of V.problems) assert.deepEqual(svProblems(b.steps, b.least), b.problems);
 });
