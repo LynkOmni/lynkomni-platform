@@ -3,7 +3,7 @@ import { mustBe as need } from "./deeds.js"; import { one, shape, type Row, type
 /** What belongs to each kind. `when`: only this form of the call is big. */
 const CLOSED = (a: Record<string, unknown>): boolean => a["state"] === "closed";
 const BIG: Record<string, Record<string, true | ((a: Record<string, unknown>) => boolean)>> = {
-  away: { "run.person.left": true, "run.box.state": CLOSED, "run.team.drop": true, "run.domain.drop": true },
+  away: { "run.person.left": true, "run.box.state": CLOSED, "run.team.drop": true, "run.domain.drop": true, "bye.ask": true },
   open: { "run.access.give": true, "run.person.reopen": true, "run.admin": true, "run.roles.save": true, "run.roles.give": true },
   ways: { "run.step.add": true, "run.catch_all": true, "run.flows.save": true, "run.record.onward.set": true },
   mails: { "run.pull": true, "run.keeping.save": true, "run.cases.people": true, "run.cases.end": true },

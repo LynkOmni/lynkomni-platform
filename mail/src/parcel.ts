@@ -43,15 +43,16 @@ export function machineOf(m: Mail, returnPath: string): Machine {
  * gets the same name, although the lines servers add to the top have changed; two different emails never share one, even when their
  * Message-ID does. */
 const NAMED = ["message-id", "date", "from", "sender", "reply-to", "to", "cc", "subject", "content-type", "content-transfer-encoding", "content-disposition"];
-export async function familyOf(m: Mail, raw: Uint8Array): Promise<string> {
-  const body = await sha256Hex(raw.subarray(m.bodyAt));
-  return (await sha256Hex(utf8(["1", ...NAMED.flatMap((n) => [n, ...headersOf(m.headers, n)]), body].join("\u0000")))).slice(0, 32);
+export async function familyOf(m: Mail, raw: Uint8Array, returnPath = ""): Promise<string> {
+  const top = NAMED.flatMap((n) => [n, ...headersOf(m.headers, n)]), body = await sha256Hex(top.length > NAMED.length ? raw.subarray(m.bodyAt) : raw);               // with nothing at the top that names it, all of it counts: noise without a body isn't the same as nothing
+  const by = headersOf(m.headers, "message-id").length || headersOf(m.headers, "from").length ? [] : [returnPath.toLowerCase()];                                      // an email that says neither its number nor its sender: two people who send nothing are still two people
+  return (await sha256Hex(utf8(["1", ...top, body, ...by].join("\u0000")))).slice(0, 32);
 }
 const BOUGHT: CardKind[] = ["order", "bill", "parcel"];
 export async function toParcel(raw: Uint8Array, returnPath: string, proof: Proof, at: number): Promise<{ parcel: Parcel; mail: Mail; hops: number; passed: string[] }> {
   const mail = readMail(raw), h = mail.headers, small = smallIn(mail), back = backIn(mail), calls = calledIn(mail.html);
   const from = mail.from.find((p) => p.address.includes("@")) ?? mail.sender ?? { name: mail.from[0]?.name ?? "", address: returnPath.replace(/^<|>$/g, "") };
-  const body = (mail.text.trim() ? mail.text : htmlWords(mail.html)).replace(/\r\n?/g, "\n"), family = await familyOf(mail, raw);
+  const body = (mail.text.trim() ? mail.text : htmlWords(mail.html)).replace(/\r\n?/g, "\n"), family = await familyOf(mail, raw, returnPath);
   const date = mail.date !== null && mail.date < at + 86_400_000 ? mail.date : at;                 // a date from the future is a trick to stay on top
   const list = headerOf(h, "list-id").replace(/^.*<([^>]*)>.*$/, "$1").slice(0, 200);
   return { mail, hops: headersOf(h, "received").length, passed: headersOf(h, PASSED).flatMap((x) => x.split(/[\s,]+/)).filter(Boolean).slice(0, 200), parcel: {

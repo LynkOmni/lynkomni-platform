@@ -1,7 +1,7 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
 import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
-import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
+import { BYE_STEP, ByeBook, type ByeState } from "./closing.js"; import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import { Doors, type Door, type Scoped } from "./doors.js"; import { Linked, type MoneyFor, type Off, type StaffRow } from "./linked.js"; import type { Picture } from "./picture.js";
 import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import type { MarkRules } from "./secrecy.js"; import { SafeBook, type SafeRule } from "./safebook.js"; import { TargetBook, type Target } from "./target.js"; import { AlikeBook, namesLike, type AlikeHow, type AlikeSays, type AlikeSeen, type AlikeState } from "./alike.js"; import { DrillBook, type Did, type Drill, type DrillAsk, type DrillPerson, type Practice, type Sums, type Trick } from "./drill.js"; import { FenceBook, fencesOf, outside, type FenceDevice, type Fences, type FenceWhy, type Hours, type Stand } from "./fences.js"; import { aboutWhom, Twos, type TwoAsk, type TwoRow, type TwoRules } from "./two.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
@@ -25,7 +25,7 @@ export interface Rung extends Step { within: number; boxes: string[]; outside: s
 const CALL_MOST = 14 * 1440;
 export type Right = "read" | "answer" | "manage";
 const RIGHTS: Right[] = ["read", "answer", "manage"];
-import { MailError } from "./wrong.js"; import { GrowBook, type GrowSays } from "./grow.js"; import { FigureBook, type Figure, type Figures as DaySums } from "./figures.js"; import { RingBook, type Ring, type Sign } from "./rings.js"; import { limitsOfPlan, PlanBook, type PlanPrices, type PlanSaid } from "./plans.js"; import { Brands, whyNot, type Why } from "./official.js"; import { CheckBook } from "./checked.js"; import { RegionBook, type RegionState } from "./region.js"; import { SsoBook, type ListRow, type ScimSeen, type ScimWant, type SsoRules, type SsoSeen } from "./sso.js"; import { SIGN_STEP, SignRules, landOk, type SignRule } from "./signs.js"; export { MailError };
+import { MailError } from "./wrong.js"; import { GrowBook, type GrowSays } from "./grow.js"; import { FigureBook, type Figure, type Figures as DaySums } from "./figures.js"; import { RingBook, type Ring, type Sign } from "./rings.js"; import { limitsOfPlan, PlanBook, type PlanPrices, type PlanSaid, type PlanWish } from "./plans.js"; import { Brands, whyNot, type Why } from "./official.js"; import { CheckBook } from "./checked.js"; import { RegionBook, type RegionState } from "./region.js"; import { SsoBook, type ListRow, type ScimSeen, type ScimWant, type SsoRules, type SsoSeen, placeText } from "./sso.js"; import { SIGN_STEP, SignRules, landOk, type SignRule } from "./signs.js"; export { MailError };
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 
 const SHAPE = [[
@@ -71,7 +71,7 @@ export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null,
 
 export class Company {
   private keys: Keys; private sso: SsoBook; private plan: PlanBook; private grow: GrowBook; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private twos: Twos; private fences: FenceBook; private safe: SafeBook; private aims: TargetBook; private drill: DrillBook; private alikes: AlikeBook; private stoppedAt = new Map<string, number>(); private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private linked: Linked; private doors: Doors; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.keys = new Keys(s); this.sso = new SsoBook(s); this.plan = new PlanBook(s); this.grow = new GrowBook(s); shape(s, "shared_own", [["CREATE TABLE shared_own (address TEXT PRIMARY KEY)"]]); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.twos = new Twos(s); this.fences = new FenceBook(s); this.safe = new SafeBook(s); this.aims = new TargetBook(s); this.drill = new DrillBook(s); this.alikes = new AlikeBook(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.linked = new Linked(s); this.doors = new Doors(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); shape(s, "bye", [BYE_STEP]); this.deeds = new Deeds(s); this.keys = new Keys(s); this.sso = new SsoBook(s); this.plan = new PlanBook(s); this.grow = new GrowBook(s); shape(s, "shared_own", [["CREATE TABLE shared_own (address TEXT PRIMARY KEY)"]]); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.twos = new Twos(s); this.fences = new FenceBook(s); this.safe = new SafeBook(s); this.aims = new TargetBook(s); this.drill = new DrillBook(s); this.alikes = new AlikeBook(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.linked = new Linked(s); this.doors = new Doors(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -344,7 +344,7 @@ export class Company {
   }
   /** The mailbox that is a person's own: the first one made for one person that they look after. */
   ownBox(person: string): MailboxInfo | undefined { const l = this.mailboxesOf(person).filter((b) => b.kind === "person" && this.may(person, b.id, "manage")); return l.find((b) => b.address === this.loginOf(person)) ?? l[0]; }
-  private known(person: string): Details { const p = this.person(person), b = p && this.ownBox(person); return p ? { name: p.name, role: p.role, phone: p.phone, photo: this.photo("person", person) ?? (b ? this.photo("mailbox", b.id) : null) ?? "", ...this.details(person) } : {}; }
+  private known(person: string): Details { const p = this.person(person), b = p && this.ownBox(person); return p ? { name: p.name, photo: this.photo("person", person) ?? (b ? this.photo("mailbox", b.id) : null) ?? "", ...this.details(person), role: p.role, phone: p.phone } : {}; }
   setPhoto(kind: "person" | "mailbox", id: string, picture: string | null): void { need(kind === "person" ? this.person(id) : this.mailbox(id), "person_unknown", id); if (picture === null) this.s.run("DELETE FROM photos WHERE owner = ?", `${kind}:${id}`); else this.s.run("INSERT INTO photos (owner, picture) VALUES (?, ?) ON CONFLICT (owner) DO UPDATE SET picture = excluded.picture", `${kind}:${id}`, picture); }
   photo(kind: "person" | "mailbox", id: string): string | null { return one<{ picture: string }>(this.s, "SELECT picture FROM photos WHERE owner = ?", `${kind}:${id}`)?.picture ?? null; }
   /** Another design for a domain, a group, a country or a language; the first rule that fits counts. */
@@ -574,6 +574,15 @@ export class Company {
   planSaid(now: number): { plan: PlanSaid; prices: PlanPrices | null; have: { boxes: number; domains: number }; waiting: string[]; open: { id: string; address: string; name: string }[] } | null { const plan = this.plan.now(now); if (!plan) return null; const open = this.openBoxes(); return { plan, prices: this.plan.prices(), have: { boxes: open.length, domains: this.count("SELECT count(*) n FROM domains") }, waiting: this.plan.waiting(open.map((b) => b.id), now), open }; }
   private openBoxes(): { id: string; address: string; name: string }[] { return this.s.all("SELECT id, address, name FROM mailboxes WHERE state != 'closed' ORDER BY rowid"); }
   planKeep(p: PlanSaid, prices: PlanPrices | null, now: number): void { this.plan.keep(p, prices, now); this.planTier(now); }
+  // ---- closed for good
+  /** The day everything goes, and the plan it had, which comes back when somebody thinks again. */
+  bye(): { at: number; was: PlanWish | null } | null { const r = one<{ at: number; was: string }>(this.s, "SELECT at, was FROM bye"); return r ? { at: r.at, was: r.was ? JSON.parse(r.was) as PlanWish : null } : null; }
+  byeSet(at: number, was: PlanWish | null): void { this.s.run("INSERT INTO bye (one, at, was) VALUES (1, ?, ?) ON CONFLICT (one) DO UPDATE SET at = excluded.at", at, was ? JSON.stringify(was) : ""); }
+  byeDrop(): void { this.s.run("DELETE FROM bye"); }
+  /** Whether a case keeps everything here. */
+  byeHeld(now: number): boolean { return this.cases.any(now); }
+  /** Everybody who ever had a way in, also who left. */
+  byeLogins(): { login: string; person: string }[] { return this.people().filter((p) => p.login).map((p) => ({ login: p.login, person: p.id })); }
   planDue(now: number): boolean { return this.plan.due(now); }
   planChoose(boxes: string[], now: number): void { this.plan.choose(boxes, this.openBoxes().map((b) => b.id), now); }
   /** The plan that counts at this moment. The limits follow it. */
@@ -607,7 +616,15 @@ export class Company {
   listKeep(person: string, outside: string, added: boolean, now: number): void { this.sso.keep(person, outside, added, now); }
   listDrop(person: string, now: number): void { this.sso.drop(person, now); }
   listFull(now: number): void { this.sso.full(now); }
-  listSay(person: string, w: ScimWant): void { const p = this.person(person); if (!p) return; this.s.run("UPDATE people SET name = ?, role = ?, phone = ? WHERE id = ?", w.name ?? p.name, w.role ?? p.role, w.phone ?? p.phone, person); if (w.name && w.name !== p.name) this.s.run("UPDATE mailboxes SET name = ? WHERE id = ? AND name = ?", w.name, person, p.name); }
+  /** What the company's list says is so, also over what somebody wrote about themselves earlier: their next email carries it. */
+  listSay(person: string, w: ScimWant): void {
+    const p = this.person(person); if (!p) return; this.s.tx(() => {
+      this.s.run("UPDATE people SET name = ?, role = ?, phone = ? WHERE id = ?", w.name ?? p.name, w.role ?? p.role, w.phone ?? p.phone, person); if (w.name && w.name !== p.name) this.s.run("UPDATE mailboxes SET name = ? WHERE id = ? AND name = ?", w.name, person, p.name);
+      const box = this.ownBoxes(person)[0] ?? person, on = new Set(this.domains().filter((d) => d.state === "on").map((d) => d.name)), more = w.more?.filter((a) => on.has(asciiDomain(domainOf(a)))); for (const a of more ?? []) { const at = one<{ mailbox: string }>(this.s, "SELECT mailbox FROM addresses WHERE address = ?", plain(a)); if (at) need(at.mailbox === box, "address_taken", a); else this.addAlias(box, a); }
+      const place = this.sso.about(person, { ...w, ...(more ? { more } : {}) }), d: Details = this.details(person); for (const k of ["name", "role", "phone"] as const) if (w[k] !== undefined) delete d[k]; if (w.place) d["address"] = placeText(place); if (w.department !== undefined) d["department"] = w.department; if (w.mobile !== undefined) d["mobile"] = w.mobile; if (w.place?.country !== undefined && (!w.place.country || landOk(w.place.country.toUpperCase()))) this.setLand(person, w.place.country.toUpperCase());
+      this.s.run("INSERT INTO details (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, JSON.stringify(d));
+    });
+  }
   /** A new address for somebody, for example after a wedding: the old one goes on working. */
   listAlso(person: string, address: string): void { this.s.tx(() => { const a = this.addAlias(this.ownBoxes(person)[0] ?? person, address); this.sso.shown(person, a); }); }
   listShown(person: string, address: string): void { this.sso.shown(person, address); }
@@ -681,7 +698,7 @@ export class Company {
 
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
 export class Registry {
-  private regions: RegionBook; private parts: CheckBook; private names: Brands; private rings: RingBook; private figures: FigureBook; private seals: SealsApart; constructor(private s: Sql) {
+  private regions: RegionBook; private parts: CheckBook; private names: Brands; private rings: RingBook; private figures: FigureBook; private seals: SealsApart; private byes: ByeBook; constructor(private s: Sql) { this.byes = new ByeBook(s);
     this.seals = new SealsApart(s);
     this.parts = new CheckBook(s); this.names = new Brands(s); this.rings = new RingBook(s); this.figures = new FigureBook(s); shape(s, "houses", [["CREATE TABLE houses (sub TEXT PRIMARY KEY, company TEXT NOT NULL, address TEXT NOT NULL)", "CREATE TABLE shared_bare (bare TEXT PRIMARY KEY)"]]);
     this.regions = new RegionBook(s); shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"]]);
@@ -725,13 +742,29 @@ export class Registry {
   /** Whether somebody new can have this address under the ending that belongs to everybody, and what stands in the way. */
   addressFree(address: string): Why | "taken" | "wrong" { const a = plain(address), l = localOf(a); if (!isAddress(a) || !/^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$/.test(l) || /[._-]{2}/.test(l) || !one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a))) return "wrong"; return whyNot(l, this.brands()) || (this.sameTaken(a) ? "taken" : ""); }
   /** Dots and lines in a name make no other person: ama.mensah and amamensah would be one. */
-  private sameTaken(a: string): boolean { return !!one(this.s, "SELECT 1 FROM shared_addresses WHERE address = ? UNION SELECT 1 FROM shared_bare WHERE bare = ?", a, Registry.bare(a)); }
+  private sameTaken(a: string): boolean { return !!one(this.s, "SELECT 1 FROM shared_addresses WHERE address = ? UNION SELECT 1 FROM shared_bare WHERE bare = ?", a, Registry.bare(a)) || this.byes.had(Registry.bare(a)); }
   private static bare(a: string): string { return `${localOf(a).replace(/[._-]/g, "")}@${domainOf(a)}`; }
   /** The company somebody opened with their LynkOmni account. One account opens one. */
   houseOf(sub: string): { company: string; address: string } | null { return one<{ company: string; address: string }>(this.s, "SELECT company, address FROM houses WHERE sub = ?", sub) ?? null; }
   /** A new customer: the address and the account are taken in one go, or neither. Asked again for the same address, it says which company it was, so a sign-up that broke off half way goes on. */
   openHouse(sub: string, address: string, company: string): string { const had = this.houseOf(sub); if (had) { need(had.address === plain(address), "up_again"); return had.company; } this.s.tx(() => { const why = this.addressFree(address); need(!why, why === "taken" ? "address_taken" : `name_${why}`, plain(address)); this.takeAddress(address, company); this.s.run("INSERT INTO shared_bare (bare) VALUES (?)", Registry.bare(plain(address))); this.s.run("INSERT INTO houses (sub, company, address) VALUES (?, ?, ?)", sub, company, plain(address)); }); return company; }
   companies(): string[] { return this.s.all<{ company: string }>("SELECT company FROM domains WHERE company IS NOT NULL UNION SELECT company FROM shared_addresses ORDER BY 1").map((r) => r.company); }
+  // ---- an account that is closed for good
+  byeOf(company: string): ByeState | null { return this.byes.of(company); }
+  byeAsk(company: string, now: number): ByeState { need(this.has(company), "company_unknown", company); need(!this.regions.of(company).phase, "region_moving"); return this.byes.ask(company, now); }
+  byeStop(company: string): void { this.byes.stop(company); }
+  byeSay(company: string, phase: "wait" | "held", wrong: string): void { this.byes.say(company, phase, wrong); }
+  byeGo(company: string): boolean { return this.byes.go(company); }
+  byeCount(): number { return this.byes.count(); }
+  /** Takes everything out that says whose a company is or was, so nothing reaches it any more. Its names under the ending that belongs to everybody are never given to anybody else. Gives the web addresses of its own that have to be taken down. */
+  leave(company: string): string[] {
+    need(this.byes.of(company)?.phase === "going", "bye_not_asked"); return this.s.tx(() => {
+      for (const { address } of this.s.all<{ address: string }>("SELECT address FROM shared_addresses WHERE company = ?", company)) { const b = Registry.bare(address); this.byes.keep(b); this.s.run("DELETE FROM shared_bare WHERE bare = ?", b); } const hosts = this.s.all<{ host: string }>("SELECT host FROM hosts WHERE company = ?", company).map((r) => r.host);
+      for (const t of ["shared_addresses", "domains", "hosts", "marks", "houses", "figures", "seals_apart"]) this.s.run(`DELETE FROM ${t} WHERE company = ?`, company); this.s.run("DELETE FROM links WHERE substr(place, 1, ?) = ?", company.length + 1, `${company}/`); this.rings.leave(company); return hosts;
+    });
+  }
+  /** Everything of it is empty now. */
+  byeOver(company: string, now: number): void { this.regions.forget(company); this.byes.over(company, now); }
   // ---- in which region a company is kept
   regionOf(company: string): RegionState { return this.regions.of(company); }
   regionFirst(company: string, to: string, now: number): void { this.regions.first(company, to, now); }

@@ -19,6 +19,7 @@ export class RegionBook {
   late(company: string): void { this.s.run("UPDATE regions SET born = other WHERE company = ? AND phase = 'going'", company); }
   flip(company: string): void { this.s.run("UPDATE regions SET at = other, other = at, phase = 'sweeping' WHERE company = ? AND phase = 'going'", company); }
   over(company: string, now: number): void { this.s.run("UPDATE regions SET other = NULL, phase = '', since = ?, wrong = '' WHERE company = ? AND phase = 'sweeping'", now, company); }
+  forget(company: string): void { this.s.run("DELETE FROM regions WHERE company = ?", company); }
   say(company: string, x: { done: number; all: number; files: number; wrong: string }): void { this.s.run("UPDATE regions SET done = ?, whole = ?, files = ?, wrong = ? WHERE company = ?", x.done, x.all, x.files, x.wrong.slice(0, 200), company); }
 }
 
@@ -61,6 +62,8 @@ export class Ground {
   finish(last: string[]): void { need(this.state(0).is === "loading", "region_not_loading"); this.s.tx(() => { for (const q of last) this.s.run(q); }); this.open(); }
   /** What lay here lies elsewhere now. Only a sign stays, so that whoever comes here is sent on. */
   gone(to: string, now: number): void { need(this.state(now).is === "shut", "region_not_shut"); this.clear(); this.set("moved", to, 0); }
+  /** Nothing of it stays, not even a sign. */
+  wipe(): void { this.clear(); }
   private clear(): void { this.s.tx(() => { for (const x of this.s.all<{ type: string; name: string }>("SELECT type, name FROM sqlite_master WHERE type IN ('trigger', 'view')")) this.s.run(`DROP ${x.type} ${name(x.name)}`); for (const t of this.tables()) this.s.run(`DROP TABLE ${name(t.name)}`); this.s.run("DROP TABLE IF EXISTS ground"); }); }
 }
 

@@ -1,11 +1,16 @@
 /** What only the sold app has. The group's own app is built without these calls, and refuses to start when somebody hands them to it. */
-import { type Call, type Kit } from "./api.js"; import { MailError } from "./wrong.js";
+import { type ApiWorld, type Call, type Kit } from "./api.js"; import { BYE_WAIT } from "./closing.js"; import { plain } from "./address.js"; import { MailError } from "./wrong.js";
 import { LOGO, lookAgain, type Mode } from "./ownlook.js"; import type { Level, Period } from "./plans.js"; import { planNow } from "./signup.js"; import { readPicture } from "./picture.js"; import { looked, spanOf, staffLooked } from "./linked.js";
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 
 const asked = <T>(p: Promise<T>): Promise<T> => p.catch((e: unknown) => { throw e instanceof MailError ? e : new MailError("plan_away"); });
 const seen = async (k: Kit): Promise<unknown> => { const l = await k.co.logo(), h = await k.co.webHost(); return { name: await k.co.named(), logo: l, rules: LOGO, host: h, target: k.w.places?.target ?? "", domains: (await k.co.domains()).filter((d) => d.state === "on").map((d) => d.name) }; };
 const planSeen = async (k: Kit): Promise<unknown> => ({ ...await k.co.planSaid(k.now), grow: await k.co.growSays(k.now), here: !!await k.w.planHouse?.(k.who.company), names: await k.co.domains().then((l) => l.map((d) => d.name)) });
+const day = (at: number): string => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const byeSeen = async (k: Kit): Promise<object> => { const st = await k.w.registry().byeOf(k.who.company), boxes = (await k.co.mailboxes()).filter((b) => b.state !== "closed").length; return { here: !!k.w.bye, address: plain(await k.co.loginOf(k.who.person)), days: BYE_WAIT / 86_400_000, at: st?.at ?? 0, phase: st?.phase ?? "", case: await k.co.byeHeld(k.now), boxes, people: (await k.co.people()).filter((p) => p.state === "on").length, paid: ((await k.co.planSaid(k.now))?.plan.tier ?? 0) > 0 }; };
+/** Said to everybody in it, in their own mailbox. */
+export async function byeTell(w: ApiWorld, company: string, key: string, now: number, subject: string, text: string): Promise<void> { const co = w.company(company), done = new Set<string>(); for (const p of await co.people()) if (p.state === "on") for (const id of await co.ownBoxes(p.id)) if (!done.has(id)) { done.add(id); await w.warn(company, id, `${key}-${id}`, { at: now, say: { subject, text } }); } }
+export const byeSoon = (w: ApiWorld, company: string, at: number): Promise<void> => byeTell(w, company, `bye-soon-${at}`, w.now(), "This mail closes tomorrow", `On ${day(at)} everything in this mail is deleted for good. Today is the last day to take what you need with you, or for its owner to stop it in Settings.`);
 export const SOLD: Record<string, Call> = {
   // ---- the other services of the business, beside the mail
   /** Their days for the calendar: asked each time, never kept here. One of them being away never empties the calendar. */
@@ -45,6 +50,20 @@ export const SOLD: Record<string, Call> = {
   "plan.try": { fn: "many_mailboxes", may: "own", run: async (k) => { const h = await k.w.planHouse?.(k.who.company); need(h, "plan_none"); await k.co.planKeep(await asked(h!.try(k.who.company)), null, k.now); return planSeen(k); } },
   "plan.change": { fn: "many_mailboxes", may: "own", run: async (k, a) => { const h = await k.w.planHouse?.(k.who.company); need(h, "plan_none"); const w = { tier: a.n("tier", 0, 3) as Level, period: a.one<Period>("period", ["month", "year"]), boxes: a.n("boxes", 1, 100_000), domains: a.n("domains", 0, 100_000) }, r = await asked(h!.change(k.who.company, w)); if (r.state !== "pay") await k.co.planKeep(r.plan, null, k.now); return r.state === "pay" ? { pay: r.link, cents: r.cents } : { ...(r.state === "later" ? { later: r.from } : {}), ...await planSeen(k) as object }; } },
   "plan.choose": { fn: "many_mailboxes", may: "own", run: async (k, a) => { await k.co.planChoose(a.l("boxes", 1000, 100), k.now); return planSeen(k); } },
+  // ---- closing the account for good
+  "bye": { fn: "take_your_data", may: "own", run: async (k) => byeSeen(k) },
+  /** The address is typed by hand, so nobody closes an account by a wrong press. The paid plan ends with the time that is paid, and nothing more is charged. */
+  "bye.ask": { fn: "take_your_data", may: "own", sure: "bye", run: async (k, a) => {
+    need(k.w.bye, "bye_later"); const mine = plain(await k.co.loginOf(k.who.person)); need(plain(a.s("address", 320)) === mine, "bye_address", mine); const had = await k.co.bye(); if (!had) {
+      const p = (await k.co.planSaid(k.now))?.plan, h = p?.tier ? await k.w.planHouse?.(k.who.company) : null; if (p?.tier) { need(h, "plan_away"); const r = await asked(h!.change(k.who.company, { tier: 0, period: p.period, boxes: 1, domains: 0 })); need(r.state !== "pay", "plan_away"); if (r.state !== "pay") await k.co.planKeep(r.plan, null, k.now); }
+      const st = await k.w.registry().byeAsk(k.who.company, k.now); await k.co.byeSet(st.at, p?.tier && !p.trial ? { tier: p.tier, period: p.period, boxes: p.boxes, domains: p.domains } : null);
+      const name = (await k.co.person(k.who.person))?.name || mine; await byeTell(k.w, k.who.company, `bye-${st.at}`, k.now, `This mail closes on ${day(st.at)}`, `${name} asked to close this mail for good. Until ${day(st.at)} everything works as before. After that every email, file, contact and calendar in it is deleted, and nobody can bring it back.\n\nTake what you need with you: Settings, Take your data.\n\nWas it a mistake? Whoever owns the account can stop it in Settings until then.`);
+    } const st = await k.w.registry().byeAsk(k.who.company, k.now); await k.w.bye!.ask(k.who.company, st.at); return byeSeen(k);
+  } },
+  "bye.stop": { fn: "take_your_data", may: "own", run: async (k) => {
+    const had = await k.co.bye(); await k.w.registry().byeStop(k.who.company); await k.co.byeDrop(); let plan = ""; if (had?.was) { const h = await k.w.planHouse?.(k.who.company), r = await h?.change(k.who.company, had.was).catch(() => null); if (r?.state === "done") await k.co.planKeep(r.plan, null, k.now); else plan = "choose"; }
+    return { ...await byeSeen(k), /** The paid time was over in between: it has to be chosen again. */ plan };
+  } },
   "run.look": { fn: "company_look", may: "run", run: seen },
   "run.look.logo": { fn: "company_look", may: "run", run: async (k, a) => { const mode = a.s("mode", 5); need(mode === "light" || mode === "dark", "asked_wrong", "mode"); if (a.has("name")) await k.co.setNamed(a.s("name", 200)); if (a.has("picture")) { let b: Uint8Array; try { b = Uint8Array.from(atob(a.s("picture", 4_000_000)), (c) => c.charCodeAt(0)); } catch { throw new MailError("picture_kind"); } await k.co.setLogo(mode as Mode, readPicture(b, 3_000_000)); } return seen(k); } },
   "run.look.logo.drop": { fn: "company_look", may: "run", run: async (k, a) => { const mode = a.s("mode", 5); need(mode === "light" || mode === "dark", "asked_wrong", "mode"); await k.co.setLogo(mode as Mode, null); return seen(k); } },

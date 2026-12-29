@@ -7,7 +7,7 @@ import { Office, laneOf, type Carrier, type Gone } from "../../src/office.js";
 import { Outbox } from "../../src/outbox.js";
 import type { Dial } from "../../src/old.js";
 import type { HelpDesk } from "../../src/ticket.js"; import type { StopHouse } from "../../src/stops.js"; import type { WorkHouse } from "../../src/work.js";
-import type { Seal } from "../../src/dkim.js";
+import type { Seal } from "../../src/dkim.js"; import { Ground, type Kind } from "../../src/region.js";
 
 /** Calls a thing that is here as if it were far away, so the engine is written once for both. */
 export function far<T extends object>(open: () => T): Far<T> {
@@ -20,19 +20,25 @@ export class House implements World {
   private queue = new Set<string>(); private going = new Set<string>(); private ways = new Map<string, Outbox>(); private office: Office | null = null; readonly post: PostRoom;
   constructor(private o: HouseOptions) { if (o.dial) this.dial = o.dial; this.reg = new Registry(o.sql("registry")); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
     if (o.carrier) this.office = new Office({ blobs: o.blobs, carrier: o.carrier, seals: async (c, d) => (await o.seals?.(c, d)) ?? [], outbox: (c, l) => far(() => this.outboxHere(c, l)), company: (c) => this.company(c), mailbox: (c, id) => this.mailbox(c, id), wake: (c, id) => this.wake(c, id), ready: async (c, l) => { this.going.add(`${c}/${l}`); } }); }
-  outboxHere(company: string, lane: string): Outbox { const k = `${company}/${lane}`; let b = this.ways.get(k); if (!b) { b = new Outbox(this.o.sql(`co/${company}/out/${lane}`)); this.ways.set(k, b); } return b; }
+  private dbs = new Map<string, Sql & { close?: () => void }>(); private db(name: string): Sql & { close?: () => void } { const s = this.o.sql(name); this.dbs.set(name, s); return s; }
+  /** Empties one database for good, when an account is closed. */
+  erase(kind: Kind, name: string): void { const [c, id] = name.split("/") as [string, string | undefined], at = kind === "COMPANY" ? `co/${c}/company` : kind === "MAILBOX" ? `co/${c}/box/${id}` : `co/${c}/out/${id}`, s = this.dbs.get(at) ?? this.o.sql(at); new Ground(s).wipe(); s.close?.(); this.dbs.delete(at); if (kind === "COMPANY") this.companies.delete(c); else if (kind === "MAILBOX") this.boxes.delete(name); else this.ways.delete(name); }
+  outboxHere(company: string, lane: string): Outbox { const k = `${company}/${lane}`; let b = this.ways.get(k); if (!b) { b = new Outbox(this.db(`co/${company}/out/${lane}`)); this.ways.set(k, b); } return b; }
   dial?: Dial;
   async work(company: string): Promise<WorkHouse | null> { return (await this.o.work?.(company)) ?? null; }
   get alertsFrom(): string[] { return this.o.alertsFrom ?? []; }
   get reports(): string { return this.o.reports ?? ""; }
   get site(): string { return this.o.site ?? ""; }
   get registryHere(): Registry { return this.reg; }
-  companyHere(id: string): Company { let c = this.companies.get(id); if (!c) { c = new Company(this.o.sql(`co/${id}/company`), id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c); } return c; }
+  companyHere(id: string): Company {
+    let c = this.companies.get(id); if (c) { this.companies.delete(id); this.companies.set(id, c); return c; } const sql = this.db(`co/${id}/company`); c = new Company(sql, id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c);
+    if (this.companies.size > (this.o.open ?? 500) && sql.close) { const old = this.companies.keys().next().value!, at = `co/${old}/company`; this.companies.delete(old); this.dbs.get(at)?.close?.(); this.dbs.delete(at); } return c;
+  }
   mailboxHere(company: string, id: string): Mailbox {
     const k = `${company}/${id}`; let b = this.boxes.get(k);
     if (b) { this.boxes.delete(k); this.boxes.set(k, b); return b.box; }                       // the newest used is last
-    const sql = this.o.sql(`co/${company}/box/${id}`); b = { box: new Mailbox(sql, id), sql }; this.boxes.set(k, b);
-    if (this.boxes.size > (this.o.open ?? 500) && sql.close) { const [old, x] = this.boxes.entries().next().value!; this.boxes.delete(old); x.sql.close?.(); }
+    const sql = this.db(`co/${company}/box/${id}`); b = { box: new Mailbox(sql, id), sql }; this.boxes.set(k, b);
+    if (this.boxes.size > (this.o.open ?? 500) && sql.close) { const [old, x] = this.boxes.entries().next().value!; this.boxes.delete(old); this.dbs.delete(`co/${old.replace("/", "/box/")}`); x.sql.close?.(); }
     return b.box;
   }
   registry(): Far<Registry> { return far(() => this.reg); }
