@@ -255,6 +255,26 @@
     "live_s": 14400,
     "does": "waits"
    },
+   "works": {
+    "live_s": 604800,
+    "does": "slows"
+   },
+   "lane_closed": {
+    "live_s": 28800,
+    "does": "slows"
+   },
+   "object": {
+    "live_s": 7200,
+    "does": "slows"
+   },
+   "low_sight": {
+    "live_s": 7200,
+    "does": "slows"
+   },
+   "ice": {
+    "live_s": 21600,
+    "does": "slows"
+   },
    "jam": {
     "live_s": 1800,
     "does": "slows"
@@ -658,6 +678,16 @@
   ],
   "min_trips": 5,
   "rule": "Usual fares and waits come from at least five different trips and are shown as usual, never as a promise."
+ },
+ "journey": {
+  "stops_most": 8,
+  "along_m": 1500,
+  "along_most": 6,
+  "along_every_m": 8000,
+  "ask_within_m": 400,
+  "ask_s": 20,
+  "parked_s": 172800,
+  "rule": "Up to nine places on one way, the end included, in the order the person likes or the quickest one, worked out on the device. A place along the way says how much longer it makes the trip. A danger that was just passed is asked about once; two people who say it is gone end it. Where the car was left is kept only when the person presses it, only on the device, for two days."
  },
  "offline": {
   "stale_days": 30,

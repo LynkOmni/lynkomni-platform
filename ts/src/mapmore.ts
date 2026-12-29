@@ -11,6 +11,8 @@ import type { MpRide, MpWord } from "./mapwork.js";
 import type { MpNet, MpReportKind } from "./mapnet.js";
 import { mpLengthM } from "./mapgeo.js";
 import type { MsArea, MsBox } from "./mapsave.js";
+import { mstParked } from "./mapstops.js";
+import type { MstParked } from "./mapstops.js";
 import { MapTools } from "./maptools.js";
 import { locDistanceM } from "./location.js";
 import type { LocPlace } from "./location.js";
@@ -24,10 +26,10 @@ export interface MxHost {
 const SHARE_S = [900, 3600, 28_800] as const, FRIENDS = ["Amina", "Paul"] as const;
 type List = { name: string; ids: string[] };
 export class MapMore {
-  readonly tools: MapTools; private said: Record<string, string> = {}; private share_id = ""; private meeting = ""; private yes = new Set<string>(); private fair: { at: Named; s: number } | null = null; readonly history = new MpHistory(); private heard: MpWord[] = []; private dropped = false; private lists: List[] = []; private learned: Record<string, "yes" | "no"> = {}; private gate: LocPlace[] | null = null;
+  readonly tools: MapTools; private said: Record<string, string> = {}; private share_id = ""; private meeting = ""; private yes = new Set<string>(); private fair: { at: Named; s: number } | null = null; readonly history = new MpHistory(); private heard: MpWord[] = []; private dropped = false; private lists: List[] = []; private learned: Record<string, "yes" | "no"> = {}; private gate: LocPlace[] | null = null; private car: MstParked | null = null;
   constructor(private h: MxHost) {
     this.tools = new MapTools(h);
-    try { const m = JSON.parse(h.kept("mine") ?? "null") as { p: { n: string; a: LocPlace; l: string }[]; l: { n: string; p: string[] }[] } | null; for (const x of m?.p ?? []) h.live.add({ kind: "home", name: x.n, at: x.a, landmark: x.l, by: "me" }); this.lists = (m?.l ?? []).map((l) => ({ name: l.n, ids: l.p.flatMap((n) => h.live.places.find((p) => p.name === n && p.by === "me")?.id ?? []) })); } catch { this.lists = []; }
+    try { const m = JSON.parse(h.kept("mine") ?? "null") as { p: { n: string; a: LocPlace; l: string }[]; l: { n: string; p: string[] }[]; c?: MstParked } | null; this.car = m?.c ?? null; for (const x of m?.p ?? []) h.live.add({ kind: "home", name: x.n, at: x.a, landmark: x.l, by: "me" }); this.lists = (m?.l ?? []).map((l) => ({ name: l.n, ids: l.p.flatMap((n) => h.live.places.find((p) => p.name === n && p.by === "me")?.id ?? []) })); } catch { this.lists = []; }
   }
   private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v));
   private num = (n: number): string => new Intl.NumberFormat(this.h.locale()).format(n);
@@ -36,7 +38,10 @@ export class MapMore {
   private note = (k: string): string => (this.said[k] ? `<p role="status" class="mp-said">${this.h.esc(this.said[k]!)}</p>` : "");
   private box(id: string, title: string, body: string, open = false): string { return `<details id="${id}"${open ? " open" : ""}><summary>${this.X(title)}</summary>${body}</details>`; }
   /** The person's own places and lists, kept on this device only. */
-  mine(): void { const own = this.h.live.places.filter((p) => p.by === "me" && p.kind === "home"); this.h.keep("mine", JSON.stringify({ p: own.map((p) => ({ n: p.name, a: p.at, l: p.landmark ?? "" })), l: this.lists.map((l) => ({ n: l.name, p: l.ids.flatMap((i) => this.h.live.place(i)?.name ?? []) })) })); }
+  mine(): void { const own = this.h.live.places.filter((p) => p.by === "me" && p.kind === "home"); this.h.keep("mine", JSON.stringify({ p: own.map((p) => ({ n: p.name, a: p.at, l: p.landmark ?? "" })), l: this.lists.map((l) => ({ n: l.name, p: l.ids.flatMap((i) => this.h.live.place(i)?.name ?? []) })), ...(this.parked ? { c: this.parked } : {}) })); }
+  /** Where the person said the car is. */
+  get parked(): MstParked | null { return mstParked(this.car, this.h.now()); }
+  park(at: LocPlace | null, note = ""): void { this.car = at ? { at, note: note.trim().slice(0, MAP_REG.places.name_max), t: this.h.now() } : null; this.mine(); }
   /** A new position of the person: only what they are sharing right now hears of it. */
   moved(at: LocPlace): void { if (this.share_id && !this.h.live.iAm(this.share_id, "me", at).ok) this.share_id = ""; }
   arrived(place: string, at: LocPlace): void { this.history.keep({ t: this.h.now(), place, at }); }

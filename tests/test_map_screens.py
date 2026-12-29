@@ -894,5 +894,155 @@ class WhenLocationIsOff(unittest.TestCase):
         self.assertEqual(errs, [])
 
 
+# Every option of the leader that LynkMap has on screen (owner, 29 December 2026; claude/lynkomni-options-map.md), pressed one by one.
+@unittest.skipIf(sync_playwright is None, "needs the browser (CI layout job)")
+class EveryOptionOnTheScreen(unittest.TestCase):
+    def setUp(self):
+        self.play = sync_playwright().start()
+        self.addCleanup(self.play.stop)
+        b = self.play.chromium.launch()
+        self.addCleanup(b.close)
+        self.errs = []
+        ctx = b.new_context(viewport={"width": int(os.environ.get("MAP_W", 1100)), "height": 900})
+        self.pg = ctx.new_page()
+        self.pg.on("pageerror", lambda e: self.errs.append(str(e)[:300]))
+        self.pg.goto("file://" + PAGE)
+        self.pg.wait_for_timeout(1200)
+        ctx.set_offline(True)
+
+    def tearDown(self):
+        self.assertEqual(self.errs, [])
+
+    def act(self, a, wait=500):
+        self.pg.evaluate("a=>{const e=document.querySelector(`#screen [data-act=\"${a}\"]`);if(!e)throw Error('no '+a);e.click()}", a)
+        self.pg.wait_for_timeout(wait)
+
+    def state(self, k, wait=900):
+        self.pg.evaluate("k=>document.querySelector(`#stateButtons [data-state=\"${k}\"]`).click()", k)
+        self.pg.wait_for_timeout(wait)
+
+    def text(self, q=".mp-body"):
+        return self.pg.evaluate("q=>[...document.querySelectorAll('#screen '+q)].map(e=>e.innerText).join(' | ')", q).replace("\n", " / ").replace("\u00a0", " ").replace("\u202f", " ")
+
+    def stop(self, name):
+        self.pg.evaluate("n=>{const s=document.querySelector('#screen #mp-stop');s.value=n;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}", name)
+        self.pg.wait_for_timeout(500)
+
+    def wait_text(self, needle, q=".mp-body", ms=45_000):
+        for _ in range(ms // 250):
+            if needle in self.text(q):
+                return self.text(q)
+            self.pg.wait_for_timeout(250)
+        self.fail(f"{needle!r} never came: {self.text(q)[:600]}")
+
+    def shot(self, name):
+        if os.environ.get("MAP_SHOTS"):
+            self.pg.screenshot(path=os.path.join(os.environ["MAP_SHOTS"], name + ".png"))
+
+    def km(self):
+        return float(re.search(r"([\d.]+) km", self.text(".mp-opt"))[1])
+
+    def test_stops_their_order_and_the_way_through_them(self):
+        self.state("route")
+        plain = self.km()
+        names = self.pg.evaluate("()=>[...document.querySelector('#screen #mp-stop').options].map(o=>o.value).filter(v=>v&&v!=='*')")
+        inner = [n for n in names if n not in ("Kigali", "Kampala", "Douala")]
+        self.assertEqual(len(inner), 2, names)
+        self.stop(inner[0])
+        self.stop("*")
+        self.pg.fill("#mp-q", "-1.2790, 36.8080")
+        self.pg.wait_for_timeout(300)
+        self.act("map:hit:0", 900)
+        self.stop(inner[1])
+        self.assertIn(f"1. {inner[0]}", self.text("#mpStops"))
+        long = self.km()
+        self.assertGreater(long, plain)
+        self.assertIn(f"Stop 1. {inner[0]}", self.text(".mp-steps"))
+        self.act("map:stop-best", 900)
+        self.assertRegex(self.text("#mpStops .mp-said"), r"Best order\. It saves|already the best order")
+        self.assertLessEqual(self.km(), long)
+        self.act("map:stop-best", 900)
+        self.assertIn("already the best order", self.text("#mpStops .mp-said"))
+        self.shot("stops")
+        first = self.text("#mpStops .mp-line")
+        self.act("map:stop-up:1")
+        self.assertNotEqual(self.text("#mpStops .mp-line"), first)
+        self.act("map:stop-off:2")
+        self.act("map:stop-off:1")
+        self.assertNotIn("2. ", self.text("#mpStops .mp-line"))
+        ends = self.pg.evaluate("()=>['from','to'].map(k=>document.querySelector('#screen #mp-'+k).value)")
+        self.act("map:swap")
+        self.assertEqual(self.pg.evaluate("()=>['from','to'].map(k=>document.querySelector('#screen #mp-'+k).value)"), ends[::-1])
+        self.act("map:ferry")
+        self.assertIn("km", self.text(".mp-opt"))
+        self.assertEqual(self.pg.evaluate("()=>document.querySelector('#screen [data-act=\"map:ferry\"]').getAttribute('aria-pressed')"), "true")
+        # Guided to the stop first, then on to the end.
+        here = re.search(r"1\. (.+?) /? ?(Remove|$)", self.text("#mpStops .mp-line"))[1].strip(" /")
+        self.act("map:nav", 900)
+        self.assertIn(f"Next: {here}. Stops left: 1", self.text())
+        self.act("map:faster")
+        self.wait_text("Continue", ms=90_000)
+        self.assertIn(here, self.text("h2"))
+        self.shot("at-stop")
+        self.act("map:onward", 900)
+        self.assertNotIn("Stops left", self.text())
+        self.assertIn("km left", self.text())
+
+    def test_along_the_way_before_and_while_driving(self):
+        self.state("route")
+        before = self.km()
+        self.pg.evaluate("()=>{document.querySelector('#screen #mpAlong').open=true}")
+        self.act("map:along:shop", 900)
+        self.assertRegex(self.text("#mpAlong .mp-line"), r"(\d+ min longer|No extra time)")
+        self.shot("along")
+        self.act("map:along-add:0", 900)
+        self.assertIn("1. ", self.text("#mpStops .mp-line"))
+        self.assertGreaterEqual(self.km(), before)
+        self.act("map:stop-off:0")
+        self.act("map:nav", 900)
+        self.act("map:along:fuel", 900)
+        seen = self.text("#mpAlong")
+        self.assertRegex(seen, r"longer|No extra time|Nothing found")
+        self.act("map:along:shop", 900)
+        self.act("map:along-add:0", 900)
+        self.assertIn("Stops left: 1", self.text())
+
+    def test_a_report_from_behind_the_wheel_and_is_it_still_there(self):
+        self.state("guide", 1500)
+        self.act("map:tell")
+        self.assertIn("Roadworks", self.text("#mpTell"))
+        self.shot("tell")
+        self.act("map:tell-object", 400)
+        self.assertRegex(self.text(".mp-says"), r"Object on the road.*Thank you")
+        self.act("map:pothole")
+        self.act("map:faster", 200)
+        self.wait_text("still there?", ms=60_000)
+        self.shot("still")
+        self.act("map:still:0", 300)
+        self.assertNotIn("still there?", self.text())
+        self.act("map:up", 900)
+        self.act("map:less", 300)
+        for k in ("up", "less"):
+            self.assertEqual(self.pg.evaluate("k=>document.querySelector(`#screen [data-act=\"map:${k}\"]`).getAttribute('aria-pressed')", k), "true")
+        self.shot("north-up")
+
+    def test_the_parked_car(self):
+        self.state("guide", 900)
+        self.act("map:faster", 200)
+        self.wait_text("I parked here", ms=90_000)
+        self.pg.evaluate("()=>{document.querySelector('#screen #mpPark').open=true}")
+        self.pg.fill("#mp-parked", "Level 2, by the lift")
+        self.act("map:car")
+        self.assertIn("Saved", self.text(".mp-said"))
+        self.act("map:stop")
+        self.act("map:tab:explore", 900)
+        self.assertRegex(self.text("#mpCar"), r"Your vehicle.*Level 2, by the lift.*Parked")
+        self.shot("parked")
+        self.act("map:car-back", 900)
+        self.assertEqual(self.pg.evaluate("()=>document.querySelector('#screen [data-act=\"map:mode:walk\"]').getAttribute('aria-pressed')"), "true")
+        self.act("map:tab:explore", 600)
+        self.act("map:car-off")
+        self.assertEqual(self.text("#mpCar"), "")
+
 if __name__ == "__main__":
     unittest.main()

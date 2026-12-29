@@ -3418,6 +3418,34 @@
      "lynkomni": "Not yet: phone sensors, camera view, car screens and watch",
      "built": false,
      "build_in": "14"
+    },
+    {
+     "id": "driver_options",
+     "leader": "Up to nine stops, places along the way, reports and 'is it still there' while driving, avoid ferries, only alerts, north up, where the car is parked",
+     "lynkomni": "The same on the device alone, with the quickest order of the stops worked out, the extra minutes of each place, two people to clear a report, and the parked car kept only when pressed, for two days",
+     "built": true,
+     "where": "ts/src/mapstops.ts, ts/src/mapview.ts"
+    },
+    {
+     "id": "person_options",
+     "leader": "Home and work, lists in full, trip sharing until arrival, a reminder to leave, directions sent or printed",
+     "lynkomni": "Not yet: the second piece of claude/lynkomni-options-map.md",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "place_card",
+     "leader": "A place's hours, reviews, photos, call, booking, questions and corrections on one card",
+     "lynkomni": "Not yet: the third piece, read from the place's own Storefront, LynkBooking and LynkChat",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "long_questions",
+     "leader": "Long questions answered with several places in one plan",
+     "lynkomni": "Not yet: the fourth piece, answered from the map only with its working shown",
+     "built": false,
+     "build_in": "7B"
     }
    ],
    "tasks_target": 20,
