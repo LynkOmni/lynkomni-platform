@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Rekrutacja",
   "jd_tab_jobs": "Oferty pracy",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Pozytywne",
   "jd_l_look": "Do sprawdzenia",
   "jd_l_soon": "Wkrótce w Twoim kraju.",
-  "jd_l_sites_wait": "Wysłano. Czekamy na odpowiedź."
+  "jd_l_sites_wait": "Wysłano. Czekamy na odpowiedź.",
+  "jd_letter_got": "Słowa do tej oferty",
+  "jd_past_got": "Praca i szkoła według tej osoby",
+  "jd_cv_open": "Otwórz CV",
+  "jd_asks_times": "Prosi o inne terminy",
+  "jd_asks_offer": "Prosi o zmianę propozycji",
+  "jd_new_offer": "Złóż nową propozycję",
+  "jd_keep_offer": "Zostaw propozycję bez zmian",
+  "jd_kept_offer": "Propozycja zostaje bez zmian. Osoba została powiadomiona.",
+  "jd_do_times": "{who} prosi o inne terminy",
+  "jd_do_ask": "{who} prosi o zmianę propozycji",
+  "jd_cv": "Plik CV"
  }
 }

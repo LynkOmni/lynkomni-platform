@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Zapošljavanje",
   "jd_tab_jobs": "Poslovi",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Prošla",
   "jd_l_look": "Treba pregledati",
   "jd_l_soon": "Uskoro u vašoj zemlji.",
-  "jd_l_sites_wait": "Poslano. Čeka se odgovor."
+  "jd_l_sites_wait": "Poslano. Čeka se odgovor.",
+  "jd_letter_got": "Riječi za ovaj posao",
+  "jd_past_got": "Posao i škola prema riječima osobe",
+  "jd_cv_open": "Otvori životopis",
+  "jd_asks_times": "Traži druge termine",
+  "jd_asks_offer": "Traži izmjenu ponude",
+  "jd_new_offer": "Daj novu ponudu",
+  "jd_keep_offer": "Ostavi ponudu kakva jest",
+  "jd_kept_offer": "Ponuda ostaje kakva jest. Osoba je obaviještena.",
+  "jd_do_times": "{who} traži druge termine",
+  "jd_do_ask": "{who} traži izmjenu ponude",
+  "jd_cv": "Datoteka životopisa"
  }
 }

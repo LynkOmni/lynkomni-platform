@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Ɗaukar aiki",
   "jd_tab_jobs": "Ayyuka",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Ya wuce",
   "jd_l_look": "A duba don Allah",
   "jd_l_soon": "Zai zo ƙasarka nan ba da jimawa ba.",
-  "jd_l_sites_wait": "An aika. Ana jiran amsa."
+  "jd_l_sites_wait": "An aika. Ana jiran amsa.",
+  "jd_letter_got": "Kalmomi don wannan aiki",
+  "jd_past_got": "Aiki da makaranta da suka rubuta",
+  "jd_cv_open": "Buɗe CV",
+  "jd_asks_times": "Yana neman wasu lokuta",
+  "jd_asks_offer": "Yana neman a sauya tayin",
+  "jd_new_offer": "Yi sabon tayi",
+  "jd_keep_offer": "Bar tayin yadda yake",
+  "jd_kept_offer": "Tayin yana nan yadda yake. An sanar da mutumin.",
+  "jd_do_times": "{who} yana neman wasu lokuta",
+  "jd_do_ask": "{who} yana neman a sauya tayin",
+  "jd_cv": "Fayil ɗin CV"
  }
 }

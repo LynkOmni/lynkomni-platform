@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Kuajiri",
   "jd_tab_jobs": "Kazi",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Umepita",
   "jd_l_look": "Tafadhali angalia",
   "jd_l_soon": "Inakuja hivi karibuni nchini kwako.",
-  "jd_l_sites_wait": "Imetumwa. Inasubiri jibu."
+  "jd_l_sites_wait": "Imetumwa. Inasubiri jibu.",
+  "jd_letter_got": "Maneno kwa kazi hii",
+  "jd_past_got": "Kazi na shule walizoandika",
+  "jd_cv_open": "Fungua CV",
+  "jd_asks_times": "Anaomba nyakati nyingine",
+  "jd_asks_offer": "Anaomba ofa ibadilishwe",
+  "jd_new_offer": "Toa ofa mpya",
+  "jd_keep_offer": "Acha ofa ilivyo",
+  "jd_kept_offer": "Ofa inabaki ilivyo. Mtu huyo ameambiwa.",
+  "jd_do_times": "{who} anaomba nyakati nyingine",
+  "jd_do_ask": "{who} anaomba ofa ibadilishwe",
+  "jd_cv": "Faili la CV"
  }
 }

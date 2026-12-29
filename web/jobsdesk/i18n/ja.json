@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "採用",
   "jd_tab_jobs": "求人",
@@ -394,6 +394,17 @@
   "jd_l_passed": "合格",
   "jd_l_look": "要確認",
   "jd_l_soon": "まもなくお住まいの国で始まります。",
-  "jd_l_sites_wait": "送信しました。回答を待っています。"
+  "jd_l_sites_wait": "送信しました。回答を待っています。",
+  "jd_letter_got": "この求人へのひとこと",
+  "jd_past_got": "本人が書いた仕事と学校",
+  "jd_cv_open": "履歴書を開く",
+  "jd_asks_times": "別の時間を希望",
+  "jd_asks_offer": "内定内容の変更を希望",
+  "jd_new_offer": "新しい内定を出す",
+  "jd_keep_offer": "内定をそのままにする",
+  "jd_kept_offer": "内定はそのままです。本人に知らせました。",
+  "jd_do_times": "{who}さんが別の時間を希望",
+  "jd_do_ask": "{who}さんが内定内容の変更を希望",
+  "jd_cv": "履歴書ファイル"
  }
 }

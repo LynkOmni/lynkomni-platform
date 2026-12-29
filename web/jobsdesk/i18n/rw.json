@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Gushaka abakozi",
   "jd_tab_jobs": "Akazi",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Ryatsinze",
   "jd_l_look": "Hagomba kurebwa",
   "jd_l_soon": "Biraza vuba mu gihugu cyawe.",
-  "jd_l_sites_wait": "Byoherejwe. Turategereje igisubizo."
+  "jd_l_sites_wait": "Byoherejwe. Turategereje igisubizo.",
+  "jd_letter_got": "Amagambo kuri aka kazi",
+  "jd_past_got": "Akazi n'amashuri biyandikiye",
+  "jd_cv_open": "Fungura CV",
+  "jd_asks_times": "Arasaba ibindi bihe",
+  "jd_asks_offer": "Arasaba guhindura icyifuzo",
+  "jd_new_offer": "Tanga icyifuzo gishya",
+  "jd_keep_offer": "Gumisha icyifuzo uko kiri",
+  "jd_kept_offer": "Icyifuzo kiguma uko kiri. Uwo muntu yabimenyeshejwe.",
+  "jd_do_times": "{who} arasaba ibindi bihe",
+  "jd_do_ask": "{who} arasaba guhindura icyifuzo",
+  "jd_cv": "Dosiye ya CV"
  }
 }

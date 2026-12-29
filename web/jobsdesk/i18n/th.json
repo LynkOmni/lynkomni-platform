@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "การจ้างงาน",
   "jd_tab_jobs": "งาน",
@@ -394,6 +394,17 @@
   "jd_l_passed": "ผ่าน",
   "jd_l_look": "โปรดตรวจดู",
   "jd_l_soon": "เร็ว ๆ นี้ในประเทศของคุณ",
-  "jd_l_sites_wait": "ส่งแล้ว กำลังรอคำตอบ"
+  "jd_l_sites_wait": "ส่งแล้ว กำลังรอคำตอบ",
+  "jd_letter_got": "ข้อความสำหรับงานนี้",
+  "jd_past_got": "งานและการเรียนที่เขาเขียนเอง",
+  "jd_cv_open": "เปิดประวัติย่อ",
+  "jd_asks_times": "ขอเวลาอื่น",
+  "jd_asks_offer": "ขอเปลี่ยนข้อเสนอ",
+  "jd_new_offer": "ทำข้อเสนอใหม่",
+  "jd_keep_offer": "คงข้อเสนอไว้ตามเดิม",
+  "jd_kept_offer": "ข้อเสนอคงเดิม แจ้งบุคคลนั้นแล้ว",
+  "jd_do_times": "{who} ขอเวลาอื่น",
+  "jd_do_ask": "{who} ขอเปลี่ยนข้อเสนอ",
+  "jd_cv": "ไฟล์ประวัติย่อ"
  }
 }

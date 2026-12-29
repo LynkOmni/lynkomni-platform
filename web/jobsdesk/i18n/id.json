@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Perekrutan",
   "jd_tab_jobs": "Lowongan",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Lulus",
   "jd_l_look": "Mohon diperiksa",
   "jd_l_soon": "Segera hadir di negara Anda.",
-  "jd_l_sites_wait": "Terkirim. Menunggu jawaban."
+  "jd_l_sites_wait": "Terkirim. Menunggu jawaban.",
+  "jd_letter_got": "Pesan untuk lowongan ini",
+  "jd_past_got": "Kerja dan sekolah yang mereka tulis",
+  "jd_cv_open": "Buka CV",
+  "jd_asks_times": "Meminta waktu lain",
+  "jd_asks_offer": "Meminta perubahan tawaran",
+  "jd_new_offer": "Buat tawaran baru",
+  "jd_keep_offer": "Pertahankan tawaran apa adanya",
+  "jd_kept_offer": "Tawaran tetap apa adanya. Orang itu sudah diberi tahu.",
+  "jd_do_times": "{who} meminta waktu lain",
+  "jd_do_ask": "{who} meminta perubahan tawaran",
+  "jd_cv": "File CV"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Pagkuha ng tao",
   "jd_tab_jobs": "Mga trabaho",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Pumasa",
   "jd_l_look": "Pakitingnan",
   "jd_l_soon": "Malapit na sa bansa mo.",
-  "jd_l_sites_wait": "Naipadala na. Hinihintay ang sagot."
+  "jd_l_sites_wait": "Naipadala na. Hinihintay ang sagot.",
+  "jd_letter_got": "Mga salita para sa trabahong ito",
+  "jd_past_got": "Trabaho at pag-aaral na isinulat nila",
+  "jd_cv_open": "Buksan ang CV",
+  "jd_asks_times": "Humihingi ng ibang oras",
+  "jd_asks_offer": "Humihiling na baguhin ang alok",
+  "jd_new_offer": "Gumawa ng bagong alok",
+  "jd_keep_offer": "Panatilihin ang alok",
+  "jd_kept_offer": "Mananatili ang alok. Nasabihan na ang tao.",
+  "jd_do_times": "Humihingi ng ibang oras si {who}",
+  "jd_do_ask": "Humihiling si {who} na baguhin ang alok",
+  "jd_cv": "File ng CV"
  }
 }

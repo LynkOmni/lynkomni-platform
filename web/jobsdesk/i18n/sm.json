@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Faʻafaigaluega",
   "jd_tab_jobs": "Galuega",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Ua pasi",
   "jd_l_look": "Faamolemole siaki",
   "jd_l_soon": "O le a oʻo vave mai i lou atunuʻu.",
-  "jd_l_sites_wait": "Ua auina. O loʻo faʻatali le tali."
+  "jd_l_sites_wait": "Ua auina. O loʻo faʻatali le tali.",
+  "jd_letter_got": "Upu mo lenei galuega",
+  "jd_past_got": "Galuega ma aʻoga na latou tusia",
+  "jd_cv_open": "Tatala le CV",
+  "jd_asks_times": "Talosaga mo isi taimi",
+  "jd_asks_offer": "Talosaga e sui le ofo",
+  "jd_new_offer": "Fai se ofo fou",
+  "jd_keep_offer": "Tuʻu le ofo e pei ona iai",
+  "jd_kept_offer": "E tumau le ofo e pei ona iai. Ua logoina le tagata.",
+  "jd_do_times": "Ua talosaga {who} mo isi taimi",
+  "jd_do_ask": "Ua talosaga {who} e sui le ofo",
+  "jd_cv": "Faila CV"
  }
 }

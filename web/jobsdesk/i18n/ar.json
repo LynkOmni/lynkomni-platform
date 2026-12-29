@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "التوظيف",
   "jd_tab_jobs": "الوظائف",
@@ -394,6 +394,17 @@
   "jd_l_passed": "ناجح",
   "jd_l_look": "يرجى المراجعة",
   "jd_l_soon": "قريبًا في بلدك.",
-  "jd_l_sites_wait": "تم الإرسال. بانتظار الرد."
+  "jd_l_sites_wait": "تم الإرسال. بانتظار الرد.",
+  "jd_letter_got": "كلمات لهذه الوظيفة",
+  "jd_past_got": "العمل والدراسة كما كتبهما",
+  "jd_cv_open": "فتح السيرة الذاتية",
+  "jd_asks_times": "يطلب أوقاتًا أخرى",
+  "jd_asks_offer": "يطلب تغيير العرض",
+  "jd_new_offer": "تقديم عرض جديد",
+  "jd_keep_offer": "إبقاء العرض كما هو",
+  "jd_kept_offer": "يبقى العرض كما هو. تم إبلاغ الشخص.",
+  "jd_do_times": "{who} يطلب أوقاتًا أخرى",
+  "jd_do_ask": "{who} يطلب تغيير العرض",
+  "jd_cv": "ملف السيرة الذاتية"
  }
 }

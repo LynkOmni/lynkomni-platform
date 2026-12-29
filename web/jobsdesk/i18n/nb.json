@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Rekruttering",
   "jd_tab_jobs": "Jobber",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Bestått",
   "jd_l_look": "Må ses på",
   "jd_l_soon": "Kommer snart til landet ditt.",
-  "jd_l_sites_wait": "Sendt. Venter på svaret."
+  "jd_l_sites_wait": "Sendt. Venter på svaret.",
+  "jd_letter_got": "Ord for denne jobben",
+  "jd_past_got": "Arbeid og skole de selv har skrevet",
+  "jd_cv_open": "Åpne CV-en",
+  "jd_asks_times": "Ber om andre tider",
+  "jd_asks_offer": "Ber om å endre tilbudet",
+  "jd_new_offer": "Gi et nytt tilbud",
+  "jd_keep_offer": "Behold tilbudet som det er",
+  "jd_kept_offer": "Tilbudet står som det er. Personen har fått beskjed.",
+  "jd_do_times": "{who} ber om andre tider",
+  "jd_do_ask": "{who} ber om å endre tilbudet",
+  "jd_cv": "CV-fil"
  }
 }

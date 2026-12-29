@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "ቅጥር",
   "jd_tab_jobs": "ሥራዎች",
@@ -394,6 +394,17 @@
   "jd_l_passed": "አልፏል",
   "jd_l_look": "እባክዎ ይመልከቱ",
   "jd_l_soon": "በቅርቡ በአገርዎ።",
-  "jd_l_sites_wait": "ተልኳል። መልሱን በመጠበቅ ላይ።"
+  "jd_l_sites_wait": "ተልኳል። መልሱን በመጠበቅ ላይ።",
+  "jd_letter_got": "ለዚህ ሥራ የተጻፉ ቃላት",
+  "jd_past_got": "እነሱ የጻፉት ሥራ እና ትምህርት",
+  "jd_cv_open": "ሲቪውን ክፈት",
+  "jd_asks_times": "ሌላ ሰዓት ይጠይቃል",
+  "jd_asks_offer": "ግብዣው እንዲቀየር ይጠይቃል",
+  "jd_new_offer": "አዲስ ግብዣ አቅርብ",
+  "jd_keep_offer": "ግብዣውን እንዳለ አቆይ",
+  "jd_kept_offer": "ግብዣው እንዳለ ይቆያል። ለሰውየው ተነግሯል።",
+  "jd_do_times": "{who} ሌላ ሰዓት ይጠይቃል",
+  "jd_do_ask": "{who} ግብዣው እንዲቀየር ይጠይቃል",
+  "jd_cv": "የሲቪ ፋይል"
  }
 }

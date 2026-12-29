@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Pengambilan pekerja",
   "jd_tab_jobs": "Kerja",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Lulus",
   "jd_l_look": "Sila semak",
   "jd_l_soon": "Akan datang ke negara anda.",
-  "jd_l_sites_wait": "Dihantar. Menunggu jawapan."
+  "jd_l_sites_wait": "Dihantar. Menunggu jawapan.",
+  "jd_letter_got": "Mesej untuk kerja ini",
+  "jd_past_got": "Kerja dan sekolah yang mereka tulis",
+  "jd_cv_open": "Buka CV",
+  "jd_asks_times": "Meminta masa lain",
+  "jd_asks_offer": "Meminta tawaran diubah",
+  "jd_new_offer": "Buat tawaran baharu",
+  "jd_keep_offer": "Kekalkan tawaran seadanya",
+  "jd_kept_offer": "Tawaran kekal seadanya. Orang itu telah dimaklumkan.",
+  "jd_do_times": "{who} meminta masa lain",
+  "jd_do_ask": "{who} meminta tawaran diubah",
+  "jd_cv": "Fail CV"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "ڀرتي",
   "jd_tab_jobs": "نوڪريون",
@@ -394,6 +394,17 @@
   "jd_l_passed": "ڪامياب",
   "jd_l_look": "مهرباني ڪري ڏسو",
   "jd_l_soon": "جلد توهان جي ملڪ ۾.",
-  "jd_l_sites_wait": "موڪليو ويو. جواب جو انتظار."
+  "jd_l_sites_wait": "موڪليو ويو. جواب جو انتظار.",
+  "jd_letter_got": "هن نوڪريءَ لاءِ لفظ",
+  "jd_past_got": "ڪم ۽ تعليم جيڪا انهن لکي",
+  "jd_cv_open": "سي وي کوليو",
+  "jd_asks_times": "ٻين وقتن جي درخواست",
+  "jd_asks_offer": "آڇ ۾ تبديليءَ جي درخواست",
+  "jd_new_offer": "نئين آڇ ڪريو",
+  "jd_keep_offer": "آڇ ساڳي رکو",
+  "jd_kept_offer": "آڇ ساڳي رهي ٿي. ان ماڻهوءَ کي ٻڌايو ويو.",
+  "jd_do_times": "{who} پاران ٻين وقتن جي درخواست",
+  "jd_do_ask": "{who} پاران آڇ ۾ تبديليءَ جي درخواست",
+  "jd_cv": "سي وي فائل"
  }
 }

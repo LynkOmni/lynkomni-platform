@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "ګومارنه",
   "jd_tab_jobs": "دندې",
@@ -394,6 +394,17 @@
   "jd_l_passed": "بریالۍ",
   "jd_l_look": "مهرباني وکړئ وګورئ",
   "jd_l_soon": "ډېر ژر ستاسو په هېواد کې.",
-  "jd_l_sites_wait": "ولېږل شو. ځواب ته انتظار."
+  "jd_l_sites_wait": "ولېږل شو. ځواب ته انتظار.",
+  "jd_letter_got": "د دې دندې لپاره کلمې",
+  "jd_past_got": "کار او زده کړه چې دوی لیکلې",
+  "jd_cv_open": "سي وي خلاص کړئ",
+  "jd_asks_times": "نور وختونه غواړي",
+  "jd_asks_offer": "د وړاندیز بدلون غواړي",
+  "jd_new_offer": "نوی وړاندیز وکړئ",
+  "jd_keep_offer": "وړاندیز همداسې وساتئ",
+  "jd_kept_offer": "وړاندیز همداسې پاتې کېږي. کس ته خبر ورکړل شو.",
+  "jd_do_times": "{who} نور وختونه غواړي",
+  "jd_do_ask": "{who} د وړاندیز بدلون غواړي",
+  "jd_cv": "د سي وي فایل"
  }
 }

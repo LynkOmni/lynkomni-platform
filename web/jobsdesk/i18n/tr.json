@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "İşe alım",
   "jd_tab_jobs": "İşler",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Geçti",
   "jd_l_look": "Lütfen bakın",
   "jd_l_soon": "Yakında ülkenizde.",
-  "jd_l_sites_wait": "Gönderildi. Yanıt bekleniyor."
+  "jd_l_sites_wait": "Gönderildi. Yanıt bekleniyor.",
+  "jd_letter_got": "Bu iş için yazdıkları",
+  "jd_past_got": "Kendi yazdığı iş ve okul",
+  "jd_cv_open": "Özgeçmişi aç",
+  "jd_asks_times": "Başka saatler istiyor",
+  "jd_asks_offer": "Teklifte değişiklik istiyor",
+  "jd_new_offer": "Yeni teklif yap",
+  "jd_keep_offer": "Teklifi olduğu gibi bırak",
+  "jd_kept_offer": "Teklif olduğu gibi kalıyor. Kişiye bildirildi.",
+  "jd_do_times": "{who} başka saatler istiyor",
+  "jd_do_ask": "{who} teklifte değişiklik istiyor",
+  "jd_cv": "Özgeçmiş dosyası"
  }
 }

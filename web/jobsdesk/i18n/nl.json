@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Werving",
   "jd_tab_jobs": "Banen",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Geslaagd",
   "jd_l_look": "Graag nakijken",
   "jd_l_soon": "Binnenkort in uw land.",
-  "jd_l_sites_wait": "Verstuurd. Wachten op het antwoord."
+  "jd_l_sites_wait": "Verstuurd. Wachten op het antwoord.",
+  "jd_letter_got": "Woorden voor deze baan",
+  "jd_past_got": "Werk en school volgens henzelf",
+  "jd_cv_open": "Cv openen",
+  "jd_asks_times": "Vraagt om andere tijden",
+  "jd_asks_offer": "Vraagt om het aanbod te wijzigen",
+  "jd_new_offer": "Nieuw aanbod doen",
+  "jd_keep_offer": "Aanbod laten zoals het is",
+  "jd_kept_offer": "Het aanbod blijft zoals het is. De persoon heeft bericht gekregen.",
+  "jd_do_times": "{who} vraagt om andere tijden",
+  "jd_do_ask": "{who} vraagt om het aanbod te wijzigen",
+  "jd_cv": "Cv-bestand"
  }
 }

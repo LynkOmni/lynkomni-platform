@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Personalsuche",
   "jd_tab_jobs": "Stellen",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Bestanden",
   "jd_l_look": "Bitte prüfen",
   "jd_l_soon": "Bald in Ihrem Land verfügbar.",
-  "jd_l_sites_wait": "Gesendet. Warten auf die Antwort."
+  "jd_l_sites_wait": "Gesendet. Warten auf die Antwort.",
+  "jd_letter_got": "Worte für diese Stelle",
+  "jd_past_got": "Arbeit und Schule laut eigener Angabe",
+  "jd_cv_open": "Lebenslauf öffnen",
+  "jd_asks_times": "Bittet um andere Zeiten",
+  "jd_asks_offer": "Bittet um eine Änderung des Angebots",
+  "jd_new_offer": "Neues Angebot machen",
+  "jd_keep_offer": "Angebot unverändert lassen",
+  "jd_kept_offer": "Das Angebot bleibt, wie es ist. Die Person hat Bescheid bekommen.",
+  "jd_do_times": "{who} bittet um andere Zeiten",
+  "jd_do_ask": "{who} bittet um eine Änderung des Angebots",
+  "jd_cv": "Lebenslauf als Datei"
  }
 }

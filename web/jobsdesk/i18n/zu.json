@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Ukuqasha",
   "jd_tab_jobs": "Imisebenzi",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Kuphumelele",
   "jd_l_look": "Sicela ubheke",
   "jd_l_soon": "Kuyeza maduze ezweni lakho.",
-  "jd_l_sites_wait": "Kuthunyelwe. Kulindwe impendulo."
+  "jd_l_sites_wait": "Kuthunyelwe. Kulindwe impendulo.",
+  "jd_letter_got": "Amagama alo msebenzi",
+  "jd_past_got": "Umsebenzi nesikole abazibhalele khona",
+  "jd_cv_open": "Vula i-CV",
+  "jd_asks_times": "Ucela ezinye izikhathi",
+  "jd_asks_offer": "Ucela ukushintsha isiphakamiso",
+  "jd_new_offer": "Yenza isiphakamiso esisha",
+  "jd_keep_offer": "Gcina isiphakamiso sinjalo",
+  "jd_kept_offer": "Isiphakamiso sihlala sinjalo. Umuntu utsheliwe.",
+  "jd_do_times": "U-{who} ucela ezinye izikhathi",
+  "jd_do_ask": "U-{who} ucela ukushintsha isiphakamiso",
+  "jd_cv": "Ifayela le-CV"
  }
 }

@@ -6604,15 +6604,15 @@
      "id": "cv",
      "leader": "Send a CV file, make one from the profile, a letter for one job",
      "lynkomni": "The CV is made on the person's own device and what somebody confirmed stands apart from what the person wrote",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "ts/src/jobscv.ts (ts/test/jobsme.test.ts)"
     },
     {
      "id": "ask_change",
      "leader": "Ask for other interview times or to change an offer",
      "lynkomni": "Both sides see one request and its answer; nothing changes without a yes",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "ts/src/jobscv.ts (ts/test/jobsme.test.ts)"
     },
     {
      "id": "going_further",

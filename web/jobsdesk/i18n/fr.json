@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Recrutement",
   "jd_tab_jobs": "Emplois",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Validée",
   "jd_l_look": "À vérifier",
   "jd_l_soon": "Bientôt disponible dans votre pays.",
-  "jd_l_sites_wait": "Envoyé. En attente de la réponse."
+  "jd_l_sites_wait": "Envoyé. En attente de la réponse.",
+  "jd_letter_got": "Mots pour cet emploi",
+  "jd_past_got": "Travail et formation indiqués par la personne",
+  "jd_cv_open": "Ouvrir le CV",
+  "jd_asks_times": "Demande d'autres horaires",
+  "jd_asks_offer": "Demande une modification de l'offre",
+  "jd_new_offer": "Faire une nouvelle offre",
+  "jd_keep_offer": "Garder l'offre telle quelle",
+  "jd_kept_offer": "L'offre reste telle quelle. La personne a été prévenue.",
+  "jd_do_times": "{who} demande d'autres horaires",
+  "jd_do_ask": "{who} demande une modification de l'offre",
+  "jd_cv": "Fichier du CV"
  }
 }

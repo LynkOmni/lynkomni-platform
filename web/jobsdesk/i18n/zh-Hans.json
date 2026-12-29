@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "招聘",
   "jd_tab_jobs": "职位",
@@ -394,6 +394,17 @@
   "jd_l_passed": "已通过",
   "jd_l_look": "请核对",
   "jd_l_soon": "即将在您的国家推出。",
-  "jd_l_sites_wait": "已发送，等待回复。"
+  "jd_l_sites_wait": "已发送，等待回复。",
+  "jd_letter_got": "给这个职位的留言",
+  "jd_past_got": "本人填写的工作和学习",
+  "jd_cv_open": "打开简历",
+  "jd_asks_times": "要求其他时间",
+  "jd_asks_offer": "要求更改录用条件",
+  "jd_new_offer": "发出新的录用意向",
+  "jd_keep_offer": "保持录用条件不变",
+  "jd_kept_offer": "录用条件保持不变，已通知本人。",
+  "jd_do_times": "{who} 要求其他时间",
+  "jd_do_ask": "{who} 要求更改录用条件",
+  "jd_cv": "简历文件"
  }
 }

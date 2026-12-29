@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "채용",
   "jd_tab_jobs": "일자리",
@@ -394,6 +394,17 @@
   "jd_l_passed": "통과",
   "jd_l_look": "검토 필요",
   "jd_l_soon": "곧 회원님의 나라에서 시작합니다.",
-  "jd_l_sites_wait": "보냈습니다. 답을 기다리는 중입니다."
+  "jd_l_sites_wait": "보냈습니다. 답을 기다리는 중입니다.",
+  "jd_letter_got": "이 일자리에 전한 말",
+  "jd_past_got": "본인이 적은 일과 학교",
+  "jd_cv_open": "이력서 열기",
+  "jd_asks_times": "다른 시간을 요청함",
+  "jd_asks_offer": "제안 변경을 요청함",
+  "jd_new_offer": "새 제안하기",
+  "jd_keep_offer": "제안 그대로 두기",
+  "jd_kept_offer": "제안은 그대로입니다. 본인에게 알렸습니다.",
+  "jd_do_times": "{who} 님이 다른 시간을 요청함",
+  "jd_do_ask": "{who} 님이 제안 변경을 요청함",
+  "jd_cv": "이력서 파일"
  }
 }

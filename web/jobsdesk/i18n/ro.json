@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Angajări",
   "jd_tab_jobs": "Locuri de muncă",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Trecută",
   "jd_l_look": "De verificat",
   "jd_l_soon": "În curând în țara dumneavoastră.",
-  "jd_l_sites_wait": "Trimis. Se așteaptă răspunsul."
+  "jd_l_sites_wait": "Trimis. Se așteaptă răspunsul.",
+  "jd_letter_got": "Cuvinte pentru acest loc de muncă",
+  "jd_past_got": "Munca și școala scrise de persoană",
+  "jd_cv_open": "Deschideți CV-ul",
+  "jd_asks_times": "Cere alte ore",
+  "jd_asks_offer": "Cere schimbarea ofertei",
+  "jd_new_offer": "Faceți o ofertă nouă",
+  "jd_keep_offer": "Păstrați oferta așa cum este",
+  "jd_kept_offer": "Oferta rămâne așa cum este. Persoana a fost anunțată.",
+  "jd_do_times": "{who} cere alte ore",
+  "jd_do_ask": "{who} cere schimbarea ofertei",
+  "jd_cv": "Fișierul CV"
  }
 }

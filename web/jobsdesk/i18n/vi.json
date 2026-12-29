@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Tuyển dụng",
   "jd_tab_jobs": "Việc làm",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Đạt",
   "jd_l_look": "Cần xem lại",
   "jd_l_soon": "Sắp có ở nước bạn.",
-  "jd_l_sites_wait": "Đã gửi. Đang chờ trả lời."
+  "jd_l_sites_wait": "Đã gửi. Đang chờ trả lời.",
+  "jd_letter_got": "Lời viết cho công việc này",
+  "jd_past_got": "Công việc và học tập do họ tự viết",
+  "jd_cv_open": "Mở CV",
+  "jd_asks_times": "Xin giờ khác",
+  "jd_asks_offer": "Xin thay đổi lời mời",
+  "jd_new_offer": "Đưa lời mời mới",
+  "jd_keep_offer": "Giữ nguyên lời mời",
+  "jd_kept_offer": "Lời mời giữ nguyên. Người đó đã được báo.",
+  "jd_do_times": "{who} xin giờ khác",
+  "jd_do_ask": "{who} xin thay đổi lời mời",
+  "jd_cv": "Tệp CV"
  }
 }

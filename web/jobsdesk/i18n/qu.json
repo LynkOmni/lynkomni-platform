@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Llamkaqkunata chaskiy",
   "jd_tab_jobs": "Llamk'aykuna",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Atisqa",
   "jd_l_look": "Qawariy ama hina kaspa",
   "jd_l_soon": "Pisi p'unchawmanta suyuykiman chayamunqa.",
-  "jd_l_sites_wait": "Apachisqa. Kutichiyta suyachkan."
+  "jd_l_sites_wait": "Apachisqa. Kutichiyta suyachkan.",
+  "jd_letter_got": "Kay llamkaypaq rimaykuna",
+  "jd_past_got": "Kikin qillqasqan llamkay, yachay ima",
+  "jd_cv_open": "CV-ta kichay",
+  "jd_asks_times": "Huk horakunata mañan",
+  "jd_asks_offer": "Munachiyta hukmanyachinapaq mañan",
+  "jd_new_offer": "Musuq munachiyta quy",
+  "jd_keep_offer": "Munachiyta kaqllata saqiy",
+  "jd_kept_offer": "Munachiyqa kaqllam qhipan. Runaman willasqañam.",
+  "jd_do_times": "{who} huk horakunata mañan",
+  "jd_do_ask": "{who} munachiyta hukmanyachinapaq mañan",
+  "jd_cv": "CV archivo"
  }
 }

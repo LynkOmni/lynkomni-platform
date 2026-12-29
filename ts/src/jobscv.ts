@@ -8,6 +8,7 @@ import type { JmEngines, JmLook, JmState } from "./jobsme.js";
 import { juBtn, juCard, juP, juRow } from "./jobsui.js";
 import type { JuLook } from "./jobsui.js";
 import { jcLine } from "./jobsgave.js";
+import { uploadHtml } from "./placeholder.js";
 import type { OutDoc } from "./outputs.js";
 
 const JCV = JOBS.apply.cv;
@@ -36,7 +37,7 @@ export function jcDoc(L: JmLook, E: JmEngines, st: JmState): OutDoc | null {
 // ---- for one job ----
 export function jcApply(L: JmLook, st: JmState, j: JbJob): string {
   return `${jcBox(L, "jcLetter", "jc_letter", "a:~letter", st.answers["~letter"] ?? "", L.t("jc_letter_hint"), { area: true })}${j.blind ? juP(L, L.t("jc_letter_blind")) : ""}
-    ${st.cv ? `<p>${L.esc(L.t("jc_file"))}: <bdi data-names="off">${L.esc(st.cv.name)}</bdi></p>${juRow([juBtn(L, "jo:cvoff", "jf_off", "", st.cv.name)])}` : `<label class="jo-field" for="jcFile"><span>${L.esc(L.t("jc_file"))}</span><input id="jcFile" type="file" data-file="jo:cv" accept="${JCV.types.map((x) => `.${x}`).join()}"></label>${juP(L, L.t("jc_file_rule", { n: L.num(JCV.mb) }))}`}${j.blind && st.cv ? juP(L, L.t("jc_file_blind")) : ""}`;
+    ${st.cv ? `<h3>${L.esc(L.t("jc_file"))}</h3><div data-names="off">${uploadHtml(st.cv.name, 0, "queued", L.t)}</div>${juRow([juBtn(L, "jo:cvoff", "jf_off", "", st.cv.name)])}` : `<label class="jo-field" for="jcFile"><span>${L.esc(L.t("jc_file"))}</span><input id="jcFile" type="file" data-file="jo:cv" accept="${JCV.types.map((x) => `.${x}`).join()}"></label>${juP(L, L.t("jc_file_rule", { n: L.num(JCV.mb) }))}`}${j.blind && st.cv ? juP(L, L.t("jc_file_blind")) : ""}`;
 }
 /** A chosen file: its kind is read from its first bytes, never only from its name. The cloud looks again before it keeps it. */
 export function jcChoose(st: JmState, f: JbFile, head: Uint8Array): boolean {

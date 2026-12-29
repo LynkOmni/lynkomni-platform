@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Felvétel",
   "jd_tab_jobs": "Állások",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Sikeres",
   "jd_l_look": "Megnézendő",
   "jd_l_soon": "Hamarosan az Ön országában.",
-  "jd_l_sites_wait": "Elküldve. Várjuk a választ."
+  "jd_l_sites_wait": "Elküldve. Várjuk a választ.",
+  "jd_letter_got": "Szavak ehhez az álláshoz",
+  "jd_past_got": "Munka és iskola a jelentkező szerint",
+  "jd_cv_open": "Az önéletrajz megnyitása",
+  "jd_asks_times": "Más időpontokat kér",
+  "jd_asks_offer": "Az ajánlat módosítását kéri",
+  "jd_new_offer": "Új ajánlat készítése",
+  "jd_keep_offer": "Az ajánlat változatlanul hagyása",
+  "jd_kept_offer": "Az ajánlat változatlan marad. A jelentkezőt értesítettük.",
+  "jd_do_times": "{who} más időpontokat kér",
+  "jd_do_ask": "{who} az ajánlat módosítását kéri",
+  "jd_cv": "Önéletrajz fájl"
  }
 }

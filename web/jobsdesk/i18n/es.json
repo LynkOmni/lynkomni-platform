@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Contratación",
   "jd_tab_jobs": "Empleos",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Superada",
   "jd_l_look": "Por revisar",
   "jd_l_soon": "Próximamente en su país.",
-  "jd_l_sites_wait": "Enviado. Esperando la respuesta."
+  "jd_l_sites_wait": "Enviado. Esperando la respuesta.",
+  "jd_letter_got": "Palabras para este empleo",
+  "jd_past_got": "Trabajo y estudios que escribió",
+  "jd_cv_open": "Abrir el currículum",
+  "jd_asks_times": "Pide otras horas",
+  "jd_asks_offer": "Pide un cambio en la oferta",
+  "jd_new_offer": "Hacer una oferta nueva",
+  "jd_keep_offer": "Mantener la oferta como está",
+  "jd_kept_offer": "La oferta sigue como está. Se avisó a la persona.",
+  "jd_do_times": "{who} pide otras horas",
+  "jd_do_ask": "{who} pide un cambio en la oferta",
+  "jd_cv": "Archivo del currículum"
  }
 }

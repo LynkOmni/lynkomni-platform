@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "Ìgbanisíṣẹ́",
   "jd_tab_jobs": "Àwọn iṣẹ́",
@@ -394,6 +394,17 @@
   "jd_l_passed": "Ó yege",
   "jd_l_look": "Jọ̀wọ́ yẹ̀ ẹ́ wò",
   "jd_l_soon": "Ó ń bọ̀ sí orílẹ̀-èdè yín láìpẹ́.",
-  "jd_l_sites_wait": "A ti fi ránṣẹ́. À ń dúró de èsì."
+  "jd_l_sites_wait": "A ti fi ránṣẹ́. À ń dúró de èsì.",
+  "jd_letter_got": "Ọ̀rọ̀ fún iṣẹ́ yìí",
+  "jd_past_got": "Iṣẹ́ àti ẹ̀kọ́ tí wọ́n kọ fúnra wọn",
+  "jd_cv_open": "Ṣí CV náà",
+  "jd_asks_times": "Ó ń béèrè fún àkókò mìíràn",
+  "jd_asks_offer": "Ó ń béèrè pé kí a yí ìfilọ̀ padà",
+  "jd_new_offer": "Ṣe ìfilọ̀ tuntun",
+  "jd_keep_offer": "Fi ìfilọ̀ sílẹ̀ bí ó ṣe wà",
+  "jd_kept_offer": "Ìfilọ̀ náà wà bí ó ṣe wà. A ti sọ fún ẹni náà.",
+  "jd_do_times": "{who} ń béèrè fún àkókò mìíràn",
+  "jd_do_ask": "{who} ń béèrè pé kí a yí ìfilọ̀ padà",
+  "jd_cv": "Fáìlì CV"
  }
 }

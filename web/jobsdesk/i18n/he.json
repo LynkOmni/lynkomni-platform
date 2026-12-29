@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
+ "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
  "texts": {
   "jd_title": "גיוס",
   "jd_tab_jobs": "משרות",
@@ -394,6 +394,17 @@
   "jd_l_passed": "עבר",
   "jd_l_look": "נא לבדוק",
   "jd_l_soon": "בקרוב במדינה שלכם.",
-  "jd_l_sites_wait": "נשלח. ממתין לתשובה."
+  "jd_l_sites_wait": "נשלח. ממתין לתשובה.",
+  "jd_letter_got": "מילים למשרה הזו",
+  "jd_past_got": "עבודה ולימודים כפי שנכתבו במועמדות",
+  "jd_cv_open": "פתיחת קורות החיים",
+  "jd_asks_times": "בקשה לשעות אחרות",
+  "jd_asks_offer": "בקשה לשינוי בהצעה",
+  "jd_new_offer": "הגשת הצעה חדשה",
+  "jd_keep_offer": "השארת ההצעה כמו שהיא",
+  "jd_kept_offer": "ההצעה נשארת כמו שהיא. נמסרה על כך הודעה.",
+  "jd_do_times": "בקשה לשעות אחרות: {who}",
+  "jd_do_ask": "בקשה לשינוי בהצעה: {who}",
+  "jd_cv": "קובץ קורות חיים"
  }
 }
