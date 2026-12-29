@@ -15,7 +15,10 @@ export interface BdHost { me: string; /** Something changed: draw again. */ afte
 interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number> }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
-interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"]; at?: [number, number]; rough?: boolean }
+/** What a business wrote about its offer (services/booking_orders.py). */
+export interface BdPage { svc: string; cat?: string; about?: string; meet?: string; area?: string; facts?: string[]; langs?: string[]; inside?: string[]; outside?: string[]; bring?: string[]; rules?: string[]; from_age?: number }
+export interface BdOrder { id: string; refs: string[]; parts: BdPart[] }
+interface BdOffer { page?: BdPage; listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"]; at?: [number, number]; rough?: boolean }
 /** Words a guest gave to everybody, never by whom. */
 export interface BdSaid { key: string; stars: number; words: string; reply: string | null; t: number }
 /** A deposit on the guest's own card: what is asked, and what the partner last said. */
@@ -28,6 +31,13 @@ export interface BdTalk { list: { key: string; from: "guest" | "desk"; t: number
 /** A room of a stay after checking in. `key`: what the phone can do at its door; "" when the house has no lock for phones. */
 export interface BdRoom { name: string; way: string; id?: string; key?: "" | "soon" | "stopped" | "ready" | "asked" | "open" | "no" }
 export class BookCloud {
+  /** What each business wrote about an offer, by the offer's service. */ readonly pages = new Map<string, { page: BdPage; by: string }>(); /** The person's orders of several bookings, by business. */ readonly orders = new Map<string, BdOrder[]>();
+  /** A step of the full pages (ts/src/offercloud.ts): `own` takes the business off an id of this page. */
+  own_id(id: string): string { return id.slice(id.indexOf(".") + 1); }
+  business(id: string): string { return this.of(id); }
+  asked(service: string, a: BkAsk): Partial<BkAsk> { return this.bare(this.of(service), a); }
+  go(m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> { return this.step(m, op, a); }
+  /** Only a question: nothing changes by it. */ tell(m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> { return this.ask(m, op, a); }
   private keeps = new Map<string, BdKeep>(); private rooms = new Map<string, BdRoom[]>();
   /** The rooms of a stay and the way to each, once the guest has checked in. */ roomsOf(booking: string): BdRoom[] { return this.rooms.get(booking) ?? []; }
   private talks = new Map<string, BdTalk>();
@@ -65,7 +75,7 @@ export class BookCloud {
       services: L.services.map((s) => ({ ...s, id: p(s.id), place: p(s.place), needs: s.needs.map((n) => n.map(p)), joins: s.joins.map((n) => n.map(p)) })), busy: L.busy.map((b): BkBusy => ({ ...b, unit: p(b.unit), why: "", outside: null })),
       bookings: [...others, ...own.map(({ shared, reviewed, ...b }) => { this.at.set(b.id, m); if (reviewed) this.rated.add(b.id); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
     });
-    this.kinds.set(m, L.more?.passes ?? []);
+    this.kinds.set(m, L.more?.passes ?? []); this.orders.set(m, (mine["orders"] as BdOrder[] | undefined) ?? []);
     for (const s of L.services) { const id = p(s.id), r = L.more?.rules[s.id], o = L.more?.last[s.id], f = L.more?.forms[s.id]; if (r) this.plus.rules.set(id, r); else this.plus.rules.delete(id); if (o) this.plus.last.set(id, o); else this.plus.last.delete(id); if (f) this.plus.forms.set(id, f); else this.plus.forms.delete(id); }
     return true;
   }
@@ -74,6 +84,7 @@ export class BookCloud {
   async shelf(svc = ""): Promise<{ listings: BfListing[]; more: boolean } | null> {
     const r = await this.ask("", "shelf", svc ? { svc } : {}, true); if (!r) return null; const rows = r["rows"] as BdOffer[], all = [...new Set(rows.map((x) => x.business))], there = new Set<string>();
     for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map(async (m) => { if (await this.open(m)) there.add(m); }));
+    for (const x of rows) if (x.page) this.pages.set(`${x.business}.${x.service}`, { page: x.page, by: x.name });
     const twin = (x: BdOffer): boolean => rows.some((y) => y !== x && y.business === x.business && y.svc === x.svc);
     return { more: !!r["more"], listings: rows.filter((x) => there.has(x.business)).map((x): BfListing => ({ id: x.listing.replace("/", "."), svc: x.svc, service: `${x.business}.${x.service}`, name: twin(x) ? `${x.name} · ${x.what}` : x.name, handle: x.handle, metres: null, stars: x.stars, source: "direct", checked: true, needs: x.needs, ...(x.at ? { at: x.at } : {}), ...(x.rough ? { rough: true } : {}) })) };
   }

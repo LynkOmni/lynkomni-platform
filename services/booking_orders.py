@@ -40,6 +40,10 @@ class BookingOrders:
         if any(b["customer"] != who for b in l): raise KeyError("another person's booking")
         return l
 
+    def orders_of(s, m, who):
+        """The person's own orders here: which bookings belong together, and who paid a part."""
+        return [{"id": k.split("|", 1)[1], "refs": r["refs"], "parts": s.b._parts(m, f"order:{k.split('|', 1)[1]}")} for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and "refs" in r]
+
     def _of(s, m, who, i):
         r = s.o.get(f"{m}|{i}")
         if r is None or r["who"] != who: raise KeyError("no such order")

@@ -20,7 +20,7 @@ export interface OfNew {
   score: { n: number; tenths: number; parts: Readonly<Record<string, number>> } | null; said: readonly OfSaid[]; asks: readonly { q: string; a: string }[]; /** Prices of a child, a student, a senior in hundredths of a percent. */ groups?: Partial<Record<BkGroup, number>>; from_age: number; there: boolean; later: boolean; /** Quiet hours at a lower price. */ quiet?: { from: number; to: number; /** What stays of the price. */ bp: number };
   /** Sessions: the minutes they start at, the weekdays (0 is Sunday) and the places. */ times?: readonly number[]; days?: readonly number[]; room?: number; /** Only on these days: a concert, a match. */ on?: readonly string[]; /** Seats in each row of a hall; the options are its parts, from the front. */ row?: number; /** People, tables or rooms, each with how many fit and its opening hours. */ units?: readonly { name: string; fits: number; area?: string; score?: number }[]; open?: readonly [number, number]; step?: number; free_h: "flexible" | "standard" | "fixed"; zone: string; currency: string;
 }
-export interface OfItem extends OfNew { place: string; service: Record<string, string>; unitIds: Record<string, string> }
+export interface OfItem extends OfNew { /** A real business's offer: its times are the ones the cloud says, and none is made here. */ real?: boolean; place: string; service: Record<string, string>; unitIds: Record<string, string> }
 export interface OfAsk { day: string; n: number; groups: Partial<Record<BkGroup, number>>; time: number; option: string; who: string; area: string; minutes: number; weeks: number; /** Where an ordered ride comes to. */ place?: string; /** The seats that were chosen in a hall. */ seats?: readonly string[] }
 export interface OfFilter { cat: string; facts: readonly string[]; most: number; score: number; near: number; part: OfPart | ""; lang: string; free: boolean; there: boolean; where: string; text: string }
 export interface OfTime { minute: number; left: number | null; price: number }
@@ -48,11 +48,14 @@ export class LiveOffers {
     const item: OfItem = { ...x, place, service, unitIds }; this.items.push(item); return item;
   }
 
+  /** An offer of a real business, with the times the cloud knows. The same offer again takes the place of the one before. */
+  put(x: OfItem, sessions: readonly { id: string; from: number }[]): void { const i = this.items.findIndex((y) => y.id === x.id); if (i < 0) this.items.push(x); else this.items[i] = x; for (const k of [...this.sess.keys()]) if (k.startsWith(`${x.id}|`)) this.sess.delete(k); for (const s of sessions) this.sess.set(`${x.id}|${bkDate(s.from, x.zone)}|${bkMinute(s.from, x.zone)}`, s.id); }
+
   // ---- what is free, and what it costs
-  private svcOf(x: OfItem, a: OfAsk): string { return this.way(x) === "session" ? x.service[""]! : x.service[`${this.option(x, a).id}|${a.area}`] ?? x.service[`${this.option(x, a).id}|`]!; }
+  svcOf(x: OfItem, a: OfAsk): string { return this.way(x) === "session" ? x.service[""]! : x.service[`${this.option(x, a).id}|${a.area}`] ?? x.service[`${this.option(x, a).id}|`]!; }
   option(x: OfItem, a: Pick<OfAsk, "option">): OfOption { return x.options.find((o) => o.id === a.option) ?? x.options[0]!; }
   /** A session is opened when somebody looks at its day; it is the same one for everybody. */
-  private session(x: OfItem, day: string, minute: number): string | null { const key = `${x.id}|${day}|${minute}`, had = this.sess.get(key); if (had) return had; if ((x.on && !x.on.includes(day)) || (x.days && !x.days.includes(new Date(`${day}T00:00:00Z`).getUTCDay()))) return null; const s = this.B.addSession({ service: x.service[""]!, from: bkAt(day, minute, x.zone), minutes: Math.max(...x.options.map((o) => o.minutes)), ...(x.row ? { seats: this.hall(x).map((q) => q.seat) } : { room: x.room ?? 10 }), by: this.by }); if (!s.ok) return null; this.sess.set(key, s.id!); return s.id!; }
+  private session(x: OfItem, day: string, minute: number): string | null { const key = `${x.id}|${day}|${minute}`, had = this.sess.get(key); if (had || x.real) return had ?? null; if ((x.on && !x.on.includes(day)) || (x.days && !x.days.includes(new Date(`${day}T00:00:00Z`).getUTCDay()))) return null; const s = this.B.addSession({ service: x.service[""]!, from: bkAt(day, minute, x.zone), minutes: Math.max(...x.options.map((o) => o.minutes)), ...(x.row ? { seats: this.hall(x).map((q) => q.seat) } : { room: x.room ?? 10 }), by: this.by }); if (!s.ok) return null; this.sess.set(key, s.id!); return s.id!; }
   /** Seen by somebody who changes this booking: their own seats count as free. */
   own<T>(ref: string, f: () => T): T { this.but = ref; try { return f(); } finally { this.but = ""; } }
   /** What the engine charges for a place; a dearer part of a hall or a dearer option comes on top. */
@@ -68,8 +71,8 @@ export class LiveOffers {
   private groups(x: OfItem, a: OfAsk): Partial<Record<BkGroup, number>> { return Object.fromEntries(Object.entries(a.groups).filter(([g, n]) => n && x.groups?.[g as BkGroup] !== undefined)) as Partial<Record<BkGroup, number>>; }
   people(a: Pick<OfAsk, "n" | "groups">): number { return a.n + Object.values(a.groups).reduce((n: number, k) => n + (k ?? 0), 0); }
   /** What the engine is asked, or null when there is no such time. */
-  private to(x: OfItem, a: OfAsk): BkAsk | null {
-    const w = this.way(x), guests = this.people(a); if (a.time < 0) return null; if (w === "session") { const s = this.session(x, a.day, a.time); return s ? { session: s, guests, groups: this.groups(x, a), ...(x.row ? { seats: this.seats(x, a) } : {}) } : null; }
+  to(x: OfItem, a: OfAsk): BkAsk | null {
+    const w = this.way(x), guests = this.people(a); if (a.time < 0) return null; if (w === "session") { const s = this.session(x, a.day, a.time); return s ? { session: s, guests, groups: this.groups(x, a), ...(x.row ? { seats: this.seats(x, a) } : x.real && this.B.session(s)?.seats ? { seats: this.B.left(s, this.but).seats.slice(0, guests) } : {}) } : null; }
     const prefer = a.who ? x.unitIds[a.who] : undefined; return { start: bkAt(a.day, a.time, x.zone), guests, ...(prefer ? { prefer } : {}), ...(w === "hours" ? { minutes: a.minutes } : {}) };
   }
   private more(x: OfItem, a: OfAsk): number { return this.way(x) === "session" ? this.option(x, a).price - x.options[0]!.price : 0; }
@@ -94,7 +97,7 @@ export class LiveOffers {
     const min = Math.max(1, Math.min(...rows.map((r) => r.low), Number.MAX_SAFE_INTEGER)), by: Record<OfSort, (r: OfRow) => number> = { best: (r) => Math.min(4, r.low / min) / 2 - (r.item.score?.tenths ?? 60) / 30 + r.item.metres / 20_000, price: (r) => r.low, score: (r) => -(r.item.score?.tenths ?? 0), near: (r) => r.item.metres, short: (r) => r.item.options[0]!.minutes }; return rows.sort((x, y) => by[sort](x) - by[sort](y) || x.low - y.low || (x.item.id < y.item.id ? -1 : 1));
   }
   extra(x: OfItem, kind: string, n: number, people: number): number | null { const e = x.extras.find((y) => y.kind === kind); return !e || !Number.isSafeInteger(n) || n < 1 || n > (e.per === "guest" ? people : e.most) ? null : e.price * n; }
-  private list(x: OfItem, l: readonly { kind: string; n: number }[], people: number): SoExtra[] | null { const out = l.map((e) => ({ kind: e.kind, n: Math.min(e.n, x.extras.find((y) => y.kind === e.kind)?.per === "guest" ? people : e.n), amount: 0 })).map((e) => ({ ...e, amount: this.extra(x, e.kind, e.n, people) ?? -1 })); return out.some((e) => e.amount < 0) ? null : out; }
+  list(x: OfItem, l: readonly { kind: string; n: number }[], people: number): SoExtra[] | null { const out = l.map((e) => ({ kind: e.kind, n: Math.min(e.n, x.extras.find((y) => y.kind === e.kind)?.per === "guest" ? people : e.n), amount: 0 })).map((e) => ({ ...e, amount: this.extra(x, e.kind, e.n, people) ?? -1 })); return out.some((e) => e.amount < 0) ? null : out; }
   /** The whole price of an order before anybody is asked to pay: every week of it, what is added, a cover and a code. */
   price(x: OfItem, a: OfAsk, m: { extras: readonly { kind: string; n: number }[]; cover?: SoOrder["cover"]; off?: SoOrder["off"] }): { base: SoLine[]; extras: SoExtra[]; lines: SoLine[]; total: number; free_until: number | null } | string {
     const all: SoLine[] = []; let first: number | null = null; for (let i = 0; i < Math.max(1, a.weeks); i++) { const q = this.quote(x, { ...a, day: bkDay(a.day, i * 7) }); if (typeof q === "string") return i ? "week" : q; if (!i) first = q.free_until; for (const l of q.base) { const had = all.find((y) => y.tag === l.tag); if (had) { had.n += l.n; had.amount += l.amount; } else all.push({ ...l }); } } const extras = this.list(x, m.extras, this.people(a)); if (!extras) return "extras"; const o = { base: all, extras, cover: m.cover ?? null, off: m.off ?? null }; return { base: all, extras, lines: this.O.lines(o), total: this.O.total(o), free_until: first };

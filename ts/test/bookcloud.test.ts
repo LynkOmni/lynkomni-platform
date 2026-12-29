@@ -9,7 +9,7 @@ import { LiveBooking } from "../src/booklive.js";
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/booking-door.v1.json", import.meta.url).pathname, "utf8")) as { business: string; t: number; services: { cut: string; yoga: string }; session: string; steps: { t: number; op: string; a: object; out: BdAnswer }[] };
 const H = 3600, cut = `${V.business}.${V.services.cut}`, yoga = `${V.business}.${V.services.yoga}`, session = `${V.business}.${V.session}`;
 function page(): { C: BookCloud; B: LiveBooking; why: string[]; codes: Map<string, string>; left: () => number } {
-  const l = [...V.steps], why: string[] = [], codes = new Map<string, string>(), B = new LiveBooking([], () => V.t, { code: () => { throw new Error("no code is made on the page"); }, digest: (c) => c }); let k = 0;
+  const l = V.steps.slice(0, V.steps.findIndex((x) => x.op === "shelf")), why: string[] = [], codes = new Map<string, string>(), B = new LiveBooking([], () => V.t, { code: () => { throw new Error("no code is made on the page"); }, digest: (c) => c }); let k = 0;
   const C = new BookCloud(async (m, op, a) => { const n = l.findIndex((x) => x.op === op), s = l[n]!; assert.ok(n >= 0 && n < 2, `${op} is not what comes next`); l.splice(n, 1); assert.equal(m, V.business); assert.deepEqual(JSON.parse(JSON.stringify(a)), s.a, op); return structuredClone(s.out); }, { me: "me", after: () => undefined, refused: (w) => why.push(w), code: (b, c) => void codes.set(b, c), key: () => `k${++k}` }, B);
   return { C, B, why, codes, left: () => l.length };
 }

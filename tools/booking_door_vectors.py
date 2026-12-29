@@ -35,10 +35,21 @@ def build():
         step("cu1", "hold", service=cut, ask={"start": T + 30 * H, "guests": 1}, source="lynkbooking", key="k2"); seen()
         q = step("cu1", "hold", service=yoga, ask={"session": ss, "guests": 1}, source="lynkbooking", key="k3"); seen(); steps_share = step("cu1", "pay", booking=q["id"], deposit=False); seen(); assert steps_share["ok"]
         step("cu1", "cancel", booking=r["id"]); seen()
+        # the full pages: one order for two days, paid at once, something added, another day with the price first, and the exact money back
+        tour = own("service", place=pl, name="Old town walk", way="tickets", kind="tour", price=3000, currency="USD", more={"minutes": 120, "cash": False, "rule": "standard", "late_bp": 5000, "groups": {"child": 5000}, "codes": {"TEN": 1000}, "adds": [{"kind": "photo", "name": "Photo", "price": 1500, "per": "order", "most": 2}]})["id"]; days = [own("session", service=tour, **{"from": T + d * 24 * H, "minutes": 120, "room": 6})["id"] for d in (3, 10, 17)]
+        own("offer", service=tour, svc="tour"); own("page", service=tour, page={"cat": "walk", "area": "Old town", "about": "Two hours on foot.", "facts": ["guide"], "bring": ["Water"]}); p.account.identity_confirmed = lambda m: True
+        def paid(code, ref): C = p.checkout; C.provider_answer(C.ask(code, now=t[0]), True, reference=ref, now=t[0])
+        step("cu1", "shelf", svc="tour"); seen(); step("cu1", "price", service=tour, ask={"session": days[0], "guests": 2, "groups": {}, "code": "TEN"})
+        a = {"guests": 3, "groups": {"child": 1}}; o = step("cu1", "order", list=[{"service": tour, "ask": {"session": days[0], **a, "adds": [{"kind": "photo", "n": 1}]}}, {"service": tour, "ask": {"session": days[1], **a}}], key="k4", source="lynkbooking"); seen(); i = o["order"]
+        x = step("cu1", "order_pay", order=i, n=1); seen(); paid(x["pay"], "S-1"); seen(); [step("cu1", "ticket", booking=y["id"]) or seen() for y in o["bookings"]]
+        x = step("cu1", "add", order=i, adds=[{"kind": "photo", "n": 2}]); x = step("cu1", "add", order=i, adds=[{"kind": "photo", "n": 2}], now=x["now"]); seen(); paid(x["pay"], "S-2"); seen()
+        to = [{"session": days[1], "guests": 2, "groups": {}}, {"session": days[2], "guests": 2, "groups": {}}]; x = step("cu1", "seen_change", order=i, asks=to); step("cu1", "seen_change", order=i, asks=to, now=x["now"]); seen()
+        x = step("cu1", "cost", order=i); step("cu1", "order_cancel", order=i, back=x["back"] + 1); seen(); step("cu1", "order_cancel", order=i, back=x["back"]); seen()
+        step("cu1", "ask_first", service=tour, words="Is it flat?", key="k5", lang="en"); step("cu1", "answers_first", service=tour); step("cu1", "save", kind="tour", id=f"{M}.{tour}", on=True)
     finally: S.uuid4, S.uuid7 = was
     for x in steps:                                                                    # the code of LynkCart's page is new every time
-        if x["op"] in ("pay", "share") and x["out"]["ok"]: x["out"]["pay"] = "PAYCODE"
-    return {"$comment": "Made by tools/booking_door_vectors.py from services/bookings.py; ts/test/bookcloud.test.ts plays ts/src/bookcloud.ts against it.", "business": M, "t": T, "services": {"cut": cut, "yoga": yoga}, "session": ss, "steps": steps}
+        if x["out"].get("pay"): x["out"]["pay"] = "PAYCODE"
+    return {"$comment": "Made by tools/booking_door_vectors.py from services/bookings.py; ts/test/bookcloud.test.ts plays ts/src/bookcloud.ts against it.", "business": M, "t": T, "services": {"cut": cut, "yoga": yoga, "tour": tour}, "session": ss, "days": days, "steps": steps}
 
 
 if __name__ == "__main__":

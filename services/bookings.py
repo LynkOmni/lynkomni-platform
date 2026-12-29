@@ -252,7 +252,7 @@ class LiveBookings:
         return i
 
     def _book(s, e, m, who, a): return s._out(e, e.book(s._mine_only(e, m, who, a)))
-    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(m, e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])], "waits": s._waits(e, m, who, a)["waits"], "passes": [x for x in s._passes(e, m, who, a)["passes"] if not e.may(who, "desk") and x["left"] and x["until"] > s.t], "asks": s.p.desk_records.asks(m, {b["told"]["id"] for b in e.s["bookings"].values() if b["customer"] == who and b.get("told")})}
+    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(m, e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])], "orders": s.orders.orders_of(m, who), "waits": s._waits(e, m, who, a)["waits"], "passes": [x for x in s._passes(e, m, who, a)["passes"] if not e.may(who, "desk") and x["left"] and x["until"] > s.t], "asks": s.p.desk_records.asks(m, {b["told"]["id"] for b in e.s["bookings"].values() if b["customer"] == who and b.get("told")})}
 
     def _room_way(s, e, m, who, a):
         """How to reach a room, in words, so that also a guest who cannot see finds it alone (HTL-12). Only who checked in hears it, on their own ticket."""
