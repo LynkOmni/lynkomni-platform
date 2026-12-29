@@ -3,6 +3,8 @@
  *  opens for exactly two, each with a code of their own that one device uses at a time. Never recorded, no word kept, over with the visit.
  *  Real video runs only through the partner signed for the country (ledger live_video); until then it is "Coming to your country soon." and a
  *  practice room here shows the steps and sends nothing. The two parts below are drawn into LynkQueue's own pages (ts/src/queuedesk.ts). */
+import { noticeHtml } from "./errorbox.js";
+
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export const QV_WAIT_S = 180, QV_BACK_S = 120, QV_WAYS: readonly string[] = ["smartphone"];
 export type QvSide = "person" | "counter";
@@ -62,7 +64,7 @@ export class QueueVideo {
   phoneHtml(id: string): string {
     const k = this.follow(id); if (!k) return ""; const r = this.P.rooms.get(id), says = r?.says(this.sec());
     if (this.come.has(id) && (k.state === "waiting" || k.state === "called")) return `<p class="notice" role="status">${this.e("qv_come_in")}</p>`;
-    if (k.state === "called" && r && says !== "over") return `<div class="ph-card card" data-item="queue_video">${r.has("person") ? `<p class="ok" role="status">${this.e("qv_open")}</p>${this.btn(`drop:${id}`, "qv_away")}` : `${says === "dropped" || says === "lost" ? `<p class="warn" role="status">${this.e("qv_dropped")}</p>` : ""}${this.btn(`join:${id}`, "qv_join", true)}`}<p class="sub">${this.e("qv_private")}</p></div>`;
+    if (k.state === "called" && r && says !== "over") return `<div class="ph-card card" data-item="queue_video">${r.has("person") ? `<p class="ok" role="status">${this.e("qv_open")}</p>${this.btn(`drop:${id}`, "qv_away")}` : `${says === "dropped" || says === "lost" ? noticeHtml(this.h.t, { level: "warning", text: this.h.t("qv_dropped") }) : ""}${this.btn(`join:${id}`, "qv_join", true)}`}<p class="sub">${this.e("qv_private")}</p></div>`;
     if (k.state !== "waiting" || !this.P.sections.has(k.section) || !QV_WAYS.includes(k.via)) return ""; if (!this.h.ready()) return `<p class="notice" role="status">${this.e("qv_ask")}: ${this.e("coming_soon")}</p>`;
     return this.P.asked.has(id) ? `<p class="notice" role="status">${this.e("qv_stay")}</p>${this.btn(`off:${id}`, "qv_in_person")}` : this.btn(`on:${id}`, "qv_ask");
   }

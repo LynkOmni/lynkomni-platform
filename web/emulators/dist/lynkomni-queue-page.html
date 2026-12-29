@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+ahqUWF9d4LyurM1UvsL2g19KPhTMAZrB6+M/j3LPPQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vd2zLmHqcMMLzn0I3LWJfPNy5iFVaOKqqy2fdVWlxX0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQueue on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkQueue page a person opens on their own phone, with no app and no account: see the wait, join the queue, follow the ticket, Running late and Leave queue, and the place's public queue page.">
@@ -9814,6 +9814,7 @@ function quDriver(d, L) {
 }
 
 // ---- ts/src/queuevideo.js
+
 const QV_WAIT_S = 180, QV_BACK_S = 120, QV_WAYS = ["smartphone"];
 const qvEsc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 class QvRoom {
@@ -9952,7 +9953,7 @@ class QueueVideo {
         if (this.come.has(id) && (k.state === "waiting" || k.state === "called"))
             return `<p class="notice" role="status">${this.e("qv_come_in")}</p>`;
         if (k.state === "called" && r && says !== "over")
-            return `<div class="ph-card card" data-item="queue_video">${r.has("person") ? `<p class="ok" role="status">${this.e("qv_open")}</p>${this.btn(`drop:${id}`, "qv_away")}` : `${says === "dropped" || says === "lost" ? `<p class="warn" role="status">${this.e("qv_dropped")}</p>` : ""}${this.btn(`join:${id}`, "qv_join", true)}`}<p class="sub">${this.e("qv_private")}</p></div>`;
+            return `<div class="ph-card card" data-item="queue_video">${r.has("person") ? `<p class="ok" role="status">${this.e("qv_open")}</p>${this.btn(`drop:${id}`, "qv_away")}` : `${says === "dropped" || says === "lost" ? noticeHtml(this.h.t, { level: "warning", text: this.h.t("qv_dropped") }) : ""}${this.btn(`join:${id}`, "qv_join", true)}`}<p class="sub">${this.e("qv_private")}</p></div>`;
         if (k.state !== "waiting" || !this.P.sections.has(k.section) || !QV_WAYS.includes(k.via))
             return "";
         if (!this.h.ready())

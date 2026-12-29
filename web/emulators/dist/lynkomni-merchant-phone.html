@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fjB+aj4gGQyvPoYoztJLUs5KcDgSArynApi5lZIxQ/w=' 'sha256-7jrjiSfSZUMD1A7wICSrOj1sL0C2LztFKrY8nJVJVOE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-n5RsHhwByLZPgI4z23y+x3oU1EThxAEdw1BOqiTB8/s=' 'sha256-7jrjiSfSZUMD1A7wICSrOj1sL0C2LztFKrY8nJVJVOE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -6326,6 +6326,7 @@ function hintAttr(kind, t, lang, example) {
 }
 
 // ---- ts/src/queuevideo.js
+
 const QV_WAIT_S = 180, QV_BACK_S = 120, QV_WAYS = ["smartphone"];
 const qvEsc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 class QvRoom {
@@ -6464,7 +6465,7 @@ class QueueVideo {
         if (this.come.has(id) && (k.state === "waiting" || k.state === "called"))
             return `<p class="notice" role="status">${this.e("qv_come_in")}</p>`;
         if (k.state === "called" && r && says !== "over")
-            return `<div class="ph-card card" data-item="queue_video">${r.has("person") ? `<p class="ok" role="status">${this.e("qv_open")}</p>${this.btn(`drop:${id}`, "qv_away")}` : `${says === "dropped" || says === "lost" ? `<p class="warn" role="status">${this.e("qv_dropped")}</p>` : ""}${this.btn(`join:${id}`, "qv_join", true)}`}<p class="sub">${this.e("qv_private")}</p></div>`;
+            return `<div class="ph-card card" data-item="queue_video">${r.has("person") ? `<p class="ok" role="status">${this.e("qv_open")}</p>${this.btn(`drop:${id}`, "qv_away")}` : `${says === "dropped" || says === "lost" ? noticeHtml(this.h.t, { level: "warning", text: this.h.t("qv_dropped") }) : ""}${this.btn(`join:${id}`, "qv_join", true)}`}<p class="sub">${this.e("qv_private")}</p></div>`;
         if (k.state !== "waiting" || !this.P.sections.has(k.section) || !QV_WAYS.includes(k.via))
             return "";
         if (!this.h.ready())
