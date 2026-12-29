@@ -1530,6 +1530,23 @@
    "implemented_by": "services/partner_watch.py PartnerWatch.hourly"
   },
   {
+   "id": "switch-not-confirmed",
+   "area": "Control Center",
+   "build_section": 12,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Tell the owner once when a second person has not confirmed an emergency switch in time; the switch stays as it is",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/switches.py ServiceSwitches.tell_owner"
+  },
+  {
    "id": "partner-failover",
    "area": "Partner Hub",
    "build_section": 12,

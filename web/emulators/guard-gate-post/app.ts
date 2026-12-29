@@ -28,7 +28,7 @@ declare const DATA: Build & { brand: { body: string } };
 type View = "board" | "unit" | "approve";
 const S: PanelState & { view: View; open: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "board", open: "", ticks: 0 };
 /** What the person at the gate has seen of the vehicle in front of them, and the manager's own PIN while it is typed. */
-const G = { same: null as boolean | null, seal: "", checked: false, reason: "", msg: "", who: "", pin: "", pictures: false, sound: true, sure: false };
+const G = { same: null as boolean | null, seal: "", checked: false, ask: false, reason: "", msg: "", who: "", pin: "", pictures: false, sound: true, sure: false };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -53,7 +53,7 @@ const me = (): string => GATE.me()?.person ?? "";
 let P = new LiveGatePost(PEOPLE, UNITS.map((u) => u.id), now), KEPT = new Set<string>();
 const SEAL = "AB 4471";                                          // a sample code, not a word: seals carry Latin letters and digits everywhere
 let STOLEN = "";
-function clear(): void { G.same = null; G.seal = ""; G.checked = false; G.reason = ""; G.msg = ""; G.who = ""; G.pin = ""; G.sure = false; }
+function clear(): void { G.same = null; G.seal = ""; G.checked = false; G.ask = false; G.reason = ""; G.msg = ""; G.who = ""; G.pin = ""; G.sure = false; }
 function seed(): void {
   P = new LiveGatePost(PEOPLE, UNITS.map((u) => u.id), now); KEPT = new Set(); STOLEN = ""; clear();
   P.stolen = (u) => u === STOLEN;
@@ -105,7 +105,7 @@ function unitView(): string {
   if (P.outside.has(id)) return `${head}<p>${esc(t("gpo_away"))}</p><div class="acts"><button class="primary" data-act="in">${esc(t("gpo_back_in"))}</button></div>`;
   const ask = p ? `<section class="card" aria-labelledby="c_d"><h3 id="c_d">${esc(t("gpo_is_driver", { name: NAME[p.driver] ?? "" }))}</h3><div class="acts"><button class="secondary" data-act="same:yes" aria-pressed="${G.same === true}">${esc(t("ppl_sv_yes"))}</button><button class="secondary" data-act="same:no" aria-pressed="${G.same === false}">${esc(t("ppl_sv_no"))}</button></div>
       ${p.seal !== null ? `<label class="field" for="gSeal"><span>${esc(t("gpo_seal"))}</span><input id="gSeal" data-field="seal" value="${esc(G.seal)}" placeholder="${SEAL}" autocomplete="off"></label>` : ""}
-      ${G.checked ? "" : `<div class="acts"><button class="primary" data-act="check"${G.same === null ? " disabled" : ""}>${esc(t("gpo_check"))}</button></div>`}</section>` : "";
+      ${G.checked ? "" : `${G.ask ? noticeHtml(t, { level: "error", text: t("gpo_is_driver", { name: NAME[p!.driver] ?? "" }), how: t("fd_must_choose") }) : ""}<div class="acts"><button class="primary" data-act="check">${esc(t("gpo_check"))}</button></div>`}</section>` : "";
   const ready = !p || G.checked, bad = ready ? P.check(id, seen()) : [];
   const result = !ready ? "" : !bad.length ? `${noticeHtml(t, { level: "success", text: t("gpo_ok") })}<div class="acts"><button class="primary" data-act="out">${esc(t("gpo_let_out"))}</button></div>`
     : `${bad.map((x) => alertNoteHtml(t, { word: "please_check", text: why(x) })).join("")}<div class="acts"><button class="primary" data-act="hold">${esc(t("gpo_hold"))}</button>${bad.includes("theft_mode") ? "" : `<button class="secondary" data-act="ask">${esc(t("gpo_allow"))}</button>`}</div>`;
@@ -178,8 +178,8 @@ function act(a: string): void {
   if (GATE.limited) { draw(); return; }
   if (k === "view") toBoard();
   else if (k === "open") { clear(); S.open = v; S.view = "unit"; }
-  else if (k === "same") { S.view = "unit"; G.same = v === "yes"; G.checked = false; }
-  else if (k === "check" && G.same !== null) G.checked = true;
+  else if (k === "same") { S.view = "unit"; G.same = v === "yes"; G.checked = false; G.ask = false; }
+  else if (k === "check") { G.ask = G.same === null; G.checked = !G.ask; }
   else if (k === "out") { const r = P.letOut(S.open, who, seen()); wrote(r); if (r.ok) toBoard(); }
   else if (k === "hold") { const r = P.hold(S.open, who, seen()); wrote(r); if (r.ok) toBoard(); }
   else if (k === "ask") { S.view = "approve"; G.who = ""; G.pin = ""; G.msg = ""; }

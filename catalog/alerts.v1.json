@@ -1137,6 +1137,18 @@
    "session": "M4"
   },
   {
+   "id": "school_child_danger",
+   "service": "lynkschool",
+   "what": "Someone reporting a school's page says a child may be in danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "school-page"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
    "id": "school_child_absent",
    "service": "lynkschool",
    "what": "A child was marked absent and the guardian is told",

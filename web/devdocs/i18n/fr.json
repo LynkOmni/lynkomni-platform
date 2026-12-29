@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Toutes les pages en un fichier, pour les outils d’IA",
   "dc_answer": "Réponse",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Les appels du jour sont épuisés. Ils reprennent à minuit UTC.",
   "dc_x_key_ended": "La clé a pris fin. Créez-en une nouvelle.",
   "dc_x_key_stopped": "La clé a été arrêtée. Créez-en une nouvelle.",
+  "dc_x_maintenance": "Nous y travaillons. Rien de ce que vous avez enregistré n’est perdu.",
   "dc_x_never_changes": "Ce type de fiche ne change jamais après sa création. Créez-en une nouvelle qui la corrige.",
   "dc_x_never_here": "Cela ne se fait jamais par une API. La personne le fait elle-même dans LynkOmni.",
   "dc_x_no_consent": "L'entreprise ne l'a pas permis. Demandez-lui de dire oui dans Applications connectées.",

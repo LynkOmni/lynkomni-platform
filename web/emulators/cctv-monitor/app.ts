@@ -47,7 +47,7 @@ const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "cctv-mon
 // ---- the real engine, with two sample clients of a sample security company
 const H = 3600, PEOPLE_: Record<string, string> = { g1: "Paul", g2: "Noa", m1: "Eric" };
 const now = (): number => Math.floor(Date.now() / 1000), me = (): string => GATE.me()?.person ?? "";
-const PATH = "/external/cctv/monitoring", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (n: number): string => C.clock(n * 1000);
+const PATH = "/e/cctv/monitoring", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (n: number): string => C.clock(n * 1000);
 const L: CvLook = { t, esc, icon: (id) => icon(id), clock };
 const F = { note: "", outcome: "", msg: "", how: "", field: "", done: "" };
 let SHOP: CamSample = camSample(""), MARKET: CamSample = camSample(""), M: LiveMonitoring = desk();

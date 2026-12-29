@@ -27,9 +27,17 @@ import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
+import { LiveSwitches, swLookAgain } from "../../../ts/src/switches.js";
+import { maintenanceHtml } from "../../../ts/src/maintview.js";
+import { nameById } from "../../../ts/src/names.js";
+
 declare const DATA: Build;
-type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following" | "yearly_report";
-const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following", "yearly_report"];
+type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following" | "yearly_report" | MtStage;
+/** What a person meets at a service that is switched off (owner, 29 December 2026): the maintenance page, at that service's own address. */
+type MtStage = "maintenance" | "maintenance_look" | "maintenance_late" | "maintenance_website" | "maintenance_all" | "maintenance_over";
+const MT: Readonly<Record<MtStage, { what: string; at: string }>> = { maintenance: { what: "booking", at: "shop.lynkomni.com/explore/bookings" }, maintenance_look: { what: "files", at: "app.lynkomni.com/files" }, maintenance_late: { what: "booking", at: "shop.lynkomni.com/explore/bookings" }, maintenance_website: { what: "website", at: "lynkomni.com/pricing" }, maintenance_all: { what: "everything", at: "lynkomni.com" }, maintenance_over: { what: "booking", at: "shop.lynkomni.com/explore/bookings" } };
+let MT_TOLD = false;
+const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following", "yearly_report", "maintenance", "maintenance_look", "maintenance_late", "maintenance_website", "maintenance_all", "maintenance_over"];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "identified", ticks: 0 };
 const V: StuState = { account: "reader", open: "", asking: "", online: true, at: 0, figures: [] };
 const KEPT: StFollow[] = [];                  // what the reader follows, kept while the sample is rebuilt
@@ -96,6 +104,12 @@ function samplePromises(id: string, n: number, missed: number): ScPromise[] {
 const YEAR: CtReport = { year: 2026, checks: { people: { passed: 41_200, not_passed: 2_310, look: 640 }, businesses: { passed: 5_120, not_passed: 402, look: 88 }, documents: { passed: 18_900, not_passed: null, look: null } }, wrong: { asked: 212, changed: 31, in_time: 205 }, stolen: 9,
   authority: { total: { received: 10, answered: 6, refused: null }, countries: { KE: null, RW: null } }, fairness: { looked: 6, mended: 4 } };
 const report = (): string => (S.stage === "yearly_report" ? checkReportHtml({ t, esc, lang: C.locale(), country: placeName }, YEAR, { edition: 1, reason: "", day: Math.floor(NOW / DAY) }) : "");
+function maintenance(k: MtStage, logo: string): string {
+  const X = new LiveSwitches({ rui: "status_lead", yan: "engineer_on_call" }, STATUS_SERVICES.map((x) => x.id)), m = MT[k], from = k === "maintenance_late" ? NOW - 95 : NOW - 15;
+  X.switch({ by: "rui", what: m.what, to: k === "maintenance_look" ? "look" : "off", why: t("sw_why_hint"), minutes: 60 }, from); X.answer(m.what, "yan", true, from);
+  const p = k === "maintenance_over" ? null : X.page(m.what === "everything" ? "website" : m.what, C.pack().code, NOW);
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(m.at)}</span></div><div class="tbody" data-again="${swLookAgain(500)}">${maintenanceHtml(p, MT_TOLD, S.online, { t, esc, icon, logo, time: look().time, name: (id) => (id === "website" || id === "everything" ? "LynkOmni" : nameById(id) ?? id) })}</div>`;
+}
 function page(): string {
   const st = S.online || !LAST ? sample(S.stage) : LAST;
   if (S.online) LAST = st;
@@ -104,6 +118,7 @@ function page(): string {
   const G = new StatusSignals(st); [820, 640, 910, 700, 760].forEach((ms, i) => G.measure("page_open", ms, NOW - 9 + i)); V.figures = G.figures(NOW);
   V.score = scorecard({ support: samplePromises("support", 40, 2), safety: samplePromises("safety", 12, 1), wrong: samplePromises("wrong", 4, 0), review: scReview(st, NOW) }, st, STATUS_SERVICES.map((x) => x.id), NOW);
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
+  if (S.stage in MT) return maintenance(S.stage as MtStage, logo);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">status.lynkomni.com</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("stu_heading"))}</h1>
     <div class="twait" data-wait-area data-shape="list">${statusPageHtml(st, look(), V)}${report()}</div>${appShortFooter(C)}</div>`;
@@ -113,12 +128,14 @@ function draw(): void {
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = document.getElementById("address"); if (a) a.textContent = "status.lynkomni.com";
+  const a = document.getElementById("address"); if (a) a.textContent = S.stage in MT ? MT[S.stage as MtStage].at : "status.lynkomni.com";
   const again = el.querySelector(".tbody"); if (again) again.scrollTop = top;      // opening a service keeps the reader's place
   wireNotices(el);
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83: the page waits well on a first open
 }
 function act(a: string): void {
+  if (a === "mt:tell") { MT_TOLD = true; LOG.emit("status.followed", { what: MT[S.stage as MtStage]?.what ?? "" }, "server"); draw(); return; }
+  if (a === "mt:status") { S.stage = "in_progress"; draw(); return; }
   if (!a.startsWith("stu:")) return;
   const st = LAST ?? sample(S.stage), before = st.follows.length;
   if (!statusAct(st, V, a)) return;
@@ -128,7 +145,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), STAGES, (k) => { S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "normal"; V.open = ""; V.asking = ""; KEPT.length = 0; if (k === "following") KEPT.push({ account: V.account, scope: "service", id: "pos", channel: "push", since: 0 }, { account: V.account, scope: "service", id: "acc", channel: "email", since: 0 }, { account: V.account, scope: "country", id: C.pack().code, channel: "bell", since: 0 }); draw(); });
+  stateButtons($("#stateButtons"), STAGES, (k) => { S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "normal"; V.open = ""; V.asking = ""; MT_TOLD = false; KEPT.length = 0; if (k === "following") KEPT.push({ account: V.account, scope: "service", id: "pos", channel: "push", since: 0 }, { account: V.account, scope: "service", id: "acc", channel: "email", since: 0 }, { account: V.account, scope: "country", id: C.pack().code, channel: "bell", since: 0 }); draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
