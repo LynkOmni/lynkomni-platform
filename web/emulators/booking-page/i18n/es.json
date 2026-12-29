@@ -4,11 +4,13 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "source_sha256": "9b7421b7fdebb80e9167270b73c21a6da204d09c6cceae0921a2d3fc348790ed",
  "texts": {
   "bc_m_bad": "Su entrada no está pagada. Pague otra vez en {address}",
   "bc_m_hello": "¡Bienvenidos! Las puertas abren a las 14:00.",
   "bc_m_thanks": "Gracias, hasta entonces.",
+  "bl_live": "Reservas en vivo",
+  "bl_live_help": "Una nube de práctica decide cada paso, como en la página real.",
   "title": "LynkBooking"
  }
 }

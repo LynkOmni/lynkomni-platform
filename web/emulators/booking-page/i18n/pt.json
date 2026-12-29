@@ -4,11 +4,13 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "source_sha256": "9b7421b7fdebb80e9167270b73c21a6da204d09c6cceae0921a2d3fc348790ed",
  "texts": {
   "bc_m_bad": "O seu bilhete não está pago. Pague outra vez em {address}",
   "bc_m_hello": "Bem-vindo! As portas abrem às 14:00.",
   "bc_m_thanks": "Obrigado, até lá.",
+  "bl_live": "Reservas ao vivo",
+  "bl_live_help": "Uma nuvem de treino decide cada passo, como na página real.",
   "title": "LynkBooking"
  }
 }

@@ -4,11 +4,13 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "source_sha256": "9b7421b7fdebb80e9167270b73c21a6da204d09c6cceae0921a2d3fc348790ed",
  "texts": {
   "bc_m_bad": "티켓이 결제되지 않았습니다. {address}에서 다시 결제하세요",
   "bc_m_hello": "환영합니다! 문은 14:00에 엽니다.",
   "bc_m_thanks": "감사합니다, 그때 봬요.",
+  "bl_live": "실시간 예약",
+  "bl_live_help": "실제 페이지처럼 연습용 클라우드가 모든 단계를 결정합니다.",
   "title": "LynkBooking"
  }
 }

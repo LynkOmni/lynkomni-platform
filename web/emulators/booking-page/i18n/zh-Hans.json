@@ -4,11 +4,13 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "source_sha256": "9b7421b7fdebb80e9167270b73c21a6da204d09c6cceae0921a2d3fc348790ed",
  "texts": {
   "bc_m_bad": "您的票还没有付款。请在 {address} 再次付款",
   "bc_m_hello": "欢迎！14:00 开门。",
   "bc_m_thanks": "谢谢，到时见。",
+  "bl_live": "实时预订",
+  "bl_live_help": "每一步都由练习云决定，与真实页面一样。",
   "title": "LynkBooking"
  }
 }

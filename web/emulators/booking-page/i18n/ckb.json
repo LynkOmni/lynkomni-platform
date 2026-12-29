@@ -4,11 +4,13 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "source_sha256": "9b7421b7fdebb80e9167270b73c21a6da204d09c6cceae0921a2d3fc348790ed",
  "texts": {
   "bc_m_bad": "پارەی بلیتەکەت نەدراوە. دووبارە لە {address} پارە بدە",
   "bc_m_hello": "بەخێر بێیت! دەرگاکان کاتژمێر 14:00 دەکرێنەوە.",
   "bc_m_thanks": "سوپاس، تا ئەو کاتە.",
+  "bl_live": "حجزکردنی ڕاستەوخۆ",
+  "bl_live_help": "هەر هەنگاوێک هەورێکی ڕاهێنان بڕیاری لەسەر دەدات، وەک لە پەڕەی ڕاستەقینەدا.",
   "title": "LynkBooking"
  }
 }

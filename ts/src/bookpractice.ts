@@ -1,0 +1,54 @@
+/** LynkBooking's customer page on the live bookings, to try without a server (section 8): a practice cloud inside the page. It answers the calls of services/bookings.py with the same engine
+ *  (ts/src/booklive.ts; contract/vectors/booking-door.v1.json holds page and cloud to the same answers), takes a moment like a real connection, and throws when there is none. Everything on the page
+ *  is the page of a real business: ts/src/bookcust.ts with ts/src/bookcloud.ts. Nothing here is real and nothing leaves the device. */
+import { BookCloud } from "./bookcloud.js";
+import type { BdAnswer, BdHost, BdKeep } from "./bookcloud.js";
+import { LiveFind } from "./bookfind.js";
+import type { BfListing } from "./bookfind.js";
+import { LiveBooking } from "./booklive.js";
+import type { Bk, BkAsk } from "./booklive.js";
+import type { LiveBookingPlus } from "./bookplus.js";
+
+const PR_M = "town";
+export interface PrHost { me: string; now: () => number; online: () => boolean; /** The sandbox partner says no. */ fails: () => boolean; code: () => string; digest: (x: string) => string; plus: LiveBookingPlus; listings: readonly BfListing[]; /** The way to a room, in words, and its name. */ rooms: (b: Bk) => { name: string; way: string }[]; /** What a stay asks to keep free on the card. */ keep: (service: string) => number; page: BdHost; /** What the cloud heard and said, for the list beside the phone. */ heard: (op: string, ok: boolean) => void }
+
+export class PracticeCloud {
+  readonly C: BookCloud; readonly F: LiveFind; private copy: LiveBooking; private keeps = new Map<string, NonNullable<BdKeep["now"]>>(); private once = new Map<string, string>(); private parts = new Map<string, { who: string; amount: number; paid: boolean }[]>(); private holds = new Map<string, string>(); private rated = new Set<string>();
+  constructor(private E: LiveBooking, private h: PrHost) {
+    this.copy = new LiveBooking([], h.now, { code: () => "", digest: (x) => x }); this.F = new LiveFind(this.copy);
+    this.C = new BookCloud(async (_m, op, a) => { await new Promise((r) => setTimeout(r, op === "look" || op === "mine" ? 150 : 450)); if (!h.online()) throw new Error("offline"); const r = this.answer(op, a); if (op !== "look" && op !== "mine" && op !== "said") h.heard(op, r.ok); return structuredClone(r); }, h.page, this.copy);
+  }
+  private mine(id: unknown): Bk { const b = this.E.get(String(id)); if (!b || b.customer !== this.h.me) throw new Error("offline"); return b; }
+  private answer(op: string, a: Record<string, unknown>): BdAnswer {
+    const E = this.E, P = this.h.plus, me = this.h.me, t = this.h.now(), ask = a["ask"] as BkAsk, svc = String(a["service"] ?? "");
+    if (op === "shelf") return { ok: true, more: false, rows: this.h.listings.filter((l) => l.source === "direct" && (!a["svc"] || l.svc === a["svc"])).map((l) => ({ listing: `${PR_M}/${l.id}`, business: PR_M, service: l.service, svc: l.svc, needs: l.needs, name: l.name, handle: l.handle, what: l.name, stars: l.stars, ...(l.at ? { at: l.at } : {}) })) };
+    if (op === "look") {
+      const theirs = E.bookings.filter((b) => b.customer !== me && ["held", "asked", "confirmed", "checked_in"].includes(b.state) && b.to > t), by = <T>(m: ReadonlyMap<string, T>): Record<string, T> => Object.fromEntries(m), stars = Object.fromEntries(E.services.map((s) => [s.id, P.stars(s.id)]));
+      return { ok: true, places: E.places, units: E.units, services: E.services, sessions: E.sessions.filter((x) => x.from > t).map((x) => { const on = theirs.filter((b) => b.session === x.id); return { ...x, taken: on.reduce((n, b) => n + b.guests, 0), gone: on.flatMap((b) => b.seats) }; }), busy: theirs.flatMap((b) => b.units.map((unit) => ({ unit, from: b.from, to: b.to }))), more: { rules: by(P.rules), last: by(P.last), forms: by(P.forms), stars, passes: P.kinds, deposits: Object.fromEntries(E.services.map((s) => [s.id, this.h.keep(s.id)]).filter(([, n]) => n)) } };
+    }
+    if (op === "mine") return { ok: true, asks: [], passes: P.passes.filter((p) => p.customer === me && p.paid && P.usesLeft(p.id) > 0).map((p) => ({ id: p.id, name: p.name, services: p.services, left: P.usesLeft(p.id), until: p.paid!.t + p.days * 86400 })), bookings: E.bookings.filter((b) => b.customer === me && (b.state !== "released" || b.owed_back > 0)).map(({ customer: _c, digest: _d, ...b }) => ({ ...b, shared: b.state === "held" ? this.parts.get(b.id) ?? [] : [], reviewed: this.rated.has(b.id), rooms: b.state === "checked_in" ? this.h.rooms(this.E.get(b.id)!) : [], ...(this.h.keep(b.service) ? { deposit: { amount: this.h.keep(b.service), ready: true, now: this.keeps.get(b.id) ?? null } } : {}) })) };
+    if (op === "hold") { const k = String(a["key"]), had = this.once.get(k); if (had) return { ok: true, id: had }; const r = E.hold(svc, ask, { customer: me, source: a["source"] as "lynkbooking" }); if (r.id) this.once.set(k, r.id); return { ...r }; }
+    if (op === "wait") return { ...E.wait(svc, ask, me) };
+    if (op === "said") return { ok: true, said: P.reviews.filter((r) => r.words && E.get(r.booking)?.service === svc).map((r) => ({ key: r.booking, stars: r.stars, words: r.words, reply: r.reply, t: r.t })) };
+    if (op === "said_bad") return { ok: true };
+    if (op === "pass_buy") { const r = P.buyKind(String(a["kind"]), me); return { ...r, pay: this.h.code() }; }
+    if (op === "gift_buy") { const code = this.h.code(), r = P.gift({ amount: a["amount"] as number, currency: E.services[0]!.currency, days: 365, code }); return { ...r, pay: this.h.code(), gift_code: code }; }
+    const b = this.mine(a["booking"]); switch (op) {
+      case "book": return { ...E.book(b.id), id: b.id }; case "cancel": return { ...E.cancel(b.id, "customer", me) }; case "change": return { ...E.change(b.id, ask, me) }; case "coming": return { ...E.coming(b.id, me) }; case "self_in": return { ...E.selfIn(b.id, me) }; case "dispute": return { ...E.dispute(b.id, me) };
+      case "pay": return { ok: true, pay: this.h.code(), until: b.until ?? t + 900, parts: [] };
+      case "share": { const n = Math.max(1, a["n"] as number), each = Math.floor(b.quote.total / n), l = Array.from({ length: n }, (_, i) => ({ who: String(i + 1), amount: i ? each : b.quote.total - each * (n - 1), paid: false })); this.parts.set(b.id, l); return { ok: true, pay: this.h.code(), until: t + 7200, parts: l }; }
+      case "use_pass": return { ...P.usePass(b.id, String(a["pass"])) }; case "use_gift": { const gift = this.h.code(), r = P.useGift(b.id, String(a["code"]), gift); return { ...r, ...(r.rest ? { gift } : {}) }; }
+      case "review": { const r = P.review(b.id, a["stars"] as number, String(a["words"] ?? "") || null, me); if (r.ok) this.rated.add(b.id); return { ...r }; }
+      case "deposit_ask": { const code = this.h.code(); this.holds.set(code, b.id); this.keeps.set(b.id, { amount: this.h.keep(b.service), state: "asked", taken: 0 }); return { ok: true, hold: code, amount: this.h.keep(b.service) }; }
+      default: return { ok: false, why: "none" };
+    }
+  }
+
+  // ---- the payment partner's own answers: only they make anything paid or set aside
+  async paid(booking: string, amount: number, reference: string): Promise<Bk | undefined> { if (!this.h.fails()) { const r = this.E.paid(booking, amount, reference); if (r.code) this.h.page.code(booking, r.code); } return this.C.paid(booking); }
+  /** One friend's part; the booking is booked when everybody has paid. */
+  async partPaid(booking: string, reference: string, own = false): Promise<boolean> { const l = this.parts.get(booking), p = own ? l?.[0] : l?.find((x, i) => !x.paid && (i > 0 || l.length === 1)); if (!l || !p || p.paid || this.h.fails()) return false; p.paid = true; if (l.every((x) => x.paid)) { const r = this.E.paid(booking, l.reduce((n, x) => n + x.amount, 0), reference); if (r.code) this.h.page.code(booking, r.code); } await this.C.paid(booking); return true; }
+  async kept(code: string): Promise<void> { const b = this.holds.get(code), k = b && this.keeps.get(b); if (b && k) { this.keeps.set(b, { ...k, state: this.h.fails() ? "refused" : "held" }); await this.C.paid(b); } }
+  /** Money back only when the partner says that it went. */
+  async back(booking: string): Promise<void> { const b = this.E.get(booking); if (b?.owed_back && !this.h.fails()) { this.E.refunded(booking, b.owed_back, `back-${booking}-${b.back.length}`); const k = this.keeps.get(booking); if (k?.state === "held") this.keeps.set(booking, { ...k, state: "freed" }); await this.C.paid(booking); } }
+}

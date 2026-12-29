@@ -4,11 +4,13 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "source_sha256": "9b7421b7fdebb80e9167270b73c21a6da204d09c6cceae0921a2d3fc348790ed",
  "texts": {
   "bc_m_bad": "Ваш квиток не оплачено. Оплатіть ще раз на {address}",
   "bc_m_hello": "Вітаємо! Двері відчиняються о 14:00.",
   "bc_m_thanks": "Дякую, до зустрічі.",
+  "bl_live": "Живі бронювання",
+  "bl_live_help": "Кожен крок вирішує навчальна хмара, як на справжній сторінці.",
   "title": "LynkBooking"
  }
 }

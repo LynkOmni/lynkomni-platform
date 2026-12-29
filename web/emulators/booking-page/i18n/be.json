@@ -4,11 +4,13 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "source_sha256": "9b7421b7fdebb80e9167270b73c21a6da204d09c6cceae0921a2d3fc348790ed",
  "texts": {
   "bc_m_bad": "Ваш білет не аплачаны. Аплаціце яшчэ раз на {address}",
   "bc_m_hello": "Вітаем! Дзверы адчыняюцца ў 14:00.",
   "bc_m_thanks": "Дзякуй, да сустрэчы.",
+  "bl_live": "Жывыя браніраванні",
+  "bl_live_help": "Кожны крок вырашае трэніровачнае воблака, як на сапраўднай старонцы.",
   "title": "LynkBooking"
  }
 }
