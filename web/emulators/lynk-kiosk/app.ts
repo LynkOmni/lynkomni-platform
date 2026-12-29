@@ -137,9 +137,11 @@ const GRAMS: Record<string, number> = { p_bread: 400, p_milk: 520, p_rice: 1010,
 const STILL = new LiveTill(tcShop({ items: GOODS, people: [{ person: "s-self", role: "cashier" }], currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [GOODS[0]!.id], n: 3, price: 2400 }] }), "K5", nowSec);
 const SELF = new LiveSelf(STILL, nowSec, () => randomBelow(10_000), (sku) => GRAMS[good(sku)?.name ?? ""] ?? 0), SOLD = new TillCart(STILL, () => GOODS, () => "shopper"); let off = false, receipts = 0;
 /** The camera above the scale, taught the sample goods as a member of staff would: six drawn looks each. */
-const PLATE = new LiveGoodEye(); for (const [name, x] of Object.entries(LOOSE)) for (let i = 1; i <= 6; i++) PLATE.teach(GOODS.find((g) => g.name === name)!.id, geDrawn(x.drawn, i));
+let PLATE: LiveGoodEye | null = null;
+/** Learns the sample goods when the self-checkout is first opened, never before the first screen. */
+function plateEye(): LiveGoodEye { if (PLATE) return PLATE; const e = PLATE = new LiveGoodEye(); for (const [name, x] of Object.entries(LOOSE)) for (let i = 1; i <= 6; i++) e.teach(GOODS.find((g) => g.name === name)!.id, geDrawn(x.drawn, i)); return e; }
 const SPAGE: SelfPage = new SelfPage(SELF, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => C.money(n), weight: (g) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "gram" }).format(g), name: (sku) => t(good(sku)?.name ?? "p_bread"), online: () => S.online, camera: () => EYE.view(), redraw: () => draw(), signal: (yes) => KIT.press(yes ? "confirm" : "error"), digits: (x) => asciiDigits(x),
-  eye: PLATE, grab: () => { const v = document.getElementById("sfVideo") as HTMLVideoElement | null; SELF.plate ??= 500; return v ? geGrab(v) : null; }, price: (sku) => `${C.money(good(sku)?.price ?? 0)} / ${new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilogram" }).format(1)}`,
+  get eye() { return plateEye(); }, grab: () => { const v = document.getElementById("sfVideo") as HTMLVideoElement | null; SELF.plate ??= 500; return v ? geGrab(v) : null; }, price: (sku) => `${C.money(good(sku)?.price ?? 0)} / ${new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilogram" }).format(1)}`,
   plates: () => Object.entries(LOOSE).map(([name, x]) => ({ name: t(name), grams: x.grams, pic: () => geDrawn(x.drawn, 50 + randomBelow(500)) })),
   samples: () => [...GOODS.slice(0, 4).map((g) => ({ code: g.barcode ?? "", name: t(g.name) })), { code: TC_LABEL, name: t("p_apples") }],
   paid: () => { const s = SELF.basket(), p = s?.pays.find((x) => x.state === "confirmed"); if (s && p) LOG.emit("PaymentConfirmed", { payment_id: payId, provider_reference: "SAMPLE" }, "server"); } });
@@ -183,9 +185,14 @@ function staffDemo(): void {
 }
 const chatHtml = (): string => PL.html({ t, icon, chip, clock, reducedMotion: reducedMotion(), place: t("k_place") });
 /** The helper (ts/src/askhere.ts): only approved answers, always an assistant. The demo's answers are samples. */
-const HELP_PACK = ahSample(Object.fromEntries(Object.keys(DATA.i18n).map((l) => [l, (k: string): string => DATA.i18n[l]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k])));
+const HELP_PACKS = new Map<string, ReturnType<typeof ahSample>>();
+/** Only the language in use and English, and only once the helper is opened: unpacking every language held the first screen back. */
+function helpPack(): ReturnType<typeof ahSample> {
+  const l = DATA.i18n[S.lang] ? S.lang : "en"; let p = HELP_PACKS.get(l);
+  if (!p) HELP_PACKS.set(l, p = ahSample(Object.fromEntries(["en", l].map((x) => [x, (k: string): string => DATA.i18n[x]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k])))); return p;
+}
 const KPLACES: readonly [string, string, string][] = [["go:door", "product-attend", "k_attend"], ["go:visitor", "ui-user", "vp_k_visitor"], ["go:tickets", "product-queue", "k_ticket"], ["go:answer", "product-survey", "k_answer"], ["go:track", "ui-qr", "kt_title"], ["go:real", "ui-check", "rh_title"], ["go:chat", "product-chat", "pl_title"], ["go:near", "product-map", "mp_h_near"]];
-const ASK = new AskHere({ pack: () => HELP_PACK, lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), places: () => KPLACES.map(([a, i, w]) => ({ act: a, icon: i, label: t(w) })), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
+const ASK = new AskHere({ pack: () => helpPack(), lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), places: () => KPLACES.map(([a, i, w]) => ({ act: a, icon: i, label: t(w) })), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
 const ALOUD: ReadAloud = new ReadAloud(() => draw());
 const askHtml = (): string => ASK.html({ t, icon: (id) => icon(id), sample: true, tickets: true, aloud: (id) => readAloudHtml(t, esc, ALOUD, id) + readAloudNote(t, ALOUD, id), sort: (r) => menuOrder(r, W.htmlLang()) });
 /** One visit at a time (ts/src/visitend.ts): asks "Are you still there?", ends a forgotten visit, and shows the welcome when nobody is here. */
