@@ -23,7 +23,7 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   protected abstract get O(): LiveShopOrders;
   /** What the payment step, My bookings and the bill say of an order. */ protected abstract about(o: SoOrder): Pick<MpOrder, "svc" | "by" | "title" | "what">;
   /** The word of a line of the price that is this service's own. */ protected abstract lineWord(l: SoLine): string;
-  protected whyWord(w: string): string { return SP_WHY[w] ?? "bo_why_full"; }
+  protected whyWord(w: string): string { return SHP_WHY[w] ?? "bo_why_full"; }
 
   // ---- small parts
   protected dec(n: number): string { return new Intl.NumberFormat(this.k.locale, { maximumFractionDigits: 1 }).format(n); }
@@ -132,4 +132,4 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   }
   protected ahead(n: number, from = 1): [string, string][] { return Array.from({ length: n }, (_, i): [string, string] => { const d = bkDay(this.today(), i + from); return [d, this.date(d)]; }); }
 }
-const SP_WHY: Record<string, string> = { over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };
+const SHP_WHY: Record<string, string> = { over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };
