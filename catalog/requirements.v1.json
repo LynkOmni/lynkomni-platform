@@ -9783,8 +9783,8 @@
   },
   {
    "id": "FLY-10",
-   "title": "A flight is booked with names and dates of birth only: nothing of a passport is asked or kept",
-   "does": "A flight is booked with names and dates of birth only: nothing of a passport is asked or kept",
+   "title": "A flight to another country takes the passport number, its country and its last day, now or before check-in, and checks nothing of the passport itself",
+   "does": "A flight to another country takes the passport number, its country and its last day, now or before check-in, and checks nothing of the passport itself",
    "products": [
     "lynkbooking"
    ],

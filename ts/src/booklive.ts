@@ -407,6 +407,8 @@ export class LiveBooking {
     this.freed();
     return { ok: true, id, more: q.total - was, code: this.ticket(b) };
   }
+  /** What the same booking would cost at another time, its own place counted as free; or why it does not work. Nothing changes. */
+  canMove(id: string, a: Partial<BkAsk>): BkQuote | string { const b = this.get(id), s = b && this.service(b.service); if (!b || !s) return "no_booking"; const ask = { ...b.ask, ...a }, q = this.quote(b.service, ask); if (typeof q === "string") return q; const f = this.fit(s, ask, b.customer, b.id); return typeof f === "string" ? f : q; }
   noShow(id: string, by: string): BkRes & { fee?: number } {
     const b = this.get(id);
     if (!this.may(by, "desk")) return bkRefuse("not_allowed");

@@ -2,7 +2,7 @@
 // hand in the comment beside it. Names, airlines and prices are invented.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LiveFlights, tvAdds, tvAge, tvDays, tvMayFix, tvMinutes, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
+import { LiveFlights, tvAbroad, tvAdds, tvAge, tvDays, tvMayFix, tvMinutes, tvPassNo, tvPassWhy, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
 import { tvAskHelp, tvCheaper, tvHelpAnswer, tvHelpState, tvNewDate, tvRepair, tvRepaired, tvSplit } from "../src/flightcare.js";
 import { tdCheckIn, TdGroups, tdNames, tdPriceWord } from "../src/flightday.js";
 import type { TvOther } from "../src/flightcare.js";
@@ -77,8 +77,10 @@ test("FLY-09 a transit visa is said before paying, and an unknown one is said to
   assert.deepEqual(tvWarns(o, grown(1), (p, place, transit) => (p === "KE" && place.country === "GB" && transit ? "needed" : "not_needed")).map((w) => [w.what, w.at]), [["visa_needed", "LHR"]]);
   assert.deepEqual(tvWarns(o, grown(1), () => "unknown").map((w) => w.what), ["visa_unknown"]); assert.deepEqual(tvWarns(o, [{ ref: "x", born: "1990-01-01" }], () => "not_needed").map((w) => w.what), ["visa_unknown"]);
 });
-test("FLY-10 names and dates of birth are enough: nothing of a passport is asked, and the airport checks it", () => {
-  const w = world([offer()]), p = grown(1)[0]!, r = w.F.start("f1", { people: [p], bags: 0 }, "x"); assert.equal(r.ok, true); assert.deepEqual(Object.keys(w.F.get(r.id!)!.people[0]!).filter((k) => /name|line|number/.test(k)), [], "no passport detail is in an order");
+test("FLY-10 a flight abroad takes the passport number, its country and its last day; the passport itself is for the airport", () => {
+  const o = offer(), p = { no: "ab 123-4567", from: "KE", until: "2027-02-20" }; assert.equal(tvAbroad(o), true, "Kenya to Cameroon"); assert.equal(tvAbroad(offer({ slices: [{ legs: [leg("9", "NBO", "NBO", "2027-02-10T06:00", "2027-02-10T07:00")], fare: fare([1, 1]) }] })), false, "inside one country none is asked");
+  assert.equal(tvPassNo(p.no), "AB1234567"); assert.equal(tvPassWhy(p, o), null, "good on the last day of the trip, 20 February"); assert.equal(tvPassWhy({ ...p, until: "2027-02-19" }, o), "old"); assert.equal(tvPassWhy({ ...p, no: "AB1" }, o), "no"); assert.equal(tvPassWhy({ ...p, no: "AB12*4567" }, o), "no"); assert.equal(tvPassWhy({ ...p, from: "" }, o), "from"); assert.equal(tvPassWhy({ ...p, until: "2027-02-30" }, o), "until");
+  const w = world([o]), r = w.F.start("f1", { people: [grown(1)[0]!], bags: 0 }, "x"); assert.equal(r.ok, true, "it can be booked before the passport is there"); assert.doesNotMatch(JSON.stringify(w.F.get(r.id!)), /AB1234567/, "no number is in an order");
 });
 test("FLY-11 six friends share and one does not pay: no ticket, and every part is owed back", () => {
   const people = grown(6), w = world([offer()]), id = w.F.start("f1", { people, bags: 0 }, "p0").id!, o = w.F.get(id)!, who = ["a", "b", "c", "d", "e", "f"]; assert.equal(o.price.total, 273_500);      // 6 x 45,500 + 500

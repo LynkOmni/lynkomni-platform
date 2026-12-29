@@ -70,6 +70,17 @@ export const tvAge = (born: string, day: string): TvAge => { const n = tvYears(b
 /** Each person's kind on each direction, by the local day it leaves. */
 export const tvAges = (o: TvOffer, people: readonly TvPerson[]): TvAge[][] => people.map((p) => o.slices.map((s) => tvAge(p.born, bkDate(s.legs[0]!.dep, s.legs[0]!.from.zone))));
 
+/** Whether any flight of the trip goes to another country: only then does the airline need a passport number. */
+export const tvAbroad = (o: TvOffer): boolean => o.slices.some((s) => s.legs.some((l) => l.from.country !== l.to.country));
+/** A passport as typed: its number, the country that issued it and its last day. Nothing here says that it is real or whose it is; that is for the airport. */
+export interface TvPass { no: string; from: string; until: string }
+/** What is not filled in the way an airline takes it, or null. It must be good until the trip is over. */
+export function tvPassWhy(p: TvPass, o: TvOffer): "no" | "from" | "until" | "old" | null {
+  if (!/^[A-Z0-9]{5,20}$/.test(tvPassNo(p.no))) return "no"; if (!/^[A-Z]{2}$/.test(p.from)) return "from"; if (!/^\d{4}-\d{2}-\d{2}$/.test(p.until) || new Date(`${p.until}T00:00:00Z`).toISOString().slice(0, 10) !== p.until) return "until"; const l = o.slices.at(-1)!.legs.at(-1)!; return p.until < bkDate(l.arr, l.to.zone) ? "old" : null;
+}
+/** Spaces and hyphens are only how a person writes it. */
+export const tvPassNo = (s: string): string => s.replace(/[\s-]/g, "").toUpperCase();
+
 // ---- the whole price
 /** The airline's own part of the fares: a code never takes anything off the taxes. */
 const tvBase = (o: TvOffer, ages: readonly (readonly TvAge[])[]): number => ages.reduce((n, a) => n + o.slices.reduce((m, s, i) => m + s.fare[a[i]!].base, 0), 0);
