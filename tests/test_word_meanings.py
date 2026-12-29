@@ -7,6 +7,7 @@ from pathlib import Path
 WEB = Path(__file__).resolve().parents[1] / "web"
 # (text, its other meaning, languages where one word truly serves both)
 PAIRS = [
+    ("support-own:ohv_helper", "support-own:olv_p_assistant", ()),         # a person who helps / the automatic assistant
     ("office:hb_leave", "work:wk_page_hr_leave", ()),                     # leave a hub / holidays
     ("shell:hi_leave", "work:wk_page_hr_leave", ()),                     # leave without saving / holidays
     ("office:fb_focus_driver", "office:gd_driver", ()),                  # moves a result / drives a car
