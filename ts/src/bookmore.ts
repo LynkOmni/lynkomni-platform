@@ -81,7 +81,9 @@ export class MoreHub {
   read(text: string): boolean { const p = this.part("mix"); if (!("read" in p) || !(p as { read(t: string): boolean }).read(text)) return false; this.now = "mix"; return true; }
   /** A suggested trip that was kept is paid as one order. */
   adopt(ids: readonly string[]): boolean { const p = this.part("mix"); if (!("adopt" in p) || !(p as { adopt(l: readonly string[]): boolean }).adopt(ids)) return false; this.now = "mix"; return true; }
-  html(): string { const L = this.h.look(); return `<div class="bc">${this.h.online() ? "" : noticeHtml(L.t, { level: "info", text: L.t("bc_offline") })}${this.part().html()}</div>`; }
+  html(): string { const L = this.h.look(); return `<div class="bc">${this.h.online() ? "" : noticeHtml(L.t, { level: "info", text: L.t("bc_offline") })}${this.part().html()}${this.below()}</div>`; }
+  /** Who a booking is for and whether it is for work: under every ticket whose part does not show it itself. */
+  private below(): string { const p = this.part(), o = p.S.at === "order" && !["event", "cinema"].includes(this.now) ? p.orders.get(p.S.id) : undefined; return o && o.state !== "held" ? this.h.under?.({ id: o.id, state: o.state === "booked" ? "confirmed" : o.state }) ?? "" : ""; }
   address(): string { const S = this.part().S; return `/booking/${this.now}${S.at === "list" ? "" : `?step=${S.at === "order" ? "order" : "offer"}`}`; }
   /** Bookings made since the last look that needed no payment. */
   made(): MpOrder[] { return this.parts.flatMap((p) => p.made.splice(0).map((i) => p.orders.get(i)!)); }
