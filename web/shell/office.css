@@ -334,3 +334,11 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 /* A list of agreements to tick, across the whole form. */
 .prp-picks { grid-column: 1 / -1; display: grid; gap: 4px; }
 .ha-plan { display: block; width: 100%; max-width: 480px; height: auto; } .ha-plan rect { fill: var(--bg-subtle); stroke: var(--border-strong); stroke-width: 4; } .ha-plan text { fill: var(--text-primary); font-size: 52px; font-weight: 700; } .ha-rooms { margin: 8px 0 0; padding-inline-start: 1.6em; display: grid; gap: 4px; }
+/* Where a class sits (ts/src/schoolroomview.ts): the front of the room on top; many places in a row scroll inside the room. */
+.rm-room { flex: none; overflow-x: auto; padding: 12px; margin-block: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); }
+.rm-front { margin: 0 0 12px; padding: 6px 12px; text-align: center; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--text-primary); }
+.rm-grid { display: grid; grid-template-columns: repeat(var(--rm-cols), minmax(76px, 1fr)); gap: 8px; }
+.rm-seat { min-block-size: 48px; padding: 6px; border: 1px dashed var(--border-strong, var(--border-subtle)); border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: inherit; overflow-wrap: anywhere; }
+.rm-seat.rm-on { border-style: solid; border-color: var(--brand-ink); background: var(--brand-subtle); }
+.rm-seat[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--brand-ink); }
+.rm-many { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 16px; margin-block: 8px; }

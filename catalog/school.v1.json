@@ -1251,6 +1251,28 @@
     "tutoring",
     "university",
     "vocational"
+   ],
+   "sch_room": [
+    "adult_literacy",
+    "boarding",
+    "centres",
+    "college",
+    "double_shift",
+    "further",
+    "home_schooling",
+    "international",
+    "language",
+    "mobile",
+    "music",
+    "online_only",
+    "other",
+    "refugee",
+    "schools",
+    "secondary",
+    "technical",
+    "tutoring",
+    "university",
+    "vocational"
    ]
   },
   "rule": "The owner or a head says what kind of school it is, and the menu shows the pages such a school needs. Nothing is deleted and no page is closed: a page outside the menu stays one tap away, says when it holds records, and may be put into the menu by hand. Health, the gate, the register and the records are always in the menu. Until a kind is chosen every page is there. Prices, limits and rules never change by kind."

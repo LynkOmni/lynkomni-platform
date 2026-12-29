@@ -6004,6 +6004,34 @@
      "lynkomni": "Lessons, homework, marks and points on the guardian's phone, with no fees, no grown-ups' letters and no comparing",
      "built": true,
      "where": "ts/src/schoolaround.ts (ts/test/schoolaround.test.ts) and web/emulators/school-family/app.ts"
+    },
+    {
+     "id": "school_seating",
+     "leader": "A seating plan for a class by dragging",
+     "lynkomni": "Placed by touch or by keys; near the front and apart are kept without saying why; a suggestion never uses marks or behaviour",
+     "built": true,
+     "where": "ts/src/schoolroom.ts (ts/test/schoolroom.test.ts) and ts/src/schoolroomview.ts"
+    },
+    {
+     "id": "school_several",
+     "leader": "One action for several learners",
+     "lynkomni": "Shows first who it reaches and who not, and why; done once, only for those shown",
+     "built": true,
+     "where": "ts/src/schoolroom.ts (ts/test/schoolroom.test.ts) and ts/src/schoolroomview.ts"
+    },
+    {
+     "id": "school_group_help",
+     "leader": "Extra help for a group and whether it worked",
+     "lynkomni": "Read from two pieces of work a teacher names; no average below five learners, and no ranking",
+     "built": true,
+     "where": "ts/src/schoolroom.ts (ts/test/schoolroom.test.ts) and ts/src/schoolroomview.ts"
+    },
+    {
+     "id": "school_course_fit",
+     "leader": "Choosing courses with advice",
+     "lynkomni": "Shows what each course adds to what is still needed, or what stops it, with a teacher's own words",
+     "built": true,
+     "where": "ts/src/schoolroom.ts (ts/test/schoolroom.test.ts) and ts/src/schoolroomview.ts"
     }
    ],
    "tasks_target": 20,
