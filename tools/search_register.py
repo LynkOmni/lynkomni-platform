@@ -16,7 +16,7 @@ from core import names  # noqa: E402
 
 OUT = os.path.join(ROOT, "catalog", "search.v1.json")
 PRIVATE_RECORD = re.compile(r"\{LO(?!LST)[A-Z]+\}|\{table\}|^/track(/|$)")      # every tracking page is private, the shared-link page included
-HOST_SECTION = {"lynkomni.com": 5, "shop.lynkomni.com": 7, "status.lynkomni.com": 6, "vote.lynkomni.com": 14}
+HOST_SECTION = {"lynkomni.com": 5, "shop.lynkomni.com": 7, "status.lynkomni.com": 6, "vote.lynkomni.com": 14, "booking.lynkomni.com": 8}
 FAMILIES = [
     {"id": "countries", "what": "one page per country, only where the country truly differs (what is on, local rules)", "build_section": 5},
     {"id": "business_kinds", "what": "one page per kind of business or entity", "build_section": 5},
@@ -70,7 +70,7 @@ def build():
     built = set(site["built"])
     pages = []
     for host in indexed:
-        paths = addr["website_paths"] if host == "lynkomni.com" else addr["shop_paths"] if host == "shop.lynkomni.com" else ["/"]
+        paths = addr["website_paths"] if host == "lynkomni.com" else addr["shop_paths"] if host == "shop.lynkomni.com" else addr["booking_paths"] if host == "booking.lynkomni.com" else ["/"]
         for path in paths:
             if PRIVATE_RECORD.search(path):
                 continue

@@ -18,6 +18,12 @@ const BS_SVC: Record<string, string> = { stall: "bc_j_stall", layout: "bs_layout
 const bsSvcWord = (svc: string): string => BS_SVC[svc] ?? `bc_s_${svc}`;
 /** A service's own address on the website. */
 export function bsPath(svc: string): string { const p = bsOf(svc); return p ? `${p.path === "/" ? "" : p.path}${p.services[svc] ?? ""}` || "/" : "/search"; }
+/** The service an address on the website opens: the longest address of a service it begins with; null for an address that is no service. */
+export function bsAt(address: string): string | null {
+  const path = address.split("?")[0]!; let hit = "", svc: string | null = path === "/" || path === "" ? "flight" : null;
+  for (const p of BS_PAGES) for (const [s, more] of [["", ""], ...Object.entries(p.services)] as [string, string][]) { const to = `${p.path === "/" ? "" : p.path}${more}`; if (to && to.length > hit.length && (path === to || path.startsWith(`${to}/`))) { hit = to; svc = s || p.opens; } }
+  return svc;
+}
 /** The address a page of before stands at now: the longest old address wins, what follows it (a step, a record) comes along. */
 export function bsMoved(old: string): string {
   const [path = "", query = ""] = old.split("?"), hit = Object.keys(BOOKSITE.old).filter((k) => path === k || path.startsWith(`${k}/`)).sort((a, b) => b.length - a.length)[0];

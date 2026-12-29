@@ -29,10 +29,8 @@
   },
   {
    "host": "booking.lynkomni.com",
-   "purpose": "LynkOmni Bookings (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
-   "indexed": false,
-   "retired": true,
-   "forward": "https://lynkomni.com/booking"
+   "purpose": "LynkBooking's own website: flights at its first page, and hotels, cars, tickets, events, tours, restaurants and appointments below it (owner, 29 December 2026; retired from 9 to 29 December 2026)",
+   "indexed": true
   },
   {
    "host": "essential.lynkomni.com",
@@ -679,6 +677,16 @@
   "/link",
   "/fix",
   "/download"
+ ],
+ "booking_paths": [
+  "/",
+  "/stays",
+  "/cars",
+  "/tickets",
+  "/events",
+  "/tours",
+  "/restaurants",
+  "/appointments"
  ],
  "shop_paths": [
   "/{username}",

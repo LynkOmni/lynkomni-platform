@@ -30,7 +30,7 @@ class AddressSystem(unittest.TestCase):
                  ("app.lynkomni.com", "/sell"): "/pos", ("app.lynkomni.com", "/sell/payment"): "/pos/payment",
                  ("app.lynkomni.com", "/external/sell/sales"): "/external/pos/sales", ("app.lynkomni.com", "/business/growth/promotions"): "/marketing/promotions",
                  ("app.lynkomni.com", "/chats/{LOCNV}"): "/chat/{LOCNV}", ("app.lynkomni.com", "/job"): "/jobs",
-                 ("job.lynkomni.com", "/anything"): "https://lynkomni.com/jobs", ("booking.lynkomni.com", "/"): "https://lynkomni.com/booking",
+                 ("job.lynkomni.com", "/anything"): "https://lynkomni.com/jobs",
                  ("hub.lynkomni.com", "/"): "https://app.lynkomni.com/developers"}
         for (host, path), want in cases.items():
             self.assertEqual(A.redirect(host, path), want, (host, path))

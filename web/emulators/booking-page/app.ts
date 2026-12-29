@@ -23,7 +23,7 @@ import { bcAct, bcAddress, bcChat, bcDue, bcHtml, bcInput, bcListing, bcNumbers,
 import { WorkTrips } from "../../../ts/src/bookwork.js";
 import { LiveBookingPlus } from "../../../ts/src/bookplus.js";
 import type { BcAsked, BcBuy, BcExtra, BcLook, BcWork, BcState, BcWorld } from "../../../ts/src/bookcust.js";
-import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
+import { HashWindow, ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
 import { payMove } from "../../../ts/src/personscan.js";
@@ -49,7 +49,7 @@ import type { CbRide } from "../../../ts/src/cablive.js";
 import type { mpOpen } from "../../../ts/src/bookhub.js";
 import type { MoreHub, MpOrder } from "../../../ts/src/bookmore.js";
 import type { CarPart, cpOpen } from "../../../ts/src/bookcar.js";
-import { bsCards, bsHeader, bsHero, bsMoved, bsOf, bsOthers, bsPage, bsWhy } from "../../../ts/src/booksite.js";
+import { bsAt, bsCards, bsHeader, bsHero, bsMoved, bsOf, bsOthers, bsPage, bsWhy } from "../../../ts/src/booksite.js";
 import type { BsCard, BsLook, BsPage } from "../../../ts/src/booksite.js";
 import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
@@ -717,13 +717,16 @@ function main(): void {
   setChatPictures(DATA.brand.identity);
   setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
   S.country = DATA.packOrder[0] ?? ""; load("home_next"); if (SITE_VIEW) { try { S.dark = matchMedia("(prefers-color-scheme: dark)").matches; } catch { /* the light theme */ } addEventListener("resize", () => { if (!typing()) draw(); }); } FLYING = true; B.place = { at: "home" }; panel(); draw();
+  // the website lives in a real browser: the address opens its page, and the browser's own Back and Forward work
+  const REAL = SITE_VIEW ? new HashWindow(window) : undefined; if (REAL) { const svc = bsAt(REAL.location.pathname); if (svc && svc !== "flight") goSvc(svc); }
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
     address: () => `${address()}${RIDING && !P.step && RV && RV.S.at !== "search" ? `&of=${RV.S.at === "order" ? RV.S.order : RV.S.trip}` : ""}${RENTING && !P.step && CV && CV.S.at !== "search" ? `&of=${CV.S.at === "rental" ? CV.S.rental : CV.S.cls}` : ""}${GOING && !P.step && XV && XV.S.at !== "search" ? `&of=${XV.S.at === "trip" ? XV.S.id : XV.S.kind}` : ""}${MORE && !P.step && MV && MV.part().S.at !== "list" ? `&of=${MV.part().S.id}` : ""}${"id" in B.place && !RIDING && !GOING && !MORE && !RENTING && !FLYING && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, who: WD?.at ?? null, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null, ride: RIDING && RV ? RV.S : null, car: RENTING && CV ? CV.S : null, cab: GOING && XV ? XV.S : null, more: MORE && MV ? { now: MV.now, S: MV.part().S } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); if (WD) WD.at = c.who ? { ...c.who, tried: false } : null; FLYING = !!c.fly; const V = c.fly ? flights() : null; if (c.fly && V) V.S = { ...structuredClone(c.fly), who: V.S.who }; RIDING = !!c.ride; const T = c.ride ? rides() : null; if (c.ride && T) T.S = structuredClone(c.ride); RENTING = !!c.car; const Q = c.car ? cars() : null; if (c.car && Q) Q.S = { ...structuredClone(c.car), open: "" }; GOING = !!c.cab; const G = c.cab ? cabs() : null; if (c.cab && G) G.S = { ...structuredClone(c.cab), open: "", did: "" }; MORE = !!c.more; const N = c.more ? more() : null; if (c.more && N) { N.now = c.more.now; Object.assign(N.part().S, structuredClone(c.more.S), { open: "", did: "" }); } draw(); },   // Back changes the place, never a booking
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
-  }, { device: "phone", keys: true });
+  }, { device: "phone", keys: !SITE_VIEW, ...(REAL ? { win: REAL } : {}) });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   whenLate(() => { if (LIVE || needsMap() || FLYING || RIDING || GOING || MORE || RENTING || "id" in B.place) draw(); });
+  wireOutLinks(document.documentElement, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {

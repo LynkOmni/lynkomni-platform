@@ -6,7 +6,6 @@
   "app.lynkomni.com",
   "account.lynkomni.com",
   "pay.lynkomni.com",
-  "booking.lynkomni.com",
   "essential.lynkomni.com",
   "exchange.lynkomni.com",
   "hub.lynkomni.com",
@@ -2388,6 +2387,102 @@
    ],
    "langs": "all",
    "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/",
+   "kind": "site",
+   "title_key": "seo_title_booking-home",
+   "description_key": "seo_desc_booking-home",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/stays",
+   "kind": "site",
+   "title_key": "seo_title_booking-stays",
+   "description_key": "seo_desc_booking-stays",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/cars",
+   "kind": "site",
+   "title_key": "seo_title_booking-cars",
+   "description_key": "seo_desc_booking-cars",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/tickets",
+   "kind": "site",
+   "title_key": "seo_title_booking-tickets",
+   "description_key": "seo_desc_booking-tickets",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/events",
+   "kind": "site",
+   "title_key": "seo_title_booking-events",
+   "description_key": "seo_desc_booking-events",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/tours",
+   "kind": "site",
+   "title_key": "seo_title_booking-tours",
+   "description_key": "seo_desc_booking-tours",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/restaurants",
+   "kind": "site",
+   "title_key": "seo_title_booking-restaurants",
+   "description_key": "seo_desc_booking-restaurants",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "url": "https://booking.lynkomni.com/appointments",
+   "kind": "site",
+   "title_key": "seo_title_booking-appointments",
+   "description_key": "seo_desc_booking-appointments",
+   "breadcrumb": [
+    "/"
+   ],
+   "langs": "all",
+   "build_section": 8,
    "status": "planned"
   },
   {

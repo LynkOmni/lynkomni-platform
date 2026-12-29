@@ -448,6 +448,7 @@ export class ScreenTrail<T> {
     }
     this.blank = !host.address();
     this.copies.set(start, host.snapshot());
+    opts.win?.history.replaceState(null, "", start);   // a page in a real browser starts at its own address for the place it shows
     this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
       show: (address, state, how) => this.show(address, state, how),
       // The place's scroll as last seen while the person scrolled (kept by the scroll listener below), never read again after the
