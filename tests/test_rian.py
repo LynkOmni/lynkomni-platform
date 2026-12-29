@@ -135,6 +135,16 @@ class Rian(unittest.TestCase):
         self.assertFalse(R._only_a_step(a, {"key": "2/1", "sum": "F1 - F3"}))                                                 # the same letters, but no step of that sum
         self.assertTrue(R._only_a_step(a, {"key": "2/1", "sum": "F2*F1"})); self.assertFalse(R._only_a_step({"tries": a["tries"][:1]}, {"key": "2/1", "sum": "F2*F1"}))
 
+    def test_a_result_worked_out_in_the_head_is_asked_for_as_a_sum(self):
+        from tools import rian_vectors as V
+        whole, never = [V.job(*x) for x in V.HEAD]
+        told = [[("which stands nowhere in the passages" in s["prompt"]["user"]) for s in j["steps"] if s["prompt"]["kind"] == "sum"] for j in (whole, never)]
+        self.assertEqual([False, True, False, True, False, True], told[0][:6]); self.assertEqual("6048", whole["answer"]["asks"][0]["value"])
+        self.assertEqual(("unsure", R.D["spell_max"]), (never["answer"]["asks"][0]["outcome"], sum(told[1])))                 # its bare result never becomes an answer
+        for reply, loose in (("172.8 + 7.5", ["172.8", "7.5"]), ("F1 * 10080 / F2", []), ("about 6048", []), ("", [])):
+            j = R.start("How many litres?", V.WATER, "business_computer"); j.update(state="working", facts=[{"name": "a", "value": "3", "passage": 1}, {"name": "b", "value": "5", "passage": 1}], asks=[{"ask": "How many litres?", "kind": "number", "tries": [], "outcome": None, "why": None}])
+            self.assertEqual(loose, R._loose(j, {"sum": reply}), reply)
+
     def test_a_check_that_forgot_to_round_or_cannot_be_read_costs_no_answer(self):
         from tools import rian_vectors as V
         rest, crates, silent, oil, still, rent = [V.job(*x) for x in V.FOUR[10:16]]
