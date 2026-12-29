@@ -1,0 +1,20 @@
+/** Taxis and transfers on the practice cloud inside LynkBooking's page (ts/src/cabpractice.ts). Figures worked by hand. */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { kqOpen } from "../src/cabpractice.js";
+
+const T0 = Date.UTC(2026, 11, 29, 9) / 1000;
+function make(steps_ms = 0) { const w = { t: T0, on: true, no: false, n: 0, why: [] as string[] }, V = kqOpen({ me: "me", now: () => w.t, online: () => w.on, fails: () => w.no, code: () => `PAY${++w.n}XYZ`, after: () => undefined, refused: (x) => w.why.push(x), heard: () => undefined, zone: () => "UTC", currency: () => "USD", unit: () => 100, steps_ms }); return { w, V, C: V.C }; }
+const mine = (C: ReturnType<typeof make>["C"], id: string) => C.shops.get("neighbour-taxi")!.C.rides.get(id)!;
+test("a ride: the driver is sent only when the partner said it is paid, and each step is seen", async () => {
+  const { w, V, C } = make(300); await C.seek(); const a = { from: "Nova Market", to: "Sola Hotel", area: "Nova Market", kind: "taxi" as const, people: 1 };
+  w.on = false; assert.equal(await C.ride("neighbour-taxi", a, "online"), null); assert.deepEqual(w.why, ["offline"]); w.on = true; const r = (await C.ride("neighbour-taxi", a, "online"))!;
+  assert.equal(r.amount, 510, "1.00 + 5 km at 0.60 + 11 minutes at 0.10"); assert.equal(mine(C, r.order).driver, null, "nobody is sent before it is paid"); w.no = true; await V.paid(r.order, 510, "x"); assert.equal(mine(C, r.order).driver, null); w.no = false;
+  await V.paid(r.order, 510, "p1"); await V.paid(r.order, 510, "p1"); assert.equal(mine(C, r.order).state, "accepted"); assert.ok(mine(C, r.order).driver); assert.equal(C.money.get(r.order)!.paid, 510, "the same answer twice is one payment"); await new Promise((x) => setTimeout(x, 2600)); assert.equal(mine(C, r.order).state, "done"); assert.equal(C.money.get(r.order)!.due, 0);
+});
+test("cash, cancelled in time, and a transfer to a place at the right price", async () => {
+  const { w, V, C } = make(); await C.seek(); const c = (await C.ride("neighbour-taxi", { from: "Nova Market", to: "Kigo Station", area: "Nova Market" }, "cash"))!; assert.equal(c.amount, 0); assert.equal(mine(C, c.order).state, "accepted"); assert.ok(await C.act(c.order, "cancel")); assert.equal(C.money.get(c.order)!.fee, 0);
+  const ask = { way: "out" as const, airport: "Kigo Airport", place: "Sola Hotel", at: T0 + 7200, people: 2, bags: 2, needs: [] }; C.xOffer("neighbour-taxi", ask); await new Promise((x) => setTimeout(x, 400)); const o = C.xOffer("neighbour-taxi", ask); assert.ok(!("why" in o) && o.price === 1700, "4.00 and 13 km at 1.00");
+  const x = (await C.transfer("neighbour-taxi", ask, "LK 412"))!; assert.equal(x.amount, 1700); const T = (): { paid: boolean; state: string } => C.shops.get("neighbour-taxi")!.T.trips.get(x.order)!; assert.equal(T().paid, false); await V.paid(x.order, 1700, "p2"); assert.equal(T().paid, true); w.t += 60; assert.ok(await C.act(x.order, "cancel")); await V.back(x.order); assert.equal(C.money.get(x.order)!.owed, 0);
+  C.xOffer("neighbour-taxi", { ...ask, people: 9 }); await new Promise((y) => setTimeout(y, 400)); assert.deepEqual(C.xOffer("neighbour-taxi", { ...ask, people: 9 }), { why: "seats" });
+});
