@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "承諾する",
   "mk_add": "かごに入れる",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "購入者の希望は{weight}です。",
   "mkd_weigh_save": "重さを保存",
   "mkd_words_few": "言葉は{n}回の訪問後に表示されます。",
+  "mkd_x_how": "この商品と一緒に見せる商品を{n}点まで選んでください。購入者は1回のタップで追加できます。",
   "mko_after": "お店が新しい品を取り置きします。元の品がお店に届くと受け取れます。",
   "mko_ask": "交換を依頼する",
   "mko_capacity": "容量",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "お誕生日おめでとう、アミナさん！",
   "mko_w_wrap": "ギフト包装",
   "mko_was": "それ以前の{n}日間の最低価格：{price}",
+  "mko_x_all": "すべてかごに入れる",
+  "mko_x_back": "かごに戻す",
   "mko_x_blue": "青",
+  "mko_x_goes": "これと合う商品",
+  "mko_x_goes_by": "お店が選びました。",
+  "mko_x_later": "あとで買う",
+  "mko_x_laters": "あとで買う商品",
+  "mko_x_now": "今すぐ購入",
   "mko_x_shirt": "綿のシャツ",
+  "mko_x_together": "合わせて{price}",
   "mko_x_white": "白"
  }
 }

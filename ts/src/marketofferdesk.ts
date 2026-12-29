@@ -6,15 +6,16 @@ import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 import { MARKET } from "./market.generated.js";
 import { TILL_RULES } from "./till.generated.js";
-import { moCodeOf, moEstimate, moProblem, moShown, moStepsProblem } from "./marketoffers.js";
+import { moCodeOf, moEstimate, moProblem, moShown, moStepsProblem, moTakesPart } from "./marketoffers.js";
 import type { MoBad, MoItem, MoLine, MoOffer, MoStep } from "./marketoffers.js";
+import { mxGoesProblem } from "./markethelps.js";
 import { mofPct, mofSays } from "./marketofferview.js";
 import type { CwDeskLook } from "./marketchoicedesk.js";
 
-export type OdItem = MoItem & { name: string };
+export type OdItem = MoItem & { name: string; group?: string; /** What the shop says goes well with it. */ goes?: readonly string[] };
 export interface OdOffer extends MoOffer { state: "later" | "on" | "over"; orders: number; given: number }
 export interface OdDesk { currency: string; items: OdItem[]; offers: OdOffer[]; orders: readonly (readonly MoLine[])[] }
-export type OdAsk = { what: "offer"; offer: MoOffer } | { what: "offer_end"; id: string } | { what: "steps"; id: string; steps: MoStep[] };
+export type OdAsk = { what: "offer"; offer: MoOffer } | { what: "offer_end"; id: string } | { what: "steps"; id: string; steps: MoStep[] } | { what: "goes"; id: string; ids: string[] };
 export type OdLook = CwDeskLook & { now: number };
 type OdKind = MoOffer["kind"];
 const OD_KIND: Record<OdKind, string> = { percent: "mkd_f_k_percent", amount: "mkd_f_off", n_pay: "mkd_f_k_n_pay", n_for: "mkd_f_k_n_for", together: "mkd_f_k_together", spend: "mkd_f_k_spend" };
@@ -46,8 +47,9 @@ export class OfferDesk {
     const { t, esc } = l, off = l.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`, said = this.told ? noticeHtml(t, { level: this.told.level, text: this.told.text } as Parameters<typeof noticeHtml>[1]) : "", back = `<button type="button" class="ghost inline" data-act="ms:f:close"><span>${esc(t("nv_back"))}</span></button>`;
     if (this.open === "new") return back + this.form(l, off);
     if (this.open === "steps") return back + this.steps(l, off);
+    if (this.open === "goes") return back + this.goes(l, off);
     const card = (o: OdOffer): string => `<section class="card"><h2>${esc(this.says(o, l))}</h2>${o.code ? `<p>${esc(t("mko_code"))}: <strong dir="ltr">${esc(o.code)}</strong></p>` : ""}<p>${esc(o.state === "over" ? t("mkd_f_over") : t("mko_until", { date: new Intl.DateTimeFormat(l.lang, { dateStyle: "medium" }).format(new Date(o.to * 1000)) }))}</p><p class="sub">${esc(t("mkd_f_done", { n: l.num(o.orders), off: l.money(o.given, this.d.currency) }))}</p>${o.state === "over" ? "" : `<div class="ms-acts"><button type="button" class="ghost inline" data-act="ms:f:end:${esc(o.id)}"${off}><span>${esc(t("mkd_f_end"))}</span></button></div>`}</section>`;
-    return `${said}<section class="card"><h2>${esc(t("mkd_f_tab"))}</h2><p>${esc(t("mkd_f_note"))}</p><div class="ms-acts"><button type="button" class="primary inline" data-act="ms:f:open:new"><span>${esc(t("mkd_f_add"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:steps"><span>${esc(t("mkd_f_more"))}</span></button></div></section>${[...this.d.offers].sort((a, b) => Number(a.state === "over") - Number(b.state === "over") || b.from - a.from).map(card).join("")}`;
+    return `${said}<section class="card"><h2>${esc(t("mkd_f_tab"))}</h2><p>${esc(t("mkd_f_note"))}</p><div class="ms-acts"><button type="button" class="primary inline" data-act="ms:f:open:new"><span>${esc(t("mkd_f_add"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:steps"><span>${esc(t("mkd_f_more"))}</span></button><button type="button" class="ghost inline" data-act="ms:f:open:goes"><span>${esc(t("mko_x_goes"))}</span></button></div></section>${[...this.d.offers].sort((a, b) => Number(a.state === "over") - Number(b.state === "over") || b.from - a.from).map(card).join("")}`;
   }
   private form(l: OdLook, off: string): string {
     const { t, esc } = l, o = this.offer(l), no = moProblem(o, this.d.items), k = this.kind, days = (n: number): string => new Intl.NumberFormat(l.lang, { style: "unit", unit: "day", unitDisplay: "long" }).format(n);
@@ -69,16 +71,24 @@ export class OfferDesk {
   private steps(l: OdLook, off: string): string {
     const { t, esc } = l; return `<section class="card" data-form><h2>${esc(t("mkd_f_more"))}</h2><label class="ms-field" for="odItem"><span>${esc(t("mk_which"))}</span><select class="text" id="odItem" data-in="ms:f:item" data-order="alpha">${this.d.items.map((x) => `<option value="${esc(x.id)}"${x.id === this.item ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label><p>${esc(`${t("mk_price")}: ${l.money(this.d.items.find((x) => x.id === this.item)?.price ?? 0, this.d.currency)}`)}</p><div class="of-phone">${this.grid.html(t, esc, "ms:f", this.tried ? this.bad : [])}</div><div class="ms-acts"><button type="button" class="primary inline" data-send data-act="ms:f:savesteps"${off}><span>${esc(t("mkd_o_save"))}</span></button></div></section>`;
   }
+  /** What goes well with one item: the shop chooses, up to the register's number. */
+  private goes(l: OdLook, off: string): string {
+    const { t, esc } = l, can = this.d.items.filter(moTakesPart), most = MARKET.helps.goes_most, full = this.mate.length >= most;
+    return `<section class="card" data-form><h2>${esc(t("mko_x_goes"))}</h2><p>${esc(t("mkd_x_how", { n: l.num(most) }))}</p><label class="ms-field" for="odItem"><span>${esc(t("mk_which"))}</span><select class="text" id="odItem" data-in="ms:f:item" data-order="alpha">${can.map((x) => `<option value="${esc(x.id)}"${x.id === this.item ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+      <fieldset class="ms-choose ms-many" data-order="alpha" data-label="span"><legend>${esc(t("mko_x_goes"))}</legend>${can.filter((x) => !mxGoesProblem(this.d.items, this.item, [x.id])).map((x) => `<label><input type="checkbox" data-act="toggle:ms:f:mate:${esc(x.id)}"${this.mate.includes(x.id) ? " checked" : full ? " disabled" : ""}><span data-names="off">${esc(x.name)}</span></label>`).join("")}</fieldset>
+      <div class="ms-acts"><button type="button" class="primary inline" data-send data-act="ms:f:savegoes"${off}><span>${esc(t("mkd_o_save"))}</span></button></div></section>`;
+  }
+  private pickGoes(id: string): void { this.item = id; this.mate = [...(this.d.items.find((x) => x.id === id)?.goes ?? [])]; }
   private show(id: string, l: OdLook): void {
     this.item = id; const x = this.d.items.find((y) => y.id === id), c: GridCol[] = [{ key: "from", label: "mkd_f_from", kind: "amount", eg: l.num(10) }, { key: "price", label: "mk_price", kind: "amount", eg: l.num(5) }]; this.grid = new DataGrid("ods", c, 0); this.bad = []; this.tried = false;
     this.grid.rows = [...(x?.steps ?? []).map((s) => ({ from: String(s.from), price: (s.price / 10 ** l.decimals).toFixed(l.decimals) })), { from: "", price: "" }];
   }
   /** Typing keeps what is typed; true for a choice in a list, which draws the page again. */
-  input(k: string, v: string): boolean { if (k === "item") { if (this.last) this.show(v, this.last); return true; } if (!this.grid.input(k, v)) this.typed[k] = v; this.taken = false; return false; }
+  input(k: string, v: string): boolean { if (k === "item") { if (this.open === "goes") this.pickGoes(v); else if (this.last) this.show(v, this.last); return true; } if (!this.grid.input(k, v)) this.typed[k] = v; this.taken = false; return false; }
   act(rest: string, l: OdLook): OdAsk | null {
     const [what = "", id = ""] = rest.split(":"), flip = (list: string[]): string[] => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]); if (this.grid.act(rest) >= 0) return null; if (what !== "see") this.seen = false;
     switch (what) {
-      case "open": this.open = id; this.told = null; this.tried = false; this.taken = false; if (id === "steps") this.show(this.item || this.d.items[0]!.id, l); else { this.typed = {}; this.skus = []; this.mate = []; this.some = false; this.days = 7; this.once = false; this.kind = "percent"; } return null;
+      case "open": this.open = id; this.told = null; this.tried = false; this.taken = false; if (id === "steps") this.show(this.item || this.d.items[0]!.id, l); else if (id === "goes") { const can = this.d.items.filter(moTakesPart); this.pickGoes(can.some((x) => x.id === this.item) ? this.item : can[0]?.id ?? ""); } else { this.typed = {}; this.skus = []; this.mate = []; this.some = false; this.days = 7; this.once = false; this.kind = "percent"; } return null;
       case "close": this.open = ""; this.told = null; return null;
       case "kind": this.kind = id as OdKind; this.tried = false; return null;
       case "some": this.some = id === "yes"; return null;
@@ -89,6 +99,7 @@ export class OfferDesk {
       case "see": this.tried = true; this.seen = true; return null;
       case "end": return l.online ? { what: "offer_end", id } : null;
       case "save": { this.tried = true; const offer = this.offer(l); return l.online && !moProblem(offer, this.d.items) ? { what: "offer", offer } : null; }
+      case "savegoes": return l.online && !mxGoesProblem(this.d.items, this.item, this.mate) ? { what: "goes", id: this.item, ids: [...this.mate] } : null;
       case "savesteps": {
         this.tried = true; const x = this.d.items.find((y) => y.id === this.item), rows = this.grid.filled(); if (!x) return null; if (rows.length) this.grid.rows = rows;
         const steps = rows.map((r) => ({ from: /^\d{1,6}$/.test((r["from"] ?? "").trim()) ? Number(r["from"]) : 0, price: l.parse(r["price"] ?? "") ?? 0 })); this.bad = steps.map((_, i) => (moStepsProblem(x.price, steps.slice(0, i + 1)) && !(i && moStepsProblem(x.price, steps.slice(0, i))) ? "mkd_f_e_step" : null));

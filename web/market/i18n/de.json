@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Annehmen",
   "mk_add": "In den Warenkorb",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Der Käufer wollte {weight}.",
   "mkd_weigh_save": "Gewicht speichern",
   "mkd_words_few": "Ein Wort erscheint erst nach {n} Besuchen.",
+  "mkd_x_how": "Wählen Sie bis zu {n} Artikel, die mit diesem gezeigt werden. Käufer können sie mit einem Tippen hinzufügen.",
   "mko_after": "Das Geschäft hebt den neuen Artikel für Sie auf. Sie bekommen ihn, sobald der alte im Geschäft ist.",
   "mko_ask": "Umtausch anfragen",
   "mko_capacity": "Fassungsvermögen",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Alles Gute zum Geburtstag, Amina!",
   "mko_w_wrap": "Geschenkverpackung",
   "mko_was": "Niedrigster Preis in den {n} Tagen davor: {price}",
+  "mko_x_all": "Alles in den Warenkorb",
+  "mko_x_back": "Zurück in den Warenkorb",
   "mko_x_blue": "Blau",
+  "mko_x_goes": "Passt gut dazu",
+  "mko_x_goes_by": "Vom Geschäft ausgewählt.",
+  "mko_x_later": "Für später speichern",
+  "mko_x_laters": "Für später gespeichert",
+  "mko_x_now": "Jetzt kaufen",
   "mko_x_shirt": "Baumwollhemd",
+  "mko_x_together": "Zusammen {price}",
   "mko_x_white": "Weiß"
  }
 }

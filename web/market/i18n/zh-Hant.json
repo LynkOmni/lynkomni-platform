@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入購物籃",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "買家要了 {weight}。",
   "mkd_weigh_save": "儲存重量",
   "mkd_words_few": "造訪達到 {n} 次後才會顯示該詞。",
+  "mkd_x_how": "請選擇最多 {n} 件與此商品一起展示的商品。買家點一下即可新增。",
   "mko_after": "店舖會為您保留新的一件。店舖收到舊的後，您就能拿到。",
   "mko_ask": "申請換貨",
   "mko_capacity": "容量",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "生日快樂，阿米娜！",
   "mko_w_wrap": "禮品包裝",
   "mko_was": "此前 {n} 天內的最低價：{price}",
+  "mko_x_all": "全部加入購物籃",
+  "mko_x_back": "放回購物籃",
   "mko_x_blue": "藍色",
+  "mko_x_goes": "適合搭配",
+  "mko_x_goes_by": "由店舖挑選。",
+  "mko_x_later": "留著以後買",
+  "mko_x_laters": "留著以後買的商品",
+  "mko_x_now": "立即購買",
   "mko_x_shirt": "棉襯衫",
+  "mko_x_together": "一起 {price}",
   "mko_x_white": "白色"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Adăugați în coș",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Cumpărătorul a cerut {weight}.",
   "mkd_weigh_save": "Salvați greutatea",
   "mkd_words_few": "Un cuvânt apare doar după {n} vizite.",
+  "mkd_x_how": "Alegeți până la {n} articole care să apară împreună cu acesta. Cumpărătorii le pot adăuga cu o atingere.",
   "mko_after": "Magazinul păstrează articolul nou pentru dumneavoastră. Îl primiți când cel vechi ajunge la magazin.",
   "mko_ask": "Cereți schimbul",
   "mko_capacity": "Capacitate",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "La mulți ani, Amina!",
   "mko_w_wrap": "Ambalaj de cadou",
   "mko_was": "Cel mai mic preț din cele {n} zile dinainte: {price}",
+  "mko_x_all": "Adăugați tot în coș",
+  "mko_x_back": "Puneți înapoi în coș",
   "mko_x_blue": "Albastru",
+  "mko_x_goes": "Se potrivește cu acesta",
+  "mko_x_goes_by": "Ales de magazin.",
+  "mko_x_later": "Păstrați pentru mai târziu",
+  "mko_x_laters": "Păstrate pentru mai târziu",
+  "mko_x_now": "Cumpărați acum",
   "mko_x_shirt": "Cămașă din bumbac",
+  "mko_x_together": "Împreună {price}",
   "mko_x_white": "Alb"
  }
 }

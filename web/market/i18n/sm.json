@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Talia",
   "mk_add": "Tuʻu i le ato",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Na talosaga le tagata faʻatau mo le {weight}.",
   "mkd_weigh_save": "Teu le mamafa",
   "mkd_words_few": "E faʻaalia se upu pe a maeʻa asiasiga e {n}.",
+  "mkd_x_how": "Filifili e oʻo i le {n} mea e faʻaalia faʻatasi ma lenei. E mafai e tagata faʻatau ona faʻaopoopo i le paʻi e tasi.",
   "mko_after": "E teu e le faleoloa le mea fou mo oe. E te maua pe a oʻo atu le mea tuai i le faleoloa.",
   "mko_ask": "Talosaga e fesuiaʻi",
   "mko_capacity": "Tele e ofi ai",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Manuia lou aso fanau, Amina!",
   "mko_w_wrap": "Afifiina o le meaalofa",
   "mko_was": "Tau aupito maualalo i aso e {n} na muamua atu: {price}",
+  "mko_x_all": "Faʻaopoopo uma i le ato",
+  "mko_x_back": "Toe tuʻu i le ato",
   "mko_x_blue": "Lanu moana",
+  "mko_x_goes": "E fetaui lelei ma lenei",
+  "mko_x_goes_by": "Na filifilia e le faleoloa.",
+  "mko_x_later": "Teu mo se taimi mulimuli ane",
+  "mko_x_laters": "Ua teu mo se taimi mulimuli ane",
+  "mko_x_now": "Faʻatau nei",
   "mko_x_shirt": "Ofutino vavae",
+  "mko_x_together": "Faʻatasi {price}",
   "mko_x_white": "Paʻepaʻe"
  }
 }

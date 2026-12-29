@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "De koper vroeg {weight}.",
   "mkd_weigh_save": "Gewicht opslaan",
   "mkd_words_few": "Een woord verschijnt pas na {n} bezoeken.",
+  "mkd_x_how": "Kies tot {n} artikelen om bij dit artikel te tonen. Kopers kunnen ze met één tik toevoegen.",
   "mko_after": "De winkel houdt het nieuwe artikel voor u apart. U krijgt het zodra de winkel het oude heeft.",
   "mko_ask": "Vraag om te ruilen",
   "mko_capacity": "Inhoud",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Gefeliciteerd met je verjaardag, Amina!",
   "mko_w_wrap": "Cadeauverpakking",
   "mko_was": "Laagste prijs in de {n} dagen ervoor: {price}",
+  "mko_x_all": "Alles in de winkelmand",
+  "mko_x_back": "Terug in de winkelmand",
   "mko_x_blue": "Blauw",
+  "mko_x_goes": "Past hier goed bij",
+  "mko_x_goes_by": "Gekozen door de winkel.",
+  "mko_x_later": "Bewaren voor later",
+  "mko_x_laters": "Bewaard voor later",
+  "mko_x_now": "Nu kopen",
   "mko_x_shirt": "Katoenen overhemd",
+  "mko_x_together": "Samen {price}",
   "mko_x_white": "Wit"
  }
 }

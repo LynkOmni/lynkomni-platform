@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Accepter",
   "mk_add": "Ajouter au panier",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "L’acheteur a demandé {weight}.",
   "mkd_weigh_save": "Enregistrer le poids",
   "mkd_words_few": "Un mot s'affiche seulement après {n} visites.",
+  "mkd_x_how": "Choisissez jusqu'à {n} articles à montrer avec celui-ci. Les acheteurs peuvent les ajouter en un geste.",
   "mko_after": "La boutique garde le nouvel article pour vous. Vous le recevez dès qu'elle a l'ancien.",
   "mko_ask": "Demander l'échange",
   "mko_capacity": "Contenance",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Joyeux anniversaire, Amina !",
   "mko_w_wrap": "Emballage cadeau",
   "mko_was": "Prix le plus bas des {n} jours précédents : {price}",
+  "mko_x_all": "Tout ajouter au panier",
+  "mko_x_back": "Remettre dans le panier",
   "mko_x_blue": "Bleu",
+  "mko_x_goes": "Va bien avec cet article",
+  "mko_x_goes_by": "Choisi par la boutique.",
+  "mko_x_later": "Garder pour plus tard",
+  "mko_x_laters": "Gardé pour plus tard",
+  "mko_x_now": "Acheter maintenant",
   "mko_x_shirt": "Chemise en coton",
+  "mko_x_together": "Ensemble {price}",
   "mko_x_white": "Blanc"
  }
 }

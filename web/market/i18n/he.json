@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "אישור",
   "mk_add": "הוספה לסל",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "הקונה ביקש {weight}.",
   "mkd_weigh_save": "שמירת המשקל",
   "mkd_words_few": "מילה מוצגת רק אחרי {n} ביקורים.",
+  "mkd_x_how": "אפשר לבחור עד {n} פריטים שיוצגו עם הפריט הזה. קונים יכולים להוסיף אותם בנגיעה אחת.",
   "mko_after": "החנות שומרת עבורך את הפריט החדש. מקבלים אותו ברגע שהישן מגיע לחנות.",
   "mko_ask": "בקשת החלפה",
   "mko_capacity": "קיבולת",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "יום הולדת שמח, אמינה!",
   "mko_w_wrap": "אריזת מתנה",
   "mko_was": "המחיר הנמוך ביותר ב-{n} הימים שלפני כן: {price}",
+  "mko_x_all": "הוספת הכול לסל",
+  "mko_x_back": "החזרה לסל",
   "mko_x_blue": "כחול",
+  "mko_x_goes": "מתאים יחד עם זה",
+  "mko_x_goes_by": "נבחר על ידי החנות.",
+  "mko_x_later": "לשמור לאחר כך",
+  "mko_x_laters": "נשמר לאחר כך",
+  "mko_x_now": "לקנות עכשיו",
   "mko_x_shirt": "חולצת כותנה",
+  "mko_x_together": "ביחד {price}",
   "mko_x_white": "לבן"
  }
 }

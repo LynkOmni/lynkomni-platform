@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Karɓa",
   "mk_add": "Saka a kwando",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Mai saye ya nemi {weight}.",
   "mkd_weigh_save": "Adana nauyin",
   "mkd_words_few": "Kalma tana bayyana ne kawai bayan ziyara {n}.",
+  "mkd_x_how": "Zaɓi kaya har {n} da za a nuna tare da wannan. Masu saya za su iya ƙara su da taɓawa ɗaya.",
   "mko_after": "Shagon yana ajiye muku sabon. Za ku samu da zarar tsohon ya isa shagon.",
   "mko_ask": "Nemi a musanya shi",
   "mko_capacity": "Yawan da yake ɗauka",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Barka da zagayowar ranar haihuwa, Amina!",
   "mko_w_wrap": "Naɗin kyauta",
   "mko_was": "Mafi ƙarancin farashi a kwanaki {n} da suka gabata: {price}",
+  "mko_x_all": "Ƙara duka a kwando",
+  "mko_x_back": "Mayar cikin kwando",
   "mko_x_blue": "Shuɗi",
+  "mko_x_goes": "Yana tafiya da wannan",
+  "mko_x_goes_by": "Shagon ne ya zaɓa.",
+  "mko_x_later": "Ajiye don gaba",
+  "mko_x_laters": "An ajiye don gaba",
+  "mko_x_now": "Saya yanzu",
   "mko_x_shirt": "Rigar auduga",
+  "mko_x_together": "Tare {price}",
   "mko_x_white": "Fari"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "قبول آهي",
   "mk_add": "ٽوڪري ۾ وجهو",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "خريدار {weight} گهريو هو.",
   "mkd_weigh_save": "وزن محفوظ ڪريو",
   "mkd_words_few": "ڪو لفظ {n} دورن کان پوءِ ئي ڏسجي ٿو.",
+  "mkd_x_how": "هن سان گڏ ڏيکارڻ لاءِ {n} تائين شيون چونڊيو. خريدار انهن کي هڪ ٽيپ سان شامل ڪري سگهن ٿا.",
   "mko_after": "دڪان نئون توهان لاءِ رکي ٿو. پراڻو دڪان تي پهچڻ سان اهو توهان کي ملندو.",
   "mko_ask": "مٽائڻ لاءِ چئو",
   "mko_capacity": "گنجائش",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "جنم ڏينهن مبارڪ، امينا!",
   "mko_w_wrap": "تحفي جي پيڪنگ",
   "mko_was": "ان کان اڳ جي {n} ڏينهن جي سڀ کان گهٽ قيمت: {price}",
+  "mko_x_all": "سڀ ٽوڪري ۾ وجهو",
+  "mko_x_back": "ٽوڪري ۾ واپس وجهو",
   "mko_x_blue": "نيرو",
+  "mko_x_goes": "هن سان سٺو لڳي ٿو",
+  "mko_x_goes_by": "دڪان چونڊيو آهي.",
+  "mko_x_later": "پوءِ لاءِ رکو",
+  "mko_x_laters": "پوءِ لاءِ رکيل",
+  "mko_x_now": "هاڻي خريد ڪريو",
   "mko_x_shirt": "ڪپهه جي قميص",
+  "mko_x_together": "گڏ {price}",
   "mko_x_white": "اڇو"
  }
 }

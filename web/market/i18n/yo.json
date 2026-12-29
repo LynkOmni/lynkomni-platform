@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Olùrà béèrè {weight}.",
   "mkd_weigh_save": "Fi ìwúwo pamọ́",
   "mkd_words_few": "Ọ̀rọ̀ kan máa ń hàn lẹ́yìn ìbẹ̀wò {n} nìkan.",
+  "mkd_x_how": "Ẹ yan ọjà bíi {n} láti fi hàn pẹ̀lú èyí. Àwọn olùrà á fi kún un nípa títẹ̀ ẹ́ lẹ́ẹ̀kan.",
   "mko_after": "Ilé ìtajà ń tọ́jú tuntun náà fún yín. Ẹ ó gbà á nígbà tí ti àtijọ́ bá dé ilé ìtajà.",
   "mko_ask": "Béèrè fún pààrọ̀",
   "mko_capacity": "Bí ó ṣe lè gbà tó",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Ẹ kú ọjọ́ ìbí, Amina!",
   "mko_w_wrap": "Dídi ẹ̀bùn",
   "mko_was": "Iye tó kéré jù ní ọjọ́ {n} tó ṣáájú: {price}",
+  "mko_x_all": "Fi gbogbo rẹ̀ sínú apẹ̀rẹ̀",
+  "mko_x_back": "Dá a padà sínú apẹ̀rẹ̀",
   "mko_x_blue": "Búlúù",
+  "mko_x_goes": "Ó bá èyí mu dáadáa",
+  "mko_x_goes_by": "Ilé ìtajà ló yàn án.",
+  "mko_x_later": "Fi pamọ́ fún ìgbà mìíràn",
+  "mko_x_laters": "Èyí tí a fi pamọ́ fún ìgbà mìíràn",
+  "mko_x_now": "Rà á báyìí",
   "mko_x_shirt": "Ṣẹ́ẹ̀tì òwú",
+  "mko_x_together": "Lápapọ̀ {price}",
   "mko_x_white": "Funfun"
  }
 }

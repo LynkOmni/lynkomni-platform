@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Elfogadom",
   "mk_add": "Kosárba teszem",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "A vásárló ennyit kért: {weight}.",
   "mkd_weigh_save": "Súly mentése",
   "mkd_words_few": "Egy szó csak {n} látogatás után jelenik meg.",
+  "mkd_x_how": "Válasszon legfeljebb {n} terméket, amely ezzel együtt jelenik meg. A vevők egy érintéssel hozzáadhatják őket.",
   "mko_after": "A bolt félreteszi Önnek az újat. Akkor kapja meg, amikor a régi megérkezett a boltba.",
   "mko_ask": "Csere kérése",
   "mko_capacity": "Űrtartalom",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Boldog születésnapot, Amina!",
   "mko_w_wrap": "Ajándékcsomagolás",
   "mko_was": "A legalacsonyabb ár az előző {n} napban: {price}",
+  "mko_x_all": "Mindet a kosárba",
+  "mko_x_back": "Vissza a kosárba",
   "mko_x_blue": "Kék",
+  "mko_x_goes": "Jól illik hozzá",
+  "mko_x_goes_by": "A bolt választotta.",
+  "mko_x_later": "Mentés későbbre",
+  "mko_x_laters": "Későbbre mentve",
+  "mko_x_now": "Vásárlás most",
   "mko_x_shirt": "Pamuting",
+  "mko_x_together": "Együtt {price}",
   "mko_x_white": "Fehér"
  }
 }

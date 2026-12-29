@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Prihvati",
   "mk_add": "Dodaj u korpu",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Kupac je tražio {weight}.",
   "mkd_weigh_save": "Sačuvaj težinu",
   "mkd_words_few": "Reč se prikazuje tek kada ima bar {n} poseta.",
+  "mkd_x_how": "Izaberite do {n} artikala koji se prikazuju uz ovaj. Kupci ih mogu dodati jednim dodirom.",
   "mko_after": "Prodavnica čuva novi artikal za vas. Dobijate ga čim stari stigne u prodavnicu.",
   "mko_ask": "Zatražite zamenu",
   "mko_capacity": "Zapremina",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Srećan rođendan, Amina!",
   "mko_w_wrap": "Pakovanje poklona",
   "mko_was": "Najniža cena u {n} dana pre toga: {price}",
+  "mko_x_all": "Dodajte sve u korpu",
+  "mko_x_back": "Vratite u korpu",
   "mko_x_blue": "Plava",
+  "mko_x_goes": "Dobro ide uz ovo",
+  "mko_x_goes_by": "Izabrala prodavnica.",
+  "mko_x_later": "Sačuvajte za kasnije",
+  "mko_x_laters": "Sačuvano za kasnije",
+  "mko_x_now": "Kupite odmah",
   "mko_x_shirt": "Pamučna košulja",
+  "mko_x_together": "Zajedno {price}",
   "mko_x_white": "Bela"
  }
 }

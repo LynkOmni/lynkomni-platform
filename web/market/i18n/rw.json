@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Emera",
   "mk_add": "Shyira mu gaseke",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Umuguzi yasabye {weight}.",
   "mkd_weigh_save": "Bika uburemere",
   "mkd_words_few": "Ijambo rigaragara gusa nyuma yo gusurwa inshuro {n}.",
+  "mkd_x_how": "Hitamo ibintu bitarenze {n} byerekanwa hamwe n'iki. Abaguzi bashobora kubyongeramo bakanze rimwe.",
   "mko_after": "Iduka ribika igishya ku bwawe. Uzagihabwa icya kera kigeze mu iduka.",
   "mko_ask": "Saba kukiguranisha",
   "mko_capacity": "Ubushobozi bwo kujyamo",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Isabukuru nziza, Amina!",
   "mko_w_wrap": "Gupfunyika impano",
   "mko_was": "Igiciro cyo hasi mu minsi {n} yabanje: {price}",
+  "mko_x_all": "Shyira byose mu gitebo",
+  "mko_x_back": "Subiza mu gitebo",
   "mko_x_blue": "Ubururu",
+  "mko_x_goes": "Bijyana neza n'iki",
+  "mko_x_goes_by": "Byahiswemo n'iduka.",
+  "mko_x_later": "Bika bya nyuma",
+  "mko_x_laters": "Byabikiwe nyuma",
+  "mko_x_now": "Gura ubu",
   "mko_x_shirt": "Ishati y'ipamba",
+  "mko_x_together": "Hamwe {price}",
   "mko_x_white": "Umweru"
  }
 }

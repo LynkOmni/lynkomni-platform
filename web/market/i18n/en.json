@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Add to basket",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "The buyer asked for {weight}.",
   "mkd_weigh_save": "Save the weight",
   "mkd_words_few": "A word shows only after {n} visits.",
+  "mkd_x_how": "Choose up to {n} items to show with this one. Buyers can add them with one tap.",
   "mko_after": "The shop keeps the new one for you. You get it once the shop has the old one.",
   "mko_ask": "Ask to exchange it",
   "mko_capacity": "Capacity",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Happy birthday, Amina!",
   "mko_w_wrap": "Gift wrapping",
   "mko_was": "Lowest price in the {n} days before: {price}",
+  "mko_x_all": "Add all to the basket",
+  "mko_x_back": "Put back in the basket",
   "mko_x_blue": "Blue",
+  "mko_x_goes": "Goes well with this",
+  "mko_x_goes_by": "Chosen by the shop.",
+  "mko_x_later": "Save for later",
+  "mko_x_laters": "Saved for later",
+  "mko_x_now": "Buy now",
   "mko_x_shirt": "Cotton shirt",
+  "mko_x_together": "Together {price}",
   "mko_x_white": "White"
  }
 }

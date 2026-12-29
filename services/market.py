@@ -96,7 +96,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True, **({"open": True} if X.kind_of(category) else {}),
              "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0, "facts": s.p.market_rules.facts(category, facts if facts is not None else (old or {}).get("facts") if old and old["category"] == category else None)}
         if old:
-            x.update({k: old[k] for k in ("stars_sum", "reviews", "fits", "group", "title", "pick", "steps") if k in old})          # a changed listing keeps what buyers said
+            x.update({k: old[k] for k in ("stars_sum", "reviews", "fits", "group", "title", "pick", "steps", "goes") if k in old})          # a changed listing keeps what buyers said
             x["prices"] = old.get("prices", []) if old["price"] == price else s._prices(old, _now(now))
         if x.get("steps") and MO.steps_problem(price, x["steps"]): x.pop("steps")              # a new price under them: prices for larger numbers would no longer be lower
         if not M.ways_of(x): raise ValueError("say how this item is received")

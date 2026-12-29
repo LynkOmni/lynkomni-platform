@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Accetta",
   "mk_add": "Aggiungi al cestino",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Il cliente ha chiesto {weight}.",
   "mkd_weigh_save": "Salvare il peso",
   "mkd_words_few": "Una parola appare solo dopo {n} visite.",
+  "mkd_x_how": "Scelga fino a {n} articoli da mostrare con questo. Gli acquirenti possono aggiungerli con un tocco.",
   "mko_after": "Il negozio tiene da parte il nuovo per Lei. Lo riceve appena il vecchio è in negozio.",
   "mko_ask": "Chieda il cambio",
   "mko_capacity": "Capacità",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Buon compleanno, Amina!",
   "mko_w_wrap": "Confezione regalo",
   "mko_was": "Prezzo più basso nei {n} giorni prima: {price}",
+  "mko_x_all": "Aggiunga tutto al carrello",
+  "mko_x_back": "Rimetta nel carrello",
   "mko_x_blue": "Blu",
+  "mko_x_goes": "Sta bene con questo",
+  "mko_x_goes_by": "Scelto dal negozio.",
+  "mko_x_later": "Salvi per dopo",
+  "mko_x_laters": "Salvati per dopo",
+  "mko_x_now": "Acquisti ora",
   "mko_x_shirt": "Camicia di cotone",
+  "mko_x_together": "Insieme {price}",
   "mko_x_white": "Bianco"
  }
 }

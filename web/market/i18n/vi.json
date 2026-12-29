@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Chấp nhận",
   "mk_add": "Thêm vào giỏ",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Người mua đã đặt {weight}.",
   "mkd_weigh_save": "Lưu cân nặng",
   "mkd_words_few": "Một từ chỉ hiện sau {n} lượt xem.",
+  "mkd_x_how": "Chọn tối đa {n} món để hiển thị cùng món này. Người mua có thể thêm bằng một lần chạm.",
   "mko_after": "Cửa hàng giữ món mới cho bạn. Bạn nhận được khi cửa hàng đã có món cũ.",
   "mko_ask": "Yêu cầu đổi",
   "mko_capacity": "Dung tích",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Chúc mừng sinh nhật, Amina!",
   "mko_w_wrap": "Gói quà",
   "mko_was": "Giá thấp nhất trong {n} ngày trước đó: {price}",
+  "mko_x_all": "Thêm tất cả vào giỏ",
+  "mko_x_back": "Đặt lại vào giỏ",
   "mko_x_blue": "Xanh dương",
+  "mko_x_goes": "Hợp với món này",
+  "mko_x_goes_by": "Do cửa hàng chọn.",
+  "mko_x_later": "Để mua sau",
+  "mko_x_laters": "Đã để mua sau",
+  "mko_x_now": "Mua ngay",
   "mko_x_shirt": "Áo sơ mi cotton",
+  "mko_x_together": "Cùng nhau {price}",
   "mko_x_white": "Trắng"
  }
 }

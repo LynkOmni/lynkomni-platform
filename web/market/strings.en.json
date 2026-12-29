@@ -651,5 +651,14 @@
  "mko_w_time": "Time",
  "mkd_w_closed": "Closed",
  "mkd_w_from": "From",
- "mkd_w_to": "To"
+ "mkd_w_to": "To",
+ "mko_x_goes": "Goes well with this",
+ "mko_x_goes_by": "Chosen by the shop.",
+ "mko_x_all": "Add all to the basket",
+ "mko_x_together": "Together {price}",
+ "mko_x_now": "Buy now",
+ "mko_x_later": "Save for later",
+ "mko_x_laters": "Saved for later",
+ "mko_x_back": "Put back in the basket",
+ "mkd_x_how": "Choose up to {n} items to show with this one. Buyers can add them with one tap."
 }

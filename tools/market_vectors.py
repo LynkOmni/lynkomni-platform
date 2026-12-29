@@ -203,6 +203,17 @@ def vectors():
     kl = {"damaged": "It came damaged", "wrong_item": "It is the wrong item", "missing_items": "Something is missing", "not_arrived": "It did not arrive"}
     hl = [{"listing": "a", "name": "Rice 5 kg"}, {"listing": "b", "name": "Headphones"}]
     out["help_report"] = {"lines": hl, "labels": kl, "cases": [{"text": s, "out": M.help_report(s, hl, list(kl), kl)} for s in ("The headphones came damaged", "The rice is missing", "I am not happy", "", "wrong and damaged", "The rice and the headphone are the wrong item")]}
+    from core import market_helps as MH
+    hg = [{"id": i, "name": n, "title": t, "group": g, "category": c, "shop": sh, "price": 100, "currency": "KES", "live": True, "in_stock": st, "listed": li} for i, n, t, g, c, sh, st, li in (
+        ("a", "Rice 5 kg", None, None, "pantry", "s", True, 1), ("b", "Red rice", None, None, "pantry", "s", True, 5), ("c", "Shirt (M, Blue)", "Shirt", "g", "fashion", "s", True, 2), ("d", "Shirt (L, Blue)", "Shirt", "g", "fashion", "s", True, 3),
+        ("e", "Rice cooker", None, None, "electronics", "z", False, 9), ("f", "RED RICE", None, None, "pantry", "z", True, 4), ("g", "มะพร้าวน้ำหอม", None, None, "pantry", "z", True, 4), ("h", "Ricé pudding", None, None, "pantry", "z", True, 2))]
+    hg = [{k: v for k, v in x.items() if v is not None} for x in hg]; hl2 = {"pantry": "Pantry", "fashion": "Fashion", "electronics": "Electronics"}
+    wine = next(c for c, x in M.MARKET["categories"].items() if x.get("rules")); own = [x for x in hg if x["shop"] == "s"] + [{**hg[0], "id": "w", "name": "Wine", "category": wine}]
+    pairs = [{**hg[0], "goes": ["b", "c", "e", "x", "f"]}, *hg[1:]]
+    out["helps"] = {"goods": hg, "labels": hl2, "own": own, "pairs": pairs,
+                    "suggest": [{"typed": q, "out": MH.suggest(hg, q, hl2)} for q in ("ri", "r", "", "rice re", "shirt", "pan", "พร้าว", "พ", "cooker", "fash", "!!", "e" * 200)],
+                    "problems": [{"item": i, "ids": x, "out": MH.goes_problem(own, i, x)} for i, x in (("a", ["b", "c"]), ("a", []), ("a", ["a"]), ("a", ["b", "b"]), ("c", ["d"]), ("a", ["z"]), ("q", []), ("a", ["w"]), ("w", ["a"]), ("a", ["b", "c", "d", "w", "a"]))],
+                    "goes": [{"item": i, "out": MH.goes(pairs, i)} for i in ("a", "b", "nobody")]}
     out["fewer"] = [{"n": n, "out": M.fewer(n)} for n in (0, 1, 4, 5)]
     return out
 

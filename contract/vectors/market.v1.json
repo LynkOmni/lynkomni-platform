@@ -28368,6 +28368,462 @@
    }
   ]
  },
+ "helps": {
+  "goods": [
+   {
+    "id": "a",
+    "name": "Rice 5 kg",
+    "category": "pantry",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1
+   },
+   {
+    "id": "b",
+    "name": "Red rice",
+    "category": "pantry",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 5
+   },
+   {
+    "id": "c",
+    "name": "Shirt (M, Blue)",
+    "title": "Shirt",
+    "group": "g",
+    "category": "fashion",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   },
+   {
+    "id": "d",
+    "name": "Shirt (L, Blue)",
+    "title": "Shirt",
+    "group": "g",
+    "category": "fashion",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 3
+   },
+   {
+    "id": "e",
+    "name": "Rice cooker",
+    "category": "electronics",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": false,
+    "listed": 9
+   },
+   {
+    "id": "f",
+    "name": "RED RICE",
+    "category": "pantry",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 4
+   },
+   {
+    "id": "g",
+    "name": "มะพร้าวน้ำหอม",
+    "category": "pantry",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 4
+   },
+   {
+    "id": "h",
+    "name": "Ricé pudding",
+    "category": "pantry",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   }
+  ],
+  "labels": {
+   "pantry": "Pantry",
+   "fashion": "Fashion",
+   "electronics": "Electronics"
+  },
+  "own": [
+   {
+    "id": "a",
+    "name": "Rice 5 kg",
+    "category": "pantry",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1
+   },
+   {
+    "id": "b",
+    "name": "Red rice",
+    "category": "pantry",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 5
+   },
+   {
+    "id": "c",
+    "name": "Shirt (M, Blue)",
+    "title": "Shirt",
+    "group": "g",
+    "category": "fashion",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   },
+   {
+    "id": "d",
+    "name": "Shirt (L, Blue)",
+    "title": "Shirt",
+    "group": "g",
+    "category": "fashion",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 3
+   },
+   {
+    "id": "w",
+    "name": "Wine",
+    "category": "alcohol",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1
+   }
+  ],
+  "pairs": [
+   {
+    "id": "a",
+    "name": "Rice 5 kg",
+    "category": "pantry",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1,
+    "goes": [
+     "b",
+     "c",
+     "e",
+     "x",
+     "f"
+    ]
+   },
+   {
+    "id": "b",
+    "name": "Red rice",
+    "category": "pantry",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 5
+   },
+   {
+    "id": "c",
+    "name": "Shirt (M, Blue)",
+    "title": "Shirt",
+    "group": "g",
+    "category": "fashion",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   },
+   {
+    "id": "d",
+    "name": "Shirt (L, Blue)",
+    "title": "Shirt",
+    "group": "g",
+    "category": "fashion",
+    "shop": "s",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 3
+   },
+   {
+    "id": "e",
+    "name": "Rice cooker",
+    "category": "electronics",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": false,
+    "listed": 9
+   },
+   {
+    "id": "f",
+    "name": "RED RICE",
+    "category": "pantry",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 4
+   },
+   {
+    "id": "g",
+    "name": "มะพร้าวน้ำหอม",
+    "category": "pantry",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 4
+   },
+   {
+    "id": "h",
+    "name": "Ricé pudding",
+    "category": "pantry",
+    "shop": "z",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   }
+  ],
+  "suggest": [
+   {
+    "typed": "ri",
+    "out": [
+     {
+      "kind": "item",
+      "id": "b",
+      "text": "Red rice"
+     },
+     {
+      "kind": "item",
+      "id": "h",
+      "text": "Ricé pudding"
+     },
+     {
+      "kind": "item",
+      "id": "a",
+      "text": "Rice 5 kg"
+     }
+    ]
+   },
+   {
+    "typed": "r",
+    "out": []
+   },
+   {
+    "typed": "",
+    "out": []
+   },
+   {
+    "typed": "rice re",
+    "out": [
+     {
+      "kind": "item",
+      "id": "b",
+      "text": "Red rice"
+     }
+    ]
+   },
+   {
+    "typed": "shirt",
+    "out": [
+     {
+      "kind": "item",
+      "id": "d",
+      "text": "Shirt"
+     }
+    ]
+   },
+   {
+    "typed": "pan",
+    "out": [
+     {
+      "kind": "category",
+      "id": "pantry",
+      "text": "Pantry"
+     }
+    ]
+   },
+   {
+    "typed": "พร้าว",
+    "out": [
+     {
+      "kind": "item",
+      "id": "g",
+      "text": "มะพร้าวน้ำหอม"
+     }
+    ]
+   },
+   {
+    "typed": "พ",
+    "out": [
+     {
+      "kind": "item",
+      "id": "g",
+      "text": "มะพร้าวน้ำหอม"
+     }
+    ]
+   },
+   {
+    "typed": "cooker",
+    "out": []
+   },
+   {
+    "typed": "fash",
+    "out": [
+     {
+      "kind": "category",
+      "id": "fashion",
+      "text": "Fashion"
+     }
+    ]
+   },
+   {
+    "typed": "!!",
+    "out": []
+   },
+   {
+    "typed": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "out": []
+   }
+  ],
+  "problems": [
+   {
+    "item": "a",
+    "ids": [
+     "b",
+     "c"
+    ],
+    "out": null
+   },
+   {
+    "item": "a",
+    "ids": [],
+    "out": null
+   },
+   {
+    "item": "a",
+    "ids": [
+     "a"
+    ],
+    "out": "same"
+   },
+   {
+    "item": "a",
+    "ids": [
+     "b",
+     "b"
+    ],
+    "out": "same"
+   },
+   {
+    "item": "c",
+    "ids": [
+     "d"
+    ],
+    "out": "same"
+   },
+   {
+    "item": "a",
+    "ids": [
+     "z"
+    ],
+    "out": "unknown"
+   },
+   {
+    "item": "q",
+    "ids": [],
+    "out": "unknown"
+   },
+   {
+    "item": "a",
+    "ids": [
+     "w"
+    ],
+    "out": "not_these"
+   },
+   {
+    "item": "w",
+    "ids": [
+     "a"
+    ],
+    "out": "not_these"
+   },
+   {
+    "item": "a",
+    "ids": [
+     "b",
+     "c",
+     "d",
+     "w",
+     "a"
+    ],
+    "out": "most"
+   }
+  ],
+  "goes": [
+   {
+    "item": "a",
+    "out": [
+     "b",
+     "c"
+    ]
+   },
+   {
+    "item": "b",
+    "out": []
+   },
+   {
+    "item": "nobody",
+    "out": []
+   }
+  ]
+ },
  "fewer": [
   {
    "n": 0,

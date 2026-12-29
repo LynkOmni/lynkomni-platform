@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Chaskiy",
   "mk_add": "Canastaman churay",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Rantiqqa {weight}ta mañarqan.",
   "mkd_weigh_save": "Llasayta waqaychay",
   "mkd_words_few": "Huk simiqa {n} watukuy qipallam rikurin.",
+  "mkd_x_how": "{n}kama kaqkunata akllay kaywan kuska rikuchinaykipaq. Rantiqkuna huk llamiyllawan yapanku.",
   "mko_after": "Qhatuqa musuqta waqaychapusunki. Mawk'a qhatuman chayaptin chaskinki.",
   "mko_ask": "Rantinakuyta mañakuy",
   "mko_capacity": "Hayk'a yaykunan",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "¡Kusi santuyki, Amina!",
   "mko_w_wrap": "Suñay p'istuy",
   "mko_was": "Ñawpaq {n} p'unchawkunapi aswan pisi chanin: {price}",
+  "mko_x_all": "Tukuyta canastaman churay",
+  "mko_x_back": "Canastaman kutichiy",
   "mko_x_blue": "Anqas",
+  "mko_x_goes": "Kaywan allin tupan",
+  "mko_x_goes_by": "Qhatu akllasqan.",
+  "mko_x_later": "Qhipapaq waqaychay",
+  "mko_x_laters": "Qhipapaq waqaychasqa",
+  "mko_x_now": "Kunan rantiy",
   "mko_x_shirt": "Utkumanta kamisa",
+  "mko_x_together": "Kuska {price}",
   "mko_x_white": "Yuraq"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "ተቀበል",
   "mk_add": "ወደ ቅርጫት ጨምር",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "ገዢው {weight} ጠይቋል።",
   "mkd_weigh_save": "ክብደቱን አስቀምጥ",
   "mkd_words_few": "አንድ ቃል የሚታየው ከ{n} ጉብኝቶች በኋላ ብቻ ነው።",
+  "mkd_x_how": "ከዚህ ዕቃ ጋር የሚታዩ እስከ {n} ዕቃዎች ይምረጡ። ገዢዎች በአንድ ንክኪ ሊያክሏቸው ይችላሉ።",
   "mko_after": "ሱቁ አዲሱን ለእርስዎ ያስቀምጣል። አሮጌው ሱቁ ሲደርስ ያገኙታል።",
   "mko_ask": "እንዲቀየር ይጠይቁ",
   "mko_capacity": "የመያዝ አቅም",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "መልካም ልደት፣ አሚና!",
   "mko_w_wrap": "የስጦታ መጠቅለያ",
   "mko_was": "ከዚያ በፊት በነበሩት {n} ቀናት ዝቅተኛው ዋጋ፦ {price}",
+  "mko_x_all": "ሁሉንም ወደ ቅርጫት ያክሉ",
+  "mko_x_back": "ወደ ቅርጫት ይመልሱ",
   "mko_x_blue": "ሰማያዊ",
+  "mko_x_goes": "ከዚህ ጋር የሚስማማ",
+  "mko_x_goes_by": "በሱቁ የተመረጠ።",
+  "mko_x_later": "ለበኋላ ያስቀምጡ",
+  "mko_x_laters": "ለበኋላ የተቀመጡ",
+  "mko_x_now": "አሁን ይግዙ",
   "mko_x_shirt": "የጥጥ ሸሚዝ",
+  "mko_x_together": "በአንድ ላይ {price}",
   "mko_x_white": "ነጭ"
  }
 }

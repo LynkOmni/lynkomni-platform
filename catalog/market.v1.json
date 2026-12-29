@@ -136,6 +136,14 @@
  },
  "wishes": {"note": "What a buyer may add to an order, and changing one (LynkMarket options, piece 5). A day and time is only one the shop really offers, in the shop's own clock. A gift says so to the shop, carries the buyer's own words and never a price; wrapping costs what the shop says, shown in the full amount. A note goes to the shop and is deleted with the order's address; a note for who brings it lives with the address (catalog/my-data.v1.json). Somebody else receives an order with a link of their own (catalog/track-links.v1.json), so no name or number of theirs is ever asked. An order changes only until the shop accepts it; the new amount is shown and asked again; one paid online never becomes dearer, and what is less goes back at once.",
   "note_longest": 200, "gift_longest": 200, "slot_minutes": [30, 60, 120, 240], "days_ahead": [1, 3, 7, 14], "hours_most": 3, "per_slot_most": 500, "away_longest_days": 90, "away_ahead_days": 365, "change_steps": ["placed"], "delete_after_end_days": 14},
+ "helps": {
+  "note": "The smaller helps while shopping (LynkMarket options, piece 4). Words suggested while a person types come only from what is on sale and in stock and from the open categories; nothing typed is kept and no shop pays to be there. What goes well together is said by the shop itself, never worked out from what people bought. Saved for later and buying now live on the person's own device, beside the basket; the full amount is always shown before paying.",
+  "suggest_most": 6,
+  "suggest_categories": 2,
+  "suggest_from_letters": 2,
+  "goes_most": 4,
+  "later_most": 50
+ },
  "talk": {"note": "Reading reviews and public questions on an item (LynkMarket options, piece 3). The stars are always shown spread out, every review counts alike and no order hides a low one. A question is public and nobody sees who asked. Only the shop and people who received the item can answer, each once for a question; an answer says which of the two it is, never who. A contact detail or a link is refused before it is kept. The shop can report a question, never remove one: a person at LynkOmni decides, only for a stated reason. Whoever asked hears of the answer only when they ticked it.",
   "sorts": ["newest", "highest", "lowest"], "first": 3, "question": {"shortest": 5, "longest": 300, "a_day": 5}, "answer": {"longest": 500}, "report_reasons": ["contact_details", "insult", "not_about_the_item", "against_the_law"]},
  "regular": {

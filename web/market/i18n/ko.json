@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "수락",
   "mk_add": "바구니에 담기",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "구매자가 {weight}를 요청했습니다.",
   "mkd_weigh_save": "무게 저장",
   "mkd_words_few": "단어는 방문 {n}회 이후에만 표시됩니다.",
+  "mkd_x_how": "이 상품과 함께 보여 줄 상품을 {n}개까지 고르세요. 구매자는 한 번 눌러 담을 수 있습니다.",
   "mko_after": "가게가 새 상품을 보관해 둡니다. 이전 상품이 가게에 도착하면 받으실 수 있습니다.",
   "mko_ask": "교환 요청하기",
   "mko_capacity": "용량",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "생일 축하해요, 아미나!",
   "mko_w_wrap": "선물 포장",
   "mko_was": "그 전 {n}일 동안의 최저 가격: {price}",
+  "mko_x_all": "모두 장바구니에 담기",
+  "mko_x_back": "장바구니에 다시 담기",
   "mko_x_blue": "파랑",
+  "mko_x_goes": "함께 사면 좋은 상품",
+  "mko_x_goes_by": "가게가 골랐습니다.",
+  "mko_x_later": "나중에 사기",
+  "mko_x_laters": "나중에 살 상품",
+  "mko_x_now": "지금 구매",
   "mko_x_shirt": "면 셔츠",
+  "mko_x_together": "함께 {price}",
   "mko_x_white": "흰색"
  }
 }

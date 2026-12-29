@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Kabul et",
   "mk_add": "Sepete ekle",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Alıcı {weight} istedi.",
   "mkd_weigh_save": "Ağırlığı kaydet",
   "mkd_words_few": "Bir kelime ancak {n} ziyaretten sonra görünür.",
+  "mkd_x_how": "Bununla birlikte gösterilecek en fazla {n} ürün seçin. Alıcılar bunları tek dokunuşla ekleyebilir.",
   "mko_after": "Mağaza yeni ürünü sizin için ayırır. Eskisi mağazaya ulaşınca onu alırsınız.",
   "mko_ask": "Değişim isteyin",
   "mko_capacity": "Kapasite",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Doğum günün kutlu olsun, Amina!",
   "mko_w_wrap": "Hediye paketi",
   "mko_was": "Önceki {n} gündeki en düşük fiyat: {price}",
+  "mko_x_all": "Hepsini sepete ekleyin",
+  "mko_x_back": "Sepete geri koyun",
   "mko_x_blue": "Mavi",
+  "mko_x_goes": "Bununla iyi gider",
+  "mko_x_goes_by": "Mağaza seçti.",
+  "mko_x_later": "Sonrası için saklayın",
+  "mko_x_laters": "Sonrası için saklananlar",
+  "mko_x_now": "Hemen satın alın",
   "mko_x_shirt": "Pamuklu gömlek",
+  "mko_x_together": "Birlikte {price}",
   "mko_x_white": "Beyaz"
  }
 }

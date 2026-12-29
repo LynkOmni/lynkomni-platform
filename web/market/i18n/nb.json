@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Legg i kurven",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Kjøperen ba om {weight}.",
   "mkd_weigh_save": "Lagre vekten",
   "mkd_words_few": "Et ord vises først etter {n} besøk.",
+  "mkd_x_how": "Velg opptil {n} varer som vises sammen med denne. Kjøpere kan legge dem til med ett trykk.",
   "mko_after": "Butikken holder av den nye til deg. Du får den når den gamle er hos butikken.",
   "mko_ask": "Be om bytte",
   "mko_capacity": "Rominnhold",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Gratulerer med dagen, Amina!",
   "mko_w_wrap": "Gaveinnpakking",
   "mko_was": "Laveste pris de {n} dagene før: {price}",
+  "mko_x_all": "Legg alt i kurven",
+  "mko_x_back": "Legg tilbake i kurven",
   "mko_x_blue": "Blå",
+  "mko_x_goes": "Passer godt til dette",
+  "mko_x_goes_by": "Valgt av butikken.",
+  "mko_x_later": "Spar til senere",
+  "mko_x_laters": "Spart til senere",
+  "mko_x_now": "Kjøp nå",
   "mko_x_shirt": "Bomullsskjorte",
+  "mko_x_together": "Sammen {price}",
   "mko_x_white": "Hvit"
  }
 }

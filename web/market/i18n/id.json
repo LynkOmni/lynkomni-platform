@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke keranjang",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Pembeli meminta {weight}.",
   "mkd_weigh_save": "Simpan beratnya",
   "mkd_words_few": "Sebuah kata muncul hanya setelah {n} kunjungan.",
+  "mkd_x_how": "Pilih hingga {n} barang untuk ditampilkan dengan barang ini. Pembeli dapat menambahkannya dengan sekali ketuk.",
   "mko_after": "Toko menyimpan barang baru untuk Anda. Anda menerimanya setelah barang lama sampai di toko.",
   "mko_ask": "Minta tukar",
   "mko_capacity": "Kapasitas",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Selamat ulang tahun, Amina!",
   "mko_w_wrap": "Bungkus kado",
   "mko_was": "Harga terendah dalam {n} hari sebelumnya: {price}",
+  "mko_x_all": "Masukkan semua ke keranjang",
+  "mko_x_back": "Kembalikan ke keranjang",
   "mko_x_blue": "Biru",
+  "mko_x_goes": "Cocok dengan ini",
+  "mko_x_goes_by": "Dipilih oleh toko.",
+  "mko_x_later": "Simpan untuk nanti",
+  "mko_x_laters": "Disimpan untuk nanti",
+  "mko_x_now": "Beli sekarang",
   "mko_x_shirt": "Kemeja katun",
+  "mko_x_together": "Bersama {price}",
   "mko_x_white": "Putih"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "eef65658d2863b1d0b1a1c977c5233a2c925f9968723d94d29e26e5a5d732db5",
+ "source_sha256": "809dc6ea4cbd8a7e7eae044eab42bd0e78e3a3d99d5f6045bc1b35ccbdd7c5d6",
  "texts": {
   "mk_accept": "Kubali",
   "mk_add": "Weka kwenye kikapu",
@@ -557,6 +557,7 @@
   "mkd_weigh_how": "Mnunuzi aliomba {weight}.",
   "mkd_weigh_save": "Hifadhi uzito",
   "mkd_words_few": "Neno huonekana baada ya matembezi {n} tu.",
+  "mkd_x_how": "Chagua hadi bidhaa {n} za kuonyesha pamoja na hii. Wanunuzi wanaweza kuziongeza kwa mguso mmoja.",
   "mko_after": "Duka linakuwekea mpya. Utaipata ile ya zamani ikifika dukani.",
   "mko_ask": "Omba kubadilisha",
   "mko_capacity": "Ujazo",
@@ -656,8 +657,16 @@
   "mko_w_words_eg": "Heri ya siku ya kuzaliwa, Amina!",
   "mko_w_wrap": "Kufunga zawadi",
   "mko_was": "Bei ya chini zaidi katika siku {n} kabla ya hapo: {price}",
+  "mko_x_all": "Ongeza zote kwenye kikapu",
+  "mko_x_back": "Rudisha kwenye kikapu",
   "mko_x_blue": "Buluu",
+  "mko_x_goes": "Inaendana vizuri na hii",
+  "mko_x_goes_by": "Imechaguliwa na duka.",
+  "mko_x_later": "Hifadhi kwa baadaye",
+  "mko_x_laters": "Zilizohifadhiwa kwa baadaye",
+  "mko_x_now": "Nunua sasa",
   "mko_x_shirt": "Shati la pamba",
+  "mko_x_together": "Pamoja {price}",
   "mko_x_white": "Nyeupe"
  }
 }
