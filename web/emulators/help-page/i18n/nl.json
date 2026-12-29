@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Vertaling",
   "hlp_size": "Schermgrootte",
@@ -172,6 +172,7 @@
   "owp_thanks": "Dank u.",
   "owp_yes": "Ja",
   "owp_you": "Wacht op u",
+  "pt_pkind_news": "Nieuws",
   "sow_behind": "Deze helpdesk is van {name}.",
   "sow_e_colour": "Dit is geen kleurcode. Typ # en zes letters of cijfers.",
   "sow_e_plan": "Dit hoort bij een hoger abonnement.",

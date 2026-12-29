@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "번역",
   "gw_slug": "웹 주소",
@@ -548,6 +548,7 @@
   "ows_on": "자체 웹 주소가 켜져 있습니다.",
   "ows_type": "유형",
   "ows_value": "값",
+  "pt_pkind_news": "소식",
   "pv_free": "무료",
   "pv_max": "맥스",
   "pv_plus": "플러스",
@@ -694,6 +695,7 @@
   "sup_text_hint": "업데이트 후 영수증 프린터가 멈췄습니다",
   "sup_text_missing": "먼저 무슨 일이 있었는지 쓰세요.",
   "sv_withdraw": "동의 철회",
-  "title": "내 비즈니스의 고객 지원 센터"
+  "title": "내 비즈니스의 고객 지원 센터",
+  "wf_col_checklist": "단계 목록"
  }
 }

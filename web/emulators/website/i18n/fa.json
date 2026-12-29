@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni به شما کمک می‌کند کسب‌وکار، پول و زندگی‌تان را از یک برنامه اداره کنید، آنلاین یا آفلاین. ساخت CruxOmni Group.",
   "seo_desc_www-about-facts": "هر عدد این صفحه از سوابق خود ما آمده است. می‌توانید از این صفحه نقل کنید.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "حریم خصوصی",
   "ws_ck_follows": "همراه شماست",
   "ws_ck_gpc": "اگر مرورگرتان Global Privacy Control بفرستد، LynkOmni آن را نه حساب می‌کند.",
+  "ws_ck_help_ticks": "گام‌هایی که در مقاله‌های راهنما علامت زده‌اید",
   "ws_ck_how_long": "چه مدت",
   "ws_ck_keep_30_days": "30 روز، با هر ورود تمدید می‌شود",
   "ws_ck_keep_until_accepted": "تا رسیدن به LynkOmni",

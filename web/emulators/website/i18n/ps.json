@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni له تاسو سره مرسته کوي چې خپله سوداګري، پیسې او ژوند له یوه اپلیکیشن څخه اداره کړئ، آنلاین وي که آفلاین. د CruxOmni Group جوړ کړی.",
   "seo_desc_www-about-facts": "د دې پاڼې هر شمېر زموږ له خپلو ثبتونو راځي. تاسو د دې پاڼې حواله ورکولی شئ.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "محرمیت",
   "ws_ck_follows": "درپسې ځي",
   "ws_ck_gpc": "که ستاسو براوزر Global Privacy Control ولېږي، LynkOmni یې نه ګڼي.",
+  "ws_ck_help_ticks": "هغه ګامونه چې تاسو د مرستې په لیکنو کې نښه کړي دي",
   "ws_ck_how_long": "څومره موده",
   "ws_ck_keep_30_days": "30 ورځې، په هر ننوتلو نوي کېږي",
   "ws_ck_keep_until_accepted": "تر هغه چې LynkOmni ته ورسېږي",

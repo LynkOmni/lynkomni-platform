@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "الترجمة",
   "hlp_size": "حجم الشاشة",
@@ -172,6 +172,7 @@
   "owp_thanks": "شكرًا.",
   "owp_yes": "نعم",
   "owp_you": "بانتظارك",
+  "pt_pkind_news": "خبر",
   "sow_behind": "مكتب المساعدة هذا يخص {name}.",
   "sow_e_colour": "هذا ليس رمز لون. اكتب # ثم ستة أحرف أو أرقام.",
   "sow_e_plan": "هذا متاح مع خطة أعلى.",

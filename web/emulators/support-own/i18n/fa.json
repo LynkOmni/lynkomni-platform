@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "ترجمه",
   "gw_slug": "نشانی وب",
@@ -548,6 +548,7 @@
   "ows_on": "نشانی وب خودتان فعال است.",
   "ows_type": "نوع",
   "ows_value": "مقدار",
+  "pt_pkind_news": "خبر",
   "pv_free": "رایگان",
   "pv_max": "مکس",
   "pv_plus": "پلاس",
@@ -694,6 +695,7 @@
   "sup_text_hint": "چاپگر رسید پس از به‌روزرسانی از کار افتاد",
   "sup_text_missing": "نخست بنویسید چه شد.",
   "sv_withdraw": "پس گرفتن رضایت",
-  "title": "میز راهنمایی کسب‌وکار شما"
+  "title": "میز راهنمایی کسب‌وکار شما",
+  "wf_col_checklist": "فهرست مراحل"
  }
 }

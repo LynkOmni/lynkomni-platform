@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "تەرجىمە",
   "hlp_size": "ئېكران چوڭلۇقى",
@@ -172,6 +172,7 @@
   "owp_thanks": "رەھمەت.",
   "owp_yes": "ھەئە",
   "owp_you": "سىزنى كۈتۈۋاتىدۇ",
+  "pt_pkind_news": "خەۋەر",
   "sow_behind": "بۇ ياردەم بۆلۈمى {name} غا تەۋە.",
   "sow_e_colour": "بۇ رەڭ كودى ئەمەس. # ۋە ئالتە ھەرپ ياكى رەقەم يېزىڭ.",
   "sow_e_plan": "بۇ يۇقىرىراق پىلان بىلەن كېلىدۇ.",

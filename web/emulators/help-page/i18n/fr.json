@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Traduction",
   "hlp_size": "Taille de l'écran",
@@ -172,6 +172,7 @@
   "owp_thanks": "Merci.",
   "owp_yes": "Oui",
   "owp_you": "En attente de votre réponse",
+  "pt_pkind_news": "Actualité",
   "sow_behind": "Ce service d'aide appartient à {name}.",
   "sow_e_colour": "Ce n'est pas un code couleur. Tapez # puis six lettres ou chiffres.",
   "sow_e_plan": "Ceci vient avec une formule supérieure.",

@@ -51,7 +51,7 @@ export interface OhReady { id: string; title: string; text: Record<string, strin
 export interface OhDoes { then: "" | "for_customer" | "solve"; kind: string }
 export type OhMany = "solve" | "wait" | "urgent" | "not_urgent" | "kind" | "label" | "pass";
 export interface OhManyRes { ok: boolean; why?: OhWhy; limit?: number; done?: string[]; left?: { id: string; why: OhWhy }[] }
-export interface OhArticle { id: string; title: Record<string, string>; text: Record<string, string>; live: boolean; by: string; yes: number; no: number; /** Since when these words are the ones. */ at?: number; /** New, and waits for somebody else's yes (Max). */ wait?: true; /** Changed words that wait while customers read the old ones. */ next?: OhWords; /** Older words, the newest first. */ was?: (OhWords & { at: number })[]; /** The day it shows by itself. */ from?: number; section?: string; pics?: OhPicture[]; pics_n?: number }
+export interface OhArticle { id: string; title: Record<string, string>; text: Record<string, string>; live: boolean; by: string; yes: number; no: number; /** Since when these words are the ones. */ at?: number; /** New, and waits for somebody else's yes (Max). */ wait?: true; /** Changed words that wait while customers read the old ones. */ next?: OhWords; /** Older words, the newest first. */ was?: (OhWords & { at: number })[]; /** The day it shows by itself. */ from?: number; /** It is news since then: at the top of the help page for some days. */ news?: number; section?: string; pics?: OhPicture[]; pics_n?: number }
 /** A picture inside an article, placed by [[n]] in its words. */
 export interface OhPicture { n: number; id: string; shows: Record<string, string> }
 export interface OhWords { title: Record<string, string>; text: Record<string, string>; by: string }
@@ -216,6 +216,9 @@ export class OwnHelpDesk {
     const a = this.articles.find((y) => y.id === id); if (!a) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (day === 0) { delete a.from; return { ok: true, id }; } if (a.live) return { ok: false, why: "step" };
     if (!Number.isInteger(day) || day <= at || day > at + OH.articles.plan_days * 1440) return { ok: false, why: "time" }; a.from = day; this.did(by, "article_planned", id, at); return { ok: true, id };
   }
+  /** An article that is news stands at the top of the help page for some days, counted from when customers can read it. */
+  setNews(by: string, id: string, on: boolean, at: number): OhRes { const a = this.articles.find((y) => y.id === id); if (!a) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (!on) delete a.news; else a.news ??= at; return { ok: true, id }; }
+  newsNow(at: number): string[] { return this.articles.filter((a) => a.live && a.news !== undefined && at < a.news + OH.articles.news_days * 1440).map((a, i) => ({ a, i })).sort((x, y) => y.a.news! - x.a.news! || y.i - x.i).slice(0, OH.articles.news_max).map((x) => x.a.id); }
   /** Which section of the help page it stands in; "" for none. */
   fileArticle(by: string, id: string, section: string, _at: number): OhRes { const a = this.articles.find((y) => y.id === id); if (!a || (section && !this.sections.some((x) => x.id === section))) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; delete a.section; if (section) a.section = section; return { ok: true, id }; }
   /** A picture inside an article; its words place it with [[number]]. shows: what it shows, for who cannot see it. */
@@ -336,7 +339,7 @@ export class OwnHelpDesk {
     if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (!Object.values(x.title).some((v) => v.trim()) || !Object.values(x.text).some((v) => v.trim())) return { ok: false, why: "empty" }; const f = this.full("articles", this.articles.length); if (f) return f;
     const id = this.id("p"), wait = spHas(this.tier, "answer_approval"); this.articles.push({ id, title: { ...x.title }, text: { ...x.text }, live: x.live && !wait, by, yes: 0, no: 0, at, ...(wait ? { wait: true as const } : {}) }); this.did(by, "article_added", id, at); return { ok: true, id };
   }
-  showArticle(by: string, id: string, live: boolean, at: number): OhRes { const a = this.articles.find((x) => x.id === id); if (!a) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (live && a.wait) return { ok: false, why: "not_approved" }; delete a.from; a.live = live; this.did(by, live ? "article_shown" : "article_hidden", id, at); return { ok: true, id }; }
+  showArticle(by: string, id: string, live: boolean, at: number): OhRes { const a = this.articles.find((x) => x.id === id); if (!a) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (live && a.wait) return { ok: false, why: "not_approved" }; delete a.from; if (live && !a.live && a.news !== undefined) a.news = at; a.live = live; this.did(by, live ? "article_shown" : "article_hidden", id, at); return { ok: true, id }; }
   helped(id: string, yes: boolean): void { const a = this.articles.find((x) => x.id === id && x.live); if (a) { if (yes) a.yes++; else a.no++; } }
   /** Articles on the business's help page that speak of the same thing, best first; only shown ones, at most three. */
   search(text: string, lang: string): OhArticle[] {
@@ -737,7 +740,7 @@ export class OwnHelpDesk {
   tick(at: number): string[] {
     const out: string[] = [], gone = (t: OhTicket): void => { if (t.step === "with_helper" && t.helper && !this.person(t.helper)?.online) this.free(t, at, "helper_away"); };
     for (const p of this.people) if (p.lost !== undefined && at - p.lost > OH.away.grace_minutes) this.handOn(p, at, "helper_lost");
-    for (const a of this.articles) if (a.from !== undefined && at >= a.from && !a.wait) { delete a.from; a.live = true; this.did("desk", "article_shown", a.id, at); }
+    for (const a of this.articles) if (a.from !== undefined && at >= a.from && !a.wait) { delete a.from; a.live = true; if (a.news !== undefined) a.news = at; this.did("desk", "article_shown", a.id, at); }
     for (const t of this.tickets) if (t.aside !== undefined && at >= t.aside) { delete t.aside; t.steps.push({ at, by: "desk", what: "aside_over" }); }
     for (const t of this.tickets) if (t.step === "for_customer") this.run(t, "quiet", at);
     for (const t of this.tickets) if (t.word && !t.word.told && this.isOpen(t) && this.wordNear(t, at)) { t.word.told = true; this.told.push({ id: t.id, why: "late" }); gone(t); out.push(t.id); }

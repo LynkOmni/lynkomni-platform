@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "Bản dịch",
   "gw_slug": "Địa chỉ web",
@@ -548,6 +548,7 @@
   "ows_on": "Địa chỉ web riêng của bạn đang bật.",
   "ows_type": "Loại",
   "ows_value": "Giá trị",
+  "pt_pkind_news": "Tin tức",
   "pv_free": "Miễn phí",
   "pv_max": "Max",
   "pv_plus": "Plus",
@@ -694,6 +695,7 @@
   "sup_text_hint": "Máy in hóa đơn ngừng chạy sau khi cập nhật",
   "sup_text_missing": "Trước tiên hãy viết chuyện gì đã xảy ra.",
   "sv_withdraw": "Rút lại đồng ý",
-  "title": "Bộ phận hỗ trợ của doanh nghiệp bạn"
+  "title": "Bộ phận hỗ trợ của doanh nghiệp bạn",
+  "wf_col_checklist": "Danh sách việc"
  }
 }

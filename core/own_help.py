@@ -448,6 +448,17 @@ class OwnHelp:
         if a["live"]: return no("step")
         if not isinstance(day, int) or isinstance(day, bool) or not at < day <= at + R["articles"]["plan_days"] * 1440: return no("time")
         a["from"] = day; s._did(by, "article_planned", id_, at); return yes(id_)
+    def set_news(s, by, id_, on, at):
+        """An article that is news stands at the top of the help page for some days, counted from when customers can read it."""
+        a = s._in(s.articles, id_)
+        if not a: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        if on: a.setdefault("news", at)
+        else: a.pop("news", None)
+        return yes(id_)
+    def news_now(s, at):
+        x = [(a["news"], i, a["id"]) for i, a in enumerate(s.articles) if a["live"] and "news" in a and at < a["news"] + R["articles"]["news_days"] * 1440]
+        return [i for _, _, i in sorted(x, reverse=True)[:R["articles"]["news_max"]]]
     def file_article(s, by, id_, section, at):
         """Which section of the help page it stands in; "" for none."""
         a = s._in(s.articles, id_)
@@ -516,7 +527,9 @@ class OwnHelp:
         if not a: return no("not_found")
         if not s.may(by, "set_up"): return no("rights")
         if live and a.get("wait"): return no("not_approved")
-        a.pop("from", None); a["live"] = live; s._did(by, "article_shown" if live else "article_hidden", id_, at); return yes(id_)
+        a.pop("from", None)
+        if live and not a["live"] and "news" in a: a["news"] = at
+        a["live"] = live; s._did(by, "article_shown" if live else "article_hidden", id_, at); return yes(id_)
 
     def helped(s, id_, good):
         a = s._in(s.articles, id_)
@@ -1313,7 +1326,7 @@ class OwnHelp:
         for p in s.people:
             if "lost" in p and at - p["lost"] > R["away"]["grace_minutes"]: s._hand_on(p, at, "helper_lost")
         for a in s.articles:
-            if "from" in a and at >= a["from"] and not a.get("wait"): del a["from"]; a["live"] = True; s._did("desk", "article_shown", a["id"], at)
+            if "from" in a and at >= a["from"] and not a.get("wait"): del a["from"]; a["live"] = True; a.update({"news": at} if "news" in a else {}); s._did("desk", "article_shown", a["id"], at)
         for t in s.tickets:
             if "aside" in t and at >= t["aside"]: del t["aside"]; t["steps"].append({"at": at, "by": "desk", "what": "aside_over"})
         for t in s.tickets:

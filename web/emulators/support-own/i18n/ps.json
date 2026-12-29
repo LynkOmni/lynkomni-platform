@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "ژباړه",
   "gw_slug": "وېب پته",
@@ -548,6 +548,7 @@
   "ows_on": "ستاسو خپله وېب پته فعاله ده.",
   "ows_type": "ډول",
   "ows_value": "ارزښت",
+  "pt_pkind_news": "خبر",
   "pv_free": "وړیا",
   "pv_max": "مکس",
   "pv_plus": "پلس",
@@ -694,6 +695,7 @@
   "sup_text_hint": "د رسید چاپګر له نوي کولو وروسته ودرېد",
   "sup_text_missing": "لومړی ولیکئ چې څه وشول.",
   "sv_withdraw": "رضایت بیرته اخیستل",
-  "title": "ستاسو د کاروبار د مرستې مېز"
+  "title": "ستاسو د کاروبار د مرستې مېز",
+  "wf_col_checklist": "د ګامونو لړلیک"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni ช่วยให้คุณจัดการธุรกิจ การเงิน และชีวิตได้จากแอปเดียว ทั้งออนไลน์และออฟไลน์ สร้างโดย CruxOmni Group",
   "seo_desc_www-about-facts": "ตัวเลขทุกตัวในหน้านี้มาจากบันทึกของเราเอง คุณอ้างอิงหน้านี้ได้",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "ความเป็นส่วนตัว",
   "ws_ck_follows": "ไปกับคุณ",
   "ws_ck_gpc": "หากเบราว์เซอร์ของคุณส่ง Global Privacy Control มา LynkOmni จะถือว่าเป็นการปฏิเสธ",
+  "ws_ck_help_ticks": "ขั้นตอนที่คุณทำเครื่องหมายไว้ในบทความช่วยเหลือ",
   "ws_ck_how_long": "นานเท่าไร",
   "ws_ck_keep_30_days": "30 วัน ต่ออายุเมื่อเข้าสู่ระบบ",
   "ws_ck_keep_until_accepted": "จนกว่า LynkOmni จะได้รับ",

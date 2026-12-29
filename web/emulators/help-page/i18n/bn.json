@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "অনুবাদ",
   "hlp_size": "পর্দার আকার",
@@ -172,6 +172,7 @@
   "owp_thanks": "ধন্যবাদ।",
   "owp_yes": "হ্যাঁ",
   "owp_you": "আপনার অপেক্ষায়",
+  "pt_pkind_news": "খবর",
   "sow_behind": "এই সহায়তা ডেস্ক {name}-এর।",
   "sow_e_colour": "এটি রঙের কোড নয়। # এবং ছয়টি অক্ষর বা সংখ্যা লিখুন।",
   "sow_e_plan": "এটি উঁচু প্ল্যানের সঙ্গে আসে।",

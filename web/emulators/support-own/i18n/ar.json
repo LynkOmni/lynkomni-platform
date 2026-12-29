@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "الترجمة",
   "gw_slug": "عنوان الويب",
@@ -548,6 +548,7 @@
   "ows_on": "عنوان الويب الخاص بك مفعّل.",
   "ows_type": "النوع",
   "ows_value": "القيمة",
+  "pt_pkind_news": "خبر",
   "pv_free": "مجاني",
   "pv_max": "ماكس",
   "pv_plus": "بلس",
@@ -694,6 +695,7 @@
   "sup_text_hint": "توقفت طابعة الإيصالات بعد التحديث",
   "sup_text_missing": "اكتب أولًا ما حدث.",
   "sv_withdraw": "سحب الموافقة",
-  "title": "مكتب المساعدة لنشاطك التجاري"
+  "title": "مكتب المساعدة لنشاطك التجاري",
+  "wf_col_checklist": "قائمة الخطوات"
  }
 }

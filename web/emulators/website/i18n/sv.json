@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt i en app, online eller offline. Från CruxOmni Group.",
   "seo_desc_www-about-facts": "Varje siffra på den här sidan kommer från våra egna register. Du får citera sidan.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "Integritet",
   "ws_ck_follows": "Följer med dig",
   "ws_ck_gpc": "Om din webbläsare skickar Global Privacy Control behandlar LynkOmni det som Nej.",
+  "ws_ck_help_ticks": "Stegen du har bockat av i hjälpartiklar",
   "ws_ck_how_long": "Hur länge",
   "ws_ck_keep_30_days": "30 dagar, förnyas när du loggar in",
   "ws_ck_keep_until_accepted": "Tills LynkOmni har det",

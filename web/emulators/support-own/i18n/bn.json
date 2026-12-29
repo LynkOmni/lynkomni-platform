@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "অনুবাদ",
   "gw_slug": "ওয়েব ঠিকানা",
@@ -548,6 +548,7 @@
   "ows_on": "আপনার নিজের ওয়েব ঠিকানা চালু আছে।",
   "ows_type": "ধরন",
   "ows_value": "মান",
+  "pt_pkind_news": "খবর",
   "pv_free": "ফ্রি",
   "pv_max": "ম্যাক্স",
   "pv_plus": "প্লাস",
@@ -694,6 +695,7 @@
   "sup_text_hint": "আপডেটের পর রসিদ প্রিন্টার বন্ধ হয়ে গেছে",
   "sup_text_missing": "আগে লিখুন কী হয়েছে।",
   "sv_withdraw": "সম্মতি তুলে নিন",
-  "title": "আপনার ব্যবসার সহায়তা ডেস্ক"
+  "title": "আপনার ব্যবসার সহায়তা ডেস্ক",
+  "wf_col_checklist": "ধাপের তালিকা"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Превод",
   "hlp_size": "Размер на екрана",
@@ -172,6 +172,7 @@
   "owp_thanks": "Благодарим.",
   "owp_yes": "Да",
   "owp_you": "Чака вас",
+  "pt_pkind_news": "Новина",
   "sow_behind": "Този център за помощ принадлежи на {name}.",
   "sow_e_colour": "Това не е код на цвят. Въведете # и шест букви или цифри.",
   "sow_e_plan": "Това идва с по-висок план.",

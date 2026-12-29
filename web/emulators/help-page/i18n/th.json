@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "คำแปล",
   "hlp_size": "ขนาดหน้าจอ",
@@ -172,6 +172,7 @@
   "owp_thanks": "ขอบคุณ",
   "owp_yes": "ใช่",
   "owp_you": "รอคุณอยู่",
+  "pt_pkind_news": "ข่าว",
   "sow_behind": "ศูนย์ช่วยเหลือนี้เป็นของ {name}",
   "sow_e_colour": "นี่ไม่ใช่รหัสสี พิมพ์ # ตามด้วยตัวอักษรหรือตัวเลขหกตัว",
   "sow_e_plan": "สิ่งนี้มาพร้อมแผนที่สูงกว่า",

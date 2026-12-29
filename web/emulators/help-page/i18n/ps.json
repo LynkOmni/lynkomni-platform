@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "ژباړه",
   "hlp_size": "د پردې کچه",
@@ -172,6 +172,7 @@
   "owp_thanks": "مننه.",
   "owp_yes": "هو",
   "owp_you": "ستاسو په تمه",
+  "pt_pkind_news": "خبر",
   "sow_behind": "د مرستې دا مېز د {name} دی.",
   "sow_e_colour": "دا د رنګ کوډ نه دی. # او شپږ توري يا عددونه وليکئ.",
   "sow_e_plan": "دا له لوړ پلان سره راځي.",

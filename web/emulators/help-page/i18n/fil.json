@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Salin",
   "hlp_size": "Laki ng screen",
@@ -172,6 +172,7 @@
   "owp_thanks": "Salamat.",
   "owp_yes": "Oo",
   "owp_you": "Naghihintay sa iyo",
+  "pt_pkind_news": "Balita",
   "sow_behind": "Ang help desk na ito ay sa {name}.",
   "sow_e_colour": "Hindi ito color code. I-type ang # at anim na titik o numero.",
   "sow_e_plan": "Kasama ito sa mas mataas na plan.",

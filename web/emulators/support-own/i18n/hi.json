@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "अनुवाद",
   "gw_slug": "वेब पता",
@@ -548,6 +548,7 @@
   "ows_on": "आपका अपना वेब पता चालू है।",
   "ows_type": "प्रकार",
   "ows_value": "मान",
+  "pt_pkind_news": "समाचार",
   "pv_free": "मुफ़्त",
   "pv_max": "मैक्स",
   "pv_plus": "प्लस",
@@ -694,6 +695,7 @@
   "sup_text_hint": "अपडेट के बाद रसीद प्रिंटर बंद हो गया",
   "sup_text_missing": "पहले लिखें कि क्या हुआ।",
   "sv_withdraw": "सहमति वापस लें",
-  "title": "आपके कारोबार का हेल्प डेस्क"
+  "title": "आपके कारोबार का हेल्प डेस्क",
+  "wf_col_checklist": "चरणों की सूची"
  }
 }

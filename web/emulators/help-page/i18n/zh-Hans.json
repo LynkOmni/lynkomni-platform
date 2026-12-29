@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "译文",
   "hlp_size": "屏幕大小",
@@ -172,6 +172,7 @@
   "owp_thanks": "谢谢。",
   "owp_yes": "是",
   "owp_you": "等待您回复",
+  "pt_pkind_news": "新闻",
   "sow_behind": "此服务台属于{name}。",
   "sow_e_colour": "这不是颜色代码。请输入 # 和六个字母或数字。",
   "sow_e_plan": "更高的方案包含此功能。",

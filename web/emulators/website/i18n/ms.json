@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini datang daripada rekod kami sendiri. Anda boleh memetik halaman ini.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "Privasi",
   "ws_ck_follows": "Mengikut anda",
   "ws_ck_gpc": "Jika pelayar anda menghantar Global Privacy Control, LynkOmni menganggapnya sebagai tidak.",
+  "ws_ck_help_ticks": "Langkah yang anda tandakan dalam artikel bantuan",
   "ws_ck_how_long": "Berapa lama",
   "ws_ck_keep_30_days": "30 hari, diperbaharui apabila anda log masuk",
   "ws_ck_keep_until_accepted": "Sehingga LynkOmni menerimanya",

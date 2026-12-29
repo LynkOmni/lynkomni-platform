@@ -15,3 +15,5 @@
 .owp-link { display: flex; align-items: center; inline-size: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: none; color: var(--brand-ink); font: 600 15px/1.4 var(--font-body); text-align: start; cursor: pointer; overflow-wrap: anywhere; } .owp-link:focus-visible { outline: 3px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; border-radius: var(--radius-small); }
 .oat a { color: var(--brand-ink); font-weight: 600; } .owp .owp-page > h2 { font-size: 20px; line-height: 1.3; }
 .ch-text .oat { gap: 6px; } .ch-text .oat a { color: inherit; }
+/* steps to tick, and what is new (ts/src/ownarticle.ts, ownpageview.ts) */
+.oat ul.oat-steps { list-style: none; padding: 0; margin: 0; } .oat-step { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .oat-step input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-primary); } .owp-day { margin-inline-start: 10px; font-size: 14px; font-weight: 400; color: var(--text-secondary); }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni העלפֿט אײַך פֿירן אײַער געשעפֿט, אײַער געלט און אײַער לעבן, אַלץ פֿון איין אַפּליקאַציע, מיט אָדער אָן אינטערנעץ. געמאַכט פֿון CruxOmni Group.",
   "seo_desc_www-about-facts": "יעדע צאָל אויף דער זײַט קומט פֿון אונדזערע אייגענע רשימות. איר מעגט ציטירן די זײַט.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "פּריוואַטקייט",
   "ws_ck_follows": "גייט מיט דיר",
   "ws_ck_gpc": "אויב דײַן בלעטערער שיקט Global Privacy Control, באַטראַכט עס LynkOmni ווי ניין.",
+  "ws_ck_help_ticks": "די טריט וואָס איר האָט אָנגעצייכנט אין די הילף־אַרטיקלען",
   "ws_ck_how_long": "ווי לאַנג",
   "ws_ck_keep_30_days": "30 טעג, באַנײַט בײַם אַרײַנלאָגן",
   "ws_ck_keep_until_accepted": "ביז LynkOmni באַקומט עס",

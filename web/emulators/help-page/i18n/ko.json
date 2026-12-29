@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "번역",
   "hlp_size": "화면 크기",
@@ -172,6 +172,7 @@
   "owp_thanks": "감사합니다.",
   "owp_yes": "예",
   "owp_you": "회신 대기 중",
+  "pt_pkind_news": "소식",
   "sow_behind": "이 고객 지원 센터는 {name}에서 운영합니다.",
   "sow_e_colour": "색상 코드가 아닙니다. #과 영문자 또는 숫자 6개를 입력하세요.",
   "sow_e_plan": "상위 요금제에 포함됩니다.",

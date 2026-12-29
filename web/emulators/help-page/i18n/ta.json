@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "மொழிபெயர்ப்பு",
   "hlp_size": "திரை அளவு",
@@ -172,6 +172,7 @@
   "owp_thanks": "நன்றி.",
   "owp_yes": "ஆம்",
   "owp_you": "உங்களுக்காகக் காத்திருக்கிறது",
+  "pt_pkind_news": "செய்தி",
   "sow_behind": "இந்த உதவி மையம் {name}-க்கு உரியது.",
   "sow_e_colour": "இது நிறக் குறியீடு அல்ல. # மற்றும் ஆறு எழுத்துகள் அல்லது எண்களைத் தட்டச்சு செய்யுங்கள்.",
   "sow_e_plan": "இது உயர்ந்த திட்டத்துடன் வரும்.",

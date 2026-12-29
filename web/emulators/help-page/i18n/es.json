@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Traducción",
   "hlp_size": "Tamaño de pantalla",
@@ -172,6 +172,7 @@
   "owp_thanks": "Gracias.",
   "owp_yes": "Sí",
   "owp_you": "Esperando su respuesta",
+  "pt_pkind_news": "Noticia",
   "sow_behind": "Este centro de ayuda es de {name}.",
   "sow_e_colour": "Esto no es un código de color. Escribe # y seis letras o números.",
   "sow_e_plan": "Esto viene con un plan superior.",

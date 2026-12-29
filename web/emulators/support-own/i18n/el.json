@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "Μετάφραση",
   "gw_slug": "Διεύθυνση ιστού",
@@ -548,6 +548,7 @@
   "ows_on": "Η δική σας διεύθυνση ιστού είναι ενεργή.",
   "ows_type": "Τύπος",
   "ows_value": "Τιμή",
+  "pt_pkind_news": "Νέα",
   "pv_free": "Δωρεάν",
   "pv_max": "Max",
   "pv_plus": "Plus",
@@ -694,6 +695,7 @@
   "sup_text_hint": "Ο εκτυπωτής σταμάτησε μετά την ενημέρωση",
   "sup_text_missing": "Γράψτε πρώτα τι συνέβη.",
   "sv_withdraw": "Ανάκληση",
-  "title": "Γραφείο βοήθειας της επιχείρησής σας"
+  "title": "Γραφείο βοήθειας της επιχείρησής σας",
+  "wf_col_checklist": "Λίστα ελέγχου"
  }
 }

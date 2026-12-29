@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "ترجمو",
   "gw_slug": "ويب پتو",
@@ -548,6 +548,7 @@
   "ows_on": "توهان جو پنهنجو ويب پتو چالو آهي.",
   "ows_type": "قسم",
   "ows_value": "قدر",
+  "pt_pkind_news": "خبر",
   "pv_free": "مفت",
   "pv_max": "ميڪس",
   "pv_plus": "پلس",
@@ -694,6 +695,7 @@
   "sup_text_hint": "اپڊيٽ کان پوءِ رسيد پرنٽر بيهي ويو",
   "sup_text_missing": "پهرين لکو ته ڇا ٿيو.",
   "sv_withdraw": "رضامندي واپس وٺو",
-  "title": "توهان جي ڪاروبار جو مدد ڊيسڪ"
+  "title": "توهان جي ڪاروبار جو مدد ڊيسڪ",
+  "wf_col_checklist": "قدمن جي فهرست"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni 帮您用一个应用管理生意、资金和生活，无论在线还是离线。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本页的每个数字都来自我们自己的记录。您可以引用本页。",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "隐私",
   "ws_ck_follows": "随你同步",
   "ws_ck_gpc": "如果你的浏览器发送 Global Privacy Control，LynkOmni 会将其视为拒绝。",
+  "ws_ck_help_ticks": "您在帮助文章中勾选的步骤",
   "ws_ck_how_long": "保存多久",
   "ws_ck_keep_30_days": "30 天，登录时续期",
   "ws_ck_keep_until_accepted": "直到 LynkOmni 收到",

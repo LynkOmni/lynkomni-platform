@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe. Yenziwe yi-CruxOmni Group.",
   "seo_desc_www-about-facts": "Sonke isibalo kuleli khasi sivela emarekhodini ethu. Ungalicaphuna leli khasi.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "Ubumfihlo",
   "ws_ck_follows": "Kuyakulandela",
   "ws_ck_gpc": "Uma isiphequluli sakho sithumela i-Global Privacy Control, i-LynkOmni ikuthatha njengokuthi cha.",
+  "ws_ck_help_ticks": "Izinyathelo ozimakile ezihlokweni zosizo",
   "ws_ck_how_long": "Isikhathi esingakanani",
   "ws_ck_keep_30_days": "Izinsuku ezingama-30, zivuselelwa uma ungena",
   "ws_ck_keep_until_accepted": "Kuze kufike ku-LynkOmni",

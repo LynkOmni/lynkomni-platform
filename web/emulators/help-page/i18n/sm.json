@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Faʻaliliuga",
   "hlp_size": "Tele o le lau",
@@ -172,6 +172,7 @@
   "owp_thanks": "Faʻafetai.",
   "owp_yes": "Ioe",
   "owp_you": "O loʻo faʻatali mo oe",
+  "pt_pkind_news": "Tala fou",
   "sow_behind": "O lenei kesi fesoasoani e a {name}.",
   "sow_e_colour": "E le o se numera lanu lenei. Tusi le # ma ni mataitusi po o numera e ono.",
   "sow_e_plan": "E sau lenei mea ma se fuafuaga maualuga.",

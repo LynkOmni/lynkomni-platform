@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "Prevod",
   "gw_slug": "Veb adresa",
@@ -548,6 +548,7 @@
   "ows_on": "Vaša sopstvena veb-adresa je uključena.",
   "ows_type": "Vrsta",
   "ows_value": "Vrednost",
+  "pt_pkind_news": "Vest",
   "pv_free": "Besplatno",
   "pv_max": "Maks",
   "pv_plus": "Plus",
@@ -694,6 +695,7 @@
   "sup_text_hint": "Štampač računa je stao posle ažuriranja",
   "sup_text_missing": "Najpre napišite šta se desilo.",
   "sv_withdraw": "Povuci",
-  "title": "Služba pomoći vašeg poslovanja"
+  "title": "Služba pomoći vašeg poslovanja",
+  "wf_col_checklist": "Kontrolni spisak"
  }
 }

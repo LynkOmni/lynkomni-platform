@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Переклад",
   "hlp_size": "Розмір екрана",
@@ -172,6 +172,7 @@
   "owp_thanks": "Дякуємо.",
   "owp_yes": "Так",
   "owp_you": "Чекає на вас",
+  "pt_pkind_news": "Новина",
   "sow_behind": "Ця служба підтримки належить: {name}.",
   "sow_e_colour": "Це не код кольору. Введіть # і шість літер або цифр.",
   "sow_e_plan": "Це є у вищому тарифі.",

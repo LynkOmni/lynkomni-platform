@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "ترجمو",
   "hlp_size": "اسڪرين جي ماپ",
@@ -172,6 +172,7 @@
   "owp_thanks": "مهرباني.",
   "owp_yes": "ها",
   "owp_you": "توهان جو انتظار آهي",
+  "pt_pkind_news": "خبر",
   "sow_behind": "هي مدد ڊيسڪ {name} جو آهي.",
   "sow_e_colour": "هي رنگ جو ڪوڊ ناهي. # ۽ ڇهه اکر يا انگ لکو.",
   "sow_e_plan": "هي مٿئين پلان سان اچي ٿو.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Превод",
   "hlp_size": "Величина екрана",
@@ -172,6 +172,7 @@
   "owp_thanks": "Хвала.",
   "owp_yes": "Да",
   "owp_you": "Чека вас",
+  "pt_pkind_news": "Вест",
   "sow_behind": "Ова служба помоћи припада: {name}.",
   "sow_e_colour": "Ово није код боје. Укуцајте # и шест слова или бројева.",
   "sow_e_plan": "Ово долази са вишим планом.",

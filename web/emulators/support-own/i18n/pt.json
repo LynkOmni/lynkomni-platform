@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "Tradução",
   "gw_slug": "Endereço web",
@@ -548,6 +548,7 @@
   "ows_on": "O seu próprio endereço web está ativo.",
   "ows_type": "Tipo",
   "ows_value": "Valor",
+  "pt_pkind_news": "Notícia",
   "pv_free": "Grátis",
   "pv_max": "Max",
   "pv_plus": "Plus",
@@ -694,6 +695,7 @@
   "sup_text_hint": "A impressora de recibos parou depois da atualização",
   "sup_text_missing": "Escreva primeiro o que aconteceu.",
   "sv_withdraw": "Retirar",
-  "title": "Centro de apoio do seu negócio"
+  "title": "Centro de apoio do seu negócio",
+  "wf_col_checklist": "Lista de passos"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "תרגום",
   "gw_slug": "כתובת אינטרנט",
@@ -548,6 +548,7 @@
   "ows_on": "כתובת האתר שלכם פעילה.",
   "ows_type": "סוג",
   "ows_value": "ערך",
+  "pt_pkind_news": "חדשות",
   "pv_free": "חינם",
   "pv_max": "מקס",
   "pv_plus": "פלוס",
@@ -694,6 +695,7 @@
   "sup_text_hint": "מדפסת הקבלות הפסיקה לעבוד אחרי העדכון",
   "sup_text_missing": "כתבו קודם מה קרה.",
   "sv_withdraw": "ביטול הסכמה",
-  "title": "מוקד העזרה של העסק שלכם"
+  "title": "מוקד העזרה של העסק שלכם",
+  "wf_col_checklist": "רשימת שלבים"
  }
 }

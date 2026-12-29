@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "وەرگێڕان",
   "gw_slug": "ناونیشانی وێب",
@@ -548,6 +548,7 @@
   "ows_on": "ناونیشانی وێبی خۆت چالاکە.",
   "ows_type": "جۆر",
   "ows_value": "بەها",
+  "pt_pkind_news": "هەواڵ",
   "pv_free": "بەخۆڕایی",
   "pv_max": "ماکس",
   "pv_plus": "پلەس",
@@ -694,6 +695,7 @@
   "sup_text_hint": "چاپکەری پسوولە دوای نوێکردنەوە وەستا",
   "sup_text_missing": "سەرەتا بنووسە چی ڕوویدا.",
   "sv_withdraw": "کشانەوەی ڕەزامەندی",
-  "title": "مێزی یارمەتیی کارەکەت"
+  "title": "مێزی یارمەتیی کارەکەت",
+  "wf_col_checklist": "لیستی هەنگاوەکان"
  }
 }

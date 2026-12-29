@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni ń ràn yín lọ́wọ́ láti ṣàkóso iṣẹ́ òwò yín, owó yín àti ìgbésí ayé yín, gbogbo rẹ̀ láti inú áàpù kan, lórí ayélujára tàbí láìsí. CruxOmni Group ló ṣe é.",
   "seo_desc_www-about-facts": "Gbogbo nọ́ńbà ojú ìwé yìí wá láti inú àkọsílẹ̀ wa. Ẹ lè fa ọ̀rọ̀ yọ láti ojú ìwé yìí.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "Àṣírí",
   "ws_ck_follows": "Ó ń tẹ̀lé yín",
   "ws_ck_gpc": "Tí aṣàwákiri yín bá fi Global Privacy Control ránṣẹ́, LynkOmni yóò kà á sí bẹ́ẹ̀ kọ́.",
+  "ws_ck_help_ticks": "Àwọn ìgbésẹ̀ tí ẹ ti fàmì sí nínú àwọn àpilẹ̀kọ ìrànlọ́wọ́",
   "ws_ck_how_long": "Fún ìgbà mélòó",
   "ws_ck_keep_30_days": "Ọjọ́ 30, tí a ń sọdọ̀tun nígbà tí ẹ bá wọlé",
   "ws_ck_keep_until_accepted": "Títí LynkOmni yóò fi gbà á",

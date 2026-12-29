@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "अनुवाद",
   "hlp_size": "स्क्रीन का आकार",
@@ -172,6 +172,7 @@
   "owp_thanks": "धन्यवाद।",
   "owp_yes": "हाँ",
   "owp_you": "आपका इंतज़ार है",
+  "pt_pkind_news": "समाचार",
   "sow_behind": "यह हेल्प डेस्क {name} का है।",
   "sow_e_colour": "यह रंग कोड नहीं है। # और छह अक्षर या अंक लिखें।",
   "sow_e_plan": "यह ऊँचे प्लान के साथ आता है।",

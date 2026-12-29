@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "譯文",
   "gw_slug": "網址",
@@ -548,6 +548,7 @@
   "ows_on": "您自己的網址已啟用。",
   "ows_type": "類型",
   "ows_value": "值",
+  "pt_pkind_news": "新聞",
   "pv_free": "免費",
   "pv_max": "旗艦版",
   "pv_plus": "進階版",
@@ -694,6 +695,7 @@
   "sup_text_hint": "更新後收據印表機停止運作了",
   "sup_text_missing": "請先寫下發生了什麼。",
   "sv_withdraw": "撤回同意",
-  "title": "您企業的服務台"
+  "title": "您企業的服務台",
+  "wf_col_checklist": "步驟清單"
  }
 }

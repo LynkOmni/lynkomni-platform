@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Traducere",
   "hlp_size": "Dimensiunea ecranului",
@@ -172,6 +172,7 @@
   "owp_thanks": "Mulțumim.",
   "owp_yes": "Da",
   "owp_you": "Vă așteaptă",
+  "pt_pkind_news": "Noutate",
   "sow_behind": "Acest centru de ajutor aparține {name}.",
   "sow_e_colour": "Acesta nu este un cod de culoare. Introduceți # și șase litere sau cifre.",
   "sow_e_plan": "Aceasta vine cu un plan superior.",

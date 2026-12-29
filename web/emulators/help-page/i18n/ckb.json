@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "وەرگێڕان",
   "hlp_size": "قەبارەی شاشە",
@@ -172,6 +172,7 @@
   "owp_thanks": "سوپاس.",
   "owp_yes": "بەڵێ",
   "owp_you": "چاوەڕێی تۆیە",
+  "pt_pkind_news": "هەواڵ",
   "sow_behind": "ئەم مێزی یارمەتییە هی {name}ە.",
   "sow_e_colour": "ئەمە کۆدی ڕەنگ نییە. # و شەش پیت یان ژمارە بنووسە.",
   "sow_e_plan": "ئەمە لەگەڵ پلانێکی بەرزتر دێت.",

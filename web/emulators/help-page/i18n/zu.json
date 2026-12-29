@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Ukuhumusha",
   "hlp_size": "Usayizi wesikrini",
@@ -172,6 +172,7 @@
   "owp_thanks": "Ngiyabonga.",
   "owp_yes": "Yebo",
   "owp_you": "Kulinde wena",
+  "pt_pkind_news": "Izindaba",
   "sow_behind": "Leli deski losizo lingelika-{name}.",
   "sow_e_colour": "Lena akuyona ikhodi yombala. Bhala u-# nezinhlamvu noma izinombolo eziyisithupha.",
   "sow_e_plan": "Lokhu kuza nohlelo oluphakeme.",

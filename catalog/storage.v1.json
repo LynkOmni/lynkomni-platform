@@ -573,6 +573,21 @@
     "app.lynkomni.com"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "help_ticks",
+   "place": "local_storage",
+   "key": "lynkomni.help.ticks.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/ownpageview.ts",
+   "keep": "until_cleared",
+   "max_bytes": 4096,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "shop.lynkomni.com"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {

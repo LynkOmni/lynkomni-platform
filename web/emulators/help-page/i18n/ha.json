@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Fassara",
   "hlp_size": "Girman allo",
@@ -172,6 +172,7 @@
   "owp_thanks": "Na gode.",
   "owp_yes": "Ee",
   "owp_you": "Ana jiranka",
+  "pt_pkind_news": "Labari",
   "sow_behind": "Wannan teburin taimako na {name} ne.",
   "sow_e_colour": "Wannan ba lambar launi ba ce. Rubuta # da haruffa ko lambobi shida.",
   "sow_e_plan": "Wannan yana zuwa da babban tsari.",

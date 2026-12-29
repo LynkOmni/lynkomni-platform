@@ -687,5 +687,7 @@
  "sv_withdraw": "Withdraw",
  "ohl_rule": "It opens your help page in a new window and keeps nothing about your visitors. Changed the button? Copy the code again.",
  "qy_add": "Add it to your website",
- "qy_add_code": "The code to paste"
+ "qy_add_code": "The code to paste",
+ "pt_pkind_news": "News",
+ "wf_col_checklist": "Checklist"
 }

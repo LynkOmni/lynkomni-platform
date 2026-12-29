@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Translation",
   "hlp_size": "Screen size",
@@ -172,6 +172,7 @@
   "owp_thanks": "Thank you.",
   "owp_yes": "Yes",
   "owp_you": "Waiting for you",
+  "pt_pkind_news": "News",
   "sow_behind": "This help desk belongs to {name}.",
   "sow_e_colour": "This is not a colour code. Type # and six letters or numbers.",
   "sow_e_plan": "This comes with a higher plan.",

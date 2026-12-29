@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "Oversettelse",
   "gw_slug": "Nettadresse",
@@ -548,6 +548,7 @@
   "ows_on": "Din egen nettadresse er på.",
   "ows_type": "Type",
   "ows_value": "Verdi",
+  "pt_pkind_news": "Nyhet",
   "pv_free": "Gratis",
   "pv_max": "Max",
   "pv_plus": "Plus",
@@ -694,6 +695,7 @@
   "sup_text_hint": "Kvitteringsskriveren stoppet etter oppdateringen",
   "sup_text_missing": "Skriv først hva som skjedde.",
   "sv_withdraw": "Trekk tilbake",
-  "title": "Kundestøtte for bedriften din"
+  "title": "Kundestøtte for bedriften din",
+  "wf_col_checklist": "Sjekkliste"
  }
 }

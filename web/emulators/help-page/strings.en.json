@@ -209,5 +209,6 @@
  "sul_stay": "Cancel",
  "cw_translation": "Translation",
  "ohj_needs": "This needs the internet. What you write waits here and goes by itself.",
- "ohj_held": "Not sent: this ticket changed while you were offline. Read it, then send it again."
+ "ohj_held": "Not sent: this ticket changed while you were offline. Read it, then send it again.",
+ "pt_pkind_news": "News"
 }

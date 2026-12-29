@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "ترجمه",
   "hlp_size": "اندازهٔ صفحه",
@@ -172,6 +172,7 @@
   "owp_thanks": "سپاس.",
   "owp_yes": "بله",
   "owp_you": "در انتظار شما",
+  "pt_pkind_news": "خبر",
   "sow_behind": "این میز راهنمایی متعلق به {name} است.",
   "sow_e_colour": "این کد رنگ نیست. # و شش حرف یا رقم بنویسید.",
   "sow_e_plan": "این با طرح بالاتر همراه است.",

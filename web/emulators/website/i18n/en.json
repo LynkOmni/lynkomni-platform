@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "37d0df0fd449532fceb7c7fe5f3a64e1a854a6b23605392be922aa22e2b5c512",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-about-facts": "Every figure here comes from our own records. You may quote this page.",
@@ -328,6 +328,7 @@
   "ws_ck_eyebrow": "Privacy",
   "ws_ck_follows": "Follows you",
   "ws_ck_gpc": "If your browser sends Global Privacy Control, LynkOmni treats it as No.",
+  "ws_ck_help_ticks": "The steps you ticked in help articles",
   "ws_ck_how_long": "How long",
   "ws_ck_keep_30_days": "30 days, renewed when you sign in",
   "ws_ck_keep_until_accepted": "Until LynkOmni has it",

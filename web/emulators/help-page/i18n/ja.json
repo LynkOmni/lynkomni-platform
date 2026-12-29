@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "翻訳",
   "hlp_size": "画面の大きさ",
@@ -172,6 +172,7 @@
   "owp_thanks": "ありがとうございます。",
   "owp_yes": "はい",
   "owp_you": "あなたの返事待ち",
+  "pt_pkind_news": "ニュース",
   "sow_behind": "このヘルプデスクは{name}のものです。",
   "sow_e_colour": "色のコードではありません。# と 6 文字の英数字を入力してください。",
   "sow_e_plan": "上位のプランで使えます。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Μετάφραση",
   "hlp_size": "Μέγεθος οθόνης",
@@ -172,6 +172,7 @@
   "owp_thanks": "Ευχαριστούμε.",
   "owp_yes": "Ναι",
   "owp_you": "Περιμένει εσάς",
+  "pt_pkind_news": "Νέα",
   "sow_behind": "Αυτό το γραφείο βοήθειας ανήκει σε: {name}.",
   "sow_e_colour": "Αυτός δεν είναι κωδικός χρώματος. Πληκτρολογήστε # και έξι γράμματα ή αριθμούς.",
   "sow_e_plan": "Αυτό περιλαμβάνεται σε ανώτερο πρόγραμμα.",

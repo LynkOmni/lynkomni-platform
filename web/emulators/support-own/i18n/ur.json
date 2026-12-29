@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "ترجمہ",
   "gw_slug": "ویب پتا",
@@ -548,6 +548,7 @@
   "ows_on": "آپ کا اپنا ویب پتہ چالو ہے۔",
   "ows_type": "قسم",
   "ows_value": "قیمت",
+  "pt_pkind_news": "خبر",
   "pv_free": "مفت",
   "pv_max": "میکس",
   "pv_plus": "پلس",
@@ -694,6 +695,7 @@
   "sup_text_hint": "اپ ڈیٹ کے بعد رسید پرنٹر رک گیا",
   "sup_text_missing": "پہلے لکھیں کہ کیا ہوا۔",
   "sv_withdraw": "رضامندی واپس لیں",
-  "title": "آپ کے کاروبار کا ہیلپ ڈیسک"
+  "title": "آپ کے کاروبار کا ہیلپ ڈیسک",
+  "wf_col_checklist": "مراحل کی فہرست"
  }
 }

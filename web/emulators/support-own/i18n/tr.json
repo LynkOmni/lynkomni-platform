@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b8237c701d2e2d11cf9df1284137a478d023cc93bb603b0a61d096ee51a060ce",
+ "source_sha256": "7c496cdf5b6995be5e50f649916fa64270f4e79326d176194f41b95e1f83d235",
  "texts": {
   "cw_translation": "Çeviri",
   "gw_slug": "Web adresi",
@@ -548,6 +548,7 @@
   "ows_on": "Kendi web adresiniz açık.",
   "ows_type": "Tür",
   "ows_value": "Değer",
+  "pt_pkind_news": "Haber",
   "pv_free": "Ücretsiz",
   "pv_max": "Max",
   "pv_plus": "Plus",
@@ -694,6 +695,7 @@
   "sup_text_hint": "Fiş yazıcısı güncellemeden sonra durdu",
   "sup_text_missing": "Önce ne olduğunu yazın.",
   "sv_withdraw": "Geri çek",
-  "title": "İşletmenizin yardım masası"
+  "title": "İşletmenizin yardım masası",
+  "wf_col_checklist": "Kontrol listesi"
  }
 }

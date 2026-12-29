@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Bản dịch",
   "hlp_size": "Kích thước màn hình",
@@ -172,6 +172,7 @@
   "owp_thanks": "Cảm ơn.",
   "owp_yes": "Có",
   "owp_you": "Đang chờ bạn",
+  "pt_pkind_news": "Tin tức",
   "sow_behind": "Bộ phận hỗ trợ này thuộc về {name}.",
   "sow_e_colour": "Đây không phải mã màu. Hãy gõ # và sáu chữ cái hoặc chữ số.",
   "sow_e_plan": "Tính năng này có ở gói cao hơn.",

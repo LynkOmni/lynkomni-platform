@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
+ "source_sha256": "97f11e499655594a428a4cae02e81f2fca3d2677d74f1014d91fff10faf393f5",
  "texts": {
   "cw_translation": "Tradução",
   "hlp_size": "Tamanho do ecrã",
@@ -172,6 +172,7 @@
   "owp_thanks": "Obrigado.",
   "owp_yes": "Sim",
   "owp_you": "À sua espera",
+  "pt_pkind_news": "Notícia",
   "sow_behind": "Este centro de apoio pertence a {name}.",
   "sow_e_colour": "Isto não é um código de cor. Escreva # e seis letras ou números.",
   "sow_e_plan": "Isto vem com um plano superior.",
