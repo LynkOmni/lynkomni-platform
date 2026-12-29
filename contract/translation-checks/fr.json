@@ -1302,6 +1302,20 @@
    "retranslated": 0,
    "texts": 73
   },
+  "notice": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "9821bed9e4bab6b1c9fa886309f3f29d2867a563b49864677013062dda081afd",
+   "retranslated": 136,
+   "texts": 136
+  },
   "occupancy": {
    "checks": [
     "counts",
