@@ -5,6 +5,8 @@
 import type { LiveMap, MpArea, MpSpot } from "./maplive.js";
 import { mpAreaM2 } from "./mapgeo.js";
 import type { LocPlace } from "./location.js";
+import type { MoAsk, MoThing } from "./mapopened.js";
+import type { MpPerson } from "./mappeople.js";
 import { keepValue, keptValue } from "./storage.js";
 
 export type McAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
@@ -70,5 +72,13 @@ export class MapCloudSide {
   }
   private keyOf(id: string): string { return [...this.gone].find(([, i]) => i === id)?.[0] ?? id; }
 }
+/** What somebody shared with this person, and who shows them where they are: asked when they look, never kept here. The name beside a note or a place is the account's own; the cloud writes it. */
+export const mcShared = (call: McCall): { open: (code: string) => Promise<MoThing | null>; ask: (code: string, a: MoAsk) => Promise<MoThing | null>; people: () => Promise<readonly MpPerson[]> } => {
+  const open = async (code: string): Promise<MoThing | null> => ((await call("open_any", { code }))["thing"] as MoThing | null | undefined) ?? null;
+  return {
+    open, people: async () => ((await call("shows_me", {}))["people"] as MpPerson[] | undefined) ?? [],
+    ask: async (code, a) => { const r = await (a.op === "vote" ? call("list_vote", { code, item: a.item, on: a.on }) : a.op === "add" ? call("list_add", { code, name: a.name, at: a.at }) : a.op === "note" ? call("list_note", { code, item: a.item, text: a.text }) : call("list_note_off", { id: a.id })); return r.ok ? open(code) : null; },
+  };
+};
 const mcSpot = (c: McPlace, seen: number): MpSpot => ({ id: c.place_id, kind: c.kind, name: c.name, names: {}, nicknames: c.nicknames ?? [], at: c.at, gate: c.gate ?? null, floor: c.floor ?? null, landmark: c.landmark || null, note: c.note ?? null, photo: null, hours: c.hours ?? null, seen_at: seen, public: c.public, by: "me", v: 1, from: "cloud", ...(c.biz ? { biz: c.biz } : {}) });
 const mcArea = (c: McArea): MpArea => ({ id: c.area_id, name: c.name, kind: c.kind, points: c.points, price: c.price_minor !== null && c.currency ? { minor: c.price_minor, currency: c.currency } : null, m2: mpAreaM2(c.points) });

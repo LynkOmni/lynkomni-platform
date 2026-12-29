@@ -16,7 +16,7 @@ class MapDoor:
         s.p, s.m = platform, platform.map_cloud; s.keys = Table(platform.c.store.db, "map_keys")
         s.ops = {"list": ("look", s._list), "put": ("edit", s._put), "remove": ("edit", s._remove), "in_list": ("edit", s._in_list), "put_area": ("areas", s._put_area), "remove_area": ("areas", s._remove_area), "shop": ("edit", s._shop),
                  "link": ("look", s._link), "stop_links": ("edit", s._stop_links), "colour": ("", s._colour), "sites": ("", s._sites), "promise": ("", s._promise), "promise_ok": ("", s._promise_ok), "promise_end": ("", s._promise_end), "offers": ("look", s._offers),
-                 "share": ("own", s._share), "i_am": ("own", s._i_am), "where": ("own", s._where), "stop_me": ("own", s._stop_me), "speed": ("own", s._speed), "passed": ("own", s._passed), "report": ("own", s._report), "correct": ("own", s._correct), "say_name": ("own", s._say_name),
+                 "share": ("own", s._share), "i_am": ("own", s._i_am), "where": ("own", s._where), "shows_me": ("own", s._shows_me), "stop_me": ("own", s._stop_me), "speed": ("own", s._speed), "passed": ("own", s._passed), "report": ("own", s._report), "correct": ("own", s._correct), "say_name": ("own", s._say_name),
                  "busy": ("own", s._busy), "busy_agree": ("own", s._busy_agree), "card": ("edit", s._card), "list_link": ("edit", s._list_link), "list_off": ("edit", s._list_off), "list_may_add": ("edit", s._list_may_add), "list_vote": ("own", s._list_vote), "list_add": ("own", s._list_add), "list_note": ("own", s._list_note), "list_note_off": ("edit", s._list_note_off), "open_any": ("own", s._open_any), "fixes": ("own", s._fixes), "report_review": ("own", s._report_review)}
 
     def _role(s, who, m): return "owner" if who == m else s.p.shared.role(m, who)
@@ -75,9 +75,13 @@ class MapDoor:
     def _list_off(s, who, m, a, t): return {"n": s.m.list_off(m, a["name"])}
     def _list_may_add(s, who, m, a, t): s.m.list_may_add(m, a["name"], a["on"] is True)
     def _list_vote(s, who, m, a, t): s.m.list_vote(who, a["code"], a["item"], a.get("on") is not False, t)
-    def _list_add(s, who, m, a, t): return {"id": s.m.list_add(who, str(a["shown"]), a["code"], str(a["name"]), a["at"], str(a.get("landmark") or ""), t)}
-    def _list_note(s, who, m, a, t): s.m.list_note(who, str(a["shown"]), a["code"], a["item"], a.get("text") or "", t)
+    def _list_add(s, who, m, a, t): return {"id": s.m.list_add(who, s._name(who, a), a["code"], str(a["name"]), a["at"], str(a.get("landmark") or ""), t)}
+    def _list_note(s, who, m, a, t): s.m.list_note(who, s._name(who, a), a["code"], a["item"], a.get("text") or "", t)
     def _list_note_off(s, who, m, a, t): s.m.list_note_off(m, a["id"])
+    def _name(s, who, a):
+        """The name others see beside a note or a place: the account's own, never one the page sends for somebody else."""
+        n = s.p.account.shown_as(who); return n["name"] if n else str(a.get("shown") or who)
+    def _shows_me(s, who, m, a, t): return {"people": s.m.shows_me(who, t)}
     def _open_any(s, who, m, a, t): return {"thing": s.m.open_any(a["code"], t, who)}
     def _fixes(s, who, m, a, t): return {"fixes": s.m.fixes(who)}
     def _link(s, who, m, a, t): return s.m.link(m, a["id"], a.get("days"), t)

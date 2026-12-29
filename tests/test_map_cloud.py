@@ -346,6 +346,8 @@ class ListsAndCards(unittest.TestCase):
         see = lambda who, t: c(who, who, "open_any", {"code": x}, t)["thing"]
         self.assertEqual({k: see("bob", self.T + 30)[k] for k in ("kind", "name", "at", "t", "ends")}, {"kind": "person", "name": "Ama", "at": AT, "t": self.T, "ends": self.T + 900})
         self.assertIsNone(see("eve", self.T + 30), "only the people chosen see it"); self.assertIsNone(self.p.map_door.public("open_any", {"code": x}, self.T + 30)["thing"])
+        who = lambda w, t: c(w, w, "shows_me", {}, t)["people"]
+        self.assertEqual([(p["name"], p["at"], p["ends"]) for p in who("bob", self.T + 30)], [("Ama", AT, self.T + 900)]); self.assertEqual((who("eve", self.T + 30), who("bob", self.T + 901)), ([], []))
         self.assertIsNone(see("bob", self.T + 901))
         door = self.m.link("ama", self.a, None, self.T); self.assertEqual(self.p.map_door.public("open_any", {"code": door["url"].split("#")[1]}, self.T)["thing"]["kind"], "place")
 

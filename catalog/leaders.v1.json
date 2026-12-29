@@ -3616,6 +3616,13 @@
      "lynkomni": "The person chooses who sees them and only those people can open the link; a list takes votes, places and short notes, never a phone number, email or web address; an ended link shows nothing of what was behind it",
      "built": true,
      "where": "ts/src/mapopened.ts; services/map_cloud.py open_any"
+    },
+    {
+     "id": "who_shares",
+     "leader": "Everybody who shares with me in one place, hiding one of them, choosing the voice, usual choices, and a place sent to the phone",
+     "lynkomni": "One list with how old each position is and when it ends; taking somebody off my map says nothing to them; usual choices are kept only when pressed and on the device; a place goes to the phone by a code to scan, without an account",
+     "built": true,
+     "where": "ts/src/mappeople.ts; ts/src/mapview.ts usual, voiceHtml; services/map_cloud.py shows_me"
     }
    ],
    "tasks_target": 20,

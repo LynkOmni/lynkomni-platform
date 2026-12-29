@@ -368,6 +368,14 @@ class MapCloud:
         at, seen = s.last[share_id]
         return {"at": list(at), "age_s": t - seen, "ends": x["ends"]}
 
+    def shows_me(s, viewer, now=None):
+        """Everybody who shows this person where they are now, for the one list on their map; what has ended is not in it."""
+        t, out = _now(now), []
+        for sid, who, viewers, ends in s.db.execute("select share_id, who, viewers, ends from map_share where off=0 and ends>? order by ends", (t,)).fetchall():
+            if viewer not in json.loads(viewers) or not (n := s.p.account.shown_as(who, t)): continue
+            w = s.where_is(viewer, sid, t); out.append({"id": sid, "name": n["name"], "at": w["at"] if w else None, "t": t - (w["age_s"] if w else 0), "ends": ends})
+        return out
+
     def stop_me(s, who, share_id):
         n = s.db.execute("update map_share set off=1 where share_id=? and who=? and off=0", (share_id, who)).rowcount; s.db.commit()
         s.last.pop(share_id, None) if n else None

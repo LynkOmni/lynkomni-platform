@@ -117,3 +117,5 @@
 /* Directions on paper: only the turns are printed. */
 .mp-print { display: none; } @media print { body.mp-printing > :not(.mp-print) { display: none; } body.mp-printing .mp-print { display: block; } }
 .mp #mpFaster { margin-block-end: 12px; } .mp #mpFaster .mp-row { margin-block: 10px 0; }
+.mp-qr { inline-size: 180px; max-inline-size: 100%; padding: 8px; margin-block: 8px; background: var(--device-paper); color: var(--on-device-paper); border-radius: var(--radius-control); } .mp-qr svg { display: block; inline-size: 100%; block-size: auto; }
+.mp-qr .qr-bg { fill: var(--device-paper); }

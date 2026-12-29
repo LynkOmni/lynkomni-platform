@@ -279,7 +279,7 @@
    "kind": "your_choice",
    "owner": "web/emulators/map-app/app.ts",
    "keep": "until_cleared",
-   "max_bytes": 256,
+   "max_bytes": 640,
    "cleared": "clear_my_settings",
    "synced": true,
    "hosts": [

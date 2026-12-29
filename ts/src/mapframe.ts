@@ -29,7 +29,7 @@ export interface MfHost {
   /** The device's door to its own position; left out, it is the real device. */
   door?: () => MwDoor; dark: () => boolean; still: () => boolean; now: () => number; font: string; facts?: (cc: string) => { name: string } | null;
   /** The person's own choices for every map, on this device. */
-  keep: (k: "style" | "miles" | "aids", v: string | null) => void; kept: (k: "style" | "miles" | "aids") => string | null; pictures: Readonly<Record<string, string>>;
+  keep: (k: "style" | "miles" | "aids" | "usual", v: string | null) => void; kept: (k: "style" | "miles" | "aids" | "usual") => string | null; pictures: Readonly<Record<string, string>>;
 }
 export interface MfEnd { name: string; at: LocPlace }
 export interface MfHit { name: string; by: string; at: LocPlace; zoom: number }
