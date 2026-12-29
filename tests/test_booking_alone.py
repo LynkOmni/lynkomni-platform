@@ -45,7 +45,7 @@ class Alone(unittest.TestCase):
 
     def test_a_blind_guest_books_checks_in_and_finds_the_room_alone(self):
         g = self.open("booking-page", at=datetime.datetime(2026, 12, 29, 14, 30, tzinfo=datetime.timezone.utc), viewport={"width": 1300, "height": 950}); g.evaluate("()=>document.querySelector('#screen [data-act=\"bk:search\"]').focus()"); g.keyboard.press("Enter"); g.wait_for_timeout(500); self.assertLessEqual(self.reach("What are you looking for"), 30)
-        g.keyboard.type("hotel for 2 today"); self.press("Hotels")                                      # the page of results says its name
+        g.keyboard.type("hotel for 2 today"); self.press("feels right|Hotels")                                      # the page of results says its name
         self.assertLessEqual(self.reach(r"Lake View Hotel"), 25); self.assertRegex(self.hears(), r"4\.7 of 5 stars"); self.press("Lake View Hotel")
         self.assertLessEqual(self.reach(r"Book and pay there"), 25); self.press("Your details"); self.assertLessEqual(self.reach(r"Fill in my details"), 25); g.keyboard.press("Enter"); g.wait_for_timeout(700); self.assertLessEqual(self.reach(r"button .Continue"), 40); self.press("Your ticket"); said = g.locator("#screen").aria_snapshot(); self.assertIn("Booked", said); self.assertRegex(said, r"You pay \$\S+ there")
         code = g.locator("#screen .bc-code").first; self.assertEqual(code.get_attribute("aria-label"), "Ticket code"); self.reach(r"Check me in"); self.press(".")
