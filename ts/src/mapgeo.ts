@@ -199,3 +199,13 @@ export function mpMoney(minor: number, currency: string, mine: string | null, ra
   const ok = mine && mine !== currency && rate && rate.den > 0 && now - rate.t <= fresh_s && now >= rate.t;
   return { minor, currency, mine: ok ? { minor: Number((BigInt(minor) * BigInt(rate.num) * 2n + BigInt(rate.den)) / (2n * BigInt(rate.den))), currency: mine, source: rate.source, t: rate.t } : null };
 }
+/** A written address, whole first and then its parts without the number of the house, the way a map that doesn't know the house can still find the
+ *  street or the town: what looks like a street with its number first, then the last part, then the rest. */
+export function mpParts(said: string): string[] {
+  const whole = said.trim().replace(/\s+/g, " "), l = whole.split(/[,;，、،]/).map((x, i, all) => ({ no: /\d/.test(x), last: i === all.length - 1, name: x.replace(/(^|\s)(?:n[º°o.]*\s*)?\d[\p{L}\d/-]*(?=\s|$)/gu, " ").replace(/\s+/g, " ").trim() })).filter((x) => x.name.length > 1);
+  const rank = (x: (typeof l)[number]): number => x.no && !x.last && x.name.length > 7 ? 0 : x.last ? 1 : 2; return [...new Set([whole, ...l.sort((a, b) => rank(a) - rank(b)).map((x) => x.name)])].slice(0, 8);
+}
+/** The place another page of LynkOmni sent somebody here with (an address in an email). It stands after the # of the address, which no server ever sees. */
+export function mpSent(hash: string): string {
+  const m = /^#find=([^&#]{1,1500})$/.exec(hash); if (!m) return ""; try { return decodeURIComponent(m[1]!).replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, 200); } catch { return ""; }
+}

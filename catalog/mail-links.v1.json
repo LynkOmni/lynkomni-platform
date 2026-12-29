@@ -119,11 +119,15 @@
   },
   "open": {
    "what": "A number of LynkOmni in an email opens its record or its tracker",
-   "state": "due"
+   "state": "built",
+   "code": "mail/src/spots.ts",
+   "test": "mail/test/spots.test.ts"
   },
   "place": {
    "what": "An address in an email opens on the map",
-   "state": "due"
+   "state": "built",
+   "code": "mail/src/spots.ts",
+   "test": "mail/test/spots.test.ts"
   }
  },
  "services": {
@@ -441,5 +445,15 @@
   "lynksuite": {
    "none": "A bundle: its services are connected one by one"
   }
+ },
+ "pages": {
+  "why": "Kinds of numbers whose record has no address of its own yet open the page of their service.",
+  "INV": "/invoicing",
+  "BK": "/booking",
+  "CASE": "/crm",
+  "CST": "/crm",
+  "TSK": "/project",
+  "PRJ": "/project",
+  "DOC": "/files"
  }
 }
