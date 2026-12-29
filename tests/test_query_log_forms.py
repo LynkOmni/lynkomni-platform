@@ -54,6 +54,8 @@ def forms():
     put("azure", js(lambda i, ip, a, p, q, st, ref, ua: {"time": f"{DAY}T13:55:36.1Z", "category": "FrontdoorAccessLog", "properties": {"httpMethod": "GET", "requestUri": f"https://{S}:443{a}", "clientIp": ip, "httpStatusCode": str(st), "userAgent": ua, "referer": ref}}))
     put("caddy", js(lambda i, ip, a, p, q, st, ref, ua: {"level": "info", "ts": 1798466136.52, "request": {"remote_ip": ip, "client_ip": ip, "method": "GET", "host": S, "uri": a, "headers": {"User-Agent": [ua], "Referer": [ref]}}, "status": st, "size": 512}))
     put("traefik", js(lambda i, ip, a, p, q, st, ref, ua: {"ClientHost": ip, "DownstreamStatus": st, "RequestMethod": "GET", "RequestPath": a, "StartUTC": f"{DAY}T13:55:36.1Z", "request_User-Agent": ua, "time": f"{DAY}T13:55:37Z"}))
+    put("akamai datastream", js(lambda i, ip, a, p, q, st, ref, ua: {"version": "1", "streamId": "12345", "reqTimeSec": "1798466136.520", "cliIP": ip, "statusCode": str(st), "proto": "HTTPS", "reqHost": S, "reqMethod": "GET", "reqPath": p[1:], **({"queryStr": q} if q != "-" else {}), "UA": urllib.parse.quote_plus(ua)}))
+    put("fastly", js(lambda i, ip, a, p, q, st, ref, ua: {"timestamp": f"{DAY}T13:55:36+0000", "client_ip": ip, "host": S, "url": a, "request_method": "GET", "request_protocol": "HTTP/2", "request_referer": ref, "request_user_agent": ua, "response_state": "HIT", "response_status": st, "response_reason": None}))
     put("nginx json", js(lambda i, ip, a, p, q, st, ref, ua: {"time_iso8601": f"{DAY}T13:55:36+00:00", "remote_addr": ip, "request": f"GET {a} HTTP/2.0", "status": str(st), "http_user_agent": ua}))
     return out
 

@@ -110,9 +110,9 @@ const qlIsIp = (x: string): boolean => QL_V4.test(x) || QL_V6.test(x), qlMonth =
 const qlDay = (x: unknown): string | null => { if (x === undefined) return null; const v = String(x); if (/^\d{9,19}(\.\d+)?$/.test(v)) { const n = Number(v.split(".")[0]!); return new Date(Math.floor(n / (n > 1e17 ? 1e9 : n > 1e14 ? 1e6 : n > 1e11 ? 1e3 : 1)) * 1000).toISOString().slice(0, 10); } return /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : qlMonth(QL_WHEN.exec(v)); };
 /** ask: a path, an address, or the whole first line of a request. */
 function qlVisit(ip: string, day: string | null, ask: string, query: unknown, status: string, agent: string): QyLogVisit | null {
-  if (!/^\d{3}$/.test(status)) return null; const p = ask.split(" "), path = (p.length > 1 && /^[A-Z]{3,20}$/.test(p[0]!) ? p[1]! : p[0]!).replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, "") || "/"; let at = ip.replace(/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/, "$1"); if (/^::ffff:.*\./i.test(at)) at = at.slice(7);
+  if (!/^\d{3}$/.test(status)) return null; const p = ask.split(" "), path = (p.length > 1 && /^[A-Z]{3,20}$/.test(p[0]!) ? p[1]! : p[0]!).replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, "") || "/", full = path.startsWith("/") ? path : `/${path}`; let at = ip.replace(/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/, "$1"); if (/^::ffff:.*\./i.test(at)) at = at.slice(7);
   for (let i = 0; i < 2 && agent.includes("%"); i++) try { agent = decodeURIComponent(agent); } catch { break; }                             // CloudFront writes it encoded, in older files twice
-  return { ip: at, day, path: path.split("?")[0]!, extra: path.includes("?") || !(query === undefined || query === "" || query === "-"), status: Number(status), agent };
+  return { ip: at, day, path: full.split("?")[0]!, extra: path.includes("?") || !(query === undefined || query === "" || query === "-"), status: Number(status), agent };
 }
 /** One line of a server's log in the forms servers write, recognised by themselves; the same reading as services/query_logs.py LogForm, both held to
  *  contract/vectors/query-logs.v1.json: Apache and nginx, W3C with its #Fields line (IIS, CloudFront), AWS load balancers, one JSON object on a line. */

@@ -145,6 +145,24 @@ class Check(unittest.TestCase):
         self.assertEqual(self.q.db.execute("select path, was, now from qy_own where what='taken'").fetchall(), [("/rye", "3,500", "3,900")], "told once, with the price before; the first check told nothing"); self.t += 8 * 86400; self.run_all(); self.assertEqual(self.q.db.execute("select count(*) from qy_own where what='taken'").fetchone(), (1,))
         self.assertEqual(go("rule_out", words="Price: … RWF"), "accepted"); self.assertEqual(self.q.db.execute("select count(*) from qy_taken").fetchone(), (0,))
 
+    def test_how_soon_a_kind_of_fault_is_to_be_fixed(self):
+        """The health follows the business's own choice: a kind that takes 2 for each page takes 5 or 1 instead; the usual choice brings the old number back."""
+        n = [0]
+        def go(level, i, role="manager"): n[0] += 1; r = self.q.keep.apply("m", "Joel", role, "phone", [{"seq": n[0], "at": self.t, "kind": "soon", "data": {"site": SITE, "id": i, "level": level}}], self.t)[0]; return r["why"] or r["state"]
+        self.run_all(); one = lambda sql, *a: self.q.db.execute(sql, a).fetchall(); health, asked, lost = one("select health, asked, json_extract(facts,'$.lost') from qy_run order by id desc limit 1")[0]; self.assertEqual(health, (asked - lost) * 100 // asked)
+        i, k = one("select id, sum(coalesce(json_extract(about,'$.same'),1)) from qy_found where state='open' and level='medium' group by id order by count(*) desc, id limit 1")[0]; now = lambda: one("select health from qy_run order by id desc limit 1")[0][0]
+        self.assertEqual([go("high", i, "staff"), go("now", i), go("high", "nothing")], ["not_allowed", "not_complete", "not_found"]); before = one("select page, id, about, place from qy_found order by page, id")
+        self.assertEqual(go("high", i), "accepted"); self.assertEqual(now(), (asked - lost - 3 * k) * 100 // asked); self.assertEqual({r[0] for r in one("select level from qy_found where id=?", i)}, {"high"}); self.assertEqual(self.c.soon("m", SITE), {i: "high"})
+        self.t += 8 * 86400; self.run_all(); self.assertEqual({r[0] for r in one("select level from qy_found where id=? and state='open'", i)}, {"high"}, "the next check keeps it"); self.assertEqual(now(), (asked - lost - 3 * k) * 100 // asked)
+        self.assertEqual(go("low", i), "accepted"); self.assertEqual(now(), (asked - lost + k) * 100 // asked); self.assertEqual(go("medium", i), "accepted"); self.assertEqual(now(), health); self.assertEqual(self.c.soon("m", SITE), {}); self.assertEqual([r[2] for r in before], [r[2] for r in one("select page, id, about, place from qy_found order by page, id")])
+
+    def test_the_robots_file_and_the_page_list_are_watched(self):
+        see = lambda: self.q.db.execute("select what, was, now from qy_own where what like 'robots%' or what='list_changed' order by id").fetchall(); look = lambda text: self.c.robots_seen("m", SITE, text, self.t); self.run_all(); self.assertEqual(see(), [], "the first look only remembers")
+        self.q.db.execute("delete from qy_frame"); look("User-agent: *\nDisallow: /cart"); look("# a note\nUser-agent: *\nDisallow:  /cart"); self.assertEqual(see(), [], "a note and a blank change nothing")
+        look("User-agent: *\nDisallow: /cart\nDisallow: /old"); look("User-agent: *\nDisallow: /"); look(""); self.assertEqual(see(), [("robots_changed", "", "Disallow: /old"), ("robots_closed", "", "Disallow: /"), ("robots_changed", "User-agent: * · Disallow: /", "")])
+        fr = lambda n, st=200: self.c._frames("m", SITE, {"robots_status": 0, "list_ok": n is not None, "list_n": n, "list_status": st}, self.t); [fr(100), fr(110), fr(None, 503), fr(80), fr(None, 404)]
+        self.assertEqual(see()[3:], [("list_changed", "110", "80"), ("list_changed", "80", "0")], "100 to 110 is little; no answer says nothing")
+
     def test_pages_without_the_visitor_counter(self):
         """With the counter off nothing is said; with it on, pages whose code does not hold the business's own key are named."""
         self.run_all(); web = lambda: self.c._web("m", SITE, "2026-01-01")["way"]["blind"]; self.assertIsNone(web())

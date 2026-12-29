@@ -701,3 +701,9 @@ test("how important a page is, words for the start page, and for which pages som
   const inside = (p: string): boolean => g.begins.some((b) => p.startsWith(b)), acts = v["news"]().map((n) => n.act ?? "").filter((a) => a.startsWith("onepage:")).map((a) => a.slice(8)); assert.ok(acts.every(inside), acts.join()); q.setLimit("Ama", S, 4, "", 90_000); assert.equal(v["news"]().filter((n) => /^one(page|group):/.test(n.act ?? "")).length, 0, "no change was that big");
   assert.deepEqual(LiveQuery.load(q.dump("Ama", S), S, () => 1).tell(S), { part: "", least: 90_000 }); q.setLimit("Ama", S, 4, g.name, 5); q.dropBunch("Ama", S, g.name); assert.equal(q.tell(S).part, "", "a group that is gone holds nothing back");
 });
+
+test("how soon a kind of fault is to be fixed is the business's own choice, for the whole website", () => {
+  const { v, w } = make(), q = w.live, S = w.site; v.page = "site"; const i = w.findings.findIndex((f) => f.level === "medium" && f.page.startsWith("http")), f = w.findings[i]!, same = w.findings.filter((x) => x.id === f.id); v.act(`aside:${i}`); assert.ok(v.draw().includes("How soon · On the whole website"));
+  v.f["sasoon"] = "high"; v.act("soongo"); assert.equal(v.note!.ok, true); assert.ok(same.every((x) => x.level === "high" && x.usual === "medium")); assert.deepEqual(q.soon(S), { [f.id]: "high" }); assert.deepEqual(q.changes.at(-1)!.data, { site: S, id: f.id, level: "high" }); assert.ok(v.draw().includes("Kinds of faults where you chose yourself how soon: 1"));
+  assert.deepEqual(LiveQuery.load(q.dump("Ama", S), S, () => 1).soon(S), { [f.id]: "high" }); v.act(`aside:${i}`); v.f["sasoon"] = "medium"; v.act("soongo"); assert.deepEqual(q.soon(S), {}); assert.ok(same.every((x) => x.level === "medium" && x.usual === undefined)); assert.equal(q.setSoon("Keza", S, f.id, "low", "medium").ok, false, "only an owner or a manager"); assert.ok(v.draw().includes("Robots file changed"));
+});

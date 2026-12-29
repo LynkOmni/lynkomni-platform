@@ -72,7 +72,7 @@ def _one_off(a, b):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_frame")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -98,6 +98,8 @@ class QueryCheck:
         create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_cookie(owner text, site text, address text, name text, days integer, safe integer, shut integer, primary key(owner, site, address, name)) without rowid;
         create table if not exists qy_reach(owner text, site text, address text, said text, primary key(owner, site, address, said)) without rowid;
+        create table if not exists qy_soon(owner text, site text, id text, level text, by_who text, at integer, primary key(owner, site, id));
+        create table if not exists qy_frame(owner text, site text, what text, value text, at integer, primary key(owner, site, what));
         create table if not exists qy_weight(owner text, site text, path text, asked integer, counted integer, primary key(owner, site, path)) without rowid;
         create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, title text, about text, own_title text, own_about text, picture text, primary key(owner, site, address)) without rowid;
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
@@ -536,11 +538,11 @@ class QueryCheck:
         s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])
         for y in ("qy_rulehit", "qy_taken"): s.db.execute(f"delete from {y} where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site))
         s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))
-        s._slips(owner, site); s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
+        s._frames(owner, site, facts, t); s._slips(owner, site); s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
         if not s.scope(owner, site)["only"] and s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
             s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
-        here, off = {}, s._off(owner, site); lost = base["lost"] + sum(COSTS[f["level"]] for f in res["findings"])
+        here, off, soon = {}, s._off(owner, site), s.soon(owner, site); lost = base["lost"] + sum(COSTS[f["level"]] for f in res["findings"])
         def worth(f):
             """What to fix first, as qyFirst in ts/src/querycheck.ts: the level, how many visits the page brings, how often; a smaller number comes first."""
             try: v = visits.get(urllib.parse.urlsplit(f["page"]).path or "/", 0)
@@ -548,6 +550,7 @@ class QueryCheck:
             return -(WEIGHT[f["level"]] * (1 + v) * 1000 + min(f["count"], 999))
         parts = (f for l, in s.db.execute("select findings from qy_part_found where run=? order by rowid", (run,)).fetchall() for f in json.loads(l))
         for f in itertools.chain(parts, res["findings"]):
+            if soon.get(f["id"], f["level"]) != f["level"]: f = {**f, "level": soon[f["id"]], "usual": f["level"]}
             place = worth(f)
             key = (f["page"], f["id"]); here[key] = here.get(key, 0) + 1; was = old.get(key); state = "aside" if off(*key) else "open"
             if here[key] > 1: f = {**f, "same": here[key]}                        # the same thing twice on one page, such as two kinds of page data
@@ -573,7 +576,10 @@ class QueryCheck:
         page = got and got[0]
         if not page: raise ValueError("again")
         asked, found, off = set(page["asked"]), {}, s._off(owner, site)
-        for f in page["found"]["findings"]: found[f["id"]] = {**f, "same": found[f["id"]].get("same", 1) + 1} if f["id"] in found else f
+        soon = s.soon(owner, site)
+        for f in page["found"]["findings"]:
+            if soon.get(f["id"], f["level"]) != f["level"]: f = {**f, "level": soon[f["id"]], "usual": f["level"]}
+            found[f["id"]] = {**f, "same": found[f["id"]].get("same", 1) + 1} if f["id"] in found else f
         old = dict(s.db.execute("select id, state from qy_found where owner=? and site=? and page=?", (owner, site, address))); gone = [i for i, st in old.items() if st == "open" and i in asked and i not in found]
         for i in gone: s.db.execute("update qy_found set state='fixed', fixed_at=? where owner=? and site=? and page=? and id=?", (t, owner, site, address, i))
         for i, f in found.items():
@@ -591,8 +597,60 @@ class QueryCheck:
         """The health of the last check without what is set aside, by the same sum as qyHealth in ts/src/querycheck.ts."""
         r = s.db.execute("select id, asked, facts from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 1", (owner, site)).fetchone(); lost = r and json.loads(r[2]).get("lost")
         if lost is None or not r[1]: return
+        for a, in s.db.execute("select about from qy_found where owner=? and site=? and state in ('open','aside') and json_extract(about,'$.usual') is not null", (owner, site)): f = json.loads(a); lost += (COSTS[f["level"]] - COSTS[f["usual"]]) * f.get("same", 1)      # how soon, as the business chose it
         lost -= sum(COSTS[l] * json.loads(a).get("same", 1) for l, a in s.db.execute("select level, about from qy_found where owner=? and site=? and state='aside'", (owner, site)))
         s.db.execute("update qy_run set health=? where id=?", (max(0, (r[1] - max(0, min(r[1], lost))) * 100 // r[1]), r[0]))
+
+    def soon(s, owner, site): return dict(s.db.execute("select id, level from qy_soon where owner=? and site=?", (owner, site)))
+
+    def _soon(s, owner, d, at, now):
+        """How soon one kind of fault is to be fixed, chosen by the business for its whole website; the health and the order follow. The usual choice takes the own one away."""
+        site, i, mine = s.q.keep._own(owner, d["site"]), d["id"], d["level"]
+        if not isinstance(i, str) or mine not in COSTS: raise Refused("not_complete")
+        l = [(p, json.loads(a), n) for p, a, n in s.db.execute("select page, about, place from qy_found where owner=? and site=? and id=?", (owner, site, i))]
+        if not l: raise Refused("not_found")
+        usual = l[0][1].get("usual", l[0][1]["level"])
+        s.db.execute("delete from qy_soon where owner=? and site=? and id=?", (owner, site, i))
+        if mine != usual: s.db.execute("insert into qy_soon values(?,?,?,?,?,?)", (owner, site, i, mine, s.q.keep.by, at))
+        for p, f, n in l:
+            c = -(n or 0) % 1000; base = (-(n or 0) - c) // WEIGHT[f["level"]]; f.pop("usual", None); f.update(level=mine, **({"usual": usual} if mine != usual else {}))
+            s.db.execute("update qy_found set about=?, level=?, place=? where owner=? and site=? and page=? and id=?", (json.dumps(f), mine, -(WEIGHT[mine] * base + c), owner, site, p, i))
+        s._health(owner, site); return site
+
+    # ---- the robots file and the page list: what changed in them
+    def _frames(s, owner, site, facts, t):
+        st = facts.get("robots_status", 0)
+        if 200 <= st < 300 or st in (404, 410): s.robots_seen(owner, site, facts.get("robots_text", "") if st < 300 else "", t)
+        n = facts["list_n"] if facts.get("list_ok") else 0 if facts.get("list_status") in (404, 410) else None
+        if n is None: return                                    # it did not answer this time, so nothing is said
+        was = s._frame(owner, site, "list", str(n), t); F = Q.REG["frames"]
+        if was is not None and abs(n - int(was)) >= max(F["least"], int(was) * F["part_pct"] // 100): s._framed(owner, site, "list_changed", was, str(n), t)
+
+    def _frame(s, owner, site, what, value, t):
+        r = s.db.execute("select value from qy_frame where owner=? and site=? and what=?", (owner, site, what)).fetchone(); s.db.execute("insert or replace into qy_frame values(?,?,?,?,?)", (owner, site, what, value, t)); return r and r[0]
+
+    def _framed(s, owner, site, what, was, now, t):
+        path = "/robots.txt" if what.startswith("robots") else "/sitemap.xml"; n = Q.REG["frames"]["letters"]
+        s.db.execute("insert into qy_own(owner, site, address, path, day, what, was, now) values(?,?,?,?,?,?,?,?)", (owner, site, s.q._site(owner, site)["front"].rstrip("/") + path, path, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t)), what, was[:n], now[:n]))
+
+    def robots_seen(s, owner, site, text, t):
+        """The robots file as it stands now beside the one before, line by line; notes in it do not count. Closing the whole website is said by its own name."""
+        was = s._frame(owner, site, "robots", text, t)
+        if was is None or was == text: return
+        lines = lambda x: list(dict.fromkeys(" ".join(y.split("#")[0].split()) for y in x.splitlines() if y.split("#")[0].strip())); a, b = lines(was), lines(text); front = s.q._site(owner, site)["front"]
+        shut = lambda x: any(not Q.allowed(Q.robots(x, r), front) for r in Q.REG["frames"]["robots"]); gone, new = [x for x in a if x not in b], [x for x in b if x not in a]
+        if shut(text) and not shut(was): s._framed(owner, site, "robots_closed", "", " · ".join(new), t)
+        elif gone or new: s._framed(owner, site, "robots_changed", " · ".join(gone), " · ".join(new), t)
+
+    def frames_day(s, owner, t):
+        """Once a day the robots file is looked at by itself, because a wrong line in it can take a whole website out of search. It costs no page of the plan."""
+        for site in s.q.within(owner):
+            r = s.db.execute("select at from qy_frame where owner=? and site=? and what='robots'", (owner, site)).fetchone()
+            if not r or t - r[0] < Q.REG["frames"]["every_s"] or s.running(owner, site): continue
+            try: a = s.q.visit(s.q._site(owner, site)["front"].rstrip("/") + "/robots.txt")
+            except PermissionError: continue
+            if 200 <= a["status"] < 300 or a["status"] in (404, 410): s.robots_seen(owner, site, a["body"].decode("utf-8", "replace")[:Q.ROBOT["robots_max_bytes"]] if a["status"] < 300 else "", t)
+        s.db.commit()
 
     def _aside(s, owner, d, at, now):
         """A finding set aside with its reason, for one page or (page empty) the whole website; or counted again. Who did it comes from the session, never from the device."""

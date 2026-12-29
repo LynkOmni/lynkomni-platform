@@ -94,6 +94,7 @@ def _visit(ip, day, ask, query, status, agent):
     if not re.fullmatch(r"\d{3}", status): return None
     p = ask.split(" "); path = p[1] if len(p) > 1 and re.fullmatch(r"[A-Z]{3,20}", p[0]) else p[0]
     path = re.sub(r"^[a-zA-Z][a-zA-Z0-9+.-]*://[^/?#]*", "", path) or "/"
+    if not path.startswith("/"): path = "/" + path                                     # Akamai writes the path without its first stroke
     ip = re.sub(r"^(\d{1,3}(?:\.\d{1,3}){3}):\d+$", r"\1", ip)
     for _ in range(2): agent = urllib.parse.unquote(agent) if "%" in agent else agent             # CloudFront writes it encoded, in older files twice
     return {"ip": ip[7:] if ip.lower().startswith("::ffff:") and "." in ip else ip, "day": day, "path": path.split("?")[0], "extra": "?" in path or query not in (None, "", "-"), "status": int(status), "agent": agent}

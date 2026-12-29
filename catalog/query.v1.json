@@ -295,12 +295,12 @@
    "CCBot": "https://index.commoncrawl.org/ccbot.json"
   },
   "json": {
-   "agent": ["clientrequestuseragent", "cs(user-agent)", "http_user_agent", "useragent", "user_agent", "user-agent", "request_user-agent", "agent"],
-   "status": ["edgeresponsestatus", "sc-status", "httpstatuscode", "httpstatus", "downstreamstatus", "response_status", "elb_status_code", "statuscode", "status_code", "status"],
-   "path": ["clientrequesturi", "cs-uri-stem", "requesturi", "request_uri", "requesturl", "requestpath", "request_line", "uri", "url", "path", "request"],
-   "query": ["cs-uri-query", "querystring", "query_string"],
-   "ip": ["clientip", "c-ip", "remote_addr", "remoteip", "client_ip", "clienthost", "remote_ip", "ip"],
-   "time": ["edgestarttimestamp", "date", "timestamp", "startutc", "time_iso8601", "@timestamp", "datetime", "time", "msec", "ts"]
+   "agent": ["clientrequestuseragent", "request_user_agent", "ua", "cs(user-agent)", "http_user_agent", "useragent", "user_agent", "user-agent", "request_user-agent", "agent"],
+   "status": ["edgeresponsestatus", "sc-status", "httpstatuscode", "httpstatus", "downstreamstatus", "response_status", "resp_status", "elb_status_code", "statuscode", "status_code", "status"],
+   "path": ["clientrequesturi", "cs-uri-stem", "requesturi", "request_uri", "requesturl", "requestpath", "reqpath", "request_line", "uri", "url", "path", "request"],
+   "query": ["cs-uri-query", "querystring", "query_string", "querystr"],
+   "ip": ["clientip", "c-ip", "cliip", "remote_addr", "remoteip", "client_ip", "clienthost", "remote_ip", "ip"],
+   "time": ["edgestarttimestamp", "date", "timestamp", "startutc", "time_iso8601", "@timestamp", "datetime", "time", "msec", "ts", "reqtimesec"]
   },
   "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
   "batch_open_bytes": 50000000,
@@ -3314,7 +3314,7 @@
   "tags_most": 50,
   "tag_letters": 40
  },
- "weigh": {"visits": 50, "links": 30, "near": 20, "taps": 5, "rule": "How important an own page is, from 0 to 100: 50 for its visits and 30 for the own pages that link to it, by the share of the other pages it is ahead of, and 20 for standing near the start page (none from the fifth tap on). It only sets an order; it never changes the health."},
+ "frames": {"robots": ["Googlebot", "bingbot"], "every_s": 72000, "letters": 300, "least": 5, "part_pct": 20, "rule": "The robots file is looked at once a day and at each website check, the page list at each check. A changed line is told, a note in the file is not; the page list only when it holds at least five and a fifth more or fewer pages, or is gone. No answer says nothing."}, "weigh": {"visits": 50, "links": 30, "near": 20, "taps": 5, "rule": "How important an own page is, from 0 to 100: 50 for its visits and 30 for the own pages that link to it, by the share of the other pages it is ahead of, and 20 for standing near the start page (none from the fifth tap on). It only sets an order; it never changes the health."},
  "news": {
   "least_most": 100000,
   "limit": 3,
