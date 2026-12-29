@@ -28,6 +28,20 @@
  },
  "lang": "fr",
  "packs": {
+  "academy": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "766c39351ed27fb09dfd7998ad24bfdb2bc545b373125de27a0b6e26e6859295",
+   "retranslated": 462,
+   "texts": 462
+  },
   "account-site": {
    "checks": [
     "counts",
