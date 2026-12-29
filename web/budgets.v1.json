@@ -314,8 +314,8 @@
   "health-pharmacy": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",
-   "file_kb": 1975,
-   "file_kb_reason": "Raised from 1950 to 1975 KB on 25 December 2026 (Trains 15): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. New (MED, build section 9C), 24 December 2026: the pharmacy's staff tablet with the clinic and pharmacy engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 1980,
+   "file_kb_reason": "Raised from 1975 to 1980 KB on 26 December 2026 (the sessions' pieces in merge train 15): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1950 to 1975 KB on 25 December 2026 (Trains 15): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. New (MED, build section 9C), 24 December 2026: the pharmacy's staff tablet with the clinic and pharmacy engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "health-clinic": {
    "first_tap": "[data-act=\"pin:2\"]",
