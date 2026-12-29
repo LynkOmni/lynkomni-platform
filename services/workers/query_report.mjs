@@ -3675,7 +3675,7 @@ class LiveQuery {
         if (qyFault(typed) || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || (old?.month !== month && (far < 0 || far > W.months)) || (page && !page.startsWith("/")))
             return qyNo("fields");
         const note = typedNote === undefined || !qlLine(typedNote) ? old?.note ?? "" : qlLine(typedNote);
-        if (note.length > W.note_max)
+        if ((typedNote ?? "").trim().length > W.note_max)
             return qyNo("too_long");
         if (old && old.month === month && old.page === page && (old.note ?? "") === note)
             return qyNo("already_done");
