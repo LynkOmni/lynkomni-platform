@@ -21,7 +21,7 @@ export interface OfNew {
   /** Sessions: the minutes they start at, the weekdays (0 is Sunday) and the places. */ times?: readonly number[]; days?: readonly number[]; room?: number; /** People, tables or rooms, each with how many fit and its opening hours. */ units?: readonly { name: string; fits: number; area?: string; score?: number }[]; open?: readonly [number, number]; step?: number; free_h: "flexible" | "standard" | "fixed"; zone: string; currency: string;
 }
 export interface OfItem extends OfNew { place: string; service: Record<string, string>; unitIds: Record<string, string> }
-export interface OfAsk { day: string; n: number; groups: Partial<Record<BkGroup, number>>; time: number; option: string; who: string; area: string; minutes: number; weeks: number }
+export interface OfAsk { day: string; n: number; groups: Partial<Record<BkGroup, number>>; time: number; option: string; who: string; area: string; minutes: number; weeks: number; /** Where an ordered ride comes to. */ place?: string }
 export interface OfFilter { cat: string; facts: readonly string[]; most: number; score: number; near: number; part: OfPart | ""; lang: string; free: boolean; there: boolean; where: string; text: string }
 export interface OfTime { minute: number; left: number | null; price: number }
 export interface OfRow { item: OfItem; low: number; times: OfTime[] }

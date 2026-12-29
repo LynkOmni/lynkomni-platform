@@ -7,7 +7,7 @@
  "pages": [
   {"id": "flights", "path": "/", "opens": "flight", "services": {"flight": ""}, "icon": "ui-go-straight"},
   {"id": "stays", "path": "/stays", "opens": "hotel", "services": {"hotel": "/hotels", "accommodation": "/homes"}, "icon": "ui-home"},
-  {"id": "cars", "path": "/cars", "opens": "car", "services": {"car": "/rental", "local": "/taxi", "transfer": "/transfer"}, "icon": "ui-roundabout"},
+  {"id": "cars", "path": "/cars", "opens": "car", "services": {"car": "/rental", "local": "/taxi", "transfer": "/transfer", "ride": "/ahead"}, "icon": "ui-roundabout"},
   {"id": "tickets", "path": "/tickets", "opens": "bus", "services": {"bus": "/bus", "train": "/train", "ferry": "/ferry"}, "icon": "ui-route"},
   {"id": "events", "path": "/events", "opens": "event", "services": {"event": "/shows", "cinema": "/cinema", "space": "/venues", "stall": "/stalls", "layout": "/layouts"}, "icon": "ui-bell"},
   {"id": "tours", "path": "/tours", "opens": "tour", "services": {"tour": ""}, "icon": "ui-compass"},

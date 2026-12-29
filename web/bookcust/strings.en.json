@@ -1769,5 +1769,13 @@
  "bc_of_too_many": "That is too many people for this choice.",
  "bc_of_wait": "Tell me when a place is free",
  "bc_of_waits": "We tell you as soon as a place is free.",
- "bc_of_way": "Your choice"
+ "bc_of_way": "Your choice",
+ "bc_of_thanks": "Something extra for them",
+ "bc_of_thanks_how": "Only if you want to. It is paid like the rest.",
+ "bc_of_thanked": "Thank you. They get it with the rest.",
+ "bc_of_spot": "Where the car comes to",
+ "bc_of_spot_eg": "For example: the hotel, main door",
+ "bc_of_spot_no": "The driver needs to know where to come.",
+ "bc_of_spot_how": "Write the place and the door.",
+ "bc_of_way_back": "Book the way back"
 }
