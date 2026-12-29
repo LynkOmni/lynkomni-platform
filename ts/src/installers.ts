@@ -35,7 +35,7 @@ export const insBadgeHtml = (l: InsLook, until = ""): string => `<span class="in
 /** The list an owner sees at their own site. */
 export function insFindHtml(l: InsLook, all: LiveInstallers, at: LocPlace | null, work: InsWork): string {
   const { t, esc } = l, near = at ? all.near(at, work) : [];
-  return `<section class="card" aria-labelledby="c_ins"><h3 id="c_ins">${esc(t("ins_t"))}</h3><p class="sub">${esc(t("ins_how"))}</p>${!at ? `<p>${esc(t("ins_put"))}</p>` : near.length ? near.map((x) => `<div class="row"><div><strong data-names="off">${esc(x.name)}</strong>${insBadgeHtml(l, x.until)}<bdi class="sub" dir="ltr">shop.lynkomni.com/${esc(x.handle)}</bdi></div><span>${esc(l.km(x.km))}</span></div>`).join("") : `<p>${esc(t("ins_none"))}</p>`}</section>`;
+  return `<section class="card" aria-labelledby="c_ins"><h3 id="c_ins">${esc(t("ins_t"))}</h3><p class="sub">${esc(t("ins_how"))}</p>${!at ? `<p>${esc(t("ins_put"))}</p>` : near.length ? near.map((x) => `<div class="ins-one"><strong data-names="off">${esc(x.name)}</strong><span>${esc(l.km(x.km))}</span>${insBadgeHtml(l, x.until)}<bdi class="sub" dir="ltr">shop.lynkomni.com/${esc(x.handle)}</bdi></div>`).join("") : `<p>${esc(t("ins_none"))}</p>`}</section>`;
 }
 /** Made-up installers near the sample shops. */
 export function insSample(day: string): LiveInstallers {

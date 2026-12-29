@@ -1,3 +1,4 @@
 /* The badge of people who passed the installer course (ts/src/installers.ts). */
 .ins-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1px solid var(--status-success-border); border-radius: var(--radius-pill); color: var(--text-primary); font-weight: 600; } .ins-badge .ic, .ins-badge svg { inline-size: 16px; block-size: 16px; }
-.ins-badge + .sub { margin-inline-start: 8px; } .ins-head { margin: 24px 0 8px; } .ins-card { margin-block-end: 12px; }
+.ins-badge + .sub { margin-inline: 8px; } .ins-head { margin: 24px 0 8px; } .ins-card { margin-block-end: 12px; }
+.ins-one { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 12px; border-block-start: 1px solid var(--border-subtle); } .ins-one > * { min-inline-size: 0; max-inline-size: 100%; } .ins-one .sub { margin: 0; } .ins-one bdi { flex-basis: 100%; overflow-wrap: anywhere; }

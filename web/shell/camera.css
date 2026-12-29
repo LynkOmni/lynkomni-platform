@@ -27,3 +27,4 @@
 
 /* On its tint every word takes the full text colour, the small ones too. */
 .pscreen .cv-them .sub, .cv-them .sub, .cv-them .lpl { color: var(--text-primary); }
+.cv-them .lname-shown .lpl { color: var(--text-primary); }

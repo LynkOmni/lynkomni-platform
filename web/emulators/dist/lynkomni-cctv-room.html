@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-h/kzSyk8/UH5sWaJ1ldAxViuxjt4ixUbA9PP3dcGyUA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-A9fQUAfug48y5vuVgW1PfF83yVaQ7oTKdmH6x2HFJTI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Control Room on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV control room: sign in with your own PIN and see what needs somebody now at every site, who is on the way and what it was. Look at a camera live or earlier, see plainly when there is no video, move a camera, find a moment by what was seen, keep it as evidence that shows if it was changed, answer a person who asks about their video, and tell everybody to leave. Every look is written down.">
@@ -660,7 +660,8 @@ html { font-size: 100%; }
 
 /* The badge of people who passed the installer course (ts/src/installers.ts). */
 .ins-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1px solid var(--status-success-border); border-radius: var(--radius-pill); color: var(--text-primary); font-weight: 600; } .ins-badge .ic, .ins-badge svg { inline-size: 16px; block-size: 16px; }
-.ins-badge + .sub { margin-inline-start: 8px; } .ins-head { margin: 24px 0 8px; } .ins-card { margin-block-end: 12px; }
+.ins-badge + .sub { margin-inline: 8px; } .ins-head { margin: 24px 0 8px; } .ins-card { margin-block-end: 12px; }
+.ins-one { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 12px; border-block-start: 1px solid var(--border-subtle); } .ins-one > * { min-inline-size: 0; max-inline-size: 100%; } .ins-one .sub { margin: 0; } .ins-one bdi { flex-basis: 100%; overflow-wrap: anywhere; }
 
 /* The sign as it will be printed (ts/src/sitesign.ts): the whole sheet in small, always on white paper. */
 .sn .field { margin-block-start: 8px; } .sn > .acts, .sn > div { margin-block-start: 12px; } .sn-look { display: block; inline-size: min(100%, 280px); aspect-ratio: 210 / 297; margin: 16px auto 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); background: var(--device-paper); } .sn-look.sn-one { aspect-ratio: 100 / 72; }
@@ -694,6 +695,7 @@ html { font-size: 100%; }
 
 /* On its tint every word takes the full text colour, the small ones too. */
 .pscreen .cv-them .sub, .cv-them .sub, .cv-them .lpl { color: var(--text-primary); }
+.cv-them .lname-shown .lpl { color: var(--text-primary); }
 
 /* Shared by every real-device emulator: page head, stage, control panel, event log, the five state chips. Colours are design tokens only. */
 * { box-sizing: border-box; }
@@ -14514,7 +14516,7 @@ class LiveInstallers {
 const insBadgeHtml = (l, until = "") => `<span class="ins-badge">${l.icon("ui-check")}<span>${l.esc(l.t("ins_badge"))}</span></span>${until ? `<span class="sub">${l.esc(l.t("ins_until", { date: l.day(until) }))}</span>` : ""}`;
 function insFindHtml(l, all, at, work) {
     const { t, esc } = l, near = at ? all.near(at, work) : [];
-    return `<section class="card" aria-labelledby="c_ins"><h3 id="c_ins">${esc(t("ins_t"))}</h3><p class="sub">${esc(t("ins_how"))}</p>${!at ? `<p>${esc(t("ins_put"))}</p>` : near.length ? near.map((x) => `<div class="row"><div><strong data-names="off">${esc(x.name)}</strong>${insBadgeHtml(l, x.until)}<bdi class="sub" dir="ltr">shop.lynkomni.com/${esc(x.handle)}</bdi></div><span>${esc(l.km(x.km))}</span></div>`).join("") : `<p>${esc(t("ins_none"))}</p>`}</section>`;
+    return `<section class="card" aria-labelledby="c_ins"><h3 id="c_ins">${esc(t("ins_t"))}</h3><p class="sub">${esc(t("ins_how"))}</p>${!at ? `<p>${esc(t("ins_put"))}</p>` : near.length ? near.map((x) => `<div class="ins-one"><strong data-names="off">${esc(x.name)}</strong><span>${esc(l.km(x.km))}</span>${insBadgeHtml(l, x.until)}<bdi class="sub" dir="ltr">shop.lynkomni.com/${esc(x.handle)}</bdi></div>`).join("") : `<p>${esc(t("ins_none"))}</p>`}</section>`;
 }
 function insSample(day) {
     const until = (n) => { const d = new Date(`${day}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }, U = { a: until(610), b: until(320), c: until(45) }, L = new LiveInstallers((p) => (U[p] ? { state: "valid", until: U[p] } : null));
