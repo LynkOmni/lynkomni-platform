@@ -185,8 +185,9 @@
      "id": "regulars_and_restaurants",
      "leader": "Gift cards and loyalty at the till, a dish on the house, handing a table to another person, reopening a paid bill, a bar bill held on a card, a room plan and online orders on the till",
      "lynkomni": "Holds and cards only through the licensed partner; the room plan through LynkLayout",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tillclub.ts, ts/src/tillorders.ts, ts/src/tablepart.ts and ts/src/roomplan.ts through ts/src/tillpart.ts on the counter till, the terminal and the phone; rules in ts/src/tilllive.ts and ts/src/tilltables.ts; ts/test/tillcart.test.ts"
     }
    ],
    "tasks_target": 20,

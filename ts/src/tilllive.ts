@@ -96,6 +96,14 @@ export class LiveTill {
     if (bp > this.discountLimit(p.role)) { const w = this.yes(by, yes); if (w) return tlNo(w); if (bp > this.discountLimit(this.person(yes!)!.role)) return tlNo("tl_why_limit"); }
     l.hand_bp = bp; this.say(by, "discounts", { sale: id, amount: tpHalf(tpHalf(l.qty, l.unit + l.extra, 1000), bp, 10_000), yes: yes ?? null }); return TL_OK;
   }
+  /** On the house: the guest pays nothing for this line, the goods still leave the stock, and it is counted apart from discounts. Always a manager or the owner who is not the one who asks. */
+  onHouse(id: string, line: string, by: string, why: string, yes?: string): TlRes {
+    const s = this.at(id), l = s?.lines.find((x) => x.id === line); if (!s || !l) return tlNo("tl_why_state"); if (!why.trim()) return tlNo("tl_why_reason"); const w = this.yes(by, yes); if (w) return tlNo(w);
+    l.hand_bp = 10_000; l.no_offers = true; this.say(by, "on_house", { sale: id, amount: tpHalf(l.qty, l.unit + l.extra, 1000), yes: yes! }); return TL_OK;
+  }
+  /** A gift card is money the shop owes to whoever holds it, never a sale: a new one, or more on one it sold. Nothing is on it before the money is there. */
+  gifts: Record<string, { by: string; at: number }> = {};
+  giftIn(code: string, amount: number, by: string): TlRes { if (!this.person(by)) return tlNo("tl_why_person"); if (!/^\d{10}$/.test(code)) return tlNo("tl_why_card"); if (!tlAmt(amount)) return tlNo("tl_why_amount"); if (!this.gifts[code] && code in this.stored) return tlNo("tl_why_card"); this.gifts[code] ??= { by, at: this.now() }; this.stored[code] = (this.stored[code] ?? 0) + amount; this.say(by, "gift_card", { amount }); return TL_OK; }
   code(id: string, code: string): TlRes { const s = this.at(id), c = code.replace(/[\s-]/g, "").toUpperCase(); if (!s) return tlNo("tl_why_state"); if (!this.shop.offers.some((o) => o.code === c)) return tlNo("tl_why_code"); if (!s.codes.includes(c)) s.codes.push(c); return TL_OK; }
   total(id: string): TpTotal { const s = this.sale(id)!; return s.total ?? tpTotal(s.lines, this.shop.offers, { ...this.clock(), customers: s.customers, codes: s.codes, used: this.used }, s.no_tax ? { ...this.shop.taxes, bp: {} } : this.shop.taxes); }
   /** How old a buyer must be is the shop's own setting per item. The till keeps only how it was checked and by whom, never a birth date. */
@@ -128,11 +136,16 @@ export class LiveTill {
     if ((W.stored as readonly string[]).includes(way)) { const h = this.stored[o.card ?? ""] ?? 0; if (!o.card || h < amount) return this.unlock(s, "tl_why_card"); this.stored[o.card] = h - amount; p.ref = o.card; p.state = "counted"; }
     s.pays.push(p); s.state = "paying"; this.settle(s); return { ok: true, id: p.id };
   }
+  /** Nothing is left to pay, because all of it is on the house or a reward took it: the sale is done, and it still has its receipt. */
+  nothing(id: string): TlRes { const s = this.at(id); if (!s || !s.lines.length || this.total(id).total !== 0) return tlNo("tl_why_state"); if (this.ageNeeded(id)) return tlNo("tl_why_age"); s.total = this.total(id); this.finish(s); return TL_OK; }
   private unlock(s: TlSale, why: string): TlRes { if (!s.pays.some((p) => p.state !== "failed")) { delete s.total; s.rounding = 0; } return tlNo(why); }
   /** Written only from the provider's answer. A repeat changes nothing; a refusal opens the basket's rest again. */
   answer(id: string, pay: string, state: "confirmed" | "failed"): TlRes { const s = this.sale(id), p = s?.pays.find((x) => x.id === pay); if (!s || !p) return tlNo("tl_why_state"); if (p.state !== "waiting") return p.state === state ? TL_OK : tlNo("tl_why_state"); p.state = state; if (state === "failed" && s.state !== "done" && !s.pays.some((x) => x.state !== "failed")) { s.state = "open"; delete s.total; s.rounding = 0; } this.settle(s); return TL_OK; }
   private settle(s: TlSale): void {
-    if (s.state === "done" || s.layby || this.due(s.id) !== 0 || s.pays.some((p) => p.state === "waiting") || !s.pays.length) return; s.state = "done"; s.day = this.now(); s.receipt = s.practice ? `${this.till}-P` : `${this.till}-${String(++this.receipts).padStart(TILL_RULES.receipt.digits, "0")}`;
+    if (s.state === "done" || s.layby || this.due(s.id) !== 0 || s.pays.some((p) => p.state === "waiting") || !s.pays.length) return; this.finish(s);
+  }
+  private finish(s: TlSale): void {
+    s.state = "done"; s.day = this.now(); s.receipt = s.practice ? `${this.till}-P` : `${this.till}-${String(++this.receipts).padStart(TILL_RULES.receipt.digits, "0")}`;
     if (!s.practice) { for (const o of Object.keys(s.total!.offers)) this.used[o] = (this.used[o] ?? 0) + 1; this.say(s.by, "sale", { sale: s.id, amount: s.total!.total }); }
   }
 

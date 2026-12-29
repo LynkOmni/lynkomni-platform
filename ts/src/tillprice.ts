@@ -33,7 +33,7 @@ export function tpLabel(code: string, L: TpLabel): { item: string; price?: numbe
 
 export interface TpLine { id: string; sku: string; qty: number; unit: number; extra: number; group: string; tax: string; deposit: number; hand_bp: number; no_offers: boolean }
 /** An offer. days: 1 Monday to 7 Sunday; from_min and to_min: minutes of the day, for a happy hour. */
-export interface TpOffer { id: string; kind: (typeof TILL_RULES.offers.kinds)[number]; from: number; to: number; skus?: readonly string[]; groups?: readonly string[]; n?: number; pay?: number; price?: number; bp?: number; off?: number; least?: number; with?: readonly string[]; days?: readonly number[]; from_min?: number; to_min?: number; customers?: string; code?: string; most?: number }
+export interface TpOffer { id: string; kind: (typeof TILL_RULES.offers.kinds)[number]; from: number; to: number; skus?: readonly string[]; groups?: readonly string[]; n?: number; pay?: number; price?: number; bp?: number; off?: number; least?: number; with?: readonly string[]; days?: readonly number[]; from_min?: number; to_min?: number; customers?: string; code?: string; most?: number; /** A reward this customer earned: it comes off beside the shop's best offer, never instead of it. */ own?: boolean }
 export interface TpAsk { at: number; day: number; minute: number; customers?: string | undefined; codes?: readonly string[]; used?: Readonly<Record<string, number>> }
 export const tpOpen = (o: TpOffer, a: TpAsk): boolean => a.at >= o.from && a.at < o.to && (!o.days || o.days.includes(a.day)) && (o.from_min === undefined || (a.minute >= o.from_min && a.minute < o.to_min!)) && (!o.customers || o.customers === a.customers) && (!o.code || (a.codes ?? []).includes(o.code)) && (o.most === undefined || (a.used?.[o.id] ?? 0) < o.most);
 
@@ -75,11 +75,12 @@ export function tpTotal(lines: readonly TpLine[], offers: readonly TpOffer[], as
   const hand = lines.map((l, i) => tpHalf(goods[i]!, l.hand_bp, 10_000)), after = goods.map((g, i) => g - best.off[i]! - hand[i]!), sum = after.reduce((a, b) => a + b, 0);
   // spend and save: the one that saves most, over everything that may have an offer
   let top: { id: string; cut: number } | null = null; const base = after.map((n, i) => (lines[i]!.no_offers ? 0 : n)), may = base.reduce((a, b) => a + b, 0);
-  for (const o of open) if (o.kind === "spend" && may >= o.least!) { const cut = Math.min(may, o.bp !== undefined ? tpHalf(may, o.bp, 10_000) : o.off!); if (!top || cut > top.cut) top = { id: o.id, cut }; }
-  const spend = top ? tpShare(top.cut, base) : base.map(() => 0); if (top) best.hits[top.id] = top.cut;
+  for (const o of open) if (o.kind === "spend" && !o.own && may >= o.least!) { const cut = Math.min(may, o.bp !== undefined ? tpHalf(may, o.bp, 10_000) : o.off!); if (!top || cut > top.cut) top = { id: o.id, cut }; }
+  if (top) best.hits[top.id] = top.cut; let gone = top?.cut ?? 0; for (const o of open) if (o.kind === "spend" && o.own && may - gone >= o.least!) { best.hits[o.id] = o.off!; gone += o.off!; }
+  const spend = gone ? tpShare(gone, base) : base.map(() => 0);
   const net = after.map((n, i) => n - spend[i]!), by: Record<string, number> = {}; lines.forEach((l, i) => { by[l.tax] = (by[l.tax] ?? 0) + net[i]!; });
   const tax = Object.keys(by).sort().filter((c) => taxes.bp[c]).map((code) => { const bp = taxes.bp[code]!, on = by[code]!; return { code, on, tax: taxes.included ? on - tpHalf(on, 10_000, 10_000 + bp) : tpHalf(on, bp, 10_000) }; }), top_tax = taxes.included ? 0 : tax.reduce((a, x) => a + x.tax, 0), deposits = lines.reduce((a, l) => a + tpHalf(l.qty, l.deposit, 1000), 0);
-  return { lines: lines.map((l, i) => ({ id: l.id, goods: goods[i]!, off: best.off[i]! + spend[i]!, hand: hand[i]!, net: net[i]! })), goods: goods.reduce((a, b) => a + b, 0), off: best.sum + (top?.cut ?? 0), hand: hand.reduce((a, b) => a + b, 0), deposits, tax, tax_on_top: top_tax, total: sum - (top?.cut ?? 0) + deposits + top_tax, offers: best.hits };
+  return { lines: lines.map((l, i) => ({ id: l.id, goods: goods[i]!, off: best.off[i]! + spend[i]!, hand: hand[i]!, net: net[i]! })), goods: goods.reduce((a, b) => a + b, 0), off: best.sum + gone, hand: hand.reduce((a, b) => a + b, 0), deposits, tax, tax_on_top: top_tax, total: sum - gone + deposits + top_tax, offers: best.hits };
 }
 /** Cash to the smallest coin there is (step in minor units), half up. The difference is shown on the receipt and kept apart in the count. */
 export const tpCash = (total: number, step: number): number => (step > 1 ? Math.floor((total * 2 + step) / (2 * step)) * step : total);

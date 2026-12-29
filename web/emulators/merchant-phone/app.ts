@@ -39,6 +39,8 @@ import { TC_LABEL, TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/till
 import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
+import type { rpSample } from "../../../ts/src/roomplan.js";
+import type { tcRewards } from "../../../ts/src/tillsample.js";
 import { tillDoors } from "../../../ts/src/tilldoors.js";
 import { Cart, PosError, change, formatMoney, lineTotal, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
@@ -281,12 +283,18 @@ let AT_TABLE = false;   // the payment on screen is a table's bill
 const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.name]).map((p) => tcItem({ ...p, ...MENU[p.name] })), (sku) => CATALOG.find((p) => p.id === sku)?.price ?? null, {
   t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => CATALOG.find((p) => p.id === id)?.name ?? t(id), clock: (ms) => clock(ms), now: nowSell, who: sellBy, id: () => newId(), service: SERVICE_LINE.id,
   limits: () => { const l = restaurantLimits(ent()); return { tables: l.tables, split: l.splitBills }; }, emit: (type, payload) => { emit(type, payload); }, second: (run, done) => PART.second(run, done), manager: (p) => ["manager", "owner"].includes(TILL.find(p)?.role ?? ""), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
+  team: () => TILL.staff.map((x) => ({ id: x.person, name: x.name })), room: () => roomNow(), digits: (x) => asciiDigits(x), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 0,
+  card: { soon: () => S.realUser && !(pack().ready["card"]?.ok ?? false), ask: (_n, done) => { partnerSays(done); }, pay: (n) => { AT_TABLE = true; PART.asks(n); if (PART.ready() && payPart("card", n)) { S.tab = "sell"; finishPay(); } } },
   pay: (n) => { AT_TABLE = true; PART.asks(n); S.input = ""; if (PART.ready()) { S.tab = "sell"; S.view = "pay"; } }, resumed: (cart) => { S.current = cart ? S.sales.find((x) => x.till === cart) ?? null : null; } }, { bp: 1000, from_guests: 6 });
 /** The counter next door: a basket held there can go on here. */
 const NEXT = tcNext(SELL.shop, nowSell, CATALOG.filter((p) => p.name === "Bread").flatMap((p) => [p.id, p.id])), SELFS = sfSample(SELL.shop, nowSell, CATALOG.find((p) => p.name === "Bread")!.id, null);
 const BUYER_TEL = new TillContact(() => fieldCtx(), () => pack().code);
 const SHIRTS_LEFT: Record<string, number> = { S: 4, M: 7, L: 1 };
-const PART: TillPart = new TillPart(BASKET, { stock: (sku, o) => (item(sku)?.name === "T-shirt" ? (SHIRTS_LEFT[o] ?? null) : null), contact: BUYER_TEL, tell: (x) => { toast(x); },
+let REWARDS: ReturnType<typeof tcRewards> | null = null, ROOM: { lang: string; room: ReturnType<typeof rpSample> } | null = null;
+const roomNow = (): ReturnType<typeof rpSample> | null => { if (!lateReady()) { whenLate(() => draw()); return null; } if (ROOM?.lang !== S.lang) ROOM = { lang: S.lang, room: late<typeof rpSample>("rpSample")((k) => t(k), esc, (n) => new Intl.NumberFormat(S.lang).format(n)) }; return ROOM!.room; };
+/** The licensed partner's answer in the preview, as the panel sets it. */
+const partnerSays = (done: (ok: boolean) => void): void => { if (S.outcome !== "silent") window.setTimeout(() => { done(S.outcome === "confirm"); draw(); }, reduced() ? 300 : 2600); };
+const PART: TillPart = new TillPart(BASKET, { rewards: () => { if (!lateReady()) { whenLate(() => draw()); return null; } return (REWARDS ??= late<typeof tcRewards>("tcRewards")()); }, rewardOff: { small: 500, large: 1500 }, today: () => new Date(Date.now()).toISOString().slice(0, 10), giftWays: () => (["cash", "card", "mobile_money"] as const).filter((m) => m === "cash" || (pack().ready[m]?.ok ?? false) || !S.realUser).map((m) => [m, t(m)] as const), stock: (sku, o) => (item(sku)?.name === "T-shirt" ? (SHIRTS_LEFT[o] ?? null) : null), contact: BUYER_TEL, tell: (x) => { toast(x); },
   newBuyer: (b) => { b.id = newId(); CUSTOMERS.push({ id: b.id, name: b.name, owes: 0 }); S.customer = b.id; emit("CustomerRecordCreated", { record_id: b.id, kind: "customer", source: "sale" }); return true; },
   keepItem: (x, isNew) => { const id = x.id || newId(), had = item(id); if (had) { had.price = x.price; if (x.barcode) had.barcode = x.barcode; } else { CATALOG.push({ id, productId: id, name: x.name, price: x.price, cost: 0, category: "food", reorderAtMilli: 0, barcode: x.barcode, unit: "pc", variants: [], branch: "main", supplier: "s1" } as unknown as Item); S.levels = { ...S.levels, [id]: 0 }; }
     emit(isNew ? "ProductCreated" : "ProductUpdated", isNew ? { product_id: id, name: x.name, unit: "piece", price: x.price, track_stock: true, currency: pack().currency, ...(x.barcode ? { barcode: x.barcode } : {}) } : { product_id: id, base_version: 1, changes: { price: x.price, ...(x.barcode ? { barcode: x.barcode } : {}) }, currency: pack().currency }); return id; },
@@ -294,7 +302,7 @@ const PART: TillPart = new TillPart(BASKET, { stock: (sku, o) => (item(sku)?.nam
   day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
   tills: () => (online() ? [{ n: 2, till: NEXT }] : []), selfs: () => (online() ? SELFS : []), weight: (g) => new Intl.NumberFormat(S.lang, { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(BASKET, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: level(sku) + n }; },
-    paid: () => { if (BASKET.due() > 0) S.view = "pay"; else finishPay(); }, drawer: { cash: () => (S.shift ? expectedCash() : 0), add: (n) => { S.cashMoves += n; } } }),
+    paid: () => { if (BASKET.due() > 0) S.view = "pay"; else finishPay(); }, gift: (way, n, done) => { if (way === "cash") { S.cashMoves += n; done(true); } else partnerSays(done); }, drawer: { cash: () => (S.shift ? expectedCash() : 0), add: (n) => { S.cashMoves += n; } } }),
   gaveBack: (id, sku, qty, amount, why) => {
     const s = S.sales.find((x) => x.till === id), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return; const shelf = why !== "damaged";
     emit("ReturnRecorded", { return_id: newId(), sale_id: s.sale.sale_id, lines: [{ line_no: l.line_no, product_id: sku, quantity_milli: qty, restock: shelf, refund_amount: amount }], refund_total: amount, reason_code: why === "damaged" ? "defective" : why === "wrong_item" ? "wrong_item" : "price_error", currency: pack().currency });
@@ -545,7 +553,7 @@ function payPart(wayId: string, amount: number, tendered?: number): PaymentPaylo
     const c = cust(); if (c) { c.owes += amount; emit("CustomerCreditRecorded", { credit_id: newId(), customer_id: c.id, sale_id: s.sale.sale_id, amount, currency: pack().currency }); }
   }
   if (wayId === "cash") s.tendered = tendered;
-  const tip = PART.sell.tipTake(amount); if (tip) emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: pack().currency });
+  const tip = PART.sell.tipTake(amount); if (tip && AT_TABLE) TABLES.tipped(id, tip); if (tip) emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: pack().currency });
   return p;
 }
 function finishPay(): void {
@@ -1193,7 +1201,7 @@ function sell(): string {
         <div class="cats" data-item="categories">${cats.map((k) => `<button data-act="cat:${k}" aria-pressed="${S.category === k}">${esc(t(k === "home" ? "household" : k))}</button>`).join("")}</div>
         <div class="body"><div class="grid">${items.map((p) => { const ql = S.cart.lines().find((l) => l.product.id === p.id); return `<button class="tile" data-act="add:${p.id}"><span class="nm">${esc(p.name)}</span><span class="pr">${esc(money(p.price))}</span>${ql ? `<span class="qty">${qtyText(ql.qtyMilli)}</span>` : ""}</button>`; }).join("") || `<p class="info">${esc(t("no_results"))}</p>`}</div>
         <div class="quick sellmore"><button data-act="view:sales">${esc(t("sales_today"))}</button><button data-act="view:shift">${esc(t("shift"))}</button><button data-act="tab:services">${esc(t("services_for_customers"))}</button><button data-act="view:practice">${esc(t("practice_mode"))}</button></div>${flash()}</div>
-        <div class="foot"><div class="sum"><span>${esc(t("items", { n: S.cart.count() }))}</span><strong>${esc(money(tot))}</strong></div><button class="primary" data-act="view:basket" data-item="basket" ${S.cart.count() ? "" : "disabled"}>${esc(t("basket"))}</button></div>`;
+        <div class="foot"><div class="sum"><span>${esc(t("items", { n: S.cart.count() }))}</span><strong>${esc(money(tot))}</strong></div>${PART.moreHtml("iconbtn")}<button class="primary" data-act="view:basket" data-item="basket" ${S.cart.count() ? "" : "disabled"}>${esc(t("basket"))}</button></div>`;
     }
   }
 }

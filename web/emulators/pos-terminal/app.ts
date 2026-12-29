@@ -17,6 +17,8 @@ import { TC_LABEL, TillCart, tcNext, tcShop } from "../../../ts/src/tillcart.js"
 import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
+import { tcRewards, TC_REWARD_OFF } from "../../../ts/src/tillsample.js";
+import { TillOrders, toSample } from "../../../ts/src/tillorders.js";
 import { tillDoors } from "../../../ts/src/tilldoors.js";
 import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, quickCash, receiptLines, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
@@ -163,14 +165,15 @@ TILL.shop.prices.push({ sku: BREAD, price: 900, from: 0, customers: "regular" })
 const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]), SELFS = sfSample(TILL.shop, nowSec, BREAD, CATALOG.find((p) => p.age)!.id);
 const BUYER_TEL = new TillContact(() => fieldCtx(), () => pack().code);
 const SHIRTS_LEFT: Record<string, number> = { S: 4, M: 7, L: 1 };
-const PART: TillPart = new TillPart(CART, { stock: (sku, o) => (CATALOG.find((p) => p.id === sku)?.name === "T-shirt" ? (SHIRTS_LEFT[o] ?? null) : null), contact: BUYER_TEL, tell: (x) => { S.flash = x; window.setTimeout(() => { S.flash = ""; toastGone(); }, 4000); },
+const REWARDS = tcRewards(), WEB = toSample(CATALOG.slice(0, 5), nowSec());
+const PART: TillPart = new TillPart(CART, { rewards: () => REWARDS, rewardOff: TC_REWARD_OFF, today: () => new Date(Date.now()).toISOString().slice(0, 10), giftWays: () => (["cash", "card", "mobile_money"] as PaymentMethod[]).filter((m) => methodOk(m)).map((m) => [m, t("method_" + m)] as const), online: (u) => new TillOrders({ orders: () => (S.online && S.view !== "limited" ? WEB.list : null), moveOrder: WEB.move }, u), stock: (sku, o) => (CATALOG.find((p) => p.id === sku)?.name === "T-shirt" ? (SHIRTS_LEFT[o] ?? null) : null), contact: BUYER_TEL, tell: (x) => { S.flash = x; window.setTimeout(() => { S.flash = ""; toastGone(); }, 4000); },
   newBuyer: (b) => { b.id = newId(); BUYERS.push(b); emit("CustomerRecordCreated", { record_id: b.id, kind: "customer", source: "sale" }); return true; },
   keepItem: (x, isNew) => { const id = x.id || newId(), had = CATALOG.find((p) => p.id === id); if (had) { had.price = x.price; if (x.barcode) had.barcode = x.barcode; } else CATALOG.push({ id, name: x.name, price: x.price, category: "food", ...(x.barcode ? { barcode: x.barcode } : {}) });
     emit(isNew ? "ProductCreated" : "ProductUpdated", isNew ? { product_id: id, name: x.name, unit: "piece", price: x.price, track_stock: true, currency: pack().currency, ...(x.barcode ? { barcode: x.barcode } : {}) } : { product_id: id, base_version: 1, changes: { price: x.price, ...(x.barcode ? { barcode: x.barcode } : {}) }, currency: pack().currency }); return id; },
   again: (sale, how) => { const x = S.sales.find((y) => y.till === sale); if (!x) return; if (how === "print") { emit("ReceiptIssued", { receipt_id: newId(), sale_id: x.sale.sale_id, receipt_number_local: x.sale.receipt_number_local, copy_number: 2, validity: "provisional" }); printReceipt(x); } else { S.current = x; S.screen = "done"; PART.view = ""; } },  t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? (ANY.some((x) => x.id === id) ? t(ANY.find((x) => x.id === id)!.name) : id)), staff: STAFF, kinds: () => ANY.map((x) => [x.id, t(x.name)] as const), buyers: () => (S.view === "limited" ? [] : BUYERS), tips: () => S.view !== "limited", who: () => S.who, now: nowSec, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, keys: true, letters: () => DM.touch(), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
   tills: () => (S.online ? [{ n: 2, till: NEXT }] : []), selfs: () => (S.online ? SELFS : []), weight: (g) => new Intl.NumberFormat(S.lang, { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(CART, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: () => undefined,
-    paid: () => { if (CART.due() > 0) { S.input = ""; S.screen = "pay"; } else finish(); }, drawer: { cash: () => cashDue(), add: (n) => { S.cashBack -= n; }, auto: true } }) });
+    paid: () => { if (CART.due() > 0) { S.input = ""; S.screen = "pay"; } else finish(); }, gift: (way, n, done) => { if (way === "cash") { S.cashBack -= n; done(true); } else window.setTimeout(() => { done(true); draw(); }, 2200); }, drawer: { cash: () => cashDue(), add: (n) => { S.cashBack -= n; }, auto: true } }) });
 /** Goods given back at what they really cost (ReturnRecorded); a damaged piece never goes on the shelf again. */
 function gaveBack(tillSale: string, sku: string, qty: number, amount: number, why: string): void {
   const s = S.sales.find((x) => x.till === tillSale), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return;

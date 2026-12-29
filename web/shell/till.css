@@ -60,3 +60,13 @@ button.tp-ln { display: block; margin-block-end: 6px; inline-size: 100%; grid-co
 .tp-tips small { color: var(--text-secondary); font: 13px var(--font-body); }
 .tp-menu:empty { display: none; }
 .tp-line { inline-size: 100%; block-size: 1px; margin: 4px 0; border: 0; background: var(--border-subtle); }
+/* The room of LynkLayout with a button on every table (ts/src/tablepart.ts); how a table is always shows in words too. */
+.tb-plan { position: relative; inline-size: min(100%, 720px); margin-block: 8px; }
+.tb-plan .pp-mini { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; }
+.tb-spot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; min-inline-size: 48px; min-block-size: 48px; padding: 4px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 700 16px/1.1 var(--font-heading); cursor: pointer; }
+.tb-spot small { font: 600 11px/1.2 var(--font-body); white-space: nowrap; }
+.tb-spot.tb-in { background: var(--brand-subtle); border-color: var(--brand-primary); }
+.tb-spot.tb-now { background: var(--status-success-bg); border-color: var(--status-success-text); color: var(--status-success-text); }
+.tp-dots.tp-ring { box-shadow: 0 0 0 3px var(--status-warning-text); }
+.tp-step > .tp-field, .tp-step > .tp-label + .tp-field { margin-block: 8px; }
+.tp-step > .tp-row { align-items: center; }

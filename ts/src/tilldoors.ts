@@ -10,15 +10,18 @@ export interface TdHost {
   /** Records the sale that is in the basket now, as after any payment. */ record: () => { sale_id: string };
   /** The goods of a payment in parts are handed over: their sale is recorded beside whatever is being sold. */ handed: () => void;
   /** Goods go on the shelf again. */ shelf: (sku: string, qty: number) => void;
+  /** Cash for a gift card is in the drawer at once; anything else is asked of its provider, and only the answer counts. */ gift: (way: string, amount: number, done: (ok: boolean) => void) => void;
   /** Store credit paid something: the device goes on to the receipt, or to what is left. */ paid: () => void;
   drawer: { cash: () => number; add: (n: number) => void; auto?: boolean };
 }
-export function tillDoors(cart: TillCart, d: TdHost): Pick<TpHost, "code" | "gaveCredit" | "usedCredit" | "later" | "drawer"> {
-  const credits: Record<string, string> = {}, deposits: Record<string, { id: string; amount: number }[]> = {}, money = (): { currency: string } => ({ currency: d.currency() });
+export function tillDoors(cart: TillCart, d: TdHost): Pick<TpHost, "code" | "gaveCredit" | "usedCredit" | "later" | "drawer" | "nothing" | "giftPay"> {
+  const credits: Record<string, string> = {}, cards: Record<string, string> = {}, deposits: Record<string, { id: string; amount: number }[]> = {}, money = (): { currency: string } => ({ currency: d.currency() });
   return {
     code: () => { let c = ""; do c = Array.from({ length: 10 }, () => String(d.digit())).join(""); while (c in cart.till.stored); return c; },
     gaveCredit: (code, amount, sku, qty, why) => { credits[code] = d.id(); d.emit("StoreCreditIssued", { credit_id: credits[code], customer_id: d.id(), amount, ...money(), reason: "return" }); if (why !== "damaged") d.shelf(sku, qty); },
-    usedCredit: (code, amount) => { d.record(); d.emit("VoucherRedeemed", { redemption_id: d.id(), voucher_id: credits[code] ?? d.id(), amount, ...money() }); d.paid(); },
+    usedCredit: (code, amount) => { d.record(); d.emit("VoucherRedeemed", { redemption_id: d.id(), voucher_id: credits[code] ?? cards[code] ?? d.id(), amount, ...money() }); d.paid(); },
+    nothing: () => { d.record(); d.paid(); },
+    giftPay: (way, amount, code, more, done) => { d.gift(way, amount, (ok) => { if (ok) d.emit("GiftCardSold", { card_id: (cards[code] ??= d.id()), amount, ...money(), method: way, top_up: more }); done(ok); }); },
     later: {
       took: (sale, amount) => { const id = d.id(); (deposits[sale] ??= []).push({ id, amount }); d.emit("DepositTaken", { deposit_id: id, for: "layaway", amount, ...money(), method: "cash" }); d.drawer.add(amount); },
       ended: (sale, how) => {

@@ -2,7 +2,6 @@
  *  proved by contract/vectors/rewards.v1.json (`python3 tools/rewards_vectors.py` after a change). Points are whole numbers and never money.
  *  Offline a sale still gives its points; they join the cloud once, by the sale's own id. Only the provider's answer starts a paid club. */
 import { REWARDS_RULES } from "./rewards.generated.js";
-import { dayNumber, fromDayNumber } from "./books.js";
 
 export const RW = REWARDS_RULES; const RW_FULL = 10000;
 export interface RwLevel { name: string; from: number; bonus_bp: number }
@@ -15,7 +14,7 @@ export interface RwRes { ok: boolean; why?: string; n?: number; id?: string }
 export interface RwGave { points: number; vouchers: string[]; store_credit: number }
 const rwYes = (x: Partial<RwRes> = {}): RwRes => ({ ok: true, ...x }), rwNo = (why: string): RwRes => ({ ok: false, why });
 export const rwWhole = (x: unknown): x is number => typeof x === "number" && Number.isSafeInteger(x) && x >= 0;
-export const rwAddDays = (day: string, n: number): string => fromDayNumber(dayNumber(day) + n);
+export const rwAddDays = (day: string, n: number): string => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 export function rwAddMonths(day: string, n: number): string { const [y, m, d] = day.split("-").map(Number) as [number, number, number], k = m - 1 + n, yy = y + Math.floor(k / 12), mm = (k % 12) + 1, last = new Date(Date.UTC(yy, mm, 0)).getUTCDate(); return `${yy}-${String(mm).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`; }
 
 /** What is wrong with a shop's own programme, or null. */
