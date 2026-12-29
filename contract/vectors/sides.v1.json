@@ -307,6 +307,734 @@
    "side": "internal"
   },
   {
+   "address": "/tracking",
+   "side": "internal"
+  },
+  {
+   "address": "/tracking/shipments",
+   "side": "internal"
+  },
+  {
+   "address": "/tracking/shipments/new",
+   "side": "internal"
+  },
+  {
+   "address": "/tracking/shipments/{LOSHP}",
+   "side": "internal"
+  },
+  {
+   "address": "/tracking/deliveries",
+   "side": "internal"
+  },
+  {
+   "address": "/tracking/returns",
+   "side": "internal"
+  },
+  {
+   "address": "/tracking/exceptions",
+   "side": "internal"
+  },
+  {
+   "address": "/tracking/pickup-points",
+   "side": "internal"
+  },
+  {
+   "address": "/motion",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/land",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/map",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/places",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/routes",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/drivers",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/trips",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/trips/{LOTRP}",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/zones",
+   "side": "internal"
+  },
+  {
+   "address": "/protection",
+   "side": "internal"
+  },
+  {
+   "address": "/guard",
+   "side": "internal"
+  },
+  {
+   "address": "/guard/assets",
+   "side": "internal"
+  },
+  {
+   "address": "/guard/assets/new",
+   "side": "internal"
+  },
+  {
+   "address": "/guard/assets/{LOAST}",
+   "side": "internal"
+  },
+  {
+   "address": "/protection/alerts",
+   "side": "internal"
+  },
+  {
+   "address": "/protection/incidents",
+   "side": "internal"
+  },
+  {
+   "address": "/protection/incidents/{LOSNT}",
+   "side": "internal"
+  },
+  {
+   "address": "/guard/rentals",
+   "side": "internal"
+  },
+  {
+   "address": "/guard/gate",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/people",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/people/new",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/people/{LOMEM}",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/check-ins",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/check-ins/{LOATT}",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/visitors",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/visitors/new",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/visitors/{LOVIS}",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/checkers",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/shifts",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/leave",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/events",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/devices",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/reports",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/door",
+   "side": "internal"
+  },
+  {
+   "address": "/queue",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/places",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/places/new",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/sections",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/counters",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/tickets",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/tickets/{LOTKT}",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/appointments",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/devices",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/reports",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/reception",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/counter",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/kiosk",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/screen",
+   "side": "internal"
+  },
+  {
+   "address": "/survey",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/surveys",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/surveys/new",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/surveys/{LOSRV}",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/library",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/results",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/results/{LOSRV}",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/tasks",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/panel",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/devices",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/reports",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/kiosk",
+   "side": "internal"
+  },
+  {
+   "address": "/business/emulators",
+   "side": "internal"
+  },
+  {
+   "address": "/pos/emulators",
+   "side": "internal"
+  },
+  {
+   "address": "/stock/emulators",
+   "side": "internal"
+  },
+  {
+   "address": "/attendance/emulators",
+   "side": "internal"
+  },
+  {
+   "address": "/queue/emulators",
+   "side": "internal"
+  },
+  {
+   "address": "/survey/emulators",
+   "side": "internal"
+  },
+  {
+   "address": "/exchange",
+   "side": "internal"
+  },
+  {
+   "address": "/voting",
+   "side": "internal"
+  },
+  {
+   "address": "/hr",
+   "side": "internal"
+  },
+  {
+   "address": "/project",
+   "side": "internal"
+  },
+  {
+   "address": "/school",
+   "side": "internal"
+  },
+  {
+   "address": "/property",
+   "side": "internal"
+  },
+  {
+   "address": "/files",
+   "side": "internal"
+  },
+  {
+   "address": "/jobs",
+   "side": "internal"
+  },
+  {
+   "address": "/booking",
+   "side": "internal"
+  },
+  {
+   "address": "/business/calendar",
+   "side": "internal"
+  },
+  {
+   "address": "/business/contacts",
+   "side": "internal"
+  },
+  {
+   "address": "/business/recycle-bin",
+   "side": "internal"
+  },
+  {
+   "address": "/business/audit",
+   "side": "internal"
+  },
+  {
+   "address": "/business/settings/consents",
+   "side": "internal"
+  },
+  {
+   "address": "/business/settings/test-copy",
+   "side": "internal"
+  },
+  {
+   "address": "/business/settings/suggestions",
+   "side": "internal"
+  },
+  {
+   "address": "/business/team-inbox",
+   "side": "internal"
+  },
+  {
+   "address": "/business/urgent-messages",
+   "side": "internal"
+  },
+  {
+   "address": "/business/message-results",
+   "side": "internal"
+  },
+  {
+   "address": "/business/settings/forward-by-email",
+   "side": "internal"
+  },
+  {
+   "address": "/business/settings/message-wording",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv",
+   "side": "internal"
+  },
+  {
+   "address": "/gate",
+   "side": "internal"
+  },
+  {
+   "address": "/essential",
+   "side": "internal"
+  },
+  {
+   "address": "/developers",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/jobs",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/checks",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/checks/new",
+   "side": "internal"
+  },
+  {
+   "address": "/check",
+   "side": "internal"
+  },
+  {
+   "address": "/search-research",
+   "side": "internal"
+  },
+  {
+   "address": "/support-desk",
+   "side": "internal"
+  },
+  {
+   "address": "/map",
+   "side": "internal"
+  },
+  {
+   "address": "/guard/rounds",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/bridge",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/crew",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/shore",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/cockpit",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/operations",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/drone",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/hangar",
+   "side": "internal"
+  },
+  {
+   "address": "/health/waiting",
+   "side": "internal"
+  },
+  {
+   "address": "/health/visit",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/sample",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/quality",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/machine",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/released",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/packed",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/batch",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/controlled",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/orders",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/questions",
+   "side": "internal"
+  },
+  {
+   "address": "/health/open",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/booth",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/recorder",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/camera",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/guard",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/patient",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/round",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/dose",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/shift",
+   "side": "internal"
+  },
+  {
+   "address": "/business/apps",
+   "side": "internal"
+  },
+  {
+   "address": "/business/settings/work-apps",
+   "side": "internal"
+  },
+  {
+   "address": "/business/settings/passes",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/today",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/home",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/person",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/box",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/team",
+   "side": "internal"
+  },
+  {
+   "address": "/health/check-in",
+   "side": "internal"
+  },
+  {
+   "address": "/health/board",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/claim",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/approvals",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/members",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/payments",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/report",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/kiosk",
+   "side": "internal"
+  },
+  {
+   "address": "/school/staff",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/orders/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/order",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/packing",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/report",
+   "side": "internal"
+  },
+  {
+   "address": "/property/care",
+   "side": "internal"
+  },
+  {
+   "address": "/business/adverts",
+   "side": "internal"
+  },
+  {
+   "address": "/health/calls",
+   "side": "internal"
+  },
+  {
+   "address": "/assistant/chat",
+   "side": "internal"
+  },
+  {
+   "address": "/cards/office",
+   "side": "internal"
+  },
+  {
+   "address": "/health/for-you",
+   "side": "internal"
+  },
+  {
+   "address": "/e/cctv/monitoring",
+   "side": "external"
+  },
+  {
+   "address": "/e/assistant/chat",
+   "side": "external"
+  },
+  {
+   "address": "/e/business/adverts",
+   "side": "external"
+  },
+  {
    "address": "/e/business",
    "side": "external"
   },
@@ -527,122 +1255,6 @@
    "side": "external"
   },
   {
-   "address": "/tracking",
-   "side": "internal"
-  },
-  {
-   "address": "/tracking/shipments",
-   "side": "internal"
-  },
-  {
-   "address": "/tracking/shipments/new",
-   "side": "internal"
-  },
-  {
-   "address": "/tracking/shipments/{LOSHP}",
-   "side": "internal"
-  },
-  {
-   "address": "/tracking/deliveries",
-   "side": "internal"
-  },
-  {
-   "address": "/tracking/returns",
-   "side": "internal"
-  },
-  {
-   "address": "/tracking/exceptions",
-   "side": "internal"
-  },
-  {
-   "address": "/tracking/pickup-points",
-   "side": "internal"
-  },
-  {
-   "address": "/motion",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/land",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/sea",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/map",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/places",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/routes",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/drivers",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/trips",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/trips/{LOTRP}",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/zones",
-   "side": "internal"
-  },
-  {
-   "address": "/protection",
-   "side": "internal"
-  },
-  {
-   "address": "/guard",
-   "side": "internal"
-  },
-  {
-   "address": "/guard/assets",
-   "side": "internal"
-  },
-  {
-   "address": "/guard/assets/new",
-   "side": "internal"
-  },
-  {
-   "address": "/guard/assets/{LOAST}",
-   "side": "internal"
-  },
-  {
-   "address": "/protection/alerts",
-   "side": "internal"
-  },
-  {
-   "address": "/protection/incidents",
-   "side": "internal"
-  },
-  {
-   "address": "/protection/incidents/{LOSNT}",
-   "side": "internal"
-  },
-  {
-   "address": "/guard/rentals",
-   "side": "internal"
-  },
-  {
-   "address": "/guard/gate",
-   "side": "internal"
-  },
-  {
    "address": "/e/tracking",
    "side": "external"
   },
@@ -731,174 +1343,6 @@
    "side": "external"
   },
   {
-   "address": "/attendance",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/people",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/people/new",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/people/{LOMEM}",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/check-ins",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/check-ins/{LOATT}",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/visitors",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/visitors/new",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/visitors/{LOVIS}",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/checkers",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/shifts",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/leave",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/events",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/devices",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/reports",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/door",
-   "side": "internal"
-  },
-  {
-   "address": "/queue",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/places",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/places/new",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/sections",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/counters",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/tickets",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/tickets/{LOTKT}",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/appointments",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/devices",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/reports",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/reception",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/counter",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/kiosk",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/screen",
-   "side": "internal"
-  },
-  {
-   "address": "/survey",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/surveys",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/surveys/new",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/surveys/{LOSRV}",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/library",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/results",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/results/{LOSRV}",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/tasks",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/panel",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/devices",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/reports",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/kiosk",
-   "side": "internal"
-  },
-  {
    "address": "/e/attendance",
    "side": "external"
   },
@@ -959,48 +1403,12 @@
    "side": "external"
   },
   {
-   "address": "/e/gate/desk",
-   "side": "external"
-  },
-  {
-   "address": "/e/cctv/monitoring",
-   "side": "external"
-  },
-  {
-   "address": "/business/emulators",
-   "side": "internal"
-  },
-  {
-   "address": "/pos/emulators",
-   "side": "internal"
-  },
-  {
-   "address": "/stock/emulators",
-   "side": "internal"
-  },
-  {
-   "address": "/attendance/emulators",
-   "side": "internal"
-  },
-  {
-   "address": "/queue/emulators",
-   "side": "internal"
-  },
-  {
-   "address": "/survey/emulators",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/emulators",
    "side": "external"
   },
   {
    "address": "/e/pos/emulators",
    "side": "external"
-  },
-  {
-   "address": "/exchange",
-   "side": "internal"
   },
   {
    "address": "/e/exchange",
@@ -1011,172 +1419,84 @@
    "side": "external"
   },
   {
-   "address": "/voting",
-   "side": "internal"
-  },
-  {
    "address": "/e/voting",
    "side": "external"
-  },
-  {
-   "address": "/hr",
-   "side": "internal"
   },
   {
    "address": "/e/hr",
    "side": "external"
   },
   {
-   "address": "/project",
-   "side": "internal"
-  },
-  {
    "address": "/e/project",
    "side": "external"
-  },
-  {
-   "address": "/school",
-   "side": "internal"
   },
   {
    "address": "/e/school",
    "side": "external"
   },
   {
-   "address": "/property",
-   "side": "internal"
-  },
-  {
    "address": "/e/property",
    "side": "external"
-  },
-  {
-   "address": "/files",
-   "side": "internal"
   },
   {
    "address": "/e/files",
    "side": "external"
   },
   {
-   "address": "/jobs",
-   "side": "internal"
-  },
-  {
    "address": "/e/jobs",
    "side": "external"
-  },
-  {
-   "address": "/booking",
-   "side": "internal"
   },
   {
    "address": "/e/booking",
    "side": "external"
   },
   {
-   "address": "/business/calendar",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/calendar",
    "side": "external"
-  },
-  {
-   "address": "/business/contacts",
-   "side": "internal"
   },
   {
    "address": "/e/business/contacts",
    "side": "external"
   },
   {
-   "address": "/business/recycle-bin",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/recycle-bin",
    "side": "external"
-  },
-  {
-   "address": "/business/audit",
-   "side": "internal"
   },
   {
    "address": "/e/business/audit",
    "side": "external"
   },
   {
-   "address": "/business/settings/consents",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/settings/consents",
    "side": "external"
-  },
-  {
-   "address": "/business/settings/test-copy",
-   "side": "internal"
   },
   {
    "address": "/e/business/settings/test-copy",
    "side": "external"
   },
   {
-   "address": "/business/settings/suggestions",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/settings/suggestions",
    "side": "external"
-  },
-  {
-   "address": "/business/team-inbox",
-   "side": "internal"
   },
   {
    "address": "/e/business/team-inbox",
    "side": "external"
   },
   {
-   "address": "/business/urgent-messages",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/urgent-messages",
    "side": "external"
-  },
-  {
-   "address": "/business/message-results",
-   "side": "internal"
   },
   {
    "address": "/e/business/message-results",
    "side": "external"
   },
   {
-   "address": "/business/settings/forward-by-email",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/settings/forward-by-email",
    "side": "external"
   },
   {
-   "address": "/business/settings/message-wording",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/settings/message-wording",
    "side": "external"
-  },
-  {
-   "address": "/cctv",
-   "side": "internal"
-  },
-  {
-   "address": "/gate",
-   "side": "internal"
   },
   {
    "address": "/e/cctv",
@@ -1187,28 +1507,8 @@
    "side": "external"
   },
   {
-   "address": "/essential",
-   "side": "internal"
-  },
-  {
-   "address": "/developers",
-   "side": "internal"
-  },
-  {
    "address": "/e/developers",
    "side": "external"
-  },
-  {
-   "address": "/motion/jobs",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/checks",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/checks/new",
-   "side": "internal"
   },
   {
    "address": "/e/motion/jobs",
@@ -1223,18 +1523,6 @@
    "side": "external"
   },
   {
-   "address": "/check",
-   "side": "internal"
-  },
-  {
-   "address": "/search-research",
-   "side": "internal"
-  },
-  {
-   "address": "/support-desk",
-   "side": "internal"
-  },
-  {
    "address": "/e/check",
    "side": "external"
   },
@@ -1247,328 +1535,32 @@
    "side": "external"
   },
   {
-   "address": "/map",
-   "side": "internal"
-  },
-  {
    "address": "/e/map",
    "side": "external"
-  },
-  {
-   "address": "/guard/rounds",
-   "side": "internal"
   },
   {
    "address": "/e/business/orders",
    "side": "external"
   },
   {
-   "address": "/motion/sea/bridge",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/sea/crew",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/sea/shore",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/cockpit",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/operations",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/drone",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/hangar",
-   "side": "internal"
-  },
-  {
-   "address": "/health/waiting",
-   "side": "internal"
-  },
-  {
-   "address": "/health/visit",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/sample",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/quality",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/machine",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/released",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/pack",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/packed",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/stock",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/batch",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/controlled",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/orders",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/recalls",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/questions",
-   "side": "internal"
-  },
-  {
-   "address": "/health/open",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/public-page",
    "side": "external"
-  },
-  {
-   "address": "/gate/booth",
-   "side": "internal"
-  },
-  {
-   "address": "/gate/control",
-   "side": "internal"
-  },
-  {
-   "address": "/cctv/control",
-   "side": "internal"
-  },
-  {
-   "address": "/cctv/recorder",
-   "side": "internal"
-  },
-  {
-   "address": "/cctv/camera",
-   "side": "internal"
-  },
-  {
-   "address": "/gate/guard",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/patient",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/round",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/dose",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/shift",
-   "side": "internal"
-  },
-  {
-   "address": "/business/apps",
-   "side": "internal"
   },
   {
    "address": "/e/business/apps",
    "side": "external"
   },
   {
-   "address": "/business/settings/saver",
-   "side": "internal"
-  },
-  {
-   "address": "/e/business/settings/saver",
-   "side": "external"
-  },
-  {
-   "address": "/business/settings/work-apps",
-   "side": "internal"
-  },
-  {
    "address": "/e/business/settings/work-apps",
    "side": "external"
-  },
-  {
-   "address": "/business/settings/passes",
-   "side": "internal"
   },
   {
    "address": "/e/business/settings/passes",
    "side": "external"
   },
   {
-   "address": "/health/homes",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/today",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/home",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/person",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/box",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/team",
-   "side": "internal"
-  },
-  {
-   "address": "/health/check-in",
-   "side": "internal"
-  },
-  {
-   "address": "/health/board",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/claim",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/approvals",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/members",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/payments",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/report",
-   "side": "internal"
-  },
-  {
-   "address": "/gate/kiosk",
-   "side": "internal"
-  },
-  {
-   "address": "/school/staff",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/orders/arrived",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/order",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/packing",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/pack",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/stock",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/arrived",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/recalls",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/report",
-   "side": "internal"
-  },
-  {
-   "address": "/property/care",
-   "side": "internal"
-  },
-  {
-   "address": "/business/adverts",
-   "side": "internal"
-  },
-  {
-   "address": "/e/business/adverts",
+   "address": "/e/gate/desk",
    "side": "external"
-  },
-  {
-   "address": "/health/calls",
-   "side": "internal"
-  },
-  {
-   "address": "/assistant/chat",
-   "side": "internal"
-  },
-  {
-   "address": "/e/assistant/chat",
-   "side": "external"
-  },
-  {
-   "address": "/cards/office",
-   "side": "internal"
-  },
-  {
-   "address": "/health/for-you",
-   "side": "internal"
   },
   {
    "address": "/",
@@ -1587,28 +1579,8 @@
    "side": "internal"
   },
   {
-   "address": "/external",
-   "side": "external"
-  },
-  {
-   "address": "/external/pos?view=all",
-   "side": "external"
-  },
-  {
-   "address": "/ext/pos",
-   "side": "external"
-  },
-  {
    "address": "/extra",
    "side": "internal"
-  },
-  {
-   "address": "app.lynkomni.com/external/chat",
-   "side": "external"
-  },
-  {
-   "address": "app.lynkomni.com/ext",
-   "side": "external"
   },
   {
    "address": "/e/pos?view=all",
@@ -1985,6 +1957,734 @@
    "kind": "shared"
   },
   {
+   "path": "/tracking",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/tracking/shipments",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/tracking/shipments/new",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/tracking/shipments/{LOSHP}",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/tracking/deliveries",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/tracking/returns",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/tracking/exceptions",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/tracking/pickup-points",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/land",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/sea",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/air",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/map",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/places",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/routes",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/drivers",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/trips",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/trips/{LOTRP}",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/zones",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/protection",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/guard",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/guard/assets",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/guard/assets/new",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/guard/assets/{LOAST}",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/protection/alerts",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/protection/incidents",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/protection/incidents/{LOSNT}",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/guard/rentals",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/guard/gate",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/attendance/people",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/people/new",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/people/{LOMEM}",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/check-ins",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/check-ins/{LOATT}",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/visitors",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/visitors/new",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/visitors/{LOVIS}",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/checkers",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/shifts",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/leave",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/attendance/events",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/attendance/devices",
+   "kind": "shared"
+  },
+  {
+   "path": "/attendance/reports",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/attendance/door",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/queue",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/queue/places",
+   "kind": "shared"
+  },
+  {
+   "path": "/queue/places/new",
+   "kind": "shared"
+  },
+  {
+   "path": "/queue/sections",
+   "kind": "shared"
+  },
+  {
+   "path": "/queue/counters",
+   "kind": "shared"
+  },
+  {
+   "path": "/queue/tickets",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/queue/tickets/{LOTKT}",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/queue/appointments",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/queue/devices",
+   "kind": "shared"
+  },
+  {
+   "path": "/queue/reports",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/queue/reception",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/queue/counter",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/queue/kiosk",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/queue/screen",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/survey",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/survey/surveys",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/survey/surveys/new",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/survey/surveys/{LOSRV}",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/survey/library",
+   "kind": "shared"
+  },
+  {
+   "path": "/survey/results",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/survey/results/{LOSRV}",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/survey/tasks",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/survey/panel",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/survey/devices",
+   "kind": "shared"
+  },
+  {
+   "path": "/survey/reports",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/survey/kiosk",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/business/emulators",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/pos/emulators",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/stock/emulators",
+   "kind": "shared"
+  },
+  {
+   "path": "/attendance/emulators",
+   "kind": "shared"
+  },
+  {
+   "path": "/queue/emulators",
+   "kind": "shared"
+  },
+  {
+   "path": "/survey/emulators",
+   "kind": "shared"
+  },
+  {
+   "path": "/exchange",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/voting",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/hr",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/project",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/school",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/property",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/files",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/jobs",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/booking",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/calendar",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/contacts",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/recycle-bin",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/audit",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/consents",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/test-copy",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/suggestions",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/team-inbox",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/urgent-messages",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/message-results",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/forward-by-email",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/message-wording",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/cctv",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/gate",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/essential",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/developers",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/jobs",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/checks",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/checks/new",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/check",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/search-research",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/support-desk",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/map",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/guard/rounds",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/bridge",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/crew",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/shore",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/cockpit",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/operations",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/drone",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/hangar",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/waiting",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/visit",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/sample",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/quality",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/machine",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/released",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/pack",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/packed",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/stock",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/batch",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/controlled",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/orders",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/recalls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/questions",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/open",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/booth",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/recorder",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/camera",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/guard",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/patient",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/round",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/dose",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/shift",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/business/apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/passes",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/health/homes",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/today",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/home",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/person",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/box",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/team",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/check-in",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/board",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/claim",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/approvals",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/members",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/payments",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/kiosk",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/school/staff",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/orders/arrived",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/order",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/packing",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/pack",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/stock",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/arrived",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/recalls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/property/care",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/business/adverts",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/health/calls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/cards/office",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/for-you",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/e/cctv/monitoring",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/e/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/e/business/adverts",
+   "kind": "mirrored"
+  },
+  {
    "path": "/e/business",
    "kind": "mirrored"
   },
@@ -2205,122 +2905,6 @@
    "kind": "storefront_only"
   },
   {
-   "path": "/tracking",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/tracking/shipments",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/tracking/shipments/new",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/tracking/shipments/{LOSHP}",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/tracking/deliveries",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/tracking/returns",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/tracking/exceptions",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/tracking/pickup-points",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/land",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/sea",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/air",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/map",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/places",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/routes",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/drivers",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/trips",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/trips/{LOTRP}",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/zones",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/protection",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/guard",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/guard/assets",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/guard/assets/new",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/guard/assets/{LOAST}",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/protection/alerts",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/protection/incidents",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/protection/incidents/{LOSNT}",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/guard/rentals",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/guard/gate",
-   "kind": "workspace_only"
-  },
-  {
    "path": "/e/tracking",
    "kind": "mirrored"
   },
@@ -2409,174 +2993,6 @@
    "kind": "mirrored"
   },
   {
-   "path": "/attendance",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/attendance/people",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/people/new",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/people/{LOMEM}",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/check-ins",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/check-ins/{LOATT}",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/visitors",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/visitors/new",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/visitors/{LOVIS}",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/checkers",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/shifts",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/leave",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/attendance/events",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/attendance/devices",
-   "kind": "shared"
-  },
-  {
-   "path": "/attendance/reports",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/attendance/door",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/queue",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/queue/places",
-   "kind": "shared"
-  },
-  {
-   "path": "/queue/places/new",
-   "kind": "shared"
-  },
-  {
-   "path": "/queue/sections",
-   "kind": "shared"
-  },
-  {
-   "path": "/queue/counters",
-   "kind": "shared"
-  },
-  {
-   "path": "/queue/tickets",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/queue/tickets/{LOTKT}",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/queue/appointments",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/queue/devices",
-   "kind": "shared"
-  },
-  {
-   "path": "/queue/reports",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/queue/reception",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/queue/counter",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/queue/kiosk",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/queue/screen",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/survey",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/survey/surveys",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/survey/surveys/new",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/survey/surveys/{LOSRV}",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/survey/library",
-   "kind": "shared"
-  },
-  {
-   "path": "/survey/results",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/survey/results/{LOSRV}",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/survey/tasks",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/survey/panel",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/survey/devices",
-   "kind": "shared"
-  },
-  {
-   "path": "/survey/reports",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/survey/kiosk",
-   "kind": "workspace_only"
-  },
-  {
    "path": "/e/attendance",
    "kind": "mirrored"
   },
@@ -2637,47 +3053,11 @@
    "kind": "storefront_only"
   },
   {
-   "path": "/e/gate/desk",
-   "kind": "storefront_only"
-  },
-  {
-   "path": "/e/cctv/monitoring",
-   "kind": "storefront_only"
-  },
-  {
-   "path": "/business/emulators",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/pos/emulators",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/stock/emulators",
-   "kind": "shared"
-  },
-  {
-   "path": "/attendance/emulators",
-   "kind": "shared"
-  },
-  {
-   "path": "/queue/emulators",
-   "kind": "shared"
-  },
-  {
-   "path": "/survey/emulators",
-   "kind": "shared"
-  },
-  {
    "path": "/e/business/emulators",
    "kind": "mirrored"
   },
   {
    "path": "/e/pos/emulators",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/exchange",
    "kind": "mirrored"
   },
   {
@@ -2689,15 +3069,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/voting",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/voting",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/hr",
    "kind": "mirrored"
   },
   {
@@ -2705,15 +3077,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/project",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/project",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/school",
    "kind": "mirrored"
   },
   {
@@ -2721,15 +3085,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/property",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/property",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/files",
    "kind": "mirrored"
   },
   {
@@ -2737,15 +3093,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/jobs",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/jobs",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/booking",
    "kind": "mirrored"
   },
   {
@@ -2753,15 +3101,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/calendar",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/calendar",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/business/contacts",
    "kind": "mirrored"
   },
   {
@@ -2769,15 +3109,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/recycle-bin",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/recycle-bin",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/business/audit",
    "kind": "mirrored"
   },
   {
@@ -2785,15 +3117,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/settings/consents",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/settings/consents",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/business/settings/test-copy",
    "kind": "mirrored"
   },
   {
@@ -2801,15 +3125,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/settings/suggestions",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/settings/suggestions",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/business/team-inbox",
    "kind": "mirrored"
   },
   {
@@ -2817,15 +3133,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/urgent-messages",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/urgent-messages",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/business/message-results",
    "kind": "mirrored"
   },
   {
@@ -2833,27 +3141,11 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/settings/forward-by-email",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/settings/forward-by-email",
    "kind": "mirrored"
   },
   {
-   "path": "/business/settings/message-wording",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/settings/message-wording",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/cctv",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/gate",
    "kind": "mirrored"
   },
   {
@@ -2865,27 +3157,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/essential",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/developers",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/developers",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/jobs",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/checks",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/motion/checks/new",
    "kind": "mirrored"
   },
   {
@@ -2901,18 +3173,6 @@
    "kind": "mirrored"
   },
   {
-   "path": "/check",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/search-research",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/support-desk",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/check",
    "kind": "mirrored"
   },
@@ -2925,183 +3185,19 @@
    "kind": "mirrored"
   },
   {
-   "path": "/map",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/map",
    "kind": "mirrored"
-  },
-  {
-   "path": "/guard/rounds",
-   "kind": "workspace_only"
   },
   {
    "path": "/e/business/orders",
    "kind": "storefront_only"
   },
   {
-   "path": "/motion/sea/bridge",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/sea/crew",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/sea/shore",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/cockpit",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/operations",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/drone",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/hangar",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/waiting",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/visit",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/tests",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/tests/sample",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/tests/quality",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/tests/machine",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/tests/released",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/pack",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/packed",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/stock",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/batch",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/controlled",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/orders",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/recalls",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/questions",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/open",
-   "kind": "workspace_only"
-  },
-  {
    "path": "/e/business/public-page",
    "kind": "storefront_only"
   },
   {
-   "path": "/gate/booth",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/gate/control",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/cctv/control",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/cctv/recorder",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/cctv/camera",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/gate/guard",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/ward",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/ward/patient",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/ward/round",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/ward/dose",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/ward/shift",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/business/apps",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/apps",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/business/settings/saver",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/e/business/settings/saver",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/business/settings/work-apps",
    "kind": "mirrored"
   },
   {
@@ -3109,144 +3205,12 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/settings/passes",
-   "kind": "mirrored"
-  },
-  {
    "path": "/e/business/settings/passes",
    "kind": "mirrored"
   },
   {
-   "path": "/health/homes",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/homes/today",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/homes/home",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/homes/person",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/homes/box",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/homes/team",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/check-in",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/board",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/cover",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/cover/claim",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/cover/approvals",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/cover/members",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/cover/payments",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/cover/report",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/gate/kiosk",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/school/staff",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/medicines/orders/arrived",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply/order",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply/packing",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply/pack",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply/stock",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply/arrived",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply/recalls",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/supply/report",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/property/care",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/business/adverts",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/e/business/adverts",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/health/calls",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/assistant/chat",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/e/assistant/chat",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/cards/office",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/health/for-you",
-   "kind": "workspace_only"
+   "path": "/e/gate/desk",
+   "kind": "storefront_only"
   }
  ],
  "twins": [
@@ -3691,10 +3655,6 @@
    "storefront": "/e/map"
   },
   {
-   "workspace": "/business/settings/saver",
-   "storefront": "/e/business/settings/saver"
-  },
-  {
    "workspace": "/business/settings/work-apps",
    "storefront": "/e/business/settings/work-apps"
   },
@@ -3716,66 +3676,6 @@
   }
  ],
  "moved": [
-  {
-   "path": "/external",
-   "now": "/e"
-  },
-  {
-   "path": "/external/",
-   "now": "/e"
-  },
-  {
-   "path": "/ext",
-   "now": "/e"
-  },
-  {
-   "path": "/ext/",
-   "now": "/e"
-  },
-  {
-   "path": "/external/pos",
-   "now": "/e/pos"
-  },
-  {
-   "path": "/ext/pos",
-   "now": "/e/pos"
-  },
-  {
-   "path": "/external/pos/",
-   "now": "/e/pos"
-  },
-  {
-   "path": "/external/pos/listings/{LOLST}",
-   "now": "/e/pos/listings/{LOLST}"
-  },
-  {
-   "path": "/ext/gate/desk",
-   "now": "/e/gate/desk"
-  },
-  {
-   "path": "/external/pos?view=all",
-   "now": "/e/pos?view=all"
-  },
-  {
-   "path": "/ext/chat/{LOCNV}#last",
-   "now": "/e/chat/{LOCNV}#last"
-  },
-  {
-   "path": "/external?from=mail",
-   "now": "/e?from=mail"
-  },
-  {
-   "path": "/external/sell/sales",
-   "now": "/e/pos/sales"
-  },
-  {
-   "path": "/ext/business/growth/promotions?view=live",
-   "now": "/e/marketing/promotions?view=live"
-  },
-  {
-   "path": "/external/a-later-service",
-   "now": "/e/a-later-service"
-  },
   {
    "path": "/e/sell/sales",
    "now": "/e/pos/sales"
