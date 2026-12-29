@@ -21,7 +21,7 @@ const shSeat = (x: EvSection, seat: string): boolean => x.rows.some((r) => { con
 export function shHome(id: string, gates: number): number { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ (h >>> 15)) >>> 0) % gates; }
 
 export class LiveShows {
-  events = new Map<string, ShEvent>(); orders = new Map<string, ShOrder>(); tickets = new Map<string, ShTicket>(); gives = new Map<string, ShGive>(); house: ShHouse = { most: 0, in: 0, gates: 1, off: [] }; private n = 0; private keys = new Map<string, string>(); private codes = new Map<string, string>(); private open: string[] = []; private at = new Map<string, string>(); private phases = new Map<string, number[]>(); private mine = new Map<string, number>();
+  events = new Map<string, ShEvent>(); orders = new Map<string, ShOrder>(); tickets = new Map<string, ShTicket>(); gives = new Map<string, ShGive>(); house: ShHouse = { most: 0, in: 0, gates: 1, off: [] }; private n = 0; private keys = new Map<string, string>(); private codes = new Map<string, string>(); private open: string[] = []; protected at = new Map<string, string>(); protected phases = new Map<string, number[]>(); private mine = new Map<string, number>();
   constructor(public people: { id: string; role: string }[], public now: () => number, private doors: ShDoors) {}
   get number(): number { return this.n; } set number(n: number) { this.n = n; }
   next(p: string): string { for (;;) { const i = `${p}${++this.n}`; if (![this.events, this.orders, this.tickets, this.gives].some((m) => m.has(i))) return i; } }
@@ -70,6 +70,8 @@ export class LiveShows {
   private given(k: string): boolean { return [...this.gives.values()].some((g) => g.state === "open" && g.tickets.includes(k)); }
   /** New codes for the phone or the paper of this moment; the ones before stop. */
   codesOf(i: string): ShRes & { codes?: Record<string, string> } { const o = this.orders.get(i)!, codes: Record<string, string> = {}; if (o.state !== "booked") return shNo("state"); for (const k of o.tickets) { const t = this.tickets.get(k)!; if (!["sold", "in", "out"].includes(t.state) || this.given(k)) continue; this.codes.delete(t.digest); const c = this.doors.code(); t.digest = this.doors.digest(c); this.codes.set(t.digest, k); codes[k] = c; } return { ok: true, codes }; }
+  /** Sold here for cash, or for nothing: held, booked and the codes given out in one step. */
+  sell(e: string, x: string, who: string, a: ShWant, by: string): ShRes & { total?: number; codes?: Record<string, string> } { if (!this.may(by, "desk")) return shNo("not_allowed"); const r = this.hold(e, x, who, a); if (!r.ok) return r; const b = this.book(r.id!); if (!b.ok) return b; return { ok: true, id: r.id!, total: r.total!, codes: this.codesOf(r.id!).codes! }; }
   letGo(i: string): ShRes { const o = this.orders.get(i)!; if (o.state !== "held") return shNo("state"); this.drop(o); return { ok: true }; }
   private stop(g: ShGive): void { g.state = "over"; for (const o of this.orders.values()) if (o.give === g.id && o.state === "held") o.state = "off"; }
   private over(o: ShOrder): void { o.state = "off"; o.ask = null; for (const k of o.tickets) this.put(this.tickets.get(k)!, { state: "gone" }); for (const g of this.gives.values()) if (g.order === o.id && g.state === "open") this.stop(g); }

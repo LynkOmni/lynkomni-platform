@@ -9,6 +9,7 @@ import { DeskRecords } from "./deskrecords.js";
 import type { DrHost } from "./deskrecords.js";
 import type { CabDesk } from "./cabcloud.js";
 import type { CarDesk } from "./carcloud.js";
+import type { ShowDesk } from "./showcloud.js";
 import type { LcTold, LineDesk } from "./linecloud.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
@@ -45,7 +46,7 @@ import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 type Bf = (k: string, v?: Record<string, string | number>) => string;
 /** A real business: its live bookings (ts/src/deskcloud.ts) and who is signed in here. */
-export interface BoDesk { cloud: DeskCloud; who: string; name: string; people: readonly { id: string; role: string }[]; now: () => number; /** Buses, trains and boats of a real business (ts/src/linecloud.ts). */ line?: LineDesk; /** Rented vehicles of a real business (ts/src/carcloud.ts). */ cars?: CarDesk; /** Taxis and transfers of a real business (ts/src/cabcloud.ts). */ cabs?: CabDesk; /** The records of a hotel or a host beside its bookings (services/desk_records.py). */ records?: DkCall; /** Keeps on this device what has not reached the cloud. */ box?: (app: string) => Pick<DrHost, "keep" | "kept">; /** What could not stand, and why. */ refused?: (c: string, why: string) => void }
+export interface BoDesk { cloud: DeskCloud; who: string; name: string; people: readonly { id: string; role: string }[]; now: () => number; /** Buses, trains and boats of a real business (ts/src/linecloud.ts). */ line?: LineDesk; /** Rented vehicles of a real business (ts/src/carcloud.ts). */ cars?: CarDesk; /** Taxis and transfers of a real business (ts/src/cabcloud.ts). */ cabs?: CabDesk; /** Events and cinema of a real organiser (ts/src/showcloud.ts). */ shows?: ShowDesk; /** The records of a hotel or a host beside its bookings (services/desk_records.py). */ records?: DkCall; /** Keeps on this device what has not reached the cloud. */ box?: (app: string) => Pick<DrHost, "keep" | "kept">; /** What could not stand, and why. */ refused?: (c: string, why: string) => void }
 export interface BoCtx { /** Booking for work of a real business (services/booking_work.py). */ work?: WkCall; /** What was brought to a place and paid, for the till of this device. */ sold?: (sale: PvSale) => void; desk?: BoDesk; /** One of the five states, with its word (ts/src/officeview.ts). */ chip?: (state: "queued") => string; t: Bf; icon: (id: string) => string; today: string; /** The reader's language. */ locale: () => string; /** The time zone of the business's own country. */ zone: () => string; /** False while there is no internet. */ online?: () => boolean; /** The door to the cloud for the layouts of a real business (ts/src/layoutcloud.ts). */ layouts?: { call: LcCall; who: string }; /** The whole page once more, after the cloud answered. */ redraw?: () => void; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
 export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES, ...HIRE_PAGES, "bk_plan", "bk_prices", "bk_passes", "bk_work", "bk_reviews", "bk_setup"] as const;
 const boEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -65,7 +66,7 @@ export class BookView {
   private B!: LiveBooking; private lu!: LayoutUse; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.real(); this.make(); }
   /** On a real business the clock and the person are never a choice of the page. */
-  private real(): void { const d = this.c.desk; if (!d) return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; d.line?.who(d.who); d.cars?.who(d.who); d.cabs?.who(d.who); }
+  private real(): void { const d = this.c.desk; if (!d) return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; d.line?.who(d.who); d.cars?.who(d.who); d.cabs?.who(d.who); d.shows?.who(d.who); }
   wk!: WorkPages;
   private make(): void {
     this.wk = new WorkPages({ t: (k, v) => this.t(k, v), e: boEsc, f: () => this.f, who: () => this.who, money: (n, c) => this.c.money(n, c), minor: (s) => this.c.minor(s, this.cur()), cur: () => this.cur(), day: (t) => this.when(t), today: () => this.c.today, month: (m) => new Intl.DateTimeFormat(this.c.locale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${m}-15T00:00:00Z`)),
@@ -326,10 +327,11 @@ export class BookView {
   /** On a real business the bills, rooms, taxes and homes are kept together with the other desks. */
   private beside(): void {
     const d = this.c.desk, call = d?.records; if (!d) return; const no = (c: string, why: string): void => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, one = (app: string, e: object): DeskRecords => new DeskRecords(app, e, d.cloud.book, { refused: no, ...d.box?.(app) });
-    this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats)] : []; const own = [d.line, d.cars, d.cabs].filter((x) => !!x); for (const x of own) x.heard = no; d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call!) })), ...own.map((x) => ({ send: () => x.flush() }))];
+    this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats)] : []; const own = [d.line, d.cars, d.cabs, d.shows].filter((x) => !!x); for (const x of own) x.heard = no; d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call!) })), ...own.map((x) => ({ send: () => x.flush() }))];
   }
   /** Whether a bill, a room or a home changed here and the cloud does not have it yet. */
-  get besideWaits(): number { return this.recs.reduce((n, r) => n + r.waits, (this.c.desk?.line?.waits ?? 0) + (this.c.desk?.cars?.waits ?? 0) + (this.c.desk?.cabs?.waits ?? 0)); }
+  get besideWaits(): number { return this.recs.reduce((n, r) => n + r.waits, (this.c.desk?.line?.waits ?? 0) + (this.c.desk?.cars?.waits ?? 0) + (this.c.desk?.cabs?.waits ?? 0) + (this.c.desk?.shows?.waits ?? 0)); }
+  get houseDesk(): ShowDesk | null { return this.c.desk?.shows ?? null; }
   get cabDesk(): CabDesk | null { return this.c.desk?.cabs ?? null; }
   get carDesk(): CarDesk | null { return this.c.desk?.cars ?? null; }
   get lineRail(): LiveRail | null { return this.c.desk?.line?.R ?? null; }
