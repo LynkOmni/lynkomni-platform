@@ -7,7 +7,7 @@ LISTENS = re.compile(r"getUserMedia|MediaRecorder|AudioContext|SpeechRecognition
 
 class NoRecording(unittest.TestCase):
     def test_no_file_of_lynkrian_listens(self):
-        files = [f for p in ("ts/src/rian*.ts", "services/rian_*.py", "core/rian*.py", "catalog/rian*.json", "web/shell/rian.css", "tools/assist/*.py") for f in glob.glob(os.path.join(ROOT, p))]
+        files = [f for p in ("ts/src/rian*.ts", "services/rian_*.py", "core/rian*.py", "catalog/rian*.json", "web/shell/rian.css", "providers/registry.v1.json", "tools/assist/*.py") for f in glob.glob(os.path.join(ROOT, p))]
         self.assertGreater(len(files), 60)
         for f in files:
             with open(f, encoding="utf-8") as g:
