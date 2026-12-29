@@ -128,6 +128,14 @@ class Hostile(unittest.TestCase):
 
 
 class Cloud(unittest.TestCase):
+    def test_a_file_is_only_looked_at(self):
+        """The head is enough; a server that does not answer that is asked once more for the first letter; gone is gone."""
+        def server(head, get):
+            asked = []
+            def visit(a, most=None, how="GET"): asked.append((how, most)); return answer(head if how == "HEAD" else get)
+            return Q.look("https://a.example/x.jpg", visit)["status"], asked
+        self.assertEqual(server(200, 500), (200, [("HEAD", None)])); self.assertEqual(server(404, 200), (404, [("HEAD", None)])); self.assertEqual(server(405, 200), (200, [("HEAD", None), ("GET", 1)])); self.assertEqual(server(403, 403), (403, [("HEAD", None), ("GET", 1)]))
+
     def test_one_pace_for_a_website_whoever_asks(self):
         went = []; q = Q.QueryCloud(platform(), visit=site(lambda a: (went.append(a), answer())[1]))
         for o in ("m1", "m2"): q.add_site(o, "https://www.shop.example/"); self.assertEqual(q.ask(o, [f"https://shop.example/{o}/{i}" for i in range(3)] + ["https://other.example/"], now=100), 3)

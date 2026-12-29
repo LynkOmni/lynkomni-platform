@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Ziyaretçiler ne yaptı",
   "qy_ac_away": "Başka bir siteye gitti",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Henüz eski sayı yok.",
   "qy_ht_row": "İlk {a} ({b}), en iyi {c}, son {d} ({e})",
   "qy_ht_sub": "Daha önce kullandığınız araçlardan. İkisi uyuşmazsa ikisini de görürsünüz.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Sözcük önerileri",
   "qy_id_do": "Öneri bul",
   "qy_id_follow": "Takip et",

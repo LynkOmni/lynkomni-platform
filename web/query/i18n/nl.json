@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Nog geen oude cijfers.",
   "qy_ht_row": "Eerst {a} ({b}), beste {c}, laatst {d} ({e})",
   "qy_ht_sub": "Uit de hulpmiddelen die u eerder gebruikte. Als twee verschillen, ziet u beide.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Woordideeën",
   "qy_id_do": "Ideeën zoeken",
   "qy_id_follow": "Volgen",

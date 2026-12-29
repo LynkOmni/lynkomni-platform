@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Qué hicieron los visitantes",
   "qy_ac_away": "Fueron a otro sitio web",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Aún no hay cifras antiguas.",
   "qy_ht_row": "Primero {a} ({b}), mejor {c}, último {d} ({e})",
   "qy_ht_sub": "De las herramientas que usaba antes. Si dos no coinciden, verá ambas.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Ideas de palabras",
   "qy_id_do": "Buscar ideas",
   "qy_id_follow": "Seguir",

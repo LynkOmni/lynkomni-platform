@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "מה עשו המבקרים",
   "qy_ac_away": "עברו לאתר אחר",
@@ -329,6 +329,7 @@
   "qy_ht_none": "עדיין אין מספרים ישנים.",
   "qy_ht_row": "ראשון {a} ({b}), הטוב ביותר {c}, אחרון {d} ({e})",
   "qy_ht_sub": "מהכלים שבהם השתמשתם קודם. כששניים חלוקים, רואים את שניהם.",
+  "qy_hv_kb": "{n} ק״ב",
   "qy_id": "רעיונות למילים",
   "qy_id_do": "חיפוש רעיונות",
   "qy_id_follow": "מעקב",

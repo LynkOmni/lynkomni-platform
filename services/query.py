@@ -141,7 +141,7 @@ def _cut(wire):
     except OSError: pass
 
 
-def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic, whole=60):
+def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic, whole=60, how="GET"):
     """One polite visit. Returns the last answer with every step it took; status 0 is no answer. Raises PermissionError for an address we never visit."""
     most, hops, start = most or ROBOT["page_max_bytes"], [], clock()
     for _ in range(HOPS + 1):
@@ -167,7 +167,7 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
                 sock = tls.wrap_socket(sock, server_hostname=u.hostname)
             c = http.client.HTTPConnection(u.hostname, port, timeout=timeout)
             c.sock = sock
-            c.request("GET", urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip"})
+            c.request(how, urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip"})
             r = c.getresponse()
             head = {k.lower(): v for k, v in r.getheaders()}
             body = b"" if r.status in (301, 302, 303, 307, 308) else _unpack(r.read(most), head.get("content-encoding", "").lower(), most)
@@ -187,11 +187,18 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
         return {"address": url, "status": r.status, "hops": hops, "headers": head, "body": body, "ms": int((clock() - start) * 1000), "loop": False}
 
 
+
+def look(url, visit=fetch):
+    """Is it there, and how big is it? Only the head is asked for; a server that does not answer that is asked for the first letter."""
+    a = visit(url, how="HEAD")
+    return a if 200 <= a["status"] < 300 or a["status"] in (404, 410) else visit(url, most=1)
+
+
 class QueryCloud:
     """Websites, whose turn it is, and what waits. visit: how a page is fetched (tests hand in their own)."""
 
     def __init__(s, platform, visit=fetch):
-        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}
+        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}; s.peek = look if visit is fetch else visit
         s.db.executescript("""
         create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
         create table if not exists qy_once(owner text, site text, kind text, about text, at integer, primary key(owner, site, kind, about));
@@ -377,10 +384,11 @@ class QueryCloud:
         for i, owner, site, address, why, tries, pace in rows:
             if (rest := s.rest.at(owner, t)): s.db.execute("update qy_wait set due=? where owner=?", (t + rest["try_again_s"], owner)); continue
             probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
-            mine = why not in ("outline", "rival", "listing") and not why.startswith(("door:", "linked:"))                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
-            free = probe or why == "prove"                      # costs no page, so it goes on when the month's pages are used
+            mine = why not in ("outline", "rival", "listing") and not why.startswith(("door:", "linked:", "file:"))                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
+            file = why.startswith("file:")                      # a picture, a script or a page of another website: only whether it is there and how big
+            free = probe or file or why == "prove"                      # costs no page, so it goes on when the month's pages are used
             if not free and not s.left(owner, t):              # a running check ends with what it has read
-                s.db.execute("delete from qy_wait where owner=? and why='run'", (owner,)); s.db.execute("update qy_wait set due=? where owner=? and why<>'prove' and why not like 'probe:%'", (t + DAY, owner)); continue
+                s.db.execute("delete from qy_wait where owner=? and why='run'", (owner,)); s.db.execute("update qy_wait set due=? where owner=? and why<>'prove' and why not like 'probe:%' and why not like 'file:%'", (t + DAY, owner)); continue
             try:
                 rob = s._robots(address, t)
                 if rob is None:
@@ -389,13 +397,16 @@ class QueryCloud:
                     s.db.execute("update qy_wait set due=? where owner=? and site=?", (t + 3600, owner, site)); continue
                 if why != "probe:robots" and not allowed(rob, address):
                     s.db.execute("delete from qy_wait where id=?", (i,))
+                    if file: continue
                     s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); s.harm.closed(owner, why, site) if why.startswith("linked:") else None
                     if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
                     continue
                 least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], rob["delay_s"] * 1000))
-                a = s.visit(address)
+                a = (s.peek if file else s.visit)(address)
             except PermissionError:
-                s.db.execute("delete from qy_wait where id=?", (i,)); s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); s.harm.closed(owner, why, site) if why.startswith("linked:") else None; continue
+                s.db.execute("delete from qy_wait where id=?", (i,))
+                if file: continue
+                s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); s.harm.closed(owner, why, site) if why.startswith("linked:") else None; continue
             busy = a["status"] in (0, 429, 503)
             try: asked = int(a["headers"].get("retry-after", 0)) * 1000
             except ValueError: asked = 0

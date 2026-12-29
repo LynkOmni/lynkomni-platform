@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Kò tíì sí nọ́ńbà àtijọ́.",
   "qy_ht_row": "Àkọ́kọ́ {a} ({b}), tó dára jù {c}, ìkẹyìn {d} ({e})",
   "qy_ht_sub": "Láti inú irinṣẹ́ tí ẹ ń lò tẹ́lẹ̀. Bí méjì bá yàtọ̀, ẹ ó rí méjèèjì.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Àbá ọ̀rọ̀",
   "qy_id_do": "Ẹ wá àbá",
   "qy_id_follow": "Ẹ tẹ̀lé e",

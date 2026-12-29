@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Wala pang lumang numero.",
   "qy_ht_row": "Una {a} ({b}), pinakamahusay {c}, huli {d} ({e})",
   "qy_ht_sub": "Mula sa mga dati mong tool. Kapag magkaiba ang dalawa, pareho mong makikita.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Mga ideya sa salita",
   "qy_id_do": "Maghanap ng ideya",
   "qy_id_follow": "Subaybayan",

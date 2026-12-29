@@ -3637,6 +3637,14 @@
    "made": "site"},
   "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
  },
+ "files": {
+  "a_check": 500,
+  "again_days": 6,
+  "heavy": 200000,
+  "pages": 5,
+  "shown": 10,
+  "rule": "What the own pages bring along or lead to: pictures, scripts, styles and pages of other websites. Each is asked once for the whole website, at most every sixth day, the most used first; only its head, so nothing of it is read or kept, and it costs no page of the plan. A page of another website counts as gone only when its server says so (404 or 410) or was silent at two checks in a row, because many websites turn robots away. What nobody has looked at yet is not counted."
+ },
  "web": {
   "shown": 5,
   "far_from": 4,

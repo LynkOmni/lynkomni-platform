@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Apa yang dilakukan pelawat",
   "qy_ac_away": "Pergi ke laman web lain",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Belum ada angka lama.",
   "qy_ht_row": "Pertama {a} ({b}), terbaik {c}, terakhir {d} ({e})",
   "qy_ht_sub": "Daripada alat yang anda guna dahulu. Apabila dua alat berbeza, anda melihat kedua-duanya.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Idea perkataan",
   "qy_id_do": "Cari idea",
   "qy_id_follow": "Ikuti",

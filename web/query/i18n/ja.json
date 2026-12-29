@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "訪問者がしたこと",
   "qy_ac_away": "別のサイトへ移動した",
@@ -329,6 +329,7 @@
   "qy_ht_none": "以前の数値はまだありません。",
   "qy_ht_row": "最初 {a}（{b}）、最高 {c}、最後 {d}（{e}）",
   "qy_ht_sub": "以前使っていたツールから。2 つが食い違うときは両方を表示します。",
+  "qy_hv_kb": "サイズ：{n} KB",
   "qy_id": "言葉のアイデア",
   "qy_id_do": "アイデアを探す",
   "qy_id_follow": "追跡する",

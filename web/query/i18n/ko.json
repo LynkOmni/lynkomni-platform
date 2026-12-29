@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -329,6 +329,7 @@
   "qy_ht_none": "아직 이전 수치가 없습니다.",
   "qy_ht_row": "처음 {a} ({b}), 최고 {c}, 마지막 {d} ({e})",
   "qy_ht_sub": "전에 쓰던 도구에서 가져왔습니다. 두 도구가 다르면 둘 다 보입니다.",
+  "qy_hv_kb": "크기: {n} KB",
   "qy_id": "단어 아이디어",
   "qy_id_do": "아이디어 찾기",
   "qy_id_follow": "추적하기",

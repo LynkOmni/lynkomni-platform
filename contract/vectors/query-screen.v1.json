@@ -962,15 +962,22 @@
     ],
     "many": {
      "pages": 5,
-     "findings": 72,
+     "findings": 73,
      "words": 4,
      "list": 2,
      "parts": null,
      "old": 3,
      "drop": 1
     },
-    "health": 81,
+    "health": 80,
     "findings": [
+     {
+      "id": "link_broken",
+      "group": "links",
+      "level": "high",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
      {
       "id": "not_for_phones",
       "group": "basics",
@@ -1476,19 +1483,19 @@
       "count": 1
      }
     ],
-    "asked": 565,
+    "asked": 563,
     "report": {
      "running": false,
      "last": {
       "ended": 1798157040,
-      "new": 75,
+      "new": 76,
       "fixed": 0,
       "back": 0
      },
      "history": [
       {
        "at": 1798157040,
-       "health": 81
+       "health": 80
       }
      ]
     },
@@ -1738,6 +1745,14 @@
      }
     ],
     "web": {
+     "gone": {
+      "all": 0,
+      "rows": []
+     },
+     "heavy": {
+      "all": 0,
+      "rows": []
+     },
      "reach": {
       "all": 0,
       "rows": []
@@ -1903,7 +1918,7 @@
      },
      "health": [
       null,
-      81
+      80
      ]
     },
     "label_visits": {
@@ -2019,7 +2034,7 @@
     "all": [
      {
       "site": "ama-cafe.example",
-      "health": 81,
+      "health": 80,
       "visits": 21,
       "before": 18,
       "up": 1,
@@ -2597,15 +2612,22 @@
     ],
     "many": {
      "pages": 5,
-     "findings": 72,
+     "findings": 73,
      "words": 4,
      "list": 2,
      "parts": null,
      "old": 3,
      "drop": 1
     },
-    "health": 81,
+    "health": 80,
     "findings": [
+     {
+      "id": "link_broken",
+      "group": "links",
+      "level": "high",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
      {
       "id": "not_for_phones",
       "group": "basics",
@@ -3111,19 +3133,19 @@
       "count": 1
      }
     ],
-    "asked": 565,
+    "asked": 563,
     "report": {
      "running": false,
      "last": {
       "ended": 1798157040,
-      "new": 75,
+      "new": 76,
       "fixed": 0,
       "back": 0
      },
      "history": [
       {
        "at": 1798157040,
-       "health": 81
+       "health": 80
       }
      ]
     },
@@ -3373,6 +3395,14 @@
      }
     ],
     "web": {
+     "gone": {
+      "all": 0,
+      "rows": []
+     },
+     "heavy": {
+      "all": 0,
+      "rows": []
+     },
      "reach": {
       "all": 0,
       "rows": []
@@ -3538,7 +3568,7 @@
      },
      "health": [
       null,
-      81
+      80
      ]
     },
     "label_visits": {
@@ -3622,7 +3652,7 @@
     "all": [
      {
       "site": "ama-cafe.example",
-      "health": 81,
+      "health": 80,
       "visits": 21,
       "before": 18,
       "up": 1,

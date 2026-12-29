@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Ce au făcut vizitatorii",
   "qy_ac_away": "Au mers pe alt site",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Încă nu există cifre vechi.",
   "qy_ht_row": "Primul {a} ({b}), cel mai bun {c}, ultimul {d} ({e})",
   "qy_ht_sub": "Din instrumentele folosite înainte. Când două diferă, le vedeți pe ambele.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Idei de cuvinte",
   "qy_id_do": "Găsește idei",
   "qy_id_follow": "Urmărește",

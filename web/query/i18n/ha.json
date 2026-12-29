@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Babu tsoffin alkaluma tukuna.",
   "qy_ht_row": "Na farko {a} ({b}), mafi kyau {c}, na ƙarshe {d} ({e})",
   "qy_ht_sub": "Daga kayan aikin da ka yi amfani da su a da. Idan biyu sun saɓa, za ka ga duka.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Dabarun kalmomi",
   "qy_id_do": "Nemo dabaru",
   "qy_id_follow": "Bi",

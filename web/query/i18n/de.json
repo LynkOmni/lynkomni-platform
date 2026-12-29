@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Noch keine alten Zahlen.",
   "qy_ht_row": "Zuerst {a} ({b}), am besten {c}, zuletzt {d} ({e})",
   "qy_ht_sub": "Aus Ihren früheren Werkzeugen. Widersprechen sich zwei, sehen Sie beide.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Wortideen",
   "qy_id_do": "Ideen finden",
   "qy_id_follow": "Verfolgen",

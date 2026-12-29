@@ -55,7 +55,7 @@ class Check(unittest.TestCase):
     def test_it_finds_the_pages_by_itself_and_judges_them(self):
         self.run_all(); r = self.c.report("m", SITE); asked = [a[len(AT):] for a in self.w.asked if a.startswith(AT)]
         self.assertEqual(r["last"]["pages"], 4, "the front page, rye, cakes and the old address; the closed page and the menu file are not pages of the check")
-        self.assertNotIn("/secret", asked); self.assertEqual(asked.count("/rye"), 1); self.assertFalse([a for a in self.w.asked if "other.example" in a]); self.assertEqual(asked.count("/cakes"), 1, "tracking extras are not another page")
+        self.assertNotIn("/secret", asked); self.assertEqual(asked.count("/rye"), 1); self.assertEqual([a for a in self.w.asked if "other.example" in a], ["https://other.example/robots.txt", "https://other.example/"], "of another website only whether the page linked to is there"); self.assertEqual(asked.count("/cakes"), 1, "tracking extras are not another page")
         self.assertIn("hidden_from_search", self.ids("/cakes")); self.assertNotIn("hidden_from_search", self.ids("/rye")); self.assertEqual({x for x in self.ids("/old") if "h1" in x or "title" in x}, set(), "an old address is judged by its way, not by the page behind it")
         self.assertTrue(0 < r["last"]["health"] <= 100); self.assertGreater(r["last"]["asked"], 500); self.assertEqual(r["last"]["new"], len(r["findings"])); self.assertFalse(r["running"])
         self.assertEqual(self.q.left("m", self.t), Q.REG["plans"]["plus"]["pages"] - 5, "the probes cost no pages; five pages were read, the menu file too")
@@ -151,6 +151,22 @@ class Check(unittest.TestCase):
         self.assertEqual(go(most=2), "accepted"); self.t += 86400; self.run_all(); self.assertEqual(self.q.db.execute("select pages from qy_run order by id desc").fetchone()[0], 2)
         a = Q.QueryAutomations(self.p, self.q); runs = lambda: self.q.db.execute("select count(*) from qy_run").fetchone()[0]; had = runs()
         self.assertEqual(go(every="ask"), "accepted"); a.weekly_check("m", {}, self.t + 40 * 86400); self.assertEqual(runs(), had); go(every="month"); a.weekly_check("m", {}, self.t + 7 * 86400); self.assertEqual(runs(), had); a.weekly_check("m", {}, self.t + 28 * 86400); self.assertEqual(runs(), had + 1)
+
+    def test_what_the_pages_lead_to_and_bring_along(self):
+        """By hand: /a leads to two gone pages, a silent one and one that turns robots away; the big picture stands on two pages; one script is missing. Each is asked once for all pages, costs no page and is not asked again next day."""
+        out = {"https://x.example/gone": 404, "https://x.example/fine": 200, "https://y.example/silent": 0, "https://z.example/shut": 403, "https://y.example/old": 410}; asked, was = [], self.w.__call__
+        def visit(a):
+            asked.append(a); path = "/" + a.split("/", 3)[3]
+            if path == "/big.jpg": return {**answer(200, b"", headers={"content-type": "image/jpeg", "content-length": "1234567"}), "address": a}
+            if path == "/small.png": return {**answer(200, b"x" * 500, headers={"content-type": "image/png"}), "address": a}
+            return {**answer(out[a], b"hello"), "address": a} if a in out else was(a) if a.startswith(AT) else {**answer(404, b""), "address": a}
+        self.q.visit = self.q.peek = visit; links = "".join(f'<a href="{a}">out</a>' for a in out) + '<a href="https://www.google.com/search?q=x">look</a>'
+        self.w.pages = {"/": html("Start", LONG + '<a href="/a">a</a><a href="/nowhere">n</a><img src="/big.jpg" alt="Oven">'), "/a": html("Page a", LONG + links + '<img src="/big.jpg" alt="Oven"><img src="/small.png" alt="Bun"><img src="data:image/gif;base64,AA" alt="Dot"><script src="/lost.js"></script>')}; self.w.moved = {}
+        self.run_all(); w = self.c.web("m", SITE, "2000-01-01"); read = {x.split("/", 3)[3] for x in asked if x.startswith(AT)} - {"big.jpg", "small.png", "lost.js", "robots.txt", "llms.txt", "list.xml.gz"}; self.assertEqual(self.q.left("m", self.t), Q.REG["plans"]["plus"]["pages"] - len({x for x in read if not x.startswith("lynk-")}), "the pages alone count"); self.assertFalse([a for a in asked if "google" in a]); self.assertEqual(asked.count(AT + "/big.jpg"), 1)
+        self.assertEqual(w["gone"], {"all": 2, "rows": [{"address": "https://x.example/gone", "status": 404, "n": 1, "pages": ["/a"]}, {"address": "https://y.example/old", "status": 410, "n": 1, "pages": ["/a"]}]}); self.assertEqual(w["heavy"], {"all": 1, "rows": [{"address": AT + "/big.jpg", "kb": 1235, "n": 2, "pages": ["/", "/a"]}]})
+        got = lambda p: {f["id"]: f["count"] for f in self.c.report("m", SITE)["findings"] if f["page"] == AT + p}; a, front = got("/a"), got("/"); self.assertEqual((a["link_out_broken"], a["script_broken"], a["picture_heavy"], front["picture_heavy"], front["link_broken"]), (2, 1, 1, 1, 1)); self.assertFalse({"picture_broken", "style_broken", "link_broken"} & {*a}); self.assertNotIn("link_out_broken", front)
+        asked.clear(); self.t += 86400; self.run_all(); self.assertEqual({x for x in asked if x in out}, {"https://y.example/silent"}, "only the silent one is asked again"); self.assertEqual({x["address"]: x["status"] for x in self.c.web("m", SITE, "2000-01-02")["gone"]["rows"]}, {"https://x.example/gone": 404, "https://y.example/old": 410, "https://y.example/silent": 0})
+        self.w.pages["/a"] = html("Page a", LONG); self.t += 86400; self.run_all(); self.assertEqual((self.c.web("m", SITE, "2000-01-03")["gone"]["all"], self.q.db.execute("select count(*) from qy_file").fetchone()[0]), (0, 1), "what no page uses any more is forgotten")
 
     def test_how_the_own_pages_hang_together(self):
         """Worked out by hand: / -> /a -> /b -> /c -> /d -> /e, every page back to /, /lone only in the list of pages, and /gone does not open."""

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Watukuqkuna ima rurasqanku",
   "qy_ac_away": "Huk web p'anqaman rirqanku",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Manaraqmi ñawpa yupaykuna kanchu.",
   "qy_ht_row": "Ñawpaq {a} ({b}), aswan allin {c}, qhipa {d} ({e})",
   "qy_ht_sub": "Ñawpaq llamk'anaykikunamanta. Iskay mana kaqlla kaptinqa iskayninta rikunki.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Simi yuyaykuna",
   "qy_id_do": "Yuyaykunata maskay",
   "qy_id_follow": "Qatiy",

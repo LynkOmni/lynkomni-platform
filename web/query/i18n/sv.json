@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Vad besökarna gjorde",
   "qy_ac_away": "Gick till en annan webbplats",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Inga gamla siffror än.",
   "qy_ht_row": "Först {a} ({b}), bäst {c}, sist {d} ({e})",
   "qy_ht_sub": "Från verktygen du använde förut. När två skiljer sig åt ser du båda.",
+  "qy_hv_kb": "{n} kB",
   "qy_id": "Ordidéer",
   "qy_id_do": "Hitta idéer",
   "qy_id_follow": "Följ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Šta su posetioci uradili",
   "qy_ac_away": "Otišli na drugi sajt",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Još nema starih brojki.",
   "qy_ht_row": "Prvo {a} ({b}), najbolje {c}, poslednje {d} ({e})",
   "qy_ht_sub": "Iz alata koje ste ranije koristili. Kad se dva razlikuju, vidite oba.",
+  "qy_hv_kb": "Veličina: {n} KB",
   "qy_id": "Ideje za reči",
   "qy_id_do": "Pronađi ideje",
   "qy_id_follow": "Prati",

@@ -47,7 +47,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_file", "qy_uses")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -65,6 +65,8 @@ class QueryCheck:
         create table if not exists qy_rule(id integer primary key, owner text, site text, part text, how text, words text, at integer, seen integer default 0, unique(owner, site, part, how, words));
         create table if not exists qy_scope(owner text, site text, leave text, most integer, every text, primary key(owner, site));
         create table if not exists qy_rulehit(owner text, site text, rule integer, address text, broken integer, primary key(owner, site, rule, address)) without rowid;
+        create table if not exists qy_file(id integer primary key, owner text, site text, kind text, address text, status integer, bytes integer, seen_at integer, silent integer default 0, n integer default 0, pages text, unique(owner, site, kind, address));
+        create table if not exists qy_uses(owner text, site text, address text, html integer, files text, primary key(owner, site, address)) without rowid;
         create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_reach(owner text, site text, address text, said text, primary key(owner, site, address, said)) without rowid;
         create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, title text, about text, own_title text, own_about text, picture text, primary key(owner, site, address)) without rowid;
@@ -116,11 +118,11 @@ class QueryCheck:
             try: s._take(x, t)
             except Exception:                                  # one answer nobody foresaw never stops the others; its page counts as not read
                 s.db.execute("rollback to taken"); r = s.running(x["owner"], x["site"])
-                if r and not x["why"].startswith("probe:"): s.db.execute("insert or replace into qy_part values(?,?,?,null)", (r[0], x["owner"], x["address"]))
+                if r and not x["why"].startswith("file:") and not x["why"].startswith("probe:"): s.db.execute("insert or replace into qy_part values(?,?,?,null)", (r[0], x["owner"], x["address"]))
                 s.broke += 1
             s.db.execute("release taken")
-        for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%'))").fetchall():
-            if not s._rest(run, owner, site, t): s._end(run, owner, site, t)
+        for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%')) and not exists(select 1 from qy_wait w where w.owner=r.owner and w.why='file:'||r.id)").fetchall():
+            if not s._rest(run, owner, site, t) and not s._look(run, owner, site, t): s._end(run, owner, site, t)
         s.db.commit()
         return l
 
@@ -133,8 +135,52 @@ class QueryCheck:
         s.db.execute("update qy_run set facts=? where id=?", (json.dumps({**facts, "rest": True}), run)); s._add(owner, site, run, most, l, t)
         return s.db.execute("select 1 from qy_wait where owner=? and site=? and why='run'", (owner, site)).fetchone() is not None
 
+    def _look(s, run, owner, site, t):
+        """Once all pages are read, what they bring along or lead to is looked at: each picture, script, style and page of another website once, a week at most, the most used first."""
+        facts = json.loads(s.db.execute("select facts from qy_run where id=?", (run,)).fetchone()[0])
+        if facts.get("looked"): return False
+        s.db.execute("update qy_run set facts=? where id=?", (json.dumps({**facts, "looked": True}), run)); F = Q.REG["files"]
+        for a, in s.db.execute("select distinct address from qy_file where owner=? and site=? and (seen_at is null or seen_at<? or silent=1) group by address order by max(n) desc, min(id) limit ?", (owner, site, t - F["again_days"] * Q.DAY, F["a_check"])).fetchall():
+            s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,?,0,?)", (owner, s.q.host_of(a), a, f"file:{run}", t))
+        return s.db.execute("select 1 from qy_wait where owner=? and why=?", (owner, f"file:{run}")).fetchone() is not None
+
+    def _uses(s, owner, site, address, uses):
+        """Which files a page uses, as numbers, so that a big website stays small."""
+        s.db.execute("delete from qy_uses where owner=? and site=? and address=?", (owner, site, address)); ids = []
+        for kind in ("out", "pic", "js", "css"):
+            for a in (uses or {}).get(kind, ()):
+                if len(a) > Q.ROBOT["address_max"] or not s.q.host_of(a) or Q.search_engine(a): continue
+                s.db.execute("insert or ignore into qy_file(owner, site, kind, address) values(?,?,?,?)", (owner, site, kind, a)); ids.append(s.db.execute("select id from qy_file where owner=? and site=? and kind=? and address=?", (owner, site, kind, a)).fetchone()[0])
+        if uses: s.db.execute("insert into qy_uses values(?,?,?,?,?)", (owner, site, address, uses["html"], json.dumps(ids)))
+
+    @staticmethod
+    def _bad(kind, status, silent):
+        """Another website's page counts as gone only when its server says so, or was silent at two checks in a row: many websites turn robots away."""
+        return status in (404, 410) or (status == 0 and silent > 1) if kind == "out" else status is not None and (status >= 400 or (status == 0 and silent > 1))
+
+    def _filed(s, owner, site, pages):
+        """What was seen of the files, page by page as facts for the checks, and file by file for the lists. A file nobody looked at yet is not counted."""
+        F, at = Q.REG["files"], {i: (k, st, b, q) for i, k, st, b, q in s.db.execute("select id, kind, status, bytes, silent from qy_file where owner=? and site=?", (owner, site))}
+        bad = {i for i, (k, st, b, q) in at.items() if s._bad(k, st, q)}; used, few, out = {}, {}, {}; read = {p["address"]: p for p in pages}
+        for a, html, l in s.db.execute("select address, html, files from qy_uses where owner=? and site=? order by length(address), address", (owner, site)):
+            p = read.get(a)
+            if p is None or p["status"] != 200 or p["hops"]: continue
+            l = [i for i in json.loads(l) if i in at]; size = lambda k: sum(at[i][2] or 0 for i in l if at[i][0] == k)
+            for i in l:
+                used[i] = used.get(i, 0) + 1
+                if len(few.setdefault(i, [])) < F["pages"]: few[i].append(urllib.parse.urlsplit(a).path or "/")
+            if l and all(at[i][1] is None for i in l): continue
+            n = lambda k: sum(1 for i in l if i in bad and at[i][0] == k)
+            out[a] = {"link_out_broken": n("out"), "img_broken": n("pic"), "js_broken": n("js"), "css_broken": n("css"), "img_heavy": sum(1 for i in l if at[i][0] == "pic" and (at[i][2] or 0) > F["heavy"]), "bytes_js": size("js"), "bytes_css": size("css"), "bytes_total": html + size("js") + size("css") + size("pic")}
+        s.db.executemany("delete from qy_file where id=?", [(i,) for i in at if i not in used]); s.db.executemany("update qy_file set n=?, pages=? where id=?", [(used[i], json.dumps(few[i]), i) for i in used])
+        for p in pages:
+            if p["address"] in out: p["filed"] = out[p["address"]]
+
     def _take(s, x, t):
         a = x["answer"]
+        if x["why"].startswith("file:"):
+            size = a["headers"].get("content-length", ""); size = int(size) if size.isdigit() and a["status"] == 200 else len(a["body"]) if a["status"] == 200 and len(a["body"]) > 1 else None
+            s.db.execute("update qy_file set status=?, bytes=?, seen_at=?, silent=case when ?=0 then silent+1 else 0 end where owner=? and address=?", (a["status"], size, t, a["status"], x["owner"], x["address"])); return
         if not x["why"].startswith("probe:"): s.q.desk.take(x, text_of(a["body"], a["headers"]))
         if x["why"] == "rival": s.q.rivals.take(x, text_of(a["body"], a["headers"]), t)
         if not x["why"].startswith("probe:"): s.q.looked(x["owner"], x["site"], x["address"], a["body"] if a["status"] == 200 and s.q.host_of(a["address"]) == x["site"] else b"")
@@ -187,7 +233,7 @@ class QueryCheck:
         s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t)
         s._names(x, page.pop("inside", []) if page else [], page)
         if page:
-            f = page.pop("found"); page.pop("facts"); page.pop("data")
+            s._uses(x["owner"], x["site"], x["address"], page.pop("uses", None)); f = page.pop("found"); page.pop("facts"); page.pop("data")
             s.db.execute("insert or replace into qy_part_found values(?,?,?,?,?,?)", (run, x["owner"], x["address"], f["asked"], f["lost"], json.dumps(f["findings"])))
         s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
         s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []) + later, t)
@@ -295,7 +341,10 @@ class QueryCheck:
         for x, k in one("select said, count(*) k from qy_reach where owner=? and site=? group by said order by k desc, said", owner, site): said.append((x, k))
         told = said if len(said) <= 2 * few else said[:few] + said[-few:]
         reach = [{"said": x, "n": k, "pages": [urllib.parse.urlsplit(a).path or "/" for a, in one("select address from qy_reach where owner=? and site=? and said=? order by length(address), address limit ?", owner, site, x, few)]} for x, k in told]
-        return {"reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+        F = Q.REG["files"]; gone = [(a, st, k, json.loads(p or "[]")) for a, st, q, k, p, kind in one("select address, status, silent, n, pages, kind from qy_file where owner=? and site=? and n>0 and (status in (0, 404, 410)) and kind='out' order by n desc, address", owner, site) if s._bad(kind, st, q)]
+        big = one("select address, bytes, n, pages from qy_file where owner=? and site=? and kind='pic' and n>0 and bytes>? order by bytes*n desc, address", owner, site, F["heavy"])
+        files = {"gone": {"all": len(gone), "rows": [{"address": a, "status": st, "n": k, "pages": p} for a, st, k, p in gone[:F["shown"]]]}, "heavy": {"all": len(big), "rows": [{"address": a, "kb": -(-b // 1000), "n": k, "pages": json.loads(p or "[]")} for a, b, k, p in big[:F["shown"]]]}}
+        return {**files, "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
 
     def made(s, owner, site, first, last):
@@ -334,6 +383,7 @@ class QueryCheck:
         facts, front = json.loads(s.db.execute("select facts from qy_run where id=?", (run,)).fetchone()[0]), s.q._site(owner, site)["front"]
         pages = [json.loads(p) for p, in s.db.execute("select page from qy_part where run=? and page is not null order by rowid", (run,))]
         shown = {p["address"]: (p["title"][:300], p["desc"][:600], *(p.pop("share", None) or ("",) * 3)) for p in pages}
+        s._filed(owner, site, pages)
         reach = [(owner, site, p["address"], x) for p in pages for x in p.pop("reach", None) or () if p["status"] == 200 and not p["hops"]]
         visits = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - 30 * Q.DAY)))))
         whole = {k: facts[k] for k in ("two_hosts", "http_open", "unknown_status", "llms_status") if k in facts}

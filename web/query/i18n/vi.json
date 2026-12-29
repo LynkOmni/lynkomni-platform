@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Khách ghé thăm đã làm gì",
   "qy_ac_away": "Sang trang web khác",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Chưa có số liệu cũ.",
   "qy_ht_row": "Đầu tiên {a} ({b}), tốt nhất {c}, cuối cùng {d} ({e})",
   "qy_ht_sub": "Từ các công cụ bạn từng dùng. Khi hai công cụ khác nhau, bạn thấy cả hai.",
+  "qy_hv_kb": "{n} KB",
   "qy_id": "Ý tưởng từ khóa",
   "qy_id_do": "Tìm ý tưởng",
   "qy_id_follow": "Theo dõi",

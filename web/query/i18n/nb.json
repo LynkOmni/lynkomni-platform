@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "Hva besøkende gjorde",
   "qy_ac_away": "Gikk til et annet nettsted",
@@ -329,6 +329,7 @@
   "qy_ht_none": "Ingen gamle tall ennå.",
   "qy_ht_row": "Først {a} ({b}), best {c}, sist {d} ({e})",
   "qy_ht_sub": "Fra verktøyene du brukte før. Når to er uenige, ser du begge.",
+  "qy_hv_kb": "{n} kB",
   "qy_id": "Ordideer",
   "qy_id_do": "Finn ideer",
   "qy_id_follow": "Følg",

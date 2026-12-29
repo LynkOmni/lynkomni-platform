@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -329,6 +329,7 @@
   "qy_ht_none": "暂无以前的数据。",
   "qy_ht_row": "最初 {a}（{b}），最佳 {c}，最近 {d}（{e}）",
   "qy_ht_sub": "来自您以前使用的工具。两个工具不一致时，两者都会显示。",
+  "qy_hv_kb": "大小：{n} KB",
   "qy_id": "词语灵感",
   "qy_id_do": "寻找灵感",
   "qy_id_follow": "关注",

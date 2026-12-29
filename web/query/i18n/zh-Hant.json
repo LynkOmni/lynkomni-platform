@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
+ "source_sha256": "ab11001d83ef3472037eddab46ffb0bc65b44285f88e83aaa58956ce3b99f558",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -329,6 +329,7 @@
   "qy_ht_none": "暫無以前的資料。",
   "qy_ht_row": "最初 {a}（{b}），最佳 {c}，最近 {d}（{e}）",
   "qy_ht_sub": "來自您以前使用的工具。兩個工具不一致時，兩者都會顯示。",
+  "qy_hv_kb": "大小：{n} KB",
   "qy_id": "詞語靈感",
   "qy_id_do": "尋找靈感",
   "qy_id_follow": "關注",
