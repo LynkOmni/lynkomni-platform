@@ -267,6 +267,15 @@
   "many_a_day": 5,
   "rule": "A sign says Please check, never that somebody cheated. It is worked only from what people sent to this one business, never from what they sent elsewhere. It never moves, hides, ranks or refuses anybody, and a person can always be asked."
  },
+ "public": {
+  "posting_kinds": {
+   "full_time": "FULL_TIME", "part_time": "PART_TIME", "contract": "CONTRACTOR", "temporary": "TEMPORARY", "seasonal": "TEMPORARY", "shift": "PART_TIME", "day": "PER_DIEM", "internship": "INTERN",
+   "apprenticeship": "OTHER", "graduate": "FULL_TIME", "volunteer": "VOLUNTEER", "household": "OTHER", "trade": "OTHER", "farm": "OTHER", "public": "OTHER", "executive": "FULL_TIME"
+  },
+  "posting_units": { "hour": "HOUR", "day": "DAY", "week": "WEEK", "month": "MONTH", "year": "YEAR" },
+  "more_most": 6,
+  "rule": "Anybody can read an open job without an account, on its own page. It shows what a person who applies would read and nothing about who applied, who wrote it or which answer the business hopes for. A job for staff first, a draft and a job LynkOmni has not looked at show nothing. A job that ended says so and leaves search engines the same day. What search engines and other job sites read is made from the same job, never typed, and says the pay exactly as the page does."
+ },
  "figures": {
   "group_from": 5,
   "rule": "Figures are totals. A group of fewer than five people is hidden, and the next smallest with it when only one is hidden."

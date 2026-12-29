@@ -24,6 +24,7 @@ SAYS = {
     "agency": ("only with that person's yes for that job", "the person never pays anybody"),
     "abroad": ("licensed in both countries", "in the worker's own language", "keeps their own passport"),
     "signs": ("Please check", "never from what they sent elsewhere", "never moves, hides, ranks or refuses anybody"),
+    "public": ("without an account", "nothing about who applied", "a job LynkOmni has not looked at show nothing", "made from the same job, never typed"),
     "figures": ("fewer than five people is hidden",),
 }
 
@@ -48,6 +49,8 @@ def problems(r):
         out.append("the client is reminded before the days to look at the work end")
     if s["rest_minutes"] < 600 or s["most_minutes"] > 720:
         out.append("a shift keeps at least ten hours of rest and is at most twelve hours")
+    if set(r["public"]["posting_kinds"]) != set(r["job"]["kinds"]) or not set(r["public"]["posting_units"]) <= set(r["job"]["pay_per"]) - {"piece", "none"}:
+        out.append("every kind of job has its word for search engines, and pay for a piece has none")
     return out
 
 
