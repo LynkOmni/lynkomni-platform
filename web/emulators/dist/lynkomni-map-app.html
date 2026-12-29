@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-GLaSQhBpjNewy8zUrviv5i7gpDYYzio7ivibbcr88KU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nGEFU65OGuwt9fZaz8mEKuYTIYmKNZMu1l3FC63SdPE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMap</title>
 <meta name="description" content="Interactive emulator of LynkMap on a person's own phone, tablet or computer: look anywhere in the world, find a way, be guided with no internet, follow what moves and see the plans.">
@@ -5664,7 +5664,7 @@ function messagesList(items, t, icon, when) {
 }
 
 // ---- ts/src/rianfind.generated.js
-const RIAN_FIND = { "sure": 6200, "sure_missing": 8500, "close": 3600, "close_read": 4500, "answer_share": 50, "close_with_ai": 5300, "lead": 700, "options_max": 3, "word_counts": 3, "common_rows": 4, "same_word_min": 4, "same_word_ending": 2, "question_chars": 400 };
+const RIAN_FIND = { "sure": 6200, "sure_missing": 8500, "close": 3600, "close_read": 4500, "close_read_syllables": 3400, "answer_share": 50, "close_with_ai": 5300, "lead": 700, "options_max": 3, "word_counts": 3, "common_rows": 4, "same_word_min": 4, "same_word_ending": 2, "question_chars": 400 };
 
 // ---- ts/src/rianfind.js
 
@@ -5697,6 +5697,7 @@ function rzWords(text) {
     return out;
 }
 const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
+const RZ_DENSE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text) {
     const out = new Map();
     for (const w of rzWords(text)) {
@@ -5782,7 +5783,7 @@ function rzMatch(ix, question, plain = null) {
         offer = new Map([...best].map(([n, v]) => { let has = 0; for (const [k, t] of tells)
             if (ix.told[n].has(k))
                 has += t; return [n, v + Math.floor(Math.floor(10000 * has / every) * RZ.answer_share / 100)]; }));
-        least = RZ.close_read;
+        least = RZ_DENSE.test(question) ? RZ.close_read_syllables : RZ.close_read;
         order = [...offer.keys()].sort((a, b) => offer.get(b) - offer.get(a) || a - b);
     }
     if (offer.get(order[0]) < least)
