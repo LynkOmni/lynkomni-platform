@@ -943,6 +943,51 @@
    "rule": "A group compares the lessons each school needs in a subject with the lessons its teachers can give, at the weekly number the group set itself. It shows how many teachers are missing or over and which schools could help, never a teacher's name, and moves nobody."
   }
  },
+ "around": {
+  "set": [
+   "owner",
+   "head",
+   "office"
+  ],
+  "approve": [
+   "owner",
+   "head"
+  ],
+  "evenings": {
+   "minutes": [
+    5,
+    60
+   ],
+   "ahead_days": 180,
+   "rule": "Families choose their own times with the teachers of their own child. A guardian sees which times are free and their own, never who took another. Two homes of one child each book for themselves, and neither is told about the other. An interpreter can be asked for. Nobody is in two places at once."
+  },
+  "clubs": {
+   "places": [
+    1,
+    500
+   ],
+   "offer_days": 5,
+   "rule": "When more children ask than there are places, the order comes from a draw. The school writes down a locked word before anybody asks, and opens it after the draw, so anybody can work the order out again. When a place comes free, the next one in the order is asked. Being quick, paying more or a teacher's wish changes nothing."
+  },
+  "trips": {
+   "days_max": 60,
+   "rule": "A trip opens once somebody who did not write it approves it. A child goes with a yes from a guardian who may speak for them, and a no from one of them stops it until they agree. Help with the cost is asked for quietly: only the bursar and the head see it, and the teacher only sees who is coming."
+  },
+  "calendar": {
+   "kinds": [
+    "event",
+    "closed",
+    "exam",
+    "trip",
+    "evening",
+    "club"
+   ],
+   "rule": "One calendar for the family: what is meant for their own children's classes, and their own times. It can be taken into their own calendar; it holds no other child's name."
+  },
+  "learner": {
+   "rule": "What a child sees for themself: today's lessons, homework, their own marks and points. No fees, no letters between grown-ups, and no comparing with others. It opens on a guardian's phone; a grown learner opens their own."
+  }
+ },
  "public": {
   "write": [
    "owner",
@@ -962,46 +1007,244 @@
   "rule": "Anyone may look at a school without an account: what it is, when it teaches, what a whole year costs with everything that must be paid, and the places it has open with the published order of its reasons. The page never shows a learner, a photo of one, how many applied or who did. A head who did not write the page approves it. The checked badge comes only from the check of the school's papers, never from the school or from money, and ends after a year. Applying needs an account, asks for no document and costs nothing here. A code from a letter, a card or a record is checked in one place and tells only whether it is real and valid; after five wrong codes the page waits. A report goes to LynkSafety once for each person, the school is never told who reported, and a report takes nothing down by itself."
  },
  "asking": {
-  "whole_school": ["owner", "head", "office", "bursar"],
+  "whole_school": [
+   "owner",
+   "head",
+   "office",
+   "bursar"
+  ],
   "least": 5,
   "soon_days": 30,
   "asks": {
-   "here_today": {"roles": ["owner", "head", "office", "teacher"]},
-   "away_today": {"roles": ["owner", "head", "office", "teacher"]},
-   "often_away": {"roles": ["owner", "head", "office", "teacher"]},
-   "class_here": {"roles": ["owner", "head", "office", "teacher"]},
-   "class_marks": {"roles": ["owner", "head", "teacher"]},
-   "fees_late": {"roles": ["owner", "head", "bursar"]},
-   "fees_soon": {"roles": ["owner", "head", "bursar"]},
-   "class_size": {"roles": ["owner", "head", "office", "teacher", "bursar"]},
-   "no_teacher": {"roles": ["owner", "head", "office"]},
-   "things_late": {"roles": ["owner", "head", "office"]}
+   "here_today": {
+    "roles": [
+     "owner",
+     "head",
+     "office",
+     "teacher"
+    ]
+   },
+   "away_today": {
+    "roles": [
+     "owner",
+     "head",
+     "office",
+     "teacher"
+    ]
+   },
+   "often_away": {
+    "roles": [
+     "owner",
+     "head",
+     "office",
+     "teacher"
+    ]
+   },
+   "class_here": {
+    "roles": [
+     "owner",
+     "head",
+     "office",
+     "teacher"
+    ]
+   },
+   "class_marks": {
+    "roles": [
+     "owner",
+     "head",
+     "teacher"
+    ]
+   },
+   "fees_late": {
+    "roles": [
+     "owner",
+     "head",
+     "bursar"
+    ]
+   },
+   "fees_soon": {
+    "roles": [
+     "owner",
+     "head",
+     "bursar"
+    ]
+   },
+   "class_size": {
+    "roles": [
+     "owner",
+     "head",
+     "office",
+     "teacher",
+     "bursar"
+    ]
+   },
+   "no_teacher": {
+    "roles": [
+     "owner",
+     "head",
+     "office"
+    ]
+   },
+   "things_late": {
+    "roles": [
+     "owner",
+     "head",
+     "office"
+    ]
+   }
   },
   "rule": "LynkAssist answers a plain question about the school only with figures counted from the school's own records at that moment, and says which records. It never guesses, never says why, never compares one teacher or learner with another, and never touches a health note, a private report, who eats for free or what one family owes. A teacher gets only their own classes. A share or an average needs at least five learners behind it. Somebody at school decides what to do."
  },
  "menu": {
-  "change": ["owner", "head"],
-  "always": ["sch_today", "sch_learners", "sch_register", "sch_admit", "sch_fees", "sch_teach", "sch_messages", "sch_letters", "sch_health", "sch_gate", "sch_records"],
+  "change": [
+   "owner",
+   "head"
+  ],
+  "always": [
+   "sch_today",
+   "sch_learners",
+   "sch_register",
+   "sch_admit",
+   "sch_fees",
+   "sch_teach",
+   "sch_messages",
+   "sch_letters",
+   "sch_health",
+   "sch_gate",
+   "sch_records"
+  ],
   "needed_by": {
-   "sch_marks": ["schools", "further", "centres", "other"],
-   "sch_cards": ["schools", "home_schooling", "refugee", "double_shift", "online_only"],
-   "sch_times": ["schools", "further", "centres", "double_shift", "refugee", "online_only"],
-   "sch_exams": ["schools", "further", "centres"],
-   "sch_bank": ["schools", "further", "centres", "other"],
-   "sch_homework": ["schools", "further", "language", "music", "tutoring", "home_schooling", "double_shift", "online_only"],
-   "sch_plans": ["early_years", "schools", "home_schooling", "refugee"],
-   "sch_proud": ["schools", "further", "centres"],
-   "sch_small": ["early_years"],
-   "sch_house": ["boarding", "university", "college"],
-   "sch_skills": ["further", "centres"],
-   "sch_courses": ["further", "centres", "adult_literacy", "online_only"],
-   "sch_support": ["schools", "further", "other"],
-   "sch_better": ["early_years", "schools", "further"],
-   "sch_shifts": ["schools", "double_shift"],
-   "sch_after": ["secondary", "international", "boarding", "technical", "vocational"],
-   "sch_bus": ["early_years", "schools"],
-   "sch_meals": ["early_years", "schools", "mobile", "refugee"],
-   "sch_returns": ["early_years", "schools", "further", "refugee"]
+   "sch_marks": [
+    "schools",
+    "further",
+    "centres",
+    "other"
+   ],
+   "sch_cards": [
+    "schools",
+    "home_schooling",
+    "refugee",
+    "double_shift",
+    "online_only"
+   ],
+   "sch_times": [
+    "schools",
+    "further",
+    "centres",
+    "double_shift",
+    "refugee",
+    "online_only"
+   ],
+   "sch_exams": [
+    "schools",
+    "further",
+    "centres"
+   ],
+   "sch_bank": [
+    "schools",
+    "further",
+    "centres",
+    "other"
+   ],
+   "sch_homework": [
+    "schools",
+    "further",
+    "language",
+    "music",
+    "tutoring",
+    "home_schooling",
+    "double_shift",
+    "online_only"
+   ],
+   "sch_plans": [
+    "early_years",
+    "schools",
+    "home_schooling",
+    "refugee"
+   ],
+   "sch_proud": [
+    "schools",
+    "further",
+    "centres"
+   ],
+   "sch_small": [
+    "early_years"
+   ],
+   "sch_house": [
+    "boarding",
+    "university",
+    "college"
+   ],
+   "sch_skills": [
+    "further",
+    "centres"
+   ],
+   "sch_courses": [
+    "further",
+    "centres",
+    "adult_literacy",
+    "online_only"
+   ],
+   "sch_support": [
+    "schools",
+    "further",
+    "other"
+   ],
+   "sch_better": [
+    "early_years",
+    "schools",
+    "further"
+   ],
+   "sch_shifts": [
+    "schools",
+    "double_shift"
+   ],
+   "sch_after": [
+    "secondary",
+    "international",
+    "boarding",
+    "technical",
+    "vocational"
+   ],
+   "sch_bus": [
+    "early_years",
+    "schools"
+   ],
+   "sch_meals": [
+    "early_years",
+    "schools",
+    "mobile",
+    "refugee"
+   ],
+   "sch_returns": [
+    "early_years",
+    "schools",
+    "further",
+    "refugee"
+   ],
+   "sch_around": [
+    "adult_literacy",
+    "boarding",
+    "centres",
+    "college",
+    "double_shift",
+    "early_years",
+    "further",
+    "home_schooling",
+    "international",
+    "language",
+    "mobile",
+    "music",
+    "online_only",
+    "other",
+    "refugee",
+    "schools",
+    "secondary",
+    "technical",
+    "tutoring",
+    "university",
+    "vocational"
+   ]
   },
   "rule": "The owner or a head says what kind of school it is, and the menu shows the pages such a school needs. Nothing is deleted and no page is closed: a page outside the menu stays one tap away, says when it holds records, and may be put into the menu by hand. Health, the gate, the register and the records are always in the menu. Until a kind is chosen every page is there. Prices, limits and rules never change by kind."
  }

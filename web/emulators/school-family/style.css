@@ -38,7 +38,7 @@
 .days { display: flex; flex-wrap: wrap; gap: 8px; }
 .qr { align-self: center; width: 200px; max-width: 100%; } .qr svg { width: 100%; height: auto; display: block; }
 .mdl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; } .mdl dt { font-weight: 700; } .mdl dd { margin: 0; }
-.mtabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 6px 8px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
+.mtabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px 8px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
 .mtabs button { min-height: 52px; min-width: 0; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: 600 12px/1.2 var(--font-body); cursor: pointer; }
 .mtabs button[aria-current="page"] { background: var(--brand-subtle); color: var(--brand-ink); } .mtabs .ic { width: 20px; height: 20px; }
 .pscreen :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
@@ -53,3 +53,6 @@
 .sch-sheet input, .sch-sheet textarea { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
 .idcard { display: grid; gap: 6px; padding: 16px; margin-block-end: 12px; border: 1px solid var(--brand-ink); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
 .ask + .ask { margin-block-start: 12px; padding-block-start: 12px; border-block-start: 1px solid var(--border-subtle); }
+.tick { display: flex; align-items: center; gap: 10px; min-height: 44px; } .tick input { width: 22px; height: 22px; flex: none; }
+.ar-check summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-weight: 600; } .ar-check code { overflow-wrap: anywhere; font-size: 0.8125rem; }
+.ask { display: grid; gap: 6px; }

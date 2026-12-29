@@ -5969,6 +5969,41 @@
      "lynkomni": "Learners, guardians, classes and past marks moved in with a check report",
      "built": true,
      "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "school_times",
+     "leader": "Parents' evening booking",
+     "lynkomni": "Each home of a child books for itself, an interpreter can be asked for, and nobody learns who took a time",
+     "built": true,
+     "where": "ts/src/schoolaround.ts (ts/test/schoolaround.test.ts)"
+    },
+    {
+     "id": "school_clubs",
+     "leader": "Clubs: joining and paying",
+     "lynkomni": "A draw from a word locked before anybody asked, which anybody can work out again; a free place goes to the next in the order",
+     "built": true,
+     "where": "ts/src/schoolaround.ts (ts/test/schoolaround.test.ts)"
+    },
+    {
+     "id": "school_trips",
+     "leader": "School trips with consent and payment",
+     "lynkomni": "Help with the cost is asked for quietly: the teacher sees who comes and nothing about money",
+     "built": true,
+     "where": "ts/src/schoolaround.ts (ts/test/schoolaround.test.ts)"
+    },
+    {
+     "id": "school_calendar",
+     "leader": "A school calendar for families",
+     "lynkomni": "Only what is for their own children, and it goes into their own calendar",
+     "built": true,
+     "where": "ts/src/schoolaround.ts (ts/test/schoolaround.test.ts)"
+    },
+    {
+     "id": "school_child_page",
+     "leader": "A page for the learner",
+     "lynkomni": "Lessons, homework, marks and points on the guardian's phone, with no fees, no grown-ups' letters and no comparing",
+     "built": true,
+     "where": "ts/src/schoolaround.ts (ts/test/schoolaround.test.ts) and web/emulators/school-family/app.ts"
     }
    ],
    "tasks_target": 20,

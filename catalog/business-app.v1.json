@@ -1652,6 +1652,7 @@
     "sch_shifts",
     "sch_after",
     "sch_letters",
+    "sch_around",
     "sch_health",
     "sch_gate",
     "sch_bus",

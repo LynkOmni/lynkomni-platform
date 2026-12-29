@@ -30,13 +30,15 @@ import { LiveSchoolLife } from "../../../ts/src/schoollife.js";
 import type { SlfKind } from "../../../ts/src/schoollife.js";
 import { LiveSchoolPaths } from "../../../ts/src/schoolpaths.js";
 import { LiveSchoolBetter } from "../../../ts/src/schoolbetter.js";
+import { LiveSchoolAround } from "../../../ts/src/schoolaround.js";
+import { FamilyAround } from "../../../ts/src/schoolaroundpage.js";
 import { LiveSchoolWide } from "../../../ts/src/schoolwide.js";
 import type { SwdPlan } from "../../../ts/src/schoolwide.js";
 import { sheetAnswer, sheetHtml, sheetPlace, sheetPress } from "../../../ts/src/schoolsheet.js";
 import type { SheetTyped } from "../../../ts/src/schoolsheet.js";
 
 declare const DATA: Build;
-type View = "today" | "card" | "plan" | "fees";
+type View = "today" | "card" | "plan" | "around" | "fees" | "kid";
 const S: PanelState & { view: View; child: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "today", child: "", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -46,7 +48,7 @@ const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA
 const STAFF = ([["ama", "head"], ["omar", "office"], ["tia", "teacher"], ["ben", "teacher"], ["dan", "driver"], ["olu", "bursar"], ["olga", "owner"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role: role as ScRole }));
 const nowS = (): number => Math.floor(Date.now() / 1000), dayAt = (n: number): string => new Date((nowS() + n * 86_400) * 1000).toISOString().slice(0, 10);
 const REST = new Set<number>(); let ME = "Nadia", AGO = 0, NOTE: { ok: boolean; text: string } | null = null, FETCH = "", KIDS: string[] = [];
-let NAMES: LiveNamePass, E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, KIN: LiveFamilies, LIFE: LiveSchoolLife, PATHS: LiveSchoolPaths, HELP: LiveSchoolBetter, WIDE: LiveSchoolWide, TERM = "";
+let NAMES: LiveNamePass, E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, KIN: LiveFamilies, LIFE: LiveSchoolLife, PATHS: LiveSchoolPaths, HELP: LiveSchoolBetter, WIDE: LiveSchoolWide, ROUND: LiveSchoolAround, TERM = "";
 /** The mark the guardian asks about, and why. */
 let ASK = { work: "", why: "" };
 /** What the guardian is typing about days away and money paid ahead. */
@@ -83,6 +85,11 @@ function seed(k = ""): void {
   // a small child's day, a leave pass that waits for the guardian, and money paid ahead
   LIFE = new LiveSchoolLife(E, CARE); if (k === "small_child") { LIFE.write("ama", { learner: zoe, kind: "meal", at: 720, text: t("sch_l_eg") }); LIFE.write("ama", { learner: zoe, kind: "sleep", at: 780, text: "", minutes: 45 }); LIFE.write("ama", { learner: zoe, kind: "milestone", at: 900, text: t("sch_l_first_eg") }); }
   if (k === "leave_pass") { LIFE.addBeds("omar", "1", ["1"]); LIFE.give("omar", "1", "1", zoe); LIFE.askPass("omar", zoe, dayAt(2), dayAt(4), "Nadia"); } if (k === "money_ahead") { LIFE.answer(LIFE.payIn("Nadia", zoe, 5_000).id!, true); LIFE.setLimit("Nadia", zoe, 1_000); LIFE.spend("omar", zoe, 500, t("ex_meal_lunch")); }
+  // the week's lessons, an evening with teachers, two clubs, a trip and the calendar
+  { const at = TIME.weekday(dayAt(0)) ?? 0, L = [[M, "tia", 1], [R, "ben", 2], [M, "tia", 4]] as const; if (!TIME.rooms.length) TIME.addRoom("ama", "1", 40); const x = TIME.save("omar", [at, (at + 1) % 7].flatMap((day) => L.map(([subject, teacher, period]) => ({ cls, subject, teacher, room: "1", day, period })))); if (x.id) TIME.approve(x.id, "ama"); }
+  ROUND = new LiveSchoolAround(E, FEES); AROUND?.reset(); const unit = 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), ev = ROUND.addEvening("omar", { title: t("sch_ar_times_eg"), day: dayAt(12), from: 960, to: 1080, minutes: 10, closes: dayAt(10), classes: [] }).id!; ROUND.okEvening("ama", ev); if (k !== "times") ROUND.book("Nadia", ev, zoe, "tia", 970, "");
+  const club = (title: string, leads: string, weekday: number, places: number): string => ROUND.addClub("omar", { name: title, leads, weekday, from: 900, to: 960, places, price: 25 * unit, term: TERM, classes: [], closes: dayAt(k === "clubs" ? 3 : 0) }).id!, c1 = club(t("sch_ar_club_eg"), "ben", 2, 1), c2 = club(R, "ben", 3, 1); ROUND.askClub("Nadia", c1, zoe); if (k === "drawn") { ROUND.askClub("Nadia", c1, sam); ROUND.askClub("Nadia", c2, zoe); AGO = -1; ROUND.draw("omar", c1); ROUND.draw("omar", c2); AGO = 0; }
+  const tr = ROUND.addTrip("tia", { title: t("sch_a_eg"), text: t("sch_a_text_eg"), from: dayAt(21), to: dayAt(21), price: 20 * unit, classes: [cls], closes: dayAt(9) }).id!; ROUND.okTrip("ama", tr); if (k === "trip_help") { ROUND.sayTrip("Nadia", tr, zoe, true, true); ROUND.giveHelp("olu", tr, zoe, 15 * unit); } ROUND.okEvent("ama", ROUND.addEvent("omar", { title: t("sch_ar_cal_eg"), day: dayAt(8), to: dayAt(8), from: 540, classes: [], closed: false }).id!);
   // a sponsor who waits for the family's yes, and marks that may be asked about again
   WIDE = new LiveSchoolWide(E, () => ""); if (k === "leader") WIDE.approveLeader("ama", WIDE.name("tia", { learner: zoe, role: t("sch_j_role_eg"), until: dayAt(90) }).id ?? "");
   if (k === "after") { const p = WIDE.addPlan("tia", { learner: zoe, kind: "study", place: t("sch_j_where_eg"), due: dayAt(10), papers: t("sch_j_papers_eg").split(/[,\u060C\u3001\uFF0C]/) }).id!; WIDE.paperIn("tia", p, WIDE.plans[0]!.papers[0]!.name); const x = WIDE.addList("omar", { name: t("sch_j_list_eg"), due: dayAt(30), least: 1, most: 8 }).id!; WIDE.enter("omar", x, zoe, name(zoe), [t("sch_maths"), t("sch_science")]); WIDE.sawPaper("omar", x, zoe); WIDE.approveList("ama", x); WIDE.fromBoard(x, zoe, { number: "0451-207" }); }
@@ -95,6 +102,7 @@ function seed(k = ""): void {
   if (k === "quiz") return; BANK.start(p, zoe, nowS() - 60); if (k === "quiz_on") return;
   const at = nowS() - 30, qs = BANK.sheet(p, zoe); BANK.handIn(p, zoe, Object.fromEntries(qs.map((q, i) => [q.id, { a: q.kind === "one" ? (i === 0 ? BANK.question(q.id)!.right![0]! : 2) : q.kind === "number" ? "2" : t("sch_q_answer_eg"), at }])), nowS()); BANK.give("tia", p, zoe, qs.find((q) => q.kind === "open")!.id, 4); BANK.close("tia", p);
 }
+let AROUND: FamilyAround | null = null;
 const share = (bp: number): string => new Intl.NumberFormat(C.locale(), { style: "percent", maximumFractionDigits: 1 }).format(bp / 10_000);
 const date = (d: string): string => C.date(Date.parse(`${d}T12:00:00Z`)), clock = (s: number): string => C.clock(s * 1000);
 /** The week's days by their own names in the reader's language, Monday first (5 January 2026 was a Monday). */
@@ -117,7 +125,7 @@ function today(): string {
   const word = m === "present" ? "sch_present" : m === "late" ? "sch_late" : m === "absent" ? "sch_absent" : m === "excused" ? "sch_excused" : "sch_unmarked", mates = CARE.collectors.filter((c) => c.learner === l);
   return `${letters()}${m === "absent" ? alertNoteHtml(t, { word: "please_check", text: t("fam_absent", { name: name(l) }), how: t("fam_absent_how") }) : ""}${card("reg", t("of_page_sch_register"), `<p>${esc(t(word))}</p>`)}
     ${rides ? card("bus", t("of_page_sch_bus"), `<p>${esc(off ? `${t("sch_off")} ${clock(off.t)}${off.to ? ` · ${t("sch_fetched_by")} ${off.to}` : ""}` : on ? `${t(x!.way === "home" ? "sch_way_home" : "sch_way_school")} · ${t("sch_on")} ${clock(on.t)}` : t("sch_not_on"))}</p><p class="note">${esc(t("fam_no_place"))}</p>`) : ""}
-    ${questions()}${sponsors()}${leader()}${passes()}${learning()}${daylog()}${awayForm()}${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
+    ${questions()}${sponsors()}${leader()}${passes()}${learning()}${daylog()}${awayForm()}<button class="secondary" data-act="view:kid">${esc(t("fam_kid", { name: name(l) }))}</button>${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
       <label class="mfield" for="fetch"><span>${esc(t("crl_f_name"))}</span><input id="fetch" value="${esc(FETCH)}" placeholder="${esc(t("of_grid_eg", { x: "Marta" }))}" autocomplete="off"></label><button class="secondary" data-act="name">${esc(t("acl_save"))}</button>`)}
     ${card("legal", t("np_title"), npOwnHtml(t, NAMES, "school_enrolment", l, ME, { day: date, online: S.online, back: true }))}
     ${card("agree", t("fam_agree"), ul((["bus", "health"] as const).map((w) => row(t(w === "bus" ? "of_page_sch_bus" : "sch_notes"), "", CARE.agreedTo(l, w) ? `<button class="secondary" data-act="stop:${w}">${esc(t("fam_stop"))}</button>` : `<button class="secondary" data-act="agree:${w}">${esc(t("fam_yes"))}</button>`))))}`;
@@ -236,8 +244,15 @@ function fees(): string {
     ${due.length ? card("due", t("cs_f_due"), ul(due.map((d) => row(name(d.learner), date(d.due), `<span class="tag">${esc(C.money(d.amount))}</span>`)))) : ""}
     ${s.bills.map((b, i) => card(`b${i}`, name(b.learner), ul([...b.lines.map((x) => row(x.name, "", `<span class="tag">${esc(C.money(x.amount))}</span>`)), row(t("of_total"), "", `<span class="tag">${esc(C.money(b.total))}</span>`)]))).join("")}${purse()}`;
 }
-const FAM_TABS: readonly [View, string, string][] = [["today", "of_page_sch_today", "ui-home"], ["card", "of_page_sch_cards", "ui-doc"], ["plan", "fam_plan", "ui-check"], ["fees", "of_page_sch_fees", "ui-user"]];
-const PATH: Record<View, string> = { today: "/school", card: "/school/cards", plan: "/school/plan", fees: "/school/fees" };
+const SCHOOL_NAMES: Record<string, string> = { tia: "Tia", ben: "Ben" };
+AROUND = new FamilyAround({ t, esc, E: () => E, A: () => ROUND, me: () => ME, child: () => S.child, kids: () => mine(), name: (id) => name(id) || SCHOOL_NAMES[id] || id, exams: () => TIME.exams, online: () => S.online, money: (n) => C.money(n), date, hour, weekday, card, row, ul, said: (r) => { NOTE = r.ok ? { ok: true, text: t("acl_ok_kept") } : { ok: false, text: t(r.why === "taken" ? "sch_ar_why_taken" : r.why === "same_time" ? "sch_ar_why_same" : r.why === "too_late" ? "sch_why_answer" : "sch_why_not_allowed") }; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; } });
+/** The child's own page, on the guardian's phone: today's lessons, homework, their own marks and points. No fees and no letters. */
+function kid(): string {
+  const l = S.child, cls = E.learner(l)?.cls ?? "", day = E.today(), d = TIME.day(day, { cls }), c = E.view(ME, l)?.cards.at(-1), m = KIN.merit(ME, l);
+  return `<p class="note">${esc(t("fam_kid_note", { name: name(l) }))}</p>${card("less", t("fam_lessons"), ul([...d].sort((a, b) => a.period - b.period).map((x) => row(x.subject, SCHOOL_NAMES[x.cover ?? x.teacher] ?? "", `<span class="tag">${x.period}</span>`)), t("fam_no_lessons")))}${homework()}${c ? card("marks", t("of_page_sch_marks"), ul(c.subjects.map((s) => row(s.subject, "", `<span class="tag">${esc(s.bp === null ? "–" : share(s.bp))}</span>`)))) : ""}${m?.list.length ? card("good", t("sch_g_title"), `<p class="big">${m.total}</p>${ul(m.list.map((x) => row(x.why, date(x.day), `<span class="tag">+${x.points}</span>`)))}`) : ""}<button class="secondary" data-act="view:today">${esc(t("fam_kid_back"))}</button>`;
+}
+const FAM_TABS: readonly [View, string, string][] = [["today", "of_page_sch_today", "ui-home"], ["card", "of_page_sch_cards", "ui-doc"], ["plan", "fam_plan", "ui-check"], ["around", "fam_around", "ui-bell"], ["fees", "of_page_sch_fees", "ui-user"]];
+const PATH: Record<View, string> = { today: "/school", card: "/school/cards", plan: "/school/plan", around: "/school/around", kid: "/school/child", fees: "/school/fees" };
 
 const DM = new DeviceMode(DEVICES, "rider-phone");
 const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { if (TRAIL?.canBack()) TRAIL.back(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
@@ -247,9 +262,9 @@ const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document
 function draw(): void {
   const el = $("#screen"); if (!el) return; const keep = el.querySelector(".rbody")?.scrollTop ?? 0;
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  const tab = FAM_TABS.find(([v]) => v === S.view)!, body = S.view === "card" ? report() : S.view === "plan" ? plan() : S.view === "fees" ? fees() : today();
-  el.innerHTML = `<header class="rtop"><strong>${esc(t("fam_title"))}</strong><span class="net${S.online ? "" : " off"}">${esc(t(S.online ? "online" : "offline"))}</span></header><div class="rbody" data-wait-area data-shape="list"><h2>${esc(t(tab[1]))}</h2>${says()}${S.view === "fees" ? "" : kids()}${body}<p class="note">${esc(t("fam_sample"))}</p></div>
-    <nav class="mtabs" aria-label="${esc(t("fam_title"))}" data-order="fixed" data-why="most_used">${FAM_TABS.map(([v, k, i]) => `<button data-act="view:${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(i)}<span>${esc(t(k))}</span></button>`).join("")}</nav>`;
+  const tab = FAM_TABS.find(([v]) => v === S.view) ?? FAM_TABS[0]!, body = S.view === "around" ? AROUND!.html() : S.view === "kid" ? kid() : S.view === "card" ? report() : S.view === "plan" ? plan() : S.view === "fees" ? fees() : today();
+  el.innerHTML = `<header class="rtop"><strong>${esc(t("fam_title"))}</strong><span class="net${S.online ? "" : " off"}">${esc(t(S.online ? "online" : "offline"))}</span></header><div class="rbody" data-wait-area data-shape="list"><h2>${esc(S.view === "kid" ? name(S.child) : t(tab[1]))}</h2>${says()}${S.view === "fees" || S.view === "kid" ? "" : kids()}${body}<p class="note">${esc(t("fam_sample"))}</p></div>
+    ${S.view === "kid" ? "" : `<nav class="mtabs" aria-label="${esc(t("fam_title"))}" data-order="fixed" data-why="most_used">${FAM_TABS.map(([v, k, i]) => `<button data-act="view:${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(i)}<span>${esc(t(k))}</span></button>`).join("")}</nav>`}`;
   const b = el.querySelector<HTMLElement>(".rbody"); if (b) b.scrollTop = keep;
   const ad = document.getElementById("address"); if (ad) ad.textContent = `https://account.lynkomni.com${PATH[S.view]}`;
   wireNotices(el); pageWaiting(WAIT, S, el, t, draw); TRAIL?.seen();
@@ -258,7 +273,8 @@ function act(a: string): void {
   const [k = "", v = ""] = a.split(":"), l = S.child; NOTE = null;
   const said = (r: { ok: boolean; why?: string }): void => { NOTE = r.ok ? { ok: true, text: t("acl_ok_kept") } : { ok: false, text: t(r.why === "someone_on_board" ? "sch_why_on_board" : r.why === "name" ? "crl_why_name" : r.why === "kept_away" ? "sch_why_away" : "sch_why_not_allowed") }; };
   if (k === "view" || k === "qstart" || k === "qhand") { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }   // the answer to a tap starts at the top
-  if (k === "view") S.view = v as View;
+  if (k === "ar") AROUND!.act(a.slice(3));
+  else if (k === "view") S.view = v as View;
   else if (k === "child") S.child = v;
   else if (k === "rest") { const n = Number(v); if (REST.has(n)) REST.delete(n); else REST.add(n); }
   else if (k === "name") { const r = CARE.name(ME, l, FETCH.trim()); said(r); if (r.ok) FETCH = ""; }
@@ -285,16 +301,17 @@ function act(a: string): void {
   else if (k === "pay" && S.online) { FEES.pay(ME, E.guardians.find((g) => g.person === ME)!.household, Number(v), "link"); S.ticks = 0; }
   draw();
 }
-const STATES = ["today", "absent", "home", "limited", "card", "no_card", "plan", "no_exams", "quiz", "quiz_on", "quiz_back", "home_days", "learning_plan", "messages", "urgent", "small_child", "leave_pass", "sponsor", "leader", "mark_asked", "after", "fees", "money_ahead"];
+const STATES = ["today", "absent", "home", "limited", "card", "no_card", "plan", "no_exams", "quiz", "quiz_on", "quiz_back", "home_days", "learning_plan", "messages", "urgent", "small_child", "leave_pass", "sponsor", "leader", "mark_asked", "after", "times", "clubs", "drawn", "trip_help", "kid", "fees", "money_ahead"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
-  stateButtons($("#stateButtons"), STATES, (k) => { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; seed(k); S.view = k === "card" || k === "no_card" || k === "mark_asked" ? "card" : k === "plan" || k === "after" || k === "home_days" || k === "no_exams" || k.startsWith("quiz") ? "plan" : k === "fees" || k === "money_ahead" ? "fees" : "today"; draw(); });
+  stateButtons($("#stateButtons"), STATES, (k) => { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; seed(k); S.view = k === "card" || k === "no_card" || k === "mark_asked" ? "card" : k === "plan" || k === "after" || k === "home_days" || k === "no_exams" || k.startsWith("quiz") ? "plan" : k === "fees" || k === "money_ahead" ? "fees" : k === "kid" ? "kid" : ["times", "clubs", "drawn", "trip_help"].includes(k) ? "around" : "today"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (!DEV.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { DEV.key(e); });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.id === "fetch") FETCH = plain(i.value).slice(0, 60);
+    const r = /^ar:(\w+)$/.exec(i.dataset["in"] ?? ""); if (r) { AROUND!.f[r[1]!] = i.type === "checkbox" ? String(i.checked) : plain(i.value).slice(0, 40); if (r[1] === "teacher") draw(); }
     const w = /^(away|purse|askm):(\w+)$/.exec(i.dataset["in"] ?? ""); if (w) { if (w[1] === "askm") ASK[w[2] as "why"] = plain(i.value).slice(0, 300); else if (w[1] === "away") AWAY[w[2] as "why"] = plain(i.value).slice(0, 200); else PURSE[w[2] as "add"] = plain(i.value).slice(0, 14); }
     const q = /^q:([^:]+):([^:]+)(?::(\d+))?$/.exec(i.dataset["in"] ?? ""); if (q) { const x = BANK.sheet(q[1]!, S.child).find((y) => y.id === q[2]); if (x) { if (q[3] === undefined) TYPED[x.id] = plain(i.value).slice(0, 2_000); else sheetPlace(TYPED, x, Number(q[3]), i.value); AT[x.id] = nowS(); } } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(c, S, DATA)) panel(); if (c.dataset["ctl"] === "lang" || c.dataset["ctl"] === "country") seed(); if (c.dataset["ctl"] === "turn") turnNow(); sendHeld(); draw(); });

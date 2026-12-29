@@ -10,7 +10,7 @@ export type SfHelpKind = (typeof SFE.help_kinds)[number];
 export interface SfItem { name: string; amount: number }
 export interface SfPlan { cls: string; term: string; items: SfItem[]; due: string }
 export interface SfHelp { id: string; learner: string; term: string; kind: SfHelpKind; from: string; bp: number | null; amount: number | null; by: string; ok: string | null }
-export interface SfBill { id: string; learner: string; family: string; term: string; lines: { name: string; amount: number; help: string | null }[]; total: number; parts: { due: string; amount: number }[]; made: string; invoice: string | null }
+export interface SfBill { id: string; learner: string; family: string; term: string; lines: { name: string; amount: number; help: string | null }[]; total: number; parts: { due: string; amount: number }[]; made: string; invoice: string | null; /** One thing on its own, such as a club or a trip, beside the term's bill. */ extra?: true }
 export interface SfPay { id: string; family: string; amount: number; way: "cash" | "link"; state: "sent" | "confirmed" | "failed"; day: string; by: string; put: { bill: string; amount: number }[] }
 /** LynkInv, when the school uses it: makes the invoice and gives back its number. */
 export type SfInvoicer = (b: { bill: string; family: string; learner: string; lines: { name: string; amount: number }[]; total: number; currency: string }) => string | null;
@@ -35,7 +35,7 @@ export class LiveFees {
     if (!this.school.cls(d.cls) || !this.school.term(d.term)) return sfNo("class");
     if (!d.items.length || d.items.some((i) => !i.name.trim() || !sfWhole(i.amount))) return sfNo("amount");
     if (!scDayOk(d.due)) return sfNo("days");
-    if (this.bills.some((b) => b.term === d.term && this.school.learner(b.learner)?.cls === d.cls)) return sfNo("already_billed");
+    if (this.bills.some((b) => !b.extra && b.term === d.term && this.school.learner(b.learner)?.cls === d.cls)) return sfNo("already_billed");
     this.plans = [...this.plans.filter((p) => !(p.cls === d.cls && p.term === d.term)), structuredClone(d)]; return { ok: true };
   }
   /** Help with a learner's fees, as a share or an amount. It counts once someone who did not ask for it approves it. */
@@ -60,7 +60,7 @@ export class LiveFees {
     if (!this.school.can(by, SFE.set)) return { ...sfNo("not_allowed"), ...out };
     if (!p) return { ...sfNo("no_plan"), ...out };
     for (const l of this.school.roll(cls)) {
-      if (this.bills.some((b) => b.learner === l.id && b.term === term)) continue;
+      if (this.bills.some((b) => !b.extra && b.learner === l.id && b.term === term)) continue;
       const family = this.family(l.id);
       if (!family) { out.nobody.push(l.id); continue; }
       if (this.help.some((h) => h.learner === l.id && h.term === term && !h.ok)) { out.waiting.push(l.id); continue; }   // help still to be decided: billed after it
@@ -76,6 +76,12 @@ export class LiveFees {
       this.bills.push(b); out.made.push(id);
     }
     return { ok: true, ...out };
+  }
+  /** One thing on its own that a family said yes to, such as a club or a trip, with the help that was agreed. It never stands in for the term's bill. */
+  charge(by: string, d: { learner: string; term: string; name: string; amount: number; off?: number; due: string }): ScRes {
+    if (!this.school.can(by, SFE.set)) return sfNo("not_allowed"); const family = this.family(d.learner), off = d.off ?? 0; if (!family) return sfNo("no_learner"); if (!d.name.trim() || !sfWhole(d.amount) || !Number.isSafeInteger(off) || off < 0 || off > d.amount) return sfNo("amount"); if (!scDayOk(d.due)) return sfNo("days"); if (off === d.amount) return { ok: true };
+    const id = `b${++this.n}`, total = d.amount - off, lines: SfBill["lines"] = [{ name: d.name.trim(), amount: d.amount, help: null }, ...(off ? [{ name: "school_fund", amount: -off, help: null }] : [])], b: SfBill = { id, learner: d.learner, family, term: d.term, lines, total, parts: [{ due: d.due, amount: total }], made: this.school.today(), invoice: null, extra: true };
+    b.invoice = this.invoicer({ bill: id, family, learner: d.learner, lines: lines.map(({ name, amount }) => ({ name, amount })), total, currency: this.currency }); this.bills.push(b); this.spread(family); return { ok: true, id };
   }
   /** Splits what is still owed on a bill into parts on the days agreed. They add up exactly. */
   inParts(by: string, bill: string, days: readonly string[]): ScRes {

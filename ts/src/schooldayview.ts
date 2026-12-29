@@ -64,7 +64,7 @@ export class SchoolDayView {
   /** Does a page outside the menu hold something? Then the list says so, and nobody thinks it is gone. */
   private holds(page: string): boolean {
     const v = this.v, L = v.life.L, X = v.paths.P, W = v.wide.W, B = v.better.B, T = v.lead.X, M = v.kin.F, C = v.care.C, has: Record<string, number> = { sch_marks: v.E.works.length, sch_cards: v.E.cards.length, sch_times: v.more.T.tables.length, sch_exams: v.more.T.exams.length, sch_bank: v.bank.B.questions.length, sch_homework: T.homework.length, sch_plans: T.plans.length, sch_proud: M.cards.length + M.merits.length + M.items.length, sch_small: L.notes.length + L.stays.length, sch_house: L.beds.length + L.passes.length + Object.keys(L.limits).length,
-      sch_skills: X.skills.length + X.packs.length, sch_courses: X.courses.length, sch_support: B.grants.length + B.sponsors.length, sch_better: B.goals.length, sch_shifts: W.shifts.length + W.houses.length, sch_after: W.plans.length, sch_bus: C.routes.length, sch_meals: C.served.length + C.loans.length, sch_returns: v.care.Y.returns.length };
+      sch_skills: X.skills.length + X.packs.length, sch_courses: X.courses.length, sch_support: B.grants.length + B.sponsors.length, sch_better: B.goals.length, sch_shifts: W.shifts.length + W.houses.length, sch_after: W.plans.length, sch_around: v.around.A.clubs.length + v.around.A.trips.length + v.around.A.evenings.length + v.around.A.events.length, sch_bus: C.routes.length, sch_meals: C.served.length + C.loans.length, sch_returns: v.care.Y.returns.length };
     return (has[page] ?? 0) > 0;
   }
   private kind(): string {

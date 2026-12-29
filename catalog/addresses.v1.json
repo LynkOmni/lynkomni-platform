@@ -746,6 +746,8 @@
   "/health/cover",
   "/school/cards",
   "/school/plan",
+  "/school/around",
+  "/school/child",
   "/school/fees",
   "/home/rent",
   "/home/repairs",
