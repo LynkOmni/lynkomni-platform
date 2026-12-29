@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_add_provider": "공급자 추가됨",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "환율",
   "hub_slot_geo_lookup": "국가 및 장소 검색",
   "hub_slot_iot_sim": "추적기 데이터 요금제",
+  "hub_slot_licence_register": "전문직 면허 등록부",
   "hub_slot_live_video": "라이브 세션 및 수업",
   "hub_slot_logo_storage": "파일 저장 및 검사",
   "hub_slot_mail_calendar": "이메일과 캘린더 연결",

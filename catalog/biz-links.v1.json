@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "note": "Linked businesses (CONNECT UPDATE 71.3 and 71.9, section 7): two businesses on LynkOmni send each other orders, delivery notes and invoices, so nothing is typed twice. Read through ts/src/bizlink.generated.ts (python3 tools/bizlink_register.py after a change); engine ts/src/bizlink.ts, screen ts/src/bizlinkview.ts.",
+ "rule": "A link starts only when an owner or a manager of one business asks and an owner or a manager of the other says yes, and each side chooses which papers it takes. A paper is what the sender's own service already holds: an order it placed, a delivery it made, an invoice it issued. It always arrives as something to check, never as a finished record: a person takes it or turns it down with a reason, and only then does the receiver's own service make its record, under all of that service's own rules. The same number with the same content is one paper however often it is sent; a changed one replaces what still waits and is refused once the first was taken. Codes that the receiver does not know are matched once by a person and remembered for that partner only. A price above the order, an item nobody ordered and more than was sent are shown as please check, never blocked and never an accusation. Money never moves here. Each business sees only its own links and papers. Either side ends a link at any time: what waits goes back, and what was taken stays with both.",
+ "papers": {
+  "order": {"takes": ["owner", "manager", "staff"], "needs_order": false},
+  "delivery": {"takes": ["owner", "manager", "staff"], "needs_order": true},
+  "invoice": {"takes": ["owner", "manager", "accountant"], "needs_order": false}
+ },
+ "links": ["owner", "manager"],
+ "states": ["asked", "linked", "declined", "ended"],
+ "paper_states": ["waiting", "taken", "turned_down", "replaced", "returned"],
+ "lines_most": 500,
+ "reason_most": 200,
+ "asked_days": 30
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "Kunci ditambah",
   "hub_act_add_provider": "Pembekal ditambah",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "Kadar pertukaran",
   "hub_slot_geo_lookup": "Carian negara dan tempat",
   "hub_slot_iot_sim": "Pelan data penjejak",
+  "hub_slot_licence_register": "Daftar lesen profesional",
   "hub_slot_live_video": "Sesi dan kelas secara langsung",
   "hub_slot_logo_storage": "Storan dan imbasan fail",
   "hub_slot_mail_calendar": "Sambungan e-mel dan kalendar",

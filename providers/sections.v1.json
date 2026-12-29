@@ -149,7 +149,8 @@
    "slots": [
     "assist_model",
     "content_safety",
-    "document_reading"
+    "document_reading",
+    "licence_register"
    ]
   },
   {
@@ -329,6 +330,7 @@
     "six_background_checks",
     "supplier_screening",
     "vehicle_register",
+    "licence_register",
     "check_identity",
     "check_registry",
     "check_bank_account"

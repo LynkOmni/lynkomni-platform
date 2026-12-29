@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_add_provider": "प्रदाता जोड़ा गया",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "विनिमय दरें",
   "hub_slot_geo_lookup": "देश और जगह की खोज",
   "hub_slot_iot_sim": "ट्रैकर के डेटा प्लान",
+  "hub_slot_licence_register": "पेशेवर लाइसेंस रजिस्टर",
   "hub_slot_live_video": "लाइव सत्र और कक्षाएँ",
   "hub_slot_logo_storage": "फ़ाइल भंडारण और जाँच",
   "hub_slot_mail_calendar": "ईमेल और कैलेंडर कनेक्शन",

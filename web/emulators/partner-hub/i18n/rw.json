@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "Imfunguzo zongeweho",
   "hub_act_add_provider": "Utanga serivisi yongewemo",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "Igipimo cy'ivunjisha",
   "hub_slot_geo_lookup": "Gushaka ibihugu n'ahantu",
   "hub_slot_iot_sim": "Amapaki ya interineti y'ibikoresho bikurikirana",
+  "hub_slot_licence_register": "Ibitabo by'impushya z'umwuga",
   "hub_slot_live_video": "Amasomo n'ibiganiro bya Live",
   "hub_slot_logo_storage": "Kubika no gusuzuma amadosiye",
   "hub_slot_mail_calendar": "Ihuza rya imeyili na kalendari",

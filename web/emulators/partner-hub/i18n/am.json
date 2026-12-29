@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "ቁልፎች ታክለዋል",
   "hub_act_add_provider": "አቅራቢ ተጨምሯል",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "የምንዛሬ ተመኖች",
   "hub_slot_geo_lookup": "የሀገር እና ቦታ ፍለጋ",
   "hub_slot_iot_sim": "ለመከታተያዎች የመረጃ ጥቅሎች",
+  "hub_slot_licence_register": "የሙያ ፈቃድ መዝገቦች",
   "hub_slot_live_video": "የቀጥታ ክፍለ ጊዜዎች እና ትምህርቶች",
   "hub_slot_logo_storage": "የፋይል ማከማቻ እና ፍተሻ",
   "hub_slot_mail_calendar": "የኢሜይልና የቀን መቁጠሪያ ግንኙነት",

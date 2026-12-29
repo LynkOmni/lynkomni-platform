@@ -3741,6 +3741,42 @@
    "who_pays": "user"
   },
   {
+   "id": "licence_register",
+   "name": "Professional licence registers",
+   "kind": "licence_register",
+   "used_by": [
+    "licence_register"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.professionals:LicenceRegister",
+   "sandbox": "services.professionals:SandboxLicenceRegister",
+   "needed_from_provider": [
+    "access to the official register of accountants, tax advisers, lawyers, notaries and financial advisers, or a licensed partner of it, per country",
+    "an answer of yes with its last day, no, or not known only",
+    "never complaints, clients or anything else about the person",
+    "the price per check, shown before it starts"
+   ],
+   "placeholders": [
+    {
+     "file": "services/professionals.py",
+     "token": "SandboxLicenceRegister"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "CONNECT UPDATE 71.9 (section 7): the licence check behind Ask a professional; LynkJobs uses the same register in section 8B. Without it, professions that need a licence do not show in the country; the others show as not checked by LynkOmni.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "official_warnings",
    "name": "Official warnings",
    "kind": "official_warnings",

@@ -256,7 +256,8 @@ export class BuyView {
   private loadSample(): void {
     const S = this.sups, P = this.proc, A = this.ap, st = this.c.stock(), B = this.c.books(), day = this.c.today, year = day.slice(0, 4);
     st.addItem("DOCK-1", this.t("bu_sample_item"));
-    B.reps.setBudget(year, "1200", 1_000_000); B.reps.setBudget(year, "6000", 200_000);
+    B.reps.setBudget(year, "1200", 1_000_000 + Math.max(0, B.balance("1200")));   // room for the sample order whatever is in the books already
+    B.reps.setBudget(year, "6000", 200_000);
     const c = S.add({ name: "Contoso Hardware", legal_name: "Contoso Hardware Ltd", tax_id: "GB123456789", country: "GB", currency: B.gl.entity.currency, terms: 30, bank: { iban: "GB82 WEST 1234 5698 7654 32", holder: "Contoso Hardware Ltd" } }, "u-amina");
     const f = S.add({ name: "Fabrikam Services", legal_name: "Fabrikam Services Inc", tax_id: "US987654321", country: "US", currency: B.gl.entity.currency, terms: 15, bank: { account: "000123456789", bankCode: "021000021", holder: "Fabrikam Services Inc" } }, "u-amina");
     S.add({ name: "Northwind Parts", legal_name: "Northwind Parts Ltd", tax_id: "GB111222333", country: "GB", currency: B.gl.entity.currency, terms: 30, bank: null }, "u-amina");
