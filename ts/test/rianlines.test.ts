@@ -17,3 +17,17 @@ test("a line of the records is checked and a changed amount is held back, in eve
   }
   assert.ok(looked > 1500); assert.deepEqual(wrong.slice(0, 5), []);
 });
+test("a sum with the records' own way of writing is worked out right in every language, with and without the sign of the money", () => {
+  const langs = [["en", "US"], ["en", "IN"], ["ar", "EG"], ["ar", "TN"], ["pt", "CV"], ["de", "CH"], ...readdirSync(at("web/rian/i18n")).map((f) => [f.slice(0, -5), ""])] as [string, string][], wrong: string[] = [];
+  for (const [lang, country] of langs) for (const [cur, d] of [["EUR", 2], ["RWF", 0], ["KWD", 2]] as const) {
+    const loc = country ? `${lang}-${country}` : lang, home = riHomeDecimal(lang, country), places = { minimumFractionDigits: d, maximumFractionDigits: d }, f = (n: number): string => new Intl.NumberFormat(loc, { style: "currency", currency: cur, ...places }).format(n), g = (n: number): string => new Intl.NumberFormat(loc, places).format(n);
+    for (const [a, b] of [[1200, 300], [1234567, 1000]] as const) {
+      const rec = [{ name: "r", text: `INV-1 \u00b7 Contoso \u00b7 ${f(a)}\nINV-2 \u00b7 Contoso \u00b7 ${f(b)}` }];
+      for (const [sum, want] of [[`${g(a)} + ${g(b)}`, a + b], [`${f(a)} - ${f(b)}`, a - b], [`${g(b)} * 2`, 2 * b]] as const) {
+        const c = rhNew("p", "x", TODAY, true, home); rhSay(c, "Contoso, 2?", TODAY, true); rhWrite(c, `Contoso: {{${sum}}}. `, "records", rec); rhFinish(c, "records", "volt", "device", rec); const x = c.turns[1] as RhAnswer;
+        if (x.state !== "done" || Number(x.sums?.[0]?.[1]) !== want) wrong.push(`${loc} ${sum} ${x.state} ${x.text}`);
+      }
+    }
+  }
+  assert.deepEqual(wrong.slice(0, 5), []);
+});
