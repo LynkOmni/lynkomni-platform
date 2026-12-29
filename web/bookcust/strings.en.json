@@ -1625,5 +1625,7 @@
  "bc_wh_x_winter_tyres": "Winter tyres",
  "bc_wh_x_snow_chains": "Snow chains",
  "bc_wh_x_toll_box": "Toll box",
- "bc_wh_x_helmet": "Helmet"
+ "bc_wh_x_helmet": "Helmet",
+ "bc_wh_change": "Change days or driver",
+ "bc_wh_zero": "Damage costs you nothing."
 }
