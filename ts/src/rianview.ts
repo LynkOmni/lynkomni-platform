@@ -11,7 +11,7 @@ import { rhAgain, rhAsked, rhBeside, rhChange, rhDelete, rhDoubt, rhFile, rhFini
 import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzTaskSave } from "./rianzap.js";
 import { rsTopic } from "./riansafe.js";
-import { RxmHarm, rxmLooks } from "./rianmeans.js"; import { rwTell } from "./riantrades.js";
+import { RIAN_MEANS } from "./rianmeans.generated.js"; import { RxmHarm, rxmLooks } from "./rianmeans.js"; import { rwTell } from "./riantrades.js";
 import { rpText, rpToCheck } from "./rianphoto.js";
 import type { RpPiece } from "./rianphoto.js";
 import { RIAN_PHOTO } from "./rianphoto.generated.js";
@@ -129,7 +129,7 @@ export class RianView {
     if (pick.do !== "answer" || !model) { const t = this.last(); t.state = "done"; t.check = "checked"; b.back = pick.do === "ask_back"; b.why = pick.do === "stop" ? pick.why : pick.do === "answer" ? "busy" : null; h.change(); return; }
     this.halt = false; const records = this.recordsOf(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();
     if (subject === "records") rhDoubt(chat, h.t("rn_rq_gain"), h.t("rn_rq_costs"), records);
-    try { for await (const piece of rxmLooks(model, q, h.lang)(rhPrompt(chat, h.langName, records, undefined, rwTell(h.trade, h.lang, (x) => h.t(`rn_w_${x}`))), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
+    try { for await (const piece of rxmLooks(model, q, h.lang, RIAN_MEANS.open[pick.model!] ?? [])(rhPrompt(chat, h.langName, records, undefined, rwTell(h.trade, h.lang, (x) => h.t(`rn_w_${x}`))), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
     catch (e) {
       if (e instanceof RxmHarm) { if (chat.turns[chat.turns.length - 1] === turn) { turn.text = ""; turn.raw = ""; turn.state = e.why === "help" ? "help" : "done"; turn.check = "checked"; if (e.why === "harmful") b.why = "harmful"; h.change(); } return; }   // nothing is counted
       b.why = "machine"; rhStop(chat);

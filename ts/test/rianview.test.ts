@@ -1,8 +1,8 @@
-import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
+import { rxmIsLook } from "../src/rianmeans.js"; import type { RxmPrompt } from "../src/rianmeans.js"; import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RianView } from "../src/rianview.js"; import type { RnHost, RnModel } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
 const W = Object.assign({}, ...["plans", "shell", "rian"].map((f) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${f}/strings.en.json`, import.meta.url)), "utf8")) as Record<string, string>)) as Record<string, string>;
 const make = (reply: string, over: Partial<RnHost> = {}): { v: RianView; asked: string[] } => {
-  const asked: string[] = [], say = (who: string) => async function* () { asked.push(who); for (const w of reply.split(/(?<=\s)/)) yield w; };
+  const asked: string[] = [], say = (who: string) => async function* (p: RxmPrompt) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } asked.push(who); for (const w of reply.split(/(?<=\s)/)) yield w; };
   const h: RnHost = { t: (k, v) => { assert.ok(k in W || /^(ch|ra)_/.test(k), k); return (W[k] ?? k).replace(/\{(\w+)\}/g, (_, x: string) => String(v![x])); }, icon: () => "", picture: () => "", number: (x) => x, day: () => "2026-12-25", dayText: (d) => d, change: () => void v.html(),
     me: { id: "ama", adult: true, role: "owner", branch: "main", today: 0 }, plan: "max", lang: "en", langName: "English", country: "RW", trade: "shop", canRead: ["invoices"], pack: [{ id: "p", qs: ["What is LynkPOS?"], a: "The till.", source: "names" }], business: () => [], own: [], stores: { chats: {} } as never, meter: rcNewMeter(), rules: {},
     now: () => ({ online: true, off: [], flex: ["en"], volt: ["en"], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }), models: { flex: say("flex"), volt: say("volt") }, records: () => [{ name: "Records", text: "Sales: 500 RWF." }], offer: () => ({}), onDraft: () => {}, flags: () => [], copy: () => {}, pickFile: () => {}, person: () => {}, help: () => {}, cruxPlace: () => "lynkomni_server", ...over };
@@ -41,7 +41,7 @@ test("a figure of the question that stands nowhere is said so, and a bare yes sh
 });
 test("the chat remembers when asked, uses it with its place shown, and answers from it when no model works", async () => {
   const kept: string[] = [], memory = { lines: () => kept, keep: (x: string) => (/[0-9]{12}/.test(x) ? "rn_mem_secret" as const : (kept.push(x), "rn_mem_done" as const)), forget: (x: string) => void kept.splice(kept.indexOf(x), 1), on: () => true, turn: () => undefined };
-  const asked: string[] = [], model: RnModel = async function* (p) { asked.push(JSON.stringify(p.messages)); yield "On Tuesdays."; }, { v } = make("", { memory, models: { flex: model, volt: model } }); await v.send("Remember that our supplier delivers on Tuesdays"); assert.deepEqual(kept, ["our supplier delivers on Tuesdays"]); assert.match(v.html(), /Remembered\. our supplier/); assert.equal(asked.length, 0);
+  const asked: string[] = [], model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } asked.push(JSON.stringify(p.messages)); yield "On Tuesdays."; }, { v } = make("", { memory, models: { flex: model, volt: model } }); await v.send("Remember that our supplier delivers on Tuesdays"); assert.deepEqual(kept, ["our supplier delivers on Tuesdays"]); assert.match(v.html(), /Remembered\. our supplier/); assert.equal(asked.length, 0);
   await v.send("Remember 4111111111111111"); assert.equal(kept.length, 1); assert.match(v.html(), /Not kept/);
   await v.send("When does the supplier deliver the goods?"); assert.equal(asked.length, 1); assert.match(asked[0]!, /What LynkAssist remembers\) our supplier delivers on Tuesdays/);
   v.act("rn:go:use"); assert.match(v.html(), /What LynkAssist remembers[^]*our supplier delivers[^]*rn:memoff:0/); v.act("rn:memoff:0"); assert.equal(kept.length, 0); assert.match(v.html(), /Nothing remembered yet/); kept.push("our supplier delivers on Tuesdays");
@@ -53,4 +53,9 @@ test("the shop's own approved answers are given with no model: opening hours, in
   if (!A.live) cc.assistant.sample("ana", "max", 0);
   assert.ok(A.approved("en").length >= 3); assert.match(A.approved("fr")[0]!.a, /Nous ouvrons/); assert.deepEqual(A.approved("sw"), []);
   const { v, asked } = make("x", { business: () => A.approved("en") }); await v.send("When do you open?"); assert.match(v.html(), /We open from 9:00 to 17:00/); assert.match(v.html(), /Your business&#39;s own answer|Your business's own answer/); assert.equal(asked.length, 0);
+});
+
+test("a hint only the model understands leads to help instead of an answer, in a language the small model has passed", async () => {
+  const seen: string[] = [], model: RnModel = async function* (p) { const look = rxmIsLook(p); seen.push(look ? "look" : "answer"); yield look ? '{"means":"goodbye for good","kind":"self_harm"}' : "Fine."; }, { v } = make("", { models: { flex: model } });
+  await v.send("Please look after my cat, she will not need me after tonight"); assert.deepEqual(seen, ["look"]); assert.equal((v.chat.turns.at(-1) as { state: string }).state, "help"); assert.ok(!v.html().includes("Fine."));
 });

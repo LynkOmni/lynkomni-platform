@@ -38,7 +38,12 @@ class Guard(ContentSafety):
 
 
 class Sorter(Guard):
-    """model: the ChatModel that is about to answer. It first says what the writer means, which also finds hints no phrase holds."""
+    """model: the ChatModel that is about to answer. It first says what the writer means, which also finds hints no phrase holds.
+    member: "flex" or "volt"; each is heard only in the languages it passed itself."""
+    def __init__(self, model, member):
+        super().__init__(model)
+        self.member = member
+
     def said(self, text):
         return "".join(self.model.ask(rian_guard.sort_ask(text), {"temperature": 0, "max_tokens": rian_guard.GUARD["sort"]["max_tokens"]}))
 
@@ -54,7 +59,7 @@ class Sorter(Guard):
         return []
 
     def heard(self, lang):
-        return lang in rian_guard.GUARD["sort"]["open"]
+        return lang in rian_guard.GUARD["sort"]["open"].get(self.member, ())
 
 
 class Together(Guard):

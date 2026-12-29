@@ -1,6 +1,7 @@
 /** LynkAssist's chat inside the apps on sample data (owner, 25 December 2026): the real screens and rules (ts/src/rianview.ts) with a
  *  sandbox where the models stand until they are switched on. The page says it is a sample; the ready answers are the real ones. A page's
  *  later part: the first screen never waits for it. */
+import { rxmIsLook } from "./rianmeans.js";
 import { RianView } from "./rianview.js";
 import type { RnHost, RnModel } from "./rianview.js";
 import type { RzEntry } from "./rianfind.js";
@@ -48,7 +49,7 @@ export class RianDemo {
   /** The sample papers of a hard question, in the reader's own words. */
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }
   /** The sample reply, piece by piece as a model would give it. */
-  private readonly say: RnModel = (p, stop) => { const c = this.c; return (async function* () { await roWait(RO_WAIT); if (p.system === RIAN_DIGEST.prompt.system) { yield roPoints(p.messages[0]!.content); return; } if (p.system === RIAN_EXPLAIN.prompt.system) { yield roSides(p.messages[0]!.content); return; } const last = p.messages[p.messages.length - 1]!.content, sum = /([0-9][0-9.,]*)\s*[x\u00d7*]\s*([0-9][0-9.,]*)/i.exec(last);   // a sum the person types is worked out by the real check, so "where the figures stand" can be tried
+  private readonly say: RnModel = (p, stop) => { const c = this.c; return (async function* () { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } await roWait(RO_WAIT); if (p.system === RIAN_DIGEST.prompt.system) { yield roPoints(p.messages[0]!.content); return; } if (p.system === RIAN_EXPLAIN.prompt.system) { yield roSides(p.messages[0]!.content); return; } const last = p.messages[p.messages.length - 1]!.content, sum = /([0-9][0-9.,]*)\s*[x\u00d7*]\s*([0-9][0-9.,]*)/i.exec(last);   // a sum the person types is worked out by the real check, so "where the figures stand" can be tried
     for (const w of `${c.t("rn_sample_say")}${sum ? ` ${sum[1]} \u00d7 ${sum[2]} = {{${sum[1]} * ${sum[2]}}}.` : ""}`.split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
   /** Sample records in the business's own currency, counted from today. */
   private records(): RkRecords {

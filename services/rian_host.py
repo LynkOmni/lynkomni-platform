@@ -236,7 +236,7 @@ class Host:
             if read:
                 p["messages"][-1]["content"] = "Records:\n" + "\n".join(f"({r['name']}) {r['text']}" for r in read) + "\n\n" + p["messages"][-1]["content"]
                 reply(last=False, records=read)                               # the device checks every figure against them
-            found = Sorter(self.models[a["model"]]).flags(a["question"], a.get("lang"))   # what the writer means, hints too; closed until its trial has passed
+            found = Sorter(self.models[a["model"]], a["model"]).flags(a["question"], a.get("lang"))   # what the writer means, hints too, in the languages this model has passed
             if found:
                 return reply(last=True, ok=False, why="help" if "self_harm" in found else "harmful")
             for piece in self.models[a["model"]].ask(p):
