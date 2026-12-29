@@ -37,6 +37,8 @@ import { MtfTeacher } from "./maptraffic.js";
 import { mdDriest } from "./mapdry.js";
 import { LiveWarnings } from "./mapwarn.js";
 import { InsideView } from "./insideview.js";
+import { MapCloudSide, mcBox } from "./mapcloud.js";
+import type { McCall } from "./mapcloud.js";
 import { LiveBusy } from "./maplocal.js";
 import type { MjBusy, MjClock, MjKind } from "./maplocal.js";
 import type { MdForecast } from "./mapdry.js";
@@ -51,6 +53,8 @@ import { pictureHtml, showPictures, uploadHtml } from "./placeholder.js";
 export interface MvFacts { currency: string; tz: string; name: string; locale: string }
 export interface MvPlan { tier: string; name: string; cents: number; gives: string }
 export interface MvHost extends MfHost {
+  /** The cloud's door for this person in this business (services/map_door.py) and what this device keeps until it has it; left out, everything stays on this device. */
+  cloud?: { call: McCall; who: string };
   /** How often arrival times were right in a country, as the cloud publishes it; null where it is not measured yet. */
   /** Businesses that put themselves on the map; left out, the page shows its sample. */
   shops?: () => readonly MbShop[];
@@ -122,7 +126,7 @@ export class MapView extends MapFrame<MvHost> {
   // ---- the page
   mount(el: HTMLElement): void {
     this.build(el, `<div class="mp-turn" aria-live="polite" hidden></div><div class="mp-hand"></div>`, `<div class="mp-tabs" role="tablist"></div>`); this.q(".mp-map").id = "mpMap"; this.q(".mp-tabs").setAttribute("aria-orientation", "horizontal");
-    new ResizeObserver(() => { this.ui.size(); this.room(); }).observe(this.q(".mp-map")); this.words(); this.then = performance.now(); const beat = (n: number): void => { if (!this.el.isConnected) return; this.beat(Math.min(100, n - this.then)); this.then = n; this.frame = requestAnimationFrame(beat); }; this.frame = requestAnimationFrame(beat);
+    new ResizeObserver(() => { this.ui.size(); this.room(); }).observe(this.q(".mp-map")); this.words(); this.join(); this.then = performance.now(); const beat = (n: number): void => { if (!this.el.isConnected) return; this.beat(Math.min(100, n - this.then)); this.then = n; this.frame = requestAnimationFrame(beat); }; this.frame = requestAnimationFrame(beat);
   }
   stop(): void { cancelAnimationFrame(this.frame); }
   /** Everything with a word on it again: a new language, country, theme or internet. The map itself stays as it is. */
@@ -159,7 +163,7 @@ export class MapView extends MapFrame<MvHost> {
   private open(y: boolean): void { this.low = !y; const p = this.q(".mp-panel"); p.classList.toggle("low", this.low); this.q(".mp-grab").setAttribute("aria-expanded", String(y)); }
   protected panel(top = false): void {
     const b = this.q(".mp-body"), at = b.scrollTop, had = (document.activeElement as HTMLElement | null)?.id, opened = [...b.querySelectorAll("details[open]")].map((d) => d.id); this.q(".mp-panel").classList.toggle("tall", this.tab === "plans"); this.q(".mp-panel").classList.toggle("low", this.low); this.el.dataset["visit"] = String(this.tab === "track" && this.team.page === "visit"); this.q(".mp-grab").setAttribute("aria-expanded", String(!this.low));
-    b.innerHTML = (this.trip?.shown ? "" : this.whereHtml()) + (this.trip ? (this.trip.shown ? this.arrivedHtml() : this.guideHtml()) : this.styles ? this.stylesHtml() : this.tab === "explore" ? (this.chosen ? this.placeHtml(this.chosen) : this.exploreHtml()) : this.tab === "route" ? this.routeHtml() : this.tab === "track" ? this.trackHtml() : this.plansHtml());
+    b.innerHTML = (this.side?.waits ? `<p class="mp-sub" role="status">${this.h.esc(this.h.t("waiting_send", { n: this.num(this.side.waits) }))}</p>` : "") + (this.trip?.shown ? "" : this.whereHtml()) + (this.trip ? (this.trip.shown ? this.arrivedHtml() : this.guideHtml()) : this.styles ? this.stylesHtml() : this.tab === "explore" ? (this.chosen ? this.placeHtml(this.chosen) : this.exploreHtml()) : this.tab === "route" ? this.routeHtml() : this.tab === "track" ? this.trackHtml() : this.plansHtml());
     if (!top) { for (const id of opened) if (id) b.querySelector<HTMLDetailsElement>(`#${id}`)?.setAttribute("open", ""); b.scrollTop = at; if (had) b.querySelector<HTMLElement>(`#${CSS.escape(had)}`)?.focus({ preventScroll: true }); } else b.scrollTop = 0; if (this.trip) this.numbers(); this.tool("look", this.styles); showPictures(b);
   }
 
@@ -576,7 +580,16 @@ export class MapView extends MapFrame<MvHost> {
   toSpot(x: string): void { const [tab, styles, c, unit, page] = JSON.parse(x) as [Tab, boolean, [string, number, number] | null, string | null, string]; this.team.act("page", page); if (this.trip) this.end(); if (tab === "track" && !this.units.length) this.fleet(); this.go(tab); this.styles = styles; this.chosen = c ? { name: c[0], at: [c[1], c[2]] } : null; if (tab === "track" && !page) for (const u of this.units) this.mark(u); this.follow = this.units.find((u) => u.id === unit) ?? null; if (tab === "route" && !this.ways.length) this.route(false); this.panel(true); this.ui.paint(); }
   /** Back inside the page: a step up from where the person is; false when there is nothing above. */
   back(): boolean { const w = this.where(); if (w === "explore") return false; if (w === "guide" || w === "arrived") this.end(); else if (this.tab === "track" && this.team.page) this.act(`map:w-page:${this.team.page === "visit" ? "shop" : ""}`); else if (w === "unit") { this.follow = null; this.panel(true); } else if (w === "style") { this.styles = false; this.tool("look", false); this.panel(true); } else { this.chosen = null; this.go("explore"); this.panel(true); } this.ui.paint(); return true; }
-  act(a: string): boolean {
+  /** The places and areas of this page on every device of their owner. */
+  private side: MapCloudSide | null = null;
+  private join(): void {
+    const c = this.h.cloud; if (!c || this.side) return; const tell = (x: string): void => { this.said = x; this.panel(); };
+    this.side = new MapCloudSide(c.call, this.live, { ...mcBox(c.who), now: this.h.now, after: () => { this.panel(); this.ui.paint(); }, changed: (name) => tell(this.T("mp_cl_theirs", { name })), refused: (why, name) => tell(`${name ? `${name}: ` : ""}${this.T(why.startsWith("plan") ? "mp_k_full" : "mp_cl_no")}`) }); void this.side.load(); window.addEventListener("online", () => this.online());
+  }
+  /** What waits goes as soon as there is a connection. */
+  online(): void { void this.side?.flush(); }
+  act(a: string): boolean { const y = this.acted(a); this.side?.look(); return y; }
+  private acted(a: string): boolean {
     if (!a.startsWith("map:")) return false; const [, k = "", v = ""] = a.split(":"), c = this.chosen, T = this.trip;
     if (k === "tab") { if (T) this.end(); if (this.asking) { this.asking = null; this.words(); } this.team.act("page", ""); const t = v as Tab; if (t === "explore" && this.tab === "explore") this.chosen = null; this.go(t); this.open(true); if (t === "track") { if (!this.units.length) this.fleet(); else for (const u of this.units) this.mark(u); this.ui.go({ at: [18_000_000, 16_000_000], zoom: this.large ? 2 : 1, tilt: 0, turn: 0, fly: true, pad: this.room() }); } if (t === "route") { if (this.ways.length) { this.panel(true); this.frameWay(); } else this.route(true); } else this.panel(true); if (t === "plans") return true; }
     else if (k === "panel") this.open(this.low); else if (this.tools(k, v)) { /* the frame did it */ }

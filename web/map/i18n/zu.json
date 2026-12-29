@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Ukubhukha",
   "mp_a_collection": "Ukulanda izimpahla",
@@ -108,6 +108,8 @@
   "mp_called": "Igama lalapho",
   "mp_changes": "Amajika: {n}",
   "mp_choose": "Awutholakalanga umzila. Khetha izindawo ezimbili ezihlukene.",
+  "mp_cl_no": "Lokhu akwamukelwanga. Kuboniswa inguqulo yokugcina eyamukelwe.",
+  "mp_cl_theirs": "Omunye umuntu ushintshe {name} kuqala. Okwakhe kuyaboniswa.",
   "mp_clock": "Iwashi {n}.",
   "mp_close": "Vala",
   "mp_co_diesel": "Udizili",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-about-facts": "Kowace lamba a wannan shafi ta fito ne daga bayananmu. Za ku iya kawo maganar wannan shafi.",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "Wane tsari ya dace da ni?",
   "ws_cb_plan_text": "Yi amfani da mai nemo tsari a shafin Farashi. Zaɓi abin da kake buƙata, zai faɗi tsare-tsaren da suka dace.",
   "ws_choose": "Zaɓi {tier}",
+  "ws_ck_ad_places": "Wuraren da ka adana don tallanka",
   "ws_ck_app_files": "Yana ajiye fayilolin manhajar don ta buɗe da sauri kuma ta yi aiki ba intanet",
   "ws_ck_books": "Littattafan kasuwancinka, an ajiye su a wannan na'ura har sai gajimare ya karɓe su",
   "ws_ck_choices": "Zaɓuɓɓukanka",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "Saitunan da aka share a wannan na'urar: {n}.",
   "ws_ck_coming": "Abin da yake zuwa, don ya yi ƙara ba tare da intanet ba",
   "ws_ck_data_meter": "Bayanan wayarka na wannan wata da iyakarka",
+  "ws_ck_desk_waiting": "Ajiyar da aka yi a teburinka, an adana ta a wannan na'ura har sai gajimare ya karɓe ta",
   "ws_ck_device_key": "Mabuɗi da ke kulle amsoshinka masu jira, don kada wani ya karanta su",
   "ws_ck_device_only": "A wannan na'urar kaɗai",
   "ws_ck_draft": "Yana ajiye abin da ka rubuta baka aika ba",
@@ -338,10 +340,13 @@
   "ws_ck_kind_optional_about": "Duk abin da ba a bukata kuma ba zaɓinka ba yana kashe har sai ka amince.",
   "ws_ck_kind_your_choice": "Zaɓuɓɓukanka",
   "ws_ck_kind_your_choice_about": "Suna tuna zaɓuɓɓukan da ka yi, don kada ka sake yi a wannan na'urar. Share saitunana yana cire su.",
+  "ws_ck_layout_films": "Cewa ka kalli gajerun bidiyo a kan tsaruka",
+  "ws_ck_layouts_waiting": "Tsarukan da ka yi, an ajiye su a wannan na'ura har sai gajimare ya karɓe su",
   "ws_ck_lead": "LynkOmni ba ta bin kowa, don haka babu sanarwar kukis. Ga duk abin da LynkOmni ke ajiyewa a na'urarka, da dalili.",
   "ws_ck_map": "Launukan taswirarku, nisa da zaɓin murya",
   "ws_ck_map_areas": "Yankunan taswira da kuka zana, ko kuka ajiye don amfani ba tare da intanet ba",
   "ws_ck_map_mine": "Wurarenka da jerinka a taswira",
+  "ws_ck_map_wait": "Wurare da yankunan da ka canza a kan taswira, ana ajiye su a wannan na’ura har sai girgije ya karɓa",
   "ws_ck_menu_pins": "Abubuwan da kuka maƙala a cikin dogayen menu",
   "ws_ck_menu_recent": "Ko menu suna nuna abin da ka buɗe kwanan nan",
   "ws_ck_menu_seen": "Ko kun rufe sanarwar menu daga A zuwa Z da ɗigoginta",
@@ -1235,10 +1240,6 @@
   "ws_wo_title": "Kayan aiki masu aiki da LynkOmni",
   "ws_wo_used": "Masu amfani da shi",
   "ws_year": "{price} a shekara",
-  "ws_yearly": "Kowace shekara",
-  "ws_ck_ad_places": "Wuraren da ka adana don tallanka",
-  "ws_ck_desk_waiting": "Ajiyar da aka yi a teburinka, an adana ta a wannan na'ura har sai gajimare ya karɓe ta",
-  "ws_ck_layout_films": "Cewa ka kalli gajerun bidiyo a kan tsaruka",
-  "ws_ck_layouts_waiting": "Tsarukan da ka yi, an ajiye su a wannan na'ura har sai gajimare ya karɓe su"
+  "ws_yearly": "Kowace shekara"
  }
 }

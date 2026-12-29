@@ -55,21 +55,39 @@ class MapCloud:
     def _tier(s, owner):
         return s.p.billing.tier(owner, "lynkmap") or "free"
 
-    def put(s, owner, kind, name, at, landmark="", public=False, place_id=None, version=None, now=None):
+    def put(s, owner, kind, name, at, landmark="", public=False, place_id=None, version=None, now=None, more=None):
         """A new place, or a change to one. version: what the device last had; an older one is answered with what is kept, never overwritten."""
         name = (name or "").strip()
         if not name or len(name) > R.MAP["places"]["name_max"]: raise ValueError("name")
         if not R.place_ok(at): raise ValueError("place")
         if kind not in R.MAP["places"]["kinds"]: raise ValueError("kind")
+        more = s._more(more or {})
         t, row = _now(now), s._row(owner, place_id) if place_id else None
         if place_id and not row: raise LookupError("no such place")
         if row and version is not None and version != row["version"]: return {**s.get(owner, place_id), "clash": True}
         if not row and s.db.execute("select count(*) from map_place where owner=?", (owner,)).fetchone()[0] >= R.MAP["plans"][s._tier(owner)]["places"]: raise ValueError("plan_places")
-        ref = s.vault.put(owner, "map_place", json.dumps({"name": name, "at": list(at), "landmark": landmark.strip()}))
+        ref = s.vault.put(owner, "map_place", json.dumps({**more, "name": name, "at": list(at), "landmark": landmark.strip()}))
         if row: s.db.execute("delete from pii_vault where ref=?", (row["ref"],))
         pid = place_id or str(uuid.uuid4())
         s.db.execute("insert or replace into map_place values(?,?,?,?,?,?,?,?)", (pid, owner, kind, ref, int(public), (row["version"] + 1) if row else 1, row["made"] if row else t, t)); s.db.commit()
         return s.get(owner, pid)
+
+    @staticmethod
+    def _more(x):
+        """What else the owner wrote about a place, for its own eyes: other names, the gate, the floor, a note and the hours. Nothing else is taken."""
+        X = R.MAP["places"]; out = {}
+        if x.get("nicknames"):
+            out["nicknames"] = [str(n).strip()[:X["name_max"]] for n in list(x["nicknames"])[:X["nicknames_max"]] if str(n).strip()]
+        if x.get("gate") is not None:
+            if not R.place_ok(x["gate"]): raise ValueError("place")
+            out["gate"] = list(x["gate"])
+        for k, most in (("floor", 40), ("note", X["note_max"])):
+            if x.get(k): out[k] = str(x[k])[:most]
+        if x.get("hours"):
+            h = [{k: q.get(k) for k in ("day", "open", "close")} for q in list(x["hours"])[:50]]
+            if any(type(v) is not int for q in h for v in q.values()) or not all(0 <= q["day"] <= 6 and 0 <= q["open"] < q["close"] <= 2880 for q in h): raise ValueError("hours")
+            out["hours"] = h
+        return out
 
     def _row(s, owner, place_id):
         r = s.db.execute("select place_id, owner, kind, ref, public, version, made, seen_at from map_place where place_id=? and owner=?", (place_id, owner)).fetchone()

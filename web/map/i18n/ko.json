@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -108,6 +108,8 @@
   "mp_called": "현지 이름",
   "mp_changes": "회전: {n}",
   "mp_choose": "경로를 찾지 못했습니다. 서로 다른 두 장소를 고르세요.",
+  "mp_cl_no": "받아들여지지 않았습니다. 마지막으로 받아들여진 내용이 표시됩니다.",
+  "mp_cl_theirs": "다른 사람이 먼저 {name}을(를) 바꿨습니다. 그 내용이 표시됩니다.",
   "mp_clock": "시계 {n}.",
   "mp_close": "닫기",
   "mp_co_diesel": "경유",

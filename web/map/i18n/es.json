@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Reserva",
   "mp_a_collection": "Recoger mercancía",
@@ -108,6 +108,8 @@
   "mp_called": "Nombre allí",
   "mp_changes": "Giros: {n}",
   "mp_choose": "No se encontró ninguna ruta. Elija dos lugares distintos.",
+  "mp_cl_no": "Esto no se ha aceptado. Se muestra la última versión aceptada.",
+  "mp_cl_theirs": "Otra persona cambió {name} antes. Se muestra lo suyo.",
   "mp_clock": "Reloj {n}.",
   "mp_close": "Cerrar",
   "mp_co_diesel": "Diésel",

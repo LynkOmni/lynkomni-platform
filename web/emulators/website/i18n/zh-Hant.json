@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "哪個套餐適合我？",
   "ws_cb_plan_text": "請使用價格頁面上的套餐查找工具。勾選您需要的內容，它會告訴您合適的套餐。",
   "ws_choose": "選擇{tier}",
+  "ws_ck_ad_places": "您為廣告儲存的位置",
   "ws_ck_app_files": "保存應用程式檔案，讓它開啟更快並可離線使用",
   "ws_ck_books": "您企業的帳簿，在雲端收到之前保存在此裝置上",
   "ws_ck_choices": "你的選擇",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "已在這台裝置上清除的設定：{n}。",
   "ws_ck_coming": "即將到來的事項，以便不用連網也能響鈴",
   "ws_ck_data_meter": "您本月的行動數據和您的限額",
+  "ws_ck_desk_waiting": "在您櫃台所做的預訂，在雲端收到之前保存在此裝置上",
   "ws_ck_device_key": "一把鎖住您待發回答的鑰匙，讓別人無法讀取",
   "ws_ck_device_only": "僅在這台裝置上",
   "ws_ck_draft": "保存你已輸入但尚未送出的內容",
@@ -338,10 +340,13 @@
   "ws_ck_kind_optional_about": "凡是不需要、也不是你自己選擇的內容，在你同意前一直關閉。",
   "ws_ck_kind_your_choice": "你自己的選擇",
   "ws_ck_kind_your_choice_about": "它們記住你做過的選擇，讓你在這台裝置上不必重做。清除我的設定會刪除它們。",
+  "ws_ck_layout_films": "您已看過關於配置圖的短片",
+  "ws_ck_layouts_waiting": "您製作的配置圖，在雲端收到之前保存在此裝置上",
   "ws_ck_lead": "LynkOmni 不追蹤任何人，所以沒有 Cookie 橫幅。以下是 LynkOmni 在你裝置上保存的全部內容及原因。",
   "ws_ck_map": "您的地圖顏色、距離單位和語音選擇",
   "ws_ck_map_areas": "您繪製的或為離線使用儲存的地圖區域",
   "ws_ck_map_mine": "您在地圖上的地點和清單",
+  "ws_ck_map_wait": "您在地圖上修改的地點和區域，在雲端收到之前儲存在此裝置上",
   "ws_ck_menu_pins": "您在長選單中固定的專案",
   "ws_ck_menu_recent": "選單是否顯示您最近開啟的內容",
   "ws_ck_menu_seen": "您是否已關閉選單按字母順序排列的通知及其圓點",
@@ -1235,10 +1240,6 @@
   "ws_wo_title": "適用於 LynkOmni 的硬體",
   "ws_wo_used": "使用者",
   "ws_year": "每年 {price}",
-  "ws_yearly": "按年",
-  "ws_ck_ad_places": "您為廣告儲存的位置",
-  "ws_ck_desk_waiting": "在您櫃台所做的預訂，在雲端收到之前保存在此裝置上",
-  "ws_ck_layout_films": "您已看過關於配置圖的短片",
-  "ws_ck_layouts_waiting": "您製作的配置圖，在雲端收到之前保存在此裝置上"
+  "ws_yearly": "按年"
  }
 }

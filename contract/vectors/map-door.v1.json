@@ -1,0 +1,599 @@
+{
+ "$comment": "Made by tools/map_door_vectors.py from services/map_door.py; ts/test/mapcloud.test.ts plays the page's side.",
+ "now": 1798600000,
+ "say": [
+  {
+   "a": {},
+   "op": "list",
+   "r": {
+    "areas": [],
+    "lists": {},
+    "ok": true,
+    "own": {
+     "colour": null,
+     "sites": []
+    },
+    "places": [],
+    "promises": [],
+    "tier": "free"
+   },
+   "who": "ada"
+  },
+  {
+   "a": {
+    "at": [
+     -1267600,
+     36810800
+    ],
+    "key": "k1",
+    "kind": "shop",
+    "landmark": "Waiyaki Way",
+    "more": {
+     "hours": [
+      {
+       "close": 1200,
+       "day": 1,
+       "open": 480
+      }
+     ],
+     "note": "Key at the bakery"
+    },
+    "name": "Safi",
+    "public": true,
+    "t": 1798600000
+   },
+   "op": "put",
+   "r": {
+    "id": "I1",
+    "ok": true,
+    "v": 1
+   },
+   "who": "ada"
+  },
+  {
+   "a": {
+    "key": "k2",
+    "x": {
+     "currency": "KES",
+     "kind": "delivery",
+     "name": "Westlands",
+     "points": [
+      [
+       -1258000,
+       36797000
+      ],
+      [
+       -1258000,
+       36820000
+      ],
+      [
+       -1276000,
+       36822000
+      ]
+     ],
+     "price_minor": 50000
+    }
+   },
+   "op": "put_area",
+   "r": {
+    "id": "I2",
+    "ok": true,
+    "v": 1
+   },
+   "who": "ada"
+  },
+  {
+   "a": {},
+   "op": "list",
+   "r": {
+    "areas": [
+     {
+      "area_id": "I2",
+      "currency": "KES",
+      "kind": "delivery",
+      "name": "Westlands",
+      "points": [
+       [
+        -1258000,
+        36797000
+       ],
+       [
+        -1258000,
+        36820000
+       ],
+       [
+        -1276000,
+        36822000
+       ]
+      ],
+      "price_minor": 50000,
+      "state": "on",
+      "version": 1
+     }
+    ],
+    "lists": {},
+    "ok": true,
+    "own": {
+     "colour": null,
+     "sites": []
+    },
+    "places": [
+     {
+      "at": [
+       -1267600,
+       36810800
+      ],
+      "hours": [
+       {
+        "close": 1200,
+        "day": 1,
+        "open": 480
+       }
+      ],
+      "kind": "shop",
+      "landmark": "Waiyaki Way",
+      "name": "Safi",
+      "note": "Key at the bakery",
+      "place_id": "I1",
+      "public": true,
+      "version": 1
+     }
+    ],
+    "promises": [],
+    "tier": "free"
+   },
+   "who": "ada"
+  },
+  {
+   "a": {
+    "at": [
+     -1267600,
+     36810800
+    ],
+    "id": "I1",
+    "key": "k1",
+    "kind": "shop",
+    "landmark": "Waiyaki Way",
+    "more": {
+     "hours": [
+      {
+       "close": 1200,
+       "day": 1,
+       "open": 480
+      }
+     ],
+     "note": "Key at the bakery"
+    },
+    "name": "Safi Shop",
+    "public": true,
+    "t": 1798600000,
+    "v": 1
+   },
+   "op": "put",
+   "r": {
+    "id": "I1",
+    "ok": true,
+    "v": 2
+   },
+   "who": "ada"
+  },
+  {
+   "a": {
+    "at": [
+     -1283300,
+     36830400
+    ],
+    "key": "k4",
+    "kind": "gate",
+    "landmark": "",
+    "more": {},
+    "name": "Blue gate",
+    "public": false,
+    "t": 1798600000
+   },
+   "op": "put",
+   "r": {
+    "id": "I3",
+    "ok": true,
+    "v": 1
+   },
+   "who": "ada"
+  },
+  {
+   "a": {},
+   "op": "list",
+   "r": {
+    "areas": [
+     {
+      "area_id": "I2",
+      "currency": "KES",
+      "kind": "delivery",
+      "name": "Westlands",
+      "points": [
+       [
+        -1258000,
+        36797000
+       ],
+       [
+        -1258000,
+        36820000
+       ],
+       [
+        -1276000,
+        36822000
+       ]
+      ],
+      "price_minor": 50000,
+      "state": "on",
+      "version": 1
+     }
+    ],
+    "lists": {},
+    "ok": true,
+    "own": {
+     "colour": null,
+     "sites": []
+    },
+    "places": [
+     {
+      "at": [
+       -1267600,
+       36810800
+      ],
+      "hours": [
+       {
+        "close": 1200,
+        "day": 1,
+        "open": 480
+       }
+      ],
+      "kind": "shop",
+      "landmark": "Waiyaki Way",
+      "name": "Safi Shop",
+      "note": "Key at the bakery",
+      "place_id": "I1",
+      "public": true,
+      "version": 2
+     },
+     {
+      "at": [
+       -1283300,
+       36830400
+      ],
+      "kind": "gate",
+      "landmark": "",
+      "name": "Blue gate",
+      "place_id": "I3",
+      "public": false,
+      "version": 1
+     }
+    ],
+    "promises": [],
+    "tier": "free"
+   },
+   "who": "ada"
+  },
+  {
+   "a": {
+    "at": [
+     -1267600,
+     36810800
+    ],
+    "id": "I1",
+    "key": "k1",
+    "kind": "shop",
+    "landmark": "Waiyaki Way",
+    "more": {
+     "hours": [
+      {
+       "close": 1200,
+       "day": 1,
+       "open": 480
+      }
+     ],
+     "note": "Key at the bakery"
+    },
+    "name": "Safi East",
+    "public": true,
+    "t": 1798600000,
+    "v": 2
+   },
+   "op": "put",
+   "r": {
+    "clash": {
+     "at": [
+      -1267600,
+      36810800
+     ],
+     "hours": [
+      {
+       "close": 1200,
+       "day": 1,
+       "open": 480
+      }
+     ],
+     "kind": "shop",
+     "landmark": "Waiyaki Way",
+     "name": "Safi West",
+     "note": "Key at the bakery",
+     "place_id": "I1",
+     "public": true,
+     "version": 3
+    },
+    "id": "I1",
+    "ok": true,
+    "v": 3
+   },
+   "who": "ada"
+  },
+  {
+   "a": {},
+   "op": "list",
+   "r": {
+    "areas": [
+     {
+      "area_id": "I2",
+      "currency": "KES",
+      "kind": "delivery",
+      "name": "Westlands",
+      "points": [
+       [
+        -1258000,
+        36797000
+       ],
+       [
+        -1258000,
+        36820000
+       ],
+       [
+        -1276000,
+        36822000
+       ]
+      ],
+      "price_minor": 50000,
+      "state": "on",
+      "version": 1
+     }
+    ],
+    "lists": {},
+    "ok": true,
+    "own": {
+     "colour": null,
+     "sites": []
+    },
+    "places": [
+     {
+      "at": [
+       -1267600,
+       36810800
+      ],
+      "hours": [
+       {
+        "close": 1200,
+        "day": 1,
+        "open": 480
+       }
+      ],
+      "kind": "shop",
+      "landmark": "Waiyaki Way",
+      "name": "Safi West",
+      "note": "Key at the bakery",
+      "place_id": "I1",
+      "public": true,
+      "version": 3
+     },
+     {
+      "at": [
+       -1283300,
+       36830400
+      ],
+      "kind": "gate",
+      "landmark": "",
+      "name": "Blue gate",
+      "place_id": "I3",
+      "public": false,
+      "version": 1
+     }
+    ],
+    "promises": [],
+    "tier": "free"
+   },
+   "who": "ada"
+  },
+  {
+   "a": {
+    "id": "I3"
+   },
+   "op": "remove",
+   "r": {
+    "ok": true
+   },
+   "who": "ada"
+  },
+  {
+   "a": {},
+   "op": "list",
+   "r": {
+    "areas": [
+     {
+      "area_id": "I2",
+      "currency": "KES",
+      "kind": "delivery",
+      "name": "Westlands",
+      "points": [
+       [
+        -1258000,
+        36797000
+       ],
+       [
+        -1258000,
+        36820000
+       ],
+       [
+        -1276000,
+        36822000
+       ]
+      ],
+      "price_minor": 50000,
+      "state": "on",
+      "version": 1
+     }
+    ],
+    "lists": {},
+    "ok": true,
+    "own": {
+     "colour": null,
+     "sites": []
+    },
+    "places": [
+     {
+      "at": [
+       -1267600,
+       36810800
+      ],
+      "hours": [
+       {
+        "close": 1200,
+        "day": 1,
+        "open": 480
+       }
+      ],
+      "kind": "shop",
+      "landmark": "Waiyaki Way",
+      "name": "Safi West",
+      "note": "Key at the bakery",
+      "place_id": "I1",
+      "public": true,
+      "version": 3
+     }
+    ],
+    "promises": [],
+    "tier": "free"
+   },
+   "who": "ada"
+  },
+  {
+   "a": {
+    "at": [
+     -1267600,
+     36810800
+    ],
+    "key": "k9",
+    "kind": "shop",
+    "landmark": "Waiyaki Way",
+    "more": {
+     "hours": [
+      {
+       "close": 1200,
+       "day": 1,
+       "open": 480
+      }
+     ],
+     "note": "Key at the bakery"
+    },
+    "name": "No",
+    "public": true,
+    "t": 1798600000
+   },
+   "op": "put",
+   "r": {
+    "ok": false,
+    "why": "not_allowed"
+   },
+   "who": "cy"
+  },
+  {
+   "a": {
+    "key": "k5",
+    "x": {
+     "currency": null,
+     "kind": "sales",
+     "name": "Second",
+     "points": [
+      [
+       -1258000,
+       36797000
+      ],
+      [
+       -1258000,
+       36820000
+      ],
+      [
+       -1276000,
+       36822000
+      ]
+     ],
+     "price_minor": null
+    }
+   },
+   "op": "put_area",
+   "r": {
+    "ok": false,
+    "why": "plan_areas"
+   },
+   "who": "ada"
+  },
+  {
+   "a": {},
+   "op": "list",
+   "r": {
+    "areas": [
+     {
+      "area_id": "I2",
+      "currency": "KES",
+      "kind": "delivery",
+      "name": "Westlands",
+      "points": [
+       [
+        -1258000,
+        36797000
+       ],
+       [
+        -1258000,
+        36820000
+       ],
+       [
+        -1276000,
+        36822000
+       ]
+      ],
+      "price_minor": 50000,
+      "state": "on",
+      "version": 1
+     }
+    ],
+    "lists": {},
+    "ok": true,
+    "own": {
+     "colour": null,
+     "sites": []
+    },
+    "places": [
+     {
+      "at": [
+       -1267600,
+       36810800
+      ],
+      "hours": [
+       {
+        "close": 1200,
+        "day": 1,
+        "open": 480
+       }
+      ],
+      "kind": "shop",
+      "landmark": "Waiyaki Way",
+      "name": "Safi West",
+      "note": "Key at the bakery",
+      "place_id": "I1",
+      "public": true,
+      "version": 3
+     }
+    ],
+    "promises": [],
+    "tier": "free"
+   },
+   "who": "ada"
+  }
+ ]
+}

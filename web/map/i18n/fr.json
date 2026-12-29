@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Réservation",
   "mp_a_collection": "Retrait de marchandises",
@@ -108,6 +108,8 @@
   "mp_called": "Nom sur place",
   "mp_changes": "Virages : {n}",
   "mp_choose": "Aucun itinéraire trouvé. Choisissez deux lieux différents.",
+  "mp_cl_no": "Ceci n'a pas été accepté. La dernière version acceptée est affichée.",
+  "mp_cl_theirs": "Quelqu'un d'autre a modifié {name} avant vous. Sa version est affichée.",
   "mp_clock": "Heure : {n}.",
   "mp_close": "Fermer",
   "mp_co_diesel": "Gazole",

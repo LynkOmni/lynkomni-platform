@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "הזמנת מקום",
   "mp_a_collection": "איסוף סחורה",
@@ -108,6 +108,8 @@
   "mp_called": "השם שם",
   "mp_changes": "פניות: {n}",
   "mp_choose": "לא נמצא מסלול. בחרו שני מקומות שונים.",
+  "mp_cl_no": "זה לא התקבל. מוצגת הגרסה האחרונה שהתקבלה.",
+  "mp_cl_theirs": "מישהו אחר שינה את {name} קודם. מוצג השינוי שלו.",
   "mp_clock": "שעון {n}.",
   "mp_close": "סגירה",
   "mp_co_diesel": "דיזל",

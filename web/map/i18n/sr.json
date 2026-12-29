@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Резервација",
   "mp_a_collection": "Преузимање робе",
@@ -108,6 +108,8 @@
   "mp_called": "Локални назив",
   "mp_changes": "Скретања: {n}",
   "mp_choose": "Рута није пронађена. Изаберите два различита места.",
+  "mp_cl_no": "Ово није прихваћено. Приказана је последња прихваћена верзија.",
+  "mp_cl_theirs": "Неко други је први променио {name}. Приказано је његово.",
   "mp_clock": "Сат {n}.",
   "mp_close": "Затвори",
   "mp_co_diesel": "Дизел",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "预订",
   "mp_a_collection": "取货",
@@ -108,6 +108,8 @@
   "mp_called": "当地名称",
   "mp_changes": "转弯：{n}",
   "mp_choose": "未找到路线。请选择两个不同的地点。",
+  "mp_cl_no": "这项修改未被接受。显示的是上次被接受的版本。",
+  "mp_cl_theirs": "其他人先修改了 {name}。现在显示的是对方的版本。",
   "mp_clock": "时差 {n}。",
   "mp_close": "关闭",
   "mp_co_diesel": "柴油",

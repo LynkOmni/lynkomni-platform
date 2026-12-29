@@ -633,5 +633,7 @@
  "mp_ow_copy": "Copy the code",
  "mp_ow_code": "Colour code",
  "mp_ow_addr": "Your own web address",
- "mp_ow_bad": "This is not a colour code. Type # and six letters or numbers."
+ "mp_ow_bad": "This is not a colour code. Type # and six letters or numbers.",
+ "mp_cl_theirs": "Someone else changed {name} first. Theirs is shown.",
+ "mp_cl_no": "This was not accepted. The last accepted version is shown."
 }

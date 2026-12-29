@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -108,6 +108,8 @@
   "mp_called": "Nazwa miejscowa",
   "mp_changes": "Skręty: {n}",
   "mp_choose": "Nie znaleziono trasy. Wybierz dwa różne miejsca.",
+  "mp_cl_no": "To nie zostało przyjęte. Pokazana jest ostatnia przyjęta wersja.",
+  "mp_cl_theirs": "Ktoś inny wcześniej zmienił: {name}. Pokazana jest jego wersja.",
   "mp_clock": "Zegar {n}.",
   "mp_close": "Zamknij",
   "mp_co_diesel": "Olej napędowy",

@@ -288,6 +288,21 @@
    "status": "in_use"
   },
   {
+   "id": "map_wait",
+   "place": "local_storage",
+   "key": "lynkomni.map.wait.v1.*",
+   "kind": "essential",
+   "owner": "ts/src/mapcloud.ts",
+   "keep": "until_accepted",
+   "max_bytes": 262144,
+   "cleared": "accepted_by_cloud",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "map_mine",
    "place": "local_storage",
    "key": "lynkomni.map.mine.v1",

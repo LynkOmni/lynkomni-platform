@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "저에게 맞는 요금제는 무엇인가요?",
   "ws_cb_plan_text": "요금 페이지의 요금제 찾기를 이용하세요. 필요한 항목을 선택하면 맞는 요금제를 알려 줍니다.",
   "ws_choose": "{tier} 선택",
+  "ws_ck_ad_places": "광고용으로 저장한 곳",
   "ws_ck_app_files": "앱 파일을 보관해 빨리 열리고 오프라인에서도 작동",
   "ws_ck_books": "사업체의 장부, 클라우드가 받을 때까지 이 기기에 보관됨",
   "ws_ck_choices": "내 선택",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "이 기기에서 지운 설정: {n}.",
   "ws_ck_coming": "인터넷 없이도 울리도록 곧 다가올 일정",
   "ws_ck_data_meter": "이번 달 모바일 데이터와 한도",
+  "ws_ck_desk_waiting": "창구에서 받은 예약, 클라우드가 받을 때까지 이 기기에 보관됨",
   "ws_ck_device_key": "기다리는 답을 잠가 다른 사람이 읽지 못하게 하는 열쇠",
   "ws_ck_device_only": "이 기기에만",
   "ws_ck_draft": "입력하고 아직 보내지 않은 내용 보관",
@@ -338,10 +340,13 @@
   "ws_ck_kind_optional_about": "필요하지 않고 내가 고르지도 않은 것은 동의할 때까지 꺼져 있습니다.",
   "ws_ck_kind_your_choice": "내가 직접 고른 선택",
   "ws_ck_kind_your_choice_about": "내가 고른 선택을 기억해 이 기기에서 다시 고르지 않아도 됩니다. 내 설정 지우기로 삭제됩니다.",
+  "ws_ck_layout_films": "배치도에 관한 짧은 영상을 보았는지",
+  "ws_ck_layouts_waiting": "직접 만든 배치도, 클라우드가 받을 때까지 이 기기에 보관됨",
   "ws_ck_lead": "LynkOmni는 아무도 추적하지 않으므로 쿠키 배너가 없습니다. LynkOmni가 기기에 저장하는 모든 것과 그 이유를 알려 드립니다.",
   "ws_ck_map": "지도 색상, 거리 단위, 음성 선택",
   "ws_ck_map_areas": "직접 그렸거나 인터넷 없이 쓰려고 저장한 지도 구역",
   "ws_ck_map_mine": "지도에 있는 나의 장소와 목록",
+  "ws_ck_map_wait": "지도에서 바꾼 장소와 구역, 클라우드가 받을 때까지 이 기기에 보관",
   "ws_ck_menu_pins": "긴 메뉴에서 고정한 항목",
   "ws_ck_menu_recent": "최근에 연 항목을 메뉴에 표시할지 여부",
   "ws_ck_menu_seen": "가나다순 메뉴 안내와 점을 닫았는지 여부",
@@ -1235,10 +1240,6 @@
   "ws_wo_title": "LynkOmni와 함께 작동하는 기기",
   "ws_wo_used": "사용하는 곳",
   "ws_year": "연 {price}",
-  "ws_yearly": "연간",
-  "ws_ck_ad_places": "광고용으로 저장한 곳",
-  "ws_ck_desk_waiting": "창구에서 받은 예약, 클라우드가 받을 때까지 이 기기에 보관됨",
-  "ws_ck_layout_films": "배치도에 관한 짧은 영상을 보았는지",
-  "ws_ck_layouts_waiting": "직접 만든 배치도, 클라우드가 받을 때까지 이 기기에 보관됨"
+  "ws_yearly": "연간"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Reserva",
   "mp_a_collection": "Recolher mercadoria",
@@ -108,6 +108,8 @@
   "mp_called": "Nome local",
   "mp_changes": "Curvas: {n}",
   "mp_choose": "Nenhum percurso encontrado. Escolha dois lugares diferentes.",
+  "mp_cl_no": "Isto não foi aceito. A última versão aceita é a mostrada.",
+  "mp_cl_theirs": "Outra pessoa alterou {name} primeiro. A versão dela é a mostrada.",
   "mp_clock": "Relógio {n}.",
   "mp_close": "Fechar",
   "mp_co_diesel": "Gasóleo",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Бронювання",
   "mp_a_collection": "Отримання товару",
@@ -108,6 +108,8 @@
   "mp_called": "Місцева назва",
   "mp_changes": "Поворотів: {n}",
   "mp_choose": "Маршрут не знайдено. Виберіть два різні місця.",
+  "mp_cl_no": "Це не прийнято. Показано останній прийнятий варіант.",
+  "mp_cl_theirs": "Хтось інший раніше змінив {name}. Показано його варіант.",
   "mp_clock": "Годинник {n}.",
   "mp_close": "Закрити",
   "mp_co_diesel": "Дизель",

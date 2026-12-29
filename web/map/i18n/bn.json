@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "বুকিং",
   "mp_a_collection": "মাল সংগ্রহ",
@@ -108,6 +108,8 @@
   "mp_called": "সেখানকার নাম",
   "mp_changes": "মোড়: {n}",
   "mp_choose": "কোনো পথ পাওয়া যায়নি। দুটি আলাদা জায়গা বেছে নিন।",
+  "mp_cl_no": "এটি গৃহীত হয়নি। শেষ গৃহীত সংস্করণটি দেখানো হচ্ছে।",
+  "mp_cl_theirs": "অন্য কেউ আগে {name} বদলেছেন। তাঁরটিই দেখানো হচ্ছে।",
   "mp_clock": "ঘড়ি {n}।",
   "mp_close": "বন্ধ করুন",
   "mp_co_diesel": "ডিজেল",

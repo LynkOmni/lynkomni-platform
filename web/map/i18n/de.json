@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "Buchung",
   "mp_a_collection": "Waren abholen",
@@ -108,6 +108,8 @@
   "mp_called": "Name vor Ort",
   "mp_changes": "Abbiegungen: {n}",
   "mp_choose": "Keine Route gefunden. Wählen Sie zwei verschiedene Orte.",
+  "mp_cl_no": "Das wurde nicht angenommen. Die zuletzt angenommene Fassung wird gezeigt.",
+  "mp_cl_theirs": "Jemand anderes hat {name} zuerst geändert. Dessen Fassung wird gezeigt.",
   "mp_clock": "Uhr {n}.",
   "mp_close": "Schließen",
   "mp_co_diesel": "Diesel",

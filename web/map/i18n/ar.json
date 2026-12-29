@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "حجز",
   "mp_a_collection": "استلام بضائع",
@@ -108,6 +108,8 @@
   "mp_called": "الاسم هناك",
   "mp_changes": "المنعطفات: {n}",
   "mp_choose": "لم يُعثر على مسار. اختر مكانين مختلفين.",
+  "mp_cl_no": "لم يُقبل هذا. تظهر آخر نسخة مقبولة.",
+  "mp_cl_theirs": "غيّر شخص آخر {name} أولًا. يظهر تغييره الآن.",
   "mp_clock": "الساعة {n}.",
   "mp_close": "إغلاق",
   "mp_co_diesel": "ديزل",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+ "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže voditi posao, novac i život, sve iz jedne aplikacije, na mreži ili izvan nje. Izrađuje ga CruxOmni Group.",
   "seo_desc_www-about-facts": "Svaka brojka na ovoj stranici dolazi iz naših vlastitih evidencija. Ovu stranicu smijete citirati.",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "Koji plan mi odgovara?",
   "ws_cb_plan_text": "Upotrijebite tražilicu planova na stranici s cijenama. Označite što trebate, a ona će navesti planove koji odgovaraju.",
   "ws_choose": "Odaberi {tier}",
+  "ws_ck_ad_places": "Mjesta koja ste spremili za svoje oglase",
   "ws_ck_app_files": "Čuva vlastite datoteke aplikacije da se brzo otvara i radi izvan mreže",
   "ws_ck_books": "Knjige vašeg posla, čuvane na ovom uređaju dok ih oblak ne dobije",
   "ws_ck_choices": "Vaši izbori",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "Očišćene postavke na ovom uređaju: {n}.",
   "ws_ck_coming": "Što uskoro dolazi, da zvoni bez interneta",
   "ws_ck_data_meter": "Vaši mobilni podaci ovog mjeseca i vaše ograničenje",
+  "ws_ck_desk_waiting": "Rezervacije napravljene na vašem pultu, čuvane na ovom uređaju dok ih oblak ne dobije",
   "ws_ck_device_key": "Ključ koji zaključava vaše odgovore na čekanju da ih nitko drugi ne pročita",
   "ws_ck_device_only": "Samo na ovom uređaju",
   "ws_ck_draft": "Čuva ono što ste upisali, a još niste poslali",
@@ -338,10 +340,13 @@
   "ws_ck_kind_optional_about": "Sve što nije potrebno i nije vaš izbor ostaje isključeno dok ne kažete da.",
   "ws_ck_kind_your_choice": "Vaši izbori",
   "ws_ck_kind_your_choice_about": "Oni pamte izbore koje ste napravili, da ih ne morate ponovo raditi na ovom uređaju. Očisti moje postavke ih uklanja.",
+  "ws_ck_layout_films": "Da ste vidjeli kratke filmove o rasporedima",
+  "ws_ck_layouts_waiting": "Rasporedi koje ste izradili, čuvani na ovom uređaju dok ih oblak ne dobije",
   "ws_ck_lead": "LynkOmni nikoga ne prati, pa nema trake s kolačićima. Ovdje je sve što LynkOmni čuva na vašem uređaju, i zašto.",
   "ws_ck_map": "Vaše boje karte, udaljenosti i odabir glasa",
   "ws_ck_map_areas": "Područja na karti koja ste nacrtali ili spremili za rad bez interneta",
   "ws_ck_map_mine": "Vaša mjesta i popisi na karti",
+  "ws_ck_map_wait": "Mjesta i područja koja ste promijenili na karti, čuvana na ovom uređaju dok ih oblak ne primi",
   "ws_ck_menu_pins": "Koje ste stavke prikvačili u dugim izbornicima",
   "ws_ck_menu_recent": "Prikazuju li izbornici što ste nedavno otvarali",
   "ws_ck_menu_seen": "Jeste li zatvorili obavijest o izbornicima od A do Ž i njezine točke",
@@ -1235,10 +1240,6 @@
   "ws_wo_title": "Oprema koja radi s LynkOmni",
   "ws_wo_used": "Koristi ga",
   "ws_year": "{price} godišnje",
-  "ws_yearly": "Godišnje",
-  "ws_ck_ad_places": "Mjesta koja ste spremili za svoje oglase",
-  "ws_ck_desk_waiting": "Rezervacije napravljene na vašem pultu, čuvane na ovom uređaju dok ih oblak ne dobije",
-  "ws_ck_layout_films": "Da ste vidjeli kratke filmove o rasporedima",
-  "ws_ck_layouts_waiting": "Rasporedi koje ste izradili, čuvani na ovom uređaju dok ih oblak ne dobije"
+  "ws_yearly": "Godišnje"
  }
 }

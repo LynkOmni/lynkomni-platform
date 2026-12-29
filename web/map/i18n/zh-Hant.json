@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a98280b518bc6cb3ac5962de3dd5dbea760bb62376e7518dd47d97b544b901d1",
+ "source_sha256": "378e1febd194c5ca0592e3c038ed1a9b799f374901179c9ae92c911dc8fa8de5",
  "texts": {
   "mp_a_booking": "預約",
   "mp_a_collection": "取貨",
@@ -108,6 +108,8 @@
   "mp_called": "當地名稱",
   "mp_changes": "轉彎：{n}",
   "mp_choose": "找不到路線。請選擇兩個不同的地點。",
+  "mp_cl_no": "這項修改未被接受。顯示的是上次被接受的版本。",
+  "mp_cl_theirs": "其他人先修改了 {name}。現在顯示的是對方的版本。",
   "mp_clock": "時差 {n}。",
   "mp_close": "關閉",
   "mp_co_diesel": "柴油",
