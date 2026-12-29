@@ -146,6 +146,7 @@ _WORD = re.compile(r"[^\W\d_]+")
 def _sum_in(text, known, allowed, decimal):
     """(value, unit) of what a model wrote between the braces: a clean sum, or one with its thousands marks, its currency or its own result
     after "=" still in it ("186,500 RWF - 142,000 RWF = 44,500 RWF"), which is worked out again. (None, "") when it is no such sum."""
+    text = rian.digits(text)
     v = rian.work_out(text, known, allowed)
     if v is not None:
         return v, ""

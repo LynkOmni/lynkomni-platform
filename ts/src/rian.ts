@@ -4,7 +4,7 @@
 import { RIAN } from "./rian.generated.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 /** Digits of any script as 0 to 9 (as ts/src/mapask.ts reads them; kept here so a page without the map does not carry it). */
-export const riDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0)!; let z = c; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && c - z < 9) z--; return c < 128 ? d : String((c - z) % 10); });
+export const riDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0)!; let z = c; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && c - z < 9) z--; return c < 128 ? d : String((c - z) % 10); }).replace(/\u066b/g, ".").replace(/\u066c/g, ",").replace(/(?<=[0-9])\$(?=[0-9]{2}(?![0-9]))/g, ".");
 
 const RIR = RIAN.crux, RN = /[0-9](?:[0-9.,\u0027’\u00a0\u202f ]*[0-9])?/g;
 export interface RiFrac { n: bigint; d: bigint }
@@ -66,10 +66,13 @@ export function riPassages(docs: readonly { name: string; text: string }[]): RiP
   return out.map(([doc, text], i) => ({ n: i + 1, doc, text }));
 }
 export const riOrdersIn = (text: string): boolean => { const t = text.toLowerCase().replace(/\s+/g, " "); return RIR.hidden_order_signs.some((s) => t.includes(s)); };
+const RI_MILLS = ((): string => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.]/g, "\\.")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
+/** An amount like KWD 90.000 stands in the text: ninety with three decimals to most, ninety thousand to some. */
+export const riInMills = (text: string): boolean => new RegExp(RI_MILLS, "u").test(riDigits(text));
 /** The decimal sign a text uses itself: 1.250.000, 90.000 and 12,5 show a comma; 1,250,000 and 12.5 a full stop. The default when it shows neither or both. */
-export const riHomeDecimal = (lang: string, country = ""): string => { const h = RIR.home_decimal, stop = (h.stop_in as Record<string, readonly string[]>)[lang]; return (h.comma as readonly string[]).includes(lang) && !stop?.includes(country) ? "," : "."; };
+export const riHomeDecimal = (lang: string, country = ""): string => { const h = RIR.home_decimal, stop = (h.stop_in as Record<string, readonly string[]>)[lang]; return (h.comma as readonly string[]).includes(lang) && !stop?.includes(country) || (h.comma_in as Record<string, readonly string[]>)[lang]?.includes(country) ? "," : "."; };
 export function riOwnDecimal(texts: readonly string[], base = "."): string {
-  const t = texts.map(riDigits).join("\n"), comma = /(?<![0-9.,])(?:[0-9]{1,3}(?:\.[0-9]{3}){2,}|[1-9][0-9]{0,2}\.000|[0-9]+(?:\.[0-9]{3})*,[0-9]{1,2})(?![.,]?[0-9])/.test(t), stop = /(?<![0-9.,])(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:,[0-9]{3})*\.[0-9]{1,2})(?![.,]?[0-9])/.test(t);
+  const t = texts.map(riDigits).join("\n").replace(new RegExp(RI_MILLS, "gu"), " "), comma = /(?<![0-9.,])(?:[0-9]{1,3}(?:\.[0-9]{3}){2,}|[1-9][0-9]{0,2}\.000|[0-9]+(?:\.[0-9]{3})*,[0-9]{1,2})(?![.,]?[0-9])/.test(t), stop = /(?<![0-9.,])(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:,[0-9]{3})*\.[0-9]{1,2})(?![.,]?[0-9])/.test(t);
   return comma === stop ? base : comma ? "," : ".";
 }
 /** 90.000 is 90 thousand to some and 90 to others: never guessed. */
