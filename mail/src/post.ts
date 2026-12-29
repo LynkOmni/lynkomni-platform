@@ -11,7 +11,7 @@ import { readIcs, type IcsFile } from "./ics.js";
 import { bookedLetter, bookLetter, type BookNews } from "./booking.js"; import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
 import type { Gone } from "./office.js"; import { moanIn } from "./doctor.js"; import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
-import { addressesIn, type Letter, type Trip } from "./letter.js";
+import { addressesIn, type Letter, type LetterRow, type Trip } from "./letter.js";
 import { htmlWords, readMail } from "./mime.js";
 import { isTicket, ticketsIn, withTicket, type HelpDesk } from "./ticket.js";
 import { clean, escapeText } from "./clean.js";
@@ -21,7 +21,7 @@ import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { REACTION, seenPart, whoGets } from "./small.js"; import { hex, randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
-import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
+import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
 export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown ? K : never]: T[K] extends (...a: infer A) => infer R ? (...a: A) => Promise<Awaited<R>> : never };
@@ -43,7 +43,7 @@ export interface World {
   /** The domains of the business's other services, whose alerts may be sent on by their kind. None: every alert arrives where it was written to. */
   alertsFrom?: string[];
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
-  /** Where the big mail services send their daily reports about who writes in our names. */ reports?: string;
+  /** Reads the words in a picture of a paper, for the look for leaks. */ eyes?(company: string, p: { bytes: Uint8Array; type: string }): Promise<string | null>; /** Where the big mail services send their daily reports about who writes in our names. */ reports?: string;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
   /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>; /** How many days the time machine of its plan goes back, 0 for none; null: a year. */ pastDays?(company: string): Promise<number | null>; /** Says to the store of the large files whether a case holds this mailbox. */ hold?(company: string, mailbox: string, on: boolean): Promise<void>;
   /** Tells the host that this mailbox has work to do now. */
@@ -275,7 +275,7 @@ export class PostRoom {
         const own = w.text || htmlWords(w.html), sig = w.signature === "" || secret && w.signature === undefined ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature, own); files.push(...(sig && !w.plain ? sig.files : []));
         const then = await wayOut(co, { from, name: me.name, to: w.to, cc: w.cc, subject: w.subject, words: own, files: files.map((f) => ({ name: f.name, inline: f.cid !== undefined, size: f.bytes.length })), all: addressesIn(w) });
         const feet = then.flatMap((d) => d.do === "footer" && !(w.quote?.text ?? "").includes(d.text.split("\n")[0]!) ? [d.text] : []), under = feet.length ? `<div style="margin-top:16px;font-size:12px;color:#5b6472;white-space:pre-wrap">${escapeText(feet.join("\n\n"))}</div>` : "";           // once in a conversation is enough
-        const stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse");
+        const leak = await this.leak(c, co, me, k, l), stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse") ?? (leak?.does === "stop" ? { do: "refuse" as const, text: `It holds something that may not leave the company (${kindsOf(leak.found)}).` } : undefined); if (leak?.does === "stop") await co.leaked(leak.found.map((f) => f.what), "stop", now);
         const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, foot = w.stop ? { text: `\n\n--\n${w.stop.why}\n${w.stop.stop}: ${w.stop.link}`, html: `<div style="margin-top:24px;font-size:12px;color:#5b6472">${escapeText(w.stop.why)} <a href="${escapeText(w.stop.link)}" style="color:#5b6472">${escapeText(w.stop.stop)}</a></div>` } : null, pageOf = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, under, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
         let asked: PollAsked | null = null; const outside = new Set<string>(); if (w.poll && !stop) {                // colleagues answer in the email itself, everybody else has links of their own
           const people = new Map<string, { address: string; name: string; inside: boolean }>(), named = new Map([...w.to, ...w.cc, ...w.bcc].map((p) => [plain(p.address), p.name])); if (addressesIn(w).some((a) => a !== from) && !this.w.site) throw new MailError("lock_no_link");
@@ -293,7 +293,7 @@ export class PostRoom {
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
         for (const a of addressesIn(w)) {
           const hidden = !seen.has(a); if (stop) { trips.push({ address: a, hidden, state: "refused", code: 550, words: `company_rule ${stop.text}` }); continue; } const ours = (await this.w.registry().companyOf(a)) !== null;
-          if (!ours) { far.push(a); trips.push({ address: a, hidden, state: "going" }); } else if (await this.knows(a)) { here.push(a); trips.push({ address: a, hidden, state: "there" }); } else trips.push({ address: a, hidden, state: "refused", code: 550, words: "There is no such address here." });
+          if (!ours) { far.push(a); trips.push({ address: a, hidden, state: "going" }); } else if (await this.knows(a)) { here.push(a); trips.push({ address: a, hidden, state: "there", locked: true }); } else trips.push({ address: a, hidden, state: "refused", code: 550, words: "There is no such address here." });
         }
         const together = asked ? here.filter((a) => !asked!.links.some((p) => p.address === a)) : here; if (together.length) { const r = await this.receive({ from, to: together, raw: go, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }      // people on the same system get it at once, without leaving the house
         if (asked) for (const p of asked.links) { if (stop) break; const mail = build(p.link); if ((await this.w.registry().companyOf(p.address)) === null) await this.w.send(c, { key: `post:${parcel.family}:${p.link.slice(0, 12)}`, mailbox: me.id, from, to: [p.address], raw: mail }); else if (here.includes(p.address)) { const r = await this.receive({ from, to: [p.address], raw: mail, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); } }
@@ -310,10 +310,15 @@ export class PostRoom {
       case "climb": return this.up(c, me.id, family, String(d["to"]), d["path"] as string[], String(d["wroteTo"] ?? ""), d["answered"] === true, now);
     }
   }
+  /** What may not simply leave: found when it was sent, and looked for again only when it wasn't. */
+  private async leak(c: string, co: Far<Company>, me: MailboxInfo, k: Keeper, l: LetterRow): Promise<LeakSeen | null> {
+    if (this.w.has && !await this.w.has(c, "stop_leaks")) return null; const rules = await co.leaks(); if (!rules.on) return null; const eyes = this.w.eyes;
+    const seen = await leakLook({ rules, ours: (await co.domains()).filter((d) => d.state === "on").map((d) => d.name), letter: l.letter, version: l.version, read: (key) => k.readFile(key), ...(eyes ? { eyes: (p) => eyes(c, p) } : {}) }); if (seen && seen !== l.letter.leak) await this.w.mailbox(c, me.id).leakKeep(l.id, seen); return seen;
+  }
   /** True when somebody has to look at this email first, or when it only waits for its hour now that nobody has to. */
   private async looksFirst(c: string, me: MailboxInfo, id: string, now: number): Promise<boolean> {
     const co = this.w.company(c), box = this.w.mailbox(c, me.id), l = await box.letter(id); if (!l || l.state === "asking") return true; if (l.state !== "waiting") return false; if (l.letter.passed) return (l.due ?? now) > now;                // its own job comes at that hour
-    const w = l.letter, then = await wayOutOf(co, me, w), groups = then.flatMap((d) => d.do === "check" ? [d.who] : []); if (!groups.length || then.some((d) => d.do === "refuse")) return (l.due ?? now) > now && !await box.goesFree(id, "", now);
+    const w = l.letter, then = await wayOutOf(co, me, w), groups = then.flatMap((d) => d.do === "check" ? [d.who] : []), leak = await this.leak(c, co, me, this.w.keeper(c, me.branch), l); if (leak?.does === "check") groups.push((await co.leaks()).who); if (leak?.does === "stop") return (l.due ?? now) > now; if (!groups.length || then.some((d) => d.do === "refuse")) return (l.due ?? now) > now && !await box.goesFree(id, "", now);
     const run = w.stop ? id.slice(0, id.lastIndexOf("-")) : "", x = await co.checkAsk({ id: `${me.id}.${run || `${id}.${l.version}`}`, mailbox: me.id, letter: id, many: run !== "", writer: await box.writerOf(id), subject: w.subject, groups }, now);
     if (!x || x.state === "yes") return !await box.goesFree(id, x?.by ?? "", now); const from = { name: w.name || me.name, address: plain(w.from) || me.address };
     if (x.state === "open") for (const p of x.people) if (!p.family) { const to = await co.mailbox(p.mailbox), family = await this.bringCheck(c, to, x.id, checkMail({ from, to: { name: to.name, address: to.address }, subject: x.subject }, `check.${(await sha256Hex(utf8(`${x.id} ${p.person}`))).slice(0, 32)}@${domainOf(me.address)}`, now), from.address, now); await co.checkMailed(x.id, p.person, family); }

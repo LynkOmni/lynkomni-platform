@@ -52,6 +52,8 @@ export class Shares {
   /** A part of the file, from one byte to another, so a player or a broken download can begin in the middle. */
   async *read(id: string, from = 0, to = Infinity): AsyncGenerator<Uint8Array> { const f = this.file(id); need(f?.whole, "file_unknown", id); const end = Math.min(to, f!.size - 1); for (let n = Math.floor(from / PIECE); n * PIECE <= end; n++) { const b = await this.blobs.get(this.at(id, n)); need(b, "file_missing", id); yield b!.subarray(Math.max(0, from - n * PIECE), Math.min(b!.length, end - n * PIECE + 1)); } }
 
+  /** A whole file of ordinary size, for the look for leaks. Nothing when it is larger than one can look into. */
+  async whole(id: string): Promise<Uint8Array | null> { const f = this.file(id); if (!f?.whole || f.size > 24 * 1024 * 1024) return null; const out = new Uint8Array(f.size); let at = 0; for await (const b of this.read(id)) { out.set(b, at); at += b.length; } return out; }
   /** Makes a link. The code is told once, here, and goes after the # of the address, so no server ever writes it down. */
   async link(files: string[], x: { now: number; days: number; password?: string; most?: number }): Promise<{ id: string; code: string; ends: number }> { need(files.length && files.length <= 100, "nothing"); for (const f of files) need(this.file(f), "file_unknown", f); return this.make("file", files, x, {}, ""); }
   /** A door through which anybody with the link can put files into this mailbox. */

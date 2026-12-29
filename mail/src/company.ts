@@ -3,7 +3,7 @@
 import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
-import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
+import type { LeakDay, LeakRules } from "./leaks.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
@@ -11,7 +11,7 @@ import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward } from "./deeds.js";
 import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
-import { Smarts, type SmartState } from "./smart.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report } from "./house.js";
+import { Smarts, type SmartState } from "./smart.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report, type LineRule } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
 export type MailboxKind = "person" | "shared" | "desk" | "machine";
@@ -484,6 +484,15 @@ export class Company {
   caseTicket(id: string, who: string, digest: string, ends: number, hunt: Hunt): void { this.cases.ticket(id, who, digest, ends, hunt); }
   caseTicketOf(id: string, who: string, digest: string, now: number): Hunt | null { return this.cases.ticketOf(id, who, digest, now); }
   heldFor(mailbox: string, now: number): Span[] { return this.cases.heldFor(mailbox, now); }
+  leaks(): LeakRules & { at: number } { return this.house.leaks(); }
+  setLeaks(x: LeakRules, now: number): void { for (const p of x.who) need(this.person(p)?.state === "on", "person_unknown", p); this.house.setLeaks(x, now); }
+  leaked(what: string[], did: string, now: number): void { this.house.leaked(what, did, now); }
+  leakDays(from: number): LeakDay[] { return this.house.leakDays(from); }
+  lines(domains: string[]): Record<string, boolean> { return this.house.lines(domains); }
+  linesSeen(l: { domain: string; locked: boolean }[], now: number): void { this.s.tx(() => { for (const x of l) this.house.lineSeen(x.domain, x.locked, now); }); }
+  openLines(): { domain: string; at: number }[] { return this.house.openLines(); }
+  lineRule(): LineRule { return this.house.lineRule(); }
+  setLineRule(x: LineRule): void { this.house.setLineRule(x); }
   flows(): Flow[] { return this.house.flows(); }
   saveFlow(f: Flow): void { this.house.saveFlow(f, (a) => this.route(a).boxes.length > 0); }
   dropFlow(id: string): void { this.house.dropFlow(id); }

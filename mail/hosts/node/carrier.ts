@@ -50,6 +50,7 @@ export interface CarrierOptions { name: string; dns: Dns; port?: number; /** Onl
 const kind = (code: number): Answer["how"] => code >= 200 && code < 300 ? "there" : code >= 500 ? "never" : "later";
 
 export class SmtpCarrier implements Carrier {
+  readonly locks = true;
   constructor(private o: CarrierOptions) {}
   /** The machines that take mail for a domain, best first. */
   private async machines(domain: string): Promise<{ host: string; ip: string }[] | "nobody" | "unreachable"> {
@@ -74,18 +75,18 @@ export class SmtpCarrier implements Carrier {
     try {
       const hi = await t.hear(); if (hi.code !== 220) return { said: all({ ...hi, code: hi.code >= 500 ? 450 : hi.code }), next: true };      // this machine doesn't want us now: another may
       const hello = async (): Promise<string[] | null> => { const e = await t.ask(`EHLO ${this.o.name}`); if (e.code === 250) return e.words.toUpperCase().split(" "); return (await t.ask(`HELO ${this.o.name}`)).code === 250 ? [] : null; };
-      let can = await hello(); if (!can) return { said: all({ code: 450, words: "hello_refused" }), next: true }; const must = this.o.mustLock?.(l.domain) ?? false;
+      let can = await hello(); if (!can) return { said: all({ code: 450, words: "hello_refused" }), next: true }; const must = l.must || (this.o.mustLock?.(l.domain) ?? false); let on = false;
       if (can.includes("STARTTLS") && !plainly && (await t.ask("STARTTLS")).code === 220) {
-        try { await t.lock(x.host, must); } catch (e) { t.end(); if (must) throw e; return this.talk(x, l, to, raw, body, true); }                  // a lock that jams is not a reason to lose an email, unless that domain asks for one
+        try { await t.lock(x.host, must); on = true; } catch (e) { t.end(); if (must) throw e; return this.talk(x, l, to, raw, body, true); }                  // a lock that jams is not a reason to lose an email, unless that domain asks for one
         can = await hello(); if (!can) return { said: all({ code: 450, words: "hello_refused" }), next: true };
-      } else if (must) return { said: all({ code: 450, words: "no_lock" }), next: true };
+      } else if (must) return { said: all({ code: l.must ? 550 : 450, words: "no_lock" }), next: true };
       const wide = [l.from, ...to].some((a) => /[^\x00-\x7f]/.test(a)); if (wide && !can.includes("SMTPUTF8")) return { said: all({ code: 553, words: "This server can't read addresses in other alphabets" }), next: false };
       const most = Number(can[can.indexOf("SIZE") + 1]); if (can.includes("SIZE") && most > 0 && raw.length > most) return { said: all({ code: 552, words: `Too large for this server, which takes ${most} bytes` }), next: false };
       const from = await t.ask(`MAIL FROM:<${l.from}>${can.includes("SIZE") ? ` SIZE=${raw.length}` : ""}${can.includes("8BITMIME") && raw.some((b) => b > 127) ? " BODY=8BITMIME" : ""}${wide ? " SMTPUTF8" : ""}`); if (from.code !== 250) return { said: all(from), next: from.code < 500 };
       const said: Answer[] = [], yes: string[] = []; for (const a of to) { const r = await t.ask(`RCPT TO:<${a}>`); if (r.code >= 200 && r.code < 300) yes.push(a); else said.push({ address: a, how: kind(r.code), code: r.code, words: r.words }); }
       if (!yes.length) return { said, next: false };
       const d = await t.ask("DATA"); if (d.code !== 354) return { said: [...said, ...all(d).filter((a) => yes.includes(a.address))], next: d.code < 500 };
-      await t.pour(body); const end = await t.hear(); return { said: [...said, ...yes.map((address) => ({ address, how: kind(end.code), code: end.code, words: end.words }))], next: false };
+      await t.pour(body); const end = await t.hear(); return { said: [...said, ...yes.map((address) => ({ address, how: kind(end.code), code: end.code, words: end.words, locked: on }))], next: false };
     } finally { t.end(); }
   }
 }

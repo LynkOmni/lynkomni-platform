@@ -1,0 +1,43 @@
+/** AES as OpenPGP uses it (CFB, one block after the other). Browsers offer AES only in other ways, so the block itself is written out here; everything else is left to them. */
+const S = new Uint8Array(256), T = new Uint32Array(1024);
+{ let p = 1, q = 1; do { p ^= (p << 1) ^ (p & 0x80 ? 0x11b : 0); p &= 255; q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 255; if (q & 0x80) q ^= 0x09; const r = (n: number): number => ((q << n) | (q >> (8 - n))) & 255; S[p] = q ^ r(1) ^ r(2) ^ r(3) ^ r(4) ^ 0x63; } while (p !== 1); S[0] = 0x63;
+  for (let i = 0; i < 256; i++) { const s = S[i]!, d = ((s << 1) ^ (s & 0x80 ? 0x11b : 0)) & 255, w = ((d << 24) | (s << 16) | (s << 8) | (d ^ s)) >>> 0; for (let k = 0; k < 4; k++) T[k * 256 + i] = k ? ((w >>> (8 * k)) | (w << (32 - 8 * k))) >>> 0 : w; } }
+function grow(key: Uint8Array): Uint32Array {
+  const n = key.length / 4; if (n !== 4 && n !== 6 && n !== 8) throw new Error("aes_key"); const w = new Uint32Array(4 * (n + 7)), sub = (x: number): number => ((S[x >>> 24]! << 24) | (S[(x >>> 16) & 255]! << 16) | (S[(x >>> 8) & 255]! << 8) | S[x & 255]!) >>> 0; let c = 1;
+  for (let i = 0; i < w.length; i++) { if (i < n) { w[i] = (key[4 * i]! << 24) | (key[4 * i + 1]! << 16) | (key[4 * i + 2]! << 8) | key[4 * i + 3]!; continue; } let t = w[i - 1]!; if (i % n === 0) { t = (sub(((t << 8) | (t >>> 24)) >>> 0) ^ (c << 24)) >>> 0; c = ((c << 1) ^ (c & 0x80 ? 0x11b : 0)) & 255; } else if (n > 6 && i % n === 4) t = sub(t); w[i] = w[i - n]! ^ t; }
+  return w;
+}
+/** Locks or opens in one go; the first block of what comes before is all zeros, as OpenPGP wants it, unless `iv` says otherwise. */
+export function cfb(key: Uint8Array, data: Uint8Array, open: boolean, iv?: Uint8Array): Uint8Array<ArrayBuffer> {
+  const w = grow(key), last = w.length - 4, out = new Uint8Array(data.length), at = (b: Uint8Array, i: number): number => (((b[i] ?? 0) << 24) | ((b[i + 1] ?? 0) << 16) | ((b[i + 2] ?? 0) << 8) | (b[i + 3] ?? 0)) >>> 0; let p0 = iv ? at(iv, 0) : 0, p1 = iv ? at(iv, 4) : 0, p2 = iv ? at(iv, 8) : 0, p3 = iv ? at(iv, 12) : 0;
+  for (let o = 0; o < data.length; o += 16) {
+    let a = p0 ^ w[0]!, b = p1 ^ w[1]!, c = p2 ^ w[2]!, d = p3 ^ w[3]!, k = 4;
+    for (; k < last; k += 4) { const e = T[a >>> 24]! ^ T[256 + ((b >>> 16) & 255)]! ^ T[512 + ((c >>> 8) & 255)]! ^ T[768 + (d & 255)]! ^ w[k]!, f = T[b >>> 24]! ^ T[256 + ((c >>> 16) & 255)]! ^ T[512 + ((d >>> 8) & 255)]! ^ T[768 + (a & 255)]! ^ w[k + 1]!, g = T[c >>> 24]! ^ T[256 + ((d >>> 16) & 255)]! ^ T[512 + ((a >>> 8) & 255)]! ^ T[768 + (b & 255)]! ^ w[k + 2]!; d = T[d >>> 24]! ^ T[256 + ((a >>> 16) & 255)]! ^ T[512 + ((b >>> 8) & 255)]! ^ T[768 + (c & 255)]! ^ w[k + 3]!; a = e; b = f; c = g; }
+    const f = (x: number, y: number, z: number, u: number, r: number): number => ((S[x >>> 24]! << 24) | (S[(y >>> 16) & 255]! << 16) | (S[(z >>> 8) & 255]! << 8) | S[u & 255]!) ^ r, s = [f(a, b, c, d, w[k]!), f(b, c, d, a, w[k + 1]!), f(c, d, a, b, w[k + 2]!), f(d, a, b, c, w[k + 3]!)];
+    for (let i = 0; i < 4; i++) { const v = at(data, o + 4 * i), x = v ^ s[i]!; for (let j = 0; j < 4; j++) if (o + 4 * i + j < data.length) out[o + 4 * i + j] = x >>> (24 - 8 * j); const n = open ? v : x; if (i === 0) p0 = n; else if (i === 1) p1 = n; else if (i === 2) p2 = n; else p3 = n; }
+  }
+  return out;
+}
+// ---- OCB (RFC 7253), which newer OpenPGP programs use among themselves; here only to open and check
+type W = [number, number, number, number]; const I = new Uint8Array(256), U = new Uint32Array(1024);
+{ const m = (a: number, b: number): number => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = ((a << 1) ^ (a & 0x80 ? 0x11b : 0)) & 255; } return r; }; for (let i = 0; i < 256; i++) I[S[i]!] = i; for (let i = 0; i < 256; i++) { const s = I[i]!, w = ((m(s, 14) << 24) | (m(s, 9) << 16) | (m(s, 13) << 8) | m(s, 11)) >>> 0; for (let k = 0; k < 4; k++) U[k * 256 + i] = k ? ((w >>> (8 * k)) | (w << (32 - 8 * k))) >>> 0 : w; } }
+class Block {
+  private w: Uint32Array; private v: Uint32Array;
+  constructor(key: Uint8Array) { this.w = grow(key); const n = this.w.length, d = new Uint32Array(n); for (let i = 0; i < n; i += 4) for (let j = 0; j < 4; j++) { const x = this.w[n - 4 - i + j]!; d[i + j] = i === 0 || i === n - 4 ? x : U[S[x >>> 24]!]! ^ U[256 + S[(x >>> 16) & 255]!]! ^ U[512 + S[(x >>> 8) & 255]!]! ^ U[768 + S[x & 255]!]!; } this.v = d; }
+  on(x: W): W { const w = this.w, n = w.length - 4; let [a, b, c, d] = [x[0] ^ w[0]!, x[1] ^ w[1]!, x[2] ^ w[2]!, x[3] ^ w[3]!], k = 4; const r = (p: number, q: number, s: number, t: number): number => T[p >>> 24]! ^ T[256 + ((q >>> 16) & 255)]! ^ T[512 + ((s >>> 8) & 255)]! ^ T[768 + (t & 255)]!, z = (p: number, q: number, s: number, t: number): number => (S[p >>> 24]! << 24) | (S[(q >>> 16) & 255]! << 16) | (S[(s >>> 8) & 255]! << 8) | S[t & 255]!; for (; k < n; k += 4) [a, b, c, d] = [r(a, b, c, d) ^ w[k]!, r(b, c, d, a) ^ w[k + 1]!, r(c, d, a, b) ^ w[k + 2]!, r(d, a, b, c) ^ w[k + 3]!]; return [z(a, b, c, d) ^ w[k]!, z(b, c, d, a) ^ w[k + 1]!, z(c, d, a, b) ^ w[k + 2]!, z(d, a, b, c) ^ w[k + 3]!]; }
+  off(x: W): W { const w = this.v, n = w.length - 4; let [a, b, c, d] = [x[0] ^ w[0]!, x[1] ^ w[1]!, x[2] ^ w[2]!, x[3] ^ w[3]!], k = 4; const r = (p: number, q: number, s: number, t: number): number => U[p >>> 24]! ^ U[256 + ((q >>> 16) & 255)]! ^ U[512 + ((s >>> 8) & 255)]! ^ U[768 + (t & 255)]!, z = (p: number, q: number, s: number, t: number): number => (I[p >>> 24]! << 24) | (I[(q >>> 16) & 255]! << 16) | (I[(s >>> 8) & 255]! << 8) | I[t & 255]!; for (; k < n; k += 4) [a, b, c, d] = [r(a, d, c, b) ^ w[k]!, r(b, a, d, c) ^ w[k + 1]!, r(c, b, a, d) ^ w[k + 2]!, r(d, c, b, a) ^ w[k + 3]!]; return [z(a, d, c, b) ^ w[k]!, z(b, a, d, c) ^ w[k + 1]!, z(c, b, a, d) ^ w[k + 2]!, z(d, c, b, a) ^ w[k + 3]!]; }
+}
+const word = (b: Uint8Array, i: number): number => ((b[i] ?? 0) << 24) | ((b[i + 1] ?? 0) << 16) | ((b[i + 2] ?? 0) << 8) | (b[i + 3] ?? 0), four = (b: Uint8Array, i: number): W => [word(b, i), word(b, i + 4), word(b, i + 8), word(b, i + 12)], xor = (a: W, b: W): W => [a[0] ^ b[0], a[1] ^ b[1], a[2] ^ b[2], a[3] ^ b[3]], put = (b: Uint8Array, i: number, w: W): void => { for (let k = 0; k < 16 && i + k < b.length; k++) b[i + k] = w[k >> 2]! >>> (24 - 8 * (k & 3)); }, double = (a: W): W => [(a[0] << 1) | (a[1] >>> 31), (a[1] << 1) | (a[2] >>> 31), (a[2] << 1) | (a[3] >>> 31), (a[3] << 1) ^ (a[0] >>> 31 ? 0x87 : 0)], ntz = (i: number): number => 31 - Math.clz32(i & -i);
+/** One key, many pieces. `open` gives null when anything was changed. */
+export class Ocb {
+  private e: Block; private star: W; private cash: W; private l: W[] = [];
+  constructor(key: Uint8Array) { this.e = new Block(key); this.star = this.e.on([0, 0, 0, 0]); this.cash = double(this.star); this.l.push(double(this.cash)); }
+  private at(i: number): W { while (this.l.length <= i) this.l.push(double(this.l.at(-1)!)); return this.l[i]!; }
+  private beside(a: Uint8Array): W { let off: W = [0, 0, 0, 0], sum: W = [0, 0, 0, 0], i = 0; for (; (i + 1) * 16 <= a.length; i++) { off = xor(off, this.at(ntz(i + 1))); sum = xor(sum, this.e.on(xor(four(a, i * 16), off))); } if (i * 16 < a.length) { const r = new Uint8Array(16); r.set(a.subarray(i * 16)); r[a.length - i * 16] = 0x80; sum = xor(sum, this.e.on(xor(four(r, 0), xor(off, this.star)))); } return sum; }
+  open(nonce: Uint8Array, box: Uint8Array, beside: Uint8Array): Uint8Array | null {
+    const n = box.length - 16; if (n < 0 || nonce.length !== 15) return null; const c = box.subarray(0, n), out = new Uint8Array(n), first = new Uint8Array(16); first[0] = 1; first.set(nonce, 1); const low = first[15]! & 63; first[15]! &= 192; const top = this.e.on(four(first, 0)), long = [...top, top[0] ^ ((top[0] << 8) | (top[1] >>> 24)), top[1] ^ ((top[1] << 8) | (top[2] >>> 24))], s = low >> 5, t = low & 31, cut = (k: number): number => t ? (long[k]! << t) | (long[k + 1]! >>> (32 - t)) : long[k]!; let off: W = [cut(s), cut(s + 1), cut(s + 2), cut(s + 3)], sum: W = [0, 0, 0, 0], i = 0;
+    for (; (i + 1) * 16 <= n; i++) { off = xor(off, this.at(ntz(i + 1))); const p = xor(this.e.off(xor(four(c, i * 16), off)), off); put(out, i * 16, p); sum = xor(sum, p); }
+    if (i * 16 < n) { off = xor(off, this.star); const pad = new Uint8Array(16), r = new Uint8Array(16); put(pad, 0, this.e.on(off)); for (let k = i * 16; k < n; k++) r[k - i * 16] = out[k] = c[k]! ^ pad[k - i * 16]!; r[n - i * 16] = 0x80; sum = xor(sum, four(r, 0)); }
+    const tag = xor(this.e.on(xor(xor(sum, off), this.cash)), this.beside(beside)), said = four(box, n); return ((tag[0] ^ said[0]) | (tag[1] ^ said[1]) | (tag[2] ^ said[2]) | (tag[3] ^ said[3])) === 0 ? out : null;
+  }
+}

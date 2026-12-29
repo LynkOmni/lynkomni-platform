@@ -32,7 +32,7 @@ ${this.bad ? `<p class="note bad" id="lx_bad" role="alert">${this.h.i("warning")
   act(a: string, v: string, el: HTMLElement): boolean {
     if (!a.startsWith("lx_")) return false; const { t } = this.h, close = (): void => { this.h.pop(null); this.h.windows(); };
     switch (a) {
-      case "lx_open": { this.k = Number(el.closest<HTMLElement>(".win")?.dataset["k"] ?? 0); const d = this.h.draft(this.k); if (!d) return true; this.now = d.lock ? { ...d.lock } : { how: "code", days: 7, hint: "", set: false }; this.bad = ""; this.show = false; this.sheet(); return true; }
+      case "lx_open": { this.k = Number(el.dataset["win"] ?? el.closest<HTMLElement>(".win")?.dataset["k"] ?? 0); const d = this.h.draft(this.k); if (!d) return true; this.now = d.lock ? { ...d.lock } : { how: "code", days: 7, hint: "", set: false }; this.bad = ""; this.show = false; this.sheet(); return true; }
       case "lx_show": this.read(); this.show = !this.show; this.sheet(); this.h.root().querySelector<HTMLElement>("#lx_pass")?.focus(); return true;
       case "lx_on": { this.read(); this.bad = this.wrong(); if (this.bad) { this.sheet(); this.h.root().querySelector<HTMLElement>("#lx_pass")?.focus(); return true; } const d = this.h.draft(this.k); if (d) d.lock = { ...this.now, hint: this.now.how === "password" ? this.now.hint.trim() : "", set: this.now.how === "code" || this.now.set || !!this.now.password, say: lockWords(t) }; close(); this.h.toast(t("lx_done")); return true; }
       case "lx_off": { const d = this.h.draft(this.k); if (d) delete d.lock; close(); this.h.toast(t("lx_gone")); return true; }

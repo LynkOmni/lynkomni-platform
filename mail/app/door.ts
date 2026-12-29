@@ -3,7 +3,7 @@ import type { Invited } from "../src/diary.js";
 import type { FactCard } from "../src/card.js"; import type { Question } from "../src/letter.js"; import type { Money } from "../src/money.js"; import type { Reader } from "../src/merge.js";
 export interface Who { name: string; email: string }
 /** Where a sent email is for one person, and why it did not arrive. */
-export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; why: "" | "nobody" | "full" | "large" | "blocked" | "late" | "other" | "proof" | "spam" | "fast" | "rule"; at?: number; /** When they said they read it, and when it was taken back from them. */ seen?: number; back?: number; hidden?: boolean; words?: string }
+export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; why: "" | "nobody" | "full" | "large" | "blocked" | "late" | "other" | "proof" | "spam" | "fast" | "rule" | "lock"; /** Over an encrypted line, or an open one. */ locked?: boolean; at?: number; /** When they said they read it, and when it was taken back from them. */ seen?: number; back?: number; hidden?: boolean; words?: string }
 export interface FileChip { name: string; size: number; kind: "doc" | "picture" | "sheet" | "film" | "sound" | "program"; link?: string; /** It lies in the storage of the business too. */ kept?: { number: string; link: string }; type?: string; /** A picture that stands in the words has a name there. */ cid?: string; /** On its way up. */ going?: boolean; done?: number }
 export interface Way { locked: boolean | null; by: string; seals: string[]; spf: string; dkim: string; dmarc: string }
 /** Where an email stands on the ladder: the mailboxes that hold it from the bottom up, who did something with it, and whom the clock calls next. */

@@ -5,11 +5,11 @@ import type { Answer, Load, Outbox } from "./outbox.js";
 import type { Blobs } from "./store.js";
 import { sign, type Seal } from "./dkim.js";
 import { sha256Hex, utf8 } from "./bytes.js";
-import { domainOf } from "./address.js";
+import { domainOf } from "./address.js"; import { mustLine } from "./house.js";
 import { readMail } from "./mime.js";
 
 /** Takes one load to one place and says what happened to every person in it. */
-export interface Carrier { carry(l: Load, raw: Uint8Array): Promise<Answer[]> }
+export interface Carrier { /** It can be told to use a locked line only. */ readonly locks?: boolean; carry(l: Load, raw: Uint8Array): Promise<Answer[]> }
 export interface OfficeWorld { blobs: Blobs; carrier: Carrier; seals(company: string, domain: string): Promise<Seal[]>; outbox(company: string, lane: string): Far<Outbox>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; ready(company: string, lane: string): Promise<void>; wake(company: string, mailbox: string): Promise<void> }
 export type Gone = { address: string; code: number; words: string };
 export const laneOf = (mailbox: string): string => mailbox || "_team";
@@ -28,16 +28,16 @@ export class Office {
   async work(company: string, lane: string, now: number, most = 200): Promise<number> {
     const box = this.w.outbox(company, lane); let n = 0;
     while (n < most) {
-      const loads = await box.take(now); if (!loads.length) break;
+      const loads = await box.take(now); if (!loads.length) break; const rule = this.w.carrier.locks ? await this.w.company(company).lineRule() : null, seen = new Map<string, boolean>();
       await Promise.all(loads.map(async (l) => {
         let said: Answer[]; const later = (words: string): Answer[] => l.to.map((address) => ({ address, how: "later", code: 0, words }));
-        try { const raw = await this.w.blobs.get(l.raw); said = raw ? await this.w.carrier.carry(l, raw) : later("email_missing"); } catch (e) { said = later(e instanceof Error ? e.message : String(e)); }
-        const heard = new Set(said.map((a) => a.address)); await box.answered(l.out, [...said, ...later("no_answer").filter((a) => !heard.has(a.address))], now); n += l.to.length;
-      }));
+        try { const raw = await this.w.blobs.get(l.raw); said = raw ? await this.w.carrier.carry(rule && mustLine(rule, l.domain) ? { ...l, must: true } : l, raw) : later("email_missing"); } catch (e) { said = later(e instanceof Error ? e.message : String(e)); }
+        for (const a of said) if (a.locked !== undefined) seen.set(l.domain, a.locked); const heard = new Set(said.map((a) => a.address)); await box.answered(l.out, [...said, ...later("no_answer").filter((a) => !heard.has(a.address))], now); n += l.to.length;
+      })); if (seen.size) await this.w.company(company).linesSeen([...seen].map(([domain, locked]) => ({ domain, locked })), now);
     }
     for (let news = await box.toTell(); news.length; news = await box.toTell()) for (const t of news) {
       const family = /^(?:post|climb):([0-9a-f]{32})/.exec(t.key)?.[1];
-      if (family && t.mailbox) await this.w.mailbox(company, t.mailbox).news(family, t.news.map((x) => ({ address: x.address, state: x.state, code: x.code, words: x.words })), now), await this.w.wake(company, t.mailbox);
+      if (family && t.mailbox) await this.w.mailbox(company, t.mailbox).news(family, t.news.map((x) => ({ address: x.address, state: x.state, code: x.code, words: x.words, ...(x.locked === undefined ? {} : { locked: x.locked }) })), now), await this.w.wake(company, t.mailbox);
       await box.told({ out: t.out, news: t.news, over: t.over }, now);
     }
     for (let t = await box.tally(); t; t = await box.tally()) { await this.w.company(company).went(lane, t.rows, now); await box.tallied(t); }

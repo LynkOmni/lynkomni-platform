@@ -1,7 +1,7 @@
 /** One mailbox: one database, on Cloudflare or on a server. Every change happens whole or not at all, and everything that must happen
  * next (a copy up the ladder, an automatic answer, an alert) is written down in the same moment as the email itself, as a job. So a
  * machine that stops half way loses nothing and does nothing twice. */
-import type { RoomUse } from "./meet.js"; import { openTimes, type Hours, type Side as Free, type Taken as Busy } from "./suits.js"; import { bookLetter, Books, bookWho, soonAt, type Booked, type BookNews, type BookPage, type BookRow, type BookSeen } from "./booking.js";
+import type { LeakSeen } from "./leaks.js"; import type { RoomUse } from "./meet.js"; import { openTimes, type Hours, type Side as Free, type Taken as Busy } from "./suits.js"; import { bookLetter, Books, bookWho, soonAt, type Booked, type BookNews, type BookPage, type BookRow, type BookSeen } from "./booking.js";
 import type { CameBack } from "./doctor.js"; import type { OnPaper } from "./paper.js";
 import type { Turn } from "./turn.js";
 import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken } from "./joint.js"; import type { Change as Piece, Writer } from "./together.js"; import { notHeld, type Found, type Hunt, type Span } from "./cases.js"; import { Past, PAST_STEP, type Back, type Change, type Lost, type Was } from "./past.js"; import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
@@ -104,7 +104,7 @@ const SHAPE = [[
   "ALTER TABLE messages ADD COLUMN tab TEXT NOT NULL DEFAULT 'main'", "ALTER TABLE known ADD COLUMN opened INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN liked INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN first INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN tab TEXT NOT NULL DEFAULT ''",
   "UPDATE messages SET tab = 'updates' WHERE mine = 0 AND json_extract(info, '$.machine') IN ('auto', 'bulk', 'list')", "INSERT INTO lists (place, thread, pin, at, unread) SELECT 't:' || (SELECT m.tab FROM messages m WHERE m.thread = l.thread AND m.place = 'inbox' ORDER BY m.n DESC LIMIT 1), thread, pin, at, unread FROM lists l WHERE place = 'inbox'",
   "CREATE TABLE searches (id TEXT PRIMARY KEY, name TEXT NOT NULL, q TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE quick (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX files_name ON files (name)",
- ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP, JOINT_STEP];
+ ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP, JOINT_STEP, ["ALTER TABLE trips ADD COLUMN line INTEGER"]];
 /** How an inbox is laid out: in tabs, with the people who matter first, or as one plain list. */
 export type Sorted = "tabs" | "first" | "plain";
 export interface Quick { id: string; name: string; /** What it does, one after the other. */ does: QuickDo[] }
@@ -892,6 +892,8 @@ export class Mailbox {
     });
   }
   // ---- somebody looks at it before it leaves
+  /** What the look for leaks found; the letter itself stays the version it is. */
+  leakKeep(id: string, seen: LeakSeen): void { this.s.tx(() => { const l = this.letter(id); if (l && l.version === seen.v) this.s.run("UPDATE letters SET data = ? WHERE id = ?", JSON.stringify({ ...l.letter, leak: seen }), id); }); }
   writerOf(id: string): string { return one<{ who: string }>(this.s, "SELECT who FROM letters WHERE id = ?", id)?.who ?? ""; }
   private relet(id: string, state: LetterState, letter: Letter, now: number, due: number | null): void { this.s.run("UPDATE letters SET state = ?, due = ?, changed = ?, data = ? WHERE id = ?", state, due, now, JSON.stringify(letter), id); }
   /** It waits until somebody has looked. False when the writer took it back in this moment. */
@@ -923,7 +925,7 @@ export class Mailbox {
   }
   private trip(family: string, t: Trip, now: number): boolean {
     const old = one<{ state: string }>(this.s, "SELECT state FROM trips WHERE family = ? AND address = ?", family, t.address); if (old && (old.state === "there" && t.state !== "refused" || old.state === "refused" || t.state === "going" && old.state !== "going")) return false;
-    this.s.run("INSERT INTO trips (family, address, hidden, state, code, words, at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (family, address) DO UPDATE SET state = excluded.state, code = excluded.code, words = excluded.words, at = excluded.at", family, t.address, t.hidden ? 1 : 0, t.state, t.code ?? 0, (t.words ?? "").slice(0, 500), now); return old?.state !== t.state;
+    this.s.run("INSERT INTO trips (family, address, hidden, state, code, words, at, line) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (family, address) DO UPDATE SET state = excluded.state, code = excluded.code, words = excluded.words, at = excluded.at, line = coalesce(excluded.line, line)", family, t.address, t.hidden ? 1 : 0, t.state, t.code ?? 0, (t.words ?? "").slice(0, 500), now, t.locked === undefined ? null : t.locked ? 1 : 0); return old?.state !== t.state;
   }
   /** The questions to ask before this draft goes. The words for "attached" come from the app, in the reader's languages. */
   ask(id: string, x: { ours: string[]; fileWords?: string[] }): Question[] {
@@ -958,7 +960,7 @@ export class Mailbox {
     });
   }
   /** Where an email went, person by person. Hidden people (Bcc) are only ever shown here, to its sender. */
-  trips(family: string): Trip[] { return this.s.all<Row>("SELECT address, hidden, state, code, words, at, seen, back FROM trips WHERE family = ? ORDER BY hidden, address", family).map((r) => ({ address: r["address"] as string, hidden: r["hidden"] === 1, state: r["state"] as Trip["state"], code: r["code"] as number, words: r["words"] as string, at: r["at"] as number, ...(r["seen"] ? { seen: r["seen"] as number } : {}), ...(r["back"] ? { back: r["back"] as number } : {}) })); }
+  trips(family: string): Trip[] { return this.s.all<Row>("SELECT address, hidden, state, code, words, at, seen, back, line FROM trips WHERE family = ? ORDER BY hidden, address", family).map((r) => ({ address: r["address"] as string, hidden: r["hidden"] === 1, state: r["state"] as Trip["state"], code: r["code"] as number, words: r["words"] as string, at: r["at"] as number, ...(r["seen"] ? { seen: r["seen"] as number } : {}), ...(r["back"] ? { back: r["back"] as number } : {}), ...(r["line"] === null ? {} : { locked: r["line"] === 1 }) })); }
 
   // ---- reactions, "I have read it", and taking an email back ------------------------------------------------------------------------------------
   /** A small answer from outside or from a colleague. Only from a proven sender, and only for an email that is here; anything else stays an ordinary email. */

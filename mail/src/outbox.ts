@@ -6,9 +6,9 @@ import { domainOf } from "./address.js"; import { causeOf, type Cause } from "./
 
 export interface Out { key: string; mailbox: string; from: string; to: string[]; raw: string; size: number }
 /** handed: a sending service took it and will tell us later what became of it; `ref` is the name it gave the email. */
-export interface Answer { address: string; how: "there" | "later" | "never" | "handed"; code: number; words: string; ref?: string }
-export interface Load { out: number; key: string; from: string; raw: string; domain: string; to: string[] }
-export interface Told { out: number; key: string; mailbox: string; news: { address: string; state: "there" | "late" | "refused"; code: number; words: string }[]; over: boolean }
+export interface Answer { address: string; how: "there" | "later" | "never" | "handed"; code: number; words: string; ref?: string; /** Whether it went over a locked line; left out where nobody can know. */ locked?: boolean }
+export interface Load { out: number; key: string; from: string; raw: string; domain: string; to: string[]; /** Only over a locked line, or not at all. */ must?: boolean }
+export interface Told { out: number; key: string; mailbox: string; news: { address: string; state: "there" | "late" | "refused"; code: number; words: string; locked?: boolean }[]; over: boolean }
 export const GIVE_UP = 5 * 86_400_000, LATE = 4 * 3_600_000, HELD = 15 * 60_000;
 const SHAPE = [[
   "CREATE TABLE outs (n INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE, mailbox TEXT NOT NULL, sender TEXT NOT NULL, raw TEXT NOT NULL, size INTEGER NOT NULL, made INTEGER NOT NULL, over INTEGER)",
@@ -17,7 +17,7 @@ const SHAPE = [[
   "CREATE INDEX goes_tell ON goes (out) WHERE state != told AND state != 'open' AND state != 'handed'",
   "CREATE INDEX goes_ref ON goes (ref) WHERE ref != ''",
   "CREATE INDEX outs_over ON outs (over) WHERE over IS NOT NULL",
-], ["CREATE TABLE sums (day INTEGER NOT NULL, domain TEXT NOT NULL, cause TEXT NOT NULL, n INTEGER NOT NULL, words TEXT NOT NULL, fresh INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (day, domain, cause)) WITHOUT ROWID", "CREATE INDEX sums_fresh ON sums (day) WHERE fresh = 1", "CREATE INDEX goes_late ON goes (domain) WHERE state = 'open' AND told != ''", "CREATE TABLE sums_late (one INTEGER PRIMARY KEY CHECK (one = 1), was TEXT NOT NULL)"]];
+], ["CREATE TABLE sums (day INTEGER NOT NULL, domain TEXT NOT NULL, cause TEXT NOT NULL, n INTEGER NOT NULL, words TEXT NOT NULL, fresh INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (day, domain, cause)) WITHOUT ROWID", "CREATE INDEX sums_fresh ON sums (day) WHERE fresh = 1", "CREATE INDEX goes_late ON goes (domain) WHERE state = 'open' AND told != ''", "CREATE TABLE sums_late (one INTEGER PRIMARY KEY CHECK (one = 1), was TEXT NOT NULL)"], ["ALTER TABLE goes ADD COLUMN line INTEGER"]];
 export class Outbox {
   constructor(private s: Sql) { shape(s, "outbox", SHAPE); }
   has(key: string): boolean { return one(this.s, "SELECT 1 FROM outs WHERE key = ?", key) !== undefined; }
@@ -46,7 +46,7 @@ export class Outbox {
       for (const a of said) {
         const g = one<{ tries: number; state: string }>(this.s, "SELECT tries, state FROM goes WHERE out = ? AND address = ?", out, a.address); if (!g || g.state !== "open") continue;
         const wait = [1, 2, 5, 15, 30, 90, 180][g.tries] ?? 240, over = a.how === "later" && now + wait * 60_000 > made + GIVE_UP, state = a.how === "there" || a.how === "handed" ? a.how : a.how === "never" || over ? "refused" : "open";
-        this.s.run("UPDATE goes SET state = ?, tries = tries + 1, due = ?, code = ?, words = ?, ref = ? WHERE out = ? AND address = ?", state, now + wait * 60_000, a.code, a.words.replace(/[\x00-\x1f\x7f]+/g, " ").slice(0, 500), (a.ref ?? "").slice(0, 300), out, a.address);
+        this.s.run("UPDATE goes SET state = ?, tries = tries + 1, due = ?, code = ?, words = ?, ref = ?, line = ? WHERE out = ? AND address = ?", state, now + wait * 60_000, a.code, a.words.replace(/[\x00-\x1f\x7f]+/g, " ").slice(0, 500), (a.ref ?? "").slice(0, 300), a.locked === undefined ? null : a.locked ? 1 : 0, out, a.address);
         if (state === "open" && now - made > LATE) this.s.run("UPDATE goes SET told = CASE WHEN told = '' THEN 'say_late' ELSE told END WHERE out = ? AND address = ?", out, a.address);
       }
     });
@@ -61,7 +61,7 @@ export class Outbox {
     const ids = this.s.all<{ out: number }>("SELECT DISTINCT out FROM goes WHERE (state != told AND state != 'open' AND state != 'handed') OR told = 'say_late' ORDER BY out LIMIT ?", most);
     return ids.map(({ out }) => {
       const o = one<{ key: string; mailbox: string }>(this.s, "SELECT key, mailbox FROM outs WHERE n = ?", out)!;
-      const news = this.s.all<{ address: string; state: string; code: number; words: string }>("SELECT address, state, code, words FROM goes WHERE out = ? AND ((state != told AND state != 'open' AND state != 'handed') OR told = 'say_late') ORDER BY address", out).map((g) => ({ address: g.address, state: g.state === "open" ? "late" as const : g.state as "there" | "refused", code: g.code, words: g.words }));
+      const news = this.s.all<{ address: string; state: string; code: number; words: string; line: number | null }>("SELECT address, state, code, words, line FROM goes WHERE out = ? AND ((state != told AND state != 'open' AND state != 'handed') OR told = 'say_late') ORDER BY address", out).map((g) => ({ address: g.address, state: g.state === "open" ? "late" as const : g.state as "there" | "refused", code: g.code, words: g.words, ...(g.line === null ? {} : { locked: g.line === 1 }) }));
       return { out, ...o, news, over: one(this.s, "SELECT 1 FROM goes WHERE out = ? AND state IN ('open', 'handed')", out) === undefined };
     });
   }

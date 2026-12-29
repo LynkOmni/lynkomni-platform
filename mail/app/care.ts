@@ -29,7 +29,7 @@ export function asksOf(l: Question[], t: T, answers: boolean): { asks: string[];
   const b = (x = ""): string => `<bdi dir="ltr">${esc(x)}</bdi>`, asks: string[] = []; let say = "";
   for (const q of l) switch (q.ask) {
     case "money": asks.push(t("qs_money", { x: b(q.near) })); break; case "fake_answer": asks.push(t("qs_fake_answer")); break; case "look_alike": asks.push(t("qs_look_alike", { a: b(q.address), b: b(q.near) })); break; case "other_for_name": asks.push(t("qs_other_for_name", { a: b(q.address), b: b(q.near) })); break;
-    case "outside": if (!answers) asks.push(q.count === 1 ? t("qs_outside", { a: b(q.address) }) : t("qs_outside_n", { n: q.count ?? 0 })); break; case "reply_all": asks.push(t("qs_reply_all", { n: q.count ?? 0 })); break; case "empty": asks.push(t("qs_empty")); break; case "subject_empty": asks.push(t("qs_subject")); break; case "file_forgotten": asks.push(t("qs_file")); break; case "first_time": say ||= t("qs_new", { x: b(q.address) });
+    case "outside": if (!answers) asks.push(q.count === 1 ? t("qs_outside", { a: b(q.address) }) : t("qs_outside_n", { n: q.count ?? 0 })); break; case "reply_all": asks.push(t("qs_reply_all", { n: q.count ?? 0 })); break; case "open_line": asks.push(q.count === 1 ? t("qs_open_line", { a: b(q.address) }) : t("qs_open_line_n", { n: q.count ?? 0, a: b(q.address) })); break; case "empty": asks.push(t("qs_empty")); break; case "subject_empty": asks.push(t("qs_subject")); break; case "file_forgotten": asks.push(t("qs_file")); break; case "first_time": say ||= t("qs_new", { x: b(q.address) });
   }
   return { asks, say };
 }
