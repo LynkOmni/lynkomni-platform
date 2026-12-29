@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0sUE5CP5n5guyaqdTBa8SKOoqFd8h7ycRarIr2JTwSM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DJn3xWZJbKqUJICi/p07c1HfczYBRyP0I66xzxO7oqA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -765,14 +765,14 @@ body { margin: 0; min-height: 100vh; }
 .vs-sheet dl, .vs-three { display: grid; gap: 6px; margin: 0; } .vs-sheet dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-block-end: 1px solid var(--border-subtle); } .vs-sheet dt { min-inline-size: 0; overflow-wrap: anywhere; } .vs-sheet dd { margin: 0; font-weight: 600; } .vs-sheet .vs-sum { font-weight: 700; }
 .vs-sheet button { margin: 0; min-block-size: 48px; inline-size: auto; padding: 8px 16px; overflow-wrap: anywhere; } .vs-state { display: inline-flex; align-items: center; gap: 6px; min-inline-size: 0; overflow-wrap: anywhere; } .vs-state .ic { flex: none; inline-size: 18px; block-size: 18px; }
 .vs .kg-row, .kg-asks .kg-row { margin: 0; }
-.vs-wall { flex: 1; display: grid; align-content: center; gap: 12px; min-block-size: 0; } .vs-wall h3, .vs-wall p { margin: 0; overflow-wrap: anywhere; } .vs-wall h3 { font: 700 23px/1.3 var(--font-heading); }
+.vs-wall { flex: 1 0 auto; display: grid; align-content: center; gap: 10px; } .vs-wall h3, .vs-wall p { margin: 0; overflow-wrap: anywhere; } .vs-wall h3 { font: 700 23px/1.3 var(--font-heading); }
 .vs-need { font-size: 16px; color: var(--text-secondary); } .vs-tag { display: inline-block; padding: 2px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); color: var(--text-primary); }
-.vs-big { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 30px/1.2 var(--font-heading); } .vs-big .ic { flex: none; inline-size: 34px; block-size: 34px; } .vs-yes { color: var(--status-success-text); } .vs-clock { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; } .vs-clock .ic { flex: none; inline-size: 24px; block-size: 24px; }
-.vs-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .vs-three div { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); } .vs-three dt { overflow-wrap: anywhere; } .vs-three dd { margin: 0; font: 700 26px/1.2 var(--font-heading); }
-.vs-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; } .vs-names li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 6px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); } .vs-names strong { min-inline-size: 0; overflow-wrap: anywhere; }
+.vs-big { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 26px/1.2 var(--font-heading); } .vs-big .ic { flex: none; inline-size: 34px; block-size: 34px; } .vs-yes { color: var(--status-success-text); } .vs-clock { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; } .vs-clock .ic { flex: none; inline-size: 24px; block-size: 24px; }
+.vs-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .vs-three div { display: grid; gap: 0; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); } .vs-three dt { overflow-wrap: anywhere; } .vs-three dd { margin: 0; font: 700 22px/1.2 var(--font-heading); }
+.vs-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vs-col, 140px)), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; } .vs-names li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 6px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); } .vs-names strong { min-inline-size: 0; overflow-wrap: anywhere; }
 .vs-rows { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .vs-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: baseline; font-size: 19px; } .vs-rows .vs-who { min-inline-size: 0; font-weight: 600; overflow-wrap: anywhere; } .vs-rows small { font-size: 15px; color: var(--text-secondary); } .vs-track { grid-column: 1 / -1; block-size: 12px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .vs-bar { display: block; block-size: 100%; background: var(--brand-ink); border-radius: var(--radius-pill); }
 .vs-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 15px; color: var(--text-secondary); } .vs-foot .ic { flex: none; inline-size: 18px; block-size: 18px; }
-.vs-night { gap: 8px; } .vs-night .vs-rows { gap: 6px; } .vs-night .vs-foot { font-size: 14px; }
+.vs-keys { --vs-col: 190px; } .vs-night { gap: 6px; } .vs-night h3 { font-size: 20px; } .vs-night .vs-need, .vs-night .vs-rows li { font-size: 16px; } .vs-night .vs-track { block-size: 10px; } .vs-night .vs-rows { gap: 6px; } .vs-night .vs-foot { font-size: 14px; }
 /* the booth's second buttons (ts/src/voteview.ts) on LynkKiosk */
 .kiosk .vt-card .secondary { min-block-size: 48px; margin: 0; padding: 8px 16px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 15px var(--font-body); overflow-wrap: anywhere; }
 
@@ -18215,11 +18215,11 @@ function vsNightHtml(n, title, L) {
     const { t, esc, num } = L, all = n.in >= n.places;
     return `<div class="vs-wall vs-night" data-wait-area data-shape="list"><h3 dir="auto">${esc(title)}</h3><p class="vs-need"><strong class="vs-tag">${esc(t("vs_not_final"))}</strong> <span>${esc(t("vs_places", { n: num(n.in), all: num(n.places) }))}</span></p>
     ${n.rows.length ? `<ol class="vs-rows" data-order="fixed" data-why="time_size">${n.rows.map((r) => `<li><span class="vs-who" dir="auto">${esc(r.name)}</span><b>${esc(L.pct(r.bp))}</b><small>${esc(num(r.votes))}</small><span class="vs-track">${vsBar(r.bp)}</span></li>`).join("")}</ol>` : ""}
-    <p class="vs-foot"><span>${esc(t("vs_blank"))}: ${esc(num(n.blank))}</span>${n.at === null ? "" : `<span>${esc(t("vs_at", { time: L.time(n.at) }))}</span>`}${n.small ? `<span>${esc(t("vs_small"))}</span>` : ""}${all ? `<span>${esc(t("vs_all_in"))}</span>` : ""}</p></div>`;
+    <p class="vs-foot"><span>${esc(t("vs_blank"))}: ${esc(num(n.blank))}</span>${n.at === null ? "" : `<span>${esc(t("vs_at", { time: L.time(n.at) }))}</span>`}${n.small && !all ? `<span>${esc(t("vs_small"))}</span>` : ""}${all ? `<span>${esc(t("vs_all_in"))}</span>` : ""}</p></div>`;
 }
 function vsKeysHtml(k, L) {
     const { t, esc, num } = L;
-    return `<div class="vs-wall" data-wait-area data-shape="list"><h3>${esc(t("vs_keys"))}</h3><p class="vs-need">${esc(t("vs_keys_how"))}</p><ul class="vs-names" data-order="alpha">${k.done.map((x) => `<li data-label="${esc(x.name)}"><strong dir="auto">${esc(x.name)}</strong><span class="vs-state">${x.ok ? L.icon("ui-check") : L.icon("ui-clock")}<span>${esc(t(x.ok ? "vs_part" : "vs_waiting"))}</span></span></li>`).join("")}</ul>${k.ready ? noticeHtml(t, { level: "success", text: t("vs_ready", { n: num(k.needed), all: num(k.all) }) }) : ""}</div>`;
+    return `<div class="vs-wall vs-keys" data-wait-area data-shape="list"><h3>${esc(t("vs_keys"))}</h3><p class="vs-need">${esc(t("vs_keys_how"))}</p><ul class="vs-names" data-order="alpha">${k.done.map((x) => `<li data-label="${esc(x.name)}"><strong dir="auto">${esc(x.name)}</strong><span class="vs-state">${x.ok ? L.icon("ui-check") : L.icon("ui-clock")}<span>${esc(t(x.ok ? "vs_part" : "vs_waiting"))}</span></span></li>`).join("")}</ul>${k.ready ? noticeHtml(t, { level: "success", text: t("vs_ready", { n: num(k.needed), all: num(k.all) }) }) : ""}</div>`;
 }
 
 // ---- ts/src/votewall.js
@@ -18246,7 +18246,7 @@ class VoteWall {
         const n = this.sheets.sheets.length;
         if (n >= 6)
             return;
-        const small = n === 5, rows = small ? [1, 1, 0] : [187 + n * 13, 154 + n * 9, 61 + n * 4], cast = rows.reduce((a, b) => a + b, small ? 0 : 9);
+        const small = n === 2, rows = small ? [1, 1, 0] : [187 + n * 13, 154 + n * 9, 61 + n * 4], cast = rows.reduce((a, b) => a + b, small ? 0 : 9);
         const r = this.sheets.write(VW_HEAD, { place: `P${n + 1}`, letIn: cast, cast, rows: ["Lee", "Mora", "Okoro"].map((name, i) => ({ name, votes: rows[i] })), blank: small ? 0 : 7, aside: small ? 0 : 2 });
         if (r.id)
             this.sheets.finish(VW_HEAD, r.id);

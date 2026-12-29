@@ -29,7 +29,7 @@ test("the sheet: a refusal needs its reason and never stops it", () => {
 });
 test("the wall: a secret chamber vote shows no names; results night is never final; no key part is shown", () => {
   let now = 0; const W = new VoteWall(() => now); W.sample("chamber", "Roof"); let h = W.html("chamber", "", L); assert.match(h, /vs_voted 5 8/); assert.ok(!h.includes("vs_yes"), "nothing of the result before the end"); now = 60_000; h = W.html("chamber", "", L); assert.match(h, /vs_passed/); assert.ok(!h.includes("Ana"));
-  const N = new VoteWall(() => now); N.sample("chamber-names", "Roof"); assert.match(N.html("chamber", "", L), /Ana/); N.sample("night-all", ""); h = N.html("night", "Night", L); assert.match(h, /vs_not_final/); assert.match(h, /vs_small/); assert.match(h, /vs_all_in/); assert.ok(!/P\d/.test(h));
-  // 5 places: Lee 187 × 5 + 13 × (0+1+2+3+4) = 1,065, and 1 of the last small place = 1,066
-  assert.match(h, /1066/); N.sample("keys", ""); assert.ok(!N.html("keys", "", L).includes("vs_ready")); N.sample("keys-ready", ""); assert.match(N.html("keys", "", L), /vs_ready 3 5/);
+  const N = new VoteWall(() => now); N.sample("chamber-names", "Roof"); assert.match(N.html("chamber", "", L), /Ana/); N.sample("night-all", ""); h = N.html("night", "Night", L); assert.match(h, /vs_not_final/); assert.match(h, /vs_all_in/); assert.ok(!/P\d/.test(h));
+  // 5 places: Lee 187 × 5 + 13 × (0+1+3+4+5) = 1,104, and 1 of the small place = 1,105
+  assert.match(h, /1105/); const E = new VoteWall(() => now); E.sample("night", ""); assert.match(E.html("night", "Night", L), /vs_small/); N.sample("keys", ""); assert.ok(!N.html("keys", "", L).includes("vs_ready")); N.sample("keys-ready", ""); assert.match(N.html("keys", "", L), /vs_ready 3 5/);
 });

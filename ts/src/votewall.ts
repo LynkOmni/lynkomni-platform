@@ -13,9 +13,9 @@ export class VoteWall {
   open(title: string, named: boolean): void { this.next = 0; for (let i = 0; i < 8; i++) this.chamber.seat(String(i), true); this.chamber.open("0", title, "simple", 60, named); }
   say(what: VsSay): void { if (this.chamber.say(String(this.next), what).ok) this.next = Math.min(7, this.next + 1); }
   close(): void { this.chamber.close("0"); }
-  /** One more place finished its sheet; the last one has too few ballots to be shown alone. */
+  /** One more place finished its sheet; the third one has too few ballots to be shown alone. */
   arrive(): void {
-    const n = this.sheets.sheets.length; if (n >= 6) return; const small = n === 5, rows = small ? [1, 1, 0] : [187 + n * 13, 154 + n * 9, 61 + n * 4], cast = rows.reduce((a, b) => a + b, small ? 0 : 9);
+    const n = this.sheets.sheets.length; if (n >= 6) return; const small = n === 2, rows = small ? [1, 1, 0] : [187 + n * 13, 154 + n * 9, 61 + n * 4], cast = rows.reduce((a, b) => a + b, small ? 0 : 9);
     const r = this.sheets.write(VW_HEAD, { place: `P${n + 1}`, letIn: cast, cast, rows: ["Lee", "Mora", "Okoro"].map((name, i) => ({ name, votes: rows[i]! })), blank: small ? 0 : 7, aside: small ? 0 : 2 }); if (r.id) this.sheets.finish(VW_HEAD, r.id);
   }
   part(): void { this.given = Math.min(5, this.given + 1); }
