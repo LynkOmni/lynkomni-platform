@@ -31,7 +31,7 @@ test("the way to a job: over real roads by each way, nothing where no road goes,
   // one road of 6,000 m: 60 minutes on foot at the register's walking pace of 5 km/h would be 72; the engine's own pace decides, so the test compares with it
   const net = new MpNet([{ id: 1, at: [0, 30_000_000] }, { id: 2, at: [0, 30_054_000] }, { id: 3, at: [500_000, 30_000_000] }], [{ id: "r", a: 1, b: 2, m: 6_000, kind: "street" }]), home = { lat: 0, lon: 30_000_000 }, job = { lat: 0, lon: 30_054_000 };
   const l = jobWay(net, home, job, 0); assert.deepEqual(l.map((x) => x.way), [...JOBS.links.ways]);
-  for (const x of l) { const r = net.route({ from: 1, to: 2, mode: x.way, at: 0 }); if (!r.ok) throw new Error(r.why); assert.equal(x.minutes, Math.ceil(r.s / 60)); } assert.ok(l[0]!.minutes > l[3]!.minutes);
+  for (const x of l) { const r = net.route({ from: 1, to: 2, mode: x.way, at: 0 }); if (!r.ok) throw new Error(r.why); assert.equal(x.minutes, Math.ceil(r.s / 60)); } assert.ok(l[0]!.minutes > l[3]!.minutes); assert.deepEqual([l[0]!.line[0], l[0]!.line.at(-1)], [[0, 30_000_000], [0, 30_054_000]]);
   assert.deepEqual(jobWay(net, home, { lat: 500_000, lon: 30_000_000 }, 0), []); assert.deepEqual(jobWay(net, home, { lat: 0, lon: 30_100_000 }, 0), []); assert.deepEqual(jobWay(net, home, home, 0).map((x) => x.minutes), [1, 1, 1, 1]);
 });
 test("the calendar file holds the exact hour, folds long lines by bytes and escapes what the standard asks", () => {

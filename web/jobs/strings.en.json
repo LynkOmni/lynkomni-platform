@@ -267,5 +267,9 @@
  "jo_go_car": "Car",
  "jo_go_min": "About {n} minutes",
  "jo_sign": "Sign this version",
- "jo_signed": "You signed."
+ "jo_signed": "You signed.",
+ "jo_map": "Where they are",
+ "jo_map_show": "Show the map",
+ "jo_map_hide": "Hide the map",
+ "jo_map_all": "Show all"
 }

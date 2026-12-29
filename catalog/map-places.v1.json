@@ -295,7 +295,10 @@
     "groups",
     "near_me"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/jobsmap.ts"
+   ]
   },
   "essential-map": {
    "service": "lynkessential",

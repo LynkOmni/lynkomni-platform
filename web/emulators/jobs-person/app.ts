@@ -19,14 +19,17 @@ import { jobSample, jobSampleOffer, JB_ME } from "../../../ts/src/jobsample.js";
 import type { JbSample } from "../../../ts/src/jobsample.js";
 import { jobsMeAct, jobsMeHtml, jobsMeInput, jobsMeOnline, newJmState } from "../../../ts/src/jobsme.js";
 import type { JmLook } from "../../../ts/src/jobsme.js";
-import { MpNet } from "../../../ts/src/mapnet.js";
+import { mwCountry, mwLand } from "../../../ts/src/mapworld.js";
+import { JobMap } from "../../../ts/src/jobsmap.js";
 import { jobCalendar, jobCalendarKeep, jobWay } from "../../../ts/src/jobsway.js";
+import type { JyTime } from "../../../ts/src/jobsway.js";
+import type { JbJob, JbKind } from "../../../ts/src/jobslive.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ReportHost } from "../../../ts/src/reportform.js";
 
 declare const DATA: Build & { jobsShareBp: number };
-const STAGES = ["find", "job_open", "apply_missing", "work_abroad", "applications", "interview_time", "interview_set", "offer", "offer_letter", "not_chosen", "work", "passport", "profile", "profile_help", "no_profile", "waits_offline"] as const;
+const STAGES = ["find", "jobs_map", "job_open", "apply_missing", "work_abroad", "applications", "interview_time", "interview_set", "offer", "offer_letter", "not_chosen", "work", "passport", "profile", "profile_help", "no_profile", "waits_offline"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "find", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -46,11 +49,12 @@ function amounts(): { currency: string; amt: (cents: number) => number } {
 let X: JbSample;
 /** The offer letters signed on this sample page. */
 const SIGNED = new Set<string>();
-const HOME = { lat: 1_000_000, lon: 1_000_000 };
-/** The sample's few roads, invented like its jobs: from the person's home to the bakery, on to the shop, and out to Northgate. */
-const ROADS = new MpNet([{ id: 1, at: [1_000_000, 1_000_000] }, { id: 2, at: [1_012_000, 1_004_000] }, { id: 3, at: [1_012_000, 1_009_000] }, { id: 4, at: [1_030_000, 992_000] }, { id: 5, at: [970_000, 1_010_000] }, { id: 6, at: [940_000, 1_045_000] }],
-  [{ id: "home", a: 1, b: 2, kind: "street" }, { id: "oven", a: 2, b: 3, kind: "street" }, { id: "shop", a: 2, b: 4, kind: "street" }, { id: "south", a: 1, b: 5, kind: "main" }, { id: "north", a: 5, b: 6, kind: "main" }]);
+const HOME = { lat: -1_301_250, lon: 36_830_680 };
 const ST = newJmState(JB_ME);   // one state for the page's whole life: the trail puts its places back into it
+/** Real streets of LynkMap's sample city around the sample home. The way to a job is worked out once for each job. */
+const WAYS = new Map<string, JyTime[]>();
+const ways = (j: JbJob): JyTime[] => { const me = X.S.profile(JB_ME)?.spot; if (!me || !j.spot || j.where === "remote") return []; const k = `${j.id}/${me.lat}/${me.lon}`, had = WAYS.get(k); if (had) return had; const l = jobWay(mwLand().city().net, me, j.spot, NOW()); WAYS.set(k, l); return l; };
+const MAP = new JobMap({ t: (k, v) => t(k, v), look: () => look(), H: () => X.H, S: () => X.S, person: JB_ME, ways, now: () => ({ find: { words: ST.q, ...(ST.kind ? { kinds: [ST.kind as JbKind] } : {}), remote: ST.remote }, only: ST.only, open: ST.open, way: ST.way }) });
 function sample(): void { const a = amounts(); X = jobSample({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, spot: HOME }); }
 const names = (type: "region" | "language", c: string): string => { try { return new Intl.DisplayNames([W.htmlLang()], { type }).of(c) ?? c; } catch { return c; } };
 const ahead = (): number => { const d = new Date(), at = (z: string): number => Date.parse(`${d.toLocaleString("sv", { timeZone: z }).replace(" ", "T")}Z`); return Math.round((at(C.pack().tz) - at("UTC")) / 1000); };
@@ -58,7 +62,7 @@ const REPORT = new ReportHost({ look: () => ({ t, esc, lang: W.htmlLang(), when:
 const look = (): JmLook => ({ t, esc, lang: W.htmlLang(), online: S.online, money: (m, cur) => C.money(m, cur), date: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)),
   when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(n),
   chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code,
-  way: (j) => { const me = X.S.profile(JB_ME)?.spot; return me && j.spot && j.where !== "remote" ? jobWay(ROADS, me, j.spot, NOW()) : []; },
+  way: ways, map: { any: () => MAP.any(), list: () => MAP.list.html(), way: () => MAP.one.html() },
   calendar: (i) => { const m = X.H.meets.find((y) => y.id === i), j = m && X.H.job(X.H.app(m.app)!.job); if (m && j && m.picked !== null) jobCalendarKeep(jobCalendar({ ref: `interview-${i}`, title: `${j.title}, ${X.H.org(j.org)!.name}`, ...m.times[m.picked]! }, NOW())); },
   letter: { state: (o) => (SIGNED.has(o) ? "signed" : "waits"), sign: (o) => { SIGNED.add(o); return { ok: true }; } }, report: (id) => REPORT.isOpen(id) ? REPORT.html(false) : "" });
 
@@ -86,11 +90,12 @@ function act(a: string): void {
   if (REPORT.act(a)) { draw(); return; }
   if (a.startsWith("jo:report:")) { const j = X.H.job(a.slice(10)); if (j) REPORT.start({ kind: "job", ref: j.id, label: j.title, owner: j.org, lang: "en" }); draw(); return; }
   if (a === "jo:back" && ST.open && TRAIL?.canBack()) { TRAIL.back(); return; }
+  if (a.startsWith("jo:spot:")) (ST.open ? MAP.one : MAP.list).pressed(a.slice(8).split("+"));
   if (jobsMeAct(look(), X, ST, a)) draw();
 }
 function stage(k: Stage): void {
   S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); SIGNED.clear(); sample(); Object.assign(ST, newJmState(JB_ME)); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
-  if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
+  if (k === "jobs_map") ST.map = true; if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
   if (k === "applications" || k === "not_chosen" || k === "interview_time" || k === "interview_set" || k === "offer" || k === "offer_letter") ST.tab = "apps"; if (k === "interview_time" || k === "interview_set") ST.open = job("Shop"); if (k === "interview_set") { const m = X.H.meets.find((y) => !y.off && X.H.app(y.app)!.person === JB_ME); if (m) X.H.pick(JB_ME, m.id, 0); } if (k === "not_chosen") ST.open = job("Van");
   if (k === "offer" || k === "offer_letter") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); } if (k === "offer_letter") jobsMeAct(L, X, ST, `jo:letter:${X.H.offers.at(-1)?.id ?? ""}`);
   if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
@@ -103,7 +108,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => stage((STAGES as readonly string[]).includes(k) ? (k as Stage) : "find"));
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; sample(); panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; mwCountry(() => (C.pack().sample ? "" : C.pack().code)); sample(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   const typed = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("jo:") && jobsMeInput(ST, k, i.value, i.checked) && e.type === "change") draw(); };

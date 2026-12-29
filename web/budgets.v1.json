@@ -566,8 +566,8 @@
   "jobs-person": {
    "first_tap": "[data-act^=\"jo:job:\"]",
    "root": "#screen",
-   "file_kb": 1980,
-   "file_kb_reason": "New in build section 8B (LynkJobs): the same shared parts and languages as the public help page, with LynkJobs' own words, and LynkMap's road engine for the way to a job. A real app downloads one language at a time."
+   "file_kb": 2950,
+   "file_kb_reason": "New in build section 8B (LynkJobs): the same shared parts and languages as the public help page, with LynkJobs' own words, and LynkMap in full for jobs nearby and the way to a job (MAP, one map everywhere: the frame with the world, its towns and the sample streets is about 940 KB once for each page). A real app downloads one language at a time."
   }
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
+ "source_sha256": "039fe227c779deffd6909ad83e658948a6fdbd8f08a0e0e6d17664377df0b254",
  "texts": {
   "jo_title": "İşler",
   "jo_tab_find": "Bul",
@@ -274,6 +274,10 @@
   "jo_go_car": "Araba",
   "jo_go_min": "Yaklaşık {n} dakika",
   "jo_sign": "Bu sürümü imzala",
-  "jo_signed": "İmzaladınız."
+  "jo_signed": "İmzaladınız.",
+  "jo_map": "Nerede bulunuyorlar",
+  "jo_map_show": "Haritayı göster",
+  "jo_map_hide": "Haritayı gizle",
+  "jo_map_all": "Tümünü göster"
  }
 }

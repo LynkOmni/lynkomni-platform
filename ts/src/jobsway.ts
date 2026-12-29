@@ -3,18 +3,19 @@
  *  line is ever shown as a travel time. */
 import { JOBS } from "./jobs.generated.js";
 import type { JbSpot } from "./jobslive.js";
+import type { LocPlace } from "./location.js";
 import type { MpNet } from "./mapnet.js";
 
 export type JyWay = (typeof JOBS.links.ways)[number];
-export interface JyTime { way: JyWay; minutes: number }
+export interface JyTime { way: JyWay; minutes: number; /** Every point of the way, from door to door, for the map. */ line: LocPlace[] }
 /** Metres from a door to its nearest crossing that still count as beside the road; they are walked at a metre a second. */
 const JY_DOOR = 1_000;
 
-export function jobWay(net: Pick<MpNet, "nearest" | "route">, home: JbSpot, job: JbSpot, at: number): JyTime[] {
+export function jobWay(net: Pick<MpNet, "nearest" | "route" | "line">, home: JbSpot, job: JbSpot, at: number): JyTime[] {
   return JOBS.links.ways.flatMap((way) => {
     const a = net.nearest([home.lat, home.lon], way), b = net.nearest([job.lat, job.lon], way); if (!a || !b || a.m > JY_DOOR || b.m > JY_DOOR) return [];
-    const r = a.node === b.node ? { ok: true as const, s: 0 } : net.route({ from: a.node, to: b.node, mode: way, at }); if (!r.ok) return [];
-    const minutes = Math.max(1, Math.ceil((r.s + a.m + b.m) / 60)); return minutes > JOBS.links.travel_most_minutes ? [] : [{ way, minutes }];
+    const r = a.node === b.node ? { ok: true as const, s: 0, legs: [] } : net.route({ from: a.node, to: b.node, mode: way, at }); if (!r.ok) return [];
+    const minutes = Math.max(1, Math.ceil((r.s + a.m + b.m) / 60)); return minutes > JOBS.links.travel_most_minutes ? [] : [{ way, minutes, line: [[home.lat, home.lon], ...r.legs.flatMap((l) => net.line(l)), [job.lat, job.lon]] }];
   });
 }
 

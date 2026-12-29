@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
+ "source_sha256": "039fe227c779deffd6909ad83e658948a6fdbd8f08a0e0e6d17664377df0b254",
  "texts": {
   "jo_title": "চাকরি",
   "jo_tab_find": "খুঁজুন",
@@ -274,6 +274,10 @@
   "jo_go_car": "গাড়ি",
   "jo_go_min": "প্রায় {n} মিনিট",
   "jo_sign": "এই সংস্করণে স্বাক্ষর করুন",
-  "jo_signed": "আপনি স্বাক্ষর করেছেন।"
+  "jo_signed": "আপনি স্বাক্ষর করেছেন।",
+  "jo_map": "সেগুলো কোথায়",
+  "jo_map_show": "মানচিত্র দেখান",
+  "jo_map_hide": "মানচিত্র লুকান",
+  "jo_map_all": "সব দেখান"
  }
 }

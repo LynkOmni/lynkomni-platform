@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
+ "source_sha256": "039fe227c779deffd6909ad83e658948a6fdbd8f08a0e0e6d17664377df0b254",
  "texts": {
   "jo_title": "일자리",
   "jo_tab_find": "찾기",
@@ -274,6 +274,10 @@
   "jo_go_car": "자동차",
   "jo_go_min": "약 {n}분",
   "jo_sign": "이 버전에 서명",
-  "jo_signed": "서명하셨습니다."
+  "jo_signed": "서명하셨습니다.",
+  "jo_map": "집들의 위치",
+  "jo_map_show": "지도 보기",
+  "jo_map_hide": "지도 숨기기",
+  "jo_map_all": "모두 보기"
  }
 }
