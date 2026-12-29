@@ -4819,7 +4819,7 @@
      "token": "class FileKeys"
     }
    ],
-   "done_when": "The installer brings llama.cpp and whisper.cpp with their licences, keeps the keys in the computer's own key store and encrypts shop.db (core/devicedb.py), and one real computer of each kind has passed the trial.",
+   "done_when": "The installer brings llama.cpp with its licence, keeps the keys in the computer's own key store and encrypts shop.db (core/devicedb.py), and one real computer of each kind has passed the trial.",
    "blocks_note": "LynkRian on a business's own computer only"
   }
  ],
