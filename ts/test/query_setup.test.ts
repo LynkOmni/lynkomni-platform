@@ -360,3 +360,7 @@ test("the new figures answer questions and can stand in a report", () => {
   const { v } = make(); for (const [id, x] of [["seldom", "gluten free bread"], ["far", "/easter"], ["rules", "3/31"]] as const) { v.page = "home"; v.act(`ask:${id}`); assert.ok(v.draw().split('class="qv-ans"')[1]!.split("</div>")[0]!.includes(x), id); }
   v["parts"] = ["seldom", "clash", "rules", "web", "share"]; v.page = "report"; const h = v.draw(); for (const x of ["gluten free bread", "/order", "Kigali", "/easter", W["qy_sz_nopic"]!]) assert.ok(h.includes(x), x); assert.doesNotMatch(h, /undefined/);
 });
+test("a month's report shows the new parts as they were at its end, an older one leaves them out, and today's pages stay today's", () => {
+  const { v, w } = make(), d = w.drafts.find((x) => x.kind === "own_report")!; v.act(`dropen:${d.id}`); v["parts"] = ["seldom", "web", "rules"]; let h = v.draw(); assert.ok(h.includes("old bread")); for (const x of ["gluten free bread", "/easter", "3/31"]) assert.ok(!h.includes(x), x);
+  v.page = "ranks"; assert.ok(v.draw().includes("gluten free bread")); delete d.figs![w.site]!.end; v.act(`dropen:${d.id}`); v["parts"] = ["seldom", "health"]; h = v.draw(); assert.ok(!h.includes("old bread") && !h.includes("gluten free bread"));
+});

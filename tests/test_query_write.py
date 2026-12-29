@@ -82,9 +82,10 @@ class Logs(Base):
         for w, day, x, shows in (("rye", "2026-12-20", 50, 10), ("rye", "2026-12-31", 31, 10), ("rye", "2027-01-01", 10, 10), ("roll", "2026-11-02", 80, 99), ("bun", "2027-01-01", 20, 5)): run("insert or ignore into qy_word values('m',?,?,1)", (S, w)); run("insert into qy_place values('m',?,?,'phone',?,?,?,1)", (S, w, day, x, shows))
         jan = 1798761600                                                                                       # 1 January 2027, 00:00 in UTC
         for ended, health in ((jan - 9 * Q.DAY, 61), (jan - 1, 74), (jan, 90)): run("insert into qy_run(owner, site, began, ended, most, health) values('m',?,1,?,9,?)", (S, ended, health))
-        want = {"visits": 16, "sources": [["search", 11], ["social", 5]], "pages": [["/rye", 11], ["/", 5]], "places": [["rye", 31], ["bun", None], ["roll", 80]], "health": 74}
+        want = {"visits": 16, "sources": [["search", 11], ["social", 5]], "pages": [["/rye", 11], ["/", 5]], "places": [["rye", 31], ["bun", None], ["roll", 80]], "health": 74, "end": {"web": None, "chances": {"clash": [], "seldom": []}, "rules": [{"part": "", "how": "say", "words": "Rye", "pages": 4, "broken": 1, "shown": ["/x"]}]}}
+        run("insert into qy_rule(id, owner, site, part, how, words, at, seen) values(7,'m',?,'','say','Rye',0,1)", (S,)); [run("insert into qy_rulehit values('m',?,7,?,?)", (S, f"https://{S}/{x}", int(x == "x"))) for x in "abcx"]
         self.go("sheet", name="Hill", note="", parts=["visits"], monthly=True); a = Q.QueryAutomations(self.p, self.q); a.own_reports("m", {}, jan + 7200); d = next(x for x in self.q.draft_cards("m", 9) if x["month"] == "2026-12" and x["kind"] == "own_report"); self.assertEqual(d["figs"], {S: want})
-        run("update qy_visit set visits=99"); self.assertEqual(next(x for x in self.q.draft_cards("m", 9) if x["id"] == d["id"])["figs"], {S: want}, "what comes later changes no old report")
+        run("update qy_visit set visits=99"); run("update qy_rulehit set broken=1"); self.assertEqual(next(x for x in self.q.draft_cards("m", 9) if x["id"] == d["id"])["figs"], {S: want}, "what comes later changes no old report")
         run("delete from qy_visit"); self.assertIsNone(self.q.keep.month_figures("m", S, "2026-12")["visits"], "nothing counted is no data, not zero")
 
 
