@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -18,6 +18,7 @@
   "rn_change": "Cambiar",
   "rn_change_note": "Todo lo que sigue a esta pregunta desaparecerá.",
   "rn_checked": "Cada cifra comprobada",
+  "rn_ck_calendar": "Calendario",
   "rn_ck_earlier": "Una respuesta anterior de este chat",
   "rn_ck_none": "No aparece en sus palabras, archivos ni registros",
   "rn_cmp": "Comparar dos documentos",

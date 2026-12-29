@@ -344,7 +344,7 @@ export class RianView {
   /** How the figures of an answer were checked; one tap looks every one of them up again (improvement 18, "Check this"). */
   private figures(i: number, icon: string, word: string, cls: string): string { return `<button type="button" class="rn-fig ${cls}" data-act="rn:where:${i}" aria-expanded="${this.looked === i}">${this.ic(icon)}<span>${this.h.t(word)}</span>${this.ic("ui-chevron-down")}</button>`; }
   private whereHtml(i: number): string {
-    const t = this.h.t, q = this.chat.turns[i - 1]?.text ?? "", name = (n: string): string => (n === "you" ? t("rn_crux_q") : n === "earlier" ? t("rn_ck_earlier") : n);
+    const t = this.h.t, q = this.chat.turns[i - 1]?.text ?? "", name = (n: string): string => (n === "you" ? t("rn_crux_q") : n === "earlier" ? t("rn_ck_earlier") : n === "calendar" ? t("rn_ck_calendar") : n);
     return `<section class="rn-card" aria-label="${esc(t("rn_figures_from"))}"><p class="rn-lab">${esc(t("rn_figures_from"))}</p><dl class="rn-where">${rhWhere(this.chat, i, this.recordsOf(q)).map((w) => `<div><dt>${esc(this.h.number(w.value))}</dt><dd dir="auto">${w.name !== undefined ? `<strong>${esc(name(w.name))}</strong> ${esc(w.line!)}` : w.sum !== undefined ? `<strong>${esc(t("rn_how_worked"))}</strong> ${esc(w.sum.replace(/[0-9]+(?:\.[0-9]+)?/g, (m) => this.h.number(m)).replace(/\*/g, "\u00d7").replace(/\//g, "\u00f7"))}` : `${this.ic("ui-warning")}${esc(t("rn_ck_none"))}`}</dd></div>`).join("")}</dl></section>`;
   }
   private draftHtml(): string {

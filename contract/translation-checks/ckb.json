@@ -1,0 +1,19 @@
+{
+ "lang": "ckb",
+ "packs": {
+  "rian": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "f73d8425e7a98ffb4b2d2890ff6e97cbbdce597ac82c42260b8b13f90405db28",
+   "retranslated": 11,
+   "texts": 400
+  }
+ }
+}

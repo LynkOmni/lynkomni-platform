@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -18,6 +18,7 @@
   "rn_change": "Suiga",
   "rn_change_note": "O le a alu mea uma i tua atu o lenei fesili.",
   "rn_checked": "Ua siakiina numera uma",
+  "rn_ck_calendar": "Kalena",
   "rn_ck_earlier": "Se tali muamua i lenei talanoaga",
   "rn_ck_none": "E lē o iai i au upu, faila po o faʻamaumauga",
   "rn_cmp": "Faatusatusa pepa e lua",

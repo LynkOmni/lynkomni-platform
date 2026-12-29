@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Ongeraho dosiye",
   "rn_agreed": "Igerageza {n} ritandukanye ryemeranyije, rimwe muri yo ryitondewe.",
@@ -18,6 +18,7 @@
   "rn_change": "Hindura",
   "rn_change_note": "Ibiri nyuma y'iki kibazo byose bizavaho.",
   "rn_checked": "Buri mubare wagenzuwe",
+  "rn_ck_calendar": "Kalendari",
   "rn_ck_earlier": "Igisubizo cya mbere muri iki kiganiro",
   "rn_ck_none": "Ntaho biri mu magambo yawe, mu madosiye cyangwa mu nyandiko zawe",
   "rn_cmp": "Gereranya inyandiko ebyiri",

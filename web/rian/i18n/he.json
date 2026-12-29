@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "הוספת קובץ",
   "rn_agreed": "{n} ניסיונות נפרדים הסכימו, אחד מהם קפדני.",
@@ -18,6 +18,7 @@
   "rn_change": "שינוי",
   "rn_change_note": "כל מה שאחרי השאלה הזאת יימחק.",
   "rn_checked": "כל מספר נבדק",
+  "rn_ck_calendar": "לוח שנה",
   "rn_ck_earlier": "תשובה קודמת בצ'אט הזה",
   "rn_ck_none": "לא מופיע בדברים, בקבצים או ברשומות שלך",
   "rn_cmp": "השוואת שני מסמכים",

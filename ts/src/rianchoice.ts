@@ -101,7 +101,7 @@ export function rcFoundSum(value: RiFrac, amounts: readonly RiFrac[], asked: rea
 export function rcCheck(text: string, sources: readonly { name: string; text: string }[], subject: string, known: Readonly<Record<string, RiFrac>> = {}, decimal = "."): RcCheck {
   const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g, parts = sources.flatMap((s) => rcPercents(s.text, decimal)); let bad = false, given = false, end = -1; const worked: RiFrac[] = [], sums: [string, string][] = [];
   const has = (vs: readonly RiFrac[], v: RiFrac) => vs.some((x) => riSame(x, v)), mine = stands.filter((s) => s.name === "you").flatMap((s) => s.has), theirs = stands.filter((s) => s.name !== "you").flatMap((s) => s.has);
-  const look = sources.some((s) => !["you", "earlier", "answer"].includes(s.name)), yours = (vs: readonly RiFrac[]): boolean => look && vs.some((v) => has(mine, v) && !has(theirs, v) && !has(worked, v));
+  const look = sources.some((s) => !["you", "earlier", "answer", "calendar"].includes(s.name)), yours = (vs: readonly RiFrac[]): boolean => look && vs.some((v) => has(mine, v) && !has(theirs, v) && !has(worked, v));
   const show = text.replace(SUM, (m: string, s: string, at: number) => {
     const step = end >= 0 && text.slice(end, at).trim() === "=" && worked.length > 0, last = worked[worked.length - 1]; end = at + m.length; let r = rcSumIn(s, known, [...allowed, ...worked, ...parts], decimal);
     // the same sum written out once more, a step further ("= {{186500 - 18650}}"): good only when it comes to what was just worked out

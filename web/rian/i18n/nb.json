@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Legg til en fil",
   "rn_agreed": "{n} separate forsøk ga samme svar, ett av dem grundig.",
@@ -18,6 +18,7 @@
   "rn_change": "Vekslepenger",
   "rn_change_note": "Alt etter dette spørsmålet forsvinner.",
   "rn_checked": "Hvert tall er kontrollert",
+  "rn_ck_calendar": "Kalender",
   "rn_ck_earlier": "Et tidligere svar i denne chatten",
   "rn_ck_none": "Står ingen steder i ordene, filene eller opplysningene dine",
   "rn_cmp": "Sammenlign to dokumenter",

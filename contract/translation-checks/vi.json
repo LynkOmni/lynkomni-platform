@@ -1,0 +1,19 @@
+{
+ "lang": "vi",
+ "packs": {
+  "rian": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "3ab6814ba78a6381ef7bbba1bf4ceb935ceccbfe2445672560a9b80615c6ab1d",
+   "retranslated": 11,
+   "texts": 400
+  }
+ }
+}

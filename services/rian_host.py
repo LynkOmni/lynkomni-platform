@@ -12,7 +12,7 @@ for the business's own phones, tablets and tills over its own Wi-Fi, also with n
 - When it is off, removed or too busy the device simply uses its other ways (core/rian_choice.py): never a dead end.
 
 Needs a security review before real use (ledger: the attack testers also test this link)."""
-import base64, http.server, ipaddress, json, secrets, sqlite3, struct, threading, time, urllib.request, zlib
+import base64, datetime, http.server, ipaddress, json, secrets, sqlite3, struct, threading, time, urllib.request, zlib
 
 from core import rian, rian_chat, rian_choice
 from core.emulators import new_code
@@ -47,6 +47,14 @@ def _large(text):
     if len(raw) > MOST_JOB or not d.eof:
         raise ValueError("not a question")
     return json.loads(raw)
+
+
+def _a_day(x):
+    """The asking device's own day ("2026-12-29"), or None: the shop computer's clock may be wrong."""
+    try:
+        return x if isinstance(x, str) and datetime.date.fromisoformat(x).isoformat() == x else None
+    except ValueError:
+        return None
 
 
 def _minute():
@@ -234,7 +242,7 @@ class Host:
             read = self.records(me["role"], me["branch"], who, a["question"])
             p = dict(a["prompt"], messages=[dict(x) for x in a["prompt"]["messages"]])
             if read:
-                p["messages"][-1]["content"] = "Records:\n" + "\n".join(f"({r['name']}) {r['text']}" for r in read) + "\n\n" + p["messages"][-1]["content"] + rian_chat.notes(a["question"], [r["text"] for r in read])
+                p["messages"][-1]["content"] = "Records:\n" + "\n".join(f"({r['name']}) {r['text']}" for r in read) + "\n\n" + p["messages"][-1]["content"] + rian_chat.notes(a["question"], [r["text"] for r in read], _a_day(a.get("day")))
                 reply(last=False, records=read)                               # the device checks every figure against them
             found = Sorter(self.models[a["model"]], a["model"]).flags(a["question"], a.get("lang"))   # what the writer means, hints too, in the languages this model has passed
             if found:

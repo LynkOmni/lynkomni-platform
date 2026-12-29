@@ -1,5 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
-import * as R from "../src/rianchat.js"; import type { RcPlan } from "../src/rianchoice.js";
+import * as R from "../src/rianchat.js";
+import { rtmDays } from "../src/riancontract.js"; import type { RcPlan } from "../src/rianchoice.js";
 const V = JSON.parse(readFileSync(fileURLToPath(new URL("../../../contract/vectors/rian-chat.v1.json", import.meta.url)), "utf8"));
 test("whole chats agree step by step", () => {
   for (const [name, steps] of Object.entries(V.runs as Record<string, [unknown[], unknown, unknown][]>)) {
@@ -35,6 +36,14 @@ test("the model is told when no passage holds a word of the question", () => {
   for (const [c, want] of V.papers_asked) assert.deepEqual(R.rhAsked(c, 1, [{ name: "Today", text: V.papers_shop[0] }]), want);
   for (const [q, t, want] of V.standing) assert.deepEqual(R.rhStanding(q, t), want, q);
   for (const [q, t, want] of V.unnamed) assert.equal(R.rhUnnamed(q, t), want, q); assert.deepEqual(V.unnamed.map((x: unknown[]) => x[2]), [true, false, false, true, true, false, false, false, false]);
+});
+test("the days a question speaks of are counted by LynkOmni, and a wrong count is held back", () => {
+  for (const [q, want] of V.dates) assert.deepEqual(rtmDays(q, "2026-12-29"), want, q);
+  for (const [q, a, asks, want, where] of V.counted) {
+    const c = R.rhNew("c", "u", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); assert.deepEqual(R.rhPrompt(c, "English", V.counted_shop), asks, q);
+    R.rhWrite(c, a, "records", V.counted_shop); R.rhFinish(c, "records", "volt", "device", V.counted_shop); assert.deepEqual(c, want, q); assert.deepEqual(R.rhWhere(c, 1, V.counted_shop), where, q);
+  }
+  assert.deepEqual(V.counted.map((x: [string, string, unknown, { turns: { state: string }[] }]) => x[3].turns[1]!.state), ["done", "held", "done", "done", "done", "done", "done", "done"]);
 });
 test("a change by a percent is written out for the model, in either order of the sign", () => {
   for (const [q, want] of V.percent) assert.deepEqual(R.rhPercentNotes(q), want, q); assert.deepEqual(V.percent.map((x: [string, string[]]) => x[1].length), [1, 1, 1, 2, 1, 0, 0, 1]); assert.match(V.percent[0][1][0], /10% less is FIGURE \* 0\.9;/);

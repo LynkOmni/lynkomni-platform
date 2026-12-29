@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Engeza ifayela",
   "rn_agreed": "Imizamo ehlukene engu-{n} iyavumelana, omunye wayo ngowokucophelela.",
@@ -18,6 +18,7 @@
   "rn_change": "Shintsha",
   "rn_change_note": "Konke okulandela lo mbuzo kuzosuka.",
   "rn_checked": "Zonke izinombolo zihloliwe",
+  "rn_ck_calendar": "Ikhalenda",
   "rn_ck_earlier": "Impendulo yangaphambili kule ngxoxo",
   "rn_ck_none": "Ayikho ndawo emazwini akho, emafayeleni noma kumarekhodi akho",
   "rn_cmp": "Qhathanisa amadokhumenti amabili",

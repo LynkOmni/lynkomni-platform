@@ -6,7 +6,7 @@ import copy, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import rian_chat as C  # noqa: E402
+from core import rian_chat as C, rian_contract  # noqa: E402
 
 REC = [{"name": "Kivu Paper", "text": "Owes 230,000 RWF since 12 May."}]
 CHATS = {
@@ -87,11 +87,18 @@ def files():
     SHOP = ["order O-311 for Marta 312.00 EUR, delivered; order O-312 for Peter 240.00 EUR, cancelled; invoice INV-109 for Jean 31,000 RWF, paid"]
     papers = [[q, C.codes(q, SHOP), C.standing(q, SHOP), C.notes(q, SHOP)] for q in ("Is O-312 still open?", "is o312 open?", "What of inv 109?", "INV-999 paid?", "Peter owes 240 EUR on O-312?", "INV-1090?", "We sold 312.00 EUR")]
     percent = [[q, C.percent_notes(q)] for q in ("Sales went from 142,000 to 186,500. If they fall by 10% today, what are they?", "Fiyat %10 düşerse?", "Bei ikipanda asilimia 5?", "um 2,5 % oder 120% mehr", "10% 20 bags", "20 of 50 bags", "0% rate", "百分之10")]
+    CAFE = [{"name": "Today", "text": "order O-311 for Marta 126.00 EUR, delivered on 22 December; order O-312 for Peter 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; rent due on 2027-02-01"}]
+    counted = []
+    for q, a in (("In how many days does the order of Ines go out?", "It goes out in 5 days, on 3 January."), ("In how many days does the order of Ines go out?", "It goes out in 6 days."), ("How many days until 15 March 2027?", "15 March is 76 days away."), ("Combien de jours avant le 1er février ?", "Il reste 34 jours."),
+                 ("1月3日まであと何日ですか", "あと5日です。"), ("Je, siku ngapi hadi oda ya Ines?", "Siku 5."), ("What does Ines owe?", "95.00 EUR."), ("How many days are left of 29 December?", "None, it is today.")):
+        c = C.new_chat("c", "u", "2026-12-29"); C.say(c, q, "2026-12-29", True); asks = C.prompt(c, "English", CAFE); C.write(c, a, "records", CAFE); C.finish(c, "records", "volt", "device", CAFE)
+        counted.append([q, a, asks, c, C.where(c, 1, CAFE)])
+    dates = [[q, rian_contract.days_in(q, "2026-12-29")] for q in ("3 January", "January 3", "on March 20 bags", "le 3 janvier", "3. Januar", "1月3日", "2026年12月31日", "2027년 1월 3일", "1월 3일", "tarehe 3 Januari", "3 يناير", "1 July and 28 June", "May 5?", "you may 5 times", "30 February", "03/04/2027")]
     named = []
     for q, a in (("Is O-312 still open?", "Yes, it is still open."), ("Is O-312 still open?", "No, order O-312 for Peter was cancelled."), ("Is INV-999 paid?", "Yes."), ("Is O-312 worth 240 EUR?", "Yes, 240.00 EUR.")):
         c = C.new_chat("c", "u", "2026-12-29"); C.say(c, q, "2026-12-29", True); C.write(c, a, "ideas", [{"name": "Today", "text": SHOP[0]}]); C.finish(c, "ideas", "flex", "device", [{"name": "Today", "text": SHOP[0]}])
         named.append([c, C.asked_figures(c, 1, [{"name": "Today", "text": SHOP[0]}])])
-    cases = {"percent": percent, "papers": papers, "papers_asked": named, "papers_shop": SHOP, "standing": standing, "unnamed": unnamed, "circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
+    cases = {"counted": counted, "counted_shop": CAFE, "dates": dates, "percent": percent, "papers": papers, "papers_asked": named, "papers_shop": SHOP, "standing": standing, "unnamed": unnamed, "circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],
              "stores": stores, "deletes": deletes, "gone": gone, "expired": [[p, C.expired(stores, {"ama": p, "joe": "free"}, "2026-12-25")] for p in ("free", "max")],

@@ -37,13 +37,13 @@ def main(port, name, path, bank="chat_tasks.v1.json"):
         questions = json.load(f)["questions"]
     model, rows = Told(int(port), timeout=600), []
     for q in questions:
-        chat = C.new_chat(q["id"], "tester", "2026-12-25")
+        chat = C.new_chat(q["id"], "tester", q.get("today", "2026-12-25"))
         if q.get("file"):
             C.add_file(chat, "File", q["file"])
         records = [{"name": "Records", "text": q["records"]}] if q.get("records") else []
         first, t0 = None, time.time()
         for said in q["says"]:
-            C.say(chat, said, "2026-12-25", True)
+            C.say(chat, said, q.get("today", "2026-12-25"), True)
             t0, first = time.time(), None
             C.doubt(chat, *DOUBT.get(q.get("lang", "English"), DOUBT["English"]), records)                 # as the page does
 

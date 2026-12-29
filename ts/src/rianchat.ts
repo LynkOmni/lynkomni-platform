@@ -6,6 +6,7 @@ import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
 import { RIAN } from "./rian.generated.js";
 import { riFrac, riNumbersIn, riOrdersIn, riPassages, riPercentsIn, riPlain, riSame, riShown } from "./rian.js";
 import type { RiFrac } from "./rian.js";
+import { rtmDays, rtmSaysDays } from "./riancontract.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { rcCheck } from "./rianchoice.js";
 import { rgNamed } from "./riandigest.js";
@@ -16,7 +17,7 @@ import type { RzFormKind } from "./rianzap.js";
 
 export type RhState = "writing" | "done" | "stopped" | "held" | "help";
 export interface RhPerson { who: "person"; text: string }
-export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][]; /** What these files and records cannot answer ("no_costs"): then no sum counts as the answer. */ doubt?: "no_costs"; /** It went round in circles and was stopped. */ repeats?: true }
+export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][]; /** What these files and records cannot answer ("no_costs"): then no sum counts as the answer. */ doubt?: "no_costs"; /** It went round in circles and was stopped. */ repeats?: true; /** The days LynkOmni counted for the question, from the day it was asked. */ days?: { from: string; to: [string, number][] } }
 export type RhTurn = RhPerson | RhAnswer;
 export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[] }
 export interface RhSource { name: string; text: string }
@@ -73,6 +74,8 @@ export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSo
 }
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
   const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked"; const sums: [string, string][] = [];
+  if (!t.days) { const asked = [...chat.turns].reverse().find((x) => x.who === "person")?.text ?? "", to = rhCalendar(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], chat.day); if (to.length) t.days = { from: chat.day, to }; }   // kept with the answer, so "Check this" shows the same count later on
+  if (t.days) stands.push({ name: "calendar", text: t.days.to.map(([, n]) => Math.abs(n)).join("; ") });
   const cut = rhCircling(t.raw);
   for (const s of rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
   t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held"; else if (cut !== null) { t.state = "held"; t.repeats = true; }
@@ -92,6 +95,7 @@ export interface RhWhere { value: string; name?: string; line?: string; sum?: st
 export function rhWhere(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere[] {
   const t = chat.turns[i] as RhAnswer, all = rhSources({ ...chat, turns: chat.turns.slice(0, i) }, records), stands = [...all.filter((s) => s.name !== "you" && s.name !== "earlier"), ...all.filter((s) => s.name === "earlier"), ...all.filter((s) => s.name === "you")];
   const lines = stands.flatMap((s) => s.text.split(RH_LINE).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), seen = new Set<string>(), out: RhWhere[] = [];
+  const at = lines.findIndex((l) => l.name === "you" || l.name === "earlier"); if (t.days) lines.splice(at < 0 ? lines.length : at, 0, ...t.days.to.map(([d, n]) => ({ name: "calendar", line: `${t.days!.from} \u2192 ${d}`, has: [riFrac(BigInt(Math.abs(n)))] })));
   for (const v of riNumbersIn(t.text.replace(/^\s*[0-9]{1,2}[.)]\s+/gm, ""))) {
     const key = `${v.n}/${v.d}`, value = riShown(v).text; if (seen.has(key)) continue; seen.add(key);
     const found = lines.find((l) => l.has.some((x) => riSame(x, v))), how = t.sums?.find(([, r]) => r === value)?.[0];
@@ -218,6 +222,18 @@ export function rhStanding(question: string, texts: readonly string[]): string[]
   const points = lines.map((l) => [...rhNames(l)].filter((w) => names.has(w)).length), most = Math.max(0, ...points); lines.forEach((l, k) => { if (most > 0 && points[k] === most && rhAbout(l).size > most) out.push(l); });
   return [...new Set(out.map((l) => Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")))].slice(0, RIAN_CHAT.standing.lines_max);
 }
+/** The days that matter to a question about days, counted by LynkOmni: how many days from today, below zero when past. Those of the question first, then those of
+ *  the lines it speaks of, then the nearest ones. Nothing when the question speaks of no day. */
+export function rhCalendar(asked: string, texts: readonly string[], today: string): [string, number][] {
+  const named = rtmDays(asked, today); if (!named.length && !rtmSaysDays(asked)) return [];
+  const gap = (d: string): number => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5);
+  const near = rhStanding(asked, texts).flatMap((x) => rtmDays(x, today)), rest = [...new Set(texts.flatMap((x) => rtmDays(x, today)))].sort((a, b) => Math.abs(gap(a)) - Math.abs(gap(b)) || (a < b ? -1 : 1));
+  return [...new Set([...named, ...near, ...rest])].map((d): [string, number] => [d, gap(d)]).filter(([, n]) => n !== 0).slice(0, RIAN_CHAT.calendar.days_max);
+}
+const rhWeekday = (day: string): string => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][new Date(`${day}T00:00:00Z`).getUTCDay()]!;
+function rhCalendarNote(days: readonly (readonly [string, number])[]): string {
+  const K = RIAN_CHAT.calendar; return days.length ? K.note.replace("{days}", () => days.map(([d, n]) => (n > 0 ? K.ahead : K.past).replace("{day}", d).replace("{weekday}", rhWeekday(d)).replace("{n}", String(Math.abs(n)))).join("; ")) : "";
+}
 /** How a change by a percent of the question is written as a sum: 10% less is FIGURE * 0.9. The model only chooses which one is meant. */
 export function rhPercentNotes(asked: string): string[] {
   const P = RIAN_CHAT.percent;
@@ -228,15 +244,15 @@ export function rhPercentNotes(asked: string): string[] {
 }
 /** What goes to the model; files and records come as numbered passages nearest to the question. */
 export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
-  const fill: Record<string, string> = { lang: langName, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
+  const fill: Record<string, string> = { lang: langName, today: `${rhWeekday(chat.day)} ${chat.day}`, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
   const messages = rhContext(chat, room).map((t) => ({ role: t.who === "person" ? "user" as const : "assistant" as const, content: t.text })), want = new Set(rzWords([...chat.turns].reverse().find((t) => t.who === "person")?.text ?? ""));
   const ps = [...chat.files.flatMap((f) => f.passages.map((p) => ({ name: f.name, text: p }))), ...records].map((p, i) => ({ ...p, i, near: rhShared(want, p.text) }));
   const near = ps.sort((a, b) => b.near - a.near || a.i - b.i).slice(0, RIAN.crux.chunk_passages).sort((a, b) => a.i - b.i), last = [...messages].reverse().find((m) => m.role === "user");
   if (near.length && last) {
     const there = ps.flatMap((p) => riNumbersIn(p.text)), asked = [...chat.turns].reverse().find((t) => t.who === "person")?.text ?? "", N = RIAN_CHAT.new_figures;   // a wrong figure in a question is easily repeated
     const papers = rhCodes(asked, ps.map((p) => p.text)), fresh = [...papers.unknown, ...new Set(riNumbersIn(papers.rest).filter((v) => v.n >= BigInt(N.least) * v.d && !there.some((x) => riSame(x, v))).map((v) => riShown(v).text))];
-    const says = rhStanding(asked, ps.sort((a, b) => a.i - b.i).map((p) => p.text));
-    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhPercentNotes(asked).map((x) => "\n\n" + x).join("")}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
+    const says = rhStanding(asked, ps.sort((a, b) => a.i - b.i).map((p) => p.text)), days = rhCalendarNote(rhCalendar(asked, ps.map((p) => p.text), chat.day));
+    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhPercentNotes(asked).map((x) => "\n\n" + x).join("")}${days ? "\n\n" + days : ""}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
   }
   return { system, messages };
 }

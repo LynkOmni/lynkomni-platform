@@ -44,8 +44,21 @@ def _day(y, m, d):
         return None
 
 
-def days_in(text):
-    """Every calendar day written in a text: 1 March 2027, March 1, 2027, 2027-03-01, 1.3.2027 or 2027年3月1日. 03/04/2027 can be two days, so it is none."""
+def _nearest(month, day, today):
+    """A day written without its year is the one nearest to today."""
+    here = datetime.date.fromisoformat(today)
+    days = [d for d in (_day(here.year + k, month, day) for k in (1, 0, -1)) if d]
+    return min(days, key=lambda d: abs((datetime.date.fromisoformat(d) - here).days), default=None)
+
+
+def says_days(text):
+    """Whether a text speaks of days ("how many days"), in any finished language."""
+    return bool(_UNIT["day"].search(rian.digits(text).lower()))
+
+
+def days_in(text, today=None):
+    """Every calendar day written in a text: 1 March 2027, March 1, 2027, 2027-03-01, 1.3.2027 or 2027年3月1日. 03/04/2027 can be two days, so it is none.
+    With today, also days without a year: 3 January is then the one nearest to today."""
     t = rian.digits(text)
     low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
     out = []
@@ -66,6 +79,12 @@ def days_in(text):
         x = re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])", after)
         if x:
             out.append(_day(int(x[2]), month, int(x[1])))
+            continue
+        x = today and (before or re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)])", after))
+        if x:
+            out.append(_nearest(month, int(x[1]), today))
+    for m in re.finditer(r"(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]", t) if today else ():
+        out.append(_nearest(int(m[1]), int(m[2]), today))
     return list(dict.fromkeys(d for d in out if d))
 
 
