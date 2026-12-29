@@ -2,6 +2,14 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.475.2 (2026-12-29)
+Faults GitHub's checks found, mended at their cause.
+- A press on a tick box is never lost, as a press on a button already was not, when the page is drawn again under the finger or mouse.
+- Together with friends: a form opened while the last one is still being sent is neither read nor closed by it.
+- The till's Charge button takes its own line where a language needs it, instead of being squeezed; the camera watchers' alarms stand clear of each other.
+- LynkCCTV asks a camera's secure line for TLS 1.2 or newer. A file somebody sent in a chat is only ever saved, never opened as a page.
+- For the build: the screen checks run in 54 parts and the Python tests in 4, because some were stopped by their time limit; the limit itself is unchanged.
+
 ## v0.475.1 (2026-12-26)
 Repairs found by joining the sessions' work (merge train 16).
 - The Business app's menu stood five times in its register, so some places were hidden; it is one menu again.
@@ -70,6 +78,11 @@ LynkBooking and LynkLayout, its maker of seat, table, desk, bed, stall and parki
 
 ## v0.462.0 (2026-12-26)
 One map everywhere (lane E): every service's map is the full LynkMap, with its streets, five colours, tools, search and full screen; road news on every map that offers it.
+## v0.461.3 (2026-12-29)
+LynkOmni's own mail engine and the new sending address, joined with this train.
+- The mail engine with its screens stands in its own folder (mail/) with its own checks. It is not switched on: no mail server, domain or price is live before the owner says so.
+- LynkOmni's automatic emails send from notify.lynkomni.com; mail.lynkomni.com sends nothing any more and is a reserved word like every other host.
+- The map's own screen test moved to a part of the screen checks that has time for it.
 
 ## v0.461.2 (2026-12-26)
 Repairs found by the watch and by the account page's own walk.
