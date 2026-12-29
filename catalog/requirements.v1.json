@@ -23661,6 +23661,19 @@
    "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
   },
   {
+   "id": "MSH-21",
+   "title": "One phone with internet",
+   "does": "A long shop of eight phones where each hears only its neighbours and one phone at the end has internet: every sale goes out through it and every answer comes back; then that phone's internet goes",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "All eight sales are in the cloud once and accepted on their own phones, nobody keeps a copy the cloud has answered, and nobody goes on saying there is a way once it is gone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
    "id": "ESS-01",
    "title": "Four thousand purchases on a day the provider stumbles",
    "does": "4,000 people buy 50.00 of electricity. Of every ten, the provider delivers 9 and says no to 1.",
