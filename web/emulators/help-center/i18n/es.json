@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "Por sí mismo: solo cosas pequeñas que no dañan nada.",
   "ah_b": "Después de que pulse {confirm}: cambios en su trabajo.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Abra Almacenamiento en la aplicación y quite los servicios que no usa.",
   "hp_a_free_space_t": "¿Cómo libero espacio en mi teléfono?",
   "hp_a_free_space_w": "mi teléfono está lleno / almacenamiento lleno / la aplicación ocupa demasiado",
-  "hp_a_give_device_b1": "Lo encuentra en su cuenta.",
-  "hp_a_give_device_s": "Sus notificaciones, sonidos, opciones, borradores e inicio de sesión salen de este dispositivo. Su cuenta queda como está.",
-  "hp_a_give_device_t": "Dar este dispositivo a otra persona",
   "hp_a_human_review_b1": "Usted ve la regla, los hechos y el motivo. LynkAssist nunca decide sobre una persona.",
   "hp_a_human_review_s": "Sí. Le responde alguien que no participó en la decisión.",
   "hp_a_human_review_t": "¿Puede una persona volver a mirar una decisión sobre mí?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Decida antes de empezar cuánto dinero y tiempo puede permitirse perder, y pare al llegar a ese límite.",
   "hp_a_safer_betting_t": "¿Cómo mantengo las apuestas bajo control?",
   "hp_a_safer_betting_w": "apuesto demasiado / dejar de apostar / limitar mis apuestas",
-  "hp_a_set_device_b1": "Lo encuentra en su cuenta.",
-  "hp_a_set_device_s": "Unos pasos cortos y luego una prueba que suena. Puede parar en cualquier momento.",
-  "hp_a_set_device_t": "Configurar este dispositivo",
   "hp_a_sounds_choose_b1": "Cuando LynkOmni está cerrado, el navegador reproduce el sonido estándar del dispositivo. Su propio sonido suena mientras LynkOmni está abierto.",
   "hp_a_sounds_choose_s": "LynkOmni usa los sonidos de este dispositivo. Elija un sonido para cada grupo y cámbielo como quiera. Sus sonidos se quedan en este dispositivo.",
   "hp_a_sounds_choose_t": "Elegir sus sonidos",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "¿Cómo envío a alguien un lugar exacto?",
   "hp_a_map_way_b1": "También puede tocar el propio mapa. LynkMap muestra los caminos, cuánto tarda cada uno y a qué hora llega.",
   "hp_a_map_way_s": "Abra LynkMap, escriba una calle, una ciudad, un código de lugar o coordenadas y toque «Buscar». Luego toque «Ir aquí».",
-  "hp_a_map_way_t": "¿Cómo encuentro un lugar y obtengo indicaciones?"
+  "hp_a_map_way_t": "¿Cómo encuentro un lugar y obtengo indicaciones?",
+  "hp_a_give_device_b1": "Lo encuentra en su cuenta.",
+  "hp_a_give_device_s": "Sus notificaciones, sonidos, opciones, borradores e inicio de sesión salen de este dispositivo. Su cuenta queda como está.",
+  "hp_a_give_device_t": "Dar este dispositivo a otra persona",
+  "hp_a_set_device_b1": "Lo encuentra en su cuenta.",
+  "hp_a_set_device_s": "Unos pasos cortos y luego una prueba que suena. Puede parar en cualquier momento.",
+  "hp_a_set_device_t": "Configurar este dispositivo"
  }
 }

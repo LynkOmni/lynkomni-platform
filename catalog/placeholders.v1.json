@@ -156,7 +156,8 @@
   "no_upload": {
    "ts/src/marketlook.ts": "The picture a person searches with is read on their own device and never sent, so there is no upload to show (catalog/market.v1.json picture).",
    "ts/src/takedata.ts": "The person's own earlier file is opened on their device and only its settings are used, so there is no upload to show (catalog/my-data.v1.json download).",
-   "ts/src/planmine.ts": "A layout kept as a file is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
+   "ts/src/mapmore.ts": "A person's own list of places is read on their own device and never sent, so there is no upload to show (LynkMap, places from a file).",
+    "ts/src/planmine.ts": "A layout kept as a file is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
    "ts/src/planmore.ts": "A photo of the hall to draw a layout on is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
    "ts/src/planview.ts": "A guest list is read on the host's own device into the layout, so there is no upload to show (LynkLayout).",
    "ts/src/soundview.ts": "The sound a person picks is read, edited and kept on their own device and never sent, so there is no upload to show (catalog/notice.v1.json sound_groups).",

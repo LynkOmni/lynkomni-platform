@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "De la sine: doar lucruri mici care nu dăunează cu nimic.",
   "ah_b": "După ce apăsați {confirm}: schimbări în munca dvs.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Deschideți Stocare în aplicație și eliminați serviciile pe care nu le folosiți.",
   "hp_a_free_space_t": "Cum eliberez spațiu pe telefon?",
   "hp_a_free_space_w": "telefonul meu e plin / spațiul de stocare e plin / aplicația e prea mare",
-  "hp_a_give_device_b1": "Îl găsiți în contul dvs.",
-  "hp_a_give_device_s": "Notificările, sunetele, alegerile, ciornele și conectarea pleacă de pe acest dispozitiv. Contul rămâne așa cum este.",
-  "hp_a_give_device_t": "Dați acest dispozitiv altcuiva",
   "hp_a_human_review_b1": "Vedeți regula, faptele și motivul. LynkAssist nu decide niciodată despre un om.",
   "hp_a_human_review_s": "Da. Vă răspunde cineva care nu a luat parte la decizie.",
   "hp_a_human_review_t": "Poate un om să reanalizeze o decizie despre mine?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Hotărâți înainte de a începe câți bani și cât timp vă permiteți să pierdeți și opriți-vă când ajungeți acolo.",
   "hp_a_safer_betting_t": "Cum țin pariurile sub control?",
   "hp_a_safer_betting_w": "pariez prea mult / să mă opresc din pariat / limitează pariurile mele",
-  "hp_a_set_device_b1": "Îl găsiți în contul dvs.",
-  "hp_a_set_device_s": "Câțiva pași scurți, apoi un test care sună. Puteți opri oricând.",
-  "hp_a_set_device_t": "Configurați acest dispozitiv",
   "hp_a_sounds_choose_b1": "Când LynkOmni este închis, browserul redă sunetul standard al dispozitivului. Sunetul dumneavoastră se aude cât timp LynkOmni este deschis.",
   "hp_a_sounds_choose_s": "LynkOmni folosește sunetele acestui dispozitiv. Alegeți un sunet pentru fiecare grup și schimbați-l cum doriți. Sunetele rămân pe acest dispozitiv.",
   "hp_a_sounds_choose_t": "Alegeți sunetele dumneavoastră",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "Cum trimit cuiva un loc exact?",
   "hp_a_map_way_b1": "Puteți atinge și harta însăși. LynkMap arată drumurile, cât durează fiecare și când ajungeți.",
   "hp_a_map_way_s": "Deschideți LynkMap, scrieți o stradă, un oraș, un cod de loc sau coordonate și atingeți „Găsiți”. Apoi atingeți „Mergeți aici”.",
-  "hp_a_map_way_t": "Cum găsesc un loc și primesc indicații?"
+  "hp_a_map_way_t": "Cum găsesc un loc și primesc indicații?",
+  "hp_a_give_device_b1": "Îl găsiți în contul dvs.",
+  "hp_a_give_device_s": "Notificările, sunetele, alegerile, ciornele și conectarea pleacă de pe acest dispozitiv. Contul rămâne așa cum este.",
+  "hp_a_give_device_t": "Dați acest dispozitiv altcuiva",
+  "hp_a_set_device_b1": "Îl găsiți în contul dvs.",
+  "hp_a_set_device_s": "Câțiva pași scurți, apoi un test care sună. Puteți opri oricând.",
+  "hp_a_set_device_t": "Configurați acest dispozitiv"
  }
 }

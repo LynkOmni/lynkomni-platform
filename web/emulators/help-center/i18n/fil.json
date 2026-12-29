@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "Nang mag-isa: maliliit na bagay lang na walang napipinsala.",
   "ah_b": "Pagkatapos mong pindutin ang {confirm}: mga pagbabago sa trabaho mo.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Buksan ang Storage sa app at alisin ang mga serbisyong hindi mo ginagamit.",
   "hp_a_free_space_t": "Paano ako maglilibre ng espasyo sa telepono?",
   "hp_a_free_space_w": "puno na ang telepono ko / puno na ang storage / masyadong malaki ang app",
-  "hp_a_give_device_b1": "Makikita ninyo ito sa inyong account.",
-  "hp_a_give_device_s": "Aalis sa device na ito ang inyong mga notipikasyon, tunog, pinili, draft at pag-sign in. Mananatili ang inyong account.",
-  "hp_a_give_device_t": "Ibigay ang device na ito sa iba",
   "hp_a_human_review_b1": "Makikita mo ang tuntunin, ang mga katotohanan at ang dahilan. Hindi kailanman nagpapasya ang LynkAssist tungkol sa isang tao.",
   "hp_a_human_review_s": "Oo. Sasagutin ka ng taong walang bahagi sa desisyon.",
   "hp_a_human_review_t": "Maaari bang muling tingnan ng isang tao ang desisyon tungkol sa akin?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Bago magsimula, magpasya kung gaano karaming pera at oras ang kaya mong mawala, at tumigil kapag naabot mo ito.",
   "hp_a_safer_betting_t": "Paano ko makokontrol ang pagtaya?",
   "hp_a_safer_betting_w": "sobra akong tumaya / tumigil sa pagtaya / limitahan ang taya ko",
-  "hp_a_set_device_b1": "Makikita ninyo ito sa inyong account.",
-  "hp_a_set_device_s": "Ilang maiikling hakbang, tapos isang pagsubok na tutunog. Puwede kayong tumigil anumang oras.",
-  "hp_a_set_device_t": "I-set up ang device na ito",
   "hp_a_sounds_choose_b1": "Kapag sarado ang LynkOmni, pinatutugtog ng browser ang karaniwang tunog ng device. Tumutunog ang sarili mong tunog habang bukas ang LynkOmni.",
   "hp_a_sounds_choose_s": "Ginagamit ng LynkOmni ang sariling mga tunog ng device na ito. Pumili ng tunog para sa bawat grupo at baguhin ito ayon sa gusto mo. Nananatili sa device na ito ang mga tunog mo.",
   "hp_a_sounds_choose_t": "Piliin ang mga tunog mo",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "Paano ako magpapadala ng eksaktong lugar sa iba?",
   "hp_a_map_way_b1": "Puwede ring pindutin ang mismong mapa. Ipinapakita ng LynkMap ang mga daan, gaano katagal ang bawat isa at kung kailan kayo darating.",
   "hp_a_map_way_s": "Buksan ang LynkMap, mag-type ng kalye, bayan, code ng lugar o coordinates at pindutin ang “Hanapin”. Pagkatapos, pindutin ang “Pumunta rito”.",
-  "hp_a_map_way_t": "Paano ako maghahanap ng lugar at kukuha ng direksyon?"
+  "hp_a_map_way_t": "Paano ako maghahanap ng lugar at kukuha ng direksyon?",
+  "hp_a_give_device_b1": "Makikita ninyo ito sa inyong account.",
+  "hp_a_give_device_s": "Aalis sa device na ito ang inyong mga notipikasyon, tunog, pinili, draft at pag-sign in. Mananatili ang inyong account.",
+  "hp_a_give_device_t": "Ibigay ang device na ito sa iba",
+  "hp_a_set_device_b1": "Makikita ninyo ito sa inyong account.",
+  "hp_a_set_device_s": "Ilang maiikling hakbang, tapos isang pagsubok na tutunog. Puwede kayong tumigil anumang oras.",
+  "hp_a_set_device_t": "I-set up ang device na ito"
  }
 }

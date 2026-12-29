@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "By itself: only small things that harm nothing.",
   "ah_b": "After you press {confirm}: changes to your work.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Open Storage in the app and remove the services you do not use.",
   "hp_a_free_space_t": "How do I free space on my phone?",
   "hp_a_free_space_w": "my phone is full / storage is full / the app is too big",
-  "hp_a_give_device_b1": "You find it in your account.",
-  "hp_a_give_device_s": "Your notifications, sounds, choices, drafts and sign-in leave this device. Your account stays as it is.",
-  "hp_a_give_device_t": "Give this device to someone else",
   "hp_a_human_review_b1": "You see the rule, the facts and the reason. LynkAssist never decides about a person.",
   "hp_a_human_review_s": "Yes. Someone who took no part in the decision answers you.",
   "hp_a_human_review_t": "Can a person look again at a decision about me?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Decide how much money and time you can afford to lose before you start, and stop when you reach it.",
   "hp_a_safer_betting_t": "How do I keep betting under control?",
   "hp_a_safer_betting_w": "I bet too much / stop betting / limit my betting",
-  "hp_a_set_device_b1": "You find it in your account.",
-  "hp_a_set_device_s": "A few short steps, then a test that rings. You can stop at any time.",
-  "hp_a_set_device_t": "Set up this device",
   "hp_a_sounds_choose_b1": "When LynkOmni is closed, a browser plays the device's standard sound. Your own sound plays while LynkOmni is open.",
   "hp_a_sounds_choose_s": "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device.",
   "hp_a_sounds_choose_t": "Choose your sounds",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "How do I send someone an exact place?",
   "hp_a_map_way_b1": "You can also tap the map itself. LynkMap shows the ways, how long each takes and when you arrive.",
   "hp_a_map_way_s": "Open LynkMap, type a street, town, place code or coordinates and tap “Find”. Then tap “Go here”.",
-  "hp_a_map_way_t": "How do I find a place and get directions?"
+  "hp_a_map_way_t": "How do I find a place and get directions?",
+  "hp_a_give_device_b1": "You find it in your account.",
+  "hp_a_give_device_s": "Your notifications, sounds, choices, drafts and sign-in leave this device. Your account stays as it is.",
+  "hp_a_give_device_t": "Give this device to someone else",
+  "hp_a_set_device_b1": "You find it in your account.",
+  "hp_a_set_device_s": "A few short steps, then a test that rings. You can stop at any time.",
+  "hp_a_set_device_t": "Set up this device"
  }
 }

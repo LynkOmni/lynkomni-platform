@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "Ngokwayo: izinto ezincane kuphela ezingalimazi lutho.",
   "ah_b": "Ngemva kokucindezela {confirm}: izinguquko emsebenzini wakho.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Vula Isitoreji kuhlelo lokusebenza ususe amasevisi ongawasebenzisi.",
   "hp_a_free_space_t": "Ngisikhulula kanjani isikhala efonini yami?",
   "hp_a_free_space_w": "ifoni yami igcwele / isitoreji sigcwele / uhlelo lukhulu kakhulu",
-  "hp_a_give_device_b1": "Ukuthola ku-akhawunti yakho.",
-  "hp_a_give_device_s": "Izaziso zakho, imisindo, okukhethile, okusalungiswa nokungena kwakho kuyasuka kule divayisi. I-akhawunti yakho ihlala injalo.",
-  "hp_a_give_device_t": "Nika omunye umuntu le divayisi",
   "hp_a_human_review_b1": "Ubona umthetho, amaqiniso nesizathu. I-LynkAssist ayilokothi inqume ngomuntu.",
   "hp_a_human_review_s": "Yebo. Uphendulwa umuntu ongazange abambe iqhaza kuleso sinqumo.",
   "hp_a_human_review_t": "Umuntu angaphinde asibheke isinqumo esimayelana nami?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Nquma ngaphambi kokuqala ukuthi yimalini nesikhathi esingakanani ongakwazi ukulahlekelwa yikho, ume uma ufika lapho.",
   "hp_a_safer_betting_t": "Ngikulawula kanjani ukubheja?",
   "hp_a_safer_betting_w": "ngibheja kakhulu / ukuyeka ukubheja / nciphisa ukubheja kwami",
-  "hp_a_set_device_b1": "Ukuthola ku-akhawunti yakho.",
-  "hp_a_set_device_s": "Izinyathelo ezimbalwa ezimfushane, bese kuba nokuhlola okukhalayo. Ungama noma nini.",
-  "hp_a_set_device_t": "Setha le divayisi",
   "hp_a_sounds_choose_b1": "Uma i-LynkOmni ivaliwe, isiphequluli sidlala umsindo ojwayelekile wedivayisi. Umsindo wakho udlala ngenkathi i-LynkOmni ivuliwe.",
   "hp_a_sounds_choose_s": "I-LynkOmni isebenzisa imisindo yale divayisi. Khetha umsindo weqembu ngalinye uwushintshe ngendlela othanda ngayo. Imisindo yakho ihlala kule divayisi.",
   "hp_a_sounds_choose_t": "Khetha imisindo yakho",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "Ngimthumela kanjani umuntu indawo enembile?",
   "hp_a_map_way_b1": "Ungathepha nakuyo imephu. I-LynkMap ibonisa izindlela, ukuthi ngayinye ithatha isikhathi esingakanani nokuthi uzofika nini.",
   "hp_a_map_way_s": "Vula i-LynkMap, bhala umgwaqo, idolobha, ikhodi yendawo noma izixhumanisi bese uthepha “Thola”. Bese uthepha “Iya lapha”.",
-  "hp_a_map_way_t": "Ngiyithola kanjani indawo nemikhombandlela?"
+  "hp_a_map_way_t": "Ngiyithola kanjani indawo nemikhombandlela?",
+  "hp_a_give_device_b1": "Ukuthola ku-akhawunti yakho.",
+  "hp_a_give_device_s": "Izaziso zakho, imisindo, okukhethile, okusalungiswa nokungena kwakho kuyasuka kule divayisi. I-akhawunti yakho ihlala injalo.",
+  "hp_a_give_device_t": "Nika omunye umuntu le divayisi",
+  "hp_a_set_device_b1": "Ukuthola ku-akhawunti yakho.",
+  "hp_a_set_device_s": "Izinyathelo ezimbalwa ezimfushane, bese kuba nokuhlola okukhalayo. Ungama noma nini.",
+  "hp_a_set_device_t": "Setha le divayisi"
  }
 }

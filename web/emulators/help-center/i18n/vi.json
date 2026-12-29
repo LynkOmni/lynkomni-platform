@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "Tự làm: chỉ những việc nhỏ không gây hại gì.",
   "ah_b": "Sau khi bạn nhấn {confirm}: các thay đổi trong công việc của bạn.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Mở mục Lưu trữ trong ứng dụng và gỡ những dịch vụ bạn không dùng.",
   "hp_a_free_space_t": "Làm sao giải phóng chỗ trống trên điện thoại?",
   "hp_a_free_space_w": "điện thoại tôi đầy / bộ nhớ đầy / ứng dụng nặng quá",
-  "hp_a_give_device_b1": "Bạn tìm thấy mục này trong tài khoản của mình.",
-  "hp_a_give_device_s": "Thông báo, âm thanh, lựa chọn, bản nháp và phiên đăng nhập của bạn rời khỏi thiết bị này. Tài khoản của bạn vẫn giữ nguyên.",
-  "hp_a_give_device_t": "Đưa thiết bị này cho người khác",
   "hp_a_human_review_b1": "Bạn thấy quy tắc, sự việc và lý do. LynkAssist không bao giờ quyết định về một con người.",
   "hp_a_human_review_s": "Có. Người không tham gia quyết định đó sẽ trả lời bạn.",
   "hp_a_human_review_t": "Con người có thể xem lại quyết định về tôi không?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Trước khi bắt đầu, hãy quyết định bạn có thể mất bao nhiêu tiền và thời gian, và dừng lại khi đến mức đó.",
   "hp_a_safer_betting_t": "Làm sao giữ việc cá cược trong tầm kiểm soát?",
   "hp_a_safer_betting_w": "tôi cá cược quá nhiều / bỏ cá cược / giới hạn cá cược của tôi",
-  "hp_a_set_device_b1": "Bạn tìm thấy mục này trong tài khoản của mình.",
-  "hp_a_set_device_s": "Vài bước ngắn, rồi một lần thử có chuông. Bạn có thể dừng bất cứ lúc nào.",
-  "hp_a_set_device_t": "Thiết lập thiết bị này",
   "hp_a_sounds_choose_b1": "Khi LynkOmni đã đóng, trình duyệt phát âm thanh chuẩn của thiết bị. Âm thanh riêng của bạn phát khi LynkOmni đang mở.",
   "hp_a_sounds_choose_s": "LynkOmni dùng âm thanh của chính thiết bị này. Hãy chọn âm thanh cho từng nhóm và chỉnh theo ý bạn. Âm thanh của bạn chỉ ở trên thiết bị này.",
   "hp_a_sounds_choose_t": "Chọn âm thanh của bạn",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "Làm sao để gửi cho ai đó một địa điểm chính xác?",
   "hp_a_map_way_b1": "Bạn cũng có thể chạm ngay vào bản đồ. LynkMap cho thấy các đường đi, mỗi đường mất bao lâu và khi nào bạn đến.",
   "hp_a_map_way_s": "Mở LynkMap, nhập tên đường, thành phố, mã địa điểm hoặc tọa độ rồi chạm “Tìm”. Sau đó chạm “Đi đến đây”.",
-  "hp_a_map_way_t": "Làm sao để tìm một địa điểm và xem đường đi?"
+  "hp_a_map_way_t": "Làm sao để tìm một địa điểm và xem đường đi?",
+  "hp_a_give_device_b1": "Bạn tìm thấy mục này trong tài khoản của mình.",
+  "hp_a_give_device_s": "Thông báo, âm thanh, lựa chọn, bản nháp và phiên đăng nhập của bạn rời khỏi thiết bị này. Tài khoản của bạn vẫn giữ nguyên.",
+  "hp_a_give_device_t": "Đưa thiết bị này cho người khác",
+  "hp_a_set_device_b1": "Bạn tìm thấy mục này trong tài khoản của mình.",
+  "hp_a_set_device_s": "Vài bước ngắn, rồi một lần thử có chuông. Bạn có thể dừng bất cứ lúc nào.",
+  "hp_a_set_device_t": "Thiết lập thiết bị này"
  }
 }

@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "Fúnra rẹ̀: àwọn ohun kékeré nìkan tí kò lè pa ohunkóhun lára.",
   "ah_b": "Lẹ́yìn tí ẹ bá tẹ {confirm}: àwọn àyípadà nínú iṣẹ́ yín.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Ẹ ṣí Ibi ìpamọ́ nínú áàpù kí ẹ sì yọ àwọn iṣẹ́ tí ẹ kò lò kúrò.",
   "hp_a_free_space_t": "Báwo ni mo ṣe lè ní àyè lórí fóònù mi?",
   "hp_a_free_space_w": "fóònù mi ti kún / ibi ìpamọ́ ti kún / áàpù náà tóbi jù",
-  "hp_a_give_device_b1": "Ẹ máa rí i nínú àkáǹtì yín.",
-  "hp_a_give_device_s": "Ìfitónilétí, ohùn, àṣàyàn, àkọsílẹ̀ àti ìwọlé yín ń kúrò lórí ẹ̀rọ yìí. Àkáǹtì yín dúró bó ṣe wà.",
-  "hp_a_give_device_t": "Fún ẹlòmíràn ní ẹ̀rọ yìí",
   "hp_a_human_review_b1": "Ẹ ó rí òfin, òtítọ́ àti ìdí rẹ̀. LynkAssist kì í ṣe ìpinnu nípa ènìyàn láé.",
   "hp_a_human_review_s": "Bẹ́ẹ̀ ni. Ẹni tí kò kópa nínú ìpinnu náà ni yóò dá yín lóhùn.",
   "hp_a_human_review_t": "Ṣé ènìyàn lè tún wo ìpinnu nípa mi?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Ẹ pinnu iye owó àti àkókò tí ẹ lè pàdánù kí ẹ tó bẹ̀rẹ̀, kí ẹ sì dúró nígbà tí ẹ bá dé ibẹ̀.",
   "hp_a_safer_betting_t": "Báwo ni mo ṣe lè ṣàkóso títa tẹ́tẹ́?",
   "hp_a_safer_betting_w": "mò ń ta tẹ́tẹ́ jù / dá tẹ́tẹ́ dúró / dín tẹ́tẹ́ mi kù",
-  "hp_a_set_device_b1": "Ẹ máa rí i nínú àkáǹtì yín.",
-  "hp_a_set_device_s": "Àwọn ìgbésẹ̀ kúkúrú díẹ̀, lẹ́yìn náà ìdánwò kan tó ń dún. Ẹ lè dúró nígbàkigbà.",
-  "hp_a_set_device_t": "Ṣètò ẹ̀rọ yìí",
   "hp_a_sounds_choose_b1": "Nígbà tí LynkOmni bá wà ní títì, aṣàwákiri máa ń dún ohùn àtilẹ̀wá ẹ̀rọ náà. Ohùn tiyín máa ń dún níwọ̀n ìgbà tí LynkOmni bá ṣí.",
   "hp_a_sounds_choose_s": "LynkOmni ń lo àwọn ohùn ẹ̀rọ yìí fúnra rẹ̀. Yan ohùn fún ẹgbẹ́ kọ̀ọ̀kan kí ẹ sì yí i padà bí ẹ ṣe fẹ́. Àwọn ohùn yín máa ń wà lórí ẹ̀rọ yìí.",
   "hp_a_sounds_choose_t": "Yan àwọn ohùn yín",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "Báwo ni mo ṣe lè fi ibi pàtó ránṣẹ́ sí ẹnìkan?",
   "hp_a_map_way_b1": "Ẹ tún lè fọwọ́ kan máàpù fúnra rẹ̀. LynkMap ń fi àwọn ọ̀nà, bí ọ̀kọ̀ọ̀kan ṣe pẹ́ tó àti ìgbà tí ẹ máa dé hàn.",
   "hp_a_map_way_s": "Ẹ ṣí LynkMap, ẹ tẹ orúkọ òpópónà, ìlú, kóòdù ibi tàbí àmì ìpínlẹ̀, kí ẹ sì fọwọ́ kan “Wá”. Lẹ́yìn náà, ẹ fọwọ́ kan “Lọ síbí”.",
-  "hp_a_map_way_t": "Báwo ni mo ṣe lè rí ibì kan kí n sì gba ìtọ́sọ́nà?"
+  "hp_a_map_way_t": "Báwo ni mo ṣe lè rí ibì kan kí n sì gba ìtọ́sọ́nà?",
+  "hp_a_give_device_b1": "Ẹ máa rí i nínú àkáǹtì yín.",
+  "hp_a_give_device_s": "Ìfitónilétí, ohùn, àṣàyàn, àkọsílẹ̀ àti ìwọlé yín ń kúrò lórí ẹ̀rọ yìí. Àkáǹtì yín dúró bó ṣe wà.",
+  "hp_a_give_device_t": "Fún ẹlòmíràn ní ẹ̀rọ yìí",
+  "hp_a_set_device_b1": "Ẹ máa rí i nínú àkáǹtì yín.",
+  "hp_a_set_device_s": "Àwọn ìgbésẹ̀ kúkúrú díẹ̀, lẹ́yìn náà ìdánwò kan tó ń dún. Ẹ lè dúró nígbàkigbà.",
+  "hp_a_set_device_t": "Ṣètò ẹ̀rọ yìí"
  }
 }

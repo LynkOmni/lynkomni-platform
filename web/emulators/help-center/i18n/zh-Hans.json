@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "自行处理：只限无害的小事。",
   "ah_b": "在您按下“{confirm}”之后：对您工作内容的更改。",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "在应用中打开“存储”，移除您不使用的服务。",
   "hp_a_free_space_t": "如何释放手机空间？",
   "hp_a_free_space_w": "手机满了 / 存储空间满了 / 应用太大了",
-  "hp_a_give_device_b1": "您可以在自己的账户中找到。",
-  "hp_a_give_device_s": "您的通知、声音、选择、草稿和登录会离开这台设备。您的账户保持不变。",
-  "hp_a_give_device_t": "把这台设备交给别人",
   "hp_a_human_review_b1": "您会看到规则、事实和理由。LynkAssist 绝不会对人作出决定。",
   "hp_a_human_review_s": "可以。由没有参与该决定的人答复您。",
   "hp_a_human_review_t": "可以由真人重新审视关于我的决定吗？",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "开始前先决定您能承受损失多少钱和时间，达到后就停下。",
   "hp_a_safer_betting_t": "如何控制投注？",
   "hp_a_safer_betting_w": "我投注太多了 / 停止投注 / 限制我的投注",
-  "hp_a_set_device_b1": "您可以在自己的账户中找到。",
-  "hp_a_set_device_s": "几个简短的步骤，然后做一次会响铃的测试。您可以随时停止。",
-  "hp_a_set_device_t": "设置这台设备",
   "hp_a_sounds_choose_b1": "LynkOmni 关闭时，浏览器会播放设备的标准声音。LynkOmni 打开时，会播放您自己的声音。",
   "hp_a_sounds_choose_s": "LynkOmni 使用这台设备自己的声音。为每个分组选择声音，并按您的喜好修改。您的声音只保存在这台设备上。",
   "hp_a_sounds_choose_t": "选择您的声音",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "如何把准确地点发给别人？",
   "hp_a_map_way_b1": "您也可以直接点按地图。LynkMap 会显示各条路线、每条路线所需的时间以及您的到达时间。",
   "hp_a_map_way_s": "打开 LynkMap，输入街道、城市、地点代码或坐标，然后点按“查找”。接着点按“去这里”。",
-  "hp_a_map_way_t": "如何查找地点并获取路线？"
+  "hp_a_map_way_t": "如何查找地点并获取路线？",
+  "hp_a_give_device_b1": "您可以在自己的账户中找到。",
+  "hp_a_give_device_s": "您的通知、声音、选择、草稿和登录会离开这台设备。您的账户保持不变。",
+  "hp_a_give_device_t": "把这台设备交给别人",
+  "hp_a_set_device_b1": "您可以在自己的账户中找到。",
+  "hp_a_set_device_s": "几个简短的步骤，然后做一次会响铃的测试。您可以随时停止。",
+  "hp_a_set_device_t": "设置这台设备"
  }
 }

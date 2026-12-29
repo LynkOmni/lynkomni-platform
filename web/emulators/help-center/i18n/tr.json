@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
-<<<<<<< HEAD
- "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
-=======
- "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
->>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
+ "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
  "texts": {
   "ah_a": "Kendi başına: yalnızca hiçbir şeye zarar vermeyen küçük işler.",
   "ah_b": "{confirm} düğmesine bastıktan sonra: işinizdeki değişiklikler.",
@@ -88,9 +84,6 @@
   "hp_a_free_space_s": "Uygulamada Depolamayı açın ve kullanmadığınız hizmetleri kaldırın.",
   "hp_a_free_space_t": "Telefonumda nasıl yer açarım?",
   "hp_a_free_space_w": "telefonum dolu / depolama dolu / uygulama çok büyük",
-  "hp_a_give_device_b1": "Bunu hesabınızda bulursunuz.",
-  "hp_a_give_device_s": "Bildirimleriniz, sesleriniz, seçimleriniz, taslaklarınız ve oturumunuz bu cihazdan çıkar. Hesabınız olduğu gibi kalır.",
-  "hp_a_give_device_t": "Bu cihazı başka birine verin",
   "hp_a_human_review_b1": "Kuralı, gerçekleri ve nedeni görürsünüz. LynkAssist bir insan hakkında asla karar vermez.",
   "hp_a_human_review_s": "Evet. Karara katılmamış biri size yanıt verir.",
   "hp_a_human_review_t": "Hakkımdaki bir karara bir insan yeniden bakabilir mi?",
@@ -166,9 +159,6 @@
   "hp_a_safer_betting_s": "Başlamadan önce ne kadar para ve zaman kaybetmeyi göze alabileceğinize karar verin ve oraya ulaşınca durun.",
   "hp_a_safer_betting_t": "Bahsi nasıl kontrol altında tutarım?",
   "hp_a_safer_betting_w": "çok fazla bahis oynuyorum / bahsi bırakmak / bahislerimi sınırla",
-  "hp_a_set_device_b1": "Bunu hesabınızda bulursunuz.",
-  "hp_a_set_device_s": "Birkaç kısa adım, sonra çalan bir deneme. İstediğiniz an durabilirsiniz.",
-  "hp_a_set_device_t": "Bu cihazı kurun",
   "hp_a_sounds_choose_b1": "LynkOmni kapalıyken tarayıcı cihazın standart sesini çalar. Kendi sesiniz LynkOmni açık olduğu sürece çalar.",
   "hp_a_sounds_choose_s": "LynkOmni bu cihazın kendi seslerini kullanır. Her grup için bir ses seçin ve istediğiniz gibi değiştirin. Sesleriniz bu cihazda kalır.",
   "hp_a_sounds_choose_t": "Seslerinizi seçin",
@@ -308,6 +298,12 @@
   "hp_a_map_send_t": "Birine tam bir yeri nasıl gönderirim?",
   "hp_a_map_way_b1": "Haritanın kendisine de dokunabilirsiniz. LynkMap yolları, her birinin ne kadar sürdüğünü ve ne zaman varacağınızı gösterir.",
   "hp_a_map_way_s": "LynkMap'i açın, bir sokak, şehir, yer kodu ya da koordinat yazın ve “Bul” düğmesine dokunun. Ardından “Buraya git” düğmesine dokunun.",
-  "hp_a_map_way_t": "Bir yeri nasıl bulur ve yol tarifi alırım?"
+  "hp_a_map_way_t": "Bir yeri nasıl bulur ve yol tarifi alırım?",
+  "hp_a_give_device_b1": "Bunu hesabınızda bulursunuz.",
+  "hp_a_give_device_s": "Bildirimleriniz, sesleriniz, seçimleriniz, taslaklarınız ve oturumunuz bu cihazdan çıkar. Hesabınız olduğu gibi kalır.",
+  "hp_a_give_device_t": "Bu cihazı başka birine verin",
+  "hp_a_set_device_b1": "Bunu hesabınızda bulursunuz.",
+  "hp_a_set_device_s": "Birkaç kısa adım, sonra çalan bir deneme. İstediğiniz an durabilirsiniz.",
+  "hp_a_set_device_t": "Bu cihazı kurun"
  }
 }
