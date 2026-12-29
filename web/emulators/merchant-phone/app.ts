@@ -208,6 +208,7 @@ const SAVED_REPLIES = ["reply_open", "reply_kept", "reply_thanks"];
 const TIERS = ["free", "plus", "pro", "max"] as const;
 
 const S = {
+  allPages: false,                                  // in Bookings: every page, not only the ones this business needs
   screen: "phone" as "phone" | "code" | "signup" | "recover" | "enrol" | "choose" | "locale" | "setup" | "app", tab: "home" as Tab, view: "main" as View, sheet: false,
   size: "phone" as "phone" | "side" | "tablet" | "web", tier: "free" as (typeof TIERS)[number],
   btype: "shop" as BusinessType, business: 0, setupDone: new Set<string>(), setupSkipped: new Set<string>(), shopName: "", firstWay: "",
@@ -832,7 +833,7 @@ const DSH = new DeviceShell({
   entries: (): Entry[] => [
     { id: "new_sale", kind: "action", title: t("new_sale"), act: "newsale" },
     ...(TABS[S.btype] as readonly Tab[]).map((k): Entry => ({ id: `tab-${k}`, kind: "action", title: t(`tab_${k}`), act: `tab:${k}` })),
-    ...HUB.map((h): Entry => ({ id: `hub-${h.id}`, kind: h.id === "reports" ? "report" : "setting", title: t("it_" + h.id), act: `hub:${h.id}` })),
+    ...HUB.map((h): Entry => ({ id: `hub-${h.id}`, kind: h.id === "reports" ? "report" : "setting", title: itemLabel(h.id), act: `hub:${h.id}` })),
     { id: "sf-home", kind: "action", title: t("sf_switch_to", { side: t("sf_title") }), act: "side:external" }, { id: "sf-offers", kind: "setting", title: t("sf_offers"), act: "view:sflistings" },
     { id: "sf-stock", kind: "setting", title: t("sf_stock"), act: "view:sfstock" }, { id: "sf-plans", kind: "setting", title: t("sf_plan"), act: "hub:plans_billing" }, { id: "drv", kind: "setting", title: "LynkDriver", act: "view:driver" },
     ...CATALOG.map((p): Entry => ({ id: p.id, kind: "product", title: t(p.name), subtitle: money(p.price), act: `product:${p.id}` })),
@@ -1526,7 +1527,7 @@ function business(): string {
   if (S.view === "setting" && S.setting) return settingScreen(S.setting);
   const waiting = pack().services.filter((s) => s.state !== "available");
   const sideCard = `<div class="card sidecard" data-item="side_switch"><p class="sidechip">${icon("ui-home")}<span>${esc(t("sf_business"))}</span></p><button class="ghost inline" data-act="side:external">${icon("ui-cart")}<span>${esc(t("sf_switch_to", { side: t("sf_title") }))}</span></button></div>`;
-  return `${topBar(t("tab_business"))}<div class="body">${webNote()}${sideCard}${DSH.searchField()}<ul class="list card">${HUB.map((h) => `<li data-item="${h.id}"><button class="rowbtn" data-act="hub:${h.id}">${icon(HUB_ICON[h.id] ?? "ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("it_" + h.id))}</span>${hubValue(h.id === "daily_close" ? "sales" : h.id === "agent_earnings" ? "commissions" : "") ? `<span class="sub">${esc(hubValue(h.id === "daily_close" ? "sales" : "commissions"))}</span>` : ""}</span>${icon("ui-chevron-right", "ic fwd")}</button></li>`).join("")}</ul>
+  return `${topBar(t("tab_business"))}<div class="body">${webNote()}${sideCard}${DSH.searchField()}<ul class="list card">${HUB.map((h) => `<li data-item="${h.id}"><button class="rowbtn" data-act="hub:${h.id}">${icon(HUB_ICON[h.id] ?? "ui-grid", "prod")}<span class="main"><span class="nm">${esc(itemLabel(h.id))}</span>${hubValue(h.id === "daily_close" ? "sales" : h.id === "agent_earnings" ? "commissions" : "") ? `<span class="sub">${esc(hubValue(h.id === "daily_close" ? "sales" : "commissions"))}</span>` : ""}</span>${icon("ui-chevron-right", "ic fwd")}</button></li>`).join("")}</ul>
     <div class="card" data-item="waiting_services"><h2>${esc(t("it_waiting_services"))}</h2><ul class="list">${(waiting.length ? waiting : pack().services).map((s) => `<li class="svc">${icon(s.icon, "prod")}<span class="main"><span class="nm">${esc(s.name)}</span>
       <span class="sub">${esc(t(s.state === "available" ? "available" : "coming_soon"))}</span></span>${s.state === "available" ? `<span class="pill ok">${icon("ui-check")}</span>` : notifyBtn(s.service)}</li>`).join("")}</ul></div>${flash()}</div>`;
 }
@@ -1673,8 +1674,8 @@ const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof 
 let OFP = "";                                       // the office page open inside its hub
 const ofCurrent = (svc: OfficeService): string => (OFFICE_PAGES[svc].some((p) => p.id === OFP) ? OFP : OFFICE_PAGES[svc][0]!.id);
 function officeHub(id: string, svc: OfficeService): string {
-  const cur = ofCurrent(svc);
-  const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${OFFICE_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(t(`of_page_${p.id}`))}</button>`).join("")}</div>`;
+  const cur = ofCurrent(svc), own = svc === "lynkbooking" && lateReady() ? OV.bo.needs() : null, less = own && !S.allPages ? new Set([...own, cur]) : null;
+  const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${OFFICE_PAGES[svc].filter((p) => !less || less.has(p.id)).map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(t(`of_page_${p.id}`))}</button>`).join("")}${own ? `<button class="pk-chip" data-act="allpages" aria-pressed="${S.allPages}">${esc(t("of_show_all"))}</button>` : ""}</div>`;
   if (!lateReady()) { whenLate(() => draw()); return `${menu}<div class="of-phone">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
   return `${menu}<div class="of-phone">${OV.draw(svc, cur)}</div>`;
 }
@@ -1738,7 +1739,9 @@ function hubBody(id: string): string {
   if (id === "settings") extra += `<button class="rowbtn card" data-item="brand_link" data-act="view:brand">${avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "s", shape: "square", label: t("bd_title") })}<span class="main"><span class="nm">${esc(t("bd_title"))}</span><span class="sub">${esc(t("bd_link_sub"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   if (id === "settings") extra += `<button class="rowbtn card" data-item="driver_link" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-item="storefront_plans_link" data-act="hub:plans_billing">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_plan"))}</span><span class="sub">${esc(sfPlanLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   const act = (i: string): string => AT_HOME[i] ? `hub:${AT_HOME[i]}` : QU_HOME[i] ? `hub:${QU_HOME[i]}` : SV_HOME[i] ? `hub:${SV_HOME[i]}` : id === "settings" ? `setting:${i}` : WK_IDS.has(i) || OF_IDS.has(i) ? `page:${i}` : i === "statement_match" ? "matchstatement" : i === "wipe" ? "" : "";
-  return `${topBar(t("it_" + id), back)}<div class="body">${webNote()}${rows(reg.items, act)}${extra}${flash()}</div>`;
+  // once a page is open its chips are the menu: the long list is not drawn above it a second time
+  const opened = OF_HUB[id] ? OFFICE_PAGES[OF_HUB[id]!].some((p) => p.id === OFP) : WK_HUB[id] ? WORK_PAGES[WK_HUB[id]!].some((p) => p.id === WKP) : false;
+  return `${topBar(t("it_" + id), back)}<div class="body">${webNote()}${rows(opened ? [] : reg.items, act)}${extra}${flash()}</div>`;
 }
 function usernameNote(): string {
   if (!S.userDraft) return t("username_rules");
@@ -2224,6 +2227,7 @@ function act(a: string): void {
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
+  if (k === "allpages") { S.allPages = !S.allPages; draw(); return; }
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
   if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device

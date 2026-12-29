@@ -149,6 +149,13 @@ export class BookView {
   private yet(b: Bk): string { return this.c.desk?.cloud.waiting(b.id) ? ` ${this.c.chip?.("queued") ?? ""}` : ""; }
   svcs(ways?: readonly BkWay[]): [string, string][] { return this.B.services.filter((s) => !ways || ways.includes(s.way)).map((s) => [s.id, s.name]); }
 
+  /** The pages this business needs, by what people can book there: a guest house on one small phone does not look through film weeks and car hire (HTL-13). Null while nothing is set up: then all are shown. */
+  needs(): readonly string[] | null {
+    const k = new Set<string>(this.B.services.map((s) => s.kind)), on = (l: readonly string[], ...w: boolean[]): readonly string[] => (w.some(Boolean) ? l : []), has = (...x: string[]): boolean => x.some((y) => k.has(y));
+    const l = [...on(HO_PAGES, has("stay")), ...on(HM_PAGES, has("stay")), ...on(LN_PAGES, has("transport"), this.N.trips.size > 0), ...on(CV_PAGES, has("rental"), this.cv.C.cars.size > 0), ...on(CB_PAGES, has("transfer"), this.cb.C.drivers.size > 0), ...on(SHOWDESK_PAGES, has("event", "cinema"), this.sv.E.events.size > 0), ...on(["bk_tours"], has("tour")), ...on(["bk_tables", "bk_visits"], has("table")), ...on(["bk_visits"], has("appointment")), ...on(["bk_classes"], has("class")), ...on(["bk_spaces", ...HIRE_PAGES, "bk_plan"], has("space", "thing", "event", "cinema"))];
+    return l.length ? [...new Set(["bk_day", "bk_calendar", "bk_waiting", ...l, "bk_close", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"])] : null;
+  }
+
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (!this.B.services.length && page !== "bk_setup" && page !== "bk_plan" && page !== "bk_hire" && page !== "bk_work" && page !== "bk_homes" && !([...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES] as readonly string[]).includes(page)) return `${this.top(page)}<div class="of-empty"><p>${boEsc(this.t("sd_none"))}</p><p class="note">${boEsc(this.t("bo_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
