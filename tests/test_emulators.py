@@ -115,6 +115,7 @@ class Emulators(unittest.TestCase):
             urls = set(re.findall(r"https?://[^\s\"')<\\]+", txt)) - {"http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"}
             urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?lynkomni\.com(/|\$|$)", u)}   # LynkOmni addresses may be shown (address bar, deep links), never loaded
             urls -= OFFICIAL_SOCIAL   # the footer links to LynkOmni's own official accounts (section 26 A); a link, never a load
+            urls = {u for u in urls if not u.startswith("https://${QUERY_REG.guests.address}")}   # the guest link of LynkQuery, on LynkOmni's own host (catalog/query.v1.json guests); shown and copied, never loaded
             urls -= {"https://${s}`"}   # LynkAds reads the site name out of an address a person typed without https:// (ts/src/adsiteview.ts new URL); never loaded
             urls -= {"https://schema.org"}   # the name of the page-data vocabulary search engines read (website, section 5); never loaded
             urls -= {"http://www.w3.org/2005/Atom", "https://jsonfeed.org/version/1.1"}   # names inside the Atom and JSON feeds LynkBlog writes (ts/src/bloglive.ts feeds, v0.205.0); never loaded

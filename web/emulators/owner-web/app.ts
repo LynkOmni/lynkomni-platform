@@ -3,8 +3,8 @@
  *  statements, the automation control panel and history at app.lynkomni.com/business/automations ("Why did this happen?" and an
  *  off switch for each), and data sharing with suppliers (one consent each, withdrawable). Selling is not here: the till needs a
  *  registered device, so "New sale" explains that instead of opening a till in the browser. */
-import { sampleAdverts } from "../../../ts/src/adpagesview.js";
-import { studioFile } from "../../../ts/src/adstudio.js";
+import type { sampleAdverts } from "../../../ts/src/adpagesview.js";
+import type { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -125,10 +125,10 @@ function sgRoom(svc: string, inner: string): string {
 /** The business's own adverts (build section 12, blueprint 93.6): samples here, services/ad_sales.py in real use. */
 const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => S.online, later: (fn) => { window.setTimeout(() => { fn(); draw(); }, 700); }, home: () => S.country, sample: true, products: () => ([["Rice 1 kg", 1500, 24], ["Bread", 1000, 12], ["Milk 500 ml", 600, 20], ["Soap bar", 500, 15], ["Water 1.5 L", 700, 0]] as const).map(([name, price, left], i) => ({ id: `p${i}`, name, price: C.money(price, C.pack().currency), left, cents: price })), countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { LOG.emit(type, payload, "server"); } };
 let ADP: AdPages | null = null;
-const adp = (): AdPages => (ADP ??= sampleAdverts(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
+const adp = (): AdPages => (ADP ??= late<typeof sampleAdverts>("sampleAdverts")(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
 const adpLook = (): AdpLook => ({ t, esc, icon, lang: S.lang, locale: C.locale(), btn: { primary: "primary", secondary: "secondary" }, money: (c) => usd(c), day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000),
   country: countryNamer(C.locale(), DATA.packs as unknown as Record<string, FieldPack>, t("sample_country")), language: DATA.i18n[S.lang]?.native ?? S.lang });
-function advertsPage(): string { return `<h1>${esc(t("adp_title"))}</h1>${adp().html(adpLook())}`; }
+function advertsPage(): string { if (!lateReady()) { whenLate(() => draw()); return `<h1>${esc(t("adp_title"))}</h1>${skeletonHtml("list", t("loading"))}`; } return `<h1>${esc(t("adp_title"))}</h1>${adp().html(adpLook())}`; }
 function sgPage(): string { return `<h1>${esc(t("cx_title"))}</h1>${sgCentreHtml(SG, MINE_ON(), sgLook())}`; }
 function sales(): string {
   const word = (st: string): UserState => (st === "confirmed" ? "confirmed" : st === "failed" ? "failed" : st === "cash_received" ? "accepted" : "sent");
@@ -567,7 +567,7 @@ function main(): void {
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("or:")) { OR.input(el.dataset["in"] ?? "", el.value, (el as unknown as HTMLInputElement).checked); if (el.dataset["in"] !== "or:name") draw(); return; }
-    if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as unknown as HTMLInputElement, adp().desk, () => draw()); return; }
+    if ((el.dataset["file"] ?? "").startsWith("adp:")) { late<typeof studioFile>("studioFile")(el as unknown as HTMLInputElement, adp().desk, () => draw()); return; }
     if (el.dataset["act"]?.startsWith("ps:")) { psAct(el.dataset["act"].slice(3)); return; }
     if (el.dataset["in"]?.startsWith("ps:")) { if (PD.input(el.dataset["in"].slice(3), el.value)) draw(); return; }
     if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as unknown as HTMLInputElement).checked)) draw(); return; }

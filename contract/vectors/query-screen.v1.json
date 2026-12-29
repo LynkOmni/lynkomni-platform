@@ -2185,6 +2185,18 @@
         "names": []
        }
       ],
+      "by": [
+       {
+        "question": "How much is rye?",
+        "asked": 1,
+        "mine": 0
+       },
+       {
+        "question": "Who bakes rye bread?",
+        "asked": 1,
+        "mine": 0
+       }
+      ],
       "rivals": [],
       "cited": [
        {
@@ -3996,6 +4008,18 @@
         "names": []
        }
       ],
+      "by": [
+       {
+        "question": "How much is rye?",
+        "asked": 1,
+        "mine": 0
+       },
+       {
+        "question": "Who bakes rye bread?",
+        "asked": 1,
+        "mine": 0
+       }
+      ],
       "rivals": [],
       "cited": [
        {
@@ -4271,6 +4295,7 @@
       "asked": 0,
       "assistants": [],
       "each": [],
+      "by": [],
       "rivals": [],
       "cited": [],
       "look": []
