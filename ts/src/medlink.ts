@@ -76,6 +76,8 @@ export class LiveCover {
     this.claims.set(c.id, x); this.history.push({ claim: c.id, state: "sent", by: c.place, day: this.today() });
     return { ok: true, claim: x, again: false };
   }
+  /** The claim exactly as the cloud has it, with its days; what stood here before is replaced. */
+  adopt(c: MedClaim, days: readonly { state: MedClaimState; by: string; day: number }[]): void { this.claims.set(c.id, { ...c, missing: [...c.missing] }); const rest = this.history.filter((h) => h.claim !== c.id); this.history.splice(0, this.history.length, ...rest, ...days.map((d) => ({ claim: c.id, ...d }))); }
   /** What the insurer's person sees: this claim and nothing of the record. */
   forInsurer(by: string, id: string): MedR<{ claim: { member: string; code: string; day: number; cents: number; place: string } }> { const c = this.claims.get(id); if (!c || !this.insurer(by, c.insurer)) return mlNo("only_the_insurer"); return { ok: true, claim: { member: c.member, code: c.code, day: c.day, cents: c.cents, place: c.place } }; }
   decide(by: string, id: string, to: MedClaimState, o: { pays?: number; why?: string; rule?: boolean } = {}): MedR {

@@ -336,6 +336,8 @@ class Door(Case):
         code = self.d.invite(self.place, "own", "staff")
         self.org()
         desk = self.d.invite("ins", "sen", "desk")
+        self.org("sup", "supplier", (("sue", "senior"), ("ord", "orders"), ("wes", "warehouse")))
+        shop = self.d.invite("sup", "sue", "desk")
         self.h.link("acc-ben", self.h.person_code(self.place, "rex", self.ben))
         session = self.p.account.auth.sign_in("acc-ben", "account", self.now)
         self.p.c.store.db.commit()
@@ -346,7 +348,7 @@ class Door(Case):
             path = os.path.join(tmp, "day.mjs")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(DAY.replace("%SRC%", os.path.join(ROOT, "ts", "dist", "src")))
-            run = subprocess.Popen(["node", path, f"http://127.0.0.1:{srv.server_port}", code, self.ben, desk, session, self.place], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            run = subprocess.Popen(["node", path, f"http://127.0.0.1:{srv.server_port}", code, self.ben, desk, session, self.place, shop], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             while run.poll() is None:
                 srv.handle_request()
             out, err = run.communicate()
@@ -359,6 +361,11 @@ class Door(Case):
         self.assertEqual(a["people"], 3, "the two of the cloud and the one written here")
         self.assertEqual((a["tasks"], a["left"], a["nurse_asides"], a["links"], a["links_left"]), (1, 0, "role", 1, 0))
         self.assertEqual(a["claim"], "approved")
+        # K2: 80% of 10 000 is 8 000, prepared by one and let go by another; it is paid only when the payment partner says so
+        self.assertEqual((a["k2"], a["run"], a["same"]), (["approved", 8000], ["released", 8000 + 5000], "another_person"))
+        # 40 were sent and 38 counted, so 2 are missing and are sent again
+        self.assertEqual((a["o1"], a["again"], a["recall"]), ("settled", {"id": "O1-R", "lines": [{"item": "para", "qty": 2}]}, [[self.place, 40, 5]]))
+        self.assertEqual(a["waiting"], 0, "nothing is left in anybody's queue")
         self.assertEqual((a["mine"], a["shares"]), ([self.ben], 0))
         self.assertEqual(self.tasks("missed_visit"), [])
         self.assertEqual(self.p.health_links._pair("m-clinic", "customer", cust), (self.place, self.ben))
@@ -369,7 +376,10 @@ import { LiveMed } from "%SRC%/medcare.js";
 import { LiveMedDesk, LiveMedNames, LiveMedSync } from "%SRC%/medcloud.js";
 import { LiveMedTodo } from "%SRC%/medtodo.js";
 import { MedDoor, MedMyDoor, medDoorJoin, medDoorKey } from "%SRC%/meddoor.js";
-const [, , url, code, ben, deskCode, session, place] = process.argv;
+import { LiveCoverDesk } from "%SRC%/medcover.js";
+import { LiveSupplyDesk } from "%SRC%/medsupply.js";
+import { LiveMedPost, MedCoverPost, MedPlacePost, MedSupplyPost } from "%SRC%/medpost.js";
+const [, , url, code, ben, deskCode, session, place, shopCode] = process.argv, good = (r) => { if (!r.ok) throw new Error(JSON.stringify(r)); return r; };
 const wire = async (what, body, p) => { const r = await fetch(`${url}/health/door/${what}`, { method: "POST", body, headers: p ? { "x-token": p.token, "x-ts": String(p.ts), "x-nonce": p.nonce, "x-sig": p.sig } : {} }); return { status: r.status, answer: await r.json() }; };
 const key = await medDoorKey(), me = await medDoorJoin(wire, key, code), door = new MedDoor(me.device, key, wire, () => Date.now());
 const M = new LiveMed(me.code, [{ id: "rex", role: "reception" }, { id: "nia", role: "nurse" }], () => Math.floor(Date.now() / 60000));
@@ -382,7 +392,19 @@ await door.send("rex", "claim", "ins", { id: "K1", member: "M-1", code: "C1", da
 const dk = await medDoorKey(), dj = await medDoorJoin(wire, dk, deskCode), desk = new MedDoor(dj.device, dk, wire, () => Date.now()), post = await desk.inbox("cla", 0);
 await desk.answer("cla", "claim", post.letters[0].id, post.letters[0].from, "approved", { pays: 5000 });
 const claim = (await door.inbox("rex", 0)).letters[0].state, phone = new MedMyDoor(() => session, await medDoorKey(), wire, () => Date.now()), mine = (await phone.mine()).map((x) => x.p), shares = (await phone.shares()).length;
-console.log(JSON.stringify({ claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
+const on = () => true, today = () => 20000, team = [{ id: "sen", insurer: "ins", role: "senior" }, { id: "cla", insurer: "ins", role: "claims" }, { id: "pay", insurer: "ins", role: "payments" }], C = new LiveCoverDesk(team, today);
+good(C.plan("sen", { insurer: "ins", id: "std", pays_bp: { C1: 8000 }, needs_yes: [] })); good(C.L.issue("sen", { insurer: "ins", member: "M-2", plan: "std", from: 0, paid_to: 30000, grace: 0 }));
+const Q = new LiveMedPost("ins", desk, (by) => team.find((x) => x.id === by).role, on), cover = new MedCoverPost(C, Q, desk), H = new MedPlacePost(new LiveMedPost(place, door, (by) => by, on));
+H.claim("rex", "ins", { id: "K2", member: "M-2", code: "C1", day: 20000, cents: 10000 }); await H.P.round("rex"); await Q.round("cla"); cover.sync(); good(cover.decide("cla", "K2", "approved")); await Q.round("cla"); cover.sync();
+good(await cover.prepare("pay", place)); const run = [...C.runs.keys()][0], same = (await cover.release("pay", run)).why; good(await cover.release("sen", run)); await Q.round("cla"); cover.sync();
+const sk = await medDoorKey(), sj = await medDoorJoin(wire, sk, shopCode), shop = new MedDoor(sj.device, sk, wire, () => Date.now()), crew = [{ id: "sue", supplier: "sup", role: "senior" }, { id: "ord", supplier: "sup", role: "orders" }, { id: "wes", supplier: "sup", role: "warehouse" }];
+const G = new LiveSupplyDesk("sup", crew, new Map([["para", { item: "para", cents: 20, cold: false, controlled: false }]]), new Map([[place, { place, licence_to: 30000, controlled_to: null, min_days: 0 }]]), today); good(G.receive("wes", { batch: "B7", item: "para", qty: 100, expiry: 21000 }));
+const Z = new LiveMedPost("sup", shop, (by) => crew.find((x) => x.id === by).role, on), sup = new MedSupplyPost(G, Z), all = async () => { await H.P.round("pia"); await Z.round("sue"); sup.sync(); await H.P.round("pia"); };
+H.order("pia", "sup", "O1", [{ item: "para", qty: 40 }]); await all(); good(sup.accept("ord", "O1", 20002)); await all(); good(G.pack("wes", "O1", ["B7"])); good(sup.send("wes", "O1")); await all();
+good(H.arrive("pia", "O1", { B7: { counted: 38 } })); await all(); good(sup.answer("ord", "O1/B7/short", "send_again")); await all(); const again = H.toOrderAgain("O1");
+good(sup.recall("sue", "B7", "Wrong label")); await all(); good(H.kept("pia", "B7", 5)); await all();
+const more = { k2: [C.L.claims.get("K2").state, C.L.claims.get("K2").pays], run: [C.runs.get(run).state, C.runs.get(run).cents], same, o1: H.P.letter("supply", "O1").state, again, recall: G.notices.map((n) => [n.place, n.sent, n.kept]), waiting: H.P.steps().length + Q.steps().length + Z.steps().length };
+console.log(JSON.stringify({ ...more, claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
 """
 
 del Case

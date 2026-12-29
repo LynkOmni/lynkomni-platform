@@ -75,6 +75,7 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
   recall(by: string, batch: string, item: string, why: string) { return this.ask<string[]>("recall", { by, batch, item, why }); }
   payPrepare(by: string, place: string) { return this.ask<{ ref: string; claims: string[]; cents: number }>("pay_prepare", { by, place }); }
   async payRelease(by: string, ref: string): Promise<void> { await this.ask("pay_release", { by, ref }); }
+  payRuns(by: string) { return this.ask<{ ref: string; place: string; claims: string[]; cents: number; by: string; released: string | null; state: "prepared" | "released" | "paid" | "failed" }[]>("pay_runs", { by }); }
   /** role "" ends that person's work here. */
   async personSet(by: string, person: string, role: string): Promise<void> { await this.ask("person_set", { by, person, role }); }
   take(entries: readonly MedOp[]) { return this.ask<{ got: string[]; aside: { id: string | null; why: string }[]; clock_ahead: boolean }>("take", { entries }); }

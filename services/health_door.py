@@ -71,6 +71,7 @@ class HealthDoor:
             "recall": (desk, {"by": str, "batch": str, "item": str, "why": str}, s._recall),
             "pay_prepare": (desk, {"by": str, "place": str}, lambda d, t, x: s._right(d, x["by"], "pay", t) and h().prepare_pay(d["place"], x["place"], x["by"], now=t)),
             "pay_release": (desk, {"by": str, "ref": str}, lambda d, t, x: s._right(d, x["by"], "release", t) and h().release_pay(d["place"], x["ref"], x["by"], now=t)),
+            "pay_runs": (desk, {"by": str}, s._runs),
             "person_set": (desk, {"by": str, "person": str, "role": str}, lambda d, t, x: h().set_person(d["place"], x["person"], x["role"] or None, x["by"], now=t)),
             # the person's own phone: their own record, and only theirs
             "mine": (own, {}, lambda d, t, x: h().mine(d["place"], now=t)),
@@ -296,6 +297,12 @@ class HealthDoor:
             raise KeyError("unknown")
         s._right(d, x["by"], H.letter_right(x["kind"], y["state"], x["to"]), t)
         return h.answer(d["place"], x["kind"], x["id"], x["other"], x["to"], {**x["d"], "by": x["by"]}, now=t)
+
+    def _runs(s, d, t, x):
+        side, role = s._side(d, x["by"], t)
+        if not (H.has_right(side, role, "pay") or H.has_right(side, role, "release")):
+            raise PermissionError("role")
+        return s.p.health.pay_runs(d["place"])
 
     def _recall(s, d, t, x):
         s._right(d, x["by"], "recall", t)

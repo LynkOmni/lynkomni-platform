@@ -883,6 +883,11 @@ class HealthCloud:
         s.db.execute("update hc_runs set released=?, state='released' where ref=?", (by, ref))
         s.db.commit()
 
+    def pay_runs(s, insurer):
+        """Every payment run of this insurer as it stands now, so each of its computers shows the same."""
+        return [{"ref": r[0], "place": r[1], "claims": json.loads(r[2]), "cents": r[3], "by": r[4], "released": r[5], "state": r[6]} for r in
+                s.db.execute("select ref, place, ids, cents, prepared, released, state from hc_runs where insurer=? order by rowid", (insurer,))]
+
     def partner_paid(s, ref, ok, now=None):
         """The payment partner's own answer, once. Only this makes a claim paid; a failed payment frees its claims."""
         t = s._t(now)
