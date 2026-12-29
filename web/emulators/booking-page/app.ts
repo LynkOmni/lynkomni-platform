@@ -42,7 +42,7 @@ import { stTaxes } from "../../../ts/src/staytax.js";
 import type { HtTax } from "../../../ts/src/hotellive.js";
 import type { ypOpen, YpOpen } from "../../../ts/src/staypractice.js";
 import type { offerSamples as ozOpen } from "../../../ts/src/offersample.js";
-import type { PracticeCars, cqOpen } from "../../../ts/src/carpractice.js";
+import type { CqOpen, PracticeCars, cqOpen } from "../../../ts/src/carpractice.js";
 import type { PracticeShows, zqOpen } from "../../../ts/src/showpractice.js";
 import type { PracticeLines, yqOpen } from "../../../ts/src/linepractice.js";
 import type { PracticeCabs, kqOpen } from "../../../ts/src/cabpractice.js";
@@ -177,17 +177,17 @@ let CV: CarPart | null = null, RENTING = false, OUT_S = 0;
 /** Somebody types in a box whose words the page does not keep yet; the chat keeps every letter, so an answer may come in meanwhile. */
 const typing = (): boolean => !!document.querySelector("#screen input:focus:not(#chIn)");
 let CARS_LIVE: PracticeCars | null = null;
-const wheels = (): { orderOf(shop: string, rental: string): string | null; shops: { id: string; name: string; C: LiveCars; W: CarCare }[] } | null => (!LIVE && MV?.has("car") ? (MV.part("car") as unknown as ReturnType<typeof wheels>) : null);
+const wheels = (): { orderOf(shop: string, rental: string): string | null; shops: { id: string; name: string; C: LiveCars; W: CarCare }[] } | null => (MV?.has("car") ? (MV.part("car") as unknown as ReturnType<typeof wheels>) : null);
 /** The full page of buses, trains and ferries (ts/src/tripview.ts); null on the live try, which has its own steps. */
 const linesPart = (): { orderOf(line: string): string | null; needs(): WdNeed } | null => (!LIVE && MV?.has("bus") ? (MV.part("bus") as unknown as ReturnType<typeof linesPart>) : null);
 const inLines = (): boolean => MORE && !RIDING && !LIVE && ["bus", "train", "ferry"].includes(MV?.now ?? "");
 const inWheels = (): boolean => MORE && MV?.now === "car";
 const cars = (): CarPart | null => {
   if (CV || !lateReady()) return CV; const host = { look, me: WHO, by: BY, online: () => S.online, now: () => now() + OUT_S, zone: () => C.pack().tz, country: () => C.pack().code, currency: cur, unit: () => unit(1), under: (b: { id: string; state: string }) => underWho(b) + workHtml(B, view(), look(), b), many: () => wheels()?.shops ?? [] }, open = late<typeof cpOpen>("cpOpen"), own = open(host); own.fleet(C.pack().code, C.pack().tz, DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "");
-  CARS_LIVE = null; if (!LIVE) return (CV = own);
+  CARS_LIVE = null; if (!LIVE) return (CV = own); more(); if (CV) return CV;
   // on the live bookings the fleet belongs to the practice cloud, and the page only asks
-  const P2 = CARS_LIVE = late<typeof cqOpen>("cqOpen")(own.C, own.W, { me: WHO, now: host.now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!typing()) draw(); }, refused: (why) => { CV?.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
-  CV = open({ ...host, live: { C: P2.C, paying: (order, n) => { P.car = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, setAside: (_o, _n, code) => { window.setTimeout(() => void P2.kept(code), 1500); }, draw: () => draw() } }); void P2.C.seek(); return CV;
+  const P2 = CARS_LIVE = WHEELS_LIVE!.Q;
+  CV = open({ ...host, live: { C: P2.C, paying: (order, n) => { P.car = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, setAside: (_o, _n, code) => { window.setTimeout(() => void P2.kept(code), 1500); }, draw: () => draw() } }); return CV;
 };
 /** The provider answers here as a sandbox; only then the rental stands. */
 function carPay(): void {
@@ -233,26 +233,27 @@ function cabBack(id: string, n: number): void { const V = cabs(); window.setTime
 
 // ---- events, cinema and what follows (ts/src/bookhub.ts): one later part and one way to pay for all of them
 export const MORE_WORDS = ["co_unit_tickets", "hm_o_water", "bo_why_full", "bo_why_past", "bo_cancel_booking", "bo_s_confirmed", "bo_s_cancelled", "bo_cannot_book", "bo_guests_n", "bo_k_appointment", "bo_not_free", "bo_why_over", "bo_why_uses", "bo_passes", "cs_f_seats"] as const;
-let OFFERS_LIVE: OpOpen | null = null, STAYS_LIVE: YpOpen | null = null, MV: MoreHub | null = null, MORE = false, SHOWS_LIVE: PracticeShows | null = null;
+let OFFERS_LIVE: OpOpen | null = null, STAYS_LIVE: YpOpen | null = null, WHEELS_LIVE: CqOpen | null = null, MV: MoreHub | null = null, MORE = false, SHOWS_LIVE: PracticeShows | null = null;
 const more = (): MoreHub | null => {
   if (MV || !lateReady()) return MV; const host: Parameters<typeof mpOpen>[0] = { look, me: WHO, by: BY, online: () => S.online, now, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 6), ticket: (ids) => bcTicketMore(B, view(), look(), ids), pic: thumb, wide: () => ($("#screen").clientWidth || 0) >= 900, find: () => F, open: (svc) => view().open(svc as BfSvc), keep: (id, code) => { TICKET_CODES.set(id, code); }, under: (b) => underWho(b) + workHtml(B, view(), look(), b), rental: (shop, id) => cars()?.within(shop, id) ?? "", lines: () => (LIVE ? null : rides()) }; SHOWS_LIVE = null; if (!LIVE) return (MV = late<typeof mpOpen>("mpOpen")(host));
   // tours, tables, visits, classes, halls and rides ask a practice cloud too, by the calls of services/booking_orders.py
   const practice = { me: WHO, now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x: string) => shaHex(sha256(shaUtf8(x))), after: () => { if (!typing()) draw(); } }, page: typeof host = { ...host, did: (r) => { moreMade(); if (r?.do === "pay") { P.more = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") moreBack(r.order, r.amount); if (!typing()) draw(); } };
   STAYS_LIVE = late<typeof ypOpen>("ypOpen")({ ...practice, from: 90_000, hello: () => t("bc_m_hello") }, { ...page, ticket: (ids) => bcTicketMore(B, stayView()!, look(), ids) }, (b) => TICKET_CODES.get(b), () => t("bc_room_eg")); void STAYS_LIVE.V.seek().then(draw);
   OFFERS_LIVE = late<typeof opOpen>("opOpen")(practice, page, late<typeof ozOpen>("offerSamples")({ unit: unit(1), zone: host.zone(), currency: cur(), now: now() }), [["tour", "table"], ["appointment", "class"], ["space"], ["ride"]], (b) => TICKET_CODES.get(b));
+  WHEELS_LIVE = late<typeof cqOpen>("cqOpen")({ me: WHO, now, online: host.online, fails: () => S.fail, code: practice.code, after: practice.after, also: (why) => { CV?.refused(why); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, page);
   // on the live bookings the hall and the cinema belong to the practice cloud, and the page only asks
-  const X = late<typeof zqOpen>("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!typing()) draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw(), [STAYS_LIVE.part, ...OFFERS_LIVE!.parts]);
-  SHOWS_LIVE = X.Q; MV = X.hub; void X.Q.C.seek(); void OFFERS_LIVE!.seek(); return MV;
+  const X = late<typeof zqOpen>("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!typing()) draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw(), [STAYS_LIVE.part, WHEELS_LIVE.part, ...OFFERS_LIVE!.parts]);
+  SHOWS_LIVE = X.Q; MV = X.hub; void X.Q.C.seek(); void OFFERS_LIVE!.seek(); void WHEELS_LIVE.Q.C.seek(); return MV;
 };
 /** Words the pages of places to sleep show from other areas, named here so the page carries them. */
-export const SLEEP_WORDS = ["ho_k_spa", "hm_o_lift", "ho_k_laundry", "hm_o_heating", "pp_bar", "ho_eg_tax", "bu_f_bill", "bo_why_nights", "bo_why_past", "bo_why_pay_first", "bo_why_over", "of_out_pdf", "bo_total", "bo_ticket_code", "fd_type_again", "hm_longer", "hm_more_nights", "ho_leaving_day", "hm_stayed"] as const;
+export const SLEEP_WORDS = ["ho_k_spa", "hm_o_lift", "ho_k_laundry", "hm_o_heating", "pp_bar", "ho_eg_tax", "bu_f_bill", "bo_why_nights", "bo_why_past", "bo_why_pay_first", "bo_why_over", "of_out_pdf", "bo_total", "bo_ticket_code", "fd_type_again", "hm_longer", "hm_more_nights", "ho_leaving_day", "hm_stayed", "bo_why_hold_over"] as const;
 const MORE_SVCS = ["hotel", "event", "cinema", "tour", "table", "appointment", "appointment", "class", "space", "mix", "layout", "today", "stall", "trial", "invite", "car", "ride", "bus", "train", "ferry"], MORE_STATES = ["house", "show", "film", "tour", "dine", "visit", "clinic", "klass", "room", "mix", "layout", "today", "stall", "trial", "invite", "wheel", "ordered", "tbus", "ttrain", "tferry"];
 /** One event for each booking, also inside one order of several services. */
 function moreTold(o: MpOrder): void { for (const p of o.parts ?? [{ id: o.id, svc: o.svc, at: o.at, guests: Math.max(1, o.codes.length), total: o.total }]) LOG.emit("BookingConfirmed", { booking_id: p.id, kind: ["bus", "train", "ferry"].includes(p.svc) ? "transport" : p.svc === "ride" ? "transfer" : p.svc, starts_at: new Date(p.at * 1000).toISOString(), guests: p.guests, source: "lynkbooking", total: p.total, currency: cur() }, "server"); }
 /** A booking that needs no payment online is written down when it is made. */
 function moreMade(): void { for (const o of MV?.made() ?? []) moreTold(o); }
 /** The practice cloud an order belongs to, on the live bookings. */
-function liveOf(id: string): { V: { paid(order: string, ref: string): boolean; back(order: string): Promise<void> }; P: { answered(id: string): Promise<boolean> } } | undefined { return !LIVE ? undefined : STAYS_LIVE?.part.orders.has(id) ? { V: STAYS_LIVE.V, P: STAYS_LIVE.part } : OFFERS_LIVE?.of(id); }
+function liveOf(id: string): { V: { paid(order: string, ref: string): boolean; back(order: string): Promise<void> }; P: { answered(id: string): Promise<boolean> } } | undefined { return !LIVE ? undefined : STAYS_LIVE?.part.orders.has(id) ? { V: STAYS_LIVE.V, P: STAYS_LIVE.part } : WHEELS_LIVE?.part.orders.has(id) ? { V: WHEELS_LIVE.V, P: WHEELS_LIVE.part } : OFFERS_LIVE?.of(id); }
 function morePay(): void {
   const V = more(), id = P.more, due = P.due, o = V?.order(id); if (P.step !== "review" || !S.online || !V || !o) return; const first = !o.paid; P.step = payMove("review", "waiting"); P.id = newId(); const ref = P.id;
   LOG.emit("CheckoutPaymentAsked", { payment_id: ref, amount: due, currency: cur() }, "server");
@@ -389,7 +390,7 @@ function liveDid(r: NonNullable<BcAsked>): void {
   if (r.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r.do === "buy") { P.buy = r; P.step = "review"; P.at = 0; } else if (r.do !== "copy" && r.booking) { wrote(r); if (r.do === "cancelled") window.setTimeout(() => void LV?.back(r.booking), 6000); } draw();
 }
 const sampleRooms = (id: string): { name: string; way: string; id: string }[] => { const b = F.book.get(id); return (b?.units ?? []).map((u) => F.book.units.find((x) => x.id === u)!).filter((u) => u.kind === "room").map((u) => ({ name: `20${u.name.replace(/\D/g, "")}`, way: t("bc_room_eg"), id: u.id })); };
-const liveView = (): BcWorld | null => { const V = live(); if (!V) return null; const { extra: _e, rooms: _r, ...w } = sampleView(); return { ...w, F: V.F, stay: null, trips: (RV?.trips() ?? "") + (XV?.trips() ?? "") + (MV?.trips() ?? "") + (CV?.trips() ?? ""), cloud: { C: V.C, did: liveDid, setAside: (_b, _n, code) => { window.setTimeout(() => void V.kept(code), 1500); } } }; };
+const liveView = (): BcWorld | null => { const V = live(); if (!V) return null; const { extra: _e, rooms: _r, ...w } = sampleView(); return { ...w, F: V.F, stay: null, trips: (RV?.trips() ?? "") + (XV?.trips() ?? "") + (MV?.trips() ?? ""), cloud: { C: V.C, did: liveDid, setAside: (_b, _n, code) => { window.setTimeout(() => void V.kept(code), 1500); } } }; };
 /** The rooms and houses of the full page have a practice cloud of their own: their messages, door, deposit and stars are asked there. */
 const stayView = (): BcWorld | null => { const V = LIVE ? STAYS_LIVE?.V : null; return V ? { ...liveView()!, F: V.F, cloud: { C: V.C, did: (r) => { if (r.do === "came") wrote(r); draw(); }, setAside: (_b, _n, code) => { window.setTimeout(() => void V.kept(code), 1500); } } } : null; };
 const ofStay = (booking: string): boolean => LIVE && !!STAYS_LIVE?.V.C.knows(booking);
@@ -576,7 +577,7 @@ function act(a: string): void {
   if (!LIVE && k === "bc" && (v === "go:today" || v === "go:stall") && more()) { more()!.start(v.slice(3)); MORE = true; draw(); return; }
   if (k === "mp") { const V = more(), r = V?.act(v); moreMade(); if (r?.do === "open") { MORE = false; act(r.svc === "way" ? "bc:way:lakeview-hall" : `bc:svc:${r.svc}`); return; } if (r?.do === "ticket") { MORE = false; B.place = { at: "ticket", id: r.id }; } else if (r?.do === "pay") { P.more = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") moreBack(r.order, r.amount); else if (!r && V && (V.part().waits.includes(v) || V.part().waits.includes(v.split(":")[0]!))) { MORE = true; const p = V.part(), id = p.S.id; window.setTimeout(() => { if (S.fail || !S.online) return; const x = p.later(v, id); moreMade(); if (x?.do === "back") moreBack(x.order, x.amount); draw(); }, 5000); } else if (r) { MORE = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else MORE = true; draw(); return; }
   if (k === "bc" && v.startsWith("item:") && more()?.has("hotel")) { const [id = "", d = ""] = v.slice(5).split("~"), p = MV!.part("hotel") as unknown as { house(id: string, day?: string, nights?: number, guests?: number): boolean }, day = d || B.ask.date || "", n = B.ask.nights || 0, who = B.ask.guests || 0; if (p.house(id, day, n, who) || p.house(F.listing(id)?.handle ?? "", day, n, who)) { MV!.now = "hotel"; MORE = true; draw(); return; } }
-  if (k === "bc" && more()) { const svc = v.startsWith("svc:") ? v.slice(4) : v.startsWith("item:") ? F.listing(v.slice(5).split("~")[0]!)?.svc ?? "" : ""; if (LIVE ? svc !== "car" && more()!.has(svc) : v.startsWith("svc:") ? MORE_SVCS.includes(svc) || svc === "accommodation" || svc === "car" : svc === "car" || (svc !== "hotel" && MORE_SVCS.includes(svc))) { more()!.start(svc, v.split("~")[1] ?? ""); MORE = true; draw(); return; } }
+  if (k === "bc" && more()) { const svc = v.startsWith("svc:") ? v.slice(4) : v.startsWith("item:") ? F.listing(v.slice(5).split("~")[0]!)?.svc ?? "" : ""; if (LIVE ? more()!.has(svc) : v.startsWith("svc:") ? MORE_SVCS.includes(svc) || svc === "accommodation" || svc === "car" : svc === "car" || (svc !== "hotel" && MORE_SVCS.includes(svc))) { more()!.start(svc, v.split("~")[1] ?? ""); MORE = true; draw(); return; } }
   if (k === "cp" && inWheels()) { const V = cars(), r = V?.act(v); if (r?.do === "pay") { P.car = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") carBack(r.order); draw(); return; }
   if (k === "cp") { const V = cars(), r = V?.act(v); if (r?.do === "pay") { P.car = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") carBack(r.order); else if (r) { RENTING = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else RENTING = true; draw(); return; }
   if (k === "bc" && (v === "svc:car" || /^item:car[a-z]*~/.test(v)) && cars()) { const V = cars()!, d = v.split("~")[1]; V.act("start"); if (d) V.input("day", d); RENTING = true; draw(); return; }
