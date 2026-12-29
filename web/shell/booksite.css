@@ -15,7 +15,7 @@
 .bk-burger { display: none; }
 /* the picture, the words on it and the search that stands on its foot */
 .bk-hero { position: relative; overflow: hidden; block-size: clamp(460px, 36cqi, 700px); isolation: isolate; }
-.bk-scene, .bk-scene svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; } .bk-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-base) 78%, transparent), transparent 52%); pointer-events: none; }
+.bk-scene, .bk-scene svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; } .bk-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to right, color-mix(in srgb, var(--bg-base) 82%, transparent), color-mix(in srgb, var(--bg-base) 55%, transparent) 30%, transparent 56%); pointer-events: none; } [dir="rtl"] .bk-hero::after, [dir="rtl"] .bk-scene { transform: scaleX(-1); }
 .bk-words { position: relative; z-index: 2; max-inline-size: 1200px; margin-inline: auto; padding: clamp(22px, 3cqi, 52px) 20px 0; } .bk-words h1 { margin: 0; max-inline-size: 12em; font: 800 clamp(30px, 5cqi, 56px)/1.08 var(--font-heading); overflow-wrap: anywhere; text-wrap: balance; } .bk-words p { margin: 12px 0 0; max-inline-size: 34em; font-size: 18px; font-weight: 500; }
 .bk-panel { position: relative; z-index: 3; max-inline-size: 1200px; margin: -64px auto 0; inline-size: calc(100% - 32px); padding: 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--device-glass) 55%, transparent); }
 .bk-panel .pwait > .bc > .bc-head:first-child { display: none; } .bk-panel .pwait > .bc > .bc-form, .bk-panel .pwait > .bc > .bc-ask0 > .bc-form { border: 0; padding: 0; background: none; }
@@ -30,12 +30,12 @@
 .bk-ask details { border-block-end: 1px solid var(--border-subtle); } .bk-ask summary { display: flex; align-items: center; min-block-size: 52px; font-weight: 600; cursor: pointer; } .bk-ask p { margin: 0 0 14px; max-inline-size: 60em; }
 .bk-foot { margin-block-start: 56px; padding: 0 20px 24px; max-inline-size: 1240px; margin-inline: auto; }
 /* a wide screen gives a search one line of boxes, and results their full width */
-@container (min-width: 700px) { .bk .bc-form .bc-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } .bk-panel .bc-form > .primary { justify-self: end; min-inline-size: 260px; } }
-@container (min-width: 1000px) { .bk-panel .bc-form > .bc-grid:has(> :nth-child(9)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container (min-width: 700px) { .bk .bc-form .bc-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } .bk-panel .bc-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .bk-panel .bc-form > * { grid-column: 1 / -1; } .bk-panel .bc-form > .bc-needs:nth-last-child(2) { grid-column: 1; } .bk-panel .bc-form > .primary { grid-column: 2; min-inline-size: 260px; } }
+@container (min-width: 1000px) { .bk-panel .bc-list { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); } .bk-panel .bc-form > .bc-grid:has(> :nth-child(9)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @container (max-width: 760px) {
   .bk-bar { padding: 6px 12px; } .bk-logo .bk-mark { inline-size: 104px; } .bk-name { display: none; } .bk-tools { gap: 6px; } .bk-lang { inline-size: 92px; } .bk-tool:not(.bk-only) span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } .bk-tool:not(.bk-only) { padding: 0; } .bk-burger { display: inline-flex; }
   .bk-links { display: none; } .bk-links.open { display: block; padding: 4px 12px 12px; } .bk-links ul { flex-direction: column; } .bk-nav { inline-size: 100%; }
-  .bk-hero { block-size: 400px; } .bk-words { padding: 24px 16px 0; } .bk-words p { font-size: 16px; } .bk-panel { margin-block-start: -40px; padding: 14px; inline-size: calc(100% - 24px); } .bk-main { padding: 16px 14px 28px; } .bk-sec { margin-block-start: 34px; padding-inline: 14px; } .bk-sec h2 { font-size: 22px; } .bk-foot { padding-inline: 14px; }
+  .bk-hero { block-size: 400px; } .bk-hero::after { background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-base) 80%, transparent), transparent 62%); } .bk-words { padding: 24px 16px 0; } .bk-words p { font-size: 16px; } .bk-panel { margin-block-start: -40px; padding: 14px; inline-size: calc(100% - 24px); } .bk-main { padding: 16px 14px 28px; } .bk-sec { margin-block-start: 34px; padding-inline: 14px; } .bk-sec h2 { font-size: 22px; } .bk-foot { padding-inline: 14px; }
 }
 /* what moves; it stands still for a person who switched movement off and in light mode */
 @media (prefers-reduced-motion: no-preference) {

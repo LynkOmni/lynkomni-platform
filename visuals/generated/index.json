@@ -3141,13 +3141,13 @@
     {
      "theme": "light",
      "file": "heroes/hero-flights.light.svg",
-     "sha256": "5661ac5b224b03d4031857b2b64d48c517e866bef8887cfd46c84436505c1800",
+     "sha256": "b785f4e5f684ffc8b36f5b5223118919e2b89b0aca124610378227b09f17dc8e",
      "bytes": 29599
     },
     {
      "theme": "dark",
      "file": "heroes/hero-flights.dark.svg",
-     "sha256": "54b9fd2b7e650acdce7f7a188e6780cb5e4a770eb5765c009a0917d8c24b0c15",
+     "sha256": "2e82c71ca26b3664c2aaa45590f3d040564b63dd26cd863ec97175a2cbb0f652",
      "bytes": 32650
     }
    ]
@@ -3233,14 +3233,14 @@
     {
      "theme": "light",
      "file": "heroes/hero-events.light.svg",
-     "sha256": "15079437242aefb5587dd16b10cbc8b246d99ffceee298e3aaf108fe94df23fe",
-     "bytes": 22461
+     "sha256": "d645eda7bba8c988761902eca0b8852e1275fd4022c97c50dc5d5cc8a2289f36",
+     "bytes": 22512
     },
     {
      "theme": "dark",
      "file": "heroes/hero-events.dark.svg",
-     "sha256": "9be4d0ba166697451007cd46156928d14ccf5abc556020b96e5509c690c64b81",
-     "bytes": 25512
+     "sha256": "eed75622e8c024f6086ac8c8b3204df68ae21c3eac8f804ae03cadcb14a05fd3",
+     "bytes": 25563
     }
    ]
   },
@@ -3256,14 +3256,14 @@
     {
      "theme": "light",
      "file": "heroes/hero-tours.light.svg",
-     "sha256": "5fd8e447d06a52173a0ea853656ba6a4fcae0b87381a3a6f52c56a311a99754c",
-     "bytes": 7683
+     "sha256": "c87bdf6b66ac1166065d24394b8737831e9330d7417a1d4ab67f8d1d4700494a",
+     "bytes": 7684
     },
     {
      "theme": "dark",
      "file": "heroes/hero-tours.dark.svg",
-     "sha256": "f92d158d36981b45d7088a100b5203aba12835bc0c62ab631e6420da91793bb1",
-     "bytes": 10732
+     "sha256": "0fd9330fcf65989639b6d22e5358182b112cb0f9163dcd09272d2c436881c7c3",
+     "bytes": 10733
     }
    ]
   },
@@ -3302,13 +3302,13 @@
     {
      "theme": "light",
      "file": "heroes/hero-appointments.light.svg",
-     "sha256": "498aa4370a287e360892f6c970dadae8d1334a0dec788033f2786781f8f08ab8",
+     "sha256": "66b7b64009796904ce6679ad3aed48a02a34caa69c4ae123b548e0bfef562ffe",
      "bytes": 9721
     },
     {
      "theme": "dark",
      "file": "heroes/hero-appointments.dark.svg",
-     "sha256": "4700d5d31d2c4ead66596a88db3bb703ef080a03b3f3eaf9c05ffa46d74f9508",
+     "sha256": "5348bc6d7e30becbba19bea3204bf4672c59e2fde71c6c65cfd9fef8c0270807",
      "bytes": 12771
     }
    ]

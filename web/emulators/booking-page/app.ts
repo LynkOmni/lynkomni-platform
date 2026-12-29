@@ -498,7 +498,7 @@ function page(): string {
 /** Opens a service on its own page and leaves whatever was open. */
 function goSvc(svc: string): void {
   if (P.step === "waiting") return; P.step = null; P.flight = P.ride = P.car = P.cab = P.more = P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; if (WD) WD.at = null; WD_FOR = null; WD_GO = ""; SITE_MENU = false; B.place = { at: "home" };
-  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else act(`bc:svc:${svc}`); draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
+  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else { act(`bc:svc:${svc}`); B.again = true; if (!B.ask.date) B.ask.date = bkDay(bkDate(now(), C.pack().tz), 1); } draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
 }
 type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null; more: { now: string; S: object } | null; who: WhoPart["at"] };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "", drawn = "";
