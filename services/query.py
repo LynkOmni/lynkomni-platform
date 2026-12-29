@@ -523,7 +523,7 @@ class QueryCloud:
         if not s.once("", "", "tidy", today, t): return                                    # once a day, whichever business comes first
         for x in (s, s.site, s.logs, s.door, s.rest): x.tidy(now)
         old, K = t - COUNTER["keep_months"] * 31 * DAY, REG["keeping"]; day = time.strftime("%Y-%m-%d", time.gmtime(old))
-        for x in ("qy_place", "qy_shown", "qy_gday", "qy_answer", "qy_moved"): s.db.execute(f"delete from {x} where day<?", (day,))
+        for x in ("qy_place", "qy_shown", "qy_gday", "qy_answer", "qy_moved", "qy_own"): s.db.execute(f"delete from {x} where day<?", (day,))
         for x, at in (("qy_log", "at"), ("qy_text", "at"), ("qy_run", "ended"), ("qy_once", "at"), ("qy_robots", "read_at")): s.db.execute(f"delete from {x} where {at}<?", (old,))
         for x in ("qy_used", "qy_reported", "qy_band"): s.db.execute(f"delete from {x} where month<?", (day[:7],))
         s.db.execute("delete from qy_draft where state<>'draft' and made<?", (old,)); s.db.execute("delete from qy_pace where next_at<?", (t - 30 * DAY,))

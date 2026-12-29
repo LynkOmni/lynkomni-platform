@@ -3427,10 +3427,23 @@
   "each": ["query-source-stopped", "query-page-moved", "query-before-publish"],
   "rule": "While LynkQuery's switch stands on look only or off (catalog/switches.v1.json): visits that come in are held and counted afterwards on their own day, customers' websites go on with what was given last, the robot visits nobody, automations wait and run once, devices and servers send again, and apps get the time to try again. Days on which the service itself stood still never count as a fall in visits."
  },
+ "own_changes": {
+  "days": 90,
+  "lines": 60,
+  "pages": 3,
+  "days_least": 7,
+  "days_most": 28,
+  "words_from": 50,
+  "words_left_pct": 60,
+  "links_from": 5,
+  "links_left_pct": 70,
+  "beside_a_fall": 5,
+  "rule": "Each check of a website is compared with the one before, page by page. A server that fails for a moment is no change, and nothing is new at the first check. Visits after a change stand beside as many whole days before it, from days_least on, and are never called a proof."
+ },
  "keeping": {
   "gone_page_days": 180,
   "changes_a_device": 10000,
-  "rule": "Figures, notes of who changed what, drafts already decided, texts, answers and finished checks are kept for counter.keep_months and then deleted, once a day for everybody. A page that is gone stays gone_page_days, so that its visitors can be sent on. What a person set up is never deleted by time."
+  "rule": "Figures, notes of who changed what, changes on own pages, drafts already decided, texts, answers and finished checks are kept for counter.keep_months and then deleted, once a day for everybody. A page that is gone stays gone_page_days, so that its visitors can be sent on. What a person set up is never deleted by time."
  },
  "counting": {
   "report": [

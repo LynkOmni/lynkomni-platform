@@ -1504,6 +1504,7 @@
        "position_x10": 0,
        "counted": null
       },
+      "changed": [],
       "status": 200,
       "hidden": true
      }
@@ -1633,6 +1634,39 @@
     "band": null,
     "rising": [],
     "inside": [],
+    "own_changes": [
+     {
+      "day": "2026-12-25",
+      "what": "new",
+      "n": 2,
+      "pages": [
+       {
+        "address": "https://ama-cafe.example/",
+        "was": "",
+        "now": ""
+       },
+       {
+        "address": "https://ama-cafe.example/cakes",
+        "was": "",
+        "now": ""
+       }
+      ],
+      "visits": null
+     },
+     {
+      "day": "2026-12-25",
+      "what": "title_changed",
+      "n": 1,
+      "pages": [
+       {
+        "address": "https://ama-cafe.example/rye",
+        "was": "Bread",
+        "now": "Rye"
+       }
+      ],
+      "visits": null
+     }
+    ],
     "open": null,
     "link_facts": [],
     "ai": {
@@ -2849,6 +2883,7 @@
        "position_x10": 0,
        "counted": null
       },
+      "changed": [],
       "status": 200,
       "hidden": true
      }
@@ -2978,6 +3013,39 @@
     "band": null,
     "rising": [],
     "inside": [],
+    "own_changes": [
+     {
+      "day": "2026-12-25",
+      "what": "new",
+      "n": 2,
+      "pages": [
+       {
+        "address": "https://ama-cafe.example/",
+        "was": "",
+        "now": ""
+       },
+       {
+        "address": "https://ama-cafe.example/cakes",
+        "was": "",
+        "now": ""
+       }
+      ],
+      "visits": null
+     },
+     {
+      "day": "2026-12-25",
+      "what": "title_changed",
+      "n": 1,
+      "pages": [
+       {
+        "address": "https://ama-cafe.example/rye",
+        "was": "Bread",
+        "now": "Rye"
+       }
+      ],
+      "visits": null
+     }
+    ],
     "open": null,
     "link_facts": [],
     "ai": {
@@ -3185,6 +3253,7 @@
     "band": null,
     "rising": [],
     "inside": [],
+    "own_changes": [],
     "open": null,
     "link_facts": [],
     "ai": {

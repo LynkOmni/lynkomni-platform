@@ -46,6 +46,7 @@ def full():
     q.desk.shown("m", S, [(F + "cakes", "birthday cake", "2026-11-10", 900, 90), (F + "cakes", "birthday cake", "2026-12-10", 100, 8), (F + "rye", "rye bread", "2026-12-10", 200, 30)])
     q.keep._figures("m", {"source": "planner_file", "rows": [["rye bread", 900, "2026-12-01"]], "country": ""}, T, T)
     q.asks.connect("m", "owner", "Ama", "sample-a", "secret://k", 100, True, T); q.asks.step("m", T, 20)
+    q.db.execute("insert into qy_print values('m',?,?,?)", (S, F + "rye", json.dumps({"status": 200, "hops": 0, "hidden": False, "title": "Bread", "desc": "", "h1": "Rye", "words": 13, "out": 1, "main": None, "drawn": False, "to": ""})))   # the check before saw another title
     q.check.start("m", "owner", S, T); q.desk.outline("m", "owner", S, "rye bread", ["https://good-oven.example/rye", "https://good-oven.example/a", "https://good-oven.example/b"], T); q.rivals.week("m", T)
     for i in range(120): q.check.step(T + i * 20)
     go("listing", address="https://food-map.example/ama"); go("fix", who="Keza", role="staff", page=F + "rye", check="description", before="", after="Rye bread baked every morning in Kigali. Order before nine."); q.site.propose("m", T); q.site.day("m", T)

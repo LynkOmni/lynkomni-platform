@@ -25,7 +25,7 @@ export function qyVoice(rows: { word: string; mine: number; all: number }[]): { 
 // ---- why visits fell
 export type QyCause = "page_broken" | "hidden" | "counter_broken" | "position" | "demand" | "fewer_clicks" | "not_known";
 export interface QySide { shows: number; clicks: number; position_x10: number; counted: number | null }
-export interface QyDropRow { page: string; before: QySide; after: QySide; status: number; hidden: boolean }
+export interface QyDropRow { page: string; before: QySide; after: QySide; status: number; hidden: boolean; /** What changed on this page in the days compared, the newest first (services/query_check.py own_changes). */ changed?: { what: string; day: string }[] }
 export function qyDrop(rows: QyDropRow[]): { lost: number; causes: { cause: QyCause; lost: number; share_bp: number; pages: string[] }[] } {
   const R = QUERY_REG.drops, by = new Map<QyCause, { lost: number; pages: string[] }>(), down = (a: number, b: number, pct: number): boolean => b * 100 <= a * (100 - pct);
   for (const r of rows) {

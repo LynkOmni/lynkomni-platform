@@ -2,6 +2,7 @@
  *  shows who links to it, what was lost since the list before, and which gone pages others still point to; rivals' lists show who links to
  *  them and not to it. Every row is used or left out with its reason. */
 import { QUERY_REG } from "./query.generated.js";
+import type { QyOwnWhat } from "./queryrivals.js";
 import { qyLinkGap, qyRescue } from "./querylinks.js";
 import type { QyHome } from "./querylinks.js";
 import { qyAddress, qyHost, qySite } from "./queryweb.js";
@@ -33,6 +34,8 @@ export const qyLinkRescue = (l: QyLinkList, gone: ReadonlySet<string>, live: QyH
 /** Needs at least two rivals' lists; with more, a website must link to as many as the register asks. */
 export function qyListGap(mine: QyLinkList | undefined, rivals: ReadonlyMap<string, QyLinkList>): { least: number; sites: { site: string; rivals: string[] }[] } | null { if (!mine || rivals.size < 2) return null; const least = Math.min(rivals.size, QUERY_REG.links.gap_rivals); return { least, sites: qyLinkGap(new Set(mine.links.map((x) => qySite(x.from))), Object.fromEntries([...rivals].map(([n, l]) => [n, new Set(l.links.map((x) => qySite(x.from)))])), least) }; }
 
+/** One kind of change on one day: how many own pages, a few of them, and their visits in as many whole days before and after. */
+export interface QyOwnRow { day: string; what: QyOwnWhat; n: number; pages: { address: string; was: string; now: string }[]; visits: { days: number; before: number; after: number } | null }
 export interface QySeenRival { rival: string; band: { month: string; band: number | null; before: number | null } | null; visits: { low: number; high: number; owners: number } | null; pages: { address: string; read: string | null; title?: string; heads?: string[]; words?: number; status?: number }[]; changes: { address: string; day: string; what: string; was: string | null; now: string }[] }
 export type QyWinWhy = "title" | "heads" | "band";
 /** LynkQuery's own view of who would win a search, from pages it has read: the words in the title, in the headings, and how popular the

@@ -6,6 +6,7 @@ the one before: what is new, what is fixed, and what came back. A page that was 
 
 Pages from the web are read by a separate program (services/workers/query_check.mjs) without keys or network, with a time and memory limit."""
 import codecs
+import datetime as dt
 import itertools
 import json
 import os
@@ -44,7 +45,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -56,6 +57,10 @@ class QueryCheck:
         create table if not exists qy_found(owner text, site text, page text, id text, about text, level text, first_seen integer, last_seen integer, state text, times_back integer default 0, place integer, primary key(owner, site, page, id));
         create table if not exists qy_title(owner text, site text, address text, title text, primary key(owner, site, address));
         create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
+        create table if not exists qy_print(owner text, site text, address text, kept text, primary key(owner, site, address)) without rowid;
+        create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
+        create index if not exists qy_own_day on qy_own(owner, site, day, what);
+        create index if not exists qy_own_path on qy_own(owner, site, path, day);
         create index if not exists qy_found_first on qy_found(owner, site, state, place, id, page);
         create index if not exists qy_found_page on qy_found(owner, page, id);
         create index if not exists qy_run_now on qy_run(owner, site, ended);""")
@@ -70,7 +75,7 @@ class QueryCheck:
         if r: return r[0]
         left = s.q.left(owner, t)
         if not left or site not in s.q.within(owner): raise ValueError("plan_limit")
-        i = s.db.execute("insert into qy_run(owner, site, began, most, facts) values(?,?,?,?,'{}')", (owner, site, t, left)).lastrowid
+        i = s.db.execute("insert into qy_run(owner, site, began, most, facts) values(?,?,?,?,?)", (owner, site, t, left, json.dumps({"known": True} if s.db.execute("select 1 from qy_print where owner=? and site=?", (owner, site)).fetchone() else {}))).lastrowid
         u = urllib.parse.urlsplit(front); host, other = u.hostname, u.hostname[4:] if u.hostname.startswith("www.") else "www." + u.hostname
         s._probe(owner, site, t, robots=front + "robots.txt", llms=front + "llms.txt", unknown=f"{front}lynk-{secrets.token_hex(8)}", http=f"http://{host}/" if u.scheme == "https" else None, host=f"{u.scheme}://{other}/")
         s._add(owner, site, i, left, [front], t); s.db.commit()
@@ -158,10 +163,11 @@ class QueryCheck:
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
         if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
-        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
+        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "to": a["address"], "was": json.loads((s.db.execute("select kept from qy_print where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])).fetchone() or ["null"])[0]), "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
         got = s.reader(ask)
         seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
         if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
+        if got and got[0]: s._own(x, got[0].pop("kept", None), facts, t)
         page = got[0] if got else None; later = page.pop("later", []) if page else []
         own = page.pop("list", None) if page else None
         s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t)
@@ -171,6 +177,43 @@ class QueryCheck:
             s.db.execute("insert or replace into qy_part_found values(?,?,?,?,?,?)", (run, x["owner"], x["address"], f["asked"], f["lost"], json.dumps(f["findings"])))
         s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
         s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []) + later, t)
+
+    def _own(s, x, kept, facts, t):
+        """What a page looked like at the check before, and what changed since. At a website's first check every page would be new, so nothing is."""
+        if not kept or not kept["print"]: return
+        key = (x["owner"], x["site"], x["address"]); s.db.execute("insert or replace into qy_print values(?,?,?,?)", (*key, json.dumps(kept["print"])))
+        path, day = urllib.parse.urlsplit(x["address"]).path or "/", Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t))
+        s.db.executemany("insert into qy_own(owner, site, address, path, day, what, was, now) values(?,?,?,?,?,?,?,?)", [(*key, path, day, c["what"], c["was"], c["now"]) for c in kept["changes"] if facts.get("known") or c["what"] != "new"])
+
+    def own_changes(s, owner, site, now=None):
+        """The list below, worked out once a day and again after a check that found something; a check under way is not told in pieces."""
+        s.q._site(owner, site); day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(Q._now(now))); last = s.db.execute("select coalesce(max(id),0) from qy_own where owner=? and site=?", (owner, site)).fetchone()[0]
+        if not last: return []
+        ask = lambda: s.q.keep.known(owner, site, "own", day, lambda: {"last": last, "rows": s._own_changes(owner, site, now)}); r = ask()
+        if r["last"] != last and not s.running(owner, site): s.db.execute("delete from qy_known where owner=? and site=? and what='own'", (owner, site)); r = ask()
+        return r["rows"]
+
+    def _own_changes(s, owner, site, now=None):
+        """What changed on the business's own website, one line for each kind of change and day: how many pages, a few of them, and their visits
+        in as many whole days after as before. A change is one possible reason for more or fewer visits, never a proof."""
+        R, t = Q.REG["own_changes"], Q._now(now); on = lambda n, d=None: (dt.date.fromisoformat(d or Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t))) + dt.timedelta(days=n)).isoformat()
+        first, out = s.db.execute("select min(day) from qy_visit where owner=? and site=?", (owner, site)).fetchone()[0], []
+        s.db.execute("create temp table if not exists qy_most(page text primary key, v integer) without rowid"); s.db.execute("delete from temp.qy_most")
+        s.db.execute("insert into temp.qy_most select page, sum(visits) from qy_visit where owner=? and site=? and day>? and exists(select 1 from qy_own where owner=? and site=?) group by page", (owner, site, on(-28), owner, site))
+        for day, what, n, last in s.db.execute("select day, what, count(distinct address), max(id) from qy_own where owner=? and site=? and day>? group by day, what order by day desc, max(id) desc limit ?", (owner, site, on(-R["days"]), R["lines"])).fetchall():
+            key = (owner, site, day, what)
+            pages = [dict(zip(("address", "was", "now"), r)) for r in s.db.execute("select o.address, o.was, o.now from qy_own o left join temp.qy_most q on q.page=o.path where o.owner=? and o.site=? and o.day=? and o.what=? order by coalesce(q.v,0) desc, o.address limit ?", (*key, R["pages"]))]
+            span, visits = min(R["days_most"], (dt.date.fromisoformat(on(0)) - dt.date.fromisoformat(day)).days - 1), None
+            if span >= R["days_least"] and first and first <= on(-span, day) and not s.q.rest.unsure(on(-span, day), on(span, day)):
+                both = lambda a, b: s.db.execute("select coalesce(sum(visits),0) from qy_visit where owner=? and site=? and day between ? and ? and page in (select path from qy_own where owner=? and site=? and day=? and what=?)", (owner, site, a, b, *key)).fetchone()[0]
+                visits = {"days": span, "before": both(on(-span, day), on(-1, day)), "after": both(on(1, day), on(span, day))}
+            out.append({"day": day, "what": what, "n": n, "pages": pages, "visits": visits})
+        return out
+
+    def own_rows(s, owner, site=None, one=None, after=None, most=-1):
+        """For a business's own app, page by page: every change, the oldest first."""
+        n = lambda x: int(x.rsplit(" ", 1)[-1]) if x and x.rsplit(" ", 1)[-1].isdecimal() else -1
+        return [dict(zip(("id", "website", "page", "seen_on", "change", "was", "now"), (f"{r[1]} {r[0]}", *r[1:]))) for r in s.db.execute("select id, site, address, day, what, was, now from qy_own where owner=? and (? is null or site=?) and (? is null or id=?) and id>? order by id limit ?", (owner, site, site, one, n(one), n(after), most))]
 
     def _drawn(s, run, facts, address, a, page, html):
         """The page as a visitor's browser shows it after its scripts, for pages that say almost nothing without them; None when it is not drawn."""

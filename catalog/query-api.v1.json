@@ -6,7 +6,7 @@
   "id": "query",
   "family": "lynkquery",
   "name": "LynkQuery API",
-  "can": "Your websites and how they are, pages waiting to be read, what each page answered, visits as totals by day, page, source or device, words searched on your website from 5 times up, the words you follow with your place in search, your goals, what each check found and since when, the fixes waiting for a person, how fast pages feel to visitors as totals, old addresses watched after a move, listings against your own facts, rivals in wide steps, how high your branches stand in LynkMap's search from 49 spots around each, and the reports you composed; never who a visitor was, never a rival's private figures",
+  "can": "Your websites and how they are, pages waiting to be read, what each page answered, visits as totals by day, page, source or device, words searched on your website from 5 times up, the words you follow with your place in search, your goals, what each check found and since when, what changed on your own pages from one check to the next, the fixes waiting for a person, how fast pages feel to visitors as totals, old addresses watched after a move, listings against your own facts, rivals in wide steps, how high your branches stand in LynkMap's search from 49 spots around each, and the reports you composed; never who a visitor was, never a rival's private figures",
   "usage": "plan_limits",
   "build_section": 12,
   "scopes": [
@@ -25,6 +25,7 @@
    "listings.read",
    "rivals.read",
    "branches.read",
+   "changes.read",
    "reports.read"
   ],
   "own_account": true
@@ -143,6 +144,15 @@
     "among_most_visited": "whole?",
     "visits_low": "whole?",
     "visits_high": "whole?"
+   },
+   "query:changes.read": {
+    "id": "text",
+    "website": "text",
+    "page": "text",
+    "seen_on": "text",
+    "change": "text",
+    "was": "text",
+    "now": "text"
    },
    "query:branches.read": {
     "id": "text",

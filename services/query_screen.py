@@ -41,6 +41,7 @@ def drops(c, owner, site, t, most):
     out = sorted(fell, key=lambda x: (-lost(x), x["page"]))[:most] if fell else drop[:1]                       # nothing fell is not the same as no data
     for x in out:
         p = x.pop("address"); r = db.execute("select json_extract(answer,'$.status') from qy_page where owner=? and site=? and address=?", (owner, site, p)).fetchone()
+        x["changed"] = [dict(zip(("what", "day"), y)) for y in db.execute("select what, day from qy_own where owner=? and site=? and address=? and day>? and what<>'new' order by day desc, id desc limit 3", (owner, site, p, day(56)))]
         x.update(status=200 if r is None else r[0] or 0, hidden=bool(db.execute("select 1 from qy_found where owner=? and site=? and page=? and id='hidden_from_search' and state='open'", (owner, site, p)).fetchone()))
     return out, len(fell)
 
@@ -132,7 +133,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "words": rows, "drop": drop, "voice": voice, "texts": [{"address": a, "text": " \n ".join(x)} for a, x in texts.items()],
         "old": old, "gone": gone, "outlines": outlines,
         "rivals": [{k: r[k] for k in ("rival", "band", "visits", "pages", "changes")} for r in rv["rivals"]], "band": rv["mine"]["band"] if rv["mine"] else None,
-        "rising": c.begin.risen(owner, site), "inside": c.check.inside(owner, site), "open": c.begin.report(owner, site), "link_facts": see.link_facts(owner, site),
+        "rising": c.begin.risen(owner, site), "inside": c.check.inside(owner, site), "own_changes": c.check.own_changes(owner, site, t), "open": c.begin.report(owner, site), "link_facts": see.link_facts(owner, site),
         "ai": {"assistants": [] if me or not c.asks.source else c.asks.source.assistants(), "accounts": [] if me else c.asks.accounts(owner, t), "result": c.asks.result(owner, site, t)},
         "all": [r for r in see.overview(owner, t) if r["site"] in names], "robots": see.robots(t), "tell": {k: v for k, v in see.tell_state(owner, site).items() if k in ("key", "state")} if not me else {"key": "", "state": ""},
         "server_log": c.logs.result(owner, site, t), "drafted": [{"word": w, "text": x, "out": json.loads(o)} for w, x, o in db.execute("select word, text, out from qy_text where owner=? and site=? order by id desc limit ?", (owner, site, S["drafts"]))],

@@ -68,6 +68,33 @@ class Check(unittest.TestCase):
         self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all(); self.assertEqual(self.c.report("m", SITE)["last"]["back"], len(came)); self.assertEqual(len(self.c.report("m", SITE)["history"]), 4)
         row = next(r for r in self.c.rows("m") if r["id"] == f"{one} {AT}/rye"); self.assertEqual((row["state"], row["came_back"]), ("open", 1)); self.assertGreater(row["first_seen"], T)
 
+    def test_what_changed_on_the_own_website(self):
+        """Worked out by hand: three checks on 21 December, 22 December and 12 January; 10 visits a day to /rye before the change, 4 after it."""
+        own = lambda: [(r["day"], r["what"], r["n"], [x["address"][len(AT):] for x in r["pages"]]) for r in self.c.own_changes("m", SITE, self.t)]
+        self.w.pages["/"] = self.w.pages["/"].replace(b"</p></main>", b"".join(b'<a href="/n%d">More bread number %d</a> ' % (i, i) for i in range(8)) + b"</p></main>"); self.w.pages.update({f"/n{i}": html(f"Bread number {i}", LONG) for i in range(8)})
+        self.run_all(); self.assertEqual(own(), [], "at the first check nothing is new")
+        d1 = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(self.t)); day = lambda n: (C.dt.date.fromisoformat(d2) + C.dt.timedelta(days=n)).isoformat()
+        self.t += 86400; d2 = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(self.t)); self.assertLess(d1, d2)
+        self.w.pages["/rye"] = html("Rye bread from 3,500", "Rye. " + LONG).replace(b"<h1>Rye bread from 3,500", b"<h1>Rye bread every morning").replace(b"About Rye bread from 3,500", b"About Rye bread every morning")   # the title alone
+        self.w.pages["/cakes"] = html("Birthday cakes made to order", "Cakes. " + LONG)                                # may be found again
+        self.w.pages["/n0"] = html("Bread number 0", "Short.").replace(b"</h1>", b" now</h1>")                         # another heading and almost no text
+        self.w.pages["/n1"] = html("Bread number 1", LONG, '<meta name="robots" content="noindex">')
+        del self.w.pages["/n2"]; self.w.moved["/n3"] = "/rye"; self.w.pages["/new"] = html("New bread", LONG); self.w.pages["/n4"] = html("Bread number 4", LONG + '<a href="/new">New bread</a>')
+        self.run_all(); got = own(); self.assertEqual({(w, n, *p) for _, w, n, p in got}, {("title_changed", 1, "/rye"), ("shown", 1, "/cakes"), ("heading_changed", 1, "/n0"), ("text_cut", 1, "/n0"), ("hidden", 1, "/n1"), ("gone", 1, "/n2"), ("moved", 1, "/n3"), ("new", 1, "/new")})
+        self.assertEqual({d for d, *_ in got}, {d2}); one = lambda w: next(r for r in self.c.own_changes("m", SITE, self.t) if r["what"] == w)
+        self.assertEqual(one("title_changed")["pages"], [{"address": AT + "/rye", "was": "Rye bread every morning", "now": "Rye bread from 3,500"}]); self.assertEqual(one("moved")["pages"][0]["now"], AT + "/rye"); self.assertIsNone(one("title_changed")["visits"], "too early to say anything about visits")
+        # 21 days later: 20 whole days after the change, 20 before; the day itself counts on neither side
+        self.t = T + 21 * 86400 + (self.t - T) % 86400 + 86400 * ((self.t - T) // 86400 - 1); n = (C.dt.date.fromisoformat(Q.time.strftime("%Y-%m-%d", Q.time.gmtime(self.t))) - C.dt.date.fromisoformat(d2)).days; self.assertEqual(n, 20)
+        for i in range(-40, n + 1): self.q.db.execute("insert into qy_visit(owner, site, day, page, source, visits) values('m',?,?,'/rye','search',?)", (SITE, day(i), 10 if i < 0 else 99 if i == 0 else 4))
+        self.assertEqual(one("title_changed")["visits"], {"days": 19, "before": 190, "after": 76})
+        # a server that fails for a moment changes nothing; the same check again finds nothing; a page that is there again is back
+        self.w.pages["/n2"] = html("Bread number 2", LONG); self.run_all(); self.assertEqual([x[1:] for x in own() if x[0] != d2], [("back", 1, ["/n2"])]); before = len(own()); self.t += 86400; self.run_all(); self.assertEqual(len(own()), before)
+        # a new template: every page gets another description on one day, and that is one line
+        self.t += 86400; self.w.pages = {k: v.replace(b'content="About ', b'content="All about ') for k, v in self.w.pages.items()}; self.run_all(); top = own()[0]; self.assertEqual((top[1], top[2]), ("desc_changed", 11)); self.assertEqual(top[3][0], "/rye", "the most visited first"); self.assertEqual(len(top[3]), 3)
+        rows = self.c.own_rows("m", SITE); self.assertEqual(len(rows), 8 + 1 + 11); self.assertEqual(self.c.own_rows("m", one=rows[3]["id"]), [rows[3]]); self.assertEqual(self.c.own_rows("m", after=rows[17]["id"]), rows[18:]); self.assertEqual(self.c.own_rows("m", one="x y"), [])
+        with self.assertRaises(Exception): self.c.own_changes("other", SITE, self.t)
+        self.c.forget("m"); self.assertEqual(self.q.db.execute("select (select count(*) from qy_own) + (select count(*) from qy_print)").fetchone()[0], 0)
+
     def test_a_website_that_does_not_answer_keeps_its_last_result(self):
         self.run_all(); good = self.c.report("m", SITE); self.q.visit = lambda a: {**answer(503), "address": a}; self.t += 2 * 86400; self.c.start("m", "owner", SITE, self.t)
         for _ in range(300):

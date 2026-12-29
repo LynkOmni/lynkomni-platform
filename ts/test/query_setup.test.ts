@@ -10,6 +10,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { QyFinding, QyPage, QyRead } from "../src/querycheck.js";
 import { qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src/queryrun.js";
+import { qyOwnChanges } from "../src/queryrivals.js";
+import type { QyPrint } from "../src/queryrivals.js";
 import { qyTopPages, qyWhatChanged } from "../src/querynews.js";
 import { qyLabelTrail, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
@@ -299,4 +301,16 @@ test("a page made to stop the reader is read in time, and one broken sign never 
   assert.equal(go('<a href="#100%">all</a><a href="#there">x</a><p id="there">y').link_part_missing, 1);
   const f = go('<title>A</title><svg><title>drawing</title></svg><label><input name=a></label><input name=b><table><tr><td>1</table><table><tr><th>a</table><table><tr><td><table><tr><th>b</table></table><video src=v><track></video>');
   assert.deepEqual([f.title_n, f.input_no_label, f.table_no_head, f.video_no_track], [1, 1, 1, 0], "a drawing's title is no page title; a cell of an inner table counts for the outer one");
+});
+
+test("what changed on an own page: only what a person would call a change", () => {
+  const P: QyPrint = { status: 200, hops: 0, hidden: false, title: "Rye", desc: "Bread", h1: "Rye", words: 100, out: 10, main: null, drawn: false, to: "" }, w = (o: QyPrint | null, n: Partial<QyPrint>): string => { const r = qyOwnChanges(o, { ...P, ...n }); return `${r.changes.map((c) => c.what).join()}${r.print ? "" : "!"}`; };
+  assert.equal(w(null, {}), "new"); assert.equal(w(P, {}), ""); assert.equal(w(P, { status: 503 }), "!", "a server that fails keeps the print before"); assert.equal(w(P, { status: 0 }), "!"); assert.equal(w(null, { status: 404 }), "!");
+  assert.equal(w(P, { status: 404 }), "gone"); assert.equal(w({ ...P, status: 404 }, { status: 410 }), ""); assert.equal(w({ ...P, status: 404 }, {}), "back"); assert.equal(w(P, { hops: 1, to: "/b" }), "moved"); assert.equal(w({ ...P, hops: 1, to: "/b" }, { hops: 2, to: "/b" }), ""); assert.equal(w({ ...P, hops: 1, to: "/b" }, { hops: 1, to: "/c" }), "moved"); assert.equal(w({ ...P, hops: 1 }, {}), "back");
+  assert.equal(w(P, { words: 60, out: 7 }), "", "60 of 100 words and 7 of 10 links are not yet much less"); assert.equal(w(P, { words: 59, out: 6 }), "text_cut,links_cut"); assert.equal(w({ ...P, words: 49, out: 4 }, { words: 1, out: 0 }), "", "a small page says little");
+  assert.equal(w(P, { words: 5, drawn: true, title: "x" }), "", "read once with scripts and once without is our difference, not the website's"); assert.equal(w(P, { hidden: true, main: "/a", title: "T", desc: "D", h1: "H" }), "hidden,main_address_changed,title_changed,desc_changed,heading_changed"); assert.equal(w({ ...P, hidden: true }, {}), "shown");
+});
+test("changes on the own website are news, one line for a day", () => {
+  const row = (day: string, what: "hidden" | "title_changed", n: number) => ({ day, what, n, pages: [], visits: null });
+  assert.deepEqual(qyWhatChanged({ today: "2026-12-29", limit: 3, words: [], rivals: [], check: null, lost: null, goals: [], rising: [], wrong: [], own: [row("2026-12-28", "hidden", 2), row("2026-12-28", "title_changed", 14), row("2026-12-01", "hidden", 1)] }), [{ kind: "own", day: "2026-12-28", n: 14 }, { kind: "own", day: "2026-12-01", n: 1 }]);
 });
