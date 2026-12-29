@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "Ukubwa wa skrini",
   "hlp_tablet": "Kompyuta kibao",
@@ -187,6 +187,7 @@
   "sud_note": "Maelezo",
   "sud_pick": "Chagua moja",
   "sud_review_hint": "Jibu la kwanza tayari lilitatua",
+  "sud_t_general": "Kitu kingine",
   "sud_t_orders": "Oda au uwasilishaji",
   "sud_waiting": "Anasubiri",
   "sup_i_resolved": "Tatizo hili limetatuliwa. Asante kwa kusubiri.",

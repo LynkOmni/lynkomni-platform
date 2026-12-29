@@ -92,7 +92,7 @@ class OwnHelpTest(unittest.TestCase):
         with self.assertRaises(PermissionError): A.open("f3", {"id": "ama", "side": "staff"})
     def test_a_planned_report_goes_once_a_week_to_people_who_may_read_it_and_never_says_what_is_in_it(self):
         own = {"name": "By team", "split": "team", "figures": ["tickets"], "every": "week", "to": ["ama"]}; self.assertEqual(self.do("ama", "set_report", "", own, ok=False)["why"], "plan")
-        self.k.tier = lambda business: "max"; self.do("ama", "set_report", "", own); told = []; self.p.notifier.notify = lambda kid, person, event, now, **x: told.append((kid, person, event, x)); self.ask(text="Secret words")
+        self.k.tier = lambda business: "max"; self.do("ama", "set_report", "", own); told = []; self.p.notifier.notify = lambda kid, person, event, now, **x: kid == "own_help_given" or told.append((kid, person, event, x)); self.ask(text="Secret words")
         mon = MON + 6 * 86400; self.assertEqual(self.k.send_reports("kivu", mon - 60), []); self.k.desks.clear(); self.assertEqual(len(self.k.send_reports("kivu", mon)), 1); self.k.desks.clear(); self.assertEqual(self.k.send_reports("kivu", mon + 60), [])
         self.assertEqual([x[:2] for x in told], [("own_help_received", "jean"), ("own_help_report", "ama")]); self.assertNotIn("Secret", json.dumps(told)); self.assertNotIn("By team", self.log()); self.assertEqual(self.k.send_reports("kivu", mon + 7 * 86400), [])        # nobody asked anything the week after
         self.assertEqual(self.k.rows("kivu", "ama", "team", MON - 1, MON + 86400)[0]["tickets"], 1); self.assertIsNone(self.k.rows("kivu", "kofi", "team", MON - 1, MON + 86400)); self.assertIsNone(self.k.forecast("kivu", "ama", mon)); self.assertEqual(self.k.advice("kivu", "ama", mon), [])
@@ -117,8 +117,20 @@ class OwnHelpTest(unittest.TestCase):
         self.k.say("kivu", "ama", t, "Yes", 1, "s1", MON + 60); self.do("ama", "solve", t, at=MON + 120); self.k.tick("kivu", MON + 120 + 30 * 86400); self.assertIn("Jean", json.dumps(self.k.of("kivu").find(t))); self.k.tick("kivu", MON + 180 + 30 * 86400); self.k.desks.clear()
         x = json.dumps(self.k.of("kivu").find(t)); [self.assertNotIn(y, x) for y in ("Jean", "jean", "Ring", "Yes")]; self.assertEqual(self.k.report("kivu", "ama", MON - 60, MON + 60)["solved"], 1)
 
+    def test_an_article_has_its_own_page_and_shows_a_picture_only_after_its_check(self):
+        from tools import picture_samples as PSM
+        picture = lambda: PSM.png_bytes(PSM.scene(800, 600))
+        self.p.business.db.execute("insert or replace into biz(lynkoid, username) values('kivu','kivu.fresh')"); r = self.do("ama", "add_article", {"title": {"en": "Bring it back", "fr": "Le rapporter"}, "text": {"en": "## Within 14 days\n- The **receipt**\n- The box\n[[1]]\nSee [our shop](https://example.com/shop)."}, "live": True}); a = r["id"]; L = self.p.own_look
+        c = self.do("ama", "set_section", "", {"en": "Orders"})["id"]; self.do("ama", "file_article", a, c); self.assertEqual(self.k.add_picture("kivu", "ama", a, b"x", {})["why"], "empty"); self.assertEqual(self.k.add_picture("kivu", "p9", a, b"x", {"en": "x"})["why"], "rights")
+        x = self.k.add_picture("kivu", "ama", a, picture(), {"en": "The label on the box"}); self.assertEqual((x["ok"], x["n"], x["state"]), (True, 1, "confirmed")); p = self.k.page_article("kivu", a, "fr"); self.assertEqual((p["title"], p["section"], [y["shows"] for y in p["pictures"]]), ("Le rapporter", "Orders", ["The label on the box"])); self.assertEqual(p["about"], "Within 14 days The receipt The box See our shop .".replace(" .", "."))
+        at = f"/kivu.fresh/help/articles/{a}"; self.assertEqual(L.article_address("kivu", a), f"https://shop.lynkomni.com{at}"); self.assertEqual(L.answer(at), {"status": 200, "business": "kivu", "brand": "main", "article": a}); self.assertEqual(L.answer(at.upper())["status"], 301); self.assertEqual(L.answer("/kivu.fresh/help/articles/p99")["status"], 404)
+        self.assertTrue(self.k.drop_picture("kivu", "ama", a, 1)["ok"]); self.assertEqual(self.p.images.shown("kivu", "article_photo", a), []); self.do("ama", "show_article", a, False); self.assertIsNone(self.k.page_article("kivu", a, "en")); self.assertEqual(L.answer(at)["status"], 404)
+
+    def test_a_helper_hears_once_of_each_ticket_they_get(self):
+        t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
+
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "look"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look"])); json.dumps(x)
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9
@@ -231,7 +243,7 @@ class PlanLines(unittest.TestCase):
         for bad in (free[0] + 1, True, None, "9"): self.assertFalse(self.k.choose_time("kivu", "jean", a, bad, MON)["ok"])
         self.assertTrue(self.k.choose_time("kivu", "jean", a, free[1], MON)["ok"]); self.assertNotIn(free[1], self.k.free_times("kivu", "kofi", b, MON)); self.assertFalse(self.k.choose_time("kivu", "kofi", b, free[1], MON)["ok"])
         self.k.desks.clear(); seen = self.k.seen_by_customer("kivu", "jean", MON)[0]; self.assertEqual(seen["time"], free[1]); self.assertNotIn("Ama", json.dumps(seen))
-        told = []; self.p.notifier.notify = lambda kind, who, key, *x, **y: None if key in told else told.append(key) or key
+        told = []; self.p.notifier.notify = lambda kind, who, key, *x, **y: None if key in told or kind == "own_help_given" else told.append(key) or key
         self.k.on_shift("kivu", "ama", True, MON); self.k.tick("kivu", MON + 60); self.assertIsNone(d().find(a)["helper"]); self.assertEqual(d().find(b)["helper"], "ama")
         near = free[1] * 60 - 10 * 60; self.assertEqual(self.k.remind("kivu", near - 600), []); self.assertEqual(self.k.remind("kivu", near), [d().find(a)["ref"]]); self.assertEqual(self.k.remind("kivu", near + 60), []); self.assertEqual(len(told), 1)
         self.k.tick("kivu", free[1] * 60); self.assertEqual(d().find(a)["helper"], "ama")

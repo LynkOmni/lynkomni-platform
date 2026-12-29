@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "Tele o le lau",
   "hlp_tablet": "Tapeleti",
@@ -187,6 +187,7 @@
   "sud_note": "Faʻamatalaga",
   "sud_pick": "Filifili se tasi",
   "sud_review_hint": "Ua uma ona foia e le tali muamua",
+  "sud_t_general": "Se isi mea",
   "sud_t_orders": "Se oka po o se tilivaina",
   "sud_waiting": "O loʻo faʻatali",
   "sup_i_resolved": "Ua foʻia lenei faʻafitauli. Faʻafetai mo le faʻatali.",

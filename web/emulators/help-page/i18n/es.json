@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "Tamaño de pantalla",
   "hlp_tablet": "Tableta",
@@ -187,6 +187,7 @@
   "sud_note": "Notas",
   "sud_pick": "Elige una opción",
   "sud_review_hint": "La primera respuesta ya lo resolvió",
+  "sud_t_general": "Otra cosa",
   "sud_t_orders": "Un pedido o una entrega",
   "sud_waiting": "Esperando",
   "sup_i_resolved": "Este problema está resuelto. Gracias por esperar.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "屏幕大小",
   "hlp_tablet": "平板电脑",
@@ -187,6 +187,7 @@
   "sud_note": "备注",
   "sud_pick": "请选择",
   "sud_review_hint": "第一次答复就已解决",
+  "sud_t_general": "其他问题",
   "sud_t_orders": "订单或配送",
   "sud_waiting": "等候中",
   "sup_i_resolved": "此问题已解决。感谢您的等待。",

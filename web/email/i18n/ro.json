@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "A fost scos un mod de conectare",
   "em_own_help_answered": "{name} a răspuns la cererea dumneavoastră",
   "em_own_help_asked": "{name} vă cere sfatul",
+  "em_own_help_given": "{name}: un tichet de asistență vă așteaptă",
   "em_own_help_received": "Am primit cererea dumneavoastră",
   "em_own_help_report": "Un raport planificat al serviciului de ajutor este gata",
   "em_own_help_solved": "Cererea dumneavoastră este rezolvată",

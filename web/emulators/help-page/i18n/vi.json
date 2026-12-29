@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "Kích thước màn hình",
   "hlp_tablet": "Máy tính bảng",
@@ -187,6 +187,7 @@
   "sud_note": "Ghi chú",
   "sud_pick": "Chọn một mục",
   "sud_review_hint": "Câu trả lời đầu tiên đã giải quyết được",
+  "sud_t_general": "Việc khác",
   "sud_t_orders": "Đơn hàng hoặc giao hàng",
   "sud_waiting": "Đang chờ",
   "sup_i_resolved": "Sự cố này đã được giải quyết. Cảm ơn bạn đã chờ.",

@@ -235,6 +235,38 @@
     "needs_description": true,
     "note": "Owner, 2026-12-25: photos in adverts (LynkAds Studio). One photo of any shape is kept whole; core/ad_media.py cuts it for each place by the shapes of catalog/ad-sales.v1.json media. It is no part of a business's look and writes no brand event."
    },
+   "article_photo": {
+    "who": "business",
+    "shape": "any",
+    "best": [
+     1600,
+     1200
+    ],
+    "min": [
+     480,
+     320
+    ],
+    "max": [
+     6000,
+     6000
+    ],
+    "max_ratio": 4,
+    "max_bytes": 8388608,
+    "ratio": [
+     4,
+     3
+    ],
+    "whole": true,
+    "sizes": [
+     480,
+     1080,
+     1600
+    ],
+    "default": "none",
+    "count": 10,
+    "needs_description": true,
+    "note": "SUPPORT: pictures inside a help article of a business's own help desk (services/own_help.py). for_id is the article. Kept whole and checked like every picture, so one with writing in it goes through Ask for a check. It is no part of the business's look and writes no brand event."
+   },
    "gate_photo": {
     "who": "place",
     "shape": "any",
@@ -377,6 +409,15 @@
      "too_bright",
      "blurry",
      "frame",
+     "text",
+     "watermark",
+     "code"
+    ],
+    "article_photo": [
+     "blank",
+     "too_dark",
+     "too_bright",
+     "blurry",
      "text",
      "watermark",
      "code"

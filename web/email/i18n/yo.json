@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "A máa ti àkántì yín",
   "em_account_created": "Àkántì LynkOmni yín ti ṣetán",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "A yọ ọ̀nà ìwọlé kan kúrò",
   "em_own_help_answered": "{name} ti dáhùn ìbéèrè yín",
   "em_own_help_asked": "{name} ń béèrè ìmọ̀ràn yín",
+  "em_own_help_given": "{name}: tíkẹ́ẹ̀tì ìrànlọ́wọ́ kan ń dúró dè yín",
   "em_own_help_received": "A ti gba ìbéèrè yín",
   "em_own_help_report": "Ìròyìn tábìlì ìrànlọ́wọ́ tí o ṣètò ti ṣetán",
   "em_own_help_solved": "A ti yanjú ìbéèrè yín",

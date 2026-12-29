@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "Ìwọ̀n ojú ẹ̀rọ",
   "hlp_tablet": "Tábúlẹ́ẹ̀tì",
@@ -187,6 +187,7 @@
   "sud_note": "Àkọsílẹ̀ kékeré",
   "sud_pick": "Yan ọ̀kan",
   "sud_review_hint": "Ìdáhùn àkọ́kọ́ ti yanjú rẹ̀",
+  "sud_t_general": "Nǹkan mìíràn",
   "sud_t_orders": "Ọjà tí a bèèrè tàbí ìfijíṣẹ́",
   "sud_waiting": "Ó ń dúró",
   "sup_i_resolved": "Ìṣòro yìí ti yanjú. A dúpẹ́ pé ẹ dúró.",

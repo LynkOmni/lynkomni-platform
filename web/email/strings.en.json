@@ -122,5 +122,6 @@
  "em_support_request_received": "We have your request",
  "em_support_answered": "LynkSupport answered your request",
  "em_support_solved": "Your request is solved",
- "em_support_sign_in": "Questions about an account need a sign-in. We cannot say here whether an account exists."
+ "em_support_sign_in": "Questions about an account need a sign-in. We cannot say here whether an account exists.",
+ "em_own_help_given": "{name}: a support ticket is waiting for you"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "اسڪرين جي ماپ",
   "hlp_tablet": "ٽيبليٽ",
@@ -187,6 +187,7 @@
   "sud_note": "نوٽ",
   "sud_pick": "هڪ چونڊيو",
   "sud_review_hint": "پهرين جواب مسئلو حل ڪري ڇڏيو",
+  "sud_t_general": "ٻيو ڪجهه",
   "sud_t_orders": "آرڊر يا پهچائڻ",
   "sud_waiting": "انتظار ۾",
   "sup_i_resolved": "هي مسئلو حل ٿي ويو آهي. انتظار لاءِ مهرباني.",

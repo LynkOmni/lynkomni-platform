@@ -2422,6 +2422,20 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/help/articles/{article}",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-help-articles-article",
+   "description_key": "seo_desc_shop-username-help-articles-article",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/help",
+    "/{username}/help/articles/{article}"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/map",
    "kind": "site",
    "title_key": "seo_title_shop-username-map",

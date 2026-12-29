@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "ھېساباتىڭىز تاقىلىدۇ",
   "em_account_created": "LynkOmni ھېساباتىڭىز تەييار",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "بىر كىرىش ئۇسۇلى چىقىرىۋېتىلدى",
   "em_own_help_answered": "{name} تەلىپىڭىزگە جاۋاب بەردى",
   "em_own_help_asked": "{name} سىزنىڭ مەسلىھەتىڭىزنى سورايدۇ",
+  "em_own_help_given": "{name}: بىر ياردەم تالونى سىزنى كۈتۈۋاتىدۇ",
   "em_own_help_received": "تەلىپىڭىزنى تاپشۇرۇۋالدۇق",
   "em_own_help_report": "پىلانلىغان ياردەم ئۈستىلى دوكلاتىڭىز تەييار",
   "em_own_help_solved": "تەلىپىڭىز ھەل بولدى",

@@ -23940,6 +23940,17 @@
   },
   {
    "host": "shop.lynkomni.com",
+   "path": "/{username}/help/articles/{article}",
+   "trail": [
+    "/{username}",
+    "/{username}/help",
+    "/{username}/help/articles/{article}"
+   ],
+   "up": "/{username}/help",
+   "siblings": []
+  },
+  {
+   "host": "shop.lynkomni.com",
    "path": "/{username}/map",
    "trail": [
     "/{username}",

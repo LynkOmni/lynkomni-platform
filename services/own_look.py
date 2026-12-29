@@ -190,6 +190,12 @@ class OwnLooks:
         return f"https://{own}/" if own else s._ours(business, brand)
     def _ours(s, business, brand):
         h, L = s._handle(business), s.of(business); return f"https://{HOST}/{h}/help" + ("" if brand == "main" else f"/{brand}") if h and L and brand in L.now else None
+    def article_address(s, business, article):
+        """The address of one shown article, the same for every brand, so search engines find one page and not five."""
+        h, d = s._handle(business), s.desks.of(business); return f"https://{HOST}/{h}/help/articles/{article}" if h and d and any(a["id"] == article and a["live"] for a in d.articles) else None
+    def _article_at(s, parts, bare):
+        r = s.p.business.db.execute("select lynkoid from biz where username=?", (parts[0].lower().lstrip("@"),)).fetchone(); main = s.article_address(r[0], parts[3].lower()) if r else None
+        return {"status": 404} if not main else {"status": 200, "business": r[0], "brand": "main", "article": parts[3]} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}
     def answer(s, path, host=HOST):
         """What an address answers: {status 200, business, brand}, {status 301, to} for another way of writing it, or {status 404}. A desk that is not open, a brand that
         left and a handle nobody has get the same answer."""
@@ -198,6 +204,7 @@ class OwnLooks:
             r = s.db.execute("select business, brand from own_look_sites where host=? and is_on=1", (str(host).lower(),)).fetchone()
             return {"status": 200, "business": r[0], "brand": r[1]} if r and s.site_host(*r) and bare in ("", "/") else {"status": 404}
         parts = [x for x in bare.split("/") if x]
+        if len(parts) == 4 and [x.lower() for x in parts[1:3]] == ["help", "articles"]: return s._article_at(parts, bare)
         if len(parts) not in (2, 3) or parts[1].lower() != "help": return {"status": 404}
         r = s.p.business.db.execute("select lynkoid from biz where username=?", (parts[0].lower().lstrip("@"),)).fetchone(); L = s.of(r[0]) if r else None; brand = parts[2].lower() if len(parts) == 3 else "main"
         if not L or brand not in L.now: return {"status": 404}

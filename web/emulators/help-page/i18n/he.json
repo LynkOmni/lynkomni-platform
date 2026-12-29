@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "גודל המסך",
   "hlp_tablet": "טאבלט",
@@ -187,6 +187,7 @@
   "sud_note": "הערות",
   "sud_pick": "יש לבחור",
   "sud_review_hint": "התשובה הראשונה כבר פתרה את זה",
+  "sud_t_general": "משהו אחר",
   "sud_t_orders": "הזמנה או משלוח",
   "sud_waiting": "ממתין",
   "sup_i_resolved": "הבעיה נפתרה. תודה שהמתנתם.",

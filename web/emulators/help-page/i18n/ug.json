@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "ئېكران چوڭلۇقى",
   "hlp_tablet": "تاختا كومپيۇتېر",
@@ -187,6 +187,7 @@
   "sud_note": "ئىزاھاتلار",
   "sud_pick": "بىرنى تاللاڭ",
   "sud_review_hint": "بىرىنچى جاۋاب ھەل قىلىپ بولغان",
+  "sud_t_general": "باشقا نەرسە",
   "sud_t_orders": "زاكاز ياكى يەتكۈزۈش",
   "sud_waiting": "ساقلاۋاتىدۇ",
   "sup_i_resolved": "بۇ مەسىلە ھەل بولدى. كۈتكىنىڭىزگە رەھمەت.",

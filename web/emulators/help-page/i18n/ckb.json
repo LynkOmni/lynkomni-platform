@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "قەبارەی شاشە",
   "hlp_tablet": "تابلێت",
@@ -187,6 +187,7 @@
   "sud_note": "تێبینییەکان",
   "sud_pick": "یەکێک هەڵبژێرە",
   "sud_review_hint": "یەکەم وەڵام چارەسەری کردبوو",
+  "sud_t_general": "شتێکی تر",
   "sud_t_orders": "داواکارییەک یان گەیاندنێک",
   "sud_waiting": "چاوەڕێیە",
   "sup_i_resolved": "ئەم کێشەیە چارەسەر بوو. سوپاس بۆ چاوەڕوانیت.",

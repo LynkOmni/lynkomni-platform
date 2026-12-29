@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "화면 크기",
   "hlp_tablet": "태블릿",
@@ -187,6 +187,7 @@
   "sud_note": "메모",
   "sud_pick": "하나를 고르세요",
   "sud_review_hint": "첫 답변으로 이미 해결됨",
+  "sud_t_general": "기타",
   "sud_t_orders": "주문 또는 배송",
   "sud_waiting": "대기 중",
   "sup_i_resolved": "이 문제는 해결되었습니다. 기다려 주셔서 감사합니다.",

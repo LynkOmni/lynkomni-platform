@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "Đã gỡ một cách đăng nhập",
   "em_own_help_answered": "{name} đã trả lời yêu cầu của bạn",
   "em_own_help_asked": "{name} xin lời khuyên của bạn",
+  "em_own_help_given": "{name}: có một phiếu hỗ trợ đang chờ bạn",
   "em_own_help_received": "Chúng tôi đã nhận yêu cầu của bạn",
   "em_own_help_report": "Báo cáo bàn trợ giúp bạn đã lên lịch đã sẵn sàng",
   "em_own_help_solved": "Yêu cầu của bạn đã được giải quyết",

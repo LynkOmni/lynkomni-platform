@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "Ваш аккаунт будет закрыт",
   "em_account_created": "Ваш аккаунт LynkOmni готов",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "Удалён способ входа",
   "em_own_help_answered": "{name}: есть ответ на ваш запрос",
   "em_own_help_asked": "{name} просит вашего совета",
+  "em_own_help_given": "{name}: вас ждёт обращение",
   "em_own_help_received": "Мы получили ваш запрос",
   "em_own_help_report": "Запланированный отчёт службы поддержки готов",
   "em_own_help_solved": "Ваш запрос решён",

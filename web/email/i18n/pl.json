@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "Twoje konto zostanie zamknięte",
   "em_account_created": "Twoje konto LynkOmni jest gotowe",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "Usunięto sposób logowania",
   "em_own_help_answered": "{name}: jest odpowiedź na Twoje zgłoszenie",
   "em_own_help_asked": "{name} prosi o Twoją radę",
+  "em_own_help_given": "{name}: czeka na Ciebie zgłoszenie",
   "em_own_help_received": "Mamy Twoje zgłoszenie",
   "em_own_help_report": "Zaplanowany raport działu pomocy jest gotowy",
   "em_own_help_solved": "Twoje zgłoszenie jest rozwiązane",

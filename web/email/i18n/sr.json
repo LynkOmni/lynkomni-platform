@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "Ваш налог ће бити затворен",
   "em_account_created": "Ваш LynkOmni налог је спреман",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "Уклоњен је начин пријаве",
   "em_own_help_answered": "{name}: стигао је одговор на ваш захтев",
   "em_own_help_asked": "{name} тражи ваш савет",
+  "em_own_help_given": "{name}: чека вас захтев за подршку",
   "em_own_help_received": "Примили смо ваш захтев",
   "em_own_help_report": "Планирани извештај службе за помоћ је спреман",
   "em_own_help_solved": "Ваш захтев је решен",

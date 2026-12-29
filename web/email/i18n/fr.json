@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "Votre compte sera fermé",
   "em_account_created": "Votre compte LynkOmni est prêt",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "Un moyen de connexion a été retiré",
   "em_own_help_answered": "{name} a répondu à votre demande",
   "em_own_help_asked": "{name} demande votre avis",
+  "em_own_help_given": "{name} : un ticket d’assistance vous attend",
   "em_own_help_received": "Nous avons reçu votre demande",
   "em_own_help_report": "Un rapport prévu de votre service d'aide est prêt",
   "em_own_help_solved": "Votre demande est résolue",

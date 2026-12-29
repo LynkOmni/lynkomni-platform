@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "اسکرین کا سائز",
   "hlp_tablet": "ٹیبلٹ",
@@ -187,6 +187,7 @@
   "sud_note": "نوٹس",
   "sud_pick": "ایک چنیں",
   "sud_review_hint": "پہلے جواب نے مسئلہ حل کر دیا تھا",
+  "sud_t_general": "کچھ اور",
   "sud_t_orders": "آرڈر یا ڈیلیوری",
   "sud_waiting": "انتظار میں",
   "sup_i_resolved": "یہ مسئلہ حل ہو گیا ہے۔ انتظار کا شکریہ۔",

@@ -86,7 +86,7 @@ def answer_for(text, lang, country):
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
@@ -391,14 +391,100 @@ class OwnHelp:
     def add_article(s, by, x, at):
         if not s.may(by, "set_up"): return no("rights")
         if not any_word(x["title"]) or not any_word(x["text"]): return no("empty")
-        return s._full("articles", len(s.articles)) or s._put(s.articles, "p", {"title": dict(x["title"]), "text": dict(x["text"]), "live": x["live"], "by": by, "yes": 0, "no": 0}, by, "article_added", at)
+        wait = has(s.tier, "answer_approval")
+        return s._full("articles", len(s.articles)) or s._put(s.articles, "p", {"title": dict(x["title"]), "text": dict(x["text"]), "live": x["live"] and not wait, "by": by, "yes": 0, "no": 0, "at": at, **({"wait": True} if wait else {})}, by, "article_added", at)
 
     def set_article(s, by, id_, x, at):
         if not s.may(by, "set_up"): return no("rights")
         a = s._in(s.articles, id_)
         if not a: return no("not_found")
         if not every_word(x["title"]) or not every_word(x["text"]): return no("empty")
-        a["title"].update(x["title"]); a["text"].update(x["text"]); s._did(by, "article_changed", id_, at); return yes(id_)
+        now = a.get("next") or a; new = {"title": {**now["title"], **x["title"]}, "text": {**now["text"], **x["text"]}}
+        if has(s.tier, "answer_approval") and a["live"]: a["next"] = {**new, "by": by}                        # customers read the old words until somebody else says yes
+        else:
+            s._keep_old(a, at); a.update(new, by=by)
+            if has(s.tier, "answer_approval"): a["wait"] = True
+        s._did(by, "article_changed", id_, at); return yes(id_)
+    def _keep_old(s, a, at): a["was"] = [{"title": dict(a["title"]), "text": dict(a["text"]), "by": a["by"], "at": a.get("at", 0)}, *a.get("was", [])][:R["articles"]["old_max"]]; a["at"] = at
+    def approve_article(s, by, id_, at):
+        """Somebody who did not write it says yes: the new words take the place of the old ones, which are kept."""
+        a = s._in(s.articles, id_)
+        if not a or not (a.get("wait") or a.get("next")): return no("not_found")
+        if not s.may(by, "review") or (a.get("next") or a)["by"] == by: return no("rights")
+        if a.get("next"): new = a.pop("next"); s._keep_old(a, at); a.update(new)
+        a.pop("wait", None); s._did(by, "article_approved", id_, at); return yes(id_)
+    def put_back(s, by, id_, n, at):
+        """An older text again, as a change like any other: the one it replaces is kept too."""
+        a = s._in(s.articles, id_)
+        if not a: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n < len(a.get("was", [])): return no("not_found")
+        old = a["was"][n]; a.pop("next", None); return s.set_article(by, id_, {"title": dict(old["title"]), "text": dict(old["text"])}, at)
+    def plan_article(s, by, id_, day, at):
+        """The day it shows by itself; 0 takes the plan away."""
+        a = s._in(s.articles, id_)
+        if not a: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        if day == 0: a.pop("from", None); return yes(id_)
+        if a["live"]: return no("step")
+        if not isinstance(day, int) or isinstance(day, bool) or not at < day <= at + R["articles"]["plan_days"] * 1440: return no("time")
+        a["from"] = day; s._did(by, "article_planned", id_, at); return yes(id_)
+    def file_article(s, by, id_, section, at):
+        """Which section of the help page it stands in; "" for none."""
+        a = s._in(s.articles, id_)
+        if not a or (section and not s._in(s.sections, section)): return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        a.pop("section", None)
+        if section: a["section"] = section
+        return yes(id_)
+    def add_picture(s, by, id_, picture, shows, at):
+        """A picture inside an article; its words place it with [[number]]. shows: what it shows, for who cannot see it."""
+        a = s._in(s.articles, id_)
+        if not a: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        if not every_word(shows) or not shows: return no("empty")
+        have = a.get("pics", [])
+        if len(have) >= R["articles"]["pictures_max"]: return no("limit", limit=R["articles"]["pictures_max"])
+        n = a.get("pics_n", 0) + 1; a["pics_n"] = n; a["pics"] = [*have, {"n": n, "id": picture, "shows": dict(shows)}]; s._did(by, "article_changed", id_, at); return yes(id_, n=n)
+    def drop_picture(s, by, id_, n, at):
+        a = s._in(s.articles, id_)
+        if not a or not any(x["n"] == n for x in a.get("pics", [])): return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        a["pics"] = [x for x in a["pics"] if x["n"] != n]; s._did(by, "article_changed", id_, at); return yes(id_)
+    def set_section(s, by, id_, name, at): return s._named(s.sections, "c", by, id_, {k: v.strip() for k, v in name.items() if v.strip()}, R["articles"]["sections_max"], "section", at)
+    def remove_section(s, by, id_, at):
+        """Its articles stay on the page, outside every section."""
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(s.sections, id_)
+        if not x: return no("not_found")
+        for a in s.articles:
+            if a.get("section") == id_: del a["section"]
+        return s._drop(s.sections, x, by, "section_removed", at)
+    def _named(s, rows, p, by, id_, name, most, what, at, more=None):
+        """A row that is only its name: added, or given another one."""
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(rows, id_) if id_ else None; one = (lambda n: [plain(v) for v in n.values()]) if isinstance(name, dict) else (lambda n: [plain(n)])
+        if id_ and not x: return no("not_found")
+        if not name: return no("empty")
+        if any(y is not x and set(one(y["name"])) & set(one(name)) for y in rows): return no("same")
+        if not x: return no("limit", limit=most) if len(rows) >= most else s._put(rows, p, {"name": name, **(more or {})}, by, f"{what}_added", at)
+        x.update({"name": {**x["name"], **name} if isinstance(name, dict) else name, **(more or {})}); s._did(by, f"{what}_changed", id_, at); return yes(id_)
+    def article_from(s, by, ticket):
+        """A solved ticket as the start of a help article: only the helper's words, without the customer's name and without long numbers. A person writes the rest."""
+        t = s.sees(by, ticket)
+        if not t or t["solved"] is None or not s.may(by, "set_up") or t["customer"].startswith("kept:"): return None
+        words = "\n\n".join(m["text"] for m in t["messages"] if m["from"] == "helper" and m["text"]); words = hide(words)
+        for n in sorted({t["name"], *t["name"].split()}, key=lambda x: (-len(x), x)):
+            if len(n) > 1: words = words.replace(n, "…")
+        return {"title": (s._in(s.kinds, t["kind"]) or {"name": ""})["name"], "text": words, "lang": t["lang"].split("-")[0]}
+    def missing(s, by, at):
+        """What customers ask about and no shown article speaks of, by kind of question, in the last days; only from a few tickets on, and never whose."""
+        if not s.may(by, "reports"): return None
+        A = R["articles"]; rows = {}
+        for t in s.tickets:
+            if not at - A["missing_days"] * 1440 < t["asked"] <= at or t["customer"].startswith("kept:") or t.get("merged"): continue
+            r = rows.setdefault(s._first(t), {"of": 0, "none": 0}); r["of"] += 1; r["none"] += not s.search(t["text"], t["lang"].split("-")[0])
+        return [{"kind": k, **v} for k, v in sorted(rows.items(), key=lambda x: (-x[1]["none"], x[0])) if v["none"] >= A["missing_from"]]
 
     def remove_article(s, by, id_, at): return s._remove(s.articles, by, id_, "article_removed", at)
     def remove_rule(s, by, id_, at): return s._remove(s.rules, by, id_, "rule_removed", at)
@@ -410,7 +496,8 @@ class OwnHelp:
         a = s._in(s.articles, id_)
         if not a: return no("not_found")
         if not s.may(by, "set_up"): return no("rights")
-        a["live"] = live; s._did(by, "article_shown" if live else "article_hidden", id_, at); return yes(id_)
+        if live and a.get("wait"): return no("not_approved")
+        a.pop("from", None); a["live"] = live; s._did(by, "article_shown" if live else "article_hidden", id_, at); return yes(id_)
 
     def helped(s, id_, good):
         a = s._in(s.articles, id_)
@@ -631,7 +718,7 @@ class OwnHelp:
             if p and p in s._who(t) and p["online"] and "lost" not in p: s._give(t, p["id"], at); gave[p["id"]] = gave.get(p["id"], 0) + 1; load[p["id"]] = load.get(p["id"], 0) + 1; out.append({"ticket": t["id"], "helper": p["id"]})
         for m in s.teams:
             for t in s.line(m["id"], at):
-                free = [p for p in s._who(t) if p["online"] and "lost" not in p and load.get(p["id"], 0) < R["max_open"]]
+                free = [p for p in s._who(t) if p["online"] and "lost" not in p and load.get(p["id"], 0) < p.get("most", R["max_open"])]
                 if not free: continue
                 bad = {x["helper"] for x in theirs[t["customer"]] if x["stars"] is not None and x["stars"] <= 2}; free = [p for p in free if p["id"] not in bad] or free        # not again whom they rated badly, when somebody else can
                 before = [x["helper"] for x in theirs[t["customer"]] if x is not t and x["helper"] and x["helper"] not in bad and at - (x["asked"] if x["solved"] is None else x["solved"]) <= R["same_helper_minutes"]]
@@ -743,6 +830,8 @@ class OwnHelp:
         t, bad = s._mine(by, id_)
         if bad: return bad
         if not s._is_open(t) or t["answered"] is None or any(not a["answer"] for a in t["asks"]): return no("step")
+        f = s.lacks(t)
+        if f: return no("field", by=f["name"])
         s._end(t, by, at); return yes(id_)
 
     def _end(s, t, by, at): s._resume(t, at); t.pop("word", None); t.pop("aside", None); t["step"], t["solved"], t["keep"] = "solved", at, limit(s.tier, "history_months"); t["steps"].append({"at": at, "by": by, "what": "solved"}); s._run(t, "solved", at)
@@ -878,6 +967,60 @@ class OwnHelp:
         t.update({k: x[k] for k in new}); t["steps"].append({"at": at, "by": by, "what": "changed", "to": ",".join(new)}); p = s.person(t["helper"]) if t["helper"] else None
         if p and "brands" in p and t["brand"] not in p["brands"]: s._free(t, at, "other_brand")
         return yes(id_)
+    def set_label(s, by, id_, name, at): return s._named(s.labels, "l", by, id_, " ".join(name.split()), R["labels"]["max"], "label", at)
+    def remove_label(s, by, id_, at):
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(s.labels, id_)
+        if not x: return no("not_found")
+        for t in s.tickets:
+            if id_ in t.get("labels", ()): t["labels"].remove(id_)
+        return s._drop(s.labels, x, by, "label_removed", at)
+    def label(s, by, id_, label, on, at):
+        """A label of the business on a ticket, or off it; for the team only, also on a solved one."""
+        t = s.sees(by, id_)
+        if not t or not s._in(s.labels, label): return no("not_found")
+        if t["helper"] != by and not s.may(by, "review"): return no("not_yours")
+        have = t.setdefault("labels", [])
+        if on and label not in have:
+            if len(have) >= R["labels"]["each_max"]: return no("limit", limit=R["labels"]["each_max"])
+            have.append(label)
+        elif not on and label in have: have.remove(label)
+        return yes(id_)
+    def set_field(s, by, id_, x, at):
+        """A field the team fills in on a ticket; customers never see it. must: before a helper marks the ticket solved."""
+        F = R["fields"]; name = " ".join(x["name"].split()); choices = list(dict.fromkeys(c.strip() for c in x["choices"] if c.strip())) if x["kind"] == "choice" else []; old = s._in(s.fields, id_) if id_ else None
+        if s.may(by, "set_up"):
+            if x["kind"] not in F["kinds"] or (old and old["kind"] != x["kind"]): return no("not_found")
+            if x["kind"] == "choice" and not 2 <= len(choices) <= F["choices_max"]: return no("empty")
+        return s._named(s.fields, "f", by, id_, name, F["max"], "field", at, {"kind": x["kind"], "choices": choices, "must": bool(x["must"])})
+    def remove_field(s, by, id_, at):
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(s.fields, id_)
+        if not x: return no("not_found")
+        for t in s.tickets: t.get("fields", {}).pop(id_, None)
+        return s._drop(s.fields, x, by, "field_removed", at)
+    def fill(s, by, id_, field, value, at):
+        """"" empties it. A day is a real day, a number a whole one or one with a point, a choice one of its choices."""
+        t, f = s.sees(by, id_), s._in(s.fields, field)
+        if not t or not f: return no("not_found")
+        if t["helper"] != by and not s.may(by, "review"): return no("not_yours")
+        v = value.strip(); k = f["kind"]
+        if v and ((k == "number" and not re.fullmatch(r"-?[0-9]{1,15}(\.[0-9]{1,6})?", v)) or (k == "day" and not real_day(v)) or (k == "choice" and v not in f["choices"]) or (k == "yes" and v not in ("yes", "no"))): return no("date" if k == "day" else "step")
+        have = t.setdefault("fields", {}); have.pop(field, None)
+        if v: have[field] = s.clean(v[:R["fields"]["text_max"]]) if k == "text" else v
+        return yes(id_)
+    def lacks(s, t):
+        """The first field that must be filled in before a helper marks it solved."""
+        return next((f for f in s.fields if f["must"] and not t.get("fields", {}).get(f["id"])), None)
+    def set_most(s, by, person, n, at):
+        """How many tickets this helper gets at once; 0: as many as everybody."""
+        p = s.person(person)
+        if not p: return no("not_found")
+        if not s.may(by, "people"): return no("rights")
+        if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= R["most_open"]: return no("limit", limit=R["most_open"])
+        p.pop("most", None)
+        if n: p["most"] = n
+        s._did(by, "person_changed", person, at); return yes(person)
     def set_aside(s, by, id_, until, at):
         """Out of the helper's own list until a day. Its promise still counts, and it comes back at once when the customer writes. until 0: back now."""
         t, bad = s._mine(by, id_)
@@ -915,7 +1058,7 @@ class OwnHelp:
         if not ids: return no("empty")
         if len(ids) > H["many_max"]: return no("limit", limit=H["many_max"])
         go = {"solve": lambda i: s.solve(by, i, at), "wait": lambda i: s.wait_for(by, i, at), "urgent": lambda i: s.set_urgent(by, i, True, at), "not_urgent": lambda i: s.set_urgent(by, i, False, at),
-              "kind": lambda i: s.change(by, i, {"kind": value}, at), "pass": lambda i: s.pass_on(by, i, value, why, at)}[what]
+              "kind": lambda i: s.change(by, i, {"kind": value}, at), "label": lambda i: s.label(by, i, value, True, at), "pass": lambda i: s.pass_on(by, i, value, why, at)}[what]
         done, left = [], []
         for i in ids: r = go(i); done.append(i) if r["ok"] else left.append({"id": i, "why": r["why"]})
         return {"ok": bool(done), "done": done, "left": left, **({} if done else {"why": left[0]["why"]})}
@@ -1026,6 +1169,8 @@ class OwnHelp:
             if t["step"] == "with_helper" and t["helper"] and not (s.person(t["helper"]) or {}).get("online"): s._free(t, at, "helper_away")
         for p in s.people:
             if "lost" in p and at - p["lost"] > R["away"]["grace_minutes"]: s._hand_on(p, at, "helper_lost")
+        for a in s.articles:
+            if "from" in a and at >= a["from"] and not a.get("wait"): del a["from"]; a["live"] = True; s._did("desk", "article_shown", a["id"], at)
         for t in s.tickets:
             if "aside" in t and at >= t["aside"]: del t["aside"]; t["steps"].append({"at": at, "by": "desk", "what": "aside_over"})
         for t in s.tickets:
@@ -1075,7 +1220,7 @@ class OwnHelp:
             """Every word that was typed: the number, the name, or something written; of a ticket this person has to give a reason to open, only the number."""
             x = plain(" ".join([t["ref"]] if s.needs_why(by, t["id"], at) else [t["ref"], t["name"], *(m["text"] for m in t["messages"])])); return all(w in x for w in words)
         def fits(t):
-            if words and not says(t): return False
+            if (words and not says(t)) or (find.get("label") and find["label"] not in t.get("labels", ())): return False
             open_ = s._is_open(t); step, helper = find.get("step") or "", find.get("helper") or ""
             return (not step or (open_ if step == "open" else not open_ if step == "solved" else t["step"] == step)) and all(not find.get(k) or t.get(k, "") == find[k] for k in ("team", "kind", "brand", "way", "country")) and (not find.get("lang") or t["lang"].split("-")[0] == find["lang"]) \
                 and (not helper or t["helper"] == (by if helper == "me" else helper)) and (not find.get("urgent") or t["urgent"]) and (not find.get("late") or (open_ and s.clock(t["id"], at, "answer" if t["answered"] is None else "solve")["state"] in ("at_risk", "missed")))
@@ -1238,7 +1383,7 @@ class OwnHelp:
         for a in t["asks"]: a["text"], a["answer"] = "", a["answer"] and "-"
         for x in t["steps"]: x["by"] = gone if x["by"] == who else x["by"]; x.pop("why", None)
         if t["review"]: t["review"]["text"] = ""
-        t.update(customer=gone, name="", text="", said=""); return files
+        t.update(customer=gone, name="", text="", said=""); t.pop("fields", None); return files
 
     def clear(s, at):
         """Every day: solved tickets older than the business keeps, or than its plan holds, lose their names and words. A ticket keeps the time of the plan it was solved on,
@@ -1508,7 +1653,7 @@ class OwnHelp:
             w = next((w for w in s.waits if w["what"] == "take_data" and w["by"] == by and w["yes"] and w["till"] >= at), None)
             if not w: return None
             s.waits.remove(w)
-        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners")}})
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections")}})
 
     def finding(s, id_, at):
         """How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is

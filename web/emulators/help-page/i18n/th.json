@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "ขนาดหน้าจอ",
   "hlp_tablet": "แท็บเล็ต",
@@ -187,6 +187,7 @@
   "sud_note": "บันทึก",
   "sud_pick": "เลือกหนึ่งข้อ",
   "sud_review_hint": "คำตอบแรกแก้ปัญหาได้แล้ว",
+  "sud_t_general": "เรื่องอื่น",
   "sud_t_orders": "คำสั่งซื้อหรือการจัดส่ง",
   "sud_waiting": "กำลังรอ",
   "sup_i_resolved": "ปัญหานี้แก้ไขเรียบร้อยแล้ว ขอบคุณที่รอ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "የማያ ገጽ መጠን",
   "hlp_tablet": "ታብሌት",
@@ -187,6 +187,7 @@
   "sud_note": "ማስታወሻዎች",
   "sud_pick": "አንዱን ይምረጡ",
   "sud_review_hint": "የመጀመሪያው መልስ አስቀድሞ ፈትቶታል",
+  "sud_t_general": "ሌላ ነገር",
   "sud_t_orders": "ትዕዛዝ ወይም ማድረሻ",
   "sud_waiting": "እየጠበቀ ነው",
   "sup_i_resolved": "ይህ ችግር ተፈትቷል። ስለጠበቁ እናመሰግናለን።",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "یک راه ورود برداشته شد",
   "em_own_help_answered": "{name} به درخواستتان پاسخ داد",
   "em_own_help_asked": "{name} نظر شما را می‌خواهد",
+  "em_own_help_given": "{name}: یک تیکت پشتیبانی منتظر شماست",
   "em_own_help_received": "درخواستتان به ما رسید",
   "em_own_help_report": "گزارش برنامه‌ریزی‌شدهٔ میز کمک شما آماده است",
   "em_own_help_solved": "درخواستتان حل شد",

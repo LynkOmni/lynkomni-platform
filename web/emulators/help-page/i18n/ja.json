@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "画面の大きさ",
   "hlp_tablet": "タブレット",
@@ -187,6 +187,7 @@
   "sud_note": "メモ",
   "sud_pick": "選んでください",
   "sud_review_hint": "最初の回答で解決していました",
+  "sud_t_general": "その他",
   "sud_t_orders": "注文または配送",
   "sud_waiting": "待機中",
   "sup_i_resolved": "この問題は解決しました。お待ちいただきありがとうございました。",

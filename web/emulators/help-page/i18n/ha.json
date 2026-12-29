@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "Girman allo",
   "hlp_tablet": "Kwamfutar hannu",
@@ -187,6 +187,7 @@
   "sud_note": "Bayanai",
   "sud_pick": "Zaɓi ɗaya",
   "sud_review_hint": "Amsar farko ta riga ta warware",
+  "sud_t_general": "Wani abu dabam",
   "sud_t_orders": "Oda ko isar da kaya",
   "sud_waiting": "Yana jira",
   "sup_i_resolved": "An warware wannan matsala. Mun gode da jira.",

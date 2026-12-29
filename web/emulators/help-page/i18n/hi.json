@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "स्क्रीन का आकार",
   "hlp_tablet": "टैबलेट",
@@ -187,6 +187,7 @@
   "sud_note": "नोट्स",
   "sud_pick": "एक चुनें",
   "sud_review_hint": "पहले जवाब ने ही इसे हल कर दिया",
+  "sud_t_general": "कुछ और",
   "sud_t_orders": "कोई ऑर्डर या डिलीवरी",
   "sud_waiting": "प्रतीक्षा में",
   "sup_i_resolved": "यह समस्या हल हो गई है। इंतज़ार के लिए धन्यवाद।",

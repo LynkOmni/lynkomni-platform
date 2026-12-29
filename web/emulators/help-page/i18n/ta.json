@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "திரை அளவு",
   "hlp_tablet": "டேப்லெட்",
@@ -187,6 +187,7 @@
   "sud_note": "குறிப்புகள்",
   "sud_pick": "ஒன்றைத் தேர்ந்தெடுக்கவும்",
   "sud_review_hint": "முதல் பதிலே இதைத் தீர்த்தது",
+  "sud_t_general": "வேறு ஏதாவது",
   "sud_t_orders": "ஒரு ஆர்டர் அல்லது விநியோகம்",
   "sud_waiting": "காத்திருக்கிறார்",
   "sup_i_resolved": "இந்தச் சிக்கல் தீர்ந்தது. காத்திருந்ததற்கு நன்றி.",

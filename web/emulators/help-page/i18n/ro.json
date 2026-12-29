@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0cf64afc0afa6c2cf321d730712691f5a92e03c754aaaf42eb57882034ea222f",
+ "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
  "texts": {
   "hlp_size": "Dimensiunea ecranului",
   "hlp_tablet": "Tabletă",
@@ -187,6 +187,7 @@
   "sud_note": "Note",
   "sud_pick": "Alege",
   "sud_review_hint": "Primul răspuns a rezolvat deja problema",
+  "sud_t_general": "Altceva",
   "sud_t_orders": "O comandă sau o livrare",
   "sud_waiting": "În așteptare",
   "sup_i_resolved": "Această problemă este rezolvată. Vă mulțumim că ați așteptat.",

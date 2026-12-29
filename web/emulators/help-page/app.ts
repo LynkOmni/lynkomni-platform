@@ -21,12 +21,13 @@ import type { AttachmentRegister } from "../../../ts/src/attachments.js";
 import { visitorAct } from "../../../ts/src/supportvisit.js";
 import { wireEmails } from "../../../ts/src/emailfield.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
+import { wireOutLinks } from "../../../ts/src/outlink.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_questions", "help_page_ticket", "help_page_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -58,7 +59,7 @@ function sample(): OwpState {
   const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "", team: "Fresh Care" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.logos = new Map([["main", sampleLogo()]]); p.me = { id: "jean", name: "Jean" }; return p;
 }
 let P: OwpState;
-const pageAddress = (): string => `shop.lynkomni.com/kivufreshmarket/help${P.brand === "main" ? "" : `/${P.brand}`}`;
+const pageAddress = (): string => `shop.lynkomni.com/kivufreshmarket/help${P.article ? `/articles/${P.article}` : P.brand === "main" ? "" : `/${P.brand}`}`;
 /** The place, ticket and message shown last: another one starts at its top. */
 let SHOWN = "";
 function draw(): void {
@@ -69,8 +70,8 @@ function draw(): void {
   const turned = S.turn ?? "upright"; phone.setAttribute("data-turn", SIZE === "phone" ? turned : "upright"); if (SIZE === "phone") phone.removeAttribute("data-size"); else phone.setAttribute("data-size", SIZE);
   applyLayout(el, SIZE === "phone" ? layoutFor(DEVICES, turnedShape(turned, z)) : layoutFor(DEVICES, z));
   const a = document.getElementById("address"); if (a) a.textContent = pageAddress();
-  const now = `${P.brand}:${P.open}:${P.me ? 1 : 0}`, again = el.querySelector(".tbody"); if (again) again.scrollTop = now === SHOWN ? top : 0; SHOWN = now; chatToEnd(el);
-  wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { P.ask.email = v; } });
+  const now = `${P.brand}:${P.article}:${P.open}:${P.me ? 1 : 0}`, again = el.querySelector(".tbody"); if (again) again.scrollTop = now === SHOWN ? top : 0; SHOWN = now; chatToEnd(el);
+  wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" }); wireEmails(el, { t, onEmail: (_id, v) => { P.ask.email = v; } });
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
 /** The sample helper: a moment after the customer wrote, never while there is no internet. */
@@ -82,6 +83,10 @@ const isTyping = (): boolean => !!document.activeElement?.closest("#screen")?.co
 function stage(k: Stage): void {
   S.stage = k; P = sample(); const L = look(), lang = W.htmlLang(), jean = P.D.tickets[1]!.id, w = P.looks.now.get("main")!;
   if (k === "help_page_search") { P.find = t("sup_is_order_wrong").split(" ").sort((x, y) => y.length - x.length)[0]!.slice(0, 16); ownPageAct(L, P, "owp:search"); }
+  else if (k === "help_page_sections" || k === "help_page_article") {
+    const D = P.D, one = D.articles[0]!, steps = t("ohg_hint").split("\n").map((x, i) => `${i + 1}. ${x}`).join("\n"), c = D.setSection("ama", "", { [lang]: t("sud_t_orders") }, at(8)).id!; D.fileArticle("ama", one.id, c, at(8)); D.addArticle("ama", { title: { [lang]: t("ohg_eg") }, text: { [lang]: steps }, live: true }, at(8));
+    const n = D.addPicture("ama", one.id, "sample", { [lang]: t("sow_v_text") }, at(8)).n!; P.pics = new Map([["sample", sampleLogo()]]); D.setArticle("ama", one.id, { title: one.title, text: { [lang]: `## ${t("ohg_eg")}\n${steps}\n[[${n}]]\n[example.com](https://example.com)` } }, at(8)); if (k === "help_page_article") ownPageAct(L, P, `owp:read:${one.id}`);
+  }
   else if (k === "help_page_questions") { w.more.questions = [{ id: "q1", ask: { [lang]: t("sud_t_orders") }, kind: "choice", choices: [t("sup_is_delivery_late"), t("sup_is_order_wrong")], must: true }, { id: "q2", ask: { [lang]: t("olv_q_hint") }, kind: "number", choices: [], must: false, after: { id: "q1", is: t("sup_is_delivery_late") } }]; P.text = t("sup_is_delivery_late"); ownPageAct(L, P, "owp:send"); }
   else if (k === "help_page_ticket") { P.D.say("ama", jean, t("ohv_ready_hint", { name: "Jean", number: "2101" }), at(9, 40), 1); ownPageAct(L, P, `owp:open:${jean}`); }
   else if (k === "help_page_rating") ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`);

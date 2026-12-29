@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
+ "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -90,6 +90,7 @@
   "em_outside_sign_in_unlinked": "An cire wata hanyar shiga",
   "em_own_help_answered": "{name} ya amsa buƙatarka",
   "em_own_help_asked": "{name} na neman shawararka",
+  "em_own_help_given": "{name}: tikitin tallafi yana jiran ku",
   "em_own_help_received": "Mun karɓi buƙatarka",
   "em_own_help_report": "Rahoton teburin taimako da ka tsara ya shirya",
   "em_own_help_solved": "An warware buƙatarka",

@@ -8,3 +8,9 @@
 .phone[data-size] .owp-body:has(.ohv-talk), .phone[data-turn="sideways"] .owp-body:has(.ohv-talk) { columns: auto; } .owp-body > .sup-ref { column-span: all; } .phone[data-size] .urlbar { margin-block-start: 14px; }
 /* a voice message comes with the recorder every chat will share; until then no button promises it */
 .owp-body > .sup-ref { padding-block-start: 8px; }
+
+/* a help article: words with headings, lists, links and pictures */
+.oat { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; overflow-wrap: anywhere; } .oat p, .oat h3, .oat h4, .oat figure { margin: 0; } .oat h3, .oat h4 { font: 700 16px/1.35 var(--font-heading); color: var(--text-primary); } .oat ul, .oat ol { margin: 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 6px; }
+.oat-pic { max-inline-size: 420px; } .oat-pic .ph-pic { display: block; inline-size: 100%; border-radius: var(--radius-card); overflow: hidden; } .oat-pic figcaption { font-size: 13px; color: var(--text-secondary); margin-block-start: 4px; }
+.owp-link { display: flex; align-items: center; inline-size: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: none; color: var(--brand-ink); font: 600 15px/1.4 var(--font-body); text-align: start; cursor: pointer; overflow-wrap: anywhere; } .owp-link:focus-visible { outline: 3px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; border-radius: var(--radius-small); }
+.oat a { color: var(--brand-ink); font-weight: 600; } .owp .owp-page > h2 { font-size: 20px; line-height: 1.3; }

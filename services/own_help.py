@@ -5,6 +5,7 @@ Rules kept here: the names and words of customers live only in the vault, never 
 someone the business gave that work, and their role in the desk is the desk's own; a customer reads and writes only their own tickets, and is never
 refused because of a plan; a business that leaves takes everything with it, and a person who asks to be forgotten leaves only the figures."""
 import json
+import re
 import time
 
 from core import own_look as OL, support_plan as SP, support_route
@@ -19,8 +20,14 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "file_article", "set_section", "remove_section", "set_label", "remove_label", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
 MOVES = ("change", "many", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
+
+
+def about(text, most=155):
+    """The first words of an article without its signs, for the description search engines show."""
+    x = " ".join(re.sub(r"\[\[[0-9]+\]\]|^#+ |^- |^[0-9]+\. |\*\*", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text), flags=re.M).split())
+    return x if len(x) <= most else x[:most].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
 
 
 class OwnHelpDesks:
@@ -97,6 +104,14 @@ class OwnHelpDesks:
         d = s.of(business)
         if not d: raise KeyError("this business has no help desk")
         return d
+    def _assign(s, business, d, at, now):
+        """Waiting tickets find their person, who hears of it once, never with a word of the ticket."""
+        got = d.assign(at)
+        for g in got: s._yours(business, d.find(g["ticket"]), g["helper"], now)
+        return got
+    def _yours(s, business, t, helper, now):
+        n = sum(x["what"] == "given" for x in t["steps"]); s.about[(helper, "own_help_given")] = (business, t["id"])
+        return s.p.notifier.notify("own_help_given", helper, f"own_help_given:{t['ref']}:{n}", time.time() if now is None else now, record=t["ref"], business=business)
     def _number(s, d, id_): t = d.find(id_) if isinstance(id_, str) else None; return t["ref"] if t else ""
 
     # ---- the people of the desk
@@ -107,7 +122,7 @@ class OwnHelpDesks:
         d, at = s._desk(business), minute(time.time() if now is None else now)
         r = getattr(d, step)(by, *args, at, *([show is True] if step == "ask_expert" else []))
         if r["ok"]:
-            if step in MOVES: d.assign(at)
+            if step in MOVES: s._assign(business, d, at, now)
             for t in ([d.find(i) for i in r["done"]] if step == "many" else [d.find(args[0])] if step == "solve" else [d.find(args[0]), *(t for t in d.tickets if t["main"] == args[0])] if step == "answer_all" else []):
                 if t["step"] == "solved" and t["solved"] == at: s._tell(business, t, "solved", now)
             if step == "ask_expert" and d._in(d.partners, args[1]):
@@ -143,7 +158,7 @@ class OwnHelpDesks:
         if r["ok"]:
             t = d.find(r["id"])
             if addr or who.startswith("mail-"): s.mail._mark(t, True)
-            d.assign(minute(now)); s._keep(business, "written_down", t["ref"], now); s._tell(business, t, "received", now)
+            s._assign(business, d, minute(now), now); s._keep(business, "written_down", t["ref"], now); s._tell(business, t, "received", now)
         return r
     def review(s, business, by, ticket, good, text="", now=None):
         s._inside(business, by, now)
@@ -165,7 +180,7 @@ class OwnHelpDesks:
         """Only a person puts themself on or off. Who comes on gets what waits for them."""
         s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now); r = d.set_online(by, bool(on), at)
-        if r["ok"]: d.assign(at); s._keep(business, "on_shift" if on else "off_shift", "", now)
+        if r["ok"]: s._assign(business, d, at, now); s._keep(business, "on_shift" if on else "off_shift", "", now)
         return r
     def presence(s, business, person, here, now=None):
         """Said by the connection itself, never by a person: a helper's app went silent, or is back. Nothing moves inside the grace."""
@@ -207,7 +222,7 @@ class OwnHelpDesks:
         for c in changes:
             r = d.from_company(c, at); out.append(r)
             if r["ok"] and c["change"] in ("suspend", "remove"): s.db.execute("delete from own_help_in where business=? and person=?", (business, c["user"]))
-        d.assign(at); s._keep(business, "directory", "", now); return out
+        s._assign(business, d, at, now); s._keep(business, "directory", "", now); return out
     def report(s, business, by, start, to): return s._desk(business).report(by, minute(start), minute(to))
     def rows(s, business, by, split, start, to): return s._desk(business).rows(by, split, minute(start), minute(to))
     def forecast(s, business, by, now=None): return s._desk(business).forecast(by, minute(time.time() if now is None else now))
@@ -278,7 +293,7 @@ class OwnHelpDesks:
         bad = way(s.tier(business), how, s.signed)
         if bad: return no(bad)
         d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.open(customer, name, how, text, lang, at, brand, kind, origin, country=country or s._country(customer))
-        if r["ok"] and len(d.tickets) > had: d.assign(at); s._keep(business, "opened", s._number(d, r["id"]), now); s._tell(business, d.find(r["id"]), "received", now)
+        if r["ok"] and len(d.tickets) > had: s._assign(business, d, at, now); s._keep(business, "opened", s._number(d, r["id"]), now); s._tell(business, d.find(r["id"]), "received", now)
         return {**r, "promise": d.find(r["id"])["promise"] * 60} if r["ok"] else r
     def _country(s, person): r = s.p.account.db.execute("select country from acct_signup where person=?", (person,)).fetchone() if isinstance(person, str) else None; return r[0] if r and r[0] else None
     def first_note(s, business, ticket, text, now=None):
@@ -287,7 +302,7 @@ class OwnHelpDesks:
         if t and not any(m["origin"] == origin for m in t["messages"]): t["messages"].append({"from": "note", "who": "page", "text": s.of(business).clean(text), "at": minute(time.time() if now is None else now), "origin": origin}); s._keep(business, "noted", t["ref"], now)
     def write(s, business, customer, ticket, text, origin=None, now=None):
         d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.write(customer, ticket, text, at, origin)
-        if r["ok"] and not had: d.assign(at); s._keep(business, "customer_wrote", s._number(d, r["id"]), now)
+        if r["ok"] and not had: s._assign(business, d, at, now); s._keep(business, "customer_wrote", s._number(d, r["id"]), now)
         return r
     # ---- a time the customer chooses instead of waiting (SUPPORT 14.5)
     def _busy(s, business, now):
@@ -303,7 +318,7 @@ class OwnHelpDesks:
         return r
     def give_back_time(s, business, customer, ticket, now=None):
         d, at = s._desk(business), minute(time.time() if now is None else now); r = d.give_back_time(customer, ticket, at)
-        if r["ok"]: d.assign(at); s._keep(business, "time_given_back", s._number(d, ticket), now)
+        if r["ok"]: s._assign(business, d, at, now); s._keep(business, "time_given_back", s._number(d, ticket), now)
         return r
     def guide_answer(s, business, customer, ticket, yes, done, now=None):
         """The customer's own press on the step in front of them (Done or Yes; anything else brings a person)."""
@@ -312,7 +327,7 @@ class OwnHelpDesks:
     def guide_person(s, business, customer, ticket, now=None): return s._guide(business, ticket, now, lambda d, at: d.guide_person(customer, ticket, at))
     def _guide(s, business, ticket, now, act):
         d, at = s._desk(business), minute(time.time() if now is None else now); r = act(d, at)
-        if r["ok"]: d.assign(at); s._keep(business, "guide_step", s._number(d, ticket), now)
+        if r["ok"]: s._assign(business, d, at, now); s._keep(business, "guide_step", s._number(d, ticket), now)
         return r
     def remind(s, business, now):
         """Each chosen time that is near, told to its customer once."""
@@ -357,6 +372,26 @@ class OwnHelpDesks:
         if not (text or note or "").strip(): raise ValueError(SAYS["empty"])
         if note: t["messages"].append({"from": "note", "who": APP, "text": s._clean(note.strip()), "at": minute(time.time() if now is None else now), "origin": f"app:{len(t['messages'])}:note"}); s._keep(business, "noted", ref, now)
         return s.shown(business, d.find(s._told(s.write(business, t["customer"], t["id"], text, f"api:{message}" if message else None, now))["id"]) if text else t)
+    # ---- pictures inside an article: kept, checked and scanned by services/images.py; none shows before its check
+    def add_picture(s, business, by, article, data, shows, ask_for_check=False, now=None):
+        """A picture that breaks a rule raises PictureRefused with every reason. shows: {language: what it shows}."""
+        s._inside(business, by, now); d, at = s._desk(business), minute(time.time() if now is None else now); a = d._in(d.articles, article)
+        if not a: return no("not_found")
+        if not d.may(by, "set_up"): return no("rights")
+        if not shows or not all(str(v).strip() for v in shows.values()): return no("empty")
+        if len(a.get("pics", [])) >= R["articles"]["pictures_max"]: return no("limit", limit=R["articles"]["pictures_max"])
+        x = s.p.images.add(business, "article_photo", data, for_id=article, ask_for_check=ask_for_check); s.p.images.describe(business, x["picture_id"], next(iter(shows.values())))
+        r = d.add_picture(by, article, x["picture_id"], shows, at); s._keep(business, "article_picture", "", now); return {**r, "state": x["state"]}
+    def drop_picture(s, business, by, article, n, now=None):
+        s._inside(business, by, now); d = s._desk(business); a = d._in(d.articles, article); pic = next((x["id"] for x in (a or {}).get("pics", []) if x["n"] == n), None); r = d.drop_picture(by, article, n, minute(time.time() if now is None else now))
+        if r["ok"]: s.p.images.remove(business, pic); s._keep(business, "article_picture", "", now)
+        return r
+    def page_article(s, business, article, lang):
+        """One shown article as its own page has it, in the reader's language or its first one, with only the pictures that passed their check; None for any other."""
+        d = s.of(business); a = d._in(d.articles, article) if d else None
+        if not a or not a["live"]: return None
+        own = lambda r: r.get(lang) or r.get(lang.split("-")[0]) or next(iter(r.values()), ""); text = own(a["text"]); shown = s.p.images.shown(business, "article_photo", article); sec = d._in(d.sections, a.get("section"))
+        return {"id": a["id"], "title": own(a["title"]), "text": text, "about": about(text), "section": own(sec["name"]) if sec else "", "pictures": [{"n": x["n"], "picture": x["id"], "shows": own(x["shows"])} for x in a.get("pics", []) if x["id"] in shown], "langs": sorted(a["title"])}
     def app_articles(s, business): d = s.of(business); return [{"id": a["id"], "title": a["title"], "text": a["text"], "live": a["live"], "helped": a["yes"], "did_not_help": a["no"]} for a in d.articles] if d else []
     def app_article(s, business, id_=None, title=None, text=None, live=None, now=None):
         """An article added or changed by the business's own app, under the same limits as one written by hand."""
@@ -386,7 +421,7 @@ class OwnHelpDesks:
         """Waiting tickets find a person who came free, long-solved ones close, and each ticket that is nearly late is told once to a lead."""
         d, at = s.of(business), minute(now)
         if not d: return []
-        gone = any("lost" in p for p in d.people) or any(d._guided(t) for t in d.tickets); given, closed, late, cleared = d.assign(at), d.close(at), d.tick(at), d.clear(at); given = [*given, *d.assign(at)]        # what an absent helper left goes on in the same minute
+        gone = any("lost" in p for p in d.people) or any(d._guided(t) for t in d.tickets); given, closed, late, cleared = s._assign(business, d, at, now), d.close(at), d.tick(at), d.clear(at); given = [*given, *s._assign(business, d, at, now)]        # what an absent helper left goes on in the same minute
         for x in cleared:
             for f in x["files"]: s.p.attachments.drop(f)
         for id_ in late:
