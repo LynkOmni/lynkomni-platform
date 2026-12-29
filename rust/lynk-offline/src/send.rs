@@ -1,5 +1,6 @@
 //! How a phone gets its record to the cloud when there is no network: the port of core/location_send.py, proven to the byte by
 //! contract/vectors/location-sending.v1.json. It never seals (that is the sealing library's work) and never sends.
+use hmac::{Hmac, KeyInit, Mac};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::sync::LazyLock;
@@ -17,13 +18,14 @@ fn kind_at(kind: &str) -> Option<usize> { list(&SEND["kinds"]).iter().position(|
 /// Eight bytes that name the device to the cloud and to nobody else.
 pub fn tag(device: &str) -> [u8; 8] { Sha256::digest(format!("lynk-loc|{device}"))[..8].try_into().unwrap() }
 
-/// HMAC-SHA-256 (RFC 2104), cut to eight bytes: the device's own check mark.
-pub fn check(key: &[u8], body: &[u8]) -> [u8; 8] {
-    let mut k = [0u8; 64];
-    if key.len() > 64 { k[..32].copy_from_slice(&Sha256::digest(key)); } else { k[..key.len()].copy_from_slice(key); }
-    let inner = Sha256::new().chain_update(k.map(|b| b ^ 0x36)).chain_update(body).finalize();
-    Sha256::new().chain_update(k.map(|b| b ^ 0x5c)).chain_update(inner).finalize()[..8].try_into().unwrap()
+/// HMAC-SHA-256, from the audited `hmac` package.
+pub(crate) fn hmac(key: &[u8], body: &[u8]) -> [u8; 32] {
+    let mut m = <Hmac<Sha256> as KeyInit>::new_from_slice(key).expect("any length of key");
+    m.update(body);
+    m.finalize().into_bytes().into()
 }
+/// The device's own check mark.
+pub fn check(key: &[u8], body: &[u8]) -> [u8; 8] { hmac(key, body)[..8].try_into().unwrap() }
 
 /// The ways to use now for this kind, among those within reach. None: this never travels without a network.
 pub fn ways(kind: &str, within: &[String]) -> Option<Vec<String>> {

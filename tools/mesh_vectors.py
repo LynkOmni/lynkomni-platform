@@ -84,6 +84,19 @@ def cases():
     out["pieces"] = [{"size": n, "pieces": M.pieces(n)} for n in (0, 1, 65536, 65537, 26214400, 26214401)]
     nb = {"b": [0, 1, 2, 3], "c": [2, 3, 4], "d": [4]}
     out["ask"] = [{"total": 7, "held": h, "neighbours": nb, "ask": M.ask_pieces(7, h, nb)} for h in ([], [0, 4], [0, 1, 2, 3, 4, 5, 6])]
+    key, devs = bytes(range(32)), ["till", "kitchen", "phone-7"]
+    tag = M.called(key, "kitchen", NOW)
+    out["called"] = [{"key": key.hex(), "device": d, "at": t, "tag": M.called(key, d, t).hex()} for d in devs for t in (NOW, NOW + 899, NOW + 900)]
+    out["who_called"] = [{"tag": h.hex(), "key": k.hex(), "devices": devs, "at": t, "who": M.who_called(h, k, devs, t)} for h, k, t in
+                         ((tag, key, NOW), (tag, key, NOW + 1799), (tag, key, NOW + 1800), (tag, key, NOW - 1), (tag, key, NOW - 901), (tag, bytes(32), NOW), (bytes(8), key, NOW))]
+    out["look"] = [{"a": [o, j, b, c, h], "out": M.look(o, j, b, c, h)} for o in (True, False) for j in (True, False) for b, c in ((90, False), (19, False), (19, True), (20, False)) for h in (True, False)]
+    out["wait"] = [{"failed": n, "device": d, "s": M.wait_s(n, d)} for d in devs for n in (0, 1, 3, 6, 7, 60)]
+    out["steps"] = []
+    for c in links[4:16]:
+        for me in sorted(c["devices"])[:3]:
+            had = [{"to": k["b"] if k["a"] == me else k["a"], "way": k["way"], "planned": NOW - rnd.choice([0, 200])} for k in c["links"] if me in (k["a"], k["b"]) and rnd.random() < 0.5]
+            had += [{"to": "old", "way": "bluetooth", "planned": NOW - t} for t in rnd.sample((44, 45), 1)]
+            out["steps"].append({"me": me, "open": had, "plan": c["links"], "do": M.steps(me, had, c["links"], NOW)})
     return out
 
 

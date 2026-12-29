@@ -1,6 +1,8 @@
 """LynkMesh's rules (blueprint 49 layer 2, section 14; catalog/mesh.v1.json; TypeScript port ts/src/mesh.ts; shared cases
 contract/vectors/mesh.v1.json, `python3 tools/mesh_vectors.py` after a change). Pure functions only: no radio and no key is here.
-Sealing is services/sealing.py; the radios belong to the phone apps."""
+Sealing is services/sealing.py; the radios belong to the phone apps (rust/lynk-offline/src/mesh.rs is their port)."""
+import hashlib
+import hmac
 import json
 import os
 
@@ -240,3 +242,41 @@ def ask_pieces(total, held, neighbours):
         load[n] += 1
         out.append([i, n])
     return sorted(out)
+
+
+# ---- finding each other (the phone apps' radios; the place's key comes with the pass)
+def called(key, device, now):
+    """What a device calls out now: it says nothing to a stranger and changes with the window."""
+    return hmac.new(key, f"lynk-mesh|{device}|{now // REG['find']['window_s']}".encode(), hashlib.sha256).digest()[:REG["find"]["tag_bytes"]]
+
+
+def who_called(heard, key, devices, now):
+    """Which device of this place it is, or None for a stranger. The window before and after count too: clocks differ a little."""
+    w = REG["find"]["window_s"]
+    return next((d for d in sorted(devices) for at in (now, now - w, now + w) if hmac.compare_digest(called(key, d, at), heard)), None)
+
+
+def look(app_open, joined, battery, charging, help_waits):
+    """[seconds to look, in every seconds]."""
+    r = REG["find"]["look"]
+    if help_waits:
+        return r["help"]
+    if battery < REG["carry"]["battery_low"] and not charging:
+        return r["low_battery"]
+    return r[("open_" if app_open or charging else "away_") + ("joined" if joined else "alone")]
+
+
+def wait_s(failed, device):
+    """How long to wait before calling a neighbour again that did not answer: longer each time, and not the same for every device."""
+    first, most = REG["find"]["wait_s"]
+    s = min(most, first * 2 ** min(failed, 10))
+    return s + sum(device.encode()) % (s // 2 + 1)
+
+
+def steps(me, open_links, plan, now):
+    """What this device does now. open_links: [{to, way, planned}], planned being when the link was last in the plan; plan: plan_links.
+    join: the links this device opens itself; leave: those it lets go; keep: those whose time is written down again."""
+    mine = {(k["b"] if k["a"] == me else k["a"], k["way"]) for k in plan if me in (k["a"], k["b"])}
+    has = {(k["to"], k["way"]) for k in open_links}
+    return {"join": [list(x) for x in sorted(mine - has) if me < x[0]], "keep": [list(x) for x in sorted(mine & has)],
+            "leave": [list(x) for x in sorted((k["to"], k["way"]) for k in open_links if (k["to"], k["way"]) not in mine and now - k["planned"] >= REG["find"]["settle_s"])]}

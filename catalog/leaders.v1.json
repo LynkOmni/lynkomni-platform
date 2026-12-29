@@ -3547,7 +3547,7 @@
     {
      "id": "native_background",
      "leader": "Mobile apps",
-     "lynkomni": "Not yet: background tracking and crash detection in the native apps",
+     "lynkomni": "The part both phone apps share is built and proven: tracking with the screen off, the call for help and Are you OK? (rust/lynk-offline/src/track.rs and crash.rs). Still to come: the phone apps themselves, tried on real phones",
      "built": false,
      "build_in": "14"
     }
@@ -9234,7 +9234,7 @@
     {
      "id": "discovery",
      "leader": "Devices find each other and form a mesh by themselves over Bluetooth, Wi-Fi and the local network",
-     "lynkomni": "The plan of who joins whom, by which way and with which limits is built and proven; the radios themselves come with the phone apps",
+     "lynkomni": "Built and proven for both phone apps: who joins whom, what a device calls out (no name, new every fifteen minutes), when it looks, and what it does when a neighbour goes (rust/lynk-offline/src/mesh.rs). The radios themselves come with the phone apps and are tried on real phones",
      "built": false,
      "build_in": "14"
     },

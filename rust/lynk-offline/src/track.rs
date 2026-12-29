@@ -88,7 +88,12 @@ impl Recorder {
         self.let_go += send::let_go(&mut self.waiting, None) as i64;
         self.seq
     }
-    fn place(f: &Fix) -> Value { let mut x = json!({"lat": f.lat, "lon": f.lon, "acc_m": f.acc_m, "engine_on": f.engine_on}); if let Some(v) = f.speed_mms { x["speed_mms"] = json!(v); } if f.suspect { x["suspect"] = json!(true); } x }
+    fn place(f: &Fix) -> Value {
+        let mut x = json!({"lat": f.lat, "lon": f.lon, "acc_m": f.acc_m, "engine_on": f.engine_on});
+        if let Some(v) = f.speed_mms { x["speed_mms"] = json!(v); }
+        if f.suspect { x["suspect"] = json!(true); }
+        x
+    }
 
     /// One reading of the sensor. The number it was kept under, or why it was not kept.
     pub fn read(&mut self, reading: &Value, now: i64) -> Result<i64, &'static str> {

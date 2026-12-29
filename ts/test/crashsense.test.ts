@@ -2,6 +2,7 @@
  *  five a second; 1 000 is the earth's own pull. The readings are made up for the test, not from a real crash. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { LiveKnock } from "../src/crashsense.js";
 import type { KnAsk } from "../src/crashsense.js";
 import { LiveSentry } from "../src/sentrylive.js";
@@ -40,4 +41,8 @@ test("with no internet the call waits on the phone and goes as soon as there is 
 test("switched off it feels nothing; a pause ends by itself and lasts two hours at most", () => {
   const p = phone(); p.k.turn(false); p.run(20, 13_900); p.knock(6_000, 13_900); p.run(6, 0); assert.equal(p.k.asks.length, 0); p.k.turn(true); assert.equal(p.k.pause(p.now(), 121), false); assert.ok(p.k.pause(p.now(), 1)); p.run(20, 13_900); p.knock(6_000, 13_900); p.run(6, 0); assert.equal(p.k.asks.length, 0);
   p.run(60, 13_900); p.knock(6_000, 13_900); p.run(6, 0); assert.equal(p.k.asks.length, 1); p.knock(8_000, 0); p.run(6, 0); assert.equal(p.k.asks.length, 1, "the same crash");
+});
+
+test("the cases the phone apps are held to are current (tools/crash_vectors.mjs)", () => {
+  assert.match(execFileSync(process.execPath, [new URL("../../../tools/crash_vectors.mjs", import.meta.url).pathname, "--check"], { encoding: "utf8" }), /current/);
 });

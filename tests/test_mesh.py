@@ -5,6 +5,7 @@ import subprocess
 import sys
 import unittest
 import unittest.mock
+from core import mesh
 from core import mesh as M  # noqa: E402
 from services.mesh import MeshCloud, open_area, packet_body, seal_area, signed, signing_pair  # noqa: E402
 from services.platform import Platform  # noqa: E402
@@ -115,6 +116,16 @@ class Mesh(unittest.TestCase):
         self.assertNotIn("three sales", rows)
         self.t += 15 * 86400
         self.assertEqual(self.c.tidy(), 1)
+
+    def test_what_a_device_calls_out_names_nobody_and_changes(self):
+        key, now = bytes(range(32)), 1_800_000_000
+        one, next_window = mesh.called(key, "till", now), mesh.called(key, "till", now + 900)
+        self.assertEqual(len(one), 8)
+        self.assertNotEqual(one, next_window)
+        self.assertEqual(mesh.who_called(one, key, ["till", "phone"], now + 901), "till")                         # a clock a little behind
+        self.assertIsNone(mesh.who_called(one, key, ["till", "phone"], now + 3600))
+        self.assertIsNone(mesh.who_called(one, bytes(32), ["till", "phone"], now))                                 # another place learns nothing
+        self.assertLessEqual(mesh.wait_s(60, "till"), 180)
 
 
 if __name__ == "__main__":

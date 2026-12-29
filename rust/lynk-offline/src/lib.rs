@@ -2,6 +2,7 @@
 //! reference and verified by the TypeScript package.
 pub mod chain;
 pub mod crash;
+pub mod door;
 pub mod ids;
 pub mod location;
 pub mod mesh;

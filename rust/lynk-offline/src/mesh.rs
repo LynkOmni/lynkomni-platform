@@ -1,5 +1,6 @@
 //! LynkMesh's rules for the phone apps: the port of core/mesh.py, proven by contract/vectors/mesh.v1.json. The rules themselves are read
 //! from catalog/mesh.v1.json, built in, so they are never typed twice. No radio and no key is here.
+use crate::send::hmac;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::LazyLock;
@@ -218,4 +219,44 @@ pub fn ask_pieces(total: i64, held: &HashSet<i64>, neighbours: &BTreeMap<String,
     }
     out.sort();
     out
+}
+
+// ---- finding each other: the app's radios call out, listen and join as this says; the place's key comes with the pass
+/// What a device calls out now: it says nothing to a stranger and changes with the window.
+pub fn called(key: &[u8], device: &str, now: i64) -> Vec<u8> {
+    let f = &REG["find"];
+    hmac(key, format!("lynk-mesh|{device}|{}", now.div_euclid(n(&f["window_s"]))).as_bytes())[..n(&f["tag_bytes"]) as usize].to_vec()
+}
+/// Which device of this place it is, or None for a stranger. The window before and after count too: clocks differ a little.
+pub fn who_called(heard: &[u8], key: &[u8], devices: &[String], now: i64) -> Option<String> {
+    let (w, mut all) = (n(&REG["find"]["window_s"]), devices.to_vec());
+    all.sort();
+    all.into_iter().find(|d| [now, now - w, now + w].iter().any(|&at| { let c = called(key, d, at); c.len() == heard.len() && c.iter().zip(heard).fold(0, |x, (a, b)| x | (a ^ b)) == 0 }))
+}
+/// (seconds to look, in every seconds)
+pub fn look(app_open: bool, joined: bool, battery: i64, charging: bool, help_waits: bool) -> (i64, i64) {
+    let k = if help_waits { "help" } else if battery < n(&REG["carry"]["battery_low"]) && !charging { "low_battery" }
+        else { match (app_open || charging, joined) { (true, true) => "open_joined", (true, false) => "open_alone", (false, true) => "away_joined", (false, false) => "away_alone" } };
+    let r = &REG["find"]["look"][k];
+    (n(&r[0]), n(&r[1]))
+}
+/// How long to wait before calling a neighbour again that did not answer: longer each time, and not the same for every device.
+pub fn wait_s(failed: u32, device: &str) -> i64 {
+    let w = &REG["find"]["wait_s"];
+    let s = n(&w[1]).min(n(&w[0]) << failed.min(10));
+    s + device.bytes().map(i64::from).sum::<i64>() % (s / 2 + 1)
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Open { pub to: String, pub way: String, pub planned: i64 }
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Steps { pub join: Vec<(String, String)>, pub keep: Vec<(String, String)>, pub leave: Vec<(String, String)> }
+
+/// What this device does now: the links it opens itself, those that stay, and those it lets go.
+pub fn steps(me: &str, open: &[Open], plan: &[Link], now: i64) -> Steps {
+    let mine: BTreeSet<(String, String)> = plan.iter().filter_map(|k| if k.a == me { Some((k.b.clone(), k.way.clone())) } else if k.b == me { Some((k.a.clone(), k.way.clone())) } else { None }).collect();
+    let has: BTreeSet<(String, String)> = open.iter().map(|k| (k.to.clone(), k.way.clone())).collect();
+    let mut leave: Vec<_> = open.iter().map(|k| ((k.to.clone(), k.way.clone()), k.planned)).filter(|(k, at)| !mine.contains(k) && now - at >= n(&REG["find"]["settle_s"])).map(|(k, _)| k).collect();
+    leave.sort();
+    Steps { join: mine.difference(&has).filter(|k| me < k.0.as_str()).cloned().collect(), keep: mine.intersection(&has).cloned().collect(), leave }
 }
