@@ -123,7 +123,7 @@ class ShellParts(unittest.TestCase):
                         self.assertEqual(pg.locator(".mo-found").count(), 1, f"{word}: outlined once")
                         self.assertTrue(pg.locator(".mo-found").is_visible(), word)
                         if before: self.assertEqual(pg.text_content("#address"), before, f"{word}: nothing was pressed")
-                        pg.evaluate("document.querySelector('.mo-found').classList.remove('mo-found')"); explain()
+                        pg.evaluate("document.querySelector('.mo-found')?.classList.remove('mo-found')"); explain()   # the outline goes by itself after a moment
                     pg.click(".dsh-x"); pg.click('[data-act="dsh:help"]')
                     for a in ("offline", "fake-payment"):   # the general articles open in place, never a line that leads nowhere
                         pg.click(f'.dsh-panel [data-act="help:article:{a}"]'); self.assertGreater(len(pg.inner_text(".dsh-panel .help-panel")), 80); pg.click(".dsh-x"); pg.click('[data-act="dsh:help"]')
