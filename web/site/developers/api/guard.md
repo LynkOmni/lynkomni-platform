@@ -26,4 +26,31 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## guard:assets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| watched | yesno | No |
+| stolen | yesno | No |
+| stolen_since | time | Yes |
+
+## guard:rules.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| moved_m | whole | Yes |
+| from_minute | whole | Yes |
+| to_minute | whole | Yes |
+| has_zone | yesno | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| TheftModeOn | subject_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

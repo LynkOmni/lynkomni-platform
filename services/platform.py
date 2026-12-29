@@ -207,6 +207,8 @@ class Platform(_Base):
         s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)
         from services.outside_orders import OutsideOrders
         s.outside_orders = OutsideOrders(s)                   # orders from other sales channels, on LynkMarket's steps (build section 11)
+        from services.device_records import DeviceRecords
+        s.device_records = DeviceRecords(s)                   # what a business's own devices send for its other tools (build section 11)
         from services.academy import Academy
         s.academy = Academy(s)                                 # LynkAcademy's records for other tools and the certificate check (build section 11)
         s.own_apps = OwnApps(s)                               # own apps and spaces (build section 11)

@@ -31,4 +31,59 @@ curl "https://api.lynkomni.com/v1/school/classes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## school:classes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| learners | whole | Yes |
+| subjects | list | No |
+
+## school:timetable.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| room | text | No |
+| weekday | whole | No |
+| period | whole | No |
+
+## school:attendance.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| day | day | No |
+| part | whole | No |
+| here | whole | Yes |
+| away | whole | Yes |
+
+## school:marks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| term | text | No |
+| title | text | No |
+| most | whole | No |
+| marked | whole | Yes |
+| mean_bp | whole | Yes |
+
+## school:fees.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| term | text | No |
+| total_minor | money | No |
+| owed_minor | money | No |
+| currency | text | No |
+| next_due | day | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

@@ -81,4 +81,11 @@ curl -X POST "https://api.lynkomni.com/v1/academy/courses" \
 | until | day | Yes |
 | certificate | text | Yes |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| CourseCompleted | completion_id |
+| CertificateIssued | certificate_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

@@ -848,6 +848,78 @@
    "api": "check",
    "scope": "checks.read",
    "record": "check"
+  },
+  {
+   "type": "CourseCompleted",
+   "api": "academy",
+   "scope": "results.read",
+   "record": "completion_id"
+  },
+  {
+   "type": "CertificateIssued",
+   "api": "academy",
+   "scope": "results.read",
+   "record": "certificate_id"
+  },
+  {
+   "type": "GatePassageRecorded",
+   "api": "gate",
+   "scope": "passages.read",
+   "record": "passage_id"
+  },
+  {
+   "type": "TollCharged",
+   "api": "gate",
+   "scope": "passages.read",
+   "record": "passage_id"
+  },
+  {
+   "type": "CameraHealthChanged",
+   "api": "cctv",
+   "scope": "cameras.read",
+   "record": "camera_id"
+  },
+  {
+   "type": "CameraAlarmRaised",
+   "api": "cctv",
+   "scope": "alarms.read",
+   "record": "alarm_id"
+  },
+  {
+   "type": "CameraAlarmClosed",
+   "api": "cctv",
+   "scope": "alarms.read",
+   "record": "alarm_id"
+  },
+  {
+   "type": "ShipmentScanned",
+   "api": "trace",
+   "scope": "shipments.read",
+   "record": "shipment_id"
+  },
+  {
+   "type": "TripEnded",
+   "api": "motion-land",
+   "scope": "trips.read",
+   "record": "trip_id"
+  },
+  {
+   "type": "FlightPlanFiled",
+   "api": "motion-air",
+   "scope": "flights.read",
+   "record": "flight_id"
+  },
+  {
+   "type": "FlightOverdue",
+   "api": "motion-air",
+   "scope": "flights.read",
+   "record": "flight_id"
+  },
+  {
+   "type": "TheftModeOn",
+   "api": "guard",
+   "scope": "assets.read",
+   "record": "subject_id"
   }
  ]
 }

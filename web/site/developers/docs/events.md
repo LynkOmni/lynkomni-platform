@@ -6,13 +6,18 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 |---|---|---|
 | BillApproved | accounting:books.read | bill_id |
 | BillPaymentConfirmed | accounting:books.read | bill_id |
+| CameraAlarmClosed | cctv:alarms.read | alarm_id |
+| CameraAlarmRaised | cctv:alarms.read | alarm_id |
+| CameraHealthChanged | cctv:cameras.read | camera_id |
 | CaseOpened | crm:contacts.read | case_id |
 | CaseStateChanged | crm:contacts.read | case_id |
+| CertificateIssued | academy:results.read | certificate_id |
 | CheckResultRecorded | check:checks.read | check |
 | CheckedIn | attendance:checkins.read | record_id |
 | CheckedOut | attendance:checkins.read | record_id |
 | ConversationClosed | chat:conversations.read | conversation_id |
 | ConversationOpened | chat:conversations.read | conversation_id |
+| CourseCompleted | academy:results.read | completion_id |
 | CreditNoteIssued | invoicing:invoices.read | credit_note_id |
 | CustomerRecordCreated | crm:contacts.read | record_id |
 | CustomerRecordsMerged | crm:contacts.read | kept_id |
@@ -22,6 +27,9 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | EmulatorConnected | devices:connections.read | device_id |
 | EmulatorDisconnected | devices:connections.read | device_id |
 | ExpenseClaimApproved | accounting:books.read | claim_id |
+| FlightOverdue | motion-air:flights.read | flight_id |
+| FlightPlanFiled | motion-air:flights.read | flight_id |
+| GatePassageRecorded | gate:passages.read | passage_id |
 | InvoiceDisputed | invoicing:invoices.read | invoice_id |
 | InvoiceIssued | invoicing:invoices.read | invoice_id |
 | InvoiceWrittenOff | invoicing:invoices.read | invoice_id |
@@ -47,6 +55,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | ShipmentCreated | trace:shipments.read | shipment_id |
 | ShipmentExceptionRaised | trace:shipments.read | shipment_id |
 | ShipmentHandedOver | trace:shipments.read | handover_id |
+| ShipmentScanned | trace:shipments.read | shipment_id |
 | SignatureCompleted | documents:documents.read | document_id |
 | SignatureDeclined | documents:documents.read | request_id |
 | StockAdjusted | stock:stock.read | adjustment_id |
@@ -57,10 +66,13 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | TallyPublished | voting:results.read | vote_id |
 | TaskCreated | projects:tasks.read | task_id |
 | TaskStateChanged | projects:tasks.read | task_id |
+| TheftModeOn | guard:assets.read | subject_id |
 | TicketCalled | queue:tickets.read | ticket_id |
 | TicketIssued | queue:tickets.read | ticket_id |
 | TicketLeft | queue:tickets.read | ticket_id |
 | TicketServed | queue:tickets.read | ticket_id |
+| TollCharged | gate:passages.read | passage_id |
+| TripEnded | motion-land:trips.read | trip_id |
 | VoteClosed | voting:votes.read | vote_id |
 | VoteOpened | voting:votes.read | vote_id |
 | VoteResultCertified | voting:results.read | vote_id |

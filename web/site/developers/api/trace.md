@@ -40,6 +40,29 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
   -d '{"pieces":3,"weight_g":12500}'
 ```
 
+## trace:shipments.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ref | text | No |
+| pieces | whole | No |
+| delivered | whole | No |
+| step | text | No |
+| arrive | time | Yes |
+| early | time | Yes |
+| late | time | Yes |
+| problems_open | list | No |
+
+## trace:proof.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| hand_overs | list | No |
+| gaps | whole | No |
+| sealed | yesno | No |
+
 ## trace:passes.read
 
 | Field | Type | Optional |
@@ -72,5 +95,6 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
 | ShipmentCreated | shipment_id |
 | ShipmentHandedOver | handover_id |
 | ShipmentExceptionRaised | shipment_id |
+| ShipmentScanned | shipment_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

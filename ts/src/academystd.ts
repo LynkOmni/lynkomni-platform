@@ -15,7 +15,7 @@ const asX = (s: unknown): string => String(s ?? "").replace(/[\u0000-\u0008\u000
 const asId = (...x: readonly unknown[]): string => { const h = acPrint("lynkomni-academy", ...x); return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${((parseInt(h[16]!, 16) & 3) | 8).toString(16)}${h.slice(17, 20)}-${h.slice(20, 32)}`; };
 const asSmall = (s: string): string => s.replace(/<\//g, "<\\/").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 
-const AS_CSS = "body{font:1.0625rem/1.6 system-ui,sans-serif;margin:0;padding:1.5rem;color:CanvasText;background:Canvas}main{max-inline-size:44rem;margin-inline:auto;outline:0}fieldset{border:1px solid GrayText;border-radius:.5rem;margin-block:1rem;padding:1rem}label{display:block;padding-block:.5rem}label input{margin-inline-end:.6rem}button{font:inherit;min-block-size:3rem;padding-inline:1.25rem}.row{display:flex;gap:.75rem;flex-wrap:wrap}";
+const AS_CSS = "body{font:1.0625rem/1.6 system-ui,sans-serif;margin:0;padding:1.5rem;color:CanvasText;background:Canvas}main{max-inline-size:44rem;margin-inline:auto;outline:0}fieldset{border:1px solid GrayText;border-radius:.5rem;margin-block:1rem;padding:1rem}label{display:block;padding-block:.5rem}label input{margin-inline-end:.6rem}input:not([type=radio]):not([type=checkbox]){font:inherit;min-block-size:2.75rem;inline-size:100%;max-inline-size:20rem;box-sizing:border-box}button{font:inherit;min-block-size:3rem;padding-inline:1.25rem}.row{display:flex;gap:.75rem;flex-wrap:wrap}";
 
 const AS_S = ["scr", "ipt"].join("");   // written in two parts: a page never holds the whole word inside its own code
 const asCan = (q: AcQuestion): boolean => !q.retired && (AS.package.questions as readonly string[]).includes(q.kind);

@@ -166,7 +166,7 @@ export function mvSeaDoor(S: LiveSea, place: MvPlace): MvDoor {
     : path.endsWith("/vessels") ? S.vessels.map((v) => ({ id: v.id, name: v.name, capacity: v.capacity })) : path.endsWith("{id}") ? mvOne(S.voyages, id, row) : S.voyages.map(row);
 }
 export function mvAirDoor(A: LiveAir, place: MvPlace): MvDoor {
-  const row = (f: LiveAir["flights"][number]): MvRow => ({ id: f.id, aircraft: f.craft, ref: f.ref, from: f.from, to: f.to, state: f.state, leave: f.leave, deadline: f.deadline, took_off: f.off, landed: f.down, late: f.state === "airborne" && A.now() > f.deadline });
+  const row = (f: LiveAir["flights"][number]): MvRow => ({ id: f.id, aircraft: f.craft, ref: f.ref, leaves_from: f.from, goes_to: f.to, state: f.state, leave: f.leave, deadline: f.deadline, took_off: f.off, landed: f.down, late: f.state === "airborne" && A.now() > f.deadline });
   return (path, id) => path.endsWith("/place") ? (A.craft(id) ? mvPlaceRow(id, place(id)) : null)
     : path.endsWith("/aircraft") ? A.crafts.map((c) => ({ id: c.id, name: c.name, kind: c.kind, airframe_s: c.airframe_s, landings: c.landings })) : path.endsWith("{id}") ? mvOne(A.flights, id, row) : A.flights.map(row);
 }

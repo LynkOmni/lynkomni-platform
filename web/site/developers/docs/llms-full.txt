@@ -435,13 +435,18 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 |---|---|---|
 | BillApproved | accounting:books.read | bill_id |
 | BillPaymentConfirmed | accounting:books.read | bill_id |
+| CameraAlarmClosed | cctv:alarms.read | alarm_id |
+| CameraAlarmRaised | cctv:alarms.read | alarm_id |
+| CameraHealthChanged | cctv:cameras.read | camera_id |
 | CaseOpened | crm:contacts.read | case_id |
 | CaseStateChanged | crm:contacts.read | case_id |
+| CertificateIssued | academy:results.read | certificate_id |
 | CheckResultRecorded | check:checks.read | check |
 | CheckedIn | attendance:checkins.read | record_id |
 | CheckedOut | attendance:checkins.read | record_id |
 | ConversationClosed | chat:conversations.read | conversation_id |
 | ConversationOpened | chat:conversations.read | conversation_id |
+| CourseCompleted | academy:results.read | completion_id |
 | CreditNoteIssued | invoicing:invoices.read | credit_note_id |
 | CustomerRecordCreated | crm:contacts.read | record_id |
 | CustomerRecordsMerged | crm:contacts.read | kept_id |
@@ -451,6 +456,9 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | EmulatorConnected | devices:connections.read | device_id |
 | EmulatorDisconnected | devices:connections.read | device_id |
 | ExpenseClaimApproved | accounting:books.read | claim_id |
+| FlightOverdue | motion-air:flights.read | flight_id |
+| FlightPlanFiled | motion-air:flights.read | flight_id |
+| GatePassageRecorded | gate:passages.read | passage_id |
 | InvoiceDisputed | invoicing:invoices.read | invoice_id |
 | InvoiceIssued | invoicing:invoices.read | invoice_id |
 | InvoiceWrittenOff | invoicing:invoices.read | invoice_id |
@@ -476,6 +484,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | ShipmentCreated | trace:shipments.read | shipment_id |
 | ShipmentExceptionRaised | trace:shipments.read | shipment_id |
 | ShipmentHandedOver | trace:shipments.read | handover_id |
+| ShipmentScanned | trace:shipments.read | shipment_id |
 | SignatureCompleted | documents:documents.read | document_id |
 | SignatureDeclined | documents:documents.read | request_id |
 | StockAdjusted | stock:stock.read | adjustment_id |
@@ -486,10 +495,13 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | TallyPublished | voting:results.read | vote_id |
 | TaskCreated | projects:tasks.read | task_id |
 | TaskStateChanged | projects:tasks.read | task_id |
+| TheftModeOn | guard:assets.read | subject_id |
 | TicketCalled | queue:tickets.read | ticket_id |
 | TicketIssued | queue:tickets.read | ticket_id |
 | TicketLeft | queue:tickets.read | ticket_id |
 | TicketServed | queue:tickets.read | ticket_id |
+| TollCharged | gate:passages.read | passage_id |
+| TripEnded | motion-land:trips.read | trip_id |
 | VoteClosed | voting:votes.read | vote_id |
 | VoteOpened | voting:votes.read | vote_id |
 | VoteResultCertified | voting:results.read | vote_id |
@@ -586,6 +598,29 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | bookings:availability.read:price_minor |
 | bookings:availability.read:times |
 | bookings:availability.read:way |
+| cctv:alarms.read:at |
+| cctv:alarms.read:camera |
+| cctv:alarms.read:done |
+| cctv:alarms.read:id |
+| cctv:alarms.read:kind |
+| cctv:alarms.read:level |
+| cctv:alarms.read:outcome |
+| cctv:alarms.read:seen |
+| cctv:alarms.read:site |
+| cctv:alarms.read:times |
+| cctv:cameras.read:id |
+| cctv:cameras.read:name |
+| cctv:cameras.read:off |
+| cctv:cameras.read:place |
+| cctv:cameras.read:since |
+| cctv:cameras.read:site |
+| cctv:cameras.read:state |
+| cctv:clips.read:camera |
+| cctv:clips.read:end |
+| cctv:clips.read:id |
+| cctv:clips.read:sha256 |
+| cctv:clips.read:size |
+| cctv:clips.read:start |
 | check:checks.write:country |
 | check:checks.write:flow |
 | check:checks.write:person |
@@ -613,9 +648,125 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | essentials:purchases.read:service |
 | essentials:purchases.read:state |
 | essentials:purchases.read:total_minor |
+| gate:lanes.read:id |
+| gate:lanes.read:name |
+| gate:lanes.read:on_foot |
+| gate:lanes.read:shut |
+| gate:lanes.read:site |
+| gate:lanes.read:turns |
+| gate:lanes.read:urgent |
+| gate:lanes.read:way |
+| gate:passages.read:at |
+| gate:passages.read:currency |
+| gate:passages.read:flags |
+| gate:passages.read:how |
+| gate:passages.read:id |
+| gate:passages.read:kind |
+| gate:passages.read:lane |
+| gate:passages.read:paid_minor |
+| gate:passages.read:price_minor |
+| gate:passages.read:site |
+| gate:passages.read:way |
+| gate:passes.read:cancelled |
+| gate:passes.read:entries |
+| gate:passes.read:id |
+| gate:passes.read:kind |
+| gate:passes.read:site |
+| gate:passes.read:starts |
+| gate:passes.read:until |
+| gate:passes.read:used |
+| growth:audiences.read:id |
+| growth:audiences.read:kind |
+| growth:audiences.read:name |
+| growth:audiences.read:people |
+| growth:campaigns.read:audience |
+| growth:campaigns.read:closed |
+| growth:campaigns.read:id |
+| growth:campaigns.read:launched |
+| growth:campaigns.read:name |
+| growth:campaigns.read:reached |
+| growth:campaigns.read:sent |
+| growth:campaigns.read:state |
+| guard:assets.read:id |
+| guard:assets.read:kind |
+| guard:assets.read:name |
+| guard:assets.read:stolen |
+| guard:assets.read:stolen_since |
+| guard:assets.read:watched |
+| guard:rules.read:from_minute |
+| guard:rules.read:has_zone |
+| guard:rules.read:id |
+| guard:rules.read:moved_m |
+| guard:rules.read:to_minute |
+| motion-air:flights.read:aircraft |
+| motion-air:flights.read:deadline |
+| motion-air:flights.read:goes_to |
+| motion-air:flights.read:id |
+| motion-air:flights.read:landed |
+| motion-air:flights.read:late |
+| motion-air:flights.read:leave |
+| motion-air:flights.read:leaves_from |
+| motion-air:flights.read:ref |
+| motion-air:flights.read:state |
+| motion-air:flights.read:took_off |
+| motion-air:units.read:airframe_s |
+| motion-air:units.read:id |
+| motion-air:units.read:kind |
+| motion-air:units.read:landings |
+| motion-air:units.read:name |
+| motion-land:trips.read:distance_m |
+| motion-land:trips.read:duration_s |
+| motion-land:trips.read:end |
+| motion-land:trips.read:gaps |
+| motion-land:trips.read:id |
+| motion-land:trips.read:start |
+| motion-land:trips.read:stops |
+| motion-land:trips.read:unit |
+| motion-land:units.read:given_out |
+| motion-land:units.read:id |
+| motion-land:units.read:kind |
+| motion-land:units.read:name |
+| motion-land:units.read:service |
+| motion-land:units.read:unsafe |
+| motion-sea:units.read:capacity |
+| motion-sea:units.read:id |
+| motion-sea:units.read:name |
+| motion-sea:voyages.read:calls |
+| motion-sea:voyages.read:deadline |
+| motion-sea:voyages.read:ended |
+| motion-sea:voyages.read:id |
+| motion-sea:voyages.read:late |
+| motion-sea:voyages.read:leave |
+| motion-sea:voyages.read:left |
+| motion-sea:voyages.read:ref |
+| motion-sea:voyages.read:state |
+| motion-sea:voyages.read:vessel |
+| property:leases.read:currency |
+| property:leases.read:every |
+| property:leases.read:first_day |
+| property:leases.read:id |
+| property:leases.read:kind |
+| property:leases.read:last_day |
+| property:leases.read:owed_minor |
+| property:leases.read:rent_minor |
+| property:leases.read:state |
+| property:leases.read:unit |
+| property:properties.read:country |
+| property:properties.read:currency |
+| property:properties.read:id |
+| property:properties.read:kind |
+| property:properties.read:name |
+| property:properties.read:units |
 | property:repairs.read:id |
 | property:repairs.read:place |
 | property:repairs.read:state |
+| property:units.read:area |
+| property:units.read:closed |
+| property:units.read:id |
+| property:units.read:kind |
+| property:units.read:let_now |
+| property:units.read:name |
+| property:units.read:property |
 | recovery:retries.read:amount_minor |
 | recovery:retries.read:currency |
 | recovery:retries.read:id |
@@ -634,7 +785,74 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | rewards:points.write:member |
 | rewards:points.write:sale |
 | rewards:points.write:total_minor |
+| school:attendance.read:away |
+| school:attendance.read:day |
+| school:attendance.read:group |
+| school:attendance.read:here |
+| school:attendance.read:id |
+| school:attendance.read:part |
+| school:classes.read:id |
+| school:classes.read:learners |
+| school:classes.read:name |
+| school:classes.read:subjects |
+| school:fees.read:currency |
+| school:fees.read:id |
+| school:fees.read:next_due |
+| school:fees.read:owed_minor |
+| school:fees.read:term |
+| school:fees.read:total_minor |
+| school:marks.read:group |
+| school:marks.read:id |
+| school:marks.read:marked |
+| school:marks.read:mean_bp |
+| school:marks.read:most |
+| school:marks.read:subject |
+| school:marks.read:term |
+| school:marks.read:title |
+| school:timetable.read:group |
+| school:timetable.read:id |
+| school:timetable.read:period |
+| school:timetable.read:room |
+| school:timetable.read:subject |
+| school:timetable.read:weekday |
+| sentry:alerts.read:alert |
+| sentry:alerts.read:at |
+| sentry:alerts.read:id |
+| sentry:alerts.read:level |
+| sentry:incidents.read:alerts |
+| sentry:incidents.read:closed |
+| sentry:incidents.read:id |
+| sentry:incidents.read:kind |
+| sentry:incidents.read:level |
+| sentry:incidents.read:opened |
+| sentry:incidents.read:outcome |
+| sentry:incidents.read:taken |
+| trace:proof.read:gaps |
+| trace:proof.read:hand_overs |
+| trace:proof.read:id |
+| trace:proof.read:sealed |
+| trace:shipments.read:arrive |
+| trace:shipments.read:delivered |
+| trace:shipments.read:early |
+| trace:shipments.read:id |
+| trace:shipments.read:late |
+| trace:shipments.read:pieces |
+| trace:shipments.read:problems_open |
+| trace:shipments.read:ref |
+| trace:shipments.read:step |
+| CameraAlarmClosed |
+| CameraAlarmRaised |
+| CameraHealthChanged |
+| CertificateIssued |
 | CheckResultRecorded |
+| CourseCompleted |
+| FlightOverdue |
+| FlightPlanFiled |
+| GatePassageRecorded |
+| ShipmentScanned |
+| TheftModeOn |
+| TollCharged |
+| TripEnded |
 | check:helpers.ask |
 | developer:plans.read |
 
@@ -1666,6 +1884,28 @@ curl "https://api.lynkomni.com/v1/growth/campaigns" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## growth:campaigns.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| state | text | No |
+| audience | text | No |
+| sent | whole | Yes |
+| reached | whole | Yes |
+| launched | time | Yes |
+| closed | time | Yes |
+
+## growth:audiences.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| people | whole | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -2339,7 +2579,37 @@ curl "https://api.lynkomni.com/v1/motion-land/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## motion-land:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| given_out | yesno | No |
+| service | text | No |
+| unsafe | yesno | No |
+
+## motion-land:trips.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| start | time | No |
+| end | time | No |
+| distance_m | whole | No |
+| duration_s | whole | No |
+| stops | whole | No |
+| gaps | whole | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| TripEnded | trip_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2376,6 +2646,29 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/motion-sea/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## motion-sea:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| capacity | whole | Yes |
+
+## motion-sea:voyages.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| vessel | text | No |
+| ref | text | No |
+| state | text | No |
+| leave | time | No |
+| deadline | time | No |
+| left | time | Yes |
+| ended | time | Yes |
+| calls | list | No |
+| late | yesno | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2415,7 +2708,40 @@ curl "https://api.lynkomni.com/v1/motion-air/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## motion-air:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| airframe_s | whole | No |
+| landings | whole | No |
+
+## motion-air:flights.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| aircraft | text | No |
+| ref | text | No |
+| leaves_from | text | No |
+| goes_to | text | No |
+| state | text | No |
+| leave | time | No |
+| deadline | time | No |
+| took_off | time | Yes |
+| landed | time | Yes |
+| late | yesno | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| FlightPlanFiled | flight_id |
+| FlightOverdue | flight_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2563,6 +2889,29 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
   -d '{"pieces":3,"weight_g":12500}'
 ```
 
+## trace:shipments.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ref | text | No |
+| pieces | whole | No |
+| delivered | whole | No |
+| step | text | No |
+| arrive | time | Yes |
+| early | time | Yes |
+| late | time | Yes |
+| problems_open | list | No |
+
+## trace:proof.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| hand_overs | list | No |
+| gaps | whole | No |
+| sealed | yesno | No |
+
 ## trace:passes.read
 
 | Field | Type | Optional |
@@ -2595,6 +2944,7 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
 | ShipmentCreated | shipment_id |
 | ShipmentHandedOver | handover_id |
 | ShipmentExceptionRaised | shipment_id |
+| ShipmentScanned | shipment_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
@@ -2628,7 +2978,34 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## guard:assets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| watched | yesno | No |
+| stolen | yesno | No |
+| stolen_since | time | Yes |
+
+## guard:rules.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| moved_m | whole | Yes |
+| from_minute | whole | Yes |
+| to_minute | whole | Yes |
+| has_zone | yesno | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| TheftModeOn | subject_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2659,6 +3036,28 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/sentry/alerts" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## sentry:alerts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| alert | text | No |
+| level | text | No |
+| at | time | No |
+
+## sentry:incidents.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| level | text | No |
+| opened | time | No |
+| taken | yesno | No |
+| closed | time | Yes |
+| outcome | text | Yes |
+| alerts | whole | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2693,7 +3092,53 @@ curl "https://api.lynkomni.com/v1/cctv/cameras" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## cctv:cameras.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| name | text | No |
+| place | text | No |
+| state | text | No |
+| since | time | No |
+| off | yesno | No |
+
+## cctv:clips.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| camera | text | No |
+| start | time | No |
+| end | time | No |
+| size | whole | No |
+| sha256 | text | No |
+
+## cctv:alarms.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| camera | text | Yes |
+| kind | text | No |
+| level | text | No |
+| at | time | No |
+| times | whole | No |
+| seen | yesno | No |
+| done | yesno | No |
+| outcome | text | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| CameraHealthChanged | camera_id |
+| CameraAlarmRaised | alarm_id |
+| CameraAlarmClosed | alarm_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2728,7 +3173,56 @@ curl "https://api.lynkomni.com/v1/gate/lanes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## gate:lanes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| name | text | No |
+| way | text | No |
+| turns | yesno | No |
+| on_foot | yesno | No |
+| shut | yesno | No |
+| urgent | yesno | No |
+
+## gate:passages.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| lane | text | No |
+| site | text | No |
+| way | text | No |
+| at | time | No |
+| how | text | No |
+| kind | text | No |
+| flags | list | No |
+| price_minor | money | No |
+| paid_minor | money | No |
+| currency | text | No |
+
+## gate:passes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| site | text | No |
+| starts | time | No |
+| until | time | No |
+| entries | whole | Yes |
+| used | whole | No |
+| cancelled | yesno | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| GatePassageRecorded | passage_id |
+| TollCharged | passage_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -4090,6 +4584,61 @@ curl "https://api.lynkomni.com/v1/school/classes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## school:classes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| learners | whole | Yes |
+| subjects | list | No |
+
+## school:timetable.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| room | text | No |
+| weekday | whole | No |
+| period | whole | No |
+
+## school:attendance.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| day | day | No |
+| part | whole | No |
+| here | whole | Yes |
+| away | whole | Yes |
+
+## school:marks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| term | text | No |
+| title | text | No |
+| most | whole | No |
+| marked | whole | Yes |
+| mean_bp | whole | Yes |
+
+## school:fees.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| term | text | No |
+| total_minor | money | No |
+| owed_minor | money | No |
+| currency | text | No |
+| next_due | day | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -4177,7 +4726,14 @@ curl -X POST "https://api.lynkomni.com/v1/academy/courses" \
 | until | day | Yes |
 | certificate | text | Yes |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| CourseCompleted | completion_id |
+| CertificateIssued | certificate_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -4215,6 +4771,44 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/property/properties" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## property:properties.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| country | text | No |
+| currency | text | No |
+| units | whole | No |
+
+## property:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| property | text | No |
+| name | text | No |
+| kind | text | No |
+| area | whole | No |
+| closed | yesno | No |
+| let_now | yesno | No |
+
+## property:leases.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| kind | text | No |
+| first_day | day | No |
+| last_day | day | Yes |
+| rent_minor | money | No |
+| every | text | No |
+| state | text | No |
+| owed_minor | money | No |
+| currency | text | No |
 
 ## property:repairs.read
 

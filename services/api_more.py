@@ -3,7 +3,7 @@ LynkEssential, LynkBet, LynkRecover, LynkProperty's repairs, LynkBooking's free 
 ticket's whole code: whoever holds a betting ticket's code could ask for its money, so an answer shows only its last four characters."""
 import datetime as dt
 from urllib.parse import parse_qs, urlsplit
-from core import developers as D
+from core import api_fields as AF, developers as D, device_records as DR
 
 REWARD_SAYS = {"unknown": "this voucher is not one of this shop's", "already_used": "this voucher was used for another sale", "over": "this voucher has ended"}
 
@@ -114,3 +114,9 @@ def register(p, reads, writes):
         return [x for x in [{**x, "kind": "mark", "until": None, "certificate": None} for x in ac.all(m, "result")] + certs if one(q, "course", x["course"]) and one(q, "learner", x["learner"]) and one(q, "kind", x["kind"])]
     reads("academy:courses.read", courses); writes("academy:courses.write", bring)
     reads("academy:learners.read", lambda m, q: [x for x in ac.all(m, "enrol") if one(q, "course", x["course"]) and one(q, "learner", x["learner"])]); reads("academy:results.read", results)
+
+    # ---- the services whose records live on the business's own devices (catalog/device-records.v1.json): filtered by any plain field, ?state=open
+    def kept(scope):
+        plain = {k for k, t in AF.F["gives"][scope].items() if t.rstrip("?") in ("text", "yesno")}
+        return lambda m, q: [x for x in p.device_records.all(m, scope) if all(str(x[k]).lower() == str(v).lower() for k, v in q.items() if k in plain)]
+    for scope in DR.REG["scopes"]: reads(scope, kept(scope))

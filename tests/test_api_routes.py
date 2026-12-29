@@ -182,6 +182,7 @@ class Shape(Base):
         t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (t.biz,)); t.p.business.take_username(t.biz, "cornershop", now=1_800_000_000)
         t.ok("pos:orders.write", "POST", body={**F["samples"]["pos:orders.write"], "lines": [{"product": "p1", "quantity_thousandths": 1000, "unit_minor": 10}]})
         t.ok("stock:holds.write", "POST", body={"product": "p1", "quantity_thousandths": 1, "order": "w1"})
+        from tests.test_device_records import DR, row; [t.p.device_records.take(t.biz, "owner", "d1", x, 5, [row(x)]) for x in DR.REG["scopes"]]
         from tests.test_academy_cloud import L, cert, course, rec; t.p.academy.take(t.biz, "owner", "d1", [course(), cert(), rec("enrol", 1, id="ac.e1", course="ac.c1", learner=L, started="2026-09-20", done=None, lessons_done=1, lessons_all=3), rec("result", 1, id="ac.t1", course="ac.c1", learner=L, lesson="Quiz", mark_bp=6666, passed=True, day="2026-10-01")])
         for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write", "academy:courses.write"): t.ok(scope, "POST", body=F["samples"][scope])
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})

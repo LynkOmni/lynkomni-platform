@@ -32,4 +32,37 @@ curl "https://api.lynkomni.com/v1/motion-air/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## motion-air:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| airframe_s | whole | No |
+| landings | whole | No |
+
+## motion-air:flights.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| aircraft | text | No |
+| ref | text | No |
+| leaves_from | text | No |
+| goes_to | text | No |
+| state | text | No |
+| leave | time | No |
+| deadline | time | No |
+| took_off | time | Yes |
+| landed | time | Yes |
+| late | yesno | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| FlightPlanFiled | flight_id |
+| FlightOverdue | flight_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

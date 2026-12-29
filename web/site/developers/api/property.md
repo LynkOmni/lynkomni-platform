@@ -33,6 +33,44 @@ curl "https://api.lynkomni.com/v1/property/properties" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## property:properties.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| country | text | No |
+| currency | text | No |
+| units | whole | No |
+
+## property:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| property | text | No |
+| name | text | No |
+| kind | text | No |
+| area | whole | No |
+| closed | yesno | No |
+| let_now | yesno | No |
+
+## property:leases.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| kind | text | No |
+| first_day | day | No |
+| last_day | day | Yes |
+| rent_minor | money | No |
+| every | text | No |
+| state | text | No |
+| owed_minor | money | No |
+| currency | text | No |
+
 ## property:repairs.read
 
 | Field | Type | Optional |

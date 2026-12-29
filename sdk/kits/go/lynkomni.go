@@ -455,6 +455,256 @@ type SurveyAnswersAnswers struct {
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
 }
+type MotionLandUnits struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Kind     string `json:"kind"`
+	GivenOut bool   `json:"given_out"`
+	Service  string `json:"service"`
+	Unsafe   bool   `json:"unsafe"`
+}
+type MotionLandTrips struct {
+	Id        string `json:"id"`
+	Unit      string `json:"unit"`
+	Start     int64  `json:"start"`
+	End       int64  `json:"end"`
+	DistanceM int64  `json:"distance_m"`
+	DurationS int64  `json:"duration_s"`
+	Stops     int64  `json:"stops"`
+	Gaps      int64  `json:"gaps"`
+}
+type MotionSeaUnits struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Capacity *int64 `json:"capacity,omitempty"`
+}
+type MotionSeaVoyages struct {
+	Id       string `json:"id"`
+	Vessel   string `json:"vessel"`
+	Ref      string `json:"ref"`
+	State    string `json:"state"`
+	Leave    int64  `json:"leave"`
+	Deadline int64  `json:"deadline"`
+	Left     *int64 `json:"left,omitempty"`
+	Ended    *int64 `json:"ended,omitempty"`
+	Calls    []any  `json:"calls"`
+	Late     bool   `json:"late"`
+}
+type MotionAirUnits struct {
+	Id        string `json:"id"`
+	Name      string `json:"name"`
+	Kind      string `json:"kind"`
+	AirframeS int64  `json:"airframe_s"`
+	Landings  int64  `json:"landings"`
+}
+type MotionAirFlights struct {
+	Id         string `json:"id"`
+	Aircraft   string `json:"aircraft"`
+	Ref        string `json:"ref"`
+	LeavesFrom string `json:"leaves_from"`
+	GoesTo     string `json:"goes_to"`
+	State      string `json:"state"`
+	Leave      int64  `json:"leave"`
+	Deadline   int64  `json:"deadline"`
+	TookOff    *int64 `json:"took_off,omitempty"`
+	Landed     *int64 `json:"landed,omitempty"`
+	Late       bool   `json:"late"`
+}
+type TraceShipments struct {
+	Id           string `json:"id"`
+	Ref          string `json:"ref"`
+	Pieces       int64  `json:"pieces"`
+	Delivered    int64  `json:"delivered"`
+	Step         string `json:"step"`
+	Arrive       *int64 `json:"arrive,omitempty"`
+	Early        *int64 `json:"early,omitempty"`
+	Late         *int64 `json:"late,omitempty"`
+	ProblemsOpen []any  `json:"problems_open"`
+}
+type TraceProof struct {
+	Id        string `json:"id"`
+	HandOvers []any  `json:"hand_overs"`
+	Gaps      int64  `json:"gaps"`
+	Sealed    bool   `json:"sealed"`
+}
+type GuardAssets struct {
+	Id          string `json:"id"`
+	Name        string `json:"name"`
+	Kind        string `json:"kind"`
+	Watched     bool   `json:"watched"`
+	Stolen      bool   `json:"stolen"`
+	StolenSince *int64 `json:"stolen_since,omitempty"`
+}
+type GuardRules struct {
+	Id         string `json:"id"`
+	MovedM     *int64 `json:"moved_m,omitempty"`
+	FromMinute *int64 `json:"from_minute,omitempty"`
+	ToMinute   *int64 `json:"to_minute,omitempty"`
+	HasZone    bool   `json:"has_zone"`
+}
+type SentryAlerts struct {
+	Id    string `json:"id"`
+	Alert string `json:"alert"`
+	Level string `json:"level"`
+	At    int64  `json:"at"`
+}
+type SentryIncidents struct {
+	Id      string  `json:"id"`
+	Kind    string  `json:"kind"`
+	Level   string  `json:"level"`
+	Opened  int64   `json:"opened"`
+	Taken   bool    `json:"taken"`
+	Closed  *int64  `json:"closed,omitempty"`
+	Outcome *string `json:"outcome,omitempty"`
+	Alerts  int64   `json:"alerts"`
+}
+type GateLanes struct {
+	Id     string `json:"id"`
+	Site   string `json:"site"`
+	Name   string `json:"name"`
+	Way    string `json:"way"`
+	Turns  bool   `json:"turns"`
+	OnFoot bool   `json:"on_foot"`
+	Shut   bool   `json:"shut"`
+	Urgent bool   `json:"urgent"`
+}
+type GatePassages struct {
+	Id         string `json:"id"`
+	Lane       string `json:"lane"`
+	Site       string `json:"site"`
+	Way        string `json:"way"`
+	At         int64  `json:"at"`
+	How        string `json:"how"`
+	Kind       string `json:"kind"`
+	Flags      []any  `json:"flags"`
+	PriceMinor int64  `json:"price_minor"`
+	PaidMinor  int64  `json:"paid_minor"`
+	Currency   string `json:"currency"`
+}
+type GatePasses struct {
+	Id        string `json:"id"`
+	Kind      string `json:"kind"`
+	Site      string `json:"site"`
+	Starts    int64  `json:"starts"`
+	Until     int64  `json:"until"`
+	Entries   *int64 `json:"entries,omitempty"`
+	Used      int64  `json:"used"`
+	Cancelled bool   `json:"cancelled"`
+}
+type CctvCameras struct {
+	Id    string `json:"id"`
+	Site  string `json:"site"`
+	Name  string `json:"name"`
+	Place string `json:"place"`
+	State string `json:"state"`
+	Since int64  `json:"since"`
+	Off   bool   `json:"off"`
+}
+type CctvAlarms struct {
+	Id      string  `json:"id"`
+	Site    string  `json:"site"`
+	Camera  *string `json:"camera,omitempty"`
+	Kind    string  `json:"kind"`
+	Level   string  `json:"level"`
+	At      int64   `json:"at"`
+	Times   int64   `json:"times"`
+	Seen    bool    `json:"seen"`
+	Done    bool    `json:"done"`
+	Outcome *string `json:"outcome,omitempty"`
+}
+type CctvClips struct {
+	Id     string `json:"id"`
+	Camera string `json:"camera"`
+	Start  int64  `json:"start"`
+	End    int64  `json:"end"`
+	Size   int64  `json:"size"`
+	Sha256 string `json:"sha256"`
+}
+type SchoolClasses struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Learners *int64 `json:"learners,omitempty"`
+	Subjects []any  `json:"subjects"`
+}
+type SchoolTimetable struct {
+	Id      string `json:"id"`
+	Group   string `json:"group"`
+	Subject string `json:"subject"`
+	Room    string `json:"room"`
+	Weekday int64  `json:"weekday"`
+	Period  int64  `json:"period"`
+}
+type SchoolAttendance struct {
+	Id    string `json:"id"`
+	Group string `json:"group"`
+	Day   string `json:"day"`
+	Part  int64  `json:"part"`
+	Here  *int64 `json:"here,omitempty"`
+	Away  *int64 `json:"away,omitempty"`
+}
+type SchoolMarks struct {
+	Id      string `json:"id"`
+	Group   string `json:"group"`
+	Subject string `json:"subject"`
+	Term    string `json:"term"`
+	Title   string `json:"title"`
+	Most    int64  `json:"most"`
+	Marked  *int64 `json:"marked,omitempty"`
+	MeanBp  *int64 `json:"mean_bp,omitempty"`
+}
+type SchoolFees struct {
+	Id         string  `json:"id"`
+	Term       string  `json:"term"`
+	TotalMinor int64   `json:"total_minor"`
+	OwedMinor  int64   `json:"owed_minor"`
+	Currency   string  `json:"currency"`
+	NextDue    *string `json:"next_due,omitempty"`
+}
+type PropertyProperties struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Kind     string `json:"kind"`
+	Country  string `json:"country"`
+	Currency string `json:"currency"`
+	Units    int64  `json:"units"`
+}
+type PropertyUnits struct {
+	Id       string `json:"id"`
+	Property string `json:"property"`
+	Name     string `json:"name"`
+	Kind     string `json:"kind"`
+	Area     int64  `json:"area"`
+	Closed   bool   `json:"closed"`
+	LetNow   bool   `json:"let_now"`
+}
+type PropertyLeases struct {
+	Id        string  `json:"id"`
+	Unit      string  `json:"unit"`
+	Kind      string  `json:"kind"`
+	FirstDay  string  `json:"first_day"`
+	LastDay   *string `json:"last_day,omitempty"`
+	RentMinor int64   `json:"rent_minor"`
+	Every     string  `json:"every"`
+	State     string  `json:"state"`
+	OwedMinor int64   `json:"owed_minor"`
+	Currency  string  `json:"currency"`
+}
+type GrowthCampaigns struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	State    string `json:"state"`
+	Audience string `json:"audience"`
+	Sent     *int64 `json:"sent,omitempty"`
+	Reached  *int64 `json:"reached,omitempty"`
+	Launched *int64 `json:"launched,omitempty"`
+	Closed   *int64 `json:"closed,omitempty"`
+}
+type GrowthAudiences struct {
+	Id     string `json:"id"`
+	Name   string `json:"name"`
+	Kind   string `json:"kind"`
+	People *int64 `json:"people,omitempty"`
+}
 type AcademyCourses struct {
 	Id      string `json:"id"`
 	Title   string `json:"title"`

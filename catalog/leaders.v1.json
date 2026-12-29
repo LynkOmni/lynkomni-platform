@@ -3540,8 +3540,8 @@
     {
      "id": "open_platform",
      "leader": "Open APIs, a marketplace and 430 or more integrations",
-     "lynkomni": "The open API and apps for LynkMotion",
-     "built": false,
+     "lynkomni": "The LynkMotion Land API: vehicles and things with their service state, business trips with whole figures, notices when a trip ends, seven ready kits and practice places; never a person, a private trip or a position to somebody else's app",
+     "built": true,
      "build_in": "11"
     },
     {
@@ -3665,8 +3665,8 @@
     {
      "id": "data_api",
      "leader": "Data services and API",
-     "lynkomni": "LynkMotion Sea's API",
-     "built": false,
+     "lynkomni": "The LynkMotion Sea API: vessels and voyages with their ports of call, deadline and whether they are late, in seven ready kits",
+     "built": true,
      "build_in": "11"
     }
    ],
@@ -3781,8 +3781,8 @@
     {
      "id": "streaming_api",
      "leader": "A streaming data feed and an API",
-     "lynkomni": "LynkMotion Air's API and webhooks",
-     "built": false,
+     "lynkomni": "The LynkMotion Air API: aircraft with their hours, flights with take-off, landing and lateness, and signed notices when a flight plan is written or a flight is overdue",
+     "built": true,
      "build_in": "11"
     }
    ],
@@ -3920,8 +3920,8 @@
     {
      "id": "api_first",
      "leader": "An API-first design",
-     "lynkomni": "LynkTrace's API",
-     "built": false,
+     "lynkomni": "The LynkTrace API: shipments with their step, arrival window and open problems, the sealed chain of hand-overs, notices at every scan and hand-over, and the open tracking pass",
+     "built": true,
      "build_in": "11"
     }
    ],
@@ -4162,7 +4162,7 @@
     {
      "id": "connectors",
      "leader": "A library of over 250 connectors",
-     "lynkomni": "LynkSentry's API and webhooks",
+     "lynkomni": "In part: outside tools read alarms and incidents through the LynkSentry API, without any that came from a quiet call for help; signed notices wait until such a call is marked in its event",
      "built": false,
      "build_in": "11"
     }
@@ -4464,7 +4464,7 @@
     {
      "id": "ai_door",
      "leader": "An open door for a customer's own AI tools",
-     "lynkomni": "A read-only door for the AI tools a business already uses, with its consent, by camera group, written down and switched off in one tap",
+     "lynkomni": "In part: a tool the business already uses reads cameras, their health, alarms and what is kept through the LynkCCTV API, with the owner's yes, written down and switched off in one tap; the video itself and a choice by group of cameras are still to come",
      "built": false,
      "build_in": "11"
     }
@@ -4639,8 +4639,8 @@
     {
      "id": "api",
      "leader": "Open links for other systems",
-     "lynkomni": "The LynkGate API: lanes, passages, passes, permits and toll records, with notices; it never opens a gate",
-     "built": false,
+     "lynkomni": "The LynkGate API: lanes, passages with price and flags, passes with how often they were used, and notices for each passage and charge; never a plate or a name, and it never opens a gate",
+     "built": true,
      "build_in": "11"
     },
     {
