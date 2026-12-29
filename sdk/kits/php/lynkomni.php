@@ -57,7 +57,7 @@ const APIS = [
   "attendance" => ["people" => "lgmc", "checkins" => "lg", "visitors" => "lg", "hours" => "lg"],
   "queue" => ["places" => "lg", "tickets" => "lgm", "waits" => "lg"],
   "survey" => ["surveys" => "lgm", "answers" => "lg", "results" => "lg"],
-  "exchange" => ["rates" => "lg", "quotes" => "mc", "transfers" => "lgmc", "recipients" => "lg"],
+  "exchange" => ["rates" => "lg", "quotes" => "m", "requests" => "lgmc", "transfers" => "lgmc", "recipients" => "lg"],
   "bet" => ["shops" => "lg", "bets" => "lg", "tickets" => "lg", "payouts" => "lg", "referrals" => "lg", "settlements" => "lg"],
   "voting" => ["votes" => "lgm", "rolls" => "mc", "results" => "lg", "proofs" => "lg"],
   "check" => ["checks" => "lgm", "codes" => "lgmc", "helpers" => "m"],

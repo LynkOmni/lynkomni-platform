@@ -258,6 +258,7 @@ type SurveyAPI struct {
 type ExchangeAPI struct {
 	Rates      Records
 	Quotes     Records
+	Requests   Records
 	Transfers  Records
 	Recipients Records
 }
@@ -356,7 +357,7 @@ func apis(c *Client) Apis {
 		Attendance:  AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
 		Queue:       QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgm"), Waits: r("queue", "waits", "lg")},
 		Survey:      SurveyAPI{Surveys: r("survey", "surveys", "lgm"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
-		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
+		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "m"), Requests: r("exchange", "requests", "lgmc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
 		Bet:         BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
 		Voting:      VotingAPI{Votes: r("voting", "votes", "lgm"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
 		Check:       CheckAPI{Checks: r("check", "checks", "lgm"), Codes: r("check", "codes", "lgmc"), Helpers: r("check", "helpers", "m")},
@@ -1126,6 +1127,21 @@ type DocumentsDocuments struct {
 	Signers  *int64  `json:"signers,omitempty"`
 	Signed   *int64  `json:"signed,omitempty"`
 }
+type ExchangeRates struct {
+	Id           string `json:"id"`
+	FromCurrency string `json:"from_currency"`
+	ToCurrency   string `json:"to_currency"`
+	RateTop      int64  `json:"rate_top"`
+	RateBottom   int64  `json:"rate_bottom"`
+	At           int64  `json:"at"`
+}
+type ExchangeRequests struct {
+	Id          string `json:"id"`
+	State       string `json:"state"`
+	AmountMinor int64  `json:"amount_minor"`
+	Currency    string `json:"currency"`
+	Until       int64  `json:"until"`
+}
 type ExchangeTransfers struct {
 	Id            string `json:"id"`
 	Kind          string `json:"kind"`
@@ -1567,6 +1583,16 @@ type CheckChecksNew struct {
 	Purpose  *string `json:"purpose,omitempty"`
 	Question *string `json:"question,omitempty"`
 }
+type ExchangeQuotesNew struct {
+	FromCurrency string `json:"from_currency"`
+	ToCurrency   string `json:"to_currency"`
+	AmountMinor  int64  `json:"amount_minor"`
+}
+type ExchangeRequestsNew struct {
+	AmountMinor int64  `json:"amount_minor"`
+	Currency    string `json:"currency"`
+	Days        int64  `json:"days"`
+}
 type CheckHelpersNew struct {
 	Shown    string  `json:"shown"`
 	Nonce    string  `json:"nonce"`
@@ -1574,6 +1600,9 @@ type CheckHelpersNew struct {
 	Act      string  `json:"act"`
 	Minor    *int64  `json:"minor,omitempty"`
 	Currency *string `json:"currency,omitempty"`
+}
+type ExchangeRequestsChange struct {
+	State string `json:"state"`
 }
 type StorefrontDeliveriesChange struct {
 	To        string  `json:"to"`

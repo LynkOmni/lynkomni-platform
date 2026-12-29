@@ -238,11 +238,22 @@
     {"kind": "json", "id": "window"},
     {"kind": "line", "id": "dc_own_2"},
     {"kind": "json", "id": "tracker"},
-    {"kind": "line", "id": "dc_own_3"}
+    {"kind": "line", "id": "dc_own_3"},
+    {"kind": "json", "id": "rates"}
    ],
    "see": [
     "keys",
     "notices"
+   ]
+  },
+  {
+   "id": "partners",
+   "lines": [
+    {"kind": "line", "id": "dc_pt_1"},
+    {"kind": "partners", "id": "partners"}
+   ],
+   "see": [
+    "practice"
    ]
   },
   {

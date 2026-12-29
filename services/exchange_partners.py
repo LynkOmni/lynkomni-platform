@@ -12,9 +12,10 @@ Rules every adapter keeps: rates are fractions of whole numbers, never decimals;
 the full price (the partner's cost plus LynkOmni's part) is fixed for the quote's countdown and nothing else is added.
 """
 
-# Practice rates: whole to-currency minor units per 100 from-currency minor units, for practice only (never shown as live).
-PRACTICE = {("USD", "EUR"): (92, 100), ("EUR", "USD"): (108, 100), ("USD", "RWF"): (1350, 1), ("RWF", "USD"): (1, 1350),
-            ("USD", "XAF"): (605, 1), ("XAF", "USD"): (1, 605), ("EUR", "XAF"): (656, 1), ("XAF", "EUR"): (1, 656),
+# Practice rates: whole minor units of the to currency for one minor unit of the from currency, as a fraction, for practice only (never shown as
+# live). RWF and XAF have no smaller unit, so 1 USD = 100 cents x 13.5 = 1,350 RWF.
+PRACTICE = {("USD", "EUR"): (92, 100), ("EUR", "USD"): (108, 100), ("USD", "RWF"): (1350, 100), ("RWF", "USD"): (100, 1350),
+            ("USD", "XAF"): (605, 100), ("XAF", "USD"): (100, 605), ("EUR", "XAF"): (656, 100), ("XAF", "EUR"): (100, 656),
             ("USD", "KES"): (129, 1), ("KES", "USD"): (1, 129), ("USD", "NGN"): (1550, 1), ("NGN", "USD"): (1, 1550)}
 
 

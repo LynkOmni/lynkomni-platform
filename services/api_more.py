@@ -118,6 +118,26 @@ def register(p, reads, writes):
     # ---- a delivery company LynkOmni checked: the deliveries it may take, and each step to the buyer's code
     reads("storefront:deliveries.read", lambda m, q: [x for x in p.delivery_jobs.all(m) if q.get("state") in (None, x["state"])]); writes("storefront:deliveries.write", change=lambda m, i, b: p.delivery_jobs.move(m, i, b))
 
+    # ---- LynkExchange: the newest rates while they are fresh, a price with everything in it, and requests to be paid from abroad. An order itself is placed by a person
+    xo, xc = p.exchange_office, p.exchange_cloud; xt = lambda: int(xo.now())
+    def rates(m, q): return [{"id": k, "from_currency": k[:3], "to_currency": k[4:], "rate_top": x["rate"][0], "rate_bottom": x["rate"][1], "at": x["at"]} for k, x in xc.rates.items() if xc.fresh(k[:3], k[4:], xt()) and q.get("from") in (None, k[:3]) and q.get("to") in (None, k[4:])]
+    def price(m, b):
+        o = xo.quote(m, b["from_currency"], b["to_currency"], b["amount_minor"])
+        if o["state"] != "quoted": raise ValueError(AF.EXCHANGE_SAYS[o["state"]])
+        return {"id": o["quote_id"], "amount_minor": o["amount"], "from_currency": o["currency"], "to_amount_minor": o["to_amount"], "to_currency": o["to_currency"], "part_minor": o["part"], "above_mid_bp": o["above_mid_bps"], "until": int(xo.quotes.get(o["quote_id"])["until"])}
+    def request(i, x): return {"id": i, "state": "ended" if x["state"] == "open" and xt() >= x["until"] else x["state"], "amount_minor": x["amount"], "currency": x["currency"], "until": x["until"]}
+    def ask_for(m, b):
+        why = AF.request_says(b)
+        if why: raise ValueError(why)
+        x = xc.ask(m, b["amount_minor"], b["currency"], b["days"]); return {**request(x["id"], xc.asks.get(f"{m}|{x['id']}")), "url": f"https://lynkomni.com/exchange#{x['code']}"}      # the link is given once and kept nowhere
+    def stop_asking(m, i, b):
+        x = xc.asks.get(f"{m}|{i}")
+        if x is None: raise KeyError("there is no such request")
+        if request(i, x)["state"] != "open" or not xc.end_ask(m, i): raise ValueError("this request is over")
+        return {**request(i, xc.asks.get(f"{m}|{i}")), "url": None}
+    reads("exchange:rates.read", rates); writes("exchange:quotes.write", price)
+    reads("exchange:requests.read", lambda m, q: [y for y in (request(i, x) for i, x in xc._mine(xc.asks, m)) if q.get("state") in (None, y["state"])]); writes("exchange:requests.write", ask_for, stop_asking)
+
     # ---- the services whose records live on the business's own devices (catalog/device-records.v1.json): filtered by any plain field, ?state=open
     from_ask = {"gate:passes.read": "gate:passes.write", "trace:shipments.read": "trace:shipments.write"}; dr = p.device_records
     def listed(m, scope): l = dr.all(m, scope); return dr.with_asks(m, l, from_ask[scope]) if scope in from_ask else l

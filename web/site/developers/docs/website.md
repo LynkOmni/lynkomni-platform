@@ -20,4 +20,11 @@ https://lynkomni.com/developers/tracker/README.md
 
 Neither one sets a cookie or keeps anything.
 
+```json
+<lynk-rates src="/rates"></lynk-rates>
+<script src="https://lynkomni.com/developers/rates/lynk-rates.en.js" integrity="..." crossorigin="anonymous" defer></script>
+
+https://lynkomni.com/developers/rates/README.md
+```
+
 Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/developers/docs/notices.md

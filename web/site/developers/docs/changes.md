@@ -136,6 +136,23 @@
 | essentials:purchases.read:service |
 | essentials:purchases.read:state |
 | essentials:purchases.read:total_minor |
+| exchange:quotes.write:amount_minor |
+| exchange:quotes.write:from_currency |
+| exchange:quotes.write:to_currency |
+| exchange:rates.read:at |
+| exchange:rates.read:from_currency |
+| exchange:rates.read:id |
+| exchange:rates.read:rate_bottom |
+| exchange:rates.read:rate_top |
+| exchange:rates.read:to_currency |
+| exchange:requests.read:amount_minor |
+| exchange:requests.read:currency |
+| exchange:requests.read:id |
+| exchange:requests.read:state |
+| exchange:requests.read:until |
+| exchange:requests.write:amount_minor |
+| exchange:requests.write:currency |
+| exchange:requests.write:days |
 | gate:lanes.read:id |
 | gate:lanes.read:name |
 | gate:lanes.read:on_foot |
@@ -377,6 +394,7 @@
 | CheckResultRecorded |
 | CourseCompleted |
 | DeliveryJobMoved |
+| ExchangeAskStepped |
 | FlightOverdue |
 | FlightPlanFiled |
 | GatePassageRecorded |
@@ -386,6 +404,8 @@
 | TripEnded |
 | check:helpers.ask |
 | developer:plans.read |
+| exchange:requests.read |
+| exchange:requests.write |
 | storefront:deliveries.read |
 | storefront:deliveries.write |
 

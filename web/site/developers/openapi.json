@@ -25375,7 +25375,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "from_currency": {
+              "type": "string"
+             },
+             "to_currency": {
+              "type": "string"
+             },
+             "rate_top": {
+              "type": "integer"
+             },
+             "rate_bottom": {
+              "type": "integer"
+             },
+             "at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "from_currency",
+             "to_currency",
+             "rate_top",
+             "rate_bottom",
+             "at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -25446,7 +25492,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "from_currency": {
+           "type": "string"
+          },
+          "to_currency": {
+           "type": "string"
+          },
+          "rate_top": {
+           "type": "integer"
+          },
+          "rate_bottom": {
+           "type": "integer"
+          },
+          "at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "from_currency",
+          "to_currency",
+          "rate_top",
+          "rate_bottom",
+          "at"
+         ]
         }
        }
       }
@@ -25504,17 +25578,23 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "from_currency": {
+          "type": "string"
+         },
+         "to_currency": {
+          "type": "string"
+         },
+         "amount_minor": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "from_currency",
+         "to_currency",
+         "amount_minor"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -25536,16 +25616,305 @@
     }
    }
   },
-  "/v1/exchange/quotes/{record}": {
-   "patch": {
-    "operationId": "exchange_quotes_change",
+  "/v1/exchange/requests": {
+   "get": {
+    "operationId": "exchange_requests_list",
     "tags": [
      "LynkExchange"
     ],
     "security": [
      {
       "key": [
-       "exchange:quotes.write"
+       "exchange:requests.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "amount_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "until": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "amount_minor",
+             "currency",
+             "until"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "exchange_requests_make",
+    "tags": [
+     "LynkExchange"
+    ],
+    "security": [
+     {
+      "key": [
+       "exchange:requests.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amount_minor": {
+          "type": "integer"
+         },
+         "currency": {
+          "type": "string"
+         },
+         "days": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "amount_minor",
+         "currency",
+         "days"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/exchange/requests/{record}": {
+   "get": {
+    "operationId": "exchange_requests_get",
+    "tags": [
+     "LynkExchange"
+    ],
+    "security": [
+     {
+      "key": [
+       "exchange:requests.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "amount_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "until": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "amount_minor",
+          "currency",
+          "until"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "exchange_requests_change",
+    "tags": [
+     "LynkExchange"
+    ],
+    "security": [
+     {
+      "key": [
+       "exchange:requests.write"
       ]
      }
     ],
@@ -25582,17 +25951,18 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "ended"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }

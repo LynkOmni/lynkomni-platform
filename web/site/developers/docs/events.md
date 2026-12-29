@@ -27,6 +27,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | EInvoiceStateChanged | invoicing:invoices.read | invoice_id |
 | EmulatorConnected | devices:connections.read | device_id |
 | EmulatorDisconnected | devices:connections.read | device_id |
+| ExchangeAskStepped | exchange:requests.read | ask_id |
 | ExpenseClaimApproved | accounting:books.read | claim_id |
 | FlightOverdue | motion-air:flights.read | flight_id |
 | FlightPlanFiled | motion-air:flights.read | flight_id |

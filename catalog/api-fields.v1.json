@@ -72,6 +72,8 @@
   "projects:time.read": {"id": "text", "project": "text", "minutes": "whole", "billable": "yesno", "approved": "yesno", "billed": "yesno"},
   "attendance:hours.read": {"id": "text", "from_day": "day", "to_day": "day", "minutes": "whole"},
   "documents:documents.read": {"id": "text", "what": "text", "state": "text", "document": "text?", "wanted": "text?", "due_day": "day?", "signers": "whole?", "signed": "whole?"},
+  "exchange:rates.read": {"id": "text", "from_currency": "text", "to_currency": "text", "rate_top": "whole", "rate_bottom": "whole", "at": "time"},
+  "exchange:requests.read": {"id": "text", "state": "text", "amount_minor": "money", "currency": "text", "until": "time"},
   "exchange:transfers.read": {"id": "text", "kind": "text", "state": "text", "amount_minor": "money", "currency": "text", "to_amount_minor": "money", "to_currency": "text", "part_minor": "money", "practice": "yesno"},
   "exchange:recipients.read": {"id": "text"},
   "analytics:exports.read": {"id": "text", "every": "text", "format": "text", "next_days": "list"},
@@ -141,9 +143,12 @@
   "voting:votes.write": {"kind": "text", "method": "text", "choices": "list"},
   "rewards:points.write": {"member": "text", "sale": "text", "total_minor": "money"},
   "check:checks.write": {"country": "text", "flow": "text?", "person": "text?", "purpose": "text?", "question": "text?"},
+  "exchange:quotes.write": {"from_currency": "text", "to_currency": "text", "amount_minor": "money"},
+  "exchange:requests.write": {"amount_minor": "money", "currency": "text", "days": "whole"},
   "check:helpers.ask": {"shown": "text", "nonce": "text", "to": "text", "act": "text", "minor": "money?", "currency": "text?"}
  },
  "changes": {
+  "exchange:requests.write": {"state": "text"},
   "storefront:deliveries.write": {"to": "text", "rider": "text?", "arrives_at": "whole?", "reason": "text?", "code": "text?"},
   "devices:connections.write": {"state": "text"},
   "crm:contacts.write": {"fields": "object"},
@@ -180,11 +185,14 @@
   "projects:projects.write": {"id": "text", "name": "text", "method": "text", "added": "whole?", "already": "whole?", "unused": "whole?"},
   "chat:messages.write": {"id": "text", "conversation": "text", "answered": "whole", "hidden": "list"},
   "chat:notices.write": {"id": "text", "person": "text", "state": "text"},
+  "exchange:quotes.write": {"id": "text", "amount_minor": "money", "from_currency": "text", "to_amount_minor": "money", "to_currency": "text", "part_minor": "money", "above_mid_bp": "whole", "until": "time"},
+  "exchange:requests.write": {"id": "text", "state": "text", "amount_minor": "money", "currency": "text", "until": "time", "url": "text?"},
   "rewards:points.write": {"id": "text", "points": "whole", "added": "whole", "voucher": "text?"},
   "check:checks.write": {"id": "text", "kind": "text", "result": "text", "code": "text?", "url": "text?", "until": "time?"},
   "check:helpers.ask": {"result": "text", "why": "text", "acts_for": "text?", "does": "list", "most_minor": "money?", "currency": "text?", "until": "time?"}
  },
  "choices": {
+  "exchange:requests.write state": ["ended"],
   "storefront:deliveries.write to": "delivery-jobs.v1.json asks",
   "gate:passes.write kind": ["visitor", "delivery", "taxi", "day"],
   "property:repairs.write kind": "property.v1.json upkeep kinds",
@@ -288,6 +296,9 @@
   "rewards:points.write": {"member": "practice-member", "sale": "order-1001", "total_minor": 2500},
   "rewards:points.write change": {"sale": "order-1001", "returned_minor": 500},
   "check:checks.write": {"question": "adult", "country": "RW"},
+  "exchange:quotes.write": {"from_currency": "USD", "to_currency": "EUR", "amount_minor": 10000},
+  "exchange:requests.write": {"amount_minor": 25000, "currency": "EUR", "days": 7},
+  "exchange:requests.write change": {"state": "ended"},
   "check:helpers.ask": {"shown": "practice-acts_for", "nonce": "4f0c9a7be21d5538", "to": "your.username", "act": "order", "minor": 40000, "currency": "RWF"}
  },
  "inside": {

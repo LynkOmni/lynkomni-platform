@@ -3,6 +3,7 @@ import datetime, os, unittest, uuid
 from unittest import mock
 
 from tests.test_api_routes import Base, T, NAMES
+from tests.test_exchange_office import ON
 from tests.test_johnny_bet import TERMS, pick
 from services.betting_partners import SandboxBettingOperator
 from services.essential_partners import SandboxEssential
@@ -27,7 +28,26 @@ def fill(t):
         p.recovery.failed(m, NAMES[1], "inv-1", 4900, "RWF", "insufficient_funds", now=T); p.property.report(m, "job-1", "place-1", "plumbing", now=T)
         call = lambda op, **a: p.bookings.call(m, m, op, a, T); at = call("place", name="Shop", zone="Africa/Kigali")["id"]; ann = call("unit", place=at, name="Ann", kind="person", hours=[[[480, 720]]] * 7)
         w["service"] = call("service", place=at, name="Cut", way="time", kind="appointment", price=5000, currency="RWF", more={"minutes": 60, "needs": [[ann.get("id")]]})
+        t0 = int(p.exchange_office.now()); p.exchange_cloud.rate("USD", "EUR", (92, 100), t0 - 60); w["ask"] = p.exchange_cloud.ask(m, 25000, "EUR", 7)["id"]
     return w
+
+
+class Exchange(Base):
+    biz = "0197a000-0000-7000-8000-000000000001"
+    def test_rates_prices_and_requests(self):
+        """100.00 USD: LynkOmni's 0.50% is 0.50, so 99.50 x 0.92 x 0.995 = 91.0823, and 91.08 arrives; at the middle rate it would be 92.00, so the price is 1.00% above it."""
+        w = fill(self); c = self.p.exchange_cloud; o = self.p.exchange_office; t = int(o.now()); o.now = lambda: t; c.rate("GBP", "EUR", (117, 100), t - 3601)
+        self.assertEqual([(x["id"], x["rate_top"], x["rate_bottom"]) for x in self.ok("exchange:rates.read")["records"]], [("USD-EUR", 92, 100)], "an old rate is not given")
+        self.assertEqual(self.ok("exchange:rates.read", tail="?from=EUR")["records"], []); b = {"from_currency": "USD", "to_currency": "EUR", "amount_minor": 10000}
+        self.assertEqual(self.ask("exchange:quotes.write", "POST", body=b)[1]["error"]["message"], "LynkExchange is coming to this country soon")
+        with mock.patch("providers.availability", return_value=ON):
+            x = self.ok("exchange:quotes.write", "POST", body=b); self.assertEqual((x["part_minor"], x["to_amount_minor"], x["above_mid_bp"], x["until"]), (50, 9108, 100, t + 30))
+            self.assertEqual(self.ask("exchange:quotes.write", "POST", body={**b, "to_currency": "JPY"})[0], 422)
+        self.assertEqual(list(o.orders.items()), [], "a price never becomes an order by itself"); r = self.ok("exchange:requests.write", "POST", body={"amount_minor": 1200, "currency": "EUR", "days": 1}); self.assertRegex(r["url"], r"^https://lynkomni\.com/exchange#.{30,}$")
+        self.assertEqual({(y["id"], y["state"]) for y in self.ok("exchange:requests.read")["records"]}, {(w["ask"], "open"), (r["id"], "open")}); self.assertNotIn("#", str(self.ok("exchange:requests.read")))
+        self.assertEqual(c.ask_paid(r["url"].split("#")[1], 1200, "p1"), {"ok": True}); self.assertEqual(self.ok("exchange:requests.read", tail=f"/{r['id']}")["state"], "paid"); self.assertEqual(self.ask("exchange:requests.write", "PATCH", f"/{r['id']}", {"state": "ended"})[0], 422)
+        self.assertEqual(self.ok("exchange:requests.write", "PATCH", f"/{w['ask']}", {"state": "ended"})["state"], "ended"); self.assertEqual(self.ask("exchange:requests.write", "PATCH", "/none", {"state": "ended"})[0], 404)
+        for bad in ({"days": 91}, {"amount_minor": 0}, {"currency": "euro"}): self.assertEqual(self.ask("exchange:requests.write", "POST", body={"amount_minor": 5, "currency": "EUR", "days": 1, **bad})[0], 422)
 
 
 class More(Base):

@@ -13,6 +13,10 @@ def msg(m, **p): return {"jsonrpc": "2.0", "id": 1, "method": m, "params": {**p,
 
 
 class Pages(unittest.TestCase):
+    def test_partners_by_country_come_only_from_what_is_live(self):
+        x = lambda n, k, st, c, **m: {"name": n, "kind": k, "status": st, "countries": c, **m}
+        self.assertEqual(R.partners([x("Sample Bank", "bank_rail", "live", ["KE", "RW"]), x("Sample Pay", "card_issuer", "live", ["RW"], brand_licence=True), x("Other", "bank_rail", "contract_signed", ["RW"])]), [["KE", "bank rail"], ["RW", "Sample Pay, bank rail"]], "a partner's name needs its brand licence")
+        self.assertEqual(R.partners(), [], "nothing is connected yet: when this changes, run tools/devdocs_register.py and mend this line")
     def test_the_register_is_current(self): self.assertEqual(subprocess.run([sys.executable, "tools/devdocs_register.py", "--check"], cwd=ROOT, capture_output=True, text=True).returncode, 0)
     def test_every_api_error_and_notice_is_on_a_page(self):
         P = X.pages(); self.assertEqual({k[4:] for k in P if k.startswith("api/")}, {a["id"] for a in read("catalog", "apis.v1.json")["apis"] if a["scopes"]})

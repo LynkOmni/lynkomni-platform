@@ -126,7 +126,19 @@ def _asked(scope):
     return works
 def _delivery(place, r, now): f = r["fields"]; return {"state": f.get("state") or "offered", "ready": True}
 DJ_PRACTICE = {"rider": "practice-rider", "code": "000000"}      # the made-up rider who is checked, and the made-up buyer's code
-WORKS = {"storefront.deliveries": _delivery, "gate.passes": _asked("gate:passes.write"), "trace.shipments": _asked("trace:shipments.write"), "property.repairs": _asked("property:repairs.write"), "academy.courses": _course, "devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+# LynkExchange: a practice price is worked exactly like a real one, on the practice partner's own rates (services/exchange_partners.py)
+EXCHANGE_SAYS = {"coming_soon": "LynkExchange is coming to this country soon", "no_price": "there is no price for these currencies now"}
+EX_DAYS, EX_ENDS, EX_PART = D._read("exchange.v1.json")["ask"]["most_days"], 30, 50
+def request_says(b): return "a request is for a whole amount above nothing, in one currency, for 1 to 90 days" if b["amount_minor"] <= 0 or not 1 <= b["days"] <= EX_DAYS or not re.fullmatch("[A-Z]{3}", b["currency"]) else None
+def _price(f):
+    from core import exchange as X
+    from services.exchange_partners import PRACTICE
+    a, b = PRACTICE.get((f["from_currency"], f["to_currency"]), (0, 0)); n = f["amount_minor"]
+    if not a: return EXCHANGE_SAYS["no_price"]
+    if n <= 0: return "an amount and a rate are more than nothing, and a part is below 100%"
+    x = X.quote(n, a * 995, b * 1000, EX_PART); return {"to_amount_minor": x["to_amount"], "part_minor": x["part"], "above_mid_bp": X.above_mid_bps(n, x["to_amount"], a, b)} if x["to_amount"] else "nothing would arrive for this amount"
+def _request(place, r, now): f = r["fields"]; end = r["at"] + (f.get("days") or 1) * 86400; return {"state": f.get("state") or ("ended" if now >= end else "open"), "until": end}
+WORKS = {"exchange.requests": _request, "storefront.deliveries": _delivery, "gate.passes": _asked("gate:passes.write"), "trace.shipments": _asked("trace:shipments.write"), "property.repairs": _asked("property:repairs.write"), "academy.courses": _course, "devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -239,6 +251,12 @@ def refused(place, scope, body, id_=None):
     if scope == "check:checks.write" and id_ is None:
         if (not body.get("question")) == (not body.get("flow")): return 422, "either question or flow is needed"
         if body.get("flow") and (not body.get("person") or not (body.get("purpose") or "").strip()): return 422, "a flow needs person and purpose"
+    if scope == "exchange:quotes.write":
+        x = _price(body)
+        if isinstance(x, str): return 422, x
+    if scope == "exchange:requests.write":
+        why = ("this request is over" if _request(place, r("exchange.requests", id_), place["records"][-1]["at"])["state"] != "open" else None) if id_ else request_says(body)
+        if why: return 422, why
     if scope == "storefront:deliveries.write":
         job = r("storefront.deliveries", id_); at = place["records"][-1]["at"]; why = DJ.problem(job["fields"].get("state") or "offered", body, at) or ("rider" if body.get("rider") not in (None, DJ_PRACTICE["rider"]) else "wrong" if body["to"] == "delivered" and body["code"] != DJ_PRACTICE["code"] else None)
         if why: return 422, DJ.SAYS[why]
@@ -293,6 +311,8 @@ def answer(place, scope, r, now):
     if scope == "translation:texts.write": f = r["fields"]; return {"source": f.get("source") or "en", "to": f["to"], "texts": [{"text": f"[{f['to']}] {x}", "translated": True, "why": None} for x in f["texts"]], "characters": sum(map(len, f["texts"]))}
     if scope == "assistant:assist.ask": return {"question": r["fields"]["question"], "parts": [{"part": k, "count": 0, **({"total_minor": 0} if money else {}), "source": src} for k, src, money in ASKED_PARTS[r["fields"]["question"]]], "left_out": [], "label": "from the records"}
     if scope == "assistant:drafts.write": o = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]; return {"invoice": r["fields"]["invoice"], "owed_minor": o, "instalments": in_parts(o, r["fields"].get("instalments") or 3), "state": "suggestion"}
+    if scope == "exchange:quotes.write": return {"id": r["id"], **r["fields"], **_price(r["fields"]), "until": r["at"] + EX_ENDS}
+    if scope == "exchange:requests.write": return {**shown(place, r, now), "url": f"https://lynkomni.com/exchange#practice-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}
     if scope == "check:checks.write": f, q = r["fields"], r["fields"].get("question"); return {"id": r["id"], "kind": q or f.get("flow") or "", "result": "waiting", "code": f"PRACTICE-{r['id']}" if q else None, "url": f"https://account.lynkomni.com/checks#practice-{r['id']}", "until": r["at"] + 600 if q else None}
     if scope == "check:helpers.ask": f = r["fields"]; w = f["shown"].removeprefix("practice-"); w = w if f["shown"].startswith("practice-") and w in HELPER_PRACTICE else "unknown"; good = w != "unknown"; return {"result": HELPER_PRACTICE[w], "why": w, "acts_for": "practice.shop" if good else None, "does": [f["act"]] if good else [], "most_minor": f.get("minor") if good else None, "currency": f.get("currency") if good else None, "until": r["at"] + 86400 if good else None}

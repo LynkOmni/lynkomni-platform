@@ -672,6 +672,19 @@ class DocumentsDocuments(TypedDict):
     due_day: str | None
     signers: int | None
     signed: int | None
+class ExchangeRates(TypedDict):
+    id: str
+    from_currency: str
+    to_currency: str
+    rate_top: int
+    rate_bottom: int
+    at: int
+class ExchangeRequests(TypedDict):
+    id: str
+    state: str
+    amount_minor: int
+    currency: str
+    until: int
 class ExchangeTransfers(TypedDict):
     id: str
     kind: str
@@ -1046,6 +1059,14 @@ class CheckChecksNew(TypedDict):
     person: NotRequired[str | None]
     purpose: NotRequired[str | None]
     question: NotRequired[Literal["adult", "lives", "work", "qualified", "person"] | None]
+class ExchangeQuotesNew(TypedDict):
+    from_currency: str
+    to_currency: str
+    amount_minor: int
+class ExchangeRequestsNew(TypedDict):
+    amount_minor: int
+    currency: str
+    days: int
 class CheckHelpersNew(TypedDict):
     shown: str
     nonce: str
@@ -1053,6 +1074,8 @@ class CheckHelpersNew(TypedDict):
     act: Literal["ask", "book", "order", "change", "cancel", "receive"]
     minor: NotRequired[int | None]
     currency: NotRequired[str | None]
+class ExchangeRequestsChange(TypedDict):
+    state: str
 class StorefrontDeliveriesChange(TypedDict):
     to: str
     rider: NotRequired[str | None]
@@ -1689,12 +1712,17 @@ class _Survey:
     answers: _SurveyAnswers
     results: _SurveyResults
 class _ExchangeRates:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[ExchangeRates]: ...
+    def each(self, **query: Any) -> Iterator[ExchangeRates]: ...
+    def get(self, id: str, **query: Any) -> ExchangeRates: ...
 class _ExchangeQuotes:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def make(self, fields: ExchangeQuotesNew, repeat_key: str | None = None) -> dict[str, Any]: ...
+class _ExchangeRequests:
+    def list(self, **query: Any) -> Page[ExchangeRequests]: ...
+    def each(self, **query: Any) -> Iterator[ExchangeRequests]: ...
+    def get(self, id: str, **query: Any) -> ExchangeRequests: ...
+    def make(self, fields: ExchangeRequestsNew, repeat_key: str | None = None) -> ExchangeRequests: ...
+    def change(self, id: str, fields: ExchangeRequestsChange, repeat_key: str | None = None) -> ExchangeRequests: ...
 class _ExchangeTransfers:
     def list(self, **query: Any) -> Page[ExchangeTransfers]: ...
     def each(self, **query: Any) -> Iterator[ExchangeTransfers]: ...
@@ -1708,6 +1736,7 @@ class _ExchangeRecipients:
 class _Exchange:
     rates: _ExchangeRates
     quotes: _ExchangeQuotes
+    requests: _ExchangeRequests
     transfers: _ExchangeTransfers
     recipients: _ExchangeRecipients
 class _BetShops:
