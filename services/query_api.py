@@ -140,7 +140,11 @@ def register(p, now=time.time):
     def written(m, w):
         seen = c.visits(m, w, _today(now() - 27 * 86400), today()); began = bool(seen)
         return [(r["word"], {"word": r["word"], "month": r["month"], "page": r["page"] or None, "visits": seen.get(r["page"], {"visits": 0})["visits"] if r["page"] and began else None}) for r in c.see.writing(m, w)]
-    ways = {"writing.read": each(written), "actions.read": actions, "chances.read": chances, "checks.read": checks, "speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "branches.read": branches, "reports.read": reports, "findings.read": walk(c.check.rows), "changes.read": walk(c.check.own_rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
+    def trends(m, w):
+        A, P = c.keep.arrivals(m, w, today()), c.keep.page_search(m, w, today())
+        return [(f"{k} {x[0]}", {"kind": k, "word": x[0], "page": None, "visits": x[2] if k == "word_new" else 0, "visits_before": 0 if k == "word_new" else x[2], "shown": x[1] if k == "word_new" else 0}) for k, g in (("word_new", "new"), ("word_gone", "lost")) if A for x in A[g]["rows"]] \
+            + [(f"{k} {x[0]}", {"kind": k, "word": x[5] or None, "page": x[0], "visits": x[1], "visits_before": x[2], "shown": x[3]}) for k, g in (("page_wins", "up"), ("page_loses", "down")) if P for x in P[g]["rows"]]
+    ways = {"trends.read": each(trends), "writing.read": each(written), "actions.read": actions, "chances.read": chances, "checks.read": checks, "speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "branches.read": branches, "reports.read": reports, "findings.read": walk(c.check.rows), "changes.read": walk(c.check.own_rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
     # while LynkQuery is switched off or can only be looked at, the front door answers (services/developers.py, services/switches.py)
     for scope, fn in ways.items():

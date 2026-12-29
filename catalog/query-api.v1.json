@@ -25,6 +25,7 @@
    "rivals.read",
    "searches.read",
    "speed.read",
+   "trends.read",
    "visits.read",
    "websites.read",
    "websites.write",
@@ -159,6 +160,16 @@
     "change": "text",
     "was": "text",
     "now": "text"
+   },
+   "query:trends.read": {
+    "id": "text",
+    "website": "text",
+    "kind": "text",
+    "word": "text?",
+    "page": "text?",
+    "visits": "whole",
+    "visits_before": "whole?",
+    "shown": "whole"
    },
    "query:chances.read": {
     "id": "text",

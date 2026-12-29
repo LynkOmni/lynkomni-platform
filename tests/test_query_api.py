@@ -116,6 +116,8 @@ class Answers(QueryBase):
     def test_more_visits_and_own_checks(self):
         site, q = self.add(), self.p.query; self.assertEqual((self.ok("query:chances.read")["records"], self.ok("query:checks.read")["records"]), ([], [])); q.keep.anew("m1", site)
         q.desk._shown("m1", site, [(f"https://{site}/", "bread", LAST, 300, 9), (f"https://{site}/order", "bread", LAST, 200, 4)]); q.db.execute("insert into qy_rule(owner, site, part, how, words, at) values('m1',?,'','say','Kigali',0)", (site,)); q.db.commit()
+        self.assertEqual(self.ok("query:trends.read")["records"], []); K = q.keep; K.arrivals = lambda *a: {"new": {"all": 1, "rows": [["bun", 40, 3]]}, "lost": {"all": 1, "rows": [["roll", 9, 1]]}}; K.page_search = lambda *a: {"up": {"all": 0, "rows": []}, "down": {"all": 1, "rows": [["/rye", 5, 40, 90, 2, "rye"]]}, "top": {"all": 1, "rows": [["/", 9, 9, 9, 1, "x"]]}}
+        self.assertEqual([[r[k] for k in ("kind", "word", "page", "visits", "visits_before", "shown")] for r in self.ok("query:trends.read")["records"]], [["word_new", "bun", None, 3, 0, 40], ["word_gone", "roll", None, 0, 1, 0], ["page_loses", "rye", "/rye", 5, 40, 90]]); del K.arrivals, K.page_search
         got = self.ok("query:chances.read")["records"]; self.assertEqual([(r["kind"], r["word"], r["page"], r["shown"], r["clicked"]) for r in got], [("pages_compete", "bread", "/", 300, 9), ("pages_compete", "bread", "/order", 200, 4)])
         q.see.db.executemany("insert into qy_writing values('m1',?,?,?,?,'Ama')", [(site, "rye", "2030-01", ""), (site, "bun", "2029-12", "/bun")]); r = self.ok("query:writing.read")["records"]
         self.assertEqual([(x["word"], x["month"], x["page"], x["visits"]) for x in r], [("bun", "2029-12", "/bun", None), ("rye", "2030-01", None, None)]); self.assertFalse(any("Ama" in str(x) for x in r), "never who planned it")
@@ -187,6 +189,7 @@ class Fields(QueryBase):
         q.desk._shown("m1", site, [(f"https://{site}/", "bread", LAST, 300, 9), (f"https://{site}/order", "bread", LAST, 200, 4)]); q.db.execute("insert into qy_rule(owner, site, part, how, words, at) values('m1',?,'','say','Kigali',0)", (site,))
         l = [("m1", {"place_id": "b1", "kind": "branch", "name": "Ama's Bread", "at": [-1_950_000, 30_060_000], "landmark": ""})]; q.near.places = types.SimpleNamespace(own=lambda o: [p for _, p in l], everyone=lambda: l)
         for i, (k, d) in enumerate((("moved", {"pairs": [[f"https://{site}/a", f"https://{site}/b"]]}), ("listing", {"address": "https://map.example/b"}), ("rival", {"address": "https://good.example/"}), ("sheet", {"name": "Hill", "note": "", "parts": ["visits"], "monthly": True}), ("near", {"word": "bread", "on": True}))): self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 2 + i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted")
+        q.keep.arrivals = lambda *a: {"new": {"all": 1, "rows": [["bun", 40, 3]]}, "lost": {"all": 0, "rows": []}}
         for scope, want in QA.MINE["fields"]["gives"].items():
             r = self.ok(scope)["records"] if not D.is_write(scope) else [q.keep.words("m1")[0]]
             self.assertTrue(r, scope); self.assertEqual(set(r[0]), set(want), scope)

@@ -343,7 +343,7 @@ test("a person arranges the own Home: order, cards of other pages, back to the u
 });
 test("a business's own checks: added, refused, taken away, told with their figures, and read the way a visitor reads", () => {
   const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_rl_bad"]!.replace("{n}", "3/31"))); assert.ok(v.draw().includes(W["qy_site_new"]!)); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("3/31"));
-  v.page = "home"; assert.match(v.draw().replace(/[\u2066\u2069]/g, ""), /Your own checks · Kigali · 3\/31/); v.page = "site";
+  v.page = "home"; v.act("all:qy_nw"); assert.match(v.draw().replace(/[\u2066\u2069]/g, ""), /Your own checks · Kigali · 3\/31/); v.page = "site";
   const n = q.rules(w.site).length; v.act("rule"); assert.equal(q.rules(w.site).length, n); v.f["rlwords"] = " Free   delivery "; v.f["rlhow"] = "not_say"; v.f["rlpart"] = "/shop"; v.act("rule"); assert.deepEqual(q.rules(w.site).at(-1), { part: "/shop", how: "not_say", words: "Free delivery", pages: null, broken: null, shown: [] });
   assert.ok(!q.rule("Ama", w.site, "/shop", "not_say", "Free delivery").ok); assert.ok(!q.rule("Ama", w.site, "shop", "say", "x").ok); assert.ok(!q.rule("Lina", w.site, "", "say", "x").ok); v.act(`ruleout:${n}`); assert.equal(q.rules(w.site).length, n); assert.deepEqual(q.changes.slice(-2).map((c) => c.kind), ["rule", "rule_out"]);
   v.who = "Lina"; assert.ok(!v.draw().includes('data-qy="rule"'));
@@ -463,4 +463,9 @@ test("what each page brings from search: winners, losers and most, on the page, 
   const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "ranks"; const h = plain(v.draw()); for (const x of [W["qy_ps"]!, W["qy_ps_up"]!, W["qy_ps_down"]!, W["qy_ps_top"]!, "A month ago: 71 · Shown: 2310. Words: 24. Best word: rye bread."]) assert.ok(h.includes(x), x);
   assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ps_down"]!)); v.page = "home"; v.f["ask"] = W["qy_ask_page_search"]!; v.act("ask"); assert.ok(plain(v.draw()).includes(`${W["qy_ps_down"]}: /cakes: 38`)); v.f["rpadd"] = "page_search"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ps"]!));
   w.page_search!.up = { all: 0, rows: [] }; v.page = "ranks"; assert.ok(v.draw().includes(W["qy_ps_none"]!)); w.page_search = null; assert.ok(!v.draw().includes(W["qy_ps_none"]!));
+});
+test("Home tells which pages win and lose, and one tap leads to everything about that page", () => {
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "home"; const h = plain(v.draw()); assert.ok(h.includes(`${W["qy_ps_down"]}: /cakes · 38 · A month ago: 94`)); assert.ok(h.includes('data-qy="onepage:/cakes"')); v.act("onepage:/cakes"); assert.equal(v.page, "tools"); assert.equal(v.f["tbin"], "/cakes"); assert.ok(v.draw().includes(W["qy_pg_words"]!) || v.draw().includes("/cakes"));
+  v.page = "ranks"; assert.ok(v.draw().includes('data-qy="onepage:/rye"')); v.f["tbin"] = ""; v.act("onepage:https://else.example/"); assert.equal(v.f["tbin"], ""); assert.equal(v.page, "ranks", "a page nobody listed is not opened");
+  w.page_search = null; w.arrivals = null; v.page = "home"; assert.ok(!v.draw().includes("onepage:"));
 });
