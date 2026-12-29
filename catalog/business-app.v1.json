@@ -1523,6 +1523,8 @@
     "dv_hours",
     "dv_desk",
     "dv_shop",
+    "dv_cover",
+    "dv_power",
     "dv_work",
     "dv_lines",
     "dv_video",

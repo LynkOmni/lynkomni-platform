@@ -221,6 +221,28 @@
   "paste_most": 200,
   "rule": "A note belongs to one job and is read only by its driver and the office; it is not a chat, and it is deleted 30 days after the job ended. Nobody types while on the way: only the ready words can be sent then. An email address, a phone number or a card number is refused, because a customer's details never travel here. The plan that was agreed is kept as it was, beside what the driver's own marks say; a job without a mark is shown as not known, and nobody is given a score."
  },
+ "ahead": {
+  "warranty_soon_days": 30,
+  "warranty_soon_m": 1000000,
+  "most": 1000,
+  "wheel_most": 24,
+  "tyre_low_pct": 90,
+  "tyre_kpa": [
+   50,
+   1500
+  ],
+  "electric": {
+   "days_back": 90,
+   "days_least": 10,
+   "spare_pct": 20
+  },
+  "charge": {
+   "slot_s": 900,
+   "loss_pct": 10,
+   "longest_s": 604800
+  },
+  "rule": "A warranty is over on its last day or at its last kilometre, whichever comes first. A maker's recall is typed with its reference and stays open for each vehicle until somebody writes down where and when it was put right. A tyre is called low only against the business's own figure. Whether a vehicle could be electric is worked only from its own business trips and the range the business types, with a fifth kept spare, and is never said on fewer than ten days. A charging plan is a suggestion; LynkMotion never switches a charger. Kilometres by country are worked only from the border readings written down; they add up to the vehicle's own distance and are a report, never a filed tax return."
+ },
  "desk": {
   "zones_most": 200,
   "groups_most": 100,
