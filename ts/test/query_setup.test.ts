@@ -10,7 +10,7 @@ import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { QyFinding, QyPage, QyRead } from "../src/querycheck.js";
-import { qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src/queryrun.js";
+import { qyRules, qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src/queryrun.js";
 import { qyOwnChanges } from "../src/queryrivals.js";
 import type { QyPrint } from "../src/queryrivals.js";
 import { qyTopPages, qyWhatChanged } from "../src/querynews.js";
@@ -335,4 +335,12 @@ test("a person arranges the own Home: order, cards of other pages, back to the u
   q.sites.get(w.site)!.ill = "down"; const h = v.draw(); assert.ok(h.indexOf(W["qy_c_page_broken"]!) < h.indexOf('class="qv-cols"')); q.sites.get(w.site)!.ill = null;
   const mine = q.home(v.who); v.who = "Keza"; assert.ok(at("qy_three") > 0, "nobody else's Home changes"); v.who = "Ama"; assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).home("Ama"), mine); v.act("homeback"); assert.equal(v.draw().split("<main")[1], usual.split("<main")[1]);
   assert.ok(!q.setHome("Ama", ["news", "news"]).ok); assert.ok(!q.setHome("Ama", ["secret"]).ok); for (const c of [...QUERY_REG.home.usual, ...Object.keys(QUERY_REG.home.more)]) { assert.ok(q.setHome("Ama", [c]).ok); assert.doesNotMatch(v.draw(), /undefined/, c); }
+});
+test("a business's own checks: added, refused, taken away, told with their figures, and read the way a visitor reads", () => {
+  const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_rl_bad"]!.replace("{n}", "3/31"))); assert.ok(v.draw().includes(W["qy_site_new"]!)); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("3/31"));
+  const n = q.rules(w.site).length; v.act("rule"); assert.equal(q.rules(w.site).length, n); v.f["rlwords"] = " Free   delivery "; v.f["rlhow"] = "not_say"; v.f["rlpart"] = "/shop"; v.act("rule"); assert.deepEqual(q.rules(w.site).at(-1), { part: "/shop", how: "not_say", words: "Free delivery", pages: null, broken: null, shown: [] });
+  assert.ok(!q.rule("Ama", w.site, "/shop", "not_say", "Free delivery").ok); assert.ok(!q.rule("Ama", w.site, "shop", "say", "x").ok); assert.ok(!q.rule("Lina", w.site, "", "say", "x").ok); v.act(`ruleout:${n}`); assert.equal(q.rules(w.site).length, n); assert.deepEqual(q.changes.slice(-2).map((c) => c.kind), ["rule", "rule_out"]);
+  v.who = "Lina"; assert.ok(!v.draw().includes('data-qy="rule"'));
+  const R = (how: string, words: string, part = ""): { id: number; part: string; how: string; words: string } => ({ id: 1, part, how, words }), ask = (html: string, r: ReturnType<typeof R>, drawn?: string): string => { const x = qyRules(html, drawn, "/a", [r]); return `${x.asked.length}${x.broken.length}`; };
+  assert.equal(ask("<p>FREE <b>delivery</b></p>", R("say", "free delivery")), "10"); assert.equal(ask("<p>x</p><script>free</script>", R("say", "free")), "11"); assert.equal(ask("<p>x</p><script>free</script>", R("not_code", "FREE")), "11"); assert.equal(ask("<p>x</p>", R("say", "x", "/b")), "00"); assert.equal(ask("<p></p>", R("say", "late"), "<p>late</p>"), "10");
 });

@@ -54,6 +54,7 @@ def full():
     from services.query_partners import SandboxSearchUpdates
     q.rivals.updates = SandboxSearchUpdates({"id": "s", "name": "Sample core update", "begin": "2026-12-01", "end": None}); q.rivals.engine(T)
     go("home", cards=["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report", "web"])
+    go("rule", part="", how="say", words="Order")
     go("aside", id="share_kind", page="", why="We do not use social media", on=True)
     q.draft("m", "redirects", {"website": S, "redirects": [{"from": F + "old", "to": F + "rye"}], "ask": [F + "fair"]}, T)
     q.write.draft("m", "owner", S, {"word": "rye bread", "lang": "en", "parts": ["Prices"], "words_low": 10, "words_high": 50}, T)

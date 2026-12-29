@@ -3452,6 +3452,13 @@
   "letters": 200,
   "rule": "An owner or a manager may set a finding aside, for one page or for the whole website, with the reason. It no longer counts in the health, in what is new or back, or in what LynkAssist drafts, and stands in a list of its own until somebody counts it again. What the check finds does not change: a page that hides itself from search is still told as hidden."
  },
+ "rules": {
+  "ways": ["say", "not_say", "code", "not_code"],
+  "most": 20,
+  "letters": 200,
+  "shown": 5,
+  "rule": "A business's own checks: what every page, or every page whose address begins in a given way, must say or must never say, in what visitors read or in the page's code. Plain words, no formulas. Judged on every page a website check reads; they never change the health, which stays comparable."
+ },
  "home": {
   "usual": ["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report"],
   "more": {"own": "site", "web": "site", "share": "site", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors"},

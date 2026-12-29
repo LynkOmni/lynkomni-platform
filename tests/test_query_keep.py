@@ -32,7 +32,7 @@ class Keep(unittest.TestCase):
         def go(kind, at, who="Ama", **d): n[0] += 1; r = self.k.apply("m", who, "owner", who, [{"seq": n[0], "at": at, "kind": kind, "data": {"site": SITE, **d}}], T)[0]; return r["why"] or r["state"]
         go("follow", T - 900, words=["rye"]); self.q.db.execute("update qy_site set proven=1"); self.q.db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'open',0,0)", (SITE, F)); pairs = {
             "meaning": dict(word="rye", lines=[["bread", ["flour"]]]), "sheet": dict(name="Hill", note="", parts=["visits"], monthly=False), "tone": dict(word="fresh", good=True), "announce": dict(on=True), "limit": dict(places=4), "tag": dict(word="rye", tag="new", on=True), "club": dict(on=True), "name": dict(name="Ama's", mine=True),
-            "question": dict(question="Who bakes rye?", fact=None), "law": dict(page=F + "a", on=True), "aside": dict(id="title_missing", page="", why="Online only", on=True), "mark": dict(day="2026-12-01", text="New oven"), "listing": dict(address="https://map.example/a"), "site_out": dict(on=True), "counter": dict(on=True)}
+            "question": dict(question="Who bakes rye?", fact=None), "law": dict(page=F + "a", on=True), "aside": dict(id="title_missing", page="", why="Online only", on=True), "rule": dict(part="/shop", how="say", words="Free"), "mark": dict(day="2026-12-01", text="New oven"), "listing": dict(address="https://map.example/a"), "site_out": dict(on=True), "counter": dict(on=True)}
         for kind, d in pairs.items():
             self.assertEqual(go(kind, T - 100, **d), "accepted", kind); self.assertEqual(go(kind if kind + "_out" not in ONE else kind + "_out", T - 200, "Keza", **{**d, **({"on": False} if "on" in d else {})}), "newer_kept", kind)
         self.assertEqual(self.q.db.execute("select places from qy_limit").fetchone(), (4,)); self.assertEqual(go("limit", T - 50, "Keza", places=9), "accepted"); self.assertEqual(self.q.db.execute("select places from qy_limit").fetchone(), (9,))
@@ -64,7 +64,7 @@ class Keep(unittest.TestCase):
     def test_what_a_device_sends_is_what_the_cloud_takes(self):
         self.p.billing.tier = lambda o, f: "pro"; l = json.load(open(os.path.join(ROOT, "contract", "vectors", "query-changes.v1.json"), encoding="utf-8"))["changes"]
         self.k.q.write.writer = SandboxTextWriter(); self.k.q.site.faces("shop", "ama-cafe.example", [{"address": "https://ama-cafe.example/rye", "title": "Rye", "desc": "", "h1": "Rye bread in Kigali every day", "status": 200, "hops": 0, "hidden": False}])
-        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"home", "aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
+        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"home", "rule", "rule_out", "aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
         self.assertEqual([c["websites"] for c in self.k.clients("shop")], [["hill.example"]]); self.assertEqual([g["kind"] for g in self.k.goals("shop", T)], ["visits"]); self.assertEqual(self.k.figures("shop", "mandazi")[0]["value"], 1300)
 
     def test_who_may_and_who_is_never_let(self):

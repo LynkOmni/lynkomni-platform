@@ -47,7 +47,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -62,6 +62,8 @@ class QueryCheck:
         create table if not exists qy_print(owner text, site text, address text, kept text, primary key(owner, site, address)) without rowid;
         create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
         create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, primary key(owner, site, id, page));
+        create table if not exists qy_rule(id integer primary key, owner text, site text, part text, how text, words text, at integer, seen integer default 0, unique(owner, site, part, how, words));
+        create table if not exists qy_rulehit(owner text, site text, rule integer, address text, broken integer, primary key(owner, site, rule, address)) without rowid;
         create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, title text, about text, own_title text, own_about text, picture text, primary key(owner, site, address)) without rowid;
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
         create index if not exists qy_own_path on qy_own(owner, site, path, day);
@@ -167,12 +169,14 @@ class QueryCheck:
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
         if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
-        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "to": a["address"], "was": json.loads((s.db.execute("select kept from qy_print where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])).fetchone() or ["null"])[0]), "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
+        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "to": a["address"], "was": json.loads((s.db.execute("select kept from qy_print where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])).fetchone() or ["null"])[0]), "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))], "rules": [dict(zip(("id", "part", "how", "words"), r)) for r in s.db.execute("select id, part, how, words from qy_rule where owner=? and site=? order by id", (x["owner"], x["site"]))]}
         got = s.reader(ask)
         seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
         if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
         if got and got[0]: s._own(x, got[0].pop("kept", None), facts, t)
         page = got[0] if got else None; later = page.pop("later", []) if page else []
+        s.db.execute("delete from qy_rulehit where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])); own = page.pop("rules", None) if page else None
+        if own: s.db.executemany("insert into qy_rulehit values(?,?,?,?,?)", [(x["owner"], x["site"], i, x["address"], int(i in own["broken"])) for i in own["asked"]])
         own = page.pop("list", None) if page else None
         s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t)
         s._names(x, page.pop("inside", []) if page else [], page)
@@ -212,6 +216,26 @@ class QueryCheck:
                 both = lambda a, b: s.db.execute("select coalesce(sum(visits),0) from qy_visit where owner=? and site=? and day between ? and ? and page in (select path from qy_own where owner=? and site=? and day=? and what=?)", (owner, site, a, b, *key)).fetchone()[0]
                 visits = {"days": span, "before": both(on(-span, day), on(-1, day)), "after": both(on(1, day), on(span, day))}
             out.append({"day": day, "what": what, "n": n, "pages": pages, "visits": visits})
+        return out
+
+    # ---- a business's own checks (through query_keep.apply)
+    def _rule(s, owner, d, at, now):
+        site, R = s.q.keep._own(owner, d["site"]), Q.REG["rules"]; part, words = d["part"].strip(), " ".join(d["words"].split())
+        if d["how"] not in R["ways"] or not words or len(words) > R["letters"] or len(part) > R["letters"] or (part and not part.startswith("/")): raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_rule where owner=? and site=?", (owner, site)).fetchone()[0] >= R["most"]: raise Refused("plan_limit")
+        s.db.execute("insert or ignore into qy_rule(owner, site, part, how, words, at) values(?,?,?,?,?,?)", (owner, site, part, d["how"], words, now)); return site
+
+    def _rule_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"]); r = s.db.execute("select id from qy_rule where owner=? and site=? and part=? and how=? and words=?", (owner, site, d["part"], d["how"], d["words"])).fetchone()
+        if not r: raise Refused("not_found")
+        s.db.execute("delete from qy_rule where id=?", r); s.db.execute("delete from qy_rulehit where owner=? and site=? and rule=?", (owner, site, r[0])); return site
+
+    def rules(s, owner, site):
+        """Each own check with how many pages it was asked of and how many break it, a few of them by name; before the next website check nothing is known."""
+        out = []
+        for i, part, how, words, seen in s.db.execute("select id, part, how, words, seen from qy_rule where owner=? and site=? order by id", (owner, site)).fetchall():
+            n, bad = s.db.execute("select count(*), coalesce(sum(broken),0) from qy_rulehit where owner=? and site=? and rule=?", (owner, site, i)).fetchone()
+            out.append({"part": part, "how": how, "words": words, "pages": n if seen else None, "broken": bad if seen else None, "shown": [urllib.parse.urlsplit(a).path or "/" for a, in s.db.execute("select address from qy_rulehit where owner=? and site=? and rule=? and broken=1 order by address limit ?", (owner, site, i, Q.REG["rules"]["shown"]))] if seen else []})
         return out
 
     def web(s, owner, site, since):
@@ -270,6 +294,7 @@ class QueryCheck:
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.db.execute("delete from qy_known where owner=? and site=? and what='web'", (owner, site)); s.db.execute("delete from qy_web where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_web values(?,?,?,?,?,?,?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", n, d, *shown.get(a, ("",) * 5)) for a, n, d in res["web"]])
+        s.db.execute("delete from qy_rulehit where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site)); s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
         if s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
             s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more

@@ -114,6 +114,19 @@ class Check(unittest.TestCase):
         with self.assertRaises(Exception): self.c.own_changes("other", SITE, self.t)
         self.c.forget("m"); self.assertEqual(self.q.db.execute("select (select count(*) from qy_own) + (select count(*) from qy_print)").fetchone()[0], 0)
 
+    def test_a_businesss_own_checks(self):
+        """Worked out by hand on four pages that open: /, /rye, /cakes and /sale; /old sends on to /rye and is not asked."""
+        n = [0]
+        def go(kind="rule", role="staff", part="", how="say", words=""): n[0] += 1; r = self.q.keep.apply("m", "Keza", role, "phone", [{"seq": n[0], "at": self.t, "kind": kind, "data": {"site": SITE, "part": part, "how": how, "words": words}}], self.t)[0]; return r["why"] or r["state"]
+        self.w.pages["/"] = self.w.pages["/"].replace(b"Our menu", b"Our menu</a> <a href='/sale'>Big sale"); self.w.pages["/sale"] = html("Big sale", LONG + "<b>Free</b>  delivery &amp; more<script>track('AB-77')</script><!-- Coming soon -->")
+        for x in (dict(words="free delivery & more"), dict(how="not_say", words="coming soon"), dict(how="code", words="ab-77", part="/sale"), dict(how="not_code", words="Coming soon"), dict(words="Rye", part="/ry"), dict(words="x", part="/nowhere")): self.assertEqual(go(**x), "accepted")
+        for bad in (dict(words=" "), dict(how="maybe", words="x"), dict(part="shop", words="x"), dict(words="x" * 201)): self.assertEqual(go(**bad), "not_complete", bad)
+        self.assertEqual(go(role="viewer", words="x"), "not_allowed"); see = lambda: [(r["pages"], r["broken"], r["shown"]) for r in self.c.rules("m", SITE)]; self.assertEqual(see(), [(None, None, [])] * 6)
+        self.t += 60; self.run_all(); self.assertEqual(see(), [(4, 3, ["/", "/cakes", "/rye"]), (4, 0, []), (1, 0, []), (4, 1, ["/sale"]), (1, 0, []), (0, 0, [])])
+        # a check made later knows nothing before the next website check; one taken away leaves nothing; a page that is gone counts no more
+        self.assertEqual(go(how="not_say", words="cakes"), "accepted"); self.assertEqual(see()[-1], (None, None, [])); self.assertEqual(go("rule_out", part="/nowhere", words="x"), "accepted"); del self.w.pages["/sale"]; self.t += 86400; self.run_all()
+        self.assertEqual(see()[0], (3, 3, ["/", "/cakes", "/rye"])); self.assertEqual(see()[-1][:2], (3, 2)); self.assertEqual(len(see()), 6); self.c.forget("m"); self.assertEqual(self.q.db.execute("select (select count(*) from qy_rule) + (select count(*) from qy_rulehit)").fetchone(), (0,))
+
     def test_how_the_own_pages_hang_together(self):
         """Worked out by hand: / -> /a -> /b -> /c -> /d -> /e, every page back to /, /lone only in the list of pages, and /gone does not open."""
         go = lambda *to: "".join(f'<a href="{x}">Go to {x}</a> ' for x in to)
