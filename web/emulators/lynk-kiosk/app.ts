@@ -198,7 +198,7 @@ function home(): string {
   const choice = (go: string, pic: string, title: string, sub: string): string => `
     <button type="button" class="kchoice" data-act="${go}">${icon(pic)}<span><strong>${esc(title)}</strong><span>${esc(sub)}</span></span></button>`;
   return `<div class="khome" data-wait-area data-shape="tiles">${dlHead("kiosk", "home", own()) || brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>${langPick()}
-    ${JOBS().map((j) => choice(j.go, j.icon, j.title, j.sub)).join("")}${choice("go:help", "ui-chat", t("kh_title"), "LynkAssist · LynkSupport")}${ideasQrHtml(t)}</div>`;
+    ${JOBS().map((j) => choice(j.go, j.icon, j.title, j.sub)).join("")}${choice("go:help", "product-support", t("kh_title"), "LynkAssist · LynkSupport")}${ideasQrHtml(t)}</div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
 function screen(): string {

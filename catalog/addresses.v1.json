@@ -752,10 +752,7 @@
   "/home/rent",
   "/home/repairs",
   "/home/property",
-  "/expenses",
-  "/device",
   "/addresses",
-  "/keep",
   "/essential"
  ],
  "pay_paths": [
