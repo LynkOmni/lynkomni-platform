@@ -1,0 +1,43 @@
+/** The sending office: seals an email, writes it down in the way out, carries what is due, and tells the mailbox what became of it. */
+import type { Far, Outgoing } from "./post.js";
+import type { Mailbox } from "./mailbox.js";
+import type { Answer, Load, Outbox } from "./outbox.js";
+import type { Blobs } from "./store.js";
+import { sign, type Seal } from "./dkim.js";
+import { sha256Hex, utf8 } from "./bytes.js";
+import { domainOf } from "./address.js";
+import { readMail } from "./mime.js";
+
+/** Takes one load to one place and says what happened to every person in it. */
+export interface Carrier { carry(l: Load, raw: Uint8Array): Promise<Answer[]> }
+export interface OfficeWorld { blobs: Blobs; carrier: Carrier; seals(company: string, domain: string): Promise<Seal[]>; outbox(company: string, lane: string): Far<Outbox>; mailbox(company: string, id: string): Far<Mailbox>; ready(company: string, lane: string): Promise<void>; wake(company: string, mailbox: string): Promise<void> }
+export const laneOf = (mailbox: string): string => mailbox || "_team";
+
+export class Office {
+  constructor(private w: OfficeWorld) {}
+  /** The seal is for the domain a reader sees, and only when that domain is ours. An email passed on for a stranger keeps his own seal. */
+  async send(company: string, m: Outgoing, now: number): Promise<void> {
+    const lane = laneOf(m.mailbox), box = this.w.outbox(company, lane); if (await box.has(m.key)) return;
+    const seals = await this.w.seals(company, domainOf(readMail(m.raw).from[0]?.address ?? "")), raw = seals.length ? await sign(m.raw, seals, now) : m.raw, at = `co/${company}/out/${await sha256Hex(utf8(m.key))}`;
+    await this.w.blobs.put(at, raw); await box.add({ key: m.key, mailbox: m.mailbox, from: m.from, to: m.to, raw: at, size: raw.length }, now); await this.w.ready(company, lane);
+  }
+  /** Carries everything that is due now. Returns how many people's copies were tried. */
+  async work(company: string, lane: string, now: number, most = 200): Promise<number> {
+    const box = this.w.outbox(company, lane); let n = 0;
+    while (n < most) {
+      const loads = await box.take(now); if (!loads.length) break;
+      await Promise.all(loads.map(async (l) => {
+        let said: Answer[]; const later = (words: string): Answer[] => l.to.map((address) => ({ address, how: "later", code: 0, words }));
+        try { const raw = await this.w.blobs.get(l.raw); said = raw ? await this.w.carrier.carry(l, raw) : later("email_missing"); } catch (e) { said = later(e instanceof Error ? e.message : String(e)); }
+        const heard = new Set(said.map((a) => a.address)); await box.answered(l.out, [...said, ...later("no_answer").filter((a) => !heard.has(a.address))], now); n += l.to.length;
+      }));
+    }
+    for (let news = await box.toTell(); news.length; news = await box.toTell()) for (const t of news) {
+      const family = /^(?:post|climb):([0-9a-f]{32})/.exec(t.key)?.[1];
+      if (family && t.mailbox) await this.w.mailbox(company, t.mailbox).news(family, t.news.map((x) => ({ address: x.address, state: x.state, code: x.code, words: x.words })), now), await this.w.wake(company, t.mailbox);
+      await box.told({ out: t.out, news: t.news, over: t.over }, now);
+    }
+    for (let done = await box.spent(); done.length; done = await box.spent()) for (const d of done) { await this.w.blobs.del(d.raw); await box.dropped(d.out); }
+    return n;
+  }
+}

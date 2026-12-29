@@ -1,0 +1,53 @@
+/** The ordinary server's two stores: a SQLite file for each mailbox, and a folder for the emails. Used by the server that takes mail for
+ * customers' own domains, and by the move to another provider. */
+import { DatabaseSync, type StatementSync } from "node:sqlite";
+import { mkdir, open, readFile, readdir, rename, rm } from "node:fs/promises";
+import { existsSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import type { Blobs, Sql, Value } from "../../src/store.js";
+
+export class FileSql implements Sql {
+  private db: DatabaseSync; private ready = new Map<string, StatementSync>(); private depth = 0;
+  constructor(path: string) {
+    if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
+    this.db = new DatabaseSync(path);
+    this.db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = OFF; PRAGMA busy_timeout = 5000;");      // FULL: accepted means it is on the disk
+  }
+  private st(sql: string): StatementSync { let s = this.ready.get(sql); if (!s) { if (this.ready.size > 400) this.ready.clear(); s = this.db.prepare(sql); this.ready.set(sql, s); } return s; }
+  run(sql: string, ...p: Value[]): number { return Number(this.st(sql).run(...p).changes); }
+  all<T>(sql: string, ...p: Value[]): T[] { return this.st(sql).all(...p) as T[]; }
+  tx<T>(f: () => T): T {
+    const inner = this.depth > 0, name = `s${this.depth}`; this.db.exec(inner ? `SAVEPOINT ${name}` : "BEGIN IMMEDIATE"); this.depth++;
+    try { const r = f(); this.depth--; this.db.exec(inner ? `RELEASE ${name}` : "COMMIT"); return r; }
+    catch (e) { this.depth--; this.db.exec(inner ? `ROLLBACK TO ${name}; RELEASE ${name}` : "ROLLBACK"); throw e; }
+  }
+  close(): void { this.ready.clear(); this.db.close(); }
+}
+/** Each email is written beside its place, made safe on the disk and only then given its name, so half an email never exists. */
+export class FolderBlobs implements Blobs {
+  private n = 0;
+  constructor(private root: string) {}
+  private at(key: string): string { if (!/^[A-Za-z0-9._@+=/-]+$/.test(key) || key.split("/").some((p) => !p || p === "." || p === "..")) throw new Error(`key_wrong: ${key}`); return join(this.root, ...key.split("/")); }
+  async put(key: string, bytes: Uint8Array): Promise<void> {
+    const p = this.at(key), t = `${p}.part-${++this.n}`; await mkdir(dirname(p), { recursive: true });
+    const f = await open(t, "w"); try { await f.writeFile(bytes); await f.sync(); } finally { await f.close(); }
+    await rename(t, p);
+  }
+  async putNew(key: string, bytes: Uint8Array): Promise<void> { if (!existsSync(this.at(key))) await this.put(key, bytes); }
+  async get(key: string): Promise<Uint8Array | null> { try { return await readFile(this.at(key)); } catch (e) { if ((e as { code?: string }).code === "ENOENT") return null; throw e; } }
+  async del(key: string): Promise<void> { await rm(this.at(key), { force: true }); }
+  async list(prefix: string, limit = 100_000): Promise<string[]> {
+    const out: string[] = [], dir = prefix.replace(/\/$/, "");
+    const walk = async (d: string): Promise<void> => { let got; try { got = await readdir(this.at(d), { withFileTypes: true }); } catch { return; } for (const e of got.sort((a, b) => a.name < b.name ? -1 : 1)) { if (out.length >= limit) return; if (e.isDirectory()) await walk(`${d}/${e.name}`); else if (!e.name.includes(".part-")) out.push(`${d}/${e.name}`); } };
+    await walk(dir); return out;
+  }
+}
+/** Everything in memory, for tests and for trying things out. */
+export class MemoryBlobs implements Blobs {
+  kept = new Map<string, Uint8Array>();
+  async put(k: string, b: Uint8Array): Promise<void> { this.kept.set(k, b.slice()); }
+  async putNew(k: string, b: Uint8Array): Promise<void> { if (!this.kept.has(k)) await this.put(k, b); }
+  async get(k: string): Promise<Uint8Array | null> { return this.kept.get(k) ?? null; }
+  async del(k: string): Promise<void> { this.kept.delete(k); }
+  async list(prefix: string, limit = 100_000): Promise<string[]> { const out: string[] = []; for (const k of this.kept.keys()) if (k.startsWith(prefix)) { out.push(k); if (out.length >= limit) break; } return out.sort(); }
+}
