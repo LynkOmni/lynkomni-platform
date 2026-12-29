@@ -86,7 +86,7 @@ def walk(seed, steps):
                 if y["state"] == "argued" and r.random() < .6: n = K.minutes(y["mine"]); do("settle_time", boss, x["id"], y["person"], r.choice([n, n - 10, 5]), r.choice(["Both signed the sheet", "Both signed the sheet", ""]))
             elif n < .76: do("settle_time", boss, x["id"], y["person"], r.choice([200, 240, 345, 360]), r.choice(["Both signed the sheet", ""]))
             else: do("pay", boss, x["id"], y["person"]); do("came", r.choice([y["person"], "provider"]), x["id"], y["person"], r.random() < .9)
-        elif k < .98: p, j = r.choice(people), r.choice(jobs); a, by = r.choice([("agy", "agy"), ("agy", "agy2"), ("duo", "duo-owner"), ("agy", "una-owner")]); do("say_yes", p, r.choice([a, a, "una"]), j); do("forward", by, a, j, r.choice([p, p, who()]), {"name": "Ama", "skills": ["Baking"], "proved": [], "langs": [], "note": ""}, {})
+        elif k < .98: p, j = r.choice(people), r.choice(jobs); a, by = r.choice([("agy", "agy"), ("agy", "agy2"), ("duo", "duo-owner"), ("agy", "una-owner")]); do("say_yes", p, r.choice([a, a, "una"]), j); do("forward", by, a, j, r.choice([p, p, who()]), {"name": "Ama", "skills": ["Baking"], "proved": [], "langs": [], "note": ""}, {}); do("un_yes", p, r.choice([a, "una"]), j) if len(log) % 3 == 0 else do("holder", W.held[-1]["client"] if W.held else "una", p)
         else: at["now"] += r.randint(1, 8) * DAY; do("tick")
     return {"seed": seed, "steps": log, "told": told, "asked": asked, "end": W.save()}
 

@@ -74,3 +74,10 @@ export function jqRefs(L: JmLook, E: JmEngines, st: JmState): string {
 }
 /** Somebody asks this person for a reference. */
 export const jqAsked = (L: JmLook, E: JmEngines, st: JmState): string => E.S.refs.filter((x) => x.to === st.person && (x.state === "asked" || x.state === "yes")).map((x) => { const who = E.S.profile(x.person)?.name ?? ""; return juCard(`<h2>${L.esc(L.t(x.state === "yes" ? "jf_ref_mine" : "jf_ref_asks"))}</h2><p><strong><bdi data-names="off">${L.esc(who)}</bdi></strong> · <span data-names="off" dir="auto">${L.esc(x.how)}</span></p>${x.state === "yes" ? `<p data-names="off" dir="auto">${L.esc(x.words)}</p>${juRow([juBtn(L, `jo:refend:${x.id}`, "jf_ref_undo", "", who)])}` : `<label class="jo-field" for="jqSay${x.id}"><span>${L.esc(L.t("jf_ref_say"))}</span><textarea id="jqSay${x.id}" rows="3" data-in="jo:a:~r${x.id}" data-draft="jobs:ref${x.id}" placeholder="${L.esc(L.t("jf_ref_say_hint"))}">${L.esc(st.answers[`~r${x.id}`] ?? "")}</textarea></label>${juP(L, L.t("jf_ref_rule"))}${juRow([juBtn(L, `jo:refsay:${x.id}:yes`, "jo_send", "jo-main", who), juBtn(L, `jo:refsay:${x.id}:no`, "jo_say_no", "", who)])}`}`); }).join("");
+
+// ---- through an agency ----
+/** The person's own yes to one agency for this one job, taken back in one tap. */
+export function jqAgency(L: JmLook, E: JmEngines, st: JmState, j: JbJob): string {
+  const l = E.H.orgs.filter((o) => o.agency && o.checked && o.id !== j.org); if (!l.length) return ""; const on = (id: string): boolean => E.W.yesses.some((y) => y.person === st.person && y.agency === id && y.job === j.id);
+  return juCard(`<h2>${L.esc(L.t("jf_ag"))}</h2>${juP(L, L.t("jf_ag_why"), "")}<ul class="jo-parts">${menuOrder(l.map((o) => ({ id: o.id, label: o.name })), L.lang).map((o) => `<li><strong><bdi data-names="off">${L.esc(o.label)}</bdi></strong>${on(o.id) ? juP(L, L.t("jf_ag_on"), "jo-tag") : ""}${juRow([juBtn(L, `jo:${on(o.id) ? "agno" : "agyes"}:${o.id}`, on(o.id) ? "jf_ref_undo" : "jf_ag_yes", "", o.label)])}</li>`).join("")}</ul>`);
+}

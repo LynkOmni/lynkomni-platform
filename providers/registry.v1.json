@@ -1269,11 +1269,12 @@
   },
   {
    "id": "live_video",
-   "name": "Live sessions and classes (Storefront), and being served by video (LynkQueue)",
+   "name": "Live sessions and classes (Storefront), being served by video (LynkQueue), and interviews by video (LynkJobs)",
    "kind": "infrastructure",
    "used_by": [
     "marketplace",
-    "queue_video"
+    "queue_video",
+    "jobs_video"
    ],
    "countries": "all",
    "status": "sandbox",

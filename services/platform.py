@@ -343,6 +343,8 @@ class Platform(_Base):
         from services.job_work import JobWork
         s.job_work = JobWork(s)                               # LynkJobs' freelance work, shifts and agencies: the partner of "work_hold" holds the money, never LynkOmni (section 8B)
         s.job_tools = JobTools(s)                             # LynkJobs' tools for the hiring team: notes, labels, ready messages, kept searches (section 8B)
+        from services.job_video import JobVideo
+        s.job_video = JobVideo(s)                             # an interview by video: only who was invited, never recorded, off until the video partner is signed
         s.account.take.join("jobs", lambda person: {"applications": s.jobs.mine(person), **s.job_links.held(person), **s.job_work.mine(person), "written_about_you": s.job_tools.about(person)})
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)

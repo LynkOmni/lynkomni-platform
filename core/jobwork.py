@@ -409,6 +409,16 @@ class Work:
         if x not in s.yesses: s.yesses.append(x)
         return yes()
 
+    def un_yes(s, person, agency, job):
+        """Taken back at any moment before the agency used it."""
+        x = {"person": person, "agency": agency, "job": job}
+        if x not in s.yesses: return no("gone")
+        s.yesses.remove(x); return yes()
+
+    def holder(s, client, person):
+        """Which agency holds a person for a business now."""
+        t = s.H.today(); return next((x["agency"] for x in s.held if x["client"] == client and x["person"] == person and x["until"] >= t), None)
+
     def forward(s, by, agency, job, person, gave, answers):
         """An agency puts a person forward: only with that yes, and only while no other agency holds them for that business."""
         j, t = s.H.job(job), s.H.today()

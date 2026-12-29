@@ -128,7 +128,7 @@ class Jobs:
         sk = d["must"] + d["nice"]; bad(len(sk) > JOB["skills_most"] or len({key(x) for x in sk}) != len(sk), "skills")
         q = d["asks"]
         bad(len(q) > JOB["questions_most"] or len({x["id"] for x in q}) != len(q) or any(not x["text"].strip() or x["kind"] not in JOB["question_kinds"] or (x["kind"] == "choice" and len(x.get("choices") or []) < 2) for x in q), "questions")
-        bad(any(x["id"] in JOB["never_ask"] for x in q), "never_ask"); bad(len(d["criteria"]) > MEET["criteria_most"], "criteria")
+        bad(any(x["id"] in JOB["never_ask"] for x in q), "never_ask"); bad(len(d["criteria"]) > MEET["criteria_most"], "criteria"); bad(len(set(d["access"])) != len(d["access"]) or any(x not in JOB["access"] for x in d["access"]), "access")
         bad(any(contact(x) for x in [d["title"], d["words"], d["town"], *sk, *[x["text"] for x in q]]), "contact")
         if d["client"] is not None and not o["agency"]: out.append("client")
         if o["agency"] and not (d["client"] or "").strip(): out.append("client")

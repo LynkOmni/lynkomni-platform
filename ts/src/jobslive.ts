@@ -98,7 +98,7 @@ export class LiveJobs {
     if (d.must.length + d.nice.length > J.skills_most || new Set([...d.must, ...d.nice].map(jbKey)).size !== d.must.length + d.nice.length) out.push("skills");
     if (d.asks.length > J.questions_most || new Set(d.asks.map((q) => q.id)).size !== d.asks.length || d.asks.some((q) => !q.text.trim() || !jbIn(J.question_kinds, q.kind) || (q.kind === "choice" && (q.choices?.length ?? 0) < 2))) out.push("questions");
     if (d.asks.some((q) => jbIn(J.never_ask, q.id))) out.push("never_ask");
-    if (d.criteria.length > JR.interview.criteria_most) out.push("criteria");
+    if (d.criteria.length > JR.interview.criteria_most) out.push("criteria"); if (new Set(d.access).size !== d.access.length || d.access.some((x) => !jbIn(J.access, x))) out.push("access");
     if ([d.title, d.words, d.town, ...d.must, ...d.nice, ...d.asks.map((q) => q.text)].some((x) => jbContact(x) !== null)) out.push("contact");
     if (d.client !== null && !o.agency) out.push("client"); if (o.agency && !d.client?.trim()) out.push("client");
     if (d.abroad) { if (!o.licences.includes(d.country) || !o.licences.includes(d.abroad.from)) out.push("licence"); if (JR.abroad.must_say.some((k) => !d.abroad!.says[k]?.trim())) out.push("abroad"); }

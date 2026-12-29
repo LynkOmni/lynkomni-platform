@@ -143,6 +143,10 @@ export class LiveWork {
   held: { agency: string; client: string; person: string; until: string }[] = []; yesses: { person: string; agency: string; job: string }[] = [];
   /** The person's own yes to one agency for one job. */
   sayYes(person: string, agency: string, job: string): JbRes { if (!this.H.org(agency)?.agency || !this.H.job(job)) return jwNo("what"); if (!this.yesses.some((y) => y.person === person && y.agency === agency && y.job === job)) this.yesses.push({ person, agency, job }); return { ok: true }; }
+  /** Taken back at any moment before the agency used it. */
+  unYes(person: string, agency: string, job: string): JbRes { const n = this.yesses.length; this.yesses = this.yesses.filter((y) => !(y.person === person && y.agency === agency && y.job === job)); return n === this.yesses.length ? jwNo("gone") : { ok: true }; }
+  /** Which agency holds a person for a business now. */
+  holder(client: string, person: string): string | null { const t = this.H.today(); return this.held.find((x) => x.client === client && x.person === person && x.until >= t)?.agency ?? null; }
   /** An agency puts a person forward: only with that yes, and only while no other agency holds them for that business. */
   forward(by: string, agency: string, job: string, person: string, gave: JbShares, answers: Record<string, string>): JbRes {
     const j = this.H.job(job), t = this.H.today(); if (!j || !this.H.may(by, agency, JOBS.apply.decide)) return jwNo("not_allowed"); if (!this.H.org(agency)?.agency || !this.H.org(agency)!.checked) return jwNo("not_checked"); if (!this.yesses.some((y) => y.person === person && y.agency === agency && y.job === job)) return jwNo("no_yes"); const h = this.held.find((x) => x.client === j.org && x.person === person && x.until >= t); if (h && h.agency !== agency) return jwNo("held_by_other");

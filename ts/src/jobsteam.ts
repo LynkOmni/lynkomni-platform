@@ -5,18 +5,22 @@ import type { JbApp, JbDraft, JbPlan, JbRes } from "./jobslive.js";
 import { LiveSeek } from "./jobseek.js";
 import type { JsProfile } from "./jobseek.js";
 import { LiveWork } from "./jobwork.js";
+import { LiveHire } from "./jobtools.js";
+import { JvRooms } from "./jobsvideo.js";
 
-export interface JtAt { now: () => number; country: string; other: string; currency: string; lang: string; amt: (cents: number) => number; shareBp: number; plan: JbPlan; checked?: boolean }
-export interface JtSample { H: LiveJobs; S: LiveSeek; W: LiveWork; baker: string; shop: string; draft: string }
+export interface JtAt { now: () => number; country: string; other: string; currency: string; lang: string; amt: (cents: number) => number; shareBp: number; plan: JbPlan; checked?: boolean; /** The video partner is signed here, or this is the practice page. */ video?: () => boolean }
+export interface JtSample { H: LiveJobs; S: LiveSeek; W: LiveWork; T: LiveHire; V: JvRooms; mates: { id: string; name: string; org: string }[]; baker: string; shop: string; draft: string }
 export const JT_ORG = "umu";
 /** The people of the sample business, by what they may do. */
-export const JT_TEAM = { owner: "bo", manager: "eve", recruiter: "rui", interviewer: "pia" } as const;
+export const JT_TEAM = { owner: "bo", manager: "eve", recruiter: "rui", interviewer: "pia", agent: "ira" } as const;
+/** An agency that finds people for other businesses. */
+export const JT_AGENCY = "harbor";
 const DAY = 86_400;
 
 export function jobsTeam(x: JtAt): JtSample {
   let back = 45 * DAY; const now = (): number => x.now() - back, at = (days: number): void => { back = days * DAY; };
   const must = (r: JbRes, what: string): string => { if (!r.ok) throw new Error(`sample ${what}: ${r.why}`); return r.id ?? ""; };
-  const H = new LiveJobs([{ id: "bo", name: "Bo Lind", role: "owner", org: JT_ORG }, { id: "eve", name: "Eve Moreau", role: "manager", org: JT_ORG }, { id: "rui", name: "Rui Alves", role: "recruiter", org: JT_ORG }, { id: "pia", name: "Pia Holm", role: "interviewer", org: JT_ORG }], now, () => x.plan), S = new LiveSeek(H), W = new LiveWork(H, x.shareBp);
+  const H = new LiveJobs([{ id: "bo", name: "Bo Lind", role: "owner", org: JT_ORG }, { id: "eve", name: "Eve Moreau", role: "manager", org: JT_ORG }, { id: "rui", name: "Rui Alves", role: "recruiter", org: JT_ORG }, { id: "pia", name: "Pia Holm", role: "interviewer", org: JT_ORG }, { id: "ira", name: "Ira Moss", role: "owner", org: JT_AGENCY }], now, () => x.plan), S = new LiveSeek(H), W = new LiveWork(H, x.shareBp), T = new LiveHire(H, S), V = new JvRooms(H, x.video ?? ((): boolean => true));
   must(H.addOrg({ id: JT_ORG, name: "Umber Bakery", country: x.country, answerDays: 7 }), "business"); H.setChecked(JT_ORG, true, [x.country, x.other]);
   const base: JbDraft = { title: "", words: "", kind: "full_time", where: "on_site", country: x.country, town: "Riverside", spot: null, pay: { min: x.amt(42_000), max: x.amt(56_000), currency: x.currency, per: "month" }, must: [], nice: [], langs: [], hours: 40, start: null, asks: [], criteria: [], blind: false, free: true, places: 1, last: "", staffFirst: null, client: null, abroad: null, permit: false, access: [] };
   const job = (w: string, ok: string | null, d: Partial<JbDraft>, days = 30): string => { const id = must(H.write(w, JT_ORG, { ...base, ...d, last: jbAdd(H.today(), days) }), d.title!); if (ok) must(H.open(ok, id), d.title!); return id; };
@@ -55,5 +59,12 @@ export function jobsTeam(x: JtAt): JtSample {
   const more = (id: string, g: Partial<JbApp["gave"]>): void => { Object.assign(H.app(id)!.gave, g); };   // what they sent with it
   more(nadia, { letter: "I live ten minutes from your kitchen and early mornings suit me.", file: { name: "Nadia O CV.docx", size: 18_000, ref: "sample" }, past: [{ kind: "work", what: "Bread oven", where: "Lakeside Hotel", from: "2020-05-01", to: "2026-04-30", words: "" }, { kind: "school", what: "Food safety course", where: "Town College", from: "2019-09-02", to: "2020-03-27", words: "" }] });
   const lm = H.meets.find((m) => m.app === lena && !m.off); if (lm) must(H.askTimes("Lena W.", lm.id, "Any morning next week suits me better."), "ask");
-  if (x.checked === false) H.setChecked(JT_ORG, false); return { H, S, W, baker, shop, draft };
+  // what the team works with: labels, notes, ready messages, questions, a kept search, a friend of the staff, somebody from the counter and an agency
+  must(T.label("rui", nadia, "Second shop", true), "label"); must(T.label("rui", lena, "Mornings only", true), "label"); must(T.note("eve", nadia, "Calm and quick. She asked good questions about the oven.", ["rui"]), "note"); must(T.ready("rui", JT_ORG, { name: "Thank you", use: "not_chosen", words: "Thank you for your time. We keep your words in mind and wish you good luck." }), "message"); must(T.ready("rui", JT_ORG, { name: "Second baker", use: "write", words: "We bake at Riverside and look for a second baker. May we see your name?" }), "message");
+  must(T.questions("rui", shop, [{ text: "Tell us about a busy day at a till.", who: "eve" }, { text: "What do you do when the money does not add up?", who: null }]), "questions"); must(T.keepSearch("rui", JT_ORG, "Bakers", ["Baking"]), "search"); must(T.template("rui", JT_ORG, "Baker, weekdays", H.job(baker)!), "ready job");
+  const night = job("rui", "bo", { title: "Weekend cashier", words: "You run the till on Saturdays and Sundays.", kind: "part_time", must: ["Till"], hours: 16, asks: [{ id: "sat", kind: "yes_no", text: "Can you work every Saturday?", must: "yes" }], criteria: ["Friendly"], access: ["ramp", "toilet"] }), code = must(T.friendLink("eve", night), "link"); must(T.friendCame(code, give("Vera B.", night, "web", ["Till"], "Eve told me about this job.", { sat: "yes" })), "friend"); must(T.byHand("rui", night, { name: "Otto K.", skills: ["Till"], note: "Came in on Monday.", way: "walk_in", yes: true }, { sat: "yes" }), "counter");
+  const dina = H.apps.find((y) => y.person === "Dina F.")!.id; H.move("rui", dina, "shortlisted"); H.move("rui", dina, "interview"); const vm = must(H.meet("rui", dina, ["eve", "rui"], [{ from: x.now() + 300, to: x.now() + 3000 }], { how: "video", place: "" }), "video"); must(H.pick("Dina F.", vm, 0), "video time");
+  must(H.addOrg({ id: JT_AGENCY, name: "Harbor People", country: x.country, agency: true, answerDays: 7 }), "agency"); H.setChecked(JT_AGENCY, true, [x.country]); must(W.sayYes("Sam D.", JT_AGENCY, night), "yes"); must(W.sayYes("Ada G.", JT_AGENCY, night), "yes"); must(W.forward("ira", JT_AGENCY, night, "Ada G.", S.gives("Ada G.")!, { sat: "yes" }), "put forward");
+  must(H.keepMe("Kofi B.", kofi, 365), "kept");
+  if (x.checked === false) H.setChecked(JT_ORG, false); return { H, S, W, T, V, mates: [{ id: "una", name: "Una Berg", org: JT_ORG }], baker, shop, draft };
 }

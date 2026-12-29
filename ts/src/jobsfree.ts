@@ -24,14 +24,14 @@ const frWho = (L: FrLook, E: FrEngines, id: string): string => `<bdi data-names=
 const frTime = (L: FrLook, m: number): string => `${L.num(Math.floor(m / 60))}:${new Intl.NumberFormat(L.lang, { minimumIntegerDigits: 2 }).format(m % 60)}`;
 /** 7, 7:30 or 7.30 in any script, as minutes; anything else is null. */
 export function frMinutes(L: Pick<FrLook, "whole">, s: string): number | null { const [h = "", m = "", more] = s.trim().split(/[:.٫،,h]/); if (more !== undefined) return null; const a = L.whole(h || "0"), b = m.trim() ? L.whole(m) : 0; return a === null || b === null || b > 59 ? null : a * 60 + b; }
-interface FrBox { area?: boolean; num?: boolean; date?: boolean; must?: boolean; was?: string; vars?: Record<string, string | number> }
-function frBox(L: FrLook, st: FrState, name: string, key: string, hint: string, o: FrBox = {}): string {
+export interface FrBox { area?: boolean; num?: boolean; date?: boolean; must?: boolean; was?: string; vars?: Record<string, string | number> }
+export function frBox(L: FrLook, st: FrState, name: string, key: string, hint: string, o: FrBox = {}): string {
   const id = `fr-${name.replace(/[^A-Za-z0-9]/g, "-")}`, v = st.fr[name] ?? o.was ?? "", a = `data-in="fr:${name}"${o.must ? ' aria-required="true"' : ""}`;
   return `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key, o.vars ?? {}))}</span>${o.area ? `<textarea id="${id}" ${a} placeholder="${L.esc(hint)}" rows="2" data-draft="jobs:fr:${name}">${L.esc(v)}</textarea>` : `<input id="${id}" ${a} placeholder="${L.esc(hint)}"${o.date ? ' type="date"' : ""}${o.num ? ' inputmode="decimal"' : ""} value="${L.esc(v)}" autocomplete="off">`}</label>`;
 }
-const frOpen = (st: FrState, k: string): boolean => st.fr["open"] === k;
-const frMore = (L: FrLook, k: string, key: string, name = "", cls = ""): string => juBtn(L, `fr:open:${k}`, key, cls, name);
-const frBack = (L: FrLook): string => juBtn(L, "fr:open:", "jo_back");
+export const frOpen = (st: FrState, k: string): boolean => st.fr["open"] === k;
+export const frMore = (L: FrLook, k: string, key: string, name = "", cls = ""): string => juBtn(L, `fr:open:${k}`, key, cls, name);
+export const frBack = (L: FrLook): string => juBtn(L, "fr:open:", "jo_back");
 const frOnTop = (n: number, share: number): number => Number((BigInt(n) * BigInt(share) * 2n + 10_000n) / 20_000n);
 const frAll = (L: FrLook, n: number, fee: number, cur: string): string => L.t("jf_hold_why", { all: L.money(n + fee, cur), fee: L.money(fee, cur) });
 

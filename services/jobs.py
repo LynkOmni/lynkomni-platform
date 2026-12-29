@@ -145,7 +145,7 @@ class JobsCloud:
             e = s._engine(m, _now(now)); a = e.app(app); j = e.job(a["job"])
             out.append({"ref": f"{m}/{app}", "job": f"{m}/{j['id']}", "title": j["title"], "business": e.org(m)["name"], "stage": a["stage"], "end": a["end"], "reason": a["reason"], "words": a["words"], "due": a["due"], "kept_until": a["pool"],
                         "steps": [{k: l[k] for k in ("at", "stage", "reason", "words") if k in l} for l in a["log"]], "gave": a["gave"], "answers": a["answers"], "second": a["second"] and {"day": a["second"]["day"], "kept": a["second"]["kept"]},
-                        "interviews": [{"id": x["id"], "picked": x["times"][x["picked"]] if x["picked"] is not None else None, "times": e.times(person, x["id"]), "asked": x.get("asked")} for x in e.meets if x["app"] == app and not x["off"]],
+                        "interviews": [{"id": x["id"], "picked": x["times"][x["picked"]] if x["picked"] is not None else None, "times": e.times(person, x["id"]), "asked": x.get("asked"), "how": x.get("how"), "place": x.get("place")} for x in e.meets if x["app"] == app and not x["off"]],
                         "offers": [{k: o[k] for k in ("id", "amount", "start", "until", "state", "asked") if k in o} for o in e.offers if o["app"] == app and o["ok"]]})
         return out
 

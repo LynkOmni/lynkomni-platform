@@ -48,10 +48,12 @@ class JobWork:
             text = secretbox.unseal(box); getattr(w, LISTS[kind]).append(json.loads(text)); s.was[(kind, i)] = text
         return w
     def _keep(s, w):
+        now = set()
         for kind, name in LISTS.items():
             for x in getattr(w, name):
-                i, text = s._id(kind, x), json.dumps(x, ensure_ascii=False)
+                i, text = s._id(kind, x), json.dumps(x, ensure_ascii=False); now.add((kind, i))
                 if s.was.get((kind, i)) != text: s.db.execute("insert into jobs_work values(?,?,?) on conflict(kind, id) do update set box=excluded.box", (kind, i, secretbox.seal(text)))
+        for gone in set(s.was) - now: s.db.execute("delete from jobs_work where kind=? and id=?", gone)             # taken back or ended
         s.db.commit()
 
     def _do(s, step, *a, now=None):
@@ -163,6 +165,19 @@ class JobWork:
 
     # ---- agencies
     def agency_yes(s, person, agency, ref, now=None): return s._do("say_yes", person, agency, ref, now=now)
+    def agency_no(s, person, agency, ref, now=None): return s._do("un_yes", person, agency, ref, now=now)
+    def agencies(s, now=None):
+        """For the person: the checked agencies they may say yes to."""
+        return [{"id": o["id"], "name": o["name"]} for o in Board(s.jobs, _now(now)).orgs if o["agency"] and o["checked"]]
+    def agency_people(s, agency, by, now=None):
+        """For the agency: only who said yes to it, for the job they said it for, while that job is open."""
+        t = _now(now); w = s._open(t, [], [])
+        if not w.H.may(by, agency, J.APPLY["decide"]): return []
+        out = []
+        for y in w.yesses:
+            j = w.H.job(y["job"]) if y["agency"] == agency else None; g = j and s.p.job_links._seek(t, y["person"])[0].gives(y["person"])
+            if g: out.append({"person": y["person"], "job": j["id"], "title": j["title"], "business": w.H.org(j["org"])["name"], "asks": j["asks"], "name": g["name"], "skills": g["skills"], "held_by_other": w.holder(j["org"], y["person"]) not in (None, agency)})
+        return out
     def forward(s, agency, by, ref, person, answers, now=None):
         """The agency names somebody who said yes to it; what goes is the person's own saved profile, never a copy the agency typed."""
         gave = s.p.job_links._seek(_now(now), person)[0].gives(person); return s._do("forward", by, agency, ref, person, gave, answers, now=now) if gave else J.no("no_yes")

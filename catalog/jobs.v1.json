@@ -61,6 +61,16 @@
   "unverified_open": 1,
   "longest_days": 180,
   "openings_most": 10000,
+  "access": [
+   "ramp",
+   "lift",
+   "toilet",
+   "parking",
+   "quiet",
+   "screen_reader",
+   "sign_language",
+   "breaks"
+  ],
   "questions_most": 10,
   "skills_most": 20,
   "question_kinds": [
@@ -172,6 +182,11 @@
   "panel_most": 6,
   "shortest_minutes": 10,
   "longest_minutes": 480,
+  "video": {
+   "early_minutes": 10,
+   "late_minutes": 30,
+   "rule": "An interview by video has a room for the person and the interviewers named, and nobody else. Each comes in with their own account, on one device at a time. The room opens shortly before the time the person picked and closes by itself after it, or when an interviewer ends it. Nothing is recorded, no picture, word or sound is kept, and nobody is judged by a machine. The person may always ask for another way to meet. The licensed video partner carries it; until one is signed the business meets people in person or by phone."
+  },
   "rule": "What is judged is set before the first interview and is the same for everybody in that job. Each interviewer scores alone; nobody sees a score before every interviewer without a tie to the person has scored. Somebody with a tie never scores. An interviewer is never in two interviews at once. The person picks a time."
  },
  "offer": {

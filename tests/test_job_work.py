@@ -104,6 +104,8 @@ class Work(unittest.TestCase):
     def test_an_agency_brings_somebody_only_with_their_yes_and_their_own_profile(self):
         a = "agency-1"; self.p.business.create(a, "Harbor People", "shop", "RW", "RWF", now=T0); self.p.shared.roles.put(f"{a}|ada", {"role": "owner"}); self.ok(self.j.start(a, "ada", "Harbor People", "RW", agency=True, now=T0)); self.j.business_checked(a, True, ["RW"], now=T0)
         ref = f"{self.m}/{C.Cloud.opened(self)}"; self.why(self.w.forward(a, "ada", ref, "amina", {"early": "yes"}, T0), "no_yes"); self.ok(self.w.agency_yes("amina", a, ref, T0)); r = self.ok(self.w.forward(a, "ada", ref, "amina", {"early": "yes"}, T0)); self.assertEqual(self.j.mine("amina", T0)[0]["ref"], f"{self.m}/{r['id']}"); self.assertEqual(self.j.applications(self.m, "eve", ref.partition('/')[2], T0)[0]["way"], "agency")
+        two = f"{self.m}/{C.Cloud.opened(self, title='Night baker')}"; self.assertEqual([x["id"] for x in self.w.agencies(T0)], [a]); self.ok(self.w.agency_yes("amina", a, two, T0)); self.assertEqual([(x["job"], x["name"]) for x in self.w.agency_people(a, "ada", T0)][-1], (two, "Amina Keza")); self.assertEqual(self.w.agency_people(a, "eve", T0), [])
+        self.ok(self.w.agency_no("amina", a, two, T0)); self.assertNotIn(two, [x["job"] for x in self.w.agency_people(a, "ada", T0)]); self.why(self.w.forward(a, "ada", two, "amina", {"early": "yes"}, T0), "no_yes")
     act = C.Cloud.act
 
     def test_nothing_kept_or_told_says_who_or_how_much(self):
