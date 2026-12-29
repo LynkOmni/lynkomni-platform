@@ -70,6 +70,7 @@
 .sl-shot:first-child { grid-row: span 2; aspect-ratio: auto; }
 .sl-row { display: grid; gap: 8px; }
 .sl-acts { padding: 0 12px 12px; margin: 0; }
+.sl-acts button[aria-pressed="true"] { background: var(--color-brand-subtle); border-color: var(--color-brand-primary); color: var(--color-brand-ink); }
 .sl-acts .ic { inline-size: 18px; block-size: 18px; display: inline-grid; margin-inline-end: 6px; vertical-align: middle; }
 .sl-room { display: grid; gap: 8px; margin-block: 12px; }
 .sl-room h3 { margin: 0; }
