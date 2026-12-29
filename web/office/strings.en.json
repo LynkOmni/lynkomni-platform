@@ -14786,5 +14786,7 @@
  "dvm_why_lines": "Add what was done first.",
  "dvm_why_rows": "Put the rows with a mistake right first.",
  "dvm_why_twice": "This receipt number is there twice.",
- "dvm_why_unit": "Choose a vehicle from your list."
+ "dvm_why_unit": "Choose a vehicle from your list.",
+ "dvm_first": "Add your vehicles first.",
+ "dvm_rows": "The rows of the file"
 }
