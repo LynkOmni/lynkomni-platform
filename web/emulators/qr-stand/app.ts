@@ -2,6 +2,7 @@
  *  or the customer types it, and the code on the screen stands for exactly that payment, for a few minutes and once (ts/src/qrstand.ts). Only
  *  the provider's answer says paid. Nobody is named on it, and it has no staff side, so it has no PIN. The box beside it plays the till and a
  *  phone. Sample data and test money only. */
+import { VisitEnd } from "../../../ts/src/visitend.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, newId, panelChange, panelHtml, randomBelow, reducedMotion, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -46,6 +47,10 @@ function screen(): string {
   if (a.state === "paying") return `<div class="qs" role="status"><span class="bigmark">${icon("ui-sync")}</span>${sum}<h2>${esc(t("qs_paying"))}</h2><p class="sub">${esc(t("waiting_partner"))}</p></div>`;
   return `${langHtml()}<div class="qs">${sum}${a.state === "failed" ? noticeHtml(t, { level: "warning", text: t("qs_failed") }) : ""}<div class="qsqr">${qrSvg("https://" + PAY_AT + "#" + a.code, t("pay_by_qr"), esc)}</div>${a.state === "failed" ? "" : `<p>${esc(t("qs_scan"))}</p>`}<p class="sub" id="qsleft">${esc(t("qs_left", { t: left(a) }))}</p>${a.from === "customer" ? btn("cancel", "cancel") : ""}</div>`;
 }
+/** A customer who typed an amount and walked away: asked once, then nothing of theirs stays (ts/src/visitend.ts). The code itself has its own time. */
+const VE = new VisitEnd({ now: Date.now, place: () => (Q.current()?.state === "paid" ? "finished" : typing || visit ? "visit" : "start"), busy: () => { const a = Q.current(); return !!a && a.state !== "paid"; }, draw: () => draw(), end: () => { over(); draw(); } });
+let WOKE = 0;   // the touch that woke the screen presses nothing
+const visitHtml = (): string => VE.html({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark"), touch: DM.touch(), still: reducedMotion(), cards: [] });
 /** The till and a phone, played by the tester: what they do reaches the stand as it would through the cloud. */
 function till(): string {
   const a = Q.current(), open = a && ["ready", "failed"].includes(a.state), o = OWN.t;
@@ -61,7 +66,7 @@ let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".qsbody"), screens: [$("#screen")], turn: S.turn, width: 720, sidewaysWidth: 960, shape: { width: 800, height: 1280, device: "tablet" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); shown = key();
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = visitHtml() || screen(); if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true }); shown = key();
   const tl = $("#till"); applyRoot(tl, OWN); tl.innerHTML = till();
 }
 let shown = ""; const key = (): string => { const a = Q.current(); return `${a?.id ?? ""}:${a?.state ?? ""}`; };
@@ -71,6 +76,7 @@ function scan(): void {
   window.setTimeout(() => { Q.answered(a.id, S.fail ? { ok: false } : { ok: true, amount: a.amount }); LOG.emit("PaymentStatusChanged", { payment_id: pay, to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); KIT.press(S.fail ? "error" : "confirm"); draw(); }, reducedMotion() ? 300 : 1800);
 }
 function act(a: string): void {
+  if (VE.act(a)) return;
   const [k = "", v = ""] = a.split(":");
   if (k === "type") { typing = true; typed = ""; note = ""; } else if (k === "key") { typed = qsKey(typed, v); note = ""; KIT.press("key"); }
   else if (k === "show") { const r = Q.ask(Number(typed), "customer"); if (r.ok) { typing = false; typed = ""; } else { note = r.why === "qs_why_amount" ? "qs_why_amount" : "qs_offline"; KIT.press("error"); } }
@@ -80,18 +86,19 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "country", "dark", "lang", "turn"], S, OWN, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, OWN.t("no_events"));
-  stateButtons($("#stateButtons"), ["welcome", "typing", "nothing_typed", "code", "paying", "paid", "failed", "ask_the_counter", "offline"], (k) => {
-    Q = new LiveQrStand(now, rand, () => S.online); over(); S.online = true; if (k === "typing" || k === "nothing_typed") { typing = true; typed = k === "typing" ? "4500" : ""; if (!typed) note = "qs_why_amount"; }
+  stateButtons($("#stateButtons"), ["welcome", "typing", "nothing_typed", "code", "paying", "paid", "failed", "ask_the_counter", "offline", "still-there", "welcome-screen"], (k) => {
+    VE.state = "live";     Q = new LiveQrStand(now, rand, () => S.online); over(); S.online = true; if (k === "typing" || k === "nothing_typed") { typing = true; typed = k === "typing" ? "4500" : ""; if (!typed) note = "qs_why_amount"; }
     if (["code", "paying", "paid", "failed", "ask_the_counter"].includes(k)) { const id = Q.ask(4_500).id!; if (k !== "code") Q.opened(Q.current()!.code); if (k === "paid") Q.answered(id, { ok: true, amount: 4_500 }); if (k === "failed") Q.answered(id, { ok: false }); if (k === "ask_the_counter") Q.answered(id, { ok: true, amount: 4_000 }); }
-    if (k === "offline") S.online = false; panel(); draw(); });
+    if (k === "still-there") typing = true; if (k === "still-there" || k === "welcome-screen") VE.show(k === "still-there" ? "ask" : "welcome"); if (k === "offline") S.online = false; panel(); draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); draw();
-  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("click", (e) => { if (Date.now() - WOKE < 600 && (e.target as HTMLElement).closest("#screen")) { WOKE = 0; return; } const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons, #till")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["in"] === "qslang") { visit = el.value === S.lang ? "" : el.value; draw(); } });
   document.addEventListener("keydown", (e) => { if (typing && !Q.current() && (/^\d$/.test(e.key) || e.key === "Backspace")) { act(`key:${e.key === "Backspace" ? "back" : e.key}`); e.preventDefault(); return; } DEV.key(e); });
   $("#panel").addEventListener("change", (e) => { if (DEV.change(e.target as HTMLElement)) return; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); visit = ""; draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const a = Q.current(), el = document.getElementById("qsleft"); if (el && a) el.textContent = t("qs_left", { t: left(a) }); if (key() !== shown) { if (!a) over(); draw(); } }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const a = Q.current(), el = document.getElementById("qsleft"); if (el && a) el.textContent = t("qs_left", { t: left(a) }); if (key() !== shown) { if (!a) over(); draw(); } VE.tick(); }, 400);
   REFIT = fitRig($("#rig"), 720); turnNow();
 }
 main();

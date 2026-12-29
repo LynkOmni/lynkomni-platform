@@ -11,7 +11,7 @@ APPS = ("merchant-phone", "owner-web")
 ACCOUNT = "account-site"        # its later part: learning, wallet, cards, names, picture and ideas
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 # Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
-OTHERS = {"booking-page": ("bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
+OTHERS = {"booking-page": ("bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, cabOpen, mpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
 CHAT = ("account-site",)      # its later part is LynkAssist's chat (LynkRian), reached through ts/src/later.ts as well
 LATER = ("riandemo", "rianview", "officeview", "workview", "portlive", "deskdemo", "marketdesk")
 

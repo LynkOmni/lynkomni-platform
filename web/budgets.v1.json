@@ -554,8 +554,8 @@
   "qr-stand": {
    "first_tap": "#screen [data-act=\"type\"]",
    "root": "#screen",
-   "file_kb": 2050,
-   "file_kb_reason": "Raised from 1690 to 2050 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+   "file_kb": 2060,
+   "file_kb_reason": "Raised from 2050 to 2060 KB on 29 December 2026 (lane M5): joined with merge train 16, and a forgotten visit ends by itself on the stand. First-screen and tap limits did not rise."
   }
  }
 }

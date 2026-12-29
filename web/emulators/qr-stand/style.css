@@ -11,8 +11,8 @@
 .qs .qsum { font: 700 34px/1.2 var(--font-heading); font-feature-settings: var(--font-feature-tabular); }
 .qs .qsqr { inline-size: min(230px, 80%); padding: 10px; background: var(--device-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); color: var(--on-device-paper); } .qs .qsqr svg { inline-size: 100%; block-size: auto; display: block; } .qs .qr-bg { fill: var(--device-paper); }
 .qs .qkeys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: min(280px, 100%); }
-.qs button { min-block-size: 48px; padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 17px var(--font-body); cursor: pointer; }
-.qs button.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .qs button:disabled { opacity: .5; cursor: not-allowed; }
+:is(.qs, .ve-ask, .ve-welcome) button { min-block-size: 48px; padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 17px var(--font-body); cursor: pointer; }
+:is(.qs, .ve-ask, .ve-welcome) button.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } :is(.qs, .ve-ask, .ve-welcome) button:disabled { opacity: .5; cursor: not-allowed; }
 .qsscreen :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .qs .bigcheck { inline-size: 72px; block-size: 72px; padding: 16px; box-sizing: border-box; border-radius: 50%; background: var(--status-success-bg); color: var(--status-success-text); } .qs .bigmark { inline-size: 56px; block-size: 56px; color: var(--brand-ink); }
 .ic { display: inline-flex; inline-size: 20px; block-size: 20px; flex: none; } .ic svg { inline-size: 100%; block-size: 100%; display: block; } .bigcheck .ic, .bigmark .ic { inline-size: 100%; block-size: 100%; } .chip .ic { inline-size: 12px; block-size: 12px; }
