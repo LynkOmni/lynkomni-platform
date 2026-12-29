@@ -2,12 +2,14 @@
 
 | Error | Status | What to do |
 |---|---|---|
+| address_blocked | 403 | This address is blocked. The app's owner can take it off the list. |
 | agent_day | 429 | This agent used all its calls for today. |
 | agent_only | 403 | This key belongs to an AI agent. Use it only at the agents' door. |
 | agent_stopped | 403 | Agents are stopped. |
 | agent_waits | 429 | Too many changes wait for your yes. Answer those first. |
 | app_stopped | 403 | The app is stopped. Its owner can switch it on. |
 | bad_key | 401 | The key is not known. Copy the whole key again. |
+| body_too_big | 413 | The body is too big or nested too deep. Send less in one request. |
 | cap_reached | 402 | Your monthly limit is reached. Raise it or wait for next month. |
 | coming_soon | 503 | Coming to your country soon. |
 | day_used_up | 429 | The calls of today are used up. They start again at midnight UTC. |

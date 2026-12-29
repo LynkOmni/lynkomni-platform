@@ -147,6 +147,7 @@ class Emulators(unittest.TestCase):
         self.assertNotIn("end-to-end", txt)
 
     @unittest.skipUnless(shutil.which("node") and shutil.which("tsc"), "node and tsc are needed to rebuild")
+    @unittest.skipIf(os.environ.get("LYNK_PAGES_CHECKED") == "typescript", "GitHub's TypeScript job builds every page and compares it; half an hour once is enough")
     def test_built_files_are_up_to_date(self):
         r = subprocess.run(["node", os.path.join(ROOT, "web", "build.mjs"), "--check"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
