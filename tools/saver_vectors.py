@@ -118,7 +118,52 @@ def clocks():
             look = k.look(day)
             acts.append({"act": act, "charged": k.charged, "look": {a: (v.isoformat() if hasattr(v, "isoformat") else v) for a, v in look.items()}})
         out.append({"prices": {f: plans[f] for f in fams}, "acts": acts})
-    return {"about": "Shared cases for LynkSaver over time (tools/saver_vectors.py)", "deals": rules(), "includes": includes(), "clocks": out}
+    return {"about": "Shared cases for LynkSaver over time (tools/saver_vectors.py)", "deals": rules(), "includes": includes(), "clocks": out, "groups": groups()}
+
+
+def groups():
+    """Companies of one owner that join and leave: what is billed and what is shown on each day. The first company keeps its plain plan names."""
+    from datetime import date, timedelta
+    from core.plan_clock import PlanClock
+    r, out, plans = random.Random(23), [], plan_items()
+    for n in range(24):
+        fams = sorted({*r.sample(sorted(plans), 5), "lynkpos", "lynkrewards"})
+        day, acts = date(2027, r.randint(1, 12), r.randint(1, 28)), []
+        new = lambda: PlanClock({f: plans[f] for f in fams}, b.PLAN_DEALS, includes=b.INCLUDES)
+        k, inside = new(), []
+        for i in range(16):
+            day += timedelta(days=r.choice([0, 1, 5, 17, 31]))
+            k.run(day)
+            x = r.random()
+            free = [f for f in fams if f not in k.plans]
+            if x < .3 and len(inside) < 6:
+                c, held, start = f"c{i}", [], day - timedelta(days=r.choice([0, 3, 20]))
+                o = new()
+                for f in r.sample(fams, r.randint(1, 3)):
+                    t, every = r.choice(sorted(plans[f])), r.choice(["month", "month", "year"])
+                    o.buy(start, f, t, every)
+                    held.append([f, t, every])
+                k.join(day, o.named(c))
+                inside.append(c)
+                act = ["join", c, start.isoformat(), held]
+            elif x < .45 and inside:
+                c = inside.pop(r.randrange(len(inside)))
+                k.leave(day, c)
+                act = ["leave", c]
+            elif x < .8 and free:
+                f = r.choice(free)
+                t, every = r.choice(sorted(plans[f])), r.choice(["month", "year"])
+                k.buy(day, f, t, every)
+                act = ["buy", f, t, every]
+            elif x < .9 and k.plans:
+                f = r.choice(sorted(k.plans))
+                k.give_back(day, f)
+                act = ["give_back", f]
+            else:
+                act = ["wait"]
+            acts.append({"day": day.isoformat(), "act": act, "charged": k.charged, "look": {a: (v.isoformat() if hasattr(v, "isoformat") else v) for a, v in k.look(day).items()}})
+        out.append({"prices": {f: plans[f] for f in fams}, "acts": acts})
+    return out
 
 
 def tool_cases():
