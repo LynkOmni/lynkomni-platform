@@ -75,6 +75,10 @@ class QueryJoin:
         s.q.google.connect(business, s._people(business).get(person, ("", ""))[1], site, consent, ref)
 
     # ---- without signing in
+    def report(s, code, now=None):
+        """The page of a link that shows the newest report (services/query_show.py); None once it has ended."""
+        return s.q.show.page(code, now)
+
     def public(s, method, path, headers, body=b"", now=None):
         """The one public route for customers' websites and servers (services/query_public.py): status, headers, body."""
         from services import query_public

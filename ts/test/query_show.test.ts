@@ -1,0 +1,27 @@
+/** A report in the business's own look, and the link that always shows the newest one. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { QUERY_REG } from "../src/query.generated.js";
+import { LiveQuery } from "../src/querylive.js";
+import { qsWorld } from "../src/querysample.js";
+import { QueryView } from "../src/queryview.js";
+import { toPrintHtml } from "../src/outputs.js";
+
+const W = JSON.parse(readFileSync(new URL("../../../web/query/strings.en.json", import.meta.url), "utf8")) as Record<string, string>;
+const make = (): { v: QueryView; w: ReturnType<typeof qsWorld> } => { const w = qsWorld(1_798_200_000); return { w, v: new QueryView({ t: (k, g) => Object.entries(g ?? {}).reduce((s, [a, b]) => s.split(`{${a}}`).join(String(b)), W[k] ?? k), num: (n) => n.toLocaleString("en"), money: (n) => `$${n / 100}`, day: (d) => d, lang: () => "fr", month: (m) => `M${m}`, land: (x) => x, tongue: (x) => x }, w) }; };
+test("a report carries the logo and colour on the screen and on paper, and neither when there is none", () => {
+  const { v, w } = make(); v.act("go:report"); const h = v.draw(); assert.match(h, /<img class="qv-logo" src="data:image\/png;base64,/); assert.match(h, /--qv-l:#[0-9A-F]{6};--qv-d:#[0-9A-F]{6}/);
+  const p = toPrintHtml(v.doc("en", "ltr")!); assert.match(p, /<img class="mark"/); assert.match(p, /border-block-start: 4pt solid #/);
+  w.look = { logo: "https://elsewhere.example/a.png", colour: null }; const n = v.draw(); assert.ok(!n.includes("qv-logo") && !n.includes("elsewhere") && !n.includes("--qv-l")); assert.ok(!toPrintHtml(v.doc("en", "ltr")!).includes("<img"));
+});
+test("a link is made and ended by who may, never offline, and its code shows once", () => {
+  const { v, w } = make(), q = w.live; v.act("go:report"); assert.ok(v.draw().includes(W["qy_nl_do"]!)); v.f["rpfor"] = "Hill Hotel"; v.act("shownew"); let h = v.draw(); assert.ok(h.includes(`https://${QUERY_REG.shows.address}sample-code`)); assert.equal(w.shows!.length, 2);
+  v.act("part:health"); h = v.draw(); assert.ok(!h.includes("sample-code"), "gone with the next step"); const id = w.shows![1]!.id; v.act("go:report"); v.act(`showend:${id}`); assert.equal(w.shows!.length, 1); assert.deepEqual(q.changes.at(-1)!.kind, "show_out"); assert.deepEqual(q.changes.at(-1)!.data, { id });
+  q.online = false; assert.deepEqual(q.show("Ama", w.site, { name: "", note: "", parts: ["health"], lang: "en" }), { ok: false, why: "offline" }); q.online = true; assert.equal(q.show("Ama", w.site, { name: "", note: "", parts: [], lang: "en" }).ok, false);
+  const asked: unknown[] = [], l = new LiveQuery("Ama", "max", () => 1, { show: (s, x) => { asked.push([s, x]); return ""; } }); assert.deepEqual(l.show("Ama", "a.example", { name: "n", note: "", parts: ["health"], lang: "fr" }), { ok: true, code: "" }); assert.equal(asked.length, 1); assert.deepEqual(l.show("Nobody", "a.example", { name: "", note: "", parts: ["health"], lang: "en" }).ok, false);
+});
+test("whoever opens the link sees the report and when it ends, and a plain word once it has ended", () => {
+  const { v, w } = make(); v.page = "shown"; const h = v.draw(); for (const x of ["Hill Hotel", "79/100", w.shown!.until]) assert.ok(h.includes(x), x); assert.ok(!h.includes("data-qy="), "nothing to press leads into the business"); assert.equal(v.doc("en", "ltr")!.sections.length, 3);
+  w.shown = null; assert.ok(v.draw().includes(W["qy_gs_end"]!)); assert.equal(v.doc("en", "ltr"), null);
+});

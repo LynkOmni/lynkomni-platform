@@ -3713,6 +3713,17 @@
   "quiet_days": 10,
   "rule": "A business's own figures from Google's search console come in only after the owner agreed on Google's own page, only for a proven website that this Google account may read, and serve that business alone: never pooled, not even as totals. Each day is read once, when Google says it is final, the newest first and then back to history_days; of each day the rows_a_day most shown rows. A search that could name a person is not kept. A fall is never worked out over days that were not read. When the key is refused the old figures stay with their days, and the owner is told once."
  },
+ "shows": {
+  "days": 90,
+  "most": 50,
+  "name_max": 80,
+  "note_max": 1000,
+  "fresh_hours": 6,
+  "logo_sizes": [256, 128, 512, 64],
+  "logo_bytes": 200000,
+  "address": "app.lynkomni.com/search-research/report#",
+  "rule": "A link that always shows the newest report of one website to whoever holds it, without signing in. Only an owner or a manager makes and ends it; it ends by itself after days. The code stands after the # of the address, is shown once and is kept only as a digest. Only the finished lines of the chosen parts leave the cloud. Nobody who looks is counted, named or written down. The logo and colour are the business's own, from its Brand look page."
+ },
  "guests": {
   "days": 7,
   "most": 20,

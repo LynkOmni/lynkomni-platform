@@ -9,7 +9,7 @@ export interface DocTable { head: readonly string[]; rows: readonly (readonly Do
 /** A cell: the text people read, and for an amount its whole minor units and the number of decimals (for spreadsheets). */
 export type DocCell = string | { text: string; minor: number; decimals: number };
 export interface DocSection { heading: string; table?: DocTable; lines?: readonly string[] }
-export interface OutDoc { title: string; about: readonly string[]; sections: readonly DocSection[]; lang: string; dir: "ltr" | "rtl"; file: string }
+export interface OutDoc { title: string; about: readonly string[]; sections: readonly DocSection[]; lang: string; dir: "ltr" | "rtl"; file: string; /** The business's own logo (a picture inside the page) and colour on print and PDF, where its look applies. */ mark?: { logo: string | null; colour: string | null } }
 export const OUTPUT_KINDS = ["print", "pdf", "docx", "xlsx", "csv"] as const;
 export type OutputKind = typeof OUTPUT_KINDS[number];
 
@@ -43,7 +43,8 @@ body { font: 11pt/1.4 var(--font-body, sans-serif); color: #000; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 4pt; } h2 { font-size: 12pt; margin: 14pt 0 6pt; break-after: avoid; } .about { margin: 0; color: #333; }
 table { border-collapse: collapse; inline-size: 100%; } thead { display: table-header-group; } tr { break-inside: avoid; }
 th, td { text-align: start; padding: 4pt 6pt; border-block-end: 0.5pt solid #999; } th { font-weight: 700; } .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-</style></head><body><h1>${outXml(d.title)}</h1>${d.about.map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}</body></html>`;
+${d.mark?.colour && /^#[0-9a-f]{6}$/i.test(d.mark.colour) ? `body { border-block-start: 4pt solid ${d.mark.colour}; padding-block-start: 8pt; }\n` : ""}.mark { display: block; max-block-size: 48pt; max-inline-size: 160pt; margin: 0 0 8pt; }
+</style></head><body>${d.mark?.logo?.startsWith("data:image/") ? `<img class="mark" alt="" src="${outXml(d.mark.logo)}">` : ""}<h1>${outXml(d.title)}</h1>${d.about.map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}</body></html>`;
 }
 
 // ---- a plain zip (stored, no compression) -------------------------------------------------------------------------------------

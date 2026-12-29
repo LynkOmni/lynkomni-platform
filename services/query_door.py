@@ -59,6 +59,7 @@ class QueryDoor:
             elif kind == "log_key": more = {"key": s.q.logs.make_key(me.owner, me.role, me.name, site, t)}
             elif kind == "everything": more = {"ticket": s.q.leave.ticket(me.owner, me.role, site, t)}
             elif kind == "invite": more = {"invite": {"client": d["client"], "code": s.q.guests.invite(me.owner, me.role, me.name, d["client"], t)}}
+            elif kind == "show": more = {"show": s.q.show.make(me.owner, me.role, me.name, site, d, t)}
             elif kind == "page_list": more = {"list": s.q.see.page_list(me.owner, site)}
             elif kind == "table": more = {"table": s.q.see.table(me.owner, me.role, site, d["lines"], t)}
             elif kind == "pair": more = {"pair": s.q.see.pair(me.owner, me.role, site, d["mine"], d["other"])}

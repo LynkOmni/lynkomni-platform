@@ -1954,6 +1954,11 @@
       ]
      }
     },
+    "look": {
+     "logo": null,
+     "colour": null
+    },
+    "shows": [],
     "click_devices": {
      "phone": 31
     },
@@ -3740,6 +3745,11 @@
       ]
      }
     },
+    "look": {
+     "logo": null,
+     "colour": null
+    },
+    "shows": [],
     "click_devices": {
      "phone": 31
     },
@@ -4133,6 +4143,11 @@
      "doubt": []
     },
     "steps": null,
+    "look": {
+     "logo": null,
+     "colour": null
+    },
+    "shows": [],
     "click_devices": {},
     "path": null,
     "arrivals": null,

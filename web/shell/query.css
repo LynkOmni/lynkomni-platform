@@ -143,3 +143,7 @@
 .qv-chosen .qv-sub { color: var(--text-primary); }
 .qv-form > .qv-acts { align-items: center; }
 .qv-row > .qv-tick + .qv-main:has(+ strong) > b { flex-basis: 30%; }
+/* a report in the business's own look */
+.qv-paper { border-block-start: 4px solid var(--qv-l, var(--border-subtle)); }
+.dark .qv-paper { border-block-start-color: var(--qv-d, var(--border-subtle)); }
+.qv-logo { display: block; max-block-size: 64px; max-inline-size: 200px; inline-size: auto; block-size: auto; background: #fff; border-radius: var(--radius-small); }

@@ -28,10 +28,10 @@ COSTS = {"high": 5, "medium": 2, "low": 1}                      # what a finding
 SECONDS, MEMORY_MB, LISTS, SAME_PATH = 60, 512, 10, 20
 
 
-def node(job, seconds=SECONDS, memory=MEMORY_MB):
+def node(job, seconds=SECONDS, memory=MEMORY_MB, program=WORKER):
     """One job for the reader. None when it broke or took too long."""
     try:
-        r = subprocess.run([shutil.which("node") or "node", f"--max-old-space-size={memory}", WORKER], input=json.dumps(job).encode("utf-8", "replace"), capture_output=True, timeout=seconds, env={"PATH": os.defpath})
+        r = subprocess.run([shutil.which("node") or "node", f"--max-old-space-size={memory}", program], input=json.dumps(job).encode("utf-8", "replace"), capture_output=True, timeout=seconds, env={"PATH": os.defpath})
         return json.loads(r.stdout) if r.returncode == 0 else None
     except (subprocess.TimeoutExpired, OSError, ValueError):
         return None
