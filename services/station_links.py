@@ -15,7 +15,7 @@ from services import station_partners as P
 from services.improvements import Table
 from services.station_cloud import StationRefused
 
-SANDBOX = {"pay_at_pump": P.SandboxPumpPayment, "charge_roaming": P.SandboxChargeRoaming, "plug_and_charge": P.SandboxPlugAndCharge, "fleet_cards": P.SandboxFleetCards, "fuel_suppliers": P.SandboxFuelSuppliers}
+PARTS = {"pay_at_pump": P.SandboxPumpPayment, "charge_roaming": P.SandboxChargeRoaming, "plug_and_charge": P.SandboxPlugAndCharge, "fleet_cards": P.SandboxFleetCards, "fuel_suppliers": P.SandboxFuelSuppliers}
 
 PART = {"fleet_card": "fleet_cards", "roaming": "charge_roaming", "plug_and_charge": "plug_and_charge"}
 
@@ -23,7 +23,7 @@ PART = {"fleet_card": "fleet_cards", "roaming": "charge_roaming", "plug_and_char
 class StationLinks:
     def __init__(s, cloud, partners=None, enabled=enabled, now=time.time):
         s.c, s.on, s.now = cloud, enabled, now
-        s.with_ = {**{k: v() for k, v in SANDBOX.items()}, **(partners or {})}; s.orders = Table(cloud.db, "station_orders"); s.taken = Table(cloud.db, "station_taken")
+        s.with_ = {**{k: v() for k, v in PARTS.items()}, **(partners or {})}; s.orders = Table(cloud.db, "station_orders"); s.taken = Table(cloud.db, "station_taken")
 
     def open(s, m, part):
         """Whether this part works in the business's country."""
