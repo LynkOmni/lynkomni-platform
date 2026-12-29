@@ -8,11 +8,13 @@ import type { OutPart } from "../src/bookout.js";
 import type { RoomPart } from "../src/bookroom.js";
 
 const T0 = Date.parse("2027-03-01T08:00:00Z") / 1000, D = 86400;   // a Monday, 10:00 in Kigali
+/** The service's earlier part, inside its full page (ts/src/offerview.ts). */
+const older = (p: unknown): unknown => (p as { part?: unknown }).part ?? p;
 function make() {
   let t = T0, net = true, n = 0; const w = (k: string, v: Record<string, string | number> = {}): string => `${k}(${Object.values(v).join()})`, look = { t: w, esc: (s: string) => s, icon: () => "", lang: "en", locale: "en", money: (x: number) => `$${(x / 100).toFixed(2)}`, num: (x: number) => String(x) } as unknown as BcLook;
   const H = mpOpen({ look: () => look, me: "me", by: "op", online: () => net, now: () => t, zone: () => "Africa/Kigali", currency: () => "USD", unit: () => 100, code: () => `C${++n}` });
-  const pay = (a = "pay"): number => { const r = H.act(a); if (r?.do !== "pay") throw new Error(H.part().S.why || JSON.stringify(r)); assert.ok(H.part().paid(r.order, r.amount, "p")); assert.equal(H.part().paid(r.order, r.amount, "p"), false); return r.amount; };
-  return { H, O: H.part("tour") as unknown as OutPart, C: H.part("appointment") as unknown as CarePart, R: H.part("space") as unknown as RoomPart, go: (s: number): void => { t = s; }, off: (x: boolean): void => { net = !x; }, pay };
+  const pay = (a = "pay"): number => { const r = H.act(a); if (r?.do !== "pay") throw new Error((older(H.part()) as { S: { why: string } }).S.why || JSON.stringify(r)); assert.ok(H.part().paid(r.order, r.amount, "p")); assert.equal(H.part().paid(r.order, r.amount, "p"), false); return r.amount; };
+  return { H, O: older(H.part("tour")) as OutPart, C: older(H.part("appointment")) as CarePart, R: older(H.part("space")) as RoomPart, go: (s: number): void => { t = s; }, off: (x: boolean): void => { net = !x; }, pay };
 }
 test("a sight pass: each sight on a day it is open, and what is closed is not paid", () => {
   const { H, O, pay, off } = make(); H.start("tour"); H.act("pass"); assert.equal(O.S.day, "2027-03-02"); assert.ok(!H.html().includes("bc_z_off(Sea"));   // Tuesday and Wednesday: four of the five, the art house is shut on Tuesday, and a day has two sights
@@ -44,8 +46,8 @@ test("a monthly plan pays by the day, and next month only after a yes", () => {
   assert.equal(C.next_bill(), 3500); H.act("planpause"); assert.equal(C.next_bill(), 2683); H.act("planend"); assert.equal(C.next_bill(), 0); assert.ok(H.html().includes("bc_z_ended(Wed, Mar 31)")); H.act("plankeep"); assert.equal(C.next_bill(), 2683); assert.equal(H.act("buyplan"), null);   // April: 23 of 30 days
 });
 test("a recording only for who booked, a certificate by the lessons, and a room without steps when the lift is broken", () => {
-  const { H, C, R } = make(); C.sample("klass_record"); H.now = "class"; assert.ok(H.html().includes("bc_z_minutes(0,20)") && H.html().includes("bc_z_minutes(26,60)")); H.act("back"); assert.equal(C.S.at, "order"); H.order(C.S.id)!.state = "cancelled"; H.act("record"); assert.ok(!H.html().includes("bc_z_minutes"));
-  C.sample("klass_cert"); assert.ok(H.html().includes("bc_z_lessons(9,10)")); C.sample("klass_cert_not"); assert.ok(H.html().includes("bc_z_missed(5)"));   // two lessons were before this guest joined
-  R.sample("room_broken"); H.now = "space"; const o = H.order(R.S.id)!, code = o.codes[0]!.code; assert.ok(H.html().includes("bc_z_lift(Garden Studio)")); H.act("choose:room"); const m = R.more.get(o.id)!; assert.deepEqual([m.of, o.title], ["studio", "Garden Studio"]); assert.ok(R.P.isFree("loft", m.from, m.to) && !R.P.isFree("studio", m.from, m.to)); assert.equal(R.D.in(code, "loft", m.from), false); assert.ok(R.D.in(code, "studio", m.from));
-  R.sample("room_broken"); assert.equal(H.order(R.S.id)!.state, "booked");
+  const { H, C, R } = make(); H.part("class").sample("klass_record"); H.now = "class"; assert.ok(H.html().includes("bc_z_minutes(0,20)") && H.html().includes("bc_z_minutes(26,60)")); H.act("back"); assert.equal(C.S.at, "order"); H.order(C.S.id)!.state = "cancelled"; H.act("record"); assert.ok(!H.html().includes("bc_z_minutes"));
+  H.part("class").sample("klass_cert"); assert.ok(H.html().includes("bc_z_lessons(9,10)")); H.part("class").sample("klass_cert_not"); assert.ok(H.html().includes("bc_z_missed(5)"));   // two lessons were before this guest joined
+  H.part("space").sample("room_broken"); H.now = "space"; const o = H.order(R.S.id)!, code = o.codes[0]!.code; assert.ok(H.html().includes("bc_z_lift(Garden Studio)")); H.act("choose:room"); const m = R.more.get(o.id)!; assert.deepEqual([m.of, o.title], ["studio", "Garden Studio"]); assert.ok(R.P.isFree("loft", m.from, m.to) && !R.P.isFree("studio", m.from, m.to)); assert.equal(R.D.in(code, "loft", m.from), false); assert.ok(R.D.in(code, "studio", m.from));
+  H.part("space").sample("room_broken"); assert.equal(H.order(R.S.id)!.state, "booked");
 });

@@ -6,13 +6,15 @@ import { mpOpen } from "../src/bookhub.js";
 import type { ShowPart } from "../src/bookshow.js";
 
 const T0 = Date.parse("2027-03-01T08:00:00Z") / 1000;
+/** The service's earlier part, inside its full page (ts/src/offerview.ts). */
+const older = (p: unknown): unknown => (p as { part?: unknown }).part ?? p;
 function make() {
   let t = T0, net = true, n = 0; const w = (k: string, v: Record<string, string | number> = {}): string => `${k}(${Object.values(v).join()})`, look = { t: w, esc: (s: string) => s, icon: () => "", lang: "en", locale: "en", money: (x: number) => `$${(x / 100).toFixed(2)}`, num: (x: number) => String(x) } as unknown as BcLook;
-  const H = mpOpen({ look: () => look, me: "me", by: "op", online: () => net, now: () => t, zone: () => "Africa/Kigali", currency: () => "USD", unit: () => 100, code: () => `C${++n}` }), P = H.part("event") as unknown as ShowPart;
+  const H = mpOpen({ look: () => look, me: "me", by: "op", online: () => net, now: () => t, zone: () => "Africa/Kigali", currency: () => "USD", unit: () => 100, code: () => `C${++n}` }), P = older(H.part("event")) as ShowPart;
   return { H, P, go: (s: number): void => { t = s; }, off: (x: boolean): void => { net = !x; }, buy: (): string => { const r = H.act("pay"); if (r?.do !== "pay") throw new Error(P.S.why); assert.ok(P.paid(r.order, r.amount, "p")); return r.order; } };
 }
 test("an event: the price that was seen, one limit for each person, wheelchair places apart and adults only", () => {
-  const { H, P, off, buy } = make(); H.start("event"); assert.ok(H.has("cinema") && !H.has("hotel")); assert.ok(H.html().includes("bc_e_left(140)")); H.act("one:concert"); assert.ok(H.html().includes("bc_e_chairs(10)")); off(true); assert.equal(H.act("pay"), null); assert.ok(H.html().includes("bc_offline")); off(false);
+  const { H, P, off, buy } = make(); H.start("event"); assert.ok(H.has("cinema") && !H.has("flight")); assert.ok(H.html().includes("bc_e_left(140)")); H.act("one:concert"); assert.ok(H.html().includes("bc_e_chairs(10)")); off(true); assert.equal(H.act("pay"), null); assert.ok(H.html().includes("bc_offline")); off(false);
   H.act("sec:S"); H.input("n", "4"); const a = H.act("pay"); assert.deepEqual(a, { do: "pay", order: P.S.id, amount: 7200 }); assert.ok(H.html().includes("bc_held(10)")); assert.ok(P.paid(P.S.id, 7200, "p1")); assert.equal(P.paid(P.S.id, 7200, "p1"), false); assert.equal(H.order(P.S.id)!.codes.length, 4); assert.ok(H.trips().includes("Harbour Concert"));   // 4 x 18.00
   H.start("event"); H.act("one:concert"); H.input("n", "1"); assert.equal(H.act("pay"), null); assert.equal(P.S.why, "bc_e_w_limit"); H.act("one:late"); H.act("pay"); assert.equal(P.S.why, "bc_e_w_adult"); H.input("adult", "", true); buy(); assert.equal(H.order(P.S.id)!.total, 2400);
   // the first 40 standing places cost 18.00: with 38 taken, two at 18.00 and one at 24.00

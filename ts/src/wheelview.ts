@@ -22,8 +22,8 @@ const WV_WHY: Record<string, string> = { full: "bo_why_full", too_young: "bc_c_w
 const WV_SORT: Record<WsSort, string> = { best: "bc_o_best", price: "bc_o_price", score: "bc_o_stars", size: "bc_wh_o_size", near: "bc_wh_o_near" };
 
 export class WheelPart extends ShopPart<WvState> {
-  S: WvState; W: LiveWheels; private cur = "";
-  constructor(protected override h: WvHost) { super(h, ["car"]); this.S = this.fresh(); this.W = this.fleet(); }
+  S: WvState; private made1: LiveWheels | null = null; /** Built when a page first needs it. */ get W(): LiveWheels { return (this.made1 ??= this.fleet()); } private cur = "";
+  constructor(protected override h: WvHost) { super(h, ["car"]); this.S = this.fresh(); }
   /** Paid at the desk or later: the company's own bill knows it too. */
   override paid(id: string, n: number, ref: string): boolean { const ok = super.paid(id, n, ref); if (ok) this.W.settle(id); return ok; }
   protected get O(): LiveShopOrders { return this.W.O; }
@@ -47,7 +47,7 @@ export class WheelPart extends ShopPart<WvState> {
     add("green", "Green Drive", 95, 64, [["gd-air", "Airport", "terminal", 150, air, 6, 22, true], ["gd-mid", "Central", "town", 300, [-1_286_900, 36_818_800], 7, 21, true]], { km: null, deposit: 100, excess: 500, full: 10, glass: 3, there: true, later: true, quick: true, free_h: 24 }, [["small", "Volt Mini", 4, 5, 1, "automatic", "electric", 33, 2, "car-electric"], ["family", "Volt Tour", 5, 5, 2, "automatic", "electric", 46, 2, "car-electric"], ["suv", "Volt Cross", 5, 5, 3, "automatic", "electric", 64, 1, "car-electric"]], ex([...usual.slice(0, 4), ["charge_card", 0, "stay", 0, 1], ["deliver", 10, "stay", 10, 1]]));
     return W;
   }
-  start(_svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.O.orders.length) this.W = this.fleet(); const was = this.S; this.S = this.fresh(); this.S.ask = { ...was.ask }; if (day && day > this.today()) { const n = Math.max(0, Math.round((Date.parse(was.ask.until) - Date.parse(was.ask.day)) / 86_400_000)); this.S.ask.day = day; this.S.ask.until = bkDay(day, n); } if (this.S.ask.day <= this.today()) Object.assign(this.S.ask, { day: bkDay(this.today(), 1), until: bkDay(this.today(), 4) }); }
+  start(_svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.made1?.O.orders.length) this.made1 = null; const was = this.S; this.S = this.fresh(); this.S.ask = { ...was.ask }; if (day && day > this.today()) { const n = Math.max(0, Math.round((Date.parse(was.ask.until) - Date.parse(was.ask.day)) / 86_400_000)); this.S.ask.day = day; this.S.ask.until = bkDay(day, n); } if (this.S.ask.day <= this.today()) Object.assign(this.S.ask, { day: bkDay(this.today(), 1), until: bkDay(this.today(), 4) }); }
   /** The order a rental belongs to, for the part that draws what happens around it. */
   orderOf(shop: string, rental: string): string | null { for (const [id, r] of this.W.rides) if (r.shop === shop && r.rental === rental) return id; return null; }
   get shops(): WsShop[] { return this.W.shops; }

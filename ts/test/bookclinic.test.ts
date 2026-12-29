@@ -7,11 +7,13 @@ import type { BcLook } from "../src/bookcust.js";
 import { mpOpen } from "../src/bookhub.js";
 
 const T0 = Date.parse("2027-03-01T08:00:00Z") / 1000;   // a Monday, 10:00 in Kigali
+/** The service's earlier part, inside its full page (ts/src/offerview.ts). */
+const older = (p: unknown): unknown => (p as { part?: unknown }).part ?? p;
 function make() {
   let t = T0, n = 0; const w = (k: string, v: Record<string, string | number> = {}): string => `${k}(${Object.values(v).join()})`, look = { t: w, esc: (s: string) => s, icon: () => "", lang: "en", locale: "en", money: (x: number) => `$${(x / 100).toFixed(2)}`, num: (x: number) => String(x) } as unknown as BcLook;
   const H = mpOpen({ look: () => look, me: "me", by: "op", online: () => true, now: () => t, zone: () => "Africa/Kigali", currency: () => "USD", unit: () => 100, code: () => `C${++n}` });
-  const buy = (): string => { const r = H.act("pay"); if (r?.do !== "pay") throw new Error(H.part().S.why || JSON.stringify(r)); assert.ok(H.part().paid(r.order, r.amount, "p")); return r.order; };
-  return { H, C: H.part("appointment") as unknown as CarePart, go: (s: number): void => { t = s; }, buy, open: (id: string): string => { H.start("appointment", "2027-03-02"); H.act(`one:${id}`); return H.html(); } };
+  const buy = (): string => { const r = H.act("pay"); if (r?.do !== "pay") throw new Error((older(H.part()) as { S: { why: string } }).S.why || JSON.stringify(r)); assert.ok(H.part().paid(r.order, r.amount, "p")); return r.order; };
+  return { H, C: older(H.part("appointment")) as CarePart, go: (s: number): void => { t = s; }, buy, open: (id: string): string => { H.start("appointment", "2027-03-02"); H.act(`one:${id}`); return H.html(); } };
 }
 test("an office gives one place for each person, keeps some for the desk, and takes no money", () => {
   const { H, C, open } = make(), h = open("office"); assert.ok(h.includes("bc_q_desk(10)") && h.includes("mp:there") && !h.includes("mp:pay")); H.act("there"); const a = C.S.id; assert.equal(H.order(a)!.state, "booked"); assert.equal(H.order(a)!.paid, 0); assert.equal(C.Q.office.online, 1);

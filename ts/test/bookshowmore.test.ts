@@ -6,9 +6,11 @@ import { mpOpen } from "../src/bookhub.js";
 import type { ShowPart } from "../src/bookshow.js";
 
 const T0 = Date.parse("2027-03-01T08:00:00Z") / 1000, D = 86400;   // 10:00 in Kigali
+/** The service's earlier part, inside its full page (ts/src/offerview.ts). */
+const older = (p: unknown): unknown => (p as { part?: unknown }).part ?? p;
 function make() {
   let t = T0, net = true, n = 0; const w = (k: string, v: Record<string, string | number> = {}): string => `${k}(${Object.values(v).join()})`, look = { t: w, esc: (s: string) => s, icon: () => "", lang: "en", locale: "en", money: (x: number) => `$${(x / 100).toFixed(2)}`, num: (x: number) => String(x) } as unknown as BcLook;
-  const H = mpOpen({ look: () => look, me: "me", by: "op", online: () => net, now: () => t, zone: () => "Africa/Kigali", currency: () => "USD", unit: () => 100, code: () => `C${++n}` }), P = H.part("event") as unknown as ShowPart;
+  const H = mpOpen({ look: () => look, me: "me", by: "op", online: () => net, now: () => t, zone: () => "Africa/Kigali", currency: () => "USD", unit: () => 100, code: () => `C${++n}` }), P = older(H.part("event")) as ShowPart;
   return { H, P, go: (s: number): void => { t = s; }, off: (x: boolean): void => { net = !x; }, buy: (a: string): number => { const r = H.act(a); if (r?.do !== "pay") throw new Error(P.S.why); assert.ok(P.paid(r.order, r.amount, "p")); assert.equal(P.paid(r.order, r.amount, "p"), false); return r.amount; } };
 }
 test("a film pass: one film a day, given back in time, for its own person only", () => {

@@ -8,11 +8,13 @@ import type { OutPart } from "../src/bookout.js";
 import type { RoomPart } from "../src/bookroom.js";
 
 const T0 = Date.parse("2027-03-01T08:00:00Z") / 1000, D = 86400;   // a Monday, 10:00 in Kigali
+/** The service's earlier part, inside its full page (ts/src/offerview.ts). */
+const older = (p: unknown): unknown => (p as { part?: unknown }).part ?? p;
 function make() {
   let t = T0, net = true, n = 0; const w = (k: string, v: Record<string, string | number> = {}): string => `${k}(${Object.values(v).join()})`, look = { t: w, esc: (s: string) => s, icon: () => "", lang: "en", locale: "en", money: (x: number) => `$${(x / 100).toFixed(2)}`, num: (x: number) => String(x) } as unknown as BcLook;
   const H = mpOpen({ look: () => look, me: "me", by: "op", online: () => net, now: () => t, zone: () => "Africa/Kigali", currency: () => "USD", unit: () => 100, code: () => `C${++n}` });
-  const buy = (): string => { const r = H.act("pay"); if (r?.do !== "pay") throw new Error(H.part().S.why || JSON.stringify(r)); assert.ok(H.part().paid(r.order, r.amount, "p")); return r.order; };
-  return { H, O: H.part("tour") as unknown as OutPart, C: H.part("appointment") as unknown as CarePart, R: H.part("space") as unknown as RoomPart, go: (s: number): void => { t = s; }, off: (x: boolean): void => { net = !x; }, buy };
+  const buy = (): string => { const r = H.act("pay"); if (r?.do !== "pay") throw new Error((older(H.part()) as { S: { why: string } }).S.why || JSON.stringify(r)); assert.ok(H.part().paid(r.order, r.amount, "p")); return r.order; };
+  return { H, O: older(H.part("tour")) as OutPart, C: older(H.part("appointment")) as CarePart, R: older(H.part("space")) as RoomPart, go: (s: number): void => { t = s; }, off: (x: boolean): void => { net = !x; }, buy };
 }
 test("a tour: promised and hoped are apart, safety is asked first and not kept, and a dive leaves time before a flight", () => {
   const { H, O, buy, off } = make(); H.start("tour"); H.act("one:whales"); assert.ok(H.html().includes("bc_v_s_sea()") && H.html().includes("bc_v_h_whales() bc_v_hope()")); off(true); assert.equal(H.act("pay"), null); off(false); const a = buy(); assert.equal(H.order(a)!.paid, 6000); assert.equal(O.tours.get("whales")!.places.free(), 18);   // 2 x 30.00

@@ -29,8 +29,8 @@ const SL_WHY: Record<string, string> = { too_small: "bc_st_w_small", too_many_ro
 const SL_SORT: Record<StSort, string> = { best: "bc_o_best", price: "bc_o_price", score: "bc_o_stars", stars: "bc_st_o_stars", near: "bc_st_o_near" }, SL_INSURER = "Safe Travel Cover";
 
 export class SleepPart extends MpPart<SlState> {
-  S: SlState; E: LiveStays; M: LiveStayMore; private saved = new Set<string>(); private cur = "";
-  constructor(h: MpHost) { super(h, ["hotel", "accommodation"]); this.S = this.fresh("hotel"); this.E = this.shop(); this.M = this.more; }
+  S: SlState; private made1: LiveStays | null = null; /** Built when a page first needs them. */ get E(): LiveStays { return (this.made1 ??= this.shop()); } get M(): LiveStayMore { void this.E; return this.more; } private saved = new Set<string>(); private cur = "";
+  constructor(h: MpHost) { super(h, ["hotel", "accommodation"]); this.S = this.fresh("hotel"); }
   private more!: LiveStayMore; private daily = new Map<string, { booking: string; x: SmDay }>();
   private fresh(svc: SlState["svc"]): SlState {
     const day = bkDay(this.today(), 1); return { at: "list", id: "", why: "", did: "", open: "", svc, n: 2, day, nights: 2, rooms: 1, adults: 2, young: [], pets: false, where: "", flex: 0, sort: "best", filt: false, f: { most: 0, stars: 0, kind: "", score: 0, has: [], room: [], board: false, free: false, there: false, near: 0, saved: false }, picks: {}, extras: {}, wants: [], cover: null, how: "now", cmp: [], to: { day, nights: 1, index: 0, rate: "", adults: 1, extras: {}, wish: "quiet", people: 2 }, links: {}, code: "", off: null, gift: null, map: false, dayonly: false, g: { house: "", rooms: STAYS.groups.from_rooms, people: 20, kind: "wedding", meals: false, hall: false }, names: {}, line: 0, q: "", bad: false, said: { sort: "new", text: "", as: "" }, wrong: "not_clean", out: "", longer: 1 };
@@ -64,7 +64,7 @@ export class SleepPart extends MpPart<SlState> {
   orderOf(booking: string): { id: string; second: boolean } | null { for (const [id, d] of this.daily) if (d.booking === booking) return { id, second: false }; for (const o of this.E.orders) { const i = o.rooms.findIndex((r) => r.booking === booking); if (i >= 0) return { id: o.id, second: i > 0 }; } return null; }
   /** With one engine for all, My bookings lists the bookings themselves. */
   override coming(): MpOrder[] { return this.h.ticket ? [] : super.coming(); }
-  start(svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.E.orders.length) { this.E = this.shop(); this.M = this.more; } const was = this.S; this.S = this.fresh(svc === "accommodation" ? "accommodation" : "hotel"); if (was.day >= this.today()) Object.assign(this.S, { day: was.day, nights: was.nights, rooms: was.rooms, adults: was.adults, young: was.young, n: was.n, pets: was.pets }); if (day && day > this.today()) this.S.day = day; }
+  start(svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.made1?.orders.length) this.made1 = null; const was = this.S; this.S = this.fresh(svc === "accommodation" ? "accommodation" : "hotel"); if (was.day >= this.today()) Object.assign(this.S, { day: was.day, nights: was.nights, rooms: was.rooms, adults: was.adults, young: was.young, n: was.n, pets: was.pets }); if (day && day > this.today()) this.S.day = day; }
   /** Opens one house from a search or a card elsewhere on the page; false when it is not one of these. */
   house(id: string, day = ""): boolean { const h = this.E.house(id); if (!h) return false; if (day > this.today()) this.S.day = day; Object.assign(this.S, { at: "one", id, picks: {}, svc: SL_HOMES.includes(h.kind) ? "accommodation" : "hotel" }); return true; }
 
