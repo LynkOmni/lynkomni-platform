@@ -87,19 +87,21 @@
    "cash",
    "voucher",
    "store_credit",
-   "fleet_offline"
+   "account",
+   "basket"
   ],
   "confirmed_by_provider": [
    "card",
    "mobile_money",
    "wallet",
-   "fleet"
+   "fleet_card"
   ],
   "states": [
    "waiting",
    "paid",
    "failed"
-  ]
+  ],
+  "rule": "account: put on the station's own customer's account and invoiced. basket: paid as a line of the shop's own sale."
  },
  "prices": {
   "notice_max_days": 60,
@@ -161,7 +163,9 @@
    "out_of_order"
   ],
   "least_watts": 1380,
-  "idle_free_max_s": 3600
+  "idle_free_max_s": 3600,
+  "rule": "The price is shown before a charge starts and stays the price of that charge. The site's limit is never passed; every car gets its even part, and where there is not enough for all, the cars that got least so far go first, looked at again every quarter of an hour. LynkOmni never sets a charger's legal meter.",
+  "turn_s": 900
  },
  "fleet": {
   "limits": [
@@ -169,7 +173,8 @@
    "day",
    "month"
   ],
-  "odometer_max_jump": 2000
+  "odometer_max_jump": 2000,
+  "rule": "Limits hold at the pump. Without the internet the last known use counts, never more than the card's offline part; what two stations sold at the same time above a limit is shown afterwards as Please check, never taken back."
  },
  "cylinders": {
   "states": [
@@ -207,5 +212,8 @@
    "open",
    "closed"
   ]
+ },
+ "ration": {
+  "rule": "The government's limit is set once with its reference and holds at every pump and station; a vehicle is known only by a one-way code."
  }
 }
