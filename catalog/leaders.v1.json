@@ -816,8 +816,8 @@
     {
      "id": "profile_discovery",
      "leader": "Searchable public supplier profile, leads from buyers on the network",
-     "lynkomni": "Not built; the supplier marketplace of LynkMarket comes later",
-     "built": false,
+     "lynkomni": "The supplier finder: a supplier admin writes and shows the company's own profile (hidden until then); buyers find it by words and country, never by money, and ask for a price that the supplier answers once (ts/src/supfind.ts, page st_find)",
+     "built": true,
      "where": "LynkMarket, section 7 and 9",
      "build_in": "7"
     },
@@ -838,8 +838,8 @@
     {
      "id": "bank_details_self",
      "leader": "Suppliers keep their own bank and company details",
-     "lynkomni": "Not built; changes still go through LynkAcc's supplier list with a second person",
-     "built": false,
+     "lynkomni": "The supplier admin asks to change its bank details, legal name or tax number in the portal after the step-up card; an owner or a manager accepts, LynkAcc pays nothing meanwhile (ts/src/supportal.ts sendDetail)",
+     "built": true,
      "where": "section 7",
      "build_in": "7"
     },

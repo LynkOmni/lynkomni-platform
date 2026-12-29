@@ -42,7 +42,7 @@ export class SaView {
   private FD: LiveFinder | null = null; private fdOf: LiveSupplierPortal | null = null;
   /** The supplier finder over the same portal: who may write and answer is the portal's own rule. */
   get D(): LiveFinder { const X = this.X; if (!this.FD || this.fdOf !== X) { this.FD = new LiveFinder(X, () => this.c.today); this.fdOf = X; } return this.FD; }
-  private get me(): string { return this.c.business?.() || this.t("sa_our_business"); }
+  private get me(): string { return this.c.business?.() || this.t("of_sample_business"); }
   /** A change of a supplier's own details waits for the shared step-up card (payout_change): the host shows it and calls passed(). */
   pending: (() => void) | null = null;
   passed(): void { const go = this.pending; this.pending = null; go?.(); }

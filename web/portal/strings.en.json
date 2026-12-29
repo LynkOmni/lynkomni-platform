@@ -513,5 +513,22 @@
  "su_no_bank": "No bank details",
  "sp_why_account": "Type the bank account number.",
  "sp_why_holder": "Type the account holder's name.",
- "sp_why_tax_id": "Type the tax number with letters and digits only."
+ "sp_why_tax_id": "Type the tax number with letters and digits only.",
+ "su_find_title": "Let buyers find you",
+ "su_find_rule": "Buyers on LynkOmni see only what you write here, never your bank details, prices or orders.",
+ "su_find_about": "What your company does",
+ "su_find_about_eg": "Boxes and packing for shops",
+ "su_find_items": "What you supply, separated by commas",
+ "su_find_items_eg": "Boxes, tape, bags",
+ "su_find_countries": "Countries you deliver to, as two-letter codes",
+ "su_find_show": "Show my profile",
+ "su_find_hide": "Hide my profile",
+ "su_find_on": "Buyers can find you.",
+ "su_find_off": "Your profile is hidden.",
+ "su_find_asks": "Buyers who asked",
+ "su_find_asks_rule": "Answer within {n} days. After that the question closes.",
+ "su_find_answer_eg": "Yes, ready in 5 days",
+ "su_find_no": "We cannot supply this",
+ "su_why_profile": "Write what you do, what you supply and two-letter country codes, without an email address or a phone number.",
+ "su_why_answer": "Write a short answer, without an email address or a phone number."
 }

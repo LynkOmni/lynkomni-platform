@@ -13859,5 +13859,13 @@
  "fw_say_low": "What runs low",
  "fw_say_deal": "A large deal",
  "fw_say_debt": "An old debt",
- "sa_call_first": "Call the supplier on a number you already have before you accept new bank details."
+ "sa_call_first": "Call the supplier on a number you already have before you accept new bank details.",
+ "of_page_st_find": "Find new suppliers",
+ "sa_rule_st_find": "These suppliers chose to be found. LynkOmni does not check what they say about themselves.",
+ "sa_ask_price": "Ask for a price",
+ "sa_asked": "What you asked",
+ "sa_ok_asked": "Asked. The supplier answers here.",
+ "sa_why_ask": "Write what you need, how much and a later day, without an email address or a phone number. A few questions can wait at once.",
+ "sa_ok_answered": "Answered.",
+ "sa_ok_reported": "Reported. A person at LynkOmni looks at it."
 }
