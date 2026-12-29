@@ -225,7 +225,7 @@ function deskStage(k: Stage): boolean {
     const D = O.D, lang = W.htmlLang(), [first = "", second = ""] = t("ohg_hint").split("\n"), q = second, S = (x: string, more = {}): { text: Record<string, string>; ask: boolean } => ({ text: { [lang]: x }, ask: ohAsks(x), ...more });
     const id = D.setGuide("ama", "", { name: t("ohg_eg"), kind: "", words: [t("ohg_eg")], steps: [S(q, { no: 2 }), S(t("sud_hint_answer"), { next: 4 }), S(first), S(q)] }, at(8)).id!; V.tab = "setup"; O.part = "guides"; press(`ohv:edit:${id}`);
   }
-  else if (k === "own_statuses") { const D = O.D, a = D.setMark("ama", "", t("ohm_w_list"), at(8)).id!; D.setMark("ama", "", t("sud_t_orders"), at(8)); V.tab = "work"; D.mark("ama", jean, a, at(9, 50)); press(`ohv:open:${jean}`); }
+  else if (k === "own_statuses") { const D = O.D, a = D.setMark("ama", "", t("sud_d_payments"), at(8)).id!; D.setMark("ama", "", t("sud_t_orders"), at(8)); V.tab = "work"; D.mark("ama", jean, a, at(9, 50)); press(`ohv:open:${jean}`); }
   else if (k === "a_ticket_by_email") { O = working("plus"); V.tab = "work"; const id = O.D.open({ customer: "mail-1", name: "Eva", way: "email", text: t("sup_is_order_wrong"), lang: W.htmlLang(), at: at(9, 50) }).id!; O.D.find(id)!.mail = { sure: false }; O.D.assign(at(9, 51)); press(`ohv:open:${id}`); }
   else if (k === "put_aside" || k === "merging_two" || k === "changing_a_ticket") {
     V.tab = "work"; if (k === "merging_two") { O.D.open({ customer: "jean", name: "Jean", way: "chat", text: t("sup_is_order_wrong"), lang: W.htmlLang(), at: at(9, 55) }); O.D.assign(at(9, 56)); } press(`ohv:open:${jean}`); if (k !== "changing_a_ticket") ownDeskSay(L, O, t("sud_hint_answer"));

@@ -21,7 +21,7 @@ export function oatHtml(L: OatLook, text: string, pics: readonly OatPicture[] = 
     if (!s.trim()) { stop(); continue; } if (h) { stop(); out.push(`<h${head} dir="auto">${oatLine(L, h[1]!)}</h${head}>`); continue; }
     if (p) { const x = pics.find((y) => y.n === Number(p[1])); stop(); if (x) out.push(`<figure class="oat-pic">${pictureHtml(x.src, x.shows, "4 / 3")}<figcaption dir="auto">${L.esc(x.shows)}</figcaption></figure>`); continue; }
     const tick = /^[-•] +\[ ?\] +(.+)$/.exec(s);
-    if (tick) { if (list !== "steps") { stop(); list = "steps"; out.push('<ul class="oat-steps" dir="auto" data-order="fixed" data-why="steps">'); } const n = step++; out.push(`<li><label class="oat-step"><input type="checkbox"${ticked ? `${ticked.includes(n) ? " checked" : ""} data-in="owp:step:${n}"` : " disabled"}><span>${oatLine(L, tick[1]!)}</span></label></li>`); continue; }
+    if (tick) { if (list !== "steps") { stop(); list = "steps"; out.push('<ul class="oat-steps" dir="auto" data-order="fixed" data-why="steps">'); } const n = step++; out.push(`<li><label class="oat-step"><input type="checkbox"${ticked ? `${ticked.includes(n) ? " checked" : ""} data-in="owp:step:${n}"` : ' disabled data-why="shown"'}><span>${oatLine(L, tick[1]!)}</span></label></li>`); continue; }
     if (li) { const kind = li[1] ? "ul" : "ol"; if (list !== kind) { stop(); list = kind; out.push(kind === "ol" ? `<ol dir="auto" data-order="fixed" data-why="steps">` : `<ul dir="auto" data-order="fixed" data-why="steps">`); } out.push(`<li>${oatLine(L, li[2]!)}</li>`); continue; }
     if (list) stop(); para.push(oatLine(L, s));
   }
