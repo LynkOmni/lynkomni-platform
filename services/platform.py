@@ -296,6 +296,8 @@ class Platform(_Base):
         s.market_offers = MarketOffers(s)                     # a shop's own offers, codes and prices for larger numbers (LynkMarket options, piece 2)
         from services.market_talk import MarketTalk
         s.market_talk = MarketTalk(s)                         # reading reviews and public questions on an item (LynkMarket options, piece 3)
+        from services.market_wishes import MarketWishes
+        s.market_wishes = MarketWishes(s)                     # a day and time, a gift, a note, a shop away, changing an order (LynkMarket options, piece 5)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.essential import Essential

@@ -1162,6 +1162,26 @@
    ],
    "note": "A person at LynkOmni removed a public question or an answer for a stated reason."
   },
+  "ShopTimesChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "change",
+    "on",
+    "role"
+   ],
+   "note": "The owner or a manager changed the shop's times, its days away or its price for wrapping."
+  },
+  "MarketOrderChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "total",
+    "currency",
+    "lines",
+    "back"
+   ],
+   "note": "The buyer changed an order before the shop accepted it: its new amount and what goes back, never what was changed or a place."
+  },
   "ShopOfferChanged": {
    "written_by": "cloud",
    "payload": [
