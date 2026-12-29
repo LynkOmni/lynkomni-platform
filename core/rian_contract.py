@@ -71,7 +71,11 @@ def days_in(text, today=None):
         if low[m.start()].isdigit():
             continue                                                          # 3月 stands in the first form
         month = rian._MONTHS[m.group()] + 1
-        before, after = re.search(r"(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa)?[.\s,]*(?:\w{1,3}\s+)?$", low[max(0, m.start() - 12):m.start()]), low[m.end():m.end() + 24]
+        before, after = re.search(r"(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:[^\W\d_]{1,3}\s+)?$", low[max(0, m.start() - 12):m.start()]), low[m.end():m.end() + 24]
+        first, x = re.search(r"(?<![0-9])([0-9]{4})\s+$", low[max(0, m.start() - 12):m.start()]), re.match(r"\s+([0-9]{1,2})(?![0-9]|[.,][0-9])", after)
+        if first and x:                                                       # "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
+            out.append(_day(int(first[1]), month, int(x[1])))
+            continue
         y = re.match(r"\w{0,6}[.,\s]*(?:\w{1,3}\s+)?([0-9]{4})(?![0-9])", after)
         if before and y:
             out.append(_day(int(y[1]), month, int(before[1])))

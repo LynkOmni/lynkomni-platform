@@ -44,7 +44,8 @@ export function rtmDays(text: string, today?: string): string[] {
   for (const m of low.matchAll(RI_MONTH)) {
     if (/^[0-9]/.test(m[0])) continue;
     const month = RI_MONTHS.get(m[0])! + 1, end = m.index + m[0].length, after = low.slice(end, end + 24);
-    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa)?[.\s,]*(?:[\p{L}\p{N}_]{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^[\p{L}\p{N}_]{0,6}[.,\s]*(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
+    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:\p{L}{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^[\p{L}\p{N}_]{0,6}[.,\s]*(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
+    const first = /(?<![0-9])([0-9]{4})\s+$/.exec(low.slice(Math.max(0, m.index - 12), m.index)), last = /^\s+([0-9]{1,2})(?![0-9]|[.,][0-9])/.exec(after); if (first && last) { out.push(rtmDay(first[1]!, month, last[1]!)); continue; }   // "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
     if (before && y) { out.push(rtmDay(y[1]!, month, before[1]!)); continue; }
     const x = /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])/u.exec(after); if (x) { out.push(rtmDay(x[2]!, month, x[1]!)); continue; }
     const alone = today ? before ?? /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)])/u.exec(after) : null; if (alone) out.push(rtmNearest(month, alone[1]!, today!));
