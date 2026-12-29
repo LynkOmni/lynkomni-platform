@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PU2Q4Sld96DO2cVGIBBk7N+ZXKFxZgEbchT8cwVlX0c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QqSrzL9HqPbr9AV9YHzVQWHtYEgc9OMkNQt2kvygcAs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -4921,6 +4921,56 @@ function watchChoosers(root, say, mark) {
     }).observe(root, { childList: true, subtree: true });
 }
 
+// ---- ts/src/focusback.js
+const FB_HEADS = "h1, h2, [role=heading]";
+const fbWord = (e) => (e?.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 120);
+const fbBox = (el) => { const b = el.closest("[role=dialog][id], #screen, main[id]"); return b ? `#${CSS.escape(b.id)}` : "body"; };
+function watchFocus(root) {
+    const doc = root.ownerDocument, view = doc.defaultView;
+    if (!view?.MutationObserver || !doc.addEventListener)
+        return () => undefined;
+    let last = null, box = "body", head = "", keys = false, due = false;
+    const headOf = () => [...((doc.querySelector(box) ?? root).querySelectorAll(FB_HEADS))].find((h) => h.getClientRects().length > 0 && !h.classList.contains("sr") && fbWord(h) !== "") ?? null;
+    const same = (el) => {
+        const at = doc.querySelector(box) ?? root, by = (a) => { const v = el.getAttribute(a); return v ? at.querySelector(`[${a}="${CSS.escape(v)}"]`) : null; };
+        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? by("data-in");
+        return l && l.getClientRects().length > 0 && !l.disabled ? l : null;
+    };
+    const back = () => {
+        due = false;
+        const now = doc.activeElement;
+        if (!last || last.isConnected || !keys || (now && now !== doc.body))
+            return;
+        const h = headOf(), was = same(last);
+        if (was && fbWord(h) === head) {
+            was.focus({ preventScroll: true });
+            return;
+        }
+        if (!h) {
+            was?.focus();
+            return;
+        }
+        if (!h.hasAttribute("tabindex")) {
+            h.tabIndex = -1;
+            h.style.outline = "none";
+        }
+        h.focus({ preventScroll: fbWord(h) === head });
+    };
+    const seen = (e) => { const el = e.target; if (!el || el === doc.body || !el.closest)
+        return; last = el; box = fbBox(el); head = fbWord(headOf()); };
+    const key = () => { keys = true; }, point = () => { keys = false; }, click = (e) => { if (e.isTrusted && e.detail === 0) {
+        keys = true;
+    } }; // a screen reader presses without a pointer
+    doc.addEventListener("focusin", seen, true);
+    doc.addEventListener("keydown", key, true);
+    doc.addEventListener("pointerdown", point, true);
+    doc.addEventListener("click", click, true);
+    const mo = new view.MutationObserver(() => { if (due || !last || last.isConnected || !keys)
+        return; due = true; view.setTimeout(back, 0); });
+    mo.observe(root, { childList: true, subtree: true });
+    return () => { mo.disconnect(); doc.removeEventListener("focusin", seen, true); doc.removeEventListener("keydown", key, true); doc.removeEventListener("pointerdown", point, true); doc.removeEventListener("click", click, true); };
+}
+
 // ---- ts/src/devicenote.js
 function anyDeviceHtml(t) {
     return `<p class="vonly" data-ctl="version-only">${t("version_only_web")}</p>` + hardwareNoneHtml(t);
@@ -4937,6 +4987,7 @@ const NAMES_REG = { "max_plain_chars": 40, "company": ["LynkOmni"], "internal": 
 const NAMES_EN = { "plain": { "nm_academy": "Courses & training", "nm_acc": "Accounting", "nm_api": "Programming interface", "nm_assist": "AI assistant", "nm_attend": "Attendance", "nm_audit": "Audit trail", "nm_bet": "Betting", "nm_booking": "Travel & ticketing", "nm_cctv": "Security cameras", "nm_cdisplay": "Small screen above a counter", "nm_chat": "Business chat", "nm_checkout": "Pay links & QR", "nm_crest": "Credit card", "nm_crm": "Customers", "nm_dev": "Developer platform", "nm_doc": "Documentation", "nm_driver": "Hardware drivers", "nm_dscreen": "Main display screen", "nm_dyna": "Debit card", "nm_edge": "Bandwidth & metering", "nm_essential": "Bills & connectivity", "nm_exchange": "Currency exchange", "nm_faq": "Questions & answers", "nm_feedback": "Product feedback", "nm_files": "Documents & signing", "nm_flow": "Automations", "nm_gate": "Gate", "nm_grow": "Marketing", "nm_guard": "Vehicle & asset protection", "nm_hr": "Staff management", "nm_hub": "Developer portal", "nm_id": "Account ID", "nm_inv": "Invoicing", "nm_jobs": "Jobs & hiring", "nm_kiosk": "Self-service kiosk", "nm_letter": "Newsletter", "nm_mesh": "Offline relay", "nm_mobile": "Phone", "nm_motion": "Everyday tracking", "nm_mpay": "Payments", "nm_ops": "Office bundle", "nm_pc": "Computer", "nm_pos": "Point of sale", "nm_prima": "Prepaid card", "nm_project": "Projects", "nm_proof": "Dispute evidence", "nm_property": "Property management", "nm_queue": "Queue & tickets", "nm_recover": "Failed-payment recovery", "nm_rewards": "Loyalty", "nm_safety": "Safety & reporting", "nm_school": "School management", "nm_sdk": "Software kits", "nm_sentry": "Theft & incident alerts", "nm_split": "Split payments", "nm_stat": "Analytics", "nm_status": "Service status", "nm_stock": "Inventory", "nm_suite": "All-in-one", "nm_support": "Help", "nm_survey": "Surveys", "nm_tab": "Tablet", "nm_trace": "Order & delivery tracking", "nm_vcard": "Virtual cards", "nm_vote": "Voting", "nm_market": "Marketplace", "nm_blog": "Blog", "nm_check": "Check", "nm_map": "Maps & directions", "nm_layout": "Seat & table layouts" }, "about": { "nma_academy": "Create and take courses, with lessons and certificates.", "nma_acc": "Keep your books, expenses and reports in order.", "nma_api": "The way apps read and write LynkOmni data, with consent.", "nma_assist": "Ask questions, get help and have drafts prepared for you.", "nma_attend": "Record who comes and goes: staff, students and visitors.", "nma_audit": "A full record of who changed what in your books.", "nma_bet": "Take bets, print tickets and pay winnings for a licensed operator.", "nma_booking": "Book travel, tickets and appointments in one place.", "nma_cctv": "Watch, record and search every camera on every site in one place.", "nma_chat": "Chat with your customers and your team in one inbox.", "nma_checkout": "Send a pay link or show a QR code so customers can pay you.", "nma_crest": "A credit line from a licensed lender.", "nma_crm": "Keep track of your customers, deals and follow-ups.", "nma_dev": "Build apps that work with LynkOmni, with open APIs and tools.", "nma_doc": "Guides and references for building with LynkOmni.", "nma_driver": "Connects printers, scanners and other hardware.", "nma_dyna": "Spends straight from your own account.", "nma_edge": "Measures how much developer apps use.", "nma_essential": "Pay bills, buy airtime and top up everyday services.", "nma_exchange": "Change money between currencies through licensed partners.", "nma_faq": "Answers to the questions people ask most.", "nma_feedback": "Tell us what to improve and follow our answers.", "nma_files": "Keep documents safe and get them signed.", "nma_flow": "Runs your automations from events and schedules.", "nma_gate": "Run gates, barriers, car parks and tolls with passes and payments.", "nma_grow": "Reach more customers with campaigns, offers and your shop page.", "nma_guard": "Protect vehicles and valuable things with tracking and alerts.", "nma_hr": "Manage staff, leave, shifts and payroll records.", "nma_hub": "Where developers register apps and manage their keys.", "nma_id": "Your own identity in LynkOmni, the same on every device.", "nma_inv": "Create and send invoices and see when they are paid.", "nma_jobs": "Post jobs, find work and hire people.", "nma_letter": "Product updates, tips and LynkOmni news by email, only when you ask.", "nma_mesh": "Passes sales between nearby devices when there is no internet.", "nma_motion": "Follow deliveries, trips and your own things day to day.", "nma_mpay": "Take card, mobile money and other payments through licensed partners.", "nma_ops": "Accounting, invoicing, customers and analytics in one plan.", "nma_pos": "Sell at the counter, on a phone or online, even without internet.", "nma_prima": "Load money first, then spend it.", "nma_project": "Plan work, share tasks and follow progress.", "nma_proof": "Gathers the evidence to answer a payment dispute.", "nma_property": "Manage rentals, tenants, rent and repairs.", "nma_queue": "Give out tickets and call people in turn, without crowds.", "nma_recover": "Follow up failed payments so customers can pay again.", "nma_rewards": "Reward loyal customers with points, offers and gift cards.", "nma_safety": "Report a safety problem and get help quickly.", "nma_school": "Run a school: classes, fees, marks and parents.", "nma_sdk": "Ready-made code kits for building apps.", "nma_sentry": "Get alerts about theft, tampering and incidents.", "nma_split": "Shares one payment between several people or businesses.", "nma_stat": "See your sales, profit and trends in one view.", "nma_status": "See whether every service is running normally.", "nma_stock": "Know what you have, what is selling and what to reorder.", "nma_suite": "Every core service in one plan at one price.", "nma_support": "Get help from the LynkOmni support team.", "nma_survey": "Ask questions and collect honest answers, online or offline.", "nma_trace": "Follow each order, delivery and request step by step.", "nma_vcard": "Cards for spending, issued by a licensed partner.", "nma_vote": "Run secure votes and elections for any group.", "nma_market": "Find and buy from every Storefront: shops, sellers and suppliers in one place.", "nma_blog": "Articles, product stories and guides from LynkOmni.", "nma_check": "Check people, businesses, documents, tickets and products in one place.", "nma_map": "Find places, get directions and draw delivery areas, also without internet.", "nma_layout": "Lay out seats, tables, beds, stalls and parking your way." } };
 
 // ---- ts/src/names.js
+
 
 
 
@@ -5143,6 +5194,7 @@ function watchNames(root, say, mode = namesMode) {
     nmWireTips(root, say);
     watchChoosers(root, say, (el) => { explainNames(el, say(), mode()); }); // every page runs this watcher, so every choice on every page becomes LynkOmni's own drop-down
     wireMenus(root, say());
+    watchFocus(root); // the place of a keyboard or a screen reader is never lost after a redraw
     if (Obs) {
         let sorting = false;
         const mo = new Obs((records) => {
