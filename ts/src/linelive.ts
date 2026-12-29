@@ -12,7 +12,7 @@ export interface LnStop { name: string; /** Minutes after the start when it leav
 /** What the operator promises and asks, shown before paying. */
 export interface LnRules {
   cancel: BkRule; late_bp: number; /** What a traveller gets on top when the operator changes their trip. */ moved_bp: number; ages: Partial<Record<LnAge, number>>; /** A share off for booking this many days before. */ early: { days: number; bp: number } | null;
-  seasons: readonly { from: string; to: string; bp: number }[]; weekdays: Partial<Record<number, number>>; codes: Readonly<Record<string, number>>; /** The price by how full the trip is, inside the operator's own least and most. */ full?: { steps: readonly { from_bp: number; bp: number }[]; least_bp: number; most_bp: number }; women: "law" | "choice"; per_person: number | null; drive_max_min: number;
+  seasons: readonly { from: string; to: string; bp: number }[]; weekdays: Partial<Record<number, number>>; codes: Readonly<Record<string, number>>; /** The price by how full the trip is, inside the operator's own least and most. */ full?: { steps: readonly { from_bp: number; bp: number }[]; least_bp: number; most_bp: number }; /** So many trips for the price of fewer. */ pass?: { trips: number; pays: number } | null; women: "law" | "choice"; per_person: number | null; drive_max_min: number;
   bags: { free: number; free_kg: number; price: Partial<Record<LnBagKind, number>>; most_kg: Partial<Record<LnBagKind, number>>; lost_most: number };
 }
 export type LnBagKind = (typeof LINES.bags.kinds)[number];
@@ -21,13 +21,13 @@ export interface LnSeat { no: string; kind: (typeof LINES.seat_kinds)[number]; a
 export interface LnVehicle { id: string; name: string; owner: string; seats: LnSeat[]; lift: boolean; hold_kg: number }
 export interface LnTrip { id: string; route: string; vehicle: string; driver: string; start: number; state: "planned" | "cancelled" | "joined"; closed: Set<number>; /** How late it runs now, in seconds. */ late_s: number; left: Map<number, number> }
 export interface LnPerson { who: string; age: number; lap?: boolean; woman?: boolean; chair?: boolean; seat?: string; nation?: string; papers?: readonly string[] }
-export interface LnTicket {
+export interface LnTicket { /** What a trip on a pass is worth; its own price is 0. */ worth?: number;
   id: string; order: string; trip: string; from: number; to: number; seat: string | null; who: string; age: LnAge; woman: boolean; chair: boolean; nation: string; price: number; state: (typeof LINES.states.ticket)[number]; digest: string; seen: number | null; seen_by: string | null; pass: string | null; moved: string | null; fee: number; /** Without a seat since the vehicle changed: this person still chooses. */ off?: boolean;
 }
-export interface LnOrder { id: string; key: string; company: string; customer: string; payer: string; source: "lynkbooking" | "own_link" | "front_desk" | "agent"; tickets: string[]; total: number; currency: string; rule: BkRule; free_until: number | null; late_bp: number; state: (typeof LINES.states.order)[number]; until: number; made: number; paid: { amount: number; ref: string }[]; back: { amount: number; ref: string }[]; owed_back: number; extra: number }
+export interface LnOrder { /** Booked with a pass for many trips: nothing to pay, and in time the trip goes back on the pass. */ pass?: boolean | string; id: string; key: string; company: string; customer: string; payer: string; source: "lynkbooking" | "own_link" | "front_desk" | "agent"; tickets: string[]; total: number; currency: string; rule: BkRule; free_until: number | null; late_bp: number; state: (typeof LINES.states.order)[number]; until: number; made: number; paid: { amount: number; ref: string }[]; back: { amount: number; ref: string }[]; owed_back: number; extra: number }
 /** What the cloud hands a desk or a page. `taken`: stretches of seats somebody else has, never whose. */
-export interface LnWhole { routes: LnRoute[]; vehicles: LnVehicle[]; trips: (Omit<LnTrip, "closed" | "left"> & { closed: number[]; left?: Record<string, number> })[]; tickets: LnTicket[]; orders: LnOrder[]; resume?: Record<string, number>; linked?: Record<string, string>; taken?: Record<string, Record<string, [number, number][]>> }
-export interface LnPass { id: string; holder: string; left: number; trips: number; price: number; uses: { trip: string; who: string; t: number }[]; /** Uses made without a network after the last trip was gone. */ over: { trip: string; who: string; t: number }[] }
+export interface LnWhole { routes: LnRoute[]; vehicles: LnVehicle[]; trips: (Omit<LnTrip, "closed" | "left"> & { closed: number[]; left?: Record<string, number> })[]; tickets: LnTicket[]; orders: LnOrder[]; resume?: Record<string, number>; linked?: Record<string, string>; passes?: LnPass[]; taken?: Record<string, Record<string, [number, number][]>> }
+export interface LnPass { id: string; /** What the live bookings keep of a pass: where it is good and what it cost. */ company?: string; svc?: string; from?: string; to?: string; holder: string; left: number; trips: number; price: number; uses: { trip: string; who: string; t: number }[]; /** Uses made without a network after the last trip was gone. */ over: { trip: string; who: string; t: number }[] }
 export interface LnDoors { code: () => string; digest: (code: string) => string }
 /** One look at a ticket at the door, also from a phone without a network. */
 export interface LnLook { digest: string; trip: string; stop: number; by: string; t: number }
@@ -55,6 +55,8 @@ export class LiveLine {
   private fareOk(n: number, upto: readonly number[]): boolean { return upto.length === n && upto[0] === 0 && upto.every((x, i) => lnWhole(x) && (!i || x >= upto[i - 1]!)); }
   /** New fares from a moment on. Tickets sold and holds still running keep the price they were shown. */
   setFares(route: string, from: number, upto: readonly number[], by: string): LnRes { const r = this.routes.get(route); if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!r || !this.fareOk(r.stops.length, upto) || from < this.now()) return lnNo("fare"); r.fares = [...r.fares.filter((f) => f.from !== from), { from, upto: [...upto] }].sort((a, b) => a.from - b.from); return { ok: true }; }
+  /** A pass for many trips on this line: so many trips for the price of fewer; 0 trips: no pass any more. Passes sold before stay good. */
+  setPass(route: string, trips: number, pays: number, by: string): LnRes { const r = this.routes.get(route); if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!r) return lnNo("no_route"); if (trips !== 0 && (!lnWhole(trips, 2) || trips > 100 || !lnWhole(pays, 1) || pays >= trips)) return lnNo("not_whole"); r.rules = { ...r.rules, pass: trips ? { trips, pays } : null }; return { ok: true }; }
   addVehicle(v: Omit<LnVehicle, "id">, by: string): LnRes { if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!v.seats.length || new Set(v.seats.map((s) => s.no)).size !== v.seats.length) return lnNo("seats"); if (!v.lift && v.seats.some((s) => s.kind === "wheelchair")) return lnNo("no_lift"); const id = this.id("ve"); this.vehicles.set(id, { ...v, id }); return { ok: true, id }; }
   /** Other seats in the same vehicle: only after a real change to it, with what was changed, and never while somebody on a coming trip would lose their seat. */
   refit(id: string, seats: LnSeat[], lift: boolean, why: string, by: string): LnRes & { who?: string } {
@@ -164,7 +166,7 @@ export class LiveLine {
     this.rise(t); t.state = "moved"; this.stop(t); const id = this.id("tk"), n: LnTicket = { ...t, id, trip: to.trip, from: to.from, to: to.to, seat: seat?.no ?? null, state: "live", digest: "", seen: null, seen_by: null, moved: null }; t.moved = id; this.add(n); this.orders.get(t.order)!.tickets.push(id); this.note("moved", ticket, by); return { ok: true, id, code: this.newCode(n) };
   }
   /** What the operator's rule pays on top when it changes someone's trip. */
-  onTop(ticket: string): number { const t = this.tickets.get(ticket)!; return bkShare(t.price, this.route(this.trips.get(t.trip)!).rules.moved_bp); }
+  onTop(ticket: string): number { const t = this.tickets.get(ticket)!; return bkShare(t.worth || t.price, this.route(this.trips.get(t.trip)!).rules.moved_bp); }
 
   // ---- another vehicle
   /** Another bus on a trip. Someone who needs a lift never loses it: then the change is refused before it is made. With fewer seats, places go in the
@@ -190,7 +192,7 @@ export class LiveLine {
   late(trip: string, seconds: number, by: string): LnRes { const t = this.trips.get(trip); if (!this.may(by, "crew")) return lnNo("not_allowed"); if (!t || t.state !== "planned" || !lnWhole(seconds)) return lnNo("no_trip"); t.late_s = seconds; this.note("late", trip, by); return { ok: true }; }
   /** A whole copy from the cloud (ts/src/linecloud.ts) takes the place of what is here. */
   whole(x: LnWhole): void {
-    const map = <T extends { id: string }>(l: readonly T[]): Map<string, T> => new Map(l.map((y) => [y.id, y])); this.routes = map(x.routes); this.vehicles = map(x.vehicles); this.trips = map(x.trips.map((t) => ({ ...t, closed: new Set(t.closed), left: new Map(Object.entries(t.left ?? {}).map(([k, v]) => [Number(k), v])) }))); this.tickets.clear(); this.orders = map(x.orders);
+    const map = <T extends { id: string }>(l: readonly T[]): Map<string, T> => new Map(l.map((y) => [y.id, y])); this.routes = map(x.routes); this.vehicles = map(x.vehicles); this.trips = map(x.trips.map((t) => ({ ...t, closed: new Set(t.closed), left: new Map(Object.entries(t.left ?? {}).map(([k, v]) => [Number(k), v])) }))); this.tickets.clear(); this.orders = map(x.orders); this.passes = map(x.passes ?? []);
     for (const m of [this.on, this.keys, this.codes, this.by_trip, this.by_customer, this.seen_full]) m.clear(); this.held.clear(); this.linked = new Map(Object.entries(x.linked ?? {})); this.resume = new Map(Object.entries(x.resume ?? {})); for (const t of x.trips) this.on.set(t.id, new Map());
     for (const o of x.orders) { this.keys.set(o.key, o.id); const l = this.by_customer.get(o.customer); if (l) l.push(o); else this.by_customer.set(o.customer, [o]); if (o.state === "held") this.held.add(o.id); }
     for (const t of x.tickets) { this.tickets.set(t.id, t); const l = this.by_trip.get(t.trip); if (l) l.push(t); else this.by_trip.set(t.trip, [t]); if (t.digest) this.codes.set(t.digest, t.id); if (this.live(t) && !t.off && this.orders.get(t.order)?.state !== "released") this.sit(t); }

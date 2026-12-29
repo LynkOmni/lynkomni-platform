@@ -108,4 +108,46 @@ class OnTheLine(Base):
         for f in ("lines_vectors", "lines_play_vectors"): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", f + ".py"), "--check"], capture_output=True, text=True).returncode, 0, f)
 
 
+class Passes(Base):
+    """10 trips for the price of 8: Kigali to Huye is 5,000, so a pass is 40,000 and one trip on it is worth 4,000."""
+    def setUp(self): super().setUp(); self.act("max", "set_pass", [self.route, 10, 8])
+    def buy(self, who="cu1", key="p1"): return self.ok(who, "pass_buy", trip=self.t1, **{"from": 0, "to": 2}, key=key)
+    def have(self, who="cu1"): r = self.buy(who); self.assertTrue(self.s.paid(r["pass"], r["price"], "pp_1", self.t)["ok"]); return r["pass"]
+    def use(self, i, who="cu1", trip=None, key="u1", **x): return self.do(who, "pass_use", **{"pass": i, "trip": trip or self.t1, "from": 0, "to": 2, "key": key, **x})
+    def card(self, who="cu1"): return self.ok(who, "mine")["passes"][0]
+
+    def test_a_pass_counts_only_when_paid_and_is_bought_once(self):
+        r = self.buy(); self.assertEqual(r["price"], 40000); self.assertEqual(self.buy()["pass"], r["pass"], "the same press again"); self.assertEqual(self.use(r["pass"])["why"], "not_valid")
+        self.assertEqual(self.do("cu2", "pass_pay", **{"pass": r["pass"]})["why"], "none", "somebody else's"); self.assertEqual(self.s.paid(r["pass"], 39999, "pp_0", self.t)["why"], "not_whole"); self.assertEqual(self.books(), {})
+        self.s.paid(r["pass"], 40000, "pp_1", self.t); self.s.paid(r["pass"], 40000, "pp_1", self.t); self.assertEqual(self.books(), {"1010": 40000, "2500": -40000}); self.assertEqual((self.card()["left"], self.card()["owed"]), (10, 0))
+        self.assertNotIn("cu1", json.dumps(self.log()))
+
+    def test_a_trip_on_a_pass_is_booked_at_once_and_is_income_when_it_leaves(self):
+        i = self.have(); r = self.use(i); self.assertTrue(r["ok"], r); self.assertEqual(self.use(i)["order"], r["order"], "the same press again"); self.assertEqual(self.use(i, key="u2")["why"], "already"); self.assertEqual(self.card()["left"], 9)
+        self.assertEqual([t for t, _ in self.log()], ["BookingConfirmed"]); self.assertEqual(self.log()[0][1]["total"], 0); self.assertEqual(len(self.ok("cu1", "codes", order=r["order"])["codes"]), 1); self.assertEqual(self.books(), {"1010": 40000, "2500": -40000})
+        self.t = T0 + 5 * H; self.s.tick(self.t); self.assertEqual(self.books(), {"1010": 40000, "2500": -36000, "4000": -4000}); self.s.tick(self.t); self.assertEqual(self.books()["4000"], -4000, "once")
+
+    def test_cancelled_in_time_the_trip_is_on_the_pass_again_and_too_late_it_counts(self):
+        i = self.have(); r = self.use(i, trip=self.t2); free = next(o for o in self.mine() if o["id"] == r["order"])["free_until"]; early = self.t <= free
+        self.assertEqual(self.ok("cu1", "cancel", order=r["order"])["owed_back"], 0); self.assertEqual(self.card()["left"], 10 if early else 9)
+        r = self.use(i, key="u3"); self.t = next(o for o in self.mine() if o["id"] == r["order"])["free_until"] + 60; had = self.card()["left"]; self.ok("cu1", "cancel", order=r["order"]); self.assertEqual(self.card()["left"], had, "too late: used")
+
+    def test_when_the_company_changes_the_trip_the_pass_goes_along(self):
+        i = self.have(); r = self.use(i); self.act("max", "cancel_trip", [self.t1]); k = next(o for o in self.mine() if o["id"] == r["order"])["tickets"][0]["id"]; self.act("max", "cancel", [k]); self.assertEqual(self.card()["left"], 10)
+        r = self.use(i, trip=self.t2, key="u4"); self.assertEqual(self.card()["uses"][0]["trip"], self.t2)
+
+    def test_unused_trips_go_back_and_never_more(self):
+        i = self.have(); self.use(i); self.t += 60; self.assertEqual(self.ok("cu1", "pass_off", **{"pass": i})["owed_back"], 36000, "nine trips of 4,000"); self.assertEqual(self.use(i, trip=self.t2, key="u5")["why"], "not_valid")
+        self.assertIn({"booking": i, "amount": 36000, "on_top": 0, "currency": "RWF"}, self.s.owed(self.m)); self.assertEqual(self.s.refunded(i, 36001, "b1", self.t)["why"], "too_much"); self.s.refunded(i, 36000, "b1", self.t); self.s.refunded(i, 36000, "b1", self.t)
+        self.assertEqual(self.books(), {"1010": 4000, "2500": -4000}); self.assertEqual(self.s.owed(self.m), []); self.assertEqual(self.do("cu1", "pass_off", **{"pass": i})["why"], "state")
+
+    def test_what_is_never_paid_goes_away_and_a_line_without_a_pass_sells_none(self):
+        self.buy(); self.t += D + 1; self.s.tick(self.t); self.assertEqual(self.ok("cu1", "mine")["passes"], []); self.assertEqual(self.raw("dee", "set_pass", [self.route, 10, 8])["why"], "not_allowed"); self.assertEqual(self.raw("max", "set_pass", [self.route, 10, 10])["why"], "not_whole")
+        self.act("max", "set_pass", [self.route, 0, 0]); self.t = T0; self.assertEqual(self.do("cu1", "pass_buy", trip=self.t1, **{"from": 0, "to": 2}, key="p9")["why"], "no_trip")
+
+    def test_it_is_paid_on_the_payment_page_and_survives_a_restart(self):
+        r = self.buy(); x = self.ok("cu1", "pass_pay", **{"pass": r["pass"]}); self.assertEqual(x["amount"], 40000); self.assertTrue(x["pay"]); self.s.paid(r["pass"], 40000, "pp_1", self.t); self.s.live.clear(); self.assertEqual(self.card()["left"], 10)
+        self.assertEqual(len(self.ok("max", "desk")["passes"]), 1); self.assertEqual(self.ok("dee", "desk")["passes"] if self.e().may("dee", "desk") else [], self.ok("max", "desk")["passes"] if self.e().may("dee", "desk") else [])
+
+
 if __name__ == "__main__": unittest.main()

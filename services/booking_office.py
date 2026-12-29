@@ -79,6 +79,10 @@ class BookingOffice:
         """A pass is received in advance (2500) and earned visit by visit; a visit given back is taken out of the income again."""
         s._post(m, [(account, sold, 0), ("2500", 0, sold)]); s._post(m, [("2500", earned, 0), ("4000", 0, earned)] if earned >= 0 else [("4000", -earned, 0), ("2500", 0, -earned)])
 
+    def pass_back(s, m, a, account="1010"):
+        """Money for unused trips of a pass goes back: it was never income."""
+        s._post(m, [("2500", a, 0), (account, 0, a)])
+
     def owing(s, m, bid, a):
         """Of what was paid before the trip, this goes back to the traveller: it is not earned when the others come on board."""
         s._rec(m, bid)["owing"] = a

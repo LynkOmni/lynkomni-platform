@@ -11818,5 +11818,11 @@
  "bo_w_ok_no": "The trip was refused and its booking cancelled.",
  "bo_w_why_rules": "The first price must not be higher than the second.",
  "bo_w_lost": "Your trips could not be reached. Nothing was changed.",
- "bo_eg_trip": "Meeting a customer"
+ "bo_eg_trip": "Meeting a customer",
+ "ln_pass": "Passes for many trips",
+ "ln_pass_trips": "Trips on a pass",
+ "ln_pass_pays": "Trips paid for",
+ "ln_pass_on": "{n} trips for the price of {m}",
+ "ln_pass_rule": "People buy several trips at once for the price of fewer. With 0 trips this line has no pass. Passes already sold stay good.",
+ "ln_pass_left": "Trips left: {n} of {m}"
 }

@@ -68,6 +68,13 @@ class Lines:
         if not s.may(by, "set_up"): return no("not_allowed")
         if not r or not s._fare_ok(len(r["stops"]), upto) or start < s.now(): return no("fare")
         r["fares"] = sorted([f for f in r["fares"] if f["from"] != start] + [{"from": start, "upto": list(upto)}], key=lambda f: f["from"]); s._t("routes", route); return {"ok": True}
+    def set_pass(s, route, trips, pays, by):
+        """A pass for many trips on this line: so many trips for the price of fewer; 0 trips: no pass any more. Passes sold before stay good."""
+        r = s.s["routes"].get(route)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not r: return no("no_route")
+        if trips != 0 and (not whole(trips, 2) or trips > 100 or not whole(pays, 1) or pays >= trips): return no("not_whole")
+        r["rules"] = {**r["rules"], "pass": {"trips": trips, "pays": pays} if trips else None}; s._t("routes", route); return {"ok": True}
     def _seats_ok(s, seats): return bool(seats) and len({x["no"] for x in seats}) == len(seats)
     def add_vehicle(s, v, by):
         if not s.may(by, "set_up"): return no("not_allowed")
@@ -262,7 +269,8 @@ class Lines:
         if not t or t["state"] != "live" or o["state"] != "confirmed": return no("state")
         if (not s.may(who, "desk")) if by == "operator" else who not in (o["customer"], t["who"]): return no("not_allowed")
         if by == "customer" and s.now() >= s.at(t["trip"], t["from"], True): return no("past")
-        t["fee"] = 0 if by == "operator" or (o["free_until"] is not None and s.now() <= o["free_until"]) else share(t["price"], o["late_bp"]); s._rise(t); t["state"] = "cancelled"; s._stop(t)
+        free = by == "operator" or (o["free_until"] is not None and s.now() <= o["free_until"]); t["fee"] = 0 if free else share(t["price"], o["late_bp"]); s._rise(t); t["state"] = "cancelled"; s._stop(t)
+        if free and o.get("pass"): s.pass_back(o["pass"], t["trip"], t["who"])                       # the trip is on the pass again
         for b in [b for b in s.s["bags"].values() if b["ticket"] == ticket and not b["steps"]]: del s.s["bags"][b["id"]]; o["extra"] -= b["price"]; s._t("bags", b["id"])
         return {"ok": True, "fee": t["fee"], "owed_back": s.settle(o)}
     def due_at(s, t): return max(s.now(), s.at(t["trip"], s.s["resume"].get(t["id"], t["from"])))
@@ -285,8 +293,11 @@ class Lines:
             l = s.free(to["trip"], to["from"], to["to"], t); seat = next((x for x in l if x["no"] == to.get("seat")), l[0] if l else None)
             if not seat: return no("full")
         s._rise(t); t["state"] = "moved"; s._stop(t); i = s._id("tk"); t["moved"] = i; n = {**t, "id": i, "trip": to["trip"], "from": to["from"], "to": to["to"], "seat": seat["no"] if seat else None, "state": "live", "digest": "", "seen": None, "seen_by": None, "moved": None}
+        if (k := s.order(t["order"]).get("pass")):
+            for u in s.s["passes"][k]["uses"]:
+                if u["trip"] == t["trip"] and u["who"] == t["who"]: u["trip"] = to["trip"]; s._t("passes", k)
         s._add(n); s.order(t["order"])["tickets"].append(i); s._t("orders", t["order"]); return {"ok": True, "id": i, "code": s.new_code(n)}
-    def on_top(s, ticket): t = s.ticket(ticket); return share(t["price"], s.route(s.trip(t["trip"]))["rules"]["moved_bp"])
+    def on_top(s, ticket): t = s.ticket(ticket); return share(t.get("worth") or t["price"], s.route(s.trip(t["trip"]))["rules"]["moved_bp"])
 
     # ---- another vehicle
     def swap(s, trip, vehicle, by, start=0):
