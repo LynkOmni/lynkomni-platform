@@ -141,6 +141,7 @@
     "why": "A person has one LynkOmni account and pays nothing for it"
    }
   },
+  "layout": {"use": {"several": false, "why": "Making a layout is free; keeping layouts longer is one price for all of them together, and what is sold from a layout counts under its own service"}},
   "letter": {
    "use": {
     "several": false,
