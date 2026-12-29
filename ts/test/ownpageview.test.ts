@@ -98,3 +98,7 @@ test("another business: the customer reads which one and which words, a no keeps
   assert.ok(D.offer("ama", T.id, "goma", "Goma Repairs", AT).ok); assert.ok(page(st).includes("ohz_ask Goma Repairs") && page(st).includes("My &lt;pump")); press("owp:gono"); assert.equal(page(st).includes("ohz_ask"), false); assert.equal(gone.length, 0); assert.ok(D.offer("ama", T.id, "goma", "Goma Repairs", AT).ok);
   press("owp:goyes"); assert.deepEqual(gone, [{ to: "goma", text: "My <pump>", lang: "en" }]); assert.equal(T.step, "solved"); assert.ok(page(st).includes("ohz_sent Goma Repairs"));
 });
+test("articles on the page: a helpers' article is never there, one for signed-in customers only for them, and a file only after its check", () => {
+  const st = start(), D = st.D, a = D.addArticle("ama", { title: { en: "Refunds" }, text: { en: "Call us. {{Hours}}" }, live: true }, AT).id!; Object.assign(D.articles[0]!, { live: true }); D.setBlock("ama", "", "Hours", { en: "Open 8 to 17" }, AT); ownPageAct(L, st, `owp:read:${a}`); assert.ok(page(st).includes("Open 8 to 17"));
+  D.addArticleFile("ama", a, "f1", "guide.pdf", 9, AT); assert.equal(page(st).includes("guide.pdf"), false); D.articleFileChecked(a, "f1", "safe"); assert.ok(page(st).includes("owp:artfile:f1")); D.setReaders("ama", a, "signed", AT); assert.ok(page(st).includes("guide.pdf")); st.me = null; assert.equal(page(st).includes("Refunds"), false); st.me = { id: "jean", name: "Jean" }; D.setReaders("ama", a, "team", AT); assert.equal(page(st).includes("Refunds"), false);
+});

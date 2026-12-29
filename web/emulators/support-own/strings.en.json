@@ -730,5 +730,18 @@
  "ohz_only": "Only these words go:",
  "ohz_yes": "Yes, send it",
  "ohz_sent": "Your question is now with {business}.",
- "ohz_e_none": "No help desk has this handle."
+ "ohz_e_none": "No help desk has this handle.",
+ "olb_for": "Who may read it",
+ "olb_all": "Everybody",
+ "olb_signed": "Customers who signed in",
+ "olb_team": "Only your helpers",
+ "olb_check": "Read it again every",
+ "olb_due": "Articles to read again",
+ "olb_right": "Still right",
+ "olb_flag": "Something is wrong here",
+ "olb_flag_what": "What is wrong?",
+ "olb_blocks": "Texts used in many articles",
+ "olb_blocks_rule": "Write it once and put {sign} in an article. A change here changes every article.",
+ "olb_files": "Files with the article",
+ "olb_found": "Articles about this question"
 }
