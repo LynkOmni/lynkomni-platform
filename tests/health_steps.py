@@ -2,6 +2,7 @@
 (catalog/health-steps.v1.json). The seconds are worked out with the published keystroke-level model and the page's own time on a slowed
 processor; no person was timed here. tests/test_health_screens.py
 runs it in CI's layout job. Needs Playwright with Chromium."""
+from tests.waits import until
 import json
 import os
 import time
@@ -74,7 +75,7 @@ class Steps(unittest.TestCase):
         self.errors = []
         pg.on("pageerror", lambda e: self.errors.append(str(e)))
         pg.goto("file://" + os.path.join(ROOT, "web", "emulators", "dist", f"lynkomni-{t['page']}.html"))
-        pg.wait_for_function("window.__readyAt", timeout=20000)
+        until(pg, "window.__readyAt", timeout=20000)
         pg.evaluate("window.__settle && window.__settle()")
         pg.click(f'#stateButtons [data-state="{t["state"]}"]')
         for a in ("staff:change", f"staff:pick:{t['who']}"):
@@ -172,7 +173,7 @@ class Steps(unittest.TestCase):
             pg = self.b.new_page(viewport={"width": 390, "height": 844})
             pg.context.new_cdp_session(pg).send("Emulation.setCPUThrottlingRate", {"rate": r["slow_cpu"]})
             pg.goto("file://" + f)
-            pg.wait_for_function("window.__readyAt", timeout=20000)
+            until(pg, "window.__readyAt", timeout=20000)
             self.assertIn("Records", pg.inner_text("#screen"))
             best = min(best, pg.evaluate("window.__readyAt") / 1000)          # from asking for the page until the record is drawn
             pg.close()

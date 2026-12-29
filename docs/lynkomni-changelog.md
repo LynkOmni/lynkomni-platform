@@ -29,6 +29,10 @@ Service switches and the maintenance page.
 One copy icon instead of Copy buttons.
 - Copy is an icon inside the field at its end, like the eye, everywhere in LynkOmni. It says Copied when it is done, and where a browser does not allow copying it says how to do it by hand.
 - What may not be copied has no icon: PINs, passwords and card details.
+## v0.475.3 (2026-12-29)
+Typing is never cut off by something that arrives.
+- When a message or an update came in while a person was typing, the page drew itself again and the box lost its cursor: the next letters went nowhere. The box now keeps its cursor and its place, on every page.
+- LynkOmni's automatic messages all go from notify.lynkomni.com.
 
 ## v0.475.2 (2026-12-29)
 Faults GitHub's checks found, mended at their cause.

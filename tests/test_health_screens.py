@@ -4,6 +4,7 @@ Reception never sees an allergy; an allergy stops a prescription until the docto
 clinicians until one of them says what was done; patients nobody has checked yet are counted in a warning; the duress PIN shows nobody;
 the emergency card's code carries plain words; a person stops a place in one tap, offline too; and no page shows the product's
 name before its clearance (ledger item medix_name_clearance). Needs Playwright with Chromium (CI's layout job)."""
+from tests.waits import tick, until
 import json, os, re, unittest
 
 try:
@@ -57,7 +58,7 @@ class HealthScreens(unittest.TestCase):
         self.errors = []
         pg.on("pageerror", lambda e: self.errors.append(str(e)))
         pg.goto("file://" + os.path.join(ROOT, "web", "emulators", "dist", f"lynkomni-{emu}.html"))
-        pg.wait_for_function("document.documentElement.hasAttribute('data-ready') || document.body.hasAttribute('data-ready') || window.__readyAt", timeout=20000)
+        until(pg, "document.documentElement.hasAttribute('data-ready') || document.body.hasAttribute('data-ready') || window.__readyAt", timeout=20000)
         pg.evaluate("window.__settle && window.__settle()")                        # the first-use card has had its turn
         self.addCleanup(pg.close)
         return pg
@@ -161,7 +162,7 @@ class HealthScreens(unittest.TestCase):
         text = lambda: pg.inner_text("#screen")
         self.tap(pg, "ls_start")
         self.assertIn("Ask the person first.", text())
-        pg.check('#screen [data-field="ls_yes"]')
+        tick(pg, '#screen [data-field="ls_yes"]')
         self.tap(pg, "ls_start")
         self.assertIn("Listening. The sound is not kept.", text())
         pg.locator("#screen .heard li").nth(4).wait_for(timeout=20000)
@@ -178,12 +179,12 @@ class HealthScreens(unittest.TestCase):
         self.assertIn("person: It gets worse at night. [3]", t)
         self.assertNotIn("worse at nine", t)
         self.assertNotIn("cough for three days", t)
-        pg.check('#screen [data-field="ls_yes"]')
+        tick(pg, '#screen [data-field="ls_yes"]')
         self.tap(pg, "ls_start")
         pg.locator("#screen .heard li").first.wait_for(timeout=20000)
         self.tap(pg, "ls_stop")
         self.assertEqual(pg.locator("#screen .heard li").count(), 0, "stop deletes at once")
-        pg.check('#screen [data-field="ls_yes"]')
+        tick(pg, '#screen [data-field="ls_yes"]')
         self.tap(pg, "ls_start")
         self.tap(pg, "gate:lock")
         self.sign(pg, "nia")
@@ -203,7 +204,7 @@ class HealthScreens(unittest.TestCase):
         self.assertEqual(pg.locator('#screen [data-act="as_in:A2"]').count(), 0, "a changed entry is never taken in")
         self.tap(pg, "as_in:A1")
         self.tap(pg, "as_out:A2")
-        pg.wait_for_function('!document.querySelector("#screen").innerText.includes("Did not fit in the record")')
+        until(pg, '!document.querySelector("#screen").innerText.includes("Did not fit in the record")')
         pg.click('#stateButtons [data-state="elsewhere"]')
         pg.wait_for_selector('#screen [data-act="el_add:ibuprofen"]')
         self.assertEqual(pg.locator('#screen [data-act="el_add:penicillin"]').count(), 0)
@@ -340,7 +341,7 @@ class HealthScreens(unittest.TestCase):
         pg.eval_on_selector('#screen select[data-field^="pc_"]', "(el) => { el.value = '3'; el.dispatchEvent(new Event('change', {bubbles: true})); }")
         self.tap(pg, "pc_start")
         self.assertIn("Ask the person first.", pg.inner_text("#screen"))
-        pg.check('#screen [data-field="pc_yes"]')
+        tick(pg, '#screen [data-field="pc_yes"]')
         self.tap(pg, "pc_start")
         t = pg.inner_text("#screen")
         self.assertIn("Reminders start when the person shows that they understand the plan.", t)
@@ -762,7 +763,7 @@ class HealthScreens(unittest.TestCase):
         self.assertEqual(pg.locator('#screen [data-act="view:todo"]').count(), 0)       # payments never opens a claim
         self.tap(pg, "release:PAY-1")
         self.assertIn(w["cv_partner"], text())                                          # paid only on the partner's own answer
-        pg.wait_for_function("(x) => !document.querySelector('#screen').innerText.includes(x)", arg=w["cv_partner"], timeout=15000)
+        until(pg, "(x) => !document.querySelector('#screen').innerText.includes(x)", arg=w["cv_partner"], timeout=15000)
         self.assertIn(w["cv_paid"], text())
         self.assertEqual(self.errors, [])
 
