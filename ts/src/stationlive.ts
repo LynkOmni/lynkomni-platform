@@ -44,7 +44,7 @@ export class LiveStation {
   attach(prefix: string, take: (e: FuEntry) => void): void { this.parts.push({ prefix, take }); const seen = new Set<string>(); for (const e of this.log) if (e.kind.startsWith(prefix) && !seen.has(e.key)) { seen.add(e.key); take(e); } }
   write(kind: string, d: Record<string, unknown>, by: string, key?: string): FuEntry { return this.put(kind, d, by, key); }
   clock(): number { return this.now(); }
-  allowed(by: string, what: "decide" | "sell" | "receive"): boolean { return (STATION_RULES.roles[what] as readonly string[]).includes(this.role(by)); }
+  allowed(by: string, what: "decide" | "sell" | "receive" | "deliver"): boolean { return (STATION_RULES.roles[what] as readonly string[]).includes(this.role(by)); }
   mark(t: number, flag: FuFlag, of: string): void { this.flags.push({ t, flag, of }); }
 
   // ---- the record -----------------------------------------------------------------------------------------------------------

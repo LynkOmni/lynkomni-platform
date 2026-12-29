@@ -60,6 +60,11 @@
    "owner",
    "manager",
    "cashier"
+  ],
+  "deliver": [
+   "owner",
+   "manager",
+   "driver"
   ]
  },
  "pumps": {
@@ -215,5 +220,24 @@
  },
  "ration": {
   "rule": "The government's limit is set once with its reference and holds at every pump and station; a vehicle is known only by a one-way code."
+ },
+ "orders": {
+  "kinds": [
+   "fuel",
+   "gas"
+  ],
+  "states": [
+   "placed",
+   "accepted",
+   "on_the_way",
+   "delivered",
+   "paid",
+   "refused",
+   "cancelled"
+  ],
+  "days_ahead_max": 60,
+  "code_digits": 6,
+  "code_tries": 5,
+  "rule": "The customer sees the price and the delivery fee before ordering and never pays more for a litre than that price. Fuel is paid by what the van's meter shows, never above what was ordered. An order is delivered only when the customer gives their own hand-over code, and only its one-way mark is kept. Fuel that goes into a van leaves its tank when it is loaded."
  }
 }

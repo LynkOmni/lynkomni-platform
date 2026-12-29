@@ -1,0 +1,39 @@
+/** LynkStation's customer orders (ts/src/stationorders.ts), every figure worked by hand. Money in cents, quantities in thousandths. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { LiveStation } from "../src/stationlive.js";
+import type { FuRes } from "../src/stationlive.js";
+import { FuOrders } from "../src/stationorders.js";
+import { FuTanks } from "../src/stationstock.js";
+
+const T0 = Date.UTC(2026, 11, 28, 6) / 1000, DAY = Math.floor(T0 / 86_400), CODE = "402913";
+function world(): { s: LiveStation; o: FuOrders; k: FuTanks } {
+  const s = new LiveStation({ id: "S1", unit: "litre", currency: "EUR", cash_step: 1, digits: 9, offset: 0, regulated: false, no_discount: false, pumps: [{ id: "P1", mode: "attendant", nozzles: [{ id: "P1-1", grade: "diesel", tank: "T1", meter: 0 }] }], prices: { diesel: 180_000 }, people: [{ id: "max", role: "manager" }, { id: "dan", role: "driver" }, { id: "cy", role: "cashier" }] }, "till", () => T0);
+  return { s, k: new FuTanks(s, [{ id: "T1", grade: "diesel", size: 20_000_000, level: 9_000_000, factor: null, base: false, owner: "own" }]), o: new FuOrders(s, { fuel: { diesel: { least: 100_000, most: 2_000_000 } }, gas: [{ id: "12", price: 1_700, deposit: 4_000 }], fee: 1_500, free_from: 100_000 }) };
+}
+const must = <T extends FuRes>(r: T): T => { assert.ok(r.ok, r.why); return r; };
+
+test("fuel is priced before the order, paid by the van's meter and handed over only on the customer's code", () => {
+  const { s, o, k } = world(), want = { kind: "fuel" as const, grade: "diesel" as const, qty: 500_000, day: DAY + 1 };
+  // 500 litres at 1.80 = 900.00 and 15.00 for the delivery; 600 litres = 1,080.00, so the delivery is free
+  assert.deepEqual(o.quote(want), { goods: 90_000, deposit: 0, fee: 1_500, total: 91_500, price: 180_000 }); assert.equal(o.quote({ ...want, qty: 600_000 })!.fee, 0); assert.equal(o.quote({ ...want, qty: 99_999 }), null, "below the least");
+  assert.equal(o.place("O1", "c1", "p1", { ...want, day: DAY - 1 }, CODE).why, "fu_why_day"); assert.equal(o.place("O1", "c1", "p1", want, "12a").why, "fu_why_code"); must(o.place("O1", "c1", "p1", want, CODE)); assert.equal(o.place("O1", "c1", "p1", want, CODE).why, "fu_why_twice"); assert.ok(!JSON.stringify(s.log).includes(CODE), "the code is never in the record");
+  assert.equal(o.leave("O1", "V1", "dan").why, "fu_why_order", "nobody leaves before the station said yes"); assert.equal(o.answer("O1", false, "max").why, "fu_why_reason"); must(o.answer("O1", true, "max")); assert.equal(o.leave("O1", "V1", "dan").why, "fu_why_van", "an empty van");
+  must(o.load("V1", "P1-1", 700_000, "dan")); assert.equal(k.book("T1"), 8_300_000, "9,000 less 700 in the van"); assert.equal(s.fills.length, 0, "no sale yet"); must(o.leave("O1", "V1", "dan")); assert.equal(o.cancel("O1", "c1").why, "fu_why_order", "too late");
+  must(s.plan("diesel", 190_000, T0, "max")); s.tick(); assert.equal(o.deliver("O1", CODE, "dan", { from: 10_000, to: 510_001 }).why, "fu_why_reading", "never more than ordered"); assert.deepEqual(o.deliver("O1", "000000", "dan", { from: 10_000, to: 490_000 }), { ok: false, why: "fu_why_code", left: 4 }); must(o.deliver("O1", CODE, "dan", { from: 10_000, to: 490_000 }));
+  // the meter shows 480 litres at the price of the order: 864.00 and 15.00
+  const x = o.get("O1")!; assert.deepEqual([x.given, x.amount, x.state, o.vans["V1"]!.diesel], [480_000, 87_900, "delivered", 220_000]); assert.equal(o.cash("O1", 87_000, "dan").why, "fu_why_amount"); assert.equal(must(o.cash("O1", 90_000, "dan")).change, 2_100); assert.equal(o.get("O1")!.state, "paid"); assert.equal(o.cash("O1", 90_000, "dan").why, "fu_why_order", "never paid twice");
+});
+
+test("gas goes out with a deposit for each cylinder that no empty one comes back for", () => {
+  const { o } = world(), want = { kind: "gas" as const, gas: "12", count: 3, empties: 1, day: DAY };
+  // 3 x 17.00 = 51.00, two deposits of 40.00 = 80.00, 15.00 for the delivery
+  assert.deepEqual(o.quote(want), { goods: 5_100, deposit: 8_000, fee: 1_500, total: 14_600, price: 1_700 }); must(o.place("G1", "c2", "p2", want, CODE)); must(o.answer("G1", true, "max")); must(o.leave("G1", "V1", "dan")); assert.equal(o.deliver("G1", CODE, "dan", { count: 3, empties: 4 }).why, "fu_why_reading");
+  must(o.deliver("G1", CODE, "dan", { count: 3, empties: 3 })); assert.equal(o.get("G1")!.amount, 6_600, "three empty ones came back: no deposit"); o.answered("G1", false); assert.equal(o.get("G1")!.state, "delivered"); o.answered("G1", true); assert.deepEqual([o.get("G1")!.state, o.get("G1")!.way], ["paid", "provider"]);
+});
+
+test("after five wrong codes the order is held, and only its own customer may cancel it before the van leaves", () => {
+  const { o } = world(), want = { kind: "gas" as const, gas: "12", count: 1, empties: 1, day: DAY }; for (const id of ["A", "B"]) { must(o.place(id, "c1", "p1", want, CODE)); must(o.answer(id, true, "max")); }
+  assert.equal(o.cancel("B", "c9").why, "fu_why_order"); must(o.cancel("B", "c1")); must(o.leave("A", "V1", "dan")); assert.equal(o.deliver("A", CODE, "cy", { count: 1, empties: 1 }).why, "fu_why_role");
+  for (let i = 4; i >= 0; i--) assert.equal(o.deliver("A", "111111", "dan", { count: 1, empties: 1 }).left, i); assert.equal(o.deliver("A", CODE, "dan", { count: 1, empties: 1 }).why, "fu_why_code_locked"); assert.deepEqual(o.stops("V1").map((x) => x.id), ["A"]);
+});
