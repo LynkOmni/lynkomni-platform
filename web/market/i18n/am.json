@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "ተቀበል",
   "mk_add": "ወደ ቅርጫት ጨምር",
@@ -643,6 +643,8 @@
   "mko_q_short": "ትንሽ ጨምረው ይጻፉ፣ እስከ ጥቂት ዓረፍተ ነገሮች።",
   "mko_q_tell": "መልስ ሲሰጠው ይንገሩኝ",
   "mko_q_title": "ጥያቄዎችና መልሶች",
+  "mko_s_how": "አድራሻውን ቀድተው ለፈለጉት ይላኩ። ስለ እርስዎ ምንም አይናገርም።",
+  "mko_s_share": "ይህን ዕቃ ያጋሩ",
   "mko_saved": "የሚያተርፉት",
   "mko_says_amount": "በእያንዳንዱ {price} ቅናሽ፦ {x}",
   "mko_says_n_for": "{n} {x} በ{price}",

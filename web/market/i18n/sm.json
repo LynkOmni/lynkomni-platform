@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Talia",
   "mk_add": "Tuʻu i le ato",
@@ -643,6 +643,8 @@
   "mko_q_short": "Tusi faʻaopoopo teisi, e oʻo i ni nai fuaiupu.",
   "mko_q_tell": "Taʻu mai pe a tali",
   "mko_q_title": "Fesili ma tali",
+  "mko_s_how": "Kopi le tuatusi ma lafo i soʻo se tasi e te manaʻo ai. E leai se mea e taʻu mai e uiga iā te oe.",
+  "mko_s_share": "Faʻasoa lenei mea",
   "mko_saved": "E te sefeina",
   "mko_says_amount": "{price} toʻese i mea taʻitasi: {x}",
   "mko_says_n_for": "{n} {x} mo le {price}",

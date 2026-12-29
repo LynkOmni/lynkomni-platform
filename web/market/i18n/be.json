@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Прыняць",
   "mk_add": "Дадаць у кошык",
@@ -643,6 +643,8 @@
   "mko_q_short": "Напішыце крыху больш, да некалькіх сказаў.",
   "mko_q_tell": "Паведаміць мне, калі адкажуць",
   "mko_q_title": "Пытанні і адказы",
+  "mko_s_how": "Скапіруйце адрас і дашліце каму хочаце. Ён нічога не кажа пра вас.",
+  "mko_s_share": "Падзяліцца гэтым таварам",
   "mko_saved": "Вы зберагаеце",
   "mko_says_amount": "Зніжка {price} за штуку: {x}",
   "mko_says_n_for": "{n} × {x} за {price}",

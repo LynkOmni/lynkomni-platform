@@ -691,5 +691,7 @@
  "mkd_a_how": "Buyers can order it ahead and pay when it is here. If you move the day, everybody waiting is told.",
  "mkd_a_n": "Ordered ahead: {n}",
  "mkd_a_now": "On sale now",
- "mkd_a_e": "Choose a day after today, at most {n} days ahead."
+ "mkd_a_e": "Choose a day after today, at most {n} days ahead.",
+ "mko_s_share": "Share this item",
+ "mko_s_how": "Copy the address and send it to whoever you like. It says nothing about you."
 }

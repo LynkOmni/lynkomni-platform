@@ -29,6 +29,7 @@ import type { PlLook } from "../../../ts/src/picturelook.js";
 import { mkRegularMost, mkSpreadBack } from "../../../ts/src/market.js";
 import { MC_LINES } from "../../../ts/src/marketcare.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
+import { ReadAloud, readAloudHtml, readAloudNote } from "../../../ts/src/readaloud.js";
 import { mpStart } from "../../../ts/src/marketpayview.js";
 import type { MpShop } from "../../../ts/src/marketpayview.js";
 import { mwSlots, mwStart } from "../../../ts/src/marketwishview.js";
@@ -136,7 +137,9 @@ function world(): MkWorld {
     mine: P.none ? [] : [{ id: "home", label: "home", line: "12 Market Street", away: { kitchen: P.far ? 90_000 : 900, corner: P.far ? 90_000 : 2400, music: P.far ? 90_000 : 5200 } }, { id: "work", label: "work", line: "Main Road 4", away: {} }],   // the cloud works each distance out (services/my_addresses.py)
     adult: P.adult, offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
 }
-const look = (): MkLook => ({ clock: (s) => new Intl.DateTimeFormat(W.htmlLang(), { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
+/** Reads an item aloud with the device's own voice; it stops with the same button or when the person goes on. */
+const ALOUD: ReadAloud = new ReadAloud(() => draw()); let SAID = "";
+const look = (): MkLook => ({ aloud: (id, text) => { SAID = text; return `<div class="mk-acts mk-aloud">${readAloudHtml(t, esc, ALOUD, id)}</div>${readAloudNote(t, ALOUD, id)}`; }, clock: (s) => new Intl.DateTimeFormat(W.htmlLang(), { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
 function parse(text: string): number | null {
   const plain = text.trim().replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).replace(/[٫,]/g, ".");
@@ -268,6 +271,7 @@ function draw(): void {
 function hints(): void { const h = document.getElementById("mkHints"); if (h) h.innerHTML = mkHints(M, world(), look()); }
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
+  if (k === "ra") { ALOUD.press(v, SAID, W.htmlLang()); return; } ALOUD.stop();
   if (a === "way:back") { TRAIL?.back(); return; }
   if (k === "notify") P.notified = true;
   if (k === "ck") {

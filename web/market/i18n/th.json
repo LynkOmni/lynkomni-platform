@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "ยอมรับ",
   "mk_add": "ใส่ตะกร้า",
@@ -643,6 +643,8 @@
   "mko_q_short": "เขียนเพิ่มอีกเล็กน้อย ไม่เกินสองสามประโยค",
   "mko_q_tell": "แจ้งฉันเมื่อมีคำตอบ",
   "mko_q_title": "คำถามและคำตอบ",
+  "mko_s_how": "คัดลอกที่อยู่แล้วส่งให้ใครก็ได้ ที่อยู่นี้ไม่บอกอะไรเกี่ยวกับคุณ",
+  "mko_s_share": "แชร์สินค้านี้",
   "mko_saved": "คุณประหยัด",
   "mko_says_amount": "ลดชิ้นละ {price}: {x}",
   "mko_says_n_for": "{x} {n} ชิ้น ราคา {price}",

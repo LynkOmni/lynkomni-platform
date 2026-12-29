@@ -135,3 +135,4 @@
 /* a button keeps its distance from the words above and below it */
 .mk [data-form] { display: grid; gap: 10px; align-content: start; } .mk [data-form] > * { margin-block: 0; min-inline-size: 0; } .mk [data-form] > button { justify-self: start; }
 .mk-block { display: block; font-weight: 400; }
+.mk-aloud button { min-block-size: 44px; padding: 8px 16px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; }

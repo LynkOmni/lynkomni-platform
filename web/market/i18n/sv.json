@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Lägg i korgen",
@@ -643,6 +643,8 @@
   "mko_q_short": "Skriv lite mer, upp till några meningar.",
   "mko_q_tell": "Meddela mig när den är besvarad",
   "mko_q_title": "Frågor och svar",
+  "mko_s_how": "Kopiera adressen och skicka den till vem du vill. Den säger inget om dig.",
+  "mko_s_share": "Dela den här varan",
   "mko_saved": "Du sparar",
   "mko_says_amount": "{price} rabatt på varje: {x}",
   "mko_says_n_for": "{n} {x} för {price}",

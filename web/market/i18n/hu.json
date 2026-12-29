@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Elfogadom",
   "mk_add": "Kosárba teszem",
@@ -643,6 +643,8 @@
   "mko_q_short": "Írjon egy kicsit többet, legfeljebb néhány mondatot.",
   "mko_q_tell": "Szóljanak, ha megválaszolták",
   "mko_q_title": "Kérdések és válaszok",
+  "mko_s_how": "Másolja ki a címet, és küldje el, akinek szeretné. Semmit sem árul el Önről.",
+  "mko_s_share": "A termék megosztása",
   "mko_saved": "Ön megtakarít",
   "mko_says_amount": "{price} kedvezmény darabonként: {x}",
   "mko_says_n_for": "{n} db {x}: {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "수락",
   "mk_add": "바구니에 담기",
@@ -643,6 +643,8 @@
   "mko_q_short": "몇 문장 이내로 조금 더 써 주세요.",
   "mko_q_tell": "답변이 달리면 알려 주세요",
   "mko_q_title": "질문과 답변",
+  "mko_s_how": "주소를 복사해 원하는 분께 보내세요. 보내는 분에 대해서는 아무것도 알리지 않습니다.",
+  "mko_s_share": "이 상품 공유하기",
   "mko_saved": "절약 금액",
   "mko_says_amount": "개당 {price} 할인: {x}",
   "mko_says_n_for": "{x} {n}개에 {price}",

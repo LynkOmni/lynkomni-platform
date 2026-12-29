@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -643,6 +643,8 @@
   "mko_q_short": "Ẹ kọ díẹ̀ sí i, tó gbólóhùn díẹ̀.",
   "mko_q_tell": "Sọ fún mi nígbà tí a bá dáhùn rẹ̀",
   "mko_q_title": "Ìbéèrè àti ìdáhùn",
+  "mko_s_how": "Ẹ da àdírẹ́sì náà kọ kí ẹ sì fi ránṣẹ́ sí ẹnikẹ́ni tí ẹ bá fẹ́. Kò sọ ohunkóhun nípa yín.",
+  "mko_s_share": "Pín ọjà yìí",
   "mko_saved": "Ẹ fi pamọ́",
   "mko_says_amount": "Ẹ̀dínwó {price} lórí ọ̀kọ̀ọ̀kan: {x}",
   "mko_says_n_for": "{x} {n} ní {price}",

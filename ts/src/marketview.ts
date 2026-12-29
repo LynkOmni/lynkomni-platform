@@ -9,7 +9,7 @@ import { mpBad, mpHtml, mpInput, mpSplit, mpStart, mpSumsHtml, mpTap } from "./m
 import type { MpShop, MpState } from "./marketpayview.js";
 import { caSplit } from "./cart.js";
 import { mxGoes } from "./markethelps.js";
-import { mxGoesHtml, mxHintsHtml, mxLaterHtml } from "./markethelpsview.js";
+import { mxGoesHtml, mxHintsHtml, mxLaterHtml, mxShareHtml } from "./markethelpsview.js";
 import type { MxLater } from "./markethelpsview.js";
 import { mkItemPart, mkMayRepeat, mkRegularMost, mkRegularPrice, mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkStars, mkTotals, mkUnitPrice, mkWays } from "./market.js";
 import type { MkCategory, MkReturnRule, MkAlert, MkChoice, MkFilters, MkListing, MkOffer, MkShop } from "./market.js";
@@ -42,6 +42,7 @@ export interface MkLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string;
   money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; searchHint: string; listHint: string; amountHint: string;
   /** Draws a link: inside LynkOmni plain, outside through the leaving notice (ts/src/outlink.ts outLinkHtml). */ link?: (href: string, label: string) => string;
+  /** The button that reads a text aloud with the device's own voice (ts/src/readaloud.ts). */ aloud?: (id: string, text: string) => string;
   /** A moment in the reader's own words, seconds. */ clock?: (s: number) => string;
 }
 export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "shop"; id: string } | { at: "links"; id: string } | { at: "offers" } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "ask" } | { at: "look" } | { at: "order" | "report" | "return" | "review" | "change"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string; /** Buy now: only this item, whatever is in the basket. */ only?: { id: string; qty: number } };
@@ -259,6 +260,11 @@ function pictureHtmlOf(s: MkState, w: MkWorld, o: MkLook, item: string, pic: str
     <details class="mk-tools"><summary>${esc(t("mk_v_pic_report"))}</summary><div class="mk-help" data-order="fixed" data-why="most_used">${MARKET.reviews.pictures.report_reasons.map((y) => `<button type="button" class="${o.btn.secondary}" data-act="mk:picwhy:${y}">${esc(t(PIC_WHY[y]))}</button>`).join("")}</div></details>`;
 }
 const PIC_WHY = { harmful: "mk_v_pic_harmful", adult: "mk_v_pic_adult", copies_a_brand: "mk_v_pic_brand", not_theirs: "mk_v_pic_theirs", other: "mk_v_pic_other" } as const;
+/** What is read aloud of an item: its name, what it costs now, its stars, the shop's text and the three newest reviews. */
+function itemSays(s: MkState, w: MkWorld, o: MkLook, x: MkListing): string {
+  const stars = mkStars(x), one = atPrice(x, w), end = (v: string): string => (/[.!?؟۔।。]$/u.test(v.trim()) ? v.trim() : `${v.trim()}.`);
+  return [cwhTitle(x), o.money(one.price, x.currency), stars === null ? o.t("mk_no_stars") : o.t("mk_stars", { stars: o.num(stars / 10, 1), n: o.num(x.reviews ?? 0) }), x.text ?? "", ...saidOf(s, w, x.id).slice(0, 3).map((r) => r.text)].filter((v) => v.trim()).map(end).join(" ");
+}
 /** What goes well with an item, and what all of it costs together after every offer. */
 function goesHtml(s: MkState, w: MkWorld, o: MkLook, x: MkListing): string {
   const with_ = mxGoes(w.listings, x.id).map((i) => w.listings.find((y) => y.id === i)!).filter((y) => y.currency === x.currency); if (!with_.length || !x.in_stock || maNotYet(x.from_day, todayOf(w))) return "";
@@ -275,7 +281,7 @@ function itemHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
     ${MARKET.categories[x.category as MkCategory].kind === "goods" ? `<p class="mk-sub">${esc(mcRuleText(shop.returns, o))}</p>` : ""}
     ${maItemHtml(x, s.ahead, todayOf(w), w.online, o)}${maNotYet(x.from_day, todayOf(w)) ? "" : x.in_stock ? `<button type="button" class="${o.btn.primary}" data-act="mk:add:${esc(x.id)}">${esc(t("mk_add"))}</button><button type="button" class="${o.btn.secondary}" data-act="mk:now:${esc(x.id)}">${esc(t("mko_x_now"))}</button>` : noticeHtml(t, { level: "info", text: t("mk_out") })}
     ${goesHtml(s, w, o, x)}${mhItemHtml(s.help, x, helpWorld(w), o)}
-    ${keepHtml(s, x, o)}
+    ${o.aloud ? o.aloud("item", itemSays(s, w, o, x)) : ""}${mxShareHtml(cwhTitle(x), `https://shop.lynkomni.com${mkAddress({ at: "item", id: x.id }, w)}`, o)}${keepHtml(s, x, o)}
     <button type="button" class="mk-seller" data-act="mk:shop:${esc(shop.id)}">${shop.avatarHtml}<span><strong>${esc(shop.name)}</strong><span class="mk-sub">${esc(t("mk_visit"))}</span></span>${o.icon("ui-chevron-right")}</button></article>
     ${mvTalkHtml(talkKey(w, x.id), w.questions?.[talkKey(w, x.id)] ?? [], s.talk, w.online, o)}${saidHtml(s, w, x.id, o)}${same.length ? `<h2>${esc(t("mk_similar"))}</h2><ul class="mk-list" data-order="fixed" data-why="most_used">${same.map((y) => cardHtml(y, s, w, o)).join("")}</ul>` : ""}`;
 }

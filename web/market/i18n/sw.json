@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Kubali",
   "mk_add": "Weka kwenye kikapu",
@@ -643,6 +643,8 @@
   "mko_q_short": "Andika zaidi kidogo, hadi sentensi chache.",
   "mko_q_tell": "Niambie likijibiwa",
   "mko_q_title": "Maswali na majibu",
+  "mko_s_how": "Nakili anwani na umtumie yeyote unayetaka. Haisemi chochote kukuhusu.",
+  "mko_s_share": "Shiriki bidhaa hii",
   "mko_saved": "Unaokoa",
   "mko_says_amount": "Punguzo la {price} kwa kila moja: {x}",
   "mko_says_n_for": "{x} {n} kwa {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Prihvati",
   "mk_add": "Dodaj u korpu",
@@ -643,6 +643,8 @@
   "mko_q_short": "Napišite malo više, do nekoliko rečenica.",
   "mko_q_tell": "Javite mi kad stigne odgovor",
   "mko_q_title": "Pitanja i odgovori",
+  "mko_s_how": "Kopirajte adresu i pošaljite je kome želite. Ne govori ništa o vama.",
+  "mko_s_share": "Podijelite ovaj artikal",
   "mko_saved": "Štedite",
   "mko_says_amount": "{price} popusta po komadu: {x}",
   "mko_says_n_for": "{n} × {x} za {price}",

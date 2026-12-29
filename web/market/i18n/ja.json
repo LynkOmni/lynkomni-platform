@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "承諾する",
   "mk_add": "かごに入れる",
@@ -643,6 +643,8 @@
   "mko_q_short": "もう少し詳しく、数文までで書いてください。",
   "mko_q_tell": "回答があったら知らせる",
   "mko_q_title": "質問と回答",
+  "mko_s_how": "アドレスをコピーして、好きな人に送ってください。あなたのことは何もわかりません。",
+  "mko_s_share": "この商品を共有",
   "mko_saved": "お得になる額",
   "mko_says_amount": "1点につき{price}引き：{x}",
   "mko_says_n_for": "{x}{n}点で{price}",

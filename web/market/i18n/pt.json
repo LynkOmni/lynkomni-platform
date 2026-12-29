@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Aceitar",
   "mk_add": "Adicionar à cesta",
@@ -643,6 +643,8 @@
   "mko_q_short": "Escreva um pouco mais, em poucas frases.",
   "mko_q_tell": "Avisem-me quando houver resposta",
   "mko_q_title": "Perguntas e respostas",
+  "mko_s_how": "Copie o endereço e envie-o a quem quiser. Não diz nada sobre si.",
+  "mko_s_share": "Partilhar este artigo",
   "mko_saved": "Poupa",
   "mko_says_amount": "{price} de desconto em cada: {x}",
   "mko_says_n_for": "{n} de {x} por {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "می‌پذیرم",
   "mk_add": "افزودن به سبد",
@@ -643,6 +643,8 @@
   "mko_q_short": "کمی بیشتر بنویسید، حداکثر در چند جمله.",
   "mko_q_tell": "وقتی پاسخ داده شد به من خبر دهید",
   "mko_q_title": "پرسش و پاسخ",
+  "mko_s_how": "نشانی را کپی کنید و برای هر که می‌خواهید بفرستید. چیزی دربارهٔ شما نمی‌گوید.",
+  "mko_s_share": "هم‌رسانی این کالا",
   "mko_saved": "صرفه‌جویی شما",
   "mko_says_amount": "{price} تخفیف برای هر عدد: {x}",
   "mko_says_n_for": "{n} عدد {x} به {price}",

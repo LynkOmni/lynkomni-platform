@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "মেনে নিচ্ছি",
   "mk_add": "ঝুড়িতে রাখুন",
@@ -643,6 +643,8 @@
   "mko_q_short": "আরেকটু লিখুন, কয়েকটি বাক্যের মধ্যে।",
   "mko_q_tell": "উত্তর এলে আমাকে জানান",
   "mko_q_title": "প্রশ্ন ও উত্তর",
+  "mko_s_how": "ঠিকানাটি কপি করে যাঁকে ইচ্ছা পাঠান। এতে আপনার সম্পর্কে কিছু থাকে না।",
+  "mko_s_share": "এই পণ্যটি শেয়ার করুন",
   "mko_saved": "আপনার সাশ্রয়",
   "mko_says_amount": "প্রতিটিতে {price} ছাড়: {x}",
   "mko_says_n_for": "{n}টি {x} মাত্র {price}",

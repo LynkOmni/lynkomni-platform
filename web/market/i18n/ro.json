@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Adăugați în coș",
@@ -643,6 +643,8 @@
   "mko_q_short": "Scrieți puțin mai mult, în cel mult câteva propoziții.",
   "mko_q_tell": "Anunțați-mă când există un răspuns",
   "mko_q_title": "Întrebări și răspunsuri",
+  "mko_s_how": "Copiați adresa și trimiteți-o cui doriți. Nu spune nimic despre dumneavoastră.",
+  "mko_s_share": "Distribuiți acest articol",
   "mko_saved": "Economisiți",
   "mko_says_amount": "{price} reducere la fiecare: {x}",
   "mko_says_n_for": "{n} × {x} la {price}",

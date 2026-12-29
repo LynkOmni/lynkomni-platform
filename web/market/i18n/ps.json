@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "منم یې",
   "mk_add": "ټوکرۍ ته یې واچوئ",
@@ -643,6 +643,8 @@
   "mko_q_short": "لږ نور هم ولیکئ، تر څو جملو پورې.",
   "mko_q_tell": "کله چې ځواب شي ما ته ووایئ",
   "mko_q_title": "پوښتنې او ځوابونه",
+  "mko_s_how": "پته کاپي کړئ او چا ته چې غواړئ ور یې ولېږئ. ستاسو په اړه هېڅ نه وايي.",
+  "mko_s_share": "دا توکی شریک کړئ",
   "mko_saved": "تاسو سپموئ",
   "mko_says_amount": "پر هر یوه {price} تخفیف: {x}",
   "mko_says_n_for": "{n} {x} په {price}",

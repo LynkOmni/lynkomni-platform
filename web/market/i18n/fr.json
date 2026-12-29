@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Accepter",
   "mk_add": "Ajouter au panier",
@@ -643,6 +643,8 @@
   "mko_q_short": "Écrivez un peu plus, en quelques phrases au maximum.",
   "mko_q_tell": "Prévenez-moi quand il y a une réponse",
   "mko_q_title": "Questions et réponses",
+  "mko_s_how": "Copiez l'adresse et envoyez-la à qui vous voulez. Elle ne dit rien de vous.",
+  "mko_s_share": "Partager cet article",
   "mko_saved": "Vous économisez",
   "mko_says_amount": "{price} de remise sur chaque : {x}",
   "mko_says_n_for": "{n} {x} pour {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入購物籃",
@@ -643,6 +643,8 @@
   "mko_q_short": "請再多寫一點，幾句話以內。",
   "mko_q_tell": "有回答時通知我",
   "mko_q_title": "問與答",
+  "mko_s_how": "複製地址，傳給您想傳的人。它不會透露您的任何資訊。",
+  "mko_s_share": "分享此商品",
   "mko_saved": "您節省",
   "mko_says_amount": "每件優惠{price}：{x}",
   "mko_says_n_for": "{n}件{x}只需{price}",

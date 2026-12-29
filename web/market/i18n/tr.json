@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "Kabul et",
   "mk_add": "Sepete ekle",
@@ -643,6 +643,8 @@
   "mko_q_short": "Biraz daha yazın, en fazla birkaç cümle.",
   "mko_q_tell": "Yanıtlanınca bana haber verin",
   "mko_q_title": "Sorular ve yanıtlar",
+  "mko_s_how": "Adresi kopyalayıp istediğiniz kişiye gönderin. Sizin hakkınızda hiçbir şey söylemez.",
+  "mko_s_share": "Bu ürünü paylaşın",
   "mko_saved": "Tasarrufunuz",
   "mko_says_amount": "Her birinde {price} indirim: {x}",
   "mko_says_n_for": "{n} × {x}: {price}",

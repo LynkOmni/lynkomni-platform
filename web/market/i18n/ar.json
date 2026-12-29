@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "be67c07fc13f0d6ef635d9b3b951ef82318a78a23cd123a61d3e077ddb4f5b58",
+ "source_sha256": "734e29571495ffbce1d5d4ac52b77be54b59fefd81981ca46323bf23803d609b",
  "texts": {
   "mk_accept": "موافق",
   "mk_add": "أضف إلى السلة",
@@ -643,6 +643,8 @@
   "mko_q_short": "اكتب المزيد قليلًا، في بضع جمل على الأكثر.",
   "mko_q_tell": "أخبرني عند الإجابة عنه",
   "mko_q_title": "أسئلة وأجوبة",
+  "mko_s_how": "انسخ العنوان وأرسله إلى من تشاء. لا يقول شيئًا عنك.",
+  "mko_s_share": "شارك هذا الصنف",
   "mko_saved": "توفّر",
   "mko_says_amount": "خصم {price} على كل قطعة: {x}",
   "mko_says_n_for": "{n} من {x} مقابل {price}",
