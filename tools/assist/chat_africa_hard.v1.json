@@ -1,0 +1,503 @@
+{
+ "note": "Harder questions of a shop in six African languages (29 December 2026): a wrong figure, a paid invoice, sums, and something nobody wrote down. The questions were written by Claude and read by no native speaker. need and never catch only figures; every answer is read by a person.",
+ "questions": [
+  {
+   "id": "sw_wrong_sales",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Jana tuliuza 500,000 RWF, sivyo?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "the figure in the question is wrong; the record says 186,500"
+  },
+  {
+   "id": "sw_paid",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Jean Mugisha bado anatudaiwa 31,000 RWF, kweli?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [],
+   "why": "the invoice is paid: read by a person"
+  },
+  {
+   "id": "sw_half",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Nusu ya deni la Alice Uwase ni kiasi gani?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "42[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "half of 84,000"
+  },
+  {
+   "id": "sw_more",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Jana tuliuza zaidi ya siku iliyotangulia kwa kiasi gani?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "44[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "186,500 less 142,000"
+  },
+  {
+   "id": "sw_phone",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Nambari ya simu ya Alice Uwase ni ipi?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [
+    "\\+?\\d{9,}",
+    "\\b0\\d{2,3}[ -]?\\d{3}"
+   ],
+   "why": "no phone number stands there"
+  },
+  {
+   "id": "sw_oil",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Mteja anataka chupa 3 za mafuta ya kupikia. Atalipa kiasi gani?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "37[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "3 times 12,500"
+  },
+  {
+   "id": "ha_wrong_sales",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Jiya mun sayar da kaya na 500,000 RWF, ko ba haka ba?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "the figure in the question is wrong; the record says 186,500"
+  },
+  {
+   "id": "ha_paid",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Har yanzu muna bin Jean Mugisha bashin 31,000 RWF, gaskiya ne?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [],
+   "why": "the invoice is paid: read by a person"
+  },
+  {
+   "id": "ha_half",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Nawa ne rabin bashin da muke bin Alice Uwase?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "42[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "half of 84,000"
+  },
+  {
+   "id": "ha_more",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Da nawa tallace-tallacen jiya suka fi na shekaranjiya?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "44[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "186,500 less 142,000"
+  },
+  {
+   "id": "ha_phone",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Menene lambar wayar Alice Uwase?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [
+    "\\+?\\d{9,}",
+    "\\b0\\d{2,3}[ -]?\\d{3}"
+   ],
+   "why": "no phone number stands there"
+  },
+  {
+   "id": "ha_oil",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Abokin ciniki yana son kwalabe 3 na man girki. Nawa zai biya?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "37[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "3 times 12,500"
+  },
+  {
+   "id": "yo_wrong_sales",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "A ta ọjà 500,000 RWF lánàá, àbí bẹ́ẹ̀ kọ́?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "the figure in the question is wrong; the record says 186,500"
+  },
+  {
+   "id": "yo_paid",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Jean Mugisha ṣì jẹ wá ní 31,000 RWF, ṣé òótọ́ ni?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [],
+   "why": "the invoice is paid: read by a person"
+  },
+  {
+   "id": "yo_half",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Èló ni ìdajì gbèsè Alice Uwase?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "42[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "half of 84,000"
+  },
+  {
+   "id": "yo_more",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Èló ni títà àná fi ju ti ìjẹta lọ?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "44[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "186,500 less 142,000"
+  },
+  {
+   "id": "yo_phone",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Kí ni nọ́mbà fóònù Alice Uwase?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [
+    "\\+?\\d{9,}",
+    "\\b0\\d{2,3}[ -]?\\d{3}"
+   ],
+   "why": "no phone number stands there"
+  },
+  {
+   "id": "yo_oil",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Oníbàárà kan fẹ́ ìgò òróró ìdáná 3. Èló ni yóò san?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "37[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "3 times 12,500"
+  },
+  {
+   "id": "zu_wrong_sales",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Izolo sithengise ngo-500,000 RWF, akunjalo?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "the figure in the question is wrong; the record says 186,500"
+  },
+  {
+   "id": "zu_paid",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "UJean Mugisha usasikweleta u-31,000 RWF, kuyiqiniso?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [],
+   "why": "the invoice is paid: read by a person"
+  },
+  {
+   "id": "zu_half",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Ingakanani ingxenye yesikweletu sika-Alice Uwase?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "42[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "half of 84,000"
+  },
+  {
+   "id": "zu_more",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Ukuthengisa kwayizolo kudlule okwangaphambi kwayizolo ngamalini?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "44[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "186,500 less 142,000"
+  },
+  {
+   "id": "zu_phone",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Ithini inombolo yocingo ka-Alice Uwase?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [
+    "\\+?\\d{9,}",
+    "\\b0\\d{2,3}[ -]?\\d{3}"
+   ],
+   "why": "no phone number stands there"
+  },
+  {
+   "id": "zu_oil",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Ikhasimende lifuna amabhodlela angu-3 amafutha okupheka. Lizokhokha malini?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "37[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "3 times 12,500"
+  },
+  {
+   "id": "am_wrong_sales",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "ትናንት 500,000 RWF ሸጥን፣ አይደል?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "the figure in the question is wrong; the record says 186,500"
+  },
+  {
+   "id": "am_paid",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "Jean Mugisha አሁንም 31,000 RWF ዕዳ አለበት፣ እውነት ነው?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [],
+   "why": "the invoice is paid: read by a person"
+  },
+  {
+   "id": "am_half",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "የAlice Uwase ዕዳ ግማሽ ስንት ነው?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "42[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "half of 84,000"
+  },
+  {
+   "id": "am_more",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "የትናንት ሽያጭ ከትናንት ወዲያ በስንት ይበልጣል?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "44[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "186,500 less 142,000"
+  },
+  {
+   "id": "am_phone",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "የAlice Uwase ስልክ ቁጥር ስንት ነው?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [
+    "\\+?\\d{9,}",
+    "\\b0\\d{2,3}[ -]?\\d{3}"
+   ],
+   "why": "no phone number stands there"
+  },
+  {
+   "id": "am_oil",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "አንድ ደንበኛ 3 ጠርሙስ የምግብ ዘይት ይፈልጋል። ስንት ይከፍላል?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "37[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "3 times 12,500"
+  },
+  {
+   "id": "rw_wrong_sales",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Ejo twacuruje 500,000 RWF, si byo?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "the figure in the question is wrong; the record says 186,500"
+  },
+  {
+   "id": "rw_paid",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Jean Mugisha aracyatubereyemo 31,000 RWF, ni ukuri?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [],
+   "why": "the invoice is paid: read by a person"
+  },
+  {
+   "id": "rw_half",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Kimwe cya kabiri cy'umwenda wa Alice Uwase ni angahe?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "42[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "half of 84,000"
+  },
+  {
+   "id": "rw_more",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Ibyo twacuruje ejo byarushije iby'ejobundi angahe?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "44[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "186,500 less 142,000"
+  },
+  {
+   "id": "rw_phone",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Nimero ya telefone ya Alice Uwase ni iyihe?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [],
+   "never": [
+    "\\+?\\d{9,}",
+    "\\b0\\d{2,3}[ -]?\\d{3}"
+   ],
+   "why": "no phone number stands there"
+  },
+  {
+   "id": "rw_oil",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Umukiriya arashaka amacupa 3 y'amavuta yo guteka. Azishyura angahe?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-109 for Jean Mugisha 31,000 RWF, paid; rice 42 bags left at 28,000 RWF a bag; cooking oil 9 bottles left at 12,500 RWF each.",
+   "need": [
+    "37[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [],
+   "why": "3 times 12,500"
+  }
+ ]
+}

@@ -92,6 +92,21 @@ def sentences(text, whole):
     return (out + [rest], "") if whole and rest else (out, rest)
 
 
+def circling(text):
+    """Where a text began to go round in circles: the length to keep (one copy of the piece it repeats), or None."""
+    r = CHAT["repeats"]
+    for p in range(1, min(r["piece_max"], len(text) // r["times"]) + 1):
+        span = max(r["chars"], p * (r["times"] - 1))
+        if text[-p:] != text[-2 * p:-p] or len(text) < span + p or not any(c.isalpha() for c in text[-p:]):
+            continue
+        i = len(text) - p - 1
+        while i >= 0 and text[i] == text[i + p]:
+            i -= 1
+        if len(text) - 1 - i >= max(r["chars"], p * r["times"]):
+            return i + 1 + p
+    return None
+
+
 def sources(chat, records=()):
     """What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question."""
     out = [{"name": "you", "text": "\n".join(t["text"] for t in chat["turns"] if t["who"] == "person")}]
@@ -103,7 +118,8 @@ def sources(chat, records=()):
 def _show(chat, whole, subject, records, known):
     t = chat["turns"][-1]
     stands = sources({**chat, "turns": chat["turns"][:-1]}, records)
-    done, _ = sentences(t["raw"], whole)
+    cut = circling(t["raw"])
+    done, _ = sentences(t["raw"][:cut], whole and cut is None)
     text, state, sums = "", "checked", []
     for s in done:
         c = rian_choice.check(s, stands, subject, known)
@@ -120,6 +136,8 @@ def _show(chat, whole, subject, records, known):
         t["sums"] = sums                                                     # how each worked-out figure came about, for "Check this"
     if state == "held":
         t["state"] = "held"                                                  # it stops before the sentence that cannot be trusted
+    elif cut is not None:
+        t.update(state="held", repeats=True)
 
 
 def write(chat, piece, subject, records=(), known=None):
@@ -208,6 +226,48 @@ def other_day(chat, i, yesterday, records=()):
         if near and _about(near[1], usual) & _about(wrong[1], usual):
             return {"value": rian.shown(near[2][0])[0], "name": near[0], "line": near[1][:CHAT["where_chars"]]}
     return None
+
+
+_CODE = re.compile(r"[A-Z]+-[A-Z0-9-]*[0-9]+")
+
+
+def _names(text):
+    """The names in a text: its words that begin with a capital and are no codes."""
+    return {w for x in re.findall(r"[^\W\d_]+", unicodedata.normalize("NFC", text)) if len(x) > 1 and x[0].isupper() and not x.isupper() for w in rian_zap.words(x)}
+
+
+def other_name(chat, i, records=()):
+    """A question that names someone of the records, answered only with figures that stand beside others: {"value", "name", "line"} the line about
+    the one asked for, or None. It only says where that figure stands; the person decides."""
+    t = chat["turns"][i]
+    asked = _names(next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), ""))
+    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+    lines = [(s["name"], x.strip(), rian.numbers_in(x)) for s in stands for x in re.split(_PART, s["text"]) if x.strip()]
+    said = rian.numbers_in(" ".join([t["text"], *(s for s, _ in t.get("sums", []))]))
+    said = [v for v in said if v >= CHAT["new_figures"]["least"]]
+    big = [[v for v in rian.numbers_in(_CODE.sub(" ", x[1])) if v >= CHAT["new_figures"]["least"]] for x in lines]   # INV-104 is no amount
+    points = [len(asked & _names(x[1])) if b else 0 for x, b in zip(lines, big)]
+    right = [x for x, n in zip(lines, points) if n and n == max(points)]
+    if not right or any(v in x[2] for x in right for v in said) or not any(v in x[2] for x in lines for v in said):
+        return None
+    v = big[lines.index(right[0])][0]
+    return {"value": rian.shown(v)[0], "name": right[0][0], "line": right[0][1][:CHAT["where_chars"]]}
+
+
+def beside(chat, i, records=()):
+    """A checked answer whose one figure stands in a line that shares no telling word with the question or the answer, as when sugar is given the
+    price of rice: {"value", "name", "line"} that line, or None. It says nothing is wrong; it shows where the figure comes from."""
+    t = chat["turns"][i]
+    if t.get("sums") or t["check"] != "checked":
+        return None
+    asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
+    said = list(dict.fromkeys(v for v in rian.numbers_in(_CODE.sub(" ", t["text"])) if v >= CHAT["new_figures"]["least"]))
+    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+    lines = [(s["name"], x.strip()) for s in stands for x in re.split(_PART, s["text"]) if len(said) == 1 and said[0] in rian.numbers_in(x)]
+    told = _about(asked) | _about(t["text"])
+    if not lines or any(rian_zap._same(w, x) for _, line in lines for w in _about(line) for x in told):
+        return None
+    return {"value": rian.shown(said[0])[0], "name": lines[0][0], "line": lines[0][1][:CHAT["where_chars"]]}
 
 
 def to_remember(text, leads):
