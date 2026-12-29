@@ -130,7 +130,7 @@ const rides = (): RidePart | null => {
   V.line("train", "City Rail", "City Rail 12", [["Central", 0, 0], ["River Bridge", 40, 5], ["Hillview", 110, 14]], [495, 1000], 48, 21, 2, "12"); V.line("train", "City Rail", "City Rail 12 Coast", [["Central", 0, 0], ["River Bridge", 40, 5], ["Far Coast", 240, 24]], [495], 32, 21, 0, "12"); V.beds.set(V.line("train", "City Rail", "Night Train 7", [["Central", 0, 0], ["Far Coast", 560, 30]], [1290], 36), { cabins: 9, price: unit(15), parties: new Map() }); V.line("ferry", "Island Boat", "Pine Island Line", [["Harbour", 0, 0], ["Pine Island", 45, 7]], [540, 720, 900, 1080], 40); for (const s of ["Central", "Market", "Hillview", "Harbour"]) for (let d = 0; d < 21; d++) V.R.setHelp(s, bkDay(bkDate(now(), C.pack().tz), d), 2, true);
   if (!LIVE) return V;
   // on the live bookings the lines belong to the practice cloud, and the page only asks
-  const Q = LINES_LIVE = late<typeof yqOpen>("yqOpen")(V, { me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { RV?.refused(why); draw(); }, ticket: (k, c) => { CODES.set(k, c); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
+  const Q = LINES_LIVE = late<typeof yqOpen>("yqOpen")(V, { me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!typing()) draw(); }, refused: (why) => { RV?.refused(why); draw(); }, ticket: (k, c) => { CODES.set(k, c); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
   RV = open({ ...host, live: { C: Q.C, paying: (order, n) => { P.ride = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, draw: () => draw() } }); void Q.C.seek(); return RV;
 };
 /** The provider answers here as a sandbox; only then there are tickets. */
@@ -150,12 +150,14 @@ function rideBack(id: string): void { const V = rides(); if (V?.owes(id)) window
 /** Words that part shows from the business side, named here so the page carries them. */
 export const CAR_WORDS = ["ex_vh_car", "wh_k_van", "ln_k_truck", "ex_vh_motorbike", "ex_vh_bicycle", "ex_cat_fuel", "of_case_late", "ho_k_damage", "dv_c_toll", "co_unit_hours", "ln_days", "bo_u_vehicle", "of_page_acc_tax", "bu_f_bill", "acl_col_journal_kind", "gl_f_until", "of_doc_receipt"] as const;
 let CV: CarPart | null = null, RENTING = false, OUT_S = 0;
+/** Somebody types in a box whose words the page does not keep yet; the chat keeps every letter, so an answer may come in meanwhile. */
+const typing = (): boolean => !!document.querySelector("#screen input:focus:not(#chIn)");
 let CARS_LIVE: PracticeCars | null = null;
 const cars = (): CarPart | null => {
   if (CV || !lateReady()) return CV; const host = { look, me: WHO, by: BY, online: () => S.online, now: () => now() + OUT_S, zone: () => C.pack().tz, country: () => C.pack().code, currency: cur, unit: () => unit(1), under: (b: { id: string; state: string }) => workHtml(B, view(), look(), b) }, open = late<typeof cpOpen>("cpOpen"), own = open(host); own.fleet(C.pack().code, C.pack().tz, DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "");
   CARS_LIVE = null; if (!LIVE) return (CV = own);
   // on the live bookings the fleet belongs to the practice cloud, and the page only asks
-  const P2 = CARS_LIVE = late<typeof cqOpen>("cqOpen")(own.C, own.W, { me: WHO, now: host.now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { CV?.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
+  const P2 = CARS_LIVE = late<typeof cqOpen>("cqOpen")(own.C, own.W, { me: WHO, now: host.now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!typing()) draw(); }, refused: (why) => { CV?.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
   CV = open({ ...host, live: { C: P2.C, paying: (order, n) => { P.car = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, setAside: (_o, _n, code) => { window.setTimeout(() => void P2.kept(code), 1500); }, draw: () => draw() } }); void P2.C.seek(); return CV;
 };
 /** The provider answers here as a sandbox; only then the rental stands. */
@@ -179,7 +181,7 @@ let CABS_LIVE: PracticeCabs | null = null;
 const cabs = (): CabPart | null => {
   if (XV || !lateReady()) return XV; const host = { look, me: WHO, name: "Maria Silva", by: BY, online: () => S.online, now: () => now() + GO_S, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 4), under: (b: { id: string; state: string }) => workHtml(B, view(), look(), b) }, open = late<typeof tpOpen>("tpOpen");
   CABS_LIVE = null; if (!LIVE) { XV = open(host); XV.town(); return XV; }
-  const Q = CABS_LIVE = late<typeof kqOpen>("kqOpen")({ me: WHO, now: host.now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, unit: host.unit, steps_ms: 15000, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { XV?.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
+  const Q = CABS_LIVE = late<typeof kqOpen>("kqOpen")({ me: WHO, now: host.now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, unit: host.unit, steps_ms: 15000, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!typing()) draw(); }, refused: (why) => { XV?.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
   XV = open({ ...host, live: { C: Q.C, paying: (order, n) => { P.cab = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, draw: () => draw() } }); void Q.C.seek(); return XV;
 };
 /** The provider answers here as a sandbox; only then a driver is sent, or the transfer stands. */
@@ -206,7 +208,7 @@ let MV: MoreHub | null = null, MORE = false, SHOWS_LIVE: PracticeShows | null = 
 const more = (): MoreHub | null => {
   if (MV || !lateReady()) return MV; const host: Parameters<typeof mpOpen>[0] = { look, me: WHO, by: BY, online: () => S.online, now, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 6), find: () => F, open: (svc) => view().open(svc as BfSvc), keep: (id, code) => { CODES.set(id, code); }, under: (b) => workHtml(B, view(), look(), b) }; SHOWS_LIVE = null; if (!LIVE) return (MV = late<typeof mpOpen>("mpOpen")(host));
   // on the live bookings the hall and the cinema belong to the practice cloud, and the page only asks
-  const X = late<typeof zqOpen>("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw());
+  const X = late<typeof zqOpen>("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!typing()) draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw());
   SHOWS_LIVE = X.Q; MV = X.hub; void X.Q.C.seek(); return MV;
 };
 const MORE_SVCS = ["event", "cinema", "tour", "table", "appointment", "appointment", "class", "space", "mix", "layout", "today", "stall", "trial", "invite"], MORE_STATES = ["show", "film", "tour", "dine", "visit", "clinic", "klass", "room", "mix", "layout", "today", "stall", "trial", "invite"];
@@ -306,7 +308,7 @@ let LIVE = document.documentElement.hasAttribute("data-live"), LV: PracticeCloud
 const live = (): PracticeCloud | null => {
   if (!LIVE || !lateReady()) return null; if (LV && LV_OF === F.book) return LV; const E = LV_OF = F.book;
   LV = late<typeof pqOpen>("pqOpen")(E, { me: WHO, by: BY, hello: () => t("bc_m_hello"), now, online: () => S.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), plus: PLUS, listings: F.listings, rooms: (b) => sampleRooms(b.id), keep: (s) => (s === KEYS["lakeview"] ? unit(50) : 0), heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server"),
-    page: { me: WHO, after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { B.told = { level: "warning", text: t(why === "offline" ? "bc_offline" : "bo_nothing_free") }; draw(); }, code: (id, code) => void CODES.set(id, code) } });
+    page: { me: WHO, after: () => { if (!typing()) draw(); }, refused: (why) => { B.told = { level: "warning", text: t(why === "offline" ? "bc_offline" : "bo_nothing_free") }; draw(); }, code: (id, code) => void CODES.set(id, code) } });
   void LV.C.seek("", LV.F.listings); return LV;
 };
 /** What the page asks for after a step of the live bookings. */

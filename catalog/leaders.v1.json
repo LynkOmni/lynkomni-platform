@@ -1640,15 +1640,15 @@
      "id": "customer_search",
      "leader": "One search with filters, photos and a map",
      "lynkomni": "One search for every kind of service with the real free places and the full price first, and a map",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "ts/src/bookfind.ts, ts/src/bookcloud.ts seek, ts/src/bookway.ts (LynkMap), services/bookings.py shelf"
     },
     {
      "id": "ai_help",
      "leader": "AI trip planning, Smart Messenger and Auto-Reply",
      "lynkomni": "LynkAssist suggests a trip or a reply from the business's own records; a person confirms before anything is booked or sent",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "ts/src/bookfind.ts plan (a trip, nothing booked before the person's yes), ts/src/booktalk.ts btDraft (an answer to a guest, sent by a person), services/booking_talk.py"
     },
     {
      "id": "disruption",
@@ -1668,15 +1668,15 @@
      "id": "partner_supply",
      "leader": "Millions of places and flights",
      "lynkomni": "Flights, stays, cars, rail and activities through licensed suppliers, shown as Coming to your country soon until signed",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "services/travel_partners.py, ts/src/flightlive.ts (sandboxes; Coming to your country soon until signed)"
     },
     {
      "id": "self_check_in",
      "leader": "Online check-in and door access",
      "lynkomni": "Check-in at a kiosk or on the person's phone, and door locks through LynkDriver",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "services/bookings.py self_in, web/emulators/booking-check-in-kiosk, services/room_keys.py (the phone opens the own room, by the house's own lock)"
     },
     {
      "id": "safe_messages",
