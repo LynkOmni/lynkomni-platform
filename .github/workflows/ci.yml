@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy: {fail-fast: false, matrix: {part: [1, 2, 3, 4]}}
+    env: {LYNK_PAGES_CHECKED: typescript}   # the typescript job compares every built page (web/build.mjs --check)
     steps: [{uses: actions/checkout@v7}, {uses: actions/setup-python@v7, with: {python-version: "3.12"}}, {run: pip install cryptography fonttools brotli babel==2.18.0 pillow==12.3.0 argon2-cffi==25.1.0 jsonschema==4.26.0 numpy==2.5.3}, {run: "python tools/ci/reference.py ${{ matrix.part }}/4"}, {if: "matrix.part == 1", run: python contract/tools/validate_contract.py}]
   python-reference:            # one result for the four parts: green only when all are green
     if: ${{ !cancelled() }}
