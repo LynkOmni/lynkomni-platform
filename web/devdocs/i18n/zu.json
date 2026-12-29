@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Wonke amakhasi efayeleni elilodwa, elamathuluzi e-AI",
   "dc_answer": "Impendulo",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Kukhompyutha yakho, ithuluzi le-AI liziqalela lo myalo ngokwalo.",
   "dc_c_batch_rule": "Isicelo esisodwa emugqeni ngamunye. Ifayela lonke lihlolwa kuqala, futhi akukho okuthunyelwayo uma umugqa unephutha.",
   "dc_c_changes": "Lwenza izinguquko",
+  "dc_c_code": "Ikhodi",
   "dc_c_code_language": "Ulimi lwekhodi",
   "dc_c_copied": "Kukopishiwe",
   "dc_c_copy": "Kopisha",

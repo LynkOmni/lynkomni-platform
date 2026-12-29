@@ -24,7 +24,7 @@ export function obTitle(h: ObHost, short = false): string {
   if (v.count < 2 || v.saved <= 0) return h.t(short ? "sb_short_one" : "sb_one");
   return short ? h.t("sb_short_on", { pct: h.pct(v.percent) }) : h.t("sb_on", { n: h.num(v.count), amount: h.money(v.saved), pct: h.pct(v.percent) });
 }
-export function obNext(h: ObHost): string {
+export function orbNext(h: ObHost): string {
   const v = h.view();
   if (v.state === "late") return h.t("sb_late", { date: v.until ?? "", amount: h.money(v.saved) });
   if (v.state === "going_down") return h.t("sb_going", { amount: h.money(v.saved), date: v.until ?? "", then: h.money(v.then ?? 0) });
@@ -50,7 +50,7 @@ export function orbitLargeHtml(h: ObHost, o: { said?: string; heading?: "h2" | "
   const p = h.plans(), b = h.best?.() ?? null, H = o.heading ?? "h2", v = h.view();
   const planet = (x: ObPlan, i: number): string => `<button type="button" class="ob-planet c${x.colour} t${x.tier}${x.ends ? " ends" : ""}" data-obp="${obEsc(x.id)}" data-k="${i}" data-act="ob:plan:${obEsc(x.id)}" aria-label="${obEsc(`${x.name} ${x.tierName}, ${h.money(x.price)}${x.ends ? `, ${h.t("sb_ends", { date: x.ends })}` : ""}`)}"><span class="ob-ball">${x.mark ?? ""}</span><span class="ob-name" aria-hidden="true">${obEsc(x.name)}${x.ends ? `<em>${obEsc(h.t("sb_ends", { date: x.ends }))}</em>` : ""}</span></button><i class="ob-spark c${x.colour}" data-obs="${obEsc(x.id)}" aria-hidden="true"></i>`;
   return `<div class="ob-large"><div class="ob-stage" data-ob="large" role="group" aria-label="${obEsc(h.t("sb_pic"))}">${obPaths(p.length)}${p.map(planet).join("")}${b ? `<button type="button" class="ob-planet ob-ghost c${b.colour}" data-obp="+${obEsc(b.id)}" data-k="ghost" data-act="ob:add:${obEsc(b.id)}" aria-label="${obEsc(h.t("sb_adds", { plan: b.name, price: h.money(b.adds) }))}"><span class="ob-ball" aria-hidden="true">+</span><span class="ob-name" aria-hidden="true">${obEsc(b.name)}</span></button>` : ""}${obCore(h)}<i class="ob-light"></i></div>
-    <div class="ob-cap"><${H} data-names="off">${obEsc(obTitle(h))}</${H}><p>${obEsc(obNext(h))}</p><p class="ob-said" role="status">${o.said ? obEsc(o.said) : ""}</p>${v.count < 2 ? `<p class="ob-not">${obEsc(h.t("sb_not_savings"))}</p>` : ""}</div></div>`;
+    <div class="ob-cap"><${H} data-names="off">${obEsc(obTitle(h))}</${H}><p>${obEsc(orbNext(h))}</p><p class="ob-said" role="status">${o.said ? obEsc(o.said) : ""}</p>${v.count < 2 ? `<p class="ob-not">${obEsc(h.t("sb_not_savings"))}</p>` : ""}</div></div>`;
 }
 /** What tapping a planet says. */
 export function obPlanSays(h: ObHost, id: string): string {
@@ -60,7 +60,7 @@ export function obPlanSays(h: ObHost, id: string): string {
 /** The panel that opens from the small orbit (10.7): the same on every device; without the picture in light mode and offline. */
 export function orbitPanelHtml(h: ObHost, o: { try?: string } = {}): string {
   const v = h.view(), p = h.plans(), row = (a: string, b: string, c = ""): string => `<div class="ob-row${c}"><span>${obEsc(a)}</span><strong>${obEsc(b)}</strong></div>`;
-  return `<section class="ob-panel" id="obPanel" aria-label="LynkSaver"><div class="ob-phead"><h2 data-names="off">${obEsc(obTitle(h))}</h2><button type="button" class="ob-x" data-act="ob:close" aria-label="${obEsc(h.t("sb_close"))}">×</button></div><p>${obEsc(obNext(h))}</p>
+  return `<section class="ob-panel" id="obPanel" aria-label="LynkSaver"><div class="ob-phead"><h2 data-names="off">${obEsc(obTitle(h))}</h2><button type="button" class="ob-x" data-act="ob:close" aria-label="${obEsc(h.t("sb_close"))}">×</button></div><p>${obEsc(orbNext(h))}</p>
     <ol class="ob-steps" data-order="fixed" data-why="steps">${[[1, 0] as const, ...h.steps].map(([n, bps], i) => `<li class="${i < v.count ? "on" : ""}"><b>${obEsc(h.num(n))}${i === h.steps.length ? "+" : ""}</b><span>${bps ? obEsc(h.t("sb_up_to", { pct: h.pct(bps / 100) })) : "–"}</span></li>`).join("")}</ol>
     ${p.length ? `<ul class="ob-list" data-order="fixed" data-why="steps">${p.map((x) => `<li><i class="ob-key c${x.colour}" aria-hidden="true"></i><span><strong>${obEsc(x.name)}</strong> ${obEsc(x.tierName)}${x.ends ? `<small>${obEsc(h.t("sb_ends", { date: x.ends }))}</small>` : ""}</span><span>${obEsc(h.money(x.price))}</span>${h.edit ? `<button type="button" class="ob-x" data-act="ob:drop:${obEsc(x.id)}" aria-label="${obEsc(h.t("sb_remove", { plan: x.name }))}">×</button>` : ""}</li>`).join("")}</ul>
     ${v.saved > 0 ? row(h.t("sb_normal"), h.money(v.normal)) + row(h.t("sb_saved"), h.money(v.saved)) : ""}${row(h.t("sb_month"), h.money(v.price), " ob-sum")}

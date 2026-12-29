@@ -644,7 +644,6 @@
   "/health/cover/members",
   "/health/cover/payments",
   "/health/cover/report",
-  "/e/gate/desk",
   "/gate/kiosk",
   "/school/staff",
   "/health/medicines/orders/arrived",

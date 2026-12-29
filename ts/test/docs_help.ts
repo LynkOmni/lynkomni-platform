@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DevCli } from "../src/devcli.js";
 
-export const ROOT = join(process.cwd(), existsSync("web") ? "." : ".."), EN = JSON.parse(readFileSync(join(ROOT, "web/devdocs/strings.en.json"), "utf8")) as Record<string, string>;
+export const ROOT = join(process.cwd(), existsSync("web") ? "." : ".."), EN = Object.assign({}, ...["fields", "devdocs"].map((d) => JSON.parse(readFileSync(join(ROOT, `web/${d}/strings.en.json`), "utf8")))) as Record<string, string>;          // the copy icon says its own words
 export const words = (W: Record<string, string>) => (k: string, v: Record<string, string | number> = {}): string => { if (!(k in W)) throw new Error(`no word ${k}`); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => String(v[x] ?? `{${x}}`)); }, t = words(EN);
 export const DIR = mkdtempSync(join(tmpdir(), "docs-")), have = (c: string): boolean => spawnSync("sh", ["-c", `command -v ${c}`]).status === 0;
 export const RUN: Record<string, { file: string; cmd: (f: string) => [string, string[]]; needs: string }> = { curl: { file: "a.sh", cmd: (f) => ["sh", [f]], needs: "curl" }, Go: { file: "main.go", cmd: (f) => ["go", ["run", f]], needs: "go" }, Java: { file: "Example.java", cmd: (f) => ["java", [f]], needs: "java" }, JavaScript: { file: "a.mjs", cmd: (f) => ["node", [f]], needs: "node" }, PHP: { file: "a.php", cmd: (f) => ["php", [f]], needs: "php" }, Python: { file: "a.py", cmd: (f) => ["python3", [f]], needs: "python3" }, Ruby: { file: "a.rb", cmd: (f) => ["ruby", [f]], needs: "ruby" } };

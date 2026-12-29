@@ -4,7 +4,7 @@
 import { SAVER_REGISTER } from "./saver.generated.js";
 
 const SV_U = 10_000;
-const SV_MOST = Math.floor(Math.floor(Number.MAX_SAFE_INTEGER / SV_U) / 2);
+const SVR_MOST = Math.floor(Math.floor(Number.MAX_SAFE_INTEGER / SV_U) / 2);
 export type SvSteps = readonly (readonly [number, number])[];
 export interface SvItem { id: string; price: number; counts?: boolean; min?: number; deal?: number }
 export interface SvRule { id?: string; off: readonly string[]; with: readonly string[]; others: number; bps: number; kinds?: Readonly<Record<string, string>> }
@@ -44,7 +44,7 @@ export function svDeal(rules: readonly SvRule[], item: SvItem, group: readonly S
 export function svPrice(items: readonly SvItem[], steps: SvSteps, least: number = SAVER_REGISTER.least_share_bps, rules: readonly SvRule[] = [], coin = 1): SvPrice {
   let normal = 0;
   for (const x of items) { if (!Number.isSafeInteger(x.price) || x.price < 0) throw new Error("a price is whole minor units"); normal += x.price; }
-  if (normal > SV_MOST) throw new Error("too large to work out exactly");
+  if (normal > SVR_MOST) throw new Error("too large to work out exactly");
   const own = items.map((x) => x.price * (SV_U - (x.deal ?? 0))), line = own.slice();
   const E: number[] = []; items.forEach((x, i) => { if (x.counts !== false && x.price > 0) E.push(i); });
   const held = E.map((i) => items[i]!), n = held.length;
@@ -123,7 +123,7 @@ export function svSplit(amount: number, weights: readonly number[], coin = 1): n
 
 /** Extra units of one kind: each unit from a line on gets that line's discount, the units below keep theirs. */
 export function svUnits(n: number, each: number, steps: SvSteps, coin = 1): { count: number; normal: number; pay: number; saved: number } {
-  if (!Number.isInteger(n) || !Number.isInteger(each) || n < 0 || each < 0 || n * each > SV_MOST) throw new Error("too large to work out exactly");
+  if (!Number.isInteger(n) || !Number.isInteger(each) || n < 0 || each < 0 || n * each > SVR_MOST) throw new Error("too large to work out exactly");
   const marks: [number, number][] = [[1, 0], ...steps.map((s): [number, number] => [s[0], s[1]])]; let v = 0;
   marks.forEach(([at, bps], j) => { const end = j + 1 < marks.length ? marks[j + 1]![0] - 1 : n; v += Math.max(0, Math.min(end, n) - at + 1) * each * (SV_U - bps); });
   const pay = Math.floor((v + Math.floor((coin * SV_U) / 2)) / (coin * SV_U)) * coin;
