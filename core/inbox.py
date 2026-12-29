@@ -32,7 +32,7 @@ class Inbox:
     def __init__(s, targets=None):
         s.convs, s.saved, s.agents, s.queues, s.calendars, s.custom = {}, [], {}, [], [bizcal.ALWAYS], []
         s.targets = json.loads(json.dumps(targets or CC["targets"]))
-        s.msgs, s.by_msg, s.refs, s.seen, s.lists, s.named, s.n = {}, {}, {}, {}, [], [], 0
+        s.msgs, s.by_msg, s.refs, s.seen, s.lists, s.named, s.states, s.n = {}, {}, {}, {}, [], [], [], 0
     def _id(s, p): s.n += 1; return f"{p}-{s.n}"
     def _hide(s, c, text): r = mask(text, [*(WORDS.get(c["lang"]) or WORDS.get(base(c["lang"])) or []), *WORDS["en"]]); return r["text"], r["found"]
     def _keep(s, m): s.by_msg[m["id"]] = m; s.msgs.setdefault(m["conv"], []).append(m)
@@ -47,7 +47,7 @@ class Inbox:
         i = s._id("cv")
         s.convs[i] = {"id": i, "seq": len(s.convs), "channel": channel, "customer": customer, "org": org, "lang": lang, "assignee": None, "subject": subject, "opened": at, "last": at, "state": "new", "priority": priority,
                       "tags": list(tags), "group": group, "calendar": calendar or s.calendars[0]["id"], "offered": None, "declined": [], "waiting_since": at, "log": [{"state": "new", "at": at}], "solved_at": None,
-                      "history": [{"at": at, "what": "opened", "by": "customer"}], "handed": None, "follows": None}
+                      "history": [{"at": at, "what": "opened", "by": "customer"}], "handed": None, "follows": None, "own": None}
         return {"ok": True, "id": i}
     def assign(s, conv, person, at=None):
         c = s.convs.get(conv)
@@ -92,11 +92,13 @@ class Inbox:
         c = s.convs.get(conv)
         if not c: return no("conversation")
         if kind not in IN["message_kinds"]: return no("kind")
-        files, to = (more or {}).get("files") or [], (more or {}).get("reply_to")
+        files, to, way = (more or {}).get("files") or [], (more or {}).get("reply_to"), (more or {}).get("way") or c["channel"]
         if not text.strip() and not files: return no("empty")
         if LEFT.search(text): return no("placeholder")
         if c["state"] == "closed": return no("closed")
         if len(files) > D.RULE["files_max"]: return no("files")
+        if kind == "public" and way != c["channel"] and way not in s.ways(conv): return no("way")
+        if files and way in ("text", "phone"): return no("way_files")
         if to and ((q := s.by_msg.get(to)) is None or q["conv"] != conv or q.get("removed")): return no("reply")
         if kind == "public" and (s.agents.get(person) or {}).get("role") == "observer": return no("observer")
         ids = [m["id"] for m in s.of(conv)]; at_seen = ids.index(seen_id) if seen_id in ids else -1
@@ -108,7 +110,8 @@ class Inbox:
         read = waits if at_seen < 0 else [m for m in waits if ids.index(m["id"]) <= at_seen]
         for m in read: m["answered_by"] = i
         safe, found = s._hide(c, text)
-        s._keep({"id": i, "conv": conv, "kind": kind, "author": person, "from_customer": False, "text": safe, "at": at, "channel": c["channel"], "answers": [m["id"] for m in read], "answered_by": None, **({"files": files} if files else {}), **({"reply_to": to} if to else {})})
+        if kind == "public" and way in ("text", "phone"): safe = D.plain(safe)
+        s._keep({"id": i, "conv": conv, "kind": kind, "author": person, "from_customer": False, "text": safe, "at": at, "channel": way if kind == "public" else c["channel"], "answers": [m["id"] for m in read], "answered_by": None, **({"files": files} if files else {}), **({"reply_to": to} if to else {})})
         c["last"] = max(c["last"], at); newer = len(waits) - len(read)
         if kind == "public" and c["state"] == "new": s._move(c, "open", at, person)
         told = [a for a in D.named(safe, [(a["id"], a["name"]) for a in s.agents.values() if not a["gone"]]) if a != person] if kind == "note" else []
@@ -155,10 +158,59 @@ class Inbox:
         if state == "new" or state not in CC["conversation_states"]: return no("state")
         s._move(c, state, at, by); s._active(by, at); return {"ok": True}
     def _move(s, c, state, at, by):
+        c["own"] = None
         if c["state"] == state: return
         c["state"] = state; c["log"].append({"state": state, "at": at}); s._mark(c, at, state, by)
         if state == "solved": c["solved_at"] = at
         if c["offered"] and state not in OPEN: s._give(c, c["assignee"])
+    # states of the business's own: a name for one of LynkChat's states, so every clock stays as it is
+    def add_state(s, by, name, base):
+        n = D.label(name)
+        if not s._lead(by): return no("role")
+        if not 1 <= len(n) <= D.RULE["label_chars"]: return no("name")
+        if base not in ("open", "pending", "on_hold", "solved"): return no("state")
+        if any(x["name"].casefold() == n.casefold() for x in s.states): return no("exists")
+        if len(s.states) >= CC["custom_statuses_max"]: return no("limit")
+        i = s._id("st"); s.states.append({"id": i, "name": n, "base": base}); return {"ok": True, "id": i}
+    def drop_state(s, by, id_):
+        """The name goes; the chats stay in the state behind it."""
+        if not s._lead(by): return no("role")
+        n = len(s.states); s.states = [x for x in s.states if x["id"] != id_]
+        if len(s.states) == n: return no("state")
+        for c in s.convs.values():
+            if c["own"] == id_: c["own"] = None
+        return {"ok": True}
+    def use_state(s, conv, id_, by, at):
+        x = next((x for x in s.states if x["id"] == id_), None)
+        if not x: return no("state")
+        r = s.set_state(conv, x["base"], by, at)
+        if r["ok"]: s.convs[conv]["own"] = id_
+        return r
+    def set_hours(s, by, cal):
+        """The business's opening days. A chat already open keeps the days it was promised with."""
+        if not s._lead(by): return no("role")
+        bad = bizcal.problems(cal)
+        if bad: return no(bad[0])
+        i = s._id("hours"); s.calendars.insert(0, {**{k: cal[k] for k in ("offset", "days", "open", "close")}, "holidays": sorted(set(cal.get("holidays") or [])), "changes": list(cal.get("changes") or []), "id": i}); return {"ok": True, "id": i}
+    def ways(s, conv):
+        """The ways an answer may go out: this chat's own, and those the customer has written on themself. A call is not a way to write."""
+        c = s.convs.get(conv)
+        if not c: return []
+        used = {m["channel"] for o in s.convs.values() if c["customer"] and o["customer"] == c["customer"] for m in s.of(o["id"]) if m["from_customer"]}
+        return [ch for ch in CHANNELS if ch == c["channel"] or (ch in used and ch != "phone")]
+    def start(s, by, channel, customer, org, lang, text, at):
+        """The business writes first: only to someone who wrote to it before, on a way they used themself, and never beside a chat that is still open."""
+        a = s.agents.get(by); theirs = [c for c in s.convs.values() if customer and c["customer"] == customer]
+        if not a or a["gone"] or a["role"] == "observer": return no("observer")
+        used = {m["channel"] for c in theirs for m in s.of(c["id"]) if m["from_customer"]}
+        if not used: return no("unknown")
+        open_ = next((c["id"] for c in theirs if c["state"] not in ("solved", "closed")), None)
+        if open_: return no("has_chat", conv=open_)
+        if channel not in used or channel == "phone": return no("way")
+        if not text.strip(): return no("empty")
+        if LEFT.search(text): return no("placeholder")
+        i = s.open(channel, customer, org, lang, "", at)["id"]; c = s.convs[i]; c["history"][0]["by"] = by; s.assign(i, by, at)
+        r = s.write(i, by, "public", text, at, True); s._move(c, "pending", at, by); return {**r, "conv": i}
     def _step(s, conv, by, live=True):
         c = s.convs.get(conv); a = s.agents.get(by)
         return no("conversation") if not c else no("observer") if a and (a["role"] == "observer" or a["gone"]) else no("closed") if live and c["state"] in ("solved", "closed") else None

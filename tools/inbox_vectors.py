@@ -19,7 +19,7 @@ def picture(b, now):
     return {"convs": [[c["id"], c["state"], c["assignee"], (c["offered"] or {}).get("to"), c["waiting_since"], c["priority"], len(c["history"])] for c in b.convs.values()],
             "waiting": [c["id"] for c in b.waiting(now)], "nobody": b.nobody(now), "board": b.board(now), "report": b.report(now),
             "words": [[m["id"], m["text"], m["answered_by"], m.get("edited"), m.get("removed"), m["conv"], m.get("hidden"), m.get("reply_to"), len(m.get("files") or [])] for m in b.by_msg.values()][-40:],
-            "named": [[x["to"], x["conv"], x["msg"], x["by"], x["at"]] for x in b.named], "saved": [[x["id"], x["title"], x["owner"]] for x in b.saved],
+            "own": [[c["id"], c["own"], c["calendar"]] for c in b.convs.values()], "ways": [[c, b.ways(c)] for c in list(b.convs)[-6:]], "sent_by": [[m["id"], m["channel"]] for m in list(b.by_msg.values())[-10:]], "named": [[x["to"], x["conv"], x["msg"], x["by"], x["at"]] for x in b.named], "saved": [[x["id"], x["title"], x["owner"]] for x in b.saved],
             "sla": [[c, m, t["elapsed"], t["state"], t["due"]] for c in b.convs for m in METRICS for t in b.sla_all(c, m, now)]}
 
 
@@ -75,7 +75,21 @@ def story(seed, steps):
             elif j < .6: do("add_saved", "Mine", "It leaves today.", p, None, [], {})
             elif j < .85: do("set_saved", r.choice(["lea", p]), x, r.choice(["Thanks", " "]), "Thank you.", r.choice([None, {"sw": "Asante."}]))
             else: do("drop_saved", r.choice(["lea", p]), x)
+        if seed % 2 and r.random() < .14:                        # own states, own opening days, the way an answer goes out, writing first
+            j = r.random(); cu = r.choice([*{x["customer"] for x in b.convs.values()}, "cust-new"]); by = r.choice(["lea", "lea", p])
+            if j < .15: do("add_state", by, r.choice(["At the workshop", "at  the workshop", "Paid", "", "x" * 31]), r.choice(["open", "pending", "on_hold", "solved", "closed"]))
+            elif j < .35 and c: do("use_state", c, r.choice(b.states)["id"] if b.states else "st-0", p, now)
+            elif j < .42 and b.states: do("drop_state", by, r.choice(b.states)["id"])
+            elif j < .55: do("set_hours", by, r.choice([{**WEEK, "days": [1, 2, 3, 4, 5, 6], "holidays": ["2026-12-26", "2026-12-26"]}, {**WEEK, "offset": 60, "changes": [{"from": now + 400, "offset": 120}, {"from": now + 9000, "offset": 60}]}, {**WEEK, "days": []}, {**WEEK, "open": 1020}, {**WEEK, "holidays": ["2026-02-30"]}]))
+            elif j < .8 and c: do("write", c, p, "public", r.choice(["*It* is ready", "Hello"]), now, True, None, {"way": r.choice(CHANNELS), "files": r.choice([[], [], [{"id": "f1", "kind": "file", "name": "a.pdf", "size": 9}]])})
+            else: do("start", p, r.choice(["chat", "email", "text", "phone"]), cu, "org", "en", r.choice(["Your order is ready", "Your order is ready", " ", "Dear {name}"]), now)
         if _ % 10 == 9: out.append(["picture", [now], picture(b, now)])
+    if seed % 2:                                                    # writing first, told step by step
+        i = b.open("chat", "cust-late", "org", "en", "", now)["id"]; out.append(["open", ["chat", "cust-late", "org", "en", "", now], {"ok": True, "id": i}])
+        do("from_customer", i, "Is it ready?", now, None, None); do("from_customer", i, "Here by email too", now, "email", None); do("start", "lea", "chat", "cust-late", "org", "en", "Yes", now + 1)
+        do("write", i, "lea", "public", "*Yes*, come by", now + 1, True, None, {"way": "email"}); do("write", i, "lea", "public", "Yes", now + 1, True, None, {"way": "text"}); do("set_state", i, "solved", "lea", now + 2)
+        do("start", "zed", "chat", "cust-late", "org", "en", "News", now + 3); do("start", "lea", "text", "cust-late", "org", "en", "News", now + 3); do("start", "lea", "email", "cust-late", "org", "en", "Your *bread* is ready", now + 3); do("start", "lea", "email", "cust-late", "org", "en", "Again", now + 4)
+        do("add_state", "lea", "On the road", "on_hold"); do("use_state", i, b.states[-1]["id"], "lea", now + 5); do("drop_state", "lea", b.states[-1]["id"])
     out.append(["picture", [now], picture(b, now)]); return out
 
 

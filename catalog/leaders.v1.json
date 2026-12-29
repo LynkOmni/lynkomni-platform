@@ -1535,8 +1535,15 @@
      "where": "core/chat_desk.py plain, named; ts/src/chatstyle.ts; core/inbox.py and ts/src/inboxlive.ts set_saved, named; ts/src/ccview.ts; services/contact_centre.py desk"
     },
     {
-     "id": "states_and_rules",
-     "leader": "Own states, own opening days, the customer's time and earlier chats, starting a chat, spelling, the way an answer goes out, rules",
+     "id": "states_and_days",
+     "leader": "Own states, own opening days, the customer's time and earlier chats, starting a chat, spelling, the way an answer goes out",
+     "lynkomni": "The same; an own state keeps every clock right; clock changes follow by themselves and an open chat keeps the days it was promised with; the business writes first only to who wrote before; an answer goes only on ways the customer used themself",
+     "built": true,
+     "where": "core/inbox.py and ts/src/inboxlive.ts add_state, set_hours, ways, start; core/bizcal.py and ts/src/bizcal.ts; ts/src/chatstyle.ts chatSlips; ts/src/ccview.ts; services/contact_centre.py desk, start"
+    },
+    {
+     "id": "chat_rules",
+     "leader": "Rules: when this happens in a chat, do that",
      "lynkomni": "Still to build, piece 4",
      "built": false,
      "build_in": "14",

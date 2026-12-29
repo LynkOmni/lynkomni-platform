@@ -68,6 +68,13 @@ class Centre(unittest.TestCase):
         self.assertTrue(d("save_reply", {"id": mine, "title": "Late", "text": "It left today.", "mine": True})["ok"]); self.assertEqual(d("save_reply", {"id": mine, "title": "x", "text": "x"}, lead)["why"], "saved_reply", "nobody changes another person's own reply"); self.assertEqual(d("drop_reply", team)["why"], "role")
         self.k.set_reminder("m1", lead, team); self.assertEqual(d("drop_reply", team, lead)["why"], "used"); self.assertTrue(d("drop_reply", mine)["ok"])
 
+    def test_the_business_writes_first_only_to_who_wrote_before_and_names_its_own_states(self):
+        go = lambda ch="chat", cu="LOCST-9", t="Your bread is ready": self.k.start("m1", "ama", ch, cu, t, now=T + 600)
+        self.assertEqual(go()["why"], "unknown"); a = self.k.receive("m1", "chat", "LOCST-9", "Is it ready?", now=T)["conv"]; r = go(); self.assertEqual((r["why"], r["conv"]), ("has_chat", a)); lead = next(x["id"] for x in self.b.agents.values() if x["role"] in ("lead", "admin"))
+        d = lambda step, v, by=lead: self.k.desk("m1", a, by, step, v, now=T + 60); self.assertEqual(d("state_add", {"name": "At the oven", "base": "on_hold"}, "ama")["why"], "role"); i = d("state_add", {"name": "At the oven", "base": "on_hold"})["id"]; self.assertTrue(d("state", i, "ama")["ok"]); self.assertEqual((self.b.convs[a]["state"], self.b.convs[a]["own"]), ("on_hold", i))
+        was = self.b.convs[a]["calendar"]; self.assertTrue(d("hours", {"offset": 120, "days": [1, 2, 3, 4, 5], "open": 480, "close": 1080, "holidays": ["2027-01-01"]})["ok"]); self.assertEqual(self.b.convs[a]["calendar"], was); self.assertEqual(d("hours", {"offset": 0, "days": [], "open": 480, "close": 1080})["why"], "days")
+        self.b.set_state(a, "solved", "ama", (T + 120) // 60); self.assertIsNone(self.b.convs[a]["own"]); self.assertEqual(go("email")["why"], "way"); r = go(); self.assertTrue(r["ok"]); e = self.events("ConversationOpened")[-1]; self.assertEqual((e["conversation_id"], e["opened_by"]), (r["conv"], "business")); self.assertNotIn("bread", str(e)); self.assertNotEqual(self.b.convs[r["conv"]]["calendar"], was)
+
     def test_an_app_never_speaks_over_a_person(self):
         c = self.ask(); self.assertEqual(self.k.answer("m1", c, C.APP, "It leaves today", now=T + 60)["answered"], 1); self.assertEqual(self.k.answer("m1", c, C.APP, "At noon", now=T + 120)["answered"], 0)
         self.k.answer("m1", c, "ama", "I am here now", confirm=True, now=T + 1200)

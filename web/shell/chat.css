@@ -134,7 +134,7 @@
 .cc-many { margin-block: 10px; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); }
 .cc-many > p { margin: 0 0 8px; }
 .cc-many > .acl-acts { margin-block-start: 10px; }
-:is(#screen, #display, #app) button[aria-pressed="true"][data-act^="of:cc:pick:"] { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
+:is(#screen, #display, #app) button[aria-pressed="true"]:is([data-act^="of:cc:pick:"], [data-act^="of:cc:day:"]) { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
 .pc .lf-msg + .lf-msg { margin-block-start: 8px; }
 .ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */
 /* Photos, files and small pictures in a chat, for a customer and for the team (ts/src/chatfiles.ts) */
@@ -172,3 +172,7 @@
 .cc-key div { display: flex; align-items: center; gap: 10px; }
 .cc-key dd { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
 .cc-key kbd { display: inline-block; min-inline-size: 28px; padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); background: var(--bg-subtle); font: inherit; font-weight: 600; text-align: center; white-space: nowrap; flex: none; }
+.cc-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cc-slip + .cc-slip { margin-block-start: 8px; }
+.cc-shut { margin: 8px 0; padding: 0; list-style: none; }
+.cc-shut li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }

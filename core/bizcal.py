@@ -22,12 +22,26 @@ def problems(cal):
         try: ok = dt.date.fromisoformat(h).isoformat() == h
         except (TypeError, ValueError): ok = False
         if not ok: out.append("holidays"); break
+    if not all(whole(c.get("from")) and whole(c.get("offset")) and -720 <= c["offset"] <= 840 for c in cal.get("changes") or []): out.append("changes")
     return out
+
+
+def _offset(cal, d):
+    """The offset in force on day d, read at its noon: a clock changes at night, never inside opening hours (changes: from this moment, this offset)."""
+    o = cal["offset"]
+    for c in cal.get("changes") or []:
+        if d * DAY + 720 - c["offset"] >= c["from"]: o = c["offset"]
+    return o
 
 
 def minutes(cal, a, b):
     """Business minutes in [a, b)."""
     if b <= a: return 0
+    if cal.get("changes"):
+        n = 0
+        for d in range(a // DAY - 1, b // DAY + 2):
+            if _works(cal, d): o = _offset(cal, d); n += max(0, min(b, d * DAY + cal["close"] - o) - max(a, d * DAY + cal["open"] - o))
+        return n
     la, lb, n = a + cal["offset"], b + cal["offset"], 0
     for d in range(la // DAY, (lb - 1) // DAY + 1):
         if _works(cal, d): n += max(0, min(lb, d * DAY + cal["close"]) - max(la, d * DAY + cal["open"]))
@@ -37,6 +51,14 @@ def minutes(cal, a, b):
 def add(cal, start, n):
     """The moment when n business minutes have passed after start."""
     if n <= 0: return start
+    if cal.get("changes"):
+        for d in range(start // DAY - 1, start // DAY + 3999):
+            if not _works(cal, d): continue
+            o = _offset(cal, d); s, e = max(start, d * DAY + cal["open"] - o), d * DAY + cal["close"] - o
+            if e <= s: continue
+            if e - s >= n: return s + n
+            n -= e - s
+        raise ValueError("calendar has no open hours")
     l = start + cal["offset"]; d = l // DAY
     for d in range(d, d + 4000):
         if not _works(cal, d): continue

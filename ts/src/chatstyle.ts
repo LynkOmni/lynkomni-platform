@@ -41,3 +41,22 @@ export function chatFits<X extends { name: string; more?: string }>(all: readonl
   const w = words.toLowerCase(), rank = (x: X): number => (x.name.toLowerCase().startsWith(w) ? 0 : x.name.toLowerCase().includes(w) ? 1 : (x.more ?? "").toLowerCase().includes(w) ? 2 : 3);
   return all.map((x) => ({ x, r: rank(x) })).filter((y) => y.r < 3).sort((p, q) => p.r - q.r).slice(0, most).map((y) => y.x);
 }
+/** Languages in which the same word twice in a row is nearly always a slip; in others ("nous nous", "die die") it can be right. */
+const CS_TWICE = new Set(["en", "es", "it", "nl", "pl", "pt", "sv", "nb"]);
+export interface ChatSlip { kind: "twice" | "name"; at: number; to: number; was: string; put: string }
+/** One letter more, fewer, other, or two that changed places. */
+function csNear(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+/** A look over an answer before it goes: a word written twice, and a name of the customer or the business that is nearly right. It only suggests. */
+export function chatSlips(text: string, names: readonly string[], lang: string): ChatSlip[] {
+  const out: ChatSlip[] = [], words = [...text.matchAll(/[\p{L}\p{M}'\u2019-]+/gu)].map((m) => ({ w: m[0], at: m.index, to: m.index + m[0].length })), known = names.flatMap((n) => n.split(/\s+/)).filter((n) => [...n].length >= 5);
+  words.forEach((x, i) => {
+    const p = words[i - 1], w = x.w.toLowerCase();
+    if (p && CS_TWICE.has(lang.split("-")[0]!) && p.w.toLowerCase() === w && w.length > 1 && /^ +$/.test(text.slice(p.to, x.at)) && !(w === "had" || w === "that")) out.push({ kind: "twice", at: p.to, to: x.to, was: x.w, put: "" });
+    const n = known.some((k) => k.toLowerCase() === w) ? undefined : known.find((k) => csNear(k.toLowerCase(), w)); if (n) out.push({ kind: "name", at: x.at, to: x.to, was: x.w, put: n });
+  });
+  return out;
+}

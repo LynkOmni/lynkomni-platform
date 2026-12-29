@@ -63,10 +63,10 @@ class ContactCentre:
         """Does a person have it: assigned, offered, being looked at, or already answered by one? What an app or the assistant wrote does not count."""
         b = s.of(m); c = b.convs[conv]
         return bool(c["assignee"] or c["offered"] or b._answering(conv, APP, at) or any(x["kind"] == "public" and not x["from_customer"] and x["author"] not in (APP, I.ASSISTANT) for x in b.of(conv)))
-    def answer(s, m, conv, person, text, kind="public", confirm=False, seen=None, now=None, files=(), reply_to=None):
+    def answer(s, m, conv, person, text, kind="public", confirm=False, seen=None, now=None, files=(), reply_to=None, way=None):
         b, at = s.of(m), minute(time.time() if now is None else now)
         if person == APP and kind == "public" and conv in b.convs and s.taken(m, conv, at): raise ValueError("with_person")
-        r = b.write(conv, person, kind, text, at, confirm, seen, {"files": list(files), "reply_to": reply_to})
+        r = b.write(conv, person, kind, text, at, confirm, seen, {"files": list(files), "reply_to": reply_to, "way": way})
         if r["ok"]: s._said(m, conv, "business", r)
         s._told(m, conv, person, r)
         if not r["ok"] and person == APP: raise (KeyError("there is no such record") if r["why"] == "conversation" else ValueError(r["why"]))
@@ -93,16 +93,23 @@ class ContactCentre:
         b.route(at); return c
     def desk(s, m, conv, by, step, value=None, msg=None, now=None, why=None):
         """The everyday steps of a person of the team (core/chat_desk.py): give, urgent, label, unlabel, correct, take_back, join (value: the other chat),
-        hide (value: the words, why: one of the reasons; a lead only), list (value: name and search), unlist, save_reply (value: title, text, variants, mine, id to change one) and drop_reply. A reply the reminder uses stays. A changed message is told
+        hide (value: the words, why: one of the reasons; a lead only), list (value: name and search), unlist, save_reply (value: title, text, variants, mine, id to change one) and drop_reply. A reply the reminder uses stays. state_add (value: name, base), state_drop and state are the business's own names for
+        the states; hours (value: a calendar) its opening days. A changed message is told
         with the fingerprint of what stands now; the first words are not kept."""
         b, at = s.of(m), minute(time.time() if now is None else now)
         r = {"give": lambda: b.give_to(conv, value, by, at), "urgent": lambda: b.set_priority(conv, value, by, at), "label": lambda: b.add_label(conv, value or "", by), "unlabel": lambda: b.drop_label(conv, value, by),
              "correct": lambda: b.correct(conv, msg, by, value or "", at), "take_back": lambda: b.take_back(conv, msg, by, at), "join": lambda: b.join(conv, value, by, at), "hide": lambda: b.hide_part(conv, msg, value or "", why, by, at),
              "list": lambda: b.add_list(by, value["name"], value["ask"]), "unlist": lambda: b.drop_list(by, value),
+             "state_add": lambda: b.add_state(by, value["name"], value["base"]), "state_drop": lambda: b.drop_state(by, value), "state": lambda: b.use_state(conv, value, by, at), "hours": lambda: b.set_hours(by, value),
              "save_reply": lambda: s._save_reply(b, by, value), "drop_reply": lambda: {"ok": False, "why": "used"} if (s.reminders.get(m) or {}).get("saved") == value else b.drop_saved(by, value)}[step]() if by in b.agents else {"ok": False, "why": "agent"}
         x = b.by_msg.get(msg)
         if r["ok"] and step in ("correct", "take_back", "hide") and x["kind"] == "public": s._event(m, "MessageEdited", message_id=msg, content_sha256=hashlib.sha256(x["text"].encode()).hexdigest())
         if r["ok"]: b.route(at)
+        return r
+    def start(s, m, by, channel, customer, text, lang="en", now=None):
+        """The business writes first, only to a customer who wrote to it before (core/inbox.py start)."""
+        b, at = s.of(m), minute(time.time() if now is None else now); r = b.start(by, channel, customer, m, lang, text, at)
+        if r["ok"]: s._event(m, "ConversationOpened", conversation_id=r["conv"], kind="customer_business", opened_by="business"); s._said(m, r["conv"], "business", r)
         return r
     @staticmethod
     def _save_reply(b, by, v):
