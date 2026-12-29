@@ -22,11 +22,13 @@ type CdLine = readonly [number, number, number, number];
 /** How far, in whole metres, a camera shows somebody with this many pixels on a metre. */
 export function cdFar(kind: CdKind, ppm: number): number { const k = CD.kinds[kind], wide = k.view >= 180 ? (k.view * Math.PI) / 180 : 2 * Math.tan((k.view * Math.PI) / 360); return Math.floor(k.pixels / (wide * ppm)); }
 /** Steps across and down: every square is as wide as it is high. */
-export function cdSquares(b: CdBox): { cols: number; rows: number; side: number } { const cols = CD.across, side = b.w / cols; return { cols, rows: Math.max(1, Math.round(b.h / side)), side }; }
+export function cdSquares(b: CdBox, across: number = CD.across): { cols: number; rows: number; side: number } { const cols = across, side = b.w / cols; return { cols, rows: Math.max(1, Math.round(b.h / side)), side }; }
 
 export class LiveCameraDrawing {
   readonly at: Record<string, CdDrawing> = {};
   private n = 0;
+  /** How many squares lie side by side: fewer on a phone, so that a finger never takes the wrong one. */
+  across: number = CD.across;
   constructor(private cams: LiveCameras) {}
   private may(by: string): boolean { return this.cams.may(by, "set_up"); }
   /** A drawing made here is one floor of this many metres. */
@@ -47,11 +49,11 @@ export class LiveCameraDrawing {
   /** A picture of a plan under the drawing; `k` is its height for a width of one. */
   photo(site: string, src: string, k: number, by: string): CmRes { const d = this.at[site]; if (!d || !this.may(by)) return cmNo("not_allowed"); d.photo = src ? { src, k } : null; return { ok: true }; }
   /** The middle of a square. */
-  spotOf(site: string, i: number): [number, number] { const d = this.at[site]!, q = cdSquares(d.box); return [Math.round(d.box.x + ((i % q.cols) + 0.5) * q.side), Math.round(d.box.y + (Math.floor(i / q.cols) + 0.5) * (d.box.h / q.rows))]; }
+  spotOf(site: string, i: number): [number, number] { const d = this.at[site]!, q = cdSquares(d.box, this.across); return [Math.round(d.box.x + ((i % q.cols) + 0.5) * q.side), Math.round(d.box.y + (Math.floor(i / q.cols) + 0.5) * (d.box.h / q.rows))]; }
   /** A room from one square to another, both of them in it. */
   room(site: string, a: number, b: number, name: string, by: string): CmRes {
     const d = this.at[site]; if (!d || !this.may(by)) return cmNo("not_allowed"); if (!name.trim()) return cmNo("name_missing");
-    const q = cdSquares(d.box), tall = d.box.h / q.rows, c = [a % q.cols, b % q.cols].sort((x, y) => x - y) as [number, number], r = [Math.floor(a / q.cols), Math.floor(b / q.cols)].sort((x, y) => x - y) as [number, number], w = (c[1] - c[0] + 1) * q.side, h = (r[1] - r[0] + 1) * tall;
+    const q = cdSquares(d.box, this.across), tall = d.box.h / q.rows, c = [a % q.cols, b % q.cols].sort((x, y) => x - y) as [number, number], r = [Math.floor(a / q.cols), Math.floor(b / q.cols)].sort((x, y) => x - y) as [number, number], w = (c[1] - c[0] + 1) * q.side, h = (r[1] - r[0] + 1) * tall;
     this.keep(d); const id = d.P.add("area", Math.round(d.box.x + c[0] * q.side + w / 2), Math.round(d.box.y + r[0] * tall + h / 2), { room: 1, w: Math.round(w), h: Math.round(h), section: d.P.section("", 0) }); d.P.rename(id, name); return { ok: true, id };
   }
   /** A door in the nearest wall of a room. */

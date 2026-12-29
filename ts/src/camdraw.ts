@@ -11,7 +11,7 @@ import { uploadHtml } from "./placeholder.js";
 import { ppAround } from "./placeplan.js";
 
 export interface BdHost {
-  t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number) => string; locale: () => string; lang: () => string; me: () => string; boss: () => boolean; cam: (id: string) => string; site: (id: string) => string; alarms: (camera: string) => boolean; redraw: () => void;
+  t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number) => string; locale: () => string; lang: () => string; me: () => string; boss: () => boolean; cam: (id: string) => string; site: (id: string) => string; alarms: (camera: string) => boolean; /** A phone somebody holds. */ small: () => boolean; redraw: () => void;
   btn: (a: string, word: string, main?: boolean, off?: boolean) => string; field: (id: string, key: string, word: string, hint: string, value: string, mode?: string) => string; choose: (id: string, key: string, word: string, value: string, opts: readonly (readonly [string, string])[], order?: string) => string; error: (at: string, id: string) => string; tell: (at: string, word: string, how: string) => void; no: (at: string, r: CmRes) => void;
   W: () => { cams: LiveCameras };
 }
@@ -19,7 +19,7 @@ const BD_KIND: Record<CdKind, string> = { wide: "cv_bd_k_wide", long: "cv_bd_k_l
 type BdTool = { what: "room" | "door" | "put"; first: number | null };
 
 export function camDrawing(h: BdHost) {
-  const { t, esc, num, btn, field, choose } = h; let D = new LiveCameraDrawing(h.W().cams), shown = false, mode: "see" | "change" | "plan" = "see", tool: BdTool | null = null, on = "", reading = "", kind: CdKind = "wide", which = "";
+  const { t, esc, num, btn, field, choose } = h; const make = (): LiveCameraDrawing => { const x = new LiveCameraDrawing(h.W().cams); if (h.small()) x.across = CCTV_RULES.drawing.across_phone; return x; }; let D = make(), shown = false, mode: "see" | "change" | "plan" = "see", tool: BdTool | null = null, on = "", reading = "", kind: CdKind = "wide", which = "";
   const F: Record<string, string> = {}, metres = (n: number): string => new Intl.NumberFormat(h.locale(), { style: "unit", unit: "meter" }).format(n);
   const press = (a: string, words: string, yes: boolean): string => `<button class="secondary" aria-pressed="${yes}" data-act="${a}">${esc(words)}</button>`, card = (id: string, word: string, inside: string): string => `<section class="card" aria-labelledby="${id}"><h3 id="${id}">${esc(t(word))}</h3>${inside}</section>`;
   /** The new cameras are counted on their own; a real one has its own name. */
@@ -28,7 +28,7 @@ export function camDrawing(h: BdHost) {
   const far = (k: CdKind): string => t("cv_bd_far", { n: metres(cdFar(k, CCTV_RULES.drawing.know_ppm)), m: metres(cdFar(k, CCTV_RULES.drawing.see_ppm)) });
 
   function pictureHtml0(site: string): string {
-    const d = D.at[site]!, b = d.box, q = cdSquares(b), l = spots(site), at = (x: number, y: number): string => `inset-inline-start:${(((x - b.x) / b.w) * 100).toFixed(2)}%;inset-block-start:${(((y - b.y) / b.h) * 100).toFixed(2)}%`, w = b.w / 200;
+    const d = D.at[site]!, b = d.box, q = cdSquares(b, D.across), l = spots(site), at = (x: number, y: number): string => `inset-inline-start:${(((x - b.x) / b.w) * 100).toFixed(2)}%;inset-block-start:${(((y - b.y) / b.h) * 100).toFixed(2)}%`, w = b.w / 200;
     const parts = d.P.seen.map((p) => { const a = ppAround(p), r = (cls: string): string => `<rect class="${cls}" x="${a.x0}" y="${a.y0}" width="${a.x1 - a.x0}" height="${a.y1 - a.y0}"/>`; return p.kind === "area" ? r("cv-bd-room") : p.what === "wall" ? r("cv-bd-wall") : p.what === "door" || p.what === "exit" ? r("cv-bd-door") : r("cv-bd-thing"); });
     const seen = l.map((s) => `<polygon class="cv-bd-sees${s.id === on ? " on" : ""}${s.camera ? "" : " new"}" points="${D.sees(site, s).map((p) => p.join(",")).join(" ")}"/>`).join(""), words = d.P.seen.filter((p) => p.kind === "area").map((p) => `<span class="cv-bd-w" style="${at(p.x, p.y)}"><bdi>${esc(d.P.title(p))}</bdi></span>`).join("");
     return `<figure class="cv-bd" dir="ltr"><svg viewBox="${b.x} ${b.y} ${b.w} ${b.h}" style="--w:${w.toFixed(2)}" role="img" aria-label="${esc(`${t("cv_bd_t")}: ${l.map((s) => name(site, s)).join(", ")}`)}">${d.photo ? `<image href="${d.photo.src}" x="${b.x}" y="${b.y}" width="${b.w}" height="${Math.round(b.w * d.photo.k)}" opacity="0.6"/>` : ""}${parts.filter((x) => !x.includes("cv-bd-door")).join("")}${seen}${parts.filter((x) => x.includes("cv-bd-door")).join("")}</svg>${words}${l.map((s, i) => `<span class="cv-bd-pin${s.id === on ? " on" : ""}${s.camera ? "" : " new"}${s.camera && h.alarms(s.camera) ? " hot" : ""}" style="${at(s.x, s.y)}" data-act="${tool ? "" : `bd:pick:${s.id}`}" aria-hidden="true">${esc(num(i + 1))}</span>`).join("")}
@@ -104,10 +104,10 @@ export function camDrawing(h: BdHost) {
       const r = new FileReader(); r.onload = () => { const img = new Image(); img.onerror = bad; img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k)); c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height); D.photo(site, c.toDataURL("image/webp", 0.8), c.height / c.width, h.me()); reading = ""; h.redraw(); }; img.src = String(r.result); }; r.readAsDataURL(new Blob([buf], { type: "image/png" }));
     });
   }
-  return { html, act, input, file, get drawing(): LiveCameraDrawing { return D; }, shut: (): void => { tool = null; on = ""; }, load: (): void => { D = new LiveCameraDrawing(h.W().cams); shown = false; mode = "see"; tool = null; on = ""; kind = "wide"; which = ""; for (const k of Object.keys(F)) delete F[k]; } };
+  return { html, act, input, file, get drawing(): LiveCameraDrawing { return D; }, shut: (): void => { tool = null; on = ""; }, load: (): void => { D = make(); shown = false; mode = "see"; tool = null; on = ""; kind = "wide"; which = ""; for (const k of Object.keys(F)) delete F[k]; } };
 }
 /** The sample shop on its drawing: a shop floor, a store room and the yard behind. Made up. */
 export function camDrawSample(D: LiveCameraDrawing, site: string, cam: Record<string, string>, t: (k: string) => string): void {
-  D.start(site, 24, 16, "o1"); const q = cdSquares(D.at[site]!.box), at = (c: number, r: number): number => r * q.cols + c; D.room(site, at(0, 2), at(5, q.rows - 1), t("cv_s_floor"), "o1"); D.room(site, at(6, 2), at(9, q.rows - 3), t("cv_s_hall"), "o1"); D.room(site, at(0, 0), at(9, 1), t("cv_s_yard"), "o1"); D.door(site, at(2, q.rows - 1), "o1"); D.door(site, at(5, 3), "o1"); D.door(site, at(7, 2), "o1");
-  for (const [k, c, r, kind, dir] of [["door", 2, 2, "wide", 90], ["floor", 5, q.rows - 1, "wide", 225], ["till", 0, 2, "long", 60], ["yard", 9, 0, "moving", 180]] as const) if (cam[k]) D.put(site, at(c, r), { camera: cam[k]!, kind, dir }, "o1"); D.at[site]!.back = [];
+  const was = D.across; D.across = CCTV_RULES.drawing.across; D.start(site, 24, 16, "o1"); const q = cdSquares(D.at[site]!.box), at = (c: number, r: number): number => r * q.cols + c; D.room(site, at(0, 2), at(5, q.rows - 1), t("cv_s_floor"), "o1"); D.room(site, at(6, 2), at(9, q.rows - 3), t("cv_s_hall"), "o1"); D.room(site, at(0, 0), at(9, 1), t("cv_s_yard"), "o1"); D.door(site, at(2, q.rows - 1), "o1"); D.door(site, at(5, 3), "o1"); D.door(site, at(7, 2), "o1");
+  for (const [k, c, r, kind, dir] of [["door", 2, 2, "wide", 90], ["floor", 5, q.rows - 1, "wide", 225], ["till", 0, 2, "long", 60], ["yard", 9, 0, "moving", 180]] as const) if (cam[k]) D.put(site, at(c, r), { camera: cam[k]!, kind, dir }, "o1"); D.at[site]!.back = []; D.across = was;
 }

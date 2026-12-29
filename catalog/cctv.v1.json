@@ -456,6 +456,7 @@
   "least_m": 2,
   "most_m": 300,
   "across": 10,
+  "across_phone": 6,
   "see_ppm": 25,
   "know_ppm": 125,
   "tell_ppm": 250,
