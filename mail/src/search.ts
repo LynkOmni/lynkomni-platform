@@ -7,7 +7,7 @@ const TIGHT = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u4db
 export const spaced = (s: string): string => s.normalize("NFKC").replace(TIGHT, " $& ");
 export const WORDS_TABLE = `CREATE VIRTUAL TABLE words USING fts5(subject, sender, people, body, files, tokenize = "unicode61 remove_diacritics 2 categories 'L* N* Co M*'")`;
 
-export interface Query { sql: string; values: Value[]; empty: boolean; wrong: string[] }
+export interface Query { sql: string; values: Value[]; empty: boolean; wrong: string[]; files: string }
 interface Term { field: string; text: string; not: boolean; or: boolean }
 
 export function terms(q: string): Term[] {
@@ -40,13 +40,16 @@ const AGE: Record<string, number> = { d: 86_400_000, w: 7 * 86_400_000, m: 30 * 
 export const PLACES = ["inbox", "archive", "snoozed", "sent", "drafts", "scheduled", "trash", "spam", "held", "door"] as const;
 const FILES: Record<string, string> = { pdf: "%.pdf", word: "%.doc%", document: "%.doc%", excel: "%.xls%", spreadsheet: "%.xls%", presentation: "%.ppt%", zip: "%.zip" };
 
-export function compile(q: string, now: number, zone: string, labelId: (name: string) => number | null): Query {
+/** The words inside the files, beside the words of the emails. One line for each file: its number is the email's number times 20, and which file it is. */
+export const INSIDE_TABLE = `CREATE VIRTUAL TABLE inside USING fts5(name UNINDEXED, body, tokenize = "unicode61 remove_diacritics 2 categories 'L* N* Co M*'")`;
+/** `inside` also looks at the words in the files: then `files` is the question that says in which file they stood. */
+export function compile(q: string, now: number, zone: string, labelId: (name: string) => number | null, inside = false): Query {
   const where: string[] = [], values: Value[] = [], wrong: string[] = [], all = terms(q); let place = false;
-  let text: string[] = [];                                                                     // the questions for the word index, joined with AND
+  let text: string[] = []; const anywhere: string[] = [];                                                                     // the questions for the word index, joined with AND
   const add = (sql: string, not: boolean, ...v: Value[]): void => { where.push(not ? `NOT (${sql})` : `(${sql})`); values.push(...v); };
   const word = (t: Term, col: string): void => {
     const p = ask(t.text); if (!p) { wrong.push(t.text); return; }
-    const m = col ? `{${col}} : ${p}` : p;
+    const m = col ? `{${col}} : ${p}` : p; if (inside && !col && !t.not) { if (t.or && anywhere.length) anywhere[anywhere.length - 1] += ` OR ${p}`; else anywhere.push(p); return; }
     if (t.not) { add("m.n IN (SELECT rowid FROM words WHERE words MATCH ?)", true, m); return; }
     if (t.or && text.length) text[text.length - 1] = `(${text[text.length - 1]} OR ${m})`; else text.push(m);
   };
@@ -81,7 +84,8 @@ export function compile(q: string, now: number, zone: string, labelId: (name: st
     }
   }
   if (text.length) { where.unshift("m.n IN (SELECT rowid FROM words WHERE words MATCH ?)"); values.unshift(text.join(" AND ")); }
+  for (const m of anywhere.reverse()) { where.unshift("m.n IN (SELECT rowid FROM words WHERE words MATCH ? UNION SELECT rowid / 20 FROM inside WHERE inside MATCH ?)"); values.unshift(m, m); }
   const empty = where.length === 0;                                                            // in:anywhere alone is a question without words
   if (!place) where.push("m.place NOT IN ('trash','spam','held','door')");
-  return { sql: where.join(" AND ") || "1", values, empty: empty && !place, wrong };
+  return { sql: where.join(" AND ") || "1", values, empty: empty && !place, wrong, files: anywhere.map((m) => `(${m})`).join(" OR ") };
 }
