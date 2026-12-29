@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "Je account wordt gesloten",
   "em_account_created": "Je LynkOmni-account is klaar",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "Het bestuursrapport is klaar",
   "em_booking_answered": "Een antwoord op wat volgens u niet goed was",
   "em_booking_asks_you": "Uw boeking heeft een vraag voor u",
+  "em_booking_deposit": "Nieuws over uw borg",
   "em_booking_left_behind": "Nieuws over wat u in de auto hebt laten liggen",
   "em_booking_place_free": "Er is nu een plaats vrij voor u",
   "em_booking_place_gone": "Kies een andere plaats",

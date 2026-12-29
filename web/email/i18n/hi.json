@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "आपका खाता बंद कर दिया जाएगा",
   "em_account_created": "आपका LynkOmni खाता तैयार है",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "बोर्ड की रिपोर्ट तैयार है",
   "em_booking_answered": "आपने जो ठीक नहीं बताया था, उसका जवाब",
   "em_booking_asks_you": "आपकी बुकिंग का आपसे एक सवाल है",
+  "em_booking_deposit": "आपकी जमानत के बारे में खबर",
   "em_booking_left_behind": "गाड़ी में छूटी आपकी चीज़ के बारे में ख़बर",
   "em_booking_place_free": "अब आपके लिए एक जगह खाली है",
   "em_booking_place_gone": "कृपया कोई दूसरी सीट चुनें",

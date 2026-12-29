@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "董事會報告已準備好",
   "em_booking_answered": "對您所反映問題的答覆",
   "em_booking_asks_you": "您的預訂有一個問題要問您",
+  "em_booking_deposit": "有關您押金的消息",
   "em_booking_left_behind": "關於您遺落在車上物品的消息",
   "em_booking_place_free": "現在有空位留給您",
   "em_booking_place_gone": "請選擇其他座位",

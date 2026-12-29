@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "บัญชีของคุณจะถูกปิด",
   "em_account_created": "บัญชี LynkOmni ของคุณพร้อมแล้ว",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "รายงานคณะกรรมการพร้อมแล้ว",
   "em_booking_answered": "คำตอบเรื่องที่คุณบอกว่าไม่ถูกต้อง",
   "em_booking_asks_you": "การจองของคุณมีคำถามถึงคุณ",
+  "em_booking_deposit": "ข่าวเกี่ยวกับเงินประกันของคุณ",
   "em_booking_left_behind": "ข่าวเรื่องของที่คุณลืมไว้ในรถ",
   "em_booking_place_free": "ตอนนี้มีที่ว่างสำหรับคุณแล้ว",
   "em_booking_place_gone": "โปรดเลือกที่นั่งอื่น",

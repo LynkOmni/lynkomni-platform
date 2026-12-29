@@ -11932,5 +11932,8 @@
  "cb_reg_sent": "The vehicle register was asked. Its answer comes here.",
  "cb_reg_check": "Please check: the register's answer is not a clear yes. Look at the vehicle's papers yourself. It can also be late or wrong.",
  "cb_reg_ok": "The vehicle register says yes.",
- "cb_reg_soon": "Asking the official vehicle register is coming to your country soon. Until then, look at the papers yourself."
+ "cb_reg_soon": "Asking the official vehicle register is coming to your country soon. Until then, look at the papers yourself.",
+ "bo_k_set": "Deposit on the guest's card",
+ "bo_k_rule": "The guest sees it before booking. It is given free three days after the stay when nothing is open.",
+ "cr_k_take": "Take {amount} from the deposit"
 }

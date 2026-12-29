@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "Il tuo account sarà chiuso",
   "em_account_created": "Il tuo account LynkOmni è pronto",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "Il rapporto per il consiglio è pronto",
   "em_booking_answered": "Una risposta a quello che non andava",
   "em_booking_asks_you": "La Sua prenotazione ha una domanda per Lei",
+  "em_booking_deposit": "Novità sul suo deposito",
   "em_booking_left_behind": "Notizie su quello che ha lasciato in auto",
   "em_booking_place_free": "Ora c’è un posto libero per te",
   "em_booking_place_gone": "Scelga un altro posto",

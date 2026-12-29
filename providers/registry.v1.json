@@ -238,12 +238,17 @@
     "licensed acquirer or payment gateway per country",
     "PCI scope agreement (card data stays with the gateway)",
     "3D Secure support",
-    "chargeback and refund rules"
+    "chargeback and refund rules",
+    "setting money aside on a card for a deposit (pre-authorisation): held, let go or taken in part, each with its own answer, and how long it can last"
    ],
    "placeholders": [
     {
      "file": "core/providers.py",
      "token": "Simulator"
+    },
+    {
+     "file": "services/deposits.py",
+     "token": "SandboxDepositHold"
     }
    ],
    "when_off": {

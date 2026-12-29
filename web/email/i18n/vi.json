@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "Báo cáo hội đồng đã sẵn sàng",
   "em_booking_answered": "Trả lời về điều bạn nói là không ổn",
   "em_booking_asks_you": "Đặt chỗ của bạn có câu hỏi dành cho bạn",
+  "em_booking_deposit": "Tin về tiền cọc của bạn",
   "em_booking_left_behind": "Tin về đồ bạn để quên trên xe",
   "em_booking_place_free": "Hiện đã có chỗ trống cho bạn",
   "em_booking_place_gone": "Vui lòng chọn chỗ khác",

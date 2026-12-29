@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "வாரிய அறிக்கை தயார்",
   "em_booking_answered": "சரியில்லை என்று நீங்கள் சொன்னதற்கான பதில்",
   "em_booking_asks_you": "உங்கள் முன்பதிவுக்கு உங்களிடம் ஒரு கேள்வி உள்ளது",
+  "em_booking_deposit": "உங்கள் வைப்புத்தொகை பற்றிய செய்தி",
   "em_booking_left_behind": "காரில் நீங்கள் விட்டுச் சென்றது பற்றிய செய்தி",
   "em_booking_place_free": "இப்போது உங்களுக்காக ஓர் இடம் காலியாக உள்ளது",
   "em_booking_place_gone": "வேறொரு இடத்தைத் தேர்ந்தெடுக்கவும்",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "Laporan lembaga sudah sedia",
   "em_booking_answered": "Jawapan kepada perkara yang anda katakan tidak kena",
   "em_booking_asks_you": "Tempahan anda ada soalan untuk anda",
+  "em_booking_deposit": "Berita tentang deposit anda",
   "em_booking_left_behind": "Berita tentang barang yang anda tinggalkan dalam kereta",
   "em_booking_place_free": "Kini ada tempat kosong untuk anda",
   "em_booking_place_gone": "Sila pilih tempat lain",

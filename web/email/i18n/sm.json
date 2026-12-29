@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "Ua sauni le lipoti a le komiti faafoe",
   "em_booking_answered": "Tali i le mea na e faʻapea e leʻi saʻo",
   "em_booking_asks_you": "E iai le fesili a lau faʻaagaaga mo oe",
+  "em_booking_deposit": "Tala e uiga i lau teugatupe",
   "em_booking_left_behind": "Tala i le mea na e tuʻua i le taʻavale",
   "em_booking_place_free": "Ua avanoa nei se nofoaga mo oe",
   "em_booking_place_gone": "Faamolemole filifili se isi nofoaga",

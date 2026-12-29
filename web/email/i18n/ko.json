@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "이사회 보고서가 준비되었습니다",
   "em_booking_answered": "말씀하신 문제에 대한 답변",
   "em_booking_asks_you": "예약에 관해 질문이 있습니다",
+  "em_booking_deposit": "보증금 소식",
   "em_booking_left_behind": "차에 두고 내린 물건 소식",
   "em_booking_place_free": "이제 자리가 났습니다",
   "em_booking_place_gone": "다른 자리를 선택해 주세요",

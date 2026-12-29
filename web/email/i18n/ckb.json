@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "ڕاپۆرتی ئەنجوومەن ئامادەیە",
   "em_booking_answered": "وەڵامێک بۆ ئەوەی گوتت باش نەبوو",
   "em_booking_asks_you": "حیجزەکەت پرسیارێکی لێت هەیە",
+  "em_booking_deposit": "هەواڵ دەربارەی بارمتەکەت",
   "em_booking_left_behind": "هەواڵ دەربارەی ئەوەی لە ئۆتۆمبێلەکە بەجێتهێشت",
   "em_booking_place_free": "ئێستا شوێنێک بۆ تۆ بەتاڵە",
   "em_booking_place_gone": "تکایە شوێنێکی تر هەڵبژێرە",

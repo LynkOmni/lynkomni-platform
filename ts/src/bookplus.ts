@@ -35,6 +35,8 @@ export class LiveBookingPlus {
   private id(p: string): string { return `${p}${++this.n}`; }
 
   // ---- rules of a stay or a sitting
+  /** What a guest sets aside on their own card, by service; the payment partner holds it (services/deposits.py). */ readonly keepFree = new Map<string, number>();
+  setKeep(service: string, amount: number, by: string): BkRes { if (!this.sets(by)) return bpNo("not_allowed"); if (!bpWhole(amount)) return bpNo("not_whole"); if (amount) this.keepFree.set(service, amount); else this.keepFree.delete(service); return { ok: true }; }
   setRules(service: string, r: BpRules, by: string): BkRes {
     if (!this.sets(by)) return bpNo("not_allowed");
     if (!this.book.service(service)) return bpNo("no_service");

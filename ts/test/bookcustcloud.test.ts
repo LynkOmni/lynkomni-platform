@@ -48,3 +48,13 @@ test("a gift bought on the business's page: the cloud gives LynkCart's page and 
   bcAct(p.S, p.w, "buygift", p.L, p.codes, (s) => Number(s) || null); assert.ok(p.S.giftForWhy); assert.deepEqual(asked, []); p.S.giftFor = "5000"; bcAct(p.S, p.w, "buygift", p.L, p.codes, Number); await wait(); assert.deepEqual(asked, [[M, { amount: 5000 }]]);
   assert.deepEqual(got, [{ do: "buy", what: "gift", id: "", pay: "cart", code: "ABCDE12345", amount: 5000, name: "bo_gift_code", handle: "h" }]); assert.ok(bcHtml(p.S, p.w, p.L).includes("ABCDE 12345"));
 });
+test("a deposit on the guest's own card: told before booking, set aside on the partner's page, and every state only as the cloud said", async () => {
+  const p = page(), sent: string[] = []; let now: unknown = null, ready = true; const E = p.E, C = new BookCloud(async (_, op, a) => {
+    if (op === "look") return { ok: true, places: E.places, units: E.units, services: E.services, sessions: [], busy: [], more: { rules: {}, last: {}, forms: {}, stars: { [p.sv]: { n: 0, tenths: null } }, passes: [], deposits: { [p.sv]: 20000 } } }; if (op === "mine") return { ok: true, bookings: E.bookings.map((b) => ({ ...structuredClone(b), customer: undefined, deposit: { amount: 20000, ready, now } })) };
+    if (op === "hold") return { ...E.hold(a["service"] as string, a["ask"] as BkAsk, { customer: "me", source: "own_link" }) }; if (op === "book") return { ...E.book(a["booking"] as string) }; if (op === "deposit_ask") return { ok: true, hold: "code9", amount: 20000 }; return { ok: false, why: "none" };
+  }, { me: "me", after: () => undefined, refused: (x) => p.why.push(x), code: (b, c) => void p.codes.set(b, c) }, p.w.F.book);
+  p.w.cloud = { C, did: () => undefined, setAside: (b, n, c) => void sent.push(`${b}:${n}:${c}`) }; await C.open(M); await p.act("item:h~2026-12-10"); assert.match(bcHtml(p.S, p.w, p.L), /bc_c_deposit/); await p.act("there"); const id = E.bookings[0]!.id; await C.open(M);
+  assert.match(bcHtml(p.S, p.w, p.L), new RegExp(`keep:${id}`)); await p.act(`keep:${id}`); assert.deepEqual(sent, [`${id}:20000:code9`]); p.w.online = false; await p.act(`keep:${id}`); assert.equal(sent.length, 1, "nothing without internet"); p.w.online = true;
+  for (const [state, word] of [["held", "bc_c_dep_held"], ["freeing", "bc_k_freeing"], ["freed", "bc_k_freed"], ["taken", "bc_k_taken"], ["refused", "bc_k_refused"]] as const) { now = { amount: 20000, state, taken: 5000 }; await C.open(M); const h = bcHtml(p.S, p.w, p.L); assert.ok(h.includes(word), state); assert.equal(h.includes(`keep:${id}`), state === "refused", state); }
+  ready = false; now = null; await C.open(M); assert.match(bcHtml(p.S, p.w, p.L), /bc_k_soon/);
+});

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
+ "source_sha256": "594b1aea9a63bc69ec8f22a0d0ce67b5d6a18dd63935fe0a3a68fa3e0c84c09b",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -26,6 +26,7 @@
   "em_board_pack_ready": "Докладът за борда е готов",
   "em_booking_answered": "Отговор на това, което казахте, че не е било наред",
   "em_booking_asks_you": "Резервацията ви има въпрос към вас",
+  "em_booking_deposit": "Новини за вашия депозит",
   "em_booking_left_behind": "Новини за забравеното в колата",
   "em_booking_place_free": "Вече има свободно място за вас",
   "em_booking_place_gone": "Моля, изберете друго място",

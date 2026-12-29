@@ -3039,6 +3039,26 @@
    "note": "Told to the rider: found or not; what it is stays on the ride's own page"
   },
   {
+   "id": "booking_deposit",
+   "area": "bookings",
+   "trigger": "the payment partner set a deposit aside, refused it, let it go or took a part of it",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told to the customer once for each answer of the partner"
+  },
+  {
    "id": "booking_asks_you",
    "area": "bookings",
    "trigger": "a business writes down a damage or an outage that a guest has to answer",

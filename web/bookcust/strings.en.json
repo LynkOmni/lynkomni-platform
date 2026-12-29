@@ -973,5 +973,11 @@
  "bc_dm_disputed": "Somebody else at the business looks at it now. Nothing is taken meanwhile.",
  "bc_dm_accepted": "You said yes to {amount}.",
  "bc_dm_taken": "The business decided on {amount}. You can still ask LynkSupport to look at it.",
- "bc_dm_dropped": "The business asks nothing any more."
+ "bc_dm_dropped": "The business asks nothing any more.",
+ "bc_k_go": "Leave the deposit",
+ "bc_k_freeing": "Your deposit of {amount} is being given back.",
+ "bc_k_freed": "Your deposit of {amount} is free again.",
+ "bc_k_taken": "{amount} was taken from your deposit. The rest is free again.",
+ "bc_k_refused": "Your bank said no to the deposit. Please try again or use another card.",
+ "bc_k_soon": "A deposit on your card is coming to your country soon. Ask the business how to leave it."
 }

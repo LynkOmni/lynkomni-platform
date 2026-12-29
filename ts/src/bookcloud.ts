@@ -12,16 +12,22 @@ export type BdAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
 /** One call to the cloud; the person comes from the signed-in session, never from the page. It throws when there is no connection. */
 export type BdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export interface BdHost { me: string; /** Something changed: draw again. */ after: () => void; /** Why the cloud did not do it: a short reason, or "offline". */ refused: (why: string) => void; /** The code of a ticket, given once: kept on the person's own device. */ code: (booking: string, code: string) => void; key?: () => string }
-interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[] }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
+interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number> }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"]; at?: [number, number]; rough?: boolean }
 /** Words a guest gave to everybody, never by whom. */
 export interface BdSaid { key: string; stars: number; words: string; reply: string | null; t: number }
+/** A deposit on the guest's own card: what is asked, and what the partner last said. */
+export interface BdKeep { amount: number; ready: boolean; now: { amount: number; state: "asked" | "held" | "refused" | "freeing" | "freed" | "taking" | "taken" | "over"; taken: number } | null }
 export interface BdPart { who: string; amount: number; paid: boolean }
 /** Something the business wrote down about a stay, that its guest answers: a damage, or an outage at the place. */
 export interface BdAsk { kind: "damage" | "outage"; id: string; booking: string; amount: number; state: string; taken?: number; here?: boolean; before?: number; after?: number }
 export class BookCloud {
+  private keeps = new Map<string, BdKeep>(); private asked_keep = new Map<string, number>();
+  keepOf(booking: string): BdKeep | undefined { return this.keeps.get(booking); }
+  /** What a stay in this service asks the guest to set aside; 0 for nothing. */ keepFor(service: string): number { return this.asked_keep.get(service) ?? 0; }
+  async deposit(booking: string): Promise<{ code: string; amount: number } | null> { const r = await this.step(this.at.get(booking) ?? "", "deposit_ask", { booking }); return r ? { code: r["hold"] as string, amount: r["amount"] as number } : null; }
   private questions = new Map<string, BdAsk[]>();
   asksOf(booking: string): BdAsk[] { return (this.questions.get(this.at.get(booking) ?? "") ?? []).filter((x) => x.booking === booking); }
   async answer(q: BdAsk, how: "yes" | "no" | "stay" | "leave"): Promise<boolean> { return !!(await this.step(this.at.get(q.booking) ?? "", "answer_ask", { booking: q.booking, kind: q.kind, id: q.id, how })); }
@@ -38,7 +44,7 @@ export class BookCloud {
   }
   /** What a business has and what is taken now, with the person's own bookings there. False when it could not be asked: what was shown before stays. */
   async open(m: string): Promise<boolean> {
-    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[]; reviewed?: boolean })[]; this.passes.set(m, (mine["passes"] ?? []) as never); this.questions.set(m, (mine["asks"] ?? []) as BdAsk[]);
+    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[]; reviewed?: boolean; deposit?: BdKeep })[]; for (const b of own) if (b.deposit) this.keeps.set(b.id, b.deposit); else this.keeps.delete(b.id); for (const s of L.services) this.asked_keep.set(p(s.id), L.more?.deposits?.[s.id] ?? 0); this.passes.set(m, (mine["passes"] ?? []) as never); this.questions.set(m, (mine["asks"] ?? []) as BdAsk[]);
     const others = L.sessions.filter((s) => s.taken).map((s): Bk => ({ id: p(`t-${s.id}`), service: p(s.service), units: [], session: p(s.id), seats: s.gone, from: s.from, to: s.to, guests: s.taken, customer: "", source: "own_link", quote: { lines: [], total: 0, currency: "", deposit: 0, late_fee: 0, no_show_fee: 0, rule: "flexible", free_until: null, start: s.from }, state: "confirmed", until: null, made: 0, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: false, log: [], dispute: null, clash: null, ask: { guests: s.taken }, pass: null }));
     this.book.mirror(`${m}.`, {
       places: L.places.map((x) => ({ ...x, id: p(x.id) })), units: L.units.map((u) => ({ ...u, id: p(u.id), place: p(u.place) })), sessions: L.sessions.map((s) => ({ id: p(s.id), service: p(s.service), from: s.from, to: s.to, room: s.room, seats: s.seats, stopped: s.stopped })),

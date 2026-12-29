@@ -210,6 +210,9 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.lines.tick(now), s.rentals.tick(now), s.rides.tick(now), s.shows.tick(now), s.desk_records.tick(now)) and [])   # places nobody paid for are free again, and a pass is earned trip by trip
         from services.desk_records import DeskRecords
         s.desk_records = DeskRecords(s)                        # what the desks of a hotel or a host keep together beside the bookings (section 8)
+        from services.deposits import Deposits
+        s.deposits = Deposits(s)                              # deposits the payment partner keeps free on a customer's card (section 8)
+        s.flow.on_tick.append(lambda kind, subjects, now: s.deposits.tick(now) and [])
         s.flow.on_tick.insert(0, lambda kind, subjects, now: s.bookings.tick(now) and [])   # first, so that the automations see what is free now
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
         from services.travel import Travel

@@ -132,6 +132,7 @@ class DeskRecords:
             except (KeyError, TypeError, ValueError, AttributeError): why, v, old = "none", 0, None
             out.append({"c": c, "id": i, "ok": False, "why": why, "v": v, "data": old} if why else {"c": c, "id": i, "ok": True, "v": s._put(m, app, c, i, new)})
             if not why: s._ask_guests(m, app, c, i, old, new)
+            if not why and (app, c) == ("hotel", "claims") and new and new["state"] == "taken" and (old or {}).get("state") != "taken": s.p.deposits.claimed(m, new)
             if not why and app == "hotel" and c in ("paid", "items"): bills.add((new or old)["booking"])
         for b in sorted(bills): s._books(m, b)
         return {"ok": True, "done": out}
@@ -157,7 +158,9 @@ class DeskRecords:
             r = next(r for r in x["rows"] if r["booking"] == booking)
             if r["answer"] or how not in ("stay", "leave"): return B.no("already")
             r["answer"] = how
-        s._put(m, app, c, i, x); return {"ok": True}
+        s._put(m, app, c, i, x)
+        if kind == "damage" and how == "yes": s.p.deposits.claimed(m, x)
+        return {"ok": True}
 
     def all(s, m, app, c):
         """One kind of record as the cloud's own rules read it (core/stay_rules.py): id to content."""
