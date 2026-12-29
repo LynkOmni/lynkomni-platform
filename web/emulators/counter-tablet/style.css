@@ -1,5 +1,5 @@
 /* LynkPOS counter tablet: an original LynkOmni counter till. Every colour is a design token. Shared page, panel and log styles come from web/device/device.css. */
-.counter { display: grid; grid-template-columns: 780px 150px; gap: 18px; align-items: end; }
+.counter { display: grid; grid-template-columns: 780px 236px; gap: 18px; align-items: end; }
 
 
 /* ---- tablet on a stand ---- */
@@ -21,22 +21,22 @@
 /* ---- the kit beside the till: customer display, printer, card reader, scanner ---- */
 .side-kit { display: flex; flex-direction: column; gap: 14px; }
 .cdisplay { padding: 8px; border-radius: var(--radius-control); background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell)); }
-.cscreen { width: 134px; height: 150px; border-radius: 6px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); font-size: 10px; padding: 8px; display: flex; flex-direction: column; }
+.cscreen { width: 220px; height: 190px; border-radius: 6px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); font-size: 12px; padding: 10px; display: flex; flex-direction: column; }
 .cscreen.dark { color-scheme: dark; }
 .cwelcome { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.cwelcome h2 { margin: 0; font-size: 13px; }
+.cwelcome h2 { margin: 0; font-size: 16px; }
 .cwelcome p { margin: 0; color: var(--text-secondary); }
-.cmark { width: 110px; display: block; }   /* 118 px of room on the 134 px customer screen: the logo fits (from 96 px) */
+.cmark { width: 150px; display: block; }   /* 200 px of room on the customer screen: the logo fits (from 96 px) */
 .cmark svg { width: 100%; height: auto; display: block; }
 .cbasket { display: flex; flex-direction: column; height: 100%; }
 .cbasket ul { list-style: none; margin: 0; padding: 0; flex: 1; overflow: hidden; }
 .cbasket li { display: flex; justify-content: space-between; gap: 4px; padding: 1px 0; overflow-wrap: anywhere; }
-.ctot { display: flex; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 4px; font-size: 11px; }
-.cbasket small { color: var(--text-secondary); font-size: 9px; }
+.ctot { display: flex; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 4px; font-size: 14px; }
+.cbasket small { color: var(--text-secondary); font-size: 10px; }
 .cpay { margin: 4px 0 0; display: flex; align-items: center; gap: 4px; font-weight: 600; }
 .cpay .ic { width: 14px; height: 14px; }
 .pb { margin-top: auto; text-align: center; }
-.printer-box { position: relative; padding: 8px; border-radius: var(--radius-control); background: linear-gradient(180deg, var(--device-shell-edge), var(--device-shell)); min-height: 56px; }
+.printer-box { position: relative; padding: 8px 0; border-radius: var(--radius-control); background: linear-gradient(180deg, var(--device-shell-edge), var(--device-shell)); min-height: 56px; }
 .pslot { width: 118px; height: 8px; margin: 6px auto; border-radius: 4px; background: var(--device-glass); }
 .pstat { display: block; text-align: center; font: 600 9px var(--font-body);  color: var(--on-device-key); min-height: 12px; }
 .paperwrap { position: absolute; right: 0; bottom: 100%; width: 236px; z-index: 3; display: flex; flex-direction: column; align-items: center; transition: transform .45s ease, opacity .45s ease; }
@@ -188,7 +188,7 @@ label input { font: inherit; padding: 4px 8px; border-radius: var(--radius-contr
 .body > .sell { flex: 1; min-height: 0; height: auto; }
 
 /* TURN UPDATE 76.8: the counter tablet turned upright keeps every screen; only the shape changes */
-.counter[data-turn="upright"] { grid-template-columns: 508px 150px; }
+.counter[data-turn="upright"] { grid-template-columns: 508px 236px; }
 .counter[data-turn="upright"] .tablet { width: 508px; }
 .counter[data-turn="upright"] .screen { width: 480px; height: 752px; }
 .cbasket li span:last-child { white-space: nowrap; }

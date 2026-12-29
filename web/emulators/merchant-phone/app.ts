@@ -34,6 +34,7 @@ import { eyeMoneyHtml } from "../../../ts/src/eye.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TablePart } from "../../../ts/src/tablepart.js";
 import { tsPlain } from "../../../ts/src/tillsell.js";
+import { TillContact } from "../../../ts/src/tillcontact.js";
 import { TC_LABEL, TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
 import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
@@ -205,9 +206,9 @@ const CATALOG: Item[] = ([
   ["Rice 1 kg", 1500, 1150, "food", 10, "6001234500017", "kg", "main", "s1"], ["Sugar 1 kg", 1400, 1100, "food", 8, "6001234500024", "kg", "main", "s1"], ["Beans 1 kg", 1200, 900, "food", 10, "6001234500031", "kg", "main", "s1"],
   ["Cooking oil 1 L", 3200, 2600, "food", 5, "6001234500048", "l", "main", "s2"], ["Bread", 1000, 700, "food", 6, "6001234500055", "pc", "main", "s2"], ["Eggs, tray of 30", 4500, 3800, "food", 3, "6001234500062", "pc", "north", "s2"],
   ["Milk 500 ml", 600, 420, "drinks", 10, "6001234500079", "pc", "main", "s2"], ["Water 1.5 L", 700, 450, "drinks", 12, "6001234500086", "pc", "main", "s1"], ["Soda 300 ml", 500, 330, "drinks", 12, "6001234500093", "pc", "north", "s1"],
-  ["Tea leaves 100 g", 900, 600, "drinks", 5, "6001234500109", "pc", "main", "s1"], ["Soap bar", 500, 320, "home", 6, "6001234500116", "pc", "main", "s2"], ["Matches, pack", 300, 180, "home", 10, "6001234500123", "pc", "north", "s2"], ["Apples", 1800, 1100, "food", 8, "6001234500147", "kg", "main", "s1"],
-] as const).map(([name, price, cost, category, reorder, barcode, unit, branch, supplier]) => { const id = newId(); return { id, productId: id, name, price, cost, category, reorderAtMilli: P(reorder), barcode, unit, variants: [], branch, supplier, ...(name === "Apples" ? { scale: "2345" } : {}) }; });
-const START: Levels = Object.fromEntries(CATALOG.map((p, i) => [p.id, P([24, 6, 30, 2, 12, 1, 20, 36, 40, 15, 18, 50, 25][i] ?? 0)]));
+  ["Tea leaves 100 g", 900, 600, "drinks", 5, "6001234500109", "pc", "main", "s1"], ["Soap bar", 500, 320, "home", 6, "6001234500116", "pc", "main", "s2"], ["Matches, pack", 300, 180, "home", 10, "6001234500123", "pc", "north", "s2"], ["Apples", 1800, 1100, "food", 8, "6001234500147", "kg", "main", "s1"], ["T-shirt", 9000, 5200, "home", 4, "6001234500147", "pc", "main", "s2"],
+] as const).map(([name, price, cost, category, reorder, barcode, unit, branch, supplier]) => { const id = newId(); return { id, productId: id, name, price, cost, category, reorderAtMilli: P(reorder), barcode, unit, variants: [], branch, supplier, ...(name === "T-shirt" ? { choices: [{ id: "tp_size", least: 1, most: 1, options: ["S", "M", "L"].map((id) => ({ id, price: 0 })) }] } : {}), ...(name === "Apples" ? { scale: "2345" } : {}) }; });
+const START: Levels = Object.fromEntries(CATALOG.map((p, i) => [p.id, P([24, 6, 30, 2, 12, 1, 20, 36, 40, 15, 18, 50, 25, 12][i] ?? 0)]));
 const COSTS = Object.fromEntries(CATALOG.map((p) => [p.id, p.cost]));
 const NOTES = [500, 1000, 2000, 5000, 10000];
 const BUSINESSES = ["Sample shop", "Sample shop, north branch"];
@@ -273,7 +274,7 @@ const MENU: Record<string, Partial<TcItem>> = { Bread: { station: "kitchen", cou
 const SERVICE_LINE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };
 /** Any amount without an item: one for each kind of goods this shop sells. */
 const ANY: TcItem[] = ["food", "drinks", "household"].map((k) => ({ id: newId(), name: k, price: 0, category: k === "household" ? "home" : k }));   // the service charge is a line of its own on a table's bill
-const SELL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE_LINE, ...ANY], people: TILL.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [CATALOG.find((p) => p.name === "Bread")!.id], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "MP", nowSell);
+const SELL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE_LINE, ...ANY], people: TILL.staff, currency: "", sample_tax: true, offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [CATALOG.find((p) => p.name === "Bread")!.id], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "MP", nowSell);
 const BASKET = new TillCart(SELL, () => [...CATALOG, { ...SERVICE_LINE, name: t("tb_service") }, ...ANY.map((x) => ({ ...x, name: t(x.name) }))], sellBy); S.cart = BASKET;
 /** Tables on the waiter's phone, the same part as on the counter (ts/src/tablepart.ts); the sample house adds 10 % from six guests on. */
 let AT_TABLE = false;   // the payment on screen is a table's bill
@@ -283,7 +284,13 @@ const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.nam
   pay: (n) => { AT_TABLE = true; PART.asks(n); S.input = ""; if (PART.ready()) { S.tab = "sell"; S.view = "pay"; } }, resumed: (cart) => { S.current = cart ? S.sales.find((x) => x.till === cart) ?? null : null; } }, { bp: 1000, from_guests: 6 });
 /** The counter next door: a basket held there can go on here. */
 const NEXT = tcNext(SELL.shop, nowSell, CATALOG.filter((p) => p.name === "Bread").flatMap((p) => [p.id, p.id])), SELFS = sfSample(SELL.shop, nowSell, CATALOG.find((p) => p.name === "Bread")!.id, null);
-const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? (ANY.some((x) => x.id === id) ? t(ANY.find((x) => x.id === id)!.name) : id)), staff: TILL, kinds: () => ANY.map((x) => [x.id, t(x.name)] as const), ownNote: true, tips: () => restaurantLimits(ent()).tips, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => asciiDigits(x), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
+const BUYER_TEL = new TillContact(() => fieldCtx(), () => pack().code);
+const SHIRTS_LEFT: Record<string, number> = { S: 4, M: 7, L: 1 };
+const PART: TillPart = new TillPart(BASKET, { stock: (sku, o) => (item(sku)?.name === "T-shirt" ? (SHIRTS_LEFT[o] ?? null) : null), contact: BUYER_TEL, tell: (x) => { toast(x); },
+  newBuyer: (b) => { b.id = newId(); CUSTOMERS.push({ id: b.id, name: b.name, owes: 0 }); S.customer = b.id; emit("CustomerRecordCreated", { record_id: b.id, kind: "customer", source: "sale" }); return true; },
+  keepItem: (x, isNew) => { const id = x.id || newId(), had = item(id); if (had) { had.price = x.price; if (x.barcode) had.barcode = x.barcode; } else { CATALOG.push({ id, productId: id, name: x.name, price: x.price, cost: 0, category: "food", reorderAtMilli: 0, barcode: x.barcode, unit: "pc", variants: [], branch: "main", supplier: "s1" } as unknown as Item); S.levels = { ...S.levels, [id]: 0 }; }
+    emit(isNew ? "ProductCreated" : "ProductUpdated", isNew ? { product_id: id, name: x.name, unit: "piece", price: x.price, track_stock: true, currency: pack().currency, ...(x.barcode ? { barcode: x.barcode } : {}) } : { product_id: id, base_version: 1, changes: { price: x.price, ...(x.barcode ? { barcode: x.barcode } : {}) }, currency: pack().currency }); return id; },
+  again: (sale, how) => { const x = S.sales.find((y) => y.till === sale); if (!x) return; if (how === "print") emit("ReceiptIssued", { receipt_id: newId(), sale_id: x.sale.sale_id, receipt_number_local: x.sale.receipt_number_local, copy_number: 2, validity: "provisional" }); toast(t(how === "print" ? "reprinted" : online() ? "rc_done_chat_link" : "st_queued")); },  t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? (ANY.some((x) => x.id === id) ? t(ANY.find((x) => x.id === id)!.name) : id)), staff: TILL, kinds: () => ANY.map((x) => [x.id, t(x.name)] as const), ownNote: true, tips: () => restaurantLimits(ent()).tips, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => asciiDigits(x), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
   tills: () => (online() ? [{ n: 2, till: NEXT }] : []), selfs: () => (online() ? SELFS : []), weight: (g) => new Intl.NumberFormat(S.lang, { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(BASKET, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: level(sku) + n }; },
@@ -633,7 +640,7 @@ function addProduct(way: string): void {
   const id = newId(), name = t(`sample_new_${way}`);
   CATALOG.push({ id, productId: id, name, price: 800, cost: 500, category: "home", reorderAtMilli: P(3), barcode: way === "scan" ? "6001234500130" : undefined, unit: "pc", variants: [], branch: "main", supplier: "s1" });
   S.levels = { ...S.levels, [id]: 0 };
-  emit("ProductCreated", { product_id: id, name, unit: "pc", price: 800, track_stock: true, currency: pack().currency, ...(way === "scan" ? { barcode: "6001234500130" } : {}) });
+  emit("ProductCreated", { product_id: id, name, unit: "piece", price: 800, track_stock: true, currency: pack().currency, ...(way === "scan" ? { barcode: "6001234500130" } : {}) });
   S.product = id; S.view = "item"; toast(t("saved"));
 }
 function draftOrder(): void {
@@ -1107,6 +1114,7 @@ function sell(): string {
         <span class="stepper" data-item="quantity"><button class="iconbtn" data-act="tp:less:${l.line}" aria-label="-1 ${esc(l.product.name)}">${icon(l.qtyMilli > 1000 ? "ui-minus" : "ui-trash")}</button><output>${qtyText(l.qtyMilli)}</output><button class="iconbtn" data-act="tp:plus:${l.line}" aria-label="+1 ${esc(l.product.name)}">${icon("ui-plus")}</button></span></div></li>`).join("") || `<li><p class="info">${esc(t("empty_basket"))}</p></li>`}</ul>${PART.basketHtml()}
         <label class="field" data-item="note"><span>${esc(t("sale_note"))}</span><input id="noteIn" autocomplete="off" value="${esc(S.saleNote)}" data-in="salenote" data-draft="salenote" placeholder="${esc(t("hint_note"))}" aria-label="${esc(t("sale_note"))}"></label>
         <label class="field" data-item="attach_customer"><span>${esc(t("attach_customer"))}</span><select id="custSel" data-in="customer"><option value="">${esc(t("no_customer"))}</option>${CUSTOMERS.map((x) => `<option value="${x.id}" ${x.id === S.customer ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+        <button class="ghost inline" data-act="tp:open:newbuyer">${icon("ui-user-plus")}<span>${esc(t("tp_newbuyer"))}</span></button>
         ${c2 ? `<p class="sub">${esc(t("customer_attached", { name: c2.name }))}</p>` : ""}</div>
         <div class="foot"><div class="sum"><span>${esc(t("items", { n: S.cart.count() }))}</span><strong>${esc(money(tot))}</strong></div><span data-item="discount">${PART.moreHtml("iconbtn")}</span><button class="primary" data-act="view:pay" ${S.cart.count() ? "" : "disabled"}>${esc(t("charge"))}</button></div>`;
     }
@@ -2324,7 +2332,7 @@ function fieldCtx(): FieldCtx {
 }
 function makeFieldCtx(): FieldCtx {
   return { t, lang: locale(), packs: DATA.packs as unknown as FieldCtx["packs"], packOrder: DATA.packOrder, countryName: countryNamer(locale(), DATA.packs as unknown as FieldCtx["packs"], t("sample_country")),
-    onPhone: (id, v) => { if (id.startsWith("wy")) { WY_TYPED[id] = v.digits; S.phoneCc[id] = v.country; return; }   // sign-up keeps what is typed and never redraws on the last digit (owner report 2026-11-26)
+    onEmail: (id, v) => { BUYER_TEL.onEmail(id, v); }, onPhone: (id, v) => { if (BUYER_TEL.onPhone(id, v)) return; if (id.startsWith("wy")) { WY_TYPED[id] = v.digits; S.phoneCc[id] = v.country; return; }   // sign-up keeps what is typed and never redraws on the last digit (owner report 2026-11-26)
       const was = phoneOk(id); S.phoneCc[id] = v.country; fieldState[id]?.(v.digits); if (was !== v.valid && id !== "phoneIn" && id !== "staffIn") draw(); } };
 }
 const phoneOk = (id: string, digits?: string): boolean => phoneValue(fieldCtx(), cc(id), digits ?? ({ phoneIn: S.phone, staffIn: S.staffPhone, momoIn: S.input, anumIn: S.number } as Record<string, string>)[id] ?? "").valid;
@@ -2508,7 +2516,7 @@ function act(a: string): void {
       // selling
       case "newsale": newSale(); return;
       case "cat": S.category = v; draw(); return;
-      case "add": { const p = item(v); if (p) S.cart.add(p); if (BASKET.why) { toast(PART.refused()); return; } draw(); return; }
+      case "add": { const p = item(v); if (p && PART.tap(p)) { draw(); return; } if (p) S.cart.add(p); if (BASKET.why) { toast(PART.refused()); return; } draw(); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
       case "dec": { BASKET.fewer(v); if (!S.cart.lines().length) S.view = "main"; draw(); return; }
       case "scan": { const p = BASKET.scan(SCANS++ % 2 ? TC_LABEL : CATALOG.find((x) => x.barcode)?.barcode ?? ""); toast(p ? t("scanned", { product: p.name }) : PART.refused()); return; }   // every second is a label of the scale

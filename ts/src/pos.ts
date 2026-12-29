@@ -10,7 +10,7 @@ export type PaymentMethod = "cash" | "mobile_money" | "bank_transfer" | "card" |
 export type PaymentStatus = "cash_received" | "pending_confirmation" | "confirmed" | "failed" | "credit_open";
 
 export interface Product { id: string; name: string; price: number; category: string; barcode?: string }
-export interface CartLine { product: Product; qtyMilli: number; discount: number; /** Its line on the till, and what staff wrote on it: for the screen, never in an event. */ line?: string; note?: string }
+export interface CartLine { product: Product; qtyMilli: number; discount: number; /** Its line on the till, and what staff wrote on it: for the screen, never in an event. */ line?: string; note?: string; /** Its size, kind or extras, in the words of the device: they stand on the receipt. */ chosen?: readonly string[] }
 export interface SaleLine { line_no: number; product_id: string; product_name: string; quantity_milli: number; unit_price: number; discount: number; line_total: number }
 export interface SalePayload { sale_id: string; receipt_number_local: string; lines: SaleLine[]; subtotal: number; discount_total: number; tax_total: number; tax_mode: "none"; total: number; currency: string }
 export interface PaymentPayload { payment_id: string; sale_id: string; method: PaymentMethod; amount: number; status: PaymentStatus; provider_reference?: string }
@@ -49,7 +49,7 @@ export class Cart {
 export function salePayload(cart: Pick<Cart, "lines">, saleId: string, receiptNo: string, currency: string): SalePayload {
   if (cart.lines().length === 0) throw new PosError("empty_cart");
   if (!/^[A-Z0-9]{2,8}-[0-9]{1,10}$/.test(receiptNo)) throw new PosError("bad_receipt_number");
-  const lines = cart.lines().map((l, i) => ({ line_no: i + 1, product_id: l.product.id, product_name: l.product.name, quantity_milli: l.qtyMilli,
+  const lines = cart.lines().map((l, i) => ({ line_no: i + 1, product_id: l.product.id, product_name: l.chosen?.length ? `${l.product.name} · ${l.chosen.join(", ")}` : l.product.name, quantity_milli: l.qtyMilli,
     unit_price: l.product.price, discount: l.discount, line_total: lineTotal(l.qtyMilli, l.product.price, l.discount) }));
   const sub = lines.reduce((s, l) => s + l.line_total, 0);
   return { sale_id: saleId, receipt_number_local: receiptNo, lines, subtotal: sub, discount_total: lines.reduce((s, l) => s + l.discount, 0),

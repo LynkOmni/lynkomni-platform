@@ -22,7 +22,9 @@ export const TS_TIPS = [0, 5, 10, 15] as const;
 export function tsAsk(text: string): { n: number; words: string } { const m = /^(\d{1,4})\s*[x×*]\s*(.*)$/i.exec(text.trim()); return m && Number(m[1]) > 0 ? { n: Number(m[1]), words: tsPlain(m[2]!) } : { n: 1, words: tsPlain(text) }; }
 
 export class TillSell {
-  find = ""; qty = ""; note = ""; tip = 0; own = 0; stars: string[] = []; private kind = ""; /** The first number key replaces how many there were. */ fresh = false;
+  find = ""; qty = ""; note = ""; tip = 0; own = 0; stars: string[] = []; private kind = "";
+  /** The first number key replaces how many there were. */
+  fresh = false;
   constructor(private readonly cart: TillCart, private readonly h: TsHost, private readonly u: TsUi) {}
   private t: TsT = (k, v) => this.u.t(k, v);
   /** A new sale, Lock, another person: what was typed goes; the shop's own first tiles stay. */
@@ -35,14 +37,14 @@ export class TillSell {
   toolsHtml(more = ""): string { return `<div class="tp-tools">${this.u.letters() ? this.tool("find", "ui-search", "tp_find") : ""}${this.h.kinds ? this.tool("any", "ui-plus", "tp_any") : ""}${more}</div>`; }
   private tool(view: string, icon: string, word: string): string { return `<button type="button" class="tp-tool" data-act="tp:open:${view}">${this.u.icon(icon)}<span>${tseEsc(this.t(word))}</span></button>`; }
   private hits(): { n: number; list: TcItem[] } {
-    const { n, words } = tsAsk(this.u.digits(this.find)), all = this.cart.goods().filter((g) => !this.cart.till.stopped[g.id]); if (!words) return { n, list: this.order(all).slice(0, 12) };
+    const { n, words } = tsAsk(this.u.digits(this.find)), all = this.cart.goods().filter((g) => !this.cart.till.stopped[g.id] && !this.cart.till.outs[g.id]); if (!words) return { n, list: this.order(all).slice(0, 12) };
     const parts = words.split(" "), list = all.filter((g) => { const name = tsPlain(this.u.name(g.id)); return parts.every((p) => name.includes(p)) || (/^\d+$/.test(words) && !!g.barcode?.includes(words)); }); return { n, list: this.order(list).sort((a, b) => Number(tsPlain(this.u.name(b.id)).startsWith(words)) - Number(tsPlain(this.u.name(a.id)).startsWith(words))).slice(0, 12) };
   }
   foundHtml(): string { const { n, list } = this.hits(); return list.length ? `<ul class="tp-list">${list.map((g) => { const q = g.scale ? 1 : n, w = this.u.name(g.id); return `<li><span><strong>${tseEsc(w)}</strong><br><small>${tseEsc(this.u.money(g.price))}</small></span>${this.u.btn(`add:${g.id}`, q > 1 ? `${this.t("tp_add")} × ${q}` : this.t("tp_add"), "ghost", "", w)}</li>`; }).join("")}</ul>` : `<p class="tp-note">${tseEsc(this.t("tp_none_found"))}</p>`; }
 
   // ------------------------------------------------------------------ one line of the basket
   /** The name of a line: pressing it opens how many, its note and taking it off. Its note shows under it. */
-  lineHtml(l: { line?: string; note?: string }, name: string): string { const w = `<span class="nm">${tseEsc(name)}</span>${l.note ? `<small class="tp-said">${tseEsc(l.note)}</small>` : ""}`; return l.line ? `<button type="button" class="tp-ln" data-act="tp:line1:${l.line}">${w}</button>` : w; }
+  lineHtml(l: { line?: string; note?: string; chosen?: readonly string[] }, name: string): string { const w = `<span class="nm">${tseEsc(name)}</span>${l.chosen?.length ? `<small class="tp-said">${tseEsc(l.chosen.join(", "))}</small>` : ""}${l.note ? `<small class="tp-said">${tseEsc(l.note)}</small>` : ""}`; return l.line ? `<button type="button" class="tp-ln" data-act="tp:line1:${l.line}">${w}</button>` : w; }
   start(view: string, line = ""): void { const s = this.cart.sale(), l = s?.lines.find((x) => x.id === line); this.find = ""; this.kind = ""; this.qty = ""; const K = this.h.kinds?.() ?? []; if (K.length === 1) this.kind = K[0]![0]; this.note = view === "line1" ? s?.notes?.[line] ?? "" : s?.notes?.[""] ?? ""; if (l && l.qty % 1000 === 0) this.qty = String(l.qty / 1000); this.fresh = !!this.qty; }
   private noteField(): string { const w = tseEsc(this.t("tp_note")); return this.u.letters() ? `<label class="tp-field"><span>${w}</span><input id="tpNote" data-tp="note" maxlength="${TS_NOTE_MOST}" autocomplete="off" value="${tseEsc(this.note)}" aria-label="${w}" placeholder="${tseEsc(this.t("tp_note_eg"))}"></label>` : ""; }
   html(view: string, line: string): string {
@@ -59,7 +61,7 @@ export class TillSell {
     return `${this.u.sum("tp_tip_own", 500)}<div class="tp-row">${this.u.btn("tipok", this.t("tp_d_do"), "primary")}</div>`;
   }
   /** What the menu offers more: the customer, a note on the sale, and the shop's own first tiles. */
-  menuHtml(): string { const has = !!this.cart.sale()?.lines.length; return `${has && this.h.buyers ? this.u.btn("open:buyer", this.t("tp_buyer")) : ""}${has && !this.h.ownNote && this.u.letters() ? this.u.btn("open:note", this.t("tp_note")) : ""}${this.u.btn("open:tiles", this.t("tp_tiles"))}`; }
+  menuHtml(basket: boolean): string { const has = !!this.cart.sale()?.lines.length; if (!basket) return this.u.btn("open:tiles", this.t("tp_tiles")); return `${has && this.h.buyers ? this.u.btn("open:buyer", this.t("tp_buyer")) : ""}${has && !this.h.ownNote && this.u.letters() ? this.u.btn("open:note", this.t("tp_note")) : ""}`; }
   /** Under the lines of the basket: who buys, and the note of the sale. */
   saidHtml(): string { const s = this.cart.sale(), n = s?.notes?.[""]; return `${s?.buyer ? `<p class="tp-said">${tseEsc(this.t("tp_buyer"))}: ${tseEsc(s.buyer.name)}</p>` : ""}${n ? `<p class="tp-said">${tseEsc(this.t("tp_note"))}: ${tseEsc(n)}</p>` : ""}`; }
 
@@ -75,9 +77,9 @@ export class TillSell {
 
   // ------------------------------------------------------------------ acts
   /** null: not an act of this part. shut: the step is done. */
-  act(k: string, v: string, line: string, by: string): { r: TlRes; shut?: boolean } | null {
+  act(k: string, v: string, line: string, by: string): { r: TlRes; shut?: boolean; pick?: { item: TcItem; qty: number } } | null {
     const C = this.cart, T = C.till, ok: TlRes = { ok: true }, was = (why: string): { r: TlRes } => ({ r: { ok: false, why } });
-    if (k === "add") { const g = C.goods().find((x) => x.id === v); if (!g) return was("tl_why_item"); C.add(g, g.scale ? 1000 : this.hits().n * 1000); return C.why ? was(C.why) : { r: ok, shut: true }; }
+    if (k === "add") { const g = C.goods().find((x) => x.id === v); if (!g) return was("tl_why_item"); const n = g.scale ? 1000 : this.hits().n * 1000; if (g.choices?.length) return { r: ok, pick: { item: g, qty: n } }; C.add(g, n); return C.why ? was(C.why) : { r: ok, shut: true }; }
     if (k === "kind") { this.kind = v; return { r: ok }; }
     if (k === "anyadd") { if (!this.h.kinds?.().some(([x]) => x === this.kind)) return was("tl_why_item"); const n = this.u.typed(); if (!n) return { r: { ok: false, why: "" } }; const r = C.any(this.kind, n); return { r, shut: r.ok }; }
     if (k === "less" || k === "plus") { const l = C.sale()?.lines.find((x) => x.id === v); if (!l) return was("tl_why_state"); return { r: k === "plus" ? T.more(C.id, v, 1000) : T.less(C.id, v, l.qty % 1000 ? l.qty : Math.min(1000, l.qty), by) }; }

@@ -58,3 +58,5 @@ button.tp-ln { display: block; margin-block-end: 6px; inline-size: 100%; grid-co
 .tp-said { display: block; margin: 2px 0; color: var(--text-secondary); font: 500 13px var(--font-body); overflow-wrap: anywhere; }
 .tp-two { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .tp-tips small { color: var(--text-secondary); font: 13px var(--font-body); }
+.tp-menu:empty { display: none; }
+.tp-line { inline-size: 100%; block-size: 1px; margin: 4px 0; border: 0; background: var(--border-subtle); }

@@ -12,19 +12,23 @@ export interface TlPay { id: string; way: string; amount: number; at: number; st
 export interface TlSale {
   id: string; till: string; by: string; at: number; practice: boolean; customers?: string; codes: string[]; lines: TpLine[]; names: Record<string, string>; ages: Record<string, string>; removed: { line: string; by: string; yes: string | null; at: number }[];
   state: "open" | "held" | "paying" | "done" | "dropped"; pays: TlPay[]; receipt?: string; total?: TpTotal; rounding: number; day?: number; of?: string; back: Record<string, number>; layby?: { until: number }; self?: boolean; why?: string; held_at?: number;
-  /** What staff wrote: "" for the whole sale, else by line. Kept with the sale on the device, never in an event. */ notes?: Record<string, string>; /** The customer, only with their yes. */ buyer?: { id: string; name: string };
+  /** What staff wrote: "" for the whole sale, else by line. Kept with the sale on the device, never in an event. */ notes?: Record<string, string>; /** The customer, only with their yes. */ buyer?: { id: string; name: string }; /** Eaten here, taken away, collected later or delivered. */ how?: TlHow; /** The number of the paper that frees this sale from tax. */ no_tax?: string; /** The name staff gave a held basket. */ held_name?: string; /** What each line costs before anything about tax was changed. */ gross?: Record<string, { unit: number; extra: number }>;
 }
 export interface TlShift { id: string; till: string; by: string; start: number; opened: number; moves: { kind: "in" | "out" | "safe" | "open_drawer"; amount: number; by: string; why: string; at: number }[]; counted?: number; expected?: number; diff?: number; reason?: string; closed?: number }
 export interface TlFact { id: string; till: string; at: number; by: string; what: string; sale?: string; amount?: number; yes?: string | null; practice?: boolean }
+/** How the goods go out. */
+export const TL_HOWS = ["in", "away", "collect", "deliver"] as const; export type TlHow = (typeof TL_HOWS)[number];
 /** The longest note on a line or a sale. */
 export const TS_NOTE_MOST = 140;
 const TL_OK: TlRes = { ok: true }, tlNo = (why: string): TlRes => ({ ok: false, why }), TL_DAY_S = 86_400, TL_LIM = TILL_RULES.limits;
 const tlAmt = (n: unknown, least = 1): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= least;
 
-export interface TlShop { /** How the shop's own scale writes its labels. */ labels?: TpLabel[]; id: string; area?: string; currency: string; cash_step: number; taxes: { included: boolean; bp: Record<string, number> }; items: TpItem[]; prices: TpPrice[]; offers: TpOffer[]; people: TlPerson[]; offset_min: number; limits?: Partial<{ discount_bp: Partial<Record<TlRole, number>>; return_days: number; refund_alone: number; count_reason_over: number }> }
+export interface TlShop { /** How the shop's own scale writes its labels. */ labels?: TpLabel[]; id: string; area?: string; currency: string; cash_step: number; taxes: { included: boolean; bp: Record<string, number> }; /** Where the way goods go out changes the tax: another tax code for the item's own. */ how_tax?: Partial<Record<TlHow, Readonly<Record<string, string>>>>; items: TpItem[]; prices: TpPrice[]; offers: TpOffer[]; people: TlPerson[]; offset_min: number; limits?: Partial<{ discount_bp: Partial<Record<TlRole, number>>; return_days: number; refund_alone: number; count_reason_over: number }> }
 
 export class LiveTill {
-  sales: TlSale[] = []; shifts: TlShift[] = []; facts: TlFact[] = []; stopped: Record<string, { why: string; by: string; at: number }> = {}; stored: Record<string, number> = {}; used: Record<string, number> = {}; practice = false; private n = 0; private receipts = 0;
+  sales: TlSale[] = []; shifts: TlShift[] = []; facts: TlFact[] = []; stopped: Record<string, { why: string; by: string; at: number }> = {}; stored: Record<string, number> = {}; used: Record<string, number> = {};
+  /** Sold out for now: any member of staff says so, and says when it is back. */
+  outs: Record<string, { by: string; at: number }> = {}; practice = false; private n = 0; private receipts = 0;
   constructor(readonly shop: TlShop, readonly till: string, private readonly now: () => number) {}
 
   // ------------------------------------------------------------------ people and limits
@@ -48,12 +52,12 @@ export class LiveTill {
   private at(id: string): TlSale | null { const s = this.sale(id); return s && s.state === "open" ? s : null; }
   add(id: string, sku: string, qty = 1000, o: { choices?: Record<string, readonly string[]>; price?: number } = {}): TlRes {
     const s = this.at(id), it = this.shop.items.find((x) => x.sku === sku || x.barcode === sku); if (!s) return tlNo("tl_why_state"); if (!it) return tlNo("tl_why_item");
-    if (this.stopped[it.sku]) return tlNo("tl_why_stopped"); if (!tlAmt(qty) || (it.unit !== "weight" && qty % 1000)) return tlNo("tl_why_amount");
+    if (this.stopped[it.sku]) return tlNo("tl_why_stopped"); if (this.outs[it.sku]) return tlNo("tl_why_out"); if (!tlAmt(qty) || (it.unit !== "weight" && qty % 1000)) return tlNo("tl_why_amount");
     // a label of the scale carries the price itself; anything else needs a price of today
     const unit = o.price ?? tpPriceAt(this.shop.prices, it.sku, this.now(), { shop: this.shop.id, area: this.shop.area, customers: s.customers }); if (unit === null) return tlNo("tl_why_price");
     const extra = tlChoices(it, o.choices ?? {}); if (extra === null) return tlNo("tl_why_choice"); const pick = JSON.stringify(o.choices ?? {});
-    const same = s.lines.find((l) => l.sku === it.sku && l.unit === unit && l.extra === extra && !l.hand_bp && o.price === undefined && s.names[l.id + "/c"] === pick && !s.notes?.[l.id]); if (same && it.unit !== "weight") { same.qty += qty; return { ok: true, id: same.id }; }
-    const l: TpLine = { id: this.id("l"), sku: it.sku, qty, unit, extra, group: it.group ?? "", tax: it.tax ?? "", deposit: it.deposit ?? 0, hand_bp: 0, no_offers: !!it.no_offers }; s.lines.push(l); s.names[l.id] = it.name; s.names[l.id + "/c"] = pick; if (o.price !== undefined) s.names[l.id + "/p"] = "1"; return { ok: true, id: l.id };
+    const same = s.lines.find((l) => l.sku === it.sku && (s.gross?.[l.id]?.unit ?? l.unit) === unit && (s.gross?.[l.id]?.extra ?? l.extra) === extra && !l.hand_bp && o.price === undefined && s.names[l.id + "/c"] === pick && !s.notes?.[l.id]); if (same && it.unit !== "weight") { same.qty += qty; return { ok: true, id: same.id }; }
+    const l: TpLine = { id: this.id("l"), sku: it.sku, qty, unit, extra, group: it.group ?? "", tax: it.tax ?? "", deposit: it.deposit ?? 0, hand_bp: 0, no_offers: !!it.no_offers }; s.lines.push(l); s.names[l.id] = it.name; s.names[l.id + "/c"] = pick; if (o.price !== undefined) s.names[l.id + "/p"] = "1"; (s.gross ??= {})[l.id] = { unit, extra }; this.retax(s); return { ok: true, id: l.id };
   }
   /** Whatever was scanned: a product's own code, or a label of the shop's scale with its grams or its price. A wrong check digit is never sold. */
   scan(id: string, code: string, qty = 1000): TlRes {
@@ -72,15 +76,28 @@ export class LiveTill {
   /** The customer of this sale, or nobody. Their group's own prices and offers apply at once, also to what is in the basket; a price a person or a scale typed stays. */
   buyer(id: string, who: { id: string; name: string; group?: string } | null): TlRes {
     const s = this.at(id); if (!s) return tlNo("tl_why_state"); if (who) s.buyer = { id: who.id, name: who.name }; else delete s.buyer; if (who?.group) s.customers = who.group; else delete s.customers;
-    for (const l of s.lines) { if (s.names[l.id + "/p"]) continue; const p = tpPriceAt(this.shop.prices, l.sku, this.now(), { shop: this.shop.id, area: this.shop.area, customers: s.customers }); if (p !== null) l.unit = p; } return TL_OK;
+    for (const l of s.lines) { if (s.names[l.id + "/p"]) continue; const p = tpPriceAt(this.shop.prices, l.sku, this.now(), { shop: this.shop.id, area: this.shop.area, customers: s.customers }); if (p !== null) (s.gross ??= {})[l.id] = { unit: p, extra: s.gross?.[l.id]?.extra ?? l.extra }; } this.retax(s); return TL_OK;
   }
+  /** Each line's tax code by the way it goes out; a sale without tax costs what is left when the tax inside the price is taken off. */
+  private retax(s: TlSale): void {
+    for (const l of s.lines) { const own = this.shop.items.find((i) => i.sku === l.sku)?.tax ?? "", g = s.gross?.[l.id]; l.tax = (s.how && this.shop.how_tax?.[s.how]?.[own]) || own; if (!g) continue; const bp = s.no_tax && this.shop.taxes.included ? (this.shop.taxes.bp[l.tax] ?? 0) : 0; l.unit = tpHalf(g.unit, 10_000, 10_000 + bp); l.extra = tpHalf(g.extra, 10_000, 10_000 + bp); }
+  }
+  goesOut(id: string, how: TlHow | null): TlRes { const s = this.at(id); if (!s) return tlNo("tl_why_state"); if (how) s.how = how; else delete s.how; this.retax(s); return TL_OK; }
+  /** Nobody pays tax by word alone: the number of the paper stays with the sale, and the log says who did it. null puts the tax back. */
+  noTax(id: string, paper: string | null, by: string): TlRes { const s = this.at(id), x = (paper ?? "").replace(/\s+/g, " ").trim().slice(0, 60); if (!s) return tlNo("tl_why_state"); if (paper !== null && x.length < 3) return tlNo("tl_why_paper"); if (paper === null) delete s.no_tax; else { s.no_tax = x; this.say(by, "no_tax", { sale: id }); } this.retax(s); return TL_OK; }
+  isOut(sku: string, by: string): TlRes { if (!this.person(by)) return tlNo("tl_why_person"); if (!this.shop.items.some((i) => i.sku === sku)) return tlNo("tl_why_item"); this.outs[sku] = { by, at: this.now() }; return TL_OK; }
+  isBack(sku: string, by: string): TlRes { if (!this.person(by)) return tlNo("tl_why_person"); delete this.outs[sku]; return TL_OK; }
+  /** An item and its price are changed by a manager or the owner, or with their yes. */
+  mayChange(by: string, yes?: string): TlRes { if (this.boss(by)) return TL_OK; const w = this.yes(by, yes); return w ? tlNo(w) : TL_OK; }
+  /** An item from now on at this price in this shop; a basket that is open keeps the price it was told. */
+  sells(it: TpItem, price: number): TlRes { if (!it.sku || !it.name.trim()) return tlNo("tl_why_item"); if (!tlAmt(price)) return tlNo("tl_why_price"); const had = this.shop.items.find((i) => i.sku === it.sku); if (had) Object.assign(had, it, { name: had.name }); else this.shop.items.push(it); this.shop.prices.push({ sku: it.sku, price, from: this.now(), shop: this.shop.id }); return TL_OK; }
   discount(id: string, line: string, bp: number, by: string, why: string, yes?: string): TlRes {
     const s = this.at(id), l = s?.lines.find((x) => x.id === line), p = this.person(by); if (!s || !l) return tlNo("tl_why_state"); if (!p) return tlNo("tl_why_person"); if (!Number.isSafeInteger(bp) || bp < 0 || bp > 10_000) return tlNo("tl_why_amount"); if (!why.trim()) return tlNo("tl_why_reason");
     if (bp > this.discountLimit(p.role)) { const w = this.yes(by, yes); if (w) return tlNo(w); if (bp > this.discountLimit(this.person(yes!)!.role)) return tlNo("tl_why_limit"); }
     l.hand_bp = bp; this.say(by, "discounts", { sale: id, amount: tpHalf(tpHalf(l.qty, l.unit + l.extra, 1000), bp, 10_000), yes: yes ?? null }); return TL_OK;
   }
   code(id: string, code: string): TlRes { const s = this.at(id), c = code.replace(/[\s-]/g, "").toUpperCase(); if (!s) return tlNo("tl_why_state"); if (!this.shop.offers.some((o) => o.code === c)) return tlNo("tl_why_code"); if (!s.codes.includes(c)) s.codes.push(c); return TL_OK; }
-  total(id: string): TpTotal { const s = this.sale(id)!; return s.total ?? tpTotal(s.lines, this.shop.offers, { ...this.clock(), customers: s.customers, codes: s.codes, used: this.used }, this.shop.taxes); }
+  total(id: string): TpTotal { const s = this.sale(id)!; return s.total ?? tpTotal(s.lines, this.shop.offers, { ...this.clock(), customers: s.customers, codes: s.codes, used: this.used }, s.no_tax ? { ...this.shop.taxes, bp: {} } : this.shop.taxes); }
   /** How old a buyer must be is the shop's own setting per item. The till keeps only how it was checked and by whom, never a birth date. */
   ageNeeded(id: string): number { const s = this.sale(id)!; return Math.max(0, ...s.lines.map((l) => (s.ages[l.sku] ? 0 : (this.shop.items.find((i) => i.sku === l.sku)?.age ?? 0)))); }
   age(id: string, how: (typeof TILL_RULES.age_checks)[number] | "refused", by: string): TlRes {
@@ -89,10 +106,10 @@ export class LiveTill {
   }
 
   // ------------------------------------------------------------------ holding, dropping
-  hold(id: string): TlRes { const s = this.at(id); if (!s || !s.lines.length) return tlNo("tl_why_state"); s.state = "held"; s.held_at = this.now(); return TL_OK; }
+  hold(id: string, name = ""): TlRes { const s = this.at(id), n = name.replace(/\s+/g, " ").trim().slice(0, 40); if (!s || !s.lines.length) return tlNo("tl_why_state"); if (n) s.held_name = n; s.state = "held"; s.held_at = this.now(); return TL_OK; }
   held(): TlSale[] { return this.sales.filter((s) => s.state === "held" && this.now() - s.held_at! < TL_LIM.hold_hours * 3600); }
   /** Any till of the shop may go on with a held basket; its prices are worked again, so an offer that ended is not promised. */
-  takeBack(id: string, by: string): TlRes { const s = this.sale(id); if (!s || s.state !== "held") return tlNo("tl_why_state"); if (!this.person(by)) return tlNo("tl_why_person"); if (this.now() - s.held_at! >= TL_LIM.hold_hours * 3600) return tlNo("tl_why_late"); s.state = "open"; s.by = by; s.till = this.till; for (const l of s.lines) { const p = tpPriceAt(this.shop.prices, l.sku, this.now(), { shop: this.shop.id, area: this.shop.area, customers: s.customers }); if (p !== null && !l.hand_bp) l.unit = p; } return TL_OK; }
+  takeBack(id: string, by: string): TlRes { const s = this.sale(id); if (!s || s.state !== "held") return tlNo("tl_why_state"); if (!this.person(by)) return tlNo("tl_why_person"); if (this.now() - s.held_at! >= TL_LIM.hold_hours * 3600) return tlNo("tl_why_late"); s.state = "open"; s.by = by; s.till = this.till; for (const l of s.lines) { const p = tpPriceAt(this.shop.prices, l.sku, this.now(), { shop: this.shop.id, area: this.shop.area, customers: s.customers }); if (p !== null && !l.hand_bp && !s.names[l.id + "/p"]) (s.gross ??= {})[l.id] = { unit: p, extra: s.gross?.[l.id]?.extra ?? l.extra }; } this.retax(s); return TL_OK; }
   /** The held basket moves to this till and is gone from the other, so it can never be paid twice. */
   bring(from: LiveTill, id: string, by: string): TlRes { const s = from.sale(id); if (!s || s.state !== "held" || from === this) return tlNo("tl_why_state"); from.sales = from.sales.filter((x) => x !== s); this.sales.push(s); const r = this.takeBack(id, by); if (!r.ok) { this.sales = this.sales.filter((x) => x !== s); from.sales.push(s); } return r; }
   drop(id: string, by: string, why: string, yes?: string): TlRes { const s = this.sale(id); if (!s || !["open", "held", "paying"].includes(s.state)) return tlNo("tl_why_state"); if (!why.trim()) return tlNo("tl_why_reason"); if (s.pays.some((p) => p.state !== "failed")) return tlNo("tl_why_paid"); if (s.lines.length && !this.boss(by)) { const w = this.yes(by, yes); if (w) return tlNo(w); } s.state = "dropped"; s.why = why; this.say(by, "voids", { sale: id, amount: this.total(id).total, yes: yes ?? null }); return TL_OK; }
@@ -136,10 +153,11 @@ export class LiveTill {
     const t = s.total!, i = s.lines.findIndex((l) => l.id === line), l = s.lines[i]!, tops = tpShare(t.tax_on_top, t.lines.map((x) => x.net)), whole = t.lines[i]!.net + tops[i]! + tpHalf(l.qty, l.deposit, 1000), had = s.back[line] ?? 0, upto = (q: number): number => tpHalf(whole, q, l.qty); return upto(had + qty) - upto(had);
   }
   /** Things come back with their receipt. The money goes back the way it came, cash last; above the limit a manager says yes. The sale itself never changes. */
-  giveBack(id: string, back: Readonly<Record<string, number>>, by: string, why: string, yes?: string): TlRes & { amount?: number; ways?: { way: string; amount: number; ref?: string }[] } {
+  giveBack(id: string, back: Readonly<Record<string, number>>, by: string, why: string, yes?: string, /** A swap: all of it as store credit under this code, for what is taken instead. */ swap?: string): TlRes & { amount?: number; ways?: { way: string; amount: number; ref?: string }[] } {
     const s = this.sale(id); if (!s || s.state !== "done") return tlNo("tl_why_state"); if (!this.person(by)) return tlNo("tl_why_person"); if (!why.trim()) return tlNo("tl_why_reason"); const ids = Object.keys(back); if (!ids.length) return tlNo("tl_why_amount");
     for (const l of ids) { const x = s.lines.find((y) => y.id === l); if (!x || !tlAmt(back[l]) || (s.back[l] ?? 0) + back[l]! > x.qty) return tlNo("tl_why_more"); }
     const amount = ids.reduce((a, l) => a + this.worth(s, l, back[l]!), 0), late = this.now() - s.day! > this.limit("return_days") * TL_DAY_S; if ((amount > this.limit("refund_alone") || late || by === s.by) && !this.boss(by)) { const w = this.yes(by, yes); if (w) return tlNo(w); }
+    if (swap) { for (const l of ids) s.back[l] = (s.back[l] ?? 0) + back[l]!; this.stored[swap] = (this.stored[swap] ?? 0) + amount; const ways = [{ id: "swap", way: "store_credit", amount, ref: swap }], rid = this.id("r"); this.refunds.push({ id: rid, sale: id, by, till: this.till, at: this.now(), amount, rounding: 0, ways, why, practice: s.practice }); this.say(by, "refunds", { sale: id, amount, yes: yes ?? null }); return { ok: true, id: rid, amount, ways }; }
     const gone: Record<string, number> = {}; for (const f of this.refunds) if (f.sale === id) for (const w of f.ways) gone[w.id] = (gone[w.id] ?? 0) + w.amount; let left = amount; const ways: { id: string; way: string; amount: number; ref?: string }[] = [];
     for (const p of [...s.pays].filter((q) => q.state === "counted" || q.state === "confirmed").sort((a, b) => Number(a.way === "cash") - Number(b.way === "cash"))) { const x = Math.min(left, p.amount - (gone[p.id] ?? 0)); if (x > 0) { ways.push({ id: p.id, way: p.way, amount: x, ...(p.ref ? { ref: p.ref } : {}) }); left -= x; } }
     // the few minor units a coin rounding took away are the shop's: they go back in cash

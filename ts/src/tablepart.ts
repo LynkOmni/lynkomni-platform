@@ -64,11 +64,13 @@ export class TablePart {
     const F = this.free(); if (!F.includes(this.label)) this.label = F[0] ?? "";
     return `<div class="tp-step">${this.head(this.t("tb_choose"), "close", this.btn("open", this.t("open_table"), "primary"))}${this.say()}${this.chips("label", F.map((n) => [n, n] as const), [this.label], this.t("tb_choose"))}<p class="tp-label">${tbEsc(this.t("tb_how_many"))}</p>${this.chips("guests", Array.from({ length: TB_GUESTS }, (_, i) => [String(i + 1), String(i + 1)] as const), [String(this.guests)], this.t("tb_how_many"))}</div>`;
   }
+  /** Sold out in the kitchen, or marked so at the till. */
+  private gone(sku: string): boolean { return !!this.tables.out[sku] || !!this.cart.till.outs[sku]; }
   private menu(): readonly TpItem[] { return this.tables.menu; }
   private tableHtml(t: TbTable): string {
     const live = t.dishes.filter((d) => d.state !== "off"), waits = live.filter((d) => d.state === "waiting"), next = waits.length ? Math.min(...waits.map((d) => d.course)) : 0, seats = Array.from({ length: t.guests + 1 }, (_, i) => [String(i), this.guest(i)] as const), empty = !live.length;
     return `<div class="tp-step tb-wide">${this.head(`${this.title(t)} · ${this.t("covers")}: ${t.guests}`)}${this.say()}${this.pick ? this.pickHtml() : `${this.chips("seat", seats, [String(this.seat)], this.t("covers"), true)}${this.chips("course", [1, 2, 3].map((n) => [String(n), this.t("tb_course", { n })] as const), [String(this.course)], "", true)}
-      <div class="tb-menu">${this.menu().map((m) => `<button type="button" class="tb-dish" data-act="tb:dish:${tbEsc(m.sku)}"${this.tables.out[m.sku] ? ` disabled data-why="${tbEsc(this.t("tb_why_out"))}"` : ""}><span>${tbEsc(this.h.name(m.sku))}</span><small>${this.tables.out[m.sku] ? tbEsc(this.t("tb_sold_out")) : tbEsc(this.h.money(this.price(m.sku)))}</small></button>`).join("")}</div>`}
+      <div class="tb-menu">${this.menu().map((m) => `<button type="button" class="tb-dish" data-act="tb:dish:${tbEsc(m.sku)}"${this.gone(m.sku) ? ` disabled data-why="${tbEsc(this.t("tb_why_out"))}"` : ""}><span>${tbEsc(this.h.name(m.sku))}</span><small>${this.gone(m.sku) ? tbEsc(this.t("tb_sold_out")) : tbEsc(this.h.money(this.price(m.sku)))}</small></button>`).join("")}</div>`}
       <div class="tp-row">${next ? this.btn(`send:${next}`, `${this.t("send_to_kitchen")}: ${this.t("tb_course", { n: next })}`, "primary") : ""}${this.btn("allergy", this.t("tb_allergies"))}${this.btn("move", this.t("tb_move"))}${empty ? this.btn("closetable", this.t("close_table")) : this.btn("bill", this.t("tb_bill"), next ? "ghost" : "primary")}</div>
       ${live.length ? `<ul class="tp-list">${[...live].sort((a, b) => (a.state === "ready" ? 0 : 1) - (b.state === "ready" ? 0 : 1) || a.course - b.course).map((d) => this.dishHtml(d)).join("")}</ul>` : ""}</div>`;
   }
