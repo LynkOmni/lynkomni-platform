@@ -46,5 +46,13 @@
  "td_network_licence": "A clinic's licence ends soon",
  "td_approval_waits": "A clinic waits for your yes or no",
  "td_same_treatment": "One treatment was claimed twice",
- "td_employer_change": "An employer adds or removes somebody"
+ "td_employer_change": "An employer adds or removes somebody",
+ "td_po_title": "Not sent yet",
+ "td_po_waits": "Waits for the internet",
+ "td_po_refused": "Not accepted",
+ "td_po_remove": "Remove",
+ "td_po_role": "This person's role may not write it",
+ "td_po_changed": "This has changed.",
+ "td_po_licence": "The licence has ended",
+ "td_po_offline": "You are offline"
 }

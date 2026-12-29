@@ -22,8 +22,10 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "../../../ts/src/hardware.js";
 import { pinPad } from "../../../ts/src/signin.js";
+import { LiveMedPost, MedSupplyPost } from "../../../ts/src/medpost.js";
+import { MedPostView, MedSandPost } from "../../../ts/src/medpostview.js";
 import { LiveSupplyDesk } from "../../../ts/src/medsupply.js";
-import type { MedArrivalProblem, MedSupplyFlag, MedSupplyItem, MedSupplyPlace, MedSupplyRole } from "../../../ts/src/medsupply.js";
+import type { MedArrivalAnswer, MedArrivalCount, MedArrivalProblem, MedSupplyFlag, MedSupplyItem, MedSupplyPlace, MedSupplyRole } from "../../../ts/src/medsupply.js";
 import type { MedSupplyOrder } from "../../../ts/src/medlink.js";
 import { medDayOk } from "../../../ts/src/medreach.js";
 
@@ -55,7 +57,10 @@ const HW = new HwSim(["scanner"]);
 // ---- the real engine, with sample places, medicines and days
 const SYDAY = 86_400_000, today = (): number => Math.floor(Date.now() / SYDAY);
 const ITEMS: MedSupplyItem[] = [["Amoxicillin", 45, false, false], ["Ibuprofen", 12, false, false], ["Insulin", 900, true, false], ["Morphine", 380, false, true], ["Paracetamol", 8, false, false], ["Warfarin", 30, false, false]].map(([item, cents, cold, controlled]) => ({ item, cents, cold, controlled }) as MedSupplyItem);
-let D: LiveSupplyDesk, sent = 0;
+let D: LiveSupplyDesk, CLOUD: MedSandPost, POST: LiveMedPost, DESK: MedSupplyPost, sent = 0;
+const COUNTS = new Map<string, Record<string, MedArrivalCount>>();
+/** The desk works on the cloud's letters (ts/src/medpost.ts); in this demo a stand-in keeps them. */
+function link(): void { CLOUD = new MedSandPost(() => S.online, () => Math.floor(Date.now() / 1000)); CLOUD.fromSupply(D, COUNTS); POST = new LiveMedPost("sample", CLOUD.door("sample"), (by) => TEAM.find((x) => x.id === by)?.role ?? "", () => S.online, CLOUD.kept("sample", ["orders", "warehouse", "senior"])); DESK = new MedSupplyPost(D, POST); DESK.sync(); }
 function seed(): void {
   let back = 0; const n = today(); sent = 0;
   const places: MedSupplyPlace[] = [{ place: "north", licence_to: n + 400, controlled_to: n + 200, min_days: 90 }, { place: "lake", licence_to: n + 150, controlled_to: null, min_days: 60 }, { place: "hill", licence_to: n - 6, controlled_to: null, min_days: 60 }];
@@ -63,14 +68,15 @@ function seed(): void {
   back = 60; for (const [item, batch, qty, left] of [["Paracetamol", "P-310", 900, 80], ["Paracetamol", "P-322", 4000, 420], ["Ibuprofen", "I-077", 260, 300], ["Amoxicillin", "A-205", 1200, 250], ["Insulin", "N-091", 80, 170], ["Morphine", "M-030", 120, 330], ["Warfarin", "W-018", 500, 95]] as const) D.receive("nils", { item, batch, qty, expiry: n + left });
   const order = (id: string, place: string, ago: number, ...l: [string, number][]): void => { back = ago; D.order({ id, place, lines: l.map(([item, qty]) => ({ item, qty })) }); };
   const go = (id: string, promised: number, second?: string, leave = true): void => { D.accept("tom", id, promised); if (leave) { D.pack("nils", id, D.take(id).from.map((x) => x.batch), second); D.send("nils", id, { recorder: "T-14" }); } };
-  const whole1 = (place: string, id: string): void => { D.arrive(place, id, Object.fromEntries(D.L.orders.get(id)!.sent.map((x) => [x.batch, { counted: x.qty }]))); };
+  const arrive = (place: string, id: string, c: Record<string, MedArrivalCount>): void => { COUNTS.set(id, c); D.arrive(place, id, c); };
+  const whole1 = (place: string, id: string): void => { arrive(place, id, Object.fromEntries(D.L.orders.get(id)!.sent.map((x) => [x.batch, { counted: x.qty }]))); };
   order("S-401", "north", 40, ["Paracetamol", 200]); go("S-401", n - 38); back = 38; whole1("north", "S-401");
   order("S-402", "north", 30, ["Paracetamol", 300], ["Warfarin", 60]); go("S-402", n - 28); back = 28; whole1("north", "S-402");
   order("S-403", "north", 20, ["Paracetamol", 250]); go("S-403", n - 18); back = 17; whole1("north", "S-403");
-  order("S-404", "lake", 8, ["Amoxicillin", 200], ["Insulin", 20]); go("S-404", n - 6); back = 6; D.arrive("lake", "S-404", { "A-205": { counted: 190, damaged: 4 }, "N-091": { counted: 20, too_warm: true } });
+  order("S-404", "lake", 8, ["Amoxicillin", 200], ["Insulin", 20]); go("S-404", n - 6); back = 6; arrive("lake", "S-404", { "A-205": { counted: 190, damaged: 4 }, "N-091": { counted: 20, too_warm: true } });
   order("S-405", "lake", 3, ["Ibuprofen", 60]); go("S-405", n - 1, undefined, false); order("S-406", "north", 2, ["Morphine", 10], ["Insulin", 5]); go("S-406", n, undefined, false); order("S-407", "north", 2, ["Amoxicillin", 100]); go("S-407", n + 1);
   order("S-411", "lake", 1, ["Warfarin", 40]); order("S-412", "north", 1, ["Ibuprofen", 300], ["Warfarin", 30]); order("S-413", "north", 0, ["Paracetamol", 1500]); order("S-414", "lake", 0, ["Morphine", 10]); order("S-415", "hill", 0, ["Paracetamol", 100]);
-  back = 0; sent = D.log.length;
+  back = 0; sent = D.log.length; link();
 }
 /** What leaves the device: a kind and an order number, never what was ordered. */
 function tell(): void { for (const l of D.log.slice(sent)) LOG.emit(`supply_${l.kind}`, { ref: l.ref }); sent = D.log.length; }
@@ -84,6 +90,12 @@ const placeWord = (p: string): string => t(p === "north" ? "sy_north" : p === "l
 const flagWord = (f: MedSupplyFlag): string => t(f === "place_licence" ? "sy_f_licence" : f === "controlled_licence" ? "sy_f_controlled" : f === "likely_double" ? "sy_f_double" : f === "more_than_usual" ? "sy_f_usual" : "sy_f_enough");
 const stops = (f: MedSupplyFlag): boolean => f === "place_licence" || f === "controlled_licence";
 const kindWord = (k: MedArrivalProblem["kind"]): string => t(k === "short" ? "sy_p_short" : k === "damaged" ? "sy_p_broken" : k === "too_warm" ? "sy_p_warm" : "sy_p_many");
+
+const answerWord = (a: MedArrivalAnswer): string => t(a === "send_again" ? "sy_again" : a === "money_back" ? "sy_money_back" : "sy_refuse");
+/** What waits to go to the places, and what the cloud did not take. */
+const PO = new MedPostView({ t, esc, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who, leads: () => role() === "senior",
+  label: (x) => { if (x.go.do === "recall") return `${x.go.item} · ${x.go.batch}: ${t("sy_new_recall")}`; if (x.go.do === "send") return ""; const to = x.go.to, word = to === "accepted" ? t("sy_accept") : to === "refused" ? t("sy_r_refused") : to === "sent" ? t("sy_courier") : t("sy_answer"); return `${placeWord(x.go.other)} · ${x.go.id}: ${word}`; },
+  sync: () => DESK.sync() }, () => POST);
 
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -111,14 +123,15 @@ const others = (): string[] => TEAM.filter((x) => x.id !== me() && D.can(x.id, "
 const TRY_BATCH = "P-300";
 function todo(): string {
   const all = hidden() ? [] : D.todo(), late = hidden() ? [] : D.late();
-  return `<h2>${esc(t("sy_orders"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}
+  return `<h2>${esc(t("sy_orders"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${PO.html()}
     ${late.length ? card("late", t("sy_late"), list(late.map((o) => line(`${placeWord(o.place)} · ${o.id}`, t("sy_promised", { day: day(D.work.get(o.id)!.promised!) }), alertTagHtml(t, "overdue"))), "")) : ""}
-    ${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((x) => `<li><button class="jb" data-act="order:${esc(x.order.id)}"><strong>${esc(placeWord(x.order.place))}</strong><span>${esc([lines(x.order.lines), day(x.work.day)].join(" · "))}</span>${x.flags.map((f) => alertTagHtml(t, "please_check", flagWord(f))).join("")}</button></li>`).join("")}</ul>` : `<p class="sub">${esc(t("sy_none"))}</p>`}`;
+    ${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((x) => `<li><button class="jb" data-act="order:${esc(x.order.id)}"><strong>${esc(placeWord(x.order.place))}</strong><span>${esc([lines(x.order.lines), day(x.work.day)].join(" · "))}</span>${PO.tag("supply", x.order.id)}${x.flags.map((f) => alertTagHtml(t, "please_check", flagWord(f))).join("")}</button></li>`).join("")}</ul>` : `<p class="sub">${esc(t("sy_none"))}</p>`}`;
 }
 function order(): string {
   const o = D.L.orders.get(S.id), w = D.work.get(S.id); if (!o || !w || hidden()) return todo(); const flags = D.flags(o.id), stop = flags.some(stops), lic = D.places.get(o.place)!;
   const head = `${back1()}<h2>${esc(`${placeWord(o.place)} · ${o.id}`)}</h2>${notice()}${o.state === "ordered" ? flags.map((f) => alertNoteHtml(t, { word: "please_check", text: flagWord(f), how: t(stops(f) ? "sy_f_stop_how" : f === "not_enough" ? "sy_f_part_how" : "sy_f_how") })).join("") : ""}
     ${card("what", t("sy_place"), dl([[t("sy_asked_on"), day(w.day)], [t("sy_licence_to"), day(lic.licence_to)], [t("sy_total"), money(D.cents(o.id))]]))}`;
+  if (POST.waits("supply", o.id)) return `${head}${PO.html()}`;
   if (o.state !== "ordered") return `${head}<p class="sub">${esc(t("sy_changed"))}</p>`;
   for (const l of o.lines) S.f[`q_${l.item}`] ??= String(Math.min(l.qty, D.free(l.item, o.place, o.id)));
   const reason = field("why", t("sy_reason"), t("sy_reason_hint"), { max: 200 });
@@ -129,7 +142,7 @@ function order(): string {
 const dayText = (d: number): string => new Date(d * SYDAY).toISOString().slice(0, 10);
 function topack(): string {
   const all = hidden() ? [] : D.toPack();
-  return `<h2>${esc(t("sy_topack"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((o) => { const w = D.work.get(o.id)!; return `<li><button class="jb" data-act="pack:${esc(o.id)}"><strong>${esc(`${placeWord(o.place)} · ${o.id}`)}</strong><span>${esc([lines(w.agreed), t("sy_promised", { day: day(w.promised!) })].join(" · "))}</span>${w.promised! < today() ? alertTagHtml(t, "overdue") : ""}${w.packed.length ? tag(t("sy_packed")) : D.needsTwo(o.id) ? tag(t("sy_second")) : ""}${D.cold(o.id) ? tag(t("sy_cold")) : ""}</button></li>`; }).join("")}</ul>` : `<p class="sub">${esc(t("sy_none"))}</p>`}`;
+  return `<h2>${esc(t("sy_topack"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${PO.html()}${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((o) => { const w = D.work.get(o.id)!; return `<li><button class="jb" data-act="pack:${esc(o.id)}"><strong>${esc(`${placeWord(o.place)} · ${o.id}`)}</strong><span>${esc([lines(w.agreed), t("sy_promised", { day: day(w.promised!) })].join(" · "))}</span>${PO.tag("supply", o.id)}${w.promised! < today() ? alertTagHtml(t, "overdue") : ""}${w.packed.length ? tag(t("sy_packed")) : D.needsTwo(o.id) ? tag(t("sy_second")) : ""}${D.cold(o.id) ? tag(t("sy_cold")) : ""}</button></li>`; }).join("")}</ul>` : `<p class="sub">${esc(t("sy_none"))}</p>`}`;
 }
 /** The second person of a controlled medicine: chosen by name, then their own PIN on the shared pad. */
 function second(): string {
@@ -139,6 +152,7 @@ function second(): string {
 }
 function pack(): string {
   const o = D.L.orders.get(S.id), w = D.work.get(S.id); if (!o || !w || hidden()) return topack(); const head = `${back1()}<h2>${esc(`${placeWord(o.place)} · ${o.id}`)}</h2>${notice()}<p class="sub">${esc(t("sy_promised", { day: day(w.promised ?? today()) }))}</p>`;
+  if (POST.waits("supply", o.id)) return `${head}${PO.html()}`;
   if (o.state !== "accepted") return `${head}<p class="sub">${esc(t("sy_changed"))}</p>`;
   if (w.packed.length) return `${head}${card("ready", t("sy_packed"), `${list(w.packed.map((x) => line(`${x.item} · ${num(x.qty)}`, x.batch)), "")}<p class="sub">${esc([who(w.packed_by ?? ""), w.second ? who(w.second) : ""].filter(Boolean).join(" + "))}</p>`)}
     ${card("go", t("sy_courier"), `<p class="sub">${esc(t("sy_courier_note"))}</p>${D.cold(o.id) ? field("rec", t("sy_recorder"), "T-14", { max: 30 }) : ""}<div class="acts">${btn("send", t("sy_courier"), true)}${btn("unpack", t("sy_put_back"))}</div>`)}`;
@@ -155,11 +169,11 @@ function shelf(): string {
 const choice = (id: string, label: string, all: readonly string[]): string => `<label class="field" for="f_${id}"><span>${esc(label)}</span><select id="f_${id}" data-field="${id}">${all.map((x) => `<option value="${esc(x)}"${(S.f[id] ?? all[0]) === x ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></label>`;
 function arrived(): string {
   const all = hidden() ? [] : D.openProblems();
-  return `<h2>${esc(t("sy_problems"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${all.map((p) => card(p.id.replace(/\W/g, "_"), `${p.item} · ${num(p.qty)}`, `${alertNoteHtml(t, { word: "please_check", text: kindWord(p.kind) })}<p class="sub">${esc([placeWord(D.L.orders.get(p.order)?.place ?? ""), p.order, p.batch, day(p.day)].join(" · "))}</p>${field(`n_${p.id}`, t("sy_reason"), t("sy_no_hint"), { max: 200 })}<div class="acts">${p.kind === "too_many" ? "" : btn(`again:${p.id}`, t("sy_again"), true)}${btn(`money:${p.id}`, t("sy_money_back"))}${btn(`no:${p.id}`, t("sy_refuse"))}</div>`)).join("") || `<p class="sub">${esc(t("sy_none"))}</p>`}`;
+  return `<h2>${esc(t("sy_problems"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${PO.html()}${all.map((p) => card(p.id.replace(/\W/g, "_"), `${p.item} · ${num(p.qty)}`, `${alertNoteHtml(t, { word: "please_check", text: kindWord(p.kind) })}<p class="sub">${esc([placeWord(D.L.orders.get(p.order)?.place ?? ""), p.order, p.batch, day(p.day)].join(" · "))}</p>${DESK.chosen(p.id) ? tag(`${t("sy_answer")}: ${answerWord(DESK.chosen(p.id)!)}`) : `${field(`n_${p.id}`, t("sy_reason"), t("sy_no_hint"), { max: 200 })}<div class="acts">${p.kind === "too_many" ? "" : btn(`again:${p.id}`, t("sy_again"), true)}${btn(`money:${p.id}`, t("sy_money_back"))}${btn(`no:${p.id}`, t("sy_refuse"))}</div>`}`)).join("") || `<p class="sub">${esc(t("sy_none"))}</p>`}`;
 }
 function recalls(): string {
   const all = hidden() ? [] : D.recalls();
-  return `<h2>${esc(t("sy_recalls"))}</h2>${notice()}${all.map((r) => card(`r_${r.batch}`, `${r.item} · ${r.batch}`, `<p>${esc(r.why)}</p><p class="sub">${esc([t("sy_answered", { n: num(r.answered), all: num(r.places.length) }), t("sy_left", { n: num(r.here) })].join(" · "))}</p>${list(r.places.map((p) => line(placeWord(p.place), t("sy_sent_n", { n: num(p.sent) }), p.answered === null ? alertTagHtml(t, "please_check", t("sy_waiting")) : tag(t("sy_kept", { n: num(p.kept ?? 0) })))), t("sy_nowhere"))}`)).join("") || `<p class="sub">${esc(t("sy_none"))}</p>`}
+  return `<h2>${esc(t("sy_recalls"))}</h2>${notice()}${PO.html()}${all.map((r) => card(`r_${r.batch}`, `${r.item} · ${r.batch}`, `<p>${esc(r.why)}</p><p class="sub">${esc([t("sy_answered", { n: num(r.answered), all: num(r.places.length) }), t("sy_left", { n: num(r.here) })].join(" · "))}</p>${list(r.places.map((p) => line(placeWord(p.place), t("sy_sent_n", { n: num(p.sent) }), p.answered === null ? alertTagHtml(t, "please_check", t("sy_waiting")) : tag(t("sy_kept", { n: num(p.kept ?? 0) })))), t("sy_nowhere"))}`)).join("") || `<p class="sub">${esc(t("sy_none"))}</p>`}
     ${hidden() ? "" : card("newr", t("sy_new_recall"), `<div class="two">${field("rbatch", t("sy_batch"), "A-205", { max: 40 })}${field("rwhy", t("sy_notice"), t("sy_notice_hint"), { max: 200 })}</div><p class="sub">${esc(t("sy_recall_note"))}</p><div class="acts">${btn("recall", t("sy_stop_batch"), true)}</div>`)}`;
 }
 function report(): string {
@@ -209,31 +223,34 @@ function act(a: string): void {
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim(), list1 = (): void => { S.view = tabOf(S.view); S.id = ""; S.read = []; S.signed = ""; };
   if (k === "back") { back(); return; }
+  if (PO.act(a)) return;
   if (k === "pin") { if (v === "pictures") GATE.pictures = !GATE.pictures; else if (v === "sound") GATE.sound = !GATE.sound; else pinKey(v); draw(); return; }
   S.msg = null;
   if (k === "view") { fresh(); S.view = v as View; S.id = ""; }
   else if (k === "order" || k === "pack") { fresh(); S.view = k; S.id = v; }
-  else if (k === "accept") { const o = D.L.orders.get(S.id), d = f("day") ? plain(f("day")) : dayText(today() + 2), l = (o?.lines ?? []).map((x) => ({ item: x.item, qty: whole(`q_${x.item}`) ?? -1 })), bad = l.find((x) => x.qty < 0); if (bad) need(`q_${bad.item}`, t("sy_whole")); else if (!medDayOk(d)) need("day", t("sy_need_day")); else if (go(D.accept(u, S.id, Math.floor(Date.parse(d) / SYDAY), { lines: l, why: f("why") }))) list1(); }
-  else if (k === "refuse") { if (go(D.refuse(u, S.id, f("why")))) list1(); }
+  else if (k === "accept") { const o = D.L.orders.get(S.id), d = f("day") ? plain(f("day")) : dayText(today() + 2), l = (o?.lines ?? []).map((x) => ({ item: x.item, qty: whole(`q_${x.item}`) ?? -1 })), bad = l.find((x) => x.qty < 0); if (bad) need(`q_${bad.item}`, t("sy_whole")); else if (!medDayOk(d)) need("day", t("sy_need_day")); else if (go(DESK.accept(u, S.id, Math.floor(Date.parse(d) / SYDAY), { lines: l, why: f("why") }))) { LOG.emit("supply_accepted", { ref: S.id }); list1(); } }
+  else if (k === "refuse") { if (go(DESK.refuse(u, S.id, f("why")))) { LOG.emit("supply_refused", { ref: S.id }); list1(); } }
   else if (k === "read") { if (!f("code")) need("code"); else readCode(f("code")); }
   else if (k === "scan") { if (HW.down("scanner")) S.f.code = v; else readCode(v); }
   else if (k === "two") S.two = v ? { who: v, pin: "" } : null;
   else if (k === "packit") { if (go(D.pack(u, S.id, S.read, S.signed || undefined))) { S.read = []; S.signed = ""; } }
-  else if (k === "send") { if (go(D.send(u, S.id, { recorder: f("rec") }))) list1(); }
+  else if (k === "send") { if (go(DESK.send(u, S.id, { recorder: f("rec") }))) { LOG.emit("supply_sent", { ref: S.id }); list1(); } }
   else if (k === "unpack") go(D.unpack(u, S.id));
   else if (k === "receive") { const n = whole("qty"), d = plain(f("until")); if (!f("batch")) need("batch"); else if (!n) need("qty", t("sy_whole")); else if (!medDayOk(d)) need("until", t("sy_need_day")); else go(D.receive(u, { item: f("item") || ITEMS[0]!.item, batch: plain(f("batch")).toUpperCase(), qty: n, expiry: Math.floor(Date.parse(d) / SYDAY) })); }
-  else if (k === "again" || k === "money" || k === "no") go(D.answer(u, v, k === "again" ? "send_again" : k === "money" ? "money_back" : "no", { why: f(`n_${v}`) }), `n_${v}`);
-  else if (k === "recall") { const b = plain(f("rbatch")).toUpperCase(); if (!D.shelf.has(b)) need("rbatch"); else go(D.recall(u, b, f("rwhy")), "rwhy"); }
-  tell(); draw();
+  else if (k === "again" || k === "money" || k === "no") go(DESK.answer(u, v, k === "again" ? "send_again" : k === "money" ? "money_back" : "no", { why: f(`n_${v}`) }), `n_${v}`);
+  else if (k === "recall") { const b = plain(f("rbatch")).toUpperCase(); if (!D.shelf.has(b)) need("rbatch"); else go(DESK.recall(u, b, f("rwhy")), "rwhy"); }
+  tell(); draw(); void PO.kick();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwarePanelHtml(t, HW);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "orders", "order", "licence_ended", "to_pack", "pack", "controlled_medicine", "packed", "stock", "problems", "recall", "report"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "orders", "order", "licence_ended", "to_pack", "pack", "controlled_medicine", "packed", "stock", "problems", "recall", "report", "waits_to_go", "not_accepted"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); fresh(); S.view = "todo"; S.id = ""; draw(); return; }
-    GATE.goAfterPin(() => { seed(); fresh(); S.id = ""; S.view = k === "orders" ? "todo" : k === "to_pack" ? "topack" : k === "stock" ? "shelf" : k === "problems" ? "arrived" : k === "recall" ? "recalls" : k === "report" ? "report" : k === "order" || k === "licence_ended" ? "order" : "pack";
+    GATE.goAfterPin(() => { S.online = k !== "waits_to_go"; panel(); seed(); fresh(); S.id = ""; S.view = k === "orders" || k === "waits_to_go" || k === "not_accepted" ? "todo" : k === "to_pack" ? "topack" : k === "stock" ? "shelf" : k === "problems" ? "arrived" : k === "recall" ? "recalls" : k === "report" ? "report" : k === "order" || k === "licence_ended" ? "order" : "pack";
       if (k === "order") S.id = "S-412"; if (k === "licence_ended") S.id = "S-415"; if (k === "pack" || k === "packed") S.id = "S-405"; if (k === "controlled_medicine") { S.id = "S-406"; S.read = D.take(S.id).from.map((x) => x.batch); }
-      if (k === "packed") D.pack("nils", "S-405", D.take("S-405").from.map((x) => x.batch)); if (k === "recall") { D.recall("vera", "A-205", t("sy_notice_hint")); D.kept("lake", "A-205", 150); } tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
+      if (k === "packed") D.pack("nils", "S-405", D.take("S-405").from.map((x) => x.batch)); if (k === "recall") { D.recall("vera", "A-205", t("sy_notice_hint")); D.kept("lake", "A-205", 150); link(); }
+      if (k === "waits_to_go" || k === "not_accepted") { if (k === "not_accepted") CLOUD.no.set("S-413", "licence"); DESK.accept("tom", "S-413", today() + 2); DESK.refuse("tom", "S-411", t("sy_no_hint")); void PO.kick(); }
+      tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
@@ -243,7 +260,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (c.dataset["kit"]?.startsWith("hw:")) { HW.set(c.dataset["kit"].slice(3), c.value); draw(); return; } if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); PO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

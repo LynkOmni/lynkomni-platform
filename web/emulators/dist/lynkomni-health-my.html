@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ClTC/lqV3srN0VyJC8hPkwYyJcpix6cil1RhGZH3uC0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-sl40XeKJ4gE05BuSsqyYkiW/c1+v1poQTbNiLd0PHCQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Health on LynkMobile</title>
 <meta name="description" content="Interactive emulator of My health on a person's own phone: medicines, tests, vaccines, an emergency card, sharing and who looked.">
@@ -10937,6 +10937,7 @@ class LiveCover {
         return { ok: true, claim: x, again: false };
     }
     adopt(c, days) { this.claims.set(c.id, { ...c, missing: [...c.missing] }); const rest = this.history.filter((h) => h.claim !== c.id); this.history.splice(0, this.history.length, ...rest, ...days.map((d) => ({ claim: c.id, ...d }))); }
+    days(id) { return this.history.filter((h) => h.claim === id).map(({ state, by, day }) => ({ state, by, day })); }
     forInsurer(by, id) { const c = this.claims.get(id); if (!c || !this.insurer(by, c.insurer))
         return mlNo("only_the_insurer"); return { ok: true, claim: { member: c.member, code: c.code, day: c.day, cents: c.cents, place: c.place } }; }
     decide(by, id, to, o = {}) {

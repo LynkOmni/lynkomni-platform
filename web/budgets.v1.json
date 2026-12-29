@@ -362,8 +362,8 @@
   "health-supply": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",
-   "file_kb": 1980,
-   "file_kb_reason": "New (MED, build section 9C), 25 December 2026: the medicine supplier's desk with its engine, the device's own keyboard and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2000,
+   "file_kb_reason": "29 December 2026: what waits to go to the places, and what was not accepted, in every language. New (MED, build section 9C), 25 December 2026: the medicine supplier's desk with its engine, the device's own keyboard and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }

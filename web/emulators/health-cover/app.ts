@@ -23,8 +23,11 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
 import { HEALTH_REG } from "../../../ts/src/health.generated.js";
 import { LiveMedTodo, MedSandTasks, MedTodoView } from "../../../ts/src/medtodo.js";
+import { medMinuteDraw } from "../../../ts/src/medalert.js";
 import { LiveCoverDesk } from "../../../ts/src/medcover.js";
 import type { MedAsk, MedCoverRole, MedFlag } from "../../../ts/src/medcover.js";
+import { LiveMedPost, MedCoverPost } from "../../../ts/src/medpost.js";
+import { MedPostView, MedSandPost } from "../../../ts/src/medpostview.js";
 import type { MedClaim } from "../../../ts/src/medlink.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -54,7 +57,7 @@ const hidden = (): boolean => GATE.limited;               // the quiet duress vi
 // ---- the real engine, with sample members; the insurer's own plan, rule and grace days
 const today = (): number => Math.floor(Date.now() / 86_400_000), GRACE = 15, QUICK = 6_000;
 const NAMES: Record<string, string> = { "M-1041": "Alma", "M-1042": "Omar", "M-1043": "Lina", "M-1044": "Jean", "M-1045": "Bea", "M-1046": "Sam", "M-1047": "Noor" };
-let D: LiveCoverDesk, sent = 0;
+let D: LiveCoverDesk, CLOUD: MedSandPost, POST: LiveMedPost, DESK: MedCoverPost, sent = 0;
 /** Sample tasks, as the automations of the cloud would write them. */
 let TASKS = new MedSandTasks(() => null);
 function taskSeed(): void {
@@ -62,6 +65,8 @@ function taskSeed(): void {
   TASKS.add("approval_waits", "insurer", s - 86_400, { record: "Q-52" }); TASKS.add("same_treatment", "insurer", s - 3600); TASKS.add("network_licence", "insurer", s - 7200, { due: s + 30 * 86_400 }); TASKS.add("employer_change", "insurer", s - 1200);
   TODO.use(new LiveMedTodo(TASKS, () => S.online));
 }
+/** The desk works on the cloud's letters (ts/src/medpost.ts); in this demo a stand-in keeps them. */
+function link(): void { CLOUD = new MedSandPost(() => S.online, () => Math.floor(Date.now() / 1000)); CLOUD.fromCover(D, INS); const door = CLOUD.door(INS); POST = new LiveMedPost(INS, door, (by) => TEAM.find((x) => x.id === by)?.role ?? "", () => S.online, CLOUD.kept(INS, ["claims", "senior", "members", "payments"])); DESK = new MedCoverPost(D, POST, door); DESK.sync(); }
 function seed(): void {
   let back = 0; const n = today(); sent = 0; S.told = [];
   D = new LiveCoverDesk(TEAM.map((x) => ({ id: x.id, insurer: INS, role: x.role })), () => today() - back);
@@ -74,7 +79,7 @@ function seed(): void {
   claim("K-311", "M-1041", "M1", 9, 7_500, "north"); claim("K-312", "M-1043", "L1", 6, 9_000, "lake"); claim("K-313", "M-1043", "L1", 6, 9_000, "lake"); claim("K-314", "M-1042", "C1", 2, 5_000, "north"); claim("K-315", "M-1044", "X1", 1, 20_000, "lake"); claim("K-316", "M-1045", "C1", 1, 5_500, "north");
   back = 1; D.askApproval({ id: "Q-51", insurer: INS, member: "M-1041", place: "lake", code: "S1", cents: 40_000, emergency: false }); back = 0; D.askApproval({ id: "Q-52", insurer: INS, member: "M-1044", place: "lake", code: "S1", cents: 60_000, emergency: true });
   back = 4; D.ask({ id: "R-1", kind: "family", insurer: INS, member: "M-1046", plan: "std" }); back = 2; D.ask({ id: "R-2", kind: "join", insurer: INS, member: "M-1047", plan: "std" }); D.accept("mia", "R-2"); D.signed("R-2"); D.contribution(INS, "M-1047", n + 30); back = 1; D.ask({ id: "R-3", kind: "lost_card", insurer: INS, member: "M-1045" });
-  back = 0; sent = D.log.length; taskSeed();
+  back = 0; sent = D.log.length; taskSeed(); link();
 }
 /** What leaves the device: a kind and a tracking number, never who with what. */
 function tell(): void { for (const l of D.log.slice(sent)) LOG.emit(l.kind, { ref: l.ref.startsWith("M-") ? "T" : l.ref }); sent = D.log.length; }
@@ -90,6 +95,12 @@ const kindWord = (k: MedAsk["kind"]): string => t(k === "join" ? "cv_k_join" : k
 
 /** What waits for whoever is signed in: the same list on every health screen (ts/src/medtodo.ts). */
 const TODO = new MedTodoView({ t, esc, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who, name: () => "", num, date: (s) => C.date(s * 1000), money: (c) => C.money(c), f: () => S.f }, new LiveMedTodo(TASKS, () => S.online));
+
+const doneWord = (to: string): string => t(to === "approved" || to === "yes" ? "cv_r_approved" : to === "part_approved" ? "cv_part" : to === "refused" || to === "no" ? "cv_r_refused" : "cv_ask_clinic");
+/** What waits to go to the clinics, and what the cloud did not take. */
+const PO = new MedPostView({ t, esc, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who, leads: () => role() === "senior",
+  label: (x) => { const id = x.go.do === "answer" ? x.go.id : "", c = D.L.claims.get(id) ?? D.approvals.get(id); return [c ? `${codeWord(c.code)} · ${money(c.cents)}` : id, x.go.do === "answer" ? doneWord(x.go.to) : ""].filter(Boolean).join(": "); },
+  sync: async () => { DESK.sync(); if (S.online && tabs().includes("pay")) await DESK.pays(me()); } }, () => POST);
 
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -114,15 +125,16 @@ const days = (n: number): string => t("cv_days", { n: num(n) });
 const row = (c: MedClaim, more: string, d: number): string => `<li><button class="jb" data-act="claim:${esc(c.id)}"><strong>${esc(`${codeWord(c.code)} · ${money(c.cents)}`)}</strong><span>${esc([c.member, placeWord(c.place), day(today() - d)].join(" · "))}</span>${more}</button></li>`;
 function todo(): string {
   const all = hidden() ? [] : D.todo(INS), ap = hidden() || role() !== "senior" ? [] : D.openAppeals(INS);
-  return `<h2>${esc(t("cv_claims"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}
-    ${ap.length ? card("appeals", t("cv_appeals"), `<ul class="line" data-order="fixed" data-why="time_size">${ap.map((a) => row(a.claim, "", a.days)).join("")}</ul>`) : ""}
-    ${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((x) => row(x.claim, x.flags.map((f) => alertTagHtml(t, "please_check", flagWord(f))).join(""), x.days)).join("")}</ul>` : `<p class="sub">${esc(t("cv_none"))}</p>`}
+  return `<h2>${esc(t("cv_claims"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${PO.html()}
+    ${ap.length ? card("appeals", t("cv_appeals"), `<ul class="line" data-order="fixed" data-why="time_size">${ap.map((a) => row(a.claim, PO.tag("claim", a.claim.id), a.days)).join("")}</ul>`) : ""}
+    ${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((x) => row(x.claim, `${PO.tag("claim", x.claim.id)}${x.flags.map((f) => alertTagHtml(t, "please_check", flagWord(f))).join("")}`, x.days)).join("")}</ul>` : `<p class="sub">${esc(t("cv_none"))}</p>`}
     ${all.length && role() === "senior" ? card("quick", t("cv_quick"), `<p class="sub">${esc(t("cv_quick_how", { amount: money(D.rules.get(INS)?.upto ?? 0) }))}</p><div class="acts">${btn("quick", t("cv_quick"))}</div>`) : ""}`;
 }
 function claim(): string {
   const c = D.L.claims.get(S.id); if (!c || hidden()) return todo(); const a = D.appeals.get(c.id), open = !!a?.open && role() === "senior", pays = D.share(c), left = D.L.check(INS, c.member, c.code).left_cents;
   const head = `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(`${codeWord(c.code)} · ${money(c.cents)}`)}</h2>${notice()}
     ${card("what", c.id, dl([[t("cv_member"), c.member], [t("cv_place"), placeWord(c.place)], [t("cv_day"), day(c.day)], [t("cv_asks"), money(c.cents)], [t("cv_plan_pays"), money(pays)], ...(left === null ? [] : [[t("cv_left"), money(left)] as const])]))}`;
+  if (POST.waits("claim", c.id)) return `${head}${PO.html()}`;
   const reason = (hint: string): string => field("why", t("cv_reason"), hint, { max: 200 });
   if (open) return `${head}${c.by === me() ? alertNoteHtml(t, { word: "note", text: t("cv_other") }) : ""}${card("appeal", t("cv_appeals"), `${dl([[t("cv_refused_by"), `${who(c.by ?? "")}: ${c.why ?? ""}`], [t("cv_said"), a!.why]])}${c.by === me() ? "" : `${reason(t("cv_reason_hint"))}<p class="sub">${esc(t("cv_reason_note"))}</p><div class="acts">${pays ? btn("appeal:approved", t("cv_approve", { amount: money(pays) }), true) : ""}${btn("appeal:refused", t("cv_refuse"))}</div>`}`)}`;
   if (c.state !== "sent") return `${head}<p class="sub">${esc(t("cv_changed"))}</p>`;
@@ -132,7 +144,7 @@ function claim(): string {
 }
 function approvals(): string {
   const all = hidden() ? [] : D.waitingApprovals(INS);
-  return `<h2>${esc(t("cv_approvals"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${all.map((q) => card(q.id, `${codeWord(q.code)} · ${money(q.cents)}`, `${q.emergency ? alertNoteHtml(t, { word: "note", text: t("cv_emergency") }) : ""}<p class="sub">${esc([q.member, placeWord(q.place), day(q.day)].join(" · "))}</p>${field(`n_${q.id}`, t("cv_reason"), t("cv_reason_hint"), { max: 200 })}<div class="acts">${btn(`yes:${q.id}`, t("cv_yes"), true)}${btn(`no:${q.id}`, t("cv_no"))}</div>`)).join("") || `<p class="sub">${esc(t("cv_none"))}</p>`}`;
+  return `<h2>${esc(t("cv_approvals"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${PO.html()}${all.map((q) => card(q.id, `${codeWord(q.code)} · ${money(q.cents)}`, `${q.emergency ? alertNoteHtml(t, { word: "note", text: t("cv_emergency") }) : ""}<p class="sub">${esc([q.member, placeWord(q.place), day(q.day)].join(" · "))}</p>${PO.tag("approval", q.id) || `${field(`n_${q.id}`, t("cv_reason"), t("cv_reason_hint"), { max: 200 })}<div class="acts">${btn(`yes:${q.id}`, t("cv_yes"), true)}${btn(`no:${q.id}`, t("cv_no"))}</div>`}`)).join("") || `<p class="sub">${esc(t("cv_none"))}</p>`}`;
 }
 function members(): string {
   const all = hidden() ? [] : D.openAsks(INS), late = hidden() ? [] : D.late(INS), nm = (m: string): string => `${NAMES[m] ?? ""} · ${m}`;
@@ -179,32 +191,34 @@ const need = (k: string): void => { S.msg = { level: "error", text: t("cv_need")
 const fail = (text: string, how: string): void => { S.msg = { level: "error", text, how }; };
 const done = (): void => { S.f = {}; S.msg = { level: "success", text: t("cv_saved") }; };
 /** Every refusal of the engine, in words and with what to do next. */
-function go(r: { ok: boolean; why?: string }, k = "why"): boolean { if (r.ok) { done(); return true; } if (r.why === "reason") need(k); else if (r.why === "amount") need("pays"); else if (r.why === "over_the_limit") fail(t("cv_f_limit"), t("cv_part")); else if (r.why === "another_person") fail(t("cv_changed"), t("cv_other")); else fail(t("cv_changed"), t("cv_open_again")); return false; }
+function go(r: { ok: boolean; why?: string }, k = "why"): boolean { if (r.ok) { done(); return true; } if (r.why === "reason") need(k); else if (r.why === "amount") need("pays"); else if (r.why === "over_the_limit") fail(t("cv_f_limit"), t("cv_part")); else if (r.why === "offline") S.msg = { level: "error", text: t("td_po_offline"), how: t("fd_go_online") }; else if (r.why === "another_person") fail(t("cv_changed"), t("cv_other")); else fail(t("cv_changed"), t("cv_open_again")); return false; }
 function act(a: string): void {
   if (GATE.act(a)) { if (!GATE.open) { fresh(); S.id = ""; S.view = "todo"; } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
-  if (TODO.act(a)) return;
+  if (TODO.act(a) || PO.act(a)) return;
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim();
   if (k === "back") { back(); return; }
   S.msg = null;
   if (k === "view") { S.view = v as View; S.id = ""; fresh(); }
   else if (k === "claim") { S.view = "claim"; S.id = v; fresh(); }
-  else if (k === "quick") { const r = D.runRule(INS); S.msg = { level: r.yes.length ? "success" : "info", text: `${t("cv_r_approved")}: ${num(r.yes.length)}` }; }
-  else if (k === "decide") { const part = v === "part_approved" ? amount("pays") : undefined; if (part === null) need("pays"); else if (go(D.decide(u, S.id, v as "approved", { why: f("why"), ...(part ? { pays: part } : {}) }))) { S.view = "todo"; S.id = ""; } }
-  else if (k === "appeal") { if (go(D.settleAppeal(u, S.id, v as "approved", f("why")))) { S.view = "todo"; S.id = ""; } }
-  else if (k === "yes" || k === "no") go(D.answerApproval(u, v, k === "yes", f(`n_${v}`)), `n_${v}`);
+  else if (k === "quick") { const r = DESK.runRule(); for (const id of r.yes) LOG.emit("claim_approved_by_rule", { ref: id }); S.msg = { level: r.yes.length ? "success" : "info", text: `${t("cv_r_approved")}: ${num(r.yes.length)}` }; }
+  else if (k === "decide") { const part = v === "part_approved" ? amount("pays") : undefined; if (part === null) need("pays"); else if (go(DESK.decide(u, S.id, v as "approved", { why: f("why"), ...(part ? { pays: part } : {}) }))) { LOG.emit(`claim_${v}`, { ref: S.id }); S.view = "todo"; S.id = ""; } }
+  else if (k === "appeal") { if (go(DESK.settleAppeal(u, S.id, v as "approved", f("why")))) { LOG.emit(`appeal_${v}`, { ref: S.id }); S.view = "todo"; S.id = ""; } }
+  else if (k === "yes" || k === "no") { if (go(DESK.answerApproval(u, v, k === "yes", f(`n_${v}`)), `n_${v}`)) LOG.emit(`approval_${k}`, { ref: v }); }
   else if (k === "accept") go(D.accept(u, v)); else if (k === "refuse") go(D.refuse(u, v, f(`n_${v}`)), `n_${v}`); else if (k === "issue") go(D.issue(u, v, GRACE));
   else if (k === "remind") { if (!S.told.includes(v)) { S.told = [...S.told, v]; LOG.emit("member_reminded", { ref: "T" }); } done(); }
-  else if (k === "prepare") go(D.prepare(u, INS, v)); else if (k === "release") go(D.release(u, v));
-  tell(); draw();
+  else if (k === "prepare") void DESK.prepare(u, v).then((r) => { if (go(r)) LOG.emit("payment_prepared", { ref: v }); draw(); }); else if (k === "release") void DESK.release(u, v).then((r) => { if (go(r)) LOG.emit("payment_released", { ref: v }); draw(); });
+  tell(); draw(); void PO.kick();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "claims", "claim", "to_look_at", "appeal", "before_treatment", "members", "payments", "payment_waits", "report", "for_you"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "claims", "claim", "to_look_at", "appeal", "before_treatment", "members", "payments", "payment_waits", "report", "for_you", "waits_to_go", "not_accepted"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); fresh(); S.view = "todo"; S.id = ""; draw(); return; }
-    GATE.goAfterPin(() => { seed(); fresh(); S.id = ""; S.view = k === "before_treatment" ? "approvals" : k === "members" ? "members" : k === "payments" || k === "payment_waits" ? "pay" : k === "report" ? "report" : k === "claims" ? "todo" : k === "for_you" ? "tasks" : "claim";
-      if (k === "claim") S.id = "K-311"; if (k === "to_look_at") S.id = "K-312"; if (k === "appeal") S.id = "K-301"; if (k === "payment_waits") D.prepare("paul", INS, "north"); tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
+    GATE.goAfterPin(() => { S.online = k !== "waits_to_go"; panel(); seed(); fresh(); S.id = ""; S.view = k === "waits_to_go" || k === "not_accepted" ? "todo" : k === "before_treatment" ? "approvals" : k === "members" ? "members" : k === "payments" || k === "payment_waits" ? "pay" : k === "report" ? "report" : k === "claims" ? "todo" : k === "for_you" ? "tasks" : "claim";
+      if (k === "claim") S.id = "K-311"; if (k === "to_look_at") S.id = "K-312"; if (k === "appeal") S.id = "K-301"; if (k === "payment_waits") { D.prepare("paul", INS, "north"); link(); }
+      if (k === "waits_to_go" || k === "not_accepted") { if (k === "not_accepted") CLOUD.no.set("K-314", "changed"); DESK.decide("ines", "K-314", "approved"); DESK.decide("ines", "K-313", "refused", { why: t("cv_f_double") }); void PO.kick(); }
+      tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
@@ -214,8 +228,8 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
-    if (S.online && S.ticks % 12 === 0) { const r = [...D.runs.values()].find((x) => x.state === "released"); if (r) { D.partner(r.id, !S.fail); tell(); const a = document.activeElement; if (!(a && $("#screen").contains(a) && a.tagName === "INPUT")) draw(); } } }, 400);   // the payment partner's answer, played here
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); PO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
+    if (S.online && S.ticks % 12 === 0) { if (CLOUD.partner(!S.fail) && GATE.open && !hidden() && tabs().includes("pay")) void DESK.pays(me()).then(() => medMinuteDraw($("#screen"), draw)); } }, 400);   // the payment partner's answer, played here
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

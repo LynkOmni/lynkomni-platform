@@ -861,6 +861,31 @@ class HealthScreens(unittest.TestCase):
         self.assertIn(w["cv_paid"], text())
         self.assertEqual(self.errors, [])
 
+    def test_nothing_shows_as_done_before_the_cloud_has_it(self):
+        with open(os.path.join(ROOT, "web", "todo", "strings.en.json"), encoding="utf-8") as f:
+            todo = json.load(f)
+        for emu, who, pin, one, other in (("health-cover", "kofi", "2580", "claim:K-314", "claim:K-313"), ("health-supply", "vera", "2580", "order:S-413", "order:S-411")):
+            pg = self.page(emu)
+            text = lambda: pg.inner_text("#screen")
+            self.sign(pg, who, pin)
+            pg.click('#stateButtons [data-state="waits_to_go"]')
+            pg.wait_for_function("(x) => document.querySelector('#screen').innerText.includes(x)", arg=todo["td_po_title"], timeout=8000)
+            self.assertIn(todo["td_po_waits"], pg.inner_text(f'#screen [data-act="{one}"]'), emu)       # still in the list, and it says why
+            self.tap(pg, one)
+            self.assertEqual(pg.locator('#screen [data-act="refuse"], #screen [data-act="decide:refused"]').count(), 0, emu)   # one answer at a time
+            pg.locator('#panel [data-ctl="online"]').first.check()
+            pg.wait_for_function("(x) => !document.querySelector('#screen').innerText.includes(x)", arg=todo["td_po_waits"], timeout=12000)
+            self.tap(pg, "back")
+            self.assertEqual(pg.locator(f'#screen [data-act="{one}"], #screen [data-act="{other}"]').count(), 0, emu)          # gone once, in its order
+            pg.click('#stateButtons [data-state="not_accepted"]')
+            pg.wait_for_selector('#screen [data-act^="po:drop|"]', timeout=8000)
+            self.assertIn(todo["td_po_refused"], text(), emu)
+            self.assertEqual(pg.locator(f'#screen [data-act="{other}"]').count(), 0, emu)                # one refusal holds back nothing else
+            self.tap(pg, pg.locator('#screen [data-act^="po:drop|"]').first.get_attribute("data-act"))
+            self.assertNotIn(todo["td_po_title"], text(), emu)
+            self.assertEqual(pg.locator(f'#screen [data-act="{one}"]').count(), 1, emu)                  # taken away: the claim or order is open again
+        self.assertEqual(self.errors, [])
+
     def test_the_insurers_duress_pin_shows_nobody(self):
         pg = self.page("health-cover")
         self.sign(pg, "kofi", "8642")

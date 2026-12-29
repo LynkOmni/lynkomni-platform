@@ -164,6 +164,8 @@ export class MedSupplyPost {
   refuse(by: string, id: string, why: string): MedR { return this.post(id, by, "refused", () => this.D.refuse(by, id, why), () => ({ why: why.trim() })); }
   /** Packing stays here (LiveSupplyDesk.pack); handing the parcel over goes to the place, with each batch and its last day. */
   send(by: string, id: string, o: { recorder?: string } = {}): MedR { const w = this.D.work.get(id); return this.post(id, by, "sent", () => this.D.send(by, id, o), () => ({ parcel: w!.parcel, batches: w!.packed.map((p) => ({ ...p })) })); }
+  /** What was already chosen for a problem while the others of the same order still wait for theirs. */
+  chosen(problem: string): MedArrivalAnswer | null { const p = this.D.problems.get(problem); if (!p) return null; const x = this.P.waits("supply", p.order), a = x?.go.do === "answer" && x.go.to === "settled" ? (x.go.d["answers"] as Record<string, { what: MedArrivalAnswer }>) : this.said.get(p.order); return a?.[problem]?.what ?? null; }
   private readonly said = new Map<string, Record<string, { what: MedArrivalAnswer; why: string | null; item: string; qty: number }>>();
   /** Each problem gets its answer; when all have one, they go back together. What is sent again is ordered by the place's own pharmacist. */
   answer(by: string, problem: string, what: MedArrivalAnswer, o: { why?: string } = {}): MedR<{ left: number }> {
