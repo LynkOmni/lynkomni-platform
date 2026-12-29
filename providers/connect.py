@@ -13,7 +13,7 @@ Rules kept here:
   are the five user states only: queued, sent, accepted, confirmed, failed.
 - Money is integer minor units. A provider that wants major units gets an exact decimal string worked out with whole numbers.
 """
-import base64, datetime, hashlib, hmac, json, os, time, urllib.parse, urllib.request, uuid
+import base64, datetime, hashlib, hmac, json, os, re, time, urllib.parse, urllib.request, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONNECTORS = os.path.join(HERE, "connectors.v1.json")
@@ -37,7 +37,7 @@ def key_names(cid):
     """The names of the keys staff must add for this connector (never their values)."""
     a = manifest(cid)["auth"]
     names = [a[k] for k in ("user", "client_id", "secret", "subscription_key", "partner") if a.get(k)]
-    names += list(a.get("login", {}).values()) + a.get("extra", [])
+    names += list(a.get("login", {}).values()) + list(a.get("keys", {}).values()) + a.get("extra", [])
     w = manifest(cid)["webhook"]
     names += [w[k] for k in ("secret", "public_key") if w.get(k) and w[k] not in names]
     return list(dict.fromkeys(names))
@@ -88,6 +88,19 @@ def major_string(minor, currency):
         return f"{sign}{n}"
     q, r = divmod(n, 10 ** d)
     return f"{sign}{q}.{r:0{d}d}"
+
+
+def minor_exact(major, currency):
+    """Whole minor units from a provider's major-unit text ('-10.5' USD -> -1050), or None when it is not exactly that many: never rounded."""
+    from core.money import CURRENCIES
+    m = re.fullmatch(r"(-?)(\d{1,15})(?:\.(\d{1,8}))?", str(major))
+    if not m or currency not in CURRENCIES:
+        return None
+    d, part = CURRENCIES[currency], (m[3] or "").rstrip("0")
+    if len(part) > d:
+        return None
+    n = int(m[2]) * 10 ** d + int(part.ljust(d, "0") or 0)
+    return -n if m[1] else n
 
 
 def major_whole(minor, currency):
@@ -215,6 +228,8 @@ class Connector:
             h["Authorization"] = "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode()
         elif s == "header":
             h[a["header"]] = self._key(a["secret"])
+        elif s == "key_headers":                               # several keys, each in its own header
+            h.update({name: self._key(k) for name, k in a["keys"].items()})
         elif s == "token_header":
             h[a["header"]] = a["prefix"] + self._key(a["secret"])
         elif s in ("oauth2_client_credentials", "daraja_token"):
@@ -308,7 +323,8 @@ class Connector:
         ref = ctx["key_uuid"] if rf == "@reference" else (ctx.get("key") if rf == "@key" else _get_path(data, rf))
         out = {"state": "sent", "http": status, "ref": ref}
         if spec.get("answer"):                                       # a question the provider answers at once (a rate, a list check): its answer as it came
-            out["answer"] = _get_path(data, spec["answer"])
+            if spec.get("exact"): data = json.loads(raw or b"{}", parse_float=str)      # amounts stay the text the provider wrote, never a float
+            out["answer"] = data if spec["answer"] == "@all" else _get_path(data, spec["answer"])
         return out
 
     def status(self, ref, **params):

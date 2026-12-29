@@ -1121,6 +1121,111 @@
     }
    },
    "confirm": "status"
+  },
+  "plaid": {
+   "base": {
+    "test": "https://sandbox.plaid.com",
+    "live": "https://production.plaid.com"
+   },
+   "auth": {
+    "scheme": "key_headers",
+    "keys": {
+     "PLAID-CLIENT-ID": "client_id",
+     "PLAID-SECRET": "secret"
+    }
+   },
+   "health": {
+    "method": "POST",
+    "path": "/institutions/get",
+    "body": {
+     "count": 1,
+     "offset": 0,
+     "country_codes": [
+      "US"
+     ]
+    }
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "order": {
+     "method": "POST",
+     "path": "/link/token/create",
+     "body": {
+      "client_name": "LynkAcc",
+      "language": "{language}",
+      "country_codes": [
+       "{country}"
+      ],
+      "user": {
+       "client_user_id": "{key_uuid}"
+      },
+      "products": [
+       "transactions"
+      ],
+      "hosted_link": {}
+     },
+     "ref": "link_token",
+     "answer": "hosted_link_url"
+    },
+    "consented": {
+     "method": "POST",
+     "path": "/link/token/get",
+     "body": {
+      "link_token": "{ref}"
+     },
+     "ref": "link_token",
+     "answer": "link_sessions"
+    },
+    "token": {
+     "method": "POST",
+     "path": "/item/public_token/exchange",
+     "body": {
+      "public_token": "{public_token}"
+     },
+     "ref": "item_id",
+     "answer": "@all"
+    },
+    "accounts": {
+     "method": "POST",
+     "path": "/accounts/get",
+     "body": {
+      "access_token": "{access_token}"
+     },
+     "ref": "item.item_id",
+     "answer": "@all"
+    },
+    "lines": {
+     "method": "POST",
+     "path": "/transactions/get",
+     "body": {
+      "access_token": "{access_token}",
+      "start_date": "{since}",
+      "end_date": "{until}",
+      "options": {
+       "account_ids": [
+        "{account}"
+       ],
+       "count": 500,
+       "offset": "{offset}",
+       "include_original_description": true
+      }
+     },
+     "ref": "item.item_id",
+     "answer": "@all",
+     "exact": true
+    },
+    "end": {
+     "method": "POST",
+     "path": "/item/remove",
+     "body": {
+      "access_token": "{access_token}"
+     },
+     "ref": "request_id"
+    }
+   },
+   "confirm": "status"
   }
  }
 }

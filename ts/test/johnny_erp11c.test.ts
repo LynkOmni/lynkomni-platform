@@ -106,3 +106,14 @@ test("ERP-11C: feeds wait for a signed provider, and a line in a reconciled mont
   const p = feeds.pull("1020.4", "johnny"); assert.deepEqual([p.added, p.held, feeds.pulls[0]!.held[0]!.ref], [1, 1, "LATE"]);
   assert.deepEqual(b.bank.filter(b.onBank).map((l) => l.ref), ["NEW"]);
 });
+
+test("a provider that does not answer reads nothing, and a line is held once: another currency, or a sum that is not whole", () => {
+  const { b, clock, bank, feeds } = setUp(), id = feeds.ask("1020", "johnny").id!; assert.ok(feeds.answer(id, { granted: true, ref: "c", until: "2027-04-04" }).ok);
+  const real = bank.lines.bind(bank); bank.lines = () => null as never;
+  assert.equal(feeds.pull("1020", "johnny").why, "bf_why_waiting"); assert.equal(feeds.pulls.length, 0, "the day does not count as read"); assert.equal(feeds.log.at(-1)!.what, "pull_refused");
+  bank.lines = real; clock.day = "2027-01-06";
+  bank.sample["c"] = [{ id: "a", date: "2027-01-05", amount: 500, ref: "A", currency: "USD" }, { id: "b", date: "2027-01-05", amount: 700, ref: "B", currency: "EUR" }, { id: "n", date: "2027-01-05", amount: null, ref: "N", currency: "USD" }];
+  const r = feeds.pull("1020", "johnny"); assert.deepEqual([r.added, r.held], [1, 2]); assert.equal(total(b, "1020"), 500);
+  feeds.pull("1020", "johnny"); assert.deepEqual(feeds.held().map((x) => x.line.id), ["b", "n"], "looked at again, still one line each");
+  bank.sample["c"]![2]!.amount = 900; feeds.pull("1020", "johnny"); assert.deepEqual(feeds.held().map((x) => x.line.id), ["b"]); assert.equal(total(b, "1020"), 1_400);
+});

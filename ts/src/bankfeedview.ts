@@ -55,7 +55,7 @@ export class BfView {
       return [`${bfEsc(this.name(acct))} <bdi class="note">${bfEsc(acct)}</bdi>`, this.state(c), `<span class="acl-acts">${a.join("")}</span>`];
     });
     const pulls = X.pulls.slice().reverse().slice(0, 12).map((p) => [`<bdi>${bfEsc(p.day)}</bdi>`, bfEsc(this.name(p.acct)), bfEsc(this.t("bf_pulled", { added: p.added.length, already: p.already, held: p.held.length }))]);
-    const held = X.pulls.flatMap((p) => p.held.map((l) => [`<bdi>${bfEsc(l.date)}</bdi>`, bfEsc(this.name(p.acct)), bfEsc(l.ref), this.money(l.amount, p.acct)]));
+    const held = X.held().map(({ acct, line: l }) => [`<bdi>${bfEsc(l.date)}</bdi>`, bfEsc(this.name(acct)), bfEsc(l.ref || l.desc || ""), l.amount === null ? "–" : this.money(l.amount, acct)]);
     return `${top}${this.table(["gl_f_bank_account", "bf_col_consent", "of_col_action"], rows)}
       ${pulls.length ? `<h2>${bfEsc(this.t("bf_pulls"))}</h2>${this.table(["of_col_date", "gl_f_bank_account", "of_col_what"], pulls)}` : ""}
       ${held.length ? `<h2>${bfEsc(this.t("bf_held"))}</h2>${this.table(["of_col_date", "gl_f_bank_account", "acl_f_ref", "of_col_amount"], held, [3])}` : ""}

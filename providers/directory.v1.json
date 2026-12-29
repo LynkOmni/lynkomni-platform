@@ -3097,7 +3097,8 @@
     "client ID and sandbox secret",
     "production secret"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "plaid"
   },
   {
    "id": "tink",

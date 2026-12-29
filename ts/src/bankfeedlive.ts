@@ -11,12 +11,14 @@ import { glDayOk } from "./glcore.js";
 const BF = GL.bank_feeds;
 export type BfState = (typeof BF.states)[number];
 export interface BfRes { ok: boolean; why?: string; id?: string }
-export interface BfLine { id: string; date: string; amount: number; ref: string; desc?: string }
+/** amount null: the provider wrote a sum that is not exactly whole minor units; a person looks at it. */
+export interface BfLine { id: string; date: string; amount: number | null; ref: string; desc?: string; currency?: string | null }
 /** The account information provider. It answers "pending" to a request; its real answer reaches the cloud as a signed notice. */
 export interface BankFeed {
   start(requestId: string, country: string): { ok: boolean; state?: string };
   end(consentRef: string): { ok: boolean };
-  lines(consentRef: string, since: string): BfLine[];
+  /** null when the provider did not answer: then nothing counts as read. */
+  lines(consentRef: string, since: string): BfLine[] | null;
 }
 /** SANDBOX: accepts a request, never claims a consent, and hands over only the sample lines put in it. */
 export class SandboxBankFeed implements BankFeed {
@@ -82,6 +84,12 @@ export class LiveBankFeeds {
     if (!c || c.state !== "live") return { ok: false, why: "fa_why_state" };
     c.state = "revoked"; c.renewing = false; c.endedBy = "bank"; c.endedOn = this.today(); this.note("revoked_at_bank", id, "cloud"); return { ok: true, id };
   }
+  /** What still waits for a person: each line once, though every pull looks a few days back, and none that came in later. */
+  held(): { acct: string; line: BfLine }[] {
+    const out = new Map<string, { acct: string; line: BfLine }>();
+    for (const p of this.pulls) { const inNow = new Set(Object.values(this.tied[p.acct] ?? {})); for (const line of p.held) if (!inNow.has(line.id)) out.set(`${p.acct}/${line.id}`, { acct: p.acct, line }); }
+    return [...out.values()];
+  }
   /** Brings in the lines since the last ones (a person asks, or the cloud on its schedule). Refused without a live consent. A line
    *  already in is tied to it, never added again; one dated in a reconciled period is held back and shown. */
   pull(acct: string, by: string): BfRes & { added?: number; already?: number; held?: number } {
@@ -90,11 +98,12 @@ export class LiveBankFeeds {
     const last = this.pulls.filter((p) => p.acct === acct).at(-1), since = fromDayNumber(Math.max(dayNumber(last?.day ?? c!.from) - 7, dayNumber(day) - BF.pull_days_max));
     const tied = this.tied[acct] ??= {}, known = new Set(Object.values(tied)), was = B.bankCode, pull: BfPull = { id: `BFP-${1000 + ++this.n}`, acct, consent: c!.id, day, added: [], already: 0, held: [], by };
     const norm = (r: string): string => r.toUpperCase().split(/\s+/).filter(Boolean).join(" ");
+    const lines = this.feed.lines(c!.ref, since), money = B.bankCurrency(acct); if (!lines) { this.n--; this.note("pull_refused", c!.id, by); return { ok: false, why: "bf_why_waiting" }; }
     B.useBank(acct);
     try {
-      for (const l of this.feed.lines(c!.ref, since)) {
+      for (const l of lines) {
         if (known.has(l.id)) continue;                                       // this very line came in an earlier pull
-        if (!glDayOk(l.date) || !Number.isSafeInteger(l.amount) || !l.amount) { pull.held.push(l); continue; }
+        if (!glDayOk(l.date) || !l.amount || !Number.isSafeInteger(l.amount) || (l.currency !== undefined && l.currency !== money)) { pull.held.push(l); continue; }
         const twin = B.bank.find((x) => B.onBank(x) && !(x.id in tied) && x.date === l.date && x.amount === l.amount && norm(x.ref) === norm(l.ref));
         if (twin) { tied[twin.id] = l.id; known.add(l.id); pull.already++; continue; }   // it came by file first
         const r = B.addBankLine({ date: l.date, amount: l.amount, ref: l.ref, ...(l.desc ? { desc: l.desc } : {}), again: true });
