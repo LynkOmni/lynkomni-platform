@@ -534,7 +534,7 @@ class LiveBookings:
     def plan(s, parts, ask): return [l[0] for l in (s.find(x, ask) for x in parts) if l]
 
     def cancel(s, m, booking, person):
-        r = s.call(person, m, "cancel", {"booking": booking}, s.t or None)
+        L = s.p.lines; r = L.call(person, m, "cancel", {"order": booking}, L.t or None) if L.pub.get(booking) else s.call(person, m, "cancel", {"booking": booking}, s.t or None)      # tickets on a line are the line's own
         if not r["ok"]: raise ValueError(r["why"])
         return {"back_minor": r["owed_back"]}
 
