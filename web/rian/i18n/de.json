@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Datei hinzufügen",
   "rn_agreed": "{n} getrennte Versuche stimmen überein, einer davon ein gründlicher.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Es konnte nichts beantwortet werden, daher haben Sie Ihre Frage zurückbekommen.",
   "rn_crux_q": "Ihre Frage",
   "rn_crux_see": "Verbrauch ansehen",
+  "rn_days": "{n} Tage",
   "rn_delete": "Löschen",
   "rn_delete_note": "Diesen Chat mit Dateien und Entwürfen löschen? Das lässt sich nicht rückgängig machen.",
   "rn_dg": "Dokument zusammenfassen",

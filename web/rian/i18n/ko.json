@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "파일 추가",
   "rn_agreed": "독립된 계산 {n}회가 일치했으며, 그중 하나는 꼼꼼한 계산입니다.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "답할 수 있는 것이 없어 질문을 돌려드렸습니다.",
   "rn_crux_q": "질문 내용",
   "rn_crux_see": "무엇을 사용하는지 보기",
+  "rn_days": "{n}일",
   "rn_delete": "삭제",
   "rn_delete_note": "이 채팅과 파일, 초안을 삭제할까요? 되돌릴 수 없습니다.",
   "rn_dg": "문서 요약",

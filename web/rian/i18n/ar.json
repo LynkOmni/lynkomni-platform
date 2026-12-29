@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "إضافة ملف",
   "rn_agreed": "اتفقت {n} محاولات منفصلة، إحداها محاولة دقيقة.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "لم نتمكن من الإجابة عن شيء، لذلك أعيد إليك سؤالك.",
   "rn_crux_q": "سؤالك",
   "rn_crux_see": "اعرف ما الذي يستهلكه",
+  "rn_days": "{n} يومًا",
   "rn_delete": "حذف",
   "rn_delete_note": "حذف هذه المحادثة وملفاتها ومسوداتها؟ لا يمكن التراجع عن ذلك.",
   "rn_dg": "تلخيص مستند",

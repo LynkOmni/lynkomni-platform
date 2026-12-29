@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "فایل ورزیات کړئ",
   "rn_agreed": "{n} جلا هڅې سره یوې وې، یوه یې ځیره هڅه وه.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "هېڅ ځواب نه شو ورکول کېدای، نو ستاسو پوښتنه بېرته درکړل شوه.",
   "rn_crux_q": "ستاسو پوښتنه",
   "rn_crux_see": "وګورئ چې څه کاروي",
+  "rn_days": "{n} ورځې",
   "rn_delete": "ړنګول",
   "rn_delete_note": "دا چټ، فایلونه او مسودې یې ړنګ شي؟ بېرته نه راګرځي.",
   "rn_dg": "سند لنډ کړئ",

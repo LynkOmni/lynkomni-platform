@@ -343,6 +343,11 @@ def _plain_marks(t):
 
 
 _AMOUNT = re.compile("|".join(_start(_plain_marks(w)) + ("" if _UNSPACED.search(w) else r"(?!\w)") for w in D["amount_words"]))   # "how many": a number is asked for
+
+
+def asks_amount(text):
+    """Whether a text asks "how many" or "how much", in any finished language."""
+    return bool(_AMOUNT.search(_plain_marks(text.lower())))
 _PARTS = {int(n): re.compile("|".join(_start(_plain_marks(w.lower())) + ("" if _UNSPACED.search(w) else r"(?!\w)") for w in ws)) for n, ws in D["part_words"].items()}
 
 

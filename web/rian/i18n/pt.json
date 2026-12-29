@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Adicionar um ficheiro",
   "rn_agreed": "{n} tentativas separadas concordam, uma delas cuidadosa.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Não foi possível responder a nada, por isso a sua pergunta foi devolvida.",
   "rn_crux_q": "A sua pergunta",
   "rn_crux_see": "Ver o que usa",
+  "rn_days": "{n} dias",
   "rn_delete": "Excluir",
   "rn_delete_note": "Eliminar esta conversa, os seus ficheiros e rascunhos? Não pode ser desfeito.",
   "rn_dg": "Resumir um documento",

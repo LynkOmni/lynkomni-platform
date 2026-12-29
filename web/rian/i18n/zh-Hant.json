@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "新增檔案",
   "rn_agreed": "{n} 次獨立計算結果一致，其中一次為仔細計算。",
@@ -57,6 +57,7 @@
   "rn_crux_none": "沒能回答任何內容，因此已把問題退還給您。",
   "rn_crux_q": "你的問題",
   "rn_crux_see": "查看會消耗什麼",
+  "rn_days": "{n} 天",
   "rn_delete": "刪除",
   "rn_delete_note": "刪除此聊天及其檔案和草稿？此動作無法復原。",
   "rn_dg": "摘要文件",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "No se pudo responder nada, así que se le devolvió la pregunta.",
   "rn_crux_q": "Tu pregunta",
   "rn_crux_see": "Ver qué usa",
+  "rn_days": "{n} días",
   "rn_delete": "Eliminar",
   "rn_delete_note": "¿Eliminar este chat, sus archivos y sus borradores? No se puede deshacer.",
   "rn_dg": "Resumir un documento",

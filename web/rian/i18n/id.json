@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Tambah berkas",
   "rn_agreed": "{n} percobaan terpisah sepakat, salah satunya percobaan teliti.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Tidak ada yang bisa dijawab, jadi pertanyaan Anda dikembalikan.",
   "rn_crux_q": "Pertanyaan Anda",
   "rn_crux_see": "Lihat apa yang dipakai",
+  "rn_days": "{n} hari",
   "rn_delete": "Hapus",
   "rn_delete_note": "Hapus obrolan ini beserta berkas dan drafnya? Ini tidak bisa dibatalkan.",
   "rn_dg": "Ringkas dokumen",

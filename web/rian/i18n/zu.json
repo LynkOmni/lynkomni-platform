@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Engeza ifayela",
   "rn_agreed": "Imizamo ehlukene engu-{n} iyavumelana, omunye wayo ngowokucophelela.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Akukho okuphendulekile, ngakho ubuyiselwe umbuzo wakho.",
   "rn_crux_q": "Umbuzo wakho",
   "rn_crux_see": "Bona ukuthi kusebenzisa ini",
+  "rn_days": "Izinsuku ezingu-{n}",
   "rn_delete": "Susa",
   "rn_delete_note": "Sula le ngxoxo, amafayela nezinhlaka zayo? Akubuyiseleki emuva.",
   "rn_dg": "Fingqa umbhalo",

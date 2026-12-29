@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Fi fáìlì kún un",
   "rn_agreed": "Ìgbìyànjú ọ̀tọ̀ọ̀tọ̀ {n} gbà, ọ̀kan nínú wọn jẹ́ ti ìṣọ́ra.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "A kò lè dáhùn ohunkóhun, nítorí náà a dá ìbéèrè rẹ padà.",
   "rn_crux_q": "Ìbéèrè rẹ",
   "rn_crux_see": "Wo ohun tó ń lò",
+  "rn_days": "Ọjọ́ {n}",
   "rn_delete": "Pa á rẹ́",
   "rn_delete_note": "Pa ìjíròrò yìí rẹ́, pẹ̀lú fáìlì àti ìwé àkọ́kọ́ rẹ̀? A kò lè dá a padà.",
   "rn_dg": "Ṣe àkópọ̀ ìwé",

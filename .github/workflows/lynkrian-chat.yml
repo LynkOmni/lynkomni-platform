@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-chat-${{ github.ref }}", cancel-in-progress: true
 jobs:
   chat:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {model: [gemma-4-e2b, qwen3.5-9b]}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {model: [gemma-4-e2b, qwen3.5-9b]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     env: {MODEL_DIR: /tmp/lynkrian}

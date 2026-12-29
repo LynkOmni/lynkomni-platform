@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Legg til en fil",
   "rn_agreed": "{n} separate forsøk ga samme svar, ett av dem grundig.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Ingenting kunne besvares, så du har fått spørsmålet tilbake.",
   "rn_crux_q": "Spørsmålet ditt",
   "rn_crux_see": "Se hva det bruker",
+  "rn_days": "{n} dager",
   "rn_delete": "Slett",
   "rn_delete_note": "Slette denne chatten med filer og utkast? Det kan ikke angres.",
   "rn_dg": "Oppsummer et dokument",

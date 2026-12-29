@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "فائل شامل کریں",
   "rn_agreed": "{n} الگ کوششیں متفق ہوئیں، جن میں ایک محتاط تھی۔",
@@ -57,6 +57,7 @@
   "rn_crux_none": "کسی بات کا جواب نہ مل سکا، اس لیے آپ کا سوال واپس کر دیا گیا۔",
   "rn_crux_q": "آپ کا سوال",
   "rn_crux_see": "دیکھیں یہ کیا استعمال کرتا ہے",
+  "rn_days": "{n} دن",
   "rn_delete": "حذف کریں",
   "rn_delete_note": "یہ چیٹ، اس کی فائلیں اور مسودے حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
   "rn_dg": "دستاویز کا خلاصہ کریں",

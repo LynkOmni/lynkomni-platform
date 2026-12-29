@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "E leai se mea na mafai ona tali, o lea ua toe faafoʻi atu ai lau fesili.",
   "rn_crux_q": "Lau fesili",
   "rn_crux_see": "Vaʻai i mea e faaaogā",
+  "rn_days": "Aso e {n}",
   "rn_delete": "Tape",
   "rn_delete_note": "Tape lenei talanoaga, ona faila ma tusiga faataʻitaʻi? E lē mafai ona toe faafoʻi.",
   "rn_dg": "Aotele se pepa",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Magdagdag ng file",
   "rn_agreed": "Nagkasundo ang {n} magkakahiwalay na pagsubok, isa rito ang masusi.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Walang nasagot, kaya ibinalik sa iyo ang tanong mo.",
   "rn_crux_q": "Ang tanong mo",
   "rn_crux_see": "Tingnan kung ano ang ginagamit nito",
+  "rn_days": "{n} araw",
   "rn_delete": "Burahin",
   "rn_delete_note": "I-delete ang chat na ito, mga file at draft nito? Hindi ito mababawi.",
   "rn_dg": "Ibuod ang dokumento",

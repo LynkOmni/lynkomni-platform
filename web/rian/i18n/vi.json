@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Không trả lời được gì, nên câu hỏi đã được trả lại cho bạn.",
   "rn_crux_q": "Câu hỏi của bạn",
   "rn_crux_see": "Xem việc này dùng gì",
+  "rn_days": "{n} ngày",
   "rn_delete": "Xóa",
   "rn_delete_note": "Xóa cuộc trò chuyện này cùng tệp và bản nháp? Không thể hoàn tác.",
   "rn_dg": "Tóm tắt tài liệu",

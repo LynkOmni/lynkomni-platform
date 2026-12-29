@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Adaugă un fișier",
   "rn_agreed": "{n} încercări separate au dat același rezultat, una dintre ele atentă.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Nu s-a putut răspunde la nimic, așa că ați primit întrebarea înapoi.",
   "rn_crux_q": "Întrebarea dumneavoastră",
   "rn_crux_see": "Vedeți ce folosește",
+  "rn_days": "{n} zile",
   "rn_delete": "Șterge",
   "rn_delete_note": "Ștergeți această conversație, fișierele și ciornele ei? Nu se poate anula.",
   "rn_dg": "Rezumați un document",

@@ -4,7 +4,7 @@
 import { rsAct } from "./riansafe.js";
 import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
 import { RIAN } from "./rian.generated.js";
-import { riFrac, riNumbersIn, riOrdersIn, riPassages, riPercentsIn, riPlain, riSame, riShown } from "./rian.js";
+import { riAsksAmount, riFrac, riNumbersIn, riOrdersIn, riPassages, riPercentsIn, riPlain, riSame, riShown } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 import { rtmDays, rtmSaysDays } from "./riancontract.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
@@ -54,7 +54,8 @@ export function rhSentences(text: string, whole: boolean): [string[], string] {
   const out: string[] = []; let start = 0, deep = 0;
   for (let i = 0; i < text.length; i++) {
     const c = text[i]!, two = text.slice(i, i + 2); if (two === "{{") deep++; else if (two === "}}") deep = Math.max(0, deep - 1); if (deep) continue;
-    if (("。！？।\n".includes(c) || ".!?؟".includes(c) && i + 1 < text.length && /\s/.test(text[i + 1]!)) && !/^\s*[0-9]{1,2}\.$/.test(text.slice(start, i + 1))) { out.push(text.slice(start, i + 1)); start = i + 1; }
+    if (("。！？।\n".includes(c) || ".!?؟".includes(c) && i + 1 < text.length && /\s/.test(text[i + 1]!)) && !/(?:^|\s)[0-9]{1,2}\.$/.test(text.slice(Math.max(start, i - 4), i + 1))) {   // "1. The" opens a list, "29. Dezember" is a day
+      out.push(text.slice(start, i + 1)); start = i + 1; }
   }
   const rest = text.slice(start); return whole && rest ? [[...out, rest], ""] : [out, rest];
 }
@@ -72,12 +73,21 @@ export function rhCircling(text: string): number | null {
 export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSource[] {
   return [{ name: "you", text: [...chat.turns.filter((t) => t.who === "person"), ...chat.turns.filter((t) => t.who === "assistant" && t.check === "yours")].map((t) => t.text).join("\n") }, ...chat.turns.filter((t) => t.who === "assistant" && t.check === "checked" && t.text).map((t) => ({ name: "earlier", text: t.text })), ...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
 }
+/** The numbers of today's date, and of a day LynkOmni counted to, belong to the calendar where a sentence writes that day out in full. */
+function rhDated(sentence: string, t: RhAnswer, today: string): RhSource[] {
+  const ours = new Set([today, ...(t.days?.to ?? []).map(([d]) => d)]); return rtmDays(sentence, today).filter((d) => ours.has(d)).map((d) => ({ name: "calendar", text: d.split("-").map(Number).join("; ") }));
+}
+/** The count that belongs beside an answer: the question asks for days, LynkOmni counted them, and the answer names none of the counts. */
+export function rhDaysBeside(chat: RhChat, i: number): { from: string; to: string; n: number } | null {
+  const t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? ""; if (!t.days || !rtmSaysDays(asked) || !riAsksAmount(asked) || rtmDays(asked, t.days.from).includes(t.days.from)) return null;
+  const said = riNumbersIn(t.text); if (t.days.to.some(([, n]) => said.some((v) => riSame(v, riFrac(BigInt(Math.abs(n))))))) return null; const [to, n] = t.days.to[0]!; return { from: t.days.from, to, n: Math.abs(n) };
+}
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
   const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked"; const sums: [string, string][] = [];
   if (!t.days) { const asked = [...chat.turns].reverse().find((x) => x.who === "person")?.text ?? "", to = rhCalendar(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], chat.day); if (to.length) t.days = { from: chat.day, to }; }   // kept with the answer, so "Check this" shows the same count later on
   if (t.days) stands.push({ name: "calendar", text: t.days.to.map(([, n]) => Math.abs(n)).join("; ") });
   const cut = rhCircling(t.raw);
-  for (const s of rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
+  for (const s of rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]) { const c = rcCheck(s, [...stands, ...rhDated(s, t, chat.day)], subject, known); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
   t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held"; else if (cut !== null) { t.state = "held"; t.repeats = true; }
 }
 /** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */

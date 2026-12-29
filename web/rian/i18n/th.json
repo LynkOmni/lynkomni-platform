@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "เพิ่มไฟล์",
   "rn_agreed": "การคำนวณแยกกัน {n} ครั้งได้ผลตรงกัน หนึ่งในนั้นเป็นการคำนวณอย่างละเอียด",
@@ -57,6 +57,7 @@
   "rn_crux_none": "ตอบอะไรไม่ได้เลย จึงคืนสิทธิ์คำถามให้คุณแล้ว",
   "rn_crux_q": "คำถามของคุณ",
   "rn_crux_see": "ดูว่าใช้อะไรบ้าง",
+  "rn_days": "{n} วัน",
   "rn_delete": "ลบ",
   "rn_delete_note": "ลบแชทนี้พร้อมไฟล์และฉบับร่างไหม ย้อนกลับไม่ได้",
   "rn_dg": "สรุปเอกสาร",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Hiçbir şey yanıtlanamadı, bu yüzden sorunuz geri verildi.",
   "rn_crux_q": "Sorunuz",
   "rn_crux_see": "Ne kullandığını gör",
+  "rn_days": "{n} gün",
   "rn_delete": "Sil",
   "rn_delete_note": "Bu sohbet, dosyaları ve taslakları silinsin mi? Bu geri alınamaz.",
   "rn_dg": "Bir belgeyi özetleyin",

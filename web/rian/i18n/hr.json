@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljit.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Ni na što nije bilo moguće odgovoriti, pa vam je pitanje vraćeno.",
   "rn_crux_q": "Vaše pitanje",
   "rn_crux_see": "Pogledajte što troši",
+  "rn_days": "Dana: {n}",
   "rn_delete": "Izbriši",
   "rn_delete_note": "Izbrisati ovaj razgovor, njegove datoteke i skice? To se ne može poništiti.",
   "rn_dg": "Sažmi dokument",

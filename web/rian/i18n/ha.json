@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Ƙara fayil",
   "rn_agreed": "Gwaji {n} da aka yi a ware sun yarda, ɗaya daga cikinsu na tsanaki.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Ba a iya amsa komai ba, don haka an mayar maka da tambayarka.",
   "rn_crux_q": "Tambayarka",
   "rn_crux_see": "Duba abin da yake ci",
+  "rn_days": "Kwanaki {n}",
   "rn_delete": "Goge",
   "rn_delete_note": "A share wannan hira, fayilolinta da daftaranta? Ba za a iya mayarwa ba.",
   "rn_dg": "Taƙaita takarda",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "Ongeraho dosiye",
   "rn_agreed": "Igerageza {n} ritandukanye ryemeranyije, rimwe muri yo ryitondewe.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "Nta gisubizo cyabonetse, bityo ikibazo cyawe cyagaruwe.",
   "rn_crux_q": "Ikibazo cyawe",
   "rn_crux_see": "Reba icyo bikoresha",
+  "rn_days": "Iminsi {n}",
   "rn_delete": "Siba",
   "rn_delete_note": "Gusiba iki kiganiro, dosiye zacyo n'imishinga yacyo? Ntibishobora gusubizwa.",
   "rn_dg": "Vuga inyandiko mu ncamake",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "fd3980d46c465d6fbceddae1aab21092f384ffda24ce4a00b6e07afc4720a88b",
+ "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
  "texts": {
   "rn_add_file": "افزودن پرونده",
   "rn_agreed": "{n} تلاش جداگانه هم‌نظر بودند، یکی از آن‌ها تلاش دقیق.",
@@ -57,6 +57,7 @@
   "rn_crux_none": "به چیزی نتوانستیم پاسخ دهیم، پس پرسش شما برگردانده شد.",
   "rn_crux_q": "پرسش شما",
   "rn_crux_see": "ببینید چه مصرف می‌کند",
+  "rn_days": "{n} روز",
   "rn_delete": "حذف",
   "rn_delete_note": "این گفتگو، پرونده‌ها و پیش‌نویس‌هایش حذف شود؟ برگشت‌پذیر نیست.",
   "rn_dg": "خلاصه کردن یک سند",
