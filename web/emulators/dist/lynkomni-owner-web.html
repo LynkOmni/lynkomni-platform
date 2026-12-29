@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-V9hCrjn5yWeOc/4/TZmv9IjTeI2XMf013TxujdGPMWQ=' 'sha256-m9QRSwIBItbiqMD6GMKNLSvjINkNtnZkehoDUmvUDto='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-V9hCrjn5yWeOc/4/TZmv9IjTeI2XMf013TxujdGPMWQ=' 'sha256-GhciEfTqGyCwq8nk//v2189Fuk6M4Kh1yvQV+2vbDWQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -3109,7 +3109,8 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .sg-lite { border-inline-start-width: 1px; }
 .sg-panel h2 { margin: 16px 0 8px; font-size: 1.05em; }
 .sg-list, .sg-switches { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.sg-list li { display: grid; grid-template-columns: minmax(8em, max-content) minmax(7em, max-content) 1fr; gap: 4px 16px; align-items: baseline; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
+.sg-list li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); gap: 4px 16px; align-items: baseline; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
+.sg-name, .sg-state { overflow-wrap: anywhere; min-inline-size: 0; }
 .sg-name { font-weight: 600; }
 .sg-state { color: var(--text-secondary); }
 .sg-adv { color: var(--text-secondary); overflow-wrap: anywhere; }
@@ -142324,7 +142325,7 @@ function fiSupplierHtml(v, L, f) {
     const t = L.t, p = L.prefix, pr = v.profile, FI = SOURCING.finder;
     const btn = (act, word, cls = "secondary") => `<button class="${cls}" data-act="${fpEsc(`${p}find:${act}`)}">${fpEsc(t(word))}</button>`;
     const field = (id, key, label, eg, now = "") => `<label class="of-field" for="${id}"><span>${fpEsc(t(label))}</span><input id="${id}" data-in="${fpEsc(p)}f:${fpEsc(key)}" autocomplete="off" maxlength="600" value="${fpEsc(f[key] ?? now)}" placeholder="${fpEsc(t("su_eg", { x: eg }))}"></label>`;
-    const long = (id, key, label, eg, now = "") => `<label class="of-field" for="${id}"><span>${fpEsc(t(label))}</span><textarea class="of-note" id="${id}" data-in="${fpEsc(p)}f:${fpEsc(key)}" maxlength="${key === "finditems" ? 600 : FI.about_most}" placeholder="${fpEsc(t("su_eg", { x: eg }))}">${fpEsc(f[key] ?? now)}</textarea></label>`;
+    const long = (id, key, label, eg, now = "") => `<label class="of-field" for="${id}"><span>${fpEsc(t(label))}</span><textarea class="of-note" data-draft="${id}" id="${id}" data-in="${fpEsc(p)}f:${fpEsc(key)}" maxlength="${key === "finditems" ? 600 : FI.about_most}" placeholder="${fpEsc(t("su_eg", { x: eg }))}">${fpEsc(f[key] ?? now)}</textarea></label>`;
     const writes = suMay(L.role, FI.writes), answers = suMay(L.role, FI.answers);
     const form = writes ? `${long("fiAbout", "findabout", "su_find_about", t("su_find_about_eg"), pr?.about)}${long("fiItems", "finditems", "su_find_items", t("su_find_items_eg"), pr?.items.join(", "))}<div class="acl-form">${field("fiCountries", "findcountries", "su_find_countries", "GB, FR, DE", pr?.countries.join(", "))}</div><div class="acl-acts">${btn("show", "su_find_show", "primary")}${pr?.shown ? btn("hide", "su_find_hide") : ""}</div>` : "";
     const asks = v.asks.map((a) => `<div class="of-form"><h3>${fpEsc(a.buyer)}</h3><p>${fpEsc(a.what)} · ${fpEsc(a.qty)}</p><p class="note">${fpEsc(t("su_col_due"))}: <bdi>${fpEsc(a.needed)}</bdi></p>${a.state === "waiting" && answers ? `${long(`fiAns${a.id}`, `findans:${a.id}`, "fr_answer", t("su_find_answer_eg"))}<div class="acl-acts">${btn(`answer:${a.id}`, "su_send", "primary")}${btn(`no:${a.id}`, "su_find_no")}</div>` : `<p><strong>${fpEsc(fiStateWord(t, a.state, a.answer))}</strong></p>`}</div>`).join("");
