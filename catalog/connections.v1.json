@@ -2144,6 +2144,20 @@
    "planned_events": [],
    "consent": "merchant",
    "build_section": 8
+  },
+  {
+   "id": "hr-mail-people",
+   "from": "lynkhr",
+   "to": "mail",
+   "what": "Whoever joins gets a mailbox, whoever is away is not on duty, and whoever leaves hands over; a person confirms every mailbox that is opened or handed over",
+   "events": [
+    "StaffRecordCreated",
+    "LeaveAnswered",
+    "StaffLeft"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "4B"
   }
  ],
  "journeys": [

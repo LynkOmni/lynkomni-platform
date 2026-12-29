@@ -1,6 +1,6 @@
 /** An email becomes work: an order, a bill, a booking, a ticket or a task in another service of the business. The email is read here with plain rules, a person looks at every field and says yes, and the same email makes the same kind of work only once, whoever presses and however often. */
 import { MailError } from "./company.js"; import { isAddress, plain, type Person } from "./address.js"; import { decimals } from "./sums.js"; import { WORKS, type Work, type WorkDraft } from "./workread.js";
-import type { FiledKind, REFUSED } from "./filed.js"; import type { LinkedDays } from "./linked.js";
+import type { FiledKind, REFUSED } from "./filed.js"; import type { LinkedDays, StaffSaid } from "./linked.js";
 export * from "./workread.js";
 export interface FileAsk { /** The same file of one company is kept once, whichever email brought it. */ key: string; company: string; mailbox: string; by: Person; at: number; name: string; type: string; kind: FiledKind; /** Whom the email is with, so it lies beside that customer. */ person: string; bytes: Uint8Array }
 export type FileSaid = { number: string; link: string } | { refused: (typeof REFUSED)[number] };
@@ -9,7 +9,7 @@ export interface WorkMade { kind: Work; number: string; link: string; at: number
 /** One record of a customer in another service: an order, a bill, a booking, a ticket. The amount in whole smallest units. */
 export const RECORD_STATES = ["open", "waiting", "done", "due", "paid", "late", "cancelled"] as const;
 export interface WorkRecord { kind: Work; number: string; link: string; at: number; state: (typeof RECORD_STATES)[number]; amount: number | null; currency: string }
-export interface WorkHouse { /** Puts a file into the storage of the business. */ file?(m: FileAsk): Promise<FileSaid>; /** What the business has with this person. */ about?(company: string, addresses: string[]): Promise<WorkRecord[]>; /** What has a day in the other services, from the first to the last day (YYYY-MM-DD). */ days?(company: string, from: string, to: string): Promise<LinkedDays>; kinds(company: string): Promise<{ kinds: Work[]; /** What the business counts in. */ currency: string }>; make(m: { key: string; company: string; mailbox: string; by: Person; at: number; draft: WorkDraft }): Promise<{ number: string; link: string }> }
+export interface WorkHouse { /** Puts a file into the storage of the business. */ file?(m: FileAsk): Promise<FileSaid>; /** What the business has with this person. */ about?(company: string, addresses: string[]): Promise<WorkRecord[]>; /** What has a day in the other services, from the first to the last day (YYYY-MM-DD). */ days?(company: string, from: string, to: string): Promise<LinkedDays>; /** Who works here. */ people?(company: string): Promise<StaffSaid>; kinds(company: string): Promise<{ kinds: Work[]; /** What the business counts in. */ currency: string }>; make(m: { key: string; company: string; mailbox: string; by: Person; at: number; draft: WorkDraft }): Promise<{ number: string; link: string }> }
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 
 /** What a person confirmed, checked once more before it leaves. */

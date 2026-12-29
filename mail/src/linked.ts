@@ -9,13 +9,34 @@ export const MONEY_KINDS: readonly DayKind[] = ["bill_due", "fee_due", "invoice_
 /** One day in another service. day and until: midnight UTC of the first and the last day. at and end: the moments, for what has a time. */
 export interface LinkedDay { kind: DayKind; number: string; title: string; day: number; until: number; at: number | null; end: number | null; link: string }
 export interface LinkedDays { /** What the business shares, also when nothing stands in these days. */ on: DayKind[]; days: LinkedDay[] }
+/** One person who works here, as LynkHR knows them. start and left: YYYY-MM-DD. */
+export interface StaffRow { number: string; /** Empty when the name may not leave that service. */ name: string; start: string; left: string | null; /** When they are away from now on, first and last day. */ off: { first: string; last: string }[] }
+export interface StaffSaid { /** The business said yes to it. */ on: boolean; rows: StaffRow[] }
+/** From the first to the last day somebody is away, as the days on the wall. */
+export interface Off { person: string; first: number; last: number }
 export type MoneyFor = "run" | "all";
 const DAY = 86_400_000, MOST = 2000, SPAN = 800, need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 
 export class Linked {
-  constructor(private s: Sql) { shape(s, "linked", [["CREATE TABLE linked (k TEXT PRIMARY KEY, v TEXT NOT NULL)"]]); }
+  constructor(private s: Sql) { shape(s, "linked", [["CREATE TABLE linked (k TEXT PRIMARY KEY, v TEXT NOT NULL)"], ["CREATE TABLE staffed (number TEXT PRIMARY KEY, person TEXT NOT NULL)", "CREATE TABLE offs (person TEXT NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL)"]]); }
   get money(): MoneyFor { return one<{ v: string }>(this.s, "SELECT v FROM linked WHERE k = 'money'")?.v === "all" ? "all" : "run"; }
   setMoney(v: MoneyFor): void { this.s.run("INSERT INTO linked (k, v) VALUES ('money', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", v); }
+  /** Which staff record belongs to which person here. */
+  staff(): Map<string, string> { return new Map(this.s.all<{ number: string; person: string }>("SELECT number, person FROM staffed ORDER BY number").map((r) => [r.number, r.person])); }
+  /** One record belongs to one person and one person to one record; an empty person takes the tie away. */
+  tie(number: string, person: string): void { need(number && number.length <= 80, "asked_wrong", "number"); this.s.tx(() => { this.s.run("DELETE FROM staffed WHERE number = ? OR person = ?", number, person); if (person) this.s.run("INSERT INTO staffed (number, person) VALUES (?, ?)", number, person); }); }
+  /** Takes in when people are away. Only those with a mailbox here, only their days, and only until the next time it is asked. */
+  offsAre(rows: StaffRow[]): Off[] {
+    const who = this.staff(), out: Off[] = []; for (const r of rows) { const person = who.get(r.number); if (person && !r.left) for (const o of r.off) out.push({ person, first: dayAt(o.first), last: dayAt(o.last) }); }
+    const l = out.filter((o) => Number.isFinite(o.first) && o.last >= o.first); this.s.tx(() => { this.s.run("DELETE FROM offs"); for (const o of l) this.s.run("INSERT INTO offs (person, first, last) VALUES (?, ?, ?)", o.person, o.first, o.last); }); return l;
+  }
+  offs(): Off[] { return this.s.all<Off & Record<string, number | string>>("SELECT person, first, last FROM offs ORDER BY first, person").map((r) => ({ person: r.person, first: r.first, last: r.last })); }
+}
+export const dayAt = (d: string): number => /^\d{4}-\d\d-\d\d$/.test(d) ? Date.parse(`${d}T00:00:00Z`) : NaN;
+/** What the other service said about the staff, looked through. */
+export function staffLooked(x: StaffSaid): StaffSaid {
+  const text = (s: unknown, most: number): string => typeof s === "string" ? s.replace(/[\x00-\x1f\x7f]+/g, " ").trim().slice(0, most) : "", ok = (d: unknown): d is string => typeof d === "string" && Number.isFinite(dayAt(d));
+  return { on: x.on === true, rows: x.on === true && Array.isArray(x.rows) ? x.rows.filter((r) => r && text(r.number, 80)).slice(0, 20_000).map((r) => ({ number: text(r.number, 80), name: text(r.name, 200), start: ok(r.start) ? r.start : "", left: ok(r.left) ? r.left : null, off: (Array.isArray(r.off) ? r.off : []).filter((o) => o && ok(o.first) && ok(o.last) && o.last >= o.first).slice(0, 50).map((o) => ({ first: o.first, last: o.last })) })) : [] };
 }
 
 /** The days between two moments, for the question to the other services. */

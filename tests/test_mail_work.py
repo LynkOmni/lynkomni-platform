@@ -68,8 +68,8 @@ class Work(unittest.TestCase):
         for one in ("inv-mail-days", "proj-mail-days", "hr-mail-days"): p.shared.set_link("m1", one, True, "owner")
         got = self.days(); self.assertEqual(got["on"], ["invoice_due", "leave", "promise_to_pay", "task"])
         self.assertEqual([(x["kind"], x["number"], x["title"], x["day"] // DAY, x["until"] // DAY, x["at"]) for x in got["days"]],
-                         [("invoice_due", str(p.invoicing.inv[i["id"]]["number"]), "", 20_850, 20_850, None), ("task", t, "Paint the door", 20_851, 20_851, None), ("leave", "", "", 20_852, 20_853, None)])
-        self.assertNotIn("sick", json.dumps(got)); self.assertNotIn("s1", json.dumps(got["days"]))
+                         [("invoice_due", str(p.invoicing.inv[i["id"]]["number"]), "", 20_850, 20_850, None), ("task", t, "Paint the door", 20_851, 20_851, None), ("leave", "s1", "", 20_852, 20_853, None)])
+        self.assertNotIn("sick", json.dumps(got))
         self.assertEqual(self.days(z="2027-02-01")["days"], got["days"][:1])
         p.shared.set_link("m1", "hr-mail-days", False, "owner"); self.assertNotIn("leave", [x["kind"] for x in self.days()["days"]])
         self.w.connect("m2", "z" * 40); self.assertEqual(self.days(business="m2", key="z" * 40), {"on": [], "days": []})
@@ -83,6 +83,19 @@ class Work(unittest.TestCase):
         with mock.patch("services.shared._built", lambda n: True):
             self.assertEqual([(x["kind"], x["number"], x["title"], x["day"] // DAY, x["at"], x["end"]) for x in self.days()["days"]], [("booking", "", "", 20_854, ms, ms + 90 * 60_000)])
             self.p.c.store.append("m1", "server", "BookingCancelled", {"booking_id": "b1", "by": "customer", "fee": 0, "currency": "RWF"}); self.assertEqual(self.days()["days"], [])
+
+    def test_who_works_here_after_the_businesss_yes(self):
+        """A name the organisation typed goes along; a legal name from somebody's own account stays in the vault. T is 15 January 2027."""
+        hr, ask = self.p.hr, lambda b="m1", key=KEY: self.ask({"ask": "people", "company": "c1"}, b, key)
+        a = hr.add("m1", "o", "permanent", "2025-03-01", "Kofi Mensah", salary=5_000_000); b = hr.add("m1", "o", "permanent", "2027-02-01", "Lena"); hr.add("m2", "o", "permanent", "2025-03-01", "Other")
+        with mock.patch.object(self.p.account, "share_legal_name_ref", lambda person, use, who: self.p.vault.put("acc", "legal", "Ama Legal Name")): c = hr.add("m1", "o", "permanent", "2026-05-01", {"person": "ama"})
+        hr.leave.put("l0", {"merchant": "m1", "staff": a, "kind": "annual", "half_days": 4, "first": "2026-12-01", "last": "2026-12-02", "state": "approved"})
+        hr.leave.put("l1", {"merchant": "m1", "staff": a, "kind": "sick", "half_days": 4, "first": "2027-01-20", "last": "2027-01-21", "state": "approved"}); hr.leave.put("l2", {"merchant": "m1", "staff": b, "kind": "annual", "half_days": 4, "first": "2027-03-20", "last": "2027-03-21", "state": "asked"})
+        r = hr.staff[b]; r["left"] = "2027-01-10"; hr.staff.put(b, r)
+        self.assertEqual(ask(), {"on": False, "rows": []}); self.p.shared.set_link("m1", "hr-mail-people", True, "owner"); got = ask()
+        self.assertEqual(got, {"on": True, "rows": [{"number": a, "name": "Kofi Mensah", "start": "2025-03-01", "left": None, "off": [{"first": "2027-01-20", "last": "2027-01-21"}]},
+                         {"number": c, "name": "", "start": "2026-05-01", "left": None, "off": []}, {"number": b, "name": "Lena", "start": "2027-02-01", "left": "2027-01-10", "off": []}]})
+        for private in ("sick", "5000000", "Legal", "Other"): self.assertNotIn(private, json.dumps(got))
 
     def test_what_is_not_whole_or_not_sealed_makes_nothing(self):
         for bad in ({"amount": 12.5}, {"amount": True}, {"currency": "EU"}, {"title": " "}, {"day": -1}, {"note": 7}, {"title": "x" * 201}):

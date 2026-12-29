@@ -24,7 +24,7 @@ INVOICE_STATE = {"paid": "paid", "overdue": "late", "void": "cancelled", "voided
 CASE_STATE = {"open": "open", "solved": "done", "closed": "done"}
 DAYS_LINK = {"lynkinv": "inv-mail-days", "lynkacc": "acc-mail-days", "lynkhr": "hr-mail-days", "lynkproject": "proj-mail-days", "lynkbooking": "booking-mail-days"}    # the business's own yes for each (catalog/connections.v1.json)
 DAYS_AT = {"lynkinv": "/invoicing", "lynkacc": "/accounting", "lynkhr": "/hr", "lynkproject": "/project", "lynkbooking": "/booking"}
-DAYS_MOST, DAYS_SPAN = 2000, 800
+DAYS_MOST, DAYS_SPAN, PEOPLE_MOST = 2000, 800, 20_000
 HOST, PROJECT, BY = "app.lynkomni.com", "Email", "mail"
 
 
@@ -60,6 +60,8 @@ class MailWork:
             return {"records": s._about(business, q.get("addresses"))}
         if q.get("ask") == "days":
             return s._days(business, q.get("from"), q.get("to"))
+        if q.get("ask") == "people":
+            return s._staff(business)
         if q.get("ask") == "file":
             with s.lock:
                 return s._file(business, q)
@@ -222,7 +224,24 @@ class MailWork:
         """The number a person knows a record by; a record without one has none."""
         if x["source"] in ("invoice_due", "promise_to_pay"):
             return str(s.p.invoicing.inv[x["ref"]]["number"])
+        if x["source"] == "leave":                                          # the staff record's own number: the mail knows whose mailbox that is, and nobody else is named
+            return s.p.hr.leave[x["ref"]]["staff"]
         return x["ref"] if x["source"] == "task" else ""
+
+    def _staff(s, business):
+        """Who works here, so whoever joins gets a mailbox, whoever is away is not on duty, and whoever leaves hands over. Only after the
+        business's yes. A name goes along only when the organisation typed it itself: a legal name that came from somebody's own LynkOmni
+        account stays in the vault. Never pay, never the kind of leave, never anything else of the staff record."""
+        if not s.p.shared.link_on(business, "hr-mail-people"):
+            return {"on": False, "rows": []}
+        today, off, rows = time.strftime("%Y-%m-%d", time.gmtime(s.now())), {}, []
+        for _, q in s.p.hr.leave.items():
+            if q["merchant"] == business and q["state"] == "approved" and q["last"] >= today:
+                off.setdefault(q["staff"], []).append({"first": q["first"], "last": q["last"]})
+        for sid, r in s.p.hr.staff.items():
+            if r["merchant"] == business:
+                rows.append({"number": sid, "name": s.p.vault.get(r["name_ref"]) if r.get("typed") else "", "start": r["start"], "left": r.get("left"), "off": sorted(off.get(sid, []), key=lambda x: x["first"])[:20]})
+        return {"on": True, "rows": sorted(rows, key=lambda x: (x["start"], x["number"]))[-PEOPLE_MOST:]}
 
     # ---- the drafts that wait for a person ------------------------------------------------------------------------------------------
     def waiting(s, business, kind):

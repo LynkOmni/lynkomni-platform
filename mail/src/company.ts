@@ -2,7 +2,7 @@
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
 import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
-import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import { Linked, type MoneyFor } from "./linked.js"; import type { Picture } from "./picture.js";
+import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import { Linked, type MoneyFor, type Off, type StaffRow } from "./linked.js"; import type { Picture } from "./picture.js";
 import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import type { MarkRules } from "./secrecy.js"; import { SafeBook, type SafeRule } from "./safebook.js"; import { TargetBook, type Target } from "./target.js"; import { AlikeBook, namesLike, type AlikeHow, type AlikeSays, type AlikeSeen, type AlikeState } from "./alike.js"; import { DrillBook, type Did, type Drill, type DrillAsk, type DrillPerson, type Practice, type Sums, type Trick } from "./drill.js"; import { FenceBook, fencesOf, outside, type FenceDevice, type Fences, type FenceWhy, type Hours, type Stand } from "./fences.js"; import { aboutWhom, Twos, type TwoAsk, type TwoRow, type TwoRules } from "./two.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
@@ -94,6 +94,10 @@ export class Company {
   /** Who sees the days about money that come from the other services. */
   linkedMoney(): MoneyFor { return this.linked.money; }
   setLinkedMoney(v: MoneyFor): void { this.linked.setMoney(v); }
+  staffTies(): [string, string][] { return [...this.linked.staff()]; }
+  staffTie(number: string, person: string): void { if (person) need(this.person(person)?.state === "on", "person_unknown", person); this.linked.tie(number, person); }
+  staffOffs(rows: StaffRow[]): Off[] { return this.linked.offsAre(rows); }
+  offNow(): Off[] { return this.linked.offs(); }
   setNamed(name: string): void { this.own.setName(name); }
   /** An email that somebody reported, or that was pulled back, led to these places. Our own are never among them. */
   tellPlaces(who: string, family: string, places: string[], now: number): void { const own = new Set(this.domains().map((d) => houseOf(d.name))); this.webs.tell(who, family, places.filter((p) => !own.has(p)), now); }

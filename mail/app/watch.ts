@@ -2,7 +2,7 @@
 import type { Answer, Ask, Box, Conv } from "./door.js"; import type { Word } from "./words.js"; import type { Clock, Kept, Shift, Waiter } from "../src/rota.js";
 import { esc } from "./app.js"; import { openBetween } from "../src/rota.js"; import { DAY, dateBox, dayNames, dayOf, dayText, fromBoxes, myZone, timeText, weekStart, type Say } from "./dates.js";
 export interface WatchHost { t: Say; i(name: string): string; ask: Ask; trouble(a: Answer): void; toast(text: string): void; mail(family: string, box: string): void; shut(): void; reading(): void }
-interface Set { clock: Clock; duty: string[]; next: number | null; zone: string; now: number; may: boolean; people: { id: string; name: string }[] }
+interface Set { clock: Clock; duty: string[]; next: number | null; zone: string; now: number; may: boolean; people: { id: string; name: string }[]; off?: { person: string; first: number; last: number }[] }
 interface List { count: number; late: number; rows: (Waiter & { subject: string; from: { name: string; address: string }; given: { person: string } | null })[]; kept: Kept }
 const WITHIN = [30, 60, 120, 240, 480, 960, 1440, 2400], two = (n: number): string => String(n).padStart(2, "0"), box = (m: number): string => m === 1440 ? "00:00" : `${two(Math.floor(m / 60))}:${two(m % 60)}`, mins = (s: string): number | null => { const m = /^(\d\d):(\d\d)/.exec(s); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
 /** So many minutes, in as few words as people need. */
@@ -24,8 +24,8 @@ export class Watch {
 
   // ---- who waits -----------------------------------------------------------------------------------------------------------------------
   private duty(): string {
-    const s = this.s!, t = this.h.t; if (!s.clock.shifts.length) return ""; const who = s.duty.map((p) => this.name(p)).filter(Boolean).join(", ");
-    return `<p class="onduty">${this.h.i("people")}<span>${who ? t("wa_duty", { x: `<b>${who}</b>` }) : t(s.next ? "wa_duty_next" : "wa_duty_none", { t: s.next ? this.when(s.next) : "" })}</span></p>`;
+    const s = this.s!, t = this.h.t; if (!s.clock.shifts.length) return ""; const who = s.duty.map((p) => this.name(p)).filter(Boolean).join(", "), wall = dayOf(s.now), off = (s.off ?? []).filter((o) => o.first <= wall && o.last >= wall).map((o) => this.name(o.person)).filter(Boolean).join(", ");
+    return `<p class="onduty">${this.h.i("people")}<span>${who ? t("wa_duty", { x: `<b>${who}</b>` }) : t(s.next ? "wa_duty_next" : "wa_duty_none", { t: s.next ? this.when(s.next) : "" })}${off ? `<br><small>${t("wa_away", { x: off })}</small>` : ""}</span></p>`;
   }
   private body(): string {
     const t = this.h.t, s = this.s, l = this.l; if (this.bad) return `<p class="hint" role="alert">${this.bad === "not_in_plan" ? t("x_not_in_plan") : `${t("dy_bad")} <button type="button" class="txt" data-act="again">${t("again")}</button>`}</p>`; if (!s || !l) return `<p class="hint" role="status">${t("loading")}</p>`;

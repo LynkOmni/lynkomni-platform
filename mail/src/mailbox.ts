@@ -1245,7 +1245,9 @@ export class Mailbox {
   }
 
   // ---- when the mailbox is open, who is on duty, and how long people wait --------------------------------------------------------------------
-  clock(now: number): { clock: Clock; duty: string[]; next: number | null } { return { clock: this.rota.clock, duty: this.rota.onDuty(now), next: this.rota.nextDuty(now) }; }
+  clock(now: number): { clock: Clock; duty: string[]; next: number | null; off: { person: string; first: number; last: number }[] } { return { clock: this.rota.clock, duty: this.rota.onDuty(now), next: this.rota.nextDuty(now), off: this.rota.off.filter((o) => o.last >= Math.floor(wallOf(now, this.zone()) / DAY) * DAY) }; }
+  /** Who is away from now on. What waits goes to somebody who is there. */
+  setOff(l: { person: string; first: number; last: number }[], now: number): void { this.s.tx(() => { if (this.rota.setOff(l)) this.handOut(now); }); }
   setClock(c: Clock, now: number): void {
     const open = this.s.all<{ thread: number; family: string; since: number }>("SELECT m.thread, m.id family, (SELECT min(x.at) FROM messages x WHERE x.thread = m.thread AND x.mine = 0 AND x.n > coalesce((SELECT max(y.n) FROM messages y WHERE y.thread = m.thread AND y.mine = 1), 0)) since FROM lists l JOIN messages m ON m.n = (SELECT max(z.n) FROM messages z WHERE z.thread = l.thread AND z.place NOT IN ('trash', 'spam')) WHERE l.place = 'inbox' AND m.mine = 0 AND m.answered = 0 AND m.closed = 0 AND coalesce(json_extract(m.info, '$.machine'), '') = '' AND coalesce(json_extract(m.info, '$.list'), '') = '' LIMIT 5000");
     this.s.tx(() => { this.rota.set(c, open); this.handOut(now); });

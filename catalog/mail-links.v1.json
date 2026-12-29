@@ -71,7 +71,9 @@
   },
   "people": {
    "what": "Who joins, is away or leaves there gets a mailbox, an away answer and duty hours, or a handover",
-   "state": "due"
+   "state": "built",
+   "code": "mail/app/staffing.ts",
+   "test": "mail/test/linked.test.ts"
   },
   "timeline": {
    "what": "Emails with a customer stand on that customer's page, with permission: the subject and the time, never the words",

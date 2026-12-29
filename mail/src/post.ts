@@ -21,7 +21,7 @@ import { PHOTO_MOST, readPicture } from "./picture.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
-import { REACTION, seenPart, whoGets } from "./small.js"; import { keyLine } from "./keyline.js"; import { hex, randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
+import { REACTION, seenPart, whoGets } from "./small.js"; import { keyLine } from "./keyline.js"; import { hex, randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js"; import { staffLooked } from "./linked.js";
 import { printOf } from "./sealed.js"; import { lureOf } from "./drill.js"; import { gist } from "./learnt.js"; import { ALIKE_NIGHT, askAlike } from "./alike.js"; import type { Dns } from "./dns.js"; import { readable } from "./twin.js"; import { markHeads, markOn, markStays, type Marked, type Secrecy } from "./secrecy.js"; import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
@@ -244,7 +244,7 @@ export class PostRoom {
       }
       case "day": {                                                     // once a day, each mailbox at its own minute of the night
         const rules = await co.keepFor(me.id), held = await co.heldFor(me.id, now), n = await box.clearOld(rules, now); await box.pastTidy((await this.w.pastDays?.(c)) ?? 365, rules, now, held); await box.notesTidy(held); await this.w.hold?.(c, me.id, held.length > 0); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
-        await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); const end = await co.recordEnd(); if (end.n) await this.w.registry().sealKeep(c, end, now); const sum = await co.figure(now); if (sum) await this.w.registry().figurePut(c, sum, now); await box.stopsGo(now); if (this.w.dns && (!this.w.has || await this.w.has(c, "lookalike_watch"))) await box.alikeGo(0, now); } await box.dayDone(now); return [];
+        await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); const end = await co.recordEnd(); if (end.n) await this.w.registry().sealKeep(c, end, now); const sum = await co.figure(now); if (sum) await this.w.registry().figurePut(c, sum, now); await box.stopsGo(now); await this.samePeople(c, now); if (this.w.dns && (!this.w.has || await this.w.has(c, "lookalike_watch"))) await box.alikeGo(0, now); } await box.dayDone(now); return [];
       }
       case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); const bad = d["as"] === "bad"; await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), bad ? "bad" : d["as"] === "none" ? "none" : "good", now); if (bad) await co.tellPlaces(me.id, family, linksIn(mail.html ? clean(mail.html).html : pressable(mail.text, escapeText)).map(placeOf), now); else await co.untellPlaces(me.id, family); } return []; }
       case "read": {
@@ -379,6 +379,13 @@ export class PostRoom {
     await this.w.mailbox(c, to.id).deliver({ ...parcel, raw: key }, { check: id, wroteTo: to.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [to.address, ...await this.w.company(c).addressesOf(to.id)], now }); await this.w.wake(c, to.id); return parcel.family;
   }
   /** Makes the list of the business and ours the same. Without another list there is nothing to do; one that can't be reached is an error, and the job is tried again. */
+  /** Once a day: who of the staff is away, so they are not on duty, and a word to each the day before. The staff service being away changes nothing until tomorrow. */
+  async samePeople(c: string, now: number): Promise<void> {
+    const h = await this.w.work?.(c); if (!h?.people) return; const co = this.w.company(c), said = await h.people(c).then(staffLooked, () => null); if (!said) return; const off = await co.staffOffs(said.rows);
+    for (const b of await co.mailboxes()) if (b.kind === "shared" && b.state === "on") { await this.w.mailbox(c, b.id).setOff(off, now); await this.w.wake(c, b.id); }
+    const today = Math.floor(now / 86_400_000) * 86_400_000, day = (ms: number): string => new Date(ms).toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+    for (const o of off) if (o.first >= today && o.first <= today + 86_400_000) { const own = (await co.ownBoxes(o.person))[0]; if (own) await this.tell(c, own, `off:${o.person}:${o.first}`, "You are away soon", `You are away ${o.first === o.last ? `on ${day(o.first)}` : `from ${day(o.first)} to ${day(o.last)}`}.\n\nMeanwhile you are not on duty in shared mailboxes. If people should get an answer while you are away, switch on your automatic answer in the settings.`, now); }
+  }
   private async sameStops(c: string): Promise<void> { const h = await this.w.stops?.(c); if (h) await tradeStops(h, this.w.company(c), c); }
   /** One step up the ladder: every mailbox there gets its copy, and an address outside is written to. */
   private async up(c: string, me: string, family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number, tight = false): Promise<{ family: string; mailbox: string }[]> {
