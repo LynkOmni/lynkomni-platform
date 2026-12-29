@@ -28,7 +28,7 @@ declare module "node:assert/strict" { const a: { equal(x: unknown, y: unknown, m
 declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; export function deflateSync(b: Uint8Array): Uint8Array; }
 declare function setTimeout(f: () => void, ms: number): { unref(): void };
 declare const process: { env: Record<string, string | undefined>; memoryUsage(): { rss: number } };
-declare module "node:crypto" { export function createHash(a: string): { update(b: Uint8Array): { digest(e: "hex"): string } }; }
+declare module "node:crypto" { export interface Hash { update(b: Uint8Array): Hash; digest(e: "hex"): string } export function createHash(a: string): Hash; }
 declare module "node:http" {
   import type { Socket } from "node:net";
   export interface Incoming extends AsyncIterable<Uint8Array> { method?: string; url?: string; headers: Record<string, string | string[] | undefined>; statusCode?: number; socket: Socket; destroy(): void; on(e: "data", f: (b: Uint8Array) => void): this; on(e: "end", f: () => void): this; on(e: "error", f: (e: Error) => void): this }
