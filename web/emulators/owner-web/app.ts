@@ -430,6 +430,7 @@ function draw(): void {
   pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);   // PLACEHOLDER UPDATE 83: a browser page is online
   const here = `${pageUrl()}|${S.office}`, now = saidOn(el);
   if (here === shownAt && (!now || now === said)) { const m = el.querySelector<HTMLElement>(".main"); if (m && top) m.scrollTop = top; if (on) el.querySelector<HTMLElement>(`[data-act="${CSS.escape(on)}"]`)?.focus({ preventScroll: true }); }
+  if (lateReady() && office() && !el.contains(document.activeElement?.closest("input, textarea") ?? null)) OV.settle(el);
   shownAt = here;
   TRAIL?.seen(); BAR?.();
 }

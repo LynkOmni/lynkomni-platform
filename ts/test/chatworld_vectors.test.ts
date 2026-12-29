@@ -13,6 +13,7 @@ import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { OfflineDesk } from "../src/chatreach.js";
 import { PhoneLines, lineOpen } from "../src/chatlines.js";
+import { findChats } from "../src/chatfind.js";
 import { chatFigures } from "../src/chatfigures.js";
 import type { BizCalendar } from "../src/bizcal.js";
 
@@ -93,5 +94,6 @@ test("the phone lines ring, wait and end the same, step by step", () => {
   }
 });
 test("the figures count, hide small groups and find the slow hours the same", () => {
+  for (const c of V["find"] as unknown as Any[]) { const rows = c.rows.map(([conv, msg, at, text, who, channel, state]: Any) => ({ conv, msg, at, text, who, channel, state })); assert.deepEqual(findChats(rows, c.ask), c.out); }
   for (const c of V["figures"] as unknown as Any[]) { const rows = c.rows.map(([person, at, channel, lang, waited, promised, answered]: Any) => ({ person, at, channel, lang, waited, promised, answered })); assert.deepEqual(chatFigures(rows, c.since, c.to), c.out); }
 });

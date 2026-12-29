@@ -282,7 +282,10 @@ export function inboxRowHtml(reg: ChatRegister, look: ChatLook, r: InboxRow, o: 
 /** After a screen is drawn: the conversation rests on its newest message, so a new line or answer is never out of sight. The one
  *  place this part touches the page; hosts call it after every draw. */
 export function chatToEnd(root: ParentNode): void {
-  root.querySelectorAll<HTMLElement>(".ch-msgs").forEach((m) => { m.scrollTop = m.scrollHeight; });
+  root.querySelectorAll<HTMLElement>(".ch-msgs").forEach((m) => {
+    const here = m.querySelector<HTMLElement>("[data-ch-here]")?.firstElementChild as HTMLElement | null | undefined; if (!here) { m.scrollTop = m.scrollHeight; return; }
+    here.scrollIntoView({ block: "center" });                                 // a search opened the chat at this message
+  });
 }
 
 /** 'Chat about this' on a record: opens the conversation with the record attached as its card. */

@@ -3,6 +3,9 @@
 /* the conversation always keeps room of its own (v0.286.0): on a short screen the whole chat scrolls and the composer stays in reach */
 .ch-thread { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; overflow-y: auto; }
 .ch-msgs { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; overflow-y: auto; flex: 1 0 140px; min-height: 140px; }
+.ch-here { display: contents; }
+.ch-here > * { outline: 2px solid var(--brand-ink); outline-offset: 2px; border-radius: var(--radius-control); }
+.cc-found mark { background: var(--brand-subtle); color: var(--text-primary); font-weight: 600; }
 .ch-msg { max-inline-size: 84%; display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: var(--radius-control); background: var(--chat-other-bg); border: 1px solid var(--chat-other-border); color: var(--text-primary); font: 400 14px/1.4 var(--font-body); align-self: flex-start; overflow-wrap: anywhere; }
 /* Message colours (CHAT IDENTITY 119.7): the person's own message soft violet, everyone else's the plain surface with a border;
    the Send button is the only solid violet. No black bubble in the light theme, no white bubble in the dark theme. */

@@ -7,6 +7,7 @@
  *  invoice never changes (credit note instead); an electronic payment counts only when the provider confirms; a bank match and
  *  a lead score are suggestions; an estimate is always labelled; a measure that divides by zero shows nothing; a branch role
  *  sees only its branch; groups below the minimum are hidden. */
+import { chatToEnd } from "./chatview.js";
 import { flMinor } from "./fleetlive.js";
 import { deliverOutput, OUTPUT_KINDS, screenDoc, withOutputs } from "./outputs.js";
 import type { OutputKind } from "./outputs.js";
@@ -410,6 +411,8 @@ export class OfficeView {
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
   private empty(word: string, next: string, act: string): string { return `<div class="of-empty"><p>${ofEsc(this.t(word))}</p><button class="secondary" data-act="${ofEsc(act)}">${ofEsc(this.t(next))}</button></div>`; }
   pages(s: OfficeService): readonly { id: string; slot: string }[] { return s === "lynkschool" ? OFFICE_PAGES[s].filter((p) => this.sch.brief.N.shows(p.id)) : OFFICE_PAGES[s]; }
+  /** After a drawing: an open conversation rests on its newest message, or on the one a search opened it at. */
+  settle(root: ParentNode): void { chatToEnd(root); }
   /** The pages of a menu: those the service shows, and always the one that is open. */
   menuPages(s: OfficeService, open: string): readonly { id: string; slot: string }[] { const l = this.pages(s); return l.some((p) => p.id === open) ? l : OFFICE_PAGES[s].filter((p) => p.id === open || l.includes(p)); }
   title(page: string): string { return this.t(`of_page_${page}`); }

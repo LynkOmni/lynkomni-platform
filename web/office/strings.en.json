@@ -14271,5 +14271,9 @@
  "cc_pin": "Pin for the team",
  "cc_unpin": "Unpin",
  "cc_pinned": "Pinned for the team",
- "cc_why_pins": "At most 3 messages are pinned. Take one away first."
+ "cc_why_pins": "At most 3 messages are pinned. Take one away first.",
+ "cc_find_rule": "Type a word, a customer, a month or a year. Notes for the team are searched too.",
+ "cc_find_in": "Messages that fit: {n}",
+ "cc_find_many": "The first {n} are shown. Add a word or a month to see fewer.",
+ "cc_find_off": "Clear the search"
 }

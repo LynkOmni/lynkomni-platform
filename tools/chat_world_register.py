@@ -256,6 +256,12 @@ def job_vectors():
         rows = [{"person": f"c{r.randrange(crowd)}", "at": (since + r.randrange(-span - 900, span + 900)) // 1440 * 1440 + r.choice([540, 545, 720, 1020, 1439]), "channel": r.choice(["chat", "chat", "chat", "phone", "email"]), "lang": r.choice(["en", "en", "fr", "rw", "sw"]), "waited": r.choice([0, 1, 4, 30, 61, 300]), "promised": r.choice([1, 60, 240]),
                  "answered": r.random() < .8} for _ in range(r.randrange(0, r.choice([12, 160])))]
         out["figures"].append({"rows": [list(x.values()) for x in rows], "since": since, "to": since + span, "out": F.figures(rows, since, since + span)})
+    from core import chat_find as Q
+    r = random.Random(75); out["find"] = []; say = ["rice", "Rice bags", "shoes", "shoe size 42", "price of 25 kg", "thank you", "delivery on Friday", "米の値段は", "お米を二袋", "٤٢ مقاس", "prix du riz"]
+    for g in range(80):
+        rows = [{"conv": f"c{r.randrange(9)}", "msg": f"m{n}", "at": 29_700_000 + r.randrange(600_000), "text": " ".join(r.sample(say, r.choice([1, 1, 2]))), "who": r.choice(["Jane Uwase", "Kivu Shop", "", "Riziki"]), "channel": r.choice(["chat", "email", "phone"]), "state": r.choice(["open", "solved"])} for n in range(r.randrange(0, 30))]
+        ask = {"words": r.choice([[], ["rice"], ["ri"], ["r"], ["shoes"], ["jane", "rice"], ["42"], ["kg", "25"], ["friday", "deliv"], ["お米"], ["米"], ["nothing"]]), "month": r.choice([0, 0, 0, 7, 12]), "year": r.choice([0, 0, 0, 2026, 2027]), "channel": r.choice(["", "", "chat"]), "state": r.choice(["", "", "open"]), "lang": r.choice(["en", "en", "ja"])}
+        out["find"].append({"rows": [list(x.values()) for x in rows], "ask": ask, "out": Q.find(rows, ask)})
     from core import chat_lines as L
     r = random.Random(37); out["phone_lines"] = []
     cal = {"id": "shop", "offset": 120, "days": [1, 2, 3, 4, 5], "open": 480, "close": 1020, "holidays": ["2027-01-20"], "changes": [{"from": 30_010_000, "offset": 60}]}

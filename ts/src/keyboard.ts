@@ -106,6 +106,7 @@ export class DeviceKeyboard {
   after(): void {
     const s = this.screen(); if (!s || !this.enabled()) { this.hide(); return; }
     s.querySelectorAll<HTMLInputElement>(TYPING).forEach((f) => { if (!f.dataset["kbMode"]) f.dataset["kbMode"] = f.getAttribute("inputmode") ?? ""; f.setAttribute("inputmode", "none"); });
+    const done = s.querySelector("[data-kb-close]"); if (done) { done.removeAttribute("data-kb-close"); const on = document.activeElement as HTMLElement | null; if (on?.matches?.(TYPING) && s.contains(on)) on.blur(); this.hide(); return; }   // the typing is over: what it found is on the screen
     if (!this.key) return;
     const f = this.find(s);                                                // the page redrew: follow the same field, keep the caret at its end
     if (!f) { this.hide(); return; }

@@ -17,11 +17,17 @@ function owMonths(lang: string): Map<string, number> {
   return out;
 }
 const owSame = (a: string, b: string): boolean => { if (a === b) return true; const n = OW.same_start; return a.length >= n && b.length >= n && (a.startsWith(b) || b.startsWith(a)); };
-/** kinds: the reader's words for each kind of message ("photo", "voice message"). A month, a year and a kind must fit; of the other words, the messages with most of them come first, then the newest. */
-export function findInChats(msgs: readonly OwnMsg[], query: string, lang: string, zone: string, kinds: Readonly<Record<string, string>> = {}): OwnHit[] {
+export interface OwAsk { words: string[]; kind: string; month: number; year: number }
+/** What was typed, taken apart: a kind of message, a month and a year in the reader's own words, and the words that are left. */
+export function owAsk(query: string, lang: string, kinds: Readonly<Record<string, string>> = {}): OwAsk {
   const months = owMonths(lang); let left = [...caTokens(query, lang)], kind = "", month = 0, year = 0;
   for (const [k, w] of Object.entries(kinds)) { const ws = [...caTokens(w, lang)]; if (ws.length && ws.every((x) => left.some((y) => owSame(x, y)))) { kind = k; left = left.filter((y) => !ws.some((x) => owSame(x, y))); break; } }
   left = left.filter((x) => { const m = months.get(x); if (m && !month) { month = m; return false; } if (/^20\d\d$/.test(x) && !year) { year = Number(x); return false; } return true; });
+  return { words: left, kind, month, year };
+}
+/** kinds: the reader's words for each kind of message ("photo", "voice message"). A month, a year and a kind must fit; of the other words, the messages with most of them come first, then the newest. */
+export function findInChats(msgs: readonly OwnMsg[], query: string, lang: string, zone: string, kinds: Readonly<Record<string, string>> = {}): OwnHit[] {
+  const { words: left, kind, month, year } = owAsk(query, lang, kinds);
   if (!left.length && !kind && !month && !year) return [];
   const f = new Intl.DateTimeFormat("en", { timeZone: zone, year: "numeric", month: "numeric" }), out: OwnHit[] = [];
   for (const msg of msgs) {

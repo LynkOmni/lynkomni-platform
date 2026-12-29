@@ -7,6 +7,9 @@
  *  the shared service words sd_). The host binds data-act (of:cc:...) and data-in (of:cc:...). */
 import { CHAT_WORLD } from "./chatworld.generated.js";
 import { CC_METRICS, IN_ASSISTANT, LiveInbox } from "./inboxlive.js";
+import { cfFits, findInInbox } from "./chatfind.js";
+import { CA_PAIRS, caTokens } from "./chatassist.js";
+import { owAsk } from "./chatown.js";
 import { CaPart } from "./caview.js";
 import { CHAT } from "./chat.generated.js";
 import { detailsHtml, messageHtml } from "./chatview.js";
@@ -61,7 +64,7 @@ export class CcView {
     }
     return this.E;
   }
-  private ca: CaPart | null = null; private more = ""; private originals = new Set<string>();
+  private jump = ""; private asked = false; private ca: CaPart | null = null; private more = ""; private originals = new Set<string>();
   /** The assistant that answers first (ts/src/caview.ts), on this same inbox. */
   get assistant(): CaPart {
     void this.X;
@@ -145,7 +148,7 @@ export class CcView {
     const open = X.convs.filter((c) => c.state !== "solved" && c.state !== "closed").map(row), done = X.convs.filter((c) => c.state === "solved" || c.state === "closed").map(row);
     const saved = X.savedFor(this.who).map((s) => [ccEsc(s.title), ccEsc(s.text), ccEsc(Object.keys(s.variants).join(", ")), ccEsc(String(s.uses))]);
     const add = `${this.srGrid().html(this.c.t, ccEsc, "of:cc:grid", this.srWhy)}<div class="acl-acts">${this.btn("addsaved", "acl_save", "primary")}</div>`;   // several saved replies at once, typed or pasted
-    return `${this.top("cht_inbox")}${this.open ? this.console(this.open) : ""}${this.section("cc_conversations", open.length ? this.table(head, open) : this.none())}${done.length ? this.section("cc_state_solved", this.table(head, done)) : ""}${this.section("sd_saved", (saved.length ? this.table(["sd_col_title", "sd_col_text", "cc_col_languages", "cc_col_uses"], saved, [3]) : this.none()) + add, "cc_saved_rule")}`;
+    return `${this.top("cht_inbox")}${this.open ? this.console(this.open) : ""}${this.finder()}${this.section("cc_conversations", open.length ? this.table(head, open) : this.none())}${done.length ? this.section("cc_state_solved", this.table(head, done)) : ""}${this.section("sd_saved", (saved.length ? this.table(["sd_col_title", "sd_col_text", "cc_col_languages", "cc_col_uses"], saved, [3]) : this.none()) + add, "cc_saved_rule")}`;
   }
   /** Saved replies are added several at once in the shared editable table (typed or pasted from a spreadsheet); each row is
    *  checked by the inbox's own rules on Save and a row with a problem stays with its reason. */
@@ -191,11 +194,27 @@ export class CcView {
     const ps = this.X.pins.get(conv) ?? []; if (!ps.length) return "";
     return `<div class="of-sample cc-pins"><div><strong>${ccEsc(this.t("cc_pinned"))}</strong>${ps.map((p) => { const m = this.X.of(conv).find((x) => x.id === p.msg)!; return `<p><bdi>${ccEsc(m.text)}</bdi><br><small>${ccEsc(this.who2(p.by))} · ${ccEsc(ccHhmm(p.at))}</small></p><div class="acl-acts">${this.btn(`unpin:${p.msg}`, "cc_unpin", "link")}</div>`; }).join("")}</div></div>`;
   }
+  /** Find a chat: words, a customer, a month, a channel, a state. A result opens the chat at the message. */
+  private finder(): string {
+    const f = this.f, X = this.X, lang = this.c.lang?.() ?? "en", q = (f["find"] ?? "").trim(), any = q || f["findch"] || f["findst"];
+    const form = `<div class="acl-form">${this.field("ccFind", "find", "cw_search", "cw_search_eg")}${this.select("ccFindCh", "findch", "sd_col_channel", [["", this.t("cc_any")], ...this.chans()])}${this.select("ccFindSt", "findst", "of_col_state", [["", this.t("cc_any")], ...(["open", "pending", "on_hold", "solved", "closed"] as const).map((s) => [s, this.t(`cc_state_${s}`)] as [string, string])])}</div><div class="acl-acts">${this.btn("find", "sk_find_go", "primary")}${this.asked ? this.btn("findoff", "cc_find_off") : ""}</div>`;
+    let out = "";
+    if (this.asked && any) {
+      const w = owAsk(q, lang), all = findInInbox(X, this.who, { ...w, channel: f["findch"] ?? "", state: f["findst"] ?? "", lang }, (o) => this.orgName(o)), most = CHAT_WORLD.team.find.max, pairs = CA_PAIRS.test(lang), day = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+      const line = (text: string): string => {                                  // the words that were asked for stand out, and a long message starts near the first of them
+        const ps = text.split(/(\s+)/), hit = ps.map((p) => !pairs && [...caTokens(p, lang)].some((x) => w.words.some((y) => cfFits(y, x, false)))), first = Math.max(0, hit.indexOf(true) - 8), part = ps.slice(first, first + 40);
+        return `${first ? "… " : ""}${part.map((p, i) => hit[first + i] ? `<mark>${ccEsc(p)}</mark>` : ccEsc(pairs ? p.slice(0, 160) : p)).join("")}${first + 40 < ps.length ? " …" : ""}`;
+      };
+      out = all.length ? `<ul class="of-list cc-found" role="list">${all.slice(0, most).map((h) => { const c = X.conv(h.conv)!, m = X.staffView(h.conv).find((x) => x.id === h.msg)!; return `<li><p><strong><bdi>${ccEsc(this.orgName(c.org))}</bdi></strong> · ${ccEsc(this.t(`sd_ch_${c.channel}`))} · ${ccEsc(this.t(`cc_state_${c.state}`))} · ${ccEsc(day.format(new Date(h.at * 60_000)))}</p><p dir="auto">${m.kind === "note" ? `<span class="note">${ccEsc(this.t("sd_note_only_team"))}</span> ` : ""}${line(m.text)}</p>${h.n > 1 ? `<p class="note">${ccEsc(this.t("cc_find_in", { n: h.n }))}</p>` : ""}<div class="acl-acts">${this.btn(`hit:${h.conv}:${h.msg}`, "sd_open", "link")}</div></li>`; }).join("")}</ul>${all.length > most ? `<p class="note">${ccEsc(this.t("cc_find_many", { n: most }))}</p>` : ""}` : `<p class="note">${ccEsc(this.t("of_no_match"))}</p>`;
+    }
+    return this.section("cw_search", `${form}<div role="status">${out}</div>`, "cc_find_rule");
+  }
   private console(id: string): string {
     const X = this.X, c = X.conv(id); if (!c) return "";
     X.look(c.id, this.who, this.now); this.seenId = X.of(c.id).at(-1)?.id ?? "";   // what is on the screen is what the person has read
+    const here = this.jump; this.jump = "";                                   // the message a search opened the chat at, for this one drawing
     const list = X.staffView(c.id).map((m) => this.chatMsg(m)), look = this.look(), view = this.threadView(c.id, list), more = list.find((m) => m.id === this.more);
-    const msgs = `<div class="ch-msgs" role="log" aria-label="${ccEsc(this.t("cc_console"))}">${list.map((m) => messageHtml(CHAT, look, m, view)).join("")}</div>${more ? detailsHtml(CHAT, look, more, CC_CH) : ""}`;
+    const msgs = `<div class="ch-msgs" role="log" aria-label="${ccEsc(this.t("cc_console"))}">${list.map((m) => { const x = messageHtml(CHAT, look, m, view); return x && m.id === here ? `<div class="ch-here" data-ch-here data-kb-close>${x}</div>` : x; }).join("")}</div>${more ? detailsHtml(CHAT, look, more, CC_CH) : ""}`;
     const others = X.others(c.id, this.who, this.now);
     const guard = others.length ? noticeHtml(this.t, { level: "warning", text: this.t("sd_someone_else", { name: others.map((o) => this.who2(o)).join(", ") }), how: this.t("sd_someone_else_how") }) : "";
     const offer = c.offered?.to === this.who ? `${noticeHtml(this.t, { level: "info", text: this.t("cc_offered_you", { n: CCV.offer_minutes }) })}<div class="acl-acts">${this.btn("accept", "cc_accept", "primary")}${this.btn("decline", "cc_decline")}</div>` : "";
@@ -273,6 +292,9 @@ export class CcView {
     else if (k === "pin" && this.open) { const r = X.pin(this.open, parts.slice(3).join(":"), this.who, this.now, CHAT_WORLD.team.pins_max); if (!r.ok) this.note = { ok: false, text: this.t(this.whyWord(r.why ?? "")) }; }
     else if (k === "unpin" && this.open) X.unpin(this.open, parts.slice(3).join(":"));
     else if (k === "orig") { const id = parts.slice(3).join(":"); if (!this.originals.delete(id)) this.originals.add(id); }
+    else if (k === "find") this.asked = true;
+    else if (k === "findoff") { this.asked = false; for (const x of ["find", "findch", "findst"]) f[x] = ""; }
+    else if (k === "hit") { this.more = ""; this.held = false; this.open = v; this.jump = parts.slice(4).join(":"); }
     else if (k === "open") { this.more = ""; this.open = v; this.held = false; }
     else if (k === "close") this.open = "";
     else if (k === "accept") this.said(X.accept(this.open, this.who, this.now), "cc_ok_accepted");
@@ -313,7 +335,7 @@ export class CcView {
     if (k === "who") { this.who = value; this.note = null; this.held = false; return true; }
     if (k.startsWith("ca:")) return this.assistant.input(k.slice(3), value);
     if (k.startsWith("grid:")) { this.srGrid().input(k.slice(5), value); return false; }
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:saved", "f:to", "f:srstate", "f:qgroup", "f:qch", "f:qlang", "f:qfall", "f:qmode"].includes(k); }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:saved", "f:findch", "f:findst", "f:to", "f:srstate", "f:qgroup", "f:qch", "f:qlang", "f:qfall", "f:qmode"].includes(k); }
     return false;
   }
 }

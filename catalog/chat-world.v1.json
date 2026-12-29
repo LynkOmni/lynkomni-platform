@@ -566,6 +566,12 @@
   "call_break_minutes": 30,
   "voicemail_seconds": 180,
   "pins_max": 3,
+  "find": {
+   "max": 50,
+   "begin": 2,
+   "scan_max": 5000,
+   "rule": "The team finds any chat by a word, the start of a word, the customer, a month, a year, a channel or a state. Every word must fit the message or its customer, and each chat shows once, at the message that fits best. Only someone who works for the business now may search, and what was searched is kept nowhere."
+  },
   "figures": {
    "smallest": 5,
    "most_of_100": 90,

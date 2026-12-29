@@ -14,6 +14,7 @@ import time
 
 from core import chat_jobs as J
 from core import chat_figures as F
+from core import chat_find as Q
 from core import chat_lines as L
 from core import chat_world as W
 from core import emails as E
@@ -76,6 +77,7 @@ class ChatWorld:
         create table if not exists cw_closed(business text primary key, at int);
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
         create table if not exists cw_app_stop(business text, app text, why text, at int, primary key(business, app));
+        create table if not exists cw_pin(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, at int, unique(business, ref));
         create table if not exists cw_time(sale text primary key, business text, adviser text, start int, until int);
         create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
@@ -325,6 +327,38 @@ class ChatWorld:
             if c["back"] or c["state"] in ("waiting", "ringing") or not frm <= c["at"] // 60 < to: continue           # who asked to be called back did not wait on the line
             rows.append({"person": c["who"], "at": c["at"] // 60 + offset, "channel": "phone", "lang": "", "waited": -(-((c["began"] or c["ended"]) - c["at"]) // 60), "promised": L.RULE["in_time_s"] // 60, "answered": bool(c["began"])})
         return F.figures(rows, since + offset, to + offset)
+
+    # ---- finding a chat, and the lines the team pinned -------------------------------------------------------------------------------
+    def find(s, business, person, ask, offset=0, before=None):
+        """The team's search (core/chat_find.py). ask is what the device took apart: words, month, year, channel, state, lang. Looks at the newest
+        messages first, a part at a time; older is where to go on, None once everything was looked at. Nothing of the search is kept."""
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        if ask["state"]: return {"ok": False, "why": "state"}                                                                # a chat's state is on the team's devices, not here
+        most, rows, who = Q.RULE["scan_max"], [], {}
+        got = s.db.execute("select n, conv, ref, words, at from cw_msg where business=? and n<? order by n desc limit ?", (business, before if before is not None else 1 << 62, most)).fetchall()
+        for n, conv, ref, words, at in got:
+            if conv not in who:
+                g = s._one("select contact from cw_guest where business=? and conv=?", business, conv); who[conv] = (g and g[0] and s.p.vault.get(g[0])) or ""
+            rows.append({"conv": conv, "msg": ref, "at": at + offset, "text": s.p.vault.get(words) or "", "who": who[conv], "channel": "chat", "state": ""})
+        return {"ok": True, "hits": Q.find(rows, ask)[:Q.RULE["max"]], "older": got[-1][0] if len(got) == most else None}
+
+    def pin(s, business, conv, ref, person, at):
+        """A few lines of a chat stay at the top for the team, on every device. The customer never sees them; the words are not copied."""
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        if not s._one("select 1 from cw_msg where business=? and conv=? and ref=?", business, conv, ref): return {"ok": False, "why": "conversation"}
+        if s._one("select 1 from cw_pin where business=? and ref=?", business, ref): return {"ok": True, "again": True}
+        if len(s.pins(business, conv, person)) >= W.RULES["team"]["pins_max"]: return {"ok": False, "why": "pins"}
+        with s.db: s.db.execute("insert into cw_pin(business, conv, ref, by_whom, at) values(?,?,?,?,?)", (business, conv, ref, person, at))
+        return {"ok": True}
+
+    def unpin(s, business, conv, ref, person):
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        with s.db: return {"ok": s.db.execute("delete from cw_pin where business=? and conv=? and ref=?", (business, conv, ref)).rowcount == 1}
+
+    def pins(s, business, conv, person):
+        """In the order they were pinned; a message that is gone takes its pin with it."""
+        if not s.is_staff(business, person): return []
+        return [{"msg": r, "by": b, "at": t} for r, b, t in s.db.execute("select p.ref, p.by_whom, p.at from cw_pin p join cw_msg m on m.business=p.business and m.ref=p.ref where p.business=? and p.conv=? order by p.n", (business, conv))]
 
     # ---- the month's conversations ---------------------------------------------------------------------------------------------------
     @staticmethod
