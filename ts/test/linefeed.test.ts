@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LiveArrivals } from "../src/arriveboard.js";
 import { LiveLineBook, tfAt, tfBoard, tfDays, tfEvery, tfFiles, tfProblems, tfRead, tfRealtime, tfRows, tfTrip } from "../src/linefeed.js";
+import { tfHeard } from "../src/lineheard.js";
 import type { TfBook, TfLive } from "../src/linefeed.js";
 import { zip } from "../src/outputs.js";
 import { stUnzip } from "../src/statements.js";
@@ -92,4 +93,12 @@ test("the cloud's copy and this one say the same", () => {
   for (const [k, x] of Object.entries(V.books)) assert.deepEqual(tfProblems(x.book), x.problems, k);
   const good = V.books["good"]!.book; assert.deepEqual(tfDays(good.services[0]!), V.days); for (const [d, s, z, t] of V.at) assert.equal(tfAt(d, s, z), t, `${d} ${z}`);
   assert.deepEqual(tfFiles(good, "2026-12-01-3"), V.files); assert.equal(Buffer.from(tfRealtime(good, V.live.runs, V.live.now, V.live.fresh_s)).toString("hex"), V.live.hex);
+});
+
+test("what the boards heard goes to map apps, in any order and only the newest word", () => {
+  const S = tfAt("2026-12-02", 0, "Europe/Paris"), now = S + 8 * H + 7 * M, id = (run: string, call: number, way: "in" | "out"): string => tfTrip(run, "2026-12-02", call, way), f = (n: number, trip: string, what: "expected" | "here" | "not_here" | "left" | "cancelled" | "not_cancelled", at: number, time?: number, by: "motion" | "staff" = "motion") => ({ id: `f${n}`, trip, what, at: at * 1000, by, ...(time === undefined ? {} : { time: time * 1000 }) });
+  const facts = [f(1, id("r1", 0, "out"), "left", S + 8 * H + 60), f(2, id("r1", 1, "in"), "expected", now - 200, S + 8 * H + 5 * M), f(3, id("r1", 1, "in"), "here", now - 60), f(4, id("r1", 1, "in"), "expected", now - 30, now + 900), f(5, id("r1", 2, "in"), "expected", now - 40, now + 300), f(6, id("night", 0, "out"), "cancelled", now - 5_000), f(7, id("night", 0, "out"), "not_cancelled", now - 4_000), f(8, "another board's trip", "here", now), f(9, id("r1", 2, "in"), "expected", now + 50, now)];
+  const want = [{ run: "r1", day: "2026-12-02", heard: now - 40, calls: [{ call: 0, leave: S + 8 * H + 60 }, { call: 1, arrive: now - 60 }, { call: 2, arrive: now + 300 }] }];      // the guess after it was here is not taken, nor a word from the future
+  assert.deepEqual(tfHeard(facts, now), want); assert.deepEqual(tfHeard([...facts].reverse(), now), want);
+  assert.deepEqual(tfHeard([f(1, id("night", 0, "out"), "cancelled", now - 5_000), f(2, id("r1", 1, "out"), "expected", now - 5_000, now + 60, "staff"), f(3, id("spring", 0, "out"), "left", now - 50), f(4, id("spring", 0, "in"), "here", now - 60), f(5, id("spring", 0, "in"), "not_here", now - 55)], now), [{ run: "night", day: "2026-12-02", heard: now - 5_000, off: true }, { run: "r1", day: "2026-12-02", heard: now, calls: [{ call: 1, leave: now + 60 }] }, { run: "spring", day: "2026-12-02", heard: now - 50, calls: [{ call: 0, leave: now - 50 }] }]);
 });
