@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "製作廣告草稿",
   "qy_ad_need": "還沒有資料。請在「設定」頁面匯入帶有點擊價格的詞清單，並輸入每 100 次搜尋帶來多少次點擊。",
@@ -483,6 +483,8 @@
   "qy_paste_first": "請先貼上一個頁面的程式碼。",
   "qy_people": "可以開啟 {me} 的人",
   "qy_people_sub": "擁有者和經理核准修正，員工研究並撰寫草稿，其他人僅可檢視。角色在您的企業設定中變更，一次適用於所有服務。",
+  "qy_pg": "關於一個頁面的一切",
+  "qy_pg_words": "透過這些詞找到",
   "qy_places": "您在結果中的位置",
   "qy_places_sub": "來自您自己連接的 Google 資料。其他人看不到。",
   "qy_plain": "關鍵詞與搜尋排名研究",

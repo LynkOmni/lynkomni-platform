@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Anzeigenentwurf erstellen",
   "qy_ad_need": "Noch keine Daten. Laden Sie auf der Seite Einrichten eine Wortliste mit Klickpreisen und geben Sie ein, wie viele von 100 Suchen einen Klick bringen.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Fügen Sie zuerst den Code einer Seite ein.",
   "qy_people": "Wer {me} öffnen darf",
   "qy_people_sub": "Inhaber und vorgesetzte Personen genehmigen Korrekturen, Mitarbeitende recherchieren und schreiben Entwürfe, andere sehen nur zu. Rollen ändern Sie in den Einstellungen Ihres Unternehmens, einmal für alle Dienste.",
+  "qy_pg": "Alles über eine Seite",
+  "qy_pg_words": "Gefunden mit diesen Wörtern",
   "qy_places": "Ihr Platz in den Suchergebnissen",
   "qy_places_sub": "Aus Ihren eigenen verbundenen Google-Zahlen. Niemand sonst sieht sie.",
   "qy_plain": "Suchwörter und Platzierungen erforschen",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Utwórz szkic reklamy",
   "qy_ad_need": "Nie ma jeszcze danych. Na stronie „Ustawienia” dodaj listę słów z cenami kliknięć i wpisz, ile ze 100 wyszukiwań daje kliknięcie.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Najpierw wklej kod strony.",
   "qy_people": "Kto może otwierać {me}",
   "qy_people_sub": "Właściciele i przełożeni zatwierdzają poprawki, pracownicy badają i piszą szkice, pozostali tylko oglądają. Role zmienia się w ustawieniach firmy, raz dla wszystkich usług.",
+  "qy_pg": "Wszystko o jednej stronie",
+  "qy_pg_words": "Znajdowana po tych słowach",
   "qy_places": "Twoje miejsce w wynikach",
   "qy_places_sub": "Z Twoich własnych połączonych danych Google. Nikt inny ich nie widzi.",
   "qy_plain": "Badanie słów kluczowych i pozycji",

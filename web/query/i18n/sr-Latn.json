@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Napravi nacrt oglasa",
   "qy_ad_need": "Još nema podataka. Na stranici „Podešavanje” unesite listu reči s cenama klikova i upišite koliko od 100 pretraga donosi klik.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Prvo nalepite kod stranice.",
   "qy_people": "Ko može da otvori {me}",
   "qy_people_sub": "Vlasnici i menadžeri odobravaju ispravke, osoblje istražuje i piše nacrte, ostali samo gledaju. Uloge se menjaju u podešavanjima vaše firme, jednom za sve usluge.",
+  "qy_pg": "Sve o jednoj stranici",
+  "qy_pg_words": "Pronalazi se po ovim rečima",
   "qy_places": "Vaše mesto u rezultatima",
   "qy_places_sub": "Iz vaših sopstvenih povezanih Google brojki. Niko drugi ih ne vidi.",
   "qy_plain": "Istraživanje ključnih reči i pozicija",

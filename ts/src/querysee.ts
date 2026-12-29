@@ -30,8 +30,10 @@ export function qyLabelTrail(label: string, words: readonly string[], h: QyHist 
 }
 
 /** One line of many looked at together (services/query_see.py table). `other` is an address of another website, `no` is no word. */
-export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string; kind: "page"; path: string; /** null: not read yet. */ status: number | null; hops: number; hidden: boolean; title: string; visits: number | null; before: number | null; fix: number | null; shows: number | null; clicks: number | null }
+export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string; kind: "page"; path: string; /** null: not read yet. */ status: number | null; hops: number; hidden: boolean; title: string; visits: number | null; before: number | null; fix: number | null; shows: number | null; clicks: number | null; /** Only when this page is asked for alone. */ more?: QyPageAll }
   | { line: string; kind: "word"; word: string; figs: QyFigure[]; now: number | null; before: number | null; shows: number | null; clicks: number | null };
+/** Everything known about one page (services/query_see.py _page); null: not known. */
+export interface QyPageAll { desc: string; links: number | null; taps: number | null; share: QyShared | null; words: { word: string; shows: number; clicks: number; place_x10: number | null }[] | null; sources: [source: string, visits: number][]; found: { id: string; level: string; page: string; count: number; group: string; type?: string; part?: string }[]; changes: { day: string; what: string; was: string; now: string }[]; rules: { how: string; words: string }[]; named: string[]; outside: number | null }
 /** Two ways to more visits without a new page (services/query_desk.py chances): own pages that compete for one word, and words shown often but seldom clicked. */
 export interface QyChances { clash: { word: string; shows: number; pages: { path: string; shows: number; clicks: number }[] }[]; seldom: { word: string; path: string | null; place_x10: number; shows: number; rate_bp: number; usual_bp: number; missed: number }[] }
 /** How the own pages hang together (services/query_check.py web): pages by taps from the start (null: no way there), and a few of each kind. */

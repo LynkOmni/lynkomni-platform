@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Make an ad draft",
   "qy_ad_need": "No data yet. Bring in a word list with click prices on the Set up page, and type how many of 100 searches bring a click.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Paste a page's code first.",
   "qy_people": "People who can open {me}",
   "qy_people_sub": "Owners and managers approve fixes, staff research and write drafts, others only look. Roles are changed in your business settings, once for every service.",
+  "qy_pg": "Everything about one page",
+  "qy_pg_words": "Found for these words",
   "qy_places": "Your place in search results",
   "qy_places_sub": "From your own connected Google figures. Nobody else sees them.",
   "qy_plain": "Keyword & search ranking research",

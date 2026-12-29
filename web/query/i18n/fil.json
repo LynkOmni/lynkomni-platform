@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Gumawa ng draft ng ad",
   "qy_ad_need": "Wala pang data. Sa pahinang “Pag-set up”, magpasok ng listahan ng salita na may presyo ng click, at i-type kung ilan sa 100 paghahanap ang may click.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "I-paste muna ang code ng isang pahina.",
   "qy_people": "Mga taong puwedeng magbukas ng {me}",
   "qy_people_sub": "Nag-aapruba ng pag-aayos ang mga may-ari at manager, nananaliksik at sumusulat ng draft ang staff, tumitingin lang ang iba. Binabago ang mga tungkulin sa settings ng negosyo mo, minsan para sa lahat ng serbisyo.",
+  "qy_pg": "Lahat tungkol sa isang pahina",
+  "qy_pg_words": "Nahahanap sa mga salitang ito",
   "qy_places": "Ang puwesto mo sa mga resulta",
   "qy_places_sub": "Mula sa sarili mong nakakonektang numero sa Google. Walang ibang nakakakita nito.",
   "qy_plain": "Pananaliksik sa keyword at ranggo sa paghahanap",

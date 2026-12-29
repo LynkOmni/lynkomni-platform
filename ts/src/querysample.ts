@@ -5,7 +5,7 @@ import type { QyFinding, QyPage } from "./querycheck.js";
 import { LiveQuery } from "./querylive.js";
 import type { QyLink, QyOwnRow, QySeenRival } from "./queryown.js";
 import type { QyOpenWeb } from "./queryhist.js";
-import type { QySiteRow, QyChances, QyTableRow, QyWeb } from "./querysee.js";
+import type { QySiteRow, QyChances, QyPageAll, QyTableRow, QyWeb } from "./querysee.js";
 import type { QyOldPage, QyThing } from "./querycontent.js";
 import { qySpeedLevel } from "./querysite.js";
 import type { QyListing, QyMoveRow, QySpeedAt, QySpeedRow } from "./querysite.js";
@@ -93,11 +93,14 @@ export function qsWorld(now: number): QsWorld {
 /** Many pages or words together on the sample, as services/query_see.py table answers them for a real business. */
 export function qsTable(w: QsWorld, lines: readonly string[]): QyTableRow[] {
   const day = (n: number): string => new Date(Date.parse(w.today) - n * 86_400_000).toISOString().slice(0, 10), now = w.live.visitsOf(w.site, "page", day(27)), all = w.live.visitsOf(w.site, "page", day(55));
+  const l = lines.map((x) => x.trim()).filter(Boolean), alone = new Set(l).size === 1;
+  const more = (path: string, page: string): QyPageAll => { const W = w.web, r = [...(W?.top ?? []), ...(W?.far ?? []), ...(W?.alone ?? [])].find((x) => x.path === path), s = W?.share.rows.find((x) => x.path === path) ?? null, ch = w.own_changes.flatMap((x) => x.pages.filter((p) => p.address === page).map((p) => ({ day: x.day, what: x.what, was: p.was, now: p.now })));
+    return { desc: "", links: r?.links ?? null, taps: r?.taps ?? null, share: s, words: [...w.chances.clash.flatMap((x) => x.pages.filter((p) => p.path === path).map((p) => ({ word: x.word, shows: p.shows, clicks: p.clicks, place_x10: w.words.find((y) => y.word === x.word)?.now || null }))), ...w.chances.seldom.filter((x) => x.path === path).map((x) => ({ word: x.word, shows: x.shows, clicks: Math.round((x.shows * x.rate_bp) / 10_000), place_x10: x.place_x10 }))], sources: path === "/" ? [["search", 402], ["direct", 96], ["social", 44]] : [["search", now[path] ?? 0]], found: w.findings.filter((f) => f.page === page && !w.live.isAside(w.site, f.id, f.page)).slice(0, 50), changes: ch, rules: w.live.rules(w.site).filter((x) => x.shown.includes(path)).map(({ how, words }) => ({ how, words })), named: w.inside.filter((x) => x.to === page).map((x) => new URL(x.from).pathname), outside: null }; };
   return [...new Set(lines.map((x) => x.trim().replace(/\s+/g, " ")).filter(Boolean))].map((line): QyTableRow => {
     if (!line.includes(" ") && /[./]/.test(line)) {
       let u: URL; try { u = new URL(line.startsWith("/") ? QS_SITE + line : line.includes("://") ? line : `https://${line}`); } catch { return { line, kind: "other" }; }
       if (u.hostname.replace(/^www\./, "") !== w.site) return { line, kind: "other" }; const path = u.pathname, p = w.pages.find((y) => new URL(y.address).pathname === path), n = now[path] ?? 0, old = w.old.find((y) => new URL(y.address).pathname === path);
-      return { line, kind: "page", path, status: p?.status ?? null, hops: p?.hops ?? 0, hidden: !!p?.hidden, title: p?.title ?? "", visits: n, before: Object.keys(all).every((k) => all[k] === now[k]) ? null : (all[path] ?? 0) - n, fix: p ? w.findings.filter((f) => f.page === p.address && !w.live.isAside(w.site, f.id, f.page)).length : null, shows: old?.shows ?? 0, clicks: old?.clicks ?? 0 };
+      return { line, kind: "page", path, status: p?.status ?? null, hops: p?.hops ?? 0, hidden: !!p?.hidden, title: p?.title ?? "", visits: n, before: Object.keys(all).every((k) => all[k] === now[k]) ? null : (all[path] ?? 0) - n, fix: p ? w.findings.filter((f) => f.page === p.address && !w.live.isAside(w.site, f.id, f.page)).length : null, shows: old?.shows ?? 0, clicks: old?.clicks ?? 0, ...(alone && p ? { more: more(path, p.address) } : {}) };
     }
     const word = qyNorm(line), x = w.words.find((y) => y.word === word); return word ? { line, kind: "word", word, figs: x?.figs ?? [], now: x?.now || null, before: x?.before || null, shows: null, clicks: null } : { line, kind: "no" };
   });

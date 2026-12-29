@@ -159,7 +159,24 @@ class QuerySee:
             else:
                 w = norm(x); g = one("select sum(shows), sum(clicks) from qy_place where owner=? and site=? and word=? and day>?", owner, site, w, day(28))
                 out.append({"line": x, "kind": "word", "word": w, "figs": s.q.keep.figures(owner, w), "now": s.q.keep._place(owner, site, w), "before": s.q.keep._place(owner, site, w, day(28)), "shows": g[0], "clicks": g[1]})
+        if len(out) == 1 and out[0]["kind"] == "page" and out[0]["status"] is not None: out[0]["more"] = s._page(owner, site, at, path, day, shown)
         return out
+
+    def _page(s, owner, site, address, path, day, shown):
+        """Everything known about one page, when it is asked for alone (catalog "table")."""
+        many = lambda sql, *a: s.db.execute(sql, a).fetchall(); me = (owner, site); T = Q.REG["table"]
+        w = many("select title, about, own_title, own_about, picture, links, taps from qy_web where owner=? and site=? and address=?", *me, address)
+        words = many("select word, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and page=? and day between ? and ? group by word order by 3 desc, 2 desc, 1 limit ?", *me, address, day(27), day(0), T["words"])
+        own = many("select distinct 1 from qy_linklist where owner=? and site=? and of=''", *me); out = many("select address from qy_link where owner=? and site=? and of='' and target=? and last_day=(select day from qy_linklist where owner=? and site=? and of='')", *me, address, *me)
+        return {"desc": w[0][1] if w else "", "links": w[0][5] if w else None, "taps": w[0][6] if w else None,
+                "share": {"path": path, "title": w[0][2] or w[0][0], "text": w[0][3] or w[0][1], "own_title": bool(w[0][2]), "own_text": bool(w[0][3]), "picture": w[0][4], "visits": 0, "same": many("select count(*) from qy_web where owner=? and site=? and picture=?", *me, w[0][4])[0][0] if w[0][4] else 0} if w else None,
+                "words": [{"word": a, "shows": b, "clicks": c, "place_x10": s.q.keep._place(owner, site, a)} for a, b, c in words] if shown else None,
+                "sources": [list(r) for r in many("select source, sum(visits) from qy_visit where owner=? and site=? and page=? and day between ? and ? group by source having sum(visits)>0 order by 2 desc, 1", *me, path, day(27), day(0))],
+                "found": [f for a, in many("select about from qy_found where owner=? and site=? and page=? and state='open' order by place, id limit ?", *me, address, T["found"]) if "id" in (f := json.loads(a))],
+                "changes": [dict(zip(("day", "what", "was", "now"), r)) for r in many("select day, what, was, now from qy_own where owner=? and site=? and address=? order by id desc limit ?", *me, address, T["changes"])],
+                "rules": [dict(zip(("how", "words"), r)) for r in many("select r.how, r.words from qy_rulehit h join qy_rule r on r.id=h.rule where h.owner=? and h.site=? and h.address=? and h.broken=1 order by r.id", *me, address)],
+                "named": [urllib.parse.urlsplit(a).path or "/" for a, in many("select address from qy_inside where owner=? and site=? and target=? order by address limit ?", *me, address, T["changes"])],
+                "outside": len({s.q.host_of(a) for a, in out}) if own else None}
 
     def page_list(s, owner, site):
         """The page list search engines read (sitemap), when a website has more pages than its screen shows. The same as qySiteList in ts/src/querysee.ts."""

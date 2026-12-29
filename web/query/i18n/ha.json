@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Yi daftarin talla",
   "qy_ad_need": "Babu bayanai tukuna. A shafin “Saitawa”, shigo da jerin kalmomi masu farashin dannawa, ka rubuta nawa cikin bincike 100 suke kawo dannawa.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Da farko liƙa lambar wani shafi.",
   "qy_people": "Mutanen da za su iya buɗe {me}",
   "qy_people_sub": "Masu shi da manajoji suna amincewa da gyara, ma'aikata suna bincike da rubuta daftari, sauran suna kallo kawai. Ana canza matsayin mutane a saitunan kasuwancinka, sau ɗaya don duk ayyuka.",
+  "qy_pg": "Komai game da shafi ɗaya",
+  "qy_pg_words": "Ana samunsa da waɗannan kalmomi",
   "qy_places": "Matsayinka a sakamako",
   "qy_places_sub": "Daga alkaluman Google ɗinka da ka haɗa. Babu wani da yake ganinsu.",
   "qy_plain": "Binciken manyan kalmomi da matsayi a bincike",

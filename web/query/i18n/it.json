@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Crea una bozza di annuncio",
   "qy_ad_need": "Ancora nessun dato. Nella pagina di configurazione porti un elenco di parole con i prezzi dei clic e scriva quante ricerche su 100 portano un clic.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Incolli prima il codice di una pagina.",
   "qy_people": "Chi può aprire {me}",
   "qy_people_sub": "Titolari e responsabili approvano le correzioni, il personale fa ricerche e scrive bozze, gli altri guardano soltanto. I ruoli si cambiano nelle impostazioni della Sua attività, una volta per tutti i servizi.",
+  "qy_pg": "Tutto su una pagina",
+  "qy_pg_words": "Trovata con queste parole",
   "qy_places": "Il Suo posto nei risultati",
   "qy_places_sub": "Dai Suoi dati Google collegati. Nessun altro li vede.",
   "qy_plain": "Ricerca di parole chiave e posizioni",

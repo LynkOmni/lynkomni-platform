@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Hacer un borrador de anuncio",
   "qy_ad_need": "Aún no hay datos. En la página de configuración, traiga una lista de palabras con precios por clic y escriba cuántas de 100 búsquedas dan un clic.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Pegue primero el código de una página.",
   "qy_people": "Quién puede abrir {me}",
   "qy_people_sub": "Los propietarios y responsables aprueban arreglos, el personal investiga y escribe borradores, los demás solo miran. Los roles se cambian en los ajustes de su negocio, una vez para todos los servicios.",
+  "qy_pg": "Todo sobre una página",
+  "qy_pg_words": "Se encuentra con estas palabras",
   "qy_places": "Su puesto en los resultados",
   "qy_places_sub": "De sus propias cifras de Google conectadas. Nadie más las ve.",
   "qy_plain": "Investigación de palabras clave y posiciones",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Een advertentieconcept maken",
   "qy_ad_need": "Nog geen gegevens. Breng op de pagina ‘Instellen’ een woordenlijst met klikprijzen in en typ hoeveel van de 100 zoekopdrachten een klik opleveren.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Plak eerst de code van een pagina.",
   "qy_people": "Wie {me} kan openen",
   "qy_people_sub": "Eigenaren en leidinggevenden keuren verbeteringen goed, medewerkers onderzoeken en schrijven concepten, anderen kijken alleen. Rollen wijzigt u in de instellingen van uw bedrijf, één keer voor alle diensten.",
+  "qy_pg": "Alles over één pagina",
+  "qy_pg_words": "Gevonden met deze woorden",
   "qy_places": "Uw plaats in de zoekresultaten",
   "qy_places_sub": "Uit uw eigen gekoppelde Google-cijfers. Niemand anders ziet ze.",
   "qy_plain": "Onderzoek naar zoekwoorden en posities",

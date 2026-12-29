@@ -351,3 +351,8 @@ test("competing pages and words seldom clicked stand on Rankings with their figu
   if (w.live.hasTasks) { v.act("clashtask:0"); assert.ok(w.live.tasked("clash|bread kigali")); assert.ok(!v.draw().includes('data-qy="clashtask:0"')); } v.who = "Lina"; assert.doesNotMatch(v.draw(), /data-qy="(asktitle|clashtask)/); v.who = "Ama";
   w.chances = { clash: [], seldom: [] }; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_kb"]!));
 });
+test("everything about one page: from the page Website, in one place, with its words, faults, changes and look; also in the file", () => {
+  const { v } = make(); v.page = "site"; assert.ok(v.draw().includes(W["qy_pg"]!)); v.f["onepage"] = "/order"; v.act("onepage"); assert.equal(v.page, "tools"); const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr"));
+  for (const x of [W["qy_pg_words"]!, "bread kigali", W["qy_wb_taps"]!.replace("{n}", "1"), W["qy_rc_desc_changed"]!]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); }
+  v.f["tbin"] = "/order\n/rye"; v.act("table"); assert.ok(!v.draw().includes(W["qy_pg_words"]!), "two pages stand side by side, without the rest"); v.f["onepage"] = "/nowhere"; v.page = "site"; v.act("onepage"); assert.equal(v.f["tbin"], "/");
+});

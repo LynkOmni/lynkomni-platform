@@ -3482,6 +3482,9 @@
   "rule": "How the business's own pages hang together, from the last website check: how many taps each is from the start page, which pages are linked most, which are far away, and which no page links to. The most visited come first, because they lose most."
  },
  "table": {
+  "words": 10,
+  "found": 50,
+  "changes": 10,
   "lines": 1000,
   "letters": 2048,
   "rule": "Many pages or words of the business's own website looked at together: a person lists them, and the cloud answers each line in its order from what it already knows. Nothing new is read for it, and a line that is not of this website says so."

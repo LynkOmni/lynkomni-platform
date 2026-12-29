@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Fai se tusitusiga muamua o le faʻasalalauga",
   "qy_ad_need": "E leʻi i ai ni faʻamaumauga. I le itulau “Seti”, aumai se lisi o upu ma tau o kiliki, ma taina pe fia mai suʻesuʻega e 100 e maua ai se kiliki.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Faʻapipiʻi muamua le code o se itulau.",
   "qy_people": "O ai e mafai ona tatala {me}",
   "qy_people_sub": "E faʻamaonia e pule ma pule faʻatonu faʻaleleiga, e suʻesuʻe ma tusi e le aufaigaluega tusitusiga muamua, a o isi e naʻo le matamata. E sui matafaioi i faʻatulagaga o lau pisinisi, faʻatasi mo auaunaga uma.",
+  "qy_pg": "Mea uma e uiga i le itulau e tasi",
+  "qy_pg_words": "E maua i nei upu",
   "qy_places": "Lou tulaga i iʻuga",
   "qy_places_sub": "Mai au lava numera Google, pe a uma ona e faʻafesoʻotaʻi. E leai se isi e vaʻai i ai.",
   "qy_plain": "Suʻesuʻega o upu autu ma tulaga i suʻesuʻega",

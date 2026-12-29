@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Ẹ ṣe àkọsílẹ̀ àkọ́kọ́ ìpolówó",
   "qy_ad_need": "Kò tíì sí détà. Lórí ojú ìwé “Ìṣètò”, ẹ mú àkójọ ọ̀rọ̀ tó ní iye owó títẹ wọlé, kí ẹ sì kọ iye ìwádìí nínú 100 tó ń mú títẹ wá.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Ẹ kọ́kọ́ lẹ kóòdù ojú ìwé kan.",
   "qy_people": "Àwọn tó lè ṣí {me}",
   "qy_people_sub": "Àwọn olùní àti alákòóso ń fọwọ́ sí àtúnṣe, òṣìṣẹ́ ń ṣe ìwádìí wọ́n sì ń kọ àkọsílẹ̀ àkọ́kọ́, àwọn yòókù ń wò nìkan. Inú ètò òwò yín ni a ti ń yí ipa padà, lẹ́ẹ̀kan fún gbogbo iṣẹ́.",
+  "qy_pg": "Ohun gbogbo nípa ojú ìwé kan",
+  "qy_pg_words": "A máa ń rí i pẹ̀lú àwọn ọ̀rọ̀ yìí",
   "qy_places": "Ipò yín nínú àbájáde",
   "qy_places_sub": "Láti inú nọ́ńbà Google tiyín tí ẹ so pọ̀. Kò sí ẹlòmíràn tó ń rí i.",
   "qy_plain": "Ìwádìí ọ̀rọ̀ pàtàkì àti ipò nínú ìwádìí",

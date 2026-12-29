@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Hirdetéspiszkozat készítése",
   "qy_ad_need": "Még nincs adat. A „Beállítás” oldalon hozzon be egy szólistát kattintási árakkal, és írja be, 100 keresésből hány hoz kattintást.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Előbb illessze be egy oldal kódját.",
   "qy_people": "Kik nyithatják meg a {me} szolgáltatást",
   "qy_people_sub": "A tulajdonosok és vezetők hagyják jóvá a javításokat, a munkatársak kutatnak és piszkozatot írnak, mások csak nézik. A szerepek a vállalkozás beállításaiban módosíthatók, egyszer minden szolgáltatáshoz.",
+  "qy_pg": "Minden egy oldalról",
+  "qy_pg_words": "Ezekkel a szavakkal találják meg",
   "qy_places": "Az Ön helye a keresési találatok között",
   "qy_places_sub": "A saját összekapcsolt Google-számaiból. Senki más nem látja őket.",
   "qy_plain": "Kulcsszavak és helyezések kutatása",

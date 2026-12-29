@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Lag et annonseutkast",
   "qy_ad_need": "Ingen data ennå. Hent inn en ordliste med klikkpriser på siden «Oppsett», og skriv hvor mange av 100 søk som gir et klikk.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Lim inn koden til en side først.",
   "qy_people": "Hvem som kan åpne {me}",
   "qy_people_sub": "Eiere og ledere godkjenner rettelser, ansatte undersøker og skriver utkast, andre bare ser. Roller endres i innstillingene for bedriften din, én gang for alle tjenester.",
+  "qy_pg": "Alt om én side",
+  "qy_pg_words": "Finnes med disse ordene",
   "qy_places": "Plassen din i søkeresultatene",
   "qy_places_sub": "Fra dine egne tilkoblede Google-tall. Ingen andre ser dem.",
   "qy_plain": "Undersøk søkeord og plasseringer",

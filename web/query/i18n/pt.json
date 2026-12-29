@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Fazer um rascunho de anúncio",
   "qy_ad_need": "Ainda não há dados. Na página de configuração, traga uma lista de palavras com preços por clique e escreva quantas de 100 pesquisas dão um clique.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Cole primeiro o código de uma página.",
   "qy_people": "Quem pode abrir o {me}",
   "qy_people_sub": "Os proprietários e os gestores aprovam correções, a equipa pesquisa e escreve rascunhos, os outros só veem. As funções mudam-se nas definições do seu negócio, uma vez para todos os serviços.",
+  "qy_pg": "Tudo sobre uma página",
+  "qy_pg_words": "Encontrada com estas palavras",
   "qy_places": "O seu lugar nos resultados",
   "qy_places_sub": "Dos seus próprios números do Google ligados. Mais ninguém os vê.",
   "qy_plain": "Pesquisa de palavras-chave e posições",

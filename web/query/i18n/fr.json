@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Créer un brouillon d’annonce",
   "qy_ad_need": "Pas encore de données. Sur la page Configuration, importez une liste de mots avec les prix des clics, et indiquez combien de recherches sur 100 donnent un clic.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Collez d’abord le code d’une page.",
   "qy_people": "Qui peut ouvrir {me}",
   "qy_people_sub": "Les propriétaires et les responsables approuvent les corrections, le personnel fait des recherches et écrit des brouillons, les autres regardent seulement. Les rôles se changent dans les réglages de votre entreprise, une fois pour tous les services.",
+  "qy_pg": "Tout sur une page",
+  "qy_pg_words": "Trouvée avec ces mots",
   "qy_places": "Votre place dans les résultats",
   "qy_places_sub": "D’après vos propres chiffres Google connectés. Personne d’autre ne les voit.",
   "qy_plain": "Recherche de mots-clés et de classement",

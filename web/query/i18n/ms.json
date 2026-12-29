@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Buat draf iklan",
   "qy_ad_need": "Belum ada data. Di halaman “Persediaan”, masukkan senarai perkataan dengan harga klik, dan taip berapa daripada 100 carian membawa klik.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Tampal kod satu halaman dahulu.",
   "qy_people": "Orang yang boleh membuka {me}",
   "qy_people_sub": "Pemilik dan pengurus meluluskan pembetulan, kakitangan menyelidik dan menulis draf, yang lain hanya melihat. Peranan diubah dalam tetapan perniagaan anda, sekali untuk semua perkhidmatan.",
+  "qy_pg": "Semua tentang satu halaman",
+  "qy_pg_words": "Ditemui dengan perkataan ini",
   "qy_places": "Kedudukan anda dalam hasil carian",
   "qy_places_sub": "Daripada angka Google anda sendiri yang disambungkan. Tiada orang lain melihatnya.",
   "qy_plain": "Penyelidikan kata kunci dan kedudukan carian",

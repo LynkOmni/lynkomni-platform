@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Anunciopa qallariy qillqanta ruway",
   "qy_ad_need": "Manaraq dato kanchu. «Allichay» p'anqapi simikunata ñit'iypa chaninniyuqta apamuy, hinaspa qillqay hayk'a maskay 100-manta ñit'iyta apamun.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Ñawpaqta p'anqap codigonta k'askachiy.",
   "qy_people": "Pikuna {me} kichayta atinku",
   "qy_people_sub": "Dueñokuna kamachiqkunapas allichaykunata arí ninku, llamk'aqkuna maskanku qillqankutaq, wakinkuna qhawankulla. Ruwanakunaqa qhatuykipa allichayninpi tikrakun, huk kutilla llapa serviciokunapaq.",
+  "qy_pg": "Huk p'anqamanta tukuy ima",
+  "qy_pg_words": "Kay simikunawan tarisqa",
   "qy_places": "Tarisqakunapi maypi kasqayki",
   "qy_places_sub": "T'inkisqayki Google yupayniykikunamanta. Manam pipas hukqa rikunchu.",
   "qy_plain": "Hatun simikunamanta maskaypi maypi kasqaykimantapas k'uskiy",

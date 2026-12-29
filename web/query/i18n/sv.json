@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Gör ett annonsutkast",
   "qy_ad_need": "Inga data än. Hämta in en ordlista med klickpriser på sidan ”Inställning” och skriv hur många av 100 sökningar som ger ett klick.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Klistra först in koden från en sida.",
   "qy_people": "Vilka som kan öppna {me}",
   "qy_people_sub": "Ägare och chefer godkänner rättningar, personalen undersöker och skriver utkast, andra tittar bara. Roller ändras i inställningarna för ditt företag, en gång för alla tjänster.",
+  "qy_pg": "Allt om en sida",
+  "qy_pg_words": "Hittas med de här orden",
   "qy_places": "Din plats i sökresultaten",
   "qy_places_sub": "Från dina egna anslutna Google-siffror. Ingen annan ser dem.",
   "qy_plain": "Forskning om sökord och placeringar",

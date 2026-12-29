@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Tengeneza rasimu ya tangazo",
   "qy_ad_need": "Bado hakuna data. Kwenye ukurasa wa “Usanidi”, leta orodha ya maneno yenye bei za mibofyo, na uandike ni mara ngapi kati ya utafutaji 100 mtu hubofya.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Bandika kwanza msimbo wa ukurasa.",
   "qy_people": "Watu wanaoweza kufungua {me}",
   "qy_people_sub": "Wamiliki na mameneja huidhinisha marekebisho, wafanyakazi hutafiti na kuandika rasimu, wengine hutazama tu. Majukumu hubadilishwa kwenye mipangilio ya biashara yako, mara moja kwa huduma zote.",
+  "qy_pg": "Kila kitu kuhusu ukurasa mmoja",
+  "qy_pg_words": "Hupatikana kwa maneno haya",
   "qy_places": "Nafasi yako kwenye matokeo",
   "qy_places_sub": "Kutoka takwimu zako za Google ulizounganisha. Hakuna mwingine anayeziona.",
   "qy_plain": "Utafiti wa maneno muhimu na nafasi za utafutaji",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "Tạo bản nháp quảng cáo",
   "qy_ad_need": "Chưa có dữ liệu. Ở trang thiết lập, hãy đưa vào danh sách từ có giá mỗi lượt nhấp, và nhập bao nhiêu trong 100 lượt tìm mang lại lượt nhấp.",
@@ -483,6 +483,8 @@
   "qy_paste_first": "Trước hết hãy dán mã của một trang.",
   "qy_people": "Những người có thể mở {me}",
   "qy_people_sub": "Chủ sở hữu và quản lý phê duyệt bản sửa, nhân viên nghiên cứu và viết bản nháp, người khác chỉ xem. Vai trò được đổi trong cài đặt doanh nghiệp của bạn, một lần cho mọi dịch vụ.",
+  "qy_pg": "Mọi thứ về một trang",
+  "qy_pg_words": "Được tìm thấy với các từ này",
   "qy_places": "Vị trí của bạn trong kết quả",
   "qy_places_sub": "Từ số liệu Google bạn đã kết nối. Không ai khác thấy được.",
   "qy_plain": "Nghiên cứu từ khóa và thứ hạng tìm kiếm",

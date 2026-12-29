@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "b076f1b4de1a33b938189a9d57f11367f95633f7a14ff02e0d79ea62ca303b78",
+ "source_sha256": "a9d63839417586777d8d17f2a461824eeefee082366b2777909b6344c5923bea",
  "texts": {
   "qy_ad_do": "制作广告草稿",
   "qy_ad_need": "还没有数据。请在设置页面导入带有点击价格的词表，并输入每 100 次搜索带来多少次点击。",
@@ -483,6 +483,8 @@
   "qy_paste_first": "请先粘贴一个页面的代码。",
   "qy_people": "可以打开 {me} 的人",
   "qy_people_sub": "所有者和经理批准修正，员工研究并撰写草稿，其他人仅可查看。角色在您的企业设置中更改，一次适用于所有服务。",
+  "qy_pg": "关于一个页面的一切",
+  "qy_pg_words": "通过这些词找到",
   "qy_places": "您在结果中的位置",
   "qy_places_sub": "来自您自己连接的 Google 数据。其他人看不到。",
   "qy_plain": "关键词与搜索排名研究",
