@@ -1,7 +1,7 @@
 /** The Emulator Panel (EMULATOR UPDATE, master blueprint section 70; build section 3A): the one place where a manager gives
  *  emulators to devices, sees every device, emulator and user live, and connects or disconnects them. The overall panel lives in
  *  the business settings (app.lynkomni.com/business/emulators); inside a service it shows that service's emulators (the service
- *  path plus /emulators); the Storefront side is the same panel under /external.
+ *  path plus /emulators); the Storefront side is the same panel under /e.
  *
  *  The rules are ts/src/emulators.ts (the port of core/emulators.py): only connected staff emulators count against the plan, a till
  *  that runs several services counts once, customer-facing screens and practice mode are free, an extra slot is the locked price in
@@ -242,10 +242,10 @@ const empPressed = (on: boolean): string => `aria-pressed="${on}"`;
 const empChip = (s: St, t: T, icon: Icon): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const emName = (id: string, t: T): string => t(`emk_em_${id.replace(".", "_")}`);
 
-/** The address this panel lives at (the overall panel, or a service's path plus /emulators; Storefront side by the /external rule). */
+/** The address this panel lives at (the overall panel, or a service's path plus /emulators; Storefront side by the /e rule). */
 export function panelPath(service: string | null, side: "internal" | "external", servicePath: (family: string) => string): string {
   const base = service ? `${servicePath(service)}/emulators` : "/business/emulators";
-  return side === "external" ? `/external${base}` : base;
+  return side === "external" ? `/e${base}` : base;
 }
 
 export function usageCard(P: EmulatorPanelDesk, L: PanelLook): string {

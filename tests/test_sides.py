@@ -1,8 +1,9 @@
-"""The two sides (BIZZ & DEVICE, owner approved 2026-11-09): the workspace keeps every path; the Storefront is /external +
+"""The two sides (BIZZ & DEVICE, owner approved 2026-11-09): the workspace keeps every path; the Storefront is /e +
 the path; every app path is classified exactly once; the side is read from the address alone; Python and TypeScript agree."""
 import json, os, subprocess, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from core import addresses as A
 from core import sides as S
 from core import usernames
 
@@ -28,8 +29,9 @@ class Addresses(unittest.TestCase):
         self.assertTrue(all(p.startswith(R["prefix"] + "/") for p in R["storefront_only"]))
 
     def test_the_prefix_is_the_only_side_word_and_never_a_service(self):
-        self.assertEqual(R["prefix"], "/external")
-        self.assertFalse(any(p.startswith("/external") and S.kind(p) in ("shared", "workspace_only") for p in ADDR["app_paths"]))
+        self.assertEqual(R["prefix"], "/e")
+        self.assertFalse(any(S.under("/e", p) and S.kind(p) in ("shared", "workspace_only") for p in ADDR["app_paths"]))
+        self.assertNotIn("retired_prefixes", R, "owner, 29 December 2026: the old prefixes are gone, not even a redirect")
 
     def test_public_storefront_pages_are_in_the_map(self):
         self.assertIn("/explore/{list}", ADDR["shop_paths"]); self.assertIn("/{username}/{list}/{LOLST}", ADDR["shop_paths"])
@@ -37,14 +39,15 @@ class Addresses(unittest.TestCase):
         self.assertEqual(R["public"]["lists"], ["products", "courses", "services", "events", "apps"])
 
     def test_side_words_are_reserved_usernames(self):
-        for w in ("external", "explore", "storefront"):
+        for w in ("external", "ext", "explore", "storefront"):
             self.assertEqual(usernames.check(w)["reason"], "reserved_word", w)
+        self.assertFalse(usernames.check("e")["ok"], "one letter is never a username, so /e is never a business")
 
 
 class Reading(unittest.TestCase):
     def test_side_from_the_address(self):
         self.assertEqual(S.side_of("/pos"), "internal")
-        self.assertEqual(S.side_of("/external/pos"), "external")
+        self.assertEqual(S.side_of("/e/pos"), "external")
         self.assertEqual(S.side_of("/externality"), "internal")
         self.assertEqual(S.side_of("shop.lynkomni.com/grace/courses/LOLST-6837-8950-1932"), "external")
         self.assertEqual(S.side_of("shop.lynkomni.com/grace/tables/4"), "internal")
@@ -52,11 +55,30 @@ class Reading(unittest.TestCase):
         self.assertEqual(S.side_of("pay.lynkomni.com/listings/LOLST-6837-8950-1932"), "external")
         self.assertEqual(S.side_of("pay.lynkomni.com/r/LORCP-2176-0474-0548"), "internal")
 
+    def test_the_old_prefixes_do_not_work(self):
+        """Owner, 29 December 2026: only /e. An address under an old prefix is no page, has no twin and leads nowhere."""
+        for old in ("/external", "/ext"):
+            for p in (old, old + "/pos", old + "/business/money"):
+                self.assertIsNone(A.redirect("app.lynkomni.com", p), p)
+                with self.assertRaises(ValueError): S.kind(p)
+                with self.assertRaises(ValueError): S.workspace_path(p)
+                with self.assertRaises(ValueError): S.storefront_path(p)
+        for p in ("/events", "/exchange", "/extra", "/externality", "/essential"):
+            self.assertEqual(S.side_of(p), "internal", p)
+
+    def test_the_two_sides_stay_apart(self):
+        """A page of one side only has no twin on the other, so /e in front of a till's or a partner's page opens nothing."""
+        for p in R["workspace_only"] + R["shared"]:
+            with self.assertRaises(ValueError): S.storefront_path(p)
+            if S.PREFIX + p in ADDR["app_paths"]: self.assertEqual(S.kind(S.PREFIX + p), "storefront_only", p)     # the same word, a page of its own
+        for p in R["storefront_only"]:
+            with self.assertRaises(ValueError): S.workspace_path(p)
+
     def test_twins_round_trip(self):
         for m in R["mirrors"]:
             self.assertEqual(S.workspace_path(S.storefront_path(m)), m)
         with self.assertRaises(ValueError): S.storefront_path("/pos/basket")
-        with self.assertRaises(ValueError): S.workspace_path("/external/support")
+        with self.assertRaises(ValueError): S.workspace_path("/e/support")
 
     def test_vectors_current(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "sides_vectors.py"), "--check"], capture_output=True, text=True)

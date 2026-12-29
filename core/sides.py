@@ -23,16 +23,27 @@ def _match(pattern, path):
     return len(a) == len(b) and all(x == y or (x.startswith("{") and x.endswith("}")) for x, y in zip(a, b))
 
 
+def under(prefix, path):
+    """True for the prefix itself and everything below it, whole words only (/e and /e/pos, never /events)."""
+    return path == prefix or path.startswith(prefix + "/")
+
+
+def cut(address):
+    """The path, and what follows it (the ? part and the # part)."""
+    at = min((i for i in (address.find("?"), address.find("#")) if i >= 0), default=len(address))
+    return address[:at], address[at:]
+
+
 def side_of(address):
-    """The side of an address: 'external' for /external... in the app and for the public Storefront pages (a seller's page,
+    """The side of an address: 'external' for /e... in the app and for the public Storefront pages (a seller's page,
     an offer, Explore, buying an offer); 'internal' for everything else. Takes a path or host + path."""
     host, path = ("", address)
     if not address.startswith("/"):
         host, _, rest = address.partition("/")
         path = "/" + rest
-    path = path.split("?", 1)[0].split("#", 1)[0] or "/"
+    path = cut(path)[0] or "/"
     if host in ("", "app.lynkomni.com"):
-        return "external" if path == PREFIX or path.startswith(PREFIX + "/") else "internal"
+        return "external" if under(PREFIX, path) else "internal"
     if host == "pay.lynkomni.com":
         return "external" if _match("/listings/{LOLST}", path) else "internal"
     if host == "shop.lynkomni.com":
@@ -48,7 +59,7 @@ def side_of(address):
 
 
 def storefront_path(workspace_path):
-    """The Storefront twin of a workspace app path (fixed format: /external + the path). Only mirrored paths have one."""
+    """The Storefront twin of a workspace app path (fixed format: /e + the path). Only mirrored paths have one."""
     if workspace_path not in RULE["mirrors"]:
         raise ValueError(f"{workspace_path} has no Storefront side (shared or workspace only)")
     return PREFIX + workspace_path
