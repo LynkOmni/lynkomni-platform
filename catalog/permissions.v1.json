@@ -4,7 +4,7 @@
  "rule": "LynkOmni asks a phone, computer or browser for access only at the moment a feature needs it, and first shows its own short card in the person's language saying why; the system's own question comes after. Saying no never stops the work: the feature offers another way. Nothing is asked when an app opens, and nothing on a protected screen. One page lists every access with its state and how to change it. Shared staff devices never ask staff: the owner or a manager decides the device's access once. Button phones have no access to ask for. Only ts/src/permissions.ts touches the browser's or phone's access questions (core/permissions.py is the reference).",
  "kinds": {
   "camera": {"query": "camera", "used_by": ["scan_codes", "take_photos", "pictures", "receipts_by_photo"], "instead": "type_code_or_choose_file", "where": ["browser", "android", "ios", "desktop"]},
-  "microphone": {"query": "microphone", "used_by": ["voice_messages", "calls", "voice_search"], "instead": "type_instead", "where": ["browser", "android", "ios", "desktop"]},
+  "microphone": {"query": "microphone", "used_by": ["calls", "voice_search"], "instead": "type_instead", "where": ["browser", "android", "ios", "desktop"]},
   "location": {"query": "geolocation", "used_by": ["nearby", "deliveries", "arrive_safe", "attendance_at_place", "work_shift"], "instead": "choose_place", "where": ["browser", "android", "ios", "desktop"]},
   "notifications": {"query": "notifications", "used_by": ["alerts", "orders", "messages"], "instead": "bell_inside", "where": ["browser", "android", "ios", "desktop"]},
   "bluetooth": {"query": null, "used_by": ["printers", "card_readers", "scales", "scanners"], "instead": "cable_or_network", "where": ["browser", "android", "ios", "desktop"]},

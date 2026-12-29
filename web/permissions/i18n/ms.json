@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Tanya sekarang",
   "pm_card_next": "Selepas itu telefon atau pelayar anda yang bertanya. Anda boleh menukarnya pada sebarang masa dalam Kebenaran.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Untuk memilih kenalan tanpa menaipnya.",
   "pm_why_files": "Untuk melampirkan dokumen dan gambar pilihan anda.",
   "pm_why_location": "Untuk menunjukkan apa yang berdekatan, mengikuti penghantaran dan berkongsi perjalanan apabila anda minta.",
-  "pm_why_microphone": "Untuk merakam mesej suara, membuat panggilan dan mencari dengan suara.",
+  "pm_why_microphone": "Untuk membuat panggilan dan mencari dengan suara.",
   "pm_why_motion": "Untuk mengikuti cara anda memusingkan telefon.",
   "pm_why_nfc": "Untuk menyentuhkan kad atau telefon bagi membayar atau mendaftar masuk.",
   "pm_why_not_allowed": "Hanya pemilik atau pengurus menukar ini.",

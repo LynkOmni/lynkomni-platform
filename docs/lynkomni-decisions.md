@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-29 | Owner: "Voice recording is not allowed in LynkChat and LynkSupport and across LynkOmni." No voice message, voice note, voicemail or call recording, on any plan or device. It wins over every earlier plan that names one. (v0.479.0) | tests/test_no_voice_recording.py, catalog/permissions.v1.json |
 | 2026-12-29 | Owner, READY TO SEND: "For submissions and all related stuffs, all mandatory conditions must be fulfilled with alerts, warning, errors attention given and what to do." (v0.478.0) | ts/src/sendcheck.ts, tests/test_no_silent_button.py |
 | 2026-12-29 | Owner, SWITCHES: "Make an on and off switch for services for LynkOmni so every service can be turned on or off depending if maintenance work is on going. Also add a master turn on or off that will service for full website maintenance. The maintenance page should be designed accordingly." (v0.477.0) | catalog/switches.v1.json, services/switches.py, ts/src/switchview.ts, ts/src/maintview.ts, web/maintenance.mjs |
 | 2026-12-29 | Owner, COPY: "Same like the eye icon style, the copy should not be a button but rather the copy icon position on the tab where applicable. Make a unique copy icon for LynkOmni." Everywhere in LynkOmni. (v0.476.0) | ts/src/copyfield.ts, tests/test_copy.py |

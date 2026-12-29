@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "지금 묻기",
   "pm_card_next": "다음으로 휴대폰이나 브라우저가 물어봅니다. 권한에서 언제든 바꿀 수 있습니다.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "연락처를 입력하지 않고 고르는 데 사용합니다.",
   "pm_why_files": "선택한 문서와 이미지를 첨부하는 데 사용합니다.",
   "pm_why_location": "주변의 것을 보여 주고, 배송을 추적하고, 요청할 때 이동을 공유하는 데 사용합니다.",
-  "pm_why_microphone": "음성 메시지 녹음, 통화, 음성 검색에 사용합니다.",
+  "pm_why_microphone": "통화와 음성 검색에 사용합니다.",
   "pm_why_motion": "휴대폰을 어떻게 돌리는지 아는 데 사용합니다.",
   "pm_why_nfc": "카드나 휴대폰을 대어 결제하거나 체크인하는 데 사용합니다.",
   "pm_why_not_allowed": "이것은 소유자나 관리자만 바꿉니다.",
