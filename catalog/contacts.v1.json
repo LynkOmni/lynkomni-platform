@@ -197,42 +197,42 @@
  ],
  "senders": [
   {
-   "address": "no-reply@notify.lynkomni.com",
+   "address": "no-reply@mail.lynkomni.com",
    "sends": "sign-in codes and security alerts only",
    "replies_to": "automatic answer pointing to /support"
   },
   {
-   "address": "receipts@notify.lynkomni.com",
+   "address": "receipts@mail.lynkomni.com",
    "sends": "receipts and counter documents (quotes, delivery notes, warranties), sent as 'Business name via LynkOmni'",
    "replies_to": "the business's own contact"
   },
   {
-   "address": "invoices@notify.lynkomni.com",
+   "address": "invoices@mail.lynkomni.com",
    "sends": "invoices, sent as 'Business name via LynkOmni'",
    "replies_to": "the business's own contact"
   },
   {
-   "address": "billing@notify.lynkomni.com",
+   "address": "billing@mail.lynkomni.com",
    "sends": "LynkOmni bills and failed payments",
    "replies_to": "billing@lynkomni.com"
   },
   {
-   "address": "notifications@notify.lynkomni.com",
+   "address": "notifications@mail.lynkomni.com",
    "sends": "account, plan, Notify me, agent and partner messages, LynkLetter (newsletter) confirmation",
    "replies_to": "support@lynkomni.com (agent messages: agents@lynkomni.com)"
   },
   {
-   "address": "bookings@notify.lynkomni.com",
+   "address": "bookings@mail.lynkomni.com",
    "sends": "tickets and booking changes",
    "replies_to": "support@lynkomni.com"
   },
   {
-   "address": "developers@notify.lynkomni.com",
+   "address": "developers@mail.lynkomni.com",
    "sends": "keys, webhooks, API notices",
    "replies_to": "developers@lynkomni.com"
   },
   {
-   "address": "status@notify.lynkomni.com",
+   "address": "status@mail.lynkomni.com",
    "sends": "incident updates to subscribers",
    "replies_to": "none: link to status.lynkomni.com"
   },
@@ -247,7 +247,7 @@
  "patterns": [
   {
    "id": "reply",
-   "address": "reply+{token}@notify.lynkomni.com",
+   "address": "reply+{token}@mail.lynkomni.com",
    "shown_on": "the Reply-To of every email about a record",
    "lands_in": "that record's conversation, support case or invoice thread",
    "reply": "in the record's own place"

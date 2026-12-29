@@ -6,7 +6,7 @@ export type Closed = "on" | "off" | "blocked" | "install" | "no" | "off_server";
 const bytes = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 export class ClosedAlerts {
   state: Closed = "no"; private key = "";
-  constructor(private ask: Ask, private root: () => HTMLElement, private t: (k: string) => string, private icon: (id: string) => string, private words: { fresh: string; vip: string }) {}
+  constructor(private ask: Ask, private root: () => HTMLElement, private t: (k: string) => string, private icon: (id: string) => string, private words: { fresh: string; vip: string; called: string; soon: string }) {}
   private static can(): boolean { return "serviceWorker" in navigator && "PushManager" in globalThis && "Notification" in globalThis; }
   /** Looks how it stands. A device that is on tells the server again, because browsers change its address now and then. */
   async look(): Promise<Closed> {

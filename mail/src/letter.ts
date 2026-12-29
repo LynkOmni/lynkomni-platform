@@ -9,17 +9,19 @@ export interface Letter {
   answers: string; refs: string[];                       // the email this one answers, and the names of the whole conversation
   /** A signature of this mailbox, "" for none, or nothing for the usual one. */ signature?: string; /** The older email under the answer. */ quote?: { text: string; html: string }; /** Words only, no styling. */ plain?: boolean;
   every?: "day" | "week" | "month";                      // sent again and again until it is called back
+  /** One of many: the link that stops it, and the words around it in the writer's language. */ stop?: { link: string; why: string; stop: string }; /** How long after it left it comes back when nobody answered. */ remind?: number; /** Asks the other side to say when it is read; they decide. */ receipt?: boolean;
+  /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };
   counted?: number; sent?: number;                       // filled in when it is sent
 }
-export type LetterState = "draft" | "waiting" | "leaving";
+export type LetterState = "draft" | "waiting" | "leaving" | "many";
 export interface LetterRow { id: string; state: LetterState; version: number; made: number; changed: number; due: number | null; later: boolean; letter: Letter }
 export interface SendLimits { day: number | null; month: number | null }
 /** going: on its way; late: that server asked us to wait, we keep trying; there: taken by the other side; refused: it will not arrive. */
-export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; hidden?: boolean; code?: number; words?: string; at?: number }
+export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; hidden?: boolean; code?: number; words?: string; at?: number; /** When they said they had read it. */ seen?: number; /** When it was taken back from them. */ back?: number }
 /** Why an email did not arrive, as one of a few reasons a person can do something about. What the other side wrote stays beside it. */
-export type Why = "nobody" | "full" | "large" | "blocked" | "late" | "other";
+export type Why = "nobody" | "full" | "large" | "blocked" | "late" | "rule" | "other";
 export function whyOf(t: { state: string; code?: number; words?: string }): Why | "" {
-  if (t.state === "there" || t.state === "going") return ""; const w = (t.words ?? "").toLowerCase(), x = /\b[45]\.(\d{1,3})\.(\d{1,3})\b/.exec(w), s = x ? `${x[1]}.${x[2]}` : ""; if (/^2\.2$|^4\.7$/.test(s) && s === "2.2" || t.code === 552 && !/size|large|big/.test(w) || /mailbox (is )?full|quota|over.?limit/.test(w)) return "full"; if (/^(3\.4|2\.3)$/.test(s) || /too (large|big)|message size|size limit/.test(w)) return "large";
+  if (t.state === "there" || t.state === "going") return ""; if ((t.words ?? "").startsWith("company_rule ")) return "rule"; const w = (t.words ?? "").toLowerCase(), x = /\b[45]\.(\d{1,3})\.(\d{1,3})\b/.exec(w), s = x ? `${x[1]}.${x[2]}` : ""; if (/^2\.2$|^4\.7$/.test(s) && s === "2.2" || t.code === 552 && !/size|large|big/.test(w) || /mailbox (is )?full|quota|over.?limit/.test(w)) return "full"; if (/^(3\.4|2\.3)$/.test(s) || /too (large|big)|message size|size limit/.test(w)) return "large";
   if (/^1\.(1|2|3|6|10)$|^0\.0$/.test(s) && !/spam|block|polic/.test(w) || /no such|unknown (user|recipient|address)|user unknown|does(n't| not) exist|not found|invalid (recipient|mailbox|address)|no mailbox|recipient rejected/.test(w)) return "nobody"; if (/^7\./.test(s) || t.code === 554 || /spam|block|polic|reputation|denied|refused|reject|dmarc|spf|dkim|suppress/.test(w)) return "blocked"; return t.state === "late" || (t.code ?? 0) >= 400 && (t.code ?? 0) < 500 ? "late" : t.code === 550 && !w ? "nobody" : "other";
 }
 export const MOST_PEOPLE = 500;
@@ -33,7 +35,7 @@ export function checkLetter(l: Letter, mine: string[]): void {
   for (const p of [...l.to, ...l.cc, ...l.bcc, ...l.replyTo]) if (!isAddress(plain(p.address))) no("address_wrong", p.address);
   const n = addressesIn(l).length; if (!n) no("nobody"); if (n > MOST_PEOPLE) no("people_too_many", String(MOST_PEOPLE));
 }
-export interface Question { ask: "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name"; address?: string; near?: string; count?: number }
+export interface Question { ask: "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number }
 /** The next time for an email that repeats: the same hour on the person's own clock, also when the clocks change, and the last day of a
  * month that is too short. */
 export function nextTime(at: number, every: "day" | "week" | "month", zone: string): number {
@@ -48,9 +50,9 @@ export function apart(a: string, b: string): number {
 }
 /** The questions a careful colleague would ask before an email goes. None of them stops anything. `fileWords` are the words for
  * "attached" in the reader's languages; `people` are those written to before, with how often. */
-export function questions(l: Letter, x: { ours: string[]; people: { address: string; went: number; name?: string }[]; fileWords?: string[]; answersFake?: boolean }): Question[] {
+export function questions(l: Letter, x: { ours: string[]; people: { address: string; went: number; name?: string }[]; fileWords?: string[]; answersFake?: boolean; /** The end of an account nobody has checked yet. */ money?: string }): Question[] {
   const out: Question[] = [], who = addressesIn(l), known = new Map(x.people.map((p) => [p.address, p.went])), own = (l.text || htmlWords(l.html)).split("\n").filter((s) => !s.trimStart().startsWith(">")).join("\n").toLocaleLowerCase();
-  if (x.answersFake) out.push({ ask: "fake_answer" });
+  if (x.answersFake) out.push({ ask: "fake_answer" }); if (x.money) out.push({ ask: "money", near: x.money });
   if (!l.subject.trim()) out.push({ ask: "subject_empty" }); if (!own.trim() && !l.files.length) out.push({ ask: "empty" });
   if (!l.files.length && (x.fileWords ?? []).some((w) => w && (/^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\s'-]+$/u.test(w) ? new RegExp(`(^|[^\\p{L}])${w}($|[^\\p{L}])`, "iu").test(own) : own.includes(w)))) out.push({ ask: "file_forgotten" });
   for (const a of who) {

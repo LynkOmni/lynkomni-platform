@@ -185,7 +185,7 @@ class Desk(unittest.TestCase):
 
     def test_reply_by_email_lands_in_the_record(self):
         addr = self.d.reply_address("m1", "LOINV-1234-5678-9012", NOON)
-        self.assertTrue(addr.startswith("reply+") and addr.endswith("@notify.lynkomni.com"))
+        self.assertTrue(addr.startswith("reply+") and addr.endswith("@mail.lynkomni.com"))
         tok = addr.split("+", 1)[1].split("@")[0]
         self.assertNotIn(tok, json.dumps(list(self.d.tokens)), "the token is kept only as a digest")
         r = self.d.reply_email(tok, "Can I pay next week?", NOON + 60)
