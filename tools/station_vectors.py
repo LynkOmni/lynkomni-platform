@@ -69,6 +69,8 @@ def build():
             t += rnd.randrange(1, 40_000); w += rnd.randrange(0, 30_000); rs.append([t, w])
         x = dict(plan=rnd.choice(["PLAN", "ONE"]), readings=rs, offset=rnd.choice([0, 3600, 20_700, -18_000]), left=rnd.choice([None, t, t + 600, t + 601, t + 9000]))
         bills.append(dict(x, out=S.charge_bill(rs, dict(PLAN=PLAN, ONE=ONE)[x["plan"]], x["offset"], x["left"])))
+    for rs in ([[1_798_500_000, 0], [1_798_500_000, 12_400]], [[1_798_500_000, 0], [1_798_507_200, 9_000], [1_798_507_200, 11_000]]):      # two readings in the same second lose nothing
+        bills.append(dict(plan="ONE", readings=rs, offset=0, left=None, out=S.charge_bill(rs, ONE, 0, None)))
     card = dict(state="on", grades=["diesel"], stations=None, days=[0, 1, 2, 3, 4], from_min=1200, to_min=300, fill=200_000, day=300_000, month=2_000_000, used_day=150_000, used_month=0, fuel=["diesel", "biodiesel"], tank=400_000)
     fleet = [dict(card=c, ask=a, out=S.fleet_why(c, a), left=S.fleet_left(c)) for c in (card, dict(card, state="lost", day=None, month=100_000, tank=None), dict(card, grades=None, days=None, from_min=None, to_min=None, fill=None, day=None, month=None, fuel=None, tank=None))
              for a in (dict(grade="diesel", station="s1", weekday=1, minute=1300, qty=100_000), dict(grade="petrol", station="s1", weekday=6, minute=299, qty=250_000), dict(grade="diesel", station="s1", weekday=1, minute=300, qty=150_001))]

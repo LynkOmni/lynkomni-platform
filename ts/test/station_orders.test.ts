@@ -36,4 +36,5 @@ test("after five wrong codes the order is held, and only its own customer may ca
   const { o } = world(), want = { kind: "gas" as const, gas: "12", count: 1, empties: 1, day: DAY }; for (const id of ["A", "B"]) { must(o.place(id, "c1", "p1", want, CODE)); must(o.answer(id, true, "max")); }
   assert.equal(o.cancel("B", "c9").why, "fu_why_order"); must(o.cancel("B", "c1")); must(o.leave("A", "V1", "dan")); assert.equal(o.deliver("A", CODE, "cy", { count: 1, empties: 1 }).why, "fu_why_role");
   for (let i = 4; i >= 0; i--) assert.equal(o.deliver("A", "111111", "dan", { count: 1, empties: 1 }).left, i); assert.equal(o.deliver("A", CODE, "dan", { count: 1, empties: 1 }).why, "fu_why_code_locked"); assert.deepEqual(o.stops("V1").map((x) => x.id), ["A"]);
+  assert.equal(o.again("A", "dan").why, "fu_why_role", "never the driver alone"); must(o.again("A", "max")); must(o.deliver("A", CODE, "dan", { count: 1, empties: 1 }));
 });

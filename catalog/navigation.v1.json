@@ -890,6 +890,7 @@
     "station-till",
     "station-tanks",
     "station-attendant",
+    "station-delivery",
     "gate-guard",
     "health-ward",
     "health-cover",
@@ -938,6 +939,7 @@
     "health-board": "A display screen showing which number goes to which room; nobody taps it.",
     "exchange-phone": "One page of the person's own money (lynkomni.com/exchange); its four tabs replace each other, every step has its own Cancel, and nothing about money stays behind for Back.",
     "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
+    "station-driver": "One page of the station (its public page); its three tabs replace each other, so there is nothing to go back to.",
     "booking-arrivals-board": "A display screen showing what starts today; nobody taps it.",
     "order-board": "A display screen showing order numbers; nobody taps it.",
     "help-page": "One page (shop.lynkomni.com/{username}/help); a ticket opens in place and has its own Back, so nothing is behind it but the browser's own Back."

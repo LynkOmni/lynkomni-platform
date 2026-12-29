@@ -153,17 +153,17 @@ def charge_bill(readings, plan, offset=0, left=None):
     if len(readings) < 2 or any(b[0] < a[0] or b[1] < a[1] for a, b in zip(readings, readings[1:])):
         raise ValueError("readings only go up")
     a, b = readings[0][0], readings[-1][0]; worked = False
-    def meter(t):
+    def meter(t):                                   # the last reading at or before the border, or on the straight line to the next one
         nonlocal worked
-        for (t0, w0), (t1, w1) in zip(readings, readings[1:]):
-            if t0 <= t <= t1:
-                if t in (t0, t1):
-                    return w1 if t == t1 else w0
-                worked = True
-                return w0 + half_up((w1 - w0) * (t - t0), t1 - t0)
-    cuts = [a, *_borders(plan["bands"], a, b, offset), b]; energy = {}
-    for x, y in zip(cuts, cuts[1:]):
-        i = _band(plan["bands"], x, offset); energy[i] = energy.get(i, 0) + meter(y) - meter(x)
+        i = max(k for k, r in enumerate(readings) if r[0] <= t); t0, w0 = readings[i]
+        if t0 == t:
+            return w0
+        worked = True; t1, w1 = readings[i + 1]
+        return w0 + half_up((w1 - w0) * (t - t0), t1 - t0)
+    cuts = [a, *_borders(plan["bands"], a, b, offset)]; energy = {}
+    at = [readings[0][1], *(meter(t) for t in cuts[1:]), readings[-1][1]]        # two readings in the same second lose nothing
+    for k, x in enumerate(cuts):
+        i = _band(plan["bands"], x, offset); energy[i] = energy.get(i, 0) + at[k + 1] - at[k]
     lines = [{"band": i, "wh": w, "amount": amount(w, plan["bands"][i]["kwh"])} for i, w in sorted(energy.items())]
     minutes = -(-(b - a) // 60); idle = max(0, (left if left is not None else b) - b - plan["idle_free_s"]); idle_min = -(-idle // 60)
     time_ = half_up(minutes * plan["minute"], 1000); idle_ = half_up(idle_min * plan["idle_minute"], 1000)

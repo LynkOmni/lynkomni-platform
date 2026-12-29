@@ -50,6 +50,7 @@
   "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
   "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
+  "station-driver": "A driver's own phone at a station: paying at the pump, charging and orders; nothing to connect or count.",
   "school-family": "LynkSchool on a guardian's own phone, in their own account.",
   "booking-page": "LynkBooking, opened by a person on their own phone.",
   "health-supply": "The desk of a medicine supplier; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
@@ -1601,6 +1602,34 @@
     "scanner",
     "card_reader"
    ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 29
+  },
+  {
+   "id": "station.delivery",
+   "service": "lynkpos",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "station-delivery",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []

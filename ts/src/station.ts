@@ -66,14 +66,14 @@ export function fuBandAt(bands: readonly FuBand[], t: number, offset: number): n
 export function fuChargeBill(readings: readonly (readonly [number, number])[], plan: FuPlan, offset = 0, left: number | null = null): FuBill {
   if (readings.length < 2 || readings.some((r, i) => i > 0 && (r[0] < readings[i - 1]![0] || r[1] < readings[i - 1]![1]))) throw new Error("readings only go up");
   const a = readings[0]![0], b = readings[readings.length - 1]![0]; let worked_out = false;
+  /** The meter at a border: the last reading at or before it, or on the straight line to the next one. */
   const meter = (t: number): number => {
-    for (let i = 1; i < readings.length; i++) { const [t0, w0] = readings[i - 1]!, [t1, w1] = readings[i]!; if (t0 <= t && t <= t1) { if (t === t1) return w1; if (t === t0) return w0; worked_out = true; return w0 + fuHalfUp(fuB(w1 - w0) * fuB(t - t0), fuB(t1 - t0)); } }
-    return 0;
+    let i = readings.length - 1; while (readings[i]![0] > t) i--; const [t0, w0] = readings[i]!; if (t0 === t) return w0; const [t1, w1] = readings[i + 1]!; worked_out = true; return w0 + fuHalfUp(fuB(w1 - w0) * fuB(t - t0), fuB(t1 - t0));
   };
   const day0 = Math.floor((a + offset) / FU_DAY) * FU_DAY - offset, cut = new Set<number>();
   for (let k = 0; k < Math.floor((b - a) / FU_DAY) + 2; k++) for (const x of plan.bands) { const t = day0 + k * FU_DAY + x.from_min * 60; if (a < t && t < b) cut.add(t); }
-  const cuts = [a, ...[...cut].sort((x, y) => x - y), b], energy = new Map<number, number>();
-  for (let i = 1; i < cuts.length; i++) { const x = cuts[i - 1]!, k = fuBandAt(plan.bands, x, offset); energy.set(k, (energy.get(k) ?? 0) + meter(cuts[i]!) - meter(x)); }
+  const cuts = [a, ...[...cut].sort((x, y) => x - y)], at = [readings[0]![1], ...cuts.slice(1).map(meter), readings[readings.length - 1]![1]], energy = new Map<number, number>();   // two readings in the same second lose nothing
+  cuts.forEach((x, i) => { const k = fuBandAt(plan.bands, x, offset); energy.set(k, (energy.get(k) ?? 0) + at[i + 1]! - at[i]!); });
   const lines = [...energy].sort((x, y) => x[0] - y[0]).map(([band, wh]) => ({ band, wh, amount: fuAmount(wh, plan.bands[band]!.kwh) }));
   const minutes = Math.ceil((b - a) / 60), idle_minutes = Math.ceil(Math.max(0, (left ?? b) - b - plan.idle_free_s) / 60), time = fuHalfUp(fuB(minutes) * fuB(plan.minute), 1000n), idle = fuHalfUp(fuB(idle_minutes) * fuB(plan.idle_minute), 1000n);
   return { lines, start: plan.start, minutes, time, idle_minutes, idle, worked_out, total: lines.reduce((s, x) => s + x.amount, 0) + plan.start + time + idle };

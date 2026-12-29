@@ -6172,6 +6172,72 @@
     "worked_out": true,
     "total": 2239
    }
+  },
+  {
+   "plan": "ONE",
+   "readings": [
+    [
+     1798500000,
+     0
+    ],
+    [
+     1798500000,
+     12400
+    ]
+   ],
+   "offset": 0,
+   "left": null,
+   "out": {
+    "lines": [
+     {
+      "band": 0,
+      "wh": 12400,
+      "amount": 495
+     }
+    ],
+    "start": 0,
+    "minutes": 0,
+    "time": 0,
+    "idle_minutes": 0,
+    "idle": 0,
+    "worked_out": false,
+    "total": 495
+   }
+  },
+  {
+   "plan": "ONE",
+   "readings": [
+    [
+     1798500000,
+     0
+    ],
+    [
+     1798507200,
+     9000
+    ],
+    [
+     1798507200,
+     11000
+    ]
+   ],
+   "offset": 0,
+   "left": null,
+   "out": {
+    "lines": [
+     {
+      "band": 0,
+      "wh": 11000,
+      "amount": 439
+     }
+    ],
+    "start": 0,
+    "minutes": 120,
+    "time": 0,
+    "idle_minutes": 0,
+    "idle": 0,
+    "worked_out": true,
+    "total": 439
+   }
   }
  ],
  "fleet": [

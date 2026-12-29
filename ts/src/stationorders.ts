@@ -50,6 +50,8 @@ export class FuOrders {
     if (fuMark(id, code) !== o.mark) { this.s.write("order.wrong_code", { id }, by); return { ...fuNo("fu_why_code"), left: STATION_RULES.orders.code_tries - o.tries }; }
     this.s.write("order.delivered", { id, given, back, ticket: o.kind === "fuel" ? [d.from, d.to] : null }, by, `delivered:${id}`); return { ok: true };
   }
+  /** After too many wrong codes only an owner or a manager lets the driver try again. */
+  again(id: string, by: string): FuRes { const o = this.get(id); if (o?.state !== "on_the_way" || !o.tries) return fuNo("fu_why_order"); if (!this.s.allowed(by, "decide")) return fuNo("fu_why_role"); this.s.write("order.again", { id }, by); return { ok: true }; }
   cash(id: string, given: number, by: string): FuRes & { change?: number } { const o = this.get(id); if (o?.state !== "delivered" || o.way) return fuNo("fu_why_order"); if (!this.s.allowed(by, "deliver")) return fuNo("fu_why_role"); if (!fuWhole(given) || given < o.amount) return fuNo("fu_why_amount"); this.s.write("order.paid", { id, way: "cash" }, by, `paid:${id}`); return { ok: true, change: given - o.amount }; }
   /** The customer asks to pay on their phone; only the provider's own answer pays. */
   answered(id: string, ok: boolean): void { const o = this.get(id); if (ok && o?.state === "delivered") this.s.write("order.paid", { id, way: "provider" }, "provider", `paid:${id}`); }
@@ -58,7 +60,7 @@ export class FuOrders {
     if (e.kind === "order.placed") { this.list.push({ id: d.id, who: d.who, place: d.place, kind: d.kind, grade: d.grade ?? null, qty: d.qty ?? 0, price: d.price, gas: d.gas ?? null, count: d.count ?? 0, empties: d.empties ?? 0, deposit: d.deposit, fee: d.fee, day: d.day, mark: d.mark, tries: 0, state: "placed", van: null, ticket: null, given: 0, amount: 0, way: null, why: "" }); return; }
     if (e.kind === "order.loaded") { const v = (this.vans[d.van] ??= {}); v[d.grade!] = (v[d.grade!] ?? 0) + d.qty!; this.s.manual.push({ t: e.t, nozzle: d.nozzle, qty: d.qty! }); this.s.meters[d.nozzle] = (this.s.meters[d.nozzle]! + d.qty!) % 10 ** this.s.s.digits; return; }
     const o = this.get(d.id); if (!o) return;
-    if (e.kind === "order.answered") { o.state = d.yes ? "accepted" : "refused"; o.why = d.why; } else if (e.kind === "order.cancelled") o.state = "cancelled"; else if (e.kind === "order.left") { o.state = "on_the_way"; o.van = d.van; } else if (e.kind === "order.wrong_code") o.tries += 1;
+    if (e.kind === "order.answered") { o.state = d.yes ? "accepted" : "refused"; o.why = d.why; } else if (e.kind === "order.cancelled") o.state = "cancelled"; else if (e.kind === "order.left") { o.state = "on_the_way"; o.van = d.van; } else if (e.kind === "order.wrong_code") o.tries += 1; else if (e.kind === "order.again") o.tries = 0;
     else if (e.kind === "order.paid") { o.state = "paid"; o.way = d.way; }
     else if (e.kind === "order.delivered") {
       o.state = "delivered"; o.given = d.given; o.ticket = d.ticket; if (o.kind === "fuel") { o.amount = fuAmount(d.given, o.price) + o.fee; this.vans[o.van!]![o.grade!]! -= d.given; }

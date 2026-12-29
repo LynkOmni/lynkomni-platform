@@ -359,6 +359,12 @@
    "file_kb": 2400,
    "file_kb_reason": "Set on 29 December 2026 (build section 9, lane M5): the LynkStation attendant handheld is a staff device with the same shared parts and words in every language pack as the LynkGate guard's phone, plus LynkStation's pumps, shifts and gas cylinders; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "station-delivery": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2400,
+   "file_kb_reason": "Set on 29 December 2026 (build section 9, lane M5): the LynkStation delivery driver's phone is a staff device with the same shared parts and words in every language pack as the LynkGate guard's phone, plus LynkStation's customer orders; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "gate-guard": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
@@ -436,6 +442,12 @@
    "root": "#screen",
    "file_kb": 2485,
    "file_kb_reason": "Raised from 2390 to 2485 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+  },
+  "station-driver": {
+   "first_tap": "[data-act=\"tab:order\"]",
+   "root": "#screen",
+   "file_kb": 2485,
+   "file_kb_reason": "Set on 29 December 2026 (build section 9, lane M5): LynkStation on a driver's own phone carries the shared parts and words of a phone page in every language pack, plus LynkStation's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "school-family": {
    "first_tap": "[data-act=\"view:card\"]",

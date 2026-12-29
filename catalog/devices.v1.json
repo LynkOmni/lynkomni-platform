@@ -590,6 +590,7 @@
    "health-checkin": "LynkKiosk",
    "health-board": "LynkDScreen",
    "gate-pass": "LynkMobile",
+   "station-driver": "LynkMobile",
    "exchange-phone": "LynkMobile",
    "school-family": "LynkMobile",
    "booking-page": "LynkMobile",

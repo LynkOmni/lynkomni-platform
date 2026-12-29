@@ -43,5 +43,11 @@ class Station(unittest.TestCase):
         self.assertEqual(S.share_power(20_000, [{"id": "a", "most": 3000}, {"id": "b", "most": 22_000}, {"id": "c", "most": 22_000}]), {"a": 3000, "b": 8500, "c": 8500})
 
 
+    def test_two_readings_in_the_same_second_lose_no_energy(self):
+        one = {"bands": [{"from_min": 0, "to_min": 0, "kwh": 42_000}], "minute": 0, "start": 0, "idle_minute": 0, "idle_free_s": 0}
+        self.assertEqual(S.charge_bill([[100, 0], [100, 12_400]], one)["total"], 521)                       # 12.4 kWh at 0.42 = 5.208
+        self.assertEqual(S.charge_bill([[100, 0], [7300, 9000], [7300, 11_000]], one)["total"], 462)        # 11 kWh at 0.42 = 4.62
+
+
 if __name__ == "__main__":
     unittest.main()
