@@ -1,0 +1,32 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ar",
+ "native": "العربية",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "التحقق من شيء آخر",
+  "rh_box": "ما الذي تريد التحقق منه؟",
+  "rh_code_mistyped": "في هذا الرمز خطأ. اكتبه مرة أخرى كما هو مطبوع.",
+  "rh_code_written_right": "الرمز مكتوب بشكل صحيح. البحث عنه يُفتح قريبًا.",
+  "rh_email_look_alike": "هذا العنوان يقلّد LynkOmni. لا ترد عليه.",
+  "rh_email_ours": "تستخدم LynkOmni هذا العنوان، لكن يمكن تزوير المرسل. ابحث عن كلمتك السرية في البريد.",
+  "rh_email_outside": "لا تكتب LynkOmni من هذا العنوان.",
+  "rh_go": "تحقق",
+  "rh_how": "قرّب الرمز من القارئ، أو اكتب ما تريد التحقق منه.",
+  "rh_link_look_alike": "هذا العنوان يقلّد LynkOmni. لا تفتحه ولا تكتب شيئًا فيه.",
+  "rh_link_ours": "هذا العنوان يخص LynkOmni.",
+  "rh_link_outside": "هذا العنوان لا يخص LynkOmni. افتحه فقط إذا كنت تثق بالمرسل.",
+  "rh_link_unsafe": "هذا ليس عنوان ويب آمنًا. لا تفتحه.",
+  "rh_none": "لا يوجد رابط أو بريد أو رمز في هذا النص.",
+  "rh_none_how": "تحقق منه واكتبه مرة أخرى، أو اسأل أحد الموظفين.",
+  "rh_private": "لا يُحفظ أي شيء تتحقق منه هنا.",
+  "rh_r_not_passed": "لم ينجح",
+  "rh_r_passed": "نجح",
+  "rh_r_please_check": "يحتاج إلى نظرة",
+  "rh_r_waiting": "قيد الانتظار",
+  "rh_sub": "رابط أو بريد إلكتروني أو رمز LynkOmni",
+  "rh_title": "هل هو حقيقي؟"
+ }
+}

@@ -6,7 +6,7 @@
  *  sees nothing of the last one. The real engine is ts/src/gatelive.ts LiveGate. Sample data only. */
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
-import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, reducedMotion, stateButtons } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -21,6 +21,8 @@ import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { plainDigits } from "../../../ts/src/freetools.js";
 import { gvNotes } from "../../../ts/src/gateview.js";
 import { LiveFreeFlow } from "../../../ts/src/gateflowlive.js";
+import { VisitEnd } from "../../../ts/src/visitend.js";
+import type { VeLook } from "../../../ts/src/visitend.js";
 import { ReadAloud, readAloudHtml, readAloudNote } from "../../../ts/src/readaloud.js";
 
 declare const DATA: Build;
@@ -28,7 +30,7 @@ type For = "park" | "road" | "top";
 type Step = "amount" | "home" | "find" | "due" | "cash" | "card" | "done";
 const S: PanelState & { step: Step; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", step: "home", ticks: 0 };
 /** This visit only: cleared when the person ends it or walks away. */
-const V = { what: "park" as For, bills: [] as string[], acc: "", add: 0, speak: "", plate: "", ticket: "", stay: "", msg: "", how: "", put: 0, back: 0, change: 0, paid: 0, help: false, card: "", at: 0, last: Date.now() };
+const V = { what: "park" as For, bills: [] as string[], acc: "", add: 0, speak: "", plate: "", ticket: "", stay: "", msg: "", how: "", put: 0, back: 0, change: 0, paid: 0, help: false, card: "", at: 0 };
 const W = new Words(DATA.i18n, () => V.speak || S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => V.speak || S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -110,6 +112,11 @@ const screen = (): string => {
   if (S.step === "amount" && !V.acc) S.step = "home";
   return S.step === "amount" ? amount() : S.step === "find" ? findHtml() : S.step === "due" ? bill() : S.step === "cash" ? cash() : S.step === "card" ? card() : S.step === "done" ? done() : home();
 };
+/** One visit at a time (ts/src/visitend.ts): asks "Are you still there?" and ends a forgotten visit; notes already put in come back out first. A payment on its way holds the visit. */
+let WOKE = 0;
+const VE = new VisitEnd({ now: Date.now, place: () => (S.step === "done" ? "finished" : S.step === "home" && !V.speak && !V.help ? "start" : "visit"), busy: () => S.step === "card", draw: () => draw(), end: () => { if (V.put) giveBack(); clear(); S.step = "home"; draw(); } });
+const veLook = (): VeLook => ({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: reducedMotion(),
+  cards: [["product-gate", "ga_k_pay", "ga_k_pay_sub"], ["ui-route", "ga_k_road", "ga_k_road_sub"], ["ui-pay-wallet", "ga_k_top", "ga_k_top_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
 /** Touch or buttons only (DEVICE 48.17.14): a kiosk with physical buttons works with arrows, OK and Back alone. */
 const DM = new DeviceMode(DEVICES, "self-order-kiosk");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { act("back"); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
@@ -125,7 +132,7 @@ function startTrail(): void {
 }
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); wireNotices($("#screen")); if (S.step === "home" || S.step === "done") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); const body = screen(); el.innerHTML = `<div class="kbody">${body}</div><div class="kfoot">${help()}</div>`;
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); const asks = VE.html(veLook()), body = asks || screen(); el.innerHTML = `<div class="kbody">${body}</div><div class="kfoot">${asks ? "" : help()}</div>`; if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true });
   $("#reader").setAttribute("aria-label", t("method_card"));
   const h = $("#hint"); applyRoot(h, W); h.innerHTML = S.step === "cash" ? `<span>${esc(t("ga_k_notes"))}</span><span class="notes">${gvNotes(due() - V.put).map((n) => `<button type="button" data-act="note:${n}">${esc(money(n))}</button>`).join("")}</span>` : "";
   const paper = $("#paper"); paper.hidden = S.step !== "done"; applyRoot(paper, W);
@@ -134,7 +141,7 @@ function drawScreen(): void {
 const fault = (msg: string, how: string): void => { V.msg = t(msg); V.how = t(how); };
 function paid(amount: number, change = 0): void { V.paid = amount; V.change = change; V.at = now(); V.card = ""; S.step = "done"; }
 function act(a: string): void {
-  const [k = "", v = ""] = a.split(":"); V.last = Date.now(); if (k !== "help" && k !== "ra") { V.msg = ""; V.how = ""; }
+  const [k = "", v = ""] = a.split(":"); if (VE.act(a)) return; if (k !== "help" && k !== "ra") { V.msg = ""; V.how = ""; }
   if (k === "help") V.help = true;
   else if (k === "ra") { R.press("screen", [...document.querySelectorAll<HTMLElement>("#screen h2,#screen h3,#screen p,#screen .kchoice,#screen .primary")].map((e) => [...e.querySelectorAll("strong"), e].slice(0, 1).map((x) => x.textContent ?? "").join("")).join(". "), V.speak || S.lang); return; }
   else if (k === "own") V.speak = "";
@@ -175,8 +182,8 @@ function provider(): boolean {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["start", "find", "not_found", "to_pay", "nothing_due", "road_find", "no_charge", "road_to_pay", "top_up", "amount", "added", "own_language", "cash", "some_cash", "notes_back", "change", "card", "card_failed", "help_called", "help_waiting"], (k) => {
-    seed(); clear(); S.step = "home"; S.fail = false; S.online = true; TRAIL?.clear("visit_end");
+  stateButtons($("#stateButtons"), ["start", "still-there", "welcome-screen", "find", "not_found", "to_pay", "nothing_due", "road_find", "no_charge", "road_to_pay", "top_up", "amount", "added", "own_language", "cash", "some_cash", "notes_back", "change", "card", "card_failed", "help_called", "help_waiting"], (k) => {
+    seed(); clear(); S.step = "home"; S.fail = false; S.online = true; TRAIL?.clear("visit_end"); VE.state = "live"; if (k === "still-there" || k === "welcome-screen") { if (k === "still-there") act("go:park"); VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     if (k === "find" || k === "not_found") act("go:park"); if (k === "not_found") { V.plate = "LK 000"; act("find"); }
     if (["to_pay", "cash", "some_cash", "notes_back", "change", "card", "card_failed"].includes(k)) { act("go:park"); act("scan"); }
     if (k === "nothing_due") { act("go:park"); V.ticket = FRESH.slice(2); act("find"); }
@@ -190,9 +197,11 @@ function panel(): void {
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
+  document.addEventListener("click", (e) => { if (e.isTrusted && Date.now() - WOKE < 700 && (e.target as HTMLElement).closest("#screen")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // the first touch only wakes the screen
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.matches("[data-lang-pick]")) { V.speak = el.value; draw(); } });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["field"]; V.last = Date.now(); if (f === "plate" || f === "ticket") V[f] = plain(el.value).slice(0, 40); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["field"]; if (f === "plate" || f === "ticket") V[f] = plain(el.value).slice(0, 40); });
   $("#panel").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement & HTMLSelectElement;
     if (DEV.change(el)) return;
@@ -201,7 +210,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; if (e.key === "Enter" && (e.target as HTMLElement).closest("#kPlate,#kTicket")) act("find"); });
   window.setInterval(() => {
     S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (provider()) draw();
-    if ((S.step !== "home" || V.speak || V.help) && S.step !== "card" && Date.now() - V.last > 90_000) { if (V.put) { giveBack(); V.last = Date.now(); } else { clear(); S.step = "home"; } draw(); }   // the person walked away: nothing of theirs stays on the screen
+    VE.tick();
   }, 400);
   REFIT = fitRig($("#rig"), 420); turnNow();
 }

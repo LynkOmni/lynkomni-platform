@@ -3263,15 +3263,15 @@
     {
      "id": "visitor_preregistration",
      "leader": "Pre-registration with approvals, watchlists and NDAs signed at the kiosk",
-     "lynkomni": "Visitors sign in at the door; pre-registration with approval and an NDA signed through LynkFiles is not built yet",
-     "built": false,
+     "lynkomni": "Visitors are invited before the day with a manager's approval, sign in with their own code at the kiosk, sign the business's paper there, and names to check wait for a manager without a word why",
+     "built": true,
      "build_in": "13"
     },
     {
      "id": "occupancy_analytics",
      "leader": "Occupancy analytics from badges, Wi-Fi and sensors",
-     "lynkomni": "Not yet",
-     "built": false,
+     "lynkomni": "How full the place is now, a usual week hour by hour, the busiest time and hours over the business's own limit, counted from check-ins and visitors as totals only, never who was inside",
+     "built": true,
      "build_in": "13"
     }
    ],
@@ -3374,8 +3374,8 @@
     {
      "id": "digital_signage",
      "leader": "Digital signage content between calls",
-     "lynkomni": "Not yet",
-     "built": false,
+     "lynkomni": "The business's own news and offers on the calling screen and the order board between calls, with approval, first and last day, and without internet",
+     "built": true,
      "build_in": "13"
     },
     {
@@ -4766,197 +4766,6 @@
    "tasks_target": 20,
    "johnny_tasks": [],
    "status": "to_find"
-  },
-  {
-   "id": "lynkops",
-   "name": "LynkOps",
-   "kind": "bundle",
-   "home_section": "11",
-   "leader": "Zoho One (an all-in-one suite of about 50 applications, over 75,000 customers), with Odoo compared",
-   "sources": [
-    "https://www.businesswire.com/news/home/20251118538194/en",
-    "https://www.zoho.com/one/features",
-    "https://customerthink.com/?p=1073894",
-    "https://odoo.com"
-   ],
-   "gaps": [
-    {
-     "id": "one_engine",
-     "leader": "Interoperable apps with data flowing between them",
-     "lynkomni": "One engine, many doors: LynkAcc, LynkInv, LynkCRM and LynkStat share engines and records instead of syncing copies",
-     "built": true,
-     "where": "catalog/requirements.v1.json shared_homes, ts/src/acclive.ts, ts/src/invlive.ts"
-    },
-    {
-     "id": "one_bill",
-     "leader": "One licence",
-     "lynkomni": "One tier that bundles the four, the highest tier wins and nothing is billed twice",
-     "built": true,
-     "where": "services/billing.py"
-    },
-    {
-     "id": "offline_languages",
-     "leader": "Web and mobile apps",
-     "lynkomni": "Works offline and in every interface language",
-     "built": true,
-     "where": "ts/src/officeview.ts, design/fonts/scripts.v1.json"
-    },
-    {
-     "id": "suggested_links",
-     "leader": "Integration panel",
-     "lynkomni": "Suggested connections at calm moments with the gain in the person's own numbers",
-     "built": true,
-     "where": "ts/src/suggest.ts"
-    },
-    {
-     "id": "spaces",
-     "leader": "Spaces that group apps per team",
-     "lynkomni": "Spaces that gather what each team uses, with what waits for each person; a space never opens more than a role allows",
-     "built": true,
-     "where": "ts/src/studiolive.ts saveSpace, mySpaces, waiting; ts/src/studioview.ts ow_spaces, ow_people"
-    },
-    {
-     "id": "low_code",
-     "leader": "Low-code app builder (Zoho Creator, Odoo Studio)",
-     "lynkomni": "Own apps without code: tables, checked fields, exact formulas and totals, steps with approval by someone else, versions tried on every record before they go live; the same in the cloud and through the API, and a change starts a LynkFlow automation",
-     "built": true,
-     "where": "ts/src/studiolive.ts; ts/src/studioview.ts ow_use, ow_build; ts/src/studioflow.ts; core/studio.py; services/studio.py; catalog/studio.v1.json"
-    },
-    {
-     "id": "marketplace_apps",
-     "leader": "Marketplace of third-party apps",
-     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission",
-     "built": true,
-     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
-    },
-    {
-     "id": "agent_server",
-     "leader": "An MCP server for agents across apps",
-     "lynkomni": "One door for outside AI agents across the services, where every change waits for the person's yes",
-     "built": true,
-     "where": "ts/src/devdoor.ts, core/agent_door.py"
-    }
-   ],
-   "tasks_target": 20,
-   "johnny_tasks": [
-    "OPS-01",
-    "OPS-02",
-    "OPS-03",
-    "OPS-04",
-    "OPS-05",
-    "OPS-06",
-    "OPS-07",
-    "OPS-08",
-    "OPS-09",
-    "OPS-10",
-    "OPS-11",
-    "OPS-12",
-    "OPS-13",
-    "OPS-14",
-    "OPS-15",
-    "OPS-16",
-    "OPS-17",
-    "OPS-18",
-    "OPS-19",
-    "OPS-20"
-   ],
-   "status": "passed",
-   "compared": "2026-12-18"
-  },
-  {
-   "id": "lynksuite",
-   "name": "LynkSuite",
-   "kind": "bundle",
-   "home_section": "11",
-   "leader": "Odoo (all apps for one price, Community and Enterprise), with Zoho One compared",
-   "sources": [
-    "https://odoo.com",
-    "https://www.odoo.com/odoo-19-release-notes",
-    "https://www.businesswire.com/news/home/20251118538194/en"
-   ],
-   "gaps": [
-    {
-     "id": "one_price",
-     "leader": "All apps for one price",
-     "lynkomni": "One price for nine services and LynkOps: Pro is $81 a month, against $159 for the nine one by one",
-     "built": true,
-     "where": "services/billing.py SUITE_MEMBERS"
-    },
-    {
-     "id": "pos_offline",
-     "leader": "Point of sale",
-     "lynkomni": "LynkPOS never blocks an offline sale; cash always offered",
-     "built": true,
-     "where": "ts/src/pos.ts, catalog/cash.v1.json"
-    },
-    {
-     "id": "basic_phones",
-     "leader": "Devices",
-     "lynkomni": "Basic phones by USSD, text and voice beside every device",
-     "built": true,
-     "where": "core/channels.py"
-    },
-    {
-     "id": "any_hardware",
-     "leader": "IoT box",
-     "lynkomni": "Any applicable hardware through LynkDriver and open standards, with stand-ins",
-     "built": true,
-     "where": "catalog/drivers.v1.json"
-    },
-    {
-     "id": "studio",
-     "leader": "Studio for custom screens and automations",
-     "lynkomni": "The same app builder as LynkOps, beside LynkFlow's automations",
-     "built": true,
-     "where": "ts/src/studiolive.ts; ts/src/studioview.ts; catalog/studio.v1.json"
-    },
-    {
-     "id": "app_store",
-     "leader": "Tens of thousands of community apps",
-     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission; on leaving the data is deleted",
-     "built": true,
-     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
-    },
-    {
-     "id": "ecommerce",
-     "leader": "eCommerce and website builder",
-     "lynkomni": "Storefront pages with their own web address, LynkCart and LynkMarket",
-     "built": true,
-     "where": "services/market_pages.py, services/domains.py, services/cart.py, core/market.py"
-    },
-    {
-     "id": "manufacturing",
-     "leader": "Manufacturing",
-     "lynkomni": "Bills of materials, standard cost, production orders, quality and variances in LynkStock",
-     "built": true,
-     "where": "ts/src/makinglive.ts, catalog/making.v1.json"
-    }
-   ],
-   "tasks_target": 20,
-   "johnny_tasks": [
-    "SUI-01",
-    "SUI-02",
-    "SUI-03",
-    "SUI-04",
-    "SUI-05",
-    "SUI-06",
-    "SUI-07",
-    "SUI-08",
-    "SUI-09",
-    "SUI-10",
-    "SUI-11",
-    "SUI-12",
-    "SUI-13",
-    "SUI-14",
-    "SUI-15",
-    "SUI-16",
-    "SUI-17",
-    "SUI-18",
-    "SUI-19",
-    "SUI-20"
-   ],
-   "status": "passed",
-   "compared": "2026-12-18"
   },
   {
    "id": "lynkmpay",
@@ -7063,12 +6872,145 @@
    "name": "LynkDriver",
    "kind": "platform_service",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Vasion Print, formerly PrinterLogic (owner, 23 December 2026), with QZ Tray for printing from the browser and Epson ePOS for receipt printers compared",
+   "sources": [
+    "https://vasion.com/print/",
+    "https://info.printerlogic.com/rs/338-HTA-134/images/FAQ_VA_Virtual_Appliance_Core_And_Bundle_Feature_Chart_EN.pdf",
+    "https://www.capterra.com/p/211077/Printerlogic/",
+    "https://qz.io/",
+    "https://github.com/qzind/tray/wiki/What-is-Raw-Printing"
+   ],
+   "gaps": [
+    {
+     "id": "one_place",
+     "leader": "Every printer of every site in one console, without print servers",
+     "lynkomni": "The same for every kind of hardware, with roles instead of names",
+     "built": true,
+     "where": "ts/src/driverfleet.ts LiveFleet, ts/src/hwlive.ts"
+    },
+    {
+     "id": "move_in",
+     "leader": "A tool that imports printers from print servers",
+     "lynkomni": "A list is checked row by row first; nothing joins while a row is wrong, and a second reading adds nothing",
+     "built": true,
+     "where": "ts/src/driverfleet.ts moveIn"
+    },
+    {
+     "id": "hold",
+     "leader": "Secure release: a paper waits until its owner is at the printer",
+     "lynkomni": "The same with the person's own PIN at any site, locked after 5 wrong tries; what was printed is kept nowhere",
+     "built": true,
+     "where": "ts/src/driverfleet.ts release"
+    },
+    {
+     "id": "quota",
+     "leader": "Print, copy and scan quotas",
+     "lynkomni": "Page limits for a team; somebody else says yes above them; a sale, a label, pay and health never stop. Copies and scans made at the machine itself are not counted",
+     "built": true,
+     "where": "ts/src/driverfleet.ts limit, say"
+    },
+    {
+     "id": "costs",
+     "leader": "Print reports and costs",
+     "lynkomni": "Costs to the last cent, one rounding a paper; small teams show no figures; paper saved is counted",
+     "built": true,
+     "where": "ts/src/driverfleet.ts report"
+    },
+    {
+     "id": "right_printer",
+     "leader": "Job routing",
+     "lynkomni": "The nearest that works, the least busy; a paper begun is never printed twice without somebody looking",
+     "built": true,
+     "where": "ts/src/driverfleet.ts best, away, looked"
+    },
+    {
+     "id": "only_allowed",
+     "leader": "Browser printing signed by a certificate",
+     "lynkomni": "Only LynkOmni and the apps an owner allowed may print; every refusal is written down",
+     "built": true,
+     "where": "ts/src/driverfleet.ts allow, print"
+    },
+    {
+     "id": "staged_updates",
+     "leader": "Automatic driver updates to groups",
+     "lynkomni": "Rings of 5, 25 and 100 percent; it stops at 5 percent bad answers and every device goes back by itself; never in the middle of a payment",
+     "built": true,
+     "where": "ts/src/driverfleet.ts FltUpdates"
+    },
+    {
+     "id": "weak_line",
+     "leader": "Printing goes on without the internet",
+     "lynkomni": "The same, and a pack goes on where it stopped, takes only what changed, or comes from the device beside it",
+     "built": true,
+     "where": "ts/src/driverfleet.ts FltPack, FltFetch"
+    },
+    {
+     "id": "copy_site",
+     "leader": "Settings by group",
+     "lynkomni": "A new site like another in one step, matched to what is found there",
+     "built": true,
+     "where": "ts/src/driverfleet.ts copySite, match"
+    },
+    {
+     "id": "all_makers",
+     "leader": "Works with the printers of every maker",
+     "lynkomni": "The same, and a maker describes a new model in an open format with a free self-test",
+     "built": true,
+     "where": "ts/src/makerkit.ts, services/maker_profiles.py"
+    },
+    {
+     "id": "health",
+     "leader": "Alerts from the printers themselves",
+     "lynkomni": "Warnings with their fix before something fails, for every kind of hardware",
+     "built": true,
+     "where": "ts/src/hwrules.ts hwWarnings"
+    },
+    {
+     "id": "many_kinds",
+     "leader": "Printers only, or printers, scales and serial devices from the browser",
+     "lynkomni": "45 kinds of hardware with a stand-in for each, by hand or by file when all fails",
+     "built": true,
+     "where": "catalog/drivers.v1.json"
+    },
+    {
+     "id": "installed_app",
+     "leader": "An installed program on Windows, Mac and Linux, and phone apps",
+     "lynkomni": "Not built yet: the rules above run on practice hardware until LynkDriver's own apps exist",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "staff_sign_in",
+     "leader": "Badges and the organisation's own sign-in at the printer",
+     "lynkomni": "The PIN is built; badges and the company's own directory come with the apps",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "DRV-01",
+    "DRV-02",
+    "DRV-03",
+    "DRV-04",
+    "DRV-05",
+    "DRV-06",
+    "DRV-07",
+    "DRV-08",
+    "DRV-09",
+    "DRV-10",
+    "DRV-11",
+    "DRV-12",
+    "DRV-13",
+    "DRV-14",
+    "DRV-15",
+    "DRV-16",
+    "DRV-17",
+    "DRV-18",
+    "DRV-19",
+    "DRV-20"
+   ],
+   "status": "building"
   },
   {
    "id": "id",

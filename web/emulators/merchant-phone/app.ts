@@ -7,12 +7,14 @@
  *  ts/src/pos.ts, merchant.ts, business.ts and agent.ts; payments and the cloud are sandboxes (test money only).
  *  Draft until a designer reviews it. Built into one offline HTML file by web/build.mjs; colours only from the design tokens. */
 import { SHARED_PAGES, sampleShared, sharedPage, sharedTitle, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
+import type { PlansPage, PpLook, PpProduct } from "../../../ts/src/planspage.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { logoInitialsHtml, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, type FieldCtx } from "../../../ts/src/fields.js";
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
+import { OwnRoles } from "../../../ts/src/ownroles.js";
 import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, deviceAccessHtml, permissionsPageHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
@@ -49,6 +51,7 @@ import { DeviceShell, screenArticles } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
 import { Reservations } from "../../../ts/src/reservations.js";
 import { practiceShop } from "../../../ts/src/hwlive.js";
+import { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
 import { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
 import { driverFallback, driverState, needsInstall } from "../../../ts/src/drivers.js";
 import { DRIVERS } from "../../../ts/src/drivers.generated.js";
@@ -92,7 +95,7 @@ import { certainty, guard, remember, warning, work } from "../../../ts/src/assis
 import { answerHtml, askButtonHtml, controlsHtml, previewHtml, stoppedHtml, warningLineHtml, acrossHtml } from "../../../ts/src/assistview.js";
 import { sharedMay, sharedBaseRole } from "../../../ts/src/shared.js";
 import type { LaLook } from "../../../ts/src/assistview.js";
-import { watchNames, namesChoice, namesAct, nameById, nameOpened, welcomeCard, welcomeAct, forFamily } from "../../../ts/src/names.js";
+import { watchNames, namesChoice, namesAct, nameById, nameOpened, welcomeCard, welcomeAct, forFamily, iconOf } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { OFFICE_PAGES, WORK_PAGES } from "../../../ts/src/officepages.js";
 import type { OfficeService, WorkService } from "../../../ts/src/officepages.js";
@@ -105,6 +108,11 @@ import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
 import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
+import { spAct, spCardHtml, spInput, spNew, spNewForm } from "../../../ts/src/screenplan.js";
+import { LiveArrivals, abAct, abNewForm, abStaffHtml, abWall } from "../../../ts/src/arriveboard.js";
+import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
+import type { OcFull, OcLook, OcStay } from "../../../ts/src/occupancylive.js";
+import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitlive.js";
 import type { PublicDemo } from "../../../ts/src/marketpublic.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
@@ -127,6 +135,7 @@ interface BuildData {
   plans: number[];
   automations: { id: string; level: string }[];
   /** the shared parts (CONNECT UPDATE 71.3): limits per tier from billing and the links that need the business's consent */
+  saverPlans: PpProduct[];
   planLimits: Record<string, Record<string, Record<string, number | null>>>;
   consentLinks: ConsentLink[];
   /** LynkAssist's questions a month by tier, from billing FEATURES (null: no limit) */
@@ -343,16 +352,55 @@ const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | n
   dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang), own: (): string => S.lang, native: (lang: string): string => PACKS[lang]?.native ?? lang };
 const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
   attendance_people: { title: "ppl_people", draw: () => peopleView(PH.att, atLook()) }, attendance_new: { title: "ppl_at_register", draw: () => registerView(PH.att, atLook()) },
-  attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => visitorsView(PH.att, atLook()) },
+  attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => visitCards() + visitorsView(PH.att, atLook()) },
   attendance_checkers: { title: "ppl_checkers", draw: () => checkersView(PH.att, atLook()) }, attendance_shifts: { title: "ppl_at_shifts", draw: () => shiftsView(PH.att, atLook()) },
   attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, atLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
   attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
   attendance_door: { title: "ppl_door_title", draw: () => atDoor(PH.att, atLook(), SPEAK, true) + wasThisYou(PH.att, atLook()) + `<p class="sub">${doorSamples(PH.att, t).map((x) => esc(x)).join("<br>")}</p>` },
-  attendance_reports: { title: "ppl_reports", draw: () => reportsView(PH.att, atLook()) },
+  attendance_reports: { title: "ppl_reports", draw: () => fullCards() + reportsView(PH.att, atLook()) },
 };
 /** LynkQueue in full (ts/src/queuedesk.ts): each sub-page of app.lynkomni.com/queue. The kiosk and the calling screen also run here,
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */
 const quLook = (): QuLook => ({ ...atLook(), place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
+/** Visitors invited before the day (ts/src/visitlive.ts): expected visitors, the paper they sign and, for managers, the names to check. */
+const VISIT = new LiveVisits({ now: Date.now, tz: () => pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
+  signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { emit(type, payload, "server"); } });
+/** How full the place is (ts/src/occupancylive.ts, a later part). The past weeks are sample stays without a person; today is this device's own check-ins and visitors. */
+let ocPast: { key: string; stays: OcStay[] } | null = null;
+function ocStays(): OcStay[] {
+  const today = Math.floor(Date.now() / 86_400_000), key = `${today} ${pack().tz}`;
+  if (ocPast?.key !== key) {
+    const stays: OcStay[] = [], off = Math.round((Date.parse(new Date().toLocaleString("en-US", { timeZone: pack().tz })) - Date.parse(new Date().toLocaleString("en-US", { timeZone: "UTC" }))) / 1000);
+    for (let d = today - 57; d < today; d++) { const w = (d + 3) % 7; if (w === 6) continue; for (let i = 0; i < 9 + ((w * 5 + d) % 6); i++) { const a = (d * 86_400) - off + (7 + ((i * 3 + d) % 5)) * 3600 + ((i * 17 + d * 7) % 60) * 60; stays.push([a, a + (3 + ((i + w) % 6)) * 3600 + ((i * 11) % 60) * 60]); } }
+    ocPast = { key, stays };
+  }
+  const s = (x: number): number => Math.floor(x / 1000);
+  return [...ocPast.stays, ...PH.att.recs.map((r): OcStay => [s(r.inAt), r.outAt === null ? null : s(r.outAt)]), ...PH.att.visitors.filter((v) => v.state === "inside").map((): OcStay => [s(Date.now()) - 60, null])];
+}
+const FULL_PLP: OcFull = madeLater<OcFull>((): OcFull => new (late<typeof OcFull>("OcFull"))({ now: Date.now, tz: () => pack().tz, stays: ocStays }));
+const ocLook = (): OcLook => ({ t, locale: locale(), dir: SPEAK.dir(S.lang), place: shop(), sample: true });
+function fullCards(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("cards", t("loading")); } return FULL_PLP.html(ocLook()); }
+const visitWho = (): { id: string; boss: boolean } => ({ id: PH.att.me, boss: S.role === "owner" || S.role === "manager" });
+function visitCards(): string {
+  if (!VISIT.visits.length && !VISIT.paper) { VISIT.setPaper(t("vp_paper"), t("ppl_at_fire_note")); const p = PH.att.people, d = VISIT.today(); if (p[1] && p[2]) { VISIT.invite({ names: ["Ama Mensah"], host: p[1].id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: p[2].id, boss: false }); VISIT.shown = []; } VISIT.pform = { title: t("vp_paper"), text: t("ppl_at_fire_note") }; }
+  for (const x of PH.att.visitors) if (x.state === "left" || x.state === "refused") VISIT.left(x.id);
+  return vpManageHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: visitWho().boss, day: (x) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
+}
+/** The business's own news and offers on its calling screen and order board (ts/src/screenshow.ts). */
+const SHOW = new ScreenShow(), showToday = (): string => ssToday(Date.now(), pack().tz), showWho = (): { id: string; role: string } => ({ id: "me", role: S.role }); let SHOW_FORM = ssNewForm(new Date().toISOString().slice(0, 10));
+function showCard(): string {
+  const d = showToday(); if (!SHOW.log.length) { SHOW.add({ kind: "news", title: t("ss_h_title"), text: t("ss_h_text"), from: d, until: "" }, { id: "c1", role: "cashier" }, Date.now(), d); SHOW_FORM = ssNewForm(d); }
+  return `<div class="card">${ssManageHtml(SHOW, SHOW_FORM, S.role, d, { t, icon: (id) => icon(id), day: (x) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "long" }).format(Date.parse(x)) })}</div>`;
+}
+/** What arrives and leaves at the business's place, for its big screens (ts/src/arriveboard.ts). Staff say what happens; an owner or a manager adds times. */
+const ARR = new LiveArrivals((h, d) => abWall(h, d, pack().tz, Date.now())), ARR_FORM = abNewForm();
+const arrTime = (ms: number): string => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
+function arriveCard(): string {
+  return `<div class="card" data-item="arrivals_board"><h2>${esc(t("ab_in"))} · ${esc(t("ab_out"))}</h2><p class="sub">${esc(t("ab_help"))}</p>${abStaffHtml(ARR, Date.now(), { t, locale: locale(), clock: arrTime, icon: (id) => icon(id), sample: "Accra" }, S.role === "owner" || S.role === "manager" ? ARR_FORM : undefined)}</div>`;
+}
+/** What the big screen shows, which way and when it rests (ts/src/screenplan.ts): the owner's or a manager's choice. */
+const PLAN = spNew(), PLAN_FORM = spNewForm(), planMay = (): boolean => S.role === "owner" || S.role === "manager";
+const planCard = (): string => `<div class="card">${spCardHtml(PLAN, PLAN_FORM, { t, may: planMay(), time: (m) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) })}</div>`;
 const quQr = (): string => pairCodeAt(Math.floor(Date.now() / 180_000));
 const QU_PAGES: Record<string, { title: string; draw: () => string }> = {
   queue_places: { title: "ppl_qu_place", draw: () => quSetupView(PH.q, quLook()) + `<div class="card" data-item="q_public_preview"><h2>${esc(t("ppl_qu_public"))}</h2>${quPublicView(PH.q, quLook())}</div>` },
@@ -361,7 +409,7 @@ const QU_PAGES: Record<string, { title: string; draw: () => string }> = {
   queue_reports: { title: "ppl_reports", draw: () => quReportsView(PH.q, quLook()) }, queue_reception: { title: "ppl_reception_title", draw: () => quReceptionView(PH.q, quLook()) },
   queue_counter: { title: "ppl_counter_title", draw: () => quCounterView(PH.q, quLook()) },
   queue_kiosk: { title: "ppl_qu_kiosk", draw: () => `<div class="card" data-item="kiosk_tickets">${quKioskView(PH.q, quLook())}</div>` },
-  queue_screen: { title: "ppl_qu_screen", draw: () => `<div class="card" data-item="calling_screen">${quScreenView(PH.q, quLook(), SPEAK.t, quQr())}</div><div class="card ph-cds" data-item="counter_displays"><h2>LynkCDisplay</h2>${PH.q.counters.map((c) => quCDisplayView(PH.q, c.id, quLook())).join("")}</div>` },
+  queue_screen: { title: "ppl_qu_screen", draw: () => `<div class="card" data-item="calling_screen">${quScreenView(PH.q, quLook(), SPEAK.t, quQr())}</div><div class="card ph-cds" data-item="counter_displays"><h2>LynkCDisplay</h2>${PH.q.counters.map((c) => quCDisplayView(PH.q, c.id, quLook())).join("")}</div>${planCard()}${arriveCard()}${showCard()}` },
 };
 /** LynkSurvey in full (ts/src/surveydesk.ts): each sub-page of app.lynkomni.com/survey. LynkKiosk, LynkDScreen, LynkCDisplay and the
  *  person's phone have their own emulators; their screens are shown here too, as a tablet on a stand or any screen would show them. */
@@ -953,7 +1001,7 @@ function home(): string {
     if (b === "insight") { const best = insight(S.sales); out.push(`<div class="card" data-item="insight"><h2>${icon("product-grow")}<span>${esc(t("insight"))}</span></h2><p>${esc(best ? t("best_seller", { product: best.name, qty: qtyText(best.qtyMilli) }) : t("no_insight"))}</p></div>`); }
     if (b === "pending") { out.push(onTheWayCard()); const p = pending(S.events.map((e) => e.sync)); out.push(`<button class="card rowbtn" data-act="sheet" data-item="pending_sync">${chip(p.state)}<span class="main"><span class="sub">${esc(p.count ? t("waiting_send", { n: p.count }) : t("all_sent"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`); }
   }
-  out.push(sgHomeCard());
+  out.push(plpHome()); out.push(sgHomeCard());
   return `${topBar(t("tab_home"))}<div class="body">${practiceBanner()}${out.join("")}</div>`;
 }
 // ---- Suggested connections (owner, locked 2026-12-16; blueprint section 113): only through ts/src/suggestview.ts ----------------
@@ -1283,7 +1331,7 @@ function hubValue(item: string): string {
     case "outlets": return ent().outlets === 0 || ent().outlets === undefined ? t("outlets_plan") : t("outlets_n", { n: S.outletList.length });
     case "seats": return t("people_n", { n: S.staff.length });
     case "devices": return t("devices_n", { n: S.devices.length });
-    case "next_bill": return money(0);
+    case "next_bill": return PLP_MADE ? formatMoney(PLP_MADE.nextBill(), "USD", locale()) : "";
     case "username": return S.username ? `@${S.username}` : t("not_set");
     case "link": case "shop_page": return S.username ? `shop.lynkomni.com/${S.username}` : t("not_set");
     case "online_orders": return t("orders_n", { n: S.threads.filter((x) => x.order).length });
@@ -1316,7 +1364,7 @@ const HOLDS = new Reservations((type, payload) => { emit(type, payload, "server"
 /** LynkDriver on this device (testing control in the panel: up to date, not installed, update due, update overdue). */
 const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_printer", "barcode_scanner", "cash_drawer"] };
 /** All hardware of the business (DRIVER UPDATE D26), on practice hardware here. */
-const HWL = practiceShop(nowS), HWS = dvState();
+const HWL = practiceShop(nowS), HWS = dvState(), PRT = practicePrinting(nowS, "me");
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
 const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_public_page: "sfpublic", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
@@ -1684,13 +1732,38 @@ const shvLook = (): SharedLook => ({ t, esc, icon: (id) => icon(id), name: (f) =
 const SHV_BACK: Record<SharedPage, string> = { calendar: "view:main", contacts: "view:main", recycle_bin: "hub:settings", audit: "hub:settings", consents: "hub:settings", test_copy: "hub:settings",
   role_inbox: "view:main", broadcast: "view:main", message_results: "view:main", email_in: "hub:settings", message_wording: "hub:settings" };
 const shvBuilt = (section: string): boolean => section === "4" || ["1", "2", "3", "3A", "3B"].includes(section);
+/** LynkSaver (SAVER 9c and 10.6): the same Plans page as in the browser, made from the later part. */
+let PLP_MADE: PlansPage | null = null, plpTier = "";
+function plp(): PlansPage {
+  if (!PLP_MADE || plpTier !== S.tier) { plpTier = S.tier; PLP_MADE = new (late<typeof PlansPage>("PlansPage"))(DATA.saverPlans, "2026-11-25", [...(S.tier === "free" ? [] : [["2026-08-03", "lynkpos", S.tier] as const]), ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"]], () => S.toggles.has("lite_mode")); }
+  return PLP_MADE;
+}
+const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: (c) => formatMoney(c, "USD", locale()), locale: locale(), online: online(), still: S.toggles.has("lite_mode"), may: S.role === "owner", today: "2026-11-25", label: (f) => forFamily(f) ?? f, tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(forFamily(f) ?? f); return id ? icon(id) : ""; }, esc, btn: "primary inline", ghost: "ghost inline" });
+function plpAct(a: string): boolean {
+  if (!lateReady() || !/^(ob|pl):/.test(a)) return false; const p = plp(), r = p.act(a, plpLook()); if (!r) return false;
+  if (r === "page") { S.tab = "business"; S.view = "setting"; S.hub = "settings"; S.setting = "plans_billing"; }
+  const sync = (): void => { const at = p.clock.plans["lynkpos"]?.tier ?? "free"; if (at !== S.tier) { plpTier = at; act(`tier:${at}`); } else draw(); };
+  sync(); if (r === "wait") setTimeout(() => { p.answer(online()); sync(); }, 1400);
+  document.querySelector<HTMLElement>(`#app [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return true;
+}
+/** After each draw: the panel over the screen when it is open, and the one orbit that moves. */
+function plpAfter(): void {
+  document.getElementById("plpPanel")?.remove(); if (!PLP_MADE || S.screen !== "app") return;
+  const h = PLP_MADE.panelHtml(plpLook()); if (h) { const d = document.createElement("div"); d.id = "plpPanel"; d.innerHTML = h; $("#app").append(d); } PLP_MADE.wire($("#app"));
+}
+/** Home: the owner sees the small orbit with the next step; staff never see the business's plans or money. */
+const plpHome = (): string => S.role !== "owner" || S.practice ? "" : `<div class="card pl-home" data-item="saver">${lateReady() ? plp().small(plpLook()) : ""}</div>`;
+whenLate(() => { const slot = document.querySelector("#app .pl-home"); if (slot && !slot.innerHTML) { slot.innerHTML = plp().small(plpLook()); plp().wire($("#app")); } });
+/** The Me page: LynkSaver in words only, for the owner. */
+const plpMe = (): string => S.role !== "owner" || S.practice || !lateReady() ? "" : `<button type="button" class="ob-side card" data-act="setting:plans_billing">${plp().line(plpLook())}</button>`;
 function shvPlans(): string {
-  const rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = family === "lynkinv" ? "plus" : "free"; const lim = tiers[tier] ?? {};
+  if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("list", t("loading")); }
+  const p = plp(), rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = p.clock.plans[family]?.tier ?? "free"; const lim = tiers[tier] ?? {};
     return { family, tier, limits: Object.entries(lim).map(([key, limit]) => ({ key, limit, used: key === "customers" ? 37 : 12 })) }; });
-  return plansLimitsHtml(rows, shvLook());
+  return p.page(plpLook()) + (S.role === "owner" ? plansLimitsHtml(rows, shvLook()) : "");
 }
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
-const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", exchange: "lynkexchange", own_apps: "lynkops", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards" };
+const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", exchange: "lynkexchange", own_apps: "own_apps", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => { const h = Object.keys(OF_HUB).find((x) => OF_HUB[x] === f) ?? Object.keys(WK_HUB).find((x) => WK_HUB[x] === f); return h ? `hub:${h}` : ""; }, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online(), lang: () => S.lang, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
 let OFP = "";                                       // the office page open inside its hub
@@ -1747,8 +1820,8 @@ function hubBody(id: string): string {
     case "team": extra = `<label class="switch"><span>${esc(t("staff_profit"))}</span><input type="checkbox" data-in="perm" ${S.perms.staffSeeProfit ? "checked" : ""} ${canChangeSettings(S.role) ? "" : 'disabled data-why="owner_only"'}></label>
       ${canChangeSettings(S.role) ? "" : `<p>${esc(t("owner_only"))}</p>`}<ul class="list card">${S.staff.map((x) => row(x.name, t("role_" + x.role))).join("")}</ul>
       <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>${pmTeam()}`; break;
-    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}`; break;
-    case "plans_billing": extra = shvPlans() + `<ul class="list card">${TIERS.map((k, i) => `<li><button class="rowbtn" data-act="tier:${k}" aria-pressed="${S.tier === k}"><span class="main"><span class="nm">LynkPOS ${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.plans[i] ?? 0) * 100, "USD", locale()) }))}</span></span>${S.tier === k ? icon("ui-check") : ""}</button></li>`).join("")}</ul><p class="sub">${esc(t("prices_usd_note"))}</p>
+    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}${printingHtml(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", money, team: (x) => t(`dv_p_${x}`) })}`; break;
+    case "plans_billing": extra = shvPlans() + `<p class="sub">${esc(t("prices_usd_note"))}</p>
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
     case "automations": extra = `<ul class="list card">${DATA.automations.map((a) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("auto_" + key(a.id)))}</span><span class="sub">${esc(t("level_" + a.level))}</span></span><label class="switch mini"><span class="sr">${esc(t("it_off_switch"))}</span><input type="checkbox" data-in="auto:${a.id}" ${S.autoOff.has(a.id) ? "" : "checked"}></label></div></li>`).join("")}</ul>
       ${S.runs.slice(0, 3).map((r) => `<div class="card"><p class="nm">${esc(t("auto_" + key(r.auto)))} · ${esc(clock(r.at))}</p><p class="sub">${esc(t("why_" + key(r.auto)))}</p></div>`).join("")}`; break;
@@ -1813,7 +1886,7 @@ function notifications(): string {
 }
 function account(): string {
   const it = (k: string, value: string, act = ""): string => row(t("am_" + k), value, act).replace("<li>", `<li data-item="${k}">`);
-  return `${topBar(t("account"), "view:main")}<div class="body"><ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail, "copyid")}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
+  return `${topBar(t("account"), "view:main")}<div class="body">${plpMe()}<ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail, "copyid")}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
     ${it("language_region", `${PACKS[S.lang]?.native ?? S.lang} · ${pack().currency}`, "localecard")}${it("theme", t("theme_" + S.theme), "theme")}${it("security_center", "account.lynkomni.com/security")}${it("help", "", "help")}${it("sign_out", "", "signout")}</ul>${flash()}</div>`;
 }
 
@@ -1957,15 +2030,18 @@ const wySync = (): typeof WY => { WY.now = Math.floor(Date.now() / 1000); WY.onl
 const PM = { open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
 const PM_AREAS = ["acc", "inv", "crm", "stat"] as const;
 const pmBase = (r: string): string => (BASE_ROLES.includes(r) ? r : "staff");
+/** The organisation's own roles (ts/src/ownroles.ts), for the Max plan with an Enterprise agreement. */
+const OR = new OwnRoles((id) => pmPeople().filter((p) => p.role === id).length);
+const orIds = (): string[] => OR.roles.map((x) => x.id), orMay = (): boolean => !pmRoleChange(pmMe().id, pmMe().role, "-", "staff", "auditor");
 const pmPeople = (): PmPerson[] => S.staff.map((x) => ({ id: x.id, name: x.name, role: PM.roles[x.id] ?? pmBase(x.role) }));
 const pmMe = (): PmPerson => pmPeople().find((p) => p.role === pmBase(S.role)) ?? { id: "me", name: "", role: pmBase(S.role) };
 function pmTeam(): string {
-  const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), wySync()) : "";
+  const step = (PM.pending || OR.pending) && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), wySync()) : "";
   // a shared till: the owner or a manager decides this device's access once (the same setting as the device's own settings sheet);
   // the owner's own phone: what this phone lets LynkOmni use, with Ask now through LynkOmni's card
   const access = staffTill() ? deviceAccessHtml(t, KIT.access, KIT.mayChangeAccess()) : permissionsPageHtml(t, PM_STATES);
   if (!staffTill()) pmLoad();
-  return `${access}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS)}${step}`;
+  return `${access}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS, OR.roles)}${OR.html(t, PM_AREAS, orMay(), S.tier === "max")}${step}`;
 }
 const PM_STATES: Partial<Record<Access, AccessState>> = {};
 let pmLoaded = false;
@@ -1999,19 +2075,20 @@ function pmChange(k: string, el: HTMLInputElement & HTMLSelectElement): void {
   if (k.startsWith("device:")) { KIT.setAccess(k.slice(7), el.checked); draw(); return; }
   if (!k.startsWith("role:")) return;
   const who = pmPeople().find((p) => p.id === k.slice(5)), me = pmMe();
-  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, el.value)) { draw(); return; }
+  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, el.value, orIds())) { draw(); return; }
   PM.pending = { id: who.id, role: el.value };
   stepUpOpen(WY, "staff_role_change", "go:pmrole");
   draw();
 }
 function pmRoleDone(): void {
+  if (OR.pending) { const o = OR.pending; OR.done(); emit(o.do === "build" ? "role.built" : "role.dropped", { role: o.do === "build" ? o.role.id : o.id, by: pmMe().id }, "server"); return; }
   const p = PM.pending; PM.pending = null;
   if (!p) return;
   const who = pmPeople().find((x) => x.id === p.id), me = pmMe();
-  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, p.role)) return;
+  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, p.role, orIds())) return;
   PM.roles[p.id] = p.role;
   emit("role.set", { person: p.id, role: p.role, by: me.id }, "server");   // the audit line, written by the cloud
-  toast(t("pm_role_changed", { name: who.name, role: t(`pm_role_${p.role}`) }));
+  toast(t("pm_role_changed", { name: who.name, role: OR.roles.find((x) => x.id === p.role)?.name ?? t(`pm_role_${p.role}`) }));
 }
 function wyAct(a: string): void {
   const r = waysAct(WY, a, wySample);
@@ -2151,7 +2228,7 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
 KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); plpAfter(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */
@@ -2257,7 +2334,8 @@ function act(a: string): void {
   if (S.screen === "app" && staffTill() && GATE.act(a)) return;
   const [k, v = ""] = a.split(/:(.*)/s);
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
-  if (hardwareAct(HWL, HWS, a, S.role)) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
+  if (hardwareAct(HWL, HWS, a, S.role) || printingAct(PRT, a, "me", S.role)) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
+  if (plpAct(a)) return;                                          // LynkSaver: the orbit and the Plans page
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
@@ -2290,6 +2368,11 @@ function act(a: string): void {
     if (a === "at:new") S.hub = "attendance_new"; else if (a === "at:donenew") S.hub = "attendance_people";
     draw(); return;
   }
+  if (a.startsWith("oc:") && FULL_PLP.act(a, ocLook)) { draw(); return; }
+  if (vpAct(a, VISIT, visitWho())) { draw(); return; }
+  if (spAct(a, PLAN, PLAN_FORM, planMay())) { draw(); return; }
+  if (abAct(a, ARR, Date.now(), newId, ARR_FORM, (h) => abWall(h, 0, pack().tz, Date.now()))) { draw(); return; }
+  if (ssAct(a, SHOW, SHOW_FORM, showWho(), Date.now(), showToday())) { draw(); return; }
   if (a.startsWith("qu:")) { PH.q.act(a, { online: online(), partner: !S.realUser, pairCode, redraw: draw }); draw(); return; }
   if (a.startsWith("sv:")) { PH.s.act(a, { online: online(), partner: !S.realUser, redraw: draw }); if (a === "sv:new" || a.startsWith("sv:edit:")) S.hub = "survey_new"; draw(); return; }
   if (a.startsWith("ch:")) { chatAct(a.slice(3)); return; }
@@ -2467,6 +2550,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input(k.slice(3), el.value); return; }
   if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
   if (el.id.startsWith("wy") && !k && !el.closest("[data-phone]")) WY_TYPED[el.id] = el.value;   // sign-up email and code boxes keep their text
+  if (k === "or:name") { OR.input(k, el.value); return; }
   if (k === "la:remember") { LA.draft = el.value.slice(0, 200); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, k, t); return; }
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
@@ -2477,6 +2561,9 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
+  if (spInput(k, el.value, PLAN, PLAN_FORM)) return;
+  if (k === "ab:line" || k === "ab:place" || k === "ab:bay" || k === "ab:time") { ARR_FORM[k.slice(3) as "line"] = el.value.slice(0, 60); return; }
+  if (ssInput(k, el.value, SHOW_FORM) || vpInput(k, el.value, VISIT) || (k === "oc:room" && FULL_PLP.input(k, el.value))) return;
   if (k.startsWith("qu:")) { if (el.tagName !== "SELECT" && PH.q.input(k, el.value)) draw(); return; }
   if (k.startsWith("sv:")) { if (el.tagName !== "SELECT" && PH.s.input(k, el.value)) draw(); return; }
   if (k === "emp_filter") { EMP.filter = el.value.slice(0, 40); draw(); return; }
@@ -2514,6 +2601,7 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if (k.startsWith("ps:")) { if (PD.input(k.slice(3), el.value)) draw(); return; }
   if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as HTMLInputElement).checked)) draw(); return; }
   if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el); return; }   // PERMISSIONS UPDATE: this device's access, a team member's role
+  if (k.startsWith("or:")) { OR.input(k, el.value, el.checked); if (k !== "or:name") draw(); return; }
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
@@ -2599,6 +2687,7 @@ function wire(): void {
     if (!el || (el as HTMLButtonElement).disabled) return;
     if (el.dataset["act"] === "closesheet" && el.classList.contains("scrim") && target.closest("[data-stop]")) return;   // taps inside the sheet
     const a = el.dataset["act"] ?? "";
+    if (a.startsWith("or:")) { if (OR.act(a, orMay()) === "ask") { if (online()) stepUpOpen(WY, "staff_role_change", "go:pmrole"); else OR.pending = null; } draw(); return; }
     if (el.classList.contains("dsh-scrim") && target.closest("[data-stop]")) return;
     if ((a.startsWith("dsh:") || DSH.panel) && DSH.act(a)) return;   // the shell panels (search, help) handle their own taps
     act(a);

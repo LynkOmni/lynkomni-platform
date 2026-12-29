@@ -34,6 +34,14 @@ def weekday(day):
     return (EPOCH_DAY + day - 1) % 7
 
 
+def hours_of(tz, day):
+    """The hours of one day on the place's own clock: [hour shown, from, to] in whole seconds; 23 or 25 of them when the clocks change."""
+    x, end, out = int(midnight(tz, day)), int(midnight(tz, day + 1)), []
+    while x < end:
+        out.append([local(tz, x)[1] // 60, x, min(x + 3600, end)]); x += 3600
+    return out
+
+
 def month_start(tz, at):
     t = datetime.fromtimestamp(at, ZoneInfo(tz))
     return datetime(t.year, t.month, 1, tzinfo=ZoneInfo(tz)).timestamp()

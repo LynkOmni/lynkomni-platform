@@ -1,6 +1,6 @@
 """Prices are LOCKED (version 3, 2026-11-08; BOOKING UPDATE 2026-11-18 set the LynkBooking membership to $0/$1.99/$3.99/$7.99 and locked the LynkBooking business tiers and commission: LynkStat $0/$12/$29/$79 took over LynkDash, LynkOps $0/$20/$49/$129 with four services; version 2 was 2026-11-07, version 1 2026-11-06). This test pins every standard USD price. To change a price on purpose:
 change services/billing.py, change LOCKED_PRICES below, re-run finance/revenue_model.py (tests/test_revenue_model.py
-pins its output), then update the blueprint (pricing tables, LynkSuite table, revenue model parts E, F and G), the
+pins its output), then update the blueprint (pricing tables, revenue model parts E, F and G), the
 project status doc and CLAUDE.md in the same task."""
 import json
 import os
@@ -10,11 +10,10 @@ from services import billing
 
 LOCKED_PRICES = {
     "lynkpos": (0, 15, 35, 89), "lynkacc": (0, 6, 19, 49), "lynkinv": (0, 7, 19, 48), "lynkcrm": (0, 6, 19, 49),
-    "lynkops": (0, 21, 51, 133), "lynkstock": (0, 3, 9, 22), "lynkrewards": (0, 3, 9, 22),
+    "lynkstock": (0, 3, 9, 22), "lynkrewards": (0, 3, 9, 22),
     "lynkstat": (0, 12, 29, 79), "lynkgrow": (0, 4, 12, 32), "lynkchat": (0, 4, 11, 27),
     "lynkassist": (0, 6, 15, 35), "lynkvcard": (0, 4, 12, 30),
     "lynkdev": (0, 500, 2500, 15000), "lynkbooking": (0, 1.99, 3.99, 7.99), "lynkessential": (0, 2.99, 5.99, 11.99),
-    "lynksuite": (0, 32, 81, 205),
     "lynkguard": (0, 15, 49, 149),                                         # NEW UPDATE 1, 2026-11-10 (kept by the LOCATION UPDATE)
     # LOCATION UPDATE, owner approved 2026-11-26 (blueprint 91.6): LynkMotion's three ladders replace its $0/$9/$29/$79
     "lynkmotion_land": (0, 15, 49, 149), "lynkmotion_sea": (0, 19, 69, 199), "lynkmotion_air": (0, 29, 99, 299),
@@ -28,12 +27,12 @@ LOCKED_PRICES = {
     # Section 4 part 1d, 2026-11-19 (owner "Price rise agreed", blueprint 78.12 and 78.18): LynkSchool Pro $55 (was $49) and Max $139
     # (was $129); the new LynkAcademy family
     "lynkacademy": (0, 19, 49, 129),
-    # BETTING UPDATE, 2026-11-24 (owner "Apply all improvements", blueprint 86): LynkBet per shop, add-on outside LynkSuite
+    # BETTING UPDATE, 2026-11-24 (owner "Apply all improvements", blueprint 86): LynkBet per shop, add-on
     "lynkbet": (0, 7, 19, 45),
-    # CHECK UPDATE, owner approved 2026-12-23 (blueprint 117.13): LynkCheck per organisation, outside LynkSuite
+    # CHECK UPDATE, owner approved 2026-12-23 (blueprint 117.13): LynkCheck per organisation
     "lynkcheck": (0, 9, 29, 79),
-    # MAP, owner approved and locked 2026-12-24: LynkMap per organisation, free for people, outside LynkSuite
-    # SUPPORT, owner locked 2026-12-25: a business's own help desk, outside LynkSuite, the same LynkChat plan inside
+    # MAP, owner approved and locked 2026-12-24: LynkMap per organisation, free for people
+    # SUPPORT, owner locked 2026-12-25: a business's own help desk, the same LynkChat plan inside
     "lynksupport": (0, 15, 49, 149),
     "lynkmap": (0, 9, 29, 79),
 }
@@ -148,7 +147,7 @@ class SupportPlanLock(unittest.TestCase):
         return tuple(got)
 
     def test_the_plans_are_locked(self):
-        self.assertEqual(tuple(billing.FAMILIES["lynksupport"][3]), (0, 15, 49, 149)); self.assertNotIn("lynksupport", billing.SUITE_MEMBERS)
+        self.assertEqual(tuple(billing.FAMILIES["lynksupport"][3]), (0, 15, 49, 149))
         for key, want in self.LOCKED.items():
             self.assertEqual(self.tiers("lynksupport", key), want, key)
 
@@ -177,7 +176,6 @@ class TestPriceLock(unittest.TestCase):
                           "extra_place_cents": b.BOOKING_EXTRA_PLACE_CENTS, "units_per_place": b.BOOKING_UNITS_PER_PLACE,
                           "bookings_per_place": b.BOOKING_BOOKINGS_PER_PLACE, "extra_1000_bookings_cents": b.BOOKING_EXTRA_1000_BOOKINGS_CENTS,
                           "bundle_discount_bps": b.BOOKING_BUNDLE_DISCOUNT_BPS, "commission": b.BOOKING_COMMISSION}, LOCKED_BOOKING)
-        self.assertNotIn("lynkbooking", b.SUITE_MEMBERS)                       # outside LynkSuite
         self.assertEqual(b.BOOKING_COMMISSION["own_customers_bps"], 0)         # never a commission on a business's own customers
 
     def test_lynka_lynkq_and_lynks_extras_and_bundle_are_locked(self):
@@ -193,7 +191,6 @@ class TestPriceLock(unittest.TestCase):
                           "survey_creators": col("lynksurvey", "creators_included"), "survey_extra_creator_cents": col("lynksurvey", "extra_creator_cents"),
                           "survey_extra_1000_answers_cents": billing.SERVICE_FEES["survey_extra_1000_answers_cents"],
                           "bundle_discount_bps": billing.PEOPLE_BUNDLE_DISCOUNT_BPS}, LOCKED_PEOPLE)
-        for f in billing.PEOPLE_FAMILIES: self.assertNotIn(f, billing.SUITE_MEMBERS)          # outside LynkSuite
         self.assertEqual(billing.people_bundle_discount_cents({"lynkattend": "plus", "lynkqueue": "pro"}), 990 + 2300)
         self.assertEqual(billing.people_bundle_discount_cents({"lynkattend": "max", "lynkqueue": "free"}), 0)   # two paid plans needed
 
@@ -216,8 +213,6 @@ class TestPriceLock(unittest.TestCase):
                           "gate": (col("lynkgate", "lanes"), col("lynkgate", "extra_lane_cents"), col("lynkgate", "sites"), col("lynkgate", "history_months")),
                           "fees": {k: billing.SERVICE_FEES[k] for k in LOCKED_SECURITY["fees"]}, "discounts": billing.SECURITY_DISCOUNTS_BPS}, LOCKED_SECURITY)
         self.assertEqual({"prices": billing.API_PRICES, "free_monthly": billing.API_FREE_MONTHLY, "business_discount_bps": billing.API_BUSINESS_DISCOUNT_BPS}, LOCKED_API)
-        for fam in billing.MOVEMENT_FAMILIES + ("lynkcctv", "lynkgate"):
-            self.assertNotIn(fam, billing.SUITE_MEMBERS)                              # all outside LynkSuite
         self.assertNotIn("lynkmotion", billing.FAMILIES)                              # replaced by its three ladders
         L = billing.location_discount_cents
         self.assertEqual(L({"lynkmotion_land": "pro", "lynkguard": "plus"}), 225)     # two products: 15% of the lower ($15)
@@ -273,7 +268,6 @@ class TestPriceLock(unittest.TestCase):
             "school_includes_academy": {t: g["lynkacademy"] for (f, t), g in b.INCLUDES.items() if f == "lynkschool"},
         }
         self.assertEqual(got, LOCKED_NEW_FAMILIES)
-        for f in ("lynkexchange", "lynkvote", "lynkacademy") + b.SIX_FAMILIES: self.assertNotIn(f, b.SUITE_MEMBERS)     # all outside LynkSuite
         self.assertEqual(b.exchange_part_bps("plus", 500_000), 40); self.assertEqual(b.exchange_part_bps("free", 20_000_000), 20)   # the lower of tier and level
         self.assertEqual(b.vote_contest_share_cents(1000), 10)                                    # 5%, capped at $0.10 a vote
         self.assertEqual(b.six_bundle_discount_cents({"lynkhr": "plus", "lynkfiles": "pro"}), 180 + 220)
@@ -333,8 +327,8 @@ class CheckLock(unittest.TestCase):
         got.update({"partner_share_bps": billing.SERVICE_FEES["check_partner_share_bps"], "yearly_months": billing.YEARLY_MONTHS})
         self.assertEqual(got, LOCKED_CHECK)
 
-    def test_lynkcheck_is_its_own_family_outside_lynksuite_and_never_an_engine(self):
-        self.assertIn("lynkcheck", billing.FAMILIES); self.assertNotIn("lynkcheck", billing.SUITE_MEMBERS); self.assertNotIn("lynkcheck", billing.ENGINES)
+    def test_lynkcheck_is_its_own_family_and_never_an_engine(self):
+        self.assertIn("lynkcheck", billing.FAMILIES); self.assertNotIn("lynkcheck", billing.ENGINES)
         self.assertEqual(billing.FAMILIES["lynkcheck"][1], "LynkCheck")
 
 # MAP (owner approved and locked 2026-12-24): what each LynkMap tier includes. None = unlimited.
@@ -351,7 +345,6 @@ class MapLock(unittest.TestCase):
         self.assertEqual({k: tuple(v) for k, v in got.items()}, LOCKED_MAP)
         reg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "map.v1.json"), encoding="utf-8"))
         self.assertEqual({t: (v["people"], v["places"], v["areas"]) for t, v in reg["plans"].items()}, {t: (LOCKED_MAP["map_people"][i], LOCKED_MAP["map_places"][i], LOCKED_MAP["delivery_areas"][i]) for i, t in enumerate(billing.MT)})
-        self.assertNotIn("lynkmap", billing.SUITE_MEMBERS)
 
 
 # BETTING UPDATE (owner 2026-11-24, blueprint 86): what each LynkBet tier includes, its extras, the bundle and the operator's share.
@@ -378,7 +371,6 @@ class BetLock(unittest.TestCase):
         self.assertEqual(billing.bet_operator_share_cents(-500), 0)
         self.assertEqual(billing.bet_operator_share_cents(100_000_000), 1_500_000)
         self.assertEqual(billing.bet_operator_share_cents(200_000_000), 2_500_000)
-        self.assertFalse(billing.FAMILIES["lynkbet"][5])                     # never inside LynkSuite
         self.assertTrue(all(d.get("safety_core", True) for d in billing.FEATURES["lynkbet"]))
 
 

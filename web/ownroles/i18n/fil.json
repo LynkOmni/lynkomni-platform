@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Kanselahin",
+  "or_e_both": "Walang naghahanda at nag-aapruba ng iisang bagay. Alisin ang isa sa dalawa.",
+  "or_e_name": "Sumulat ng pangalang hanggang {n} letra na wala pang ibang tungkulin ang gumagamit.",
+  "or_e_nothing": "Pumili ng kahit isang bagay na magagawa ng tungkuling ito.",
+  "or_from": "Binuo mula sa",
+  "or_intro": "Tungkuling binuo mula sa isa sa lima. Mas kaunti ang kaya nitong gawin, hindi kailanman higit.",
+  "or_name": "Pangalan ng tungkulin",
+  "or_name_eg": "Lider ng shift",
+  "or_new": "Bagong tungkulin",
+  "or_plan": "Kasama sa Max plan na may kasunduang Enterprise.",
+  "or_remove": "Alisin",
+  "or_save": "I-save",
+  "or_title": "Sarili ninyong mga tungkulin",
+  "or_used": "Mga taong may ganitong tungkulin: {n}. Bigyan muna sila ng iba."
+ }
+}

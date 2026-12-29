@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bg",
+ "native": "Български",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Повторно извикване",
+  "ob_cancel": "Отмяна на поръчката",
+  "ob_collected": "Взето",
+  "ob_look": "Вашият номер е на касовата бележка",
+  "ob_mark_ready": "Готово",
+  "ob_missed": "Попитайте на щанда",
+  "ob_new": "Нова поръчка",
+  "ob_not_ready": "Още не е готово",
+  "ob_page": "{n} от {total}",
+  "ob_prep_none": "Няма чакащи поръчки",
+  "ob_preparing": "Подготвя се",
+  "ob_ready": "Готово за вземане",
+  "ob_ready_none": "Още нищо не е готово",
+  "ob_say": "Поръчка {n} е готова. Моля, вземете я.",
+  "ob_stale": "Този екран не е актуален. Попитайте на щанда.",
+  "ob_undo": "Отмяна",
+  "ob_wait": "Около {n} мин"
+ }
+}

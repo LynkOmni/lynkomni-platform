@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Hora de más gente",
+  "oc_e_how": "Escriba un número entero o deje la casilla vacía.",
+  "oc_e_room": "Esto no es un número entero de 1 a {n}.",
+  "oc_enough": "Número máximo en 9 de cada 10 días",
+  "oc_few": "Todavía no hay días suficientes. Esta página se llena sola con los fichajes y los visitantes registrados.",
+  "oc_hour": "Hora",
+  "oc_l_busy": "Con gente",
+  "oc_l_full": "Lleno",
+  "oc_l_nearly": "Casi lleno",
+  "oc_l_over": "Por encima del límite",
+  "oc_l_quiet": "Tranquilo",
+  "oc_now": "Dentro ahora",
+  "oc_of": "{n} de {most}",
+  "oc_open": "Quien no ficha la salida cuenta durante {h} horas como máximo.",
+  "oc_over_hours": "Horas por encima del límite",
+  "oc_room": "Máximo de personas al mismo tiempo",
+  "oc_room_help": "Deje esto vacío si no hay límite. La puerta nunca detiene a nadie; usted solo ve un aviso aquí.",
+  "oc_sample": "Cifras de ejemplo para probar la página. Tus propios registros aparecen aquí en cuanto uses el servicio.",
+  "oc_title": "Ocupación del lugar",
+  "oc_top": "Número más alto hasta ahora",
+  "oc_total": "Aquí solo se guardan totales, nunca quién estaba dentro.",
+  "oc_week": "Una semana habitual",
+  "oc_week_help": "El número habitual de personas en el momento de más gente de cada hora, en las últimas {n} semanas. Una hora queda vacía hasta que haya {d} días así."
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Cambiar el paso",
+  "sc_code": "Código del cliente",
+  "sc_count": "{n} marcados",
+  "sc_how": "Elija el paso una vez y luego escanee uno tras otro.",
+  "sc_same": "{item} ya está marcado como {step}.",
+  "sc_stop": "Demasiados códigos incorrectos. Pida ayuda a un encargado.",
+  "sc_unknown": "Este código no es de nada que pueda marcar aquí.",
+  "sc_wrong": "Este código no es correcto. Inténtelo de nuevo."
+ }
+}

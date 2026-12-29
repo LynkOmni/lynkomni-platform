@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "259772350f063da6de9d868ef5975607da25936511969a27fbf269739d1c626a",
  "texts": {
   "pf_accountant_access": "Zugang für Buchhalter",
   "pf_active_cards": "Aktive Karten",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Einwilligungsnachweise",
   "pf_consented_messages": "Nachrichten an zustimmende Kunden",
   "pf_consolidation": "Konsolidierung",
-  "pf_contains": "Jeder Bürodienst im Tarif",
   "pf_contractors_volunteers": "Auftragnehmer und Ehrenamtliche",
   "pf_control_room": "Leitstelle",
   "pf_control_room_wall": "Monitorwand im Leitstand",

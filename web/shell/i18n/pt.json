@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -1499,6 +1499,9 @@
   "sme_report": "Denunciar",
   "sme_sent": "O LynkOmni enviou-lhe isto em {when}.",
   "sme_title": "Foi o LynkOmni que me enviou isto?",
+  "sn_help": "Os ecrãs partilhados mostram só o primeiro nome ou o nome que a pessoa escolheu, nunca um nome completo.",
+  "sn_initials": "Só iniciais",
+  "sn_title": "Nomes em ecrãs partilhados",
   "spm_again": "Não está resolvido? Escreva de novo dentro de {days} dias e ele reabre.",
   "spm_answered": "{name} respondeu ao seu pedido",
   "spm_number": "O número do seu pedido é {id}. Uma pessoa responde até {when}.",

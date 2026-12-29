@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1499,6 +1499,9 @@
   "sme_report": "신고하기",
   "sme_sent": "LynkOmni가 {when}에 보낸 메시지입니다.",
   "sme_title": "LynkOmni가 보낸 것이 맞나요?",
+  "sn_help": "공용 화면에는 이름의 일부나 본인이 고른 이름만 보이며 전체 이름은 보이지 않습니다.",
+  "sn_initials": "첫 글자만",
+  "sn_title": "공용 화면의 이름",
   "spm_again": "해결되지 않았나요? {days}일 안에 다시 쓰시면 다시 열립니다.",
   "spm_answered": "{name} 님이 요청에 답변했습니다",
   "spm_number": "요청 번호는 {id}입니다. {when}까지 사람이 답변해 드립니다.",

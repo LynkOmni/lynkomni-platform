@@ -17,7 +17,7 @@ def doubles(value, path=""):
             found += doubles(v, path + "/" + k)
     elif isinstance(value, list):
         if value and all(isinstance(x, dict) for x in value):
-            for name in ("id", "service", "key"):
+            for name in ("old", "id", "service", "key"):      # two old names may lead to one new name (catalog/names.v1.json now_called)
                 names = [x.get(name) for x in value]
                 if all(isinstance(n, str) for n in names):
                     found += [f"{path} {name} {n}" for n, c in collections.Counter(names).items() if c > 1]

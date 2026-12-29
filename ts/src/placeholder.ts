@@ -103,14 +103,15 @@ export const WAIT_AREA = ".body, .rbody, .qp-body, .sp-body, .home, .tiles12, .d
 export const ARRIVES_MS = 900;
 /** The Retry act of a page without the kit (the kit uses its own, emk:retry). */
 export const PAGE_RETRY = "ph:retry";
-const UPDATING_MS = 1200;
+const UPDATING_MS = 1200, ALONE_AGAIN_MS = 5000;
 export type WaitLook = { t: (k: string) => string; online: () => boolean; redraw: () => void; retryAct: string; retryClass: string; area?: string };
 
 /** Waiting well on any page (PLACEHOLDER UPDATE 83). The first open on a device, nothing saved yet: each screen's content area
  *  waits (about 0.9 s online, never offline): nothing new before 300 ms, then a skeleton shaped like the content for at least
  *  300 ms, and after 8 s a calm "taking longer" note with Retry. A screen seen once opens from the device's copy at once. When the
  *  link comes back the screen keeps what it shows and a quiet Updating chip stands for about a second. Call apply() at the end of
- *  every draw; Retry is the act named in retryAct and calls retry(). */
+ *  every draw; Retry is the act named in retryAct and calls retry(). A screen nobody can press (data-alone on it: a wall, a board) has
+ *  no Retry button: it says it takes longer and tries again by itself. */
 /** The tester condition's word: the panel control "First open on this device (nothing saved yet)". */
 export const FIRST_OPEN_WORD = "emk_first_open";
 
@@ -148,14 +149,14 @@ export class PageWait {
     const elapsed = now - w.start, online = o.online();
     if (online && elapsed >= ARRIVES_MS && holdFor(w.shown ?? now, now) === 0) { this.loaded.add(key); this.loading.delete(key); return; }
     const phase = loadingPhase(elapsed, false);
-    const shape = (area.dataset["shape"] as SkeletonShape | undefined) ?? "list";
+    const alone = screen.dataset["alone"] !== undefined, shape = (area.dataset["shape"] as SkeletonShape | undefined) ?? "list";
     if (phase === "nothing") area.style.visibility = "hidden";        // nothing new before 300 ms, and nothing jumps
     else {
       if (w.shown === null) w.shown = now;
       area.innerHTML = skeletonHtml(shape, o.t("loading")) + (phase === "slow"
-        ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))} <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button></p>` : "");
+        ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))}${alone ? "" : ` <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button>`}</p>` : "");
     }
-    const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : TIMING.SLOW_AFTER - elapsed;
+    const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : phase === "slow" && alone ? ALONE_AGAIN_MS : TIMING.SLOW_AFTER - elapsed;
     if (next > 0 && typeof window !== "undefined") window.setTimeout(() => o.redraw(), next + 5);
   }
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "259772350f063da6de9d868ef5975607da25936511969a27fbf269739d1c626a",
  "texts": {
   "pf_accountant_access": "회계사 접근",
   "pf_active_cards": "활성 카드",
@@ -108,7 +108,6 @@
   "pf_consent_records": "동의 기록",
   "pf_consented_messages": "동의한 고객에게 메시지",
   "pf_consolidation": "연결 재무",
-  "pf_contains": "각 사무 서비스 등급",
   "pf_contractors_volunteers": "계약자와 자원봉사자",
   "pf_control_room": "관제실",
   "pf_control_room_wall": "관제실 영상 벽",

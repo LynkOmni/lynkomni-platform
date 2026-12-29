@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Hủy",
+  "or_e_both": "Không ai vừa chuẩn bị vừa duyệt cùng một việc. Hãy bỏ một trong hai.",
+  "or_e_name": "Viết tên tối đa {n} chữ mà vai trò khác chưa dùng.",
+  "or_e_nothing": "Chọn ít nhất một việc vai trò này được làm.",
+  "or_from": "Tạo từ",
+  "or_intro": "Vai trò bạn tạo từ một trong năm vai trò. Nó chỉ được làm ít hơn, không bao giờ nhiều hơn.",
+  "or_name": "Tên vai trò",
+  "or_name_eg": "Trưởng ca",
+  "or_new": "Vai trò mới",
+  "or_plan": "Có trong gói Max cùng thỏa thuận Enterprise.",
+  "or_remove": "Gỡ bỏ",
+  "or_save": "Lưu",
+  "or_title": "Vai trò của riêng bạn",
+  "or_used": "Số người có vai trò này: {n}. Hãy đổi vai trò cho họ trước."
+ }
+}

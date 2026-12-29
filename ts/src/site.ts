@@ -14,7 +14,6 @@
 import { slotHtml, whyHtml } from "./ads.js";
 import { featureKeys, featureLabel, featureRowHtml, firstTier, planCompareHtml, resolveTiers, valueHtml, whatYouGetHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
-import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
 import { canRun, type EmulatorRegister } from "./emulators.js";
 import { checkResult, type CheckResult } from "./checks.js";
@@ -50,7 +49,7 @@ export interface SiteProduct { /** still being built (core/build_sections.py bui
 export interface SiteSolution { id: string; path: string; entity: string; families: string[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
 export interface SiteData { /** LynkDoc's pages, handed in by a page that carries them (ts/src/docslive.ts). */ docs?: (path: string, t: T) => { title: string; about: string } | null; templates?: { id: TplKind; path: string; family: string }[]; industries?: { id: string; families: string[] }[]; glossary?: { id: string; family: string }[]; tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
-  counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
+  counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number;
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
   storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] };
@@ -63,8 +62,6 @@ export interface SiteData { /** LynkDoc's pages, handed in by a page that carrie
   quality?: { samples: number; solved: number; wrong: number; runs: number; accepted: number };
   /** The public facts about the company (catalog/site.v1.json company), for the facts page's data. */
   company?: { made_by: string; founded: number; founder: string; city: string; country: string };
-  /** What the plan finder works from (core/plan_finder.py data: prices, bundles and what each plan includes, from billing). */
-  finder?: PfData;
   /** Who LynkAssist hands a product question to and where it points when unsure (catalog/site.v1.json sales). */
   sales?: SaSales;
   /** The API price list (billing API_PRICES in whole US cents, API_FREE_MONTHLY, the Business discount in basis points, the developer family). */
@@ -80,6 +77,8 @@ export interface SiteData { /** LynkDoc's pages, handed in by a page that carrie
   /** Works with LynkOmni: the kinds of hardware the products use (catalog/drivers.v1.json). */
   /** What LynkMap knows of each country (catalog/map.v1.json geo, catalog/map-countries.v1.json) and the credit every map carries. */
   map?: { left: string[]; mph: string[]; power: Record<string, [string[], number, number[]]>; shared: Record<string, string[]>; credit: string };
+  /** The makers' models that were checked, beside their kind (catalog/device-models.v1.json). */
+  models?: { kind: string; name: string }[];
   hardware?: { id: string; by: string[]; std: string[]; used: string[] }[];
   /** The pictures of the connection guides (visuals guide-connect-*), in both themes; the steps beside each say the same in words. */
   guides?: Record<"usb" | "bluetooth" | "network", { light: string; dark: string }> }
@@ -92,12 +91,13 @@ export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touc
 export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; installed: boolean; ready: boolean; missing: string }
 export interface SiteLook {
   /** The website's chat (CHAT IDENTITY 119, ts/src/sitechat.ts): its button in the header and, while it is open, the conversation. */
-  chat?: { button: string; panel: string }; set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+  chat?: { button: string; panel: string };
+  /** The LynkSaver orbit (ts/src/orbitsite.ts, a later part): small in the top bar, and the large one of the home page's band. */
+  orbit?: { small: string; panel: string; band: string; mix?: string; beside?: string };
+  set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
-  /** The services the visitor ticked in the plan finder (families). */
-  need?: string[];
   /** The product question box: what is typed and what was last asked (kept on the page only, never stored or sent). */
   ask?: { q: string; asked: string };
   /** The sample ad on the advertiser page: whether its answer is open and whether it was reported (kept on the page only). */
@@ -157,6 +157,8 @@ function periodHtml(L: SiteLook): string {
 export const link = (path: string, inner: string, cls = "", label = ""): string => `<a href="${esc(path)}" data-go="${esc(path)}"${cls ? ` class="${cls}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${inner}</a>`;
 /** A product's own mark from the brand module (the names register says which), never a product name drawn in a picture. */
 const mark = (L: SiteLook, p: SiteProduct, cls = "ws-mark"): string => { const id = iconOf(nameOf(p)); return id ? `<span class="${cls}" aria-hidden="true">${L.icon(id)}</span>` : ""; };
+/** The mark alone, for a planet of the LynkSaver orbit. */
+export const siteMarkOf = (L: SiteLook, p: SiteProduct): string => { const id = iconOf(nameOf(p)); return id ? L.icon(id) : ""; };
 const plainLine = (L: SiteLook, p: SiteProduct): string => `<span class="ws-plain">${esc(plainOf(nameOf(p), L.t))}</span>`;
 const nameBlock = (L: SiteLook, p: SiteProduct): string => `${mark(L, p)}<span class="ws-nb"><strong>${esc(p.name)}</strong>${plainLine(L, p)}</span>`;
 export const reveal = (inner: string, cls = ""): string => `<section class="ws-sec ws-reveal${cls ? ` ${cls}` : ""}"><div class="ws-wrap">${inner}</div></section>`;
@@ -172,11 +174,11 @@ export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
   // reader's language (ts/src/menuorder.ts sorts them before the page is painted); Open LynkOmni stays the call to action.
   const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-find="off" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
   return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <div class="ws-tools">${L.chat?.button ?? ""}<button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
+    <div class="ws-tools">${L.orbit ? `<span class="ob-slot">${L.orbit.small}</span>` : ""}${L.chat?.button ?? ""}<button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-place="first" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-find="off" data-menu="web:groups">${groups}</div></details>
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
-    ${settingsHtml(L)}${L.chat?.panel ?? ""}
+    ${settingsHtml(L)}${L.chat?.panel ?? ""}${L.orbit?.panel ?? ""}
 </div></header>`;
 }
 const liteWhy = (L: SiteLook, s: SiteSettings): string => (s.state.why === "choice" ? "" : `<p class="ws-setnote" role="status">${esc(L.t(`ws_lt_why_${s.state.why}`))}</p>`);
@@ -274,17 +276,16 @@ export function homeHtml(d: SiteData, L: SiteLook): string {
   const counter = (n: number, key: string): string => `<li><strong class="ws-count" data-count="${n}">${esc(num(n, L.locale))}</strong><span>${esc(t(key))}</span></li>`;
   const counts = reveal(`<ul class="ws-counts">${counter(c.products, "ws_c_products")}${counter(c.languages, "ws_c_languages")}${counter(c.countries, "ws_c_countries")}</ul>`, "ws-band");
   // The product groups are shared out over three columns so the columns come out as level as possible (largest first into the
-  // shortest column), and every column ends with one card that grows to meet the others (LynkSuite, Getting paid, Start free):
+  // shortest column), and every column ends with one card that grows to meet the others (your set of plans, Getting paid, Start free):
   // no group card is stretched and no space is left empty. On a narrow screen the columns simply follow one another.
   const cols: { h: number; gs: SiteGroup[] }[] = [{ h: 0, gs: [] }, { h: 0, gs: [] }, { h: 0, gs: [] }];
   [...d.groups].sort((x, y) => y.families.length - x.families.length).forEach((g) => { const c = cols.reduce((m, x) => (x.h < m.h ? x : m)); c.gs.push(g); c.h += g.families.length + GROUP_HEAD; });
   cols.forEach((c) => c.gs.sort((x, y) => d.groups.indexOf(x) - d.groups.indexOf(y)));
-  const suite = d.products.find((p) => p.family === d.suite.family);
   const groupCard = (g: SiteGroup): string => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`;
   const pos = d.products.find((p) => p.family === "lynkpos");
   const pic = (p?: SiteProduct): string => (p ? `<span class="ws-pic" aria-hidden="true">${L.dark ? p.picture.dark : p.picture.light}</span>` : "");
   const tile = (art: string, head: string, text: string, path: string, label: string): string => `<li class="ws-slide ws-filltile">${art}<h3>${esc(head)}</h3><p>${esc(text)}</p>${link(path, esc(label), "ws-ghost")}</li>`;
-  const tiles = [suite ? tile(pic(suite), suite.name, aboutOf(nameOf(suite), t), "/pricing", t("ws_see_pricing")) : "",
+  const tiles = [tile(`<span class="ws-pic ws-emblem" aria-hidden="true">${L.emblem}</span>`, t("sb_mix"), t("sb_line"), "/pricing", t("ws_see_pricing")),
     tile(pic(pos), t("ws_pay_nav"), t("ws_pay_title"), "/payments", t("ws_pay_nav")),
     tile(`<span class="ws-pic ws-emblem" aria-hidden="true">${L.emblem}</span>`, t("ws_start"), t("ws_plain_line"), "/start", t("ws_start"))];
   const byHeight = [...cols].sort((x, y) => x.h - y.h);
@@ -295,7 +296,8 @@ export function homeHtml(d: SiteData, L: SiteLook): string {
   const trust = reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article>
     <article class="ws-panel"><h2>${esc(t("ws_profile_grow_title"))}</h2><p>${esc(t("ws_profile_grow"))}</p><p>${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p></article></div>`);
   const close = showSec(`<h2 class="ws-display">${esc(t("ws_tagline"))}</h2><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}</p>`, "ws-close");
-  return hero + live + counts + groupsSec + reveal(trackBoxHtml(d, L)) + never + trust + close;
+  const saver = L.orbit?.band ? reveal(`<div class="ws-sechead"><h2>${esc(t("sb_line"))}</h2><p class="ws-lead">${esc(t("sb_band"))}</p></div>${L.orbit.band}`, "ws-saver") : "";   // added below the first screen; it replaces nothing (SAVER 13)
+  return hero + saver + live + counts + groupsSec + reveal(trackBoxHtml(d, L)) + never + trust + close;
 }
 
 /** The plans of one product as cards: each tier's name and its monthly price from billing (Free first, always). */
@@ -332,7 +334,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
-    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
+    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${L.orbit?.beside ?? ""}${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
     ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkmap" ? reveal(moreList(L, "web:map-product", [["/map/coverage", t("ws_mv_nav")], ["/developers/docs", nameById("docs") ?? ""]])) : ""}${p.family === "lynkcheck" ? reveal(moreList(L, "web:check-product", [["/verify", t("ws_vf_nav")], ["/check/coverage", t("ws_cv_nav")]])) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
@@ -350,7 +352,7 @@ export function paymentsHtml(d: SiteData, L: SiteLook): string {
     <p class="ws-lead">${esc(t("ws_pay_lead"))}</p><p class="ws-ctas">${notifyOrStart(L, open, "payments")}</p></div>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></section>
     ${reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article><article class="ws-panel"><h2>${esc(t("ws_profile_never_title"))}</h2><p>${esc(t("ws_profile_never"))}</p></article></div>`)}`;
 }
-/** The pricing page: LynkSuite next to its services bought one by one at the same plan level, every product's plans by group, and the
+/** The pricing page: the LynkSaver plan mixer (ts/src/orbitsite.ts), every product's plans by group, and the
  *  price ladder chart (visuals module). Every figure comes from billing. */
 /** The Developers tab of the Pricing page: the API price list, read only from billing (API_PRICES in whole cents). Each row names
  *  its use, its price by unit and what a paid developer plan includes each month. A price in billing with no row here fails the tests. */
@@ -371,29 +373,6 @@ function apiPricesHtml(d: SiteData, L: SiteLook): string {
   return `<div class="ws-pgroup ws-apiprices"><h2>${esc(t("ws_ap_title"))}</h2><p class="ws-lead">${esc(t("ws_ap_lead"))}</p><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_ap_use"))}</th><th scope="col">${esc(t("ws_ap_price"))}</th><th scope="col">${esc(t("ws_ap_free"))}</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="ws-pfnote">${esc(t("ws_ap_free_note"))}</p><p class="ws-pfnote">${esc(t("ws_ap_discount", { plan: t(`ws_tier_${a.discount_tier}`), percent: pct }))}</p>${dev ? `<p>${link(pathOf(dev) ?? dev.page, esc(dev.name), "ws-textlink")}</p>` : ""}</div>`;
 }
-/** The plan finder on the Pricing page (automation plan-finder): the visitor ticks the services they need and a plan level, and
- *  ts/src/planfinder.ts works out the lowest price from the listed prices, bundles included. Always labelled a suggestion. */
-function finderHtml(d: SiteData, L: SiteLook): string {
-  const f = d.finder, t = L.t, cols = ["free", "plus", "pro", "max"];
-  if (!f) return "";
-  const lvl = Math.min(Math.max(L.calcTier, 1), 3), need = (L.need ?? []).filter((x) => f.families[x] && !f.kinds.includes(f.families[x]!.kind));
-  const of = (fam: string): SiteProduct | undefined => d.products.find((p) => p.family === fam);
-  const choices = menuOrder(d.products.filter((p) => f.families[p.family] && !f.kinds.includes(f.families[p.family]!.kind)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((x) => x.p);
-  const ticks = `<div class="ws-chips ws-pfticks" role="group" aria-label="${esc(t("ws_products"))}">${choices.map((p) => `<button type="button" class="ws-chipbtn" data-act="site:need:${p.family}" aria-pressed="${need.includes(p.family)}">${esc(p.name)}</button>`).join("")}</div>`;
-  const levels = `<div class="ws-chips" role="group" aria-label="${esc(t("ws_plans"))}">${[1, 2, 3].map((i) => `<button type="button" class="ws-chipbtn" data-act="site:calc:${i}" aria-pressed="${lvl === i}">${esc(t(`ws_tier_${cols[i]}`))}</button>`).join("")}</div>`;
-  const r = need.length ? planFinder(f, Object.fromEntries(need.map((x) => [x, f.families[x]!.tiers[lvl]!]))) : null;
-  let out = `<p class="ws-pfnone" role="status">${esc(t("ws_pf_none"))}</p>`;
-  if (r && r.ok) {
-    const rows = r.picks.map((p) => { const pr = of(p.family); return `<div class="ws-barrow ws-pfrow"><span>${pr ? link(pathOf(pr) ?? pr.page, esc(pr.name)) : ""}</span><span class="ws-tiername">${esc(t(`ws_tier_${p.tier}`))}</span><strong>${esc(priceText(L, p.cents))}</strong></div>`; }).join("");
-    const bundle = r.picks.find((p) => f.kinds.includes(f.families[p.family]!.kind));
-    const extra = bundle ? (r.options.find((o) => o.bundle === bundle.family && o.tier === bundle.tier)?.extra ?? []).map((x) => of(x)?.name).filter((x): x is string => Boolean(x)) : [];
-    out = `<div class="ws-calc ws-pfout" role="status"><h3>${esc(t("ws_pf_best"))}</h3>${rows}<div class="ws-barrow ws-pfrow ws-suite"><span>${esc(t("ws_s_total"))}</span><span></span><strong>${esc(priceText(L, r.total_cents))}</strong></div>`
-      + (r.saves_cents > 0 ? `<div class="ws-barrow ws-pfrow"><span>${esc(t("ws_calc_separate"))}</span><span></span><strong>${esc(priceText(L, r.separate_cents))}</strong></div><p class="ws-save">${esc(t(L.yearly ? "ws_calc_save_year" : "ws_calc_save", { amount: usd(periodCents(L, r.saves_cents), L.locale) }))}</p>` : "")
-      + (extra.length ? `<p class="ws-pfextra">${esc(t("ws_pf_extra"))} <span translate="no">${esc(extra.join(", "))}</span></p>` : "")
-      + `<p class="ws-pfnote">${esc(t("ws_pf_note"))}</p></div>`;
-  }
-  return showSec(`<div class="ws-sechead"><h2>${esc(t("ws_pf_title"))}</h2><p class="ws-lead">${esc(t("ws_pf_lead"))}</p></div>${ticks}${levels}${out}`, "ws-calcsec ws-pfsec");
-}
 export function pricingHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, cols = ["free", "plus", "pro", "max"];
   const shown = L.group ? d.groups.filter((g) => g.id === L.group) : d.groups;
@@ -401,19 +380,10 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
     `<button type="button" class="ws-chipbtn" data-act="site:group:${g.id}" aria-pressed="${L.group === g.id}">${esc(t(`ws_g_${g.id}`))}</button>`).join("")}${d.api ? `<button type="button" class="ws-chipbtn" data-act="site:group:api" aria-pressed="${L.group === "api"}">${esc(t("ws_developers"))}</button>` : ""}</div>`;
   const row = (p: SiteProduct): string => `<tr><th scope="row">${link(pathOf(p) ?? p.page, nameBlock(L, p))}</th>${p.tiers.map((tier, i) =>
     `<td data-tier="${esc(t(`ws_tier_${tier}`))}">${p.tiers.length === 4 && tier !== cols[i] ? `<span class="ws-tiername">${esc(t(`ws_tier_${tier}`))}</span> ` : ""}${esc(priceText(L, p.cents[i] ?? 0))}</td>`).join("")}</tr>`;
-  const suite = d.products.find((p) => p.family === d.suite.family), members = d.suite.members.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
-  const lvl = Math.min(Math.max(L.calcTier, 1), 3), sep = members.reduce((a, p) => a + (p.cents[lvl] ?? 0), 0), whole = suite?.cents[lvl] ?? 0;
-  const calc = suite ? showSec(`<div class="ws-sechead"><h2>${esc(t("ws_calc_title", { suite: suite.name }))}</h2><p class="ws-lead">${esc(t("ws_calc_lead", { suite: suite.name, n: members.length }))}</p></div>
-    <div class="ws-chips" role="group" aria-label="${esc(t("ws_plans"))}">${[1, 2, 3].map((i) => `<button type="button" class="ws-chipbtn" data-act="site:calc:${i}" aria-pressed="${lvl === i}">${esc(t(`ws_tier_${cols[i]}`))}</button>`).join("")}</div>
-    <div class="ws-calc"><div class="ws-barrow"><span>${esc(t("ws_calc_separate"))}</span><span class="ws-meter" style="--w:100%"></span><strong>${esc(priceText(L, sep))}</strong></div>
-    <div class="ws-barrow ws-suite"><span>${esc(suite.name)}</span><span class="ws-meter" style="--w:${sep ? Math.round((whole / sep) * 100) : 100}%"></span><strong>${esc(priceText(L, whole))}</strong></div>
-    ${sep > whole ? `<p class="ws-save" role="status">${esc(t(L.yearly ? "ws_calc_save_year" : "ws_calc_save", { amount: usd(periodCents(L, sep - whole), L.locale) }))}</p>` : ""}</div>
-    <ul class="ws-minis">${members.map((p) => `<li>${link(pathOf(p) ?? p.page, `${mark(L, p)}<span>${esc(p.name)}</span><span class="ws-plain">${esc(usd(periodCents(L, p.cents[lvl] ?? 0), L.locale))}</span>`)}</li>`).join("")}</ul>`, "ws-calcsec") : "";
   const chart = d.chart[L.dark ? "dark" : "light"];
   return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p>${periodHtml(L)}</div></div></section>
-    ${withSticky(`${calc}
-    ${finderHtml(d, L)}
+    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("sb_mix"))}</h2><p class="ws-lead">${esc(t("sb_mix_lead"))}</p></div>${L.orbit?.mix ?? ""}`, "ws-saver")}
     ${reveal(`${chips}${L.group === "api" ? apiPricesHtml(d, L) : ""}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${siteGroupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`, link("/start", esc(t("ws_start")), "ws-primary ws-big"))}`;
 }
 /** The Cookies page (COOKIE UPDATE, blueprint 99), drawn from the storage register only: what LynkOmni never does, everything it keeps
@@ -670,12 +640,12 @@ const HW_STD: Record<string, string> = { esc_pos: "ESC/POS", zpl: "ZPL", epl: "E
 const HW_BY: Record<string, string> = { usb: "USB", bluetooth: "Bluetooth", nfc: "NFC", rs485: "RS-485", wiegand: "Wiegand" };
 const HW_PARTNER: readonly string[] = ["payment_partner_path", "tax_authority_path", "satellite_partner_path"];
 /** Works with LynkOmni (DRIVER UPDATE D6, blueprint 89.10 and 95.8): every kind of hardware the products use, with how it connects and
- *  the standards to look for. No maker or model is named: a model joins only after a real test, and none has been tested yet. */
+ *  the standards to look for. A model shows beside its kind only once it passed its test and LynkOmni's own check; until then none is named. */
 export function worksWithHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, rows = menuOrder((d.hardware ?? []).map((k) => ({ id: k.id, label: t(`ws_wo_k_${k.id}`), k })), L.lang).map(({ k, label }) => {
     const std = [...new Set(k.std.map((s) => HW_STD[s]).filter((s): s is string => Boolean(s)))], partner = k.std.some((s) => HW_PARTNER.includes(s));
-    const by = k.by.map((c) => HW_BY[c] ?? t(`ws_wo_cn_${c}`)), used = menuOrder(k.used.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang);
-    return `<li class="ws-panel ws-contact ws-worow" data-label="${esc(label)}"><h2>${esc(label)}</h2><dl><div><dt>${esc(t("ws_wo_standards"))}</dt><dd>${partner ? esc(t("ws_wo_partner")) : std.length ? `<bdi>${esc(std.join(", "))}</bdi>` : esc(t("ws_wo_driver"))}</dd></div><div><dt>${esc(t("ws_wo_connects"))}</dt><dd>${by.map((x) => `<bdi>${esc(x)}</bdi>`).join(", ")}</dd></div>${used.length ? `<div><dt>${esc(t("ws_wo_used"))}</dt><dd>${used.map((u) => link(u.p.page, esc(u.label))).join(", ")}</dd></div>` : ""}</dl></li>`; }).join("");
+    const models = (d.models ?? []).filter((m) => m.kind === k.id).map((m) => m.name).sort(); const by = k.by.map((c) => HW_BY[c] ?? t(`ws_wo_cn_${c}`)), used = menuOrder(k.used.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang);
+    return `<li class="ws-panel ws-contact ws-worow" data-label="${esc(label)}"><h2>${esc(label)}</h2><dl><div><dt>${esc(t("ws_wo_standards"))}</dt><dd>${partner ? esc(t("ws_wo_partner")) : std.length ? `<bdi>${esc(std.join(", "))}</bdi>` : esc(t("ws_wo_driver"))}</dd></div><div><dt>${esc(t("ws_wo_connects"))}</dt><dd>${by.map((x) => `<bdi>${esc(x)}</bdi>`).join(", ")}</dd></div>${models.length ? `<div><dt>${esc(t("ws_wo_model"))}</dt><dd>${models.map((m) => `<bdi>${esc(m)}</bdi>`).join(", ")}</dd></div>` : ""}${used.length ? `<div><dt>${esc(t("ws_wo_used"))}</dt><dd>${used.map((u) => link(u.p.page, esc(u.label))).join(", ")}</dd></div>` : ""}</dl></li>`; }).join("");
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/works-with", t("ws_wo_nav")]], t("ws_hw_nav"), t("ws_wo_title"), t("ws_wo_lead"))
     + reveal(`<p class="ws-soon">${L.icon("ui-info")}<span>${esc(t("ws_wo_models"))}</span></p><ul class="ws-wolist" data-order="alpha" data-find="off" data-menu="web:works-with">${rows}</ul><article class="ws-panel ws-vt ws-askmodel"><h2>${esc(t("ws_wo_ask"))}</h2><p>${esc(t("ws_wo_ask_text"))}</p><p class="ws-ctas"><button type="button" class="ws-ghost" data-act="fk:suggest:driver">${esc(t("ws_wo_ask_go"))}</button></p></article>${moreList(L, "web:works-more", [["/hardware/check", t("ws_wk_nav")], ["/tools/camera-planner", t("ws_tl_camera_nav")], ["/contact", t("ws_ct_nav")]])}`);
 }
@@ -873,7 +843,7 @@ export function industriesHtml(d: SiteData, L: SiteLook): string {
 function industryHtml(d: SiteData, L: SiteLook, x: { id: string; families: string[] }): string {
   const t = L.t, name = t(`ws_ind_${x.id}`), list = menuOrder(x.families.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((y) => y.p);
   return plainHero(L, [["/", t("ws_home")], ["/industries", t("ws_ind_nav")], [`/industries/${x.id}`, name]], t("ws_ind_nav"), name, t(`ws_ind_${x.id}_lead`))
-    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industry-${esc(x.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-ctas ws-indctas">${link("/start", esc(t("ws_start")), "ws-primary")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p>${moreList(L, "web:industry-more", [["/industries", t("ws_ind_all")], ["/hardware/check", t("ws_wk_nav")]])}`);
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industry-${esc(x.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-ctas ws-indctas">${link("/start", esc(t("ws_start")), "ws-primary")}${L.orbit ? `<button type="button" class="ws-ghost" data-act="ob:ready:${esc(x.id)}:go">${esc(t("sb_ready_go"))}</button>` : link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p>${moreList(L, "web:industry-more", [["/industries", t("ws_ind_all")], ["/hardware/check", t("ws_wk_nav")]])}`);
 }
 /** The glossary (110.9): business words explained in plain language, each with the product that does it. */
 export const termAt = (d: SiteData, path: string): { id: string; family: string } | undefined => (path.startsWith("/glossary/") ? (d.glossary ?? []).find((x) => path === `/glossary/${featureSlug(x.id)}`) : undefined);

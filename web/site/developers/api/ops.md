@@ -1,4 +1,4 @@
-# LynkOps
+# Own apps
 
 This API answers in practice today. Real businesses follow when the APIs open.
 

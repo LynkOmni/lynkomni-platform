@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1499,6 +1499,9 @@
   "sme_report": "रिपोर्ट करें",
   "sme_sent": "LynkOmni ने आपको यह {when} को भेजा।",
   "sme_title": "क्या यह मुझे LynkOmni ने भेजा?",
+  "sn_help": "साझा स्क्रीन केवल पहला नाम या व्यक्ति का चुना हुआ नाम दिखाती हैं, पूरा नाम कभी नहीं।",
+  "sn_initials": "केवल पहले अक्षर",
+  "sn_title": "साझा स्क्रीन पर नाम",
   "spm_again": "हल नहीं हुआ? {days} दिन के भीतर फिर लिखें, यह फिर खुल जाएगा।",
   "spm_answered": "{name} ने आपके अनुरोध का जवाब दिया",
   "spm_number": "आपका अनुरोध नंबर {id} है। एक व्यक्ति {when} तक जवाब देगा।",

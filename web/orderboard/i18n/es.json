@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Volver a llamar",
+  "ob_cancel": "Cancelar el pedido",
+  "ob_collected": "Recogido",
+  "ob_look": "Su número está en su recibo",
+  "ob_mark_ready": "Listo",
+  "ob_missed": "Pregunte en el mostrador",
+  "ob_new": "Nuevo pedido",
+  "ob_not_ready": "Aún no está listo",
+  "ob_page": "{n} de {total}",
+  "ob_prep_none": "No hay pedidos en espera",
+  "ob_preparing": "En preparación",
+  "ob_ready": "Listo para recoger",
+  "ob_ready_none": "Todavía no hay nada listo",
+  "ob_say": "El pedido {n} está listo. Pase a recogerlo.",
+  "ob_stale": "Esta pantalla no está al día. Pregunte en el mostrador.",
+  "ob_undo": "Deshacer",
+  "ob_wait": "Unos {n} min"
+ }
+}

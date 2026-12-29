@@ -169,6 +169,15 @@ class Panel(unittest.TestCase):
         self.assertIn("emulator_connect_asked", [l["kind"] for l in self.p.notifier.lines.values() if l["person"] == self.boss])
         self.assertEqual([e["payload"]["unsent"] for e in self.events("EmulatorDisconnected")], [0])
 
+    def test_what_a_fixed_screen_shows_is_the_managers_choice(self):
+        plan = {"direction": "sideways", "view": "calls", "slots": [{"view": "board", "from": 480, "until": 720}], "rest": [1320, 360]}
+        self.assertEqual(self.e.plan_of(self.m, self.tv)["direction"], "free")
+        self.e.set_plan(self.m, self.tv, self.boss, plan, now=T0); self.assertEqual(self.e.plan_of(self.m, self.tv), plan)
+        with self.assertRaises(PermissionError): self.e.set_plan(self.m, self.tv, "a-stranger", plan, now=T0)
+        with self.assertRaises(ValueError): self.e.set_plan(self.m, self.tv, self.boss, {**plan, "view": "films"}, now=T0)
+        own = self.e.add_device(self.m, self.branch, "Own phone", "LynkMobile", "android", PHONE, staff_own=True, now=T0)
+        with self.assertRaises(ValueError): self.e.set_plan(self.m, own, self.boss, plan, now=T0)
+
     def test_lost_swap_reapproval_and_temporary(self):
         self.give("pos.merchant_phone", self.phone, temporary_until_day=T0 // 86400)
         self.e.mark_lost(self.m, self.phone, self.boss)
@@ -206,7 +215,7 @@ class Panel(unittest.TestCase):
         self.assertIn("emulator_device_alert", [l["kind"] for l in self.p.notifier.lines.values() if l["person"] == self.boss])
         setup = self.e.guided_setup(self.m, "lynkqueue", self.boss, now=T0)
         self.assertEqual([x["emulator"] for x in setup], ["queue.kiosk", "queue.reception", "queue.counter", "queue.counter_screen", "queue.board"])
-        with self.assertRaisesRegex(PermissionError, "later_section"): self.e.offer(self.m, "pos.order_board", self.boss)
+        with self.assertRaisesRegex(PermissionError, "later_section"): self.e.offer(self.m, "stock.receiving_station", self.boss)
         with self.assertRaisesRegex(PermissionError, "not_on_this_side"): self.e.offer(self.m, "pos.rider_phone", self.boss, side="external")
         self.assertEqual(self.e.carry_on(uuid4(), self.phone, self.tv), {"state": "confirmed"})
 

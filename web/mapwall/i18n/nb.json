@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Omtrent {d} herfra",
+  "mw_help": "{name} trenger hjelp",
+  "mw_here": "Du er her",
+  "mw_map": "Kart over stedet",
+  "mw_moving": "På vei",
+  "mw_needs": "Rop om hjelp",
+  "mw_none": "Ingen kjøretøy har meldt seg ennå.",
+  "mw_offline": "Du er frakoblet. Dette er de sist kjente stedene.",
+  "mw_parked": "Har stått stille siden {time}",
+  "mw_private": "Ingen kunde kan se denne skjermen",
+  "mw_rule": "Viser hvor kjøretøyene dine er. Bruk det bare der ingen kunde kan se skjermen.",
+  "mw_silent": "Ingen melding siden {time}",
+  "mw_vehicles": "Kjøretøy"
+ }
+}

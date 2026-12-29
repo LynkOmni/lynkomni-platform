@@ -16,6 +16,7 @@ import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { practiceShop } from "../../../ts/src/hwlive.js";
+import { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
 import { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
 import { panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -35,7 +36,7 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import { skeletonHtml } from "../../../ts/src/placeholder.js";
-import { watchNames, namePair } from "../../../ts/src/names.js";
+import { watchNames, namePair, iconOf, nameLabel } from "../../../ts/src/names.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { Tracking } from "../../../ts/src/tracking.js";
@@ -45,8 +46,10 @@ import { trackRequestsHtml, trackTakeHtml } from "../../../ts/src/tracklinks.js"
 import type { AskRow, DeskLook } from "../../../ts/src/tracklinks.js";
 import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
+import type { PlansPage, PpLook, PpProduct } from "../../../ts/src/planspage.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { OwnRoles } from "../../../ts/src/ownroles.js";
 import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, permissionsPageHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped } from "../../../ts/src/waysview.js";
@@ -63,7 +66,7 @@ import { sgLinksFor } from "../../../ts/src/suggest.js";
 const SIDE_W = 200;   // px of room the 220 px sidebar gives its brand place (side-menu: logo from 140 px)
 
 interface Auto { id: string; level: string; assist: string | null; trigger: string; min_tier: string | null; default: string }
-declare const DATA: Build & { automations: Auto[]; autoSystem: { days: number; maxPerDay: number; afterHours: number }; planLimits: Record<string, Record<string, Record<string, number | null>>>; consentLinks: ConsentLink[]; launcher: { family: string; name: string; app: string }[]; taxBp: Record<string, number>; sgFamilies: Record<string, { name: string; from_cents: number }> };
+declare const DATA: Build & { saverPlans: PpProduct[]; automations: Auto[]; autoSystem: { days: number; maxPerDay: number; afterHours: number }; planLimits: Record<string, Record<string, Record<string, number | null>>>; consentLinks: ConsentLink[]; launcher: { family: string; name: string; app: string }[]; taxBp: Record<string, number>; sgFamilies: Record<string, { name: string; from_cents: number }> };
 type Page = "today" | "sales" | "devices" | "staff" | "commissions" | "automations" | "sharing" | "tracking" | SharedPage | "plans" | "suggestions" | "work_apps" | "passes";
 const PAGES: Page[] = ["today", "sales", "devices", "staff", "commissions", "automations", "sharing", "tracking", ...SHARED_PAGES, "plans", "suggestions", "work_apps", "passes"];
 const PATH: Record<Page, string> = { today: "/business", sales: "/pos/sales", devices: "/business/devices", staff: "/business/team", commissions: "/business/agent-earnings", automations: "/business/automations", sharing: "/business/settings/data-sharing", tracking: "/tracking",
@@ -96,7 +99,7 @@ function today(): string {
 /** The owner's own services are on; the gain on each card comes from this view's own sample figures (labelled Sample): its sales for
  *  LynkPOS's links and its automation runs for the others. Nothing is invented and nothing reaches an advert. */
 const SG = new SuggestHost(Math.floor(now / 86_400_000), MINE_ON(), "business");
-function MINE_ON(): string[] { return ["lynkpos", "lynkstock", "lynkchat", "lynkacc", "lynkinv", "lynkcrm", "lynkstat", "lynkhr", "lynkproject", "lynkfiles", "lynksurvey", "lynkassist", "lynkflow", "lynkgrow", "lynkguard", "lynktrace", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynkbooking", "lynkdev", "lynkschool", "lynkexchange", "lynkops", "lynkcheck", "lynkacademy", "lynkrewards"]; }
+function MINE_ON(): string[] { return ["lynkpos", "lynkstock", "lynkchat", "lynkacc", "lynkinv", "lynkcrm", "lynkstat", "lynkhr", "lynkproject", "lynkfiles", "lynksurvey", "lynkassist", "lynkflow", "lynkgrow", "lynkguard", "lynktrace", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynkbooking", "lynkdev", "lynkschool", "lynkexchange", "own_apps", "lynkcheck", "lynkacademy", "lynkrewards"]; }
 /** Counts of this view's own sample work behind a link (labelled Sample on the card): its sales could have earned loyalty points,
  *  and its team of three could check in with LynkAttend. Every other link counts nothing here, so it is never suggested. */
 const sgCounts = (): Record<string, number> => Object.fromEntries(sgLinksFor("lynkpos").filter((l) => l.other === "lynkrewards").map((l) => [l.id, SALES.length] as [string, number])
@@ -119,12 +122,12 @@ function sales(): string {
   return `<h1>${esc(t("sales"))}</h1><table><thead><tr><th>${esc(t("receipt"))}</th><th>${esc(t("total"))}</th><th>${esc(t("pay"))}</th></tr></thead><tbody>${SALES.map((s, i) => `<tr><td>TB-${i + 101} · ${esc(C.clock(now - s[0] * H))}</td><td>${esc(C.money(s[1]))}</td><td>${s[2] === "cash_received" ? esc(t("cash")) : chip(word(s[2]))}</td></tr>`).join("")}</tbody></table><p class="note">${esc(t("not_proof"))}</p>`;
 }
 /** All hardware of the business (DRIVER UPDATE D26), on practice hardware here. */
-const HWL = practiceShop(() => Math.floor(Date.now() / 1000)), HWS = dvState();
+const HWL = practiceShop(() => Math.floor(Date.now() / 1000)), HWS = dvState(), PRT = practicePrinting(() => Math.floor(Date.now() / 1000), "owner");
 function devices(): string {
   const list = [["device_kind_handheld", true, 1], ["device_kind_tablet", true, 3], ["device_kind_phone", false, 50]] as const;
   return `<h1>${esc(t("devices"))}</h1><p class="note">${esc(t("needs_registered_device"))}</p><ul class="rows">${list.map(([k, active, h]) => `<li><span>${icon("ui-lock")}${esc(t(k))}</span><span>${esc(t("last_seen", { when: C.clock(now - h * H) }))}</span><span>${active ? chip("confirmed") : chip("failed")}</span>${active ? `<button class="secondary" data-act="revoke">${esc(t("revoke"))}</button>` : ""}</li>`).join("")}</ul>
     <p class="note">${esc(t("sell"))}: ${esc(webRule("sell", false) === "registered_device" ? t("needs_registered_device") : "")}</p>
-    <h2 class="dv-top">${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x) })}`;
+    <h2 class="dv-top">${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x) })}${printingHtml(PRT, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x), me: "owner", money: (x) => C.money(x), team: (x) => t(`dv_p_${x}`) })}`;
 }
 // ---- PERMISSIONS UPDATE (section 109): this computer's access and the team's roles ------------------------------------------
 /** The owner's own computer: what this browser lets LynkOmni use, with Ask now through LynkOmni's card first. The team's roles use
@@ -132,6 +135,9 @@ function devices(): string {
 const PM_STATES: Partial<Record<Access, AccessState>> = {};
 let pmLoaded = false;
 const PM = { done: "", open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
+/** The organisation's own roles (ts/src/ownroles.ts), for the Max plan with an Enterprise agreement: a sample one to start from. */
+const OR = new OwnRoles((id) => pmPeople().filter((p) => p.role === id).length);
+const orIds = (): string[] => OR.roles.map((x) => x.id), orWord = (r: string): string => OR.roles.find((x) => x.id === r)?.name ?? t(`pm_role_${r}`);
 const PM_PEOPLE: PmPerson[] = [{ id: "o1", name: "Grace", role: "owner" }, { id: "m1", name: "Eric", role: "manager" }, { id: "c1", name: "Aline", role: "staff" }];
 const pmPeople = (): PmPerson[] => PM_PEOPLE.map((p) => ({ ...p, role: PM.roles[p.id] ?? p.role }));
 const PM_AREAS = ["acc", "inv", "crm", "stat"] as const;
@@ -150,8 +156,8 @@ async function pmAsk(kind: Access): Promise<void> { const d = await PM_GATE.need
 function pmTeam(): string {
   pmLoad();
   WY.now = Math.floor(Date.now() / 1000); WY.online = S.online;
-  const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), WY) : "";
-  return `<div class="pm-two">${permissionsPageHtml(t, PM_STATES)}<div>${PM.done ? noticeHtml(t, { level: "success", text: PM.done }) : ""}${teamRolesHtml(t, pmPeople(), pmPeople()[0]!, PM.open, PM_AREAS)}${step}</div></div>`;
+  const step = (PM.pending || OR.pending) && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), WY) : "";
+  return `<div class="pm-two">${permissionsPageHtml(t, PM_STATES)}<div>${PM.done ? noticeHtml(t, { level: "success", text: PM.done }) : ""}${teamRolesHtml(t, pmPeople(), pmPeople()[0]!, PM.open, PM_AREAS, OR.roles)}${OR.html(t, PM_AREAS, true, S.tier === "max", { primary: "primary", secondary: "secondary" })}${step}</div></div>`;
 }
 /** Passes for customers (ts/src/passview.ts): closed for real users until the security review; here everything is a sample. */
 const PD = psDesk();
@@ -170,7 +176,7 @@ function waAct(k: string): void { if (WA.act(k, t)) { if (WA.wait) stepUpOpen(WY
 function pmChange(k: string, value: string): void {
   if (!k.startsWith("role:")) return;
   const who = pmPeople().find((p) => p.id === k.slice(5)), me = pmPeople()[0]!;
-  if (!who || !BASE_ROLES.includes(value) || pmRoleChange(me.id, me.role, who.id, who.role, value)) { draw(); return; }
+  if (!who || (!BASE_ROLES.includes(value) && !orIds().includes(value)) || pmRoleChange(me.id, me.role, who.id, who.role, value, orIds())) { draw(); return; }
   if (!S.online) { PM.done = ""; draw(); return; }                                  // offline the page already says to go online; a role change asks the cloud
   PM.pending = { id: who.id, role: value }; PM.done = "";
   stepUpOpen(WY, "staff_role_change", "go:pmrole");
@@ -180,18 +186,19 @@ function pmChange(k: string, value: string): void {
 const xdWaits = (): boolean => lateReady() && !!OV.xd.pending && WY.step?.action === "exchange_money";
 function wyAct(a: string): void {
   const r = waysAct(WY, a, randomBelow);   // codes come from the crypto source (code scanning rule)
+  if (r.go === "pmrole" && OR.pending) { const p = OR.pending; OR.done(); LOG.emit(p.do === "build" ? "role.built" : "role.dropped", { role: p.do === "build" ? p.role.id : p.id, by: pmPeople()[0]!.id }, "server"); }
   if (r.go === "pmrole" && PM.pending) {
     const p = PM.pending, me = pmPeople()[0]!, who = pmPeople().find((x) => x.id === p.id);
     PM.pending = null;
-    if (who && !pmRoleChange(me.id, me.role, who.id, who.role, p.role)) {
+    if (who && !pmRoleChange(me.id, me.role, who.id, who.role, p.role, orIds())) {
       PM.roles[p.id] = p.role;
       LOG.emit("role.set", { person: p.id, role: p.role, by: me.id }, "server");      // the audit line, written by the cloud
-      PM.done = t("pm_role_changed", { name: who.name, role: t(`pm_role_${p.role}`) });
+      PM.done = t("pm_role_changed", { name: who.name, role: orWord(p.role) });
     }
   }
   if (r.go === "exchange" && S.online && lateReady()) { WY.step = null; OV.xd.passed(); }   // LynkExchange for the business: what waited for the card goes on
   if (r.go === "workapps") { const x = WA.proved(t, pmPeople()[0]!.name, C.date(Date.now())); if (x) LOG.emit(x.event, { app: x.app, by: pmPeople()[0]!.id }, "server"); }
-  if (!WY.step) { { PM.pending = null; if (lateReady()) OV.xd.pending = null; } WA.wait = null; }
+  if (!WY.step) { { { PM.pending = null; OR.pending = null; } if (lateReady()) OV.xd.pending = null; } WA.wait = null; }
   draw();
 }
 function staff(): string {
@@ -312,10 +319,25 @@ const shvBuilt = (section: string): boolean => section === "4" || ["1", "2", "3"
 function sharedOwner(id: SharedPage): string {
   return `<h1>${esc(t(LABEL[id]))}</h1>${sharedPage(id, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}`;
 }
+/** LynkSaver (SAVER 9c and 10.6): the business's plans, a later part of the page; until it is here the page shows its waiting shape. */
+const PLP: PlansPage = madeLater<PlansPage>((): PlansPage => new (late<typeof PlansPage>("PlansPage"))(DATA.saverPlans, "2026-11-25",
+  [["2026-08-03", "lynkpos", "pro"], ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"], ["2026-10-01", "lynkcrm", "plus"]], () => DSH.pictures));
+const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: usd, locale: C.locale(), online: S.online, still: DSH.pictures, may: true, today: "2026-11-25", label: (f) => nameOf(f), tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(nameOf(f)); return id ? icon(id) : ""; }, esc, btn: "primary", ghost: "secondary" });
+/** What a tap on LynkSaver does; only the payment provider's own answer changes a plan that costs money now. */
+function plpAct(a: string): boolean {
+  if (!lateReady() || !/^(ob|pl):/.test(a)) return false; const r = PLP.act(a, plpLook()); if (!r) return false;
+  if (r === "page") { S.place = ""; S.office = ""; S.page = "plans"; } draw();
+  if (r === "wait") setTimeout(() => { PLP.answer(S.online); draw(); }, 1400);
+  document.querySelector<HTMLElement>(`#screen [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return true;
+}
+/** Home and every service's first page show the small orbit; the large one is only on the Plans page. */
+const plpSmall = (): string => S.page === "plans" && !S.place ? "" : `<span class="ob-slot">${lateReady() ? PLP.small(plpLook()) : ""}</span>`;
+whenLate(() => { const slot = document.querySelector("#screen .ob-slot"); if (slot && !slot.innerHTML) { slot.innerHTML = PLP.small(plpLook()); PLP.wire($("#screen")); } });
 function plansOwner(): string {
-  const rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = family === "lynkinv" ? "plus" : "free";
+  if (!lateReady()) { whenLate(() => draw()); return `<h1>${esc(t("sv_plans_limits"))}</h1>${skeletonHtml("list", t("loading"))}`; }
+  const rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = PLP.clock.plans[family]?.tier ?? "free";
     return { family, tier, limits: Object.entries(tiers[tier] ?? {}).map(([key, limit]) => ({ key, limit, used: key === "customers" ? 37 : 12 })) }; });
-  return `<h1>${esc(t("sv_plans_limits"))}</h1>${plansLimitsHtml(rows, shvLook())}`;
+  return `<h1>${esc(t("sv_plans_limits"))}</h1>${PLP.page(plpLook())}${plansLimitsHtml(rows, shvLook())}`;
 }
 const LABEL: Record<Page, string> = { today: "home", sales: "sales", devices: "devices", staff: "staff_shifts", commissions: "agent_commissions", automations: "automations", sharing: "data_sharing", tracking: "trk_tower",
   calendar: "sv_calendar", contacts: "sv_contacts", recycle_bin: "sv_recycle_bin", audit: "sv_audit", consents: "sv_consents", test_copy: "sv_test_copy", plans: "sv_plans_limits",
@@ -355,7 +377,7 @@ const SLOT: Record<Page, string> = { today: "overview", sales: "list", devices: 
   calendar: "list", contacts: "list", recycle_bin: "settings", audit: "reports", consents: "settings", test_copy: "settings", plans: "settings",
   role_inbox: "list", broadcast: "list", message_results: "reports", email_in: "settings", message_wording: "settings", suggestions: "settings", work_apps: "settings", passes: "settings" };
 const MINE = MINE_ON();
-const nameOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.name ?? f;
+const nameOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.name ?? (f === "own_apps" ? t("of_page_ow_use") : f);
 const appOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.app ?? "";
 /** The page's own address, as the browser bar shows it (from the address registers): the office or work page, the service, else the owner's page. */
 const pageUrl = (): string => office() ? `app.lynkomni.com${OFFICE_PATHS[office()!]}` : work() ? `app.lynkomni.com${WORK_PATHS[work()!]}` : S.place ? appOf(S.place) : `app.lynkomni.com${PATH[S.page]}`;
@@ -367,16 +389,16 @@ function sideBar(): string {
     : work() ? orderedMenuHtml(NAV, look, { lang: S.lang, items: WORK_PAGES[work()!].map((p) => ({ id: p.id, slot: p.slot, label: t(`wk_page_${p.id}`) })), current: S.office || WORK_PAGES[work()!][0]!.id, act: "office", label: nameOf(work()!), top: logo })
     : orderedMenuHtml(NAV, look, { lang: S.lang, items: [...PAGES.map((p) => ({ id: p as string, slot: SLOT[p], label: t(LABEL[p]) })), { id: "own_apps", slot: "list", label: t("of_page_ow_use") }], current: S.place ? "" : S.page, act: "go", label: "LynkOmni", top: logo });
   const svc = o ?? work() ?? (S.place || "");
-  return first + menu.replace(/<\/nav>$/, `${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`);   // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
+  return first + menu.replace(/<\/nav>$/, `${lateReady() ? `<button type="button" class="ob-side" data-act="go:plans">${PLP.line(plpLook())}</button>` : ""}${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`);   // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
 }
 /** A service opened from All services: its address and name; its screens on a computer come with its own build section. */
 function placePage(): string {
-  return `<h1>${esc(nameOf(S.place))}</h1><p class="note">${esc(appOf(S.place))}</p><p><button class="secondary" data-act="go:today">${esc(t("nv_home"))}</button></p>`;
+  return `<h1>${esc(nameOf(S.place))}</h1><p class="note">${esc(appOf(S.place))}</p>${lateReady() ? PLP.offer(plpLook(), S.place) : ""}<p><button class="secondary" data-act="go:today">${esc(t("nv_home"))}</button></p>`;
 }
 function launcherOverlay(): string {
   if (!S.launcher) return "";
   return `<div class="dsh-scrim launch-scrim" data-act="launcher"><div class="launch" role="dialog" aria-modal="true" aria-label="${esc(t("nv_all_services"))}" data-stop="1"><h2>${esc(t("nv_all_services"))}</h2>
-    ${launcherGroupsHtml(NAV, look, { mine: MINE, name: (f) => namePair(nameOf(f), t).main, plain: (f) => namePair(nameOf(f), t).sub, productIcon: () => "ui-grid", act: "place", families: DATA.launcher.map((x) => x.family) })}
+    ${launcherGroupsHtml(NAV, look, { mine: MINE, name: (f) => namePair(nameOf(f), t).main, plain: (f) => { const a = lateReady() ? PLP.adds(plpLook(), f) : null; return `${namePair(nameOf(f), t).sub ?? ""}${a === null ? "" : ` · +${usd(a)}`}`; }, productIcon: () => "ui-grid", act: "place", families: DATA.launcher.map((x) => x.family) })}
     <button class="secondary" data-act="launcher">${esc(t("nv_back"))}</button></div></div>`;
 }
 /** The owner's computer view is the all-in-one without touch (catalog/devices.v1.json): mouse and keyboard. */
@@ -393,7 +415,8 @@ const saidOn = (el: HTMLElement): string => [...el.querySelectorAll(".main .lf-m
 function draw(): void {
   const el = $("#screen"), was = el.querySelector<HTMLElement>(".main"), top = was?.scrollTop ?? 0, said = saidOn(el), on = el.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset["act"] ?? "" : ""; DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W);
   el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}${esc(pageUrl())}</span></div>
-    <div class="app">${sideBar()}<main class="main"><div class="mhead">${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}${S.page === "today" && !office() && !work() ? menuNoticeHtml(t, true) : ""}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}`;
+    <div class="app">${sideBar()}<main class="main"><div class="mhead">${plpSmall()}${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : S.page === "plans" && !S.place ? "" : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}${S.page === "today" && !office() && !work() ? menuNoticeHtml(t, true) : ""}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}${lateReady() ? PLP.panelHtml(plpLook()) : ""}`;
+  if (lateReady()) PLP.wire(el);
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   newsWire(el);
   wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
@@ -411,17 +434,18 @@ function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
   const [k = "", v = ""] = a.split(":");
+  if (plpAct(a)) return;                                             // LynkSaver: the orbit, its panel and the Plans page
   if (menuNoticeAct(a)) { draw(); return; }                          // MENU ORDER: the one-time "Menus are now A to Z" notice
   if (SG.act(a, S.online)) { draw(); return; }                       // a suggestion card's choice, a first-open pick or the owner's switches
   if (trkAct(a) || tlkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
-  if (hardwareAct(HWL, HWS, a, "owner")) { draw(); return; }
+  if (hardwareAct(HWL, HWS, a, "owner") || printingAct(PRT, a, "owner", "owner")) { draw(); return; }
   if (k === "rail") { const to = RAIL[v]; if (to) { if (to.startsWith("dsh:")) { if (DSH.act(to)) return; } else act(to); } return; }
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; if (lateReady()) OV.reset(); draw(); return; }
   if (k !== "go" && k === "wk" && lateReady() && WV.act(a)) { sgAfter(a); draw(); return; }
   if (k !== "go" && k === "of" && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); sgAfter(a); if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
   if (k === "place") { S.launcher = false; S.office = ""; if (lateReady()) OV.reset(); const page = (Object.keys(PATH) as Page[]).find((p) => appOf(v) === `app.lynkomni.com${PATH[p]}` || (v === "lynkpos" && p === "sales")); if (page) { S.place = ""; S.page = page; } else S.place = v; draw(); return; }
-  if (k === "go" && v === "own_apps") { S.place = "lynkops"; S.office = ""; draw(); return; }   // the business's own apps and spaces
+  if (k === "go" && v === "own_apps") { S.place = "own_apps"; S.office = ""; draw(); return; }   // the business's own apps and spaces
   if (k === "go") { S.place = ""; S.page = PAGES.includes(v as Page) ? (v as Page) : "today"; S.why = ""; S.notice = ""; }
   if (k === "newsale") S.notice = t("needs_registered_device");
   if (k === "toggle") { const on = !S.off.has(v); if (on) S.off.add(v); else S.off.delete(v); }
@@ -439,8 +463,9 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const OFFICE_STATES = OFFICE_SERVICES.flatMap((svc) => OFFICE_PAGES[svc].map((p) => p.id));
   const WORK_STATES = WORK_SERVICES.flatMap((svc) => WORK_PAGES[svc].map((p) => p.id));        // every LynkHR, LynkProj and LynkFiles page too        // every office page, so every check visits it
-  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...Object.keys(XD_STATES).map((x) => `xd:${x}`), ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["ow_spaces", "ow_use", "ow_record", "ow_build", "ow_people"].map((x) => `ow:${x}`), ...["cht_assistant", "cht_inbox", "cht_board"].map((x) => `ca:${x}`), ...["gr_campaigns", "gr_journey", "gr_audience", "gr_email", "gr_results", "gr_test"].map((x) => `gr:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "fcm:map", "gp:ap_group_runs", "mk:mk_orders", "mk:mk_boms", "mk:mk_quality", "mk:mk_costs", "wh:recall", "ou:sample", ...["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards", "sch_admit", "sch_fees", "sch_times", "sch_exams", "sch_health", "sch_gate", "sch_bus", "sch_meals", "sch_records", "sch_returns"].map((x) => `sch:${x}`), "sn:st_plan", "sn:st_landed", "sn:st_floor", "sn:mk_changes", "sn:st_care", "gc:gc_structure", "gc:gc_between", "gc:gc_accounts", "bf:acc_feeds", "cd:crm_same_person", "cd:crm_data_use", "cd:crm_privacy", "cu:crm_community", "gv:go_plan", "gv1:go_plan", "gv:go_country", "gv:go_access", "gv:go_shape", "gv1:go_shape", "gv:go_apps", "gv1:go_apps", "gv:go_restore", "gv:crm_move_in", "gv:crm_packs", ...["ac_courses", "ac_build", "ac_give", "ac_mark", "ac_live", "ac_people", "ac_figures", "ac_sell", "ac_learn", "quiz", "talk", "code", "done", "draft"].map((x) => `ac:${x}`), "rw:rw_programme", "rw:rw_till", "rw:rw_members", "kd:ck_desk", "kd1:ck_desk", "kd:ck_scan", "kd1:ck_scan", "kd:ck_inspect", "kd:ck_flows", "kd1:ck_flows", "kd2:ck_flows", "kd3:ck_flows", "kd:ck_yesno", "kd:ck_owners", "kd1:ck_owners", "kd:ck_links", "kd1:ck_links", "kd:ck_figures", "kd:ck_trust", "kd1:ck_trust", "kd1:ck_inspect", "vr:acc_returns", "vr1:acc_returns", "dr:crm_mywork", "dr1:crm_deals", "ei:inv_einvoice", "bn:ap_bills_in", "bn1:ap_bills_in", "sk:st_catalogues", "sk:st_supplier_bills", "sk:st_auctions", "sk:st_portal_supplier", "ts:acc_investments", "rd:ag_suggest", "rd:ag_outlook", "rd:acc_assist", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
+  stateButtons($("#stateButtons"), [...PAGES, "own-roles", "own-role-form", "why", "new-sale", "sg-open", "sg-first", ...Object.keys(XD_STATES).map((x) => `xd:${x}`), ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["ow_spaces", "ow_use", "ow_record", "ow_build", "ow_people"].map((x) => `ow:${x}`), ...["cht_assistant", "cht_inbox", "cht_board"].map((x) => `ca:${x}`), ...["gr_campaigns", "gr_journey", "gr_audience", "gr_email", "gr_results", "gr_test"].map((x) => `gr:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "fcm:map", "gp:ap_group_runs", "mk:mk_orders", "mk:mk_boms", "mk:mk_quality", "mk:mk_costs", "wh:recall", "ou:sample", ...["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards", "sch_admit", "sch_fees", "sch_times", "sch_exams", "sch_health", "sch_gate", "sch_bus", "sch_meals", "sch_records", "sch_returns"].map((x) => `sch:${x}`), "sn:st_plan", "sn:st_landed", "sn:st_floor", "sn:mk_changes", "sn:st_care", "gc:gc_structure", "gc:gc_between", "gc:gc_accounts", "bf:acc_feeds", "cd:crm_same_person", "cd:crm_data_use", "cd:crm_privacy", "cu:crm_community", "gv:go_plan", "gv1:go_plan", "gv:go_country", "gv:go_access", "gv:go_shape", "gv1:go_shape", "gv:go_apps", "gv1:go_apps", "gv:go_restore", "gv:crm_move_in", "gv:crm_packs", ...["ac_courses", "ac_build", "ac_give", "ac_mark", "ac_live", "ac_people", "ac_figures", "ac_sell", "ac_learn", "quiz", "talk", "code", "done", "draft"].map((x) => `ac:${x}`), "rw:rw_programme", "rw:rw_till", "rw:rw_members", "kd:ck_desk", "kd1:ck_desk", "kd:ck_scan", "kd1:ck_scan", "kd:ck_inspect", "kd:ck_flows", "kd1:ck_flows", "kd2:ck_flows", "kd3:ck_flows", "kd:ck_yesno", "kd:ck_owners", "kd1:ck_owners", "kd:ck_links", "kd1:ck_links", "kd:ck_figures", "kd:ck_trust", "kd1:ck_trust", "kd1:ck_inspect", "vr:acc_returns", "vr1:acc_returns", "dr:crm_mywork", "dr1:crm_deals", "ei:inv_einvoice", "bn:ap_bills_in", "bn1:ap_bills_in", "sk:st_catalogues", "sk:st_supplier_bills", "sk:st_auctions", "sk:st_portal_supplier", "ts:acc_investments", "rd:ag_suggest", "rd:ag_outlook", "rd:acc_assist", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
     if (!lateReady()) { whenLate(() => onState(k)); return; }   // the review buttons that open office pages wait for the later part
+    if (k.startsWith("own-role")) { S.page = "staff"; S.tier = "max"; panel(); OR.roles = [{ id: "own:s1", name: t("or_name_eg"), base: "manager", perms: { inv: ["view", "approve"], crm: ["view"] } }]; PM.roles = { c1: "own:s1" }; PM.open = "c1"; OR.form = null; OR.used = ""; if (k === "own-role-form") { OR.act("or:new", true); OR.input("or:p:acc:prepare", "", true); OR.input("or:p:acc:approve", "", true); OR.act("or:save", true); } draw(); return; }
     OV.reset();
     const svc = OFFICE_SERVICES.find((x) => OFFICE_PAGES[x].some((p) => p.id === k));
     if (svc) { S.place = svc; S.office = k; draw(); return; }
@@ -448,7 +473,7 @@ function panel(): void {
     if (["fl_review", "fl_search", "fl_templates", "fl_bulk"].includes(k) && !WV.agree.sampleOn) WV.act("wk:ag:sample");   // the agreements sample loaded, so every check visits these pages with data
     if (wsv) { S.place = wsv; S.office = k; draw(); return; }
     if (k.startsWith("gr:")) { if (!OV.gr.sampleOn) OV.act("of:gr:sample"); const pg = k.slice(3), all = OV.gr.X.campaigns; if (pg === "gr_journey" && all[2]?.state === "in_review") OV.gr.X.sendBack(all[2].id, "grace", "Sample"); OV.gr.open = (pg === "gr_journey" ? all[2] : pg === "gr_test" ? all[3] : all[0])?.id ?? ""; S.place = "lynkgrow"; S.office = pg === "gr_test" ? "gr_results" : pg; draw(); return; }   // the campaigns sample: a newsletter sent at each person's best time, and a draft to change
-    if (k.startsWith("ow:")) { if (!OV.ow.sampleOn) OV.act("of:ow:sample"); const pg = k.slice(3), first = OV.ow.X.rows.find((r) => r.table === "jobs"); if (pg === "ow_record" && first) OV.act(`of:ow:open:${first.id}`); OV.takeJump(); S.place = "lynkops"; S.office = pg === "ow_record" ? "ow_use" : pg; draw(); return; }   // own apps and spaces with their sample: an app in use, a record open, a plan waiting for a yes
+    if (k.startsWith("ow:")) { if (!OV.ow.sampleOn) OV.act("of:ow:sample"); const pg = k.slice(3), first = OV.ow.X.rows.find((r) => r.table === "jobs"); if (pg === "ow_record" && first) OV.act(`of:ow:open:${first.id}`); OV.takeJump(); S.place = "own_apps"; S.office = pg === "ow_record" ? "ow_use" : pg; draw(); return; }   // own apps and spaces with their sample: an app in use, a record open, a plan waiting for a yes
     if (k.startsWith("ca:")) { if (!OV.cc.sampleOn) OV.act("of:cc:sample"); const pg = k.slice(3), one = [...OV.cc.assistant.A.tracks.values()].find((x) => x.reason === "person_topic"); if (pg === "cht_inbox" && one) OV.act(`of:cc:open:${one.conv}`); S.place = "lynkchat"; S.office = pg; draw(); return; }   // the contact centre sample with its assistant; the inbox opens a conversation it passed on
     if (k === "fcm:map") { OV.act("of:fc:sample"); if (!OV.fc.X.models.some((m) => m.state === "planning")) OV.fc.X.newModel(t("fc_hint_model"), OV.fc.who); if (!OV.fc.picked.length) OV.fc.picked = [29 - 12]; S.place = "lynkcrm"; S.office = "crm_territories"; draw(); return; }   // the customer map with a model in planning and one square chosen
     if (k.startsWith("xd:")) { OV.act("of:xd:sample"); OV.xd.show(k.slice(3)); if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); else WY.step = null; S.place = "lynkexchange"; S.office = XD_STATES[k.slice(3)]!; draw(); return; }   // LynkExchange with its sample partners, one screen for each step
@@ -509,11 +534,13 @@ function main(): void {
     const b = tg.closest<HTMLElement>("[data-act]"); if (!b) return; const a = b.dataset["act"] ?? "";
     if (a.startsWith("ps:")) { if (b.tagName !== "INPUT") psAct(a.slice(3)); return; }
     if (a.startsWith("wy:")) { wyAct(a); return; }
+    if (a.startsWith("or:")) { if (OR.act(a, true) === "ask") { if (S.online) { PM.done = ""; stepUpOpen(WY, "staff_role_change", "go:pmrole"); } else OR.pending = null; } draw(); return; }
     if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (!DSH.act(a)) act(a); });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement;
     if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
     if ((el.dataset["in"] ?? "").startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input((el.dataset["in"] ?? "").slice(3), el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("wy:")) { WY_TYPED[el.id] = el.value; waysInput(WY, el.dataset["in"] ?? "", el.value, el.checked); waysTyped(document, WY, el.dataset["in"] ?? "", t); return; }
+    if (el.dataset["in"] === "or:name") { OR.input("or:name", el.value); return; }
     if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); keepFocus(el.id); return; }
     const k = el.dataset["in"] ?? ""; if (k.startsWith("shv:")) { if (sharedInput(SHV, k, el.value)) draw(); return; } if (trkInput(k, el.value)) { keepFocus(el.id); return; } if (lateReady() && WV.input(k, el.value)) { keepFocus(el.id); return; } if (OV.input(k, el.value)) { keepFocus(el.id); return; } DSH.input(el); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
@@ -521,6 +548,7 @@ function main(): void {
     if (el.dataset["act"]?.startsWith("ps:")) { psAct(el.dataset["act"].slice(3)); return; }
     if (el.dataset["in"]?.startsWith("ps:")) { if (PD.input(el.dataset["in"].slice(3), el.value)) draw(); return; }
     if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as unknown as HTMLInputElement).checked)) draw(); return; }
+    if ((el.dataset["in"] ?? "").startsWith("or:")) { OR.input(el.dataset["in"] ?? "", el.value, (el as unknown as HTMLInputElement).checked); if (el.dataset["in"] !== "or:name") draw(); return; }
     if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as unknown as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
     if (el.tagName === "SELECT" && (el.dataset["in"] ?? "").startsWith("shv:")) { if (sharedInput(SHV, el.dataset["in"] ?? "", el.value)) draw(); return; } if (el.closest("#screen") && el.tagName === "SELECT" && (trkInput(el.dataset["in"] ?? "", el.value) || (lateReady() && (WV.input(el.dataset["in"] ?? "", el.value) || OV.input(el.dataset["in"] ?? "", el.value))))) draw(); });
   document.addEventListener("keydown", (e) => { DSH.key(e); });

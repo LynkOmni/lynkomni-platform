@@ -18,6 +18,9 @@ import { StaffGate, StaffLock, deviceBanners, knowledgeFor, packDay, raiseLocal 
 import type { Line as Notice } from "../../../ts/src/notify.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { LiveOrderBoard, obNext, obStaffHtml } from "../../../ts/src/orderboard.js";
+import type { ObWhat } from "../../../ts/src/orderboard.js";
+import { sha256, shaHex, shaUtf8 } from "../../../ts/src/sha256.js";
 import { watchNames } from "../../../ts/src/names.js";
 /** MASTER UPDATE section 3: the kitchen screen's own bell and banners (lines from the register, folded while offline). */
 let LINES: Notice[] = [];
@@ -25,7 +28,7 @@ let LINES: Notice[] = [];
 declare const DATA: Build & { entitlements: Record<string, PosEntitlement> };
 const TIERS = ["free", "plus", "pro", "max"] as const;
 interface Line { lineNo: number; name: string; qty: number; mods: string; ready: boolean }
-interface Ticket { id: string; table: string; at: number; lines: Line[]; bumped: boolean }
+interface Ticket { id: string; table: string; collect?: string; at: number; lines: Line[]; bumped: boolean }
 const S: PanelState & { tickets: Ticket[]; sel: number; station: number; ticks: number } = { online: true, fail: false, type: "restaurant", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", tickets: [], sel: 0, station: 1, ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -45,21 +48,28 @@ const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "kitchen-
   raise: (kind, title) => { LINES = raiseLocal(LINES, kind, title, Date.now()); } }, true);
 const DISHES = [["p_soup", ""], ["p_chicken", "modifiers"], ["p_rice_plate", ""], ["p_juice", ""], ["p_bread", ""]] as const;
 const lim = () => restaurantLimits(DATA.entitlements[S.tier] ?? {});
+/** Orders to collect (build section 13): their number stands on the ticket instead of a table, and the order board on the wall follows
+ *  what is tapped here. Marking every line ready calls the number; Collected takes it off the board. */
+const BOARD = new LiveOrderBoard(); let LAST_NO = 16;
+const obSay = (order: string, what: ObWhat, number?: string): void => { BOARD.take({ id: newId(), order, what, at: Date.now(), ...(number ? { number } : {}) }, Date.now()); };
+const label = (tk: Ticket): string => tk.collect ?? t("table", { label: tk.table });
 const open = (): Ticket[] => S.tickets.filter((x) => !x.bumped);
 
-function incoming(table?: string): void {
+function incoming(table?: string, collect = false): void {
   const n = 1 + Math.floor(Math.random() * 3), lines: Line[] = [];
   for (let i = 0; i < n; i++) { const d = DISHES[Math.floor(Math.random() * DISHES.length)] ?? DISHES[0]; lines.push({ lineNo: i + 1, name: d[0], qty: 1 + Math.floor(Math.random() * 2), mods: d[1], ready: false }); }
   const tk: Ticket = { id: newId(), table: table ?? String(1 + Math.floor(Math.random() * 12)), at: Date.now(), lines, bumped: false };
+  if (collect) { const n = obNext("A", LAST_NO, BOARD.taken(Date.now())); LAST_NO = n.count; tk.collect = n.number; obSay(tk.id, "placed", n.number); }
   S.tickets.push(tk);
   LOG.emit("OrderSentToKitchen", { order_id: tk.id, table_id: newId(), lines: lines.map((l) => ({ line_no: l.lineNo, product_id: newId(), quantity_milli: l.qty * 1000, ...(l.mods ? { modifiers: t(l.mods) } : {}) })) }, "device", "accepted");
   LOG.emit("KitchenTicketRouted", { order_id: tk.id, station: kitchenOutput(lim()), by_automation: "kitchen-routing" }, "server");
   draw();
 }
+const toCollect = () => BOARD.orders(Date.now()).filter((o) => o.state === "ready");
 function ready(tk: Ticket, line?: Line): void {
   for (const l of line ? [line] : tk.lines) if (!l.ready) { l.ready = true; LOG.emit("KitchenItemReady", { order_id: tk.id, line_no: l.lineNo }); }
   if (!S.online) LINES = raiseLocal(LINES, "sync_retried", t("k_waiting"), Date.now());
-  if (tk.lines.every((l) => l.ready)) tk.bumped = true;
+  if (tk.lines.every((l) => l.ready)) { tk.bumped = true; if (tk.collect) obSay(tk.id, "ready"); }
   S.sel = Math.min(S.sel, Math.max(open().length - 1, 0)); draw();
 }
 
@@ -68,7 +78,7 @@ const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
-  screen: () => ({ id: kitchenOutput(lim()) === "screen" ? "kitchen" : "kitchen_printed", title: shellTitle(), path: "/pos/kitchen" }), entries: (): Entry[] => [...open().map((tk): Entry => ({ id: tk.id, kind: "order", title: t("table", { label: tk.table }), subtitle: tk.lines.map((x) => t(x.name)).join(", "), act: `focus:${tk.id}` })), { id: "ready", kind: "action", title: t("ready"), act: "bump:ready" }],
+  screen: () => ({ id: kitchenOutput(lim()) === "screen" ? "kitchen" : "kitchen_printed", title: shellTitle(), path: "/pos/kitchen" }), entries: (): Entry[] => [...open().map((tk): Entry => ({ id: tk.id, kind: "order", title: label(tk), subtitle: tk.lines.map((x) => t(x.name)).join(", "), act: `focus:${tk.id}` })), { id: "ready", kind: "action", title: t("ready"), act: "bump:ready" }],
   account: () => sampleAccount(t, "cashier", ["cashier", "manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { if (a.startsWith("ntf:")) { const nid = a.split(":")[2]; LINES.forEach((l) => { if (l.nid === nid || a === "ntf:allread") { l.read = true; l.acknowledged = true; } }); return; } act(a); }, redraw: () => draw(), firstRun: true,
   lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), packMade: () => packDay(C.locale()), crumbLabel: (p) => t(p === "/" ? "sample_shop" : p === "/pos" ? "sell" : "kitchen_queue"),
@@ -78,10 +88,11 @@ const mins = (ms: number): string => String(Math.max(0, Math.floor((Date.now() -
 
 function screen(): string {
   const l = lim();
-  if (kitchenOutput(l) !== "screen") return `<div class="kempty"><h2>${esc(t("kitchen"))}</h2><p>${esc(t("printed_tickets"))}</p><pre class="kticket">${esc(open().slice(0, 2).map((tk) => `${t("table", { label: tk.table })}\n${tk.lines.map((x) => `${x.qty} x ${t(x.name)}`).join("\n")}`).join("\n\n") || t("all_ready"))}</pre></div>`;
+  if (kitchenOutput(l) !== "screen") return `<div class="kempty"><h2>${esc(t("kitchen"))}</h2><p>${esc(t("printed_tickets"))}</p><pre class="kticket">${esc(open().slice(0, 2).map((tk) => `${label(tk)}\n${tk.lines.map((x) => `${x.qty} x ${t(x.name)}`).join("\n")}`).join("\n\n") || t("all_ready"))}</pre></div>`;
   const screens = l.kitchenScreens === null ? "∞" : String(l.kitchenScreens);
   return `<header class="khead"><h1>${esc(t("kitchen_queue"))}</h1><span class="kst">${esc(t("kitchen"))} ${S.station}/${screens}</span>${DSH.bar()}</header>${DSH.crumbs(true)}${deviceBanners(LINES, t, (id) => icon(id))}${GATE.open ? GATE.whoRow() : GATE.view("dk-gate dk-scroll")}
-    ${GATE.open ? `<div class="tickets" data-wait-area data-shape="list">${open().map((tk, i) => `<article class="ticket${i === S.sel ? " sel" : ""}${Date.now() - tk.at > 10 * 60000 ? " late" : ""}" aria-label="${esc(t("table", { label: tk.table }))}"><header><strong>${esc(t("table", { label: tk.table }))}</strong><span>${esc(mins(tk.at))} min</span></header>
+    ${GATE.open && (toCollect().length || BOARD.undoable(Date.now())) ? `<section class="kcollect" aria-label="${esc(t("ob_ready"))}"><h2>${esc(t("ob_ready"))}</h2>${obStaffHtml(BOARD, Date.now(), t, "ready")}</section>` : ""}
+    ${GATE.open ? `<div class="tickets" data-wait-area data-shape="list">${open().map((tk, i) => `<article class="ticket${i === S.sel ? " sel" : ""}${Date.now() - tk.at > 10 * 60000 ? " late" : ""}" aria-label="${esc(label(tk))}"><header><strong>${tk.collect ? `<bdi dir="ltr">${esc(tk.collect)}</bdi>` : esc(label(tk))}</strong><span>${esc(mins(tk.at))} min</span></header>
       <ul>${tk.lines.map((x) => `<li class="${x.ready ? "done" : ""}"><button data-act="line:${tk.id}:${x.lineNo}" ${x.ready ? "disabled" : ""}><span class="q">${x.qty}</span><span class="nm">${esc(t(x.name))}${x.mods ? `<small>${esc(t(x.mods))}</small>` : ""}</span>${x.ready ? chip("confirmed") : ""}</button></li>`).join("")}</ul>
       <button class="kready" data-act="all:${tk.id}">${esc(t("ready"))}</button></article>`).join("") || `<p class="kall">${esc(t("all_ready"))}</p>${designedState("empty", t, DATA.statePictures, S.dark, { label: t("help"), act: "dsh:help" })}`}</div>` : ""}`;
 }
@@ -105,11 +116,12 @@ function startTrail(): void {
 function drawScreen(): void { const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W); el.innerHTML = screen() + DSH.overlay(); const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address(); }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + DEV.control();
-  $("#panel").insertAdjacentHTML("afterbegin", `<p><button type="button" class="pill" data-act="incoming">+ ${esc(t("new_order_test"))}</button></p>`);
-  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "queue", "empty", "printed", "late"], (k) => {
+  $("#panel").insertAdjacentHTML("afterbegin", `<p><button type="button" class="pill" data-act="incoming">+ ${esc(t("new_order_test"))}</button> <button type="button" class="pill" data-act="incoming:collect">+ ${esc(t("ob_new"))}: ${esc(t("ob_ready"))}</button></p>`);
+  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "queue", "empty", "printed", "late", "to_collect"], (k) => {
     if (k === "lock_screen") { GATE.lockNow(); GATE.open = false; draw(); return; }
     if (k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }   // type the sample duress PIN shown on the lock
     if (k === "signed_in") { GATE.goAfterPin(() => draw()); draw(); return; }   // the PIN is never skipped (owner, 2026-11-26)
+    if (k === "to_collect") { if (S.tier === "free") S.tier = "plus"; for (let i = 0; i < 3; i++) incoming(undefined, true); for (const x of S.tickets.filter((y) => y.collect && !y.bumped).slice(0, 2)) ready(x); }
     if (k === "empty") S.tickets = []; if (k === "printed") S.tier = "free"; if (k === "queue" || k === "late") { S.tier = S.tier === "free" ? "plus" : S.tier; if (!open().length) { incoming("4"); incoming("7"); } if (k === "late" && open()[0]) open()[0]!.at = Date.now() - 12 * 60000; } panel(); draw(); });
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
 }
@@ -135,11 +147,17 @@ function act(act_: string): void {
     const [k = "", a = "", c = ""] = act_.split(":");
     if (k !== "incoming" && GATE.act(act_)) return;                 // orders from the till always arrive; the rest waits for the PIN pad
     if (k === "focus") { const i = open().findIndex((x) => x.id === a); if (i >= 0) S.sel = i; draw(); return; }
+    if (k === "ob" && c) {
+      const tk1 = S.tickets.find((x) => x.id === c); obSay(c, a as ObWhat);
+      if (a === "collected") LOG.emit("PickupHandedOver", { pickup_id: newId(), order_id: c, code_hash: shaHex(sha256(shaUtf8(c))) });
+      if (a === "not_ready" && tk1) { tk1.bumped = false; for (const l of tk1.lines) l.ready = false; }
+      draw(); return;
+    }
     const tk = S.tickets.find((x) => x.id === a);
-    if (k === "incoming") incoming();
+    if (k === "incoming") incoming(undefined, a === "collect");
     else if (k === "line" && tk) ready(tk, tk.lines.find((x) => x.lineNo === Number(c)));
     else if (k === "all" && tk) ready(tk);
-    else if (k === "bump") { const o = open(); if (a === "prev") S.sel = Math.max(0, S.sel - 1); if (a === "next") S.sel = Math.min(o.length - 1, S.sel + 1); if (a === "ready" && o[S.sel]) { ready(o[S.sel]!); return; } if (a === "recall") { const last = [...S.tickets].reverse().find((x) => x.bumped); if (last) { last.bumped = false; for (const l of last.lines) l.ready = false; } } draw(); }
+    else if (k === "bump") { const o = open(); if (a === "prev") S.sel = Math.max(0, S.sel - 1); if (a === "next") S.sel = Math.min(o.length - 1, S.sel + 1); if (a === "ready" && o[S.sel]) { ready(o[S.sel]!); return; } if (a === "recall") { const last = [...S.tickets].reverse().find((x) => x.bumped); if (last) { last.bumped = false; if (last.collect) obSay(last.id, "not_ready"); for (const l of last.lines) l.ready = false; } } draw(); }
   }
 }
 main(); startTrail();

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Cancel",
+  "or_e_both": "Nobody prepares and approves the same thing. Take one of the two out.",
+  "or_e_name": "Write a name of up to {n} letters that no other role has.",
+  "or_e_nothing": "Choose at least one thing this role may do.",
+  "or_from": "Built from",
+  "or_intro": "A role you build from one of the five. It can do less, never more.",
+  "or_name": "Name of the role",
+  "or_name_eg": "Shift leader",
+  "or_new": "New role",
+  "or_plan": "This comes with the Max plan and an Enterprise agreement.",
+  "or_remove": "Remove",
+  "or_save": "Save",
+  "or_title": "Your own roles",
+  "or_used": "People with this role: {n}. Give them another role first."
+ }
+}

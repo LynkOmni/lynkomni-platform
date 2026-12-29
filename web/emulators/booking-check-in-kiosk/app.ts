@@ -18,14 +18,14 @@ import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtm
 import { turnDevice } from "../../../ts/src/turn.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import type { BhLook } from "../../../ts/src/bookhouse.js";
+import { VisitEnd } from "../../../ts/src/visitend.js";
+import type { VeLook } from "../../../ts/src/visitend.js";
 import { bkAt, bkDate } from "../../../ts/src/booklive.js";
 
 declare const DATA: Build;
 type View = "home" | "scan" | "result";
 const S: PanelState & { view: View; typed: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "home", typed: "", ticks: 0 };
-/** A visit ends by itself after this many ticks of 400 ms without a touch, so the next person starts fresh. */
-const QUIET = 75;
-let SAID: BhLook | null = null, TOUCHED = 0;
+let SAID: BhLook | null = null, WOKE = 0;
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -64,6 +64,9 @@ function resultView(): string {
   const more = r.answer !== "ok" ? "" : `${room ? `<p class="kbig">${esc(t("bh_room", { name: `${t("bo_u_room")} ${room.name}` }))}</p>` : b ? `<p class="kbig">${esc(`${clock(b.from)} · ${word(H.B.service(b.service)!.name)}`)}</p>` : ""}${r.to_pay ? `<p class="kbig">${esc(t("bh_pay_desk", { amount: C.money(r.to_pay, H.currency) }))}</p>` : ""}`;
   return `<div class="khome">${r.answer === "ok" ? icon("ui-check", "bigcheck") : ""}${says}${more}<button type="button" class="primary wide" data-act="home">${esc(t("bh_finish"))}</button></div>`;
 }
+/** One visit at a time (ts/src/visitend.ts): asks "Are you still there?", ends a forgotten visit, and shows the welcome when nobody is here. */
+const VE = new VisitEnd({ now: Date.now, place: () => (S.view === "result" && SAID?.answer !== "wait" ? "finished" : S.view === "home" && !S.typed ? "start" : "visit"), busy: () => false, draw: () => draw(), end: () => act("home") });
+const veLook = (): VeLook => ({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: true, cards: [{ icon: "ui-qr", title: t("bh_scan"), text: t("bh_hello_sub") }] });
 const DM = new DeviceMode(DEVICES, "self-order-kiosk");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { act("home"); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
@@ -80,11 +83,12 @@ function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); wireNot
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   if (S.view === "result" && !SAID) S.view = "home";
-  el.innerHTML = S.view === "scan" ? scanView() : S.view === "result" ? resultView() : home();
+  el.innerHTML = VE.html(veLook()) || (S.view === "scan" ? scanView() : S.view === "result" ? resultView() : home());
+  if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true });
 }
 function look(code: string, how: "hardware" | "by_hand"): void { SAID = H.check(code, "kiosk", S.online, how); S.typed = ""; S.view = "result"; }
 function act(a: string): void {
-  const [k = "", v = ""] = a.split(":"); TOUCHED = S.ticks;
+  const [k = "", v = ""] = a.split(":"); if (VE.act(a)) return;
   if (k === "home") { S.view = "home"; S.typed = ""; SAID = null; }
   else if (k === "scan") S.view = "scan";
   else if (k === "read") look(H.samples[Number(v)]?.code ?? "NOTATICKET", "hardware");
@@ -94,23 +98,26 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["home", "scan", "checked_in", "to_pay", "your_room", "used", "early", "over", "elsewhere", "not_valid", "too_many"], (k) => {
-    seed(); const n = ["checked_in", "to_pay", "your_room", "used", "early", "over", "elsewhere"].indexOf(k);
+  stateButtons($("#stateButtons"), ["home", "still-there", "welcome-screen", "scan", "checked_in", "to_pay", "your_room", "used", "early", "over", "elsewhere", "not_valid", "too_many"], (k) => {
+    seed(); VE.state = "live"; if (k === "still-there" || k === "welcome-screen") { if (k === "still-there") S.view = "scan"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
+    const n = ["checked_in", "to_pay", "your_room", "used", "early", "over", "elsewhere"].indexOf(k);
     if (k === "scan") S.view = "scan";
     if (n >= 0) act(`read:${n}`);
     if (k === "not_valid") act("read:x");
     if (k === "too_many") for (let i = 0; i < 6; i++) act("read:x");
-    TOUCHED = S.ticks; draw();
+    draw();
   });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
+  document.addEventListener("click", (e) => { if (e.isTrusted && Date.now() - WOKE < 700 && (e.target as HTMLElement).closest("#screen")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // the first touch only wakes the screen
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["field"] === "typed") { S.typed = plain(el.value).slice(0, 40); TOUCHED = S.ticks; } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["field"] === "typed") { S.typed = plain(el.value).slice(0, 40); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target as HTMLElement).id === "tkCode") { e.preventDefault(); act("check"); return; } DEV.key(e); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement & HTMLSelectElement; if (DEV.change(el)) return; if (panelChange(el, S, DATA)) panel(); if (el.dataset["ctl"] === "country") seed(); if (S.online) H.back(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined);
-    if ((S.view !== "home" || S.typed) && S.ticks - TOUCHED > QUIET) act("home"); else if (S.view === "result" && SAID?.answer === "wait" && H.waits() > 0 && S.ticks % 3 === 0) draw(); }, 400);
+    VE.tick(); if (VE.state === "live" && S.view === "result" && SAID?.answer === "wait" && H.waits() > 0 && S.ticks % 3 === 0) draw(); }, 400);
   REFIT = fitRig($("#rig"), 420); turnNow();
 }
 main(); startTrail();

@@ -49,7 +49,7 @@ class Support:
     def _agent(s, a): return s.db.execute("select role,dept,languages,available from agents where agent=?", (a,)).fetchone()
     def can(s, agent, perm): r = s._agent(agent); return bool(r) and perm in STAFF_PERMS[r[0]]
     def priority_for(s, account):
-        """Higher support levels go first; every family counts, so a LynkPOS Max or LynkSuite Max business reaches its dedicated manager."""
+        """Higher support levels go first; every family counts, so a LynkPOS Max business reaches its dedicated manager."""
         if not (s.billing and account): return 0
         from services.billing import SUPPORT_LEVELS
         return SUPPORT_LEVELS.index(s.billing.support_level(account))

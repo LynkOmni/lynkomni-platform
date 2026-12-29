@@ -184,6 +184,13 @@ class NoGapsLeft(unittest.TestCase):
         self.assertIn('t("ch_working")', bp)
 
 
+class ShapesExist(unittest.TestCase):
+    def test_every_named_shape_is_one_the_waiting_part_can_draw(self):
+        import re
+        ph = open(os.path.join(ROOT, "ts", "src", "placeholder.ts"), encoding="utf-8").read(); known = set(re.findall(r'"([a-z]+)"', re.search(r"export const SHAPES[^=]*= \[([^\]]*)\]", ph).group(1)))
+        for f in glob.glob(os.path.join(ROOT, "ts", "src", "*.ts")) + glob.glob(os.path.join(ROOT, "web", "emulators", "*", "app.ts")) + glob.glob(os.path.join(ROOT, "web", "emulators", "*", "shell.html")):
+            self.assertEqual(set(re.findall(r'data-shape="([a-z]+)"', open(f, encoding="utf-8").read())) - known, set(), f)
+
 if __name__ == "__main__":
     unittest.main()
 

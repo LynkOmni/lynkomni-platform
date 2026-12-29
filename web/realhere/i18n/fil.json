@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Magsuri ng iba",
+  "rh_box": "Ano ang gusto mong suriin?",
+  "rh_code_mistyped": "May mali sa code na ito. I-type muli ayon sa nakalimbag.",
+  "rh_code_written_right": "Tama ang pagkakasulat ng code. Malapit nang magbukas ang paghahanap nito.",
+  "rh_email_look_alike": "Ginagaya ng address na ito ang LynkOmni. Huwag sumagot.",
+  "rh_email_ours": "Ginagamit ng LynkOmni ang address na ito, pero puwedeng pekein ang nagpadala. Hanapin ang iyong lihim na salita sa email.",
+  "rh_email_outside": "Hindi sumusulat ang LynkOmni mula sa address na ito.",
+  "rh_go": "Suriin",
+  "rh_how": "Itapat ang code sa reader, o i-type ang gustong suriin.",
+  "rh_link_look_alike": "Ginagaya ng address na ito ang LynkOmni. Huwag buksan at huwag mag-type doon.",
+  "rh_link_ours": "Pag-aari ng LynkOmni ang address na ito.",
+  "rh_link_outside": "Hindi pag-aari ng LynkOmni ang address na ito. Buksan lang kung may tiwala ka sa nagpadala.",
+  "rh_link_unsafe": "Hindi ito ligtas na web address. Huwag buksan.",
+  "rh_none": "Walang link, email address, o code sa tekstong ito.",
+  "rh_none_how": "Suriin at i-type muli, o magtanong sa isang empleyado.",
+  "rh_private": "Walang itinatago sa anumang sinuri ninyo rito.",
+  "rh_r_not_passed": "Hindi pumasa",
+  "rh_r_passed": "Pumasa",
+  "rh_r_please_check": "Kailangang tingnan",
+  "rh_r_waiting": "Naghihintay",
+  "rh_sub": "Link, email o LynkOmni code",
+  "rh_title": "Totoo ba Ito?"
+ }
+}

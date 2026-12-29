@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Chemați din nou",
+  "ob_cancel": "Anulați comanda",
+  "ob_collected": "Ridicat",
+  "ob_look": "Numărul dumneavoastră este pe bon",
+  "ob_mark_ready": "Gata",
+  "ob_missed": "Întrebați la tejghea",
+  "ob_new": "Comandă nouă",
+  "ob_not_ready": "Încă nu este gata",
+  "ob_page": "{n} din {total}",
+  "ob_prep_none": "Nicio comandă în așteptare",
+  "ob_preparing": "Se pregătește",
+  "ob_ready": "Gata de ridicat",
+  "ob_ready_none": "Încă nu este nimic gata",
+  "ob_say": "Comanda {n} este gata. Vă rugăm să o ridicați.",
+  "ob_stale": "Acest ecran nu este actualizat. Întrebați la tejghea.",
+  "ob_undo": "Anulează",
+  "ob_wait": "Aproximativ {n} min"
+ }
+}

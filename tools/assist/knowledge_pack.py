@@ -67,7 +67,7 @@ def build(built_on, lang="en"):
         cat = json.load(f)
     products = {p["family"]: p for p in (cat.get("products") or cat)}
     entries = []
-    for fam, (_full, name, tiers, prices, _who, _suite) in billing.FAMILIES.items():
+    for fam, (_full, name, tiers, prices, _who) in billing.FAMILIES.items():
         plans = ", ".join(f"{t.title()} ${p}" for t, p in zip(tiers, prices))
         entries.append({"id": f"price-{fam}", "topic": "price", "q": w["kp_price_q"].format(name=name),
                         "a": w["kp_price_a"].format(name=name, plans=plans), "source": "services/billing.py"})

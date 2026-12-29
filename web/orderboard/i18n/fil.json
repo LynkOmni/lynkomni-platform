@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Tawagin muli",
+  "ob_cancel": "Kanselahin ang order",
+  "ob_collected": "Nakuha na",
+  "ob_look": "Nasa resibo mo ang iyong numero",
+  "ob_mark_ready": "Handa na",
+  "ob_missed": "Magtanong po sa counter",
+  "ob_new": "Bagong order",
+  "ob_not_ready": "Hindi pa handa",
+  "ob_page": "{n} sa {total}",
+  "ob_prep_none": "Walang naghihintay na order",
+  "ob_preparing": "Inihahanda",
+  "ob_ready": "Handa nang kunin",
+  "ob_ready_none": "Wala pang handa",
+  "ob_say": "Handa na ang order {n}. Pakikuha na po.",
+  "ob_stale": "Hindi updated ang screen na ito. Magtanong po sa counter.",
+  "ob_undo": "I-undo",
+  "ob_wait": "Mga {n} minuto"
+ }
+}

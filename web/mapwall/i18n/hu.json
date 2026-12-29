@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Körülbelül {d} innen",
+  "mw_help": "{name}: segítségre van szükség",
+  "mw_here": "Itt vagy",
+  "mw_map": "A hely térképe",
+  "mw_moving": "Úton",
+  "mw_needs": "Segélykérés",
+  "mw_none": "Még egy jármű sem jelentkezett be.",
+  "mw_offline": "Nincs kapcsolat. Ezek az utolsó ismert helyek.",
+  "mw_parked": "Áll ekkortól: {time}",
+  "mw_private": "Egyetlen ügyfél sem látja ezt a képernyőt",
+  "mw_rule": "Megmutatja, hol vannak a járművei. Csak ott használja, ahol egyetlen ügyfél sem látja a képernyőt.",
+  "mw_silent": "Nincs jelentés ekkortól: {time}",
+  "mw_vehicles": "Járművek"
+ }
+}

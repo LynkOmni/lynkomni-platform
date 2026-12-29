@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "ሌላ ነገር ያረጋግጡ",
+  "rh_box": "ምን ማጣራት ይፈልጋሉ?",
+  "rh_code_mistyped": "በዚህ ኮድ ውስጥ ስህተት አለ። እንደታተመው እንደገና ይጻፉት።",
+  "rh_code_written_right": "ኮዱ በትክክል ተጽፏል። ፍለጋው በቅርቡ ይከፈታል።",
+  "rh_email_look_alike": "ይህ አድራሻ LynkOmni ለመምሰል ይሞክራል። አይመልሱለት።",
+  "rh_email_ours": "LynkOmni ይህን አድራሻ ይጠቀማል፣ ነገር ግን ላኪ ሊመሳሰል ይችላል። በኢሜይሉ ውስጥ ሚስጥራዊ ቃልዎን ይፈልጉ።",
+  "rh_email_outside": "LynkOmni ከዚህ አድራሻ አይጽፍም።",
+  "rh_go": "አጣራ",
+  "rh_how": "ኮዱን ወደ አንባቢው ያስጠጉ፣ ወይም ማረጋገጥ የሚፈልጉትን ይጻፉ።",
+  "rh_link_look_alike": "ይህ አድራሻ LynkOmni ለመምሰል ይሞክራል። አይክፈቱት፣ እዚያም ምንም አይጻፉ።",
+  "rh_link_ours": "ይህ አድራሻ የ LynkOmni ነው።",
+  "rh_link_outside": "ይህ አድራሻ የ LynkOmni አይደለም። ላኪውን ካመኑ ብቻ ይክፈቱት።",
+  "rh_link_unsafe": "ይህ ደህንነቱ የተጠበቀ የድር አድራሻ አይደለም። አይክፈቱት።",
+  "rh_none": "በዚህ ጽሑፍ ውስጥ አገናኝ፣ ኢሜይል ወይም ኮድ የለም።",
+  "rh_none_how": "ያረጋግጡና እንደገና ይጻፉ፣ ወይም ሠራተኛ ይጠይቁ።",
+  "rh_private": "እዚህ የሚያረጋግጡት ምንም ነገር አይቀመጥም።",
+  "rh_r_not_passed": "አላለፈም",
+  "rh_r_passed": "አልፏል",
+  "rh_r_please_check": "መታየት አለበት",
+  "rh_r_waiting": "በመጠበቅ ላይ",
+  "rh_sub": "አገናኝ፣ ኢሜይል ወይም የLynkOmni ኮድ",
+  "rh_title": "እውነተኛ ነው?"
+ }
+}

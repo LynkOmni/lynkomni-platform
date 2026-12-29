@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "再次呼叫",
+  "ob_cancel": "取消订单",
+  "ob_collected": "已取走",
+  "ob_look": "您的号码在收据上",
+  "ob_mark_ready": "已备好",
+  "ob_missed": "请到柜台询问",
+  "ob_new": "新订单",
+  "ob_not_ready": "还没备好",
+  "ob_page": "第 {n} 页，共 {total} 页",
+  "ob_prep_none": "没有等待中的订单",
+  "ob_preparing": "制作中",
+  "ob_ready": "可取餐取货",
+  "ob_ready_none": "暂时没有已备好的订单",
+  "ob_say": "{n} 号订单已备好，请来领取。",
+  "ob_stale": "此屏幕未更新，请到柜台询问。",
+  "ob_undo": "撤销",
+  "ob_wait": "约 {n} 分钟"
+ }
+}

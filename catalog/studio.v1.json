@@ -1,6 +1,6 @@
 {
  "version": 1,
- "rule": "Own apps and spaces (build section 11; the low-code and spaces gaps of LynkOps and LynkSuite). A business makes its own small apps without code, and spaces that group what each team uses. Read only through ts/src/studiolive.ts (python3 tools/studio_register.py after a change). A version goes live only after it was tried as it stands and someone else approved it; a space or an own app never gives anyone more than their role allows; amounts are whole minor units.",
+ "rule": "Own apps and spaces (build section 11; small apps without code, and spaces). A business makes its own small apps without code, and spaces that group what each team uses. Read only through ts/src/studiolive.ts (python3 tools/studio_register.py after a change). A version goes live only after it was tried as it stands and someone else approved it; a space or an own app never gives anyone more than their role allows; amounts are whole minor units.",
  "roles": ["owner", "manager", "accountant", "staff"],
  "builders": ["owner", "manager"],
  "approvers": ["owner", "manager"],

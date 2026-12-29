@@ -71,7 +71,7 @@ function face(room: number): string {
   return `${head}${body}<p class="sub">${esc(t("gwl_rule"))}</p>`;
 }
 function draw(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.dataset["alone"] = "";
   turnNow();
   for (ROOM = GUARDING.wall.rows_max; ; ROOM--) { SHOWN = face(ROOM); el.innerHTML = SHOWN; if (ROOM === 1 || el.scrollHeight <= el.clientHeight) break; }   // only the rows that fit; the rest are counted
   KW.after(el);

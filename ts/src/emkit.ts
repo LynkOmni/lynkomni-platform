@@ -281,7 +281,7 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       const a = b.dataset["act"] ?? "";
       if (a.startsWith("emk:")) { e.stopImmediatePropagation(); k.act(a, look()); o.redraw(); return; }
       const dev = o.device?.() ?? document.getElementById("rig");
-      if (dev && dev.contains(b) && !b.closest(".panel, aside")) k.press(soundFor(b, dev, k.now().pin_tones));
+      if (dev && dev.contains(b) && !b.closest(".panel, aside:not(.ad-slot)")) k.press(soundFor(b, dev, k.now().pin_tones));
     }, true);
     wireBusy(document, o.t);
     document.addEventListener("change", (e) => {

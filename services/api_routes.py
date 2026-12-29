@@ -180,6 +180,10 @@ def register(p):
         p.checkout.stop(m, i, "api"); return link(p.checkout.links[i])
     reads("checkout:paylinks.read", lambda m, q: [link(v) for v in p.checkout.links.values() if v["merchant"] == m]); writes("checkout:paylinks.write", make_link, stop_link)
 
+    # ---- a business's devices and the screens on them, for its own device management (70.16)
+    reads("devices:devices.read", lambda m, q: p.panel.app_devices(m)); reads("devices:connections.read", lambda m, q: p.panel.app_connections(m))
+    writes("devices:connections.write", lambda m, b: p.panel.app_connect(m, b["device"], b["screen"]), lambda m, i, b: p.panel.app_disconnect(m, i))
+
     # ---- LynkQueue, LynkAttend, LynkSurvey, LynkVote: numbers and states, never a person
     db = store.db
     reads("queue:places.read", lambda m, q: [{"id": x, "sections": [r[0] for r in db.execute("select code from qu_sections where place=? order by code", (x,))]} for x in p.queue.places(m)])

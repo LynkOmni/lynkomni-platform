@@ -16,7 +16,7 @@ export type Say = (key: string, vars?: Record<string, string | number>) => strin
 export type NamesMode = "brand_first" | "plain_first";
 export interface NameEntry { id: string; name: string; kind: "product" | "engine" | "service" | "feature" | "card_group" | "device"; family?: string; families?: string[]; part_of?: string; about?: boolean; icon?: string | null; spoken: string }
 export interface NamesRegister { max_plain_chars: number; company: string[]; internal: string[]; retired: string[]; names: NameEntry[];
-  now_called: { old: string; id: string; since: string }[]; similar: { id: string; names: string[] }[]; familiar_after: number;
+  now_called: { old: string; id: string; since: string; /** The old thing ended and this took its place, so nothing was renamed. */ replaced?: boolean }[]; similar: { id: string; names: string[] }[]; familiar_after: number;
   plain_word_check: { allowed_short: string[]; words_never: string[]; rule?: string }; asks: { min_shown: number; rule?: string } }
 export interface NameFind { name: string; start: number; end: number }
 
@@ -500,7 +500,7 @@ export function namesIndexHtml(say?: Say, icon?: (id: string) => string, publicO
 /** The notices of name changes made after the account's first day (YYYY-MM-DD) and not yet closed; act "<act>:<old>". */
 export function renameNotices(say: Say, accountSince: string, o: { act: string }): string {
   const closed = nmJson<string[]>(NM_RENAMED, []);
-  return NM_REG.now_called.filter((x) => x.since > accountSince && !closed.includes(x.old)).map((x) => {
+  return NM_REG.now_called.filter((x) => !x.replaced && x.since > accountSince && !closed.includes(x.old)).map((x) => {
     const n = NM_BY_ID.get(x.id)?.name ?? "";
     return `<section class="card lrenamed" data-item="name_renamed" data-names="off" data-names-old="${nmEsc(x.old)}"><p>${nmEsc(nmFill(nmSaid(say, "nm_renamed") ?? "{old} has a new name: {name}. Nothing else changes.", { old: x.old, name: labelText(n, say, namesMode()) }))}</p><div class="actions"><button class="secondary" data-act="${nmEsc(o.act)}:${nmEsc(x.old)}">${nmEsc(nmSaid(say, "nm_got_it") ?? "Got it")}</button></div></section>`;
   }).join("");

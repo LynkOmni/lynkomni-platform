@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Yẹ nǹkan mìíràn wò",
+  "rh_box": "Kí lo fẹ́ ṣàyẹ̀wò?",
+  "rh_code_mistyped": "Àṣìṣe wà nínú kóòdù yìí. Tún un tẹ̀ bí a ṣe tẹ̀ ẹ́ jáde.",
+  "rh_code_written_right": "A kọ kóòdù náà dáadáa. Wíwá a máa ṣí láìpẹ́.",
+  "rh_email_look_alike": "Àdírẹ́sì yìí ń ṣe bí LynkOmni. Má ṣe fèsì.",
+  "rh_email_ours": "LynkOmni ń lo àdírẹ́sì yìí, ṣùgbọ́n wọ́n lè ṣe ayédèrú olùfiránṣẹ́. Wá ọ̀rọ̀ àṣírí rẹ nínú ímeèlì náà.",
+  "rh_email_outside": "LynkOmni kì í kọ̀wé láti àdírẹ́sì yìí.",
+  "rh_go": "Ṣàyẹ̀wò",
+  "rh_how": "Gbé kóòdù náà sí iwájú ẹ̀rọ ìkàwé, tàbí tẹ ohun tí ẹ fẹ́ yẹ̀ wò.",
+  "rh_link_look_alike": "Àdírẹ́sì yìí ń ṣe bí LynkOmni. Má ṣe ṣí i, má sì tẹ ohunkóhun síbẹ̀.",
+  "rh_link_ours": "Ti LynkOmni ni àdírẹ́sì yìí.",
+  "rh_link_outside": "Àdírẹ́sì yìí kì í ṣe ti LynkOmni. Ṣí i nìkan bí o bá gbẹ́kẹ̀ lé ẹni tó fi ránṣẹ́.",
+  "rh_link_unsafe": "Èyí kì í ṣe àdírẹ́sì wẹ́ẹ̀bù tó ní ààbò. Má ṣe ṣí i.",
+  "rh_none": "Kò sí ìjápọ̀, àdírẹ́sì ímeèlì tàbí kóòdù nínú ọ̀rọ̀ yìí.",
+  "rh_none_how": "Ẹ yẹ̀ ẹ́ wò kí ẹ sì tún tẹ̀ ẹ́, tàbí kí ẹ béèrè lọ́wọ́ òṣìṣẹ́.",
+  "rh_private": "A kì í tọ́jú ohunkóhun tí ẹ yẹ̀ wò níbí.",
+  "rh_r_not_passed": "Kò yege",
+  "rh_r_passed": "Ó yege",
+  "rh_r_please_check": "Ó nílò àyẹ̀wò",
+  "rh_r_waiting": "Ó ń dúró",
+  "rh_sub": "Ìjápọ̀, ímeèlì tàbí kóòdù LynkOmni",
+  "rh_title": "Ṣé Òótọ́ Ni?"
+ }
+}

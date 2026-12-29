@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "259772350f063da6de9d868ef5975607da25936511969a27fbf269739d1c626a",
  "texts": {
   "pf_accountant_access": "Доступ для бухгалтера",
   "pf_active_cards": "Активні картки",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Записи згод",
   "pf_consented_messages": "Повідомлення клієнтам, які погодилися",
   "pf_consolidation": "Консолідація",
-  "pf_contains": "Кожен офісний сервіс на рівні",
   "pf_contractors_volunteers": "Підрядники та волонтери",
   "pf_control_room": "Диспетчерська",
   "pf_control_room_wall": "Стіна диспетчерської",

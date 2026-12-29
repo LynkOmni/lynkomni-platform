@@ -19,7 +19,7 @@
 .ws-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; flex: 1; min-inline-size: 0; }
 .ws-nav > a, .ws-navitems > a, .ws-products > summary { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 12px; border-radius: var(--radius-control); color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; }
 .ws-products > summary { list-style: none; } .ws-products > summary::-webkit-details-marker { display: none; }
-.ws-products > summary::after { content: ""; inline-size: 7px; block-size: 7px; margin-inline-start: 8px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.ws-products > summary::after { content: ""; inline-size: 7px; block-size: 7px; margin-inline-start: 8px; border-right: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
 .ws-nav > a:hover, .ws-navitems > a:hover, .ws-products > summary:hover { background: var(--bg-subtle); }
 .ws-products { position: relative; }   /* MENU ORDER: Products is the header's anchor (data-place first), so its panel opens from the start of the menu */
 .ws-mega { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% + 8px); inline-size: min(980px, 92cqi); max-block-size: 72vh; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; padding: 20px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--text-primary) 45%, transparent); }

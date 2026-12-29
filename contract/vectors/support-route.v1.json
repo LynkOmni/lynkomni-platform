@@ -1738,14 +1738,14 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "api",
+    "service": "lynkproperty",
     "side": "internal",
     "asks": "person",
     "issue": "sync_stuck"
    },
    "ticket": {
     "account": "a154",
-    "desk": "developers",
+    "desk": "technical",
     "skill": "devices",
     "right": null,
     "country": "DE",
@@ -1755,12 +1755,12 @@
     "before": "h25",
     "about": []
    },
-   "answer": "developers|devices||h13|any_country"
+   "answer": "technical|devices||h13|any_country"
   },
   {
    "ask": {
     "topic": "privacy",
-    "service": "driver",
+    "service": "lynkacc",
     "side": "internal",
     "asks": "person",
     "issue": "delete_data"
@@ -1782,7 +1782,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkmedix",
+    "service": "lynksupport",
     "side": "external",
     "asks": "person",
     "issue": null
@@ -1804,7 +1804,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkmotion_land",
+    "service": "safety",
     "side": "internal",
     "asks": "person",
     "issue": "scam_message"
@@ -1826,7 +1826,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkessential",
+    "service": "id",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -1848,7 +1848,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkrewards",
+    "service": "lynkads",
     "side": "external",
     "asks": "business",
     "issue": "delivery_late"
@@ -1870,7 +1870,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "doc",
+    "service": "lynkads",
     "side": "internal",
     "asks": "business",
     "issue": "locked_out"
@@ -1892,7 +1892,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "hub",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "business",
     "issue": "in_danger"
@@ -1914,7 +1914,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkvcard",
+    "service": "lynkmotion_land",
     "side": "external",
     "asks": "business",
     "issue": null
@@ -1936,7 +1936,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "api",
+    "service": "mesh",
     "side": "internal",
     "asks": "advertiser",
     "issue": "sync_stuck"
@@ -1958,7 +1958,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkessential",
+    "service": "lynkmotion_land",
     "side": "internal",
     "asks": "advertiser",
     "issue": "bill_wrong"
@@ -1980,7 +1980,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkstock",
+    "service": "flow",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -2002,7 +2002,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkstock",
+    "service": "market",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -2024,7 +2024,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "blog",
+    "service": "lynkschool",
     "side": "internal",
     "asks": "organisation",
     "issue": "advert_wrong"
@@ -2046,7 +2046,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkhr",
+    "service": "market",
     "side": "internal",
     "asks": "business",
     "issue": "app_error"
@@ -2054,7 +2054,7 @@
    "ticket": {
     "account": "a292",
     "desk": "technical",
-    "skill": "people",
+    "skill": "selling",
     "right": null,
     "country": "JO",
     "region": "middle_east",
@@ -2064,12 +2064,12 @@
     "about": [],
     "fresh": "app_error"
    },
-   "answer": "technical|people||h08|translation"
+   "answer": "technical|selling||h23|translation"
   },
   {
    "ask": {
     "topic": "privacy",
-    "service": "feedback",
+    "service": "lynkstock",
     "side": "internal",
     "asks": "organisation",
     "issue": "my_data"
@@ -2091,7 +2091,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkmpay",
+    "service": "feedback",
     "side": "internal",
     "asks": "business",
     "issue": "advert_wrong"
@@ -2113,7 +2113,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkgrow",
+    "service": "mesh",
     "side": "internal",
     "asks": "advertiser",
     "issue": "my_data"
@@ -2135,7 +2135,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkstation",
+    "service": "safety",
     "side": "internal",
     "asks": "person",
     "issue": "scanner"
@@ -2158,7 +2158,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkjobs",
+    "service": "flow",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -2180,7 +2180,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "letter",
+    "service": "faq",
     "side": "internal",
     "asks": "business",
     "issue": "my_data"
@@ -2202,7 +2202,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkessential",
+    "service": "faq",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -2224,7 +2224,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "letter",
+    "service": "lynkcheckout",
     "side": "internal",
     "asks": "advertiser",
     "issue": "phone_lost"
@@ -2247,7 +2247,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkrewards",
+    "service": "sdk",
     "side": "internal",
     "asks": "advertiser",
     "issue": "order_missing"
@@ -2269,7 +2269,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkassist",
+    "service": "lynkquery",
     "side": "internal",
     "asks": "business",
     "issue": "printer"
@@ -2292,7 +2292,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "doc",
+    "service": "lynkdev",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -2314,7 +2314,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "mesh",
+    "service": "lynkgate",
     "side": "internal",
     "asks": "person",
     "issue": "close_account"
@@ -2336,7 +2336,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "status",
+    "service": "lynkacc",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -2360,7 +2360,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkcheckout",
+    "service": "lynkacademy",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -2382,7 +2382,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "hub",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "business",
     "issue": "in_danger"
@@ -2404,7 +2404,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "doc",
+    "service": "status",
     "side": "external",
     "asks": "person",
     "issue": null
@@ -2426,7 +2426,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "doc",
+    "service": "sdk",
     "side": "internal",
     "asks": "advertiser",
     "issue": "paid_not_received"
@@ -2448,7 +2448,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkrecover",
+    "service": "lynkpos",
     "side": "internal",
     "asks": "person",
     "issue": "complaint_service"
@@ -2472,7 +2472,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkchat",
+    "service": "lynkattend",
     "side": "internal",
     "asks": "advertiser",
     "issue": "customer_paid_twice"
@@ -2494,7 +2494,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkgrow",
+    "service": "blog",
     "side": "external",
     "asks": "advertiser",
     "issue": null
@@ -2516,7 +2516,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkassist",
+    "service": "hub",
     "side": "internal",
     "asks": "advertiser",
     "issue": "complaint_decision"
@@ -2540,7 +2540,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "doc",
+    "service": "faq",
     "side": "external",
     "asks": "person",
     "issue": "locked_out"
@@ -2563,7 +2563,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkvote",
+    "service": "lynkmap",
     "side": "internal",
     "asks": "advertiser",
     "issue": "paid_not_received"
@@ -2585,7 +2585,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkops",
+    "service": "lynkstock",
     "side": "internal",
     "asks": "business",
     "issue": "complaint_decision"
@@ -2609,7 +2609,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "market",
+    "service": "lynkjobs",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -2631,7 +2631,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkcctv",
+    "service": "lynkvcard",
     "side": "internal",
     "asks": "advertiser",
     "issue": "sync_stuck"
@@ -2653,7 +2653,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkgate",
+    "service": "lynkquery",
     "side": "internal",
     "asks": "business",
     "issue": "card_problem"
@@ -2675,7 +2675,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynkvcard",
+    "service": "lynkbooking",
     "side": "internal",
     "asks": "advertiser",
     "issue": "how_to"
@@ -2683,7 +2683,7 @@
    "ticket": {
     "account": "a153",
     "desk": "advertisers",
-    "skill": "money",
+    "skill": "life",
     "right": null,
     "country": "TD",
     "region": "africa",
@@ -2692,12 +2692,12 @@
     "before": "h45",
     "about": []
    },
-   "answer": "advertisers|money||h23|region"
+   "answer": "advertisers|life||h45|same_helper"
   },
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkmotion_air",
+    "service": "lynkacademy",
     "side": "internal",
     "asks": "organisation",
     "issue": "card_problem"
@@ -2719,7 +2719,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "blog",
+    "service": "lynksentry",
     "side": "internal",
     "asks": "advertiser",
     "issue": "complaint_service"
@@ -2743,7 +2743,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "safety",
+    "service": "lynkacc",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -2765,7 +2765,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkproject",
+    "service": "id",
     "side": "internal",
     "asks": "advertiser",
     "issue": "scanner"
@@ -2787,7 +2787,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "blog",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -2809,7 +2809,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkgrow",
+    "service": "lynkschool",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -2831,7 +2831,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkacc",
+    "service": "status",
     "side": "internal",
     "asks": "organisation",
     "issue": "scanner"
@@ -2853,7 +2853,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "mesh",
+    "service": "lynkhr",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -2875,7 +2875,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkbet",
+    "service": "lynkgrow",
     "side": "internal",
     "asks": "person",
     "issue": "payout_missing"
@@ -2897,7 +2897,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkmedix",
+    "service": "lynkinv",
     "side": "internal",
     "asks": "advertiser",
     "issue": "bill_wrong"
@@ -2919,7 +2919,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkjobs",
+    "service": "blog",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -2943,7 +2943,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkops",
+    "service": "lynkgate",
     "side": "internal",
     "asks": "organisation",
     "issue": "order_missing"
@@ -2965,7 +2965,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkgate",
+    "service": "lynkproperty",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -2987,7 +2987,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynksupport",
+    "service": "lynkjobs",
     "side": "external",
     "asks": "person",
     "issue": "scam_message"
@@ -3033,7 +3033,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynksuite",
+    "service": "lynkfiles",
     "side": "internal",
     "asks": "business",
     "issue": "scanner"
@@ -3078,7 +3078,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkpos",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "advertiser",
     "issue": "printer"
@@ -3100,7 +3100,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkads",
+    "service": "lynkcheckout",
     "side": "internal",
     "asks": "person",
     "issue": "staff_access"
@@ -3122,7 +3122,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkmotion_land",
+    "service": "id",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -3144,7 +3144,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkrewards",
+    "service": "lynkads",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -3166,7 +3166,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkmotion_land",
+    "service": "doc",
     "side": "internal",
     "asks": "advertiser",
     "issue": "delete_data"
@@ -3188,7 +3188,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynkvcard",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -3196,7 +3196,7 @@
    "ticket": {
     "account": "a160",
     "desk": "advertisers",
-    "skill": "money",
+    "skill": "reach",
     "right": null,
     "country": "JO",
     "region": "middle_east",
@@ -3205,12 +3205,12 @@
     "before": null,
     "about": []
    },
-   "answer": "advertisers|money||h16|country"
+   "answer": "advertisers|reach||h16|country"
   },
   {
    "ask": {
     "topic": "privacy",
-    "service": "faq",
+    "service": "id",
     "side": "external",
     "asks": "organisation",
     "issue": "delete_data"
@@ -3232,14 +3232,14 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "api",
+    "service": "lynkmotion_sea",
     "side": "internal",
     "asks": "person",
     "issue": "scanner"
    },
    "ticket": {
     "account": "a264",
-    "desk": "developers",
+    "desk": "motion",
     "skill": "devices",
     "right": null,
     "country": "IN",
@@ -3249,12 +3249,12 @@
     "before": null,
     "about": []
    },
-   "answer": "developers|devices||h31|region"
+   "answer": "motion|devices||h31|region"
   },
   {
    "ask": {
     "topic": "general",
-    "service": "lynkcrm",
+    "service": "lynkvcard",
     "side": "external",
     "asks": "advertiser",
     "issue": "how_to"
@@ -3262,7 +3262,7 @@
    "ticket": {
     "account": "a30",
     "desk": "advertisers",
-    "skill": "office",
+    "skill": "money",
     "right": null,
     "country": "TD",
     "region": "africa",
@@ -3271,12 +3271,12 @@
     "before": null,
     "about": []
    },
-   "answer": "advertisers|office||h07|any_country"
+   "answer": "advertisers|money||h46|country"
   },
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkcheck",
+    "service": "lynkgrow",
     "side": "internal",
     "asks": "person",
     "issue": "plan_change"
@@ -3320,7 +3320,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkmpay",
+    "service": "lynkcheck",
     "side": "internal",
     "asks": "person",
     "issue": "sync_stuck"
@@ -3342,7 +3342,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynksentry",
+    "service": "lynkqueue",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -3364,7 +3364,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkinv",
+    "service": "api",
     "side": "internal",
     "asks": "business",
     "issue": "payout_missing"
@@ -3386,7 +3386,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkstock",
+    "service": "lynkexchange",
     "side": "internal",
     "asks": "advertiser",
     "issue": "complaint_service"
@@ -3411,7 +3411,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkproject",
+    "service": "letter",
     "side": "internal",
     "asks": "person",
     "issue": "phone_lost"
@@ -3433,7 +3433,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkmpay",
+    "service": "hub",
     "side": "external",
     "asks": "business",
     "issue": null
@@ -3455,7 +3455,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkgrow",
+    "service": "lynkhr",
     "side": "internal",
     "asks": "person",
     "issue": "scam_message"
@@ -3477,7 +3477,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkguard",
+    "service": "lynkproject",
     "side": "internal",
     "asks": "organisation",
     "issue": "locked_out"
@@ -3499,7 +3499,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkgate",
+    "service": "lynktrace",
     "side": "external",
     "asks": "organisation",
     "issue": "plan_charged_twice"
@@ -3522,7 +3522,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkmpay",
+    "service": "hub",
     "side": "external",
     "asks": "person",
     "issue": null
@@ -3546,7 +3546,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkmotion_sea",
+    "service": "lynkgate",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -3592,7 +3592,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkproject",
+    "service": "id",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -3614,7 +3614,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkcheckout",
+    "service": "lynkbooking",
     "side": "internal",
     "asks": "organisation",
     "issue": "close_account"
@@ -3636,7 +3636,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkattend",
+    "service": "lynkacc",
     "side": "internal",
     "asks": "business",
     "issue": "complaint_decision"
@@ -3660,7 +3660,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkgrow",
+    "service": "lynkqueue",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -3684,7 +3684,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkstation",
+    "service": "doc",
     "side": "internal",
     "asks": "advertiser",
     "issue": "change_details"
@@ -3706,7 +3706,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkcheck",
+    "service": "lynktrace",
     "side": "external",
     "asks": "business",
     "issue": null
@@ -3728,7 +3728,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkbet",
+    "service": "lynksupport",
     "side": "internal",
     "asks": "organisation",
     "issue": "figures_wrong"
@@ -3736,7 +3736,7 @@
    "ticket": {
     "account": "a69",
     "desk": "organisations",
-    "skill": "sites",
+    "skill": "help",
     "right": null,
     "country": "KE",
     "region": "africa",
@@ -3745,12 +3745,12 @@
     "before": null,
     "about": []
    },
-   "answer": "organisations|sites||h25|region"
+   "answer": "organisations|help||h12|any_country"
   },
   {
    "ask": {
     "topic": "general",
-    "service": "lynkpos",
+    "service": "lynkproperty",
     "side": "external",
     "asks": "organisation",
     "issue": "how_to"
@@ -3758,7 +3758,7 @@
    "ticket": {
     "account": "a67",
     "desk": "organisations",
-    "skill": "selling",
+    "skill": "life",
     "right": null,
     "country": "AE",
     "region": "middle_east",
@@ -3767,7 +3767,7 @@
     "before": "h35",
     "about": []
    },
-   "answer": "organisations|selling||h30|country"
+   "answer": "organisations|life||h43|any_country"
   },
   {
    "ask": {
@@ -3794,7 +3794,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkexchange",
+    "service": "lynkassist",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -3816,7 +3816,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkstat",
+    "service": "lynkcheck",
     "side": "internal",
     "asks": "business",
     "issue": "complaint_service"
@@ -3840,7 +3840,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynksurvey",
+    "service": "lynkads",
     "side": "external",
     "asks": "business",
     "issue": "how_to"
@@ -3848,7 +3848,7 @@
    "ticket": {
     "account": "a293",
     "desk": "storefront",
-    "skill": "people",
+    "skill": "reach",
     "right": null,
     "country": "BR",
     "region": "americas",
@@ -3857,12 +3857,12 @@
     "before": null,
     "about": []
    },
-   "answer": "storefront|people||h15|country"
+   "answer": "storefront|reach||h15|country"
   },
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkessential",
+    "service": "lynkattend",
     "side": "external",
     "asks": "advertiser",
     "issue": null
@@ -3906,7 +3906,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "api",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "advertiser",
     "issue": "scam_message"
@@ -3928,15 +3928,15 @@
   {
    "ask": {
     "topic": "general",
-    "service": "api",
+    "service": "lynkassist",
     "side": "internal",
     "asks": "business",
     "issue": "how_to"
    },
    "ticket": {
     "account": "a195",
-    "desk": "developers",
-    "skill": "developers",
+    "desk": "general",
+    "skill": "help",
     "right": null,
     "country": "BR",
     "region": "americas",
@@ -3945,12 +3945,12 @@
     "before": "h35",
     "about": []
    },
-   "answer": "developers|developers||h05|country"
+   "answer": "general|help||h34|region"
   },
   {
    "ask": {
     "topic": "general",
-    "service": "lynkacademy",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -3958,7 +3958,7 @@
    "ticket": {
     "account": "a186",
     "desk": "organisations",
-    "skill": "life",
+    "skill": "reach",
     "right": null,
     "country": "FR",
     "region": "europe",
@@ -3967,12 +3967,12 @@
     "before": null,
     "about": []
    },
-   "answer": "organisations|life||h51|region"
+   "answer": "organisations|reach||h08|country"
   },
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkstat",
+    "service": "lynktrace",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -3994,7 +3994,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "blog",
+    "service": "lynkbet",
     "side": "internal",
     "asks": "advertiser",
     "issue": "my_data"
@@ -4016,7 +4016,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkvote",
+    "service": "id",
     "side": "internal",
     "asks": "person",
     "issue": "paid_not_received"
@@ -4038,7 +4038,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynkproperty",
+    "service": "api",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -4046,7 +4046,7 @@
    "ticket": {
     "account": "a42",
     "desk": "advertisers",
-    "skill": "life",
+    "skill": "developers",
     "right": null,
     "country": "JP",
     "region": "asia_pacific",
@@ -4055,12 +4055,12 @@
     "before": "h46",
     "about": []
    },
-   "answer": "advertisers|life||h27|country"
+   "answer": "advertisers|developers||h22|region"
   },
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkmotion_land",
+    "service": "lynkvote",
     "side": "internal",
     "asks": "organisation",
     "issue": "plan_charged_twice"
@@ -4082,7 +4082,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkguard",
+    "service": "safety",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -4126,7 +4126,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "letter",
+    "service": "lynkcheckout",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -4150,7 +4150,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "letter",
+    "service": "faq",
     "side": "internal",
     "asks": "organisation",
     "issue": "bill_wrong"
@@ -4172,7 +4172,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkqueue",
+    "service": "lynksupport",
     "side": "internal",
     "asks": "organisation",
     "issue": "change_details"
@@ -4194,7 +4194,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkrewards",
+    "service": "driver",
     "side": "internal",
     "asks": "person",
     "issue": "plan_change"
@@ -4216,7 +4216,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "sdk",
+    "service": "lynkfiles",
     "side": "internal",
     "asks": "advertiser",
     "issue": "plan_charged_twice"
@@ -4238,7 +4238,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkattend",
+    "service": "faq",
     "side": "internal",
     "asks": "person",
     "issue": "staff_access"
@@ -4260,7 +4260,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkschool",
+    "service": "lynkqueue",
     "side": "internal",
     "asks": "organisation",
     "issue": "card_dispute"
@@ -4283,7 +4283,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "hub",
+    "service": "lynkstat",
     "side": "internal",
     "asks": "organisation",
     "issue": "close_account"
@@ -4305,7 +4305,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkbet",
+    "service": "lynkexchange",
     "side": "internal",
     "asks": "organisation",
     "issue": "scam_message"
@@ -4327,7 +4327,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkgate",
+    "service": "lynkpos",
     "side": "external",
     "asks": "organisation",
     "issue": null
@@ -4349,7 +4349,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynksupport",
+    "service": "lynkschool",
     "side": "internal",
     "asks": "organisation",
     "issue": "scam_message"
@@ -4371,7 +4371,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkcrm",
+    "service": "lynkacc",
     "side": "internal",
     "asks": "business",
     "issue": "payout_missing"
@@ -4393,7 +4393,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkgrow",
+    "service": "lynkinv",
     "side": "internal",
     "asks": "organisation",
     "issue": "app_error"
@@ -4401,7 +4401,7 @@
    "ticket": {
     "account": "a162",
     "desk": "organisations",
-    "skill": "reach",
+    "skill": "office",
     "right": null,
     "country": "US",
     "region": "americas",
@@ -4411,7 +4411,7 @@
     "about": [],
     "fresh": "app_error"
    },
-   "answer": "organisations|reach||h23|translation"
+   "answer": "organisations|office||h31|translation"
   },
   {
    "ask": {
@@ -4461,7 +4461,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "letter",
+    "service": "lynksurvey",
     "side": "external",
     "asks": "advertiser",
     "issue": "change_details"
@@ -4483,7 +4483,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkmap",
+    "service": "lynkmotion_air",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -4505,7 +4505,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkhr",
+    "service": "mesh",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -4529,7 +4529,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkjobs",
+    "service": "hub",
     "side": "internal",
     "asks": "advertiser",
     "issue": "advert_wrong"
@@ -4552,7 +4552,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkguard",
+    "service": "lynkads",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -4574,7 +4574,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkguard",
+    "service": "lynkessential",
     "side": "external",
     "asks": "organisation",
     "issue": "in_danger"
@@ -4596,7 +4596,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynksurvey",
+    "service": "lynkacc",
     "side": "internal",
     "asks": "business",
     "issue": "bill_wrong"
@@ -4618,7 +4618,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkfiles",
+    "service": "lynkcrm",
     "side": "internal",
     "asks": "advertiser",
     "issue": "refund_waiting"
@@ -4640,7 +4640,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkchat",
+    "service": "lynkguard",
     "side": "internal",
     "asks": "person",
     "issue": "paid_not_received"
@@ -4662,7 +4662,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkcctv",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -4684,7 +4684,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "mesh",
+    "service": "market",
     "side": "internal",
     "asks": "business",
     "issue": "advert_wrong"
@@ -4728,7 +4728,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "api",
+    "service": "feedback",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -4750,7 +4750,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "market",
+    "service": "lynkhr",
     "side": "external",
     "asks": "person",
     "issue": "scanner"
@@ -4772,7 +4772,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkstock",
+    "service": "lynkstat",
     "side": "internal",
     "asks": "business",
     "issue": "delivery_late"
@@ -4794,7 +4794,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "flow",
+    "service": "lynkschool",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -4802,7 +4802,7 @@
    "ticket": {
     "account": "a190",
     "desk": "general",
-    "skill": "office",
+    "skill": "life",
     "right": null,
     "country": "US",
     "region": "americas",
@@ -4811,12 +4811,12 @@
     "before": null,
     "about": []
    },
-   "answer": "general|office||h43|any_country"
+   "answer": "general|life||h43|any_country"
   },
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkpos",
+    "service": "lynktrace",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -4838,7 +4838,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkmotion_land",
+    "service": "lynkcrm",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -4860,7 +4860,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkstation",
+    "service": "lynkvote",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -4882,7 +4882,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "letter",
+    "service": "lynkacademy",
     "side": "internal",
     "asks": "person",
     "issue": "how_to"
@@ -4890,7 +4890,7 @@
    "ticket": {
     "account": "a272",
     "desk": "general",
-    "skill": "reach",
+    "skill": "life",
     "right": null,
     "country": "BR",
     "region": "americas",
@@ -4899,12 +4899,12 @@
     "before": null,
     "about": []
    },
-   "answer": "general|reach||h42|country"
+   "answer": "general|life||h42|country"
   },
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkvote",
+    "service": "safety",
     "side": "internal",
     "asks": "business",
     "issue": "device_other"
@@ -4926,7 +4926,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkacademy",
+    "service": "lynkmap",
     "side": "internal",
     "asks": "business",
     "issue": "plan_change"
@@ -4949,7 +4949,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkinv",
+    "service": "lynkgate",
     "side": "internal",
     "asks": "person",
     "issue": "delete_data"
@@ -4971,7 +4971,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkmpay",
+    "service": "lynktrace",
     "side": "internal",
     "asks": "person",
     "issue": "close_account"
@@ -4993,7 +4993,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkrewards",
+    "service": "lynkdev",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -5015,7 +5015,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkstock",
+    "service": "lynkstat",
     "side": "internal",
     "asks": "person",
     "issue": "advert_wrong"
@@ -5037,7 +5037,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkproject",
+    "service": "lynkmotion_land",
     "side": "internal",
     "asks": "organisation",
     "issue": "complaint_helper"
@@ -5061,7 +5061,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkcrm",
+    "service": "id",
     "side": "external",
     "asks": "business",
     "issue": "locked_out"
@@ -5083,7 +5083,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkqueue",
+    "service": "mesh",
     "side": "internal",
     "asks": "organisation",
     "issue": "paid_not_received"
@@ -5105,7 +5105,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkstation",
+    "service": "lynkads",
     "side": "internal",
     "asks": "advertiser",
     "issue": "payout_missing"
@@ -5127,7 +5127,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "driver",
+    "service": "lynkattend",
     "side": "internal",
     "asks": "business",
     "issue": "account_taken"
@@ -5149,7 +5149,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkessential",
+    "service": "lynkacc",
     "side": "internal",
     "asks": "organisation",
     "issue": "paid_not_received"
@@ -5171,7 +5171,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "letter",
+    "service": "lynkproject",
     "side": "internal",
     "asks": "organisation",
     "issue": "delete_data"
@@ -5193,7 +5193,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkattend",
+    "service": "lynkguard",
     "side": "external",
     "asks": "organisation",
     "issue": "delivery_late"
@@ -5215,7 +5215,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkops",
+    "service": "lynkmotion_sea",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -5237,7 +5237,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkads",
+    "service": "sdk",
     "side": "external",
     "asks": "person",
     "issue": "plan_charged_twice"
@@ -5259,7 +5259,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkinv",
+    "service": "lynkstock",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -5281,7 +5281,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkvote",
+    "service": "lynkguard",
     "side": "external",
     "asks": "advertiser",
     "issue": null
@@ -5303,7 +5303,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkstation",
+    "service": "lynkcctv",
     "side": "internal",
     "asks": "organisation",
     "issue": "figures_wrong"
@@ -5325,7 +5325,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkpos",
+    "service": "lynkschool",
     "side": "external",
     "asks": "advertiser",
     "issue": "paid_not_received"
@@ -5347,7 +5347,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "feedback",
+    "service": "lynkassist",
     "side": "internal",
     "asks": "person",
     "issue": "my_data"
@@ -5369,7 +5369,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynksurvey",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -5391,7 +5391,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkexchange",
+    "service": "lynktrace",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -5413,7 +5413,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkbooking",
+    "service": "lynkvcard",
     "side": "internal",
     "asks": "person",
     "issue": "fake_shop"
@@ -5457,7 +5457,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "faq",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "person",
     "issue": "delete_data"
@@ -5479,7 +5479,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkacc",
+    "service": "lynkcheckout",
     "side": "internal",
     "asks": "advertiser",
     "issue": "complaint_decision"
@@ -5503,7 +5503,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "flow",
+    "service": "lynkqueue",
     "side": "internal",
     "asks": "business",
     "issue": "device_other"
@@ -5526,7 +5526,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkchat",
+    "service": "lynkproject",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -5548,7 +5548,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkgrow",
+    "service": "lynksentry",
     "side": "internal",
     "asks": "organisation",
     "issue": "card_dispute"
@@ -5570,7 +5570,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkhr",
+    "service": "lynksentry",
     "side": "internal",
     "asks": "organisation",
     "issue": "figures_wrong"
@@ -5578,7 +5578,7 @@
    "ticket": {
     "account": "a200",
     "desk": "organisations",
-    "skill": "people",
+    "skill": "location",
     "right": null,
     "country": "GH",
     "region": "africa",
@@ -5587,12 +5587,12 @@
     "before": null,
     "about": []
    },
-   "answer": "organisations|people||h27|any_country"
+   "answer": "organisations|location||h23|country"
   },
   {
    "ask": {
     "topic": "billing",
-    "service": "api",
+    "service": "hub",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -5614,7 +5614,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkjobs",
+    "service": "lynkassist",
     "side": "internal",
     "asks": "organisation",
     "issue": "scam_message"
@@ -5636,7 +5636,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkmotion_land",
+    "service": "sdk",
     "side": "external",
     "asks": "person",
     "issue": "my_data"
@@ -5658,7 +5658,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkschool",
+    "service": "lynkmotion_sea",
     "side": "external",
     "asks": "person",
     "issue": "advert_wrong"
@@ -5680,7 +5680,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "feedback",
+    "service": "lynkqueue",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -5702,7 +5702,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynkstock",
+    "service": "lynkgate",
     "side": "external",
     "asks": "organisation",
     "issue": null
@@ -5710,7 +5710,7 @@
    "ticket": {
     "account": "a231",
     "desk": "organisations",
-    "skill": "selling",
+    "skill": "sites",
     "right": null,
     "country": "JO",
     "region": "middle_east",
@@ -5719,12 +5719,12 @@
     "before": "h35",
     "about": []
    },
-   "answer": "organisations|selling||h09|any_country"
+   "answer": "organisations|sites||h09|any_country"
   },
   {
    "ask": {
     "topic": "account",
-    "service": "market",
+    "service": "lynkinv",
     "side": "internal",
     "asks": "advertiser",
     "issue": "change_details"
@@ -5746,7 +5746,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkmotion_sea",
+    "service": "lynkschool",
     "side": "internal",
     "asks": "person",
     "issue": "payout_missing"
@@ -5768,7 +5768,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkops",
+    "service": "lynkschool",
     "side": "internal",
     "asks": "advertiser",
     "issue": "paid_not_received"
@@ -5790,7 +5790,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynkmotion_air",
+    "service": "lynkattend",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -5798,7 +5798,7 @@
    "ticket": {
     "account": "a39",
     "desk": "organisations",
-    "skill": "location",
+    "skill": "people",
     "right": null,
     "country": "DE",
     "region": "europe",
@@ -5807,12 +5807,12 @@
     "before": null,
     "about": []
    },
-   "answer": "organisations|location||h13|any_country"
+   "answer": "organisations|people||h13|any_country"
   },
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkbet",
+    "service": "feedback",
     "side": "internal",
     "asks": "person",
     "issue": "in_danger"
@@ -5834,7 +5834,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkattend",
+    "service": "lynkcctv",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -5856,7 +5856,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkessential",
+    "service": "letter",
     "side": "internal",
     "asks": "advertiser",
     "issue": "fake_shop"
@@ -5878,7 +5878,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkchat",
+    "service": "lynkvcard",
     "side": "internal",
     "asks": "organisation",
     "issue": "staff_access"
@@ -5900,7 +5900,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkstat",
+    "service": "lynkquery",
     "side": "internal",
     "asks": "advertiser",
     "issue": "app_error"
@@ -5908,7 +5908,7 @@
    "ticket": {
     "account": "a285",
     "desk": "advertisers",
-    "skill": "office",
+    "skill": "help",
     "right": null,
     "country": "FR",
     "region": "europe",
@@ -5918,12 +5918,12 @@
     "about": [],
     "fresh": "app_error"
    },
-   "answer": "advertisers|office||h31|any_country"
+   "answer": "advertisers|help||h24|translation"
   },
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkcctv",
+    "service": "lynkstation",
     "side": "internal",
     "asks": "person",
     "issue": "plan_change"
@@ -5945,7 +5945,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkpos",
+    "service": "feedback",
     "side": "internal",
     "asks": "business",
     "issue": "app_error"
@@ -5953,7 +5953,7 @@
    "ticket": {
     "account": "a292",
     "desk": "technical",
-    "skill": "selling",
+    "skill": "help",
     "right": null,
     "country": "JO",
     "region": "middle_east",
@@ -5962,12 +5962,12 @@
     "before": null,
     "about": []
    },
-   "answer": "technical|selling||h30|region"
+   "answer": "technical|help||h30|region"
   },
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynksuite",
+    "service": "lynkmap",
     "side": "internal",
     "asks": "advertiser",
     "issue": "complaint_decision"
@@ -5991,7 +5991,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkinv",
+    "service": "lynkhr",
     "side": "internal",
     "asks": "business",
     "issue": "printer"
@@ -6013,7 +6013,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "sdk",
+    "service": "lynkcrm",
     "side": "internal",
     "asks": "business",
     "issue": "plan_change"
@@ -6035,15 +6035,15 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynksurvey",
+    "service": "lynkmotion_air",
     "side": "internal",
     "asks": "business",
     "issue": "app_error"
    },
    "ticket": {
     "account": "a75",
-    "desk": "technical",
-    "skill": "people",
+    "desk": "motion",
+    "skill": "location",
     "right": null,
     "country": "BR",
     "region": "americas",
@@ -6053,12 +6053,12 @@
     "about": [],
     "fresh": "app_error"
    },
-   "answer": "technical|people||h08|translation"
+   "answer": "motion|location||h23|any_country"
   },
   {
    "ask": {
     "topic": "general",
-    "service": "lynkquery",
+    "service": "flow",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -6066,7 +6066,7 @@
    "ticket": {
     "account": "a289",
     "desk": "organisations",
-    "skill": "help",
+    "skill": "office",
     "right": null,
     "country": "BR",
     "region": "americas",
@@ -6075,12 +6075,12 @@
     "before": null,
     "about": []
    },
-   "answer": "organisations|help||h19|any_country"
+   "answer": "organisations|office||h43|any_country"
   },
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkbet",
+    "service": "lynkhr",
     "side": "external",
     "asks": "advertiser",
     "issue": "bill_wrong"
@@ -6102,7 +6102,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkcrm",
+    "service": "lynkdev",
     "side": "internal",
     "asks": "person",
     "issue": "in_danger"
@@ -6124,7 +6124,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkcrm",
+    "service": "lynkvote",
     "side": "internal",
     "asks": "organisation",
     "issue": "figures_wrong"
@@ -6132,7 +6132,7 @@
    "ticket": {
     "account": "a89",
     "desk": "organisations",
-    "skill": "office",
+    "skill": "identity",
     "right": null,
     "country": "US",
     "region": "americas",
@@ -6141,12 +6141,12 @@
     "before": null,
     "about": []
    },
-   "answer": "organisations|office||h07|any_country"
+   "answer": "organisations|identity||h13|any_country"
   },
   {
    "ask": {
     "topic": "security",
-    "service": "lynkqueue",
+    "service": "lynkhr",
     "side": "internal",
     "asks": "advertiser",
     "issue": "account_taken"
@@ -6168,7 +6168,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "mesh",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "person",
     "issue": "my_data"
@@ -6190,7 +6190,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkads",
+    "service": "lynkacc",
     "side": "external",
     "asks": "business",
     "issue": "app_error"
@@ -6198,7 +6198,7 @@
    "ticket": {
     "account": "a208",
     "desk": "storefront",
-    "skill": "reach",
+    "skill": "office",
     "right": null,
     "country": "JO",
     "region": "middle_east",
@@ -6207,12 +6207,12 @@
     "before": null,
     "about": []
    },
-   "answer": "storefront|reach||h56|country"
+   "answer": "storefront|office||h56|country"
   },
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkhr",
+    "service": "lynkschool",
     "side": "internal",
     "asks": "business",
     "issue": "plan_change"
@@ -6256,7 +6256,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkcrm",
+    "service": "lynkrewards",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -6278,7 +6278,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkqueue",
+    "service": "lynkhr",
     "side": "internal",
     "asks": "person",
     "issue": "scanner"
@@ -6300,7 +6300,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "status",
+    "service": "lynkfiles",
     "side": "internal",
     "asks": "business",
     "issue": "order_wrong"
@@ -6322,7 +6322,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkrewards",
+    "service": "lynkdev",
     "side": "internal",
     "asks": "organisation",
     "issue": "card_problem"
@@ -6344,7 +6344,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkmpay",
+    "service": "feedback",
     "side": "internal",
     "asks": "person",
     "issue": "plan_charged_twice"
@@ -6367,7 +6367,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "mesh",
+    "service": "api",
     "side": "internal",
     "asks": "organisation",
     "issue": "scanner"
@@ -6389,7 +6389,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkmotion_land",
+    "service": "lynkcheckout",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -6413,7 +6413,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkmotion_air",
+    "service": "lynkessential",
     "side": "internal",
     "asks": "advertiser",
     "issue": "order_missing"
@@ -6435,7 +6435,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkschool",
+    "service": "flow",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -6457,7 +6457,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkgrow",
+    "service": "lynksupport",
     "side": "internal",
     "asks": "advertiser",
     "issue": "my_data"
@@ -6479,7 +6479,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkassist",
+    "service": "flow",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -6501,7 +6501,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkops",
+    "service": "lynkinv",
     "side": "internal",
     "asks": "person",
     "issue": "sync_stuck"
@@ -6523,7 +6523,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynktrace",
+    "service": "lynkqueue",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -6545,7 +6545,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkstation",
+    "service": "safety",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -6567,7 +6567,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkjobs",
+    "service": "lynkstat",
     "side": "external",
     "asks": "person",
     "issue": "app_error"
@@ -6575,7 +6575,7 @@
    "ticket": {
     "account": "a1",
     "desk": "storefront",
-    "skill": "people",
+    "skill": "office",
     "right": null,
     "country": "FR",
     "region": "europe",
@@ -6584,12 +6584,12 @@
     "before": "h42",
     "about": []
    },
-   "answer": "storefront|people||h06|any_country"
+   "answer": "storefront|office||h06|any_country"
   },
   {
    "ask": {
     "topic": "access",
-    "service": "lynkmedix",
+    "service": "lynkexchange",
     "side": "internal",
     "asks": "person",
     "issue": "phone_lost"
@@ -6611,7 +6611,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "market",
+    "service": "lynkquery",
     "side": "internal",
     "asks": "organisation",
     "issue": "sync_stuck"
@@ -6633,7 +6633,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkassist",
+    "service": "lynkpos",
     "side": "internal",
     "asks": "organisation",
     "issue": "plan_charged_twice"
@@ -6656,7 +6656,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkads",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "business",
     "issue": "printer"
@@ -6678,7 +6678,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkstat",
+    "service": "lynkmpay",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -6700,7 +6700,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "lynkqueue",
+    "service": "lynksentry",
     "side": "internal",
     "asks": "advertiser",
     "issue": "in_danger"
@@ -6722,7 +6722,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkfiles",
+    "service": "lynkcctv",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -6744,7 +6744,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkops",
+    "service": "blog",
     "side": "external",
     "asks": "advertiser",
     "issue": "card_dispute"
@@ -6766,7 +6766,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkqueue",
+    "service": "lynkquery",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -6788,7 +6788,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkdev",
+    "service": "letter",
     "side": "internal",
     "asks": "business",
     "issue": "complaint_decision"
@@ -6812,7 +6812,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkqueue",
+    "service": "lynkjobs",
     "side": "external",
     "asks": "advertiser",
     "issue": null
@@ -6834,7 +6834,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkbet",
+    "service": "lynkproperty",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -6856,7 +6856,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkinv",
+    "service": "lynkgrow",
     "side": "internal",
     "asks": "organisation",
     "issue": "my_data"
@@ -6878,7 +6878,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkacc",
+    "service": "lynkfiles",
     "side": "internal",
     "asks": "advertiser",
     "issue": "app_error"
@@ -6900,7 +6900,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkmotion_sea",
+    "service": "lynkmpay",
     "side": "external",
     "asks": "advertiser",
     "issue": "change_details"
@@ -6922,7 +6922,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkrewards",
+    "service": "lynkdev",
     "side": "internal",
     "asks": "organisation",
     "issue": "card_dispute"
@@ -6944,7 +6944,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkrewards",
+    "service": "letter",
     "side": "internal",
     "asks": "advertiser",
     "issue": "account_taken"
@@ -6966,15 +6966,15 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkstation",
+    "service": "lynkdev",
     "side": "internal",
     "asks": "business",
     "issue": "app_error"
    },
    "ticket": {
     "account": "a226",
-    "desk": "technical",
-    "skill": "sites",
+    "desk": "developers",
+    "skill": "developers",
     "right": null,
     "country": "KE",
     "region": "africa",
@@ -6983,12 +6983,12 @@
     "before": null,
     "about": []
    },
-   "answer": "technical|sites||h13|any_country"
+   "answer": "developers|developers||h13|any_country"
   },
   {
    "ask": {
     "topic": "complaint",
-    "service": "id",
+    "service": "lynkguard",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -7012,7 +7012,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "flow",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "person",
     "issue": "order_wrong"
@@ -7034,7 +7034,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "driver",
+    "service": "letter",
     "side": "external",
     "asks": "business",
     "issue": "plan_charged_twice"
@@ -7056,7 +7056,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkmpay",
+    "service": "lynktrace",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -7078,7 +7078,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkrecover",
+    "service": "lynkjobs",
     "side": "internal",
     "asks": "person",
     "issue": "customer_paid_twice"
@@ -7100,7 +7100,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "faq",
+    "service": "lynkacademy",
     "side": "internal",
     "asks": "advertiser",
     "issue": "change_details"
@@ -7122,7 +7122,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkacademy",
+    "service": "lynkproject",
     "side": "internal",
     "asks": "person",
     "issue": "card_dispute"
@@ -7145,7 +7145,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "doc",
+    "service": "lynkvote",
     "side": "internal",
     "asks": "person",
     "issue": "staff_access"
@@ -7167,7 +7167,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkattend",
+    "service": "lynkacademy",
     "side": "internal",
     "asks": "organisation",
     "issue": "account_taken"
@@ -7190,7 +7190,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "market",
+    "service": "lynkexchange",
     "side": "internal",
     "asks": "business",
     "issue": "order_missing"
@@ -7212,7 +7212,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkhr",
+    "service": "lynkexchange",
     "side": "internal",
     "asks": "person",
     "issue": "account_taken"
@@ -7234,15 +7234,15 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynkdev",
+    "service": "letter",
     "side": "internal",
     "asks": "person",
     "issue": "how_to"
    },
    "ticket": {
     "account": "a7",
-    "desk": "developers",
-    "skill": "developers",
+    "desk": "general",
+    "skill": "reach",
     "right": null,
     "country": "RW",
     "region": "africa",
@@ -7251,12 +7251,12 @@
     "before": "h56",
     "about": []
    },
-   "answer": "developers|developers||h25|country"
+   "answer": "general|reach||h56|same_helper"
   },
   {
    "ask": {
     "topic": "technical",
-    "service": "driver",
+    "service": "lynkvcard",
     "side": "internal",
     "asks": "business",
     "issue": "sync_stuck"
@@ -7278,7 +7278,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynktrace",
+    "service": "lynkstock",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -7300,7 +7300,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkops",
+    "service": "lynkmedix",
     "side": "internal",
     "asks": "advertiser",
     "issue": "change_details"
@@ -7322,7 +7322,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynksupport",
+    "service": "api",
     "side": "internal",
     "asks": "business",
     "issue": "phone_lost"
@@ -7344,7 +7344,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkrewards",
+    "service": "lynkcrm",
     "side": "internal",
     "asks": "advertiser",
     "issue": "my_data"
@@ -7366,7 +7366,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "letter",
+    "service": "lynkads",
     "side": "external",
     "asks": "person",
     "issue": "delivery_late"
@@ -7388,15 +7388,15 @@
   {
    "ask": {
     "topic": "general",
-    "service": "lynkmotion_air",
+    "service": "lynkvcard",
     "side": "internal",
     "asks": "person",
     "issue": "how_to"
    },
    "ticket": {
     "account": "a108",
-    "desk": "motion",
-    "skill": "location",
+    "desk": "general",
+    "skill": "money",
     "right": null,
     "country": "GH",
     "region": "africa",
@@ -7405,12 +7405,12 @@
     "before": null,
     "about": []
    },
-   "answer": "motion|location||h35|country"
+   "answer": "general|money||h46|region"
   },
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkacademy",
+    "service": "lynkfiles",
     "side": "internal",
     "asks": "advertiser",
     "issue": "complaint_decision"
@@ -7434,7 +7434,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkhr",
+    "service": "lynkexchange",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -7456,7 +7456,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkacc",
+    "service": "lynkessential",
     "side": "external",
     "asks": "business",
     "issue": null
@@ -7478,7 +7478,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkvote",
+    "service": "lynkacc",
     "side": "external",
     "asks": "organisation",
     "issue": "payout_missing"
@@ -7500,7 +7500,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynksuite",
+    "service": "lynkvote",
     "side": "internal",
     "asks": "advertiser",
     "issue": "plan_charged_twice"
@@ -7522,7 +7522,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkops",
+    "service": "lynkquery",
     "side": "internal",
     "asks": "organisation",
     "issue": "device_other"
@@ -7544,7 +7544,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkstat",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "organisation",
     "issue": "device_other"
@@ -7566,7 +7566,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkchat",
+    "service": "lynkdev",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -7588,7 +7588,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "flow",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "person",
     "issue": "complaint_helper"
@@ -7612,7 +7612,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "hub",
+    "service": "lynkrecover",
     "side": "internal",
     "asks": "person",
     "issue": "payout_missing"
@@ -7634,7 +7634,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkstock",
+    "service": "lynktrace",
     "side": "external",
     "asks": "organisation",
     "issue": null
@@ -7656,7 +7656,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkstation",
+    "service": "lynkattend",
     "side": "internal",
     "asks": "business",
     "issue": "plan_change"
@@ -7678,7 +7678,7 @@
   {
    "ask": {
     "topic": "account",
-    "service": "lynkessential",
+    "service": "lynkcrm",
     "side": "internal",
     "asks": "person",
     "issue": "close_account"
@@ -7701,7 +7701,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkassist",
+    "service": "flow",
     "side": "internal",
     "asks": "person",
     "issue": "scanner"
@@ -7723,7 +7723,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "lynkmap",
+    "service": "lynkvcard",
     "side": "external",
     "asks": "advertiser",
     "issue": "order_wrong"
@@ -7745,7 +7745,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "lynkads",
+    "service": "lynkmotion_air",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -7767,7 +7767,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkstation",
+    "service": "lynkmotion_air",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -7791,7 +7791,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkmotion_sea",
+    "service": "lynkproperty",
     "side": "internal",
     "asks": "advertiser",
     "issue": "figures_wrong"
@@ -7799,7 +7799,7 @@
    "ticket": {
     "account": "a203",
     "desk": "advertisers",
-    "skill": "location",
+    "skill": "life",
     "right": null,
     "country": "JO",
     "region": "middle_east",
@@ -7808,12 +7808,12 @@
     "before": "h38",
     "about": []
    },
-   "answer": "advertisers|location||h38|same_helper"
+   "answer": "advertisers|life||h43|any_country"
   },
   {
    "ask": {
     "topic": "payments",
-    "service": "lynksurvey",
+    "service": "lynkstation",
     "side": "internal",
     "asks": "advertiser",
     "issue": "customer_paid_twice"
@@ -7835,7 +7835,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "status",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "business",
     "issue": "delete_data"
@@ -7857,7 +7857,7 @@
   {
    "ask": {
     "topic": "safety",
-    "service": "status",
+    "service": "lynkacademy",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -7879,7 +7879,7 @@
   {
    "ask": {
     "topic": "general",
-    "service": "flow",
+    "service": "mesh",
     "side": "external",
     "asks": "person",
     "issue": null
@@ -7887,7 +7887,7 @@
    "ticket": {
     "account": "a299",
     "desk": "storefront",
-    "skill": "office",
+    "skill": "location",
     "right": null,
     "country": "FR",
     "region": "europe",
@@ -7896,12 +7896,12 @@
     "before": null,
     "about": []
    },
-   "answer": "storefront|office||h26|country"
+   "answer": "storefront|location||h26|country"
   },
   {
    "ask": {
     "topic": "ads",
-    "service": "lynkmedix",
+    "service": "hub",
     "side": "external",
     "asks": "organisation",
     "issue": "advert_wrong"
@@ -7923,7 +7923,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkgate",
+    "service": "lynkrecover",
     "side": "external",
     "asks": "advertiser",
     "issue": "plan_change"
@@ -7945,7 +7945,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "faq",
+    "service": "lynkcheckout",
     "side": "external",
     "asks": "business",
     "issue": "my_data"
@@ -7967,7 +7967,7 @@
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkcheckout",
+    "service": "lynkcctv",
     "side": "internal",
     "asks": "organisation",
     "issue": "delete_data"
@@ -7990,7 +7990,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkstation",
+    "service": "lynkmotion_land",
     "side": "internal",
     "asks": "person",
     "issue": "complaint_service"
@@ -8014,7 +8014,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "flow",
+    "service": "lynkexchange",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -8022,7 +8022,7 @@
    "ticket": {
     "account": "a171",
     "desk": "advertisers",
-    "skill": "office",
+    "skill": "money",
     "right": null,
     "country": "JO",
     "region": "middle_east",
@@ -8031,12 +8031,12 @@
     "before": null,
     "about": []
    },
-   "answer": "advertisers|office||h07|any_country"
+   "answer": "advertisers|money||h13|any_country"
   },
   {
    "ask": {
     "topic": "privacy",
-    "service": "lynkrecover",
+    "service": "lynktrace",
     "side": "internal",
     "asks": "business",
     "issue": null
@@ -8058,7 +8058,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "id",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "business",
     "issue": "printer"
@@ -8080,7 +8080,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynkrewards",
+    "service": "lynkcheckout",
     "side": "internal",
     "asks": "advertiser",
     "issue": null
@@ -8102,7 +8102,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynksentry",
+    "service": "lynkstat",
     "side": "external",
     "asks": "business",
     "issue": "paid_not_received"
@@ -8124,7 +8124,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkbooking",
+    "service": "lynkfiles",
     "side": "internal",
     "asks": "organisation",
     "issue": "complaint_helper"
@@ -8148,7 +8148,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "lynksentry",
+    "service": "mesh",
     "side": "external",
     "asks": "advertiser",
     "issue": "scam_message"
@@ -8170,7 +8170,7 @@
   {
    "ask": {
     "topic": "orders",
-    "service": "flow",
+    "service": "lynkjobs",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -8192,7 +8192,7 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkschool",
+    "service": "lynkhr",
     "side": "internal",
     "asks": "advertiser",
     "issue": "printer"
@@ -8237,7 +8237,7 @@
   {
    "ask": {
     "topic": "billing",
-    "service": "lynkquery",
+    "service": "flow",
     "side": "internal",
     "asks": "organisation",
     "issue": null
@@ -8259,7 +8259,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkcheck",
+    "service": "lynkgate",
     "side": "internal",
     "asks": "advertiser",
     "issue": "payout_missing"
@@ -8281,7 +8281,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkgrow",
+    "service": "lynkmpay",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -8303,7 +8303,7 @@
   {
    "ask": {
     "topic": "security",
-    "service": "lynkpos",
+    "service": "blog",
     "side": "internal",
     "asks": "person",
     "issue": null
@@ -8325,7 +8325,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynksupport",
+    "service": "flow",
     "side": "internal",
     "asks": "organisation",
     "issue": "refund_waiting"
@@ -8347,7 +8347,7 @@
   {
    "ask": {
     "topic": "complaint",
-    "service": "lynkgate",
+    "service": "mesh",
     "side": "internal",
     "asks": "advertiser",
     "issue": "complaint_service"
@@ -8371,7 +8371,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "lynkmotion_land",
+    "service": "lynkchat",
     "side": "internal",
     "asks": "organisation",
     "issue": "paid_not_received"
@@ -8394,14 +8394,14 @@
   {
    "ask": {
     "topic": "technical",
-    "service": "lynkcrm",
+    "service": "sdk",
     "side": "internal",
     "asks": "person",
     "issue": "printer"
    },
    "ticket": {
     "account": "a283",
-    "desk": "technical",
+    "desk": "developers",
     "skill": "devices",
     "right": null,
     "country": "TD",
@@ -8411,13 +8411,13 @@
     "before": null,
     "about": []
    },
-   "answer": "technical|devices||h28|region"
+   "answer": "developers|devices||h28|region"
   }
  ],
  "many": {
   "seed": 20261225,
   "n": 5000,
-  "sha256": "e0a493cf6cb81efae29f980a72050a26ff0ec1079cc01cd91a9118ffddb346e2"
+  "sha256": "24e0983912f3ec0556c555e9011c18f43d15a8637c45293ab48b2bbecc1a6d17"
  },
  "line": [
   {

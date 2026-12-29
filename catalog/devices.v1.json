@@ -564,6 +564,7 @@
    "bet-counter": "LynkPOS",
    "lynk-kiosk": "LynkKiosk",
    "lynk-dscreen": "LynkDScreen",
+   "order-board": "LynkDScreen",
    "lynk-cdisplay": "LynkCDisplay",
    "queue-page": "LynkMobile",
    "survey-page": "LynkMobile",

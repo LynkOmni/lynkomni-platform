@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "最繁忙的时间",
+  "oc_e_how": "请输入一个整数，或将此框留空。",
+  "oc_e_room": "这不是 1 到 {n} 之间的整数。",
+  "oc_enough": "10 天中 9 天的最高人数",
+  "oc_few": "天数还不够。此页会根据签到和已登记的访客自动填充。",
+  "oc_hour": "小时",
+  "oc_l_busy": "繁忙",
+  "oc_l_full": "已满",
+  "oc_l_nearly": "快满了",
+  "oc_l_over": "超出上限",
+  "oc_l_quiet": "清静",
+  "oc_now": "现在在内人数",
+  "oc_of": "{n} / {most}",
+  "oc_open": "没有签退的人最多计算 {h} 小时。",
+  "oc_over_hours": "超出上限的小时数",
+  "oc_room": "同一时间允许的最多人数",
+  "oc_room_help": "没有上限就留空。门从不阻拦任何人；您只会在这里看到提醒。",
+  "oc_sample": "示例数据，供你试用本页。开始使用服务后，你自己的记录会显示在这里。",
+  "oc_title": "场所有多满",
+  "oc_top": "目前最高人数",
+  "oc_total": "这里只保存总数，从不保存谁在里面。",
+  "oc_week": "平常的一周",
+  "oc_week_help": "最近 {n} 周内，每小时最繁忙时刻的平常人数。同类日子满 {d} 天之前，该小时留空。"
+ }
+}

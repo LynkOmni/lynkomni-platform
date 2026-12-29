@@ -108,6 +108,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -348,6 +354,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -636,6 +648,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -682,6 +700,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -941,6 +965,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -987,6 +1017,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -1297,6 +1333,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -1472,6 +1514,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -1532,7 +1580,8 @@
   "today",
   "stock",
   "help",
-  "sos"
+  "sos",
+  "suggest"
  ],
  "ctx": {
   "products": [
@@ -1597,6 +1646,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -1739,6 +1794,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -1860,6 +1921,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -1906,6 +1973,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -2046,6 +2119,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -2190,6 +2269,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2236,6 +2321,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -2309,6 +2400,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -2399,6 +2496,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2469,6 +2572,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2526,6 +2635,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -2694,6 +2809,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2704,7 +2825,91 @@
     "action": null
    },
    {
-    "input": "7",
+    "input": "6",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "12",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "ab",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "  Bigger   letters please ",
+    "page": [
+     [
+      "ch_sg_saved",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "suggest": "Bigger letters please"
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
     "page": [
      [
       "ch_title",
@@ -2741,6 +2946,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2751,7 +2962,30 @@
     "action": null
    },
    {
-    "input": "x",
+    "input": "6",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
     "page": [
      [
       "ch_title",
@@ -2785,6 +3019,88 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "6",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -2845,6 +3161,275 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "6",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "文字を大きく",
+    "page": [
+     [
+      "ch_sg_saved",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "suggest": "文字を大きく"
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "7",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "x",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_bye",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -2942,6 +3527,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3012,6 +3603,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -3102,6 +3699,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3172,6 +3775,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3229,6 +3838,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -3368,6 +3983,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3456,6 +4077,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -3564,6 +4191,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3640,6 +4273,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3697,6 +4336,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -3836,6 +4481,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3898,6 +4549,12 @@
       }
      ],
      [
+      "ch_menu_suggest",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -3942,6 +4599,12 @@
       "ch_menu_sos",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 6
       }
      ],
      [
@@ -4042,6 +4705,29 @@
    "parsed": {
     "command": "sos"
    }
+  },
+  {
+   "text": "6 Bigger  letters",
+   "parsed": {
+    "command": "suggest",
+    "text": "Bigger letters"
+   }
+  },
+  {
+   "text": "6 1 2",
+   "parsed": {
+    "command": "suggest"
+   }
+  },
+  {
+   "text": "6",
+   "parsed": {
+    "command": "suggest"
+   }
+  },
+  {
+   "text": "7",
+   "parsed": null
   },
   {
    "text": "",

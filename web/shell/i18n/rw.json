@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1499,6 +1499,9 @@
   "sme_report": "Bimenyekanishe",
   "sme_sent": "LynkOmni yakoherereje ibi ku wa {when}.",
   "sme_title": "Ese ibi ni LynkOmni yabinyoherereje?",
+  "sn_help": "Amaekara asangiwe agaragaza gusa izina rya mbere cyangwa izina umuntu yihitiyemo, nta na rimwe amazina yose.",
+  "sn_initials": "Inyuguti zitangira gusa",
+  "sn_title": "Amazina ku maekara asangiwe",
   "spm_again": "Ntibwakemutse? Ongera wandike mu minsi {days}, burongera bufungurwe.",
   "spm_answered": "{name} yasubije ubusabe bwawe",
   "spm_number": "Nimero y'ubusabe bwawe ni {id}. Umuntu azagusubiza bitarenze {when}.",

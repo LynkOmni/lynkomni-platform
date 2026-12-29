@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1499,6 +1499,9 @@
   "sme_report": "Jelentés",
   "sme_sent": "A LynkOmni ezt ekkor küldte Önnek: {when}.",
   "sme_title": "A LynkOmni küldte ezt nekem?",
+  "sn_help": "A közös képernyők csak a név első szavát vagy a személy által választott nevet mutatják, soha nem a teljes nevet.",
+  "sn_initials": "Csak kezdőbetűk",
+  "sn_title": "Nevek a közös képernyőkön",
   "spm_again": "Nem oldódott meg? Írjon újra {days} napon belül, és ismét megnyílik.",
   "spm_answered": "{name} válaszolt a kérésére",
   "spm_number": "A kérése száma: {id}. Egy ember eddig válaszol: {when}.",

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "查询其他号码",
+  "kt_box": "收据或排队号上的号码",
+  "kt_go": "显示",
+  "kt_how": "请将代码对准读取器，或输入代码下方的号码。",
+  "kt_how_type": "请输入代码下方的号码。",
+  "kt_none": "找不到这个号码。",
+  "kt_none_how": "请核对后重新输入，或询问工作人员。",
+  "kt_offline": "此查询需要联网。",
+  "kt_offline_how": "请稍后再试，或询问工作人员。",
+  "kt_phone": "此代码需在您自己的手机上打开。",
+  "kt_phone_how": "请用手机相机扫描。",
+  "kt_private": "这里只显示步骤，从不显示姓名或地址。",
+  "kt_sub": "订单、配送或排队号",
+  "kt_title": "查询订单进度"
+ }
+}

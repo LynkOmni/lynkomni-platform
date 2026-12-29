@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1499,6 +1499,9 @@
   "sme_report": "اطلاع دیں",
   "sme_sent": "LynkOmni نے آپ کو یہ {when} کو بھیجا۔",
   "sme_title": "کیا یہ مجھے LynkOmni نے بھیجا؟",
+  "sn_help": "مشترکہ اسکرینیں صرف پہلا نام یا وہ نام دکھاتی ہیں جو شخص نے چنا، پورا نام کبھی نہیں۔",
+  "sn_initials": "صرف ابتدائی حروف",
+  "sn_title": "مشترکہ اسکرینوں پر نام",
   "spm_again": "حل نہیں ہوئی؟ {days} دن کے اندر دوبارہ لکھیں، یہ پھر کھل جائے گی۔",
   "spm_answered": "{name} نے آپ کی درخواست کا جواب دیا",
   "spm_number": "آپ کی درخواست کا نمبر {id} ہے۔ ایک شخص {when} تک جواب دے گا۔",

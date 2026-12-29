@@ -168,19 +168,6 @@
     }
    ]
   },
-  "lowest_price": {
-   "what": "The plan finder compares every way to buy the same services",
-   "where": [
-    {
-     "file": "tests/test_site_automations.py",
-     "marker": "def test_the_plan_finder_runs_from_the_pricing_page"
-    },
-    {
-     "file": "ts/test/planfinder.test.ts",
-     "marker": "the plan finder agrees with the Python reference on every case"
-    }
-   ]
-  },
   "no_hardware_needed": {
    "what": "Every kind of hardware has a stand-in or a written reason",
    "where": [
@@ -793,12 +780,6 @@
    ],
    "ws_dk_3": [
     "api_limits"
-   ],
-   "ws_pf_lead": [
-    "lowest_price"
-   ],
-   "ws_pf_best": [
-    "lowest_price"
    ],
    "ws_tk_how": [
     "public_id"

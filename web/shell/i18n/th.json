@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -1499,6 +1499,9 @@
   "sme_report": "รายงาน",
   "sme_sent": "LynkOmni ส่งสิ่งนี้ให้คุณเมื่อ {when}",
   "sme_title": "LynkOmni ส่งสิ่งนี้ให้ฉันหรือไม่",
+  "sn_help": "หน้าจอที่ใช้ร่วมกันแสดงเฉพาะชื่อต้นหรือชื่อที่บุคคลนั้นเลือก ไม่แสดงชื่อเต็มเลย",
+  "sn_initials": "เฉพาะอักษรย่อ",
+  "sn_title": "ชื่อบนหน้าจอที่ใช้ร่วมกัน",
   "spm_again": "ยังไม่เรียบร้อยใช่ไหม เขียนมาอีกครั้งภายใน {days} วัน แล้วคำขอจะเปิดใหม่",
   "spm_answered": "{name} ตอบคำขอของคุณแล้ว",
   "spm_number": "หมายเลขคำขอของคุณคือ {id} จะมีคนตอบภายใน {when}",

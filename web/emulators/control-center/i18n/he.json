@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
  "texts": {
   "aq_acts": "יכול לפעול אחרי שהאדם אומר כן.",
   "aq_all": "כל מה ש-LynkAssist עושה",
@@ -375,6 +375,7 @@
   "si_x_stop": "שלושה אנשים אמרו שהיא רימתה אותם",
   "si_x_why": "כדי שההזמנות יהיו מוכנות כשתגיעו",
   "si_yes": "כן, כולם יכולים להשתמש",
-  "title": "מרכז הבקרה"
+  "title": "מרכז הבקרה",
+  "aq_s_office": "משרד"
  }
 }

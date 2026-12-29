@@ -1,0 +1,13 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "e880b6c3f0f963291fe109ab410f1f73d1de541ed0875a488d017dc0623d35d3",
+ "texts": {
+  "obd_second": "Gagana lona lua o le leo",
+  "obd_sound": "Leo",
+  "title": "Laupapa o oka"
+ }
+}
