@@ -8183,7 +8183,8 @@
     "API credentials",
     "country registrations made in our name"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "avalara_einvoicing"
   },
   {
    "id": "einv_sovos",

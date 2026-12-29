@@ -78,7 +78,7 @@ def unregistered_markers(reg=None, root=ROOT):
     reg = reg or providers.registry()
     known = {ph["file"] for i in reg["items"] for ph in i["placeholders"]} | {ph["file"] for x in reg["later"] for ph in x["placeholders"]}
     known |= {i["interface"].partition(":")[0].replace(".", "/") + ".py" for i in reg["items"]} | {i["sandbox"].partition(":")[0].replace(".", "/") + ".py" for i in reg["items"]}
-    known |= {"services/catalog.py"}   # sub-services are generated into the ledger from SUBS
+    known |= {"services/catalog.py"} | {ph["file"] for i in providers.catalog_items() for ph in i["placeholders"]}   # sub-services are generated into the ledger from SUBS
     out = []
     for d in CODE_DIRS:
         for f in sorted(glob.glob(os.path.join(root, d, "**", "*.py"), recursive=True)):

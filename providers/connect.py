@@ -126,6 +126,14 @@ def _get_path(obj, path):
     return cur
 
 
+def _parts(fields):
+    """A form of several parts, each as it is (a dict as JSON); the line between them never occurs inside one."""
+    data = {k: v if isinstance(v, bytes) else (json.dumps(v, separators=(",", ":")) if isinstance(v, (dict, list)) else str(v)).encode() for k, v in fields.items()}
+    line = "lynk" + hashlib.sha256(b"".join(data.values())).hexdigest()[:40]
+    body = b"".join(b"--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (line.encode(), k.encode(), v) for k, v in data.items())
+    return body + b"--%s--\r\n" % line.encode(), f"multipart/form-data; boundary={line}"
+
+
 def render(template, ctx):
     """Fill {names} from ctx. A string that is exactly one {name} keeps the value's own type (number, list, true or false)."""
     if isinstance(template, dict):
@@ -213,6 +221,7 @@ class Connector:
                 status, _, body = self.transport("POST", self.base() + a["token_path"], {"Content-Type": "application/x-www-form-urlencoded"}, urllib.parse.urlencode(sent).encode())
         else:
             url = a.get("token_url") or (self.base() + a["token_path"])
+            url = url[self.env] if isinstance(url, dict) else url          # some keep a separate sign-in address for tests
             fields = {"client_id": self._key(a["client_id"]), "client_secret": self._key(a["secret"]), "grant_type": "client_credentials"}
             if a.get("audience"):
                 fields["audience"] = a["audience"][self.env]
@@ -303,6 +312,8 @@ class Connector:
             filled = render(spec["body"], ctx)
             if spec.get("encode") == "form":
                 body, h["Content-Type"] = _form(filled), "application/x-www-form-urlencoded"
+            elif spec.get("encode") == "multipart":
+                body, h["Content-Type"] = _parts(filled)
             else:
                 body, h["Content-Type"] = json.dumps(filled, separators=(",", ":")).encode(), spec.get("content_type", "application/json")
         a = self.m["auth"]
@@ -334,6 +345,8 @@ class Connector:
             if any(w in (raw or b"").decode("utf-8", "replace").lower() for w in spec.get("repeat_says", ())):
                 return {"state": "sent", "http": status, "ref": None, "detail": "asked_before"}      # the first one went through: a repeat is never told as failed
             return {"state": "failed", "http": status, "ref": None}
+        if spec.get("answer") == "@bytes":                                       # a file, handed on as it came
+            return {"state": "sent", "http": status, "ref": ctx.get("key"), "answer": raw or b""}
         data = json.loads(raw or b"{}") if raw else {}
         rf = spec.get("ref", "id")
         ref = ctx["key_uuid"] if rf == "@reference" else (ctx.get("key") if rf == "@key" else _get_path(data, rf))

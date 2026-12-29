@@ -80,7 +80,7 @@ class Invoicing:
             b["used"].append(number); s.blocks.put(k, dict(b))
         else: number = s._next(m, series)
         tot, iid = s.totals(m, lines, taxes, included), s.p.ids.assign("INV", uuid.uuid4().hex)    # included: the line prices already hold the tax
-        rec = {"merchant": m, "customer": customer, "series": series, "number": number, "currency": _cur(s.p, m), "lines": lines, **tot, "state": "issued", "month": month,
+        rec = {"merchant": m, "customer": customer, "series": series, "number": number, "currency": _cur(s.p, m), "lines": lines, "taxes": taxes, "included": included, **tot, "state": "issued", "month": month,
                "issued_at": s.now(), "due_at": s.now() + due_days * 86400, "paid_minor": 0, "payments": [], "credited_minor": 0, "label": s.label(m), "sent_state": "accepted" if accepted else "sent"}
         s.inv.put(iid, rec); s.p.c.store.append(m, "server", "invoice.issued", {"invoice": iid, "total_minor": tot["total_minor"], "currency": rec["currency"], "number": number, "series": series, "state": "issued"})
         s._journal(m, s._issue_lines(tot), preparer or "staff")
@@ -312,9 +312,22 @@ class Invoicing:
         return s.send_e_invoice(m, iid)
     def send_e_invoice(s, m, iid):
         v = s.inv[iid]
-        lines = [{"total": v["total_minor"]}]                 # the network checks the document adds up; the full format comes with the real connector
-        ans = s.network.submit({"lines": lines, "total_minor": v["total_minor"]})
+        ans = s.network.submit(s.e_document(m, iid))
         return s._e_state(m, iid, ans)
+    def e_document(s, m, iid):
+        """The issued invoice as the network needs it: its own whole minor units, line by line. Names, addresses and tax numbers are
+        not kept here; the connector reads them from the vault as it sends."""
+        v, day = s.inv[iid], lambda at: time.strftime("%Y-%m-%d", time.gmtime(at))
+        rate = books.rate_bp(country(s.p.c.profile(m)["country"])["tax_rate"])
+        doc = v["taxes"] if v.get("taxes") is not None else ([{"kind": "sales", "rate_bp": rate}] if rate else [])
+        t = invoices.totals([{"qty": ln["qty_milli"], "unit_minor": ln["unit_minor"], "discount_minor": ln.get("discount_minor", 0), "taxes": ln.get("taxes", doc)} for ln in v["lines"]], (), v.get("included", False))["lines"]
+        out = []
+        for ln, x in zip(v["lines"], t):
+            added = [a for a in x["taxes"] if a["kind"] in books.ADDED_TAXES]; tax = sum(a["amount"] for a in added)
+            out.append({"text": ln.get("description", ""), "qty": ln["qty_milli"], "net": x["net"], "tax": tax, "total": x["net"] + tax, "tax_bp": added[0]["rate_bp"] if len(added) == 1 else 0,
+                        **({"tax_kind": "AE", "tax_reason": "Reverse charge"} if x["reverse_charge"] and not tax else {}), **{k: ln[k] for k in ("tax_kind", "tax_reason", "unit") if k in ln}})
+        return {"merchant": m, "customer": v["customer"], "kind": "invoice", "no": f"{v['series']}-{v['number']}", "day": day(v["issued_at"]), "due": day(v["due_at"]), "currency": v["currency"], "lines": out,
+                "net_minor": sum(l["net"] for l in out), "tax_minor": sum(l["tax"] for l in out), "total_minor": sum(l["total"] for l in out)}
     def poll_e_invoice(s, m, iid):
         v = s.inv[iid]
         if not v.get("e_ref"): return v.get("e_invoice")

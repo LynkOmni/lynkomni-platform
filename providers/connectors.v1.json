@@ -1615,6 +1615,107 @@
     }
    },
    "confirm": "webhook_then_status"
+  },
+  "avalara_einvoicing": {
+   "base": {
+    "test": "https://api.sbx.avalara.com",
+    "live": "https://api.avalara.com"
+   },
+   "auth": {
+    "scheme": "oauth2_client_credentials",
+    "token_url": {
+     "test": "https://ai-sbx.avlr.sh/connect/token",
+     "live": "https://identity.avalara.com/connect/token"
+    },
+    "token_body": "form",
+    "client_id": "client_id",
+    "secret": "client_secret",
+    "extra": [
+     "company_id"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/einvoicing/mandates",
+    "headers": {
+     "avalara-version": "1.4"
+    }
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "submit": {
+     "method": "POST",
+     "path": "/einvoicing/documents",
+     "headers": {
+      "avalara-version": "1.4"
+     },
+     "encode": "multipart",
+     "body": {
+      "metadata": {
+       "workflowId": "partner-einvoicing",
+       "dataFormat": "{data_format}",
+       "dataFormatVersion": "2.1",
+       "countryCode": "{country}",
+       "countryMandate": "{mandate}"
+      },
+      "data": "{file}"
+     },
+     "ref": "id"
+    },
+    "find": {
+     "method": "GET",
+     "path": "/einvoicing/documents?flow=out&$filter=documentNumber%20eq%20{number}",
+     "headers": {
+      "avalara-version": "1.4"
+     },
+     "ref": "@key",
+     "answer": "@all"
+    },
+    "look": {
+     "method": "GET",
+     "path": "/einvoicing/documents/{ref}/status",
+     "headers": {
+      "avalara-version": "1.4"
+     },
+     "ref": "@key",
+     "answer": "@all"
+    },
+    "inbox": {
+     "method": "GET",
+     "path": "/einvoicing/documents?flow=in&$filter=status%20eq%20Complete&$top=100&$skip={skip}",
+     "headers": {
+      "avalara-version": "1.4"
+     },
+     "ref": "@key",
+     "answer": "@all"
+    },
+    "file": {
+     "method": "GET",
+     "path": "/einvoicing/documents/{ref}/$download",
+     "headers": {
+      "avalara-version": "1.4",
+      "Accept": "application/vnd.oasis.ubl+xml"
+     },
+     "answer": "@bytes"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/einvoicing/documents/{ref}/status",
+     "headers": {
+      "avalara-version": "1.4"
+     },
+     "state_field": "status",
+     "confirmed": [
+      "Complete"
+     ],
+     "failed": [
+      "Error"
+     ]
+    }
+   },
+   "confirm": "status"
   }
  }
 }

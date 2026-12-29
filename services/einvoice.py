@@ -8,7 +8,9 @@ its e-invoice waits as queued, said plainly. Supplier e-invoices received go int
 
 SANDBOX: SandboxEInvoiceNetwork accepts a complete invoice and confirms it on the next poll; it refuses an invoice with no lines,
 no seller tax number where one is needed, or a total that does not add up. It is for tests and the emulators only."""
-from core import invoices as I
+import urllib.parse
+
+from core import invoices as I, ubl
 
 STATES = tuple(I.INV["e_invoice"]["states"])
 
@@ -53,6 +55,76 @@ class SandboxEInvoiceNetwork(EInvoiceNetwork):
 
     def receive(self):
         out, self.inbox = self.inbox, []
+        return out
+
+
+class ConnectedEInvoiceNetwork(EInvoiceNetwork):
+    """The connector for a certified network that takes the open UBL 2.1 format and turns it into each country's own
+    (providers/connectors.v1.json avalara_einvoicing). Off until the ledger entry is signed for the country. `mandate` is the network's
+    own name for the country's rule; `parties(doc)` reads the seller's and buyer's details from the vault at the moment of sending."""
+
+    def __init__(self, connection, country, mandate, parties, seen=()):
+        self.c, self.country, self.mandate, self.parties, self.seen, self.unread = connection, country, mandate, parties, set(seen), []
+
+    def _ask(self, op, **params):
+        try:
+            r = self.c.run(op, **params)
+        except OSError:
+            return None                                                           # no line to the network: nothing is known
+        return None if r["http"] >= 500 or r["http"] == 429 else r
+
+    def _sent_before(self, number):
+        """The network keeps no key of ours, so a lost answer is looked up before anything is sent a second time."""
+        r = self._ask("find", number=urllib.parse.quote(number, safe=""))
+        if r is None or r["state"] != "sent":
+            return None, False
+        mine = [d for d in r["answer"].get("value") or [] if d.get("documentNumber") == number and d.get("companyId") == self.c._key("company_id") and d.get("status") != "Error"]
+        return (mine[0]["id"] if mine else None), True
+
+    def submit(self, invoice):
+        doc = {**invoice, **self.parties(invoice)}
+        lacks = ubl.missing(doc)
+        if lacks:
+            return {"state": "failed", "reason": "missing_" + lacks[0]}
+        if not ubl.adds_up(doc):
+            return {"state": "failed", "reason": "totals_do_not_add_up"}
+        ref, known = self._sent_before(doc["no"])
+        if ref:
+            return {"state": "sent", "ref": ref}
+        r = self._ask("submit", key=doc["no"], data_format="ubl-invoice" if doc["kind"] == "invoice" else "ubl-creditnote", country=self.country, mandate=self.mandate, file=ubl.write(doc)) if known else None
+        if r is None or (r["state"] == "sent" and not r["ref"]):
+            return {"state": "queued", "reason": "no_answer"}                     # it waits; the next try looks it up first
+        return {"state": "sent", "ref": r["ref"]} if r["state"] == "sent" else {"state": "failed", "reason": "refused_by_network"}
+
+    def poll(self, ref):
+        r = self._ask("look", ref=urllib.parse.quote(ref, safe=""))
+        if r is None or r["state"] != "sent" or r["answer"].get("id") != ref:
+            return {"state": "sent"}                                              # no answer changes nothing
+        a = r["answer"]
+        if a.get("status") == "Error":
+            said = [e.get("message") for e in a.get("events") or [] if e.get("message")]
+            return {"state": "failed", "reason": "refused_by_network", "said": said[-1] if said else ""}
+        return {"state": {"Complete": "confirmed", "Pending": "accepted"}.get(a.get("status"), "sent"), **({"said": a["businessStatus"]} if a.get("businessStatus") else {})}
+
+    def receive(self):
+        """Supplier bills not handed over before. One that cannot be read exactly, or a credit note, is kept in `unread` with its reason
+        for a person, never dropped."""
+        out, skip, ids = [], 0, []
+        while (r := self._ask("inbox", skip=skip)) and r["state"] == "sent" and skip < 10_000:
+            page = r["answer"].get("value") or []
+            ids += [d["id"] for d in page if d.get("companyId") == self.c._key("company_id") and d["id"] not in self.seen and d["id"] not in ids]
+            skip += len(page)
+            if len(page) < 100:
+                break
+        for i in ids:
+            f = self._ask("file", ref=urllib.parse.quote(i, safe=""))
+            if f is None or f["state"] != "sent":
+                continue                                                          # asked for again the next time
+            self.seen.add(i); got = ubl.read(f["answer"])
+            if not got["ok"] or got["kind"] != "invoice":
+                self.unread.append({"id": i, "why": got.get("why", "credit_note"), **({"number": got["number"], "supplier": got["supplier"]} if got["ok"] else {})})
+            else:
+                out.append({"id": i, **{k: v for k, v in got.items() if k not in ("ok", "kind")}})
         return out
 
 
