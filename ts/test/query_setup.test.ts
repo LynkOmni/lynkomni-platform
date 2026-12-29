@@ -294,6 +294,11 @@ test("a website checked in two parts gives exactly what one whole check gives", 
   const one = qyFinish(reads.map((r) => qyKeep(r, site.robots_text)), site, F), first = qyJob({ do: "pages", robots_text: site.robots_text, reads, names: [] }) as (QyPage & { found: { findings: QyFinding[]; asked: number; lost: number } })[], sum = (k: "asked" | "lost"): number => first.reduce((n, p) => n + p.found[k], 0);
   const two = qyAcross(first.map(({ facts: _f, data: _d, found: _g, ...p }) => p), site, F, { asked: sum("asked"), lost: sum("lost") }), key = (l: QyFinding[]): string[] => l.map((x) => JSON.stringify(x)).sort();
   assert.ok(one.findings.length > 30); assert.deepEqual(key([...first.flatMap((p) => p.found.findings), ...two.findings]), key(one.findings)); assert.deepEqual([two.asked, two.health], [one.asked, one.health]);
+  const web = Object.fromEntries(two.web.map(([a, ...x]) => [a.slice(F.length), x])); assert.deepEqual(web["p1"], [1, 1]); assert.equal(web["p7"], undefined, "a page that does not open is not in the view"); assert.equal(web["p8"], undefined, "nor one that sends on");
+});
+test("how the own pages hang together is shown with its figures, in the export too, and not before a first check", () => {
+  const { v, w } = make(); v.page = "site"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); assert.ok(h.includes(W["qy_wb"]!)); assert.ok(h.includes(W["qy_wb_no"]!)); assert.ok(h.includes("/recipes/rye/old-oven")); for (const x of ["/easter", W["qy_wb_far"]!]) assert.ok(out.includes(x), x);
+  w.web = null; assert.ok(!v.draw().includes(W["qy_wb"]!));
 });
 test("a page made to stop the reader is read in time, and one broken sign never loses a page", () => {
   const at = "https://a.example/", go = (html: string): Record<string, number> => qyKeep({ address: at, status: 200, hops: 0, headers: {}, ms: 1, html }).facts;

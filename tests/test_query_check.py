@@ -114,6 +114,19 @@ class Check(unittest.TestCase):
         with self.assertRaises(Exception): self.c.own_changes("other", SITE, self.t)
         self.c.forget("m"); self.assertEqual(self.q.db.execute("select (select count(*) from qy_own) + (select count(*) from qy_print)").fetchone()[0], 0)
 
+    def test_how_the_own_pages_hang_together(self):
+        """Worked out by hand: / -> /a -> /b -> /c -> /d -> /e, every page back to /, /lone only in the list of pages, and /gone does not open."""
+        go = lambda *to: "".join(f'<a href="{x}">Go to {x}</a> ' for x in to)
+        self.w.pages = {"/": html("Start", LONG + go("/a", "/gone")), "/a": html("Page a", LONG + go("/", "/b")), "/b": html("Page b", LONG + go("/", "/c")), "/c": html("Page c", LONG + go("/", "/d")),
+                        "/d": html("Page d", LONG + go("/", "/e")), "/e": html("Page e", LONG + go("/", "/a")), "/lone": html("Alone", LONG + go("/"))}; self.w.moved = {}
+        self.w.list = gzip.compress(("<urlset>" + "".join(f"<url><loc>{AT}{x}</loc></url>" for x in ("/", "/lone")) + "</urlset>").encode())
+        see = lambda: self.c.web("m", SITE, "2000-01-01"); self.assertIsNone(see()); self.q.db.execute("insert into qy_visit(owner, site, day, page, source, visits) values('m',?,'2026-12-20','/e','search',9)", (SITE,)); self.run_all(); w = see()
+        self.assertEqual(w["taps"], [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [None, 1]]); row = lambda p, n, d, v=0: {"path": p, "links": n, "taps": d, "visits": v}
+        self.assertEqual(w["top"][:3], [row("/", 6, 0), row("/a", 2, 1), row("/b", 1, 2)]); self.assertEqual((w["far"], w["far_n"]), ([row("/e", 1, 5, 9), row("/d", 1, 4)], 2)); self.assertEqual((w["alone"], w["alone_n"]), ([row("/lone", 0, None)], 1))
+        one = lambda p: next(x for x in self.q.page_rows("m", SITE) if x["id"] == AT + p); self.assertEqual([(one(p)["own_links"], one(p)["taps"]) for p in ("/a", "/lone", "/gone")], [(2, 1), (0, None), (None, None)])
+        # a link to the lonely page brings it near at the next check, and nothing old is left
+        self.w.pages["/"] = html("Start", LONG + go("/a", "/lone")); self.t += 86400; self.run_all(); w = see(); self.assertEqual((w["alone"], w["taps"][1]), ([], [1, 2])); self.c.forget("m"); self.assertEqual(self.q.db.execute("select count(*) from qy_web").fetchone(), (0,))
+
     def test_a_website_that_does_not_answer_keeps_its_last_result(self):
         self.run_all(); good = self.c.report("m", SITE); self.q.visit = lambda a: {**answer(503), "address": a}; self.t += 2 * 86400; self.c.start("m", "owner", SITE, self.t)
         for _ in range(300):

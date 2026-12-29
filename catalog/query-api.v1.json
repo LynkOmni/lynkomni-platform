@@ -49,7 +49,9 @@
     "status": "whole?",
     "sent_on_times": "whole?",
     "milliseconds": "whole?",
-    "bytes": "whole?"
+    "bytes": "whole?",
+    "own_links": "whole?",
+    "taps": "whole?"
    },
    "query:visits.read": {
     "id": "text",

@@ -3452,6 +3452,12 @@
   "letters": 200,
   "rule": "An owner or a manager may set a finding aside, for one page or for the whole website, with the reason. It no longer counts in the health, in what is new or back, or in what LynkAssist drafts, and stands in a list of its own until somebody counts it again. What the check finds does not change: a page that hides itself from search is still told as hidden."
  },
+ "web": {
+  "shown": 5,
+  "far_from": 4,
+  "taps_most": 6,
+  "rule": "How the business's own pages hang together, from the last website check: how many taps each is from the start page, which pages are linked most, which are far away, and which no page links to. The most visited come first, because they lose most."
+ },
  "table": {
   "lines": 1000,
   "letters": 2048,

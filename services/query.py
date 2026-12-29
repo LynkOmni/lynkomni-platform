@@ -568,8 +568,8 @@ class QueryCloud:
     def page_rows(s, owner, site=None, one=None, after=None, most=-1):
         """The pages read, one after another by their address; `after` goes on from there without looking at the ones before."""
         out = []
-        for address, w, t, a in s.db.execute("select address, site, seen_at, answer from qy_page where owner=? and (? is null or site=?) and (? is null or address=?) and (? is null or address>?) order by address limit ?", (owner, site, site, one, one, after, after, most)):
-            x = json.loads(a); out.append({"id": address, "website": w, "read_at": t, "closed_by_robots": bool(x.get("closed_by_robots")), "status": x.get("status"), "sent_on_times": x.get("hops"), "milliseconds": x.get("ms"), "bytes": x.get("bytes")})
+        for address, w, t, a, links, taps in s.db.execute("select address, site, seen_at, answer, (select links from qy_web b where b.owner=p.owner and b.site=p.site and b.address=p.address), (select taps from qy_web b where b.owner=p.owner and b.site=p.site and b.address=p.address) from qy_page p where owner=? and (? is null or site=?) and (? is null or address=?) and (? is null or address>?) order by address limit ?", (owner, site, site, one, one, after, after, most)):
+            x = json.loads(a); out.append({"id": address, "website": w, "read_at": t, "closed_by_robots": bool(x.get("closed_by_robots")), "status": x.get("status"), "sent_on_times": x.get("hops"), "milliseconds": x.get("ms"), "bytes": x.get("bytes"), "own_links": links, "taps": taps})
         return out
 
     def draft_rows(s, owner):

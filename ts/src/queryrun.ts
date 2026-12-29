@@ -7,7 +7,7 @@ import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./queryche
 import { qyChanges, qyOwnChanges } from "./queryrivals.js";
 import { qyNorm } from "./querywords.js";
 import type { QyChange, QyPrint, QySeenPage } from "./queryrivals.js";
-import { qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
+import { qyAddress, qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
 import { qyAttack } from "./querylinks.js";
 import { QY_AUTO } from "./queryauto.js";
 import { qyProve } from "./queryrank.js";
@@ -37,10 +37,10 @@ export function qyFinish(pages: QyPage[], site: QySiteFacts, front: string, visi
 }
 /** The same in two parts, for websites of any size: what a page shows by itself is asked when it is read, and here only what is known once
  *  all pages are there. `base` holds the sums of the first part. Both parts together give what qyFinish gives. */
-export function qyAcross(pages: Omit<QyPage, "facts" | "data">[], site: QySiteFacts, front: string, base: { asked: number; lost: number }): { findings: QyFinding[]; health: number | null; asked: number } {
-  const all = pages.map((p) => ({ ...p, facts: {}, data: [] })), whole = qyWhole(all, site, front), findings: QyFinding[] = []; let { asked, lost } = base;
+export function qyAcross(pages: Omit<QyPage, "facts" | "data">[], site: QySiteFacts, front: string, base: { asked: number; lost: number }): { findings: QyFinding[]; health: number | null; asked: number; /** Each page that opens: how many own pages link to it, and how many taps it is from the start (null: no way there). */ web: [address: string, links: number, taps: number | null][] } {
+  const all: QyPage[] = pages.map((p) => ({ ...p, facts: {}, data: [] })), whole = qyWhole(all, site, front), web = all.filter((p) => p.status >= 200 && p.status < 400 && !p.hops).map((p): [string, number, number | null] => (p.facts["links_in"] === undefined ? [p.address, all.filter((x) => x !== p && x.own.includes(qyAddress(p.address)!)).length, 0] : [p.address, p.facts["links_in"], p.facts["depth"] ?? null])), findings: QyFinding[] = []; let { asked, lost } = base;
   for (const [f, a] of [...all.map((p) => [p.facts, p.address] as const), [whole, front] as const]) { const r = qyCheck(f, a); asked += r.asked; lost += qyWeighed(r.findings); for (const x of r.findings) findings.push(x); }
-  return { findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
+  return { web, findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
 }
 /** What a page plan keeps of a page: its language, headings and length. */
 export function qyOutline(html: string): { lang: string; headings: string[]; words: number; kinds: string[] } {

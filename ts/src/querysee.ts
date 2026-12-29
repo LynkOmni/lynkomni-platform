@@ -32,6 +32,9 @@ export function qyLabelTrail(label: string, words: readonly string[], h: QyHist 
 /** One line of many looked at together (services/query_see.py table). `other` is an address of another website, `no` is no word. */
 export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string; kind: "page"; path: string; /** null: not read yet. */ status: number | null; hops: number; hidden: boolean; title: string; visits: number | null; before: number | null; fix: number | null; shows: number | null; clicks: number | null }
   | { line: string; kind: "word"; word: string; figs: QyFigure[]; now: number | null; before: number | null; shows: number | null; clicks: number | null };
+/** How the own pages hang together (services/query_check.py web): pages by taps from the start (null: no way there), and a few of each kind. */
+export interface QyWebRow { path: string; links: number; taps: number | null; visits: number }
+export interface QyWeb { taps: [taps: number | null, pages: number][]; top: QyWebRow[]; far: QyWebRow[]; alone: QyWebRow[]; far_n: number; alone_n: number }
 /** One row of all websites, from the cloud (services/query_see.py overview). Null: no data, never 0. */
 export interface QySiteRow { site: string; health: number | null; visits: number | null; before: number | null; up: number; down: number }
 

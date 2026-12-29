@@ -47,7 +47,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -62,6 +62,7 @@ class QueryCheck:
         create table if not exists qy_print(owner text, site text, address text, kept text, primary key(owner, site, address)) without rowid;
         create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
         create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, primary key(owner, site, id, page));
+        create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, primary key(owner, site, address)) without rowid;
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
         create index if not exists qy_own_path on qy_own(owner, site, path, day);
         create index if not exists qy_found_first on qy_found(owner, site, state, place, id, page);
@@ -213,6 +214,22 @@ class QueryCheck:
             out.append({"day": day, "what": what, "n": n, "pages": pages, "visits": visits})
         return out
 
+    def web(s, owner, site, since):
+        """The view below, worked out once a day and again after each check."""
+        return s.q.keep.known(owner, site, "web", since, lambda: s._web(owner, site, since))
+
+    def _web(s, owner, site, since):
+        """How the own pages hang together: pages by taps from the start (the last group holds all beyond), the most linked, those far away and those
+        no page links to, the most visited first. None before a first check."""
+        W, one = Q.REG["web"], lambda sql, *a: s.db.execute(sql, a).fetchall()
+        taps = {}
+        for d, n in one("select taps, count(*) from qy_web where owner=? and site=? group by taps", owner, site): k = None if d is None else min(d, W["taps_most"]); taps[k] = taps.get(k, 0) + n
+        if not taps: return None
+        see = "select w.path, w.links, w.taps, coalesce(v.n,0) from qy_web w left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=w.path where w.owner=? and w.site=? and "
+        rows = lambda where, order, *a: [dict(zip(("path", "links", "taps", "visits"), r)) for r in one(see + where + f" order by {order}, w.path limit ?", owner, site, since, owner, site, *a, W["shown"])]
+        return {"taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+                "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
+
     def own_rows(s, owner, site=None, one=None, after=None, most=-1):
         """For a business's own app, page by page: every change, the oldest first."""
         n = lambda x: int(x.rsplit(" ", 1)[-1]) if x and x.rsplit(" ", 1)[-1].isdecimal() else -1
@@ -248,6 +265,7 @@ class QueryCheck:
             s._clear(owner, site); s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
+        s.db.execute("delete from qy_known where owner=? and site=? and what='web'", (owner, site)); s.db.execute("delete from qy_web where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_web values(?,?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", n, d) for a, n, d in res["web"]])
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
         if s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
             s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
