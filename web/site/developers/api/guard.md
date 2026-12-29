@@ -36,6 +36,16 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
 | stolen | yesno | No |
 | stolen_since | time | Yes |
 
+## guard:rules.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| moved_m | whole | No |
+| from_minute | whole | Yes |
+| until_minute | whole | Yes |
+| has_area | yesno | No |
+
 ## What your server can hear about
 
 | Notice | Record |
