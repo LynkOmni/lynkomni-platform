@@ -60,6 +60,8 @@ class EveryCountry(unittest.TestCase):
             self.assertEqual(set(c["names"]), ui); self.assertTrue(all(c["names"].values()))
     def test_the_services_rule_holds_in_every_country(self):
         import providers
+        from unittest import mock
+        real = mock.patch.dict(os.environ); real.start(); self.addCleanup(real.stop); os.environ.pop("LYNK_MODE", None)     # as for real people, whatever another test file set
         for code in list(self.countries)[::7]:                       # a sample across the alphabet keeps the test quick
             self.assertEqual(providers.availability("pos", code)["state"], "available", code)      # never waits on a partner
             self.assertEqual(providers.availability("payments", code)["state"], "coming_soon" if code not in ("RW", "KE", "NG", "GH", "UG", "TZ", "IN", "US", "AE") else providers.availability("payments", code)["state"], code)
