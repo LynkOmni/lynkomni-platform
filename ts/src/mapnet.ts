@@ -352,6 +352,14 @@ export class MpGuide {
     this.done_m = m; const now = this.tell("estimated", t, this.place(m), doubts); this.done_m = was;
     return now;
   }
+  /** A quicker way from the next crossing on, with the news and the traffic of now; null when none saves enough. Nothing changes until it is taken. */
+  better(news: readonly MpReport[], t: number, flow: MpAsk["flow"] | null = null): { r: MpRoute; saves_s: number } | null {
+    const i = this.leg(), here = this.route.legs[i]!, ahead = this.route.legs.slice(i + 1); if (ahead.length < 2) return null; const J = MAP_REG.journey, K = MAP_REG.reports, r = this.net.route({ ...this.ask, choice: "fastest", news, ...(flow ? { flow } : {}), from: here.to, at: t }); if (!r.ok) return null;
+    let ms = 0; for (const l of ahead) { const on = news.filter((n) => n.road === l.road), a = this.net.roads.get(l.road)!, now = flow?.(l.road, a.a === l.from, ms) ?? null, slow = on.some((n) => K.kinds[n.kind].does === "slows"); let go = slow ? Math.ceil((l.ms * 10_000) / K.slow_bp) : l.ms; if (now) go = Math.max(go, Math.ceil((l.m * 1_000_000) / now)); ms += go + on.filter((n) => K.kinds[n.kind].does === "waits").length * K.wait_s * 1000; }
+    const left = Math.ceil(ms / 1000), saves_s = left - r.s; return saves_s >= J.better_s && saves_s * 10_000 >= left * J.better_bp ? { r, saves_s } : null;
+  }
+  /** The person took the quicker way. */
+  switch(r: MpRoute, news: readonly MpReport[]): void { this.ask = { ...this.ask, news }; const i = this.leg(), here = this.route.legs[i]!, gone = here.m - Math.max(1, this.ends[i]! - this.done_m); this.take({ ...r, legs: [here, ...r.legs], m: r.m + here.m, s: r.s + Math.ceil(here.ms / 1000) }); this.done_m = gone; this.rerouted++; }
   /** Fresh road news: a road ahead that now stands closed gives a new route at once. Returns the seconds it adds, or null. */
   hear(news: readonly MpReport[], t: number): number | null {
     this.ask = { ...this.ask, news };

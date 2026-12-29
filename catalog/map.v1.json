@@ -687,7 +687,18 @@
   "ask_within_m": 400,
   "ask_s": 20,
   "parked_s": 172800,
-  "rule": "Up to nine places on one way, the end included, in the order the person likes or the quickest one, worked out on the device. A place along the way says how much longer it makes the trip. A danger that was just passed is asked about once; two people who say it is gone end it. Where the car was left is kept only when the person presses it, only on the device, for two days."
+  "parked_warn_s": 600,
+  "better_s": 120,
+  "better_bp": 1000,
+  "better_every_s": 60,
+  "better_quiet_s": 600,
+  "trip_share_more_bp": 15000,
+  "reach_min": [
+   10,
+   20,
+   30
+  ],
+  "rule": "Up to nine places on one way, the end included, in the order the person likes or the quickest one, worked out on the device. A place along the way says how much longer it makes the trip. A danger that was just passed is asked about once; two people who say it is gone end it. Where the car was left is kept only when the person presses it, only on the device, for two days. A quicker way is offered when it saves two minutes and a tenth of what is left, and taken only by the person. Sharing a trip ends at the arrival."
  },
  "offline": {
   "stale_days": 30,

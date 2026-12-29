@@ -281,6 +281,8 @@ export class LiveMap {
 /** A person's own history: off until they ask, only on their phone. */
 export class MpHistory {
   on = false; items: { t: number; place: string; at: LocPlace }[] = [];
+  /** The person corrects where they were. */
+  fix(t: number, place: string): boolean { const x = this.items.find((i) => i.t === t), n = place.trim().slice(0, MAP_REG.places.name_max); if (!x || !n) return false; x.place = n; return true; }
   keep(x: { t: number; place: string; at: LocPlace }): boolean { if (this.on) this.items.push(x); return this.on; }
   forget(x: { t: number } | { day: number } | "all"): number { const before = this.items.length; this.items = x === "all" ? [] : this.items.filter((i) => ("t" in x ? i.t !== x.t : Math.floor(i.t / 86_400) !== x.day)); return before - this.items.length; }
 }

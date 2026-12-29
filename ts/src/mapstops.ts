@@ -7,7 +7,7 @@ import type { LocPlace } from "./location.js";
 import type { MpReport } from "./mapnet.js";
 
 const MSJ = MAP_REG.journey;
-export interface MstParked { at: LocPlace; note: string; t: number }
+export interface MstParked { at: LocPlace; note: string; t: number; /** When the paid time runs out. */ ends?: number }
 
 /** The quickest order of the stops between a fixed start and a fixed end. s[i][j]: seconds from i to j, null when there is no way; 0 is the
  *  start and the last one the end. Gives the stops (1 to n) in their new order and the seconds of the whole, or null when no order works. */

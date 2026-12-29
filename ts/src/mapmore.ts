@@ -6,8 +6,8 @@ import { MAP_REG } from "./map.generated.js";
 import { MpHistory } from "./maplive.js";
 import type { LiveMap, MpSpot } from "./maplive.js";
 import { mpFlow } from "./maptraffic.js";
-import { mpNewRoads, mpPass, mpSay, mpUsual } from "./mapwork.js";
-import type { MpRide, MpWord } from "./mapwork.js";
+import { mpIn, mpNewRoads, mpOut, mpPass, mpSay, mpUsual } from "./mapwork.js";
+import type { MpFileKind, MpRide, MpRow, MpWord } from "./mapwork.js";
 import type { MpNet, MpReportKind } from "./mapnet.js";
 import { mpLengthM } from "./mapgeo.js";
 import type { MsArea, MsBox } from "./mapsave.js";
@@ -24,12 +24,15 @@ export interface MxHost {
   me: () => LocPlace | null; /** Asks for the position first, as My position does. */ find: () => void; seconds: (a: LocPlace, b: LocPlace) => number | null; net: () => MpNet; road: (p: LocPlace) => string; roadName: (id: string) => string; box: () => MsBox; look: (at: LocPlace, zoom: number) => void; mark: (s: string) => string; keep: (k: "areas" | "mine", v: string) => void; kept: (k: "areas" | "mine") => string | null; places: readonly Named[];
 }
 const SHARE_S = [900, 3600, 28_800] as const, FRIENDS = ["Amina", "Paul"] as const;
-type List = { name: string; ids: string[] };
+type List = { name: string; ids: string[]; /** Its sign on the map. */ sign?: string; hidden?: boolean; notes?: Record<string, string> };
+/** The signs a list can have on the map. */
+const SIGNS = ["★", "♥", "●", "◆", "▲", "✚"] as const;
+export type MxRole = "home" | "work";
 export class MapMore {
   readonly tools: MapTools; private said: Record<string, string> = {}; private share_id = ""; private meeting = ""; private yes = new Set<string>(); private fair: { at: Named; s: number } | null = null; readonly history = new MpHistory(); private heard: MpWord[] = []; private dropped = false; private lists: List[] = []; private learned: Record<string, "yes" | "no"> = {}; private gate: LocPlace[] | null = null; private car: MstParked | null = null;
   constructor(private h: MxHost) {
     this.tools = new MapTools(h);
-    try { const m = JSON.parse(h.kept("mine") ?? "null") as { p: { n: string; a: LocPlace; l: string }[]; l: { n: string; p: string[] }[]; c?: MstParked } | null; this.car = m?.c ?? null; for (const x of m?.p ?? []) h.live.add({ kind: "home", name: x.n, at: x.a, landmark: x.l, by: "me" }); this.lists = (m?.l ?? []).map((l) => ({ name: l.n, ids: l.p.flatMap((n) => h.live.places.find((p) => p.name === n && p.by === "me")?.id ?? []) })); } catch { this.lists = []; }
+    try { const m = JSON.parse(h.kept("mine") ?? "null") as { p: { n: string; a: LocPlace; l: string }[]; l: { n: string; p: string[]; g?: string; h?: boolean; o?: Record<string, string> }[]; c?: MstParked; r?: Partial<Record<MxRole, string>> } | null; this.roles = { ...(m?.r ?? {}) }; this.car = m?.c ?? null; for (const x of m?.p ?? []) h.live.add({ kind: "home", name: x.n, at: x.a, landmark: x.l, by: "me" }); this.lists = (m?.l ?? []).map((l) => ({ name: l.n, ids: l.p.flatMap((n) => h.live.places.find((p) => p.name === n && p.by === "me")?.id ?? []), ...(l.g ? { sign: l.g } : {}), ...(l.h ? { hidden: true } : {}), notes: Object.fromEntries(Object.entries(l.o ?? {}).flatMap(([n, x]) => { const id = h.live.places.find((p) => p.name === n && p.by === "me")?.id; return id ? [[id, x]] : []; })) })); } catch { this.lists = []; }
   }
   private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v));
   private num = (n: number): string => new Intl.NumberFormat(this.h.locale()).format(n);
@@ -38,10 +41,33 @@ export class MapMore {
   private note = (k: string): string => (this.said[k] ? `<p role="status" class="mp-said">${this.h.esc(this.said[k]!)}</p>` : "");
   private box(id: string, title: string, body: string, open = false): string { return `<details id="${id}"${open ? " open" : ""}><summary>${this.X(title)}</summary>${body}</details>`; }
   /** The person's own places and lists, kept on this device only. */
-  mine(): void { const own = this.h.live.places.filter((p) => p.by === "me" && p.kind === "home"); this.h.keep("mine", JSON.stringify({ p: own.map((p) => ({ n: p.name, a: p.at, l: p.landmark ?? "" })), l: this.lists.map((l) => ({ n: l.name, p: l.ids.flatMap((i) => this.h.live.place(i)?.name ?? []) })), ...(this.parked ? { c: this.parked } : {}) })); }
+  mine(): void { const own = this.h.live.places.filter((p) => p.by === "me" && p.kind === "home"); this.h.keep("mine", JSON.stringify({ p: own.map((p) => ({ n: p.name, a: p.at, l: p.landmark ?? "" })), l: this.lists.map((l) => ({ n: l.name, p: l.ids.flatMap((i) => this.h.live.place(i)?.name ?? []), ...(l.sign ? { g: l.sign } : {}), ...(l.hidden ? { h: true } : {}), ...(l.notes && Object.keys(l.notes).length ? { o: Object.fromEntries(Object.entries(l.notes).flatMap(([i, x]) => { const p = this.h.live.place(i); return p ? [[p.name, x]] : []; })) } : {}) })), ...(Object.keys(this.roles).length ? { r: this.roles } : {}), ...(this.parked ? { c: this.parked } : {}) })); }
   /** Where the person said the car is. */
   get parked(): MstParked | null { return mstParked(this.car, this.h.now()); }
-  park(at: LocPlace | null, note = ""): void { this.car = at ? { at, note: note.trim().slice(0, MAP_REG.places.name_max), t: this.h.now() } : null; this.mine(); }
+  park(at: LocPlace | null, note = "", ends: number | null = null): void { this.car = at ? { at, note: note.trim().slice(0, MAP_REG.places.name_max), t: this.h.now(), ...(ends ? { ends } : {}) } : null; this.mine(); }
+  // ---- home and work: two of the person's own places, one tap away
+  roles: Partial<Record<MxRole, string>> = {}; private editing = -1; private fixing = 0;
+  role(k: MxRole): MpSpot | null { const n = this.roles[k]; return (n && this.h.live.places.find((p) => p.name === n && p.by === "me")) || null; }
+  setRole(k: MxRole, id: string): void { const p = this.h.live.place(id); if (!p) return; if (this.roles[k] === p.name) delete this.roles[k]; else this.roles[k] = p.name; this.mine(); }
+  /** What stands on the map for an own place: the sign of its list; null when every list it is in is hidden. */
+  shown(id: string): string | null { const L = this.lists.filter((l) => l.ids.includes(id)), seen = L.filter((l) => !l.hidden); return L.length && !seen.length ? null : (seen.find((l) => l.sign)?.sign ?? ""); }
+  give(name: string, text: string): void { const a = document.createElement("a"), url = URL.createObjectURL(new Blob([text], { type: name.endsWith(".csv") ? "text/csv" : "text/plain" })); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10_000); }
+  /** Places from a file, added to the person's own; names already there stay as they are. */
+  private brought: { rows: MpRow[]; bad: number } | null = null;
+  ownFile(text: string, file: string): void { const kind = (/\.(csv|kml|gpx|geojson|json)$/i.exec(file)?.[1]?.toLowerCase().replace(/^json$/, "geojson") ?? "csv") as MpFileKind, r = mpIn(kind, text); this.said = {}; if (r.why) { this.brought = null; this.said["bring"] = this.h.t(`mp_k_e_${r.why}`); } else this.brought = { rows: r.rows, bad: r.bad.length }; }
+  private bringHtml(): string { const B = this.brought; return `<label class="mp-file"><span>${this.X("mp_k_choose")}</span><input type="file" id="mp-own-file" data-map-own accept=".csv,.kml,.gpx,.geojson,.json"></label>${this.note("bring")}${B ? `<p role="status">${this.X("mp_k_found", { n: this.num(B.rows.length), bad: this.num(B.bad) })}</p>${B.rows.length ? `<div class="mp-row">${this.h.btn("x-bring", this.h.t("mp_k_bring"), { main: true })}</div>` : ""}` : ""}`; }
+  private listHtml(l: List, i: number): string {
+    const E = this.editing === i, L = this.h.live, all = l.ids.map((id) => L.place(id)).filter((p): p is MpSpot => !!p);
+    return `<h3>${this.h.esc(`${l.sign ? `${l.sign} ` : ""}${l.name}`)}</h3>${all.map((p, j) => `<div class="mp-line"><button type="button" class="mp-opt" data-act="map:mine:${p.id}"><span>${this.h.esc(p.name)}<small>${this.h.esc([l.notes?.[p.id], p.landmark].filter(Boolean).join(" · "))}</small></span></button>${E ? `<span class="mp-acts">${j ? `<button type="button" data-act="map:x-lup:${i}:${p.id}" aria-label="${this.X("mp_sp_up", { place: p.name })}">↑</button>` : ""}</span>${this.h.field(`note-${p.id}`, `${this.h.t("mp_l_note")}: ${p.name}`, this.h.t("mp_mark_x"))}` : ""}</div>`).join("")}${E ? `${this.h.field("lname", this.h.t("mp_name"), this.h.t("mp_e_new_x"))}<p class="mp-sub">${this.X("mp_l_sign")}</p><div class="mp-row">${SIGNS.map((s) => this.h.btn(`x-lsign:${i}:${s}`, s, { on: l.sign === s })).join("")}</div>` : ""}<div class="mp-row">${E ? this.h.btn(`x-lsave:${i}`, this.h.t("mp_k_save_area"), { main: true }) : this.h.btn(`x-ledit:${i}`, this.h.t("mp_l_edit"))}${this.h.btn(`x-lhide:${i}`, this.h.t("mp_l_hide"), { on: !!l.hidden })}${all.length ? this.h.btn(`x-lout:${i}`, this.h.t("mp_k_out")) : ""}${this.h.btn(`x-nolist:${i}`, this.h.t("mp_k_remove"))}</div>`;
+  }
+  private listAct(k: string, i: number, w: string): boolean {
+    const l = this.lists[i]; if (!l) return false; const T = this.h.typed;
+    if (k === "ledit") { this.editing = i; T["lname"] = l.name; for (const id of l.ids) T[`note-${id}`] = l.notes?.[id] ?? ""; } else if (k === "lhide") l.hidden = !l.hidden; else if (k === "lsign") { if (l.sign === w) delete l.sign; else l.sign = w; }
+    else if (k === "lup") { const j = l.ids.indexOf(w); if (j > 0) [l.ids[j - 1], l.ids[j]] = [l.ids[j]!, l.ids[j - 1]!]; }
+    else if (k === "lsave") { const n = (T["lname"] ?? "").trim().slice(0, MAP_REG.places.name_max); if (!n || this.lists.some((x, j) => j !== i && x.name === n)) { this.said["list"] = this.h.t(n ? "mp_name_used" : "mp_k_e_person"); return true; } l.name = n; l.notes = Object.fromEntries(l.ids.flatMap((id) => { const x = (T[`note-${id}`] ?? "").trim().slice(0, MAP_REG.places.note_max); return x ? [[id, x]] : []; })); this.editing = -1; }
+    else if (k === "lout") this.give("lynkmap-list.csv", mpOut("csv", l.ids.flatMap((id) => { const p = this.h.live.place(id); return p ? [{ name: p.name, at: p.at, note: l.notes?.[id] ?? p.landmark ?? "" }] : []; }))); else return false;
+    this.mine(); return true;
+  }
   /** A new position of the person: only what they are sharing right now hears of it. */
   moved(at: LocPlace): void { if (this.share_id && !this.h.live.iAm(this.share_id, "me", at).ok) this.share_id = ""; }
   arrived(place: string, at: LocPlace): void { this.history.keep({ t: this.h.now(), place, at }); }
@@ -50,10 +76,10 @@ export class MapMore {
     const L = this.h.live, now = this.h.now(), on = this.share_id ? L.whereIs(this.share_id) : null; if (this.share_id && !on) this.share_id = "";
     const share = `<p class="mp-sub">${this.X("mp_s_me_s")}</p>${this.note("share")}${on ? `<p role="status"><b>${this.X("mp_s_on", { time: this.h.clock(on.ends) })}</b></p><div class="mp-row">${this.h.btn("x-unshare", this.h.t("mp_stop"), { main: true })}</div>` : `<div class="mp-row">${SHARE_S.map((s) => this.h.btn(`x-share:${s}`, this.h.long(s))).join("")}</div>`}`;
     const meet = !this.meeting ? `<div class="mp-row">${this.h.btn("x-meet", this.h.t("mp_t_ask", { names: this.list(FRIENDS) }), { main: true })}</div>` : `${FRIENDS.map((f) => this.row(f, this.yes.has(f) ? "✓" : "", this.yes.has(f) ? "" : this.h.btn(`x-yes:${f}`, this.h.t("mp_t_say", { name: f })))).join("")}${this.fair ? `<p role="status" class="mp-said">${this.X("mp_t_at", { place: this.fair.at.name, time: this.h.long(this.fair.s) })}</p>` : ""}<div class="mp-row">${this.h.btn("x-nomeet", this.h.t("mp_stop"))}</div>`;
-    const H = this.history, hist = `<p class="mp-sub">${this.X("mp_y_s")}</p><div class="mp-row">${this.h.btn("x-keep", this.h.t("mp_y_on"), { on: H.on })}${H.items.length ? this.h.btn("x-forget:all", this.h.t("mp_y_all")) : ""}</div>${H.items.length ? [...H.items].reverse().map((x) => this.row(x.place, this.day(x.t), this.h.btn(`x-forget:${x.t}`, this.h.t("mp_k_remove")))).join("") : ""}`;
+    const H = this.history, hist = `<p class="mp-sub">${this.X("mp_y_s")}</p><div class="mp-row">${this.h.btn("x-keep", this.h.t("mp_y_on"), { on: H.on })}${H.items.length ? this.h.btn("x-forget:all", this.h.t("mp_y_all")) : ""}</div>${H.items.length ? [...H.items].reverse().map((x) => (this.fixing === x.t ? `${this.h.field("was", this.h.t("mp_name"), this.h.t("mp_name_x"))}<div class="mp-row">${this.h.btn(`x-was:${x.t}`, this.h.t("mp_k_save_area"), { main: true })}</div>` : this.row(x.place, this.day(x.t), `<span class="mp-acts">${this.h.btn(`x-wasnt:${x.t}`, this.h.t("mp_l_edit"))}${this.h.btn(`x-forget:${x.t}`, this.h.t("mp_k_remove"))}</span>`))).join("") + `<div class="mp-row">${this.h.btn("x-hout", this.h.t("mp_k_out"))}</div>` : ""}`;
     const measure = this.tools.measureHtml(), areas = this.tools.areasHtml();
-    const lists = `${this.lists.map((l, i) => `<h3>${this.h.esc(l.name)}</h3>${l.ids.map((id) => L.place(id)).filter((p): p is MpSpot => !!p).map((p) => `<button type="button" class="mp-opt" data-act="map:mine:${p.id}"><span>${this.h.esc(p.name)}<small>${this.h.esc(p.landmark ?? "")}</small></span></button>`).join("")}<div class="mp-row">${this.h.btn(`x-nolist:${i}`, this.h.t("mp_k_remove"))}</div>`).join("")}${this.h.field("list", this.h.t("mp_e_new"), this.h.t("mp_e_new_x"))}<div class="mp-row">${this.h.btn("x-list", this.h.t("mp_k_bring"), { main: true })}</div>${this.note("list")}`;
-    return this.box("mpShareMe", "mp_s_me", share, !!on || !!this.said["share"]) + this.box("mpMeet", "mp_t_meet", meet, !!this.meeting) + this.box("mpLists", "mp_e_h", lists) + this.box("mpSaved", "mp_o_h", areas, this.tools.told) + this.box("mpHist", "mp_y_h", hist) + this.box("mpMeasure", "mp_x_h", measure, this.tools.measuring) + this.box("mpTaxi", "mp_b_h", this.taxis()) + this.box("mpMesh", "mp_d_h", this.mesh(), !!this.heard.length);
+    const lists = `${this.lists.map((l, i) => this.listHtml(l, i)).join("")}${this.h.field("list", this.h.t("mp_e_new"), this.h.t("mp_e_new_x"))}<div class="mp-row">${this.h.btn("x-list", this.h.t("mp_k_bring"), { main: true })}</div>${this.note("list")}`;
+    return this.box("mpShareMe", "mp_s_me", share, !!on || !!this.said["share"]) + this.box("mpMeet", "mp_t_meet", meet, !!this.meeting) + this.box("mpLists", "mp_e_h", lists) + this.box("mpSaved", "mp_o_h", areas, this.tools.told) + this.box("mpBring", "mp_k_in", this.bringHtml(), !!this.brought || !!this.said["bring"]) + this.box("mpHist", "mp_y_h", hist) + this.box("mpMeasure", "mp_x_h", measure, this.tools.measuring) + this.box("mpTaxi", "mp_b_h", this.taxis()) + this.box("mpMesh", "mp_d_h", this.mesh(), !!this.heard.length);
   }
   private list = (k: readonly string[]): string => new Intl.ListFormat(this.h.locale(), { type: "conjunction" }).format(k);
   /** Sample lines with six sample riders each: the usual fare and wait are the middle ones, by the same rule real rides will follow. */
@@ -71,7 +97,7 @@ export class MapMore {
   /** On a place's own card: lists, a business's own place, a hidden home. */
   place(mine: MpSpot | undefined): string {
     if (!mine) return `<details id="mpClaim"${this.said["claim"] ? " open" : ""}><summary>${this.X("mp_g_claim")}</summary>${this.note("claim")}<div class="mp-row">${this.h.btn("x-claim", this.h.t("mp_g_claim"))}</div></details>`;
-    return `${this.lists.length ? `<div class="mp-row">${this.lists.map((l, i) => this.h.btn(`x-in:${i}:${mine.id}`, l.name, { on: l.ids.includes(mine.id) })).join("")}</div>` : ""}<div class="mp-row">${this.h.btn(`x-hide:${mine.id}`, this.h.t("mp_g_hide"), { on: this.h.live.hidden.has(mine.id) })}</div>${this.h.live.hidden.has(mine.id) ? `<p class="mp-sub" role="status">${this.X("mp_g_hidden")}</p>` : ""}`;
+    return `<div class="mp-row">${this.h.btn(`role-home:${mine.id}`, this.h.t("mp_my_home"), { on: this.roles.home === mine.name })}${this.h.btn(`role-work:${mine.id}`, this.h.t("mp_my_work"), { on: this.roles.work === mine.name })}</div>${this.lists.length ? `<div class="mp-row">${this.lists.map((l, i) => this.h.btn(`x-in:${i}:${mine.id}`, l.name, { on: l.ids.includes(mine.id) })).join("")}</div>` : ""}<div class="mp-row">${this.h.btn(`x-hide:${mine.id}`, this.h.t("mp_g_hide"), { on: this.h.live.hidden.has(mine.id) })}</div>${this.h.live.hidden.has(mine.id) ? `<p class="mp-sub" role="status">${this.X("mp_g_hidden")}</p>` : ""}`;
   }
   /** What many sample vehicles taught the map, for a person to check. */
   learn(shop: MpSpot | undefined): string {
@@ -87,7 +113,11 @@ export class MapMore {
     if (k === "share") { const at = this.h.me(); if (!at) { this.h.find(); return; } const r = L.shareMe("me", Number(v)); if (r.ok) { this.share_id = r.id!; L.iAm(r.id!, "me", at); } } else if (k === "unshare") { L.stopMe(this.share_id, "me"); this.share_id = ""; this.said["share"] = this.h.t("mp_s_stopped"); }
     else if (k === "meet") { const r = L.meet("me", FRIENDS, 3600); this.meeting = r.ok ? r.id! : ""; this.yes.clear(); this.fair = null; } else if (k === "yes") { L.meetYes(this.meeting, v, true); this.yes.add(v); if (this.yes.size === FRIENDS.length) this.agree(); } else if (k === "nomeet") { this.meeting = ""; this.fair = null; }
     else if (k === "keep") { this.history.on = !this.history.on; } else if (k === "forget") this.history.forget(v === "all" ? "all" : { t: Number(v) });
-    else if (k === "list") { const n = (this.h.typed["list"] ?? "").trim().slice(0, MAP_REG.places.name_max); if (n && !this.lists.some((l) => l.name === n)) { this.lists.push({ name: n, ids: [] }); delete this.h.typed["list"]; this.mine(); } else this.said["list"] = this.h.t(n ? "mp_name_used" : "mp_k_e_person"); } else if (k === "nolist") { this.lists.splice(Number(v), 1); this.mine(); } else if (k === "in") { const l = this.lists[Number(v)]; if (l) { l.ids = l.ids.includes(w) ? l.ids.filter((x) => x !== w) : [...l.ids, w]; this.mine(); } }
+    else if (k === "list") { const n = (this.h.typed["list"] ?? "").trim().slice(0, MAP_REG.places.name_max); if (n && !this.lists.some((l) => l.name === n)) { this.lists.push({ name: n, ids: [] }); delete this.h.typed["list"]; this.mine(); } else this.said["list"] = this.h.t(n ? "mp_name_used" : "mp_k_e_person"); } else if (k === "nolist") { this.editing = -1; this.lists.splice(Number(v), 1); this.mine(); } else if (k === "in") { const l = this.lists[Number(v)]; if (l) { l.ids = l.ids.includes(w) ? l.ids.filter((x) => x !== w) : [...l.ids, w]; this.mine(); } }
+    else if (k[0] === "l" && this.listAct(k, Number(v), w)) { /* a list was changed */ }
+    else if (k === "wasnt") { const x = this.history.items.find((i) => i.t === Number(v)); this.fixing = Number(v); this.h.typed["was"] = x?.place ?? ""; } else if (k === "was") { if (this.history.fix(Number(v), this.h.typed["was"] ?? "")) this.fixing = 0; }
+    else if (k === "hout") this.give("lynkmap-history.csv", mpOut("csv", this.history.items.map((x) => ({ name: x.place, at: x.at, note: new Date(x.t * 1000).toISOString() }))));
+    else if (k === "bring" && this.brought) { let n = 0; for (const r of this.brought.rows) if (L.add({ kind: "home", name: r.name, at: r.at, landmark: r.note, by: "me" }).ok) n++; this.brought = null; this.said["bring"] = this.h.t("mp_k_brought", { n: this.num(n) }); this.mine(); }
     else if (k === "hear") this.hear(); else if (k === "claim") this.said["claim"] = this.h.t("mp_g_wait"); else if (k === "hide") { if (L.hidden.has(v)) L.hidden.delete(v); else L.hide(v, "blur_home", "me"); }
     else if (k === "learn") { this.learned[v] = w as "yes" | "no"; if (v === "gate" && this.gate) { const p = L.places.find((x) => x.kind === "shop"); if (p) L.learnGate(p.id, this.gate, w === "yes"); } }
   }

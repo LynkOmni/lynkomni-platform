@@ -1,7 +1,7 @@
 """Johnny's twenty LynkMap tasks (MAP-01 to MAP-20) done on the real screen, by the same buttons a person presses, with the internet
 switched off (MAP, owner 24 December 2026). ts/test/johnny_map.test.ts proves the engine with figures worked by hand; this proves that
 each task can be done and is answered on the page. The town, the vehicles and the shops are samples. CI layout job."""
-import math, os, re, unittest
+import math, os, re, time, unittest
 
 try:
     from playwright.sync_api import sync_playwright
@@ -1043,6 +1043,131 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.act("map:tab:explore", 600)
         self.act("map:car-off")
         self.assertEqual(self.text("#mpCar"), "")
+
+    def own(self, name, mark="Blue gate"):
+        self.state("place")
+        self.pg.evaluate("()=>{document.querySelector('#screen #mpDoor').open=true}")
+        self.pg.fill("#mp-name", name)
+        self.pg.fill("#mp-mark", mark)
+        self.act("map:save")
+
+    def open_part(self, sel):
+        self.pg.evaluate("q=>{document.querySelector('#screen '+q).open=true}", sel)
+
+    def test_home_work_and_lists_in_full(self):
+        self.state("explore")
+        self.act("map:role-go:home")
+        self.assertIn("Save a place first", self.text(".mp-said"))
+        self.own("Grace")
+        place = self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:role-home:\"]').dataset.act.split(':')[2]")
+        self.act(f"map:role-home:{place}")
+        self.act("map:tab:explore", 700)
+        self.assertRegex(self.text("#mpRoles"), r"Home")
+        self.open_part("#mpLists")
+        self.pg.fill("#mp-list", "Weekend")
+        self.act("map:x-list")
+        self.act(f"map:mine:{place}", 700)
+        self.act(f"map:x-in:0:{place}")
+        self.act("map:tab:explore", 700)
+        self.open_part("#mpLists")
+        self.act("map:x-ledit:0")
+        self.pg.fill("#mp-lname", "Sunday")
+        self.pg.fill(f"#mp-note-{place}", "Bring bread")
+        self.act("map:x-lsign:0:★")
+        self.shot("list")
+        self.act("map:x-lsave:0")
+        self.assertRegex(self.text("#mpLists"), r"★ Sunday.*Bring bread")
+        with self.pg.expect_download() as d:
+            self.act("map:x-lout:0")
+        self.assertIn("Grace", open(d.value.path(), encoding="utf-8").read())
+        self.act("map:x-lhide:0")
+        self.act("map:role-go:home", 900)
+        self.assertEqual(self.pg.evaluate("()=>document.querySelector('#screen #mp-to').value"), "Grace")
+
+    def test_places_from_a_file_and_an_area_with_a_name(self):
+        self.state("explore")
+        self.open_part("#mpBring")
+        self.pg.set_input_files("#mp-own-file", {"name": "p.csv", "mimeType": "text/csv", "buffer": b"name,latitude,longitude\nAunt,-1.2850,36.8230\nNowhere,200,0\n"})
+        self.pg.wait_for_timeout(600)
+        self.assertIn("Ready: 1. Need fixing: 1", self.text("#mpBring"))
+        self.act("map:x-bring")
+        self.assertIn("Places added: 1", self.text("#mpBring"))
+        self.state("place", 1500)
+        self.act("map:tab:explore", 900)
+        self.open_part("#mpSaved")
+        self.act("map:x-area", 900)
+        if "Remove" in self.text("#mpSaved"):
+            self.act("map:x-aname:0")
+            self.pg.fill("#mp-x-area", "Office")
+            self.act("map:x-anamed:0")
+            self.assertIn("Office", self.text("#mpSaved"))
+            self.act("map:x-anew:0", 900)
+            self.assertIn("Saved", self.text("#mpSaved"))
+
+    def test_any_place_shared_reached_and_passed_by(self):
+        self.state("place")
+        self.act("map:send-place")
+        self.assertIn("app.lynkomni.com/map#", self.text())
+        self.assertIn("sees only this point", self.text())
+        self.act("map:far:20", 900)
+        self.assertRegex(self.text("#mpReach"), r"Inside the line: Car, within 20 min")
+        self.shot("reach")
+        ways = self.pg.evaluate("()=>!!document.querySelector('#screen [data-act=\"map:by-here\"]')")
+        if not ways:
+            self.state("route")
+            self.pg.fill("#mp-q", "-1.2790, 36.8080")
+            self.pg.wait_for_timeout(300)
+            self.act("map:hit:0", 900)
+        self.act("map:by-here", 900)
+        self.assertIn("Go by ", self.text(".mp-steps"))
+        self.act("map:nav", 600)
+        self.act("map:faster", 200)
+        self.wait_text("km left", ms=5_000)
+        link = self.pg.evaluate("()=>location.href.split('#')[0]") + "#-1.2850,36.8230"
+        p2 = self.pg.context.new_page()
+        self.pg.context.set_offline(False)
+        p2.goto(link)
+        p2.wait_for_timeout(1500)
+        self.assertIn("-1.28500", p2.evaluate("()=>document.querySelector('#screen .mp-body').innerText"))
+
+    def test_leaving_on_time_sending_the_way_and_a_wrong_direction(self):
+        self.state("route")
+        self.open_part("#mpBy")
+        self.pg.fill("#mp-by", "16:30")
+        self.act("map:by")
+        go = self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:remind:\"]').dataset.act")
+        self.act(go)
+        self.assertRegex(self.text("#mpBy"), r"Reminder at .*It works only while LynkMap")
+        self.act("map:unremind")
+        soon = f"map:remind:{int(time.time()) + 1}"      # the same button, for a moment that comes at once
+        self.pg.evaluate("([a, b])=>{document.querySelector(`#screen [data-act=\"${a}\"]`).dataset.act=b}", [go, soon])
+        self.act(soon, 3_000)
+        self.assertRegex(self.text(".mp-says"), r"Time to leave for ")
+        self.open_part("#mpSend")
+        with self.pg.expect_download() as d:
+            self.act("map:send-file")
+        lines = open(d.value.path(), encoding="utf-8").read().split("\n")
+        self.assertRegex(lines[0], r"Upper Hill")
+        self.assertRegex(lines[2], r"^1\. ")
+        self.assertRegex(lines[-1], r"You have arrived")
+        self.open_part("#mpWrong")
+        self.act("map:wrong-way")
+        self.assertIn("A person checks it", self.text("#mpWrong"))
+        self.shot("send")
+
+    def test_the_trip_is_shared_until_the_end_and_a_quicker_way_is_offered(self):
+        self.state("guide", 1200)
+        self.act("map:share-trip")
+        self.assertIn("Shared until you arrive", self.text(".mp-says"))
+        self.act("map:queue")
+        self.wait_text("There is a quicker way", ms=45_000)
+        self.shot("quicker")
+        left = self.text("#mpArr")
+        self.act("map:faster-yes", 900)
+        self.assertNotIn("There is a quicker way", self.text())
+        self.assertNotEqual(self.text("#mpArr"), left)
+        self.act("map:share-trip")
+        self.assertIn("Nobody sees where you are", self.text(".mp-says"))
 
 if __name__ == "__main__":
     unittest.main()

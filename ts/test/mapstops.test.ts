@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MAP_REG } from "../src/map.generated.js";
-import { MpNet, mpNews } from "../src/mapnet.js";
+import { MpGuide, MpNet, mpNews } from "../src/mapnet.js";
+import { MpHistory } from "../src/maplive.js";
 import type { MpNode, MpReport, MpRoad } from "../src/mapnet.js";
 import { MstDrive, mstBeside, mstOrder, mstParked, mstPoints } from "../src/mapstops.js";
 
@@ -57,4 +58,19 @@ test("two people who say it is gone end a report; one does not", () => {
 
 test("the parked car is forgotten after two days", () => {
   const p = { at: [1, 2] as [number, number], note: "Level 2", t: 1_000 }; assert.equal(mstParked(p, 1_000 + 172_799), p); assert.equal(mstParked(p, 1_000 + 172_800), null); assert.equal(mstParked(null, 5), null); assert.equal(mstParked(p, 999), null);
+});
+
+test("a quicker way is offered only when it saves enough, and changes nothing until it is taken", () => {
+  // Two ways from 0 to 3: the straight one (0-1-2-3) and one round it (1-4-5-2), 3 times as long between 1 and 2.
+  const N: MpNode[] = [[0, 0], [0, 20_000], [0, 40_000], [0, 60_000], [20_000, 20_000], [20_000, 40_000]].map((at, id) => ({ id, at: at as [number, number] }));
+  const R: MpRoad[] = [["a", 0, 1], ["b", 1, 2], ["c", 2, 3], ["d", 1, 4], ["e", 4, 5], ["f", 5, 2]].map(([id, a, b]) => ({ id: id as string, a: a as number, b: b as number, kind: "street" as const }));
+  const net = new MpNet(N, R, 1_766_534_400), ask = { from: 0, to: 3, mode: "car" as const, at: 0 }, r = net.route(ask); assert.ok(r.ok); assert.deepEqual(r.legs.map((l) => l.road), ["a", "b", "c"]);
+  const G = new MpGuide(net, ask, r); G.fix({ t: 1, at: [0, 1_000], acc_m: 5, speed_mms: 9_000 }); assert.equal(G.better([], 1), null, "nothing is quicker than the best way");
+  const crawl = (road: string): number | null => (road === "b" ? 200 : null), x = G.better([], 1, crawl); assert.ok(x); assert.deepEqual(x.r.legs.map((l) => l.road), ["d", "e", "f", "c"]); assert.ok(x.saves_s >= MAP_REG.journey.better_s);
+  assert.deepEqual(G.route.legs.map((l) => l.road), ["a", "b", "c"], "only offered"); const left = r.m - G.route.legs[0]!.m; assert.ok(left > 0);
+  G.switch(x.r, []); assert.deepEqual(G.route.legs.map((l) => l.road), ["a", "d", "e", "f", "c"]); const n = G.fix({ t: 3, at: [0, 1_200], acc_m: 5, speed_mms: 9_000 }); assert.equal(n.state, "on_route"); assert.ok(Math.abs(n.left_m - (G.route.m - 133)) < 15, "it goes on from where the person is");
+});
+
+test("history: a visit is corrected, never invented", () => {
+  const H = new MpHistory(); H.on = true; H.keep({ t: 5, place: "Shop", at: [0, 0] }); assert.equal(H.fix(5, "  Clinic "), true); assert.equal(H.items[0]!.place, "Clinic"); assert.equal(H.fix(5, " "), false); assert.equal(H.fix(6, "X"), false); assert.equal(H.items.length, 1);
 });

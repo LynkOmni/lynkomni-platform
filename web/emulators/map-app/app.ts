@@ -57,7 +57,7 @@ const seen = (): void => { address(); TRAIL?.seen(); };
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned); applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  if (!el.querySelector(".mp")) { el.innerHTML = `<div id="lynkmap"></div>`; V.mount($("#lynkmap")); } else V.words();
+  if (!el.querySelector(".mp")) { el.innerHTML = `<div id="lynkmap"></div>`; V.mount($("#lynkmap")); if (location.hash.length > 1) V.open_link(location.hash); } else V.words();
   pageWaiting(WAIT, S, el, t, draw); seen();
 }
 function panel(): void {
@@ -71,7 +71,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => { const k = e.key === "Enter" ? { "map:ask": "map:asked", "map:w-draft": "map:w-drafted" }[(e.target as HTMLElement).dataset?.["in"] ?? ""] : undefined; if (k) { e.preventDefault(); V.act(k); seen(); } });
   document.addEventListener("submit", (e) => { if ((e.target as HTMLElement).matches("[data-map-find]")) { e.preventDefault(); V.act("map:find"); } });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.matches("[data-in]:not(select)")) V.input(i.dataset["in"] ?? "", i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.matches("select[data-in]")) V.input(i.dataset["in"] ?? "", i.value); else if (i.matches("[data-map-photo]")) { const p = i as unknown as HTMLInputElement, f = p.files?.[0]; if (f) V.photo(f, f.name); p.value = ""; } else if (i.matches("[data-map-inside]")) { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void f.text().then((x) => V.layout(x)); } else if (i.matches("[data-map-file]")) { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void f.text().then((x) => V.file(x, f.name)); } });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.matches("select[data-in]")) V.input(i.dataset["in"] ?? "", i.value); else if (i.matches("[data-map-photo]")) { const p = i as unknown as HTMLInputElement, f = p.files?.[0]; if (f) V.photo(f, f.name); p.value = ""; } else if (i.matches("[data-map-inside]")) { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void f.text().then((x) => V.layout(x)); } else if (i.matches("[data-map-own]")) { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void f.text().then((x) => V.ownFile(x, f.name)); } else if (i.matches("[data-map-file]")) { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void f.text().then((x) => V.file(x, f.name)); } });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);

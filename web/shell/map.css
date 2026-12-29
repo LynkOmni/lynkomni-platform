@@ -111,3 +111,6 @@
 .ow-now { display: flex; align-items: center; gap: 12px; } .ow-now i { flex: none; inline-size: 28px; block-size: 28px; border-radius: var(--radius-small); border: 1px solid var(--border-strong); }
 /* Stops, and the question about a danger that was just passed. */
 .mp-acts { display: flex; gap: 8px; } .mp #mpStill { margin-block-end: 12px; } .mp #mpStill .mp-row { margin-block: 10px 0; }
+/* Directions on paper: only the turns are printed. */
+.mp-print { display: none; } @media print { body.mp-printing > :not(.mp-print) { display: none; } body.mp-printing .mp-print { display: block; } }
+.mp #mpFaster { margin-block-end: 12px; } .mp #mpFaster .mp-row { margin-block: 10px 0; }
