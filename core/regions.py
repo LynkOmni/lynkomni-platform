@@ -14,7 +14,9 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
             "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings",
-            "campaign_email", "campaign_text", "cloud_events", "app_charges"]
+            "campaign_email", "campaign_text", "cloud_events", "app_charges", "door_locks"]
+# ROOM KEYS (section 8, LynkBooking, 2026-12-29): "door_locks" (the business's own lock system, asked to open a guest's own room; the
+# business pays it) is off until a lock partner is signed in the country (services/room_keys.py); cards, keys and the desk work meanwhile.
 # CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
 # messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
 # TAX FILING (enterprise step 11, 2026-12-23): "tax_filing" (the tax authority's own filing connection or a certified filing partner; the

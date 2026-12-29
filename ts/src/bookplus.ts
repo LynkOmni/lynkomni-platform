@@ -38,6 +38,9 @@ export class LiveBookingPlus {
   /** What a guest sets aside on their own card, by service; the payment partner holds it (services/deposits.py). */ readonly keepFree = new Map<string, number>();
   /** How to reach a room, in words; only who checked in reads it, on their own ticket. */ readonly ways = new Map<string, string>();
   setWay(unit: string, way: string, by: string): BkRes { if (!this.sets(by) || !this.book.units.some((u) => u.id === unit)) return bpNo("not_allowed"); const w = way.trim().split(/\s+/).join(" ").slice(0, 400); if (w) this.ways.set(unit, w); else this.ways.delete(unit); return { ok: true }; }
+  /** The lock of a room in the business's own lock system, and the bookings whose phone key a desk stopped (services/room_keys.py). */ readonly locks = new Map<string, string>(); readonly stops = new Set<string>();
+  setLock(unit: string, lock: string, by: string): BkRes { if (!this.sets(by) || this.book.units.find((u) => u.id === unit)?.kind !== "room") return bpNo("not_allowed"); const w = lock.trim().split(/\s+/).join(" ").slice(0, 80); if (w && [...this.locks].some(([u, l]) => l === w && u !== unit)) return bpNo("taken"); if (w) this.locks.set(unit, w); else this.locks.delete(unit); return { ok: true }; }
+  stopKey(id: string, on: boolean, by: string): BkRes { if (!(BOOKINGS.roles.desk as readonly string[]).includes(this.role(by)) || !this.book.get(id)) return bpNo("not_allowed"); if (on) this.stops.add(id); else this.stops.delete(id); return { ok: true }; }
   setKeep(service: string, amount: number, by: string): BkRes { if (!this.sets(by)) return bpNo("not_allowed"); if (!bpWhole(amount)) return bpNo("not_whole"); if (amount) this.keepFree.set(service, amount); else this.keepFree.delete(service); return { ok: true }; }
   setRules(service: string, r: BpRules, by: string): BkRes {
     if (!this.sets(by)) return bpNo("not_allowed");

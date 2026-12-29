@@ -11274,6 +11274,36 @@
    "cost": "paid"
   },
   {
+   "id": "seam",
+   "name": "Seam (one connection to many makes of locks)",
+   "slots": [
+    "door_locks"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://www.seam.co/hospitality",
+   "docs": "https://docs.seam.co/device-and-system-integration-guides/salto-locks",
+   "ask_for": [
+    "API key of a live workspace",
+    "which makes of locks work in each country",
+    "that opening a door from an app is switched on for the hotel lock systems"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
+  },
+  {
    "id": "wmo_swic",
    "name": "WMO Severe Weather Information Centre",
    "slots": [

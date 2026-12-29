@@ -3703,6 +3703,42 @@
    "who_pays": "user"
   },
   {
+   "id": "door_locks",
+   "name": "Door lock systems",
+   "kind": "door_locks",
+   "used_by": [
+    "door_locks"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.room_keys:LockSystem",
+   "sandbox": "services.room_keys:SandboxLockSystem",
+   "needed_from_provider": [
+    "access to the lock systems businesses already have (hotel, home and office locks), by the business's own consent",
+    "opening one named door on request, with the lock's own answer whether it opened",
+    "no guest's name, contact or booking is ever sent",
+    "the price per lock, paid by the business"
+   ],
+   "placeholders": [
+    {
+     "file": "services/room_keys.py",
+     "token": "SandboxLockSystem"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkBooking (section 8): the guest's phone opens the door of their own room after check-in. Cards, keys and the desk work everywhere without it. The business brings its own locks.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "official_warnings",
    "name": "Official warnings",
    "kind": "official_warnings",

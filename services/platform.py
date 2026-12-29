@@ -215,6 +215,9 @@ class Platform(_Base):
         from services.deposits import Deposits
         s.deposits = Deposits(s)                              # deposits the payment partner keeps free on a customer's card (section 8)
         s.flow.on_tick.append(lambda kind, subjects, now: s.deposits.tick(now) and [])
+        from services.room_keys import RoomKeys
+        s.room_keys = RoomKeys(s)                             # the guest's phone opens the door of their own room (section 8)
+        s.flow.on_tick.append(lambda kind, subjects, now: s.room_keys.tick(now) and [])
         s.flow.on_tick.insert(0, lambda kind, subjects, now: s.bookings.tick(now) and [])   # first, so that the automations see what is free now
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
         from services.travel import Travel
