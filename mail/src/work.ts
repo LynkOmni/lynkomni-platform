@@ -3,7 +3,10 @@ import { MailError } from "./company.js"; import { isAddress, plain, type Person
 export * from "./workread.js";
 export interface WorkMade { kind: Work; number: string; link: string; at: number; who: string }
 /** The other service. It makes one record for one key, however often it is asked. */
-export interface WorkHouse { kinds(company: string): Promise<{ kinds: Work[]; /** What the business counts in. */ currency: string }>; make(m: { key: string; company: string; mailbox: string; by: Person; at: number; draft: WorkDraft }): Promise<{ number: string; link: string }> }
+/** One record of a customer in another service: an order, a bill, a booking, a ticket. The amount in whole smallest units. */
+export const RECORD_STATES = ["open", "waiting", "done", "due", "paid", "late", "cancelled"] as const;
+export interface WorkRecord { kind: Work; number: string; link: string; at: number; state: (typeof RECORD_STATES)[number]; amount: number | null; currency: string }
+export interface WorkHouse { /** What the business has with this person. */ about?(company: string, addresses: string[]): Promise<WorkRecord[]>; kinds(company: string): Promise<{ kinds: Work[]; /** What the business counts in. */ currency: string }>; make(m: { key: string; company: string; mailbox: string; by: Person; at: number; draft: WorkDraft }): Promise<{ number: string; link: string }> }
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 
 /** What a person confirmed, checked once more before it leaves. */

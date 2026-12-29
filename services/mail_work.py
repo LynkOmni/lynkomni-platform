@@ -17,6 +17,8 @@ from services.mail_stops import KEY_LEAST, LATE_S, seal
 
 KINDS = {"order": ("ORD", "/business/online-shop"), "invoice": ("DOC", "/invoicing"), "booking": ("BK", "/booking"), "ticket": ("CASE", "/crm"), "task": ("TSK", "/project")}
 DRAFTS = ("order", "invoice", "booking")                    # these wait for a person in their own service
+INVOICE_STATE = {"paid": "paid", "overdue": "late", "void": "cancelled", "voided": "cancelled", "credited": "cancelled", "written_off": "cancelled"}    # every other one still waits to be paid
+CASE_STATE = {"open": "open", "solved": "done", "closed": "done"}
 HOST, PROJECT, BY = "app.lynkomni.com", "Email", "mail"
 
 
@@ -48,6 +50,8 @@ class MailWork:
         if q.get("ask") == "kinds":
             profile = s.p.c.profile(business)
             return {"kinds": s.kinds(business), "currency": business_currency(profile.get("currency"), profile.get("country"))}
+        if q.get("ask") == "about":
+            return {"records": s._about(business, q.get("addresses"))}
         if q.get("ask") != "make":
             raise ValueError("this question can't be read")
         with s.lock:                                                        # two presses at once wait for each other
@@ -124,6 +128,29 @@ class MailWork:
         pid = s.p.projects.create(business, BY, PROJECT)
         s.made.put(slot, {"merchant": business, "kind": "", "project": pid})
         return pid
+
+    # ---- what the business has with one person
+    def _about(s, business, addresses):
+        """The tickets, invoices and waiting drafts of the customer with one of these addresses. No name and no words: the mail knows who it asks about."""
+        if not isinstance(addresses, list) or not 0 < len(addresses) <= 20 or not all(isinstance(a, str) and 0 < len(a) <= 320 for a in addresses):
+            raise ValueError("this question can't be read")
+        people = {one for a in addresses for one in s.p.mail_stops._people(business, a)}
+        if not people:
+            return []
+        out, ms = [], lambda at: int(at * 1000)
+
+        def add(kind, number, at, state, amount=None, currency=None):
+            out.append({"kind": kind, "number": number, "link": f"https://{HOST}{KINDS[kind][1]}", "at": ms(at), "state": state, "amount": amount, "currency": currency or ""})
+        for iid, v in s.p.invoicing.inv.items():
+            if v["merchant"] == business and v["customer"] in people:
+                add("invoice", iid, v["issued_at"], INVOICE_STATE.get(s.p.invoicing.state(iid), "due"), v["total_minor"], v["currency"])
+        for cid, v in s.p.crm.cases.items():
+            if v["merchant"] == business and v["record"] in people:
+                add("ticket", s.p.ids.assign("CASE", cid), v["opened"] * 3600, CASE_STATE.get(v["state"], "waiting"))
+        for _, r in s.made.items():
+            if r["merchant"] == business and r.get("state") == "waiting" and r["customer"] in people:
+                add(r["kind"], r["number"], r["at"], "waiting", r["amount_minor"], r["currency"])
+        return sorted(out, key=lambda x: -x["at"])[:50]
 
     # ---- the drafts that wait for a person ------------------------------------------------------------------------------------------
     def waiting(s, business, kind):

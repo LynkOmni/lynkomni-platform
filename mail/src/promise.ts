@@ -72,6 +72,8 @@ export class Vows {
       this.s.run("INSERT INTO vows (id, thread, family, mine, name, address, words, due, ring, made, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", randomName(8), x.thread, x.family, x.mine ? 1 : 0, x.name, x.address, v.words, due, ring, x.now, x.now);
     }
   }
+  /** What is still open with somebody, both ways. */
+  with(addresses: string[]): { mine: boolean; words: string; due: number | null; family: string }[] { return this.s.all<Row>(`SELECT mine, words, due, family FROM vows WHERE state = 'open' AND address IN (${addresses.map(() => "?").join(", ")}) ORDER BY due IS NULL, due, made LIMIT 20`, ...addresses).map((r) => ({ mine: r["mine"] === 1, words: r["words"] as string, due: r["due"] as number | null, family: r["family"] as string })); }
   open(now: number, most = 200): Promised[] { return this.s.all<Row>("SELECT * FROM vows WHERE state = 'open' ORDER BY due IS NULL, due, made LIMIT ?", most).map((r) => this.vow(r, now)); }
   of(thread: number, now: number): Promised[] { return this.s.all<Row>("SELECT * FROM vows WHERE thread = ? AND state = 'open' ORDER BY due IS NULL, due, made LIMIT 20", thread).map((r) => this.vow(r, now)); }
   set(id: string, state: Promised["state"], now: number): boolean { return this.s.run("UPDATE vows SET state = ?, ring = NULL, at = ? WHERE id = ?", state, now, id) > 0; }

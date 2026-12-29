@@ -72,6 +72,17 @@ class Work(unittest.TestCase):
         said = json.dumps([str(e) for e in self.p.c.store.since("m1", 0)]) + json.dumps(self.w.made.items(), default=str)
         for word in ("Kofi", "kofi@", "pallets", "phone", "ama@"): self.assertNotIn(word, said)
 
+    def test_what_the_business_has_with_one_person(self):
+        self.assertEqual(self.ask({"ask": "about", "addresses": ["kofi@far.example"]}), {"records": []})
+        self.make("ticket"); self.make("order"); kofi = self.p.crm.recs.items()[0][0]
+        i = self.p.invoicing.issue("m1", kofi, [{"desc": "Pallet", "qty_milli": 2000, "unit_minor": 50_000}]); self.p.invoicing.issue("m1", "LOCST-0000-0000-0000", [{"desc": "Other", "qty_milli": 1000, "unit_minor": 100}])
+        l = self.ask({"ask": "about", "addresses": ["other@far.example", "KOFI@far.example"]})["records"]
+        self.assertEqual({(x["kind"], x["state"], x["amount"]) for x in l}, {("ticket", "open", None), ("order", "waiting", 125_050), ("invoice", "due", i["total_minor"])})
+        self.p.crm.case_state("m1", self.p.crm.cases.items()[0][0], "solved"); self.p.invoicing.record_payment("m1", i["id"], "cash", i["total_minor"])
+        self.assertEqual({(x["kind"], x["state"]) for x in self.ask({"ask": "about", "addresses": ["kofi@far.example"]})["records"]}, {("ticket", "done"), ("order", "waiting"), ("invoice", "paid")})
+        for bad in (None, [], "kofi@far.example", [7], ["a"] * 21):
+            with self.assertRaises(ValueError): self.ask({"ask": "about", "addresses": bad})
+
     def test_links_open_places_that_exist(self):
         with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f: places = json.dumps(json.load(f)["app_paths"])
         for kind, (_code, path) in KINDS.items():

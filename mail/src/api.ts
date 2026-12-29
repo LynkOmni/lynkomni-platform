@@ -339,6 +339,12 @@ export const CALLS: Record<string, Call> = {
 
   // ---- the address book. The company's own people stand beside it, from the company's list, never copied into anyone's book.
   "contacts": { fn: "contacts", may: "read", run: (k, a) => k.box.contacts({ q: a.so("q", 200), group: a.so("group", 60), next: a.so("next", 600), limit: a.has("limit") ? a.n("limit", 1, 500) : 100 }) },
+  /** One page about one person: the emails, files and promises of this mailbox, what came of the emails, and what the other services have. One of them being away never empties the page. */
+  "person.about": { fn: "everything_about_this_person", may: "read", run: async (k, a) => {
+    const at = plain(a.s("address", 320)); need(isAddress(at), "address_wrong", at); const p = await k.box.about(at), h = await k.w.work?.(k.who.company) ?? null; let away = false; const records = h?.about ? await h.about(k.who.company, p.addresses).catch(() => { away = true; return []; }) : [], had = new Set(records.map((r) => r.number));
+    const made = k.w.work ? (await Promise.all(p.mails.filter((m) => !m.mine).map(async (m) => (await workMade(k, m.id)).map((w) => ({ ...w, family: m.id }))))).flat().filter((w) => !had.has(w.number)) : [];
+    const cards = (await Promise.all((await Promise.all(p.mails.filter((m) => !m.mine).slice(0, 8).map((m) => k.box.message(m.id)))).filter((m) => m && m.info.proof.dmarc === "pass").map(async (m) => { const raw = await k.keep.read(m!.raw); return raw ? cardsIn(readMail(raw).html).slice(0, 3).map((c) => ({ ...c, family: m!.id, at: m!.at })) : []; }))).flat().slice(0, 12); return { ...p, colleague: (await colleagues(k)).some((c) => plain(c.address) === at), records, made, cards, away };
+  } },
   "contacts.one": { fn: "contacts", may: "read", run: (k, a) => k.box.contact(a.s("id", 60)) },
   "contacts.about": { fn: "contacts", may: "read", run: async (k) => { const [groups, others, doubles, all, firm] = await Promise.all([k.box.contactGroups(), k.box.contactOthers(), k.box.contactDoubles(), k.box.contacts({ limit: 1 }), colleagues(k)]); return { groups, others, doubles, count: all.count, firm }; } },
   "contacts.hints": { fn: "contacts", may: "read", run: async (k, a) => { const q = a.s("q", 200), [own, firm] = await Promise.all([k.box.contactHints(q), colleagues(k)]), words = flat(q).split(" ").filter(Boolean), had = new Set(own.map((h) => h.address)); return [...own, ...(words.length ? firm.filter((p) => !had.has(p.address) && words.every((w) => flat(`${p.name} ${p.address}`).includes(w))) : [])].slice(0, 8); } },

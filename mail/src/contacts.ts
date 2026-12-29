@@ -23,6 +23,7 @@ export class Contacts {
   private row = (r: Row): Contact => ({ id: r["id"] as string, ...JSON.parse(r["data"] as string) as Card });
   count(): number { return one<{ n: number }>(this.s, "SELECT count(*) n FROM contacts")!.n; }
   get(id: string): Contact | null { const r = one(this.s, "SELECT * FROM contacts WHERE id = ?", id); return r ? this.row(r) : null; }
+  at(address: string): Contact | null { const r = one<{ contact: string }>(this.s, "SELECT contact FROM contact_mail WHERE address = ? ORDER BY contact LIMIT 1", plain(address)); return r ? this.get(r.contact) : null; }
   has(address: string): boolean { return !!one(this.s, "SELECT 1 FROM contact_mail WHERE address = ? LIMIT 1", plain(address)); }
   /** A part of the list by name, or of a group, or of what matches every typed word. */
   list(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } {
