@@ -124,6 +124,16 @@
 | check:helpers.ask:nonce |
 | check:helpers.ask:shown |
 | check:helpers.ask:to |
+| crm:tasks.read:asked |
+| crm:tasks.read:deal |
+| crm:tasks.read:due |
+| crm:tasks.read:id |
+| crm:tasks.read:state |
+| crm:tasks.read:why |
+| crm:tasks.write:deal |
+| crm:tasks.write:due |
+| crm:tasks.write:owner |
+| crm:tasks.write:text |
 | developer:plans.read:currency |
 | developer:plans.read:every |
 | developer:plans.read:id |
@@ -355,6 +365,19 @@
 | stock:reorders.draft lines:product |
 | stock:reorders.draft:at_or_below_thousandths |
 | stock:reorders.draft:up_to_thousandths |
+| stock:transfers.read:asked |
+| stock:transfers.read:day |
+| stock:transfers.read:goes_to |
+| stock:transfers.read:id |
+| stock:transfers.read:items |
+| stock:transfers.read:leaves_from |
+| stock:transfers.read:state |
+| stock:transfers.read:why |
+| stock:transfers.write lines:item |
+| stock:transfers.write lines:quantity_thousandths |
+| stock:transfers.write:goes_to |
+| stock:transfers.write:leaves_from |
+| stock:transfers.write:lines |
 | storefront:deliveries.read:arrives_at |
 | storefront:deliveries.read:cash_minor |
 | storefront:deliveries.read:changed_at |
@@ -412,9 +435,11 @@
 | TollCharged |
 | TripEnded |
 | check:helpers.ask |
+| crm:tasks.read |
 | developer:plans.read |
 | exchange:requests.read |
 | exchange:requests.write |
+| stock:transfers.read |
 | storefront:deliveries.read |
 | storefront:deliveries.write |
 

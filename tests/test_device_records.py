@@ -35,7 +35,7 @@ class Records(Base):
         self.assertEqual([x["id"] for x in self.ok(s, tail="?done=false")["records"]], ["b"]); self.assertEqual([x["id"] for x in self.ok(s, tail="?kind=smoke")["records"]], ["a"])
 
     def test_another_tool_asks_and_the_device_answers(self):
-        W, R = AF.F["samples"], {"gate:passes.write": ("gate:passes.read", "state"), "trace:shipments.write": ("trace:shipments.read", "step"), "property:repairs.write": ("property:repairs.read", "state")}
+        W, R = AF.F["samples"], {"gate:passes.write": ("gate:passes.read", "state"), "trace:shipments.write": ("trace:shipments.read", "step"), "property:repairs.write": ("property:repairs.read", "state"), "stock:transfers.write": ("stock:transfers.read", "state"), "crm:tasks.write": ("crm:tasks.read", "state")}
         for w, (r, k) in R.items():
             a, b = (self.ok(w, "POST", body=W[w]) for _ in range(2)); self.assertEqual(a["state"], "asked"); got = {x["id"]: x for x in self.ok(r)["records"]}; self.assertEqual((got[a["id"]][k], got[a["id"]]["asked"], len(got)), ("asked", a["id"], 2))
             self.assertIn({"id": a["id"], "scope": w, "body": W[w]}, self.r.waiting("m1", "owner")); self.assertEqual(self.r.waiting("m2", "owner"), [])
@@ -44,11 +44,11 @@ class Records(Base):
             if r in DR.SCOPES: self.r.take("m1", "owner", "d1", r, 5, [row(r, "new1")])
             else: self.p.property.jobs.put("m1|new1", {"m": "m1", "place": "p", "state": "received"})
             l = {x["id"]: x for x in self.ok(r)["records"]}; self.assertEqual(set(l), {a["id"], "new1"}); self.assertEqual(l["new1"]["asked"], b["id"])
-        self.assertEqual([x["body"] for _, x in self.r.asks.items()], [None] * 6, "what was asked is erased"); self.r.tick(now=T + 31 * 86400 + 10**9); self.assertEqual(len(self.r.asks.items()), 0)
+        self.assertEqual([x["body"] for _, x in self.r.asks.items()], [None] * 10, "what was asked is erased"); self.r.tick(now=T + 31 * 86400 + 10**9); self.assertEqual(len(self.r.asks.items()), 0)
 
     def test_requests_that_cannot_wait(self):
         W = AF.F["samples"]; say = DR.REG["asks"]["says"]
-        for w, b, why in (("gate:passes.write", {"label": " "}, "pass"), ("trace:shipments.write", {"weights_g": [True]}, "shipment"), ("property:repairs.write", {"what": " "}, "repair")):
+        for w, b, why in (("gate:passes.write", {"label": " "}, "pass"), ("trace:shipments.write", {"weights_g": [True]}, "shipment"), ("property:repairs.write", {"what": " "}, "repair"), ("stock:transfers.write", {"goes_to": "MAIN"}, "transfer"), ("stock:transfers.write", {"lines": [{"item": "a", "quantity_thousandths": 0}]}, "transfer"), ("crm:tasks.write", {"text": "x" * 301}, "task")):
             s, r = self.ask(w, "POST", body={**W[w], **b}); self.assertEqual(s, 422); self.assertEqual(r["error"]["message"], say[why])
         i = self.r.ask("m1", "gate:passes.write", W["gate:passes.write"])
         with self.assertRaises(PermissionError): self.r.answered("m1", "guard", i, made="x")

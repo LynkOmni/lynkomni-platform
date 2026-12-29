@@ -2,11 +2,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync, writeFileSync } from "node:fs";
-import { drAir, drCctv, drGate, drGrowth, drGuard, drLand, drProperty, drSchool, drSea, drSentry, drTrace } from "../src/devicerecords.js";
+import { drAir, drCctv, drDeals, drGate, drGrowth, drGuard, drLand, drProperty, drSchool, drSea, drSentry, drStock, drTrace } from "../src/devicerecords.js";
 import type { DrRows } from "../src/devicerecords.js";
 import { LiveAir } from "../src/airlive.js";
 import { LiveCameraAlarms } from "../src/camalarmlive.js";
 import { LiveCameras } from "../src/camlive.js";
+import { LiveDealRoom, SandboxMailCalendar } from "../src/dealroomlive.js";
+import { LiveStock } from "../src/stocklive.js";
 import { LiveGate } from "../src/gatelive.js";
 import { LiveGrow } from "../src/growlive.js";
 import { LiveGuard } from "../src/guardlive.js";
@@ -43,7 +45,9 @@ function world(): { all: DrRows; secrets: string[] } {
   const O = new LiveProperty([{ id: "man", name: "Mandla", role: "manager" }, { id: "own", name: "Olga", role: "owner" }], () => "2026-02-10"), place = O.addPlace("man", { name: "River House", kind: "building", currency: "USD", country: "US", owners: [{ owner: "ann", bp: 10000 }], from: "2026-01-01", fee_bp: 800, keep: 0, cost_limit: 0 }).id!, unit = O.addUnit("man", { place, name: "A1", kind: "home", area: 5000 }).id!;
   O.leases.push(x({ id: "le1", unit, tenants: ["Tomasz"], kind: "home", from: "2026-01-01", to: null, rent: 100000, every: "month", ok: "own", signed: {}, rises: [], pages: [], notice: null, words: "" })); O.bills.push(x({ id: "bl", key: "k", lease: "le1", kind: "rent", name: "Rent", from: "2026-01-01", to: "2026-01-31", due: "2026-01-05", amount: 100000, off: 0 }));
   const W = new LiveGrow([{ id: "own", name: "Olga", role: "owner", business: "biz" } as LiveGrow["people"][number]], "biz", now); W.segments.push({ id: "g1", name: "Regulars", kind: "static", keys: ["a", "b"], rules: [] }); for (const k of ["a", "b"]) W.contacts.set(k, x({ key: k })); W.campaigns.push(x({ id: "m1", business: "biz", name: "Spring", segment: "g1", steps: [], state: "live", launched: T, closed: null })); for (const k of ["a", "b"]) W.sends.push(x({ id: `s${k}`, key: k, campaign: "m1", channel: "email", at: T, test: false }));
-  return { all: { ...drLand(M), ...drSea(S), ...drAir(A), ...drTrace(R), ...drGuard(G, () => "Generator"), ...drSentry(Y, (i) => i === "i2"), ...drGate(Q), ...drCctv(C, L), ...drSchool(P, TT, F, "USD"), ...drProperty(O), ...drGrowth(W) }, secrets: ["Ali", "Rose", "RAB123C", "Tomasz", "fam", "Olga", "Mandla", "Kid", ...ka, ...kb] };
+  const K = new LiveStock(); K.transfers.push(x({ no: "TRF-1", from: "MAIN", to: "SHOP", day: "2026-12-05", by: "Olga", lines: [{ sku: "CUP" }], state: "shipped", receipts: 0 }));
+  const N = new LiveDealRoom(x({ alertDue: () => null }), new SandboxMailCalendar(), () => "2026-12-05T08:00Z", () => true); N.tasks.push(x({ id: "DT1", deal: "d1", text: "Call Olga", owner: "Olga", due: "2026-12-06", by: "Olga", at: "", done: null, doneBy: null }));
+  return { all: { ...drStock(K), ...drDeals(N), ...drLand(M), ...drSea(S), ...drAir(A), ...drTrace(R), ...drGuard(G, () => "Generator"), ...drSentry(Y, (i) => i === "i2"), ...drGate(Q), ...drCctv(C, L), ...drSchool(P, TT, F, "USD"), ...drProperty(O), ...drGrowth(W) }, secrets: ["Ali", "Rose", "RAB123C", "Tomasz", "fam", "Olga", "Mandla", "Kid", ...ka, ...kb] };
 }
 test("every kind is there, with exactly the fields other tools may read, and nobody in it", () => {
   const { all, secrets } = world(); assert.deepEqual(Object.keys(all).sort(), [...SCOPES].sort());

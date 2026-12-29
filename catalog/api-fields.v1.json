@@ -100,12 +100,16 @@
   "bet:referrals.read": {"id": "text", "operator": "text", "ticket_end": "text", "way": "text", "state": "text", "payable_minor": "money", "currency": "text"},
   "bet:settlements.read": {"id": "text", "operator": "text", "last_day": "day", "stakes_minor": "money", "payouts_minor": "money", "commission_minor": "money", "net_minor": "money", "currency": "text", "agrees": "yesno"},
   "recovery:retries.read": {"id": "text", "ref": "text", "kind": "text", "amount_minor": "money", "currency": "text", "state": "text", "reason": "text", "tries": "whole", "next_at": "time?", "opened_at": "time"},
+  "stock:transfers.read": {"id": "text", "leaves_from": "text", "goes_to": "text", "day": "day?", "items": "whole", "state": "text", "asked": "text?", "why": "text?"},
+  "crm:tasks.read": {"id": "text", "deal": "text", "due": "day", "state": "text", "asked": "text?", "why": "text?"},
   "property:repairs.read": {"id": "text", "place": "text", "state": "text", "asked": "text?", "why": "text?"},
   "bookings:availability.read": {"id": "text", "name": "text", "kind": "text", "way": "text", "minutes": "whole?", "price_minor": "money", "currency": "text", "place": "text", "times": "list?"}
  },
  "takes": {
   "gate:passes.write": {"kind": "text", "site": "text", "label": "text", "starts": "whole", "until": "whole", "entries": "whole?"},
   "trace:shipments.write": {"ref": "text", "weights_g": "list", "legs": "list", "promised": "whole?"},
+  "stock:transfers.write": {"leaves_from": "text", "goes_to": "text", "lines": "list"},
+  "crm:tasks.write": {"deal": "text", "owner": "text", "due": "day", "text": "text"},
   "property:repairs.write": {"place": "text", "unit": "text?", "kind": "text", "what": "text"},
   "academy:courses.write": {"title": "text", "lang": "text", "lessons": "list"},
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
@@ -177,6 +181,8 @@
   "gate:passes.write": {"id": "text", "state": "text"},
   "trace:shipments.write": {"id": "text", "state": "text"},
   "property:repairs.write": {"id": "text", "state": "text"},
+  "stock:transfers.write": {"id": "text", "state": "text"},
+  "crm:tasks.write": {"id": "text", "state": "text"},
   "translation:texts.write": {"source": "text", "to": "text", "texts": "list", "characters": "whole"},
   "assistant:drafts.write": {"invoice": "text", "owed_minor": "money", "instalments": "list", "state": "text"},
   "assistant:assist.ask": {"question": "text", "parts": "list", "left_out": "list", "label": "text"},
@@ -246,6 +252,8 @@
   "storefront:deliveries.write change": {"to": "taken", "rider": "practice-rider"},
   "gate:passes.write": {"kind": "delivery", "site": "practice-gate", "label": "Order 1001", "starts": 1830000000, "until": 1830003600, "entries": 1},
   "trace:shipments.write": {"ref": "ORDER-1001", "weights_g": [1200, 800], "legs": [{"mode": "road", "carrier": "Our own", "leaves_from": "Shop", "goes_to": "Clinic", "leave": 1830000000, "arrive": 1830007200, "cost_minor": 0, "currency": "KES"}]},
+  "stock:transfers.write": {"leaves_from": "MAIN", "goes_to": "SHOP", "lines": [{"item": "practice-item", "quantity_thousandths": 2000}]},
+  "crm:tasks.write": {"deal": "practice-deal", "owner": "practice-person", "due": "2027-02-01", "text": "Sample: call about the offer"},
   "property:repairs.write": {"place": "practice-place", "kind": "plumbing", "what": "Sample: the kitchen tap drips"},
   "academy:courses.write": {"title": "Sample: fire safety", "lang": "en", "lessons": [{"title": "Get out first", "text": "Leave at once and close the door behind you.", "minutes": 3}]},
   "devices:connections.write": {"device": "sample-13", "screen": "pos.terminal"},
@@ -311,6 +319,7 @@
   "check:helpers.ask": {"shown": "practice-acts_for", "nonce": "4f0c9a7be21d5538", "to": "your.username", "act": "order", "minor": 40000, "currency": "RWF"}
  },
  "inside": {
+  "stock:transfers.write lines": {"item": "text", "quantity_thousandths": "whole"},
   "stock:reorders.draft lines": {"product": "text", "on_hand_thousandths": "whole", "order_thousandths": "whole"},
   "trace:shipments.write legs": {"mode": "text", "carrier": "text", "leaves_from": "text", "goes_to": "text", "leave": "whole", "arrive": "whole", "cost_minor": "money", "currency": "text"},
   "academy:courses.write lessons": {"title": "text", "text": "text", "minutes": "whole?"},

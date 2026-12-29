@@ -121,6 +121,7 @@
     "contacts.write",
     "partners.registrations.write",
     "partners.updates.read",
+    "tasks.read",
     "tasks.write",
     "tracking.read",
     "tracking.events"
@@ -141,6 +142,7 @@
     "stock.read",
     "holds.read",
     "holds.write",
+    "transfers.read",
     "transfers.write",
     "reorders.draft",
     "tracking.read",

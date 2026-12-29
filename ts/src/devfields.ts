@@ -75,13 +75,17 @@ const rfxListing = (f: DevFields): string | null => (f["barcode"] && !rfxBar(f["
 function rfxAsked(scope: string, r: DevRecord, now: number, after: string): DevFields {
   const f = r.fields, state = now <= r.at ? "asked" : after, more = { asked: r.id, why: null };
   if (scope === "gate:passes.write") return { id: r.id, kind: f["kind"], site: f["site"], starts: f["starts"], until: f["until"], entries: f["entries"] ?? null, used: 0, state, ...more };
+  if (scope === "stock:transfers.write") return { id: r.id, leaves_from: f["leaves_from"], goes_to: f["goes_to"], day: null, items: (f["lines"] as unknown[]).length, state, ...more };
+  if (scope === "crm:tasks.write") return { id: r.id, deal: f["deal"], due: f["due"], state, ...more };
   if (scope === "property:repairs.write") return { id: r.id, place: f["place"], state, ...more };
   return { id: r.id, ref: f["ref"], pieces: (f["weights_g"] as unknown[]).length, delivered: 0, step: state, arrive: null, early: null, late: null, problems_open: [], ...more };
 }
-function rfxAskWrong(scope: string, b: DevFields): "pass" | "shipment" | "repair" | null {
+function rfxAskWrong(scope: string, b: DevFields): "pass" | "shipment" | "repair" | "transfer" | "task" | null {
   const fits = (v: unknown, most: number): boolean => { const n = [...String(v).trim()].length; return n >= 1 && n <= most; }, n = (k: string): number => b[k] as number, e = (b["entries"] ?? null) as number | null, p = (b["promised"] ?? null) as number | null;
   if (scope === "gate:passes.write") return fits(b["label"], 60) && n("starts") >= 0 && n("starts") < n("until") && (e === null || (e >= 1 && e <= 1000)) ? null : "pass";
   if (scope === "property:repairs.write") return fits(b["what"], 1000) ? null : "repair";
+  if (scope === "stock:transfers.write") { const x = b["lines"] as { item: string; quantity_thousandths: number }[]; return fits(b["leaves_from"], 60) && fits(b["goes_to"], 60) && b["leaves_from"] !== b["goes_to"] && x.length <= 100 && x.every((y) => fits(y.item, 60) && y.quantity_thousandths > 0) ? null : "transfer"; }
+  if (scope === "crm:tasks.write") return fits(b["deal"], 60) && fits(b["owner"], 60) && fits(b["text"], 300) ? null : "task";
   const w = b["weights_g"] as unknown[], l = b["legs"] as { leave: number; arrive: number; cost_minor: number }[];
   return fits(b["ref"], 60) && w.length >= 1 && w.length <= 500 && w.every((x) => rfxWhole(x) && (x as number) > 0) && l.length >= 1 && l.length <= 50 && (p === null || p >= 0) && l.every((x, i) => x.leave >= 0 && x.arrive > x.leave && x.cost_minor >= 0 && (i === 0 || x.leave >= l[i - 1]!.arrive)) ? null : "shipment";
 }
@@ -92,7 +96,7 @@ function rfxJob(state: string, b: DevFields, now: number): string | null {
   if (to === "on_the_way" && !b["rider"]) return "rider"; if (to === "delivered" && !b["code"]) return "code"; if (eta !== null && !(now < eta && eta <= now + J.longest_eta_days * RFX_DAY)) return "eta";
   return (b["rider"] ?? null) !== null && b["rider"] !== J.practice.rider ? "rider" : to === "delivered" && b["code"] !== J.practice.code ? "wrong" : null;
 }
-const RFX_ASKS = ["gate:passes.write", "trace:shipments.write", "property:repairs.write"];
+const RFX_ASKS = ["gate:passes.write", "trace:shipments.write", "property:repairs.write", "stock:transfers.write", "crm:tasks.write"];
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
   "devices.connections": (_p, r) => ({ state: r.fields["state"] ?? "connected" }), "ops.apps": (p, r) => { const x = rfxOwnApps(p), a = x.app(r.id); return a ? stAppShown(x, a) : {}; }, "ops.records": (p, r) => { const x = rfxOwnApps(p), y = x.rows.find((z) => z.id === r.id); return y ? stRowShown(x, y) : {}; },
   "pos.orders": (p, r, now) => {
@@ -104,6 +108,7 @@ const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevF
   "rewards.points": (_, r) => ({ points: rfxPoints(r.fields), vouchers: 0 }),
   "exchange.requests": (_, r, now) => { const until = r.at + (rfxInt(r.fields["days"]) || 1) * RFX_DAY; return { state: r.fields["state"] || (now >= until ? "ended" : "open"), until }; },
   "storefront.deliveries": (_, r) => ({ state: r.fields["state"] || "offered", ready: true }),
+  "stock.transfers": (_, r, now) => rfxAsked("stock:transfers.write", r, now, "shipped"), "crm.tasks": (_, r, now) => rfxAsked("crm:tasks.write", r, now, "open"),
   "gate.passes": (_, r, now) => rfxAsked("gate:passes.write", r, now, "open"), "trace.shipments": (_, r, now) => rfxAsked("trace:shipments.write", r, now, "waiting"), "property.repairs": (_, r, now) => rfxAsked("property:repairs.write", r, now, "received"),
   "academy.courses": (_, r) => ({ state: "draft", version: 0, langs: [r.fields["lang"]], lessons: (r.fields["lessons"] as unknown[]).length }),
   "check.checks": (_, r, now) => ({ service: "lynkcheck", kind: r.fields["question"] || r.fields["flow"] || "", result: now <= r.at ? "waiting" : RFX.person_practice[(r.fields["person"] as string) || ""] ?? "waiting", reasons: [] }),

@@ -32,6 +32,8 @@ def ask_problem(scope, b):
     short = lambda v, most: 1 <= len(v.strip()) <= most
     if scope == "gate:passes.write": return None if short(b["label"], 60) and 0 <= b["starts"] < b["until"] and (b.get("entries") is None or 1 <= b["entries"] <= 1000) else "pass"
     if scope == "property:repairs.write": return None if short(b["what"], 1000) else "repair"
+    if scope == "stock:transfers.write": return None if short(b["leaves_from"], 60) and short(b["goes_to"], 60) and b["leaves_from"] != b["goes_to"] and len(b["lines"]) <= 100 and all(short(l["item"], 60) and l["quantity_thousandths"] > 0 for l in b["lines"]) else "transfer"
+    if scope == "crm:tasks.write": return None if short(b["deal"], 60) and short(b["owner"], 60) and short(b["text"], 300) else "task"
     w, legs = b["weights_g"], b["legs"]
     ok = short(b["ref"], 60) and 1 <= len(w) <= 500 and all(isinstance(x, int) and not isinstance(x, bool) and x > 0 for x in w) and 1 <= len(legs) <= 50 and (b.get("promised") is None or b["promised"] >= 0)
     return None if ok and all(l["arrive"] > l["leave"] >= 0 and l["cost_minor"] >= 0 and (i == 0 or l["leave"] >= legs[i - 1]["arrive"]) for i, l in enumerate(legs)) else "shipment"
@@ -42,6 +44,8 @@ def asked_row(scope, i, b, state, why=None):
     more = {"asked": i, "why": why}
     if scope == "gate:passes.write": return {"id": i, "kind": b["kind"], "site": b["site"], "starts": b["starts"], "until": b["until"], "entries": b.get("entries"), "used": 0, "state": state, **more}
     if scope == "property:repairs.write": return {"id": i, "place": b["place"], "state": state, **more}
+    if scope == "stock:transfers.write": return {"id": i, "leaves_from": b["leaves_from"], "goes_to": b["goes_to"], "day": None, "items": len(b["lines"]), "state": state, **more}
+    if scope == "crm:tasks.write": return {"id": i, "deal": b["deal"], "due": b["due"], "state": state, **more}
     return {"id": i, "ref": b["ref"], "pieces": len(b["weights_g"]), "delivered": 0, "step": state, "arrive": None, "early": None, "late": None, "problems_open": [], **more}
 
 

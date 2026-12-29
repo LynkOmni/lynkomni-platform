@@ -324,8 +324,8 @@ func apis(c *Client) Apis {
 		Pos:         PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "lgmc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
 		Accounting:  AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
 		Invoicing:   InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
-		Crm:         CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
-		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "m")},
+		Crm:         CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "lgm")},
+		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "lgm"), Reorders: r("stock", "reorders", "m")},
 		Rewards:     RewardsAPI{Points: r("rewards", "points", "lgmc")},
 		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
 		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
@@ -371,6 +371,10 @@ func apis(c *Client) Apis {
 	}
 }
 
+type StockTransfersLinesNew struct {
+	Item                string `json:"item"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+}
 type StockReordersLinesNew struct {
 	Product           string `json:"product"`
 	OnHandThousandths int64  `json:"on_hand_thousandths"`
@@ -1339,6 +1343,24 @@ type RecoveryRetries struct {
 	NextAt      *int64 `json:"next_at,omitempty"`
 	OpenedAt    int64  `json:"opened_at"`
 }
+type StockTransfers struct {
+	Id         string  `json:"id"`
+	LeavesFrom string  `json:"leaves_from"`
+	GoesTo     string  `json:"goes_to"`
+	Day        *string `json:"day,omitempty"`
+	Items      int64   `json:"items"`
+	State      string  `json:"state"`
+	Asked      *string `json:"asked,omitempty"`
+	Why        *string `json:"why,omitempty"`
+}
+type CrmTasks struct {
+	Id    string  `json:"id"`
+	Deal  string  `json:"deal"`
+	Due   string  `json:"due"`
+	State string  `json:"state"`
+	Asked *string `json:"asked,omitempty"`
+	Why   *string `json:"why,omitempty"`
+}
 type PropertyRepairs struct {
 	Id    string  `json:"id"`
 	Place string  `json:"place"`
@@ -1370,6 +1392,17 @@ type TraceShipmentsNew struct {
 	WeightsG []any                   `json:"weights_g"`
 	Legs     []TraceShipmentsLegsNew `json:"legs"`
 	Promised *int64                  `json:"promised,omitempty"`
+}
+type StockTransfersNew struct {
+	LeavesFrom string                   `json:"leaves_from"`
+	GoesTo     string                   `json:"goes_to"`
+	Lines      []StockTransfersLinesNew `json:"lines"`
+}
+type CrmTasksNew struct {
+	Deal  string `json:"deal"`
+	Owner string `json:"owner"`
+	Due   string `json:"due"`
+	Text  string `json:"text"`
 }
 type PropertyRepairsNew struct {
 	Place string  `json:"place"`

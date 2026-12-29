@@ -3211,6 +3211,128 @@
    }
   },
   "/v1/crm/tasks": {
+   "get": {
+    "operationId": "crm_tasks_list",
+    "tags": [
+     "LynkCRM"
+    ],
+    "security": [
+     {
+      "key": [
+       "crm:tasks.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "deal": {
+              "type": "string"
+             },
+             "due": {
+              "type": "string",
+              "format": "date"
+             },
+             "state": {
+              "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "deal",
+             "due",
+             "state",
+             "asked",
+             "why"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
    "post": {
     "operationId": "crm_tasks_make",
     "tags": [
@@ -3257,17 +3379,28 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "deal": {
+          "type": "string"
+         },
+         "owner": {
+          "type": "string"
+         },
+         "due": {
+          "type": "string",
+          "format": "date"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "deal",
+         "owner",
+         "due",
+         "text"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -3290,15 +3423,15 @@
    }
   },
   "/v1/crm/tasks/{record}": {
-   "patch": {
-    "operationId": "crm_tasks_change",
+   "get": {
+    "operationId": "crm_tasks_get",
     "tags": [
      "LynkCRM"
     ],
     "security": [
      {
       "key": [
-       "crm:tasks.write"
+       "crm:tasks.read"
       ]
      }
     ],
@@ -3307,6 +3440,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -3329,34 +3476,48 @@
       }
      }
     ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
     "responses": {
      "200": {
       "description": "OK",
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "deal": {
+           "type": "string"
+          },
+          "due": {
+           "type": "string",
+           "format": "date"
+          },
+          "state": {
+           "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "deal",
+          "due",
+          "state",
+          "asked",
+          "why"
+         ]
         }
        }
       }
@@ -3944,6 +4105,139 @@
    }
   },
   "/v1/stock/transfers": {
+   "get": {
+    "operationId": "stock_transfers_list",
+    "tags": [
+     "LynkStock"
+    ],
+    "security": [
+     {
+      "key": [
+       "stock:transfers.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "leaves_from": {
+              "type": "string"
+             },
+             "goes_to": {
+              "type": "string"
+             },
+             "day": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "items": {
+              "type": "integer"
+             },
+             "state": {
+              "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "leaves_from",
+             "goes_to",
+             "day",
+             "items",
+             "state",
+             "asked",
+             "why"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
    "post": {
     "operationId": "stock_transfers_make",
     "tags": [
@@ -3990,17 +4284,39 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "leaves_from": {
+          "type": "string"
+         },
+         "goes_to": {
+          "type": "string"
+         },
+         "lines": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "item": {
+             "type": "string"
+            },
+            "quantity_thousandths": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "item",
+            "quantity_thousandths"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "leaves_from",
+         "goes_to",
+         "lines"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4023,15 +4339,15 @@
    }
   },
   "/v1/stock/transfers/{record}": {
-   "patch": {
-    "operationId": "stock_transfers_change",
+   "get": {
+    "operationId": "stock_transfers_get",
     "tags": [
      "LynkStock"
     ],
     "security": [
      {
       "key": [
-       "stock:transfers.write"
+       "stock:transfers.read"
       ]
      }
     ],
@@ -4040,6 +4356,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -4062,34 +4392,59 @@
       }
      }
     ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
     "responses": {
      "200": {
       "description": "OK",
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "leaves_from": {
+           "type": "string"
+          },
+          "goes_to": {
+           "type": "string"
+          },
+          "day": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "items": {
+           "type": "integer"
+          },
+          "state": {
+           "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "leaves_from",
+          "goes_to",
+          "day",
+          "items",
+          "state",
+          "asked",
+          "why"
+         ]
         }
        }
       }

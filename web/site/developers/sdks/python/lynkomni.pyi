@@ -2,6 +2,9 @@
 from typing import Any, Generic, Iterator, Literal, NotRequired, Sequence, TypedDict, TypeVar
 import os
 
+class StockTransfersLinesNew(TypedDict):
+    item: str
+    quantity_thousandths: int
 class StockReordersLinesNew(TypedDict):
     product: str
     on_hand_thousandths: int
@@ -855,6 +858,22 @@ class RecoveryRetries(TypedDict):
     tries: int
     next_at: int | None
     opened_at: int
+class StockTransfers(TypedDict):
+    id: str
+    leaves_from: str
+    goes_to: str
+    day: str | None
+    items: int
+    state: str
+    asked: str | None
+    why: str | None
+class CrmTasks(TypedDict):
+    id: str
+    deal: str
+    due: str
+    state: str
+    asked: str | None
+    why: str | None
 class PropertyRepairs(TypedDict):
     id: str
     place: str
@@ -883,6 +902,15 @@ class TraceShipmentsNew(TypedDict):
     weights_g: list[Any]
     legs: list[TraceShipmentsLegsNew]
     promised: NotRequired[int | None]
+class StockTransfersNew(TypedDict):
+    leaves_from: str
+    goes_to: str
+    lines: list[StockTransfersLinesNew]
+class CrmTasksNew(TypedDict):
+    deal: str
+    owner: str
+    due: str
+    text: str
 class PropertyRepairsNew(TypedDict):
     place: str
     unit: NotRequired[str | None]
@@ -1241,8 +1269,10 @@ class _CrmPartnersUpdates:
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
     def get(self, id: str, **query: Any) -> dict[str, Any]: ...
 class _CrmTasks:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[CrmTasks]: ...
+    def each(self, **query: Any) -> Iterator[CrmTasks]: ...
+    def get(self, id: str, **query: Any) -> CrmTasks: ...
+    def make(self, fields: CrmTasksNew, repeat_key: str | None = None) -> CrmTasks: ...
 class _Crm:
     contacts: _CrmContacts
     partners_registrations: _CrmPartnersRegistrations
@@ -1259,8 +1289,10 @@ class _StockHolds:
     def make(self, fields: StockHoldsNew, repeat_key: str | None = None) -> StockHolds: ...
     def change(self, id: str, fields: StockHoldsChange, repeat_key: str | None = None) -> StockHolds: ...
 class _StockTransfers:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[StockTransfers]: ...
+    def each(self, **query: Any) -> Iterator[StockTransfers]: ...
+    def get(self, id: str, **query: Any) -> StockTransfers: ...
+    def make(self, fields: StockTransfersNew, repeat_key: str | None = None) -> StockTransfers: ...
 class _StockReorders:
     def make(self, fields: StockReordersNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Stock:

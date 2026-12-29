@@ -4,6 +4,7 @@
 import type { LiveAir } from "./airlive.js";
 import type { LiveCameraAlarms } from "./camalarmlive.js";
 import type { LiveCameras } from "./camlive.js";
+import type { LiveDealRoom } from "./dealroomlive.js";
 import type { LiveGate } from "./gatelive.js";
 import type { LiveGrow } from "./growlive.js";
 import type { LiveGuard } from "./guardlive.js";
@@ -14,6 +15,7 @@ import type { LiveFees } from "./schoolfees.js";
 import type { LiveTimetable } from "./schooltime.js";
 import type { LiveSea } from "./sealive.js";
 import type { LiveSentry } from "./sentrylive.js";
+import type { LiveStock } from "./stocklive.js";
 import type { LiveTrace } from "./tracelive.js";
 
 export type DrRow = Record<string, unknown> & { id: string };
@@ -21,6 +23,9 @@ export type DrRows = Record<string, DrRow[]>;
 export const DR_LEAST = 5;
 const few = (n: number): number | null => (n > 0 && n < DR_LEAST ? null : n);
 
+/** Transfers between warehouses, never what they cost; and the tasks of deals, never what they say or whose they are. */
+export const drStock = (S: LiveStock): DrRows => ({ "stock:transfers.read": S.transfers.map((t) => ({ id: t.no, leaves_from: t.from, goes_to: t.to, day: t.day, items: t.lines.length, state: t.state })) });
+export const drDeals = (D: LiveDealRoom): DrRows => ({ "crm:tasks.read": D.tasks.map((t) => ({ id: t.id, deal: t.deal, due: t.due, state: t.done === null ? "open" : "done" })) });
 export const drLand = (M: LiveMotion): DrRows => {
   const units = M.units.filter((u) => u.kind !== "person");
   return { "motion-land:units.read": units.map((u) => { const s = M.statusFor(u.id)!; return { id: u.id, name: u.name, kind: u.kind, given_out: s.given, service: s.service, unsafe: s.unsafe }; }),

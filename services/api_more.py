@@ -169,7 +169,7 @@ def register(p, reads, writes):
     reads("exchange:requests.read", lambda m, q: [y for y in (request(i, x) for i, x in xc._mine(xc.asks, m)) if q.get("state") in (None, y["state"])]); writes("exchange:requests.write", ask_for, stop_asking)
 
     # ---- the services whose records live on the business's own devices (catalog/device-records.v1.json): filtered by any plain field, ?state=open
-    from_ask = {"gate:passes.read": "gate:passes.write", "trace:shipments.read": "trace:shipments.write"}; dr = p.device_records
+    from_ask = {"gate:passes.read": "gate:passes.write", "trace:shipments.read": "trace:shipments.write", "stock:transfers.read": "stock:transfers.write", "crm:tasks.read": "crm:tasks.write"}; dr = p.device_records
     def listed(m, scope): l = dr.all(m, scope); return dr.with_asks(m, l, from_ask[scope]) if scope in from_ask else l
     def put(scope): return lambda m, b: {"id": dr.ask(m, scope, b), "state": "asked"}
     for scope in DR.REG["asks"]["scopes"]: writes(scope, put(scope))

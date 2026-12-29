@@ -7,6 +7,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | stock:stock.read | Reads only |
 | stock:holds.read | Reads only |
 | stock:holds.write | Makes changes |
+| stock:transfers.read | Reads only |
 | stock:transfers.write | Makes changes |
 | stock:reorders.draft | Makes changes |
 | stock:tracking.read | Reads only |
@@ -22,8 +23,9 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/stock/holds/{record} | stock:holds.read |
 | POST /v1/stock/holds | stock:holds.write |
 | PATCH /v1/stock/holds/{record} | stock:holds.write |
+| GET /v1/stock/transfers | stock:transfers.read |
+| GET /v1/stock/transfers/{record} | stock:transfers.read |
 | POST /v1/stock/transfers | stock:transfers.write |
-| PATCH /v1/stock/transfers/{record} | stock:transfers.write |
 | POST /v1/stock/reorders | stock:reorders.draft |
 
 ```
@@ -82,6 +84,34 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
 | product | text | No |
 | quantity_thousandths | whole | No |
 | order | text | No |
+
+## stock:transfers.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| leaves_from | text | No |
+| goes_to | text | No |
+| day | day | Yes |
+| items | whole | No |
+| state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## stock:transfers.write
+
+| Field | Type | Optional |
+|---|---|---|
+| leaves_from | text | No |
+| goes_to | text | No |
+| lines | list | No |
+
+## stock:transfers.write lines
+
+| Field | Type | Optional |
+|---|---|---|
+| item | text | No |
+| quantity_thousandths | whole | No |
 
 ## stock:reorders.draft
 

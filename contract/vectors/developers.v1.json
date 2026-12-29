@@ -167,12 +167,14 @@
   "crm:contacts.write": true,
   "crm:partners.registrations.write": true,
   "crm:partners.updates.read": false,
+  "crm:tasks.read": false,
   "crm:tasks.write": true,
   "crm:tracking.read": false,
   "crm:tracking.events": false,
   "stock:stock.read": false,
   "stock:holds.read": false,
   "stock:holds.write": true,
+  "stock:transfers.read": false,
   "stock:transfers.write": true,
   "stock:reorders.draft": true,
   "stock:tracking.read": false,
@@ -602,12 +604,14 @@
    "crm:contacts.write": "crm.contacts",
    "crm:partners.registrations.write": "crm.partners.registrations",
    "crm:partners.updates.read": "crm.partners.updates",
+   "crm:tasks.read": "crm.tasks",
    "crm:tasks.write": "crm.tasks",
    "crm:tracking.read": null,
    "crm:tracking.events": null,
    "stock:stock.read": "stock.stock",
    "stock:holds.read": "stock.holds",
    "stock:holds.write": "stock.holds",
+   "stock:transfers.read": "stock.transfers",
    "stock:transfers.write": "stock.transfers",
    "stock:reorders.draft": "stock.reorders",
    "stock:tracking.read": null,
@@ -3783,6 +3787,36 @@
    },
    {
     "args": [
+     "stock:transfers.write",
+     {
+      "leaves_from": "MAIN",
+      "goes_to": "SHOP",
+      "lines": [
+       {
+        "item": "practice-item",
+        "quantity_thousandths": 2000
+       }
+      ]
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "crm:tasks.write",
+     {
+      "deal": "practice-deal",
+      "owner": "practice-person",
+      "due": "2027-02-01",
+      "text": "Sample: call about the offer"
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "property:repairs.write",
      {
       "place": "practice-place",
@@ -4868,6 +4902,36 @@
     }
    },
    {
+    "scope": "stock:transfers.write",
+    "body": {
+     "leaves_from": "MAIN",
+     "goes_to": "SHOP",
+     "lines": [
+      {
+       "item": "practice-item",
+       "quantity_thousandths": 2000
+      }
+     ]
+    },
+    "answer": {
+     "id": "sample-19",
+     "state": "asked"
+    }
+   },
+   {
+    "scope": "crm:tasks.write",
+    "body": {
+     "deal": "practice-deal",
+     "owner": "practice-person",
+     "due": "2027-02-01",
+     "text": "Sample: call about the offer"
+    },
+    "answer": {
+     "id": "sample-20",
+     "state": "asked"
+    }
+   },
+   {
     "scope": "property:repairs.write",
     "body": {
      "place": "practice-place",
@@ -4875,7 +4939,7 @@
      "what": "Sample: the kitchen tap drips"
     },
     "answer": {
-     "id": "sample-19",
+     "id": "sample-21",
      "state": "asked"
     }
    },
@@ -4893,7 +4957,7 @@
      ]
     },
     "answer": {
-     "id": "sample-20",
+     "id": "sample-22",
      "title": "Sample: fire safety",
      "state": "draft",
      "version": 0,
@@ -4910,7 +4974,7 @@
      "screen": "pos.terminal"
     },
     "answer": {
-     "id": "sample-21",
+     "id": "sample-23",
      "device": "sample-13",
      "screen": "pos.terminal",
      "state": "connected"
@@ -4928,7 +4992,7 @@
      ]
     },
     "answer": {
-     "id": "sample-22",
+     "id": "sample-24",
      "number": "P2",
      "customer": "sample-4",
      "state": "issued",
@@ -4951,7 +5015,7 @@
      "reason": "One came back"
     },
     "answer": {
-     "id": "sample-23",
+     "id": "sample-25",
      "invoice": "sample-7",
      "owed_minor": 8500
     }
@@ -4965,7 +5029,7 @@
      ]
     },
     "answer": {
-     "id": "sample-24",
+     "id": "sample-26",
      "kind": "customer",
      "tags": [
       "sample"
@@ -4991,7 +5055,7 @@
      ]
     },
     "answer": {
-     "id": "sample-25",
+     "id": "sample-27",
      "state": "awaiting_approval"
     }
    },
@@ -5004,7 +5068,7 @@
      "data": "U2FtcGxlIHJlY2VpcHQ="
     },
     "answer": {
-     "id": "sample-26",
+     "id": "sample-28",
      "kind": "receipt",
      "type": "text",
      "record_kind": "invoice",
@@ -5025,7 +5089,7 @@
      "last_day": "2027-03-01"
     },
     "answer": {
-     "id": "sample-27",
+     "id": "sample-29",
      "staff": "sample-9",
      "kind": "annual",
      "half_days": 2,
@@ -5040,7 +5104,7 @@
      "name": "Sample project"
     },
     "answer": {
-     "id": "sample-28",
+     "id": "sample-30",
      "name": "Sample project",
      "method": "list",
      "added": null,
@@ -5055,7 +5119,7 @@
      "title": "Sample task"
     },
     "answer": {
-     "id": "sample-29",
+     "id": "sample-31",
      "project": "sample-8",
      "title": "Sample task",
      "state": "todo",
@@ -5072,7 +5136,7 @@
      "amount_minor": 2500
     },
     "answer": {
-     "id": "sample-30",
+     "id": "sample-32",
      "kind": "pay_link",
      "currency": "KES",
      "total_minor": 2500,
@@ -5081,7 +5145,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-30"
+     "url": "https://pay.lynkomni.com/link#practice-sample-32"
     }
    },
    {
@@ -5095,7 +5159,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-31",
+     "id": "sample-33",
      "kind": "shop",
      "name": "Corner shop",
      "latitude_udeg": -1286389,
@@ -5132,7 +5196,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-32",
+     "id": "sample-34",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5165,12 +5229,12 @@
      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
     },
     "answer": {
-     "id": "sample-33",
+     "id": "sample-35",
      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
      "issuer": "@practice",
      "state": "valid",
      "made_at": 1800000060,
-     "code": "PRACTICE-sample-33"
+     "code": "PRACTICE-sample-35"
     }
    },
    {
@@ -5180,8 +5244,8 @@
      "weight_g": 12500
     },
     "answer": {
-     "id": "sample-34",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-34",
+     "id": "sample-36",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-36",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -5199,7 +5263,7 @@
      "text": "Where is my order?"
     },
     "answer": {
-     "id": "sample-35",
+     "id": "sample-37",
      "state": "",
      "kind": null,
      "team": "",
@@ -5230,7 +5294,7 @@
      "live": true
     },
     "answer": {
-     "id": "sample-36",
+     "id": "sample-38",
      "title": {
       "en": "Returns"
      },
@@ -5250,7 +5314,7 @@
      "text": "Where is my order?"
     },
     "answer": {
-     "id": "sample-37",
+     "id": "sample-39",
      "channel": "chat",
      "lang": "en",
      "state": "new",
@@ -5274,7 +5338,7 @@
      "text": "Your order leaves today."
     },
     "answer": {
-     "id": "sample-38",
+     "id": "sample-40",
      "conversation": "sample-10",
      "answered": 1,
      "hidden": []
@@ -5287,7 +5351,7 @@
      "status": "away"
     },
     "answer": {
-     "id": "sample-39",
+     "id": "sample-41",
      "status": "away",
      "custom": null,
      "load": 0,
@@ -5318,7 +5382,7 @@
      }
     },
     "answer": {
-     "id": "sample-41",
+     "id": "sample-43",
      "app": "sample-11",
      "table": "jobs",
      "number": 1,
@@ -5343,7 +5407,7 @@
      "on_hand_thousandths": 40000
     },
     "answer": {
-     "id": "sample-42",
+     "id": "sample-44",
      "name": "Sample coffee 250 g",
      "text": null,
      "category": "pantry",
@@ -5369,7 +5433,7 @@
      "role": "cashier"
     },
     "answer": {
-     "id": "sample-43",
+     "id": "sample-45",
      "kind": "part_time",
      "role": "cashier",
      "start_date": "2027-01-15",
@@ -5385,7 +5449,7 @@
      "due_day": "2027-02-01"
     },
     "answer": {
-     "id": "sample-44",
+     "id": "sample-46",
      "what": "document_request",
      "state": "asked",
      "document": null,
@@ -5403,7 +5467,7 @@
      "unit": "pack"
     },
     "answer": {
-     "id": "sample-45",
+     "id": "sample-47",
      "name": "Sample rice 1 kg",
      "unit": "pack",
      "price_minor": 1800,
@@ -5432,7 +5496,7 @@
      ]
     },
     "answer": {
-     "id": "sample-46",
+     "id": "sample-48",
      "channel": "Sample Eats",
      "number": "A-1001",
      "state": "placed",
@@ -5545,7 +5609,7 @@
     },
     "answer": {
      "survey": "practice",
-     "code": "PRACTICE-sample-50"
+     "code": "PRACTICE-sample-52"
     }
    },
    {
@@ -5556,7 +5620,7 @@
      "order": "web-1001"
     },
     "answer": {
-     "id": "sample-51",
+     "id": "sample-53",
      "product": "sample-1",
      "quantity_thousandths": 2000,
      "order": "web-1001",
@@ -5572,7 +5636,7 @@
      "contact": "person@example.com"
     },
     "answer": {
-     "id": "sample-52",
+     "id": "sample-54",
      "number": "",
      "section": "GEN",
      "state": "asked",
@@ -5592,7 +5656,7 @@
      ]
     },
     "answer": {
-     "id": "sample-53",
+     "id": "sample-55",
      "kind": "resolution",
      "state": "set_up"
     }
@@ -5605,7 +5669,7 @@
      "total_minor": 2500
     },
     "answer": {
-     "id": "sample-54",
+     "id": "sample-56",
      "points": 25,
      "added": 25,
      "voucher": null
@@ -5618,11 +5682,11 @@
      "country": "RW"
     },
     "answer": {
-     "id": "sample-55",
+     "id": "sample-57",
      "kind": "adult",
      "result": "waiting",
-     "code": "PRACTICE-sample-55",
-     "url": "https://account.lynkomni.com/checks#practice-sample-55",
+     "code": "PRACTICE-sample-57",
+     "url": "https://account.lynkomni.com/checks#practice-sample-57",
      "until": 1800000660
     }
    },
@@ -5634,7 +5698,7 @@
      "amount_minor": 10000
     },
     "answer": {
-     "id": "sample-56",
+     "id": "sample-58",
      "from_currency": "USD",
      "to_currency": "EUR",
      "amount_minor": 10000,
@@ -5652,12 +5716,12 @@
      "days": 7
     },
     "answer": {
-     "id": "sample-57",
+     "id": "sample-59",
      "state": "open",
      "amount_minor": 25000,
      "currency": "EUR",
      "until": 1800604860,
-     "url": "https://lynkomni.com/exchange#practice-sample-57"
+     "url": "https://lynkomni.com/exchange#practice-sample-59"
     }
    },
    {
@@ -5669,14 +5733,14 @@
      "customer": "Practice person"
     },
     "answer": {
-     "id": "sample-58",
+     "id": "sample-60",
      "state": "confirmed",
      "service": "sample-16",
      "start": 1800252000,
      "total_minor": 5000,
      "currency": "KES",
      "until": null,
-     "code": "PRACTICE-sample-58",
+     "code": "PRACTICE-sample-60",
      "url": null
     }
    },
@@ -5687,7 +5751,7 @@
      "up_to_thousandths": 60000
     },
     "answer": {
-     "id": "sample-59",
+     "id": "sample-61",
      "state": "draft",
      "lines": [
       {
@@ -5748,7 +5812,7 @@
      "due_days": 7
     },
     "answer": {
-     "id": "sample-61",
+     "id": "sample-63",
      "number": "P3",
      "customer": "sample-4",
      "state": "issued",
@@ -5849,7 +5913,7 @@
      "kind": "donation"
     },
     "answer": {
-     "id": "sample-62",
+     "id": "sample-64",
      "kind": "donation",
      "currency": "KES",
      "total_minor": null,
@@ -5858,7 +5922,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-62"
+     "url": "https://pay.lynkomni.com/link#practice-sample-64"
     }
    },
    {
@@ -5909,7 +5973,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-63",
+     "id": "sample-65",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -6071,7 +6135,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-64",
+     "id": "sample-66",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -6249,7 +6313,7 @@
      "currency": null
     },
     "answer": {
-     "id": "sample-65",
+     "id": "sample-67",
      "kind": "no_go",
      "name": "Town centre",
      "points": [
@@ -6365,7 +6429,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-66",
+     "id": "sample-68",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -6418,7 +6482,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-67",
+     "id": "sample-69",
      "kind": "shop",
      "name": "Corner shop",
      "latitude_udeg": -1286389,
@@ -6454,7 +6518,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-68",
+     "id": "sample-70",
      "kind": "shop",
      "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
      "latitude_udeg": -1286389,
@@ -6470,12 +6534,12 @@
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
     },
     "answer": {
-     "id": "sample-69",
+     "id": "sample-71",
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "issuer": "@practice",
      "state": "valid",
      "made_at": 1800000060,
-     "code": "PRACTICE-sample-69"
+     "code": "PRACTICE-sample-71"
     }
    },
    {
@@ -6697,7 +6761,7 @@
      "entries": 1
     },
     "answer": {
-     "id": "sample-70",
+     "id": "sample-72",
      "state": "asked"
     }
    },
@@ -6772,7 +6836,7 @@
      "entries": null
     },
     "answer": {
-     "id": "sample-71",
+     "id": "sample-73",
      "state": "asked"
     }
    },
@@ -6787,7 +6851,7 @@
      "entries": 1
     },
     "answer": {
-     "id": "sample-72",
+     "id": "sample-74",
      "state": "asked"
     }
    },
@@ -6814,7 +6878,7 @@
      "what": "Sample: the kitchen tap drips"
     },
     "answer": {
-     "id": "sample-73",
+     "id": "sample-75",
      "state": "asked"
     }
    },
@@ -6851,7 +6915,7 @@
      "unit": "u1"
     },
     "answer": {
-     "id": "sample-74",
+     "id": "sample-76",
      "state": "asked"
     }
    },
@@ -6877,7 +6941,7 @@
      ]
     },
     "answer": {
-     "id": "sample-75",
+     "id": "sample-77",
      "state": "asked"
     }
    },
@@ -7107,7 +7171,7 @@
      "promised": 5
     },
     "answer": {
-     "id": "sample-76",
+     "id": "sample-78",
      "state": "asked"
     }
    },
@@ -8046,7 +8110,7 @@
      ]
     },
     "answer": {
-     "id": "sample-77",
+     "id": "sample-79",
      "title": "Sample: fire safety",
      "state": "draft",
      "version": 0,
@@ -8111,11 +8175,11 @@
      "purpose": "Job"
     },
     "answer": {
-     "id": "sample-78",
+     "id": "sample-80",
      "kind": "Staff",
      "result": "waiting",
      "code": null,
-     "url": "https://account.lynkomni.com/checks#practice-sample-78",
+     "url": "https://account.lynkomni.com/checks#practice-sample-80",
      "until": null
     }
    },
@@ -8128,11 +8192,11 @@
      "purpose": "Job"
     },
     "answer": {
-     "id": "sample-79",
+     "id": "sample-81",
      "kind": "Staff",
      "result": "waiting",
      "code": null,
-     "url": "https://account.lynkomni.com/checks#practice-sample-79",
+     "url": "https://account.lynkomni.com/checks#practice-sample-81",
      "until": null
     }
    },
@@ -8236,8 +8300,8 @@
      "weight_g": 5
     },
     "answer": {
-     "id": "sample-84",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-84",
+     "id": "sample-86",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-86",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -8276,8 +8340,8 @@
      "cold_high_tenths": 80
     },
     "answer": {
-     "id": "sample-85",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-85",
+     "id": "sample-87",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-87",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -8322,7 +8386,7 @@
      "barcode": "5901234123457"
     },
     "answer": {
-     "id": "sample-86",
+     "id": "sample-88",
      "name": "Sample coffee 250 g",
      "text": null,
      "category": "pantry",
@@ -8412,7 +8476,7 @@
      ]
     },
     "answer": {
-     "id": "sample-87",
+     "id": "sample-89",
      "name": "Sample coffee 250 g",
      "text": null,
      "category": "pantry",
@@ -8544,7 +8608,7 @@
      ]
     },
     "answer": {
-     "id": "sample-88",
+     "id": "sample-90",
      "kind": "resolution",
      "state": "set_up"
     }
@@ -8594,7 +8658,7 @@
      "language": "fr"
     },
     "answer": {
-     "id": "sample-89",
+     "id": "sample-91",
      "number": "",
      "section": "GEN",
      "state": "asked",
@@ -8674,7 +8738,7 @@
      "barcode": "5000-A"
     },
     "answer": {
-     "id": "sample-90",
+     "id": "sample-92",
      "name": "Sample rice 1 kg",
      "unit": "pack",
      "price_minor": 1800,
@@ -8722,7 +8786,7 @@
      "sku": "A.1_b"
     },
     "answer": {
-     "id": "sample-91",
+     "id": "sample-93",
      "name": "Sample rice 1 kg",
      "unit": "pack",
      "price_minor": 1800,
@@ -8743,7 +8807,7 @@
      "unit": "barrel"
     },
     "answer": {
-     "id": "sample-92",
+     "id": "sample-94",
      "name": "Sample rice 1 kg",
      "unit": "barrel",
      "price_minor": 1800,
@@ -8800,7 +8864,7 @@
      "order": "web-1001"
     },
     "answer": {
-     "id": "sample-93",
+     "id": "sample-95",
      "product": "sample-1",
      "quantity_thousandths": 38000,
      "order": "web-1001",
@@ -8861,7 +8925,7 @@
      ]
     },
     "answer": {
-     "id": "sample-94",
+     "id": "sample-96",
      "channel": "Sample Eats",
      "number": "A-2",
      "state": "placed",
@@ -9528,7 +9592,7 @@
      ]
     },
     "answer": {
-     "id": "sample-95",
+     "id": "sample-97",
      "channel": "Sample Eats",
      "number": "A-7",
      "state": "placed",
@@ -9568,7 +9632,7 @@
      ]
     },
     "answer": {
-     "id": "sample-96",
+     "id": "sample-98",
      "channel": "Other",
      "number": "A-1001",
      "state": "placed",
@@ -9873,13 +9937,77 @@
     ]
    },
    {
+    "scope": "stock:transfers.write",
+    "body": {
+     "leaves_from": "A",
+     "goes_to": "B",
+     "lines": [
+      {
+       "item": "a",
+       "quantity_thousandths": 1
+      }
+     ]
+    },
+    "answer": {
+     "id": "sample-100",
+     "state": "asked"
+    }
+   },
+   {
+    "scope": "stock:transfers.write",
+    "body": {
+     "leaves_from": "A",
+     "goes_to": "A",
+     "lines": [
+      {
+       "item": "a",
+       "quantity_thousandths": 1
+      }
+     ]
+    },
+    "refused": [
+     422,
+     "a transfer names two different warehouses and 1 to 100 items, each with a whole quantity above nothing"
+    ]
+   },
+   {
+    "scope": "stock:transfers.write",
+    "body": {
+     "leaves_from": "A",
+     "goes_to": "B",
+     "lines": [
+      {
+       "item": "a",
+       "quantity_thousandths": 0
+      }
+     ]
+    },
+    "refused": [
+     422,
+     "a transfer names two different warehouses and 1 to 100 items, each with a whole quantity above nothing"
+    ]
+   },
+   {
+    "scope": "crm:tasks.write",
+    "body": {
+     "deal": "d",
+     "owner": " ",
+     "due": "2027-02-01",
+     "text": "x"
+    },
+    "refused": [
+     422,
+     "a task names a deal and who does it, says in 1 to 300 characters what to do, and has a day"
+    ]
+   },
+   {
     "scope": "stock:reorders.draft",
     "body": {
      "at_or_below_thousandths": 0,
      "up_to_thousandths": 5000
     },
     "answer": {
-     "id": "sample-98",
+     "id": "sample-101",
      "state": "draft",
      "lines": []
     }
@@ -9913,7 +10041,7 @@
      "up_to_thousandths": 2000000000
     },
     "answer": {
-     "id": "sample-99",
+     "id": "sample-102",
      "state": "draft",
      "lines": [
       {
@@ -9984,7 +10112,7 @@
      "amount_minor": 10000
     },
     "answer": {
-     "id": "sample-100",
+     "id": "sample-103",
      "from_currency": "USD",
      "to_currency": "RWF",
      "amount_minor": 10000,
@@ -10002,7 +10130,7 @@
      "amount_minor": 135001
     },
     "answer": {
-     "id": "sample-101",
+     "id": "sample-104",
      "from_currency": "RWF",
      "to_currency": "USD",
      "amount_minor": 135001,
@@ -10056,7 +10184,7 @@
      "amount_minor": 9007199254740
     },
     "answer": {
-     "id": "sample-102",
+     "id": "sample-105",
      "from_currency": "EUR",
      "to_currency": "XAF",
      "amount_minor": 9007199254740,
@@ -10074,12 +10202,12 @@
      "days": 90
     },
     "answer": {
-     "id": "sample-103",
+     "id": "sample-106",
      "state": "open",
      "amount_minor": 1,
      "currency": "EUR",
      "until": 1807776060,
-     "url": "https://lynkomni.com/exchange#practice-sample-103"
+     "url": "https://lynkomni.com/exchange#practice-sample-106"
     }
    },
    {
@@ -10265,7 +10393,7 @@
      }
     },
     "answer": {
-     "id": "sample-107",
+     "id": "sample-110",
      "app": "sample-11",
      "table": "jobs",
      "number": 2,
@@ -10601,13 +10729,31 @@
    },
    {
     "id": "sample-19",
-    "place": "practice-place",
-    "state": "received",
+    "leaves_from": "MAIN",
+    "goes_to": "SHOP",
+    "day": null,
+    "items": 1,
+    "state": "shipped",
     "asked": "sample-19",
     "why": null
    },
    {
     "id": "sample-20",
+    "deal": "practice-deal",
+    "due": "2027-02-01",
+    "state": "open",
+    "asked": "sample-20",
+    "why": null
+   },
+   {
+    "id": "sample-21",
+    "place": "practice-place",
+    "state": "received",
+    "asked": "sample-21",
+    "why": null
+   },
+   {
+    "id": "sample-22",
     "title": "Sample: fire safety",
     "state": "draft",
     "version": 0,
@@ -10617,13 +10763,13 @@
     "lessons": 1
    },
    {
-    "id": "sample-21",
+    "id": "sample-23",
     "device": "sample-13",
     "screen": "pos.terminal",
     "state": "connected"
    },
    {
-    "id": "sample-22",
+    "id": "sample-24",
     "number": "P2",
     "customer": "sample-4",
     "state": "overdue",
@@ -10639,7 +10785,7 @@
    },
    null,
    {
-    "id": "sample-24",
+    "id": "sample-26",
     "kind": "customer",
     "tags": [
      "sample"
@@ -10649,7 +10795,7 @@
    },
    null,
    {
-    "id": "sample-26",
+    "id": "sample-28",
     "kind": "receipt",
     "type": "text",
     "record_kind": "invoice",
@@ -10660,7 +10806,7 @@
     "on_hold": false
    },
    {
-    "id": "sample-27",
+    "id": "sample-29",
     "staff": "sample-9",
     "kind": "annual",
     "half_days": 2,
@@ -10669,12 +10815,12 @@
     "state": "asked"
    },
    {
-    "id": "sample-28",
+    "id": "sample-30",
     "name": "Sample project",
     "method": "list"
    },
    {
-    "id": "sample-29",
+    "id": "sample-31",
     "project": "sample-8",
     "title": "Sample task",
     "state": "todo",
@@ -10684,7 +10830,7 @@
     "waits_on": []
    },
    {
-    "id": "sample-30",
+    "id": "sample-32",
     "kind": "pay_link",
     "currency": "KES",
     "total_minor": 2500,
@@ -10695,7 +10841,7 @@
     "ref": null
    },
    {
-    "id": "sample-31",
+    "id": "sample-33",
     "kind": "shop",
     "name": "Corner shop",
     "latitude_udeg": -1286389,
@@ -10705,7 +10851,7 @@
     "version": 1
    },
    {
-    "id": "sample-32",
+    "id": "sample-34",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -10732,15 +10878,15 @@
     "version": 1
    },
    {
-    "id": "sample-33",
+    "id": "sample-35",
     "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
     "issuer": "@practice",
     "state": "valid",
     "made_at": 1800000060
    },
    {
-    "id": "sample-34",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-34",
+    "id": "sample-36",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-36",
     "state": "created",
     "check": "passed",
     "why": [],
@@ -10751,7 +10897,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-35",
+    "id": "sample-37",
     "state": "",
     "kind": null,
     "team": "",
@@ -10770,7 +10916,7 @@
     "messages": null
    },
    {
-    "id": "sample-36",
+    "id": "sample-38",
     "title": {
      "en": "Returns"
     },
@@ -10782,7 +10928,7 @@
     "did_not_help": 0
    },
    {
-    "id": "sample-37",
+    "id": "sample-39",
     "channel": "chat",
     "lang": "en",
     "state": "new",
@@ -10800,7 +10946,7 @@
    },
    null,
    {
-    "id": "sample-39",
+    "id": "sample-41",
     "status": "away",
     "custom": null,
     "load": 0,
@@ -10808,7 +10954,7 @@
    },
    null,
    {
-    "id": "sample-41",
+    "id": "sample-43",
     "app": "sample-11",
     "table": "jobs",
     "number": 1,
@@ -10823,7 +10969,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-42",
+    "id": "sample-44",
     "name": "Sample coffee 250 g",
     "text": null,
     "category": "pantry",
@@ -10840,7 +10986,7 @@
     "on_hand_thousandths": 40000
    },
    {
-    "id": "sample-43",
+    "id": "sample-45",
     "kind": "part_time",
     "role": "cashier",
     "start_date": "2027-01-15",
@@ -10849,7 +10995,7 @@
     "left": false
    },
    {
-    "id": "sample-44",
+    "id": "sample-46",
     "what": "document_request",
     "state": "asked",
     "document": null,
@@ -10859,7 +11005,7 @@
     "signed": null
    },
    {
-    "id": "sample-45",
+    "id": "sample-47",
     "name": "Sample rice 1 kg",
     "unit": "pack",
     "price_minor": 1800,
@@ -10872,7 +11018,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-46",
+    "id": "sample-48",
     "channel": "Sample Eats",
     "number": "A-1001",
     "state": "lapsed",
@@ -10899,12 +11045,12 @@
    null,
    null,
    {
-    "id": "sample-50",
+    "id": "sample-52",
     "kind": "",
     "state": ""
    },
    {
-    "id": "sample-51",
+    "id": "sample-53",
     "product": "sample-1",
     "quantity_thousandths": 2000,
     "order": "web-1001",
@@ -10912,7 +11058,7 @@
     "ends_at": 1800000960
    },
    {
-    "id": "sample-52",
+    "id": "sample-54",
     "number": "",
     "section": "GEN",
     "state": "asked",
@@ -10921,19 +11067,19 @@
     "counter": null
    },
    {
-    "id": "sample-53",
+    "id": "sample-55",
     "kind": "resolution",
     "state": "set_up"
    },
    {
-    "id": "sample-54",
+    "id": "sample-56",
     "points": 25,
     "level": null,
     "since": "2027-01-15",
     "vouchers": 0
    },
    {
-    "id": "sample-55",
+    "id": "sample-57",
     "service": "lynkcheck",
     "kind": "adult",
     "result": "waiting",
@@ -10941,7 +11087,7 @@
    },
    null,
    {
-    "id": "sample-57",
+    "id": "sample-59",
     "state": "ended",
     "amount_minor": 25000,
     "currency": "EUR",
@@ -10951,7 +11097,7 @@
    null,
    null,
    {
-    "id": "sample-61",
+    "id": "sample-63",
     "number": "P3",
     "customer": "sample-4",
     "state": "overdue",
@@ -10966,7 +11112,7 @@
     "due_at": 1800604860
    },
    {
-    "id": "sample-62",
+    "id": "sample-64",
     "kind": "donation",
     "currency": "KES",
     "total_minor": null,
@@ -10977,61 +11123,61 @@
     "ref": null
    },
    {
-    "id": "sample-63",
-    "kind": "delivery",
-    "name": "Town centre",
-    "points": [
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 0
-     },
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 0
-     }
-    ],
-    "price_minor": 20000,
-    "currency": "KES",
-    "state": "on",
-    "version": 1
-   },
-   {
-    "id": "sample-64",
-    "kind": "delivery",
-    "name": "Town centre",
-    "points": [
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 179999990
-     },
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": -179999990
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": -179999990
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 179999990
-     }
-    ],
-    "price_minor": 20000,
-    "currency": "KES",
-    "state": "on",
-    "version": 1
-   },
-   {
     "id": "sample-65",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 0
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 10
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 10
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 0
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-66",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 179999990
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 179999990
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-67",
     "kind": "no_go",
     "name": "Town centre",
     "points": [
@@ -11058,7 +11204,7 @@
     "version": 1
    },
    {
-    "id": "sample-66",
+    "id": "sample-68",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -11085,7 +11231,7 @@
     "version": 1
    },
    {
-    "id": "sample-67",
+    "id": "sample-69",
     "kind": "shop",
     "name": "Corner shop",
     "latitude_udeg": -1286389,
@@ -11095,7 +11241,7 @@
     "version": 1
    },
    {
-    "id": "sample-68",
+    "id": "sample-70",
     "kind": "shop",
     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
     "latitude_udeg": -1286389,
@@ -11105,39 +11251,15 @@
     "version": 1
    },
    {
-    "id": "sample-69",
+    "id": "sample-71",
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "issuer": "@practice",
     "state": "valid",
     "made_at": 1800000060
    },
    {
-    "id": "sample-70",
-    "kind": "delivery",
-    "site": "practice-gate",
-    "starts": 1830000000,
-    "until": 1830003600,
-    "entries": 1,
-    "used": 0,
-    "state": "open",
-    "asked": "sample-70",
-    "why": null
-   },
-   {
-    "id": "sample-71",
-    "kind": "delivery",
-    "site": "practice-gate",
-    "starts": 1830000000,
-    "until": 1830003600,
-    "entries": null,
-    "used": 0,
-    "state": "open",
-    "asked": "sample-71",
-    "why": null
-   },
-   {
     "id": "sample-72",
-    "kind": "staff",
+    "kind": "delivery",
     "site": "practice-gate",
     "starts": 1830000000,
     "until": 1830003600,
@@ -11149,33 +11271,44 @@
    },
    {
     "id": "sample-73",
-    "place": "practice-place",
-    "state": "received",
+    "kind": "delivery",
+    "site": "practice-gate",
+    "starts": 1830000000,
+    "until": 1830003600,
+    "entries": null,
+    "used": 0,
+    "state": "open",
     "asked": "sample-73",
     "why": null
    },
    {
     "id": "sample-74",
-    "place": "practice-place",
-    "state": "received",
+    "kind": "staff",
+    "site": "practice-gate",
+    "starts": 1830000000,
+    "until": 1830003600,
+    "entries": 1,
+    "used": 0,
+    "state": "open",
     "asked": "sample-74",
     "why": null
    },
    {
     "id": "sample-75",
-    "ref": "ORDER-1001",
-    "pieces": 2,
-    "delivered": 0,
-    "step": "waiting",
-    "arrive": null,
-    "early": null,
-    "late": null,
-    "problems_open": [],
+    "place": "practice-place",
+    "state": "received",
     "asked": "sample-75",
     "why": null
    },
    {
     "id": "sample-76",
+    "place": "practice-place",
+    "state": "received",
+    "asked": "sample-76",
+    "why": null
+   },
+   {
+    "id": "sample-77",
     "ref": "ORDER-1001",
     "pieces": 2,
     "delivered": 0,
@@ -11184,11 +11317,24 @@
     "early": null,
     "late": null,
     "problems_open": [],
-    "asked": "sample-76",
+    "asked": "sample-77",
     "why": null
    },
    {
-    "id": "sample-77",
+    "id": "sample-78",
+    "ref": "ORDER-1001",
+    "pieces": 2,
+    "delivered": 0,
+    "step": "waiting",
+    "arrive": null,
+    "early": null,
+    "late": null,
+    "problems_open": [],
+    "asked": "sample-78",
+    "why": null
+   },
+   {
+    "id": "sample-79",
     "title": "Sample: fire safety",
     "state": "draft",
     "version": 0,
@@ -11198,14 +11344,14 @@
     "lessons": 2
    },
    {
-    "id": "sample-78",
+    "id": "sample-80",
     "service": "lynkcheck",
     "kind": "Staff",
     "result": "passed",
     "reasons": []
    },
    {
-    "id": "sample-79",
+    "id": "sample-81",
     "service": "lynkcheck",
     "kind": "Staff",
     "result": "not_passed",
@@ -11216,31 +11362,31 @@
    null,
    null,
    {
-    "id": "sample-84",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-84",
-    "state": "created",
-    "check": "passed",
-    "why": [],
-    "lines": 1,
-    "holder": "@practice",
-    "known": [],
-    "record": {},
-    "changed_at": 1800000060
-   },
-   {
-    "id": "sample-85",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-85",
-    "state": "created",
-    "check": "passed",
-    "why": [],
-    "lines": 1,
-    "holder": "@practice",
-    "known": [],
-    "record": {},
-    "changed_at": 1800000060
-   },
-   {
     "id": "sample-86",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-86",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "record": {},
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-87",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-87",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "record": {},
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-88",
     "name": "Sample coffee 250 g",
     "text": null,
     "category": "pantry",
@@ -11257,7 +11403,7 @@
     "on_hand_thousandths": 40000
    },
    {
-    "id": "sample-87",
+    "id": "sample-89",
     "name": "Sample coffee 250 g",
     "text": null,
     "category": "pantry",
@@ -11273,12 +11419,12 @@
     "on_hand_thousandths": 40000
    },
    {
-    "id": "sample-88",
+    "id": "sample-90",
     "kind": "resolution",
     "state": "set_up"
    },
    {
-    "id": "sample-89",
+    "id": "sample-91",
     "number": "",
     "section": "GEN",
     "state": "asked",
@@ -11287,7 +11433,7 @@
     "counter": null
    },
    {
-    "id": "sample-90",
+    "id": "sample-92",
     "name": "Sample rice 1 kg",
     "unit": "pack",
     "price_minor": 1800,
@@ -11300,7 +11446,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-91",
+    "id": "sample-93",
     "name": "Sample rice 1 kg",
     "unit": "pack",
     "price_minor": 1800,
@@ -11313,7 +11459,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-92",
+    "id": "sample-94",
     "name": "Sample rice 1 kg",
     "unit": "barrel",
     "price_minor": 1800,
@@ -11326,7 +11472,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-93",
+    "id": "sample-95",
     "product": "sample-1",
     "quantity_thousandths": 38000,
     "order": "web-1001",
@@ -11334,7 +11480,7 @@
     "ends_at": 1800000960
    },
    {
-    "id": "sample-94",
+    "id": "sample-96",
     "channel": "Sample Eats",
     "number": "A-2",
     "state": "lapsed",
@@ -11365,7 +11511,7 @@
     ]
    },
    {
-    "id": "sample-95",
+    "id": "sample-97",
     "channel": "Sample Eats",
     "number": "A-7",
     "state": "lapsed",
@@ -11389,7 +11535,7 @@
     ]
    },
    {
-    "id": "sample-96",
+    "id": "sample-98",
     "channel": "Other",
     "number": "A-1001",
     "state": "lapsed",
@@ -11413,13 +11559,23 @@
     ]
    },
    null,
+   {
+    "id": "sample-100",
+    "leaves_from": "A",
+    "goes_to": "B",
+    "day": null,
+    "items": 1,
+    "state": "shipped",
+    "asked": "sample-100",
+    "why": null
+   },
    null,
    null,
    null,
    null,
    null,
    {
-    "id": "sample-103",
+    "id": "sample-106",
     "state": "open",
     "amount_minor": 1,
     "currency": "EUR",
@@ -11429,7 +11585,7 @@
    null,
    null,
    {
-    "id": "sample-107",
+    "id": "sample-110",
     "app": "sample-11",
     "table": "jobs",
     "number": 2,
