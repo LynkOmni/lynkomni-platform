@@ -225,6 +225,24 @@ class PlanLines(unittest.TestCase):
         self.k.desks.clear(); self.assertEqual(d().find(t)["notFor"], ["ben"])
         for w in ("jean", "Jean", "delivery", "Ben"): self.assertNotIn(w, self.log())
 
+    def test_a_time_instead_of_waiting_kept_told_once_and_never_over_another_visit(self):
+        self.k.on_shift("kivu", "ama", False, MON); a, b = self.ask()["id"], self.ask("kofi")["id"]; d = lambda: self.k.of("kivu"); free = self.k.free_times("kivu", "jean", a, MON)
+        self.assertGreaterEqual(free[0] * 60 - MON, 3600); self.assertEqual(self.k.free_times("kivu", "kofi", a, MON), [])                                    # never another customer's ticket
+        for bad in (free[0] + 1, True, None, "9"): self.assertFalse(self.k.choose_time("kivu", "jean", a, bad, MON)["ok"])
+        self.assertTrue(self.k.choose_time("kivu", "jean", a, free[1], MON)["ok"]); self.assertNotIn(free[1], self.k.free_times("kivu", "kofi", b, MON)); self.assertFalse(self.k.choose_time("kivu", "kofi", b, free[1], MON)["ok"])
+        self.k.desks.clear(); seen = self.k.seen_by_customer("kivu", "jean", MON)[0]; self.assertEqual(seen["time"], free[1]); self.assertNotIn("Ama", json.dumps(seen))
+        told = []; self.p.notifier.notify = lambda kind, who, key, *x, **y: None if key in told else told.append(key) or key
+        self.k.on_shift("kivu", "ama", True, MON); self.k.tick("kivu", MON + 60); self.assertIsNone(d().find(a)["helper"]); self.assertEqual(d().find(b)["helper"], "ama")
+        near = free[1] * 60 - 10 * 60; self.assertEqual(self.k.remind("kivu", near - 600), []); self.assertEqual(self.k.remind("kivu", near), [d().find(a)["ref"]]); self.assertEqual(self.k.remind("kivu", near + 60), []); self.assertEqual(len(told), 1)
+        self.k.tick("kivu", free[1] * 60); self.assertEqual(d().find(a)["helper"], "ama")
+        for w in ("jean", "Jean", "delivery", "Ama"): self.assertNotIn(w, self.log())
+
+    def test_a_time_given_back_goes_into_the_line_and_a_visit_in_lynkbooking_is_never_double(self):
+        self.k.on_shift("kivu", "ama", False, MON); t = self.ask()["id"]; free = self.k.free_times("kivu", "jean", t, MON); self.k.choose_time("kivu", "jean", t, free[0], MON)
+        self.assertTrue(self.k.give_back_time("kivu", "jean", t, MON + 60)["ok"]); self.assertFalse(self.k.give_back_time("kivu", "jean", t, MON + 60)["ok"]); self.assertIn(free[0], self.k.free_times("kivu", "jean", t, MON))
+        e = self.p.bookings.engine("kivu"); e.s["units"]["u1"] = {"id": "u1", "person": "ama"}; e.s["busy"].append({"unit": "u1", "from": free[0] * 60, "to": free[0] * 60 + 3600, "why": "visit", "outside": None})
+        now = self.k.free_times("kivu", "jean", t, MON); self.assertNotIn(free[0], now); self.assertNotIn(free[1], now); self.assertIn(free[2], now); self.assertEqual(self.k.choose_time("kivu", "jean", t, free[0], MON)["why"], "time")
+
 
 class OpenApi(unittest.TestCase):
     """LynkSupport API: a business's own app, with its own key, on that business's desk only."""

@@ -502,5 +502,16 @@
  "oha_split": "Split off the other problem",
  "oha_split_rule": "Write only the other problem. It becomes a ticket of its own, and the customer sees both.",
  "oha_split_box": "The other problem",
- "ohr_ad_first": "{place}: {n} of {all} questions were not solved the first time. Most were about: {kind}."
+ "ohr_ad_first": "{place}: {n} of {all} questions were not solved the first time. Most were about: {kind}.",
+ "ohc_pick": "Choose a time instead",
+ "ohc_rule": "Somebody who can solve this is there for you at that time. You do not have to wait here.",
+ "ohc_yours": "Your time: {when}. You do not have to wait here.",
+ "ohc_back": "Wait in line again",
+ "ohc_gone": "This time was just taken. Please choose another.",
+ "ohc_none": "There is no free time in the next few days. You get your answer as promised.",
+ "ohc_mark": "Chosen time: {when}",
+ "ohc_day": "Day",
+ "ohc_at": "Time",
+ "ohc_take": "Take this time",
+ "ohc_change": "Change the time"
 }

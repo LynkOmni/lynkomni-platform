@@ -7,12 +7,13 @@ refused because of a plan; a business that leaves takes everything with it, and 
 import json
 import time
 
-from core import own_look as OL, support_plan as SP
+from core import own_look as OL, support_plan as SP, support_route
 from core.chat import mask
 from core.own_help import R, OwnHelp, no, way
 from services.contact_centre import cleared
 
 STREAM = "_own_help"
+REMIND = support_route.R["choose_time"]["remind_minutes"]
 APP = "app"
 SAYS = {"empty": "write the text first", "plan": "opening tickets from an app comes with the Max plan of LynkSupport", "limit": "the business's plan holds no more", "not_found": "there is no such record", "step": "this ticket is not open"}
 minute = lambda t: int(t // 60)
@@ -201,11 +202,11 @@ class OwnHelpDesks:
         s._keep(business, "data_taken", "", now); L = s.p.own_look.of(business, now); return {**x, "look": L.state()["now"] if L else []}
 
     # ---- telling the customer, in the business's own name (message kinds own_help_received, own_help_answered, own_help_solved)
-    def _tell(s, business, t, what, now):
+    def _tell(s, business, t, what, now, once=None):
         """Once for each step, by the person's own ways; an answer only until they write again, so ten lines from a helper are one message. Never with a word of the ticket."""
         if t["way"] == "api" or not t["customer"] or ":" in t["customer"]: return None                        # an app tells its own customers; a forgotten person hears nothing
         kind, n = f"own_help_{what}", sum(m["from"] == "customer" for m in t["messages"]); s.about[(t["customer"], kind)] = (business, t["id"])
-        return s.p.notifier.notify(kind, t["customer"], f"{kind}:{t['ref']}:{n}", time.time() if now is None else now, record=t["ref"], lang=t["lang"], country=t.get("country"), business=business)
+        return s.p.notifier.notify(kind, t["customer"], f"{kind}:{t['ref']}:{n if once is None else once}", time.time() if now is None else now, record=t["ref"], lang=t["lang"], country=t.get("country"), business=business)
     def letter(s, person, kind, lang):
         """What the email about a ticket adds to the one template: the business's look, its own words for the moment, the number and the way to its page. Read for the one email and never kept."""
         at = s.about.get((person, kind)); d = s.of(at[0]) if at else None; t = d.find(at[1]) if d else None
@@ -255,6 +256,26 @@ class OwnHelpDesks:
         d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.write(customer, ticket, text, at, origin)
         if r["ok"] and not had: d.assign(at); s._keep(business, "customer_wrote", s._number(d, r["id"]), now)
         return r
+    # ---- a time the customer chooses instead of waiting (SUPPORT 14.5)
+    def _busy(s, business, now):
+        """What the helpers already have in the business's own LynkBooking, when a person there is tied to somebody of the desk. Alone, nothing."""
+        d, e = s._desk(business), s.p.bookings.engine(business) if hasattr(s.p, "bookings") else None; ids = {p["id"] for p in d.people}
+        tied = {u["id"]: u["person"] for u in (e.s["units"].values() if e else ()) if u.get("person") in ids}
+        rows = [(x["unit"], x["from"], x["to"]) for x in e.s["busy"]] + [(u, b["from"], b["to"]) for b in e.s["bookings"].values() if e.live(b) for u in b["units"]] if tied else []
+        return [{"who": tied[u], "from": a // 60, "to": -(-z // 60)} for u, a, z in rows if u in tied and z > now]
+    def free_times(s, business, customer, ticket, now=None): now = time.time() if now is None else now; return s._desk(business).free_times(customer, ticket, minute(now), s._busy(business, now))
+    def choose_time(s, business, customer, ticket, start, now=None):
+        now = time.time() if now is None else now; d = s._desk(business); r = d.choose_time(customer, ticket, start, minute(now), s._busy(business, now)) if isinstance(start, int) and not isinstance(start, bool) else {"ok": False, "why": "time"}
+        if r["ok"]: s._keep(business, "time_chosen", s._number(d, ticket), now)
+        return r
+    def give_back_time(s, business, customer, ticket, now=None):
+        d, at = s._desk(business), minute(time.time() if now is None else now); r = d.give_back_time(customer, ticket, at)
+        if r["ok"]: d.assign(at); s._keep(business, "time_given_back", s._number(d, ticket), now)
+        return r
+    def remind(s, business, now):
+        """Each chosen time that is near, told to its customer once."""
+        d, at = s.of(business), minute(now); near = [t for t in d.tickets if d._later(t, at) and t["time"]["at"] - at <= REMIND] if d else []
+        return [t["ref"] for t in near if s._tell(business, t, "time", now, t["time"]["at"])]
     def rate(s, business, customer, ticket, stars, said="", now=None):
         d = s._desk(business); r = d.rate(customer, ticket, stars, said)
         if r["ok"]: s._keep(business, "rated", s._number(d, ticket), now)
@@ -341,6 +362,10 @@ def register(flow, p):
     def late(f, m, pl, now):
         refs = k.tick(m, now); return {"tickets": refs, "why": "a customer's ticket is nearly late"} if refs else None
     flow.handle("own-help-late", late)
+
+    def near(f, m, pl, now):
+        refs = k.remind(m, now); return {"tickets": refs, "why": "the time this customer chose is near"} if refs else None
+    flow.handle("own-help-time", near)
 
     def report(f, m, pl, now):
         due = k.send_reports(m, now); return {"reports": [r["id"] for r in due], "why": "a report this business planned is ready"} if due else None

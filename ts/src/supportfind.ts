@@ -11,6 +11,7 @@ export function sfState(H: LiveSupport, c: SuCase, now: number, online: boolean,
   if (c.step === "assistant" || c.step === "joined") return null;                               // LynkAssist is always there
   if (!online) return { state: "offline", values: {} };
   if (c.step === "waiting") {
+    if (H.later(c.id, now)) return null;                                                         // they chose a time: nobody waits, so nothing turns
     if (c.incident !== null) return null;                                                        // a known problem: nobody is looked for
     if (!H.openFor(c.id, now)) return { state: "closed", values: { when: L.when(c.promise!) } };
     const last = [...c.audit].reverse().find((a) => a.what === "back_in_line" || a.what === "wrong_said");
@@ -25,7 +26,7 @@ export function sfState(H: LiveSupport, c: SuCase, now: number, online: boolean,
   return lead ? { state: "supervisor", values: { name: L.name(lead) } } : { state: "online", values: { name } };
 }
 /** The step of a ticket in the person's words. */
-export const sfStep = (c: SuCase): string => ({ assistant: "sup_s_received", waiting: "ch_find_looking", assigned: c.on === null && c.answered === null ? "ch_find_looking" : "sup_s_with", waiting_for_person: "sup_s_waiting_for_you", resolved: "sup_s_resolved", closed: "sup_s_closed", joined: "sup_s_closed" })[c.step];
+export const sfStep = (c: SuCase): string => ({ assistant: "sup_s_received", waiting: c.time ? "sup_s_received" : "ch_find_looking", assigned: c.on === null && c.answered === null ? "ch_find_looking" : "sup_s_with", waiting_for_person: "sup_s_waiting_for_you", resolved: "sup_s_resolved", closed: "sup_s_closed", joined: "sup_s_closed" })[c.step];
 export const sfOpen = (c: SuCase): boolean => !["resolved", "closed", "joined"].includes(c.step);
 /** A person's own tickets, newest first: never a joined copy, never work between teams. */
 export function sfMine(H: LiveSupport, account: string, show: "all" | "open" | "solved" = "all", words = ""): SuCase[] {

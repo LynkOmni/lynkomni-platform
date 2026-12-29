@@ -13,7 +13,7 @@ from core.ids import IdAllocator
 from core.capability import Capabilities
 from services.privacy import PiiVault
 from identity.platform import IdentityPlatform
-from services.support import Disclosure, FAQ, Feedback, Safety, StatusBoard, Support
+from services.support import Disclosure, FAQ, Feedback, Safety, StatusBoard, Support, register as register_support
 
 class Platform(_Base):
     def __init__(s, path=":memory:", fx=None, providers=None, ai=None):
@@ -189,6 +189,7 @@ class Platform(_Base):
         from services.own_help import OwnHelpDesks, register as register_own_help
         s.own_help = OwnHelpDesks(s)                          # LynkSupport as a business's own help desk (SUPPORT; core/own_help.py)
         register_own_help(s.flow, s)
+        register_support(s.flow, s)
         from services.own_look import OwnLooks, register as register_own_look
         s.own_look = OwnLooks(s)                              # Your look: the page of a business's own help desk (core/own_look.py)
         register_own_look(s.flow, s)

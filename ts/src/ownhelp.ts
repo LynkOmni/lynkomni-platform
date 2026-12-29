@@ -8,7 +8,9 @@ import { bizAdd, bizMinutes } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
 import { spHas, spLimit } from "./supportplan.js";
 import type { SpLimit, SpTier } from "./supportplan.js";
-import { srChoose, srOrder } from "./supportroute.js";
+import { srChoose, srFreeAt, srFreeTimes, srOrder } from "./supportroute.js";
+import type { SrBusy, SrTalk } from "./supportroute.js";
+import { SUPPORT_RULES } from "./support.generated.js";
 import { format, luhnDigit } from "./idformat.js";
 
 const OH = SUPPORT_PLANS.desk;
@@ -59,7 +61,7 @@ export interface OhOutside { ask: string; number: string; kind: string; lang: st
 export interface OhTicket {
   id: string; ref: string; customer: string; name: string; way: OhWay; brand: string; lang: string; text: string; kind: string; team: string; urgent: boolean; step: OhStep; helper: string | null; kept: boolean; passed: number;
   messages: OhMessage[]; asked: number; answered: number | null; /** The time told to the customer; it only ever moves earlier. */ promise: number; solved: number | null; paused: number | null; pausedFor: number; stars: number | null; said: string;
-  main: string | null; /** The ticket this one was made from, as another problem in the same conversation. */ split?: string; after: string | null; byAssistant: boolean; toldLead: boolean; review: { by: string; good: boolean; text: string; read?: boolean } | null; asks: { id: string; team: string; /** One colleague asked for advice, in place of a team. */ person?: string; /** A partner outside the business, and whether they may read the conversation. */ outside?: boolean; show?: boolean; by: string; text: string; answer: string }[]; country?: string; /** A time a helper promised themself; whoever has the ticket keeps it. */ word?: { by: string; until: number; told?: boolean }; /** People this ticket is kept from, such as those a complaint is about. */ notFor?: string[]; /** Months the plan it was solved on keeps its words; null: no end. */ keep?: number | null; steps: { at: number; by: string; what: string; to?: string; why?: string; /** The kind of question before it was passed on. */ was?: string }[];
+  main: string | null; /** The ticket this one was made from, as another problem in the same conversation. */ split?: string; after: string | null; byAssistant: boolean; toldLead: boolean; review: { by: string; good: boolean; text: string; read?: boolean } | null; asks: { id: string; team: string; /** One colleague asked for advice, in place of a team. */ person?: string; /** A partner outside the business, and whether they may read the conversation. */ outside?: boolean; show?: boolean; by: string; text: string; answer: string }[]; country?: string; /** A time a helper promised themself; whoever has the ticket keeps it. */ word?: { by: string; until: number; told?: boolean }; /** The time the customer chose, and with whom; given back: who is "" and the promise counts from then. */ time?: { who: string; at: number; minutes: number }; /** People this ticket is kept from, such as those a complaint is about. */ notFor?: string[]; /** Months the plan it was solved on keeps its words; null: no end. */ keep?: number | null; steps: { at: number; by: string; what: string; to?: string; why?: string; /** The kind of question before it was passed on. */ was?: string }[];
 }
 export interface OhClock { used: number; of: number; due: number | null; state: "running" | "at_risk" | "missed" | "met" | "paused" }
 /** The part of the set-up a practice copy holds; people only with what decides which tickets they get. */
@@ -303,16 +305,37 @@ export class OwnHelpDesk {
     this.tickets.push(t); this.run(t, "opened", x.at); t.promise = this.promiseFor(t.team, x.at, x.customer, x.country); return { ok: true, id };
   }
   private isOpen(t: OhTicket): boolean { return t.step === "waiting" || t.step === "with_helper" || t.step === "for_customer"; }
+  /** A time the customer chose (SUPPORT 14.5) that has not come yet: the ticket waits for it, not in the line. */
+  later(t: OhTicket, at: number): boolean { return t.step === "waiting" && !!t.time?.who && at < t.time.at; }
+  private talks(but = ""): SrTalk[] { return this.tickets.flatMap((t) => (t.time?.who && t.step === "waiting" && t.id !== but ? [{ who: t.time.who, at: t.time.at }] : [])); }
+  /** Who can solve it and is here these days; those who speak the language, when anybody does. */
+  private canTalk(t: OhTicket): string[] { const can = this.who(t).filter((p) => !p.off && !p.out), same = can.filter((p) => p.langs.some((x) => x.split("-")[0] === t.lang.split("-")[0])); return (same.length ? same : can).map((p) => p.id); }
+  freeTimes(customer: string, id: string, at: number, busy: readonly SrBusy[] = []): number[] { const t = this.find(id); return t && t.customer === customer && t.step === "waiting" ? srFreeTimes(this.of(t).cal, at, this.canTalk(t), this.talks(id), busy) : []; }
+  /** The customer's own choice: the ticket waits for that minute, not in the line. busy: what else the helpers have, from LynkBooking. */
+  chooseTime(customer: string, id: string, start: number, at: number, busy: readonly SrBusy[] = []): OhRes {
+    const t = this.find(id); if (!t || t.customer !== customer) return { ok: false, why: "not_found" }; if (t.step !== "waiting") return { ok: false, why: "step" }; if (!this.freeTimes(customer, id, at, busy).includes(start)) return { ok: false, why: "time" };
+    const talks = this.talks(id), n = (w: string): number => (this.person(w)!.online ? 0 : 1e6) + talks.filter((x) => x.who === w).length, who = this.canTalk(t).filter((w) => srFreeAt(w, start, talks, busy)).reduce((a, b) => (n(b) < n(a) ? b : a)), minutes = SUPPORT_RULES.routing.choose_time.minutes;
+    t.time = { who, at: start, minutes }; t.promise = start + minutes; t.steps.push({ at, by: customer, what: "time_chosen" }); return { ok: true, id };
+  }
+  /** Back in the line at the old place; the promise counts from now. */
+  giveBackTime(customer: string, id: string, at: number): OhRes {
+    const t = this.find(id); if (!t || t.customer !== customer) return { ok: false, why: "not_found" }; if (!this.later(t, at)) return { ok: false, why: "step" };
+    t.time = { who: "", at, minutes: this.of(t).answer }; t.promise = this.promiseFor(t.team, at, customer, t.country ?? ""); t.steps.push({ at, by: customer, what: "time_given_back" }); return { ok: true, id };
+  }
   private load(id: string): number { return this.tickets.filter((t) => t.helper === id && (t.step === "with_helper" || t.step === "for_customer")).length; }
   private who(t: OhTicket, team = t.team): OhPerson[] { return this.people.filter((p) => this.may(p.id, "answer") && (t.kept ? this.may(p.id, "review") : p.teams.includes(team)) && p.id !== t.customer && !t.notFor?.includes(p.id) && (!p.brands || p.brands.includes(t.brand)) && (!p.knows || !t.kind || p.knows.includes(t.kind))); }
   /** The line of a team, first to be helped first: urgent, a promise about to be missed, then who asked first. */
   line(team: string, at: number): OhTicket[] {
     const key = (t: OhTicket, n: number) => ({ fast: t.urgent, risk: ["at_risk", "missed"].includes(this.clockOf(t, at, "answer").state) || this.wordNear(t, at), promise: t.word ? Math.min(t.word.until, t.answered === null ? t.promise : t.word.until) : t.promise, level: "help", asked: t.asked, n });
-    return this.tickets.flatMap((t, n) => (t.step === "waiting" && t.team === team ? [{ t, k: key(t, n) }] : [])).sort((a, b) => srOrder(a.k, b.k)).map((x) => x.t);
+    return this.tickets.flatMap((t, n) => (t.step === "waiting" && t.team === team && !this.later(t, at) ? [{ t, k: key(t, n) }] : [])).sort((a, b) => srOrder(a.k, b.k)).map((x) => x.t);
   }
   /** Gives waiting tickets to people who can solve them: the helper of the last three days, then the language, then the least busy. */
   assign(at: number): { ticket: string; helper: string }[] {
     const out: { ticket: string; helper: string }[] = [], load = new Map<string, number>(), theirs = new Map<string, OhTicket[]>(); for (const x of this.tickets) { if (x.helper && (x.step === "with_helper" || x.step === "for_customer")) load.set(x.helper, (load.get(x.helper) ?? 0) + 1); const l = theirs.get(x.customer); if (l) l.push(x); else theirs.set(x.customer, [x]); } const has = (id: string): number => load.get(id) ?? 0, best = this.best(at);
+    for (const t of this.tickets) {                                          // a chosen time has come: its helper first, whatever else they have
+      if (t.step !== "waiting" || !t.time?.who || at < t.time.at) continue; const p = this.person(t.time.who); if (!p || !this.who(t).includes(p) || !p.online || p.lost !== undefined) continue;
+      this.give(t, p.id, at); best.gave(p.id); load.set(p.id, has(p.id) + 1); out.push({ ticket: t.id, helper: p.id });
+    }
     for (const m of this.teams) for (const t of this.line(m.id, at)) {
       const free = this.who(t).filter((p) => p.online && p.lost === undefined && has(p.id) < OH.max_open), bad = new Set(theirs.get(t.customer)!.filter((x) => x.stars !== null && x.stars <= 2).map((x) => x.helper)), liked = free.filter((p) => !bad.has(p.id)); if (!free.length) continue;
       const before = theirs.get(t.customer)!.filter((x) => x.id !== t.id && x.helper && !bad.has(x.helper) && at - (x.solved ?? x.asked) <= OH.same_helper_minutes).map((x) => x.helper!).pop();
@@ -332,7 +355,7 @@ export class OwnHelpDesk {
   }
   /** Solved by the first person, never passed on, never opened again. */
   private firstTime(t: OhTicket): boolean { return t.passed === 0 && !t.steps.some((s) => s.what === "opened_again" || s.what === "back_in_line"); }
-  private give(t: OhTicket, helper: string, at: number): void { t.helper = helper; t.step = "with_helper"; const p = this.person(helper); if (p) p.last = at; t.steps.push({ at, by: "desk", what: "given", to: helper }); }
+  private give(t: OhTicket, helper: string, at: number): void { t.helper = helper; t.step = "with_helper"; if (t.time) t.time.who = ""; /* kept: from when the clock counts */ const p = this.person(helper); if (p) p.last = at; t.steps.push({ at, by: "desk", what: "given", to: helper }); }
   private free(t: OhTicket, at: number, why: string): void { this.resume(t, at); t.helper = null; t.step = "waiting"; t.steps.push({ at, by: "desk", what: "back_in_line", why }); }
   private resume(t: OhTicket, at: number): void { if (t.paused !== null) { t.pausedFor += bizMinutes(this.of(t).cal, t.paused, at); t.paused = null; } }
   /** A free helper takes the first ticket of the line they can solve, never one they choose. */
@@ -445,9 +468,9 @@ export class OwnHelpDesk {
   }
   private wordNear(t: OhTicket, at: number): boolean { return !!t.word && at >= t.word.until - OH.away.word_warn_minutes; }
   private clockOf(t: OhTicket, at: number, what: "answer" | "solve"): OhClock {
-    const m = this.of(t), cal = m.cal, of = what === "answer" ? m.answer : m.solve, end = what === "answer" ? t.answered : t.solved;
+    const m = this.of(t), cal = m.cal, own = what === "answer" ? m.answer : m.solve, of = t.time ? bizMinutes(cal, t.asked, t.time.at) + (what === "answer" ? t.time.minutes : own) : own /* a time the customer chose, or gave back, is where the clock counts from */, end = what === "answer" ? t.answered : t.solved;
     const used = bizMinutes(cal, t.asked, end ?? t.paused ?? at) - (what === "solve" ? t.pausedFor : 0), late = what === "answer" && end === null ? at > t.promise || used > of : used > of, done = end !== null, stop = !done && t.paused !== null;
-    return { used: Math.max(0, used), of, due: done || stop ? null : what === "answer" ? t.promise : used > of ? null : bizAdd(cal, at, of - used), state: late ? "missed" : done ? "met" : stop ? "paused" : used * 10_000 >= of * OH.at_risk_bp ? "at_risk" : "running" };
+    return { used: Math.max(0, used), of, due: done || stop ? null : what === "answer" ? t.promise : used > of ? null : bizAdd(cal, at, of - used), state: late ? "missed" : done ? "met" : stop ? "paused" : used * 10_000 >= of * OH.at_risk_bp && !this.later(t, at) ? "at_risk" : "running" };
   }
   /** Every minute: tickets nearly late are handed to the "late" rules once, and a lead always hears of them. */
   tick(at: number): string[] {
@@ -691,14 +714,14 @@ export class OwnHelpDesk {
   /** How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is
    *  being looked for and nobody is there now, so the page says only the promised time. Never says somebody is there who is not. */
   finding(id: string, at: number): { state: string; name?: string; team?: string; opens?: number } {
-    const t = this.find(id); if (!t) return { state: "" }; if (!this.isOpen(t)) return { state: "solved" };
+    const t = this.find(id); if (!t) return { state: "" }; if (!this.isOpen(t)) return { state: "solved" }; if (this.later(t, at)) return { state: "" };
     const cal = this.of(t).cal, p = t.helper ? this.person(t.helper) : undefined, nobody = (): { state: string; opens?: number } => (bizMinutes(cal, at, at + 1) === 0 ? { state: "closed", opens: bizAdd(cal, at, 1) - 1 } : { state: "" });
     if (p) return p.lost !== undefined ? { state: "back", name: p.name } : !p.online ? nobody() : { state: !t.messages.some((m) => m.from === "helper" && m.who === p.id) ? "reading" : t.kept ? "supervisor" : "online", name: p.name };
     if (!this.who(t).some((x) => x.online && x.lost === undefined)) return nobody(); const last = t.steps[t.steps.length - 1]!;
     if (last.what === "back_in_line" && last.why === "helper_lost") { const g = t.steps.filter((s) => s.what === "given" && s.to).pop(), name = g ? this.person(g.to!)?.name ?? "" : ""; if (name) return { state: "lost", name }; }
     if (last.what === "passed") return { state: "team", team: this.teams.find((m) => m.id === t.team)?.name ?? "" }; return { state: this.line(t.team, at)[0] === t ? "next" : "looking" };
   }
-  forCustomer(customer: string, id: string): { ref: string; step: OhStep; helper: string; promise: number; /** The time their helper promised themself. */ word?: number; messages: OhMessage[] } | null { const t = this.find(id); if (!t || t.customer !== customer) return null; return { ref: t.ref, step: t.step, helper: t.helper ? this.person(t.helper)?.name ?? "" : "", promise: t.promise, ...(t.word ? { word: t.word.until } : {}), messages: t.messages.filter((m) => m.from !== "note" && (!m.file || m.from === "customer" || ohSeen(m.file))).map((m) => ({ ...m })) }; }
+  forCustomer(customer: string, id: string): { ref: string; step: OhStep; helper: string; promise: number; /** The time their helper promised themself. */ word?: number; /** The time they chose. */ time?: number; messages: OhMessage[] } | null { const t = this.find(id); if (!t || t.customer !== customer) return null; return { ref: t.ref, step: t.step, helper: t.helper ? this.person(t.helper)?.name ?? "" : "", promise: t.promise, ...(t.word ? { word: t.word.until } : {}), ...(t.time?.who && t.step === "waiting" ? { time: t.time.at } : {}), messages: t.messages.filter((m) => m.from !== "note" && (!m.file || m.from === "customer" || ohSeen(m.file))).map((m) => ({ ...m })) }; }
 }
 /** The stricter rules, all off unless said. */
 /** A part of the set-up in one line, whatever the order of its fields; how often a rule ran is no change. */

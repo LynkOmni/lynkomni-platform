@@ -26,7 +26,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_closed", "help_page_brand", "visitor", "visitor_answered"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -43,7 +43,7 @@ setChatPictures(DATA.brand.identity);
 /** Monday 4 January 2027 at the business, as a sample. */
 const DAY = Math.floor(Date.UTC(2027, 0, 4) / 60_000), at = (h: number, m = 0): number => DAY + h * 60 + m;
 const fmt = (x: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), { ...o, timeZone: "UTC" }).format(x * 60_000);
-const look = (): OwpLook => ({ t, esc, lang: W.htmlLang(), rtl: W.dir() === "rtl", num: (n) => new Intl.NumberFormat(C.locale()).format(n), reg: CHAT, when: (x) => fmt(x, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
+const look = (): OwpLook => ({ t, esc, lang: W.htmlLang(), rtl: W.dir() === "rtl", num: (n) => new Intl.NumberFormat(C.locale()).format(n), reg: CHAT, when: (x) => fmt(x, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }), dayAt: (x) => fmt(x, { weekday: "long", day: "numeric", month: "short" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (x) => fmt(x, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
 /** A sample logo, drawn here: a basket with two leaves. */
 function sampleLogo(): string {
@@ -87,6 +87,10 @@ function stage(k: Stage): void {
   else if (k === "help_page_rating") ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`);
   else if (k === "help_page_closed") { P.now = at(22); w.more.welcomes = { closed: { [lang]: t("olv_eg_closed") } }; w.more.footer = { ...w.more.footer, preset: 5, contact: "help@example.com" }; }
   else if (k === "help_page_brand") { const id = P.looks.addBrand("main", "Kivu Bakery").id; if (id) { const b = P.looks.now.get(id)!; b.look.colour = "#6D28D9"; b.look.welcome = { [lang]: t("sow_welcome_hint") }; P.brand = id; } }
+  else if (k === "choosing_a_time" || k === "time_chosen" || k === "no_time_free") {
+    if (k === "no_time_free") for (const h of P.D.people) h.off = true;                                 // nobody with the skill is there this week
+    const id = P.D.open({ customer: "jean", name: "Jean", way: "help_page", text: t("sup_is_order_wrong"), lang, at: at(9, 58), brand: "main" }).id!; ownPageAct(L, P, `owp:open:${id}`); ownPageAct(L, P, "owp:time:pick"); if (k === "time_chosen") ownPageAct(L, P, (/owp:time:take-\d+/.exec(ownPageHtml(L, P)) ?? [""])[0]);
+  }
   else if (k.startsWith("visitor")) { P.me = null; if (k === "visitor_answered") { P.ask.text = t("sup_is_delivery_late"); P.ask.email = { text: "name@example.com", valid: true }; visitorAct(P.ask, "sv:send"); } }
   draw();
 }
@@ -123,7 +127,7 @@ function main(): void {
   document.addEventListener("submit", (e) => { e.preventDefault(); act("owp:search"); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset["in"] ?? ""; if (k === "sv:text") P.ask.text = i.value; else if (k === "chat") P.draft = i.value; else if (k.startsWith("owp:") && i.matches("input:not([type=file]), textarea")) ownPageInput(P, k, i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "owp:file") { const f = i.files?.[0]; if (f) void sendFile(f); } else if (k.startsWith("owp:q:") && i.matches("select") && ownPageInput(P, k, i.value) === "chosen") drawSoon(); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "owp:file") { const f = i.files?.[0]; if (f) void sendFile(f); } else if ((k.startsWith("owp:q:") || k.startsWith("owp:time:")) && i.matches("select") && ownPageInput(P, k, i.value) === "chosen") drawSoon(); });
   $("#panel").addEventListener("change", (e) => {
     const el = e.target as HTMLSelectElement; if (el.id === "cView") { SIZE = el.value as keyof typeof SIZES; draw(); fit(); return; }
     const lang = S.lang; if (panelChange(el, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); else draw(); fit();

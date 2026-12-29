@@ -105,12 +105,13 @@ class Support:
         """Tells the tracker when what the person sees has changed; a move between helpers changes nothing for them."""
         if cur is None or TRACK[cur] != TRACK[to]: s.c.store.append("_support", "server", "support.case_state", {"conversation_id": conv, "state": TRACK[to]})
     def queue(s, dept):
-        """Waiting conversations, priority plans first, then oldest first."""
-        return [r[0] for r in s.db.execute("select conv from convs where owner=? and state='queued' order by priority desc, created", (f"queue:{dept}",))]
+        """Waiting conversations, priority plans first, then oldest first; who chose a time is not in the line until then."""
+        return [r[0] for r in s.db.execute("select conv from convs where owner=? and state='queued' and conv not in (select conv from support_talks) order by priority desc, created", (f"queue:{dept}",))]
     def take_from_queue(s, agent, conv):
         r = s._agent(agent); c = s.get(conv)
         if not r or c["owner_kind"] != "queue" or c["owner"] != f"queue:{r[1]}": raise PermissionError("not your queue")
         if not s.people.can_take(agent, conv): raise PermissionError("this needs a skill, or a practice, this person does not have yet")
+        if s.people.time_of(conv) is not None: raise PermissionError("this person chose a time")
         s._own(conv, "agent", agent, "assigned"); s._log(conv, agent, "taken_from_queue")
     # agent actions: an allowlist, never credential changes
     def agent_action(s, conv, agent, action, **kw):
@@ -261,3 +262,22 @@ class Disclosure:
         return next(e["payload"] for e in s.c.store.of("_security", "vuln.report") if e["payload"]["id"] == vid)
     @staticmethod
     def security_txt(): return "Contact: https://lynkomni.com/safety#security\nPolicy: private disclosure; do not post details publicly; we acknowledge reports and keep you informed.\nPreferred-Languages: en, fr, sw\n"
+
+
+def register(flow, p):
+    """The minute clock of LynkSupport: a chosen time that has come goes to its helper, and one that is near is told to the person once."""
+    from services.flow import REGISTER
+    q = p.support.people
+
+    def near(f, account, pl, now):
+        if "conv" not in pl: return None                                    # only from the clock below, one run for each chosen time
+        c = p.support.get(pl["conv"]); told = p.notifier.notify("support_time", account, f"support_time:{pl['conv']}:{pl['at']}", now, record=pl["conv"], lang=c["language"])
+        return {"told": bool(told), "why": "the time this person chose is near"}
+    flow.handle("support-time", near)
+
+    def clock(kind, subjects, now):
+        if kind != "minutely": return []
+        q.times_come(now); ran = []
+        for conv, at in q.times_near(now): ran += flow._run(REGISTER["support-time"], p.support.get(conv)["customer"], {"conv": conv, "at": at}, trigger_event=f"support-time:{conv}:{at}", now=now)
+        return ran
+    flow.on_tick.append(clock)

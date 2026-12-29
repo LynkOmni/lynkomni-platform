@@ -23,7 +23,7 @@ NAMES = {"addHours": "add_hours", "setHours": "set_hours", "addTeam": "add_team"
          "approveReady": "approve_ready", "readyFor": "ready_for", "addArticle": "add_article", "setArticle": "set_article", "removeArticle": "remove_article", "showArticle": "show_article", "addRule": "add_rule", "setRule": "set_rule",
          "removeRule": "remove_rule", "switchRule": "switch_rule", "waitFor": "wait_for", "assistantSolved": "assistant_solved", "pass": "pass_on", "answerAsk": "answer_ask", "answerAll": "answer_all", "toReview": "to_review", "forCustomer": "for_customer",
          "kindOf": "kind_of", "promiseFor": "promise_for", "tryRule": "try_rule", "setReport": "set_report", "removeReport": "remove_report", "dueReports": "due_reports", "useAdvice": "use_advice", "setOwnRole": "set_own_role", "removeOwnRole": "remove_own_role", "setSignIn": "set_sign_in", "removeSignIn": "remove_sign_in", "signInAnswer": "sign_in_answer", "letIn": "let_in", "fromCompany": "from_company",
-         "setStrict": "set_strict", "askData": "ask_data", "needsWhy": "needs_why", "takeData": "take_data", "tryStart": "try_start", "tryStep": "try_step", "tryStop": "try_stop", "tryRun": "try_run", "tryChanges": "try_changes", "goLive": "go_live", "giveWord": "give_word", "keepFrom": "keep_from", "setTime": "set_time", "removeTime": "remove_time", "askExpert": "ask_expert", "addPartner": "add_partner", "removePartner": "remove_partner", "forPartner": "for_partner", "answerOutside": "answer_outside", "toLearn": "to_learn", "setView": "set_view", "removeView": "remove_view", "viewsOf": "views_of", "takeBack": "take_back"}
+         "setStrict": "set_strict", "askData": "ask_data", "needsWhy": "needs_why", "takeData": "take_data", "tryStart": "try_start", "tryStep": "try_step", "tryStop": "try_stop", "tryRun": "try_run", "tryChanges": "try_changes", "goLive": "go_live", "giveWord": "give_word", "freeTimes": "free_times", "chooseTime": "choose_time", "giveBackTime": "give_back_time", "keepFrom": "keep_from", "setTime": "set_time", "removeTime": "remove_time", "askExpert": "ask_expert", "addPartner": "add_partner", "removePartner": "remove_partner", "forPartner": "for_partner", "answerOutside": "answer_outside", "toLearn": "to_learn", "setView": "set_view", "removeView": "remove_view", "viewsOf": "views_of", "takeBack": "take_back"}
 SAID = ["My delivery is LATE", "remboursement s'il vous plaît, Élodie", "Où est ma commande?", "المنتج خاطئ", "refund", "இது உடைந்துள்ளது", "late late refund", "Call 0788 123 456 01 on 2027-01-04 or ٠٧٨٨١٢٣٤٥٦", "Do you open on Sunday?", "  ", "ok"]
 WORDS = [["late", "delivery"], ["refund", "remboursement"], ["خاطئ"], [], ["உடைந்துள்ளது"], ["open"]]
 
@@ -86,6 +86,7 @@ def walk(seed, tier, steps):
             lambda: ("setSignIn", [lead(), {"domain": pick(["Kivu.example", "kivu", "a.b.example "]), "only": pick([True, False]), "team": ids(d.teams)}, at]), lambda: ("removeSignIn", [by, at]) if rnd.random() < .3 else ("letIn", [by, False]), lambda: ("signInAnswer", [pick([True, True, False]), at]), lambda: ("letIn", [by, pick([True, False])]),
             *[lambda: ("fromCompany", [{"change": pick(["add", "add", "update", "suspend", "remove"]), "user": pick(["p1", "p5", "p6", "ama"]), "name": pick(["Zoe", "Max", ""]), "langs": pick([["fr"], []])}, at])] * 2,
             lambda: ("setStrict", [lead(), strict(), at]), lambda: ("askData", [lead(), at]), *[lambda: ("agree", [by, ids(d.waits), pick([True, True, False]), at])] * 2, lambda: ("needsWhy", [by, t, at]), lambda: ("look", [by, t, pick(["She called about it", ""]), at]), lambda: ("clear", [at]), lambda: ("takeData", [lead(), at]),
+            *[lambda: ("chooseTime", [(x := d.find(t)) and x["customer"] or "jean", t, pick((x and d.free_times(x["customer"], t, at)[:40]) or [at + 90]), at])] * 3, lambda: ("giveBackTime", [(x := d.find(t)) and x["customer"] or "jean", t, at]), lambda: ("freeTimes", [(x := d.find(t)) and x["customer"] or "jean", t, at, [{"who": "ama", "from": at, "to": at + 2000}]]),
             *[lambda: ("finding", [t, at + pick([0, 0, 900])])] * 4, lambda: ("forecast", [by, at]), lambda: ("advice", [by, at]), lambda: ("useAdvice", [by, tip(), at]), *([lambda: ("hush", [by, tip(), at])] if rnd.random() < .2 else []), lambda: ("forCustomer", [cust(), t]),
             *([lambda: ("tryStart", [lead(), at])] if not d.practice or rnd.random() < .1 else []), *([tried] * 8 if d.practice else []), lambda: ("tryChanges", []), *[lambda: ("tryRun", [lead(), at])] * (4 if d.practice else 1), *[lambda: ("goLive", ["ama", at])] * (6 if d.practice and d.practice["tried"] else 1), lambda: ("goLive", [by, at]), lambda: ("takeBack", [lead(), at]), lambda: ("tryStop", [by, at]) if rnd.random() < .3 else ("tryChanges", [])])()
         out.append([op, args, run(d, op, args)])
@@ -162,6 +163,23 @@ def ring():
     return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
 
 
+def chosen():
+    """Times customers choose instead of waiting, on a small desk open 09:00 to 18:00 every day but Sunday. Worked by hand in tests/test_own_help.py."""
+    d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON
+    def go(op, *args): r = run(d, op, list(args)); out.append([op, list(args), r]); return r
+    ask = lambda c, m, lang="en": go("open", {"customer": c, "name": c.title(), "way": "chat", "text": "The printer", "lang": lang, "at": m, "brand": "main", "origin": f"o{c}"})["id"]
+    go("setOnline", "ama", False, at)
+    for i, l in (("ana", ["en"]), ("ben", ["en", "fr"])): go("addPerson", "ama", {"id": i, "name": i.title(), "role": "helper", "teams": ["t1"], "langs": l}, at)
+    go("setRole", "ama", "ama", "owner", at); a, b, c, f = ask("jean", at), ask("kofi", at + 1), ask("grace", at + 2), ask("luc", at + 3, "fr"); two = at + 120
+    go("freeTimes", "jean", a, at + 4); go("freeTimes", "kofi", a, at + 4); go("freeTimes", "luc", f, at + 4); go("freeTimes", "luc", f, at + 4, [{"who": "ben", "from": two, "to": two + 45}])
+    go("chooseTime", "jean", a, two + 5, at + 4); go("chooseTime", "kofi", a, two, at + 4); go("chooseTime", "luc", f, two, at + 4); go("chooseTime", "jean", a, two, at + 5); go("chooseTime", "kofi", b, two, at + 5); go("chooseTime", "grace", c, two, at + 5)
+    go("clock", a, at + 100, "answer"); go("clock", a, at + 100, "solve"); go("forCustomer", "jean", a); go("finding", a, at + 6); go("setOnline", "ana", True, at + 6); go("assign", at + 6); go("tick", two - 1); go("setOnline", "ben", True, two - 1); go("assign", two - 1); go("assign", two)
+    for x in (a, b, c, f): go("clock", x, two, "answer"); go("finding", x, two); go("forCustomer", {a: "jean", b: "kofi", c: "grace", f: "luc"}[x], x)
+    go("chooseTime", "jean", a, two + 60, two); g = ask("zoe", two + 1); go("setOnline", "ana", False, two + 1); go("setOnline", "ben", False, two + 1); go("chooseTime", "zoe", g, two + 90, two + 2); go("giveBackTime", "kofi", g, two + 3); go("giveBackTime", "zoe", g, two + 3); go("giveBackTime", "zoe", g, two + 3); go("clock", g, two + 3, "answer")
+    go("chooseTime", "zoe", g, two + 90, two + 4); go("tick", two + 90); go("assign", two + 90); go("tick", two + 106); go("setOnline", "ama", True, two + 107); go("assign", two + 107); go("say", "ama", g, "Hello Zoe", two + 108, 9, "z1"); go("clock", g, two + 109, "answer"); go("report", "ama", at - 1, two + 200)
+    return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
+
+
 def shop():
     """A shop on Max tries its set-up: refunds go straight to Money, and are 40 of its 60 past tickets. Worked by hand in tests/test_own_help.py."""
     d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON
@@ -215,7 +233,7 @@ def print_of(state):
 
 
 def text():
-    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), falling(), ring(), hotel()]
+    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), falling(), ring(), chosen(), hotel()]
     return json.dumps({"about": "GENERATED by tools/own_help_vectors.py from core/own_help.py. Do not edit by hand.", "desks": desks}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

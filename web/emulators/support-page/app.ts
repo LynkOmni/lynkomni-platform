@@ -28,7 +28,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used", "steps_asked", "steps_done", "someone_added", "invited", "what_helps", "visitor", "visitor_sent", "shop_first", "shop_has_time"] as const;
+const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used", "steps_asked", "steps_done", "someone_added", "invited", "what_helps", "visitor", "visitor_sent", "shop_first", "shop_has_time", "choosing_a_time", "time_chosen"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "start", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -161,6 +161,7 @@ function stage(k: Stage): void {
     }
     const id = ask("technical", at + 5); V.open = id; H.assistSays(id, t("sup_x_assist"), "printer", at + 5);
     if (k !== "assistant") H.person(id, at + 8);
+    if (k === "choosing_a_time" || k === "time_chosen") { for (const h of H.helpers) h.online = false; supportAct(H, V, "sup:time:pick"); if (k === "time_chosen") supportAct(H, V, `sup:time:take-${H.freeTimes(id, V.now)[0]}`); }
     if (k === "next") H.helpers[0]!.online = false;
     if (k === "reading" || k === "back" || k === "lost") H.assign(at + 10);
     if (k === "back" || k === "lost") { H.opened("ana", id, at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.dropped("ana", V.now); if (k === "lost") H.lostNow(V.now + 2); }
