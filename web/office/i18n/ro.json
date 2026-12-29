@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Rezolvați conflictul",
   "pt_shown": "Postări afișate",
   "pt_st_suspended": "Suspendat",
-  "pt_statement": "Extrasul",
+  "prt_statement": "Extrasul",
   "pt_statements": "Extrase",
   "pt_step_agreement": "Acord de parteneriat semnat",
   "pt_step_details_checked": "Datele firmei verificate",

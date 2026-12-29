@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -10719,7 +10719,7 @@
   "pt_settle": "দ্বন্দ্ব মেটান",
   "pt_shown": "দেখানো পোস্ট",
   "pt_st_suspended": "স্থগিত",
-  "pt_statement": "বিবরণীর খুঁটিনাটি",
+  "prt_statement": "বিবরণীর খুঁটিনাটি",
   "pt_statements": "বিবরণী",
   "pt_step_agreement": "অংশীদারি চুক্তি স্বাক্ষরিত",
   "pt_step_details_checked": "কোম্পানির তথ্য যাচাই করা হয়েছে",

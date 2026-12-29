@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Warware takaddamar",
   "pt_shown": "Saƙonnin da aka nuna",
   "pt_st_suspended": "An dakatar",
-  "pt_statement": "Bayanan bayanin",
+  "prt_statement": "Bayanan bayanin",
   "pt_statements": "Bayanai",
   "pt_step_agreement": "An sanya hannu kan yarjejeniyar haɗin gwiwa",
   "pt_step_details_checked": "An duba bayanan kamfani",

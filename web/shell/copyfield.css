@@ -23,3 +23,4 @@ button.lo-copy:is(.lo-copy, #lo-copy-strong):focus-visible { outline: 3px solid 
 .lo-copy.on .cp-dot { transform: scale(0); }
 .lo-copy.on .cp-tick { stroke-dashoffset: 0; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .lo-copy-pic * { transition: none !important; } }
+.lo-copybox code { font: inherit; }   /* code in a copy box looks like the box */

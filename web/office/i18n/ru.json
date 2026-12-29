@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Урегулировать конфликт",
   "pt_shown": "Опубликованные сообщения",
   "pt_st_suspended": "Приостановлен",
-  "pt_statement": "Сведения об отчёте",
+  "prt_statement": "Сведения об отчёте",
   "pt_statements": "Отчёты",
   "pt_step_agreement": "Партнёрский договор подписан",
   "pt_step_details_checked": "Данные компании проверены",

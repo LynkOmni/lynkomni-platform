@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Régler le conflit",
   "pt_shown": "Messages publiés",
   "pt_st_suspended": "Suspendu",
-  "pt_statement": "Le relevé",
+  "prt_statement": "Le relevé",
   "pt_statements": "Relevés",
   "pt_step_agreement": "Accord de partenariat signé",
   "pt_step_details_checked": "Informations de l'entreprise vérifiées",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "Дададзена рахункаў: {n}.",
   "acl_accounts_how": "Дадайце колькі трэба рахункаў: увядзіце кожны ў радок, дадайце радкі або ўстаўце іх з электроннай табліцы.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Урэгуляваць канфлікт",
   "pt_shown": "Апублікаваныя допісы",
   "pt_st_suspended": "Прыпынены",
-  "pt_statement": "Звесткі пра справаздачу",
+  "prt_statement": "Звесткі пра справаздачу",
   "pt_statements": "Справаздачы",
   "pt_step_agreement": "Партнёрская дамова падпісана",
   "pt_step_details_checked": "Даныя кампаніі правераны",

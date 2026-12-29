@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Çatışmayı çöz",
   "pt_shown": "Gösterilen gönderiler",
   "pt_st_suspended": "Askıda",
-  "pt_statement": "Dökümün ayrıntıları",
+  "prt_statement": "Dökümün ayrıntıları",
   "pt_statements": "Dökümler",
   "pt_step_agreement": "İş ortaklığı sözleşmesi imzalandı",
   "pt_step_details_checked": "Şirket bilgileri denetlendi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Yanjú ìjà náà",
   "pt_shown": "Àwọn ìfiránṣẹ́ tí a fi hàn",
   "pt_st_suspended": "A dá a dúró",
-  "pt_statement": "Àlàyé ìwé ìṣirò",
+  "prt_statement": "Àlàyé ìwé ìṣirò",
   "pt_statements": "Àwọn ìwé ìṣirò",
   "pt_step_agreement": "A fọwọ́ sí àdéhùn ìbáṣiṣẹ́pọ̀",
   "pt_step_details_checked": "A ṣàyẹ̀wò àlàyé ilé iṣẹ́",

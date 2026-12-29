@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Lös konflikten",
   "pt_shown": "Visade inlägg",
   "pt_st_suspended": "Avstängd",
-  "pt_statement": "Beskedet",
+  "prt_statement": "Beskedet",
   "pt_statements": "Besked",
   "pt_step_agreement": "Partneravtal undertecknat",
   "pt_step_details_checked": "Företagsuppgifter kontrollerade",

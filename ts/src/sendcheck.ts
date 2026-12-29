@@ -64,8 +64,10 @@ function sfBeside(b: HTMLElement): HTMLElement[] {
   }
   return [];
 }
+/** What stands on the screen; a page without a device frame is its whole body, whose scripts and packed languages are no part of what is seen. */
+const sfText = (S: HTMLElement): string => (S === document.body ? [...S.children].filter((e) => !/^(SCRIPT|TEMPLATE|STYLE)$/.test(e.tagName)).map((e) => e.textContent).join("|") : S.textContent) ?? "";
 function sfNet(b: HTMLElement, t: () => SfT): void {
-  if (!sfBeside(b).length) return; const S = sfScreen(), act = b.dataset["act"]!, look = (): string => `${S.textContent}|${document.querySelectorAll("[role=dialog],dialog[open]").length}|${location.hash}`, was = look();
+  if (!sfBeside(b).length) return; const S = sfScreen(), act = b.dataset["act"]!, look = (): string => `${sfText(S)}|${document.querySelectorAll("[role=dialog],dialog[open]").length}|${location.hash}`, was = look();
   setTimeout(() => {
     if (look() !== was) return; const now = b.isConnected ? b : S.querySelector<HTMLElement>(`button[data-act="${CSS.escape(act)}"]`); if (!now) return;
     const empty = sfBeside(now); if (!empty.length) return; empty.forEach((e) => { if (!e.id) e.id = `sf-${++sfN}`; });

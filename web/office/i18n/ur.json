@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -10719,7 +10719,7 @@
   "pt_settle": "ٹکراؤ طے کریں",
   "pt_shown": "دکھائی گئی پوسٹس",
   "pt_st_suspended": "معطل",
-  "pt_statement": "گوشوارے کی تفصیل",
+  "prt_statement": "گوشوارے کی تفصیل",
   "pt_statements": "گوشوارے",
   "pt_step_agreement": "شراکت کا معاہدہ دستخط ہو گیا",
   "pt_step_details_checked": "کمپنی کی تفصیل جانچی گئی",

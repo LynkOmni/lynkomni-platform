@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Реши сукоб",
   "pt_shown": "Приказане објаве",
   "pt_st_suspended": "Обустављен",
-  "pt_statement": "Детаљи извода",
+  "prt_statement": "Детаљи извода",
   "pt_statements": "Изводи",
   "pt_step_agreement": "Партнерски уговор потписан",
   "pt_step_details_checked": "Подаци фирме проверени",

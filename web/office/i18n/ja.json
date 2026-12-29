@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -10719,7 +10719,7 @@
   "pt_settle": "競合を解決",
   "pt_shown": "表示中の投稿",
   "pt_st_suspended": "停止中",
-  "pt_statement": "明細の詳細",
+  "prt_statement": "明細の詳細",
   "pt_statements": "明細",
   "pt_step_agreement": "パートナー契約に署名済み",
   "pt_step_details_checked": "会社情報を確認済み",

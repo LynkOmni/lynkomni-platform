@@ -2,6 +2,29 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.478.0 (2026-12-29)
+Ready to send: no form goes out half filled in, and no button is silent.
+- What must be filled in says so beside its name. Pressing Send with something missing sends nothing: each missing field says what to do, a list stands above the button, and the cursor goes to the first one. Pressing twice sends once.
+- On every page, a main button pressed with an empty box beside it now says what to fill in, also where nobody had marked the form.
+- Four buttons that could not be pressed and did not say why now answer: the delivery code, the job code, the parcel label and the driver check at the gate. So does saving the anti-phishing word.
+- A child in danger on a school's page is now shown as a real-life alert.
+- A test presses the main buttons beside an empty box on every page, staff screens included.
+
+## v0.477.0 (2026-12-29)
+Service switches and the maintenance page.
+- Every service has a switch with three positions: On, Read only and Off, for the whole world or chosen countries. One switch covers the website and one covers all of LynkOmni.
+- A switch needs a reason, a length and proof of who you are, and a second person agrees from their own sign-in. In an emergency it counts at once; a second person confirms within 15 minutes, or the owner is told.
+- Before a switch, staff see the connected services that lose a part, the payments waiting and the deliveries on the way. An open vote is never cut off. SOS, alerts, freezing a card, selling offline and cash never stop.
+- The maintenance page says what is being worked on, why, when it is expected back and what still works, in every language, and opens again by itself. A copy that needs none of LynkOmni's servers is ready to be connected with the hosting.
+- While a service is off, its automations, ordinary messages and notices to outside apps wait and go out in order afterwards. Outside apps get the answer 503 with the time to try again.
+- Tell me when it is ready: a person who asked is told once.
+- A long list whose names all start with the same letter no longer shows letter headings.
+
+## v0.476.0 (2026-12-29)
+One copy icon instead of Copy buttons.
+- Copy is an icon inside the field at its end, like the eye, everywhere in LynkOmni. It says Copied when it is done, and where a browser does not allow copying it says how to do it by hand.
+- What may not be copied has no icon: PINs, passwords and card details.
+
 ## v0.475.2 (2026-12-29)
 Faults GitHub's checks found, mended at their cause.
 - A press on a tick box is never lost, as a press on a button already was not, when the page is drawn again under the finger or mouse.

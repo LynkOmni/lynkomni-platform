@@ -74,6 +74,7 @@ class WordsGuard(unittest.TestCase):
             used = set(B.imported_literals(emu)) & word_names(emu)
             if emu in B.ONE_TRACKER: used -= {w for w in used if w.startswith(("trk_", "tl_", "tw_")) and w not in B.tracker_words(B.ONE_TRACKER[emu])}          # the tower's words: this page never draws it
             if emu == "account-site": used -= {w for w in used if B.account_leaves(w)}   # the business's Brand look page and the public ideas board: this page never draws them
+            if emu in B.STEP_UP_ONLY: used -= {w for w in used if w.startswith("wy_") and not B.step_up_word(w)}   # the step-up card alone: this page never draws the sign-in pages
             packs = B.language_packs(emu)
             if B.imports_part(emu, "essentialview.ts"): used -= {w for w in used if w.startswith("es_") and w not in B.essential_words(emu, ESSENTIAL)}      # Pay a provider: a counter and a kiosk never draw a person's own part, an account never the cash lines
             if B.imports_part(emu, "betself.ts"): used -= {w for w in used if w in BETTING and w not in B.betting_words(emu, BETTING)}      # LynkBet: a kiosk never draws a person's own tickets, the board never a slip

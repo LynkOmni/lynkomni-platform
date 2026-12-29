@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "충돌 해결",
   "pt_shown": "표시된 게시물",
   "pt_st_suspended": "정지됨",
-  "pt_statement": "명세서 상세",
+  "prt_statement": "명세서 상세",
   "pt_statements": "명세서",
   "pt_step_agreement": "파트너 계약 서명 완료",
   "pt_step_details_checked": "회사 정보 확인 완료",

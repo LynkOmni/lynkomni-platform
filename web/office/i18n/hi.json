@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -10719,7 +10719,7 @@
   "pt_settle": "टकराव सुलझाएँ",
   "pt_shown": "दिखाई गई पोस्ट",
   "pt_st_suspended": "निलंबित",
-  "pt_statement": "विवरण की जानकारी",
+  "prt_statement": "विवरण की जानकारी",
   "pt_statements": "विवरण",
   "pt_step_agreement": "साझेदारी समझौते पर हस्ताक्षर हुए",
   "pt_step_details_checked": "कंपनी का विवरण जाँचा गया",
