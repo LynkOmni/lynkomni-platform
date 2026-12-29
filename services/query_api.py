@@ -8,7 +8,7 @@ import time
 
 from core import developers as D
 from services.api_routes import PAGE, _ask, _fit, _show
-from services.query_keep import norm
+from services.query_keep import _today, norm
 from services.query_near import good
 
 MINE = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "query-api.v1.json"), encoding="utf-8"))
@@ -132,7 +132,11 @@ def register(p, now=time.time):
     rivals = each(lambda m, w: [(r["rival"], {"rival": r["rival"], "among_most_visited": r["band"] and r["band"]["band"], "visits_low": r["visits"] and r["visits"]["low"], "visits_high": r["visits"] and r["visits"]["high"]}) for r in c.rivals.report(m, w, now())["rivals"]])
     branches = each(lambda m, w: [(f"{x['word']} {b['id']}", {"branch": b["name"], "word": x["word"], "first_three": good(b["spots"]), "spots": b["spots"], "looked_on": x["day"]}) for x in (c.near.report(m, w, None) or {"words": []})["words"] for b in x["branches"]])
     reports = each(lambda m, w: [(r["name"], {k: r[k] for k in ("name", "note", "parts", "monthly")}) for r in c.write.sheets(m, w)])
-    ways = {"speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "branches.read": branches, "reports.read": reports, "findings.read": walk(c.check.rows), "changes.read": walk(c.check.own_rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
+    today = lambda: _today(now())
+    chances = each(lambda m, w: [(f"seldom {r['word']}", {"kind": "seldom_clicked", "word": r["word"], "page": r["path"], "shown": r["shows"], "clicked": r["shows"] * r["rate_bp"] // 10_000, "place_x10": r["place_x10"], "usual_clicks_of_10000": r["usual_bp"]}) for r in c.desk.chances(m, w, today())["seldom"]]
+                   + [(f"compete {r['word']} {p['path']}", {"kind": "pages_compete", "word": r["word"], "page": p["path"], "shown": p["shows"], "clicked": p["clicks"], "place_x10": None, "usual_clicks_of_10000": None}) for r in c.desk.chances(m, w, today())["clash"] for p in r["pages"]])
+    checks = each(lambda m, w: [(f"{r['how']} {r['part'] or '/'} {r['words']}", {"must": r["how"], "words": r["words"], "addresses_from": r["part"] or "/", "pages": r["pages"], "broken": r["broken"]}) for r in c.check.rules(m, w)])
+    ways = {"chances.read": chances, "checks.read": checks, "speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "branches.read": branches, "reports.read": reports, "findings.read": walk(c.check.rows), "changes.read": walk(c.check.own_rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
     # while LynkQuery is switched off or can only be looked at, the front door answers (services/developers.py, services/switches.py)
     for scope, fn in ways.items():

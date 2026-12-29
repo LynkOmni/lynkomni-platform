@@ -16,6 +16,7 @@ from tests.test_api_routes import Base, T  # noqa: E402
 
 CARRIED = "query" in D.APIS                     # Lynk Build M has moved the row and the fields into the shared lists
 DAY = "2027-01-15"                              # the day of T
+LAST = "2027-01-14"                             # the day before
 PAGE = b"<html><title>Bread</title></html>"
 
 
@@ -112,6 +113,12 @@ class Answers(QueryBase):
             tail = "?after=" + quote(r["next"])
         self.assertEqual((len(got), len({x["id"] for x in got})), (60, 60)); self.assertEqual({k: got[0][k] for k in ("website", "page", "seen_on", "change", "was", "now")}, {"website": site, "page": f"https://{site}/0", "seen_on": DAY, "change": "title_changed", "was": "A", "now": "B"})
 
+    def test_more_visits_and_own_checks(self):
+        site, q = self.add(), self.p.query; self.assertEqual((self.ok("query:chances.read")["records"], self.ok("query:checks.read")["records"]), ([], [])); q.keep.anew("m1", site)
+        q.desk._shown("m1", site, [(f"https://{site}/", "bread", LAST, 300, 9), (f"https://{site}/order", "bread", LAST, 200, 4)]); q.db.execute("insert into qy_rule(owner, site, part, how, words, at) values('m1',?,'','say','Kigali',0)", (site,)); q.db.commit()
+        got = self.ok("query:chances.read")["records"]; self.assertEqual([(r["kind"], r["word"], r["page"], r["shown"], r["clicked"]) for r in got], [("pages_compete", "bread", "/", 300, 9), ("pages_compete", "bread", "/order", 200, 4)])
+        self.assertEqual({k: v for k, v in self.ok("query:checks.read")["records"][0].items() if k != "id"}, {"website": site, "must": "say", "words": "Kigali", "addresses_from": "/", "pages": None, "broken": None})
+
     def test_a_fix_is_shown_and_never_approved_by_an_app(self):
         self.add(); i = self.p.query.draft("m1", "redirect", {"from": "/old", "to": "/rye"}, T)
         self.assertEqual(self.ok("query:fixes.read")["records"], [{"id": str(i), "kind": "redirect", "state": "draft", "made_at": T, "page": None, "was": "/old", "becomes": "/rye"}])
@@ -174,6 +181,7 @@ class Fields(QueryBase):
         q.db.execute("insert into qy_found values('m1',?,?,'title_missing',?,'high',?,?,'open',0,0)", (site, f"https://{site}/", json.dumps({"count": 1}), T, T))
         q.db.execute("insert into qy_own(owner, site, address, path, day, what, was, now) values('m1',?,?,'/',?,'title_changed','A','B')", (site, f"https://{site}/", DAY))
         q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY))
+        q.desk._shown("m1", site, [(f"https://{site}/", "bread", LAST, 300, 9), (f"https://{site}/order", "bread", LAST, 200, 4)]); q.db.execute("insert into qy_rule(owner, site, part, how, words, at) values('m1',?,'','say','Kigali',0)", (site,))
         l = [("m1", {"place_id": "b1", "kind": "branch", "name": "Ama's Bread", "at": [-1_950_000, 30_060_000], "landmark": ""})]; q.near.places = types.SimpleNamespace(own=lambda o: [p for _, p in l], everyone=lambda: l)
         for i, (k, d) in enumerate((("moved", {"pairs": [[f"https://{site}/a", f"https://{site}/b"]]}), ("listing", {"address": "https://map.example/b"}), ("rival", {"address": "https://good.example/"}), ("sheet", {"name": "Hill", "note": "", "parts": ["visits"], "monthly": True}), ("near", {"word": "bread", "on": True}))): self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 2 + i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted")
         for scope, want in QA.MINE["fields"]["gives"].items():
