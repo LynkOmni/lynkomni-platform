@@ -29,6 +29,13 @@ curl -X POST "https://api.lynkomni.com/v1/rewards/points" \
   -d '{"member":"practice-member","sale":"order-1001","total_minor":2500}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/rewards/points?after= |
+| only | GET /v1/rewards/points?only= |
+
 ## rewards:points.read
 
 | Field | Type | Optional |

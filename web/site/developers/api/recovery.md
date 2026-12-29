@@ -21,6 +21,13 @@ curl "https://api.lynkomni.com/v1/recovery/retries" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/recovery/retries?after= |
+| only | GET /v1/recovery/retries?only= |
+
 ## recovery:retries.read
 
 | Field | Type | Optional |

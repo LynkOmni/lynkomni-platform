@@ -54,6 +54,18 @@ class Answers(unittest.TestCase):
         self.d.ask("mail me at a@b.com about whales", "x", T); self.d.ask("card 4111111111111111 whales", "x", T); [self.d.ask("rare whale songs", f"q{i}", T) for i in range(4)]; [self.d.vote("keys", f"v{i}", i > 1) for i in range(6)]
         with self.assertRaises(PermissionError): self.d.report(False, T)
         self.assertEqual(self.d.report(True, T), {"lost": [{"words": "refund whales", "people": 5}], "pages": [{"page": "keys", "yes": 4, "no": 2}]}); self.assertEqual(self.d.report(True, T + 91 * 86400)["lost"], [])
+    def test_why_a_page_did_not_help_is_a_total_from_five_people(self):
+        for i in range(5): self.d.because("keys", f"p{i}", "hard")
+        self.d.because("keys", "p9", "code"); self.d.because("keys", "p9", "wrong"); self.assertEqual(self.d.why(True), [{"page": "keys", "reason": "hard", "people": 5}])
+        with self.assertRaises(ValueError): self.d.because("keys", "p1", "my own words")
+        with self.assertRaises(PermissionError): self.d.why(False)
 
+    def test_every_way_to_narrow_a_list_is_one_the_real_api_keeps_to(self):
+        """A page promises ?state= only where the cloud's own answer reads it: the words after the question mark stand in the route's own code."""
+        import json, os, re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); read = lambda *p: open(os.path.join(root, *p), encoding="utf-8").read(); code = read("services", "api_routes.py") + read("services", "api_more.py")
+        for scope, words in json.loads(read("catalog", "devdocs.v1.json"))["narrow"].items():
+            at = code.index(f'("{scope}"'); part = code[at:at + 500]; fn = re.match(r'\("[^"]+", (\w+)\)', part); part = part.split("); reads(")[0].split("); writes(")[0] if not fn or fn[1] == "lambda" else code[code.index(f"def {fn[1]}(m, "):][:900]
+            for w in words: self.assertIn(f'q.get("{w}")', part, f"{scope} {w}")
 
 if __name__ == "__main__": unittest.main()

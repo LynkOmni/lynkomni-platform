@@ -31,6 +31,13 @@ curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
   -d '{"lines":[{"account":"1000","debit_minor":2500,"credit_minor":0},{"account":"4000","debit_minor":0,"credit_minor":2500}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/accounting/books?after= |
+| only | GET /v1/accounting/books?only= |
+
 ## accounting:books.read
 
 | Field | Type | Optional |

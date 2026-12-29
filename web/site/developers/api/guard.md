@@ -26,6 +26,13 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/guard/assets?after= |
+| only | GET /v1/guard/assets?only= |
+
 ## guard:assets.read
 
 | Field | Type | Optional |

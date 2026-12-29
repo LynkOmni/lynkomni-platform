@@ -13,7 +13,7 @@ import { noticeHtml } from "./errorbox.js";
 export interface DkHost {
   readonly X: LiveDev; f: Record<string, string>; ticks: Set<string>; t(k: string, v?: Record<string, string | number>): string; esc(s: unknown): string; when(at: number | null): string; day(at: number): string; num(n: number): string;
   btn(act: string, word: string, cls?: string): string; box(title: string, body: string, rule?: string): string; field(id: string, key: string, label: string, hint: string, mode?: string): string; table(head: string[], rows: string[][]): string;
-  pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed?: boolean): string; scope(s: string): string; why(code: string): string; place(a: DevApp, id: string): string; readonly me: string; readonly more: DevMore;
+  pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed?: boolean): string; scope(s: string): string; why(code: string): string; place(a: DevApp, id: string): string; readonly me: string; readonly more: DevMore; /** The documentation for the command box, in the reader's language. */ readonly docsIn: (asked: readonly string[]) => { ok: boolean; text: string; json: unknown };
 }
 export interface DkRow { id: string; bad: boolean; top: string; under: string; end: string; open: string; more?: string; plain?: boolean }
 const DK_TIMES: readonly (readonly [string, string])[] = [["24", "dp_col_day"], ["168", "hf_week"], ["720", "hf_month"], ["own", "dp_own_time"]];
@@ -162,10 +162,10 @@ export class DkDesk {
     return h.box("dp_shell", `${this.said_.map((x) => `<div class="ddk-one"><p>${this.code(`$ lynkdev ${x.line}`)}</p><pre class="dp-code" dir="ltr" lang="en" data-names="off" tabindex="0">${h.esc(x.out.text)}</pre></div>`).join("")}<div class="acl-form">${h.field("dkCmd", "cmd", "dp_shell", h.t("of_grid_eg", { x: l[1] ?? "help" }), ' dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false"')}</div><div class="acl-acts">${h.btn("cmdgo", "gl_run", "secondary")}${this.said_.length ? h.btn("cmdclear", "sc_scr_clear") : ""}</div><div class="acl-acts ddk-tips">${l.map((x, i) => `<button type="button" class="secondary" data-act="of:dp:cmdtip:${i}">${this.code(x)}</button>`).join("")}</div>`);
   }
   tip(a: DevApp, i: number): string { return this.tips(a)[i] ?? "help"; }
-  private tips(a: DevApp): string[] { const r = a.scopes.find((s) => !devWrites(s)), get = r ? `get ${r.slice(0, r.lastIndexOf(".")).replace(":", "/")}` : "scopes"; return ["key", get, "log --errors", "places", "help"]; }
+  private tips(a: DevApp): string[] { const r = a.scopes.find((s) => !devWrites(s)), get = r ? `get ${r.slice(0, r.lastIndexOf(".")).replace(":", "/")}` : "scopes"; return ["key", get, "log --errors", "places", "docs errors", "help"]; }
   /** Runs one line on what the page shows. The words of the tool are those of the command line, so they stay in English. */
   type(a: DevApp, place: string, line: string): string {
-    const h = this.h, w = line.trim().replace(/^lynkdev\s+/, ""); if (!w) return a.id; const c = (this.cli ??= new DevCli(null, h.X.now)).on(h.X, h.me, a.id, place), out = c.run(cliWords(w)); this.said_ = [...this.said_, { line: w, out }].slice(-8); return c.where.app || a.id;
+    const h = this.h, w = line.trim().replace(/^lynkdev\s+/, ""); if (!w) return a.id; this.cli ??= new DevCli(null, h.X.now); this.cli.docs = h.docsIn; const c = this.cli.on(h.X, h.me, a.id, place), out = c.run(cliWords(w)); this.said_ = [...this.said_, { line: w, out }].slice(-8); return c.where.app || a.id;
   }
   private notice(x: DevHook, s: DevSend): string {
     const h = this.h, said = (v: string): string => (/^\d+$/.test(v) ? v : h.why(v) === `dp_x_${v}` ? v : h.why(v));

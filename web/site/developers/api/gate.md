@@ -36,6 +36,13 @@ curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
   -d '{"kind":"delivery","site":"practice-gate","label":"Order 1001","starts":1830000000,"until":1830003600,"entries":1}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/gate/lanes?after= |
+| only | GET /v1/gate/lanes?only= |
+
 ## gate:lanes.read
 
 | Field | Type | Optional |

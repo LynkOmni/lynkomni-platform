@@ -345,6 +345,21 @@ Read next: https://lynkomni.com/developers/docs/practice.md
 
 ---
 
+# Your app's own events
+
+Your app writes these itself, with its key. Never write a name or a contact.
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/app/events" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"report.sent","about":"sample-1"}'
+```
+
+Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/developers/docs/practice.md
+
+---
+
 # On your own website
 
 Paying or checking a code opens in LynkOmni's own window over your page.
@@ -440,6 +455,79 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | wrong_method | 405 | At this address, GET reads, POST makes and PATCH changes a record. |
 | wrong_network | 403 | The key is not allowed from this network. Add the address to the key. |
 
+## How to cause an error in practice
+
+401 no_key
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog"
+```
+
+401 bad_key
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer lk_test_wrong"
+```
+
+403 scope_missing
+
+```json
+curl "https://api.lynkomni.com/v1/hr/staff" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+404 not_found
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog/none" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+400 repeat_key_needed
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1500}'
+```
+
+409 repeat_key_changed
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-1" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1500}'
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-1" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1600}'
+```
+
+422 wrong_fields
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-2" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":"15.00"}'
+```
+
+422 practice_only
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-3" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"4111 1111 1111 1111","price_minor":1500}'
+```
+
 Read next: https://lynkomni.com/developers/docs/repeat.md https://lynkomni.com/developers/docs/limits.md
 
 ---
@@ -531,773 +619,91 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 # What changed
 
+Nothing here asks you to change your code.
+
 ## 2026-12-29
 
-| New |
-|---|
-| maintenance |
-| academy:courses.read:id |
-| academy:courses.read:langs |
-| academy:courses.read:lessons |
-| academy:courses.read:state |
-| academy:courses.read:title |
-| academy:courses.read:version |
-| academy:courses.write lessons:minutes |
-| academy:courses.write lessons:text |
-| academy:courses.write lessons:title |
-| academy:courses.write:lang |
-| academy:courses.write:lessons |
-| academy:courses.write:title |
-| academy:learners.read:course |
-| academy:learners.read:done |
-| academy:learners.read:id |
-| academy:learners.read:learner |
-| academy:learners.read:lessons_all |
-| academy:learners.read:lessons_done |
-| academy:learners.read:started |
-| academy:results.read:certificate |
-| academy:results.read:course |
-| academy:results.read:day |
-| academy:results.read:id |
-| academy:results.read:kind |
-| academy:results.read:learner |
-| academy:results.read:lesson |
-| academy:results.read:mark_bp |
-| academy:results.read:passed |
-| academy:results.read:until |
-| bet:bets.read:currency |
-| bet:bets.read:id |
-| bet:bets.read:kind |
-| bet:bets.read:made_at |
-| bet:bets.read:offline |
-| bet:bets.read:operator |
-| bet:bets.read:paid_minor |
-| bet:bets.read:possible_win_minor |
-| bet:bets.read:reason |
-| bet:bets.read:selections |
-| bet:bets.read:stake_minor |
-| bet:bets.read:state |
-| bet:bets.read:ticket_end |
-| bet:payouts.read:currency |
-| bet:payouts.read:day |
-| bet:payouts.read:id |
-| bet:payouts.read:paid_from |
-| bet:payouts.read:paid_minor |
-| bet:payouts.read:ticket_end |
-| bet:referrals.read:currency |
-| bet:referrals.read:id |
-| bet:referrals.read:operator |
-| bet:referrals.read:payable_minor |
-| bet:referrals.read:state |
-| bet:referrals.read:ticket_end |
-| bet:referrals.read:way |
-| bet:settlements.read:agrees |
-| bet:settlements.read:commission_minor |
-| bet:settlements.read:currency |
-| bet:settlements.read:id |
-| bet:settlements.read:last_day |
-| bet:settlements.read:net_minor |
-| bet:settlements.read:operator |
-| bet:settlements.read:payouts_minor |
-| bet:settlements.read:stakes_minor |
-| bet:shops.read:currency |
-| bet:shops.read:id |
-| bet:shops.read:most_minor |
-| bet:shops.read:state |
-| bet:tickets.read:answer |
-| bet:tickets.read:day |
-| bet:tickets.read:id |
-| bet:tickets.read:ticket_end |
-| bookings:availability.read:currency |
-| bookings:availability.read:id |
-| bookings:availability.read:kind |
-| bookings:availability.read:minutes |
-| bookings:availability.read:name |
-| bookings:availability.read:place |
-| bookings:availability.read:price_minor |
-| bookings:availability.read:times |
-| bookings:availability.read:way |
-| bookings:bookings.write:customer |
-| bookings:bookings.write:guests |
-| bookings:bookings.write:service |
-| bookings:bookings.write:start |
-| cctv:alarms.read:at |
-| cctv:alarms.read:camera |
-| cctv:alarms.read:done |
-| cctv:alarms.read:id |
-| cctv:alarms.read:kind |
-| cctv:alarms.read:level |
-| cctv:alarms.read:outcome |
-| cctv:alarms.read:seen |
-| cctv:alarms.read:site |
-| cctv:alarms.read:times |
-| cctv:cameras.read:id |
-| cctv:cameras.read:name |
-| cctv:cameras.read:off |
-| cctv:cameras.read:place |
-| cctv:cameras.read:since |
-| cctv:cameras.read:site |
-| cctv:cameras.read:state |
-| cctv:clips.read:camera |
-| cctv:clips.read:end |
-| cctv:clips.read:id |
-| cctv:clips.read:sha256 |
-| cctv:clips.read:size |
-| cctv:clips.read:start |
-| check:checks.write:country |
-| check:checks.write:flow |
-| check:checks.write:person |
-| check:checks.write:purpose |
-| check:checks.write:question |
-| check:helpers.ask:act |
-| check:helpers.ask:currency |
-| check:helpers.ask:minor |
-| check:helpers.ask:nonce |
-| check:helpers.ask:shown |
-| check:helpers.ask:to |
-| crm:tasks.read:asked |
-| crm:tasks.read:deal |
-| crm:tasks.read:due |
-| crm:tasks.read:id |
-| crm:tasks.read:state |
-| crm:tasks.read:why |
-| crm:tasks.write:deal |
-| crm:tasks.write:due |
-| crm:tasks.write:owner |
-| crm:tasks.write:text |
-| developer:plans.read:currency |
-| developer:plans.read:every |
-| developer:plans.read:id |
-| developer:plans.read:normal_minor |
-| developer:plans.read:pay_minor |
-| developer:plans.read:tier |
-| essentials:purchases.read:amount_currency |
-| essentials:purchases.read:amount_minor |
-| essentials:purchases.read:country |
-| essentials:purchases.read:currency |
-| essentials:purchases.read:delivered_at |
-| essentials:purchases.read:id |
-| essentials:purchases.read:made_at |
-| essentials:purchases.read:service |
-| essentials:purchases.read:state |
-| essentials:purchases.read:total_minor |
-| exchange:quotes.write:amount_minor |
-| exchange:quotes.write:from_currency |
-| exchange:quotes.write:to_currency |
-| exchange:rates.read:at |
-| exchange:rates.read:from_currency |
-| exchange:rates.read:id |
-| exchange:rates.read:rate_bottom |
-| exchange:rates.read:rate_top |
-| exchange:rates.read:to_currency |
-| exchange:requests.read:amount_minor |
-| exchange:requests.read:currency |
-| exchange:requests.read:id |
-| exchange:requests.read:state |
-| exchange:requests.read:until |
-| exchange:requests.write:amount_minor |
-| exchange:requests.write:currency |
-| exchange:requests.write:days |
-| gate:lanes.read:id |
-| gate:lanes.read:name |
-| gate:lanes.read:on_foot |
-| gate:lanes.read:shut |
-| gate:lanes.read:site |
-| gate:lanes.read:turns |
-| gate:lanes.read:urgent |
-| gate:lanes.read:way |
-| gate:passages.read:at |
-| gate:passages.read:currency |
-| gate:passages.read:flags |
-| gate:passages.read:how |
-| gate:passages.read:id |
-| gate:passages.read:kind |
-| gate:passages.read:lane |
-| gate:passages.read:paid_minor |
-| gate:passages.read:price_minor |
-| gate:passages.read:site |
-| gate:passages.read:way |
-| gate:passes.read:asked |
-| gate:passes.read:entries |
-| gate:passes.read:id |
-| gate:passes.read:kind |
-| gate:passes.read:site |
-| gate:passes.read:starts |
-| gate:passes.read:state |
-| gate:passes.read:until |
-| gate:passes.read:used |
-| gate:passes.read:why |
-| gate:passes.write:entries |
-| gate:passes.write:kind |
-| gate:passes.write:label |
-| gate:passes.write:site |
-| gate:passes.write:starts |
-| gate:passes.write:until |
-| growth:audiences.read:id |
-| growth:audiences.read:kind |
-| growth:audiences.read:name |
-| growth:audiences.read:people |
-| growth:campaigns.read:audience |
-| growth:campaigns.read:closed |
-| growth:campaigns.read:id |
-| growth:campaigns.read:launched |
-| growth:campaigns.read:name |
-| growth:campaigns.read:reached |
-| growth:campaigns.read:sent |
-| growth:campaigns.read:state |
-| guard:assets.read:id |
-| guard:assets.read:kind |
-| guard:assets.read:name |
-| guard:assets.read:stolen |
-| guard:assets.read:stolen_since |
-| guard:assets.read:watched |
-| guard:rules.read:from_minute |
-| guard:rules.read:has_zone |
-| guard:rules.read:id |
-| guard:rules.read:moved_m |
-| guard:rules.read:to_minute |
-| motion-air:flights.read:aircraft |
-| motion-air:flights.read:deadline |
-| motion-air:flights.read:goes_to |
-| motion-air:flights.read:id |
-| motion-air:flights.read:landed |
-| motion-air:flights.read:late |
-| motion-air:flights.read:leave |
-| motion-air:flights.read:leaves_from |
-| motion-air:flights.read:ref |
-| motion-air:flights.read:state |
-| motion-air:flights.read:took_off |
-| motion-air:units.read:airframe_s |
-| motion-air:units.read:id |
-| motion-air:units.read:kind |
-| motion-air:units.read:landings |
-| motion-air:units.read:name |
-| motion-land:trips.read:distance_m |
-| motion-land:trips.read:duration_s |
-| motion-land:trips.read:end |
-| motion-land:trips.read:gaps |
-| motion-land:trips.read:id |
-| motion-land:trips.read:start |
-| motion-land:trips.read:stops |
-| motion-land:trips.read:unit |
-| motion-land:units.read:given_out |
-| motion-land:units.read:id |
-| motion-land:units.read:kind |
-| motion-land:units.read:name |
-| motion-land:units.read:service |
-| motion-land:units.read:unsafe |
-| motion-sea:units.read:capacity |
-| motion-sea:units.read:id |
-| motion-sea:units.read:name |
-| motion-sea:voyages.read:calls |
-| motion-sea:voyages.read:deadline |
-| motion-sea:voyages.read:ended |
-| motion-sea:voyages.read:id |
-| motion-sea:voyages.read:late |
-| motion-sea:voyages.read:leave |
-| motion-sea:voyages.read:left |
-| motion-sea:voyages.read:ref |
-| motion-sea:voyages.read:state |
-| motion-sea:voyages.read:vessel |
-| property:leases.read:currency |
-| property:leases.read:every |
-| property:leases.read:first_day |
-| property:leases.read:id |
-| property:leases.read:kind |
-| property:leases.read:last_day |
-| property:leases.read:owed_minor |
-| property:leases.read:rent_minor |
-| property:leases.read:state |
-| property:leases.read:unit |
-| property:properties.read:country |
-| property:properties.read:currency |
-| property:properties.read:id |
-| property:properties.read:kind |
-| property:properties.read:name |
-| property:properties.read:units |
-| property:repairs.read:asked |
-| property:repairs.read:id |
-| property:repairs.read:place |
-| property:repairs.read:state |
-| property:repairs.read:why |
-| property:repairs.write:kind |
-| property:repairs.write:place |
-| property:repairs.write:unit |
-| property:repairs.write:what |
-| property:units.read:area |
-| property:units.read:closed |
-| property:units.read:id |
-| property:units.read:kind |
-| property:units.read:let_now |
-| property:units.read:name |
-| property:units.read:property |
-| recovery:retries.read:amount_minor |
-| recovery:retries.read:currency |
-| recovery:retries.read:id |
-| recovery:retries.read:kind |
-| recovery:retries.read:next_at |
-| recovery:retries.read:opened_at |
-| recovery:retries.read:reason |
-| recovery:retries.read:ref |
-| recovery:retries.read:state |
-| recovery:retries.read:tries |
-| rewards:points.read:id |
-| rewards:points.read:level |
-| rewards:points.read:points |
-| rewards:points.read:since |
-| rewards:points.read:vouchers |
-| rewards:points.write:member |
-| rewards:points.write:sale |
-| rewards:points.write:total_minor |
-| school:attendance.read:away |
-| school:attendance.read:day |
-| school:attendance.read:group |
-| school:attendance.read:here |
-| school:attendance.read:id |
-| school:attendance.read:part |
-| school:classes.read:id |
-| school:classes.read:learners |
-| school:classes.read:name |
-| school:classes.read:subjects |
-| school:fees.read:currency |
-| school:fees.read:id |
-| school:fees.read:next_due |
-| school:fees.read:owed_minor |
-| school:fees.read:term |
-| school:fees.read:total_minor |
-| school:marks.read:group |
-| school:marks.read:id |
-| school:marks.read:marked |
-| school:marks.read:mean_bp |
-| school:marks.read:most |
-| school:marks.read:subject |
-| school:marks.read:term |
-| school:marks.read:title |
-| school:timetable.read:group |
-| school:timetable.read:id |
-| school:timetable.read:period |
-| school:timetable.read:room |
-| school:timetable.read:subject |
-| school:timetable.read:weekday |
-| sentry:alerts.read:alert |
-| sentry:alerts.read:at |
-| sentry:alerts.read:id |
-| sentry:alerts.read:level |
-| sentry:incidents.read:alerts |
-| sentry:incidents.read:closed |
-| sentry:incidents.read:id |
-| sentry:incidents.read:kind |
-| sentry:incidents.read:level |
-| sentry:incidents.read:opened |
-| sentry:incidents.read:outcome |
-| sentry:incidents.read:taken |
-| stock:reorders.draft lines:on_hand_thousandths |
-| stock:reorders.draft lines:order_thousandths |
-| stock:reorders.draft lines:product |
-| stock:reorders.draft:at_or_below_thousandths |
-| stock:reorders.draft:up_to_thousandths |
-| stock:transfers.read:asked |
-| stock:transfers.read:day |
-| stock:transfers.read:goes_to |
-| stock:transfers.read:id |
-| stock:transfers.read:items |
-| stock:transfers.read:leaves_from |
-| stock:transfers.read:state |
-| stock:transfers.read:why |
-| stock:transfers.write lines:item |
-| stock:transfers.write lines:quantity_thousandths |
-| stock:transfers.write:goes_to |
-| stock:transfers.write:leaves_from |
-| stock:transfers.write:lines |
-| storefront:deliveries.read:arrives_at |
-| storefront:deliveries.read:cash_minor |
-| storefront:deliveries.read:changed_at |
-| storefront:deliveries.read:currency |
-| storefront:deliveries.read:fee_minor |
-| storefront:deliveries.read:id |
-| storefront:deliveries.read:items |
-| storefront:deliveries.read:made_at |
-| storefront:deliveries.read:ready |
-| storefront:deliveries.read:reason |
-| storefront:deliveries.read:rider |
-| storefront:deliveries.read:share_minor |
-| storefront:deliveries.read:shop |
-| storefront:deliveries.read:state |
-| trace:proof.read:gaps |
-| trace:proof.read:hand_overs |
-| trace:proof.read:id |
-| trace:proof.read:sealed |
-| trace:shipments.read:arrive |
-| trace:shipments.read:asked |
-| trace:shipments.read:delivered |
-| trace:shipments.read:early |
-| trace:shipments.read:id |
-| trace:shipments.read:late |
-| trace:shipments.read:pieces |
-| trace:shipments.read:problems_open |
-| trace:shipments.read:ref |
-| trace:shipments.read:step |
-| trace:shipments.read:why |
-| trace:shipments.write legs:arrive |
-| trace:shipments.write legs:carrier |
-| trace:shipments.write legs:cost_minor |
-| trace:shipments.write legs:currency |
-| trace:shipments.write legs:goes_to |
-| trace:shipments.write legs:leave |
-| trace:shipments.write legs:leaves_from |
-| trace:shipments.write legs:mode |
-| trace:shipments.write:legs |
-| trace:shipments.write:promised |
-| trace:shipments.write:ref |
-| trace:shipments.write:weights_g |
-| CameraAlarmClosed |
-| CameraAlarmRaised |
-| CameraHealthChanged |
-| CertificateIssued |
-| CheckResultRecorded |
-| CourseCompleted |
-| DeliveryJobMoved |
-| ExchangeAskStepped |
-| FlightOverdue |
-| FlightPlanFiled |
-| GatePassageRecorded |
-| ShipmentScanned |
-| TheftModeOn |
-| TollCharged |
-| TripEnded |
-| check:helpers.ask |
-| crm:tasks.read |
-| developer:plans.read |
-| exchange:requests.read |
-| exchange:requests.write |
-| stock:transfers.read |
-| storefront:deliveries.read |
-| storefront:deliveries.write |
+| Product | What it is | New |
+|---|---|---|
+| LynkAPI | Error | maintenance |
+| LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
+| LynkAcademy | Notice | CertificateIssued, CourseCompleted |
+| LynkBet | Field | bet:bets.read (13), bet:payouts.read (6), bet:referrals.read (7), bet:settlements.read (9), bet:shops.read (4), bet:tickets.read (4) |
+| LynkBooking | Field | bookings:availability.read (9), bookings:bookings.write (4) |
+| LynkCCTV | Field | cctv:alarms.read (10), cctv:cameras.read (7), cctv:clips.read (6) |
+| LynkCCTV | Notice | CameraAlarmClosed, CameraAlarmRaised, CameraHealthChanged |
+| LynkCheck | Permission | check:helpers.ask |
+| LynkCheck | Field | check:checks.write (5) |
+| LynkCheck | Notice | CheckResultRecorded |
+| LynkCRM | Permission | crm:tasks.read |
+| LynkCRM | Field | crm:tasks.write (4) |
+| LynkDev | Permission | developer:plans.read |
+| LynkEssential | Field | essentials:purchases.read (10) |
+| LynkExchange | Permission | exchange:requests.read, exchange:requests.write |
+| LynkExchange | Field | exchange:quotes.write (3), exchange:rates.read (6) |
+| LynkExchange | Notice | ExchangeAskStepped |
+| LynkGate | Field | gate:lanes.read (8), gate:passages.read (11), gate:passes.read (10), gate:passes.write (6) |
+| LynkGate | Notice | GatePassageRecorded, TollCharged |
+| LynkGrow | Field | growth:audiences.read (4), growth:campaigns.read (8) |
+| LynkGuard | Field | guard:assets.read (6), guard:rules.read (5) |
+| LynkGuard | Notice | TheftModeOn |
+| LynkMotion API (Air) | Field | motion-air:flights.read (11), motion-air:units.read (5) |
+| LynkMotion API (Air) | Notice | FlightOverdue, FlightPlanFiled |
+| LynkMotion API (Land) | Field | motion-land:trips.read (8), motion-land:units.read (6) |
+| LynkMotion API (Land) | Notice | TripEnded |
+| LynkMotion API (Sea) | Field | motion-sea:units.read (3), motion-sea:voyages.read (10) |
+| LynkProperty | Field | property:leases.read (10), property:properties.read (6), property:repairs.read (5), property:repairs.write (4), property:units.read (7) |
+| LynkRecover | Field | recovery:retries.read (10) |
+| LynkRewards | Field | rewards:points.read (5), rewards:points.write (3) |
+| LynkSchool | Field | school:attendance.read (6), school:classes.read (4), school:fees.read (6), school:marks.read (8), school:timetable.read (6) |
+| LynkSentry | Field | sentry:alerts.read (4), sentry:incidents.read (8) |
+| LynkStock | Permission | stock:transfers.read |
+| LynkStock | Field | stock:reorders.draft (2), stock:reorders.draft lines (3), stock:transfers.write (3), stock:transfers.write lines (2) |
+| Storefront | Permission | storefront:deliveries.read, storefront:deliveries.write |
+| Storefront | Notice | DeliveryJobMoved |
+| LynkTrace | Field | trace:proof.read (4), trace:shipments.read (11), trace:shipments.write (4), trace:shipments.write legs (8) |
+| LynkTrace | Notice | ShipmentScanned |
 
 ## 2026-12-26
 
-| New |
-|---|
-| bookings:layouts.read:id |
-| bookings:layouts.read:layout |
-| bookings:layouts.read:name |
-| bookings:layouts.read:places |
-| bookings:layouts.read:service |
-| bookings:layouts.read:set_by |
-| bookings:layouts.read:version |
-| bookings:layouts.read |
-| essentials:tracking.events |
-| essentials:tracking.read |
+| Product | What it is | New |
+|---|---|---|
+| LynkBooking | Permission | bookings:layouts.read |
+| LynkEssential | Permission | essentials:tracking.events, essentials:tracking.read |
 
 ## 2026-12-25
 
-| New |
-|---|
-| devices |
-| support |
-| analytics:exports.read:every |
-| analytics:exports.read:format |
-| analytics:exports.read:id |
-| analytics:exports.read:next_days |
-| assistant:assist.ask:question |
-| assistant:drafts.write:instalments |
-| assistant:drafts.write:invoice |
-| attendance:checkins.read:id |
-| attendance:checkins.read:in_at |
-| attendance:checkins.read:minutes |
-| attendance:checkins.read:out_at |
-| attendance:checkins.read:person |
-| attendance:checkins.read:place |
-| attendance:hours.read:from_day |
-| attendance:hours.read:id |
-| attendance:hours.read:minutes |
-| attendance:hours.read:to_day |
-| attendance:people.read:id |
-| attendance:people.read:place |
-| attendance:people.read:state |
-| attendance:visitors.read:id |
-| attendance:visitors.read:in_at |
-| attendance:visitors.read:place |
-| chat:notices.write:about |
-| chat:notices.write:kind |
-| chat:notices.write:person |
-| check:checks.read:id |
-| check:checks.read:kind |
-| check:checks.read:reasons |
-| check:checks.read:result |
-| check:checks.read:service |
-| developer:apps.read:id |
-| developer:apps.read:made_at |
-| developer:apps.read:name |
-| developer:apps.read:on |
-| developer:apps.read:permissions |
-| devices:connections.read:device |
-| devices:connections.read:id |
-| devices:connections.read:screen |
-| devices:connections.read:state |
-| devices:connections.write:device |
-| devices:connections.write:screen |
-| devices:devices.read:id |
-| devices:devices.read:kind |
-| devices:devices.read:online |
-| devices:devices.read:waiting_records |
-| documents:documents.read:document |
-| documents:documents.read:due_day |
-| documents:documents.read:id |
-| documents:documents.read:signed |
-| documents:documents.read:signers |
-| documents:documents.read:state |
-| documents:documents.read:wanted |
-| documents:documents.read:what |
-| documents:documents.write:due_day |
-| documents:documents.write:record |
-| documents:documents.write:record_kind |
-| documents:documents.write:wanted |
-| exchange:recipients.read:id |
-| exchange:transfers.read:amount_minor |
-| exchange:transfers.read:currency |
-| exchange:transfers.read:id |
-| exchange:transfers.read:kind |
-| exchange:transfers.read:part_minor |
-| exchange:transfers.read:practice |
-| exchange:transfers.read:state |
-| exchange:transfers.read:to_amount_minor |
-| exchange:transfers.read:to_currency |
-| hr:staff.write:branch |
-| hr:staff.write:department |
-| hr:staff.write:kind |
-| hr:staff.write:name |
-| hr:staff.write:role |
-| hr:staff.write:start_day |
-| ops:apps.read tables:can_write |
-| ops:apps.read tables:fields |
-| ops:apps.read tables:id |
-| ops:apps.read tables:name |
-| ops:apps.read tables:steps |
-| ops:apps.read:id |
-| ops:apps.read:name |
-| ops:apps.read:tables |
-| ops:apps.read:version |
-| ops:records.read:app |
-| ops:records.read:changed_at |
-| ops:records.read:fields |
-| ops:records.read:id |
-| ops:records.read:made_at |
-| ops:records.read:number |
-| ops:records.read:step |
-| ops:records.read:table |
-| ops:records.read:version |
-| ops:records.write:app |
-| ops:records.write:fields |
-| ops:records.write:table |
-| payments:payments.read:amount_minor |
-| payments:payments.read:changed_at |
-| payments:payments.read:currency |
-| payments:payments.read:id |
-| payments:payments.read:made_at |
-| payments:payments.read:method |
-| payments:payments.read:sale |
-| payments:payments.read:state |
-| pos:catalog.read:waiting |
-| pos:catalog.write:barcode |
-| pos:catalog.write:name |
-| pos:catalog.write:price_minor |
-| pos:catalog.write:sku |
-| pos:catalog.write:tracks_stock |
-| pos:catalog.write:unit |
-| pos:orders.read lines:name |
-| pos:orders.read lines:product |
-| pos:orders.read lines:quantity_thousandths |
-| pos:orders.read lines:total_minor |
-| pos:orders.read lines:unit_minor |
-| pos:orders.read:answer_by |
-| pos:orders.read:changed_at |
-| pos:orders.read:channel |
-| pos:orders.read:currency |
-| pos:orders.read:id |
-| pos:orders.read:lines |
-| pos:orders.read:made_at |
-| pos:orders.read:number |
-| pos:orders.read:paid |
-| pos:orders.read:reason |
-| pos:orders.read:sale |
-| pos:orders.read:state |
-| pos:orders.read:total_minor |
-| pos:orders.read:way |
-| pos:orders.write lines:product |
-| pos:orders.write lines:quantity_thousandths |
-| pos:orders.write lines:unit_minor |
-| pos:orders.write:channel |
-| pos:orders.write:lines |
-| pos:orders.write:number |
-| pos:orders.write:paid |
-| pos:orders.write:way |
-| projects:time.read:approved |
-| projects:time.read:billable |
-| projects:time.read:billed |
-| projects:time.read:id |
-| projects:time.read:minutes |
-| projects:time.read:project |
-| queue:places.read:id |
-| queue:places.read:sections |
-| queue:tickets.read:about_minutes |
-| queue:tickets.read:counter |
-| queue:tickets.read:id |
-| queue:tickets.read:number |
-| queue:tickets.read:position |
-| queue:tickets.read:section |
-| queue:tickets.read:state |
-| queue:tickets.write:contact |
-| queue:tickets.write:language |
-| queue:tickets.write:place |
-| queue:tickets.write:section |
-| queue:waits.read sections:longest_wait_minutes |
-| queue:waits.read sections:open_counters |
-| queue:waits.read sections:section |
-| queue:waits.read sections:waiting |
-| queue:waits.read:id |
-| queue:waits.read:sections |
-| stock:holds.read:ends_at |
-| stock:holds.read:id |
-| stock:holds.read:order |
-| stock:holds.read:product |
-| stock:holds.read:quantity_thousandths |
-| stock:holds.read:state |
-| stock:holds.write:order |
-| stock:holds.write:product |
-| stock:holds.write:quantity_thousandths |
-| storefront:listings.read:barcode |
-| storefront:listings.read:category |
-| storefront:listings.read:currency |
-| storefront:listings.read:id |
-| storefront:listings.read:live |
-| storefront:listings.read:name |
-| storefront:listings.read:on_hand_thousandths |
-| storefront:listings.read:price_minor |
-| storefront:listings.read:product |
-| storefront:listings.read:text |
-| storefront:listings.read:unit |
-| storefront:listings.read:ways |
-| storefront:listings.write:barcode |
-| storefront:listings.write:category |
-| storefront:listings.write:name |
-| storefront:listings.write:on_hand_thousandths |
-| storefront:listings.write:price_minor |
-| storefront:listings.write:product |
-| storefront:listings.write:text |
-| storefront:listings.write:unit |
-| storefront:listings.write:ways |
-| storefront:orders.read lines:listing |
-| storefront:orders.read lines:name |
-| storefront:orders.read lines:price_minor |
-| storefront:orders.read lines:quantity_thousandths |
-| storefront:orders.read:code |
-| storefront:orders.read:currency |
-| storefront:orders.read:id |
-| storefront:orders.read:lines |
-| storefront:orders.read:pay |
-| storefront:orders.read:placed_at |
-| storefront:orders.read:refund |
-| storefront:orders.read:state |
-| storefront:orders.read:total_minor |
-| storefront:orders.read:way |
-| storefront:problems.read:answer_by |
-| storefront:problems.read:id |
-| storefront:problems.read:kind |
-| storefront:problems.read:listings |
-| storefront:problems.read:order |
-| storefront:problems.read:state |
-| storefront:problems.read:wants |
-| storefront:returns.read:id |
-| storefront:returns.read:listing |
-| storefront:returns.read:order |
-| storefront:returns.read:state |
-| storefront:returns.read:who_pays |
-| storefront:reviews.read:answer |
-| storefront:reviews.read:id |
-| storefront:reviews.read:listing |
-| storefront:reviews.read:stars |
-| storefront:reviews.read:text |
-| support:articles.read:did_not_help |
-| support:articles.read:helped |
-| support:articles.read:id |
-| support:articles.read:live |
-| support:articles.read:text |
-| support:articles.read:title |
-| support:articles.write:live |
-| support:articles.write:text |
-| support:articles.write:title |
-| support:tickets.read messages:at |
-| support:tickets.read messages:by |
-| support:tickets.read messages:text |
-| support:tickets.read:answered_at |
-| support:tickets.read:asked_at |
-| support:tickets.read:channel |
-| support:tickets.read:customer |
-| support:tickets.read:id |
-| support:tickets.read:in_time |
-| support:tickets.read:kind |
-| support:tickets.read:lang |
-| support:tickets.read:messages |
-| support:tickets.read:passed |
-| support:tickets.read:promised_at |
-| support:tickets.read:solved_at |
-| support:tickets.read:stars |
-| support:tickets.read:state |
-| support:tickets.read:team |
-| support:tickets.read:urgent |
-| support:tickets.read:with_person |
-| support:tickets.write:customer |
-| support:tickets.write:kind |
-| support:tickets.write:lang |
-| support:tickets.write:ref |
-| support:tickets.write:text |
-| survey:answers.read answers:choice |
-| survey:answers.read answers:number |
-| survey:answers.read answers:question |
-| survey:answers.read answers:written |
-| survey:answers.read:answers |
-| survey:answers.read:at |
-| survey:answers.read:id |
-| survey:answers.read:survey |
-| survey:answers.read:way |
-| survey:surveys.read:id |
-| survey:surveys.read:kind |
-| survey:surveys.read:state |
-| survey:surveys.write:contact |
-| translation:texts.write:source |
-| translation:texts.write:texts |
-| translation:texts.write:to |
-| voting:votes.read:id |
-| voting:votes.read:kind |
-| voting:votes.read:state |
-| voting:votes.write:choices |
-| voting:votes.write:kind |
-| voting:votes.write:method |
-| EmulatorConnected |
-| EmulatorDisconnected |
-| OutsideOrderMoved |
-| OutsideOrderPlaced |
-| OwnRecordChanged |
-| cards:tracking.events |
-| cards:tracking.read |
-| chat:notices.write |
-| devices:connections.read |
-| devices:connections.write |
-| devices:devices.read |
-| gate:tracking.events |
-| gate:tracking.read |
-| ops:apps.read |
-| ops:records.read |
-| ops:records.write |
-| pos:orders.read |
-| property:tracking.events |
-| property:tracking.read |
-| stock:holds.read |
-| support:articles.read |
-| support:articles.write |
-| support:tickets.read |
-| support:tickets.write |
+| Product | What it is | New |
+|---|---|---|
+| LynkStat | Field | analytics:exports.read (4) |
+| LynkAssist | Field | assistant:assist.ask (1), assistant:drafts.write (2) |
+| LynkAttend | Field | attendance:checkins.read (6), attendance:hours.read (4), attendance:people.read (3), attendance:visitors.read (3) |
+| LynkVCard | Permission | cards:tracking.events, cards:tracking.read |
+| LynkChat | Permission | chat:notices.write |
+| LynkCheck | Field | check:checks.read (5) |
+| LynkDev | Field | developer:apps.read (5) |
+| Devices | Permission | devices:connections.read, devices:connections.write, devices:devices.read |
+| Devices | Notice | EmulatorConnected, EmulatorDisconnected |
+| LynkFiles | Field | documents:documents.read (8), documents:documents.write (4) |
+| LynkExchange | Field | exchange:recipients.read (1), exchange:transfers.read (9) |
+| LynkGate | Permission | gate:tracking.events, gate:tracking.read |
+| LynkHR | Field | hr:staff.write (6) |
+| Own apps | Permission | ops:apps.read, ops:records.read, ops:records.write |
+| Own apps | Notice | OwnRecordChanged |
+| LynkMPay | Field | payments:payments.read (8) |
+| LynkPOS | Permission | pos:orders.read |
+| LynkPOS | Field | pos:catalog.read (1), pos:catalog.write (6), pos:orders.write (5), pos:orders.write lines (3) |
+| LynkPOS | Notice | OutsideOrderMoved, OutsideOrderPlaced |
+| LynkProj | Field | projects:time.read (6) |
+| LynkProperty | Permission | property:tracking.events, property:tracking.read |
+| LynkQueue | Field | queue:places.read (2), queue:tickets.read (7), queue:tickets.write (4), queue:waits.read (2), queue:waits.read sections (4) |
+| LynkStock | Permission | stock:holds.read |
+| LynkStock | Field | stock:holds.write (3) |
+| Storefront | Field | storefront:listings.read (12), storefront:listings.write (9), storefront:orders.read (10), storefront:orders.read lines (4), storefront:problems.read (7), storefront:returns.read (5), storefront:reviews.read (5) |
+| LynkSupport | Permission | support:articles.read, support:articles.write, support:tickets.read, support:tickets.write |
+| LynkSurvey | Field | survey:answers.read (5), survey:answers.read answers (4), survey:surveys.read (3), survey:surveys.write (1) |
+| Translation | Field | translation:texts.write (3) |
+| LynkVote | Field | voting:votes.read (3), voting:votes.write (3) |
 
 ## 2026-12-24
 
@@ -1376,6 +782,16 @@ curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"name":"Sample rice 1 kg","price_minor":1800,"unit":"pack"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/pos/orders?state= |
+| from | GET /v1/pos/sales?from= |
+| to | GET /v1/pos/sales?to= |
+| after | GET /v1/pos/catalog?after= |
+| only | GET /v1/pos/catalog?only= |
 
 ## pos:catalog.read
 
@@ -1538,6 +954,13 @@ curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
   -d '{"lines":[{"account":"1000","debit_minor":2500,"credit_minor":0},{"account":"4000","debit_minor":0,"credit_minor":2500}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/accounting/books?after= |
+| only | GET /v1/accounting/books?only= |
+
 ## accounting:books.read
 
 | Field | Type | Optional |
@@ -1640,6 +1063,14 @@ curl -X POST "https://api.lynkomni.com/v1/invoicing/invoices" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"customer":"sample-4","lines":[{"quantity_thousandths":2000,"unit_minor":1250}]}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/invoicing/invoices?state= |
+| after | GET /v1/invoicing/invoices?after= |
+| only | GET /v1/invoicing/invoices?only= |
 
 ## invoicing:invoices.read
 
@@ -1760,6 +1191,13 @@ curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
   -d '{"kind":"customer","tags":["sample"]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/crm/contacts?after= |
+| only | GET /v1/crm/contacts?only= |
+
 ## crm:contacts.read
 
 | Field | Type | Optional |
@@ -1873,6 +1311,13 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"product":"sample-1","quantity_thousandths":2000,"order":"web-1001"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/stock/stock?after= |
+| only | GET /v1/stock/stock?only= |
 
 ## stock:stock.read
 
@@ -1989,6 +1434,13 @@ curl -X POST "https://api.lynkomni.com/v1/rewards/points" \
   -d '{"member":"practice-member","sale":"order-1001","total_minor":2500}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/rewards/points?after= |
+| only | GET /v1/rewards/points?only= |
+
 ## rewards:points.read
 
 | Field | Type | Optional |
@@ -2032,6 +1484,13 @@ curl "https://api.lynkomni.com/v1/analytics/exports" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/analytics/exports?after= |
+| only | GET /v1/analytics/exports?only= |
+
 ## analytics:exports.read
 
 | Field | Type | Optional |
@@ -2067,6 +1526,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/growth/campaigns" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/growth/campaigns?after= |
+| only | GET /v1/growth/campaigns?only= |
 
 ## growth:campaigns.read
 
@@ -2163,6 +1629,13 @@ curl -X POST "https://api.lynkomni.com/v1/chat/conversations" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"channel":"chat","customer":"sample-4","text":"Where is my order?"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/chat/conversations?after= |
+| only | GET /v1/chat/conversations?only= |
 
 ## chat:conversations.read
 
@@ -2291,6 +1764,13 @@ curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
   -d '{"customer":"sample-4","text":"Where is my order?"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/support/tickets?after= |
+| only | GET /v1/support/tickets?only= |
+
 ## support:tickets.read
 
 | Field | Type | Optional |
@@ -2374,6 +1854,13 @@ curl "https://api.lynkomni.com/v1/payments/payments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/payments/payments?after= |
+| only | GET /v1/payments/payments?only= |
+
 ## payments:payments.read
 
 | Field | Type | Optional |
@@ -2421,6 +1908,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/recovery/retries" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/recovery/retries?after= |
+| only | GET /v1/recovery/retries?only= |
 
 ## recovery:retries.read
 
@@ -2473,6 +1967,13 @@ curl -X POST "https://api.lynkomni.com/v1/checkout/paylinks" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"kind":"pay_link","amount_minor":2500}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/checkout/paylinks?after= |
+| only | GET /v1/checkout/paylinks?only= |
 
 ## checkout:paylinks.write
 
@@ -2570,6 +2071,13 @@ curl "https://api.lynkomni.com/v1/cards/statements" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/cards/statements?after= |
+| only | GET /v1/cards/statements?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -2600,6 +2108,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/developer/apps" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/developer/apps?after= |
+| only | GET /v1/developer/apps?only= |
 
 ## developer:apps.read
 
@@ -2681,6 +2196,13 @@ curl -X POST "https://api.lynkomni.com/v1/bookings/bookings" \
   -d '{"service":"sample-16","start":1800252000,"guests":1,"customer":"Practice person"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/bookings/availability?after= |
+| only | GET /v1/bookings/availability?only= |
+
 ## bookings:availability.read
 
 | Field | Type | Optional |
@@ -2745,6 +2267,13 @@ curl "https://api.lynkomni.com/v1/essentials/purchases" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/essentials/purchases?after= |
+| only | GET /v1/essentials/purchases?only= |
+
 ## essentials:purchases.read
 
 | Field | Type | Optional |
@@ -2800,6 +2329,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/motion-land/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-land/units?after= |
+| only | GET /v1/motion-land/units?only= |
 
 ## motion-land:units.read
 
@@ -2869,6 +2405,13 @@ curl "https://api.lynkomni.com/v1/motion-sea/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-sea/units?after= |
+| only | GET /v1/motion-sea/units?only= |
+
 ## motion-sea:units.read
 
 | Field | Type | Optional |
@@ -2929,6 +2472,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/motion-air/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-air/units?after= |
+| only | GET /v1/motion-air/units?only= |
 
 ## motion-air:units.read
 
@@ -3006,6 +2556,13 @@ curl -X POST "https://api.lynkomni.com/v1/map/places" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"kind":"shop","name":"Corner shop","latitude_udeg":-1286389,"longitude_udeg":36817223,"landmark":"Behind the blue church","public":true}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/map/maps?after= |
+| only | GET /v1/map/maps?only= |
 
 ## map:maps.read
 
@@ -3110,6 +2667,13 @@ curl -X POST "https://api.lynkomni.com/v1/trace/shipments" \
   -d '{"ref":"ORDER-1001","weights_g":[1200,800],"legs":[{"mode":"road","carrier":"Our own","leaves_from":"Shop","goes_to":"Clinic","leave":1830000000,"arrive":1830007200,"cost_minor":0,"currency":"KES"}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/trace/shipments?after= |
+| only | GET /v1/trace/shipments?only= |
+
 ## trace:shipments.read
 
 | Field | Type | Optional |
@@ -3210,6 +2774,13 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/guard/assets?after= |
+| only | GET /v1/guard/assets?only= |
+
 ## guard:assets.read
 
 | Field | Type | Optional |
@@ -3269,6 +2840,13 @@ curl "https://api.lynkomni.com/v1/sentry/alerts" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/sentry/alerts?after= |
+| only | GET /v1/sentry/alerts?only= |
+
 ## sentry:alerts.read
 
 | Field | Type | Optional |
@@ -3323,6 +2901,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/cctv/cameras" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/cctv/cameras?after= |
+| only | GET /v1/cctv/cameras?only= |
 
 ## cctv:cameras.read
 
@@ -3411,6 +2996,13 @@ curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"kind":"delivery","site":"practice-gate","label":"Order 1001","starts":1830000000,"until":1830003600,"entries":1}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/gate/lanes?after= |
+| only | GET /v1/gate/lanes?only= |
 
 ## gate:lanes.read
 
@@ -3591,6 +3183,16 @@ curl -X POST "https://api.lynkomni.com/v1/ops/records" \
   -d '{"app":"sample-11","table":"jobs","fields":{"what":"Water pump","hours":25}}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| app | GET /v1/ops/records?app= |
+| table | GET /v1/ops/records?table= |
+| step | GET /v1/ops/records?step= |
+| after | GET /v1/ops/apps?after= |
+| only | GET /v1/ops/apps?only= |
+
 ## ops:apps.read
 
 | Field | Type | Optional |
@@ -3682,6 +3284,14 @@ curl -X POST "https://api.lynkomni.com/v1/storefront/listings" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"name":"Sample coffee 250 g","category":"pantry","price_minor":4500,"product":"sample-1","on_hand_thousandths":40000}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/storefront/deliveries?state= |
+| after | GET /v1/storefront/listings?after= |
+| only | GET /v1/storefront/listings?only= |
 
 ## storefront:listings.read
 
@@ -3819,6 +3429,13 @@ curl "https://api.lynkomni.com/v1/custody/custody" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/custody/custody?after= |
+| only | GET /v1/custody/custody?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -3880,6 +3497,13 @@ curl "https://api.lynkomni.com/v1/identity/identity" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/identity/identity?after= |
+| only | GET /v1/identity/identity?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -3906,6 +3530,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/usernames/usernames" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/usernames/usernames?after= |
+| only | GET /v1/usernames/usernames?only= |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -3952,6 +3583,13 @@ curl -X POST "https://api.lynkomni.com/v1/documents/files" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"record_kind":"invoice","record":"sample-7","kind":"receipt","data":"U2FtcGxlIHJlY2VpcHQ="}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/documents/files?after= |
+| only | GET /v1/documents/files?only= |
 
 ## documents:files.read
 
@@ -4044,6 +3682,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/attendance/people" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/attendance/people?after= |
+| only | GET /v1/attendance/people?only= |
 
 ## attendance:people.read
 
@@ -4147,6 +3792,13 @@ curl -X POST "https://api.lynkomni.com/v1/queue/tickets" \
   -d '{"place":"sample-12","section":"GEN","contact":"person@example.com"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/queue/places?after= |
+| only | GET /v1/queue/places?only= |
+
 ## queue:places.read
 
 | Field | Type | Optional |
@@ -4233,6 +3885,13 @@ curl -X POST "https://api.lynkomni.com/v1/survey/surveys" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"contact":"person@example.com"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/survey/surveys?after= |
+| only | GET /v1/survey/surveys?only= |
 
 ## survey:surveys.read
 
@@ -4334,6 +3993,14 @@ curl -X POST "https://api.lynkomni.com/v1/exchange/quotes" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"from_currency":"USD","to_currency":"EUR","amount_minor":10000}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/exchange/requests?state= |
+| after | GET /v1/exchange/rates?after= |
+| only | GET /v1/exchange/rates?only= |
 
 ## exchange:rates.read
 
@@ -4439,6 +4106,14 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/bet/shops" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/bet/bets?state= |
+| after | GET /v1/bet/shops?after= |
+| only | GET /v1/bet/shops?only= |
 
 ## bet:shops.read
 
@@ -4559,6 +4234,13 @@ curl -X POST "https://api.lynkomni.com/v1/voting/votes" \
   -d '{"kind":"resolution","method":"yes_no","choices":["Yes","No"]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/voting/votes?after= |
+| only | GET /v1/voting/votes?only= |
+
 ## voting:votes.read
 
 | Field | Type | Optional |
@@ -4625,6 +4307,13 @@ curl -X POST "https://api.lynkomni.com/v1/check/checks" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"question":"adult","country":"RW"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/check/checks?after= |
+| only | GET /v1/check/checks?only= |
 
 ## check:checks.write
 
@@ -4740,6 +4429,13 @@ curl -X POST "https://api.lynkomni.com/v1/hr/staff" \
   -d '{"kind":"part_time","start_day":"2027-02-01","name":"Sample person","role":"cashier"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/hr/staff?after= |
+| only | GET /v1/hr/staff?only= |
+
 ## hr:staff.read
 
 | Field | Type | Optional |
@@ -4847,6 +4543,15 @@ curl -X POST "https://api.lynkomni.com/v1/projects/projects" \
   -d '{"name":"Sample project"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| project | GET /v1/projects/tasks?project= |
+| project | GET /v1/projects/time?project= |
+| after | GET /v1/projects/projects?after= |
+| only | GET /v1/projects/projects?only= |
+
 ## projects:projects.read
 
 | Field | Type | Optional |
@@ -4940,6 +4645,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/school/classes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/school/classes?after= |
+| only | GET /v1/school/classes?only= |
 
 ## school:classes.read
 
@@ -5036,6 +4748,13 @@ curl -X POST "https://api.lynkomni.com/v1/academy/courses" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"title":"Sample: fire safety","lang":"en","lessons":[{"title":"Get out first","text":"Leave at once and close the door behind you.","minutes":3}]}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/academy/courses?after= |
+| only | GET /v1/academy/courses?only= |
 
 ## academy:courses.read
 
@@ -5136,6 +4855,13 @@ curl -X POST "https://api.lynkomni.com/v1/property/repairs" \
   -d '{"place":"practice-place","kind":"plumbing","what":"Sample: the kitchen tap drips"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/property/properties?after= |
+| only | GET /v1/property/properties?only= |
+
 ## property:properties.read
 
 | Field | Type | Optional |
@@ -5227,6 +4953,13 @@ curl "https://api.lynkomni.com/v1/jobs/jobs" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/jobs/jobs?after= |
+| only | GET /v1/jobs/jobs?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -5280,6 +5013,13 @@ curl -X POST "https://api.lynkomni.com/v1/devices/connections" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"device":"sample-13","screen":"pos.terminal"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/devices/devices?after= |
+| only | GET /v1/devices/devices?only= |
 
 ## devices:devices.read
 

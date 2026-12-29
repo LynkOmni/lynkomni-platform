@@ -26,6 +26,13 @@ curl "https://api.lynkomni.com/v1/sentry/alerts" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/sentry/alerts?after= |
+| only | GET /v1/sentry/alerts?only= |
+
 ## sentry:alerts.read
 
 | Field | Type | Optional |

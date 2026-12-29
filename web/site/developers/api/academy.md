@@ -35,6 +35,13 @@ curl -X POST "https://api.lynkomni.com/v1/academy/courses" \
   -d '{"title":"Sample: fire safety","lang":"en","lessons":[{"title":"Get out first","text":"Leave at once and close the door behind you.","minutes":3}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/academy/courses?after= |
+| only | GET /v1/academy/courses?only= |
+
 ## academy:courses.read
 
 | Field | Type | Optional |

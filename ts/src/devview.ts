@@ -11,6 +11,7 @@ import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devApi, devMay, devWrites } from "./devrules.js";
 import { LiveDev, devRandom } from "./devlive.js";
 import { DevMore } from "./devmore.js";
+import { docTerminal } from "./docslive.js";
 import { EL_FACTS, elCheck, elHosts, elLater, elLink, elPractise, EL_SAMPLES, elProblem } from "./elsewhere.js";
 import { ELSEWHERE } from "./elsewhere.generated.js";
 import { SIGNIN_BUTTON } from "./signinbutton.generated.js";
@@ -63,6 +64,7 @@ export class DpView {
   /** Keys, requests and server addresses in full. */
   private M: DevMore | null = null;
   get more(): DevMore { return (this.M ??= new DevMore(this.X)); }
+  readonly docsIn = (w: readonly string[]): { ok: boolean; text: string; json: unknown } => docTerminal((k, v) => this.c.t(k, v), w);
   readonly me = DP_ME; esc = dpEsc; private D: DkDesk | null = null;
   get desk(): DkDesk { return (this.D ??= new DkDesk(this)); }
   place(a: DevApp, id: string): string { return this.X.spot(a, id)?.doc.name ?? DP_SHOPS.find((s) => s.id === id)?.name ?? (id || "–"); }

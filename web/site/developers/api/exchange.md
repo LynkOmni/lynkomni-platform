@@ -64,6 +64,14 @@ curl -X POST "https://api.lynkomni.com/v1/exchange/quotes" \
   -d '{"from_currency":"USD","to_currency":"EUR","amount_minor":10000}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/exchange/requests?state= |
+| after | GET /v1/exchange/rates?after= |
+| only | GET /v1/exchange/rates?only= |
+
 ## exchange:rates.read
 
 | Field | Type | Optional |

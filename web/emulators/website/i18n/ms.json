@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini datang daripada rekod kami sendiri. Anda boleh memetik halaman ini.",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "Carian terkini anda",
   "ws_ck_saved_posts": "Catatan LynkBlog yang anda simpan untuk dibaca di luar talian",
   "ws_ck_signin": "Mengekalkan log masuk anda pada peranti ini",
-  "ws_ck_site_choices": "Negara, bahasa dan mod ringan anda",
+  "ws_ck_site_choices": "Negara, bahasa dan mod ringan anda · Bahasa kod",
   "ws_ck_sound_files": "Bunyi yang anda pilih atau rakam untuk pemberitahuan anda",
   "ws_ck_sound_picks": "Bunyi yang dimainkan setiap kumpulan pemberitahuan",
   "ws_ck_sounds": "Pilihan bunyi dan getaran anda",

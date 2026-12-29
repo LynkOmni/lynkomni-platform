@@ -21,6 +21,13 @@ curl "https://api.lynkomni.com/v1/growth/campaigns" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/growth/campaigns?after= |
+| only | GET /v1/growth/campaigns?only= |
+
 ## growth:campaigns.read
 
 | Field | Type | Optional |

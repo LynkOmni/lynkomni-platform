@@ -25,6 +25,13 @@ curl "https://api.lynkomni.com/v1/developer/apps" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/developer/apps?after= |
+| only | GET /v1/developer/apps?only= |
+
 ## developer:apps.read
 
 | Field | Type | Optional |

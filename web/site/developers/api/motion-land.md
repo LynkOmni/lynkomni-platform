@@ -35,6 +35,13 @@ curl "https://api.lynkomni.com/v1/motion-land/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-land/units?after= |
+| only | GET /v1/motion-land/units?only= |
+
 ## motion-land:units.read
 
 | Field | Type | Optional |

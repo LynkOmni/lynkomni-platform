@@ -32,6 +32,13 @@ curl "https://api.lynkomni.com/v1/motion-sea/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-sea/units?after= |
+| only | GET /v1/motion-sea/units?only= |
+
 ## motion-sea:units.read
 
 | Field | Type | Optional |

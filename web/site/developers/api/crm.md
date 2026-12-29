@@ -59,6 +59,13 @@ curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
   -d '{"kind":"customer","tags":["sample"]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/crm/contacts?after= |
+| only | GET /v1/crm/contacts?only= |
+
 ## crm:contacts.read
 
 | Field | Type | Optional |

@@ -23,6 +23,13 @@ curl "https://api.lynkomni.com/v1/essentials/purchases" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/essentials/purchases?after= |
+| only | GET /v1/essentials/purchases?only= |
+
 ## essentials:purchases.read
 
 | Field | Type | Optional |

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini berasal dari catatan kami sendiri. Anda boleh mengutip halaman ini.",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "Pencarian terakhir Anda",
   "ws_ck_saved_posts": "Tulisan LynkBlog yang Anda simpan untuk dibaca offline",
   "ws_ck_signin": "Menjaga Anda tetap masuk di perangkat ini",
-  "ws_ck_site_choices": "Negara, bahasa dan mode ringan Anda",
+  "ws_ck_site_choices": "Negara, bahasa dan mode ringan Anda · Bahasa kode",
   "ws_ck_sound_files": "Suara yang Anda pilih atau rekam untuk notifikasi Anda",
   "ws_ck_sound_picks": "Suara yang diputar setiap grup notifikasi",
   "ws_ck_sounds": "Pilihan suara dan getar Anda",

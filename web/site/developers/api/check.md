@@ -36,6 +36,13 @@ curl -X POST "https://api.lynkomni.com/v1/check/checks" \
   -d '{"question":"adult","country":"RW"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/check/checks?after= |
+| only | GET /v1/check/checks?only= |
+
 ## check:checks.write
 
 | Field | Type | Optional |

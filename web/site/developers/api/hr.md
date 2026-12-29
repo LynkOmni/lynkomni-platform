@@ -55,6 +55,13 @@ curl -X POST "https://api.lynkomni.com/v1/hr/staff" \
   -d '{"kind":"part_time","start_day":"2027-02-01","name":"Sample person","role":"cashier"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/hr/staff?after= |
+| only | GET /v1/hr/staff?only= |
+
 ## hr:staff.read
 
 | Field | Type | Optional |

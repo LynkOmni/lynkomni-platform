@@ -48,6 +48,13 @@ curl -X POST "https://api.lynkomni.com/v1/devices/connections" \
   -d '{"device":"sample-13","screen":"pos.terminal"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/devices/devices?after= |
+| only | GET /v1/devices/devices?only= |
+
 ## devices:devices.read
 
 | Field | Type | Optional |

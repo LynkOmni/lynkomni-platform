@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe. Yenziwe yi-CruxOmni Group.",
   "seo_desc_www-about-facts": "Sonke isibalo kuleli khasi sivela emarekhodini ethu. Ungalicaphuna leli khasi.",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "Usesho lwakho lwakamuva",
   "ws_ck_saved_posts": "Okuthunyelwe kwe-LynkBlog okulondolozile ukuze ukufunde ungaxhunyiwe",
   "ws_ck_signin": "Kukugcina ungene kule divayisi",
-  "ws_ck_site_choices": "Izwe lakho, ulimi nemodi elula",
+  "ws_ck_site_choices": "Izwe lakho, ulimi nemodi elula · Ulimi lwekhodi",
   "ws_ck_sound_files": "Imisindo oyikhethile noma oyiqophile yezaziso zakho",
   "ws_ck_sound_picks": "Umsindo odlalwa yiqembu ngalinye lezaziso",
   "ws_ck_sounds": "Ukukhetha kwakho komsindo nokudlidliza",

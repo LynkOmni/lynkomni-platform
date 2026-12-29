@@ -53,6 +53,13 @@ curl -X POST "https://api.lynkomni.com/v1/bookings/bookings" \
   -d '{"service":"sample-16","start":1800252000,"guests":1,"customer":"Practice person"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/bookings/availability?after= |
+| only | GET /v1/bookings/availability?only= |
+
 ## bookings:availability.read
 
 | Field | Type | Optional |

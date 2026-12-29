@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "يساعدك LynkOmni على إدارة عملك وأموالك وحياتك، كلها من تطبيق واحد، متصلًا بالإنترنت أو بدونه. من صنع CruxOmni Group.",
   "seo_desc_www-about-facts": "كل رقم في هذه الصفحة مأخوذ من سجلاتنا. يمكنك الاقتباس من هذه الصفحة.",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "عمليات بحثك الأخيرة",
   "ws_ck_saved_posts": "مقالات LynkBlog التي حفظتها للقراءة دون اتصال",
   "ws_ck_signin": "يبقيك مسجّل الدخول على هذا الجهاز",
-  "ws_ck_site_choices": "بلدك ولغتك والوضع الخفيف",
+  "ws_ck_site_choices": "بلدك ولغتك والوضع الخفيف · لغة البرمجة",
   "ws_ck_sound_files": "الأصوات التي اخترتها أو سجلتها لإشعاراتك",
   "ws_ck_sound_picks": "الصوت الذي تشغّله كل مجموعة من الإشعارات",
   "ws_ck_sounds": "اختياراتك للصوت والاهتزاز",

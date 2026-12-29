@@ -49,6 +49,14 @@ curl -X POST "https://api.lynkomni.com/v1/storefront/listings" \
   -d '{"name":"Sample coffee 250 g","category":"pantry","price_minor":4500,"product":"sample-1","on_hand_thousandths":40000}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/storefront/deliveries?state= |
+| after | GET /v1/storefront/listings?after= |
+| only | GET /v1/storefront/listings?only= |
+
 ## storefront:listings.read
 
 | Field | Type | Optional |

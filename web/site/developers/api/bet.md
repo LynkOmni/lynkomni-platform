@@ -36,6 +36,14 @@ curl "https://api.lynkomni.com/v1/bet/shops" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/bet/bets?state= |
+| after | GET /v1/bet/shops?after= |
+| only | GET /v1/bet/shops?only= |
+
 ## bet:shops.read
 
 | Field | Type | Optional |

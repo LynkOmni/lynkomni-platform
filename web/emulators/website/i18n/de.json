@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "Ihre letzten Suchen",
   "ws_ck_saved_posts": "LynkBlog-Beiträge, die Sie zum Offline-Lesen gespeichert haben",
   "ws_ck_signin": "Hält Sie auf diesem Gerät angemeldet",
-  "ws_ck_site_choices": "Ihr Land, Ihre Sprache und der leichte Modus",
+  "ws_ck_site_choices": "Ihr Land, Ihre Sprache und der leichte Modus · Programmiersprache",
   "ws_ck_sound_files": "Töne, die Sie für Ihre Benachrichtigungen gewählt oder aufgenommen haben",
   "ws_ck_sound_picks": "Welcher Ton bei welcher Gruppe von Benachrichtigungen spielt",
   "ws_ck_sounds": "Ihre Einstellungen für Töne und Vibration",

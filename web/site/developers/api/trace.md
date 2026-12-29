@@ -39,6 +39,13 @@ curl -X POST "https://api.lynkomni.com/v1/trace/shipments" \
   -d '{"ref":"ORDER-1001","weights_g":[1200,800],"legs":[{"mode":"road","carrier":"Our own","leaves_from":"Shop","goes_to":"Clinic","leave":1830000000,"arrive":1830007200,"cost_minor":0,"currency":"KES"}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/trace/shipments?after= |
+| only | GET /v1/trace/shipments?only= |
+
 ## trace:shipments.read
 
 | Field | Type | Optional |

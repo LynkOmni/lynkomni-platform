@@ -40,6 +40,13 @@ curl -X POST "https://api.lynkomni.com/v1/property/repairs" \
   -d '{"place":"practice-place","kind":"plumbing","what":"Sample: the kitchen tap drips"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/property/properties?after= |
+| only | GET /v1/property/properties?only= |
+
 ## property:properties.read
 
 | Field | Type | Optional |

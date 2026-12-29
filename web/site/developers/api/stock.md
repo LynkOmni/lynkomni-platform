@@ -57,6 +57,13 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
   -d '{"product":"sample-1","quantity_thousandths":2000,"order":"web-1001"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/stock/stock?after= |
+| only | GET /v1/stock/stock?only= |
+
 ## stock:stock.read
 
 | Field | Type | Optional |

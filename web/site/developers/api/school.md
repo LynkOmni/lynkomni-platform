@@ -31,6 +31,13 @@ curl "https://api.lynkomni.com/v1/school/classes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/school/classes?after= |
+| only | GET /v1/school/classes?only= |
+
 ## school:classes.read
 
 | Field | Type | Optional |

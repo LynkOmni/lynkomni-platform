@@ -7,7 +7,8 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 
 const built = "../ts/dist/src/devcli.js", here = existsSync(new URL(built, import.meta.url)) ? built : "./dist/devcli.js";   // in the repository the fresh build, in the package its own copy
-const { DevCli, cliWords } = await import(here);
+const { DevCli, cliWords } = await import(here), { docTerminal } = await import(here.replace("devcli", "docslive"));
+const EN = JSON.parse(readFileSync(new URL(here === built ? "../web/devdocs/strings.en.json" : "./dist/words.json", import.meta.url), "utf8")), word = (k, v = {}) => (EN[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? `{${x}}`));
 const DIR = process.env.LYNKDEV_HOME || join(homedir(), ".lynkdev"), FILE = join(DIR, "practice.json"), LOCK = join(DIR, "lock");
 const now = () => Math.floor(Date.now() / 1000), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -25,6 +26,7 @@ async function withFile(work) {
   try {
     let kept = null; if (existsSync(FILE)) kept = readFileSync(FILE, "utf8");
     let c; try { c = new DevCli(kept, now); } catch { throw new Error(`${FILE} cannot be read. Move it away to start again.`); }
+    c.docs = (w) => docTerminal(word, w);
     const r = work(c); writeFileSync(`${FILE}.new`, c.keep(), { mode: 0o600 }); renameSync(`${FILE}.new`, FILE); return r;
   } finally { try { unlinkSync(LOCK); } catch { /* already gone */ } }
 }

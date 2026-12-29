@@ -27,6 +27,13 @@ curl "https://api.lynkomni.com/v1/cctv/cameras" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/cctv/cameras?after= |
+| only | GET /v1/cctv/cameras?only= |
+
 ## cctv:cameras.read
 
 | Field | Type | Optional |

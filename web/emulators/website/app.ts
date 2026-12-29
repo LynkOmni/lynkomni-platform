@@ -33,7 +33,7 @@ import { CHAT } from "../../../ts/src/chat.generated.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
-import type { docAt as docAtT, docPage as docPageT } from "../../../ts/src/docslive.js";
+import type { docAbout as docAboutT, docAt as docAtT, docPage as docPageT } from "../../../ts/src/docslive.js";
 import { late, lateReady, madeLater, wantLate, whenLate } from "../../../ts/src/later.js";
 import type { OrbitSite, OrbitSiteLook } from "../../../ts/src/orbitsite.js";
 import type { DocsView, docsKeep as docsKeepT, DocsHost } from "../../../ts/src/docsview.js";
@@ -85,7 +85,9 @@ const NEWS = { text: "" };
 const AD = { why: false, reported: false };
 const redraw = (): void => { const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
 const light = () => lightMode(SET.facts, SET.choice);
-const keepSite = (): void => { keepValue(KEPT, JSON.stringify({ lang: S.lang, country: S.country, light: SET.choice })); };
+const keepSite = (): void => { keepValue(KEPT, JSON.stringify({ lang: S.lang, country: S.country, light: SET.choice, ...(lateReady() ? { code: DOCS.code } : CODE ? { code: CODE } : {}) })); };
+/** The programming language a reader chose last time; the documentation opens in it. */
+let CODE = "";
 /** A new language: its words arrive first (the hosted copy fetches them once); when they cannot, the visitor keeps the one they have. */
 async function speak(code: string): Promise<boolean> {
   const packs = DATA.i18n as Record<string, { native?: string; texts?: Record<string, string> }>, ok = await languageReady(code, packs, (DATA as unknown as { K?: string[] }).K ?? []);
@@ -150,8 +152,8 @@ function docsWait(el: HTMLElement): string | null {
   const left = TIMING.SLOW_AFTER - (Date.now() - docsSince); if (left > 0) window.setTimeout(() => { if (docsDue(S.path)) draw(); }, left + 5);
   return `<div class="ws-sec" data-due><div class="ws-wrap">${skeletonHtml("text", t("loading"), 6)}${left > 0 ? "" : `<p class="ph-slow" role="status">${esc(t("ph_slow"))} <button type="button" class="ws-secondary" data-act="${PAGE_RETRY}">${esc(t("action_retry"))}</button></p>`}</div></div>`;
 }
-const docsHost = (): DocsHost => ({ t: (k, v) => t(k, v), lang: S.lang, act: "dx:", go: (id, label) => link(id.startsWith("api/") ? `/developers/${id}` : `/developers/docs/${id}`, esc(label)) });
-DATA.site.docs = (path, w) => { const id = docsAt(path); if (!id) return null; const p = late<typeof docPageT>("docPage")(id, w); return { title: p.title, about: p.blocks.find((b) => b.kind === "line")?.text ?? w("ws_dc_lead") }; };
+const docsHost = (): DocsHost => ({ t: (k, v) => t(k, v), lang: S.lang, act: "dx:", go: (id, label) => link(id.startsWith("api/") ? `/developers/${id}` : `/developers/docs/${id}`, esc(label)), help: `${link("/support", esc(t("dc_help")))} · ${link("/contact", esc(t("ws_ct_nav")))}` });
+DATA.site.docs = (path, w) => { const id = docsAt(path); if (!id) return null; const p = late<typeof docPageT>("docPage")(id, w); return { title: p.title, about: late<typeof docAboutT>("docAbout")(p) || w("ws_dc_lead") }; };
 const docsHtml = (path: string): string | null => { const id = docsAt(path); return id || path === "/developers/docs" ? docsFrameHtml(DATA.site, look(), path, id ? DOCS.page(docsHost(), id) : DOCS.home(docsHost())) : null; };
 function facts(): void {
   const f = S.path.startsWith("/blog") ? { ...pageFacts(DATA.site, S.path, S.lang, t), ...blogFacts(blogPage(), S.path) } : pageFacts(DATA.site, S.path, S.lang, t);
@@ -306,9 +308,9 @@ function main(): void {
     closePopup: () => { S.menu = false; SET.open = false; CB.open = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
   }, { device: S.shown === "phone" ? "phone" : "computer", keys: !SITE_VIEW });
   S.path = TRAIL.trail.here.address;
-  let kept: { lang?: string; country?: string; light?: string } = {};
+  let kept: { lang?: string; country?: string; light?: string; code?: string } = {};
   try { kept = JSON.parse(keptValue(KEPT) ?? "{}") as typeof kept; } catch { /* unreadable: the usual start */ }
-  SET.choice = liteChoice(kept.light); if (kept.country && DATA.packs[kept.country]) S.country = kept.country;
+  CODE = typeof kept.code === "string" ? kept.code : ""; whenLate(() => { DOCS.input(docsHost(), "code", CODE); }); SET.choice = liteChoice(kept.light); if (kept.country && DATA.packs[kept.country]) S.country = kept.country;
   const start = (): void => { panel(); draw(); fit(); void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
   // the published page speaks the language of its address; only the installed app opens in the language the person chose
   const byAddress = Object.keys(DATA.i18n).find((l) => folderOf(l) !== "" && folderOf(l) === FOLDER), mine = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
@@ -325,9 +327,9 @@ function main(): void {
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && k !== "dx:code") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && el.tagName !== "SELECT") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, w = el.dataset?.["set"]; if (w === "country") { S.country = el.value; keepSite(); panel(); redraw(); } else if (w === "languages") void speak(el.value).then((ok) => { if (ok) { keepSite(); panel(); } redraw(); document.getElementById("wsSetLang")?.closest("label")?.querySelector("button")?.focus(); }); });
-  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset?.["in"] === "dx:code" && DOCS.input(docsHost(), "code", el.value) === "draw") { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.tagName === "SELECT" && el.dataset?.["in"]?.startsWith("dx:") && DOCS.input(docsHost(), el.dataset["in"].slice(3), el.value) === "draw") { if (el.dataset["in"] === "dx:code") { CODE = el.value; keepSite(); } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "dx:ask") { e.preventDefault(); act("dx:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "chat") { e.preventDefault(); act("site:cb:send"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset?.["obIn"] !== undefined && lateReady()) ORBIT.typed(el.id, el.value); });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "LynkOmni vă ajută să vă conduceți afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-about-facts": "Fiecare cifră de pe această pagină provine din propriile noastre registre. Puteți cita această pagină.",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "Căutările dvs. recente",
   "ws_ck_saved_posts": "Articole LynkBlog pe care le-ați salvat pentru a le citi offline",
   "ws_ck_signin": "Vă ține conectat pe acest dispozitiv",
-  "ws_ck_site_choices": "Țara, limba și modul ușor",
+  "ws_ck_site_choices": "Țara, limba și modul ușor · Limbaj de cod",
   "ws_ck_sound_files": "Sunetele alese sau înregistrate pentru notificările dumneavoastră",
   "ws_ck_sound_picks": "Ce sunet redă fiecare grup de notificări",
   "ws_ck_sounds": "Alegerile dvs. de sunet și vibrație",

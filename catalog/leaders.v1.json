@@ -7523,6 +7523,41 @@
      "lynkomni": "Each API says plainly whether it answers in practice today or not yet",
      "built": true,
      "where": "ts/src/docslive.ts dc_works, dc_not_open"
+    },
+    {
+     "id": "in_page",
+     "leader": "Contents of a page, the page before and after, and a search on every page",
+     "lynkomni": "Also a question on every page, the / key for the search, and why a page did not help, as totals only",
+     "built": true,
+     "where": "ts/src/docsview.ts, ts/src/docslive.ts"
+    },
+    {
+     "id": "changes_by_product",
+     "leader": "A changelog filtered by product, with a mark on changes that break code",
+     "lynkomni": "Product by product and by kind, made by itself from what is there, and one button that shows only what a developer must change",
+     "built": true,
+     "where": "ts/src/docslive.ts docNew, docNewBlocks"
+    },
+    {
+     "id": "cause_errors",
+     "leader": "Test values that bring about errors",
+     "lynkomni": "For each error a request that brings it about in practice; every one is sent in a test and must give exactly that error",
+     "built": true,
+     "where": "ts/src/docslive.ts DOC_CAUSES, ts/test/docslive.test.ts"
+    },
+    {
+     "id": "terminal",
+     "leader": "The documentation in the terminal",
+     "lynkomni": "A page, an error with the request that causes it, or a search; it works without internet",
+     "built": true,
+     "where": "cli/lynkdev.mjs, ts/src/docslive.ts docTerminal"
+    },
+    {
+     "id": "narrow_lists",
+     "leader": "The parameters of each list",
+     "lynkomni": "Only those the real API keeps to, checked by a test",
+     "built": true,
+     "where": "catalog/devdocs.v1.json narrow, tests/test_devdocs.py"
     }
    ],
    "tasks_target": 20,

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-about-facts": "このページの数字はすべて当社の記録に基づいています。このページは引用できます。",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "最近の検索",
   "ws_ck_saved_posts": "オフラインで読むために保存した LynkBlog の記事",
   "ws_ck_signin": "この端末でログインを保ちます",
-  "ws_ck_site_choices": "あなたの国、言語、軽量モード",
+  "ws_ck_site_choices": "あなたの国、言語、軽量モード · コードの言語",
   "ws_ck_sound_files": "通知用に選んだ音や録音した音",
   "ws_ck_sound_picks": "通知のグループごとに鳴る音",
   "ws_ck_sounds": "音と振動の設定",

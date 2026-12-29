@@ -21,6 +21,8 @@
   "results": 20,
   "staff_from": 5
  },
+ "narrow_note": "The words after the question mark that make a list shorter. Only what the practice place and the real API both keep to (services/api_routes.py, api_more.py; tests/test_devdocs.py).",
+ "narrow": {"bet:bets.read": ["state"], "exchange:requests.read": ["state"], "invoicing:invoices.read": ["state"], "ops:records.read": ["app", "table", "step"], "pos:orders.read": ["state"], "pos:sales.read": ["from", "to"], "projects:tasks.read": ["project"], "projects:time.read": ["project"], "storefront:deliveries.read": ["state"]},
  "private": "What somebody asked is kept only when the docs had no answer, only as cleaned words without numbers or addresses, and shown to staff only as a total from 5 different days or people up.",
  "guides": [
   {
@@ -231,7 +233,7 @@
     "practice"
    ]
   },
-  {
+  {"id": "own", "lines": [{"kind": "line", "id": "dc_c_own_rule"}, {"kind": "json", "id": "own"}], "see": ["keys", "practice"]}, {
    "id": "website",
    "lines": [
     {"kind": "line", "id": "dc_own_1"},

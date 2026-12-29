@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "4d5d148bd8adb99e4db5ef14d598ac8d7bae98293b138c3c1a866ca1866b330c",
+ "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -368,7 +368,7 @@
   "ws_ck_recent_searches": "Dine siste søk",
   "ws_ck_saved_posts": "LynkBlog-innlegg du har lagret for å lese uten nett",
   "ws_ck_signin": "Holder deg innlogget på denne enheten",
-  "ws_ck_site_choices": "Landet ditt, språket og lett modus",
+  "ws_ck_site_choices": "Landet ditt, språket og lett modus · Kodespråk",
   "ws_ck_sound_files": "Lyder du har valgt eller tatt opp for varslene dine",
   "ws_ck_sound_picks": "Hvilken lyd hver gruppe varsler spiller",
   "ws_ck_sounds": "Dine valg for lyd og vibrasjon",
