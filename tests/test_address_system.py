@@ -63,7 +63,7 @@ class AddressSystem(unittest.TestCase):
         may = {"catalog/addresses.v1.json", "contract/vectors/sides.v1.json", "core/sides.py", "core/addresses.py", "tools/sides_vectors.py", "ts/src/sides.ts",
                "ts/src/sides.generated.ts", "tests/test_sides.py", "tests/test_address_system.py", "docs/lynkomni-changelog.md", "docs/lynkomni-decisions.md", "CLAUDE.md"}
         old = re.compile(r"/ext(?:ernal)?(?=[/\"'`?#),;:\s]|$)")          # a whole first word: not a file's own folder, nor internal/external in a sentence
-        first = lambda s, m: s.endswith("lynkomni.com", 0, m.start()) or not re.match(r"[A-Za-z0-9_.*-]", s[m.start() - 1:m.start()] or " ")
+        before = re.compile(r"(?:^|[^A-Za-z0-9_.*-]|\blynkomni\.com)$")       # what may stand in front of it: nothing, a quote or a space, or LynkOmni's own host
         bad = []
         for at, folders, names in os.walk(ROOT):
             folders[:] = [d for d in folders if d not in (".git", "node_modules", "target", ".gradle", ".build", "__pycache__") and os.path.relpath(os.path.join(at, d), ROOT) not in ("ts/dist", "mail")]
@@ -71,7 +71,7 @@ class AddressSystem(unittest.TestCase):
                 rel = os.path.relpath(os.path.join(at, n), ROOT).replace(os.sep, "/")
                 if rel in may or not n.endswith((".json", ".py", ".ts", ".mjs", ".js", ".html", ".md", ".css", ".kt", ".swift", ".rs", ".sql", ".yml", ".xml", ".txt")): continue
                 with open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as f: text = f.read()
-                if any(first(text, m) for m in old.finditer(text)): bad.append(rel)
+                if any(before.search(text[max(0, m.start() - 20):m.start()]) for m in old.finditer(text)): bad.append(rel)
         self.assertEqual(sorted(bad), [], "write /e (catalog/addresses.v1.json storefront prefix)")
 
     def test_no_redirect_leaves_lynkomni(self):
