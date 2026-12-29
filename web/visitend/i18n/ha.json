@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Idan ba ka amsa ba, wannan ziyara za ta ƙare kuma za a goge duk abin da ka rubuta.",
+  "ve_end": "Kammala ziyarata",
+  "ve_left": "Sauran daƙiƙa",
+  "ve_more": "Ba ni ƙarin lokaci",
+  "ve_press": "Danna OK don farawa",
+  "ve_still": "Har yanzu kana nan?",
+  "ve_touch": "Taɓa allon don farawa",
+  "ve_welcome": "Barka da zuwa",
+  "ve_yes": "I, ci gaba"
+ }
+}

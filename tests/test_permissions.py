@@ -98,5 +98,37 @@ class PermissionRules(unittest.TestCase):
         self.assertEqual(sh.role("m1", "s1"), "staff")
 
 
+class OwnRoles(unittest.TestCase):
+    """109.6 for large organisations: built on a base role, only ever less, through the same rule."""
+    def setUp(self):
+        from services.platform import Platform
+        self.p = p = Platform(); self.sh = p.shared; self.e = p.enterprise
+        for who, r in (("o1", "owner"), ("m1", "manager"), ("s1", "staff"), ("s2", "staff")): self.sh.set_role("biz", who, r, "system")
+        p.account.ways.step_up_valid = lambda token, action, now=None: token == "ok" and action == "staff_role_change"
+        self.e.on = lambda m, family="lynkacc": True
+        self.role = {"name": "Shift leader", "base": "manager", "perms": {"inv": ["view", "approve"], "crm": ["view"]}}
+    def test_it_does_exactly_what_was_chosen_and_never_opens_more(self):
+        rid = self.e.build_role("biz", "o1", self.role, "ok"); self.assertEqual(self.sh.change_role("biz", "m1", "s1", rid, "ok"), rid)
+        got = {(a, x) for a in ("acc", "inv", "crm", "stat", "pos") for x in ("view", "prepare", "approve", "post", "export", "admin") if self.sh.may("biz", "s1", a, x)}
+        self.assertEqual(got, {("inv", "view"), ("inv", "approve"), ("crm", "view")}); self.assertEqual((self.sh.role("biz", "s1"), self.sh.held("biz", "s1")), ("staff", rid))
+        with self.assertRaises(PermissionError): self.sh.change_role("biz", "s1", "s2", "manager", "ok")
+        with self.assertRaises(PermissionError): self.sh.change_role("biz", "s1", "s1", "owner", "ok")
+        self.e.build_role("biz", "o1", {**self.role, "perms": {"crm": ["view"]}}, "ok", role_id=rid); self.assertFalse(self.sh.may("biz", "s1", "inv", "view"), "changing the role changes everybody who has it at once")
+    def test_refused(self):
+        for bad, why in (({"base": "owner"}, ["base"]), ({"perms": {}}, ["nothing"]), ({"name": " "}, ["name"]), ({"perms": {"crm": ["export"]}}, ["more"]), ({"perms": {"acc": ["prepare", "approve"]}}, ["both"])):
+            with self.assertRaises(ValueError) as c: self.e.build_role("biz", "o1", {**self.role, **bad}, "ok")
+            self.assertEqual(c.exception.args[0], why)
+        for who, token in (("s1", "ok"), ("o1", "no")):
+            with self.assertRaises(PermissionError): self.e.build_role("biz", who, self.role, token)
+        self.e.on = lambda m, family="lynkacc": family != "lynkcrm"
+        with self.assertRaises(PermissionError): self.e.build_role("biz", "o1", self.role, "ok")
+    def test_a_role_somebody_has_stays_and_another_business_never_uses_it(self):
+        rid = self.e.build_role("biz", "o1", self.role, "ok"); self.sh.change_role("biz", "o1", "s1", rid, "ok")
+        with self.assertRaises(PermissionError): self.e.drop_role("biz", "o1", rid, "ok")
+        self.sh.change_role("biz", "o1", "s1", "staff", "ok"); self.sh.set_role("other", "x", "owner", "system"); self.sh.set_role("other", "y", "staff", "x")
+        with self.assertRaises(PermissionError): self.sh.change_role("other", "x", "y", rid, "ok")
+        self.e.drop_role("biz", "o1", rid, "ok"); self.assertEqual(self.e.own_roles("biz"), {})
+
+
 if __name__ == "__main__":
     unittest.main()

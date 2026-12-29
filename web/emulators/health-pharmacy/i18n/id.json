@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "Resepkan lagi",
   "ma_answer": "Jawaban Anda",
@@ -105,6 +105,7 @@
   "rx_second_how": "Orang lain menandatangani dengan PIN miliknya.",
   "rx_send": "Kirim",
   "rx_short": "Hanya ada {n} di sini. Sisanya menyusul.",
+  "rx_soon": "Segera hadir di negara Anda.",
   "rx_stock": "Stok",
   "rx_stop_batch": "Hentikan batch ini",
   "rx_supplier": "Contoh pemasok",

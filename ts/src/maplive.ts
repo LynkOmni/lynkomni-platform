@@ -5,7 +5,7 @@
 import { MAP_REG } from "./map.generated.js";
 import { locDistanceMm, locInZone, locZoneProblems } from "./location.js";
 import type { LocPlace } from "./location.js";
-import { mpAreaM2, mpPlaceOk, mpPlus, mpRead } from "./mapgeo.js";
+import { mpAreaM2, mpFold, mpPlaceOk, mpPlus, mpRead } from "./mapgeo.js";
 import { mpNews } from "./mapnet.js";
 import type { MpReport, MpReportKind } from "./mapnet.js";
 
@@ -20,8 +20,6 @@ export interface MpArea { id: string; name: string; kind: (typeof MAP_REG.areas.
 export interface MpFix2 { id: string; kind: (typeof MAP_REG.corrections.kinds)[number]; target: string; say: string; change: Record<string, unknown> | null; by: string; t: number; state: (typeof MAP_REG.corrections.states)[number]; held: boolean; decided_by: string | null; decided_at: number | null; why: string | null; before: Record<string, unknown> | null }
 
 const mpNo = (why: string): MpRes => ({ ok: false, why });
-/** Letters only as they sound alike in a quick search: no marks, no case, no spaces doubled. */
-export const mpFold = (s: string): string => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 /** How many letters differ, giving up above the limit. */
 export function mpDiffer(a: string, b: string, max: number): number {
   if (Math.abs(a.length - b.length) > max) return max + 1;

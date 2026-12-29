@@ -5,9 +5,11 @@ import assert from "node:assert/strict";
 import { createHash, createHmac } from "node:crypto";
 import { mpAreaM2, mpBorder, mpHere, mpMinorRate, mpMoney, mpSun } from "../src/mapgeo.js";
 import type { MpWorld } from "../src/mapgeo.js";
-import { LiveMap, MpHistory, mpDiffer, mpFold, mpOpen } from "../src/maplive.js";
+import { LiveMap, MpHistory, mpDiffer, mpOpen } from "../src/maplive.js";
+import { mpFold } from "../src/mapgeo.js";
 import { MpGuide, MpNet, mpNews } from "../src/mapnet.js";
-import { mpFlow, mpIn, mpNewRoads, mpOut, mpPass, mpRideTo, mpSay, mpUsual } from "../src/mapwork.js";
+import { mpFlow } from "../src/maptraffic.js";
+import { mpIn, mpNewRoads, mpOut, mpPass, mpRideTo, mpSay, mpUsual } from "../src/mapwork.js";
 import { MAP_REG } from "../src/map.generated.js";
 import type { LocPlace } from "../src/location.js";
 

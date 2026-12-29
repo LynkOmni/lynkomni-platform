@@ -205,3 +205,5 @@ const mpDigits = (c: string): number => new Intl.NumberFormat("en", { style: "cu
 export function mpMinorRate(rate: { num: number; den: number; t: number; source: string }, from: string, to: string): { num: number; den: number; t: number; source: string } {
   const a = mpDigits(from), b = mpDigits(to); return { ...rate, num: rate.num * 10 ** Math.max(0, b - a), den: rate.den * 10 ** Math.max(0, a - b) };
 }
+/** Letters only as they sound alike in a quick search: no marks, no case, no spaces doubled. */
+export const mpFold = (s: string): string => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();

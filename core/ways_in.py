@@ -490,6 +490,13 @@ def password_check(password, confirm=None, personal=(), two_factor=False, compro
             "meter": password_meter(password, strength, bool(flags)), "meets_alone": not strength and length >= PASSWORD["min_alone"]}
 
 
+def change_password_address(path):
+    """Where a password manager is sent when a person asks it to change a password: the standard address opens the account's own page,
+    which asks for the step-up card before anything changes. Any other address is not answered here."""
+    a = PASSWORD["change_address"]
+    return a["opens"] if path == a["well_known"] else None
+
+
 def password_wait(tries):
     """Seconds to wait after this many wrong passwords in a row: never a wipe and never locked for good."""
     w = PASSWORD["wrong_tries"]

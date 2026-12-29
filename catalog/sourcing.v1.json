@@ -111,5 +111,102 @@
       "max_extensions": 10,
       "rule": "A reverse auction has a start, an end, a highest total, a smallest step down and a private target. Only eligible invited suppliers bid, and each bid must be lower than their own last by the step. A supplier sees its own rank and, if chosen, the best total, never a name. A bid that takes the lead near the end gives everyone more time, up to the limit. Equal totals rank by who bid first. The result then follows the ordinary recommendation and approval; a target not met needs a reason."
     }
-  }
+  },
+ "fair": {
+  "rule": "What a supplier says about people, the planet and honest business. The same questions for every supplier, asked in its own language, answered with yes, no or it does not apply to us (with why). A yes counts in full only when an owner or a manager has seen its evidence and accepted it, half while it has not been seen, and nothing once its evidence was turned down. A 'no' to a question marked stop (children at work, forced work, bribery) keeps the supplier out of new events, awards and release orders until an owner decides with a reason and a plan to put it right; it is never an accusation. A plan has one thing to do, a day and, when done, its evidence, accepted by somebody other than who set it. Answers last valid_months and are then asked again. LynkStock never gives a supplier a certificate or a public grade; a rating from an outside organisation is kept with its name, its proof and its last day, and is never mixed into the figure. A supplier sees only its own answers.",
+  "parts": [
+   "people",
+   "planet",
+   "honesty"
+  ],
+  "questions": [
+   {
+    "id": "child_labour",
+    "part": "people",
+    "weight": 3,
+    "stop": true
+   },
+   {
+    "id": "forced_labour",
+    "part": "people",
+    "weight": 3,
+    "stop": true
+   },
+   {
+    "id": "fair_pay",
+    "part": "people",
+    "weight": 2,
+    "stop": false
+   },
+   {
+    "id": "work_hours",
+    "part": "people",
+    "weight": 2,
+    "stop": false
+   },
+   {
+    "id": "safe_work",
+    "part": "people",
+    "weight": 3,
+    "stop": false
+   },
+   {
+    "id": "speak_up",
+    "part": "people",
+    "weight": 1,
+    "stop": false
+   },
+   {
+    "id": "equal_treatment",
+    "part": "people",
+    "weight": 1,
+    "stop": false
+   },
+   {
+    "id": "waste",
+    "part": "planet",
+    "weight": 2,
+    "stop": false
+   },
+   {
+    "id": "water",
+    "part": "planet",
+    "weight": 1,
+    "stop": false
+   },
+   {
+    "id": "energy",
+    "part": "planet",
+    "weight": 2,
+    "stop": false
+   },
+   {
+    "id": "chemicals",
+    "part": "planet",
+    "weight": 2,
+    "stop": false
+   },
+   {
+    "id": "bribery",
+    "part": "honesty",
+    "weight": 2,
+    "stop": true
+   },
+   {
+    "id": "own_suppliers",
+    "part": "honesty",
+    "weight": 1,
+    "stop": false
+   }
+  ],
+  "answers": [
+   "yes",
+   "no",
+   "not_us"
+  ],
+  "claimed_bp": 5000,
+  "valid_months": 12,
+  "warn_days": 30,
+  "plan_days_max": 365
+ }
 }

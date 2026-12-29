@@ -81,5 +81,11 @@ export class CkScan {
   input(k: string, v: string): void { if (k === "code") { this.code = v; this.bad = false; } else if (k === "name") this.name = v; else if (k === "place" && (KC_PLACES as readonly string[]).includes(v)) { this.place = v; this.answer = null; } }
   reset(): void { this.answer = null; this.code = this.name = ""; this.bad = false; }
 }
+/** The big screen in a hall or a shop: the business's own check page as a code to scan, and the last answer given at the counter in
+ *  large words. Only the answer shows there: never a figure, a code or anyone's name. */
+export function ckBoardHtml(l: Pick<ScanLook, "t" | "icon">, qr: string, address: string, native: string | null): string {
+  const r = native ? checkOutcome("document.code", native).result : null;
+  return `<div class="kc-board"><div class="kc-qr">${qr}</div><div class="kc-words"><h2>${kcEsc(l.t("kc_board"))}</h2><p>${kcEsc(l.t("kc_board_sub"))}</p><p><bdi dir="ltr">${kcEsc(address)}</bdi></p>${r ? `<div class="kc-answer" data-result="${r}" role="status">${l.icon(KC_ICON[r]!)}<strong>${kcEsc(l.t(`kc_r_${native!}`))}</strong></div>` : ""}</div></div>`;
+}
 /** A code's page address, for a QR on a paper. */
 export const ckAddress = (token: string): string => `${CHECK_CODES.page}#${token}`;

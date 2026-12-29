@@ -22,6 +22,8 @@ export function qyAddress(raw: string, base?: string): string | null {
 export const qyHost = (a: string): string => { try { return new URL(a).hostname; } catch { return ""; } };
 /** The website an address belongs to: www counts as the same one. */
 export const qySite = (a: string): string => { const h = qyHost(a); return h.startsWith("www.") ? h.slice(4) : h; };
+/** Any page on a search engine's own website, its maps included. */
+export const qyEngineHost = (a: string): boolean => qyHost(a).split(".").slice(0, -1).some((p) => (QY_ROBOT.never_labels as readonly string[]).includes(p));
 /** A search engine's own pages are never read (the terms of search engines forbid it, and LynkQuery follows them). */
 export function qySearchEngine(a: string): boolean {
   let u: URL; try { u = new URL(a); } catch { return false; }
@@ -92,7 +94,7 @@ export function qyPageList(xml: string): QyPageList {
 }
 
 // ---- one page's parts
-export interface QyTag { name: string; attrs: Record<string, string>; text: string; at: number; head: boolean; deep: number; label?: string }
+export interface QyTag { name: string; attrs: Record<string, string>; text: string; at: number; head: boolean; deep: number; label?: string; /** Stands inside a drawing, or inside a label. */ svg?: boolean; labelled?: boolean; /** What a table or a video holds: a heading cell, a text track. */ holds?: Set<string> }
 export interface QyParts { tags: QyTag[]; words: string[]; text: string; css: number; js: number; data: string[]; deep: number; doctype: boolean; headBroken: boolean; bytes: number }
 const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
@@ -101,14 +103,14 @@ const qySpace = (c: number): boolean => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 export function qyParts(html: string): QyParts {
   const out: QyParts = { tags: [], words: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
-  const stack: QyTag[] = [], kept: { tag: QyTag; words: string[] }[] = [], seen: string[] = [], n = html.length;
+  const open = new Map<string, number>(), stack: QyTag[] = [], kept: { tag: QyTag; words: string[] }[] = [], seen: string[] = [], n = html.length;
   let i = 0, head = false, headDone = false, hidden = 0;
   const say = (s: string): void => { const t = qyText(s).replace(/\s+/g, " "); if (!t.trim()) return; for (const k of kept) k.words.push(t); if (!hidden && !head && !kept.some((k) => k.tag.name === "title")) seen.push(t); };
   while (i < n) {
     const lt = html.indexOf("<", i);
     if (lt < 0) { say(html.slice(i)); break; }
     if (lt > i) { const t = html.slice(i, lt); if (head && !kept.length && t.trim()) out.headBroken = true; say(t); }
-    if (html.startsWith("<!--", lt)) { const e = html.indexOf("-->", lt + 4); i = e < 0 ? n : e + 3; continue; }
+    if (html.startsWith("<\!--", lt)) { const e = html.indexOf("-->", lt + 4); i = e < 0 ? n : e + 3; continue; }
     if (html[lt + 1] === "!" || html[lt + 1] === "?") { const e = html.indexOf(">", lt); if (/^<!doctype/i.test(html.slice(lt, lt + 9))) out.doctype = true; i = e < 0 ? n : e + 1; continue; }
     let p = lt + 1; const closing = html[p] === "/"; if (closing) p++;
     const s = p; while (p < n && /[a-zA-Z0-9-]/.test(html[p]!)) p++;
@@ -133,14 +135,17 @@ export function qyParts(html: string): QyParts {
     i = Math.min(p + 1, n);
     if (closing) {
       if (name === "head") { head = false; headDone = true; }
-      const at = stack.map((x) => x.name).lastIndexOf(name);
-      if (at >= 0) for (const x of stack.splice(at)) { if ("hidden" in x.attrs) hidden--; const k = kept.findIndex((y) => y.tag === x); if (k >= 0) { x.text = kept[k]!.words.join(" ").replace(/\s+/g, " ").trim(); kept.splice(k, 1); } }
+      // only a tag that is open is looked for, so a page of closing tags that close nothing costs nothing
+      if (!open.get(name)) continue; let at = stack.length - 1; while (stack[at]!.name !== name) at--;
+      for (const x of stack.splice(at)) { open.set(x.name, open.get(x.name)! - 1); if ("hidden" in x.attrs) hidden--; const k = kept.findIndex((y) => y.tag === x); if (k >= 0) { x.text = kept[k]!.words.join(" ").replace(/\s+/g, " ").trim(); kept.splice(k, 1); } }
       continue;
     }
     if (name === "head") head = true;
     if (name === "body") { head = false; headDone = true; }
     if (head && !QY_HEAD.has(name) && name !== "head") { out.headBroken = true; head = false; headDone = true; }
     const tag: QyTag = { name, attrs, text: "", at: lt, head: head || (!headDone && QY_HEAD.has(name)), deep: stack.length };
+    if (open.get("svg")) tag.svg = true; if (open.get("label")) tag.labelled = true;
+    if (name === "th" || name === "track") for (let k = stack.length - 1; k >= 0; k--) { const b = stack[k]!; if (b.holds?.has(name)) break; if (b.name === "table" || b.name === "video") (b.holds ??= new Set()).add(name); }
     out.tags.push(tag); if (stack.length > out.deep) out.deep = stack.length;
     if (name === "script" || name === "style") {
       const low = `</${name}`; let e = i; for (;;) { e = html.indexOf("</", e); if (e < 0 || html.slice(e, e + low.length).toLowerCase() === low) break; e += 2; }
@@ -149,7 +154,7 @@ export function qyParts(html: string): QyParts {
       i = end <= 0 ? n : end; continue;
     }
     if (name === "br" || name === "p" || name === "li" || name === "td" || name === "div") say(" ");
-    if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); if ("hidden" in attrs) hidden++; if (QY_KEEP.has(name)) kept.push({ tag, words: [] }); }
+    if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); open.set(name, (open.get(name) ?? 0) + 1); if ("hidden" in attrs) hidden++; if (QY_KEEP.has(name) && kept.length < 50) kept.push({ tag, words: [] }); }
     if (name === "img" && attrs["alt"]) for (const k of kept) k.words.push(attrs["alt"]);
   }
   for (const k of kept) k.tag.text = k.words.join(" ").replace(/\s+/g, " ").trim();

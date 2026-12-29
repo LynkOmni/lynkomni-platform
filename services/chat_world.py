@@ -5,6 +5,7 @@ internet (each once, a second answer held for its writer), what two sides agreed
 who said yes. Words are kept only sealed away in the vault, never in a table here, an event or a log. The owner is told at 80 of 100
 and when the limit is reached; nobody is refused and nothing is charged without the owner's own yes. A business is never told that a
 person stopped or blocked it. Times are whole minutes since 1970 (UTC)."""
+import datetime
 import hashlib
 import json
 import re
@@ -13,9 +14,13 @@ import time
 
 from core import chat_jobs as J
 from core import chat_world as W
+from core import emails as E
+from core.chat import mask
+from core.inbox import WORDS
 from core.secrethash import lookup_digest
 from identity.arrive_safe import uuid7
 from services.billing import CHAT_LIMITS
+from services.emails import EmailDesk
 
 OWNER_ROLES = ("owner",)
 
@@ -25,14 +30,25 @@ def _own(i):
     return i.split("-", 1)[1]
 
 
+def _key(x):
+    """A reference the contract takes as it is, or a short fingerprint of one that is written another way."""
+    return x if re.fullmatch(r"[A-Za-z0-9_-]{1,64}", x) else hashlib.sha256(x.encode()).hexdigest()[:32]
+
+
+def _terms_sha(t):
+    return hashlib.sha256(json.dumps(t, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 class ChatWorld:
     def __init__(s, platform):
         s.p, s.db = platform, platform.c.store.db
+        s.words = None                                        # LynkOmni's own translation engine (services/translation.py), None until it is there
         s.db.executescript("""
         create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, primary key(business, link));
         create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
         create table if not exists cw_write(guest text, at int);
         create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, unique(business, ref));
+        create table if not exists cw_voice(business text, ref text, conv text, customer int, file text, seconds int, at int, words text, lang text, sure int, primary key(business, ref));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
         create table if not exists cw_agree(id text primary key, state text, a text, words text, business text, conv text);
@@ -45,6 +61,8 @@ class ChatWorld:
         create table if not exists cw_job(id text primary key, kind text, business text, about text, sealed text, open int default 1, link text);
         create table if not exists cw_side(id text primary key, business text, conv text, with_kind text, with_id text);
         create table if not exists cw_side_line(n integer primary key autoincrement, side text, by_whom text, words text, file text, at int);
+        create table if not exists cw_side_mail(side text, event text, primary key(side, event));
+        create table if not exists cw_side_to(side text primary key, lang text, upto int default 0);
         create table if not exists cw_path(id text primary key, business text, name text, draft text, made_by text, tried text, running text, approved_by text);
         create table if not exists cw_look(business text primary key, full text, kept_until int);
         create table if not exists cw_name(business text primary key, name text);
@@ -55,6 +73,8 @@ class ChatWorld:
         create table if not exists cw_moved(business text, ref text, name text, primary key(business, ref));
         create table if not exists cw_closed(business text primary key, at int);
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
+        create table if not exists cw_app_stop(business text, app text, why text, at int, primary key(business, app));
+        create table if not exists cw_time(sale text primary key, business text, adviser text, start int, until int);
         create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
 
@@ -72,11 +92,14 @@ class ChatWorld:
         if most is not None and s._one("select count(*) from cw_link where business=? and is_on=1", business)[0] >= most: return {"ok": False, "why": "plan"}
         link = f"ln-{s._one('select count(*) from cw_link where business=?', business)[0] + 1}"
         with s.db: s.db.execute("insert into cw_link(business, link, place, name) values(?,?,?,?)", (business, link, place, name.strip()))
+        s.p.cloud.fact(business, "ChatLinkAdded", {"link": link, "place": place})
         return {"ok": True, "id": link}
 
     def switch_link(s, business, link, on):
         """A code that was switched off still opens the business's chat; it only stops counting towards the plan."""
-        with s.db: return {"ok": s.db.execute("update cw_link set is_on=? where business=? and link=?", (int(on), business, link)).rowcount == 1}
+        with s.db: done = s.db.execute("update cw_link set is_on=? where business=? and link=? and is_on<>?", (int(on), business, link, int(on))).rowcount == 1
+        if done: s.p.cloud.fact(business, "ChatLinkSwitched", {"link": link, "on": bool(on)})
+        return {"ok": done or bool(s._one("select 1 from cw_link where business=? and link=?", business, link))}
 
     def scan(s, business, link, device, lang, at):
         """device is the phone's own random number, never a serial number. The same phone on the same link goes on with the same chat."""
@@ -90,10 +113,10 @@ class ChatWorld:
         return {"ok": True, "guest": guest}
 
     def guest_write(s, guest, ref, text, at):
-        g = s._one("select business, conv from cw_guest where guest=?", guest)
+        g = s._one("select business, conv, link, lang from cw_guest where guest=?", guest)
         if not g: return {"ok": False, "why": "guest"}
         if not text.strip(): return {"ok": False, "why": "empty"}
-        business, conv = g; key = f"{guest}|{ref}"
+        business, conv, link, lang = g; key = f"{guest}|{ref}"
         if s._one("select 1 from cw_msg where business=? and ref=?", business, key): return {"ok": True, "conv": conv, "again": True}
         if s._one("select count(*) from cw_write where guest=? and at>?", guest, at - 1)[0] >= W.REACH["guest_writes_per_minute"]: return {"ok": False, "why": "slow_down"}
         new = conv is None; conv = conv or uuid7()
@@ -102,6 +125,7 @@ class ChatWorld:
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
             s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
         s._keep(business, conv, key, guest, True, text, at)
+        if new: s.p.cloud.fact(business, "GuestChatOpened", {"conversation_id": conv, "link": link, "language": lang})
         return {"ok": True, "conv": conv, **({"use": s.conversation(business, at)} if new else {})}
 
     def leave_contact(s, guest, ref):
@@ -133,12 +157,26 @@ class ChatWorld:
             if not s._one("select 1 from cw_held where business=? and ref=?", business, ref):
                 words = s.p.vault.put(conv, "chat_words", text)
                 with s.db: s.db.execute("insert into cw_held values(?,?,?,?,?,?)", (business, ref, conv, person, words, why))
+                s.p.cloud.fact(business, "OfflineAnswerHeld", {"conversation_id": conv, "answer": _key(ref), "reason": why})
             return {"ok": False, "why": why, "held": True}
         s._keep(business, conv, ref, person, False, text, at)
         with s.db:
             s.db.executemany("update cw_msg set answered=? where business=? and ref=?", [(ref, business, r) for r in answers])
             s.db.execute("delete from cw_held where business=? and ref=?", (business, ref))
         return {"ok": True, "answered": len(answers)}
+
+    def from_mesh(s, business, _device, text):
+        """What a device wrote without internet, brought by another device nearby (services/mesh.py MeshCloud hands it over once its seal and
+        its writer's signature are checked; ts/src/chatmesh.ts made it). True when it is in, False when the answer is held for its writer.
+        A packet stands alone and may come twice. The customer's own messages count only in a conversation this business already has."""
+        try: p = json.loads(text)
+        except ValueError: return False
+        good = lambda x, *keys: isinstance(x, dict) and all(isinstance(x.get(k), str) and 0 < len(x[k]) <= 4000 for k in ("ref", "conv", "text", *keys)) and type(x.get("at")) is int
+        if not isinstance(p, dict) or p.get("v") != 1 or not isinstance(p.get("heard"), list) or not all(good(h) for h in p["heard"]) or not isinstance(p.get("answers"), list) or not all(good(a, "person") for a in p["answers"]): return False
+        for h in sorted(p["heard"], key=lambda h: h["at"]):
+            if s._thread(business, h["conv"]) and not s._one("select 1 from cw_msg where business=? and ref=?", business, h["ref"]): s._keep(business, h["conv"], h["ref"], h["conv"], True, h["text"], h["at"])
+        done = [s.answer(business, a["conv"], a["ref"], a["person"], a["text"], a["at"], a.get("seen"))["ok"] for a in p["answers"]]   # in the order they were written; the last is the one this packet is for
+        return done[-1] if done else True
 
     def release(s, business, ref, person, send, at):
         """The writer sends the held answer anyway, or throws it away; nobody else can."""
@@ -147,18 +185,84 @@ class ChatWorld:
         text = s.p.vault.get(h[1])
         with s.db:
             s.db.execute("delete from cw_held where business=? and ref=?", (business, ref)); s.db.execute("delete from pii_vault where ref=?", (h[1],))
+        s.p.cloud.fact(business, "HeldAnswerSettled", {"conversation_id": h[0], "answer": _key(ref), "how": "sent" if send else "dropped"})
         return s.answer(business, h[0], ref, person, text, at, anyway=True) if send else {"ok": True}
 
     def read(s, business, conv):
         return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a)} for r, c, w, t, a in
                 s.db.execute("select ref, customer, words, at, answered from cw_msg where business=? and conv=? order by n", (business, conv))]
 
+    def read_in(s, business, conv, lang, team_lang, own_words=()):
+        """Both sides write in their own language (improvement 27): each message in the reader's language, with the original beside it.
+        lang is the reader's, team_lang the language the business writes in; the customer's is the one their chat was opened in. A
+        translation counts only when services/translation.run accepts it, so numbers, names and amounts come back unchanged; otherwise
+        the original stands and says so. own_words are the business's: {"word", "to": {lang: ...}}, never the engine's guess. Nothing
+        translated is kept."""
+        from services import translation
+        g = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
+        rows, todo = s.read(business, conv), {}
+        for i, m in enumerate(rows):
+            m.update(source=(g[0] if g and g[0] else team_lang) if m["customer"] else team_lang, original=m["text"], translated=False, state=None)
+            if m["text"] and m["source"] != lang: todo.setdefault(m["source"], []).append(i)
+        keep = sorted((w for w in own_words if w["word"]), key=lambda w: -len(w["word"]))
+        for source, idx in todo.items():
+            texts = []
+            for i in idx:
+                text = rows[i]["text"]
+                for n, w in enumerate(keep): text = text.replace(w["word"], "{lynkown%d}" % n)
+                texts.append(text)
+            try: got = translation.run(s.words, texts, source, lang) if s.words else None
+            except Exception: got = [(None, "engine error", 0)] * len(texts)
+            for j, i in enumerate(idx):
+                if got is None or got[j][0] is None: rows[i]["state"] = "queued" if got is None else "failed"; continue
+                text = got[j][0]
+                for n, w in enumerate(keep): text = text.replace("{lynkown%d}" % n, w["to"].get(lang, w["word"]))
+                rows[i].update(text=text, translated=True)
+        return rows
+
+    # ---- voice messages in words (22 and 24) ------------------------------------------------------------------------------------------
+    def voice(s, business, conv, ref, customer, file, seconds, at, door=None):
+        """A voice message joins the conversation at once; its words follow when the speech partner sends them (door, services_partners.py
+        SpeechPartner; None until one is signed in the country). The voice itself is only its LynkFiles reference."""
+        if type(seconds) is not int or not 0 < seconds <= W.RULES["team"]["voicemail_seconds"]: return {"ok": False, "why": "length"}
+        if not file or not s._thread(business, conv): return {"ok": False, "why": "missing"}
+        with s.db: s.db.execute("insert or ignore into cw_voice(business, ref, conv, customer, file, seconds, at) values(?,?,?,?,?,?,?)", (business, ref, conv, int(customer), file, seconds, at))
+        return {"ok": True, "written": s.voice_words(business, ref, door.write(ref, file)) if door else False}
+
+    def voice_words(s, business, ref, got):
+        """The partner's own answer, written by the cloud alone, once. Card numbers and codes are hidden before anything is kept."""
+        row = s._one("select conv, words from cw_voice where business=? and ref=?", business, ref)
+        if not row or row[1] or not isinstance(got, dict): return False
+        words, lang, sure = got.get("words"), got.get("lang"), got.get("sure")
+        if not isinstance(words, str) or not words.strip() or not isinstance(lang, str) or not lang or type(sure) is not int or not 0 <= sure <= 10000: return False
+        kept = s.p.vault.put(row[0], "chat_words", mask(words, [*WORDS.get(lang.split("-")[0], []), *WORDS["en"]])["text"])
+        with s.db: s.db.execute("update cw_voice set words=?, lang=?, sure=? where business=? and ref=?", (kept, lang, sure, business, ref))
+        return True
+
+    def voices(s, business, conv, lang):
+        """Each voice message for one reader: its words in their language with the original beside them, or the state in a word: waiting (no
+        words yet), unclear (not heard well, never translated) or original (no safe translation). The voice is always there."""
+        from services import translation
+        out = []
+        for ref, cust, file, sec, at, words, source, sure in s.db.execute("select ref, customer, file, seconds, at, words, lang, sure from cw_voice where business=? and conv=? order by at, ref", (business, conv)).fetchall():
+            text = s.p.vault.get(words) if words else None
+            m = {"ref": ref, "customer": bool(cust), "voice": file, "seconds": sec, "at": at, "text": text, "original": None, "lang": source, "state": None}
+            if text is None: m["state"] = "waiting"
+            elif sure < W.RULES["team"]["speech"]["sure_from_bp"]: m["state"] = "unclear"
+            elif source.split("-")[0] != lang.split("-")[0]:
+                try: got = translation.run(s.words, [text], source, lang)[0][0] if s.words else None
+                except Exception: got = None
+                if got: m.update(text=got, original=text, lang=lang)
+                else: m["state"] = "original"
+            out.append(m)
+        return out
+
     def forget(s, business, conv):
-        """A person asked for the chat to be deleted: the words go for good, the counts stay."""
+        """A person asked for the chat to be deleted: the words go for good, the counts stay. voices are the LynkFiles recordings to delete."""
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
-        n = s.p.vault.delete_subject(conv)
-        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
-        return {"ok": True, "words": n}
+        n, voices = s.p.vault.delete_subject(conv), [f for f, in s.db.execute("select file from cw_voice where business=? and conv=?", (business, conv))]
+        with s.db: s.db.execute("delete from cw_voice where business=? and conv=?", (business, conv)); s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        return {"ok": True, "words": n, "voices": voices}
 
     # ---- the month's conversations ---------------------------------------------------------------------------------------------------
     @staticmethod
@@ -178,6 +282,7 @@ class ChatWorld:
         m = s._month(at); u = s._use(business, m); used = u["used"] + 1; tell = W.use_tell(used, u["limit"], u["told"])
         told = u["told"] + {"near": [f"near:{u['limit']}"], "reached": [f"near:{u['limit']}", f"reached:{u['limit']}"], None: []}[tell]
         with s.db: s.db.execute("update cw_use set used=?, told=? where business=? and month=?", (used, json.dumps(sorted(set(told))), business, m))
+        if tell: s.p.cloud.fact(business, "ChatUseReached", {"month": m, "at": "80" if tell == "near" else "limit"})
         return {"taken": True, "tell": tell, "over_by": max(0, used - u["limit"])}
 
     def add_thousand(s, business, role, yes, at):
@@ -187,6 +292,7 @@ class ChatWorld:
         if role not in OWNER_ROLES or yes is not True: return {"ok": False, "why": "yes"}
         m = s._month(at); s._use(business, m)
         with s.db: s.db.execute("update cw_use set extra=extra+1, charged=charged+? where business=? and month=?", (cents, business, m))
+        s.p.cloud.fact(business, "ChatUseAdded", {"month": m, "cents": cents})
         return {"ok": True, "cents": cents}
 
     # ---- what we agreed ----------------------------------------------------------------------------------------------------------------
@@ -196,13 +302,19 @@ class ChatWorld:
         if why: return {"ok": False, "why": why}
         aid = "ag-" + secrets.token_hex(8)
         with s.db: s.db.execute("insert into cw_agree values(?,?,?,?,?,?)", (aid, a["state"], json.dumps(a), json.dumps([s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))]), business, conv))
+        s._offered(business, "AgreementProposed", aid, 1, terms)
         return {"ok": True, "id": aid}
 
+    def _offered(s, business, kind, aid, version, terms):
+        """A proposal inside a business's own conversation goes into its record: the fingerprint of the words, the price and its currency."""
+        if business: s.p.cloud.fact(business, kind, {"agreement": _own(aid), "version": version, "terms_sha256": _terms_sha(terms), "amount": terms["price"], "currency": terms["currency"]})
+
     def _agree(s, aid, act):
-        r = s._one("select a from cw_agree where id=?", aid)
+        r = s._one("select a, state, business from cw_agree where id=?", aid)
         if not r: return {"ok": False, "why": "missing"}
         a = json.loads(r[0]); why = act(a)
         with s.db: s.db.execute("update cw_agree set state=?, a=? where id=?", (a["state"], json.dumps(a), aid))
+        if r[2] and a["state"] != r[1]: s.p.cloud.fact(r[2], "AgreementSettled", {"agreement": _own(aid), "version": len(a["by"]), "how": a["state"]})
         return {"ok": not why, **({"why": why} if why else {}), "state": a["state"]} if why != "missing" else {"ok": False, "why": why}
 
     def counter(s, aid, by, terms, at):
@@ -210,6 +322,7 @@ class ChatWorld:
         if r["ok"]:
             refs = json.loads(s._one("select words from cw_agree where id=?", aid)[0]) + [s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))]
             with s.db: s.db.execute("update cw_agree set words=? where id=?", (json.dumps(refs), aid))
+            s._offered(s._one("select business from cw_agree where id=?", aid)[0], "AgreementCountered", aid, len(refs), terms)
         return r
 
     def say_yes(s, aid, who, version, at):
@@ -223,7 +336,7 @@ class ChatWorld:
         if not (business and conv): return
         t = json.loads(s.p.vault.get(json.loads(refs)[-1])); t.pop("at")
         s.p.cloud.fact(business, "ChatAgreementMade", {"conversation_id": conv, "agreement": _own(aid), "amount": t["price"], "currency": t["currency"],
-                       "terms_sha256": hashlib.sha256(json.dumps(t, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()})
+                       "terms_sha256": _terms_sha(t)})
 
     def refuse(s, aid, who, at): return s._agree(aid, lambda a: W.refuse(a, who, at))
 
@@ -284,15 +397,30 @@ class ChatWorld:
     def report(s, business):
         r = s._one("select bad, sent, state from cw_sender where id=?", business)
         if not r: return
-        with s.db: s.db.execute("update cw_sender set bad=?, state=? where id=?", (r[0] + 1, "held" if r[2] == "ok" and W.hold_after_report(r[0] + 1, r[1]) else r[2], business))
+        held = r[2] == "ok" and W.hold_after_report(r[0] + 1, r[1])
+        with s.db: s.db.execute("update cw_sender set bad=?, state=? where id=?", (r[0] + 1, "held" if held else r[2], business))
+        if held: s.p.cloud.fact(business, "SenderHeld", {"sender": _key(business), "reason": "reports"})
 
     def decide(s, business, staff, limit):
         """Only a person at LynkOmni decides what follows a hold, for every linked account together."""
         r = s._one("select state from cw_sender where id=?", business)
         if not r or r[0] != "held": return {"ok": False, "why": "state"}
-        with s.db:
-            for x in s.linked(business): s.db.execute("update cw_sender set state=?, decided_by=?, bad=case when ? then bad else 0 end where id=? and state='held'", ("limited" if limit else "ok", staff, int(limit), x))
+        to = "limited" if limit else "ok"
+        for x in s.linked(business):
+            with s.db: done = s.db.execute("update cw_sender set state=?, decided_by=?, bad=case when ? then bad else 0 end where id=? and state='held'", (to, staff, int(limit), x)).rowcount
+            if done: s.p.cloud.fact(x, "SenderDecided", {"sender": _key(x), "decision": to})
         return {"ok": True}
+
+    def sender_cases(s, at):
+        """What waits for a person at LynkOmni (staff.lynkomni.com/control-center, Message senders): counts only, one row for each group of
+        linked accounts, those asking for another look first. Never who reported, a customer or anyone's words."""
+        out, seen = [], set()
+        for i, since, sent, bad, state, by, appeal in s.db.execute("select id, since, sent, bad, state, decided_by, appeal from cw_sender where appeal='open' or state='held' order by appeal='open' desc, since, id").fetchall():
+            group = s.linked(i)
+            if appeal != "open" and i in seen: continue
+            seen.update(group if state == "held" else ())
+            out.append({"sender": i, "days": (at - since) // W.DAY, "sent": sent, "reports": bad, "linked": len(group), "new_people_a_day": W.daily(since, at), "asks_again": appeal == "open", "decided_by": by})
+        return out
 
     def ask_again(s, business):
         with s.db: return {"ok": s.db.execute("update cw_sender set appeal='open' where id=? and state='limited' and appeal='none'", (business,)).rowcount == 1}
@@ -303,6 +431,7 @@ class ChatWorld:
         if not r or r[0] != "open": return {"ok": False, "why": "state"}
         if r[1] == staff: return {"ok": False, "why": "same_person"}
         with s.db: s.db.execute("update cw_sender set appeal=?, state=case when ? then 'ok' else state end, bad=case when ? then 0 else bad end where id=?", ("lifted" if lift else "kept", int(lift), int(lift), business))
+        s.p.cloud.fact(business, "SenderAppealHeard", {"sender": _key(business), "decision": "ok" if lift else "limited"})
         return {"ok": True}
 
     def offer(s, business, offer, at):
@@ -324,12 +453,14 @@ class ChatWorld:
             # someone left out quietly is counted once like the others (or a second try would give it away), and their week stays free
             with s.db: s.db.execute("insert into cw_got values(?,?,?,?)", (person, offer, business, when if reaches else 0))
             (send if reaches else quiet).append({"person": person, "at": when})
+        # the count takes in those left out quietly, so the record never says that somebody stopped the business
+        if send or quiet: s.p.cloud.fact(business, "ChatOfferSent", {"offer": _key(offer), "sent": len(send) + len(quiet)})
         return {"send": send, "why": why, "counted": len(send) + len(quiet)}
 
     # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------
     # Each is one record, sealed whole in the vault; the table holds only its kind, its business and whether it is still open.
     def _new(s, kind, business, about, state):
-        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-"}[kind] + secrets.token_hex(8)
+        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-", "advice": "av-", "sale": "as-"}[kind] + secrets.token_hex(8)
         with s.db: s.db.execute("insert into cw_job(id, kind, business, about, sealed) values(?,?,?,?,?)", (i, kind, business, about, s.p.vault.put(i, "chat_job", json.dumps(state))))
         return i
 
@@ -448,6 +579,81 @@ class ChatWorld:
     def request_compare(s, i, who):
         d = s._job(i, "request")[1]; return J.Request(d).compare(who) if d else None
 
+    # ---- small apps inside the chat (improvement 10) -----------------------------------------------------------------------------------
+    def app_screen(s, business, app, screen, lang, at):
+        """What an app's own server sent, checked before anyone sees it. An app that asks for a secret, carries a link or takes LynkOmni's name is
+        stopped in this business until its owner or a manager lets it back in. Nothing the app sent is kept."""
+        if s._one("select 1 from cw_app_stop where business=? and app=?", business, app): return {"ok": False, "why": "stopped"}
+        why = J.small_screen(screen, lang)
+        if why in ("secret", "link", "name"):
+            with s.db: s.db.execute("insert or ignore into cw_app_stop values(?,?,?,?)", (business, app, why, at))
+        return {"ok": not why, **({"why": why} if why else {})}
+
+    def apps_stopped(s, business): return [{"app": a, "why": w, "at": t} for a, w, t in s.db.execute("select app, why, at from cw_app_stop where business=? order by at, app", (business,))]
+
+    def app_allow(s, business, role, app):
+        if role not in ("owner", "manager"): return {"ok": False, "why": "not_allowed"}
+        with s.db: return {"ok": s.db.execute("delete from cw_app_stop where business=? and app=?", (business, app)).rowcount == 1}
+
+    @staticmethod
+    def app_ref(business, app, person, secret):
+        """The only number an app knows a person by: another one in every business and every app, and nothing can be read from it."""
+        return hashlib.sha256(json.dumps([secret, business, app, person]).encode()).hexdigest()[:32]
+
+    # ---- paid advice (improvement 61) --------------------------------------------------------------------------------------------------
+    def advice_offer(s, business, offer, may=lambda kind, adviser: False):
+        """may: is this licensed kind open in the country, and was the adviser's licence checked by LynkCheck? Asked again at every sale."""
+        o = {k: offer.get(k) for k in ("adviser", "what", "by", "price", "currency", "minutes", "hours", "licensed")}
+        why = J.advice_offer(o, CHAT_LIMITS[s._plan(business)]["paid_advice"], may)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("advice", business, "", o)}
+
+    def advice_stop(s, business, offer):
+        with s.db: return {"ok": s.db.execute("update cw_job set open=0 where id=? and kind='advice' and business=?", (offer, business)).rowcount == 1}
+
+    def advice_buy(s, offer, customer, yes, at, start=None, question="", child=False, may=lambda kind, adviser: False):
+        row, o = s._one("select business from cw_job where id=? and kind='advice' and open=1", offer), s._job(offer, "advice")[1]
+        if not row or o is None: return {"ok": False, "why": "missing"}
+        if o["licensed"] and not may(o["licensed"], o["adviser"]): return {"ok": False, "why": "licence"}
+        x, why = J.Advice.buy(o, customer, yes, at, start, question, child)
+        if why: return {"ok": False, "why": why}
+        if x.d["start"] is not None and s._one("select 1 from cw_time where business=? and adviser=? and start<? and until>?", row[0], o["adviser"], x.d["start"] + x.d["minutes"], x.d["start"]): return {"ok": False, "why": "taken"}
+        i = s._new("sale", row[0], offer, x.d)
+        if x.d["start"] is not None:
+            with s.db: s.db.execute("insert into cw_time values(?,?,?,?,?)", (i, row[0], o["adviser"], x.d["start"], x.d["start"] + x.d["minutes"]))
+        return {"ok": True, "id": i, "price": x.d["price"], "currency": x.d["currency"]}
+
+    def _sale(s, i, act):
+        r = s._do(i, "sale", J.Advice, act); d = s._job(i, "sale")[1]
+        if d and d["state"] in ("done", "stopped"):
+            with s.db:
+                s.db.execute("update cw_job set open=? where id=?", (2 if d["owed"] > d["back"] else 0, i))      # 2: over, with money still to give back
+                if d["state"] == "stopped" and d["why"] != "customer_absent": s.db.execute("delete from cw_time where sale=?", (i,))
+        elif d:
+            with s.db: s.db.execute("update cw_job set open=1 where id=?", (i,))
+        return r
+
+    def advice_paid(s, i, ref, paid, amount, at):
+        """The payment partner's own answer, written by the cloud alone."""
+        return s._sale(i, lambda x: x.partner(ref, paid, amount, at, bool(s._one("select 1 from cw_time where sale=?", i))))
+
+    def advice_returned(s, i, ref, amount): return s._sale(i, lambda x: x.returned(ref, amount))
+
+    def advice(s, i, step, *a):
+        """One step of a sale by one of its two people: arrive, away, finish, answer, clear_up or cancel."""
+        if step not in ("arrive", "away", "finish", "answer", "clear_up", "cancel"): raise ValueError(step)
+        return s._sale(i, lambda x: getattr(x, step)(*a))
+
+    def advice_view(s, i, who):
+        d = s._job(i, "sale")[1]; return J.Advice(d).view(who) if d else None
+
+    def advice_tick(s, at):
+        """The clock, for every sale still open. Returns the sales with money to give back, for the payment partner."""
+        for i, in s.db.execute("select id from cw_job where kind='sale' and open=1").fetchall(): s._sale(i, lambda x: x.tick(at))
+        owed = []
+        for i, in s.db.execute("select id from cw_job where kind='sale' and open=2").fetchall():
+            d = s._job(i, "sale")[1]; owed.append({"id": i, "amount": d["owed"] - d["back"], "currency": d["currency"]})
+        return owed
+
     # ---- refunds, as the payment partner tells them ------------------------------------------------------------------------------------
     def refund_ask(s, business, order, amount, currency, at):
         """One refund for one order: asking again is the same refund."""
@@ -463,13 +669,47 @@ class ChatWorld:
         return {"state": J.Refund(d).state(), "steps": d["steps"], "asked": d["asked"], "returned": d["returned"], "currency": d["currency"]} if d else None
 
     # ---- side threads: beside the customer's chat, never in it -------------------------------------------------------------------------
-    def side_open(s, business, conv, kind, other):
+    def side_open(s, business, conv, kind, other, lang="en"):
+        """kind 'team' or 'supplier'; 'email' is a supplier with no account: other is the vault's reference of the address, never the address."""
         k = CHAT_LIMITS[s._plan(business)]
-        if kind not in ("team", "supplier"): return {"ok": False, "why": "choice"}
-        if not k["side_threads"] or (kind == "supplier" and not k["suppliers"]): return {"ok": False, "why": "plan"}
+        if kind not in ("team", "supplier", "email"): return {"ok": False, "why": "choice"}
+        if not k["side_threads"] or (kind != "team" and not k["suppliers"]): return {"ok": False, "why": "plan"}
+        if kind == "email" and not re.fullmatch(r"pii_[0-9a-f]+", other): return {"ok": False, "why": "vault"}
         i = "sd-" + secrets.token_hex(8)
-        with s.db: s.db.execute("insert into cw_side values(?,?,?,?,?)", (i, business, conv, kind, other))
+        with s.db:
+            s.db.execute("insert into cw_side values(?,?,?,?,?)", (i, business, conv, kind, other))
+            if kind == "email": s.db.execute("insert into cw_side_to(side, lang) values(?,?)", (i, lang))
         return {"ok": True, "id": i}
+
+    def side_mail(s, i, door, now, name=None, stopped=None):
+        """Sends what the staff wrote since the last email. It carries only the staff's own words and an address of its own for the answer; it
+        never names the customer or the chat. Returns 'sent', 'nothing' or why it could not go; what did not go is tried again."""
+        r = s._one("select c.business, c.with_id, t.lang, t.upto from cw_side c join cw_side_to t on t.side=c.id where c.id=?", i)
+        if not r: return "missing"
+        new = s.db.execute("select n, words from cw_side_line where side=? and n>? and by_whom<>'supplier' order by n limit ?", (i, r[3], E.REG["template"]["max_lines"])).fetchall()
+        if not new: return "nothing"
+        said = [" ".join(mask(s.p.vault.get(w) or "", [*WORDS.get(r[2], []), *WORDS["en"]])["text"].split()) for _, w in new]
+        them = {"to": s.p.vault.get(r[1]), "lines": said, "business": name, "reply_to": s.p.message_desk.reply_address(r[0], i, now)}
+        got = EmailDesk(door, lambda _: them, today=lambda: datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date(), stopped=stopped).send(r[1], "side_question", r[2])
+        if got == "sent":
+            with s.db: s.db.execute("update cw_side_to set upto=? where side=?", (new[-1][0], i))
+        return got
+
+    def _side_reply(s, i, business, text, event):
+        """The supplier's answer by email: their own words only, without the earlier emails quoted under them, each email once."""
+        r = s._one("select with_id from cw_side where id=? and business=? and with_kind='email'", i, business)
+        if not r: return False
+        own = []
+        for line in text.splitlines():
+            if line.startswith(">") or re.match(r"-{2,}\s*(Original|Forwarded)", line) or "@reply." in line or "reply+" in line: break
+            own.append(line)
+        while own and (not own[-1].strip() or (len(own) < len(text.splitlines()) and own[-1].rstrip().endswith(":"))): own.pop()     # "On Monday Ama wrote:" goes with the quote
+        words = "\n".join(own).strip()[:4000]
+        if event:
+            with s.db:
+                if not s.db.execute("insert or ignore into cw_side_mail values(?,?)", (i, event)).rowcount: return True
+        if words: s.side_write(i, ("email", r[0]), "supplier", words, int(time.time() // 60))
+        return True
 
     def side_write(s, i, side, by, text, at, file=None):
         """side: ('staff', the business), ('team', id) or ('supplier', id): only the business itself or the other side of this very thread."""

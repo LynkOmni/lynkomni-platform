@@ -53,6 +53,7 @@
    "orders",
    "transactions",
    "wallet",
+   "addresses",
    "billing",
    "memberships",
    "privacy",
@@ -85,6 +86,8 @@
    "names",
    "ideas",
    "expenses",
+   "essential",
+   "bets",
    "device",
    "work",
    "documents"

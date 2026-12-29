@@ -4,7 +4,7 @@
  *  choice (each key its own pair, or one same tone so nobody nearby can tell the keys apart). The tones are the design tokens. */
 import type { Tones } from "./emulators.js";
 
-export type Sound = "key" | "confirm" | "cancel" | "error" | "scan" | "paid" | "printer" | "pin_same" | "clear" | "nav" | "tab" | "toggle_on" | "toggle_off"
+export type Sound = `group_${string}` | "key" | "confirm" | "cancel" | "error" | "scan" | "paid" | "printer" | "pin_same" | "clear" | "nav" | "tab" | "toggle_on" | "toggle_off"
   /** a number key: its own telephone keypad pair from the tokens ("digit:5", "digit:*") */
   | `digit:${string}`;
 /** The shared tone set (design/tokens.v1.json sounds, generated as ts/src/sounds.generated.ts). */

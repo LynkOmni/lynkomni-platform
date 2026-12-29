@@ -1,24 +1,33 @@
-/** The light world map for services outside LynkMap (MAP; tools/map_world.py): countries, borders and larger towns, drawn by LynkMap's one
- *  map part. It answers no question about a place and shows no streets; it only gives a mark on the map its surroundings. */
-import { MpScene } from "./mapdraw.js";
-import type { MpAreaIn, MpLabelIn } from "./mapdraw.js";
-import { MW_WORLD } from "./mapworld.generated.js";
+/** The ground every service's map stands on (MAP): the same countries, towns, main roads and streets as LynkMap's own page, opened once and
+ *  shared by every map of a page; the person's own choices for maps, kept once for all of them; and a larger town found by its exact name.
+ *  A real app gets its areas from LynkOmni's map store; these pages carry the same sample. */
+import { MapLand } from "./mapplace.js";
+import type { MlSource } from "./mapplace.js";
+import { MS_NAMES, MS_PICTURES, MS_ROADS, MS_STREETS, MS_TOWNS, MS_WORLD } from "./mapsample.generated.js";
+import { keepValue, keptValue } from "./storage.js";
 import type { LocPlace } from "./location.js";
 
-const mwLine = (steps: readonly number[]): LocPlace[] => { const o: LocPlace[] = []; let x = 0, y = 0; for (let i = 0; i < steps.length; i += 2) { x += steps[i]!; y += steps[i + 1]!; o.push([y * 10_000, x * 10_000]); } return o; };
+const MW_KEY = "lynkomni.map.v1", MW_TOWN_SIZE = 100;
+export const mwSource = (): MlSource => ({ world: MS_WORLD, towns: MS_TOWNS, names: MS_NAMES, roads: MS_ROADS, streets: MS_STREETS, made: "2026-12-24" });
+let mwOne: MapLand | null = null, mwTowns: Map<string, LocPlace | null> | null = null;
+export const mwLand = (): MapLand => (mwOne ??= new MapLand(mwSource(), () => null));
+export const mwPictures = (): Readonly<Record<string, string>> => MS_PICTURES;
 
-/** The world with every country's name as the reader's language writes it. */
-export function mwScene(name: (cc: string) => string): MpScene {
-  const w = JSON.parse(MW_WORLD) as { a: number[][]; l: [string, number[][][]][]; t: [string, number, number, number][] }, lines = w.a.map(mwLine);
-  const areas: MpAreaIn[] = [], borders: LocPlace[][] = [], labels: MpLabelIn[] = [];
-  for (const [cc, polys] of w.l) {
-    const rings = polys.flatMap((p) => p.map((r) => { const o: LocPlace[] = []; for (const i of r) { const a = i >= 0 ? lines[i]! : [...lines[~i]!].reverse(); o.push(...(o.length ? a.slice(1) : a)); } return o; })).filter((r) => r.length > 3);
-    if (!rings.length) continue;
-    areas.push({ c: "land", rings }); borders.push(...rings);
-    let most = 0, at: LocPlace = [0, 0];          // the name stands in the middle of the biggest piece
-    for (const r of rings) { const la = r.map((p) => p[0]), lo = r.map((p) => p[1]), s = Math.min(...la), n = Math.max(...la), a = Math.min(...lo), b = Math.max(...lo), size = ((n - s) / 1e6) * ((b - a) / 1e6); if (size > most) { most = size; at = [Math.round((s + n) / 2), Math.round((a + b) / 2)]; } }
-    if (cc) labels.push({ at, name: name(cc), kind: "country", size: Math.round(Math.sqrt(most) * 20) });
-  }
-  for (const [n, lon, lat, size] of w.t) labels.push({ at: [lat * 1000, lon * 1000], name: n, kind: "city", size });
-  return new MpScene({ areas, borders, labels });
+/** The areas kept for no internet: one list for every map of the device. */
+const MW_AREAS = "lynkomni.map.areas.v1";
+export const mwAreas = (): string | null => keptValue(MW_AREAS);
+export const mwKeepAreas = (v: string): void => { keepValue(MW_AREAS, v === "[]" ? null : v); };
+
+/** The country the business works in, for the distances on its maps; the page says it once, and until then kilometres are used. */
+let mwCc: () => string = () => "";
+export const mwCountry = (from?: () => string): string => { if (from) mwCc = from; return mwCc(); };
+
+/** The person's own choices for maps (colours, distances, aids, voice): one key for every map of every service. */
+export function mwKept(k: string): string | null { try { return (JSON.parse(keptValue(MW_KEY) ?? "{}") as Record<string, string | null>)[k] ?? null; } catch { return null; } }
+export function mwKeep(k: string, v: string | null): void { let was: Record<string, string | null> = {}; try { was = JSON.parse(keptValue(MW_KEY) ?? "{}") as Record<string, string | null>; } catch { /* starts again */ } if (v === null) delete was[k]; else was[k] = v; keepValue(MW_KEY, Object.keys(was).length ? JSON.stringify(was) : null); }
+
+/** A larger town written exactly like this; null when there is none, or more than one with the same name. */
+export function mwTown(name: string): LocPlace | null {
+  if (!mwTowns) { mwTowns = new Map(); for (const t of mwLand().towns) if (t.size >= MW_TOWN_SIZE) { const k = t.name.toLowerCase(); mwTowns.set(k, mwTowns.has(k) ? null : t.at); } }
+  return mwTowns.get(name.normalize("NFKC").trim().toLowerCase()) ?? null;
 }

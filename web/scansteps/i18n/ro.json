@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Schimbă pasul",
+  "sc_code": "Codul clientului",
+  "sc_count": "{n} marcate",
+  "sc_how": "Alegeți pasul o dată, apoi scanați unul după altul.",
+  "sc_same": "{item} este deja marcat {step}.",
+  "sc_stop": "Prea multe coduri greșite. Întrebați un responsabil.",
+  "sc_unknown": "Acest cod nu este al unui lucru pe care îl puteți marca aici.",
+  "sc_wrong": "Acest cod nu este corect. Încercați din nou."
+ }
+}

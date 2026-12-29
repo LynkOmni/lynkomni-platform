@@ -277,6 +277,100 @@ Read next: https://lynkomni.com/developers/docs/repeat.md
 
 ---
 
+# Device profiles
+
+Describe a device you make or sell, test it here, then send it to be checked. After that, every business uses it with no setup.
+
+| Kind of device | The open standard it uses | How it connects |
+|---|---|---|
+| barcode_scanner | hid_keyboard, serial | usb, bluetooth |
+| bump_bar | hid_keyboard | usb, bluetooth |
+| camera | onvif, rtsp, uvc | usb, network |
+| feedback_buttons | hid_keyboard, mqtt | usb, bluetooth, network |
+| fingerprint_reader | reader_export, lynkdriver_profile | usb, bluetooth, serial |
+| label_printer | zpl, epl, pdf | usb, bluetooth, network |
+| number_board | led_sign_protocols, browser | usb, network, serial |
+| pager_base | serial, lynkdriver_profile | usb, network, serial |
+| receipt_printer | esc_pos | usb, bluetooth, network, serial |
+| scale | scale_output | usb, serial, bluetooth |
+| speaker | audio, sip | usb, bluetooth, audio_jack, network |
+
+```json
+{
+  "maker": "Acme",
+  "model": "S-1",
+  "kind": "scale",
+  "ways": [
+    "usb"
+  ],
+  "standard": "scale_output",
+  "read": {
+    "from": 7,
+    "length": 8,
+    "decimals": 0,
+    "unit": "kg"
+  },
+  "samples": [
+    {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+    },
+    {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+    },
+    {
+      "line": "ST,GS,  12.000kg",
+      "grams": 12000
+    }
+  ]
+}
+```
+
+1. Everything is filled in
+
+2. The standard fits the device
+
+3. Every sample gives the right weight
+
+4. Nothing in it opens, pays or is a program
+
+5. No other profile has this model
+
+A device that takes payments, opens doors or controls power cannot have a profile.
+
+LynkOmni checks and signs every profile. After any change, it is tested and checked again.
+
+Read next: https://lynkomni.com/developers/docs/practice.md
+
+---
+
+# On your own website
+
+Paying or checking a code opens in LynkOmni's own window over your page.
+
+```json
+<a href="https://pay.lynkomni.com/link#..." data-lynk>Pay</a>
+<script src="https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></script>
+
+https://lynkomni.com/developers/window/README.md
+```
+
+A tracker shows on your page itself, in your own look. Your server asks the API and passes the answer on.
+
+```json
+<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>
+<script src="https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></script>
+
+https://lynkomni.com/developers/tracker/README.md
+```
+
+Neither one sets a cookie or keeps anything.
+
+Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/developers/docs/notices.md
+
+---
+
 # Show your app
 
 Write your app's page, try it in practice, then send it to be checked.
@@ -352,6 +446,8 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | DealStageChanged | crm:contacts.read | deal_id |
 | DocumentSigned | documents:documents.read | request_id |
 | EInvoiceStateChanged | invoicing:invoices.read | invoice_id |
+| EmulatorConnected | devices:connections.read | device_id |
+| EmulatorDisconnected | devices:connections.read | device_id |
 | ExpenseClaimApproved | accounting:books.read | claim_id |
 | InvoiceDisputed | invoicing:invoices.read | invoice_id |
 | InvoiceIssued | invoicing:invoices.read | invoice_id |
@@ -402,10 +498,26 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 # What changed
 
+## 2026-12-26
+
+| New |
+|---|
+| bookings:layouts.read:id |
+| bookings:layouts.read:layout |
+| bookings:layouts.read:name |
+| bookings:layouts.read:places |
+| bookings:layouts.read:service |
+| bookings:layouts.read:set_by |
+| bookings:layouts.read:version |
+| bookings:layouts.read |
+| essentials:tracking.events |
+| essentials:tracking.read |
+
 ## 2026-12-25
 
 | New |
 |---|
+| devices |
 | support |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
@@ -430,6 +542,9 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | attendance:visitors.read:id |
 | attendance:visitors.read:in_at |
 | attendance:visitors.read:place |
+| chat:notices.write:about |
+| chat:notices.write:kind |
+| chat:notices.write:person |
 | check:checks.read:id |
 | check:checks.read:kind |
 | check:checks.read:reasons |
@@ -440,6 +555,16 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | developer:apps.read:name |
 | developer:apps.read:on |
 | developer:apps.read:permissions |
+| devices:connections.read:device |
+| devices:connections.read:id |
+| devices:connections.read:screen |
+| devices:connections.read:state |
+| devices:connections.write:device |
+| devices:connections.write:screen |
+| devices:devices.read:id |
+| devices:devices.read:kind |
+| devices:devices.read:online |
+| devices:devices.read:waiting_records |
 | documents:documents.read:document |
 | documents:documents.read:due_day |
 | documents:documents.read:id |
@@ -617,6 +742,40 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | storefront:reviews.read:listing |
 | storefront:reviews.read:stars |
 | storefront:reviews.read:text |
+| support:articles.read:did_not_help |
+| support:articles.read:helped |
+| support:articles.read:id |
+| support:articles.read:live |
+| support:articles.read:text |
+| support:articles.read:title |
+| support:articles.write:live |
+| support:articles.write:text |
+| support:articles.write:title |
+| support:tickets.read messages:at |
+| support:tickets.read messages:by |
+| support:tickets.read messages:text |
+| support:tickets.read:answered_at |
+| support:tickets.read:asked_at |
+| support:tickets.read:channel |
+| support:tickets.read:customer |
+| support:tickets.read:id |
+| support:tickets.read:in_time |
+| support:tickets.read:kind |
+| support:tickets.read:lang |
+| support:tickets.read:messages |
+| support:tickets.read:passed |
+| support:tickets.read:promised_at |
+| support:tickets.read:solved_at |
+| support:tickets.read:stars |
+| support:tickets.read:state |
+| support:tickets.read:team |
+| support:tickets.read:urgent |
+| support:tickets.read:with_person |
+| support:tickets.write:customer |
+| support:tickets.write:kind |
+| support:tickets.write:lang |
+| support:tickets.write:ref |
+| support:tickets.write:text |
 | survey:answers.read answers:choice |
 | survey:answers.read answers:number |
 | survey:answers.read answers:question |
@@ -639,13 +798,25 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | voting:votes.write:choices |
 | voting:votes.write:kind |
 | voting:votes.write:method |
+| EmulatorConnected |
+| EmulatorDisconnected |
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
+| cards:tracking.events |
+| cards:tracking.read |
+| chat:notices.write |
+| devices:connections.read |
+| devices:connections.write |
+| devices:devices.read |
+| gate:tracking.events |
+| gate:tracking.read |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |
 | pos:orders.read |
+| property:tracking.events |
+| property:tracking.read |
 | stock:holds.read |
 | support:articles.read |
 | support:articles.write |
@@ -1345,6 +1516,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | chat:queues.read | Reads only |
 | chat:statuses.read | Reads only |
 | chat:statuses.write | Makes changes |
+| chat:notices.write | Makes changes |
 
 ## What you can ask
 
@@ -1360,6 +1532,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/chat/statuses | chat:statuses.read |
 | GET /v1/chat/statuses/{record} | chat:statuses.read |
 | POST /v1/chat/statuses | chat:statuses.write |
+| POST /v1/chat/notices | chat:notices.write |
 
 ```
 curl "https://api.lynkomni.com/v1/chat/conversations" \
@@ -1471,6 +1644,14 @@ curl -X POST "https://api.lynkomni.com/v1/chat/conversations" \
 | status | text | No |
 | custom | text | Yes |
 
+## chat:notices.write
+
+| Field | Type | Optional |
+|---|---|---|
+| person | text | No |
+| kind | text | No |
+| about | text | No |
+
 ## What your server can hear about
 
 | Notice | Record |
@@ -1511,6 +1692,65 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/support/tickets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"customer":"sample-4","text":"Where is my order?"}'
+```
+
+## support:tickets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| kind | text | Yes |
+| team | text | No |
+| channel | text | No |
+| lang | text | No |
+| customer | text | Yes |
+| urgent | yesno | No |
+| with_person | yesno | No |
+| asked_at | time | No |
+| promised_at | time | No |
+| answered_at | time | Yes |
+| solved_at | time | Yes |
+| in_time | yesno | Yes |
+| passed | whole | No |
+| stars | whole | Yes |
+| messages | list | Yes |
+
+## support:tickets.write
+
+| Field | Type | Optional |
+|---|---|---|
+| customer | text | No |
+| text | text | No |
+| lang | text | Yes |
+| kind | text | Yes |
+| ref | text | Yes |
+
+## support:articles.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| title | object | No |
+| text | object | No |
+| live | yesno | No |
+| helped | whole | No |
+| did_not_help | whole | No |
+
+## support:articles.write
+
+| Field | Type | Optional |
+|---|---|---|
+| title | object | No |
+| text | object | No |
+| live | yesno | Yes |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -1706,6 +1946,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | cards:cards.freeze_request | Makes changes |
 | cards:limits.write | Makes changes |
 | cards:statements.read | Reads only |
+| cards:tracking.read | Reads only |
+| cards:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1773,6 +2015,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | bookings:availability.read | Reads only |
 | bookings:bookings.write | Makes changes |
+| bookings:layouts.read | Reads only |
 
 ## What you can ask
 
@@ -1782,11 +2025,25 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/bookings/availability/{record} | bookings:availability.read |
 | POST /v1/bookings/bookings | bookings:bookings.write |
 | PATCH /v1/bookings/bookings/{record} | bookings:bookings.write |
+| GET /v1/bookings/layouts | bookings:layouts.read |
+| GET /v1/bookings/layouts/{record} | bookings:layouts.read |
 
 ```
 curl "https://api.lynkomni.com/v1/bookings/availability" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## bookings:layouts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| service | text | No |
+| name | text | No |
+| set_by | text | Yes |
+| version | whole | No |
+| places | whole | No |
+| layout | object | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -1800,6 +2057,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | essentials:purchases.request | Makes changes |
 | essentials:purchases.read | Reads only |
+| essentials:tracking.read | Reads only |
+| essentials:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -2224,6 +2483,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | gate:passages.read | Reads only |
 | gate:passes.write | Makes changes |
 | gate:passes.read | Reads only |
+| gate:tracking.read | Reads only |
+| gate:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -3554,6 +3815,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | property:repairs.read | Reads only |
 | property:repairs.write | Makes changes |
 | property:webhooks | Reads only |
+| property:tracking.read | Reads only |
+| property:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -3610,3 +3873,89 @@ curl "https://api.lynkomni.com/v1/jobs/jobs" \
 ```
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+
+---
+
+# Devices
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| devices:devices.read | Reads only |
+| devices:connections.read | Reads only |
+| devices:connections.write | Makes changes |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/devices/devices | devices:devices.read |
+| GET /v1/devices/devices/{record} | devices:devices.read |
+| GET /v1/devices/connections | devices:connections.read |
+| GET /v1/devices/connections/{record} | devices:connections.read |
+| POST /v1/devices/connections | devices:connections.write |
+| PATCH /v1/devices/connections/{record} | devices:connections.write |
+
+```
+curl "https://api.lynkomni.com/v1/devices/devices" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-13",
+      "kind": "LynkTab",
+      "online": true,
+      "waiting_records": 0
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/devices/connections" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"device":"sample-13","screen":"pos.terminal"}'
+```
+
+## devices:devices.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| online | yesno | No |
+| waiting_records | whole | No |
+
+## devices:connections.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| device | text | No |
+| screen | text | No |
+| state | text | No |
+
+## devices:connections.write
+
+| Field | Type | Optional |
+|---|---|---|
+| device | text | No |
+| screen | text | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| EmulatorConnected | device_id |
+| EmulatorDisconnected | device_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

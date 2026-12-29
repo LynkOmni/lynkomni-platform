@@ -26,7 +26,7 @@
 .kc-answer[data-result="not_passed"] { background: var(--status-danger-bg); color: var(--status-danger-text); border-color: var(--status-danger-border); }
 .kc-answer[data-result="please_check"] { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
 .kc-answer[data-result="waiting"] { background: var(--status-info-bg); color: var(--status-info-text); border-color: var(--status-info-border); }
-.kc-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px 16px; margin: 0; }
+.kc-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr)); gap: 10px 16px; margin: 0; }
 .kc-facts dt { font: 600 13px var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
 .kc-facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
 .kc-cam { inline-size: min(100%, 320px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: var(--radius-card); background: var(--bg-subtle); }
@@ -80,3 +80,7 @@
 .kh-needs { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); margin: 12px 0; padding: 8px 12px; min-inline-size: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); column-gap: 16px; } .kh-needs legend { padding-inline: 4px; }
 .kh-needs input { accent-color: var(--brand-ink); }
 #kfName { text-overflow: ellipsis; }
+/* The big screen: the code beside its words, or above them when the screen stands upright. A code is always dark on light, in the dark theme too. */
+.kc-board { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 16px 28px; }
+.kc-words { flex: 0 1 300px; min-inline-size: 0; display: grid; gap: 10px; overflow-wrap: anywhere; } .kc-words h2, .kc-words p { margin: 0; }
+.kc-qr { flex: none; inline-size: 210px; max-inline-size: 100%; color: var(--device-glass); } .kc-qr svg { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-small); } .kc-qr .qr-bg { fill: var(--device-paper); }

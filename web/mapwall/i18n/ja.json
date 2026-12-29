@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "ここから約 {d}",
+  "mw_help": "{name} が助けを求めています",
+  "mw_here": "現在の場所",
+  "mw_map": "この場所の地図",
+  "mw_moving": "移動中",
+  "mw_needs": "助けを求める連絡",
+  "mw_none": "まだ位置を知らせた車両はありません。",
+  "mw_offline": "オフラインです。これらは最後にわかっている場所です。",
+  "mw_parked": "{time}から停車中",
+  "mw_private": "この画面はお客様から見えません",
+  "mw_rule": "車両の現在地を表示します。お客様から画面が見えない場所でのみ使ってください。",
+  "mw_silent": "{time}から報告なし",
+  "mw_vehicles": "車両"
+ }
+}

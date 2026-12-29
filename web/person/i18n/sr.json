@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "Адреса испод кода",
   "pn_camera_on": "Тражи се код.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Повежи овај уређај са фирмом",
   "pn_k_gift": "Отворите поклон картицу",
   "pn_k_join_queue": "Стани у ред",
+  "pn_k_keep_paper": "Сачувај рачун или карту",
   "pn_k_open": "Отвори LynkOmni страницу",
   "pn_k_open_ballot": "Отвори гласачки листић",
   "pn_k_pay": "Плати",

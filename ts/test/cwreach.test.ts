@@ -19,7 +19,7 @@ test("a list from another tool: doubles join, bad lines are counted, nobody has 
 });
 
 test("a business is found open and near first; an advert never moves up and is marked", () => {
-  const { v, put, tap } = make(); put("need", "fa_mk_repair"); tap("seek"); assert.deepEqual(v.found!.found.map((b) => b.id), ["Market Corner", "Hill Store", "Lake Shop"]); assert.deepEqual(v.found!.adverts.map((b) => b.id), ["Lake Shop"]); const d = v.draw("cht_find"); assert.ok(d.includes("1,600 m away") && d.includes("Opens in 45 min") && d.includes("<h2>Advert</h2>")); put("need", "cw_ab_trip"); tap("seek"); assert.deepEqual(v.found!.found.map((b) => b.id), ["Hill Store"], "45 km is too far");
+  const { v, put, tap } = make(); put("need", "fa_mk_repair"); tap("seek"); assert.deepEqual(v.found!.found.map((b) => b.id), ["Market Corner", "Hill Store", "Lake Shop"]); assert.deepEqual(v.found!.adverts.map((b) => b.id), ["Lake Shop"]); const d = v.draw("cht_find"); assert.ok(d.includes("1,600 m away") && d.includes("Opens in 45 min") && d.includes("<h2>Ad</h2>")); put("need", "cw_ab_trip"); tap("seek"); assert.deepEqual(v.found!.found.map((b) => b.id), ["Hill Store"], "45 km is too far");
 });
 
 test("a gift: who receives it never sees the price, and who pays never sees the address", () => {

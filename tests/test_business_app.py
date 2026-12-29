@@ -23,8 +23,17 @@ class Register(unittest.TestCase):
         with open(os.path.join(ROOT, "web", "emulators", "merchant-phone", "app.ts"), encoding="utf-8") as f:
             app = f.read()
         hubs = _re.findall(r'(\w+): "lynk', _re.search(r"const OF_HUB[^{]*\{([^}]*)\}", app).group(1))
-        line = next(x for x in app.splitlines() if "extra = officeHub(id, OF_HUB[id]!)" in x)
-        self.assertEqual([h for h in hubs if f'case "{h}"' not in line], [])
+        line = "\n".join(x for x in app.splitlines() if "officeHub(id, OF_HUB[id]!)" in x and x.lstrip().startswith("case "))   # its own case, or the shared one
+        self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
+
+    def test_a_message_that_goes_never_draws_the_page_again(self):
+        """Only the message goes (ts/src/emulator.ts toastGone): the reader keeps the place, what is being typed and the press (found on CI,
+        25 December 2026)."""
+        for f in sorted(os.listdir(os.path.join(ROOT, "web", "emulators"))):
+            path = os.path.join(ROOT, "web", "emulators", f, "app.ts")
+            if os.path.isfile(path):
+                with open(path, encoding="utf-8") as h:
+                    self.assertNotRegex(h.read(), r'(?:flash|toast) = (?:""|null); draw\(\); \}, \d', f)
 
     def test_every_screen_has_an_address_in_the_address_map(self):
         paths = set(ADDR["app_paths"]) | {"/"}
@@ -96,6 +105,20 @@ class Screens(unittest.TestCase):
             b.close()
         self.assertEqual(errors, [])
         self.assertEqual(missing, {})
+
+    def test_a_press_is_never_lost_when_the_page_is_drawn_again_under_it(self):
+        """A message that goes by itself draws the page again. A click whose button was replaced between down and up still counts, exactly
+        once; when something else stands there by then, nothing is pressed (ts/src/inpage.ts, found on CI 2026-12-25)."""
+        with sync_playwright() as p:
+            b = p.chromium.launch(); pg = b.new_page(viewport={"width": 390, "height": 1000}, reduced_motion="reduce"); pg.goto("file://" + PHONE); pg.wait_for_selector("html[data-ready]", state="attached")
+            pg.evaluate("""() => { document.body.innerHTML = '<div id="box"></div>'; window.__n = {}; window.__put = (a) => { document.getElementById('box').innerHTML = `<button data-act="${a}" style="position:fixed;left:20px;top:20px;width:120px;height:60px">x</button>`; };
+              document.addEventListener('click', (e) => { const a = e.target.closest('[data-act]'); if (a) window.__n[a.dataset.act] = (window.__n[a.dataset.act] || 0) + 1; }); }""")
+            def press(first, then):
+                pg.evaluate("(a) => { window.__n = {}; window.__put(a); }", first); pg.mouse.move(60, 45); pg.mouse.down()
+                if then: pg.evaluate("(a) => window.__put(a)", then)
+                pg.mouse.up(); pg.wait_for_timeout(50); return pg.evaluate("window.__n")
+            self.assertEqual(press("a", None), {"a": 1}); self.assertEqual(press("a", "a"), {"a": 1}); self.assertEqual(press("a", "pay"), {})
+            b.close()
 
     def test_getting_in_runs_in_the_blueprint_order(self):
         with sync_playwright() as p:

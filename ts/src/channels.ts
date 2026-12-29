@@ -5,15 +5,18 @@
 import { askIntent } from "./queue.js";
 import type { AskIntent } from "./queue.js";
 export const USSD_MAX = 182;
-export const CH_MENU = ["sell", "today", "stock", "help", "sos"] as const;
-export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "sos" | "sos_sent" | "bye";
+export const CH_MENU = ["sell", "today", "stock", "help", "suggest", "sos"] as const;
+const CH_IDEA_MIN = 3, CH_IDEA_MAX = 160;
+/** The words of an idea as sent, or null: it needs at least three letters. */
+export function chIdea(text: string): string | null { const t = [...(text ?? "").trim().replace(/\s+/g, " ")].slice(0, CH_IDEA_MAX).join("").trim(); return (t.match(/\p{L}/gu)?.length ?? 0) >= CH_IDEA_MIN ? t : null; }
+export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "suggest" | "suggested" | "sos" | "sos_sent" | "bye";
 export interface ChState { screen: ChScreen; prod: number | null; qty: number | null; off?: number }
 export type ChLine = [string, Record<string, string | number>];
 export interface ChCtx { products: [string, string, string][]; today: [number, string]; receipt?: string; pinOk: (t: string) => boolean; pinDuress?: (t: string) => boolean }
 
 /** NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu with a Back line; 0 stays Back; the voice word back is 0. */
 export const CH_MAIN_MENU = "00";
-export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help", "sos"];
+export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help", "suggest", "sos"];
 export const CH_VOICE_BACK = "back";
 // MENU ORDER (owner 2026-12-18): numbered menus keep their numbers in every language; a long list shows CH_PER_PAGE lines and
 // "9 More" for the next page (0 goes back a page, then to the menu); on a voice call an item may be said by its name.
@@ -47,12 +50,14 @@ export function chPage(s: ChState, ctx: Omit<ChCtx, "pinOk">): ChLine[] {
     case "help": return [["ch_help", {}], ["ch_back", { n: 0 }], MM];
     case "sos": return [["ch_sos", {}], ["ch_sos_yes", { n: 1 }], ["ch_back", { n: 0 }], MM];
     case "sos_sent": return [["ch_sos_sent", {}]];
+    case "suggest": return [["ch_sg_write", {}], ["ch_back", { n: 0 }], MM];
+    case "suggested": return [["ch_sg_saved", {}]];
     default: return [["ch_bye", {}]];
   }
 }
 
 const digit = (t: string): boolean => /^\d+$/.test(t);
-export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, boolean, { sale: number; qty_milli: number; duress?: true } | { sos: true } | null] {
+export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, boolean, { sale: number; qty_milli: number; duress?: true } | { suggest: string } | { sos: true } | null] {
   const s: ChState = { ...state }, t = (text ?? "").trim();
   if (chAsksSos(t) && s.screen !== "bye" && s.screen !== "done") { s.screen = "sos_sent"; return [s, true, { sos: true }]; }   // help is never behind a menu or a PIN
   if (t === CH_MAIN_MENU && CH_SUB_MENUS.includes(s.screen)) return [chStart(), false, null];
@@ -61,7 +66,7 @@ export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, bool
   switch (s.screen) {
     case "menu":
       if (t === "0") { s.screen = "bye"; return [s, true, null]; }
-      if (digit(t) && Number(t) >= 1 && Number(t) <= CH_MENU.length) s.screen = ({ sell: "product", today: "today", stock: "stock", help: "help", sos: "sos" } as const)[CH_MENU[Number(t) - 1]!];
+      if (digit(t) && Number(t) >= 1 && Number(t) <= CH_MENU.length) s.screen = ({ sell: "product", today: "today", stock: "stock", help: "help", suggest: "suggest", sos: "sos" } as const)[CH_MENU[Number(t) - 1]!];
       return [s, false, null];
     case "product":
       if (t === "0") return [chStart(), false, null];
@@ -77,13 +82,14 @@ export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, bool
     case "sos":
       if (t === "1") { s.screen = "sos_sent"; return [s, true, { sos: true }]; }
       return t === "0" ? [chStart(), false, null] : [s, false, null];
+    case "suggest": { if (t === "0") return [chStart(), false, null]; const i = chIdea(t); if (!i) return [s, false, null]; s.screen = "suggested"; return [s, true, { suggest: i }]; }
     case "today": case "stock": case "help":
       return t === "0" ? [chStart(), false, null] : [s, false, null];
     default: return [s, true, null];
   }
 }
 
-export type SmsCommand = { command: "sell"; product: number; qty_milli: number; pin: string } | { command: "today" | "stock" | "help" | "sos" | "sos_sent" };
+export type SmsCommand = { command: "sell"; product: number; qty_milli: number; pin: string } | { command: "today" | "stock" | "help" | "sos" | "sos_sent" } | { command: "suggest"; text?: string };
 export function parseSms(text: string): SmsCommand | null {
   if (chAsksSos(text)) return { command: "sos_sent" };
   const parts = (text ?? "").trim().split(/\s+/);
@@ -95,6 +101,7 @@ export function parseSms(text: string): SmsCommand | null {
     return { command: "sell", product: Number(parts[1]) - 1, qty_milli: Number(parts[2]) * 1000, pin: parts[3]! };
   }
   if (what === "sos" && parts.length === 2 && parts[1] === "1") return { command: "sos_sent" };
+  if (what === "suggest") { const i = chIdea(parts.slice(1).join(" ")); return i ? { command: "suggest", text: i } : { command: "suggest" }; }
   return { command: what };
 }
 
@@ -189,4 +196,53 @@ export function chSStep(state: ChSState, text: string, ctx: ChSCtx): [ChSState, 
 
 export function chRender(lines: ChLine[], words: (key: string) => string): string {
   return lines.map(([k, v]) => words(k).replace(/\{(\w+)\}/g, (m, n: string) => (n in v ? String(v[n]) : m))).join("\n");
+}
+
+// ---- A clinic's medicine plan by phone call (MED-31): the port of plan_start, plan_page and plan_step
+export const P_AGAIN = "9", P_TRIES = 2, P_SILENT = 3;
+export interface ChPLine { id: string; name: string; how: string; times: string[] }
+export interface ChPCtx { place: string; asks_year: boolean; year: (t: string) => boolean; plan: ChPLine[]; due: string[]; can_wait: boolean; minutes: number }
+export interface ChPState { screen: "hello" | "year" | "line" | "due" | "ill" | "know" | "person" | "later" | "wait" | "thanks" | "missed"; kind: "plan" | "dose"; i: number; wrong: number; silent: number }
+export type ChPAction = { later: true } | { no_answer: true } | { understood: true } | { person: "year" | "plan" | "ill" } | { taken: string } | { wait: string } | { not_taken: string };
+export const chPStart = (kind: "plan" | "dose" = "plan"): ChPState => ({ screen: "hello", kind, i: 0, wrong: 0, silent: 0 });
+const planFirst = (s: ChPState): ChPState => ({ ...s, screen: s.kind === "plan" ? "line" : "due", i: 0, wrong: 0, silent: 0 });
+export function chPPage(s: ChPState, ctx: ChPCtx): ChLine[] {
+  const again: ChLine[] = s.wrong ? [["ch_m_try", {}]] : [];
+  switch (s.screen) {
+    case "hello": return [["ch_m_hello", { place: ctx.place }], ["ch_m_me", { n: 1 }], ["ch_m_later", { n: 2 }]];
+    case "year": return [...again, ["bp_birth_year", {}]];
+    case "line": { const x = ctx.plan[s.i]!; return [...again, ["ch_m_line", { i: s.i + 1, of: ctx.plan.length, name: x.name }], ["ch_m_how", { how: x.how }], ["ch_m_count", { times: x.times.join(", ") }], ["ch_m_again", { n: P_AGAIN }]]; }
+    case "due": { const x = ctx.plan.find((y) => y.id === ctx.due[s.i])!; return [["ch_m_due", { name: x.name }], ["ch_m_how", { how: x.how }], ["ch_m_taken", { n: 1 }], ["ch_m_not", { n: 2 }], ["ch_m_ill", { n: 3 }]]; }
+    case "ill": return [["ch_m_serious", {}], ["ch_m_person", { place: ctx.place }]];
+    case "know": return [["ch_m_know", {}]];
+    case "person": return [["ch_m_person", { place: ctx.place }]];
+    case "later": return [["ch_bye", {}]];
+    case "wait": return [["ch_m_wait", { minutes: ctx.minutes }]];
+    case "thanks": return [["ch_bye", {}]];
+    case "missed": return [["ch_m_missed", {}]];
+  }
+}
+export function chPStep(state: ChPState, text: string, ctx: ChPCtx): [ChPState, boolean, ChPAction | null] {
+  const s: ChPState = { ...state }, t = text.trim();
+  if (["hello", "year", "line", "due"].includes(s.screen) && !digit(t)) { s.silent += 1; if (s.silent >= P_SILENT) return [{ ...s, screen: "later" }, true, { no_answer: true }]; return [s, false, null]; }
+  if (s.screen === "hello") {
+    if (t === "1") return [ctx.asks_year ? { ...s, screen: "year", silent: 0 } : planFirst(s), false, null];
+    return t === "2" ? [{ ...s, screen: "later" }, true, { later: true }] : [s, false, null];
+  }
+  if (s.screen === "year") {
+    if (ctx.year(t)) return [planFirst(s), false, null];
+    s.wrong += 1; return s.wrong >= P_TRIES ? [{ ...s, screen: "person" }, true, { person: "year" }] : [s, false, null];
+  }
+  if (s.screen === "line") {
+    if (t === P_AGAIN) return [s, false, null];
+    if (Number(t) === ctx.plan[s.i]!.times.length) { s.wrong = 0; if (s.i + 1 < ctx.plan.length) { s.i += 1; return [s, false, null]; } return [{ ...s, screen: "know" }, true, { understood: true }]; }
+    s.wrong += 1; return s.wrong >= P_TRIES ? [{ ...s, screen: "person" }, true, { person: "plan" }] : [s, false, null];
+  }
+  if (s.screen === "due" && (t === "1" || t === "2" || t === "3")) {
+    const x = ctx.due[s.i]!; if (t === "3") return [{ ...s, screen: "ill" }, true, { person: "ill" }];
+    const act: ChPAction = t === "1" ? { taken: x } : ctx.can_wait ? { wait: x } : { not_taken: x }; if (t === "2") s.wrong += 1;
+    if (s.i + 1 < ctx.due.length) { s.i += 1; return [s, false, act]; }
+    return [{ ...s, screen: !s.wrong ? "thanks" : ctx.can_wait ? "wait" : "missed" }, true, act];
+  }
+  return [s, s.screen !== "due", null];
 }

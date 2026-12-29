@@ -6,7 +6,7 @@ Only build machines run this; no app or service downloads a model.
 import hashlib, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CONVERTERS = ("ggml-org", "unsloth", "bartowski", "lmstudio-community")
+CONVERTERS = ("ggml-org", "unsloth", "bartowski", "lmstudio-community", "QuantFactory", "mradermacher")
 
 
 def main(model_id, out):

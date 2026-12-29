@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { betAdultAge, betCancelCheck, betCheckAnswer, betCommission, betExpectedCash, betFlags, betMayHandOverCash, betMayStart, betOddsText, betOfflineSlip,
-  betOnlineOnly, betPossibleWin, betReferNext, betSettlement, betSlipResult, betSplitting, betStakeCheck, betStakeMethodOk, betTotalOdds, betTwoPersonNeeded } from "../src/betting.js";
+  betOnlineOnly, betLines, betSystemWin, betPossibleWin, betReferNext, betSettlement, betSlipResult, betSplitting, betStakeCheck, betStakeMethodOk, betTotalOdds, betTwoPersonNeeded } from "../src/betting.js";
 import type { BetOddsFormat } from "../src/betting.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -41,4 +41,8 @@ test("commission, cash, flags, warnings, settlement, stake methods, ages and ref
 test("cash leaves the drawer only after the operator confirms the payout lock", () => {
   assert.equal(betMayHandOverCash("confirmed"), true);
   for (const s of ["sent", "failed", "queued", ""]) assert.equal(betMayHandOverCash(s), false);
+});
+test("lines of a slip and what a system could pay agree", () => {
+  for (const c of V.lines) { let got: number | string; try { got = betLines(c.type, c.picks, c.sizes, c.each_way); } catch (e) { got = (e as Error).message; } assert.equal(got, c.lines, JSON.stringify(c)); }
+  for (const c of V.systems) assert.equal(betSystemWin(c.unit, c.odds, c.sizes, c.max), c.win, JSON.stringify(c));
 });

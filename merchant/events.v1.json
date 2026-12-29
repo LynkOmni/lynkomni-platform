@@ -998,15 +998,6 @@
    ],
    "note": "A person at LynkOmni removed a review for a stated reason, never for being low."
   },
-  "MarketOfferDecided": {
-   "written_by": "cloud",
-   "payload": [
-    "listing",
-    "step",
-    "case"
-   ],
-   "note": "Two people at LynkOmni hid or removed an offer, or another look gave it back. Never who reported it, and never a reason."
-  },
   "MarketRegularChanged": {
    "written_by": "cloud",
    "payload": [
@@ -1450,6 +1441,159 @@
     "until"
    ],
    "note": "A season permit became free and is offered to the next in line until this time."
+  },
+  "PreOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "pre_order"
+   ],
+   "note": "An order waiting for goods took a step: waiting, arrived, collected or cancelled. Never who waits."
+  },
+  "BusinessDetailsChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "fields"
+   ],
+   "note": "Something the public may see changed (hours, address, phone, name or website): only which fields, never what they say."
+  },
+  "ProviderPurchaseMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "purchase_id",
+    "service"
+   ],
+   "note": "Pay a provider: a purchase took a step. Never the number, meter or account, the provider's answer or an amount."
+  },
+  "MoneyStepMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "what",
+    "step_id"
+   ],
+   "note": "LynkMPay: a payment, refund, dispute or list of people to pay took a step. Never the customer, the way to pay, a reason or an amount."
+  },
+  "RecoveryMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "case_id"
+   ],
+   "note": "LynkRecover: a payment that did not go through took a step. Never the customer, the way to pay, the reason or an amount."
+  },
+  "HealthTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "record",
+    "channel",
+    "lang",
+    "held_until",
+    "at",
+    "early",
+    "late",
+    "ticket",
+    "by_automation"
+   ],
+   "note": "A person was told something neutral about their own appointment, order, cover or share, by the way they chose, in their language; held until quiet hours end. Never a name, an illness, a medicine or a result: 'You have a message' at most."
+  },
+  "HealthTask": {
+   "written_by": "automation",
+   "payload": [
+    "task",
+    "kind",
+    "role",
+    "record",
+    "due",
+    "calls",
+    "by_automation"
+   ],
+   "note": "Somebody at a health place must do something; it stays on their list until a person says it was done. The record is only its tracking word."
+  },
+  "HealthTaskDone": {
+   "written_by": "cloud",
+   "payload": [
+    "task",
+    "kind"
+   ],
+   "note": "A person of the place closed a task with a note; the note is never in the event."
+  },
+  "VisitPlanned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "state",
+    "host_id"
+   ],
+   "note": "A visitor was invited, approved, refused or cancelled before the day. Never the visitor's name, code or signature."
+  },
+  "VisitorPaperSigned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "mark"
+   ],
+   "note": "A visitor signed the business's paper at the kiosk: its fingerprint, never who signed."
+  },
+  "PlaceHelperAsked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome",
+    "reason"
+   ],
+   "note": "Somebody asked the helper on a shared screen: answered, asked which, or sent to the staff, and why. Never what was asked."
+  },
+  "ScreenPlanSet": {
+   "written_by": "cloud",
+   "payload": [
+    "device_id",
+    "plan",
+    "by"
+   ],
+   "note": "The owner or a manager decided what a fixed screen shows, which way it is held and when it rests (catalog/shared-screens.v1.json plan). The device keeps it."
+  },
+  "PlaceTrackerLooked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome"
+   ],
+   "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
+  },
+  "SchoolNoteOut": {
+   "written_by": "cloud",
+   "payload": [
+    "note",
+    "kind",
+    "learners"
+   ],
+   "note": "LynkSchool: an approved newsletter or notice, or a head's urgent message, is to go out for these learners (references only; never the words or a name). Triggers school-note-to-families."
+  },
+  "SchoolNoteTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "note",
+    "kind",
+    "learner",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkSchool: one guardian the school and a court allow, or a grown learner, was sent a school message or reminded that a question waits for an answer. Never the words, a name, a contact or that a limit exists."
+  },
+  "MarketOfferDecided": {
+   "written_by": "cloud",
+   "payload": [
+    "listing",
+    "step",
+    "case"
+   ],
+   "note": "Two people at LynkOmni hid or removed an offer, or another look gave it back. Never who reported it, and never a reason."
   },
   "SubscriptionPaymentFailed": {
    "written_by": "cloud",

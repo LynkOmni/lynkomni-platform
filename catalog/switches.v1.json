@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "agreed": "2026-12-29 (owner: an on and off switch for every service, a master switch for full maintenance, and its own maintenance page)",
+ "rule": "Every service of LynkStatus has one switch for the world or for chosen countries, and one master switch covers the website or all of LynkOmni. A switch is moved only by a person of LynkOmni with a reason, an expected end and a second person who is not the asker; in an emergency one person may act at once and the second confirms afterwards. Nothing is switched on by the clock. What stays on is never stopped by any switch. LynkStatus tells what the switches do.",
+ "positions": ["on", "look", "off"],
+ "position_rule": "look: everything can be seen and nothing changed. off: the maintenance page. Where several switches touch one place, the strictest counts.",
+ "masters": ["website", "everything"],
+ "roles": {"status_lead": ["ask", "agree", "open"], "engineer_on_call": ["ask", "agree", "open"], "owner": ["ask", "agree", "open"]},
+ "needs": ["why", "until", "second"],
+ "confirm_minutes": 15,
+ "confirm_rule": "An emergency switch counts at once. A second person confirms within confirm_minutes; when nobody did, the owner is told. The switch stays as it is.",
+ "longest_minutes": 480,
+ "opens": ["staff", "country", "everyone"],
+ "open_rule": "A service opens again only after its checks passed, by a person: first for LynkOmni's staff, then for one country, then for everyone. Steps may be left out only when it was off for chosen countries alone.",
+ "stays_on": ["sos", "alerts", "card_freeze", "lock_everything", "stop_location_share", "status", "help", "offline_sale", "cash", "site_doors", "partner_answers"],
+ "stays_rule": "Never stopped by any switch, the master included.",
+ "never_while": {"vote": "open_votes"},
+ "never_while_rule": "A service named here can't go to look or off, alone or by the master, while the named thing is running: an open vote is never cut off.",
+ "page": {"look_again_s": 60, "spread_s": 30, "status": 503, "never": ["ads", "text", "made_up_progress"], "rule": "The page says what is worked on, why, when it is expected back in the reader's own time and what still works. It looks again about every minute, spread out, and opens the same place by itself. Search engines and outside apps get status 503 with the time to try again."}
+}

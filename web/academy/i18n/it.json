@@ -47,7 +47,7 @@
   "ac_cards": "Schede da ricordare",
   "ac_cards_due": "Schede da ripassare oggi: {n}",
   "ac_cards_rule": "Le schede che sa tornano più tardi. Le altre tornano domani.",
-  "ac_cert_code": "Verifica codice",
+  "ac_cert_code": "Codice di verifica",
   "ac_cert_expired": "Scaduto",
   "ac_cert_expiring": "Scade presto",
   "ac_cert_rule": "Chiunque può verificare un certificato con il suo codice. I voti non si vedono mai.",

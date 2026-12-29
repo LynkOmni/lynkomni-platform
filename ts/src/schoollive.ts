@@ -18,7 +18,7 @@ export interface ScClass { id: string; name: string; teacher: string; subjects: 
 export interface ScTick { t: number; by: string; mark: ScHere; reason: string }
 export interface ScSession { cls: string; day: string; part: number; ticks: Record<string, ScTick[]> }
 export interface ScWork { id: string; cls: string; subject: string; term: string; title: string; max: number; weight: number; by: string }
-export interface ScMark { state: (typeof SCM.mark_states)[number]; points: number | null; excused: string; by: string; from: string; was: { points: number | null; excused: string; by: string; reason: string }[] }
+export interface ScMark { /** When the mark was last given, in seconds. */ t?: number; state: (typeof SCM.mark_states)[number]; points: number | null; excused: string; by: string; from: string; was: { points: number | null; excused: string; by: string; reason: string }[] }
 export interface ScCard { id: string; learner: string; term: string; version: number; cls: string; subjects: ScSubject[]; here_bp: number | null; sessions: number; comment: string; by: string; state: "draft" | "published" | "replaced"; approved_by: string | null; reason: string; print: string }
 /** `bp` is the mark in basis points of the full marks; null when nothing counts yet. `missing` names work without a mark. */
 export interface ScSubject { subject: string; bp: number | null; band: string; missing: string[] }
@@ -186,7 +186,7 @@ export class LiveSchool {
     const now = { points, excused: points === null ? excused.trim() : "" };
     if (had?.state === "final" && had.points === now.points && had.excused === now.excused) return { ok: true };
     if (this.published(learner, w.term) && !reason.trim()) return scNo("reason_missing");
-    this.marks.set(`${work}:${learner}`, { state: "final", ...now, by, from: had?.state === "proposed" ? had.from : "", was: had && had.state === "final" ? [...had.was, { points: had.points, excused: had.excused, by: had.by, reason: reason.trim() }] : had?.was ?? [] });
+    this.marks.set(`${work}:${learner}`, { t: this.now(), state: "final", ...now, by, from: had?.state === "proposed" ? had.from : "", was: had && had.state === "final" ? [...had.was, { points: had.points, excused: had.excused, by: had.by, reason: reason.trim() }] : had?.was ?? [] });
     return { ok: true };
   }
   /** A mark from a quiz, a lesson or LynkAssist: it waits, counts for nothing and never replaces a teacher's own. */

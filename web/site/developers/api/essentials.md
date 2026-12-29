@@ -6,6 +6,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | essentials:purchases.request | Makes changes |
 | essentials:purchases.read | Reads only |
+| essentials:tracking.read | Reads only |
+| essentials:tracking.events | Reads only |
 
 ## What you can ask
 

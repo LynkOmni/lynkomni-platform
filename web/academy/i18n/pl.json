@@ -47,7 +47,7 @@
   "ac_cards": "Karty do zapamiętania",
   "ac_cards_due": "Karty do powtórki dzisiaj: {n}",
   "ac_cards_rule": "Karty, które znasz, wracają później. Pozostałe wracają jutro.",
-  "ac_cert_code": "Sprawdź kod",
+  "ac_cert_code": "Kod kontrolny",
   "ac_cert_expired": "Wygasł",
   "ac_cert_expiring": "Wkrótce wygasa",
   "ac_cert_rule": "Każdy może sprawdzić certyfikat po jego kodzie. Nigdy nie pokazuje twoich ocen.",

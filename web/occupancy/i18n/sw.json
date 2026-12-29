@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Saa yenye watu wengi zaidi",
+  "oc_e_how": "Andika namba nzima, au acha kisanduku wazi.",
+  "oc_e_room": "Hii si namba nzima kati ya 1 na {n}.",
+  "oc_enough": "Idadi ya juu katika siku 9 kati ya 10",
+  "oc_few": "Bado hakuna siku za kutosha. Ukurasa huu hujijaza wenyewe kutokana na kuingia kwa wafanyakazi na wageni.",
+  "oc_hour": "Saa",
+  "oc_l_busy": "Kuna watu wengi",
+  "oc_l_full": "Pamejaa",
+  "oc_l_nearly": "Karibu kujaa",
+  "oc_l_over": "Zaidi ya kikomo",
+  "oc_l_quiet": "Kimya",
+  "oc_now": "Waliomo ndani sasa",
+  "oc_of": "{n} kati ya {most}",
+  "oc_open": "Mtu asiyesajili kutoka huhesabiwa kwa saa {h} tu, si zaidi.",
+  "oc_over_hours": "Saa zilizozidi kikomo",
+  "oc_room": "Idadi ya juu ya watu kwa wakati mmoja",
+  "oc_room_help": "Acha wazi kama hakuna kikomo. Mlango haumzuii mtu yeyote; unaona onyo hapa tu.",
+  "oc_sample": "Takwimu za mfano kwa ajili ya kujaribu ukurasa. Rekodi zako mwenyewe zitaonekana hapa utakapoanza kutumia huduma.",
+  "oc_title": "Jinsi mahali palivyojaa",
+  "oc_top": "Idadi ya juu kabisa hadi sasa",
+  "oc_total": "Hapa huhifadhiwa jumla tu, kamwe si nani alikuwa ndani.",
+  "oc_week": "Wiki ya kawaida",
+  "oc_week_help": "Idadi ya kawaida ya watu katika wakati wenye watu wengi zaidi wa kila saa, kwa wiki {n} zilizopita. Saa hubaki tupu hadi kuwe na siku {d} za aina hiyo."
+ }
+}

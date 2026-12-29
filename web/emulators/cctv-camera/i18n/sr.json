@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr",
+ "native": "Српски",
+ "source_sha256": "e7ae31841df2c1b108b58a3c635043c3086117f7d0536851c768f43bc2bdc47a",
+ "texts": {
+  "title": "LynkCCTV: камера"
+ }
+}

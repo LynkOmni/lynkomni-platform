@@ -8,7 +8,7 @@ import { FcStaffList, LiveForecast } from "../src/forecastlive.js";
 import type { Territory } from "../src/forecastlive.js";
 import { fmGroups } from "../src/fleetmap.js";
 import { mpFit } from "../src/mapdraw.js";
-import { mwScene } from "../src/mapworld.js";
+import { mwLand } from "../src/mapworld.js";
 import { DataGrid } from "../src/datagrid.js";
 
 const PEOPLE = [{ id: "omar", role: "owner" }, { id: "johnny", role: "manager" }, { id: "dee", role: "staff" }];
@@ -75,8 +75,8 @@ test("customers that would cover each other are one mark until the map is near e
   assert.deepEqual(fmGroups([]), []);
 });
 
-test("the light world has every country as land with its name, and its larger towns", () => {
-  const w = mwScene((cc) => `<${cc}>`), names = new Set(w.labels.filter((l) => l.kind === "country").map((l) => l.name));
+test("the ground of every service's map has every country as land with its name, and its larger towns", () => {
+  const w = mwLand().scene((cc) => `<${cc}>`), names = new Set(w.labels.filter((l) => l.kind === "country").map((l) => l.name));
   for (const cc of ["RW", "CM", "KE", "FJ", "KI", "US", "RU"]) assert.ok(names.has(`<${cc}>`), cc);
   assert.ok(w.labels.some((l) => l.kind === "city" && l.name === "Nairobi")); assert.ok(w.areas.length > 200);
   assert.ok(w.areas.every((a) => a.rings.length > 0 && a.rings.every((r) => r.m.length >= 8)), "no piece of land is too thin to see");

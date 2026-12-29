@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Sesha enye inombolo",
+  "kt_box": "Inombolo ekurisidi noma ethikithini lakho",
+  "kt_go": "Bonisa",
+  "kt_how": "Bamba ikhodi phambi kwesifundi, noma uthayiphe inombolo engezansi kwayo.",
+  "kt_how_type": "Thayipha inombolo engezansi kwekhodi.",
+  "kt_none": "Asiyitholi le nombolo.",
+  "kt_none_how": "Yihlole bese uyithayipha futhi, noma ubuze isisebenzi.",
+  "kt_offline": "Lokhu kusesha kudinga i-inthanethi.",
+  "kt_offline_how": "Zama futhi maduze, noma ubuze isisebenzi.",
+  "kt_phone": "Le khodi ivuleka efonini yakho.",
+  "kt_phone_how": "Yiskene ngekhamera yefoni yakho.",
+  "kt_private": "Lapha kuvela izinyathelo kuphela, hhayi igama noma ikheli.",
+  "kt_sub": "I-oda, ukulethwa noma ithikithi",
+  "kt_title": "Landelela i-oda"
+ }
+}

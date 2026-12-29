@@ -24,5 +24,11 @@
  "ss_dates": "Type a real date, with the last day on or after the first.",
  "ss_none": "Nothing here yet.",
  "ss_save": "Save",
- "ss_from": "Starts"
+ "ss_from": "Starts",
+ "ss_event": "Event",
+ "ss_job": "Job",
+ "ss_board": "Notice board",
+ "ss_apply": "Scan to apply",
+ "ss_on_day": "On {date}",
+ "ss_board_help": "Up to 4 at a time, the soonest first."
 }

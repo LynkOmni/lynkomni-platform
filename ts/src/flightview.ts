@@ -212,10 +212,12 @@ export class FlightView {
     if (k === "cancel") { this.F.cancel(S.order, Number(v)); S.cancelling = false; return null; }
     return null;
   }
-  /** True when the page has to be drawn again. */
+  /** True when the page has to be drawn again. A chooser takes only what it offers: a known traveller, airport, order or a real day. */
   input(f: string, v: string): boolean {
-    const S = this.S, [a, i, k] = f.split("."); if (a === "tick") { S.tick = S.tick.includes(i!) ? S.tick.filter((x) => x !== i) : [...S.tick, i!]; return true; } if (a === "helpwho") { S.tick = [v]; return false; } if (a === "p") { (S.who[Number(i)] as unknown as Record<string, string>)[k!] = v; return false; }
-    if (f === "adults" || f === "children" || f === "babies" || f === "bags") S[f] = Number(v) || 0; else if (f === "from" || f === "to" || f === "out" || f === "back") S[f] = v; else if (f === "sort") S.sort = v as TvSort; else return false;
+    const S = this.S, [a, i, k] = f.split("."), rider = (x: string | undefined): string | undefined => this.F.get(S.order)?.people.find((p) => p === x);
+    if (a === "tick") { const p = rider(i); if (!p) return false; S.tick = S.tick.includes(p) ? S.tick.filter((x) => x !== p) : [...S.tick, p]; return true; } if (a === "helpwho") { const p = rider(v); if (p) S.tick = [p]; return false; }
+    if (a === "p") { const who = S.who[Number(i)] as unknown as Record<string, string> | undefined, key = who && Object.keys(who).find((x) => x === k); if (who && key) who[key] = v; return false; }
+    if (f === "adults" || f === "children" || f === "babies" || f === "bags") S[f] = Number(v) || 0; else if (f === "from" || f === "to") S[f] = this.h.airports.find((x) => x.code === v)?.code ?? ""; else if (f === "out" || f === "back") S[f] = /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) : ""; else if (f === "sort") S.sort = TRAVEL.sorts.find((x) => x === v) ?? S.sort; else return false;
     return true;
   }
 }

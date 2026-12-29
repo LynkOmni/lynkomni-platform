@@ -2,6 +2,9 @@
  *  email, with no app and no account. Who is asking, why and how long it takes; agreement before a sensitive question; the code
  *  for "one per phone"; one question a page ("Why?" only after an unhappy answer); thank you, My answers and "Don't ask me again".
  *  The box beside it shows what the organisation sees (never fewer than 5 answers, never who gave an anonymous one). */
+import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownhead.js";
+import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { markFor } from "../../../ts/src/brand.js";
 import { deviceTrail, wireSystemBack, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
@@ -48,12 +51,16 @@ function startTrail(): void {
     flowOf: (a) => (/[?&]step=(code|q\d+)$/.test(a) ? "survey_answer" : null) });
   wireSystemBack($("#screen"), () => TRAIL?.back());
 }
+setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
+/** The place's own look on its own page (106.9). */
+const OWN = (): { name: string; colour: string } => ({ name: t("sample_shop"), colour: "#15803D" });
 function draw(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   D.tier = S.tier as AtTier;
-  el.innerHTML = `<p class="sp-addr" dir="ltr">shop.lynkomni.com/sample.place/survey</p><div class="sp-body">${svPhoneView(D, look())}${S.online ? "" : `<p class="sub" role="status">${esc(t("sp_offline"))}</p>`}</div>`;
+  el.innerHTML = `<p class="sp-addr" dir="ltr">shop.lynkomni.com/sample.place/survey</p>${ownHeadHtml(OWN())}<div class="sp-body">${svPhoneView(D, look())}${S.online ? "" : `<p class="sub" role="status">${esc(t("sp_offline"))}</p>`}</div>`;
+  el.style.cssText = ownLookVars("survey_page", OWN(), S.dark ? "dark" : "light");
   const tl = $("#till"); applyRoot(tl, W);
   const mine = D.answers.filter((a) => !a.sample && a.survey === D.cur).slice(-1)[0];
   tl.innerHTML = `<h3>${esc(t("sp_side"))}</h3>${mine ? `<p>${chip(mine.st)}</p>` : ""}${svScreenView(D, look())}<p class="sub">${esc(t("sp_side_note"))}</p>`;

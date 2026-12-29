@@ -734,7 +734,10 @@
    "what": "A child may be in danger",
    "word": "urgent",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "owner-web",
+    "merchant-phone"
+   ],
    "section": "9B",
    "session": "M4"
   },
@@ -744,7 +747,11 @@
    "what": "Someone not on the list came for a child",
    "word": "please_check",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
    "section": "9B",
    "session": "M4"
   },
@@ -807,7 +814,9 @@
    "what": "A gate was forced",
    "word": "urgent",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "gate-control"
+   ],
    "section": "9",
    "session": "M5"
   },
@@ -817,7 +826,9 @@
    "what": "A gate does not open or close",
    "word": "please_check",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "gate-control"
+   ],
    "section": "9",
    "session": "M5"
   },
@@ -995,7 +1006,8 @@
    "private": false,
    "shown_in": [
     "support-page",
-    "support-own"
+    "support-own",
+    "help-page"
    ],
    "section": "6",
    "session": "SUPPORT"
@@ -1203,7 +1215,8 @@
    "word": "urgent",
    "private": false,
    "shown_in": [
-    "gate-lane-booth"
+    "gate-lane-booth",
+    "gate-control"
    ],
    "section": "9",
    "session": "M5"
@@ -1216,7 +1229,8 @@
    "private": false,
    "shown_in": [
     "gate-lane-booth",
-    "gate-guard"
+    "gate-guard",
+    "gate-control"
    ],
    "section": "9",
    "session": "M5"
@@ -1232,6 +1246,198 @@
    ],
    "section": "9",
    "session": "M5"
+  },
+  {
+   "id": "gate_help",
+   "service": "lynkgate",
+   "what": "A driver asks for help at a lane or a kiosk",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "gate-control"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_quiet",
+   "service": "lynkgate",
+   "what": "A lane's reader or barrier gives no sign",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-control"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_danger",
+   "service": "lynkcctv",
+   "what": "Somebody pressed the panic button, or smoke is in the picture",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone",
+    "cctv-wall",
+    "cctv-monitor"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_silent",
+   "service": "lynkcctv",
+   "what": "Somebody typed the duress PIN: told to everybody else, never on the site it came from",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_look",
+   "service": "lynkcctv",
+   "what": "A camera saw something somebody has to look at: a person where nobody should be, a crowd, a fall, a covered camera",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone",
+    "cctv-wall",
+    "cctv-monitor"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_care",
+   "service": "lynkcctv",
+   "what": "A camera gives no picture",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "child_not_on_list",
+   "service": "lynkgate",
+   "what": "An adult who came for a child is not on the list for today",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "rider_sos",
+   "service": "lynkguard",
+   "what": "A rider asks for help",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "rider-phone"
+   ],
+   "section": "7B",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "shift_uncovered",
+   "service": "lynkattend",
+   "what": "Hours that nobody can cover",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "merchant-phone",
+    "owner-web"
+   ],
+   "section": "6",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "ticket_check",
+   "service": "lynkbet",
+   "what": "A ticket or a payout needs a look",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "bet-counter"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "service_reported",
+   "service": "status",
+   "what": "Many people report a service, or a figure falls",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "control-center"
+   ],
+   "section": "12",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "danger_advice",
+   "service": "safety",
+   "what": "Who to call when a person is in danger now",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "safety-page",
+    "support-own",
+    "support-page"
+   ],
+   "section": "6",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "call_back_ill",
+   "service": "lynkmedix",
+   "what": "Somebody on a medicine call said they feel ill",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "call_back_waiting",
+   "service": "lynkmedix",
+   "what": "A medicine call could not settle something: a person must call",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "school_bus_waiting",
+   "service": "lynkschool",
+   "what": "A learner is still on the school bus long after the trip should have ended",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
   }
  ]
 }

@@ -2,6 +2,8 @@
  *  audit viewer, consents, test copy and plans and limits. One shared part draws them on every screen that shows them (the Business
  *  app on a phone and the owner's computer view), on the rules of ts/src/shared.ts; words in web/shared (prefix sv_).
  *  The data on these pages is sample data, labelled Sample; the cloud side is services/shared.py. */
+import { copyFieldHtml } from "./copyfield.js";
+import { noiseCardHtml, noticePreviewHtml, proofCardHtml } from "./noticemore.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
 import { SHARED } from "./shared.generated.js";
 import { binnable, calendarSources, mayAudit, purgeDue, sharedMay } from "./shared.js";
@@ -52,7 +54,6 @@ export interface MsgState {
   held: { id: string; box: string }[];
   allowed: number;
   username: string;
-  copied: string | null;
 }
 
 const SV_DAY = 86400;
@@ -111,7 +112,6 @@ export function sampleShared(now: number, role = "owner"): SharedState {
       held: [{ id: "HE-1", box: "bills" }],
       allowed: 2,
       username: "sample.shop",
-      copied: null,
     },
   };
 }
@@ -219,7 +219,7 @@ export function broadcastHtml(st: SharedState, o: SharedLook): string {
 export function emailInHtml(st: SharedState, o: SharedLook, built: (section: string) => boolean): string {
   const m = st.msg;
   const boxes = Object.entries(MESSAGE_SYSTEM.email_in).map(([box, v]) => { const on = built(v.section);
-    return `<li data-item="${o.esc(box)}"><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(BOX_WORD, box)))}</span><span class="sv-sub">${o.esc(o.t(word(BOX_HELP, box)))}</span>${on ? `<span class="sv-sub sv-addr" data-names="off" translate="no">${o.esc(v.address.replace("{username}", m.username))}</span>` : `<span class="sv-sub">${o.esc(o.t("sv_box_later"))}</span>`}</span>${on ? `<button class="${o.btn.secondary}" data-act="shv:copy_addr:${o.esc(box)}">${o.esc(o.t(m.copied === box ? "sv_copied" : "sv_copy"))}</button>` : ""}</li>`; }).join("");
+    return `<li data-item="${o.esc(box)}"><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(BOX_WORD, box)))}</span><span class="sv-sub">${o.esc(o.t(word(BOX_HELP, box)))}</span>${on ? `<span class="sv-sub">${copyFieldHtml(o.t, { name: o.t(word(BOX_WORD, box)), value: v.address.replace("{username}", m.username) })}</span>` : `<span class="sv-sub">${o.esc(o.t("sv_box_later"))}</span>`}</span></li>`; }).join("");
   const held = m.held.length ? `<h2>${o.esc(o.t("sv_ei_held"))}</h2><ul class="rows sv-rows" data-item="held">${m.held.map((h) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(BOX_WORD, h.box)))}</span><span class="sv-sub">${o.esc(o.t("sv_ei_held_help"))}</span></span><button class="${o.btn.primary}" data-act="shv:release:${o.esc(h.id)}">${o.esc(o.t("sv_ei_let_in"))}</button><button class="${o.btn.secondary}" data-act="shv:drop:${o.esc(h.id)}">${o.esc(o.t("sv_delete"))}</button></li>`).join("")}</ul>` : `<span hidden data-item="held"></span>`;
   return `<section class="sv">${intro(o, "sv_ei_intro")}<ul class="rows sv-rows">${boxes}</ul><p class="sv-note" data-item="allowed">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_ei_allowed", { n: m.allowed }))}</span></p>${held}</section>`;
 }
@@ -241,6 +241,7 @@ export function wordingHtml(st: SharedState, o: SharedLook, built: (section: str
     <p class="sv-note" data-item="limits">${o.esc(o.t("sv_mw_limits", { chars: MESSAGE_SYSTEM.wording.max_chars, fills: MESSAGE_SYSTEM.wording.placeholders.join(" "), must: MESSAGE_SYSTEM.wording.required.join(" ") }))}</p>
     ${w.why ? noticeHtml(o.t, svWhyNotice(o, w.why, w.why === "not_allowed" ? "svMwKind" : "svMwText", w.why === "not_allowed" ? "sv_mw_which" : "sv_mw_words")) : ""}
     <p class="sv-btns"><button class="${o.btn.primary}" data-wait data-act="shv:mw:save"${why ? ` disabled data-why="${o.esc(why)}"` : ""}>${o.esc(o.t("sv_mw_save"))}</button></p>
+    ${noticePreviewHtml(kinds.includes(w.kind) ? o.t(word(MK_WORD, w.kind)) : "LynkOmni", w.text, o.t)}
     <p class="sv-note" data-item="preview">${o.esc(o.t("sv_mw_languages"))}</p>${state}</section>`;
 }
 
@@ -254,7 +255,8 @@ export function resultsHtml(st: SharedState, o: SharedLook, kindBuilt: (kind: st
   ].filter((r) => MK_WORD[r.kind] && kindBuilt(r.kind));
   const num = (n: number): string => (n >= lo ? String(n) : o.t("sv_mr_few", { n: lo }));
   return `<section class="sv">${intro(o, "sv_mr_intro")}<ul class="rows sv-rows" data-item="totals">${rows.map((r) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(MK_WORD, r.kind)))}</span><span class="sv-sub">${o.esc(o.t("sv_mr_line", { sent: num(r.sent), delivered: num(r.delivered), failed: num(r.failed), acted: num(r.acted) }))}</span></span></li>`).join("")}</ul>
-    <p class="sv-note" data-item="privacy">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_mr_privacy", { n: lo }))}</span></p></section>`;
+    <p class="sv-note" data-item="privacy">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_mr_privacy", { n: lo }))}</span></p>${noiseCardHtml(rows.map((r) => ({ name: o.t(word(MK_WORD, r.kind)), n: r.delivered })), [o.t("sv_role_rider")], [], o.t, String)}
+    ${proofCardHtml(rows.slice(0, 1).map((r) => ({ name: o.t(word(MK_WORD, r.kind)), at: "2026-12-24 09:00", way: o.t("sv_ch_email"), seal: "af2bdbe1aa9b" })), o.t)}</section>`;
 }
 
 /** The page for an id, with its title word. */
@@ -288,7 +290,6 @@ export function sharedInput(st: SharedState, key: string, value: string): boolea
 function msgAct(st: SharedState, k: string, v: string): void {
   const m = st.msg, me = "you";
   const item = Object.values(m.inbox).flat().find((x) => x.id === v);
-  m.copied = k === "copy_addr" ? v : null;
   if (k === "inbox") m.role = v;
   if (k === "take" && item && !item.takenBy) item.takenBy = me;
   if (k === "done" && item && item.takenBy === me) item.doneBy = me;

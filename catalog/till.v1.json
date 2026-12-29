@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "agreed": "25 December 2026, lane M5 (LynkPOS beside the leaders, POS-01 to POS-20)",
+ "rule": "How a till sells, for a market stall and for a chain of shops. Whole minor units and whole thousandths only. Selling never waits for the network. Cash counts at once; any other way counts only when its provider confirms it. A unit is used by one offer at most, and the customer gets the mix that saves the most of all the mixes tried. What needs a manager is never approved by the person who asks. A line or a sale that is taken back stays in the log. The expected cash is shown only after the count. A flag about a person or a customer is Please check, never an accusation. An allergen note says what the shop wrote; nothing here ever says a dish is safe. A birth date is never kept. Practice sales never reach the figures. Limits here are working values, and a business may only make them stricter.",
+ "roles": ["cashier", "manager", "owner"],
+ "limits": {"discount_bp": {"cashier": 1000, "manager": 5000, "owner": 10000}, "return_days": 30, "refund_alone": 5000, "count_reason_over": 500, "hold_hours": 24, "no_receipt_days": 90},
+ "offers": {"kinds": ["n_for", "n_pay", "percent", "amount", "together", "spend"], "tries_most": 5},
+ "receipt": {"digits": 6},
+ "ways": {"at_once": ["cash"], "stored": ["gift_card", "store_credit"], "provider": ["card", "mobile_money", "bank_transfer", "wallet"]},
+ "age_checks": ["looked_older", "id_seen"],
+ "label": {"value": ["price", "weight"]},
+ "watch": {"window_days": 30, "least_sales": 50, "times": 3, "signs": ["voids", "refunds", "drawer", "discounts"]},
+ "self": {"check_bp": 500, "new_bp": 2000, "weight_off_g": 30, "signs": ["weight", "taken_off", "age"]},
+ "table": {"split": ["even", "seats", "lines", "amounts"], "states": ["waiting", "sent", "ready", "served"], "tips": ["even", "hours"]}
+}

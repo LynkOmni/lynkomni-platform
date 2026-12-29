@@ -170,6 +170,7 @@
    "collect_pass_use": "first_wins",
    "product": "field_merge",
    "customer_record": "field_merge",
+   "layout": "field_merge",
    "deal": "field_merge",
    "price_list": "field_merge",
    "staff_profile": "field_merge",

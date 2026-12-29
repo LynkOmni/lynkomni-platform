@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "A unos {d}",
+  "mw_help": "{name} necesita ayuda",
+  "mw_here": "Está aquí",
+  "mw_map": "Mapa del lugar",
+  "mw_moving": "En camino",
+  "mw_needs": "Llamada de auxilio",
+  "mw_none": "Ningún vehículo ha informado todavía.",
+  "mw_offline": "No tiene conexión. Estos son los últimos lugares conocidos.",
+  "mw_parked": "Detenido desde las {time}",
+  "mw_private": "Ningún cliente puede ver esta pantalla",
+  "mw_rule": "Muestra dónde están sus vehículos. Úselo solo donde ningún cliente pueda ver la pantalla.",
+  "mw_silent": "Sin señal desde las {time}",
+  "mw_vehicles": "Vehículos"
+ }
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Поделитесь мнением",
   "k_answer_sub": "Опрос",
@@ -13,6 +13,7 @@
   "k_camera": "Камера работает",
   "k_choose": "Выберите, что вам нужно.",
   "k_home": "Начать заново",
+  "k_pay": "Оплатить поставщику",
   "k_place": "Пример места",
   "k_reader": "Сканер отпечатков подключён",
   "k_ticket": "Взять талон",

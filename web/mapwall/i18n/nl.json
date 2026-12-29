@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Ongeveer {d} hiervandaan",
+  "mw_help": "{name} heeft hulp nodig",
+  "mw_here": "U bent hier",
+  "mw_map": "Kaart van deze plek",
+  "mw_moving": "Onderweg",
+  "mw_needs": "Hulpoproep",
+  "mw_none": "Nog geen voertuig heeft zich gemeld.",
+  "mw_offline": "U bent offline. Dit zijn de laatst bekende plaatsen.",
+  "mw_parked": "Staat stil sinds {time}",
+  "mw_private": "Geen klant kan dit scherm zien",
+  "mw_rule": "Laat zien waar uw voertuigen zijn. Gebruik dit alleen waar geen klant het scherm kan zien.",
+  "mw_silent": "Geen melding sinds {time}",
+  "mw_vehicles": "Voertuigen"
+ }
+}

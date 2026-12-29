@@ -231,7 +231,7 @@
     "other"
    ],
    "most": 10,
-   "most_letters": 200
+   "most_letters": 200, "details": {"rule": "A place without a street name is as good as one with it: a pin and one thing a stranger can look for are enough. The shop never gets the address, only the distance the cloud works out from the two places; whoever brings the order sees it only while they carry it. An order keeps its own copy, so a later change never moves an order on its way, and the copy is deleted some days after the order ends. A delivery wish helps whoever comes and never replaces the hand-over code (MAP 120.12, TRACKING 72.3).", "longest": {"look_for": 80, "floor": 40, "note": 140}, "wishes": ["call", "ring", "no_ring", "neighbour", "reception"], "not_together": [["ring", "no_ring"]], "carried_at": "on_the_way", "copy_days_after_end": 14}
   }
  }
 }

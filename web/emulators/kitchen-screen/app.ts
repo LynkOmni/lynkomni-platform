@@ -27,7 +27,7 @@ let LINES: Notice[] = [];
 
 declare const DATA: Build & { entitlements: Record<string, PosEntitlement> };
 const TIERS = ["free", "plus", "pro", "max"] as const;
-interface Line { lineNo: number; name: string; qty: number; mods: string; ready: boolean }
+interface Line { lineNo: number; name: string; qty: number; mods: string; ready: boolean; guest: number; warn: string }
 interface Ticket { id: string; table: string; collect?: string; at: number; lines: Line[]; bumped: boolean }
 const S: PanelState & { tickets: Ticket[]; sel: number; station: number; ticks: number } = { online: true, fail: false, type: "restaurant", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", tickets: [], sel: 0, station: 1, ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -52,16 +52,20 @@ const lim = () => restaurantLimits(DATA.entitlements[S.tier] ?? {});
  *  what is tapped here. Marking every line ready calls the number; Collected takes it off the board. */
 const BOARD = new LiveOrderBoard(); let LAST_NO = 16;
 const obSay = (order: string, what: ObWhat, number?: string): void => { BOARD.take({ id: newId(), order, what, at: Date.now(), ...(number ? { number } : {}) }, Date.now()); };
+/** Under the dish: the guest it is for, the choice, and what that guest must not have. */
+const warned = (l: Line): string => (l.warn ? t("tb_warn", { x: t(l.warn === "milk" ? "tb_a_milk" : "tb_a_gluten") }) : "");
+const under = (l: Line): string => [l.guest ? t("tb_guest", { n: l.guest }) : "", l.mods ? t(l.mods) : "", warned(l)].filter(Boolean).join(" · ");
 const label = (tk: Ticket): string => tk.collect ?? t("table", { label: tk.table });
 const open = (): Ticket[] => S.tickets.filter((x) => !x.bumped);
 
 function incoming(table?: string, collect = false): void {
   const n = 1 + Math.floor(Math.random() * 3), lines: Line[] = [];
-  for (let i = 0; i < n; i++) { const d = DISHES[Math.floor(Math.random() * DISHES.length)] ?? DISHES[0]; lines.push({ lineNo: i + 1, name: d[0], qty: 1 + Math.floor(Math.random() * 2), mods: d[1], ready: false }); }
+  for (let i = 0; i < n; i++) { const d = DISHES[Math.floor(Math.random() * DISHES.length)] ?? DISHES[0]; lines.push({ lineNo: i + 1, name: d[0], qty: 1 + Math.floor(Math.random() * 2), mods: d[1], ready: false, guest: collect ? 0 : 1 + Math.floor(Math.random() * 3), warn: "" }); }
+  const soup = lines.find((l) => l.name === "p_soup"); if (soup && !collect) soup.warn = "milk";   // sample: this guest told the waiter what they must not have
   const tk: Ticket = { id: newId(), table: table ?? String(1 + Math.floor(Math.random() * 12)), at: Date.now(), lines, bumped: false };
   if (collect) { const n = obNext("A", LAST_NO, BOARD.taken(Date.now())); LAST_NO = n.count; tk.collect = n.number; obSay(tk.id, "placed", n.number); }
   S.tickets.push(tk);
-  LOG.emit("OrderSentToKitchen", { order_id: tk.id, table_id: newId(), lines: lines.map((l) => ({ line_no: l.lineNo, product_id: newId(), quantity_milli: l.qty * 1000, ...(l.mods ? { modifiers: t(l.mods) } : {}) })) }, "device", "accepted");
+  LOG.emit("OrderSentToKitchen", { order_id: tk.id, table_id: newId(), lines: lines.map((l) => ({ line_no: l.lineNo, product_id: newId(), quantity_milli: l.qty * 1000, ...(under(l) ? { modifiers: under(l).slice(0, 300) } : {}) })) }, "device", "accepted");
   LOG.emit("KitchenTicketRouted", { order_id: tk.id, station: kitchenOutput(lim()), by_automation: "kitchen-routing" }, "server");
   draw();
 }
@@ -88,12 +92,12 @@ const mins = (ms: number): string => String(Math.max(0, Math.floor((Date.now() -
 
 function screen(): string {
   const l = lim();
-  if (kitchenOutput(l) !== "screen") return `<div class="kempty"><h2>${esc(t("kitchen"))}</h2><p>${esc(t("printed_tickets"))}</p><pre class="kticket">${esc(open().slice(0, 2).map((tk) => `${label(tk)}\n${tk.lines.map((x) => `${x.qty} x ${t(x.name)}`).join("\n")}`).join("\n\n") || t("all_ready"))}</pre></div>`;
+  if (kitchenOutput(l) !== "screen") return `<div class="kempty"><h2>${esc(t("kitchen"))}</h2><p>${esc(t("printed_tickets"))}</p><pre class="kticket">${esc(open().slice(0, 2).map((tk) => `${label(tk)}\n${tk.lines.map((x) => `${x.qty} x ${t(x.name)}${under(x) ? `\n   ${under(x)}` : ""}`).join("\n")}`).join("\n\n") || t("all_ready"))}</pre></div>`;
   const screens = l.kitchenScreens === null ? "∞" : String(l.kitchenScreens);
   return `<header class="khead"><h1>${esc(t("kitchen_queue"))}</h1><span class="kst">${esc(t("kitchen"))} ${S.station}/${screens}</span>${DSH.bar()}</header>${DSH.crumbs(true)}${deviceBanners(LINES, t, (id) => icon(id))}${GATE.open ? GATE.whoRow() : GATE.view("dk-gate dk-scroll")}
     ${GATE.open && (toCollect().length || BOARD.undoable(Date.now())) ? `<section class="kcollect" aria-label="${esc(t("ob_ready"))}"><h2>${esc(t("ob_ready"))}</h2>${obStaffHtml(BOARD, Date.now(), t, "ready")}</section>` : ""}
     ${GATE.open ? `<div class="tickets" data-wait-area data-shape="list">${open().map((tk, i) => `<article class="ticket${i === S.sel ? " sel" : ""}${Date.now() - tk.at > 10 * 60000 ? " late" : ""}" aria-label="${esc(label(tk))}"><header><strong>${tk.collect ? `<bdi dir="ltr">${esc(tk.collect)}</bdi>` : esc(label(tk))}</strong><span>${esc(mins(tk.at))} min</span></header>
-      <ul>${tk.lines.map((x) => `<li class="${x.ready ? "done" : ""}"><button data-act="line:${tk.id}:${x.lineNo}" ${x.ready ? "disabled" : ""}><span class="q">${x.qty}</span><span class="nm">${esc(t(x.name))}${x.mods ? `<small>${esc(t(x.mods))}</small>` : ""}</span>${x.ready ? chip("confirmed") : ""}</button></li>`).join("")}</ul>
+      <ul>${tk.lines.map((x) => `<li class="${x.ready ? "done" : ""}"><button data-act="line:${tk.id}:${x.lineNo}" ${x.ready ? "disabled" : ""}><span class="q">${x.qty}</span><span class="nm">${esc(t(x.name))}${x.guest || x.mods ? `<small>${esc([x.guest ? t("tb_guest", { n: x.guest }) : "", x.mods ? t(x.mods) : ""].filter(Boolean).join(" · "))}</small>` : ""}${x.warn ? `<small class="kwarn">${icon("status-failed")}${esc(warned(x))}</small>` : ""}</span>${x.ready ? chip("confirmed") : ""}</button></li>`).join("")}</ul>
       <button class="kready" data-act="all:${tk.id}">${esc(t("ready"))}</button></article>`).join("") || `<p class="kall">${esc(t("all_ready"))}</p>${designedState("empty", t, DATA.statePictures, S.dark, { label: t("help"), act: "dsh:help" })}`}</div>` : ""}`;
 }
 /** Touch or remote (DEVICE 48.17.14): a wall screen without touch works by the bump bar and a remote's arrows, OK and Back. */

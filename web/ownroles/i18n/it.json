@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Annulla",
+  "or_e_both": "Nessuno prepara e approva la stessa cosa. Tolga una delle due.",
+  "or_e_name": "Scriva un nome di massimo {n} lettere che nessun altro ruolo ha.",
+  "or_e_nothing": "Scelga almeno una cosa che il ruolo può fare.",
+  "or_from": "Creato a partire da",
+  "or_intro": "Un ruolo creato a partire da uno dei cinque. Può fare di meno, mai di più.",
+  "or_name": "Nome del ruolo",
+  "or_name_eg": "Capoturno",
+  "or_new": "Nuovo ruolo",
+  "or_plan": "Compreso nel piano Max con un accordo Enterprise.",
+  "or_remove": "Rimuovi",
+  "or_save": "Salva",
+  "or_title": "I suoi ruoli",
+  "or_used": "Persone con questo ruolo: {n}. Dia loro prima un altro ruolo."
+ }
+}

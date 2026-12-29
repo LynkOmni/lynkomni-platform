@@ -23,7 +23,9 @@ from core.regions import business_currency
 from services import billing as BL
 from services.exchange_partners import SandboxExchangePartner
 from services.improvements import Table
+from services.tracking import iso
 
+PROTECT = X.REG["protect"]
 KINDS = ("convert", "send", "invoice_in", "bill_out")
 
 
@@ -31,12 +33,17 @@ class ExchangeOffice:
     def __init__(s, p, now=time.time, partner=None):
         s.p, s.now, db = p, now, p.c.store.db
         s.partner = partner or SandboxExchangePartner()
+        s.before_place = []
         s.quotes, s.orders, s.held, s.payees, s.settings = (Table(db, n) for n in ("ex_quotes", "ex_orders", "ex_held", "ex_payees", "ex_settings"))
         p.c.store.observers.append(s._observe)
 
     # ---- helpers -----------------------------------------------------------------------------------------------------------------
     def _emit(s, m, type_, payload):
         s.p.c.store.append(m, "server", type_, payload)
+
+    def _say(s, m, type_, payload):
+        """A contract event of version 28: checked, kept, and offered to the automations."""
+        s.p.cloud.event(m, type_, payload, now=int(s.now()))
 
     def _book(s, m):
         pr = s.p.c.profile(m)
@@ -72,11 +79,14 @@ class ExchangeOffice:
             return {"state": "no_price", "reason": q.get("reason")}
         part = X.part_bps(s._tier_bps(m), BL.EXCHANGE_LEVELS, s.volume_30d(m))
         price = X.quote(amount, q["rate"][0], q["rate"][1], part)
+        above = X.above_mid_bps(amount, price["to_amount"], *q["mid"])      # refuses an amount so small that nothing would arrive
+        if not price["to_amount"]:
+            raise ValueError("nothing would arrive for this amount")
         qid = uuid7()
         s.quotes.put(qid, {"merchant": m, "kind": kind, "from": from_currency, "to": to_currency, "amount": amount, "rate": q["rate"], "part_bps": part,
                            **price, "until": s.now() + q["seconds"], "practice": bool(practice or q.get("practice")), "for_id": for_id})
         return {"state": "quoted", "quote_id": qid, "amount": amount, "currency": from_currency, "to_amount": price["to_amount"], "to_currency": to_currency,
-                "part": price["part"], "part_bps": part, "seconds": q["seconds"], "above_mid_bps": X.above_mid_bps(amount, price["to_amount"], *q["mid"]),
+                "part": price["part"], "part_bps": part, "seconds": q["seconds"], "above_mid_bps": above,
                 "practice": bool(practice or q.get("practice"))}
 
     def set_approval(s, m, over_minor):
@@ -99,7 +109,13 @@ class ExchangeOffice:
             pe = s.payees.get(f"{m}|{payee}")
             if not pe:
                 raise KeyError("no such payee")
+            if pe.get("stopped"):
+                raise KeyError("no such payee")
+            if s.now() < pe.get("ready", 0) and not q["practice"]:
+                raise ValueError("payee_waits: a new receiver, or new bank details, wait a day before money may go there")
             payee_ref = pe["bank_ref"]
+        for check in s.before_place:                          # a pause the person chose (services/exchange_cloud.py)
+            check(m, q)
         oid = uuid7()
         public = s.p.ids.assign("TXN", oid)
         s.orders.put(oid, {"merchant": m, "public_id": public, "kind": q["kind"], "from": q["from"], "to": q["to"], "amount": q["amount"], "to_amount_quoted": q["to_amount"],
@@ -108,6 +124,8 @@ class ExchangeOffice:
         if q["for_id"]:
             ev["for_id"] = q["for_id"]
         s._emit(m, "ExchangeOrderPlaced", ev)
+        if approver and not q["practice"]:
+            s._say(m, "ExchangeApprovalGiven", {"order_id": oid, "approval": "approved", "step": 1})
         s.partner.place(oid, q, "vault:" + s.p.vault.put(oid, "payer", by), payee_ref)
         s.quotes.pop(quote_id)
         return {"order_id": oid, "public_id": public, "state": "placed"}
@@ -131,7 +149,7 @@ class ExchangeOffice:
 
     def partner_settled(s, oid, to_amount, ref):
         o = s._order(oid)
-        if o["state"] in ("settled", "failed", "refunded"):
+        if o["state"] in ("settled", "failed", "refund_due", "refunded"):
             return o["state"]
         if o["practice"]:
             o.update({"state": "settled", "to_amount": to_amount}); return o["state"]
@@ -224,8 +242,28 @@ class ExchangeOffice:
     # ---- payees ------------------------------------------------------------------------------------------------------------------
     def add_payee(s, m, by, name, bank_details, entity_kind="business"):
         rid = s.p.crm.create(m, by, "payee", entity_kind=entity_kind, name=name)
-        s.payees.put(f"{m}|{rid}", {"bank_ref": "vault:" + s.p.vault.put(rid, "bank", bank_details)})
+        ready = int(s.now()) + PROTECT["new_payee_wait_s"]
+        s.payees.put(f"{m}|{rid}", {"bank_ref": "vault:" + s.p.vault.put(rid, "bank", bank_details), "ready": ready, "stopped": False})
+        s._say(m, "ExchangePayeeStepped", {"payee_id": rid, "step": "added", "usable_from": iso(ready)})
         return rid
+
+    def change_payee(s, m, rid, bank_details):
+        """New bank details wait again, so money never follows a change somebody slipped in."""
+        x = s.payees.get(f"{m}|{rid}")
+        if not x or x.get("stopped"):
+            raise KeyError("no such payee")
+        ready = int(s.now()) + PROTECT["new_payee_wait_s"]
+        x.update({"bank_ref": "vault:" + s.p.vault.put(rid, "bank", bank_details), "ready": ready})
+        s._say(m, "ExchangePayeeStepped", {"payee_id": rid, "step": "changed", "usable_from": iso(ready)})
+        return ready
+
+    def stop_payee(s, m, rid):
+        x = s.payees.get(f"{m}|{rid}")
+        if not x or x.get("stopped"):
+            return False
+        x["stopped"] = True
+        s._say(m, "ExchangePayeeStepped", {"payee_id": rid, "step": "stopped", "usable_from": None})
+        return True
 
     # ---- the Exchange report for LynkStat ------------------------------------------------------------------------------------------
     def report(s, m, since=0):

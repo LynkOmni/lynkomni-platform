@@ -595,7 +595,11 @@
    "booking-page": "LynkMobile",
    "health-supply": "LynkTab",
    "property-home": "LynkMobile",
-   "order-board": "LynkDScreen"
+   "order-board": "LynkDScreen",
+   "help-page": "LynkMobile",
+   "property-homes": "LynkMobile",
+   "query-app": "LynkMobile",
+   "school-page": "LynkMobile"
   }
  },
  "shapes": {

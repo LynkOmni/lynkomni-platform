@@ -36,10 +36,17 @@
   "kinds": [
    "receipt",
    "warranty",
-   "ticket"
+   "ticket",
+   "document"
   ],
   "most_warranty_months": 120,
-  "note": "The person's own copies; a business never sees who keeps what, and the person deletes any of them."
+  "note": "The person's own copies; a business never sees who keeps what, and the person deletes any of them.",
+  "keep": {
+   "minutes": 60,
+   "waits_days": 3,
+   "least_letters": 20,
+   "note": "From the delivery menu: the device shows a one-time code (after the # of account.lynkomni.com/keep) and the customer scans it. One person, once, within the hour. The shop never learns who kept it. A till without internet makes the code itself and sends only its digest later; the paper then waits for the till for up to three days."
+  }
  },
  "pre_order": {
   "most_days": 365,

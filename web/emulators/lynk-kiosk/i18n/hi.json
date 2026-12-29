@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "अपनी राय दें",
   "k_answer_sub": "सर्वे",
@@ -13,6 +13,7 @@
   "k_camera": "कैमरा काम कर रहा है",
   "k_choose": "जो चाहिए वह चुनें।",
   "k_home": "फिर से शुरू करें",
+  "k_pay": "प्रदाता को भुगतान करें",
   "k_place": "नमूना जगह",
   "k_reader": "फ़िंगरप्रिंट रीडर जुड़ा है",
   "k_ticket": "टिकट लें",

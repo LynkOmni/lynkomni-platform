@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Change the step",
+  "sc_code": "The customer's code",
+  "sc_count": "{n} marked",
+  "sc_how": "Choose the step once, then scan one after another.",
+  "sc_same": "{item} is already marked {step}.",
+  "sc_stop": "Too many wrong codes. Ask a manager.",
+  "sc_unknown": "This code is not for anything you can mark here.",
+  "sc_wrong": "This code is not right. Try again."
+ }
+}

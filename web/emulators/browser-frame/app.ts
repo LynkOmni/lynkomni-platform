@@ -18,7 +18,9 @@ import { arrowNav, gestures } from "../../../ts/src/gestures.js";
 import { afterWrong, numberChoices, numberMatch, numberShown, pinPad, KEY_TONE } from "../../../ts/src/signin.js";
 import { alertSounds, loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import { supportMail } from "../../../ts/src/supportmail.js";
-import { banner, bell, count, feelFor, mailPart, messagesList, priorityOf, textPart, whySheet } from "../../../ts/src/notify.js";
+import { ringFor } from "../../../ts/src/soundplay.js";
+import { banner, bell, count, feelFor, mailPart, messagesList, noticeTap, priorityOf, textPart, whySheet } from "../../../ts/src/notify.js";
+import { bannerNow } from "../../../ts/src/notice.js";
 import type { Line, Priority, Sent } from "../../../ts/src/notify.js";
 import { askBox, buildPack, confirmCard, decide, fixThis, lookup, receipt } from "../../../ts/src/assist.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
@@ -140,10 +142,13 @@ function feel(p: Priority, area = "security"): void {
   const me = loadPrefs();   // the person's Sounds and vibration (catalog/sounds.v1.json); security and safety always sound
   try { if (me.vibration) (navigator as Navigator & { vibrate?: (p: number[]) => boolean }).vibrate?.(f.vibrate); } catch { /* not every device vibrates */ }
   if (!f.tones.length || !alertSounds(me, area)) return;
+  ringFor(area === "security" || area === "account" ? "security" : area === "safety" ? "danger" : area === "selling" ? "orders" : "other", () => spareTones(f.tones));   // the sound the person chose first (NOTICE part 4)
+}
+function spareTones(tones: [number, number][]): void {
   try {
     audio ??= new AudioContext();
     let at = audio.currentTime;
-    for (const [hz, ms] of f.tones) {
+    for (const [hz, ms] of tones) {
       if (hz) { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = hz; g.gain.setValueAtTime(0.08, at); g.gain.exponentialRampToValueAtTime(0.0001, at + ms / 1000); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + ms / 1000); }
       at += ms / 1000;
     }
@@ -319,7 +324,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   const head = header({ logo, nav: items, notifications: count(S.lines), signedIn: true, title: S.size === "computer" ? undefined : SHOP(), surface: "app", side: { label: sideWord(S.side), storefront: S.side === "external" } }, S.size, t, icon);
   const nav = navigation(items, S.size, t, icon);
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
-  d.innerHTML = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${main()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))}</div>${appFooter()}</main></div>${S.size === "phone" ? nav : ""}<div class="ovl" id="ovl">${overlay()}</div><div class="banners">${S.banners.map((nid) => { const l = shown().find((x) => x.nid === nid); return l ? banner(l, t, icon) : ""; }).join("")}</div><div class="toasts">${toasts}</div></div>`;
+  d.innerHTML = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${main()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))}</div>${appFooter()}</main></div>${S.size === "phone" ? nav : ""}<div class="ovl" id="ovl">${overlay()}</div><div class="banners">${((l) => (l ? banner(l, t, icon) : ""))(bannerNow(shown().filter((x) => S.banners.includes(x.nid)), { screen: S.screen }))}</div><div class="toasts">${toasts}</div></div>`;
   $("#device").className = `device ${S.size}`;
   $("#device").style.width = `${W}px`;
   $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
@@ -369,6 +374,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "ntf": {
+      if (noticeTap(`ntf:${v}`)) { draw(); return; }
       const [what = "", nid = "", extra = ""] = v.split(":");
       const l = lineOf(nid);
       if (what === "filter") { S.bellFilter = nid; draw(); return; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_add_provider": "צושטעלער צוגעגעבן",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "צאָלן מיט אַ ריר פֿון טעלעפֿאָן",
   "hub_slot_tax_filing": "אַרײַנגעבן שטייער־באַריכטן",
   "hub_slot_toll_network": "נעצן פֿון וועג־אָפּצאָל",
+  "hub_slot_traffic_data": "פֿאַרקער איצט",
   "hub_slot_transport_data": "דאַטן פֿון שיפֿן אָרט און פֿלי סטאַטוס",
   "hub_slot_travel_activities_supplier": "ליפֿערער פֿון אַקטיוויטעטן",
   "hub_slot_travel_cover_partner": "רייזע פֿאַרזיכערונג שותף",
