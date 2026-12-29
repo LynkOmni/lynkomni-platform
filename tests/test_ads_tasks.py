@@ -27,12 +27,12 @@ class World(unittest.TestCase):
     def log(self, what): return [e["payload"] for e in self.p.c.store.of(COMPANY, what)]
 
     def test_ads_01_every_family_at_twelve_platforms_and_lynkomni(self):
-        # one brief, 8 countries, all 15 families, twelve platforms and LynkOmni's own places in one go. By hand: every campaign is there once, every ad inside its format's own limits, and the one kind that needs a shorter video is named with its number (6 seconds)
+        # one brief, 8 countries, all 15 families, twelve platforms and LynkOmni's own places in one go. By hand: every campaign is there once, every ad inside its format's own limits, and each kind that cannot take the brief is named with its reason: two need a video of at most 6 seconds, two need a post that exists already
         from core import ad_formats as F
         from core.regions import COUNTRIES
         twelve = ["meta", "google", "tiktok", "microsoft", "linkedin", "snapchat", "openai", "spotify", "open_market", "streets", "apple", "x"]; self.world(twelve); long = {k: ["Fresh"] for f in F.FORMAT.values() for k in f["words"]}
         b = {"files": [{"w": 2160, "h": 2160}] * 3 + [{"w": 2160, "h": 3840, "ms": 15_000}], "words": long, "products": ["L1", "L2", "L3"]}; ready = self.x.plan("una", b)["ready"]; good = [f for f, m in ready.items() if not m]; lands = sorted(COUNTRIES)[:8]
-        self.assertEqual({F.FORMAT[f]["family"] for f in good}, {f["id"] for f in F.R["families"]}); self.assertEqual({f: m for f, m in ready.items() if m}, {"youtube_bumper": [["files", "long", 6]]}); self.w["snapchat"].refuse = "age_label"
+        self.assertEqual({F.FORMAT[f]["family"] for f in good}, {f["id"] for f in F.R["families"]}); self.assertEqual({f: m for f, m in ready.items() if m}, {**{f: [["files", "long", 6]] for f in ("youtube_bumper", "snap_commercial")}, **{f: [["post", "none", 1]] for f in ("tiktok_spark", "x_post")}}); self.w["snapchat"].refuse = "age_label"
         s = self.p.ad_sales; s.add_money("una", "k", 20_000); s.money_answer("m1", "k", True); allow = lambda codes: {k: {"index": 100, "blocked": [], "allowed": [], "on": True} for k in codes}                                    # noqa: E731
         c = {"name": "All", "goal": "visits", "total": 130_000, "start": 40_000, "end": 40_009, "groups": [{"formats": good + ["youtube_bumper", "lynk_words", "lynk_receipt", "lynk_screen"], "weight": 1, "hours": [], "who": {"countries": lands}}]}
         with mock.patch.object(s, "countries", allow): i, bad, left = self.x.campaign("una", c, b, "https://b.example/", inside={"category": "food", "words": {"en": "Fresh"}}, today=39_000)
@@ -195,7 +195,7 @@ class World(unittest.TestCase):
             for n in range(10): self.x.order("m1", f"fetch{n}", code, of=f"online{n}")
             for n in range(12): self.x.order("m1", f"book{n}", code, kind="booking")
             for n in range(30): self.x.order("m1", f"call{n}", code, kind="call")
-        self.assertEqual(self.x.kinds("una", i), {"sale": 65, "booking": 12, "call": 30}); self.assertEqual(self.x.truth("una", i)["orders"], 77); self.x.order("m1", "book3", code, "cancelled", kind="booking"); self.assertEqual(self.x.kinds("una", i)["booking"], 11)
+        self.assertEqual(self.x.kinds("una", i), {"sale": 65, "booking": 12, "call": 30, "visit": 0, "returned": 0}); self.assertEqual(self.x.truth("una", i)["orders"], 77); self.x.order("m1", "book3", code, "cancelled", kind="booking"); self.assertEqual(self.x.kinds("una", i)["booking"], 11)
         self.assertEqual({k for o in self.x.orders["m1"].values() for k in o}, {"id", "code", "state", "kind"})                                                                    # no name, number or face of anybody
 
     def test_ads_15_a_contract_seven_months_and_five_ads_later(self):
