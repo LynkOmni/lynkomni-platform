@@ -345,6 +345,21 @@ Read next: https://lynkomni.com/developers/docs/practice.md
 
 ---
 
+# Your app's own events
+
+Your app writes these itself, with its key. Never write a name or a contact.
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/app/events" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"report.sent","about":"sample-1"}'
+```
+
+Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/developers/docs/practice.md
+
+---
+
 # On your own website
 
 Paying or checking a code opens in LynkOmni's own window over your page.
@@ -367,7 +382,24 @@ https://lynkomni.com/developers/tracker/README.md
 
 Neither one sets a cookie or keeps anything.
 
+```json
+<lynk-rates src="/rates"></lynk-rates>
+<script src="https://lynkomni.com/developers/rates/lynk-rates.en.js" integrity="..." crossorigin="anonymous" defer></script>
+
+https://lynkomni.com/developers/rates/README.md
+```
+
 Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/developers/docs/notices.md
+
+---
+
+# Connected partners by country
+
+Some services need a licensed partner in each country. They switch on there by themselves once one is connected.
+
+No partner is connected yet. Practice places work everywhere now.
+
+Read next: https://lynkomni.com/developers/docs/practice.md
 
 ---
 
@@ -423,6 +455,79 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | wrong_method | 405 | At this address, GET reads, POST makes and PATCH changes a record. |
 | wrong_network | 403 | The key is not allowed from this network. Add the address to the key. |
 
+## How to cause an error in practice
+
+401 no_key
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog"
+```
+
+401 bad_key
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer lk_test_wrong"
+```
+
+403 scope_missing
+
+```json
+curl "https://api.lynkomni.com/v1/hr/staff" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+404 not_found
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog/none" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+400 repeat_key_needed
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1500}'
+```
+
+409 repeat_key_changed
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-1" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1500}'
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-1" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1600}'
+```
+
+422 wrong_fields
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-2" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":"15.00"}'
+```
+
+422 practice_only
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-3" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"4111 1111 1111 1111","price_minor":1500}'
+```
+
 Read next: https://lynkomni.com/developers/docs/repeat.md https://lynkomni.com/developers/docs/limits.md
 
 ---
@@ -435,21 +540,32 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 |---|---|---|
 | BillApproved | accounting:books.read | bill_id |
 | BillPaymentConfirmed | accounting:books.read | bill_id |
+| CameraAlarmClosed | cctv:alarms.read | alarm_id |
+| CameraAlarmRaised | cctv:alarms.read | alarm_id |
+| CameraHealthChanged | cctv:cameras.read | camera_id |
 | CaseOpened | crm:contacts.read | case_id |
 | CaseStateChanged | crm:contacts.read | case_id |
+| CertificateIssued | academy:results.read | certificate_id |
+| CheckResultRecorded | check:checks.read | check |
 | CheckedIn | attendance:checkins.read | record_id |
 | CheckedOut | attendance:checkins.read | record_id |
 | ConversationClosed | chat:conversations.read | conversation_id |
 | ConversationOpened | chat:conversations.read | conversation_id |
+| CourseCompleted | academy:results.read | completion_id |
 | CreditNoteIssued | invoicing:invoices.read | credit_note_id |
 | CustomerRecordCreated | crm:contacts.read | record_id |
 | CustomerRecordsMerged | crm:contacts.read | kept_id |
 | DealStageChanged | crm:contacts.read | deal_id |
+| DeliveryJobMoved | storefront:deliveries.read | job |
 | DocumentSigned | documents:documents.read | request_id |
 | EInvoiceStateChanged | invoicing:invoices.read | invoice_id |
 | EmulatorConnected | devices:connections.read | device_id |
 | EmulatorDisconnected | devices:connections.read | device_id |
+| ExchangeAskStepped | exchange:requests.read | ask_id |
 | ExpenseClaimApproved | accounting:books.read | claim_id |
+| FlightOverdue | motion-air:flights.read | flight_id |
+| FlightPlanFiled | motion-air:flights.read | flight_id |
+| GatePassageRecorded | gate:passages.read | passage_id |
 | InvoiceDisputed | invoicing:invoices.read | invoice_id |
 | InvoiceIssued | invoicing:invoices.read | invoice_id |
 | InvoiceWrittenOff | invoicing:invoices.read | invoice_id |
@@ -475,6 +591,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | ShipmentCreated | trace:shipments.read | shipment_id |
 | ShipmentExceptionRaised | trace:shipments.read | shipment_id |
 | ShipmentHandedOver | trace:shipments.read | handover_id |
+| ShipmentScanned | trace:shipments.read | shipment_id |
 | SignatureCompleted | documents:documents.read | document_id |
 | SignatureDeclined | documents:documents.read | request_id |
 | StockAdjusted | stock:stock.read | adjustment_id |
@@ -485,10 +602,13 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | TallyPublished | voting:results.read | vote_id |
 | TaskCreated | projects:tasks.read | task_id |
 | TaskStateChanged | projects:tasks.read | task_id |
+| TheftModeOn | guard:assets.read | subject_id |
 | TicketCalled | queue:tickets.read | ticket_id |
 | TicketIssued | queue:tickets.read | ticket_id |
 | TicketLeft | queue:tickets.read | ticket_id |
 | TicketServed | queue:tickets.read | ticket_id |
+| TollCharged | gate:passages.read | passage_id |
+| TripEnded | motion-land:trips.read | trip_id |
 | VoteClosed | voting:votes.read | vote_id |
 | VoteOpened | voting:votes.read | vote_id |
 | VoteResultCertified | voting:results.read | vote_id |
@@ -499,336 +619,91 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 # What changed
 
+Nothing here asks you to change your code.
+
 ## 2026-12-29
 
-| New |
-|---|
-| maintenance |
+| Product | What it is | New |
+|---|---|---|
+| LynkAPI | Error | maintenance |
+| LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
+| LynkAcademy | Notice | CertificateIssued, CourseCompleted |
+| LynkBet | Field | bet:bets.read (13), bet:payouts.read (6), bet:referrals.read (7), bet:settlements.read (9), bet:shops.read (4), bet:tickets.read (4) |
+| LynkBooking | Field | bookings:availability.read (9), bookings:bookings.write (4) |
+| LynkCCTV | Field | cctv:alarms.read (10), cctv:cameras.read (7), cctv:clips.read (6) |
+| LynkCCTV | Notice | CameraAlarmClosed, CameraAlarmRaised, CameraHealthChanged |
+| LynkCheck | Permission | check:helpers.ask |
+| LynkCheck | Field | check:checks.write (5) |
+| LynkCheck | Notice | CheckResultRecorded |
+| LynkCRM | Permission | crm:tasks.read |
+| LynkCRM | Field | crm:tasks.write (4) |
+| LynkDev | Permission | developer:plans.read |
+| LynkEssential | Field | essentials:purchases.read (10) |
+| LynkExchange | Permission | exchange:requests.read, exchange:requests.write |
+| LynkExchange | Field | exchange:quotes.write (3), exchange:rates.read (6) |
+| LynkExchange | Notice | ExchangeAskStepped |
+| LynkGate | Field | gate:lanes.read (8), gate:passages.read (11), gate:passes.read (10), gate:passes.write (6) |
+| LynkGate | Notice | GatePassageRecorded, TollCharged |
+| LynkGrow | Field | growth:audiences.read (4), growth:campaigns.read (8) |
+| LynkGuard | Field | guard:assets.read (6), guard:rules.read (5) |
+| LynkGuard | Notice | TheftModeOn |
+| LynkMotion API (Air) | Field | motion-air:flights.read (11), motion-air:units.read (5) |
+| LynkMotion API (Air) | Notice | FlightOverdue, FlightPlanFiled |
+| LynkMotion API (Land) | Field | motion-land:trips.read (8), motion-land:units.read (6) |
+| LynkMotion API (Land) | Notice | TripEnded |
+| LynkMotion API (Sea) | Field | motion-sea:units.read (3), motion-sea:voyages.read (10) |
+| LynkProperty | Field | property:leases.read (10), property:properties.read (6), property:repairs.read (5), property:repairs.write (4), property:units.read (7) |
+| LynkRecover | Field | recovery:retries.read (10) |
+| LynkRewards | Field | rewards:points.read (5), rewards:points.write (3) |
+| LynkSchool | Field | school:attendance.read (6), school:classes.read (4), school:fees.read (6), school:marks.read (8), school:timetable.read (6) |
+| LynkSentry | Field | sentry:alerts.read (4), sentry:incidents.read (8) |
+| LynkStock | Permission | stock:transfers.read |
+| LynkStock | Field | stock:reorders.draft (2), stock:reorders.draft lines (3), stock:transfers.write (3), stock:transfers.write lines (2) |
+| Storefront | Permission | storefront:deliveries.read, storefront:deliveries.write |
+| Storefront | Notice | DeliveryJobMoved |
+| LynkTrace | Field | trace:proof.read (4), trace:shipments.read (11), trace:shipments.write (4), trace:shipments.write legs (8) |
+| LynkTrace | Notice | ShipmentScanned |
 
 ## 2026-12-26
 
-| New |
-|---|
-| bookings:layouts.read:id |
-| bookings:layouts.read:layout |
-| bookings:layouts.read:name |
-| bookings:layouts.read:places |
-| bookings:layouts.read:service |
-| bookings:layouts.read:set_by |
-| bookings:layouts.read:version |
-| bookings:layouts.read |
-| essentials:tracking.events |
-| essentials:tracking.read |
+| Product | What it is | New |
+|---|---|---|
+| LynkBooking | Permission | bookings:layouts.read |
+| LynkEssential | Permission | essentials:tracking.events, essentials:tracking.read |
 
 ## 2026-12-25
 
-| New |
-|---|
-| devices |
-| support |
-| analytics:exports.read:every |
-| analytics:exports.read:format |
-| analytics:exports.read:id |
-| analytics:exports.read:next_days |
-| assistant:assist.ask:question |
-| assistant:drafts.write:instalments |
-| assistant:drafts.write:invoice |
-| attendance:checkins.read:id |
-| attendance:checkins.read:in_at |
-| attendance:checkins.read:minutes |
-| attendance:checkins.read:out_at |
-| attendance:checkins.read:person |
-| attendance:checkins.read:place |
-| attendance:hours.read:from_day |
-| attendance:hours.read:id |
-| attendance:hours.read:minutes |
-| attendance:hours.read:to_day |
-| attendance:people.read:id |
-| attendance:people.read:place |
-| attendance:people.read:state |
-| attendance:visitors.read:id |
-| attendance:visitors.read:in_at |
-| attendance:visitors.read:place |
-| chat:notices.write:about |
-| chat:notices.write:kind |
-| chat:notices.write:person |
-| check:checks.read:id |
-| check:checks.read:kind |
-| check:checks.read:reasons |
-| check:checks.read:result |
-| check:checks.read:service |
-| developer:apps.read:id |
-| developer:apps.read:made_at |
-| developer:apps.read:name |
-| developer:apps.read:on |
-| developer:apps.read:permissions |
-| devices:connections.read:device |
-| devices:connections.read:id |
-| devices:connections.read:screen |
-| devices:connections.read:state |
-| devices:connections.write:device |
-| devices:connections.write:screen |
-| devices:devices.read:id |
-| devices:devices.read:kind |
-| devices:devices.read:online |
-| devices:devices.read:waiting_records |
-| documents:documents.read:document |
-| documents:documents.read:due_day |
-| documents:documents.read:id |
-| documents:documents.read:signed |
-| documents:documents.read:signers |
-| documents:documents.read:state |
-| documents:documents.read:wanted |
-| documents:documents.read:what |
-| documents:documents.write:due_day |
-| documents:documents.write:record |
-| documents:documents.write:record_kind |
-| documents:documents.write:wanted |
-| exchange:recipients.read:id |
-| exchange:transfers.read:amount_minor |
-| exchange:transfers.read:currency |
-| exchange:transfers.read:id |
-| exchange:transfers.read:kind |
-| exchange:transfers.read:part_minor |
-| exchange:transfers.read:practice |
-| exchange:transfers.read:state |
-| exchange:transfers.read:to_amount_minor |
-| exchange:transfers.read:to_currency |
-| hr:staff.write:branch |
-| hr:staff.write:department |
-| hr:staff.write:kind |
-| hr:staff.write:name |
-| hr:staff.write:role |
-| hr:staff.write:start_day |
-| ops:apps.read tables:can_write |
-| ops:apps.read tables:fields |
-| ops:apps.read tables:id |
-| ops:apps.read tables:name |
-| ops:apps.read tables:steps |
-| ops:apps.read:id |
-| ops:apps.read:name |
-| ops:apps.read:tables |
-| ops:apps.read:version |
-| ops:records.read:app |
-| ops:records.read:changed_at |
-| ops:records.read:fields |
-| ops:records.read:id |
-| ops:records.read:made_at |
-| ops:records.read:number |
-| ops:records.read:step |
-| ops:records.read:table |
-| ops:records.read:version |
-| ops:records.write:app |
-| ops:records.write:fields |
-| ops:records.write:table |
-| payments:payments.read:amount_minor |
-| payments:payments.read:changed_at |
-| payments:payments.read:currency |
-| payments:payments.read:id |
-| payments:payments.read:made_at |
-| payments:payments.read:method |
-| payments:payments.read:sale |
-| payments:payments.read:state |
-| pos:catalog.read:waiting |
-| pos:catalog.write:barcode |
-| pos:catalog.write:name |
-| pos:catalog.write:price_minor |
-| pos:catalog.write:sku |
-| pos:catalog.write:tracks_stock |
-| pos:catalog.write:unit |
-| pos:orders.read lines:name |
-| pos:orders.read lines:product |
-| pos:orders.read lines:quantity_thousandths |
-| pos:orders.read lines:total_minor |
-| pos:orders.read lines:unit_minor |
-| pos:orders.read:answer_by |
-| pos:orders.read:changed_at |
-| pos:orders.read:channel |
-| pos:orders.read:currency |
-| pos:orders.read:id |
-| pos:orders.read:lines |
-| pos:orders.read:made_at |
-| pos:orders.read:number |
-| pos:orders.read:paid |
-| pos:orders.read:reason |
-| pos:orders.read:sale |
-| pos:orders.read:state |
-| pos:orders.read:total_minor |
-| pos:orders.read:way |
-| pos:orders.write lines:product |
-| pos:orders.write lines:quantity_thousandths |
-| pos:orders.write lines:unit_minor |
-| pos:orders.write:channel |
-| pos:orders.write:lines |
-| pos:orders.write:number |
-| pos:orders.write:paid |
-| pos:orders.write:way |
-| projects:time.read:approved |
-| projects:time.read:billable |
-| projects:time.read:billed |
-| projects:time.read:id |
-| projects:time.read:minutes |
-| projects:time.read:project |
-| queue:places.read:id |
-| queue:places.read:sections |
-| queue:tickets.read:about_minutes |
-| queue:tickets.read:counter |
-| queue:tickets.read:id |
-| queue:tickets.read:number |
-| queue:tickets.read:position |
-| queue:tickets.read:section |
-| queue:tickets.read:state |
-| queue:tickets.write:contact |
-| queue:tickets.write:language |
-| queue:tickets.write:place |
-| queue:tickets.write:section |
-| queue:waits.read sections:longest_wait_minutes |
-| queue:waits.read sections:open_counters |
-| queue:waits.read sections:section |
-| queue:waits.read sections:waiting |
-| queue:waits.read:id |
-| queue:waits.read:sections |
-| stock:holds.read:ends_at |
-| stock:holds.read:id |
-| stock:holds.read:order |
-| stock:holds.read:product |
-| stock:holds.read:quantity_thousandths |
-| stock:holds.read:state |
-| stock:holds.write:order |
-| stock:holds.write:product |
-| stock:holds.write:quantity_thousandths |
-| storefront:listings.read:barcode |
-| storefront:listings.read:category |
-| storefront:listings.read:currency |
-| storefront:listings.read:id |
-| storefront:listings.read:live |
-| storefront:listings.read:name |
-| storefront:listings.read:on_hand_thousandths |
-| storefront:listings.read:price_minor |
-| storefront:listings.read:product |
-| storefront:listings.read:text |
-| storefront:listings.read:unit |
-| storefront:listings.read:ways |
-| storefront:listings.write:barcode |
-| storefront:listings.write:category |
-| storefront:listings.write:name |
-| storefront:listings.write:on_hand_thousandths |
-| storefront:listings.write:price_minor |
-| storefront:listings.write:product |
-| storefront:listings.write:text |
-| storefront:listings.write:unit |
-| storefront:listings.write:ways |
-| storefront:orders.read lines:listing |
-| storefront:orders.read lines:name |
-| storefront:orders.read lines:price_minor |
-| storefront:orders.read lines:quantity_thousandths |
-| storefront:orders.read:code |
-| storefront:orders.read:currency |
-| storefront:orders.read:id |
-| storefront:orders.read:lines |
-| storefront:orders.read:pay |
-| storefront:orders.read:placed_at |
-| storefront:orders.read:refund |
-| storefront:orders.read:state |
-| storefront:orders.read:total_minor |
-| storefront:orders.read:way |
-| storefront:problems.read:answer_by |
-| storefront:problems.read:id |
-| storefront:problems.read:kind |
-| storefront:problems.read:listings |
-| storefront:problems.read:order |
-| storefront:problems.read:state |
-| storefront:problems.read:wants |
-| storefront:returns.read:id |
-| storefront:returns.read:listing |
-| storefront:returns.read:order |
-| storefront:returns.read:state |
-| storefront:returns.read:who_pays |
-| storefront:reviews.read:answer |
-| storefront:reviews.read:id |
-| storefront:reviews.read:listing |
-| storefront:reviews.read:stars |
-| storefront:reviews.read:text |
-| support:articles.read:did_not_help |
-| support:articles.read:helped |
-| support:articles.read:id |
-| support:articles.read:live |
-| support:articles.read:text |
-| support:articles.read:title |
-| support:articles.write:live |
-| support:articles.write:text |
-| support:articles.write:title |
-| support:tickets.read messages:at |
-| support:tickets.read messages:by |
-| support:tickets.read messages:text |
-| support:tickets.read:answered_at |
-| support:tickets.read:asked_at |
-| support:tickets.read:channel |
-| support:tickets.read:customer |
-| support:tickets.read:id |
-| support:tickets.read:in_time |
-| support:tickets.read:kind |
-| support:tickets.read:lang |
-| support:tickets.read:messages |
-| support:tickets.read:passed |
-| support:tickets.read:promised_at |
-| support:tickets.read:solved_at |
-| support:tickets.read:stars |
-| support:tickets.read:state |
-| support:tickets.read:team |
-| support:tickets.read:urgent |
-| support:tickets.read:with_person |
-| support:tickets.write:customer |
-| support:tickets.write:kind |
-| support:tickets.write:lang |
-| support:tickets.write:ref |
-| support:tickets.write:text |
-| survey:answers.read answers:choice |
-| survey:answers.read answers:number |
-| survey:answers.read answers:question |
-| survey:answers.read answers:written |
-| survey:answers.read:answers |
-| survey:answers.read:at |
-| survey:answers.read:id |
-| survey:answers.read:survey |
-| survey:answers.read:way |
-| survey:surveys.read:id |
-| survey:surveys.read:kind |
-| survey:surveys.read:state |
-| survey:surveys.write:contact |
-| translation:texts.write:source |
-| translation:texts.write:texts |
-| translation:texts.write:to |
-| voting:votes.read:id |
-| voting:votes.read:kind |
-| voting:votes.read:state |
-| voting:votes.write:choices |
-| voting:votes.write:kind |
-| voting:votes.write:method |
-| EmulatorConnected |
-| EmulatorDisconnected |
-| OutsideOrderMoved |
-| OutsideOrderPlaced |
-| OwnRecordChanged |
-| cards:tracking.events |
-| cards:tracking.read |
-| chat:notices.write |
-| devices:connections.read |
-| devices:connections.write |
-| devices:devices.read |
-| gate:tracking.events |
-| gate:tracking.read |
-| ops:apps.read |
-| ops:records.read |
-| ops:records.write |
-| pos:orders.read |
-| property:tracking.events |
-| property:tracking.read |
-| stock:holds.read |
-| support:articles.read |
-| support:articles.write |
-| support:tickets.read |
-| support:tickets.write |
+| Product | What it is | New |
+|---|---|---|
+| LynkStat | Field | analytics:exports.read (4) |
+| LynkAssist | Field | assistant:assist.ask (1), assistant:drafts.write (2) |
+| LynkAttend | Field | attendance:checkins.read (6), attendance:hours.read (4), attendance:people.read (3), attendance:visitors.read (3) |
+| LynkVCard | Permission | cards:tracking.events, cards:tracking.read |
+| LynkChat | Permission | chat:notices.write |
+| LynkCheck | Field | check:checks.read (5) |
+| LynkDev | Field | developer:apps.read (5) |
+| Devices | Permission | devices:connections.read, devices:connections.write, devices:devices.read |
+| Devices | Notice | EmulatorConnected, EmulatorDisconnected |
+| LynkFiles | Field | documents:documents.read (8), documents:documents.write (4) |
+| LynkExchange | Field | exchange:recipients.read (1), exchange:transfers.read (9) |
+| LynkGate | Permission | gate:tracking.events, gate:tracking.read |
+| LynkHR | Field | hr:staff.write (6) |
+| Own apps | Permission | ops:apps.read, ops:records.read, ops:records.write |
+| Own apps | Notice | OwnRecordChanged |
+| LynkMPay | Field | payments:payments.read (8) |
+| LynkPOS | Permission | pos:orders.read |
+| LynkPOS | Field | pos:catalog.read (1), pos:catalog.write (6), pos:orders.write (5), pos:orders.write lines (3) |
+| LynkPOS | Notice | OutsideOrderMoved, OutsideOrderPlaced |
+| LynkProj | Field | projects:time.read (6) |
+| LynkProperty | Permission | property:tracking.events, property:tracking.read |
+| LynkQueue | Field | queue:places.read (2), queue:tickets.read (7), queue:tickets.write (4), queue:waits.read (2), queue:waits.read sections (4) |
+| LynkStock | Permission | stock:holds.read |
+| LynkStock | Field | stock:holds.write (3) |
+| Storefront | Field | storefront:listings.read (12), storefront:listings.write (9), storefront:orders.read (10), storefront:orders.read lines (4), storefront:problems.read (7), storefront:returns.read (5), storefront:reviews.read (5) |
+| LynkSupport | Permission | support:articles.read, support:articles.write, support:tickets.read, support:tickets.write |
+| LynkSurvey | Field | survey:answers.read (5), survey:answers.read answers (4), survey:surveys.read (3), survey:surveys.write (1) |
+| Translation | Field | translation:texts.write (3) |
+| LynkVote | Field | voting:votes.read (3), voting:votes.write (3) |
 
 ## 2026-12-24
 
@@ -907,6 +782,16 @@ curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"name":"Sample rice 1 kg","price_minor":1800,"unit":"pack"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/pos/orders?state= |
+| from | GET /v1/pos/sales?from= |
+| to | GET /v1/pos/sales?to= |
+| after | GET /v1/pos/catalog?after= |
+| only | GET /v1/pos/catalog?only= |
 
 ## pos:catalog.read
 
@@ -1069,6 +954,13 @@ curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
   -d '{"lines":[{"account":"1000","debit_minor":2500,"credit_minor":0},{"account":"4000","debit_minor":0,"credit_minor":2500}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/accounting/books?after= |
+| only | GET /v1/accounting/books?only= |
+
 ## accounting:books.read
 
 | Field | Type | Optional |
@@ -1172,6 +1064,14 @@ curl -X POST "https://api.lynkomni.com/v1/invoicing/invoices" \
   -d '{"customer":"sample-4","lines":[{"quantity_thousandths":2000,"unit_minor":1250}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/invoicing/invoices?state= |
+| after | GET /v1/invoicing/invoices?after= |
+| only | GET /v1/invoicing/invoices?only= |
+
 ## invoicing:invoices.read
 
 | Field | Type | Optional |
@@ -1240,6 +1140,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | crm:contacts.write | Makes changes |
 | crm:partners.registrations.write | Makes changes |
 | crm:partners.updates.read | Reads only |
+| crm:tasks.read | Reads only |
 | crm:tasks.write | Makes changes |
 | crm:tracking.read | Reads only |
 | crm:tracking.events | Reads only |
@@ -1256,8 +1157,9 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | PATCH /v1/crm/partners.registrations/{record} | crm:partners.registrations.write |
 | GET /v1/crm/partners.updates | crm:partners.updates.read |
 | GET /v1/crm/partners.updates/{record} | crm:partners.updates.read |
+| GET /v1/crm/tasks | crm:tasks.read |
+| GET /v1/crm/tasks/{record} | crm:tasks.read |
 | POST /v1/crm/tasks | crm:tasks.write |
-| PATCH /v1/crm/tasks/{record} | crm:tasks.write |
 
 ```
 curl "https://api.lynkomni.com/v1/crm/contacts" \
@@ -1289,6 +1191,13 @@ curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
   -d '{"kind":"customer","tags":["sample"]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/crm/contacts?after= |
+| only | GET /v1/crm/contacts?only= |
+
 ## crm:contacts.read
 
 | Field | Type | Optional |
@@ -1309,6 +1218,26 @@ curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
 | phone | text | Yes |
 | tags | list | Yes |
 | fields | object | Yes |
+
+## crm:tasks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| deal | text | No |
+| due | day | No |
+| state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## crm:tasks.write
+
+| Field | Type | Optional |
+|---|---|---|
+| deal | text | No |
+| owner | text | No |
+| due | day | No |
+| text | text | No |
 
 ## What your server can hear about
 
@@ -1333,6 +1262,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | stock:stock.read | Reads only |
 | stock:holds.read | Reads only |
 | stock:holds.write | Makes changes |
+| stock:transfers.read | Reads only |
 | stock:transfers.write | Makes changes |
 | stock:reorders.draft | Makes changes |
 | stock:tracking.read | Reads only |
@@ -1348,10 +1278,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/stock/holds/{record} | stock:holds.read |
 | POST /v1/stock/holds | stock:holds.write |
 | PATCH /v1/stock/holds/{record} | stock:holds.write |
+| GET /v1/stock/transfers | stock:transfers.read |
+| GET /v1/stock/transfers/{record} | stock:transfers.read |
 | POST /v1/stock/transfers | stock:transfers.write |
-| PATCH /v1/stock/transfers/{record} | stock:transfers.write |
 | POST /v1/stock/reorders | stock:reorders.draft |
-| PATCH /v1/stock/reorders/{record} | stock:reorders.draft |
 
 ```
 curl "https://api.lynkomni.com/v1/stock/stock" \
@@ -1382,6 +1312,13 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
   -d '{"product":"sample-1","quantity_thousandths":2000,"order":"web-1001"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/stock/stock?after= |
+| only | GET /v1/stock/stock?only= |
+
 ## stock:stock.read
 
 | Field | Type | Optional |
@@ -1409,6 +1346,49 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
 | product | text | No |
 | quantity_thousandths | whole | No |
 | order | text | No |
+
+## stock:transfers.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| leaves_from | text | No |
+| goes_to | text | No |
+| day | day | Yes |
+| items | whole | No |
+| state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## stock:transfers.write
+
+| Field | Type | Optional |
+|---|---|---|
+| leaves_from | text | No |
+| goes_to | text | No |
+| lines | list | No |
+
+## stock:transfers.write lines
+
+| Field | Type | Optional |
+|---|---|---|
+| item | text | No |
+| quantity_thousandths | whole | No |
+
+## stock:reorders.draft
+
+| Field | Type | Optional |
+|---|---|---|
+| at_or_below_thousandths | whole | No |
+| up_to_thousandths | whole | No |
+
+## stock:reorders.draft lines
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| on_hand_thousandths | whole | No |
+| order_thousandths | whole | No |
 
 ## What your server can hear about
 
@@ -1446,6 +1426,39 @@ curl "https://api.lynkomni.com/v1/rewards/points" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+```
+curl -X POST "https://api.lynkomni.com/v1/rewards/points" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"member":"practice-member","sale":"order-1001","total_minor":2500}'
+```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/rewards/points?after= |
+| only | GET /v1/rewards/points?only= |
+
+## rewards:points.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| points | whole | No |
+| level | whole | Yes |
+| since | day | No |
+| vouchers | whole | No |
+
+## rewards:points.write
+
+| Field | Type | Optional |
+|---|---|---|
+| member | text | No |
+| sale | text | No |
+| total_minor | money | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -1470,6 +1483,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/analytics/exports" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/analytics/exports?after= |
+| only | GET /v1/analytics/exports?only= |
 
 ## analytics:exports.read
 
@@ -1506,6 +1526,35 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/growth/campaigns" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/growth/campaigns?after= |
+| only | GET /v1/growth/campaigns?only= |
+
+## growth:campaigns.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| state | text | No |
+| audience | text | No |
+| sent | whole | Yes |
+| reached | whole | Yes |
+| launched | time | Yes |
+| closed | time | Yes |
+
+## growth:audiences.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| people | whole | Yes |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -1580,6 +1629,13 @@ curl -X POST "https://api.lynkomni.com/v1/chat/conversations" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"channel":"chat","customer":"sample-4","text":"Where is my order?"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/chat/conversations?after= |
+| only | GET /v1/chat/conversations?only= |
 
 ## chat:conversations.read
 
@@ -1708,6 +1764,13 @@ curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
   -d '{"customer":"sample-4","text":"Where is my order?"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/support/tickets?after= |
+| only | GET /v1/support/tickets?only= |
+
 ## support:tickets.read
 
 | Field | Type | Optional |
@@ -1791,6 +1854,13 @@ curl "https://api.lynkomni.com/v1/payments/payments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/payments/payments?after= |
+| only | GET /v1/payments/payments?only= |
+
 ## payments:payments.read
 
 | Field | Type | Optional |
@@ -1839,6 +1909,28 @@ curl "https://api.lynkomni.com/v1/recovery/retries" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/recovery/retries?after= |
+| only | GET /v1/recovery/retries?only= |
+
+## recovery:retries.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ref | text | No |
+| kind | text | No |
+| amount_minor | money | No |
+| currency | text | No |
+| state | text | No |
+| reason | text | No |
+| tries | whole | No |
+| next_at | time | Yes |
+| opened_at | time | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -1875,6 +1967,13 @@ curl -X POST "https://api.lynkomni.com/v1/checkout/paylinks" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"kind":"pay_link","amount_minor":2500}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/checkout/paylinks?after= |
+| only | GET /v1/checkout/paylinks?only= |
 
 ## checkout:paylinks.write
 
@@ -1972,6 +2071,13 @@ curl "https://api.lynkomni.com/v1/cards/statements" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/cards/statements?after= |
+| only | GET /v1/cards/statements?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -1984,6 +2090,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | developer:apps.read | Reads only |
 | developer:apps.write | Makes changes |
+| developer:plans.read | Reads only |
 | developer:usage.read | Reads only |
 
 ## What you can ask
@@ -1994,11 +2101,20 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/developer/apps/{record} | developer:apps.read |
 | POST /v1/developer/apps | developer:apps.write |
 | PATCH /v1/developer/apps/{record} | developer:apps.write |
+| GET /v1/developer/plans | developer:plans.read |
+| GET /v1/developer/plans/{record} | developer:plans.read |
 
 ```
 curl "https://api.lynkomni.com/v1/developer/apps" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/developer/apps?after= |
+| only | GET /v1/developer/apps?only= |
 
 ## developer:apps.read
 
@@ -2009,6 +2125,17 @@ curl "https://api.lynkomni.com/v1/developer/apps" \
 | on | yesno | No |
 | permissions | list | No |
 | made_at | time | No |
+
+## developer:plans.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| tier | text | No |
+| every | text | No |
+| normal_minor | money | No |
+| pay_minor | money | No |
+| currency | text | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2039,6 +2166,65 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/bookings/availability" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-16",
+      "name": "Sample haircut",
+      "kind": "appointment",
+      "way": "time",
+      "minutes": 60,
+      "price_minor": 5000,
+      "currency": "USD",
+      "place": "Sample shop",
+      "times": null
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/bookings/bookings" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"service":"sample-16","start":1800252000,"guests":1,"customer":"Practice person"}'
+```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/bookings/availability?after= |
+| only | GET /v1/bookings/availability?only= |
+
+## bookings:availability.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| way | text | No |
+| minutes | whole | Yes |
+| price_minor | money | No |
+| currency | text | No |
+| place | text | No |
+| times | list | Yes |
+
+## bookings:bookings.write
+
+| Field | Type | Optional |
+|---|---|---|
+| service | text | No |
+| start | whole | No |
+| guests | whole | No |
+| customer | text | No |
 
 ## bookings:layouts.read
 
@@ -2081,6 +2267,28 @@ curl "https://api.lynkomni.com/v1/essentials/purchases" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/essentials/purchases?after= |
+| only | GET /v1/essentials/purchases?only= |
+
+## essentials:purchases.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| service | text | No |
+| country | text | No |
+| state | text | No |
+| amount_minor | money | No |
+| amount_currency | text | No |
+| total_minor | money | No |
+| currency | text | No |
+| made_at | time | No |
+| delivered_at | time | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -2122,7 +2330,44 @@ curl "https://api.lynkomni.com/v1/motion-land/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-land/units?after= |
+| only | GET /v1/motion-land/units?only= |
+
+## motion-land:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| given_out | yesno | No |
+| service | text | No |
+| unsafe | yesno | No |
+
+## motion-land:trips.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| start | time | No |
+| end | time | No |
+| distance_m | whole | No |
+| duration_s | whole | No |
+| stops | whole | No |
+| gaps | whole | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| TripEnded | trip_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2159,6 +2404,36 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/motion-sea/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-sea/units?after= |
+| only | GET /v1/motion-sea/units?only= |
+
+## motion-sea:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| capacity | whole | Yes |
+
+## motion-sea:voyages.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| vessel | text | No |
+| ref | text | No |
+| state | text | No |
+| leave | time | No |
+| deadline | time | No |
+| left | time | Yes |
+| ended | time | Yes |
+| calls | list | No |
+| late | yesno | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2198,7 +2473,47 @@ curl "https://api.lynkomni.com/v1/motion-air/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-air/units?after= |
+| only | GET /v1/motion-air/units?only= |
+
+## motion-air:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| airframe_s | whole | No |
+| landings | whole | No |
+
+## motion-air:flights.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| aircraft | text | No |
+| ref | text | No |
+| leaves_from | text | No |
+| goes_to | text | No |
+| state | text | No |
+| leave | time | No |
+| deadline | time | No |
+| took_off | time | Yes |
+| landed | time | Yes |
+| late | yesno | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| FlightPlanFiled | flight_id |
+| FlightOverdue | flight_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2241,6 +2556,13 @@ curl -X POST "https://api.lynkomni.com/v1/map/places" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"kind":"shop","name":"Corner shop","latitude_udeg":-1286389,"longitude_udeg":36817223,"landmark":"Behind the blue church","public":true}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/map/maps?after= |
+| only | GET /v1/map/maps?only= |
 
 ## map:maps.read
 
@@ -2325,7 +2647,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/trace/shipments | trace:shipments.read |
 | GET /v1/trace/shipments/{record} | trace:shipments.read |
 | POST /v1/trace/shipments | trace:shipments.write |
-| PATCH /v1/trace/shipments/{record} | trace:shipments.write |
 | GET /v1/trace/proof | trace:proof.read |
 | GET /v1/trace/proof/{record} | trace:proof.read |
 | GET /v1/trace/passes | trace:passes.read |
@@ -2339,12 +2660,53 @@ curl "https://api.lynkomni.com/v1/trace/shipments" \
 ```
 
 ```
-curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
+curl -X POST "https://api.lynkomni.com/v1/trace/shipments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
-  -d '{"pieces":3,"weight_g":12500}'
+  -d '{"ref":"ORDER-1001","weights_g":[1200,800],"legs":[{"mode":"road","carrier":"Our own","leaves_from":"Shop","goes_to":"Clinic","leave":1830000000,"arrive":1830007200,"cost_minor":0,"currency":"KES"}]}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/trace/shipments?after= |
+| only | GET /v1/trace/shipments?only= |
+
+## trace:shipments.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ref | text | No |
+| pieces | whole | No |
+| delivered | whole | No |
+| step | text | No |
+| arrive | time | Yes |
+| early | time | Yes |
+| late | time | Yes |
+| problems_open | list | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## trace:shipments.write
+
+| Field | Type | Optional |
+|---|---|---|
+| ref | text | No |
+| weights_g | list | No |
+| legs | list | No |
+| promised | whole | Yes |
+
+## trace:proof.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| hand_overs | list | No |
+| gaps | whole | No |
+| sealed | yesno | No |
 
 ## trace:passes.read
 
@@ -2378,6 +2740,7 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
 | ShipmentCreated | shipment_id |
 | ShipmentHandedOver | handover_id |
 | ShipmentExceptionRaised | shipment_id |
+| ShipmentScanned | shipment_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
@@ -2411,7 +2774,41 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/guard/assets?after= |
+| only | GET /v1/guard/assets?only= |
+
+## guard:assets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| watched | yesno | No |
+| stolen | yesno | No |
+| stolen_since | time | Yes |
+
+## guard:rules.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| moved_m | whole | Yes |
+| from_minute | whole | Yes |
+| to_minute | whole | Yes |
+| has_zone | yesno | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| TheftModeOn | subject_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2442,6 +2839,35 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/sentry/alerts" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/sentry/alerts?after= |
+| only | GET /v1/sentry/alerts?only= |
+
+## sentry:alerts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| alert | text | No |
+| level | text | No |
+| at | time | No |
+
+## sentry:incidents.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| level | text | No |
+| opened | time | No |
+| taken | yesno | No |
+| closed | time | Yes |
+| outcome | text | Yes |
+| alerts | whole | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2476,7 +2902,60 @@ curl "https://api.lynkomni.com/v1/cctv/cameras" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/cctv/cameras?after= |
+| only | GET /v1/cctv/cameras?only= |
+
+## cctv:cameras.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| name | text | No |
+| place | text | No |
+| state | text | No |
+| since | time | No |
+| off | yesno | No |
+
+## cctv:clips.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| camera | text | No |
+| start | time | No |
+| end | time | No |
+| size | whole | No |
+| sha256 | text | No |
+
+## cctv:alarms.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| camera | text | Yes |
+| kind | text | No |
+| level | text | No |
+| at | time | No |
+| times | whole | No |
+| seen | yesno | No |
+| done | yesno | No |
+| outcome | text | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| CameraHealthChanged | camera_id |
+| CameraAlarmRaised | alarm_id |
+| CameraAlarmClosed | alarm_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2502,7 +2981,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/gate/passages | gate:passages.read |
 | GET /v1/gate/passages/{record} | gate:passages.read |
 | POST /v1/gate/passes | gate:passes.write |
-| PATCH /v1/gate/passes/{record} | gate:passes.write |
 | GET /v1/gate/passes | gate:passes.read |
 | GET /v1/gate/passes/{record} | gate:passes.read |
 
@@ -2511,11 +2989,88 @@ curl "https://api.lynkomni.com/v1/gate/lanes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+```
+curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"kind":"delivery","site":"practice-gate","label":"Order 1001","starts":1830000000,"until":1830003600,"entries":1}'
+```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/gate/lanes?after= |
+| only | GET /v1/gate/lanes?only= |
+
+## gate:lanes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| name | text | No |
+| way | text | No |
+| turns | yesno | No |
+| on_foot | yesno | No |
+| shut | yesno | No |
+| urgent | yesno | No |
+
+## gate:passages.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| lane | text | No |
+| site | text | No |
+| way | text | No |
+| at | time | No |
+| how | text | No |
+| kind | text | No |
+| flags | list | No |
+| price_minor | money | No |
+| paid_minor | money | No |
+| currency | text | No |
+
+## gate:passes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| site | text | No |
+| label | text | No |
+| starts | whole | No |
+| until | whole | No |
+| entries | whole | Yes |
+
+## gate:passes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| site | text | No |
+| starts | time | No |
+| until | time | No |
+| entries | whole | Yes |
+| used | whole | No |
+| state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| GatePassageRecorded | passage_id |
+| TollCharged | passage_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
-# LynkOps
+# Own apps
 
 This API answers in practice today. Real businesses follow when the APIs open.
 
@@ -2628,6 +3183,16 @@ curl -X POST "https://api.lynkomni.com/v1/ops/records" \
   -d '{"app":"sample-11","table":"jobs","fields":{"what":"Water pump","hours":25}}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| app | GET /v1/ops/records?app= |
+| table | GET /v1/ops/records?table= |
+| step | GET /v1/ops/records?step= |
+| after | GET /v1/ops/apps?after= |
+| only | GET /v1/ops/apps?only= |
+
 ## ops:apps.read
 
 | Field | Type | Optional |
@@ -2681,6 +3246,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | storefront:reviews.read | Reads only |
 | storefront:returns.read | Reads only |
 | storefront:problems.read | Reads only |
+| storefront:deliveries.read | Reads only |
+| storefront:deliveries.write | Makes changes |
 | storefront:tracking.read | Reads only |
 | storefront:tracking.events | Reads only |
 
@@ -2700,6 +3267,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/storefront/returns/{record} | storefront:returns.read |
 | GET /v1/storefront/problems | storefront:problems.read |
 | GET /v1/storefront/problems/{record} | storefront:problems.read |
+| GET /v1/storefront/deliveries | storefront:deliveries.read |
+| GET /v1/storefront/deliveries/{record} | storefront:deliveries.read |
+| POST /v1/storefront/deliveries | storefront:deliveries.write |
+| PATCH /v1/storefront/deliveries/{record} | storefront:deliveries.write |
 
 ```
 curl "https://api.lynkomni.com/v1/storefront/listings" \
@@ -2713,6 +3284,14 @@ curl -X POST "https://api.lynkomni.com/v1/storefront/listings" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"name":"Sample coffee 250 g","category":"pantry","price_minor":4500,"product":"sample-1","on_hand_thousandths":40000}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/storefront/deliveries?state= |
+| after | GET /v1/storefront/listings?after= |
+| only | GET /v1/storefront/listings?only= |
 
 ## storefront:listings.read
 
@@ -2801,7 +3380,32 @@ curl -X POST "https://api.lynkomni.com/v1/storefront/listings" \
 | listings | list | No |
 | answer_by | time | Yes |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## storefront:deliveries.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| ready | yesno | No |
+| shop | text | No |
+| items | whole | No |
+| fee_minor | money | No |
+| share_minor | money | No |
+| cash_minor | money | No |
+| currency | text | No |
+| rider | text | Yes |
+| arrives_at | time | Yes |
+| reason | text | Yes |
+| made_at | time | No |
+| changed_at | time | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| DeliveryJobMoved | job |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -2824,6 +3428,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/custody/custody" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/custody/custody?after= |
+| only | GET /v1/custody/custody?only= |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2886,6 +3497,13 @@ curl "https://api.lynkomni.com/v1/identity/identity" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/identity/identity?after= |
+| only | GET /v1/identity/identity?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -2912,6 +3530,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/usernames/usernames" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/usernames/usernames?after= |
+| only | GET /v1/usernames/usernames?only= |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2958,6 +3583,13 @@ curl -X POST "https://api.lynkomni.com/v1/documents/files" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"record_kind":"invoice","record":"sample-7","kind":"receipt","data":"U2FtcGxlIHJlY2VpcHQ="}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/documents/files?after= |
+| only | GET /v1/documents/files?only= |
 
 ## documents:files.read
 
@@ -3050,6 +3682,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/attendance/people" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/attendance/people?after= |
+| only | GET /v1/attendance/people?only= |
 
 ## attendance:people.read
 
@@ -3153,6 +3792,13 @@ curl -X POST "https://api.lynkomni.com/v1/queue/tickets" \
   -d '{"place":"sample-12","section":"GEN","contact":"person@example.com"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/queue/places?after= |
+| only | GET /v1/queue/places?only= |
+
 ## queue:places.read
 
 | Field | Type | Optional |
@@ -3240,6 +3886,13 @@ curl -X POST "https://api.lynkomni.com/v1/survey/surveys" \
   -d '{"contact":"person@example.com"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/survey/surveys?after= |
+| only | GET /v1/survey/surveys?only= |
+
 ## survey:surveys.read
 
 | Field | Type | Optional |
@@ -3283,6 +3936,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | exchange:rates.read | Reads only |
 | exchange:quotes.write | Makes changes |
+| exchange:requests.read | Reads only |
+| exchange:requests.write | Makes changes |
 | exchange:transfers.read | Reads only |
 | exchange:transfers.write | Makes changes |
 | exchange:recipients.read | Reads only |
@@ -3297,7 +3952,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/exchange/rates | exchange:rates.read |
 | GET /v1/exchange/rates/{record} | exchange:rates.read |
 | POST /v1/exchange/quotes | exchange:quotes.write |
-| PATCH /v1/exchange/quotes/{record} | exchange:quotes.write |
+| GET /v1/exchange/requests | exchange:requests.read |
+| GET /v1/exchange/requests/{record} | exchange:requests.read |
+| POST /v1/exchange/requests | exchange:requests.write |
+| PATCH /v1/exchange/requests/{record} | exchange:requests.write |
 | GET /v1/exchange/transfers | exchange:transfers.read |
 | GET /v1/exchange/transfers/{record} | exchange:transfers.read |
 | POST /v1/exchange/transfers | exchange:transfers.write |
@@ -3309,6 +3967,77 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/exchange/rates" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-15",
+      "from_currency": "USD",
+      "to_currency": "EUR",
+      "rate_top": 92,
+      "rate_bottom": 100,
+      "at": 1800000000
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/exchange/quotes" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"from_currency":"USD","to_currency":"EUR","amount_minor":10000}'
+```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/exchange/requests?state= |
+| after | GET /v1/exchange/rates?after= |
+| only | GET /v1/exchange/rates?only= |
+
+## exchange:rates.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| from_currency | text | No |
+| to_currency | text | No |
+| rate_top | whole | No |
+| rate_bottom | whole | No |
+| at | time | No |
+
+## exchange:quotes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| from_currency | text | No |
+| to_currency | text | No |
+| amount_minor | money | No |
+
+## exchange:requests.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| amount_minor | money | No |
+| currency | text | No |
+| until | time | No |
+
+## exchange:requests.write
+
+| Field | Type | Optional |
+|---|---|---|
+| amount_minor | money | No |
+| currency | text | No |
+| days | whole | No |
 
 ## exchange:transfers.read
 
@@ -3330,7 +4059,13 @@ curl "https://api.lynkomni.com/v1/exchange/rates" \
 |---|---|---|
 | id | text | No |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| ExchangeAskStepped | ask_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -3371,6 +4106,87 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/bet/shops" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/bet/bets?state= |
+| after | GET /v1/bet/shops?after= |
+| only | GET /v1/bet/shops?only= |
+
+## bet:shops.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| most_minor | money | No |
+| currency | text | No |
+
+## bet:bets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| operator | text | No |
+| kind | text | No |
+| selections | whole | No |
+| stake_minor | money | No |
+| currency | text | No |
+| state | text | No |
+| reason | text | Yes |
+| ticket_end | text | Yes |
+| possible_win_minor | money | Yes |
+| paid_minor | money | Yes |
+| offline | yesno | No |
+| made_at | time | No |
+
+## bet:tickets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ticket_end | text | No |
+| answer | text | No |
+| day | day | No |
+
+## bet:payouts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ticket_end | text | No |
+| paid_minor | money | No |
+| currency | text | No |
+| paid_from | text | No |
+| day | day | No |
+
+## bet:referrals.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| operator | text | No |
+| ticket_end | text | No |
+| way | text | No |
+| state | text | No |
+| payable_minor | money | No |
+| currency | text | No |
+
+## bet:settlements.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| operator | text | No |
+| last_day | day | No |
+| stakes_minor | money | No |
+| payouts_minor | money | No |
+| commission_minor | money | No |
+| net_minor | money | No |
+| currency | text | No |
+| agrees | yesno | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -3418,6 +4234,13 @@ curl -X POST "https://api.lynkomni.com/v1/voting/votes" \
   -d '{"kind":"resolution","method":"yes_no","choices":["Yes","No"]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/voting/votes?after= |
+| only | GET /v1/voting/votes?only= |
+
 ## voting:votes.read
 
 | Field | Type | Optional |
@@ -3457,19 +4280,20 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | check:checks.read | Reads only |
 | check:codes.write | Makes changes |
 | check:codes.read | Reads only |
+| check:helpers.ask | Makes changes |
 
 ## What you can ask
 
 | Request | Permission |
 |---|---|
 | POST /v1/check/checks | check:checks.write |
-| PATCH /v1/check/checks/{record} | check:checks.write |
 | GET /v1/check/checks | check:checks.read |
 | GET /v1/check/checks/{record} | check:checks.read |
 | POST /v1/check/codes | check:codes.write |
 | PATCH /v1/check/codes/{record} | check:codes.write |
 | GET /v1/check/codes | check:codes.read |
 | GET /v1/check/codes/{record} | check:codes.read |
+| POST /v1/check/helpers | check:helpers.ask |
 
 ```
 curl "https://api.lynkomni.com/v1/check/checks" \
@@ -3477,12 +4301,29 @@ curl "https://api.lynkomni.com/v1/check/checks" \
 ```
 
 ```
-curl -X POST "https://api.lynkomni.com/v1/check/codes" \
+curl -X POST "https://api.lynkomni.com/v1/check/checks" \
   -H "Authorization: Bearer $LYNKOMNI_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
-  -d '{"sha256":"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"}'
+  -d '{"question":"adult","country":"RW"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/check/checks?after= |
+| only | GET /v1/check/checks?only= |
+
+## check:checks.write
+
+| Field | Type | Optional |
+|---|---|---|
+| country | text | No |
+| flow | text | Yes |
+| person | text | Yes |
+| purpose | text | Yes |
+| question | text | Yes |
 
 ## check:checks.read
 
@@ -3510,7 +4351,24 @@ curl -X POST "https://api.lynkomni.com/v1/check/codes" \
 | state | text | No |
 | made_at | time | No |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## check:helpers.ask
+
+| Field | Type | Optional |
+|---|---|---|
+| shown | text | No |
+| nonce | text | No |
+| to | text | No |
+| act | text | No |
+| minor | money | Yes |
+| currency | text | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| CheckResultRecorded | check |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -3570,6 +4428,13 @@ curl -X POST "https://api.lynkomni.com/v1/hr/staff" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"kind":"part_time","start_day":"2027-02-01","name":"Sample person","role":"cashier"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/hr/staff?after= |
+| only | GET /v1/hr/staff?only= |
 
 ## hr:staff.read
 
@@ -3678,6 +4543,15 @@ curl -X POST "https://api.lynkomni.com/v1/projects/projects" \
   -d '{"name":"Sample project"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| project | GET /v1/projects/tasks?project= |
+| project | GET /v1/projects/time?project= |
+| after | GET /v1/projects/projects?after= |
+| only | GET /v1/projects/projects?only= |
+
 ## projects:projects.read
 
 | Field | Type | Optional |
@@ -3772,6 +4646,68 @@ curl "https://api.lynkomni.com/v1/school/classes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/school/classes?after= |
+| only | GET /v1/school/classes?only= |
+
+## school:classes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| learners | whole | Yes |
+| subjects | list | No |
+
+## school:timetable.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| room | text | No |
+| weekday | whole | No |
+| period | whole | No |
+
+## school:attendance.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| day | day | No |
+| part | whole | No |
+| here | whole | Yes |
+| away | whole | Yes |
+
+## school:marks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| term | text | No |
+| title | text | No |
+| most | whole | No |
+| marked | whole | Yes |
+| mean_bp | whole | Yes |
+
+## school:fees.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| term | text | No |
+| total_minor | money | No |
+| owed_minor | money | No |
+| currency | text | No |
+| next_due | day | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -3795,7 +4731,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/academy/courses | academy:courses.read |
 | GET /v1/academy/courses/{record} | academy:courses.read |
 | POST /v1/academy/courses | academy:courses.write |
-| PATCH /v1/academy/courses/{record} | academy:courses.write |
 | GET /v1/academy/learners | academy:learners.read |
 | GET /v1/academy/learners/{record} | academy:learners.read |
 | GET /v1/academy/results | academy:results.read |
@@ -3806,7 +4741,75 @@ curl "https://api.lynkomni.com/v1/academy/courses" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+```
+curl -X POST "https://api.lynkomni.com/v1/academy/courses" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"title":"Sample: fire safety","lang":"en","lessons":[{"title":"Get out first","text":"Leave at once and close the door behind you.","minutes":3}]}'
+```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/academy/courses?after= |
+| only | GET /v1/academy/courses?only= |
+
+## academy:courses.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| title | text | No |
+| state | text | No |
+| version | whole | No |
+| langs | list | No |
+| lessons | whole | No |
+
+## academy:courses.write
+
+| Field | Type | Optional |
+|---|---|---|
+| title | text | No |
+| lang | text | No |
+| lessons | list | No |
+
+## academy:learners.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| course | text | No |
+| learner | text | No |
+| started | day | No |
+| done | day | Yes |
+| lessons_done | whole | No |
+| lessons_all | whole | No |
+
+## academy:results.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| course | text | No |
+| learner | text | No |
+| kind | text | No |
+| lesson | text | Yes |
+| mark_bp | whole | Yes |
+| passed | yesno | No |
+| day | day | No |
+| until | day | Yes |
+| certificate | text | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| CourseCompleted | completion_id |
+| CertificateIssued | certificate_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -3838,12 +4841,83 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/property/repairs | property:repairs.read |
 | GET /v1/property/repairs/{record} | property:repairs.read |
 | POST /v1/property/repairs | property:repairs.write |
-| PATCH /v1/property/repairs/{record} | property:repairs.write |
 
 ```
 curl "https://api.lynkomni.com/v1/property/properties" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/property/repairs" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"place":"practice-place","kind":"plumbing","what":"Sample: the kitchen tap drips"}'
+```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/property/properties?after= |
+| only | GET /v1/property/properties?only= |
+
+## property:properties.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| country | text | No |
+| currency | text | No |
+| units | whole | No |
+
+## property:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| property | text | No |
+| name | text | No |
+| kind | text | No |
+| area | whole | No |
+| closed | yesno | No |
+| let_now | yesno | No |
+
+## property:leases.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| kind | text | No |
+| first_day | day | No |
+| last_day | day | Yes |
+| rent_minor | money | No |
+| every | text | No |
+| state | text | No |
+| owed_minor | money | No |
+| currency | text | No |
+
+## property:repairs.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## property:repairs.write
+
+| Field | Type | Optional |
+|---|---|---|
+| place | text | No |
+| unit | text | Yes |
+| kind | text | No |
+| what | text | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -3878,6 +4952,13 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/jobs/jobs" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/jobs/jobs?after= |
+| only | GET /v1/jobs/jobs?only= |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -3932,6 +5013,13 @@ curl -X POST "https://api.lynkomni.com/v1/devices/connections" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"device":"sample-13","screen":"pos.terminal"}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/devices/devices?after= |
+| only | GET /v1/devices/devices?only= |
 
 ## devices:devices.read
 

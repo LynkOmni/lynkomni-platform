@@ -53,6 +53,13 @@ curl -X POST "https://api.lynkomni.com/v1/queue/tickets" \
   -d '{"place":"sample-12","section":"GEN","contact":"person@example.com"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/queue/places?after= |
+| only | GET /v1/queue/places?only= |
+
 ## queue:places.read
 
 | Field | Type | Optional |

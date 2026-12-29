@@ -14,7 +14,7 @@ test("a price: found by name, never below the cost without saying so, and only a
   k.input("tkfind", "ri"); assert.ok(/Rice/.test(k.html()) && !/Oil/.test(k.html())); k.act("item:a"); assert.match(k.html(), /disabled/); k.input("tkprice", "20000"); assert.match(text(k.html()), /New price 20000 RWF −28\.6%/); assert.match(k.html(), /below the cost/); k.act("confirm"); assert.match(k.html(), /Nothing was sent/); k.input("tkprice", "2x"); k.act("confirm"); assert.doesNotMatch(k.html(), /Saved as a draft/);
 });
 test("a task without its records is asked like any question; the sample pages show every task", () => {
-  (globalThis as unknown as { document: unknown }).document = { querySelector: () => null };
+  (globalThis as unknown as { document: unknown }).document = { querySelector: () => null, addEventListener: () => undefined };
   assert.equal(rkCan("chase_late", host({})), false); assert.equal(rkCan("answer_complaint", host({ invoices: [] })), false);
   const d = new RianDemo({ t, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "English", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [], currency: () => "USD" });
   for (const [k, want] of [["chase_late", /Hillside \$170\.00 Days late: 26/], ["tomorrow_stock", /B-2 To order: 0\.5 Needed tomorrow: 7\.5\. There: 7\./], ["week_summary", /Sales \$590\.00 The week before: \$400\.00 · \+47\.5%/], ["tomorrow_bookings", /09:00 – 10:10 Amina Uwase Same person, same time · Not confirmed yet/], ["rent_due", /Hillside \$90\.00 Days left: 6/]] as const) { d.view.act(`rn:task:${k}`); assert.match(text(d.html()), want, k); }
@@ -40,7 +40,7 @@ test("two documents on screen: every difference in words, figures apart, never w
   assert.match(v.html(), /Rent is <del>150<\/del> <ins>165<\/ins> USD\./); assert.match(text(v.html()), /Differences: 3 With a number: 1/); assert.match(v.html(), /<ins>New &lt;b&gt;line/); v.act("only"); assert.ok(!/Pets/.test(v.html())); v.input("cmpb", v.a); v.act("go"); assert.match(v.html(), /same words/);
 });
 test("any answer: read aloud with the device's voice, one sentence to a line, and simpler words beside the first answer", async () => {
-  (globalThis as unknown as { document: unknown; requestAnimationFrame: unknown }).document = { querySelector: () => null };
+  (globalThis as unknown as { document: unknown; requestAnimationFrame: unknown }).document = { querySelector: () => null, addEventListener: () => undefined };
   const { RianView } = await import("../src/rianview.js"), d = new RianDemo({ t, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "English", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [{ id: "p", q: "What is LynkPOS?", a: "It is the till. It works offline.", source: "names" }] }), said: string[] = [];
   let done = (): void => undefined; const v = new RianView({ ...d.view.h, voice: { speak: (x: string, l: string, end: () => void) => { said.push(`${l}: ${x}`); done = end; return l === "en"; }, stop: () => undefined } });
   await v.send("What is LynkPOS?"); assert.ok(!/Read this aloud/.test(v.html())); v.act("rn:ask:read"); v.act("rn:read:1.0"); assert.match(said[0]!, /^en: It is the till/); assert.match(v.html(), /Stop reading/); done(); assert.match(v.html(), /Read this aloud/);
