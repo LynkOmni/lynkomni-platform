@@ -62,5 +62,19 @@
  "mh_cv_why": "Not in this plan",
  "mh_cv_note": "Only the insurer decides and pays.",
  "mh_cv_until": "Until {day}",
- "mh_cv_wait": "Waiting for an answer"
+ "mh_cv_wait": "Waiting for an answer",
+ "mh_link": "Ask a clinic for a code. It brings your record here.",
+ "mh_cc_old": "Write it on your paper card. The old code then stops working.",
+ "mh_waits": "Waits for the internet",
+ "mh_read": "Updated {date}",
+ "mh_add": "Add",
+ "mh_code": "Type the code",
+ "mh_code_bad": "This code is not known.",
+ "mh_cc": "Code on the emergency card",
+ "mh_cc_new": "Get a new code",
+ "mh_card_open": "Your emergency card was opened",
+ "mh_soon": "Coming to your country soon.",
+ "mh_not_taken": "Not accepted",
+ "mh_sample_code": "Sample codes",
+ "mh_places": "Your places"
 }

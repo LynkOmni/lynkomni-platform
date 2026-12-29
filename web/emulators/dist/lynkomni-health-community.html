@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-GO18s1tnAw2MfRi0YQw3nTMRCJR5CshQe92TNmnVy8k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-20CStoBw0+RKLHGOlN5z6c5zYJxDA1FZsDakPG7qE8g='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Visits on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a community health worker's phone: the day's homes, danger signs, sending people to the clinic, vaccines from the cool box and the team, all with no internet.">
@@ -2392,6 +2392,14 @@ function medMinuteDraw(screen, draw) {
     if (at >= 0)
         (same()[at] ?? same()[0])?.focus({ preventScroll: true });
     return true;
+}
+let LATER = null;
+function medDrawSoon(screen, draw) {
+    const go = () => { LATER = null; const el = screen(); if (el && !medMinuteDraw(el, draw))
+        LATER = window.setTimeout(go, 300); };
+    if (LATER !== null)
+        window.clearTimeout(LATER);
+    go();
 }
 
 // ---- ts/src/collation.generated.js

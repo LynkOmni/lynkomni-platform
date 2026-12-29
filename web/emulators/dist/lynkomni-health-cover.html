@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-iTI9IYIUii41EHFYAzZIdLkyjRx2JyvqSPCwHjrbq4E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-dEAtkPk/S++BKcfqIdmWssvEsvk8k7EnCdqBoBnM7ck='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cover Desk on LynkTab</title>
 <meta name="description" content="Interactive emulator of a health insurer's own desk: claims, approval before treatment, members and payments to clinics.">
@@ -2385,6 +2385,14 @@ function medMinuteDraw(screen, draw) {
     if (at >= 0)
         (same()[at] ?? same()[0])?.focus({ preventScroll: true });
     return true;
+}
+let LATER = null;
+function medDrawSoon(screen, draw) {
+    const go = () => { LATER = null; const el = screen(); if (el && !medMinuteDraw(el, draw))
+        LATER = window.setTimeout(go, 300); };
+    if (LATER !== null)
+        window.clearTimeout(LATER);
+    go();
 }
 
 // ---- ts/src/collation.generated.js
@@ -12413,15 +12421,9 @@ class MedPostView {
         this.asked = now;
         const P = this.P();
         void P.round(me).then(async (moved) => { if (!moved)
-            return; await h.sync(); const el = h.screen(); if (h.me() === me && el && !medMinuteDraw(el, h.draw))
-            this.late = true; });
-        if (this.late) {
-            const el = h.screen();
-            if (el && medMinuteDraw(el, h.draw))
-                this.late = false;
-        }
+            return; await h.sync(); if (h.me() === me)
+            medDrawSoon(h.screen, h.draw); });
     }
-    late = false;
     tag(kind, id) { const x = this.P().waits(kind, id); return !x ? "" : x.fail ? alertTagHtml(this.h.t, "please_check", this.h.t("td_po_refused")) : `<span class="tag">${this.h.esc(this.h.t("td_po_waits"))}</span>`; }
     html(only = () => true) {
         const { t, esc, me, who, leads, label } = this.h;
@@ -12842,7 +12844,7 @@ const mayBook = () => GATE.open && !hidden() && role() !== "payments";
 function bookRound() { if (!mayBook())
     return; const u = me(); BOOK.mark(u); if (S.online)
     void BOOK.round(u).then((moved) => { if (moved && me() === u)
-        medMinuteDraw($("#screen"), draw); }); }
+        medDrawSoon(() => $("#screen"), draw); }); }
 const bookCard = () => { const w = BOOK.waiting(), lost = [...new Set(BOOK.lost)]; return `${lost.length ? alertNoteHtml(t, { word: "please_check", text: `${t("cv_changed")} ${lost.map((k) => k.slice(k.indexOf("/") + 1)).join(", ")}`, how: t("cv_open_again") }) : ""}${w.length ? card("book", t("td_po_title"), list(w.map((k) => line(k.slice(k.indexOf("/") + 1), "", tag(t("td_po_waits")))), "")) : ""}`; };
 const DSH = panelShell({
     st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -13144,7 +13146,7 @@ function main() {
             draw();
         if (S.online && S.ticks % 12 === 0) {
             if (CLOUD.partner(!S.fail) && GATE.open && !hidden() && tabs().includes("pay"))
-                void DESK.pays(me()).then(() => medMinuteDraw($("#screen"), draw));
+                void DESK.pays(me()).then(() => medDrawSoon(() => $("#screen"), draw));
         }
     }, 400); // the payment partner's answer, played here
     new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());

@@ -23,7 +23,7 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
 import { HEALTH_REG } from "../../../ts/src/health.generated.js";
 import { LiveMedTodo, MedSandTasks, MedTodoView } from "../../../ts/src/medtodo.js";
-import { medMinuteDraw } from "../../../ts/src/medalert.js";
+import { medDrawSoon } from "../../../ts/src/medalert.js";
 import { LiveCoverDesk } from "../../../ts/src/medcover.js";
 import type { MedAsk, MedCoverRole, MedFlag } from "../../../ts/src/medcover.js";
 import { LiveMedPost, MedCoverPost } from "../../../ts/src/medpost.js";
@@ -105,7 +105,7 @@ const PO = new MedPostView({ t, esc, me, open: () => GATE.open, hidden, online: 
 
 /** Plans and members go to the cloud, so that a clinic can ask whether somebody is covered today (ts/src/medbook.ts). */
 const mayBook = (): boolean => GATE.open && !hidden() && role() !== "payments";
-function bookRound(): void { if (!mayBook()) return; const u = me(); BOOK.mark(u); if (S.online) void BOOK.round(u).then((moved) => { if (moved && me() === u) medMinuteDraw($("#screen"), draw); }); }
+function bookRound(): void { if (!mayBook()) return; const u = me(); BOOK.mark(u); if (S.online) void BOOK.round(u).then((moved) => { if (moved && me() === u) medDrawSoon(() => $("#screen"), draw); }); }
 const bookCard = (): string => { const w = BOOK.waiting(), lost = [...new Set(BOOK.lost)]; return `${lost.length ? alertNoteHtml(t, { word: "please_check", text: `${t("cv_changed")} ${lost.map((k) => k.slice(k.indexOf("/") + 1)).join(", ")}`, how: t("cv_open_again") }) : ""}${w.length ? card("book", t("td_po_title"), list(w.map((k) => line(k.slice(k.indexOf("/") + 1), "", tag(t("td_po_waits")))), "")) : ""}`; };
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -235,7 +235,7 @@ function main(): void {
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); PO.tick(Date.now()); if (S.ticks % 12 === 0) bookRound(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
-    if (S.online && S.ticks % 12 === 0) { if (CLOUD.partner(!S.fail) && GATE.open && !hidden() && tabs().includes("pay")) void DESK.pays(me()).then(() => medMinuteDraw($("#screen"), draw)); } }, 400);   // the payment partner's answer, played here
+    if (S.online && S.ticks % 12 === 0) { if (CLOUD.partner(!S.fail) && GATE.open && !hidden() && tabs().includes("pay")) void DESK.pays(me()).then(() => medDrawSoon(() => $("#screen"), draw)); } }, 400);   // the payment partner's answer, played here
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

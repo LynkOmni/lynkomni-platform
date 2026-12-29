@@ -109,13 +109,15 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
 }
 
 export interface MedMyRecord { place: string; p: string; entries: MedOp[] }
-export interface MedMyLook { place: string; by: string; at: number; what: "record" | "elsewhere" | "emergency"; why: string | null }
+export interface MedMyLook { place: string; by: string; at: number; what: "record" | "elsewhere" | "emergency"; why: string | null; role: string | null; name: string | null; odd: boolean }
 /** A person's own phone: their own record and nobody else's. Signed out in the account is signed out here at the next request. */
 export class MedMyDoor extends MedDoorBase {
   constructor(private readonly session: () => string, key: MedDoorKey, wire: MedDoorWire, now: () => number, ended?: () => void) { super(key, wire, now, ended); }
   protected async greet(ts: number, nonce: string) { const session = this.session(); return { what: "my", body: { session, key: this.key.pub, ts, nonce, sig: await this.key.sign(medDoorText({ what: "my", session_tail: session.slice(-8), ts, nonce })) } }; }
   mine() { return this.ask<MedMyRecord[]>("mine"); }
   looks() { return this.ask<MedMyLook[]>("my_looks"); }
+  /** Why did this person look? It goes to the privacy lead of that place. */
+  async askWhy(place: string, by: string, at: number): Promise<void> { await this.ask("my_ask", { place, by, at }); }
   shares() { return this.ask<{ place: string; until: number; topics: string[] }[]>("my_shares"); }
   link(code: string, guardian = false) { return this.ask<string>("my_link", { code, guardian }); }
   async share(to: string, until: number, topics: readonly string[] = []): Promise<void> { await this.ask("my_share", { to, until, topics }); }

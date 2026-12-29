@@ -328,6 +328,17 @@ class Door(Case):
         s = self.p.account.auth.sign_in("acc-ann", "account", self.now)
         self.assertEqual(self.my(k[0], s, "p4", signer=DeviceKey())[1]["why"], "not_this_device")
 
+    def test_a_person_asks_why_somebody_looked(self):
+        k = self.phone()
+        self.h.link("acc-ann", self.h.person_code(self.place, "rex", self.ann))
+        self.h._look(self.place, "nia", "nurse", self.ann, "acc-ann", self.now, "elsewhere")
+        x = self.ask(k, "my_looks")[1]["ok"][0]
+        self.assertEqual((x["by"], x["role"], x["odd"]), ("nia", "nurse", False))
+        why = lambda **o: self.ask(k, "my_ask", **{"place": x["place"], "by": x["by"], "at": x["at"], **o})
+        self.assertEqual(why(by="ama")[1]["why"], "unknown", "only a look that really was")
+        self.assertEqual([why()[0], why()[0]], [200, 200])
+        self.assertEqual(len(self.tasks("please_check_looks")), 1, "asked twice is one question")
+
     def test_guessing_a_persons_code_has_an_end(self):
         k = self.phone()
         self.assertEqual([self.ask(k, "my_link", code="A" * 10, guardian=False)[1]["why"] for _ in range(6)], ["unknown"] * 5 + ["wait"])
@@ -399,6 +410,7 @@ class Door(Case):
         self.assertEqual((a["o1"], a["again"], a["recall"]), ("settled", {"id": "O1-R", "lines": [{"item": "para", "qty": 2}]}, [[self.place, 40, 5]]))
         self.assertEqual(a["cover"], ["covered", 8000, 0])
         self.assertEqual(a["waiting"], 0, "nothing is left in anybody's queue")
+        self.assertEqual(a["read"], [True, [self.ben]])
         self.assertEqual((a["mine"], a["shares"]), ([self.ben], 0))
         self.assertEqual(self.tasks("missed_visit"), [])
         self.assertEqual(self.p.health_links._pair("m-clinic", "customer", cust), (self.place, self.ben))
@@ -408,6 +420,7 @@ DAY = """
 import { LiveMed } from "%SRC%/medcare.js";
 import { LiveMedDesk, LiveMedNames, LiveMedSync } from "%SRC%/medcloud.js";
 import { LiveMedTodo } from "%SRC%/medtodo.js";
+import { LiveMedMine } from "%SRC%/medmine.js";
 import { MedDoor, MedMyDoor, medDoorJoin, medDoorKey } from "%SRC%/meddoor.js";
 import { LiveCoverDesk } from "%SRC%/medcover.js";
 import { LiveSupplyDesk } from "%SRC%/medsupply.js";
@@ -425,7 +438,7 @@ await door.pair("rex", "customer", l.open[0].theirs, ben);
 await door.send("rex", "claim", "ins", { id: "K1", member: "M-1", code: "C1", day: 20000, cents: 5000 });
 const dk = await medDoorKey(), dj = await medDoorJoin(wire, dk, deskCode), desk = new MedDoor(dj.device, dk, wire, () => Date.now()), post = await desk.inbox("cla", 0);
 await desk.answer("cla", "claim", post.letters[0].id, post.letters[0].from, "approved", { pays: 5000 });
-const claim = (await door.inbox("rex", 0)).letters[0].state, phone = new MedMyDoor(() => session, await medDoorKey(), wire, () => Date.now()), mine = (await phone.mine()).map((x) => x.p), shares = (await phone.shares()).length;
+const claim = (await door.inbox("rex", 0)).letters[0].state, phone = new MedMyDoor(() => session, await medDoorKey(), wire, () => Date.now()), L = new LiveMedMine(phone, () => true, () => Date.now() / 1000), read = await L.round(), mine = (await phone.mine()).map((x) => x.p), shares = (await phone.shares()).length;
 const on = () => true, today = () => 20000, team = [{ id: "sen", insurer: "ins", role: "senior" }, { id: "cla", insurer: "ins", role: "claims" }, { id: "pay", insurer: "ins", role: "payments" }], C = new LiveCoverDesk(team, today);
 good(C.plan("sen", { insurer: "ins", id: "std", pays_bp: { C1: 8000 }, needs_yes: [] })); good(C.L.issue("sen", { insurer: "ins", member: "M-2", plan: "std", from: 0, paid_to: 30000, grace: 0 }));
 const Q = new LiveMedPost("ins", desk, (by) => team.find((x) => x.id === by).role, on), cover = new MedCoverPost(C, Q, desk), H = new MedPlacePost(new LiveMedPost(place, door, (by) => by, on));
@@ -439,7 +452,7 @@ H.order("pia", "sup", "O1", [{ item: "para", qty: 40 }]); await all(); good(sup.
 good(H.arrive("pia", "O1", { B7: { counted: 38 } })); await all(); good(sup.answer("ord", "O1/B7/short", "send_again")); await all(); const again = H.toOrderAgain("O1");
 good(sup.recall("sue", "B7", "Wrong label")); await all(); good(H.kept("pia", "B7", 5)); await all();
 const more = { cover: [cov.state, cov.pays_bp, book.waiting().length], k2: [C.L.claims.get("K2").state, C.L.claims.get("K2").pays], run: [C.runs.get(run).state, C.runs.get(run).cents], same, o1: H.P.letter("supply", "O1").state, again, recall: G.notices.map((n) => [n.place, n.sent, n.kept]), waiting: H.P.steps().length + Q.steps().length + Z.steps().length };
-console.log(JSON.stringify({ ...more, claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
+console.log(JSON.stringify({ ...more, read: [read, L.records().map((x) => x.p)], claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
 """
 
 del Case

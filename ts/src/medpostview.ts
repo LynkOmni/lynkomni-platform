@@ -2,7 +2,7 @@
  *  A step shows here until the cloud has it. What the cloud did not take keeps its reason, and the person who did it, or whoever leads,
  *  sends it again or takes it away. The rest of the work goes on meanwhile. MedSandPost stands in for the cloud in demos and tests. */
 import { alertNoteHtml, alertTagHtml } from "./alertcard.js";
-import { medMinuteDraw } from "./medalert.js";
+import { medDrawSoon } from "./medalert.js";
 import type { LiveCoverDesk } from "./medcover.js";
 import type { MedLetter } from "./meddoor.js";
 import type { LiveMedPost, MedPostDoor, MedPostKept, MedStep } from "./medpost.js";
@@ -24,10 +24,8 @@ export class MedPostView {
   /** With the page's clock: every few seconds, never under a finger or while somebody types. */
   tick(now: number): void {
     const h = this.h, me = h.me(); if (!h.open() || h.hidden() || !me || !h.online() || now - this.asked < 5_000) return; this.asked = now;
-    const P = this.P(); void P.round(me).then(async (moved) => { if (!moved) return; await h.sync(); const el = h.screen(); if (h.me() === me && el && !medMinuteDraw(el, h.draw)) this.late = true; });
-    if (this.late) { const el = h.screen(); if (el && medMinuteDraw(el, h.draw)) this.late = false; }
+    const P = this.P(); void P.round(me).then(async (moved) => { if (!moved) return; await h.sync(); if (h.me() === me) medDrawSoon(h.screen, h.draw); });
   }
-  private late = false;
   /** Beside a claim or an order in a list. */
   tag(kind: MedLetter["kind"], id: string): string { const x = this.P().waits(kind, id); return !x ? "" : x.fail ? alertTagHtml(this.h.t, "please_check", this.h.t("td_po_refused")) : `<span class="tag">${this.h.esc(this.h.t("td_po_waits"))}</span>`; }
   /** `only`: just the steps that belong on this page. */

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wSC7nx+b2Btwn/s5e/3/5QOvDqvNhnqYUOSgQMojWLU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-f/qdM05z92yEzwQGgfNAVSffi19i4ZpmNF6A0h0gkyM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -2387,6 +2387,14 @@ function medMinuteDraw(screen, draw) {
     if (at >= 0)
         (same()[at] ?? same()[0])?.focus({ preventScroll: true });
     return true;
+}
+let LATER = null;
+function medDrawSoon(screen, draw) {
+    const go = () => { LATER = null; const el = screen(); if (el && !medMinuteDraw(el, draw))
+        LATER = window.setTimeout(go, 300); };
+    if (LATER !== null)
+        window.clearTimeout(LATER);
+    go();
 }
 
 // ---- ts/src/phone.generated.js
@@ -13986,15 +13994,9 @@ class MedPostView {
         this.asked = now;
         const P = this.P();
         void P.round(me).then(async (moved) => { if (!moved)
-            return; await h.sync(); const el = h.screen(); if (h.me() === me && el && !medMinuteDraw(el, h.draw))
-            this.late = true; });
-        if (this.late) {
-            const el = h.screen();
-            if (el && medMinuteDraw(el, h.draw))
-                this.late = false;
-        }
+            return; await h.sync(); if (h.me() === me)
+            medDrawSoon(h.screen, h.draw); });
     }
-    late = false;
     tag(kind, id) { const x = this.P().waits(kind, id); return !x ? "" : x.fail ? alertTagHtml(this.h.t, "please_check", this.h.t("td_po_refused")) : `<span class="tag">${this.h.esc(this.h.t("td_po_waits"))}</span>`; }
     html(only = () => true) {
         const { t, esc, me, who, leads, label } = this.h;
@@ -14786,7 +14788,7 @@ function cloudSeed(omar, alma) {
 const cloudRound = () => { if (S.online && SYNC.due() && SYNC.queue().length) {
     const n = M.log.size;
     void SYNC.round().then(() => { if (M.log.size !== n && GATE.open && !typing())
-        medMinuteDraw($("#screen"), draw); });
+        medDrawSoon(() => $("#screen"), draw); });
 } };
 let TASKS = new MedSandTasks(() => null), MEDSENDS = new MedSandLinks(() => null), JOINDESK = new MedSandDevices(() => null, () => 0, () => "");
 const sandCode = () => Array.from({ length: 10 }, () => "23456789ABCDEFGHJKMNPQRSTVWXYZ"[randomBelow(30)]).join("");
@@ -15147,7 +15149,7 @@ function askCover() {
     const l = coverOf(S.p), u = me(), p = S.p;
     if (l)
         void COV.ask(u, l.insurer, l.member, "C1").then((moved) => { if (moved && me() === u && S.p === p && S.view === "patient")
-            medMinuteDraw($("#screen"), draw); });
+            medDrawSoon(() => $("#screen"), draw); });
 }
 function look() { SHOWN = {}; if (S.view !== "patient" || !GATE.open || hidden())
     return; askCover(); const v = M.view(me(), S.p); if (v.ok)

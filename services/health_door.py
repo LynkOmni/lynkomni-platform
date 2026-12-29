@@ -79,6 +79,7 @@ class HealthDoor:
             # the person's own phone: their own record, and only theirs
             "mine": (own, {}, lambda d, t, x: h().mine(d["place"], now=t)),
             "my_looks": (own, {}, lambda d, t, x: h().looks(d["place"], now=t)),
+            "my_ask": (own, {"place": str, "by": str, "at": int}, lambda d, t, x: h().ask_why(d["place"], x["place"], x["by"], x["at"], now=t)),
             "my_shares": (own, {}, lambda d, t, x: h().shares(d["place"], now=t)),
             "my_link": (own, {"code": str, "guardian": bool}, s._link),
             "my_share": (own, {"to": str, "until": int, "topics": list}, lambda d, t, x: h().share(d["place"], x["to"], x["until"], x["topics"], now=t)),

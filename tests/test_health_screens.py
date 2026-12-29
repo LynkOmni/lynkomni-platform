@@ -1045,6 +1045,29 @@ class HealthScreens(unittest.TestCase):
         self.assertIn("S-520", text())
         self.assertEqual(self.errors, [])
 
+    def test_my_health_reads_from_the_cloud_and_never_says_done_too_early(self):
+        w, pg = words("health-my"), self.page("health-my")
+        text = lambda: pg.inner_text("#screen")
+        has = lambda x: pg.wait_for_function("(x) => document.querySelector('#screen').innerText.includes(x)", arg=x, timeout=9000)
+        self.assertIn(w["mh_talk_first"], text())                                        # a dangerous result: a person talks first
+        self.assertNotIn(w["mh_p_lake"], text())
+        pg.fill("#f_code", "wrong"); self.tap(pg, "link"); has(w["mh_code_bad"])
+        self.tap(pg, "sample"); self.tap(pg, "link"); has(w["mh_p_lake"]); self.assertIn("latex", text())
+        self.tap(pg, "view:card"); self.tap(pg, "newcard")
+        self.assertRegex(pg.inner_text(".bigcode"), r"^([2-9A-HJ-NP-Z]{4} ){3}[2-9A-HJ-NP-Z]{4}$")
+        self.tap(pg, "view:records"); self.tap(pg, "view:card")
+        self.assertEqual(pg.locator(".bigcode").count(), 0)                              # shown once and kept nowhere
+        self.tap(pg, "view:sharing"); self.tap(pg, "view:looks"); self.tap(pg, "ask"); has(w["mh_asked"])
+        pg.click('#stateButtons [data-state="waits_to_go"]')
+        has(w["mh_waits"])
+        self.assertNotIn(w["mh_shared"].split("} ")[1].split(" {")[0], text())           # offline nobody is told that it is shared
+        pg.locator('#panel [data-ctl="online"]').first.check()
+        has(w["mh_shared"].split("} ")[1].split(" {")[0])
+        pg.click('#stateButtons [data-state="not_accepted"]')
+        has(w["mh_soon"])
+        self.assertEqual(pg.locator('#screen [data-act="share:lake"]').count(), 1)
+        self.assertEqual(self.errors, [])
+
     def test_my_health_is_the_persons_own(self):
         w, pg = words("health-my"), self.page("health-my")
         self.tap(pg, "view:card")

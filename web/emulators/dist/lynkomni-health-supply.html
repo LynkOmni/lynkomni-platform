@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-28RzVhhJ3yziJwF1vg97lxLga9zIkrFr1KfVv+5y+7A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HcNtiGTMFS9JxCeWLR6mS0T/dvUzxwtrFom6HJEyU4w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply Desk on LynkTab</title>
 <meta name="description" content="Interactive emulator of a medicine supplier's own desk: orders from clinics, packing, stock, what arrived and recalls.">
@@ -2386,6 +2386,14 @@ function medMinuteDraw(screen, draw) {
     if (at >= 0)
         (same()[at] ?? same()[0])?.focus({ preventScroll: true });
     return true;
+}
+let LATER = null;
+function medDrawSoon(screen, draw) {
+    const go = () => { LATER = null; const el = screen(); if (el && !medMinuteDraw(el, draw))
+        LATER = window.setTimeout(go, 300); };
+    if (LATER !== null)
+        window.clearTimeout(LATER);
+    go();
 }
 
 // ---- ts/src/collation.generated.js
@@ -12379,15 +12387,9 @@ class MedPostView {
         this.asked = now;
         const P = this.P();
         void P.round(me).then(async (moved) => { if (!moved)
-            return; await h.sync(); const el = h.screen(); if (h.me() === me && el && !medMinuteDraw(el, h.draw))
-            this.late = true; });
-        if (this.late) {
-            const el = h.screen();
-            if (el && medMinuteDraw(el, h.draw))
-                this.late = false;
-        }
+            return; await h.sync(); if (h.me() === me)
+            medDrawSoon(h.screen, h.draw); });
     }
-    late = false;
     tag(kind, id) { const x = this.P().waits(kind, id); return !x ? "" : x.fail ? alertTagHtml(this.h.t, "please_check", this.h.t("td_po_refused")) : `<span class="tag">${this.h.esc(this.h.t("td_po_waits"))}</span>`; }
     html(only = () => true) {
         const { t, esc, me, who, leads, label } = this.h;

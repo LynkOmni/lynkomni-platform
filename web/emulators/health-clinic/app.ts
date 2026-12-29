@@ -41,7 +41,7 @@ import type { MedBack } from "../../../ts/src/medcalls.js";
 import { countryNamer, phoneDisplay, phoneFieldHtml, phoneValue, wireFields } from "../../../ts/src/fields.js";
 import type { FieldCtx } from "../../../ts/src/fields.js";
 import { phoneRules, phoneSample } from "../../../ts/src/phone.js";
-import { medAlertAct, medAlertCards, medArrivalCards, medAlertsHtml, medCallCards, medMinuteDraw } from "../../../ts/src/medalert.js";
+import { medAlertAct, medAlertCards, medArrivalCards, medAlertsHtml, medCallCards, medDrawSoon, medMinuteDraw } from "../../../ts/src/medalert.js";
 import type { MedAlertBox, MedAlertHost } from "../../../ts/src/medalert.js";
 import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { feelFor } from "../../../ts/src/notify.js";
@@ -130,7 +130,7 @@ function cloudSeed(omar: string, alma: string): void {
   CLOUD.shared.set(alma, [{ place: t("hc_refer_hint"), entries: [e(3, "x", "q", "allergy", { to: "ibuprofen" }), e(4, "x", "q", "allergy", { to: "penicillin" }), e(5, "x", "q", "rx", { item: "Paracetamol", qty: 20 }), e(6, "x", "q", "note", { text: t("hc_note_hint") })] }]);
   CLOUD.cards.set(CARD_SAMPLE, { allergies: ["penicillin"], medicines: ["Warfarin"], blood_group: ["O+"] });
 }
-const cloudRound = (): void => { if (S.online && SYNC.due() && SYNC.queue().length) { const n = M.log.size; void SYNC.round().then(() => { if (M.log.size !== n && GATE.open && !typing()) medMinuteDraw($("#screen"), draw); }); } };
+const cloudRound = (): void => { if (S.online && SYNC.due() && SYNC.queue().length) { const n = M.log.size; void SYNC.round().then(() => { if (M.log.size !== n && GATE.open && !typing()) medDrawSoon(() => $("#screen"), draw); }); } };
 /** Sample tasks, as the automations of the cloud would write them. */
 let TASKS = new MedSandTasks(() => null), MEDSENDS = new MedSandLinks(() => null), JOINDESK = new MedSandDevices(() => null, () => 0, () => "");
 const sandCode = (): string => Array.from({ length: 10 }, () => "23456789ABCDEFGHJKMNPQRSTVWXYZ"[randomBelow(30)]).join("");
@@ -435,7 +435,7 @@ function draw(): void {
 /** Asked when a person's page opens, and again after five minutes or when the internet is back; the last answer stays with its day. */
 function askCover(): void {
   if (S.view !== "patient" || !GATE.open || hidden() || !S.online || !M.can(me(), "cover") || !M.allows("insurer_link")) return; const l = coverOf(S.p), u = me(), p = S.p;
-  if (l) void COV.ask(u, l.insurer, l.member, "C1").then((moved) => { if (moved && me() === u && S.p === p && S.view === "patient") medMinuteDraw($("#screen"), draw); });
+  if (l) void COV.ask(u, l.insurer, l.member, "C1").then((moved) => { if (moved && me() === u && S.p === p && S.view === "patient") medDrawSoon(() => $("#screen"), draw); });
 }
 function look(): void { SHOWN = {}; if (S.view !== "patient" || !GATE.open || hidden()) return; askCover(); const v = M.view(me(), S.p); if (v.ok) SHOWN = v.parts; tell(); }
 const refresh = (): void => { const v = S.view === "patient" ? SHOWN : null; if (v?.notes) v.notes = M.of(S.p, "note").filter((o) => !o.d.topic).map((o) => String(o.d.text)); };

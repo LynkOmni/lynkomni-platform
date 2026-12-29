@@ -50,3 +50,8 @@ export function medMinuteDraw(screen: HTMLElement, draw: () => void): boolean {
   draw(); const b = screen.querySelector(".rbody"); if (b && top) b.scrollTop = top;
   if (at >= 0) (same()[at] ?? same()[0])?.focus({ preventScroll: true }); return true;
 }
+/** Something new came in: the page follows now, or a moment later when a finger is down or somebody types, so that nothing new is lost. */
+let LATER: number | null = null;
+export function medDrawSoon(screen: () => HTMLElement | null, draw: () => void): void {
+  const go = (): void => { LATER = null; const el = screen(); if (el && !medMinuteDraw(el, draw)) LATER = window.setTimeout(go, 300); }; if (LATER !== null) window.clearTimeout(LATER); go();
+}

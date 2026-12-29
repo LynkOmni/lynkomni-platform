@@ -676,10 +676,30 @@ class HealthCloud:
         """Everybody who looked: in the person's own places, from another place, and in an emergency with its reason. The newest first."""
         out = []
         for place, p in s._links(account, s._t(now)):
-            out += [{"place": place, "by": op["by"], "at": op["at"] * 60, "what": "emergency" if op["d"].get("glass") else "record", "why": op["d"].get("glass")} for op in s._record(place, p) if op["kind"] == "look"]
-        out += [{"place": r[0], "by": r[1], "at": r[2], "what": r[3], "why": s._open(f"look/{account}", r[4]) if r[4] else None}
-                for r in s.db.execute("select place, person, at, what, why from hc_looks where account=?", (account,))]
-        return sorted(out, key=lambda x: -x["at"])
+            ops = s._record(place, p)
+            ties = {(op["by"], op["at"] // 1440) for op in ops if op["kind"] != "look"}      # who did anything for this person that day (ts/src/medcare.ts looks)
+            out += [{"place": place, "by": op["by"], "role": s.role_at(place, op["by"], op["at"] * 60), "at": op["at"] * 60, "what": "emergency" if op["d"].get("glass") else "record", "why": op["d"].get("glass"),
+                     "odd": not op["d"].get("glass") and (op["by"], op["at"] // 1440) not in ties} for op in ops if op["kind"] == "look"]
+        out += [{"place": r[0], "by": r[1], "role": r[5], "at": r[2], "what": r[3], "why": s._open(f"look/{account}", r[4]) if r[4] else None, "odd": False}
+                for r in s.db.execute("select place, person, at, what, why, role from hc_looks where account=?", (account,))]
+        return [{**x, "name": s._shown_as(x["by"])} for x in sorted(out, key=lambda x: -x["at"])]
+
+    def _shown_as(s, person):
+        """The display name a member of staff chose, as everybody else sees it; never the legal name."""
+        a = getattr(s.p, "account", None)
+        d = a.display_name(person) if a else None
+        return d["name"] if d else None
+
+    def ask_why(s, account, place, by, at, now=None):
+        """The person asks why somebody looked. It goes to that place's privacy lead, once for each look; only a look that really was."""
+        t = s._t(now)
+        x = next((x for x in s.looks(account, now=t) if (x["place"], x["by"], x["at"]) == (place, by, at)), None)
+        if not x:
+            raise KeyError("unknown")
+        p = next((p for a, p in s._links(account, t) if a == place), None)
+        s.p.health_auto.task(place, "please_check_looks", "privacy", f"why/{lookup_digest(account)[:16]}/{by}/{at}", "health-odd-looks", t, by=by, records=1, **({"p": p} if p else {}))
+        s.db.commit()
+        return None
 
     # ---- keeping and erasing
     def erase(s, place, p, asked, approved, now=None):
