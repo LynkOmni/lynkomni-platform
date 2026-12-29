@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Mit mutat, azoknak, akik nem látják",
   "adp_files": "Fotó vagy videó",
@@ -510,6 +510,8 @@
   "adp_se_said": "Szavak, amelyeket írtak vagy olvastak",
   "adp_se_words_out": "Szavak, amelyek távol tartják a hirdetést",
   "adp_se_fans": "E fiókok követőihez hasonló emberek",
-  "adp_se_events": "Események, amelyeket követnek"
+  "adp_se_events": "Események, amelyeket követnek",
+  "asv_s_copied": "Egy másik bolt használta először ezt a képet.",
+  "asv_s_alike": "Ennek a boltnak a neve hasonlít egy másik bolt nevére."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Isikhungo sokufunda",
   "academy_hint": "Isifundo esifushane sivuleka eduze kwesikrini esisifundisayo.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "Ukuxhumana kubuyile; ukuthengisa nezinkokhelo kuthunyelwe kuqala, izithombe ekugcineni.",
   "wrong_code": "Ikhodi ayilungile",
   "wrong_pin": "I-PIN ayilungile",
-  "your_total": "Isamba sakho"
+  "your_total": "Isamba sakho",
+  "ad_left": "Izinsuku ezisele: {n}",
+  "ad_last": "Usuku lokugcina"
  }
 }

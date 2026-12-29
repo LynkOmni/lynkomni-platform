@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Chuo",
   "academy_hint": "Somo fupi hufunguka kando ya skrini linayofundisha.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "Muunganisho umerudi; mauzo na malipo yametumwa kwanza, picha mwisho.",
   "wrong_code": "Msimbo si sahihi",
   "wrong_pin": "PIN si sahihi",
-  "your_total": "Jumla yako"
+  "your_total": "Jumla yako",
+  "ad_left": "Siku zilizobaki: {n}",
+  "ad_last": "Siku ya mwisho"
  }
 }

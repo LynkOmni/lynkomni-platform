@@ -15,6 +15,7 @@ from services.ad_better import AdBetter
 from services.ad_booked import AdBooked
 from services.ad_fair import AdFair
 from services.ad_more import AdMore
+from services.ad_rest import AdRest
 from services.ad_stop import AdStop
 from services.ad_watch import AdWatch
 from services.ad_inbox import AdInbox
@@ -32,10 +33,11 @@ from services.control import COMPANY
 
 
 class AdOutside:
+    closed_in = False                                                                    # True only in the practice world of services/ad_rest.py
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.stops = AdStop(self); self.more = AdMore(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.stops = AdStop(self); self.more = AdMore(self); self.rest_ = AdRest(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -97,6 +99,7 @@ class AdOutside:
         org = self._org(who); o = self._row(org); ready = self.plan(who, brief, refused, booked)["ready"]
         left = {f: ready.get(f, [["format", "closed", 0]]) for f in formats if ready.get(f, 1)}
         now_ = int(time.time()) // 86400 if today is None else today; left.update({f: [["format", "ended", 0]] for f in formats if self.leaving.get(f, now_ + 1) <= now_})
+        if self.closed_in: inside = None                                                 # a practice world never reaches LynkOmni's own places
         if inside:
             self.world.setdefault("lynkomni", LynkOmniPlaces(self.p.ad_sales)); inside = {"name": name, **inside}
         good = [f for f in formats if f not in left and (F.FORMAT[f]["platform"] != "lynkomni" or (inside and f in LynkOmniPlaces.STREAM))]
@@ -652,19 +655,21 @@ class AdOutside:
         """A confirmed sale, or its return. code: the ad code of the link the order began from ("" for none). The same order counts once.
         money: {value, goods, delivery, fees, tax} in US cents, what is not known yet left out; a later call adds to it.
         first: whether the shop's own records say this is this customer's first order here; only that yes or no is kept, never who.
-        kind: sale (till or online), booking or call; a call is counted beside the orders, never as one. of: the order this belongs to (a till that hands over an
+        kind: sale (till or online), booking, call or visit (a visit the shop itself wrote down with the ad's code; never a position); a call or visit is counted beside the orders, never as one. of: the order this belongs to (a till that hands over an
         online order), so it is no second one. rate: [units, US cents] of that day when money is in another currency's smallest units."""
-        if kind not in ("sale", "booking", "call"): raise ValueError("kind")
+        if kind not in ("sale", "booking", "call", "visit"): raise ValueError("kind")
         if of is not None and of in self.orders.get(org, {}): return
         if set(money or ()) - {"value", *N.COSTS} or any(not isinstance(v, int) or v < 0 for v in (money or {}).values()): raise ValueError("money")
         was = self.orders.setdefault(org, {}).get(order_id, {})
         self.orders[org][order_id] = {**was, **({k: CREDIT.worth(v, rate, k != "value") for k, v in (money or {}).items()} if rate else money or {}), "kind": kind, **({} if first is None else {"first": bool(first)}), "id": order_id, "code": code, "state": state}
 
     def kinds(self, who, i):
-        """What came of one campaign, each once: {sale, booking, call}."""
-        c = self._mine(who, i); out = {"sale": 0, "booking": 0, "call": 0}
+        """What came of one campaign, each once: {sale, booking, call, visit, returned}."""
+        c = self._mine(who, i); out = {"sale": 0, "booking": 0, "call": 0, "visit": 0, "returned": 0}
         for o in self.orders.get(c["org"], {}).values():
-            if o["state"] == "confirmed" and o["code"].startswith(i + "."): out[o.get("kind", "sale")] += 1
+            if o["code"].startswith(i + "."):
+                if o["state"] == "confirmed": out[o.get("kind", "sale")] += 1
+                elif o["state"] == "returned": out["returned"] += 1
         return out
 
     # ---- a sale long after the ads that led to it
@@ -688,7 +693,7 @@ class AdOutside:
 
     def truth_of(self, i):
         c = self.camps[i]; org = c["org"]
-        rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values() if o.get("kind") != "call"]
+        rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values() if o.get("kind") not in ("call", "visit")]
         return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
 
     def advice(self, who, i):

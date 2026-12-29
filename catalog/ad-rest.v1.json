@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "agreed": "Owner, 26 December 2026 (ADS, piece 13; improvements 11, 14, 16, 29, 46, 48, 53, 57, 63, 77, 96, 118 and 159)",
+ "rule": "The last small parts of LynkAds. A photo another shop used first and a name that looks like another shop's are only signs for the person who looks, never an accusation. Shops that rest an ad are chosen by a fixed sum of the ad and the shop, so nobody picks them; results are compared only between groups of least shops. The public list shows what an ad said, where and when, never money, numbers or who saw it. A file whose right has ended is never shown again until somebody writes a new day. A person who practises works in a world of its own: nothing is sent, nothing is spent and no figure mixes with the real ones.",
+ "copies": {"bits": 6},
+ "without": {"choices": [0, 10, 20, 50], "least": 5},
+ "list": {"days": 365, "most": 50},
+ "rights": {"kinds": ["own", "bought", "creator", "made_by_ai"], "soon": 14},
+ "languages": {"most": 10},
+ "keys": [["n", "new"], ["f", "find"], ["r", "results"], ["c", "calendar"]]
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "畫面內容,給看不見的人",
   "adp_files": "照片或影片",
@@ -510,6 +510,8 @@
   "adp_se_said": "他們寫過或讀過的字詞",
   "adp_se_words_out": "讓廣告避開的字詞",
   "adp_se_fans": "與這些帳號的粉絲相似的人",
-  "adp_se_events": "他們關注的活動"
+  "adp_se_events": "他們關注的活動",
+  "asv_s_copied": "另一家店鋪先用了這張照片。",
+  "asv_s_alike": "這家店鋪的名稱與另一家店鋪的名稱相似。"
  }
 }

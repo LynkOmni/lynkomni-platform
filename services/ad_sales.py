@@ -176,7 +176,7 @@ class AdSales:
     # ---- LynkOmni's people look
     def waiting(self, now=None):
         """What waits for a person, the soonest due first, with the signs LynkAssist found (automation ads-prescreen: a draft, never a decision)."""
-        return [{"id": i, "due": self.desk.ads[i]["due"], "signs": A.signs(self.desk.ads[i]["new"] or self.desk.ads[i]["words"], self.media(i)), "changed": sorted(l for l, w in (self.desk.ads[i]["new"] or {}).items() if self.desk.ads[i]["words"].get(l) != w)} for i in self.desk.waiting()]
+        return [{"id": i, "due": self.desk.ads[i]["due"], "signs": sorted(A.signs(self.desk.ads[i]["new"] or self.desk.ads[i]["words"], self.media(i)) + self.p.ad_outside.rest_.signs(i)), "changed": sorted(l for l, w in (self.desk.ads[i]["new"] or {}).items() if self.desk.ads[i]["words"].get(l) != w)} for i in self.desk.waiting()]
 
     def media(self, i):
         """The files a person looks at: the new ones when the advertiser changed them, otherwise those it has."""
@@ -200,7 +200,7 @@ class AdSales:
         a = self.desk.ads[i]
         if reviewer:
             self.files[i] = a["media"]
-            self.camp[i] = self.ads.create_campaign(a["advertiser"], a["category"], a["words"], a["countries"], a["how"], a["price"], a["total"], "USD", a["places"], a["licensed"], day_minor=a["day"] or None)
+            self.camp[i] = self.ads.create_campaign(a["advertiser"], a["category"], a["words"], a["countries"], a["how"], a["price"], a["total"], "USD", a["places"], a["licensed"], day_minor=a["day"] or None, not_types=a.get("leave", ()))
             self.ads.review(self.camp[i], reviewer)
             return
         self.files[i] = a["media"]
@@ -247,11 +247,21 @@ class AdSales:
         due = min(a["total"], n * max(0, ((_min(None) // A.DAY if day is None else day) - a["start"]) // A.R["days"]["month"] + 1)) if (day is None or day >= a["start"]) else 0
         return min(due, self._cap(i, due))
 
+    def left(self, cid, now=None):
+        """{"left": days} for an ad whose advertiser wants a countdown to its last day; 0 on that day."""
+        i = next((k for k, v in self.camp.items() if v == cid), None); a = self.desk.ads.get(i)
+        return {"left": max(0, a["end"] - _min(now) // A.DAY)} if a and a.get("count") else {}
+
+    def leaves(self, cid, shop):
+        """True when this shop goes without the ad, so its effect can be measured (services/ad_rest.py)."""
+        i = next((k for k, v in self.camp.items() if v == cid), None); return bool(i and self.p.ad_outside.rest_.rests(i, shop))
+
     def serves(self, cid, now=None, land=None):
         """land: the country the screen stands in; its clock decides the first and last day and the hours. Without it, the ad's first country."""
         i = next((k for k, v in self.camp.items() if v == cid), None)
         if i is None: return True                                                     # not sold here (LynkOmni's own managed set-up)
         if i in self.held: return False
+        if not self.p.ad_outside.rest_.may_show([] if not self.files.get(i) else self.studio.ids(self.files[i]), _min(now) // A.DAY): return False      # the right to a photo or video is over
         if self.p.ad_outside.stops.shuts(land or (self.desk.ads[i]["countries"] or ["XX"])[0], self.desk.ads[i]["advertiser"]): return False      # LynkOmni stopped it there
         at = _min(now); a = self.desk.ads[i]; so = self.milli(i)[1]; land = land or (a["countries"] or ["XX"])[0]
         if a["how"] == "month": due = min(a["total"], a["price"] * len(a["countries"]) * max(1, (at // A.DAY - a["start"]) // A.R["days"]["month"] + 1)); ok = self._cap(i, due) >= due

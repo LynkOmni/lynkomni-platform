@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "الأكاديمية",
   "academy_hint": "تُفتح دورة قصيرة بجانب الشاشة التي تشرحها.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "عاد الاتصال؛ أُرسلت المبيعات والمدفوعات أولًا، والصور أخيرًا.",
   "wrong_code": "رمز خاطئ",
   "wrong_pin": "رمز سري خاطئ",
-  "your_total": "إجمالي حسابك"
+  "your_total": "إجمالي حسابك",
+  "ad_left": "الأيام المتبقية: {n}",
+  "ad_last": "آخر يوم"
  }
 }

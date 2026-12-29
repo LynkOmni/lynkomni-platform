@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Was zu sehen ist, für Menschen, die nicht sehen können",
   "adp_files": "Foto oder Video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Wörter, die sie geschrieben oder gelesen haben",
   "adp_se_words_out": "Wörter, bei denen keine Anzeige erscheint",
   "adp_se_fans": "Menschen wie die Follower dieser Konten",
-  "adp_se_events": "Ereignisse, denen sie folgen"
+  "adp_se_events": "Ereignisse, denen sie folgen",
+  "asv_s_copied": "Ein anderes Geschäft hat dieses Foto zuerst verwendet.",
+  "asv_s_alike": "Der Name dieses Geschäfts ähnelt dem Namen eines anderen."
  }
 }

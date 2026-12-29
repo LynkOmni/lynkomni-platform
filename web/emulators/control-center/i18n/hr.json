@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Što prikazuje, za ljude koji ne vide",
   "adp_files": "Fotografija ili videozapis",
@@ -510,6 +510,8 @@
   "adp_se_said": "Riječi koje su napisali ili pročitali",
   "adp_se_words_out": "Riječi koje drže oglas podalje",
   "adp_se_fans": "Ljudi slični pratiteljima ovih računa",
-  "adp_se_events": "Događanja koja prate"
+  "adp_se_events": "Događanja koja prate",
+  "asv_s_copied": "Druga trgovina prva je upotrijebila ovu fotografiju.",
+  "asv_s_alike": "Ime ove trgovine nalikuje imenu druge trgovine."
  }
 }

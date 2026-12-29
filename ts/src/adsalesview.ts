@@ -14,14 +14,14 @@ import type { Notice } from "./errorbox.js";
 export interface AsvFind { ad: string; sign: string; shop: string; device: string; clicks: string[] }
 /** An ad on any platform whose link ends at another page than before (services/ad_outside.py link_waiting); it rests until a person decides. */
 export interface AsvLink { campaign: string; advertiser: string; text: string; was: string; now: string }
-export interface AsvData { desk: AdSalesDesk; odd: AsvFind[]; links?: AsvLink[] }
+export interface AsvData { desk: AdSalesDesk; odd: AsvFind[]; links?: AsvLink[]; /** what only the cloud can see beside an ad: a photo another shop used first, a borrowed name (services/ad_rest.py signs) */ seen?: Readonly<Record<string, readonly string[]>> }
 export interface AsvLook { /** the advertiser's own products, for an advert that shows them */ goods?: (advertiser: string) => readonly AdGood[]; t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; money: (cents: number) => string; day: (day: number) => string; when: (minute: number) => string; name: (advertiser: string) => string; country: (code: string) => string; language: (code: string) => string }
 export interface AsvView { outcome: string; rule: string; why: string; odd: string; link: string; watched: boolean; msg: Notice | null }
 export const newAsvView = (): AsvView => ({ outcome: "", rule: "", why: "", odd: "", link: "", watched: false, msg: null });
 
 export const ASV_STREAM: Readonly<Record<string, string>> = { places: "asv_st_places", receipts: "asv_st_receipts", till: "asv_st_till", dashboard: "asv_st_dashboard", screens: "asv_st_screens", listings: "asv_st_listings", suppliers: "asv_st_suppliers", offers: "asv_st_offers", sponsor: "asv_st_sponsor", bookings: "asv_st_bookings" };
 const ASV_HOW: Readonly<Record<AdHow, string>> = { cpm: "asv_h_cpm", cpc: "asv_h_cpc", share: "asv_h_share", month: "asv_h_month" };
-const ASV_SIGN: Readonly<Record<string, string>> = { shout: "asv_g_shout", link: "asv_g_link", phone: "asv_g_phone", promise: "asv_g_promise", marks: "asv_g_marks", asked: "asv_g_asked", listen: "asv_g_listen" };
+const ASV_SIGN: Readonly<Record<string, string>> = { shout: "asv_g_shout", link: "asv_g_link", phone: "asv_g_phone", promise: "asv_g_promise", marks: "asv_g_marks", asked: "asv_g_asked", listen: "asv_g_listen", copied: "asv_s_copied", alike: "asv_s_alike" };
 const ASV_RULE: Readonly<Record<string, string>> = { scam: "asv_r_scam", harm: "aw_r_unsafe", untrue: "aw_r_fact", unsuitable: "asv_r_unsuitable" };
 const ASV_OUT: Readonly<Record<string, string>> = { approved: "asv_o_approve", change: "asv_o_change", refused: "asv_o_refuse" };
 /** The owner and the advert team open this part. */
@@ -42,8 +42,8 @@ function asvMedia(L: AsvLook, v: AsvView, a: SoldAd, m: AdMedia): string {
     ${film.src ? `<p><a class="btn ghost" href="${esc(film.src)}" download="video.${film.type}">${esc(t("asv_watch"))}</a></p>` : ""}<label class="crv-tick" for="asv_seen"><input type="checkbox" id="asv_seen" data-act="asv:watched"${v.watched ? " checked" : ""}><span>${esc(t("asv_watched"))}</span></label>` : ""}</div>`;
 }
 
-function asvAdvert(L: AsvLook, v: AsvView, a: SoldAd, me: string): string {
-  const { t, esc } = L, words = a.new ? asvChanged(a.words, a.new) : a.words, m = a.new_media ? a.new_media.now : a.media ?? null, signs = [...adSigns(a.new ?? a.words), ...adMediaSigns(m)], pick = (id: string, label: string, box: string, now: string, first: string, opts: [string, string][]): string =>
+function asvAdvert(L: AsvLook, v: AsvView, a: SoldAd, me: string, seen: readonly string[] = []): string {
+  const { t, esc } = L, words = a.new ? asvChanged(a.words, a.new) : a.words, m = a.new_media ? a.new_media.now : a.media ?? null, signs = [...adSigns(a.new ?? a.words), ...adMediaSigns(m), ...seen], pick = (id: string, label: string, box: string, now: string, first: string, opts: [string, string][]): string =>
     `<label class="field" for="${id}"><span>${esc(t(label))}</span><select id="${id}" data-in="asv:${box}"><option value="">${esc(t(first))}</option>${opts.map(([k, w]) => `<option value="${k}"${k === now ? " selected" : ""}>${esc(t(w))}</option>`).join("")}</select></label>`;
   const form = a.maker === me ? `<p>${esc(t("aw_second"))}</p>` : `<div class="cc-form">${pick("asv_out", "cc_answer", "out", v.outcome, "crv_choose", AD_SALES.look.outcomes.map((o) => [o, ASV_OUT[o]!]))}
     ${v.outcome && v.outcome !== "approved" ? `${pick("asv_rule", "asv_which", "rule", v.rule, "crv_choose", AD_SALES.rules.map((r) => [r, ASV_RULE[r]!]))}
@@ -73,7 +73,7 @@ export function adSalesHtml(D: AsvData, L: AsvLook, v: AsvView, me: string, role
   const { t, esc } = L, wait = D.desk.waiting(), a = wait.length ? D.desk.ads.get(wait[0]!)! : null, all = [...D.desk.ads.values()], owed = D.desk.docs.filter((d) => d.kind === "invoice" && d.paid === null);
   const board = `<section class="cc-block"><ul class="cc-rows">${asvRow(L, "asv_waiting", asvNum(L, wait.length))}${asvRow(L, "asv_running", asvNum(L, all.filter((x) => x.state === "approved").length))}${asvRow(L, "asv_owed", L.money(owed.reduce((n, d) => n + d.total, 0)))}</ul></section>`;
   const bills = D.desk.docs.length ? `<section class="cc-block"><h2>${esc(t("asv_bills"))}</h2><ul class="cc-rows">${[...D.desk.docs].reverse().map((d) => `<li><span>${esc(L.name(d.org))}<br>${esc(d.kind === "credit" ? t("asv_b_credit") : d.paid !== null ? t("asv_b_paid") : D.desk.held(d.org, at) ? t("asv_b_late") : t("crv_due", { when: L.day(Math.floor(d.due! / 1440)) }))}</span><strong>${esc(L.money(d.total))}</strong></li>`).join("")}</ul></section>` : "";
-  return `${v.msg ? `<div class="cc-msg">${noticeHtml(t, v.msg)}</div>` : ""}${a ? asvAdvert(L, v, a, me) : `<section class="cc-block"><h2>${esc(t("cp_adverts"))}</h2><p>${esc(t("asv_none"))}</p><p>${esc(t("asv_lead"))}</p></section>`}${asvLinkHtml(L, D, v)}${asvOdd(L, D, v, me)}${board}${bills}`;
+  return `${v.msg ? `<div class="cc-msg">${noticeHtml(t, v.msg)}</div>` : ""}${a ? asvAdvert(L, v, a, me, D.seen?.[a.id] ?? []) : `<section class="cc-block"><h2>${esc(t("cp_adverts"))}</h2><p>${esc(t("asv_none"))}</p><p>${esc(t("asv_lead"))}</p></section>`}${asvLinkHtml(L, D, v)}${asvOdd(L, D, v, me)}${board}${bills}`;
 }
 /** Typing and choosing; "chosen" asks for a new drawing. */
 export function adSalesInput(v: AsvView, k: string, value: string): "chosen" | "typed" | "" {

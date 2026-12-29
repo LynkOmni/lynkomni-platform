@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "The link came back; sales and payments were sent first, pictures last.",
   "wrong_code": "Wrong code",
   "wrong_pin": "Wrong PIN",
-  "your_total": "Your total"
+  "your_total": "Your total",
+  "ad_left": "Days left: {n}",
+  "ad_last": "Last day"
  }
 }

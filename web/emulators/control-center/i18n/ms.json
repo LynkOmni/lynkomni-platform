@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Apa yang kelihatan, untuk orang yang tidak dapat melihat",
   "adp_files": "Foto atau video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Perkataan yang mereka tulis atau baca",
   "adp_se_words_out": "Perkataan yang menjauhkan iklan",
   "adp_se_fans": "Orang seperti pengikut akaun ini",
-  "adp_se_events": "Acara yang mereka ikuti"
+  "adp_se_events": "Acara yang mereka ikuti",
+  "asv_s_copied": "Kedai lain menggunakan foto ini dahulu.",
+  "asv_s_alike": "Nama kedai ini serupa dengan nama kedai lain."
  }
 }

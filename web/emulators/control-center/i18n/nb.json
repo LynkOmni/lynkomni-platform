@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Hva det viser, for dem som ikke kan se",
   "adp_files": "Bilde eller video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Ord de skrev eller leste",
   "adp_se_words_out": "Ord som holder annonsen borte",
   "adp_se_fans": "Personer som ligner følgerne til disse kontoene",
-  "adp_se_events": "Hendelser de følger"
+  "adp_se_events": "Hendelser de følger",
+  "asv_s_copied": "En annen butikk brukte dette bildet først.",
+  "asv_s_alike": "Navnet på denne butikken ligner navnet på en annen butikk."
  }
 }

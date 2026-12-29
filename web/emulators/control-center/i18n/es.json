@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Qué se ve, para quienes no pueden verlo",
   "adp_files": "Foto o vídeo",
@@ -510,6 +510,8 @@
   "adp_se_said": "Palabras que escribieron o leyeron",
   "adp_se_words_out": "Palabras que alejan el anuncio",
   "adp_se_fans": "Personas parecidas a los seguidores de estas cuentas",
-  "adp_se_events": "Eventos que siguen"
+  "adp_se_events": "Eventos que siguen",
+  "asv_s_copied": "Otra tienda usó esta foto primero.",
+  "asv_s_alike": "El nombre de esta tienda se parece al nombre de otra tienda."
  }
 }

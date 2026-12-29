@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Apa yang tampak, untuk orang yang tidak bisa melihat",
   "adp_files": "Foto atau video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Kata yang mereka tulis atau baca",
   "adp_se_words_out": "Kata yang menjauhkan iklan",
   "adp_se_fans": "Orang yang mirip pengikut akun ini",
-  "adp_se_events": "Acara yang mereka ikuti"
+  "adp_se_events": "Acara yang mereka ikuti",
+  "asv_s_copied": "Toko lain memakai foto ini lebih dulu.",
+  "asv_s_alike": "Nama toko ini mirip dengan nama toko lain."
  }
 }

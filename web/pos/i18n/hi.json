@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "अकादमी",
   "academy_hint": "छोटा पाठ उसी स्क्रीन के बगल में खुलता है जिसे वह सिखाता है।",
@@ -526,6 +526,8 @@
   "why_sync_retry": "कनेक्शन लौटा; पहले बिक्री और भुगतान भेजे गए, चित्र आखिर में।",
   "wrong_code": "गलत कोड",
   "wrong_pin": "गलत गुप्त अंक",
-  "your_total": "आपका कुल"
+  "your_total": "आपका कुल",
+  "ad_left": "बचे हुए दिन: {n}",
+  "ad_last": "आख़िरी दिन"
  }
 }

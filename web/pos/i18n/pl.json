@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Akademia",
   "academy_hint": "Krótki kurs otwiera się obok ekranu, którego dotyczy.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "Połączenie wróciło; sprzedaż i płatności wysłano najpierw, obrazy na końcu.",
   "wrong_code": "Błędny kod",
   "wrong_pin": "Błędny PIN",
-  "your_total": "Do zapłaty"
+  "your_total": "Do zapłaty",
+  "ad_left": "Pozostało dni: {n}",
+  "ad_last": "Ostatni dzień"
  }
 }

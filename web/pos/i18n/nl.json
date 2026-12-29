@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Een korte cursus opent naast het scherm dat hij uitlegt.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "De verbinding kwam terug; verkopen en betalingen gingen eerst, afbeeldingen als laatste.",
   "wrong_code": "Onjuiste code",
   "wrong_pin": "Onjuiste pincode",
-  "your_total": "Uw totaal"
+  "your_total": "Uw totaal",
+  "ad_left": "Dagen over: {n}",
+  "ad_last": "Laatste dag"
  }
 }

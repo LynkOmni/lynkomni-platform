@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "무엇이 보이는지, 볼 수 없는 분을 위해",
   "adp_files": "사진 또는 동영상",
@@ -510,6 +510,8 @@
   "adp_se_said": "쓰거나 읽은 단어",
   "adp_se_words_out": "광고를 멀리하게 하는 단어",
   "adp_se_fans": "이 계정들의 팔로워와 비슷한 사람",
-  "adp_se_events": "관심 있게 보는 행사"
+  "adp_se_events": "관심 있게 보는 행사",
+  "asv_s_copied": "다른 가게가 이 사진을 먼저 썼습니다.",
+  "asv_s_alike": "이 가게의 이름이 다른 가게의 이름과 비슷합니다."
  }
 }

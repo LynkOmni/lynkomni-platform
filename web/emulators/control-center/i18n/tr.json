@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Ne gösterdiği, göremeyenler için",
   "adp_files": "Fotoğraf veya video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Yazdıkları veya okudukları sözcükler",
   "adp_se_words_out": "Reklamı uzak tutan sözcükler",
   "adp_se_fans": "Bu hesapların takipçilerine benzeyen kişiler",
-  "adp_se_events": "Takip ettikleri etkinlikler"
+  "adp_se_events": "Takip ettikleri etkinlikler",
+  "asv_s_copied": "Bu fotoğrafı önce başka bir dükkân kullandı.",
+  "asv_s_alike": "Bu dükkânın adı başka bir dükkânın adına benziyor."
  }
 }

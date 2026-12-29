@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "O le mea o loʻo faʻaali, mo i latou e le vaʻai",
   "adp_files": "Ata po o le vitio",
@@ -510,6 +510,8 @@
   "adp_se_said": "Upu na latou tusia pe faitau",
   "adp_se_words_out": "Upu e taofia ai le faʻasalalauga",
   "adp_se_fans": "Tagata e pei o tagata mulimuli o nei teugatupe",
-  "adp_se_events": "Mea e tutupu latou te mulimuli ai"
+  "adp_se_events": "Mea e tutupu latou te mulimuli ai",
+  "asv_s_copied": "Na muamua faaaoga e se isi faleoloa lenei ata.",
+  "asv_s_alike": "E tai tutusa le igoa o lenei faleoloa ma le igoa o se isi faleoloa."
  }
 }

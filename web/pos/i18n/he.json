@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "אקדמיה",
   "academy_hint": "שיעור קצר נפתח ליד המסך שהוא מלמד.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "החיבור חזר; קודם נשלחו מכירות ותשלומים, התמונות בסוף.",
   "wrong_code": "קוד שגוי",
   "wrong_pin": "קוד אישי שגוי",
-  "your_total": "הסכום שלך"
+  "your_total": "הסכום שלך",
+  "ad_left": "ימים שנותרו: {n}",
+  "ad_last": "היום האחרון"
  }
 }

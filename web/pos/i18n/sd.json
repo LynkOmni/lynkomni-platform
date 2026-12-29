@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "اڪيڊمي",
   "academy_hint": "مختصر سبق ان اسڪرين جي ڀرسان کلي ٿو جيڪا اهو سيکاري ٿو.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "ڪنيڪشن موٽي آيو؛ پهريان وڪرا ۽ ادائگيون موڪليون ويون، تصويرون آخر ۾.",
   "wrong_code": "غلط ڪوڊ",
   "wrong_pin": "غلط ذاتي نمبر",
-  "your_total": "توهان جو ڪُل"
+  "your_total": "توهان جو ڪُل",
+  "ad_left": "باقي ڏينهن: {n}",
+  "ad_last": "آخري ڏينهن"
  }
 }

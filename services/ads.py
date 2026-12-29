@@ -231,6 +231,7 @@ class Ads:
                 continue
             if merchant_type in c.get("not_types", ()) or context in c.get("not_contexts", ()):
                 continue                                                               # kinds of shops and subjects the advertiser leaves out
+            if s.sales and s.sales.leaves(cid, m): continue
             if s.sales and not s.sales.serves(cid, now, pr["country"]):
                 continue
             if c["model"] != "month" and s._cost(c, s._valid(cid)) >= c["budget_minor"]:
@@ -243,7 +244,7 @@ class Ads:
                 best, best_score = c, score
         if best is None:
             return None
-        return {"campaign_id": best["id"], "surface": surface, "label": t(lang, "sponsored"), "text": best["creative"].get(lang) or best["creative"]["en"]}
+        return {"campaign_id": best["id"], "surface": surface, "label": t(lang, "sponsored"), "text": best["creative"].get(lang) or best["creative"]["en"], **(s.sales.left(best["id"], now) if s.sales else {})}
     def bundle(s, m, surfaces, lang="en", **kw):
         """Ads a device caches so it can show them offline (no network call while a screen draws). One per place."""
         return [a for sf in surfaces if (a := s.select(m, sf, lang=lang, **kw))]

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kursus ringkas dibuka di sebelah skrin yang diajarnya.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "Sambungan kembali; jualan dan bayaran dihantar dahulu, gambar terakhir.",
   "wrong_code": "Kod salah",
   "wrong_pin": "PIN salah",
-  "your_total": "Jumlah anda"
+  "your_total": "Jumlah anda",
+  "ad_left": "Baki hari: {n}",
+  "ad_last": "Hari terakhir"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Ce arată, pentru cei care nu pot vedea",
   "adp_files": "Fotografie sau video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Cuvinte pe care le-au scris sau citit",
   "adp_se_words_out": "Cuvinte care țin reclama departe",
   "adp_se_fans": "Persoane asemănătoare urmăritorilor acestor conturi",
-  "adp_se_events": "Evenimente pe care le urmăresc"
+  "adp_se_events": "Evenimente pe care le urmăresc",
+  "asv_s_copied": "Alt magazin a folosit primul această fotografie.",
+  "asv_s_alike": "Numele acestui magazin seamănă cu numele altui magazin."
  }
 }

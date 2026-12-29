@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -526,6 +526,8 @@
   "why_sync_retry": "网络已恢复；先发送了销售和付款，图片最后发送。",
   "wrong_code": "代码错误",
   "wrong_pin": "密码错误",
-  "your_total": "您的合计"
+  "your_total": "您的合计",
+  "ad_left": "剩余天数：{n}",
+  "ad_last": "最后一天"
  }
 }

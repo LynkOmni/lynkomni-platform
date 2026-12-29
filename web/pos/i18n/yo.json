@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Ilé-ẹ̀kọ́",
   "academy_hint": "Ẹ̀kọ́ kúkúrú kan ṣí lẹ́gbẹ̀ẹ́ ojú-ìwé tí ó ń kọ́ni.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "Ìsopọ̀ padà; a kọ́kọ́ fi títà àti ìsanwó ránṣẹ́, àwòrán ló kẹ́yìn.",
   "wrong_code": "Kóòdù kò tọ̀nà",
   "wrong_pin": "PIN kò tọ̀nà",
-  "your_total": "Àpapọ̀ yín"
+  "your_total": "Àpapọ̀ yín",
+  "ad_left": "Ọjọ́ tó kù: {n}",
+  "ad_last": "Ọjọ́ ìkẹyìn"
  }
 }

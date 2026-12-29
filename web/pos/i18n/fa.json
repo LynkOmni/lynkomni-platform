@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "آموزشگاه",
   "academy_hint": "یک درس کوتاه کنار صفحه‌ای که آموزش می‌دهد باز می‌شود.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "اتصال برگشت؛ نخست فروش‌ها و پرداخت‌ها و در آخر تصاویر ارسال شدند.",
   "wrong_code": "کد نادرست",
   "wrong_pin": "رمز نادرست",
-  "your_total": "جمع شما"
+  "your_total": "جمع شما",
+  "ad_left": "روزهای باقی‌مانده: {n}",
+  "ad_last": "آخرین روز"
  }
 }

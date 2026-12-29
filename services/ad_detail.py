@@ -86,7 +86,7 @@ class AdDetail:
     # ---- 222
     def left(self, i):
         """What the latest sales left before the ad was paid: [cents, sales] of this ad, else of all this business's ads, else None."""
-        c = self.x.camps[i]; rows = [o for o in reversed(list(self.x.orders.get(c["org"], {}).values())) if o["code"] and o.get("kind") != "call"]
+        c = self.x.camps[i]; rows = [o for o in reversed(list(self.x.orders.get(c["org"], {}).values())) if o["code"] and o.get("kind") not in ("call", "visit")]
         return D.margin([o for o in rows if o["code"].startswith(i + ".")]) or D.margin(rows)
 
     def follow(self, i):

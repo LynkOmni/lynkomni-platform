@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Abin da yake nunawa, ga waɗanda ba sa gani",
   "adp_files": "Hoto ko bidiyo",
@@ -510,6 +510,8 @@
   "adp_se_said": "Kalmomin da suka rubuta ko suka karanta",
   "adp_se_words_out": "Kalmomin da ke nisantar da talla",
   "adp_se_fans": "Mutane kamar mabiyan waɗannan asusu",
-  "adp_se_events": "Abubuwan da suke bi"
+  "adp_se_events": "Abubuwan da suke bi",
+  "asv_s_copied": "Wani shago ya fara amfani da wannan hoto.",
+  "asv_s_alike": "Sunan wannan shago ya yi kama da sunan wani shago."
  }
 }

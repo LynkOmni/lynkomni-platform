@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "画面内容,给看不见的人",
   "adp_files": "照片或视频",
@@ -510,6 +510,8 @@
   "adp_se_said": "他们写过或读过的词",
   "adp_se_words_out": "让广告避开的词",
   "adp_se_fans": "与这些账号的粉丝相似的人",
-  "adp_se_events": "他们关注的活动"
+  "adp_se_events": "他们关注的活动",
+  "asv_s_copied": "另一家店铺先用了这张照片。",
+  "asv_s_alike": "这家店铺的名称与另一家店铺的名称相似。"
  }
 }

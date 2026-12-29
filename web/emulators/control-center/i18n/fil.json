@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Ano ang makikita, para sa hindi nakakakita",
   "adp_files": "Larawan o video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Mga salitang isinulat o binasa nila",
   "adp_se_words_out": "Mga salitang naglalayo sa ad",
   "adp_se_fans": "Mga taong katulad ng mga follower ng mga account na ito",
-  "adp_se_events": "Mga event na sinusundan nila"
+  "adp_se_events": "Mga event na sinusundan nila",
+  "asv_s_copied": "Ibang tindahan ang unang gumamit ng larawang ito.",
+  "asv_s_alike": "Kahawig ng pangalan ng ibang tindahan ang pangalan ng tindahang ito."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "ئەکادیمیا",
   "academy_hint": "وانەیەکی کورت لە تەنیشت ئەو شاشەیەی کە فێری دەکات دەکرێتەوە.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "پەیوەندی گەڕایەوە؛ سەرەتا فرۆشتن و پارەدانەکان نێردران، وێنەکان لە کۆتاییدا.",
   "wrong_code": "کۆدی هەڵە",
   "wrong_pin": "ژمارەی نهێنی هەڵەیە",
-  "your_total": "کۆی گشتیت"
+  "your_total": "کۆی گشتیت",
+  "ad_left": "ڕۆژی ماوە: {n}",
+  "ad_last": "دوا ڕۆژ"
  }
 }

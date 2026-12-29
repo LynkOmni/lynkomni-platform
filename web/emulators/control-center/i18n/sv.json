@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Vad den visar, för den som inte kan se",
   "adp_files": "Foto eller video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Ord de skrev eller läste",
   "adp_se_words_out": "Ord som håller annonsen borta",
   "adp_se_fans": "Personer som liknar dessa kontons följare",
-  "adp_se_events": "Händelser de följer"
+  "adp_se_events": "Händelser de följer",
+  "asv_s_copied": "En annan butik använde den här bilden först.",
+  "asv_s_alike": "Butikens namn liknar en annan butiks namn."
  }
 }

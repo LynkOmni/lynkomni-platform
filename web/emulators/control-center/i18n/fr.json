@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Ce qu'on y voit, pour les personnes qui ne peuvent pas voir",
   "adp_files": "Photo ou vidéo",
@@ -510,6 +510,8 @@
   "adp_se_said": "Mots qu’ils ont écrits ou lus",
   "adp_se_words_out": "Mots qui écartent la publicité",
   "adp_se_fans": "Personnes semblables aux abonnés de ces comptes",
-  "adp_se_events": "Événements qu’ils suivent"
+  "adp_se_events": "Événements qu’ils suivent",
+  "asv_s_copied": "Une autre boutique a utilisé cette photo en premier.",
+  "asv_s_alike": "Le nom de cette boutique ressemble au nom d’une autre boutique."
  }
 }

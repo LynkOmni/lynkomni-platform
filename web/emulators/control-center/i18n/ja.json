@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "写っているもの(見えない方のため)",
   "adp_files": "写真または動画",
@@ -510,6 +510,8 @@
   "adp_se_said": "書いた言葉や読んだ言葉",
   "adp_se_words_out": "広告を遠ざける言葉",
   "adp_se_fans": "これらのアカウントのフォロワーに似た人",
-  "adp_se_events": "フォローしているイベント"
+  "adp_se_events": "フォローしているイベント",
+  "asv_s_copied": "別の店がこの写真を先に使いました。",
+  "asv_s_alike": "この店の名前は別の店の名前に似ています。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Inaonyesha nini, kwa wasioweza kuona",
   "adp_files": "Picha au video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Maneno waliyoandika au kusoma",
   "adp_se_words_out": "Maneno yanayozuia tangazo",
   "adp_se_fans": "Watu wanaofanana na wafuasi wa akaunti hizi",
-  "adp_se_events": "Matukio wanayofuatilia"
+  "adp_se_events": "Matukio wanayofuatilia",
+  "asv_s_copied": "Duka lingine lilitumia picha hii kwanza.",
+  "asv_s_alike": "Jina la duka hili linafanana na jina la duka lingine."
  }
 }

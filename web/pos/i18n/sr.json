@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "4db4d199478ec7b23008566d63abfe1178617650857fca62514214acbc94c3c4",
  "texts": {
   "academy": "Академија",
   "academy_hint": "Кратак курс се отвара поред екрана који објашњава.",
@@ -526,6 +526,8 @@
   "why_sync_retry": "Веза се вратила; продаје и плаћања послати су први, слике последње.",
   "wrong_code": "Погрешан код",
   "wrong_pin": "Погрешан ПИН",
-  "your_total": "Ваш укупни износ"
+  "your_total": "Ваш укупни износ",
+  "ad_left": "Преостало дана: {n}",
+  "ad_last": "Последњи дан"
  }
 }

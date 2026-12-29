@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "85597b3696aee364e6d65612ce2ff57e2f17f3d3998c912c7644cc5974337fb4",
+ "source_sha256": "bbee3e03aaf469a4f17fdabe4c0d7991849fd87a9de7cc9c4a7c8597c1577a50",
  "texts": {
   "adp_alt": "Ảnh cho thấy gì, dành cho người không nhìn được",
   "adp_files": "Ảnh hoặc video",
@@ -510,6 +510,8 @@
   "adp_se_said": "Từ họ đã viết hoặc đọc",
   "adp_se_words_out": "Từ khiến quảng cáo tránh xa",
   "adp_se_fans": "Người giống người theo dõi các tài khoản này",
-  "adp_se_events": "Sự kiện họ theo dõi"
+  "adp_se_events": "Sự kiện họ theo dõi",
+  "asv_s_copied": "Một cửa hàng khác đã dùng ảnh này trước.",
+  "asv_s_alike": "Tên cửa hàng này giống tên một cửa hàng khác."
  }
 }
