@@ -13,6 +13,7 @@ export interface MkListing {
   id: string; shop: string; name: string; text?: string; category: string; price: number; currency: string; live: boolean; in_stock: boolean; listed: number;
   ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; slug?: string; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
   /** One of an item's sizes, colours and the like (ts/src/marketchoice.ts): the same group for all of them, the name without the choice, and the choice itself. */ group?: string; title?: string; pick?: Record<string, string>; /** More pictures than the first one. */ pics?: readonly string[];
+  /** Prices for larger numbers, and every earlier price with the day it ended (ts/src/marketoffers.ts). */ steps?: readonly { from: number; price: number }[]; prices?: readonly (readonly number[])[];
   /** What it holds, by weight, how long it stays hot (ts/src/marketrules.ts); `open` and `rule`: what the cloud says of alcohol and pharmacy items now. */ facts?: MrFacts; open?: boolean; rule?: { no?: MrNo | null; delivery?: boolean; age?: number };
 }
 export interface MkFilters { group?: string; category?: string; way?: string; currency?: string; price_from?: number; price_to?: number; in_stock?: boolean; condition?: string; stars_from?: number; metres_to?: number }
@@ -155,10 +156,10 @@ export function mkDeliveryChoices(shop: MkShop, goods: number, metres: number | 
   return { choices: out, closed };
 }
 /** The full amount before paying, or null when a line or the way is not whole and clear. */
-export function mkTotals(lines: readonly { price: number; qty_milli: number }[], way: string, choice: MkChoice | null = null): { goods: number; delivery: number; total: number; cash: boolean } | null {
+export function mkTotals(lines: readonly { price: number; qty_milli: number; off?: number }[], way: string, choice: MkChoice | null = null): { goods: number; delivery: number; total: number; cash: boolean } | null {
   const w = (MARKET.ways as Record<string, { cash: boolean; fee: boolean }>)[way];
   if (!w || !lines.length || (choice !== null) !== w.fee || lines.some((x) => !mkWhole(x.price) || !mkWhole(x.qty_milli) || !x.qty_milli)) return null;
-  const goods = lines.reduce((s, x) => s + mkHalfUp(BigInt(x.price) * BigInt(x.qty_milli), 1000n), 0), delivery = choice?.buyer_pays ?? 0;
+  const goods = lines.reduce((s, x) => s + mkHalfUp(BigInt(x.price) * BigInt(x.qty_milli), 1000n) - (x.off ?? 0), 0), delivery = choice?.buyer_pays ?? 0;
   return { goods, delivery, total: goods + delivery, cash: w.cash };
 }
 

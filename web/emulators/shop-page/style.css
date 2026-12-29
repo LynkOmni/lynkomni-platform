@@ -113,3 +113,8 @@
 .mk-units { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; } .mk-units .mk-chip[aria-pressed="true"] { border-color: var(--brand-ink); color: var(--brand-ink); }
 .mk-table tr.on > * { background: var(--brand-subtle); color: var(--text-primary); font-weight: 700; }
 .mk-scroll { overflow-x: auto; max-inline-size: 100%; } .mk-table { border-collapse: collapse; inline-size: 100%; font-variant-numeric: tabular-nums; } .mk-table :is(th, td) { padding: 10px 12px; text-align: start; border-block-end: 1px solid var(--border-subtle); }
+/* offers, codes and prices for larger numbers */
+.mk-less { color: var(--status-success-text); font-weight: 700; } .mk-lname .mk-less { display: block; font-size: 14px; } .mk-deal { color: var(--brand-ink); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.mk-now { display: block; } .mk-big .mk-sub { display: block; font: 400 14px var(--font-body); margin-block-start: 4px; }
+.mk-deals ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .mk-deals li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow-wrap: anywhere; }
+.mk-save dd { color: var(--status-success-text); font-weight: 700; } .mk-codebox .mk-find { margin-block: 8px 0; }

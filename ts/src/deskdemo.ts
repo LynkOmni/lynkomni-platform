@@ -6,6 +6,8 @@ import type { MkCoachFacts, MkStep } from "./market.js";
 import { parseAmount } from "./enterprise.js";
 import { MarketDesk } from "./marketdesk.js";
 import { MKR, mrWeighed } from "./marketrules.js";
+import type { OdItem, OdOffer } from "./marketofferdesk.js";
+import type { MoLine } from "./marketoffers.js";
 import type { CwItem } from "./marketchoicedesk.js";
 import type { MsAsk, MsDesk, MsLook, MsOrder } from "./marketdesk.js";
 
@@ -31,7 +33,10 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
   const item = (i: number, seen: number | null, seenChange: number | null, n: number, ordersChange: number | null, reviews: number, stars: number | null, was: number | null = null, more: Partial<MkCoachFacts> = {}): MsDesk["items"][number] =>
     ({ name: g(i).name, seen, seenChange, orders: n, ordersChange, perHundred: seen === null ? null : Math.floor((2000 * n + seen) / (2 * seen)), money: n * g(i).price, currency, reviews, stars, price: g(i).price, priceWas: was, coach: mkCoach({ category: "pantry", in_stock: true, text: said.repeat(4), pictures: 3, ways: ["pickup", "delivery"], unit: true, seen, orders: n, ...more }) });
   const cost = g(5).price * 4, shirt: CwItem = { id: "c1", title: w.shirt, kinds: ["size", "colour"], chart: { measures: ["chest", "length"], rows: { S: [960, 680], M: [1020, 700], L: [1080, 720] } }, rows: ["S", "M", "L"].flatMap((size, i) => [w.blue, w.white].map((colour, j) => ({ id: `c1${i}${j}`, pick: { size, colour }, price: cost + (i === 2 ? Math.round(cost / 10) : 0), stock: i === 1 && j === 1 ? 0 : 4 + i + j, code: "" }))) };
-  return { orders, choices: { currency, items: [shirt] },
+  const items: OdItem[] = goods.slice(0, 8).map((x, i) => ({ id: `g${i}`, name: x.name, category: "pantry", price: x.price, listed: now - 90 * day, prices: [], ...(i === 4 ? { steps: [{ from: 10, price: x.price - Math.ceil(x.price / 10) }] } : {}) })), run = (of: Partial<OdOffer> & Pick<OdOffer, "id" | "kind">): OdOffer => ({ from: now - 4 * day, to: now + 3 * day, state: "on", orders: 0, given: 0, ...of });
+  const sold = orders.map((x) => x.lines.map((l): MoLine => [items.find((y) => y.name === l.name) ?? { id: l.name, category: "pantry", price: l.price }, l.qty * 1000]));
+  const offers: OdOffer[] = [run({ id: "f1", kind: "percent", bp: 2000, skus: ["g0"], orders: 6, given: 6 * Math.round(g(0).price / 5) }), run({ id: "f2", kind: "spend", least: g(5).price * 5, off: g(5).price, code: "WELCOME", once: true, orders: 2, given: 2 * g(5).price }), run({ id: "f3", kind: "n_pay", n: 3, pay: 2, skus: ["g3"], from: now - 20 * day, to: now - 6 * day, state: "over", orders: 9, given: 9 * g(3).price })];
+  return { orders, offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
     problems: [{ id: "p1", order: "LOORD-8126-4470-9931", kind: "damaged", want: "refund", text: said, items: [g(5).name], most: g(5).price, currency, step: "open", answerBy: now - 3 * hour + ask }, { id: "p2", order: "LOORD-2749-6085-1138", kind: "missing_items", want: "replace", text: "", items: [g(6).name], most: 2 * g(6).price, currency, step: "offered", answerBy: null }],
     returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: `${w.shirt} (M, ${w.blue})`, to: `${w.shirt} (L, ${w.blue})`, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],
     reviews: [{ id: "v1", item: g(0).name, stars: 5, text: "", answer: null, pictures: 1 }, { id: "v2", item: g(5).name, stars: 2, text: said, answer: null, pictures: 0 }],
@@ -59,6 +64,9 @@ export class DeskDemo {
     if (a.what === "brand_withdraw") { b.reports.find((r) => r.id === a.id)!.step = "withdrawn"; return; }
     if (a.what === "brand_add") { b.brands.push({ id: `br${++this.n}`, name: a.record.name.trim(), kind: a.record.kind, until: a.record.day, state: "waiting" }); B.told = { level: "success", text: o.t("mkb_checking") }; return; }
     if (a.what === "brand_report") { b.reports.unshift({ id: `rp${++this.n}`, name: a.address.split("/").pop()!.replace(/-LOLST-.*/i, "").replace(/-/g, " "), reason: a.reason, step: "asked" }); B.told = { level: "success", text: o.t("mkb_after", { n: o.num(72) }) }; return; }
+    if (a.what === "offer") { const L = d.offers.offers, ok = !a.offer.code || !L.some((x) => x.code === a.offer.code && x.state !== "over"); if (ok) L.unshift({ ...a.offer, id: `f${++this.n + 3}`, state: "on", orders: 0, given: 0 }); this.desk.F.done(o, ok); return; }
+    if (a.what === "offer_end") { const x = d.offers.offers.find((y) => y.id === a.id); if (x) { x.state = "over"; x.to = o.now; } return; }
+    if (a.what === "steps") { d.offers.items = d.offers.items.map((x) => (x.id === a.id ? { ...x, steps: a.steps } : x)); this.desk.F.done(o, true); return; }
     if (a.what === "choices") { const L = d.choices.items, i = L.findIndex((x) => x.id === a.item.id), item = { ...a.item, id: i < 0 ? `c${++this.n + 1}` : a.item.id, rows: a.item.rows.map((r) => ({ ...r, id: r.id || `cr${++this.n}` })) }; if (i < 0) L.push(item); else L[i] = item; this.desk.O.kept(o); return; }
     if (a.what === "order") {
       const x = d.orders.find((y) => y.id === a.id)!;

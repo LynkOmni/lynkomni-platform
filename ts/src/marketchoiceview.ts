@@ -20,7 +20,7 @@ export const cwhTitle = (x: MkListing): string => x.title ?? x.name;
 export function cwhPicturesHtml(x: MkListing, at: number, o: CwLook): string {
   const all = [x.pic, ...(x.pics ?? [])].filter((p): p is string => !!p), i = Math.min(Math.max(0, at), all.length - 1), { t, esc } = o; if (!all.length) return "";
   const say = (n: number): string => t("mk_v_pic", { n: o.num(n + 1) });
-  return `<div class="mk-large">${pictureHtml(all[i]!, `${x.name}, ${say(i)}`, "1 / 1")}</div>${all.length > 1 ? `<div class="mk-shots" role="group" aria-label="${esc(cwhTitle(x))}" data-order="fixed" data-why="most_used">${all.map((p, n) => `<button type="button" class="mk-shot" data-act="mk:shot:${n}" aria-pressed="${n === i}">${pictureHtml(p, say(n), "1 / 1")}</button>`).join("")}</div>` : ""}`;
+  return `<div class="mk-large">${pictureHtml(all[i]!, `${x.name}, ${say(i)}`, "1 / 1")}</div>${all.length > 1 ? `<div class="mk-shots" role="group" aria-label="${esc(cwhTitle(x))}" data-order="fixed" data-why="most_used">${all.map((p, n) => `<button type="button" class="mk-shot" data-act="mk:shot:${n}" aria-pressed="${n === i}" aria-label="${esc(say(n))}">${pictureHtml(p, say(n), "1 / 1")}</button>`).join("")}</div>` : ""}`;
 }
 /** What can be chosen: each value is a button that opens that choice, with its own price and stock. */
 export function cwhChooseHtml(x: MkListing, group: readonly MkListing[], o: CwLook): string {
