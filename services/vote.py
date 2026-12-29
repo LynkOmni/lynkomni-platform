@@ -41,6 +41,7 @@ def _fp(code):
 class Voting:
     def __init__(s, p, now=time.time, identity=None, seal=None, post=None, mirrors=None):
         s.p, s.now, db = p, now, p.c.store.db
+        s.paper = None                                           # paper ballots join here (services/vote_paper.py)
         s.identity, s.seal, s.post = identity or SandboxVoteIdentity(), seal or SandboxVoteSeal(), post or SandboxVotePost()
         s.mirrors = mirrors if mirrors is not None else [SandboxVoteMirror("sandbox-witness-a"), SandboxVoteMirror("sandbox-witness-b")]
         s.votes, s.voters, s.ballots, s.links = Table(db, "vote_votes"), Table(db, "vote_voters"), Table(db, "vote_ballots"), Table(db, "vote_links")
@@ -281,6 +282,8 @@ class Voting:
             return twin["code"]                                   # the device sends again what already arrived: the same receipt, counted once
         if twin:
             raise PermissionError("a copy of another ballot is never cast")
+        if voter["used"] == "paper":
+            raise PermissionError("already voted on paper")
         if voter["used"] and not v["rules"]["vote_again"] and voter["used"] != "proxy":
             raise PermissionError("already voted")
         if fp in s.spoilt:
@@ -371,6 +374,8 @@ class Voting:
     def close(s, m, vid):
         v = s._vote(m, vid)
         s._need(v, "open")
+        if s.paper:
+            s.paper.ready(vid)
         for k, _ in s.links.items():
             if k.startswith(vid + "|"):
                 s.links.pop(k)
@@ -503,6 +508,8 @@ class Voting:
         """The official result: signed and published; sealed only when the trust-service partner confirms."""
         v = s._vote(m, vid)
         s._need(v, "counted")
+        if s.paper:
+            s.paper.official(m, vid)
         cert = _sha({"vote": v["public_id"], "results": v["results"], "rules": _sha(v["rules"])})
         answer = s.seal.seal(vid, cert)
         v["state"] = "certified"
