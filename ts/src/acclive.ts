@@ -485,6 +485,10 @@ export class LiveBooks {
     return aclYes(id);
   }
   /** What is still owed on a bill (approved, not yet paid), with tax. */
+  /** What customers still have to pay, from the customers account itself: for a business that uses LynkAcc without LynkInv. */
+  openInvoices(): { id: string; customer: string; due: string; left: number; currency: string; held: "dispute" | null }[] {
+    return this.openItems("customers").items.filter((x) => x.open > 0).map((x) => ({ id: x.no || x.item, customer: x.party, due: x.due, left: x.open, currency: this.gl.entity.currency, held: x.disputed ? "dispute" as const : null }));
+  }
   /** What the business still has to pay its suppliers, from the suppliers account itself (so released retention, notes and advances count), and the bills that wait: held,
    *  because nobody has approved them yet or they are held back. */
   openBills(): { id: string; supplier: string; due: string; left: number; currency: string; held?: boolean }[] {

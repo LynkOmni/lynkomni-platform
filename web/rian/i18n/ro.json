@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Adaugă un fișier",
   "rn_agreed": "{n} încercări separate au dat același rezultat, una dintre ele atentă.",
@@ -223,6 +223,7 @@
   "rn_roles": "Roluri care o pot folosi",
   "rn_rq_all": "toți, toate, client, clienți, clienții, total, împreună, factură, facturi, facturile, bani, care, cine, ne, sunt",
   "rn_rq_bills": "furnizor, furnizori",
+  "rn_rq_cash": "numerar, bani, bancă, cont bancar, conturi bancare, sold",
   "rn_rq_costs": "cost, costuri, cheltuieli, cumpărat, achiziție",
   "rn_rq_did": "am, fost, noastre, trecut, zi, total, au",
   "rn_rq_due": "scadentă, scadent, scadența, termen",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "新增檔案",
   "rn_agreed": "{n} 次獨立計算結果一致，其中一次為仔細計算。",
@@ -223,6 +223,7 @@
   "rn_roles": "可以使用的角色",
   "rn_rq_all": "所有, 所有人, 大家, 客戶, 一共, 總共, 發票, 錢, 哪些, 誰, 我們",
   "rn_rq_bills": "供應商, 帳單",
+  "rn_rq_cash": "現金, 錢, 銀行, 餘額",
   "rn_rq_costs": "成本, 費用, 進價, 支出",
   "rn_rq_did": "了, 上, 那天, 一共",
   "rn_rq_due": "到期, 到期日, 截止",

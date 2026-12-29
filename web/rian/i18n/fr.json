@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Ajouter un fichier",
   "rn_agreed": "{n} essais séparés sont d'accord, dont un essai approfondi.",
@@ -223,6 +223,7 @@
   "rn_roles": "Rôles qui peuvent l'utiliser",
   "rn_rq_all": "tous, tout, monde, client, clients, total, ensemble, facture, factures, argent, quelles, qui, nous, ils, elles, sont",
   "rn_rq_bills": "fournisseur, fournisseurs",
+  "rn_rq_cash": "espèces, argent, banque, compte bancaire, comptes bancaires, solde",
   "rn_rq_costs": "coût, coûts, acheté, dépenses, achat",
   "rn_rq_did": "avons, nous, notre, nos, dernier, ce, jour, été, on, a",
   "rn_rq_due": "échéance, due, exigible",

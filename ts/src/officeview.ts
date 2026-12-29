@@ -92,7 +92,7 @@ import { XD_PAGES, XdView } from "./xcdesk.js";
 import { CO_PAGES, CoView } from "./coview.js";
 import { FC_PAGES, FcView } from "./forecastview.js";
 import { BD_PAGES, BdView } from "./boardview.js";
-import { CF_PAGES, CfView } from "./cashview.js";
+import { CF_PAGES, CfView } from "./cashview.js"; import { cfMoneyNow } from "./cashlive.js";
 import { TS_PAGES, TsView } from "./trsview.js";
 import { tsForecastFrom } from "./trslive.js";
 import { PT_PAGES, PtView } from "./partnerview.js";
@@ -347,8 +347,9 @@ export class OfficeView {
     const L = this.inv.L, S = this.sales.stock, today = this.c.today, out: RkRecords = {};
     if (L.invoices.some((i) => i.issued)) out.invoices = L.openAndPaid().map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: q.due, left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null, ...(q.paid !== null ? { paid: q.paid } : {}) }));
     const B = this.acc.books;
+    const cash = cfMoneyNow(B, today); if (cash.length) out.cash = cash.map((a) => ({ name: a.name ?? this.c.t(`of_acct_${a.code}`), amount: a.amount, currency: a.currency }));
     const owe = B.openBills(); if (owe.length || B.bills.length) out.bills = owe;
-    if (!out.invoices) { const own = B.openItems("customers").items.filter((x) => x.open > 0); if (own.length) out.invoices = own.map((x) => ({ id: x.no || x.item, customer: x.party, due: x.due, left: x.open, currency: B.gl.entity.currency, held: x.disputed ? "dispute" as const : null })); }   // LynkAcc used by itself, without LynkInv
+    if (!out.invoices) { const own = B.openInvoices(); if (own.length) out.invoices = own; }   // LynkAcc used by itself, without LynkInv
     if (B.entries.length) {
       const chart = B.chart(), parent = new Map(B.own.map((o) => [o.code, o.parent])), sales = new Map<string, number>(), costs = new Map<string, number>(), sold = new Set<string>(RIAN_TASKS.week_summary.sales_accounts), from = ivAddDays(today, -14), cur = B.gl.entity.currency;
       for (const e of B.entries) if (e.date >= from && e.date < today && e.kind !== "adj_year_end" && B.inLedger(e)) for (const [code, debit, credit] of e.lines) {

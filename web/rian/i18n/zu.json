@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Engeza ifayela",
   "rn_agreed": "Imizamo ehlukene engu-{n} iyavumelana, omunye wayo ngowokucophelela.",
@@ -223,6 +223,7 @@
   "rn_roles": "Izindima ezingayisebenzisa",
   "rn_rq_all": "wonke, bonke, umuntu, ikhasimende, amakhasimende, isamba, ndawonye, invoyisi, ama-invoyisi, imali, yimaphi, ubani",
   "rn_rq_bills": "umhlinzeki, abahlinzeki",
+  "rn_rq_cash": "ukheshi, imali, ibhange, i-akhawunti, ama-akhawunti, ibhalansi",
   "rn_rq_costs": "izindleko, indleko, kuthengiwe, ukuthenga",
   "rn_rq_did": "be, ngosuku, sonke, ngo, edlule",
   "rn_rq_due": "usuku lokugcina, lokukhokha, umnqamulajuqu",

@@ -8,6 +8,7 @@ import type { Icon, T } from "./shell.js";
 
 /** What a business hands in; a task whose records are missing is not offered as a card. Names stand where the records have identifiers. */
 export interface RkRecords {
+  /** What each bank account, the cash and the mobile money hold now, by the books. */ cash?: readonly { name: string; amount: number; currency: string }[];
   invoices?: readonly RtInvoice[]; /** Bills of suppliers; held: not approved yet, or held back. */ bills?: readonly { id: string; supplier: string; due: string; left: number; currency: string; held?: boolean }[]; items?: readonly (RtItem & { name: string })[]; sold?: readonly { item: string; day: string; quantity: number }[];
   sales?: readonly RtAmount[]; costs?: readonly RtAmount[]; bookings?: readonly RtBooking[]; rents?: readonly RtRent[]; prices?: readonly { id: string; name: string; currency: string; price: number; cost: number | null }[];
 }

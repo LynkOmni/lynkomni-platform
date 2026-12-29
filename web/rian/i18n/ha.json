@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Ƙara fayil",
   "rn_agreed": "Gwaji {n} da aka yi a ware sun yarda, ɗaya daga cikinsu na tsanaki.",
@@ -223,6 +223,7 @@
   "rn_roles": "Matsayin da za su iya amfani da ita",
   "rn_rq_all": "kowa, duka, abokin, abokan, ciniki, jimla, tare, daftari, lissafi, kuɗi, wane, wa, mu",
   "rn_rq_bills": "mai kawo kaya, masu samarwa",
+  "rn_rq_cash": "kuɗi, banki, asusun, ragowar",
   "rn_rq_costs": "kuɗin saye, kashe kuɗi, sayayya, an saya",
   "rn_rq_did": "mun, ranar, jimlar, nawa, wuce, muka",
   "rn_rq_due": "ranar biya, wa'adi, wa'adin",

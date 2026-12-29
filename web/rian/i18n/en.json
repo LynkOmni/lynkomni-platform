@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Add a file",
   "rn_agreed": "{n} separate tries agreed, one of them a careful one.",
@@ -223,6 +223,7 @@
   "rn_roles": "Roles that may use it",
   "rn_rq_all": "everyone, everybody, all, customer, customers, clients, total, together, invoice, invoices, money, which, who",
   "rn_rq_bills": "supplier, suppliers, vendor, vendors, bill, bills",
+  "rn_rq_cash": "cash, money, bank, account, accounts, balance, balances",
   "rn_rq_costs": "cost, costs, bought, expenses, purchase",
   "rn_rq_did": "did, on, was, were, our, last",
   "rn_rq_due": "due, deadline",

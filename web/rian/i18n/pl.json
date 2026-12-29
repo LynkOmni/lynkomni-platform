@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Dodaj plik",
   "rn_agreed": "Liczba zgodnych osobnych prób: {n}, w tym jedna dokładna.",
@@ -223,6 +223,7 @@
   "rn_roles": "Role, które mogą go używać",
   "rn_rq_all": "wszyscy, klient, klienci, łącznie, razem, suma, faktura, faktury, pieniądze, które, kto, nam, są",
   "rn_rq_bills": "dostawca, dostawcy",
+  "rn_rq_cash": "gotówka, pieniądze, bank, saldo",
   "rn_rq_costs": "koszt, koszty, wydatki, zakup, kupiono",
   "rn_rq_did": "był, była, były, nasza, zeszły, dzień, łącznie, wynosił",
   "rn_rq_due": "termin, płatności, płatna",

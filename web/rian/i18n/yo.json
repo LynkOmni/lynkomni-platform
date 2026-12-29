@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Fi fáìlì kún un",
   "rn_agreed": "Ìgbìyànjú ọ̀tọ̀ọ̀tọ̀ {n} gbà, ọ̀kan nínú wọn jẹ́ ti ìṣọ́ra.",
@@ -223,6 +223,7 @@
   "rn_roles": "Àwọn ipa tó lè lò ó",
   "rn_rq_all": "gbogbo, ènìyàn, oníbàárà, àwọn, àpapọ̀, lápapọ̀, ìwé, owó, èwo, ta, wa",
   "rn_rq_bills": "olùpèsè",
+  "rn_rq_cash": "owó, báńkì, àkáǹtì báǹkì, ìyókù",
   "rn_rq_costs": "ìnáwó, owó ìrajà, rírà",
   "rn_rq_did": "wa, ọjọ́, tó, kọjá, gbogbo, lápapọ̀",
   "rn_rq_due": "ọjọ́ ìsanwó, ìdópin, gbèdéke",

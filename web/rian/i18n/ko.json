@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "파일 추가",
   "rn_agreed": "독립된 계산 {n}회가 일치했으며, 그중 하나는 꼼꼼한 계산입니다.",
@@ -223,6 +223,7 @@
   "rn_roles": "사용할 수 있는 역할",
   "rn_rq_all": "모두, 모든, 고객, 고객들, 총, 합계, 전체, 청구서, 송장, 돈, 어떤, 누가, 우리",
   "rn_rq_bills": "공급업체",
+  "rn_rq_cash": "현금, 돈, 은행, 계좌, 잔액",
   "rn_rq_costs": "원가, 비용, 지출, 매입",
   "rn_rq_did": "했나요, 이었나요, 지난, 우리, 총",
   "rn_rq_due": "기한, 납기, 만기",

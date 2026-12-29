@@ -244,6 +244,24 @@ def bills_asked(question, w, today, names=()):
     return {"who": who, "from": span["from"], "to": span["to"], "late": any(like(x, late) for x in said)}
 
 
+def cash_asked(question, w, today):
+    """"How much money do we have?", "What is in the bank today?", "bank balance": True, or False. Only the present: what stood there at another time goes to the chat, and any
+    word that says something else ("sales", "customers", "we owe")."""
+    said = _plain(question)[1]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    if any(_run(said, Z.words(x)) for x in w["rn_rq_not"].split(", ")):
+        return False
+    small = of("small", "did")
+    cash = [y for y in of("cash") if y not in small]
+    ok = {x for x in said if like(x, small + cash)}
+    r = _asked(question, w, today)
+    if r and (r["what"] or r["when"] != "today"):
+        return False
+    beside = P._beside(said, ok)
+    return any(like(x, cash) for x in said) and all(x in ok or x in beside or len(x) < 2 and not Z._number(x) for x in (r["left"] if r else said))
+
+
 _UNITS = {"yesterday": "day", "today": "day", "this_week": "week", "last_week": "week", "this_month": "month", "last_month": "month"}
 
 

@@ -400,6 +400,7 @@
  "rn_ow_total": "Owed to you",
  "rn_ow_held": "Waiting for approval: {n}",
  "rn_ow_bills": "Owed to suppliers",
+ "rn_rq_cash": "cash, money, bank, account, accounts, balance, balances",
  "rn_rq_bills": "supplier, suppliers, vendor, vendors, bill, bills",
  "rn_ow_paid": "Paid",
  "rn_rq_paid": "paid, pay, pays, settled",

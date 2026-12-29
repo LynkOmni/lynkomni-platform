@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -223,6 +223,7 @@
   "rn_roles": "Rollen die hem mogen gebruiken",
   "rn_rq_all": "iedereen, alle, klant, klanten, totaal, samen, factuur, facturen, geld, welke, wie, ons, zijn",
   "rn_rq_bills": "leverancier, leveranciers",
+  "rn_rq_cash": "contant, rekening, geld, bank, saldo",
   "rn_rq_costs": "kosten, uitgaven, gekocht, inkoop",
   "rn_rq_did": "was, waren, onze, afgelopen, vorige, dag, werd",
   "rn_rq_due": "vervalt, vervaldag, vervaldatum",

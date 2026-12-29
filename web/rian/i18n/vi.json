@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -223,6 +223,7 @@
   "rn_roles": "Các vai trò được dùng",
   "rn_rq_all": "tất cả, mọi người, khách hàng, tổng, cộng, hóa đơn, tiền, nào, ai, chúng ta",
   "rn_rq_bills": "nhà cung cấp",
+  "rn_rq_cash": "tiền, ngân hàng, tài khoản, số dư",
   "rn_rq_costs": "chi phí, giá vốn, giá nhập, tiền mua",
   "rn_rq_did": "đã, được, ngày, vừa, rồi, tổng",
   "rn_rq_due": "đến hạn, thời hạn",

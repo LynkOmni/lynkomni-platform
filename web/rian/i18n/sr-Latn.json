@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljan.",
@@ -223,6 +223,7 @@
   "rn_roles": "Uloge koje smeju da ga koriste",
   "rn_rq_all": "svi, kupac, kupci, ukupno, zajedno, račun, računi, fakture, novac, koji, koje, ko, nam, su",
   "rn_rq_bills": "dobavljač, dobavljači",
+  "rn_rq_cash": "gotovina, novac, banka, stanje",
   "rn_rq_costs": "trošak, troškovi, nabavna, kupljeno, nabavka",
   "rn_rq_did": "smo, bilo, bila, naša, prošli, dan, ukupno",
   "rn_rq_due": "dospeva, rok, dospeće",

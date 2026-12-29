@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Tambah fail",
   "rn_agreed": "{n} percubaan berasingan bersetuju, satu daripadanya percubaan teliti.",
@@ -223,6 +223,7 @@
   "rn_roles": "Peranan yang boleh menggunakannya",
   "rn_rq_all": "semua, pelanggan, jumlah, bersama, invois, wang, mana, siapa",
   "rn_rq_bills": "pembekal, bil",
+  "rn_rq_cash": "tunai, wang, bank, akaun, baki",
   "rn_rq_costs": "kos, perbelanjaan, belian, dibeli",
   "rn_rq_did": "hari, lalu, ialah, jumlah, pada, telah",
   "rn_rq_due": "tarikh akhir, perlu dibayar",

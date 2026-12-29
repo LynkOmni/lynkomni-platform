@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Datei hinzufügen",
   "rn_agreed": "{n} getrennte Versuche stimmen überein, einer davon ein gründlicher.",
@@ -223,6 +223,7 @@
   "rn_roles": "Rollen, die ihn nutzen dürfen",
   "rn_rq_all": "alle, Kunde, Kunden, insgesamt, gesamt, zusammen, Rechnung, Rechnungen, Geld, welche, wer, uns, sind",
   "rn_rq_bills": "lieferant, lieferanten",
+  "rn_rq_cash": "bargeld, geld, konto, bank, saldo",
   "rn_rq_costs": "Kosten, gekauft, Ausgaben, Einkauf",
   "rn_rq_did": "am, war, waren, unser, unsere, letzten, wurde, wurden, an, welchen, welche",
   "rn_rq_due": "fällig, fälligkeit, zahlbar",

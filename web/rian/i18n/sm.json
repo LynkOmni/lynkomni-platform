@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "5f805ef5a642931e18e179b58d748f1573460fa2ca6f62567294419ccd6ee496",
+ "source_sha256": "6aee215a944b10881ed6f0fe22071288261f92d33a4b311452a3d78e1fbfd572",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -223,6 +223,7 @@
   "rn_roles": "Matafaioi e mafai ona faaaogāina",
   "rn_rq_all": "tagata uma, faʻatau, aofaʻi, faʻatasi, pili, tupe, fea, ai, matou",
   "rn_rq_bills": "sapalai",
+  "rn_rq_cash": "tupe, faletupe, teugatupe, paleni",
   "rn_rq_costs": "tau o le faʻatau, tupe alu, faʻatauina",
   "rn_rq_did": "na, aso, sa, uma, ananafi",
   "rn_rq_due": "aso e tatau ai, tatau ona totogi",
