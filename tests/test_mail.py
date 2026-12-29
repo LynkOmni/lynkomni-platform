@@ -1,0 +1,81 @@
+"""EMAIL (owner locked 2026-12-27): the mail engine in mail/ that makes two apps. The engine's own tests are in
+mail/test; here its register is held to the plan, its folder is kept apart, and private lists stay out."""
+import json
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIL = os.path.join(ROOT, "mail")
+
+
+def read(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+        return f.read()
+
+
+def code(*dirs):
+    for top in dirs:
+        for d, sub, names in os.walk(os.path.join(MAIL, top)):
+            for n in names:
+                if n.endswith(".ts"):
+                    yield os.path.join(d, n)
+
+
+class Plan(unittest.TestCase):
+    P = json.loads(read("mail", "plan.v1.json"))
+
+    def test_the_plan_holds_every_function_and_tier_the_owner_locked(self):
+        f = self.P["functions"]
+        self.assertEqual(len(f), 164)
+        self.assertEqual([sum(1 for x in f if x["tiers"][i] is not False) for i in range(4)], [84, 123, 152, 164])
+        self.assertEqual(len({x["id"] for x in f}), 164)
+        self.assertTrue(all(x["step"] in (1, 2, 3) and x["state"] in ("to_build", "part", "engine", "built") for x in f))
+        self.assertTrue(all(x["tiers"][3] is not False for x in f), "Max has everything")
+
+    def test_safety_is_never_sold(self):
+        f = {x["id"]: x["tiers"] for x in self.P["functions"]}
+        for k in ("spam_and_virus_checks", "fake_sender_check", "money_guard", "two_step_sign_in", "getting_back_in", "tracker_blocking", "no_ads", "take_your_data"):
+            self.assertIs(f[k][0], True, k)
+
+    def test_limits_never_go_down_with_a_higher_tier(self):
+        for k, v in self.P["limits"].items():
+            n = [float("inf") if x is None else x for x in v]
+            self.assertEqual(n, sorted(n), k)
+
+
+class Apart(unittest.TestCase):
+    def test_the_engine_needs_nothing_else_of_lynkomni(self):
+        """Our mail must work while the rest of LynkOmni is switched off, so mail/ never brings in code from outside itself, and the engine never knows which machine it runs on.
+        One rule is shared as source and built in: LynkOmni's password rule, which is plain arithmetic on words and calls nothing."""
+        shared = {os.path.join("hosts", "rule.ts"): "../../ts/src/waysin.js"}
+        for p in code("src", "apps", "hosts"):
+            here = os.path.relpath(p, MAIL)
+            with open(p, encoding="utf-8") as f:
+                src = f.read()
+            for m in re.findall(r'(?:from|import)\s+"([^"]+)"', src):
+                if m.startswith("node:"):
+                    self.assertTrue(here.startswith("hosts" + os.sep + "node"), f"{here}: {m}")
+                    continue
+                if shared.get(here) == m:
+                    continue
+                self.assertTrue(m.startswith("."), f"{here}: {m}")
+                to = os.path.normpath(os.path.join(os.path.dirname(p), m))
+                self.assertTrue(to.startswith(MAIL + os.sep), f"{here}: {m}")
+                if here.startswith("src" + os.sep):
+                    self.assertTrue(to.startswith(os.path.join(MAIL, "src")), f"the engine never knows its apps or hosts: {here}: {m}")
+
+    def test_the_shared_rule_calls_nothing(self):
+        for f in ("waysin.ts",):
+            self.assertIsNone(re.search(r"\bfetch\(|XMLHttpRequest|WebSocket|EventSource", read("ts", "src", f)), f)
+
+    def test_private_lists_stay_out_of_the_repository(self):
+        """Who has which mailbox and who forwards to whom is each company's own: it is never kept with the code."""
+        self.assertIn("mail/private/", read(".gitignore").splitlines())
+        for p in code("src", "hosts", "test"):
+            with open(p, encoding="utf-8") as f:
+                self.assertIsNone(re.search(r"@[a-z0-9.-]*omni\.com|@[a-z0-9.-]*shi\.com", f.read()), p)
+
+
+if __name__ == "__main__":
+    unittest.main()

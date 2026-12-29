@@ -24,7 +24,7 @@ const PV_LINE: Readonly<Record<string, string>> = { joined: "pp_l_joined", left:
 const pvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export class PeopleView {
-  open = ""; draft = ""; /** A new card was put in: the host shows the newest of the chat once. */ jump = false; note: { ok: boolean; text: string } | null = null; me: PhDevice | null = null; private others: PhDevice[] = []; private f: Record<string, string> = {}; private starting = false; private listed = true; private sheet: "" | "safety" | "report" | "do" = ""; private asking = ""; private doorNow: PkDoor | null = null; private digits = ""; private picked = new Set<string>(); private busy: Promise<unknown> = Promise.resolve(); /** taps still being carried out: told to screen readers, and what the page is still changing */ private working = 0;
+  open = ""; draft = ""; /** A new card was put in: the host shows the newest of the chat once. */ jump = false; note: { ok: boolean; text: string } | null = null; me: PhDevice | null = null; private others: PhDevice[] = []; private f: Record<string, string> = {}; private starting = false; private listed = true; private sheet: "" | "safety" | "report" | "do" = ""; private asking = ""; private form = 0; private doorNow: PkDoor | null = null; private digits = ""; private picked = new Set<string>(); private busy: Promise<unknown> = Promise.resolve(); /** taps still being carried out: told to screen readers, and what the page is still changing */ private working = 0;
   constructor(private c: PvLook, readonly post = new PhPost()) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private btn(act: string, word: string, cls = "secondary", v?: Record<string, string>): string { return `<button type="button" class="${cls}" data-act="${pvEsc(this.c.prefix + act)}"><span>${pvEsc(this.t(word, v))}</span></button>`; }
@@ -102,8 +102,8 @@ export class PeopleView {
       case "safety": return c ? this.run(async (m) => { this.digits = await m.safety(c.id); this.sheet = "safety"; }) : true;
       case "report": this.sheet = "report"; this.picked.clear(); return true;
       case "shut": this.sheet = ""; return true;
-      case "do": this.sheet = "do"; for (const x of ["kind", "what", "amount", "give", "code", "day"]) delete this.f[x]; return true;
-      case "make": return c ? this.run((m) => this.make(m, c)) : true;
+      case "do": this.sheet = "do"; this.form++; for (const x of ["kind", "what", "amount", "give", "code", "day"]) delete this.f[x]; return true;
+      case "make": { const f = { ...this.f }, form = this.form; return c ? this.run((m) => this.make(m, c, f, form)) : true; }
       case "pay": this.asking = v; return true;
       case "paynow": return c ? this.run((m) => m.payPart(c.id, v, this.door())) : true;
       case "cash": case "again": case "item": case "close": case "place": case "bill": case "in": case "out": case "book": case "stop": return c ? this.run((m) => this.deed(m, c, k, rest[0] ?? "", rest.slice(1).join(":"))) : true;
@@ -117,10 +117,11 @@ export class PeopleView {
       default: return true;
     }
   }
-  private async make(m: PhDevice, c: PhChat): Promise<PhRes> {
-    const k = (this.f["kind"] ?? "split") as TgrKind, what = this.f["what"] ?? "", currency = this.c.currency(), total = k === "split" || k === "money" ? this.c.parse(this.f["amount"] ?? "") : 0; if (!what.trim()) return { ok: false, why: "what" }; if (total === null) return { ok: false, why: "amount" }; const all = m.everyone(c), others = all.filter((w) => w !== m.user);
-    const r = k === "split" ? await m.put(c.id, { kind: k, what, currency, total, shares: tgrEven(total, all) ?? {} }) : k === "money" ? await m.sendMoney(c.id, { what, currency, total, to: this.f["give"] ?? others[0] ?? "" }, this.door()) : k === "order" ? await m.put(c.id, { kind: k, what, currency }) : k === "parcel" ? await m.put(c.id, { kind: k, what, ref: (this.f["code"] ?? "").trim() }) : await m.put(c.id, { kind: k, what, currency, ...(this.f["day"]?.trim() ? { day: this.f["day"]!.trim() } : {}) });
-    if (r.ok) { this.sheet = ""; this.jump = true; } return r;
+  /** f: what the form held when Send was pressed; a form opened meanwhile is neither read nor closed. */
+  private async make(m: PhDevice, c: PhChat, f: Readonly<Record<string, string>>, form: number): Promise<PhRes> {
+    const k = (f["kind"] ?? "split") as TgrKind, what = f["what"] ?? "", currency = this.c.currency(), total = k === "split" || k === "money" ? this.c.parse(f["amount"] ?? "") : 0; if (!what.trim()) return { ok: false, why: "what" }; if (total === null) return { ok: false, why: "amount" }; const all = m.everyone(c), others = all.filter((w) => w !== m.user);
+    const r = k === "split" ? await m.put(c.id, { kind: k, what, currency, total, shares: tgrEven(total, all) ?? {} }) : k === "money" ? await m.sendMoney(c.id, { what, currency, total, to: f["give"] ?? others[0] ?? "" }, this.door()) : k === "order" ? await m.put(c.id, { kind: k, what, currency }) : k === "parcel" ? await m.put(c.id, { kind: k, what, ref: (f["code"] ?? "").trim() }) : await m.put(c.id, { kind: k, what, currency, ...(f["day"]?.trim() ? { day: f["day"]!.trim() } : {}) });
+    if (r.ok) { if (form === this.form) this.sheet = ""; this.jump = true; } return r;
   }
   private async deed(m: PhDevice, c: PhChat, k: string, id: string, who: string): Promise<PhRes> {
     const v = this.seen(c, id), door = this.door(), go = (d: TgrDo): Promise<PhRes> => m.doOn(c.id, id, d, door); if (!v) return { ok: false, why: "nothing" };

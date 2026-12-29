@@ -1,0 +1,13 @@
+import { b64url, type Proof } from "../src/passkey.js";
+import { utf8 } from "../src/bytes.js";
+
+/** A pretend phone: it makes a passkey and signs with it, as the real standard asks. */
+const enc = (n: number, major: number): number[] => (n < 24 ? [major << 5 | n] : n < 256 ? [major << 5 | 24, n] : [major << 5 | 25, n >> 8, n & 255]), bytes = (b: Uint8Array): number[] => [...enc(b.length, 2), ...b], text = (t: string): number[] => [...enc(t.length, 3), ...utf8(t)];
+export class Phone {
+  constructor(private home: string) {}
+  id = crypto.getRandomValues(new Uint8Array(16)); count = 0; keys!: CryptoKeyPair;
+  async auth(flags: number, extra: number[] = [], site = this.home): Promise<Uint8Array> { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(new URL(site).hostname) as Uint8Array<ArrayBuffer>)); return Uint8Array.from([...h, flags, 0, 0, this.count >> 8, this.count & 255, ...extra]); }
+  said = (type: string, challenge: string, site = this.home): Uint8Array => utf8(JSON.stringify({ type, challenge, origin: site, crossOrigin: false }));
+  async make(challenge: string): Promise<{ id: string; clientData: string; attestation: string }> { this.keys = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]) as CryptoKeyPair; const raw = new Uint8Array(await crypto.subtle.exportKey("raw", this.keys.publicKey) as ArrayBuffer), cose = [0xa5, 1, 2, 3, 0x26, 0x20, 1, 0x21, ...bytes(raw.slice(1, 33)), 0x22, ...bytes(raw.slice(33))], auth = await this.auth(0x45, [...new Array<number>(16).fill(0), 0, 16, ...this.id, ...cose]); return { id: b64url(this.id), clientData: b64url(this.said("webauthn.create", challenge)), attestation: b64url(Uint8Array.from([0xa3, ...text("fmt"), ...text("none"), ...text("attStmt"), 0xa0, ...text("authData"), ...bytes(auth)])) }; }
+  async sign(challenge: string, o: { flags?: number; site?: string; still?: boolean } = {}): Promise<Proof> { if (!o.still) this.count++; const auth = await this.auth(o.flags ?? 5, [], o.site), c = this.said("webauthn.get", challenge, o.site), h = new Uint8Array(await crypto.subtle.digest("SHA-256", c as Uint8Array<ArrayBuffer>)), sig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, this.keys.privateKey, Uint8Array.from([...auth, ...h]))), n = (b: Uint8Array): number[] => { let x = [...b]; while (x.length > 1 && x[0] === 0 && x[1]! < 128) x = x.slice(1); if (x[0]! > 127) x = [0, ...x]; return [2, x.length, ...x]; }, body = [...n(sig.slice(0, 32)), ...n(sig.slice(32))]; return { id: b64url(this.id), clientData: b64url(c), auth: b64url(auth), sign: b64url(Uint8Array.from([0x30, body.length, ...body])) }; }
+}

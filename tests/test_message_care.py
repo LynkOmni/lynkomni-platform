@@ -7,7 +7,7 @@ from services.platform import Platform
 T, DAY = 1_800_000_000, 86400
 
 
-def report(number, domain="mail.lynkomni.com", rows=((900, "pass", "fail", "192.0.2.1"),), until=T, who="Sample Mail"):
+def report(number, domain="notify.lynkomni.com", rows=((900, "pass", "fail", "192.0.2.1"),), until=T, who="Sample Mail"):
     body = "".join(f"<record><row><source_ip>{ip}</source_ip><count>{n}</count><policy_evaluated><disposition>none</disposition><dkim>{d}</dkim><spf>{s}</spf></policy_evaluated></row></record>" for n, d, s, ip in rows)
     return f"<?xml version=\"1.0\"?><feedback><report_metadata><org_name>{who}</org_name><report_id>{number}</report_id><date_range><begin>{until - DAY}</begin><end>{until}</end></date_range></report_metadata><policy_published><domain>{domain}</domain></policy_published>{body}</feedback>".encode()
 
@@ -49,7 +49,7 @@ class Care(unittest.TestCase):
         z = io.BytesIO()
         with zipfile.ZipFile(z, "w") as f: f.writestr("r.xml", report("2", rows=((70, "pass", "pass", "192.0.2.1"), (30, "fail", "fail", "198.51.100.9"))))
         self.c.reports.files = [report("1"), report("1"), gzip.compress(report("1")), z.getvalue(), b"hello"]
-        r = self.c.read(T); self.assertEqual(r["unread"], 1); self.assertEqual(r["alerts"], [{"domain": "mail.lynkomni.com", "what": "mail_proof", "over": False, "messages": 1000, "passed": 970}])         # 30 of 1,000 is 3%, above 2%
+        r = self.c.read(T); self.assertEqual(r["unread"], 1); self.assertEqual(r["alerts"], [{"domain": "notify.lynkomni.com", "what": "mail_proof", "over": False, "messages": 1000, "passed": 970}])         # 30 of 1,000 is 3%, above 2%
         self.assertIsNone(self.c.read(T + 60), "said once"); self.c.reports.files = [report("3", rows=((1000, "fail", "pass", "192.0.2.1"),), until=T + DAY)]
         self.assertEqual([(x["what"], x["over"]) for x in self.c.read(T + DAY)["alerts"]], [("mail_proof", True)])                                                     # 30 of 2,000 is 1.5%
         self.assertEqual([(x["what"], x["over"]) for x in self.c.read(T + 5 * DAY)["alerts"]], [("mail_silent", False)]); self.c.reports.said["news.lynkomni.com"] = "low"
