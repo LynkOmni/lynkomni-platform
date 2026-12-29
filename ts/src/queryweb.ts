@@ -95,7 +95,7 @@ export function qyPageList(xml: string): QyPageList {
 }
 
 // ---- one page's parts
-export interface QyTag { name: string; attrs: Record<string, string>; text: string; at: number; head: boolean; deep: number; label?: string; /** Stands inside a drawing, or inside a label. */ svg?: boolean; labelled?: boolean; /** What a table or a video holds: a heading cell, a text track. */ holds?: Set<string> }
+export interface QyTag { /** Where on the page it stands: in its own text when empty. */ zone?: "menu" | "foot" | "side"; name: string; attrs: Record<string, string>; text: string; at: number; head: boolean; deep: number; label?: string; /** Stands inside a drawing, or inside a label. */ svg?: boolean; labelled?: boolean; /** What a table or a video holds: a heading cell, a text track. */ holds?: Set<string> }
 export interface QyParts { /** How often a sentence ends in the page's own text. */ ends: number; tags: QyTag[]; words: string[]; /** The words of the page itself: without its menus, its head, its foot and what stands beside. */ core: string[]; text: string; css: number; js: number; data: string[]; deep: number; doctype: boolean; headBroken: boolean; bytes: number }
 const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
@@ -103,6 +103,7 @@ const QY_KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "butt
 const QW_ROLES = new Set(["navigation", "contentinfo", "banner", "complementary", "search"]);
 /** What stands around a page and is the same on every page of a website. The head of an article or of the main part belongs to the page. */
 const qwAround = (t: QyTag, inside: boolean): boolean => t.name === "nav" || t.name === "aside" || t.name === "footer" || (t.name === "header" && !inside) || QW_ROLES.has((t.attrs["role"] ?? "").toLowerCase());
+const qwZone = (t: QyTag): "menu" | "foot" | "side" => { const r = (t.attrs["role"] ?? "").toLowerCase(); return t.name === "footer" || r === "contentinfo" ? "foot" : t.name === "aside" || r === "complementary" ? "side" : "menu"; };
 const qwSplit = (s: string): string[] => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 const qySpace = (c: number): boolean => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
@@ -148,7 +149,7 @@ export function qyParts(html: string): QyParts {
     if (name === "head") head = true;
     if (name === "body") { head = false; headDone = true; }
     if (head && !QY_HEAD.has(name) && name !== "head") { out.headBroken = true; head = false; headDone = true; }
-    const tag: QyTag = { name, attrs, text: "", at: lt, head: head || (!headDone && QY_HEAD.has(name)), deep: stack.length };
+    const tag: QyTag = { ...(around && outer.size ? { zone: qwZone([...outer][0]!) } : {}), name, attrs, text: "", at: lt, head: head || (!headDone && QY_HEAD.has(name)), deep: stack.length };
     if (open.get("svg")) tag.svg = true; if (open.get("label")) tag.labelled = true;
     if (name === "th" || name === "track") for (let k = stack.length - 1; k >= 0; k--) { const b = stack[k]!; if (b.holds?.has(name)) break; if (b.name === "table" || b.name === "video") (b.holds ??= new Set()).add(name); }
     out.tags.push(tag); if (stack.length > out.deep) out.deep = stack.length;

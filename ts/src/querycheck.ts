@@ -13,7 +13,7 @@ export interface QyRead {
   files?: Record<string, { status: number; bytes: number }>;
 }
 export interface QyPage { address: string; facts: QyFacts; title: string; desc: string; h1: string; words: string[]; mark: string; main: string | null; own: string[]; hl: { lang: string; address: string }[]; hidden: boolean; status: number; hops: number; data: { type: string; missing: string[] }[]; lang: string; /** What the page asks to be shown when somebody shares it: title, text, address of the picture. */ share?: [title: string, text: string, picture: string]; /** Phone numbers and email addresses people can tap on this page, each once and in one form. */ reach?: string[]; /** What the page brings along or leads to: other websites, pictures, scripts and styles. The service looks at each once for the whole website. */ uses?: QyUses }
-export interface QyUses { html: number; out: string[]; pic: string[]; js: string[]; css: string[] }
+export interface QyUses { html: number; out: string[]; pic: string[]; js: string[]; css: string[]; /** Links to pages: where to, their words, and where on the page they stand (empty: in its own text); those of the own text first. */ links?: [to: string, words: string, zone: string][] }
 export interface QyFinding { id: string; group: string; level: QyLevel; page: string; count: number; type?: string; part?: string }
 
 const QY_LANG = /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?$/i;
@@ -129,7 +129,8 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
   Object.assign(f, { ms_first: r.ms, bytes_html: p.bytes, css_n: css.length, js_n: js.length, bytes_js: known(jsB), bytes_css: known(cssB), bytes_total: known(p.bytes + jsB + cssB + im.reduce((s, t) => s + size(src(t)), 0)), js_blocking: js.filter((t) => t.head && !("async" in t.attrs) && !("defer" in t.attrs) && t.attrs["type"] !== "module").length, not_compressed: qyYes(p.bytes > 1_400 && !/gzip|br|zstd|deflate/i.test(H["content-encoding"] ?? "")), no_cache: qyYes(!H["cache-control"] && !H["expires"]), inline_css: p.css, inline_js: p.js, dom_n: p.tags.length, dom_deep: p.deep,
     font_n: rel("preload").filter((t) => t.attrs["as"] === "font").length, js_outside: outside.length, css_broken: known(css.filter((t) => broken(t.attrs["href"])).length), js_broken: known(js.filter((t) => broken(t.attrs["src"])).length) });
   const each = (l: (string | undefined)[], most: number): string[] => [...new Set(l.map((h) => (h && !/^(data|blob):/i.test(h) ? full(h) : null)).filter((x): x is string => !!x && /^https?:/.test(x)))].slice(0, most);
-  page.uses = { html: p.bytes, out: each(as.map((t) => t.attrs["href"]!.trim()).filter((h) => { const a = full(h); return !!a && qySite(a) !== qySite(r.address); }), 40), pic: each(im.map(src), 40), js: each(js.map((t) => t.attrs["src"]), 20), css: each(css.map((t) => t.attrs["href"]), 10) };
+  const linked = new Map<string, [string, string, string]>(); for (const t of [...as].sort((a, b) => Number(!!a.zone) - Number(!!b.zone))) { const h = t.attrs["href"]!.trim(), a = /^(#|data:|blob:)/i.test(h) ? null : full(h); if (a && /^https?:/.test(a) && a.length <= 500 && !linked.has(a) && linked.size < 60) linked.set(a, [a, named(t).replace(/\s+/g, " ").trim().slice(0, 60), t.zone ?? ""]); }
+  page.uses = { links: [...linked.values()], html: p.bytes, out: each(as.map((t) => t.attrs["href"]!.trim()).filter((h) => { const a = full(h); return !!a && qySite(a) !== qySite(r.address); }), 40), pic: each(im.map(src), 40), js: each(js.map((t) => t.attrs["src"]), 20), css: each(css.map((t) => t.attrs["href"]), 10) };
   // safety
   const forms = all("form"), unsafeAct = (t: QyTag): boolean => { const a = full(t.attrs["action"] ?? ""); return !!a && a.startsWith("http:"); };
   Object.assign(f, { no_hsts: qyYes(secure && !H["strict-transport-security"]), no_csp: qyYes(!H["content-security-policy"]), no_nosniff: qyYes((H["x-content-type-options"] ?? "").toLowerCase() !== "nosniff"), no_frame_rule: qyYes(!H["x-frame-options"] && !/frame-ancestors/i.test(H["content-security-policy"] ?? "")), no_referrer: qyYes(!H["referrer-policy"] && !meta("referrer").length), no_permissions: qyYes(!H["permissions-policy"]),
@@ -214,11 +215,12 @@ export function qyWhole(pages: QyPage[], s: QySiteFacts, front: string): QyFacts
 
 // ---- asking the checks
 const qyHit = (op: string, v: number, want: number | readonly number[]): boolean => op === "eq" ? v === want : op === "gt" ? v > (want as number) : op === "lt" ? v < (want as number) : op === "in" ? (want as readonly number[]).includes(v) : v >= (want as readonly number[])[0]! && v <= (want as readonly number[])[1]!;
-export function qyCheck(facts: QyFacts, page: string, data: QyPage["data"] = []): { findings: QyFinding[]; asked: number; not_asked: number } {
+export function qyCheck(facts: QyFacts, page: string, data: QyPage["data"] = [], limits: Record<string, number> = {}): { findings: QyFinding[]; asked: number; not_asked: number } {
   const out: QyFinding[] = []; let asked = 0, not = 0;
   for (const c of QUERY_REG.checks) {
     const v = facts[c.fact]; if (v === undefined) { not++; continue; } asked++;
-    if (qyHit(c.op, v, c.value as number | readonly number[])) out.push({ id: c.id, group: c.group, level: c.level, page, count: c.op === "gt" && c.value === 0 ? v : 1 });
+    const own = limits[c.id], want = own === undefined ? c.value : c.op === "between" ? [1, own - 1] : own;   // a business's own length: longer than this, or shorter than this
+    if (qyHit(c.op, v, want as number | readonly number[])) out.push({ id: c.id, group: c.group, level: c.level, page, count: c.op === "gt" && c.value === 0 ? v : 1 });
   }
   for (const d of data) { const need = (QUERY_REG.page_data as Record<string, Record<string, QyLevel>>)[d.type]!; asked += Object.keys(need).length; for (const m of d.missing) out.push({ id: ["data_", d.type, "_", m].join(""), group: "page_data", level: need[m]!, page, count: 1, type: d.type, part: m }); }
   for (const b of QUERY_REG.answers_robots) { const v = facts[["ai_", b].join("")]; if (v === undefined) continue; asked++; if (v) out.push({ id: ["reader_", b].join(""), group: "assistants", level: b === "Googlebot" || b === "Bingbot" ? "high" : "low", page, count: 1, part: b }); }

@@ -7,21 +7,24 @@ each whether it is given along (FILES) or why not (INSIDE)."""
 import csv
 import io
 import json
+import re
 import secrets
 import time
+import urllib.parse
 import zipfile
+import zlib
 
 from core.secrethash import lookup_digest
 from services import query as Q
 from services.query_keep import Refused, _today
 
 R = Q.REG["leave"]
-FILES = {"qy_taken": "taken from pages", "qy_slip": "words that may be typed wrong", "qy_site": "websites", "qy_page": "pages", "qy_face": "page titles", "qy_found": "things to fix", "qy_run": "checks", "qy_fix": "fixes", "qy_visit": "visits", "qy_way": "ways through the website", "qy_find": "searches on the website", "qy_camp": "visits from shared links", "qy_done": "what visitors did", "qy_land": "countries and languages of visits", "qy_speed": "page speed", "qy_word": "followed words", "qy_tag": "labels",
+FILES = {"qy_alike": "addresses that look like yours", "qy_server": "servers of linking websites", "qy_taken": "taken from pages", "qy_slip": "words that may be typed wrong", "qy_site": "websites", "qy_page": "pages", "qy_face": "page titles", "qy_found": "things to fix", "qy_run": "checks", "qy_fix": "fixes", "qy_visit": "visits", "qy_way": "ways through the website", "qy_find": "searches on the website", "qy_camp": "visits from shared links", "qy_done": "what visitors did", "qy_land": "countries and languages of visits", "qy_speed": "page speed", "qy_word": "followed words", "qy_tag": "labels",
          "qy_scope": "what a check reads", "qy_rule": "own checks", "qy_rulehit": "pages and own checks", "qy_home": "Home as each person arranged it", "qy_fig": "search numbers", "qy_price": "click prices", "qy_place": "places", "qy_shown": "pages in search", "qy_history": "figures from other tools", "qy_goal": "goals", "qy_client": "clients", "qy_limit": "news limits", "qy_fact": "facts", "qy_noted": "noted answers", "qy_question": "questions for assistants", "qy_name": "names",
          "qy_answer": "answers of assistants", "qy_ai": "connected assistants", "qy_law": "pages kept by law", "qy_outline": "pages read for a word", "qy_meaning": "meanings of words", "qy_linklist": "link lists", "qy_link": "links", "qy_changed": "days pages changed", "qy_aside": "set aside", "qy_web": "links between pages", "qy_twin": "pages nearly the same", "qy_reach": "ways to reach you on pages", "qy_file": "pictures, scripts and links to other websites", "qy_uses": "what each page uses", "qy_own": "changes on own pages", "qy_harm": "harmful links", "qy_near": "branches in LynkMap", "qy_rival": "rivals", "qy_watch": "watched pages",
          "qy_moved": "changes at rivals", "qy_hand": "places of rivals", "qy_rivalword": "words of rivals", "qy_advertiser": "names of rivals as advertisers", "qy_rivalwas": "words of rivals before", "qy_club": "Fair Compare", "qy_mark": "notes on days", "qy_writing": "pages to write", "qy_bunch": "own groups of pages", "qy_apart": "hidden groups of words", "qy_fact_old": "old answers of facts", "qy_tone": "good and bad words", "qy_ad_result": "finished ads", "qy_robot_day": "robots", "qy_moved_to": "moved addresses", "qy_listing": "listings", "qy_text": "drafts of texts",
          "qy_sheet": "reports", "qy_draft": "drafts", "qy_said_no": "websites that said no", "qy_rise": "rising words", "qy_inside": "pages named without a link", "qy_door_day": "free checks", "qy_used": "used of the plan", "qy_log": "who changed what"}
-INSIDE = {"qy_reported": "used of the plan", "qy_google": "a connection, not a figure", "qy_gday": "which days were read", "qy_rivallist": "days of lists", "qy_gate": "a login, kept in the safe", "qy_guest": "other people's sign-ins", "qy_invite": "codes that wait", "qy_show": "links that end by themselves", "qy_passed": "links that end by themselves", "qy_remark": "links that end by themselves", "qy_who": "which name belongs to whom", "qy_prove": "a look that waits", "qy_once": "what was told already", "qy_proof": "worked out again each day", "qy_wait": "pages that wait", "qy_key": "a code, shown on the Visitors page", "qy_list": "pages seen for word ideas, not the business's own", "qy_known": "worked out again each day", "qy_seat": "where news begins", "qy_last": "when each thing was last changed",
+INSIDE = {"qy_reported": "used of the plan", "qy_google": "a connection, not a figure", "qy_gday": "which days were read", "qy_rivallist": "days of lists", "qy_gate": "a login, kept in the safe", "qy_guest": "other people's sign-ins", "qy_invite": "codes that wait", "qy_show": "links that end by themselves", "qy_copy": "in the folder website, page by page", "qy_passed": "links that end by themselves", "qy_remark": "links that end by themselves", "qy_who": "which name belongs to whom", "qy_prove": "a look that waits", "qy_once": "what was told already", "qy_proof": "worked out again each day", "qy_wait": "pages that wait", "qy_key": "a code, shown on the Visitors page", "qy_list": "pages seen for word ideas, not the business's own", "qy_known": "worked out again each day", "qy_seat": "where news begins", "qy_last": "when each thing was last changed",
           "qy_change": "numbers of a device's changes", "qy_asked": "numbers of a device's requests", "qy_part": "a check that runs", "qy_part_found": "a check that runs", "qy_listed": "a check that runs", "qy_title": "the same as page titles", "qy_print": "the same as page titles", "qy_where": "worked out by a check", "qy_log_key": "a secret", "qy_log_seen": "prints of files",
           "qy_tell": "a code, shown on the Website page", "qy_told_page": "prints of pages", "qy_tell_wait": "what waits to be told", "qy_door": "one visitor's question, gone in minutes", "qy_arrived": "links that wait to be looked at", "qy_linker": "pages read for harmful links", "qy_seen": "other people's pages", "qy_gone": "a removal that waits", "qy_ticket": "a code"}
 HIDDEN = {"owner", "secret_ref", "google_ref", "digest", "run"}
@@ -67,6 +70,7 @@ class QueryLeave:
     def write(s, owner, site, out):
         """One website's whole record, and what the business keeps for all its websites, a row at a time, so its size never matters."""
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+            s._pages(z, owner, site)
             for t, cols in s.tables().items():
                 if t not in FILES: continue
                 show = [c for c in cols if c not in HIDDEN]; where, a = ("owner=? and site=?", (owner, site)) if "site" in cols else ("owner=?", (owner,)); cur = s.db.cursor()
@@ -76,6 +80,13 @@ class QueryLeave:
                 with z.open(f"{FILES[t]}.csv", "w", force_zip64=True) as raw, io.TextIOWrapper(raw, "utf-8-sig", newline="") as f:
                     w = csv.writer(f); w.writerow([c.replace("_", " ") for c in show])
                     for r in ([x for x in s._drafts(owner, site)] if t == "qy_draft" else _on(first, cur)): w.writerow([_cell(c, v) for c, v in zip(show, r)])
+
+    def _pages(s, z, owner, site):
+        """The kept copy of the own website: each page as it came, in one folder, with a list of which file is which address."""
+        rows = []
+        for i, (a, day, body) in enumerate(s.db.execute("select address, day, body from qy_copy where owner=? and site=? order by address", (owner, site)), 1):
+            name = f"website/{i:05d} {re.sub(r'[^0-9A-Za-z._-]+', '-', urllib.parse.urlsplit(a).path).strip('-.')[:80] or 'start'}.html"; z.writestr(name, zlib.decompress(body)); rows.append((name, a, day))
+        if rows: f = io.StringIO(newline=""); w = csv.writer(f); w.writerow(("file", "address", "day")); w.writerows([[_cell("", v) for v in r] for r in rows]); z.writestr("website/pages.csv", "\ufeff" + f.getvalue())
 
     def _drafts(s, owner, site):
         c = [x for x in s.tables()["qy_draft"] if x not in HIDDEN]

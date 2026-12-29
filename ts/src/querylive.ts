@@ -23,7 +23,7 @@ import type { QyAdDraft } from "./querycontent.js";
 export type QyPlan = keyof typeof QUERY_REG.plans;
 export type QyRole = "owner" | "manager" | "staff" | "viewer" | "client";
 export type QyRight = keyof typeof QUERY_REG.roles;
-export type QyWhy = "not_same" | "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner" | "too_long" | "prove_first" | "not_clear" | "engine" | "too_many" | "same_page" | "has_sites";
+export type QyWhy = "limits" | "not_same" | "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner" | "too_long" | "prove_first" | "not_clear" | "engine" | "too_many" | "same_page" | "has_sites";
 export type QyDo<T = object> = ({ ok: true } & T) | { ok: false; why: QyWhy };
 const qyNo = (why: QyWhy): { ok: false; why: QyWhy } => ({ ok: false, why });
 
@@ -87,7 +87,7 @@ export interface QyMeaningOf { word: string; lines: [name: string, signs: string
 /** A finding a person decided to live with (services/query_check.py asides): page empty is the whole website; n is on how many pages it stands. */
 export interface QyAside { id: string; page: string; why: string; who: string; day: string; n: number }
 /** What a website check reads (services/query_check.py scope); most null: as many pages as the plan has left. */
-export interface QyScope { leave: string[]; most: number | null; every: string; /** The only parts, or with `exact` the very pages, to be read. */ only?: string[]; exact?: boolean; /** Extras behind a question mark that do not matter. */ drop?: string[]; slow?: boolean; /** Monday is 0. */ day?: number | null; hour?: number | null; zone?: string; /** Which language the website is asked for, as a visitor's browser would say it. */ lang?: string }
+export interface QyScope { leave: string[]; most: number | null; every: string; /** The only parts, or with `exact` the very pages, to be read. */ only?: string[]; exact?: boolean; /** Extras behind a question mark that do not matter. */ drop?: string[]; slow?: boolean; /** Monday is 0. */ day?: number | null; hour?: number | null; zone?: string; /** Which language the website is asked for, as a visitor's browser would say it. */ lang?: string; /** Own lengths of titles and descriptions, by the check they belong to. */ limits?: Record<string, number>; /** Keep the newest copy of every page. */ copy?: boolean }
 /** A business's own check (services/query_check.py rules); pages and broken are null until the next website check has asked it. */
 export interface QyOwnRule { part: string; how: string; words: string; pages: number | null; broken: number | null; shown: string[]; /** For a check that takes one thing from every page: each value, on how many pages, and one of them. */ taken?: [value: string, pages: number, path: string][] }
 /** Pages looked at together under one name; the figures are null until the cloud has worked them out. */
@@ -266,7 +266,8 @@ export class LiveQuery {
     if (only.length > R.only_most || drop.length > R.drop_most || only.some((y) => !y.startsWith("/") || y.length > R.letters) || drop.some((y) => !/^(?:[\p{L}\p{N}_.[\]-]{1,60}\*?|\*)$/u.test(y)) || (day === null) !== (hour === null) || (day !== null && !(day >= 0 && day <= 6 && hour! >= 0 && hour! <= 23 && x.zone))) return qyNo("fields");
     if (x.lang && !/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(x.lang)) return qyNo("fields");
     if (leave.length > R.leave_most || leave.some((y) => !y.startsWith("/") || y === "/" || y.length > R.letters) || !(R.every as readonly string[]).includes(x.every) || (x.most !== null && (!Number.isSafeInteger(x.most) || x.most < 1 || x.most > 1_000_000))) return qyNo("fields");
-    const v = { leave, most: x.most, every: x.every, only, exact: Boolean(x.exact) && only.length > 0, drop, slow: Boolean(x.slow), day, hour, zone: day === null ? "" : x.zone!, lang: x.lang ?? "" }; this.scopes.set(site, v); this.note(by, "scope", site); this.change("scope", { site, ...v }); return { ok: true }; }
+    const limits = Object.fromEntries(Object.entries(x.limits ?? {}).filter(([k]) => (R.limits as readonly string[]).includes(k))); if (Object.values(limits).some((n) => !Number.isSafeInteger(n) || n < 2 || n > R.limit_most) || (["title", "description"].some((k) => (limits[`${k}_short`] ?? 0) > (limits[`${k}_long`] ?? R.limit_most)))) return qyNo("limits");
+    const v = { limits, copy: Boolean(x.copy), leave, most: x.most, every: x.every, only, exact: Boolean(x.exact) && only.length > 0, drop, slow: Boolean(x.slow), day, hour, zone: day === null ? "" : x.zone!, lang: x.lang ?? "" }; this.scopes.set(site, v); this.note(by, "scope", site); this.change("scope", { site, ...v }); return { ok: true }; }
   private ruleList = new Map<string, QyOwnRule[]>();
   rules(site: string): readonly QyOwnRule[] { return this.ruleList.get(site) ?? []; }
   rule(by: string, site: string, part: string, how: string, typed: string): QyDo {

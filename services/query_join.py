@@ -9,6 +9,7 @@ once its own register holds it. So the line may stand before the name is cleared
 Who somebody is comes only from the platform's own role map (services/shared.py) and the signed-in session, never from the device."""
 import json
 import os
+import socket
 import types
 
 from services import query as Q
@@ -28,6 +29,7 @@ class QueryJoin:
         s.p = platform; s.q = platform.query = Q.QueryCloud(platform, visit)
         s.q.rest.page = s._switch                         # SWITCHES (services/switches.py): LynkQuery's own switch or the master, as every server meets it
         s.q.rest.country = platform.developers._land      # the same country the front door of every API goes by
+        s.q.alike.resolve = socket.gethostbyname          # the public address book of the internet; a name only, no page is opened
         s.q.near.places = query_near.MapDoor(platform.map_cloud)
         if getattr(platform, "rian_model", None): s.q.write.writer = query_partners.RianWriter(platform.rian_model, _names())          # LynkRian on LynkOmni's own server, once it runs
         s.q.shop.shop = query_market.MarketDoor(platform.market)

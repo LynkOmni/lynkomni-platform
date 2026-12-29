@@ -3532,6 +3532,10 @@
   "rule": "Visits over a time a person picks, beside the same number of days before and the same days 52 weeks earlier, so weekdays match. Where counting had not begun yet, or a day was not counted because the service stood still, nothing is compared."
  },
  "scope": {
+  "limits": ["title_long", "title_short", "description_long", "description_short"],
+  "limit_most": 500,
+  "copies_most": 5000,
+  "copy_bytes": 1000000,
   "every": ["week", "month", "ask"],
   "month_days": 28,
   "leave_most": 20,
@@ -3789,6 +3793,26 @@
   "a_minute": 10,
   "address": "app.lynkomni.com/search-research/text#",
   "rule": "A text that others read and comment on through a link, without signing in. Whoever may do research makes and ends it; after days the text, the link and the comments are deleted. The code stands after the # of the address, is shown once and is kept only as a digest. Nobody is asked for a name and nothing about who reads or writes is kept; a comment with an email address or a phone number is refused before it is kept."
+ },
+ "alike": {
+  "days": 28,
+  "most": 120,
+  "letters_least": 4,
+  "at_once": 16,
+  "seconds": 40,
+  "shown": 12,
+  "linkers": 300,
+  "together": 3,
+  "named": 6,
+  "second": ["co", "com", "org", "net", "ac", "gov", "go", "or", "ne"],
+  "looks": [["o", "0"], ["l", "1"], ["i", "1"], ["i", "l"], ["l", "i"], ["m", "rn"], ["rn", "m"], ["w", "vv"], ["e", "3"], ["s", "5"], ["a", "4"]],
+  "endings": ["com", "net", "org", "shop", "store", "online", "site", "info", "co", "app"],
+  "rule": "Addresses that differ from the own one by one slip or by their ending and that exist, and websites that link here and stand on the same server. Asked every four weeks, only in the public address book of the internet; no page is opened. An ending that answers for any name is left out. It is never called misuse: the address can belong to anybody, and many websites share a server."
+ },
+ "power": {
+  "mg_a_mb": 148,
+  "shown": 10,
+  "rule": "Grams of CO2 for each time a page opens: its weight times 0.300 kWh for each gigabyte (0.194 in use and 0.106 for making the machines) times 494 grams for each kWh, the world's average, by the Sustainable Web Design Model, version 4. An estimate from the page and its files as they were last seen; a page whose files nobody looked at yet is left out."
  },
  "guests": {
   "days": 7,
