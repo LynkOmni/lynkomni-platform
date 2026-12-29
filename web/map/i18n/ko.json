@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -716,6 +716,9 @@
   "mp_v_open": "지금 영업 중",
   "mp_v_other": "통행료, 주차비 및 기타 비용 ({currency})",
   "mp_v_people": "비용을 나누는 사람 수",
+  "mp_v_plug": "차량의 충전 플러그",
+  "mp_v_plug_any": "모든 플러그",
+  "mp_v_plug_none": "여기에는 {plug} 플러그가 있는 충전소가 없습니다.",
   "mp_v_price": "연료 1리터 가격({currency})",
   "mp_v_range": "완충 시 주행 거리(km)",
   "mp_v_show": "보기",

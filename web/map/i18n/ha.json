@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Ajiyar wuri",
   "mp_a_collection": "Ɗaukar kaya",
@@ -716,6 +716,9 @@
   "mp_v_open": "A buɗe yanzu",
   "mp_v_other": "Kuɗin hanya, wurin ajiye mota da sauran kuɗi ({currency})",
   "mp_v_people": "Mutanen da ke raba kuɗin",
+  "mp_v_plug": "Filogin caji na abin hawanka",
+  "mp_v_plug_any": "Kowane filogi",
+  "mp_v_plug_none": "Babu wurin caji a nan mai filogin {plug}.",
   "mp_v_price": "Farashin litar mai ɗaya ({currency})",
   "mp_v_range": "Nisa da cikakken batiri, a km",
   "mp_v_show": "Nuna",

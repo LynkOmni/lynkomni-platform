@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "بڪنگ",
   "mp_a_collection": "سامان کڻڻ",
@@ -716,6 +716,9 @@
   "mp_v_open": "هاڻي کليل آهي",
   "mp_v_other": "ٽول، پارڪنگ ۽ ٻيا خرچ ({currency})",
   "mp_v_people": "خرچ ورهائيندڙ ماڻهو",
+  "mp_v_plug": "توهان جي گاڏي جو چارجنگ پلگ",
+  "mp_v_plug_any": "ڪو به پلگ",
+  "mp_v_plug_none": "هتي {plug} پلگ وارو ڪو چارجنگ اسٽيشن ناهي.",
   "mp_v_price": "هڪ ليٽر ٻارڻ جي قيمت ({currency})",
   "mp_v_range": "ڀريل بيٽري تي مفاصلو، ڪلوميٽرن ۾",
   "mp_v_show": "ڏيکاريو",

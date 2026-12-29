@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "বুকিং",
   "mp_a_collection": "মাল সংগ্রহ",
@@ -716,6 +716,9 @@
   "mp_v_open": "এখন খোলা",
   "mp_v_other": "টোল, পার্কিং ও অন্য খরচ ({currency})",
   "mp_v_people": "কতজন খরচ ভাগ করছেন",
+  "mp_v_plug": "আপনার গাড়ির চার্জিং প্লাগ",
+  "mp_v_plug_any": "যেকোনো প্লাগ",
+  "mp_v_plug_none": "এখানে {plug} প্লাগের কোনো চার্জিং স্টেশন নেই।",
   "mp_v_price": "এক লিটার জ্বালানির দাম ({currency})",
   "mp_v_range": "পুরো ব্যাটারিতে দূরত্ব, কিমিতে",
   "mp_v_show": "দেখান",

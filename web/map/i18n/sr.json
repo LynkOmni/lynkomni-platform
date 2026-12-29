@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Резервација",
   "mp_a_collection": "Преузимање робе",
@@ -716,6 +716,9 @@
   "mp_v_open": "Сада отворено",
   "mp_v_other": "Путарина, паркинг и други трошкови ({currency})",
   "mp_v_people": "Број особа које деле трошак",
+  "mp_v_plug": "Утикач за пуњење вашег возила",
+  "mp_v_plug_any": "Било који утикач",
+  "mp_v_plug_none": "Овде нема пуњача са утикачем {plug}.",
   "mp_v_price": "Цена литра горива ({currency})",
   "mp_v_range": "Домет са пуном батеријом, у км",
   "mp_v_show": "Прикажи",

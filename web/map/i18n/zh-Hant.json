@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "預約",
   "mp_a_collection": "取貨",
@@ -716,6 +716,9 @@
   "mp_v_open": "營業中",
   "mp_v_other": "過路費、停車費和其他費用（{currency}）",
   "mp_v_people": "分攤費用的人數",
+  "mp_v_plug": "您車輛的充電接頭",
+  "mp_v_plug_any": "任何接頭",
+  "mp_v_plug_none": "這裡沒有配備 {plug} 接頭的充電站。",
   "mp_v_price": "一公升燃油的價格（{currency}）",
   "mp_v_range": "滿電可行駛的距離（公里）",
   "mp_v_show": "顯示",

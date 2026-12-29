@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "رزرو",
   "mp_a_collection": "گرفتن کالا",
@@ -716,6 +716,9 @@
   "mp_v_open": "اکنون باز است",
   "mp_v_other": "عوارض، پارکینگ و هزینه‌های دیگر ({currency})",
   "mp_v_people": "شمار افرادی که هزینه را تقسیم می‌کنند",
+  "mp_v_plug": "دوشاخهٔ شارژ خودروی شما",
+  "mp_v_plug_any": "هر دوشاخه‌ای",
+  "mp_v_plug_none": "اینجا هیچ ایستگاه شارژی با دوشاخهٔ {plug} نیست.",
   "mp_v_price": "قیمت یک لیتر سوخت ({currency})",
   "mp_v_range": "مسافت با باتری پر، به کیلومتر",
   "mp_v_show": "نمایش",

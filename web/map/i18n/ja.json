@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -716,6 +716,9 @@
   "mp_v_open": "営業中",
   "mp_v_other": "通行料、駐車料金、その他の費用（{currency}）",
   "mp_v_people": "費用を分け合う人数",
+  "mp_v_plug": "お車の充電プラグ",
+  "mp_v_plug_any": "すべてのプラグ",
+  "mp_v_plug_none": "ここにはプラグ {plug} の充電スタンドがありません。",
   "mp_v_price": "燃料1リットルの値段（{currency}）",
   "mp_v_range": "満充電での走行距離（km）",
   "mp_v_show": "表示",

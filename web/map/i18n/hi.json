@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "बुकिंग",
   "mp_a_collection": "सामान लेना",
@@ -716,6 +716,9 @@
   "mp_v_open": "अभी खुला है",
   "mp_v_other": "टोल, पार्किंग और दूसरे खर्च ({currency})",
   "mp_v_people": "खर्च बाँटने वाले लोग",
+  "mp_v_plug": "आपके वाहन का चार्जिंग प्लग",
+  "mp_v_plug_any": "कोई भी प्लग",
+  "mp_v_plug_none": "यहाँ {plug} प्लग वाला कोई चार्जिंग स्टेशन नहीं है।",
   "mp_v_price": "एक लीटर ईंधन की कीमत ({currency})",
   "mp_v_range": "पूरी बैटरी पर दूरी, किमी में",
   "mp_v_show": "दिखाएँ",

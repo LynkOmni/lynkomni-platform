@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "הזמנת מקום",
   "mp_a_collection": "איסוף סחורה",
@@ -716,6 +716,9 @@
   "mp_v_open": "פתוח עכשיו",
   "mp_v_other": "אגרות כביש, חניה והוצאות אחרות ({currency})",
   "mp_v_people": "אנשים שמתחלקים בעלות",
+  "mp_v_plug": "תקע הטעינה של הרכב שלך",
+  "mp_v_plug_any": "כל תקע",
+  "mp_v_plug_none": "אין כאן עמדת טעינה עם התקע {plug}.",
   "mp_v_price": "מחיר ליטר דלק ({currency})",
   "mp_v_range": "מרחק בסוללה מלאה, בק״מ",
   "mp_v_show": "הצגה",

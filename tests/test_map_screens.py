@@ -1234,6 +1234,9 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.pg.fill("#mp-veh-range", "100")
         self.act("map:vehicle", 900)
         self.assertRegex(self.text("#mpVehicle"), r"Charge at .*: about |battery")
+        self.pg.evaluate("()=>{const s=document.querySelector('#mp-veh-plug');s.value='NACS';s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}")
+        self.act("map:vehicle", 900)
+        self.assertIn("No charging point here has the plug NACS.", self.text("#mpVehicle"))
 
     def test_a_list_made_together(self):
         self.own("Grace")

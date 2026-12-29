@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Đặt chỗ",
   "mp_a_collection": "Lấy hàng",
@@ -716,6 +716,9 @@
   "mp_v_open": "Đang mở cửa",
   "mp_v_other": "Phí cầu đường, đỗ xe và chi phí khác ({currency})",
   "mp_v_people": "Số người chia chi phí",
+  "mp_v_plug": "Đầu cắm sạc của xe bạn",
+  "mp_v_plug_any": "Mọi đầu cắm",
+  "mp_v_plug_none": "Ở đây không có trạm sạc nào có đầu cắm {plug}.",
   "mp_v_price": "Giá một lít nhiên liệu ({currency})",
   "mp_v_range": "Quãng đường khi pin đầy, tính bằng km",
   "mp_v_show": "Hiện",

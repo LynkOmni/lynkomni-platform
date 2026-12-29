@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Reservering",
   "mp_a_collection": "Goederen ophalen",
@@ -716,6 +716,9 @@
   "mp_v_open": "Nu open",
   "mp_v_other": "Tol, parkeren en andere kosten ({currency})",
   "mp_v_people": "Mensen die de kosten delen",
+  "mp_v_plug": "Laadstekker van uw voertuig",
+  "mp_v_plug_any": "Elke stekker",
+  "mp_v_plug_none": "Hier heeft geen laadpunt de stekker {plug}.",
   "mp_v_price": "Prijs van een liter brandstof ({currency})",
   "mp_v_range": "Afstand met een volle accu, in km",
   "mp_v_show": "Tonen",

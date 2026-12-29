@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Buchung",
   "mp_a_collection": "Waren abholen",
@@ -716,6 +716,9 @@
   "mp_v_open": "Jetzt geöffnet",
   "mp_v_other": "Maut, Parken und andere Kosten ({currency})",
   "mp_v_people": "Personen, die sich die Kosten teilen",
+  "mp_v_plug": "Ladestecker Ihres Fahrzeugs",
+  "mp_v_plug_any": "Jeder Stecker",
+  "mp_v_plug_none": "Hier hat keine Ladestation den Stecker {plug}.",
   "mp_v_price": "Preis für einen Liter Kraftstoff ({currency})",
   "mp_v_range": "Strecke mit vollem Akku, in km",
   "mp_v_show": "Anzeigen",

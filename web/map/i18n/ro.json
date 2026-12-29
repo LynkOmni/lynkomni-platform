@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Rezervare",
   "mp_a_collection": "Ridicare de marfă",
@@ -716,6 +716,9 @@
   "mp_v_open": "Deschis acum",
   "mp_v_other": "Taxe de drum, parcare și alte costuri ({currency})",
   "mp_v_people": "Persoane care împart costul",
+  "mp_v_plug": "Conectorul de încărcare al vehiculului dumneavoastră",
+  "mp_v_plug_any": "Orice conector",
+  "mp_v_plug_none": "Aici nicio stație de încărcare nu are conectorul {plug}.",
   "mp_v_price": "Prețul unui litru de carburant ({currency})",
   "mp_v_range": "Distanța cu bateria plină, în km",
   "mp_v_show": "Arătați",

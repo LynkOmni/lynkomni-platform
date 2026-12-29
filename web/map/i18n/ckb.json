@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "حجزکردن",
   "mp_a_collection": "وەرگرتنی کاڵا",
@@ -716,6 +716,9 @@
   "mp_v_open": "ئێستا کراوەیە",
   "mp_v_other": "باجی ڕێگا، پارکینگ و خەرجی تر ({currency})",
   "mp_v_people": "ژمارەی ئەوانەی خەرجییەکە دابەش دەکەن",
+  "mp_v_plug": "پلاگی بارگاویکردنی ئۆتۆمبێلەکەت",
+  "mp_v_plug_any": "هەر پلاگێک",
+  "mp_v_plug_none": "لێرە هیچ خاڵێکی بارگاویکردن بە پلاگی {plug} نییە.",
   "mp_v_price": "نرخی یەک لیتر سووتەمەنی ({currency})",
   "mp_v_range": "دووری بە پاتری پڕ، بە کیلۆمەتر",
   "mp_v_show": "پیشاندان",

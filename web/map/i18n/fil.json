@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Pagkuha ng paninda",
@@ -716,6 +716,9 @@
   "mp_v_open": "Bukas ngayon",
   "mp_v_other": "Toll, paradahan at iba pang gastos ({currency})",
   "mp_v_people": "Mga taong naghahati sa gastos",
+  "mp_v_plug": "Charging plug ng sasakyan ninyo",
+  "mp_v_plug_any": "Kahit anong plug",
+  "mp_v_plug_none": "Walang charging station dito na may plug na {plug}.",
   "mp_v_price": "Presyo ng isang litro ng gasolina ({currency})",
   "mp_v_range": "Layo sa punong baterya, sa km",
   "mp_v_show": "Ipakita",

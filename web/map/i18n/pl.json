@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -716,6 +716,9 @@
   "mp_v_open": "Teraz otwarte",
   "mp_v_other": "Opłaty drogowe, parking i inne koszty ({currency})",
   "mp_v_people": "Osoby dzielące się kosztem",
+  "mp_v_plug": "Złącze ładowania Twojego pojazdu",
+  "mp_v_plug_any": "Dowolne złącze",
+  "mp_v_plug_none": "Nie ma tu stacji ładowania ze złączem {plug}.",
   "mp_v_price": "Cena litra paliwa ({currency})",
   "mp_v_range": "Zasięg z pełną baterią, w km",
   "mp_v_show": "Pokaż",

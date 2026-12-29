@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Rezervasyon",
   "mp_a_collection": "Mal teslim alma",
@@ -716,6 +716,9 @@
   "mp_v_open": "Şu an açık",
   "mp_v_other": "Geçiş ücreti, park ve diğer masraflar ({currency})",
   "mp_v_people": "Masrafı paylaşan kişi sayısı",
+  "mp_v_plug": "Aracınızın şarj fişi",
+  "mp_v_plug_any": "Herhangi bir fiş",
+  "mp_v_plug_none": "Burada {plug} fişi olan bir şarj istasyonu yok.",
   "mp_v_price": "Bir litre yakıtın fiyatı ({currency})",
   "mp_v_range": "Dolu bataryayla mesafe, km olarak",
   "mp_v_show": "Göster",

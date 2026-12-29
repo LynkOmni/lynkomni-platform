@@ -219,7 +219,8 @@
  "charge": {
   "reserve_percent": 10,
   "fill_percent": 80,
-  "stop_s": 300
+  "stop_s": 300,
+  "plugs": ["Type 1", "Type 2", "CCS1", "CCS2", "CHAdeMO", "GB/T", "NACS"]
  },
  "reports": {
   "kinds": {

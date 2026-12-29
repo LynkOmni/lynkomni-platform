@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Foglalás",
   "mp_a_collection": "Áru átvétele",
@@ -716,6 +716,9 @@
   "mp_v_open": "Most nyitva",
   "mp_v_other": "Útdíj, parkolás és egyéb költségek ({currency})",
   "mp_v_people": "Ennyien osztoznak a költségen",
+  "mp_v_plug": "Járműve töltőcsatlakozója",
+  "mp_v_plug_any": "Bármilyen csatlakozó",
+  "mp_v_plug_none": "Itt nincs {plug} csatlakozós töltőállomás.",
   "mp_v_price": "Egy liter üzemanyag ára ({currency})",
   "mp_v_range": "Hatótáv teli akkumulátorral, km-ben",
   "mp_v_show": "Megjelenítés",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "524a6cc9f2a8099b8ffe9318b8986174a66cfc4e7083e60d57c7e3e534e19ad0",
+ "source_sha256": "d0dd1220fb1b955b20a7c81527e7079e7db4be47876e9954d2112e587e15b910",
  "texts": {
   "mp_a_booking": "Ìfipamọ́ àyè",
   "mp_a_collection": "Gbígba ẹrù",
@@ -716,6 +716,9 @@
   "mp_v_open": "Ó ṣí nísinsìnyí",
   "mp_v_other": "Owó ojú ọ̀nà, ibi ìgbọ́kọ̀sí àti owó mìíràn ({currency})",
   "mp_v_people": "Àwọn ènìyàn tó ń pín owó náà",
+  "mp_v_plug": "Púlọ́ọ̀gì ìgbaná ọkọ̀ yín",
+  "mp_v_plug_any": "Púlọ́ọ̀gì èyíkéyìí",
+  "mp_v_plug_none": "Kò sí ibùdó ìgbaná níbí tó ní púlọ́ọ̀gì {plug}.",
   "mp_v_price": "Iye owó lítà epo kan ({currency})",
   "mp_v_range": "Jíjìnnà pẹ̀lú bátìrì tó kún, ní km",
   "mp_v_show": "Fihàn",
