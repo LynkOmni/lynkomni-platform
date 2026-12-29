@@ -217,6 +217,24 @@ class Shows:
             if t["state"] not in SOLD or s._given(k): continue
             s.codes.pop(t["digest"], None); c = None if ready else s._code(); t["digest"] = ready[j] if ready else s._digest(c); s.codes[t["digest"]] = k; s._t("tickets", k); out[k] = c
         return {"ok": True, "codes": out}
+    def split(s, i, who):
+        """Friends who sit together and pay each for themselves: every place but the first is an order of its own, with a link. Who does not pay in time loses only their own place."""
+        o = s.order(i)
+        if not o or o["customer"] != who or o["state"] != "held" or o["until"] <= s.now() or o["give"] or o.get("pass") or o.get("with") or len(o["tickets"]) < 2: return no("state")
+        rest, out = o["tickets"][1:], {}; o["tickets"] = o["tickets"][:1]; s._t("orders", i)
+        for k in rest:
+            t, c, j = s.ticket(k), s._code(), s.id("o"); s.s["orders"][j] = {"id": j, "customer": who, "event": o["event"], "tickets": [k], "key": f"{o['key']}|{k}", "made": s.now(), "until": o["until"], "state": "held", "total": t["price"], "source": o["source"], "ask": None, "give": None, "with": i, "friend": s._digest(c)}
+            s.keys[f"{o['key']}|{k}"] = j; s.open.append(j); s._t("orders", j); t["order"] = j; s._t("tickets", k); o["total"] -= t["price"]; out[j] = c
+        return {"ok": True, "codes": out}
+    def friend(s, code): d = s._digest(code); return next((o for i in s.open if (o := s.order(i)).get("friend") == d and o["state"] == "held" and o["until"] > s.now()), None)
+    def join(s, code, who, a):
+        """A friend opens the link: the place beside the others is held for them now, at the price that was seen."""
+        s.sweep(); o = s.friend(code)
+        if not o or o["customer"] == who: return no("state")
+        v = s.event(o["event"])
+        if v["adult"] and not a.get("adult"): return no("adult")
+        if s.mine.get((v["tour"], who), 0) + 1 > v["limit"]: return no("limit")
+        o["customer"], o["friend"] = who, ""; s._t("orders", o["id"]); s._put(s.ticket(o["tickets"][0]), owner=who); return {"ok": True, "id": o["id"], "total": o["total"]}
     def let_go(s, i):
         o = s.order(i)
         if o["state"] != "held": return no("state")

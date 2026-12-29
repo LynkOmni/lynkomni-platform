@@ -56,8 +56,8 @@ export interface ScTicket { id: string; section: string; seat: string; price: nu
 /** What an organiser sells for many visits; `place` is the free place of a season, null when none is left. */
 export type ScPlan = ShPlan & { place: string | null };
 export interface ScPass extends ScMoney, Pick<ShPass, "plan" | "name" | "kind" | "until" | "state" | "price" | "total" | "visits" | "most" | "events" | "seat" | "section" | "ends" | "lost" | "made"> { left: number; back_until: number | null }
-export interface ScOrder extends ScMoney { /** The pass it was taken from. */ pass?: string | null; season?: boolean; snacks?: ShSnack[]; handed?: boolean; until: number; state: ShOrder["state"]; total: number; ask: ShOrder["ask"]; made: number; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "stopped">; back_until: number | null; tickets: ScTicket[]; gives: { id: string; tickets: string[]; price: number; taker: boolean }[] }
-export interface ScLink { name: string; zone: string; currency: string; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "adult">; price: number; tickets: { section: string; seat: string }[]; own: boolean }
+export interface ScOrder extends ScMoney { /** The pass it was taken from. */ pass?: string | null; season?: boolean; /** Friends who pay their own places. */ with?: { id: string; seat: string; price: number; state: ShOrder["state"]; taken: boolean }[]; snacks?: ShSnack[]; handed?: boolean; until: number; state: ShOrder["state"]; total: number; ask: ShOrder["ask"]; made: number; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "stopped">; back_until: number | null; tickets: ScTicket[]; gives: { id: string; tickets: string[]; price: number; taker: boolean }[] }
+export interface ScLink { name: string; zone: string; currency: string; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "adult">; price: number; tickets: { section: string; seat: string }[]; own: boolean; /** A friend's place is held only until then. */ until?: number }
 /** Where this person stands in the line of an event: before the opening place is 0; `until` is the end of their turn. */
 export interface ScStand { event: string; place: number; until: number | null }
 export interface ScShop { business: string; name: string; handle: string; event: boolean; cinema: boolean; zone: string; currency: string; E: FarShows; plans: ScPlan[] }
@@ -91,6 +91,8 @@ export class ShowRide {
   /** The codes for this phone. The ones shown before stop. */
   async show(order: string): Promise<boolean> { const o = this.orders.get(order); if (!o || o.state !== "booked") return false; const r = await this.ask(o.shop, "codes", { order }, true); for (const [t, c] of Object.entries((r?.["codes"] ?? {}) as Record<string, string>)) this.codes.set(t, c); this.h.after(); return !!r; }
   async give(order: string, tickets: string[], price: number): Promise<string | null> { const r = await this.step(this.orders.get(order)?.shop ?? "", "give", { order, tickets, price }); if (!r) return null; this.links.set(r["give"] as string, r["code"] as string); return r["code"] as string; }
+  /** Everybody pays their own place: a link for each friend. */
+  async split(order: string): Promise<boolean> { const r = await this.step(this.orders.get(order)?.shop ?? "", "split", { order }); for (const [i, c] of Object.entries((r?.["codes"] ?? {}) as Record<string, string>)) this.links.set(i, c); return !!r; }
   /** Somebody opened a link: what it is and what it costs, before the yes. */
   async link(m: string, code: string): Promise<ScLink | null> { return (await this.ask(m, "link", { code })) as unknown as ScLink | null; }
   async take(m: string, code: string, adult: boolean): Promise<{ order: string; amount: number } | null> { return this.once(m, "take", { code, adult }); }

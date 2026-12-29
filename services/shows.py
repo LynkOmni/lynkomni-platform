@@ -28,7 +28,7 @@ class Events(LiveDesk):
 
     def __init__(s, platform):
         super().__init__(platform); act = lambda op: lambda e, by, a: getattr(e, op)(*a, by); role = lambda what, f: lambda e, by, a: f(e, by, a) if e.may(by, what) else no("not_allowed")
-        s.ops |= {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "choose": s._choose, "give": s._give, "ungive": s._ungive, "link": s._link, "take": s._take, "desk": s._desk, "join": s._join, "leave": s._leave, "buy_pass": s._buy_pass, "pass_back": s._pass_back}; s.lines = Table(platform.c.store.db, "sw_line")
+        s.ops |= {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "choose": s._choose, "give": s._give, "ungive": s._ungive, "link": s._link, "take": s._take, "desk": s._desk, "join": s._join, "leave": s._leave, "buy_pass": s._buy_pass, "pass_back": s._pass_back, "split": s._split}; s.lines = Table(platform.c.store.db, "sw_line")
         s.does = {"add_event": lambda e, by, a: e.add_event(s._drawn(a[0]), by), "layout": lambda e, by, a: e.layout(a[0], s._drawn({"sections": a[1], "plan": a[2] if len(a) > 2 else None})["sections"], by, a[2] if len(a) > 2 else None), "off": act("off"), "move": act("move"), "sell": role("desk", s._a_sell), "cancel": role("desk", lambda e, by, a: s._off(e, a[0], by, "business")),
                   "add_plan": act("add_plan"), "end_plan": act("end_plan"), "sell_pass": role("desk", s._a_pass), "pass_off": role("desk", lambda e, by, a: e.cancel_pass(a[0], by)), "cash_back": role("desk", lambda e, by, a: s._back(e, a[0], a[1], CASH + str(a[2]))), "scan": lambda e, by, a: e.scan(str(a[0]), a[1], by, "out" if a[2] == "out" else "in", a[3]), "gates": act("gates"), "gate_net": act("gate_net"), "add_snack": act("add_snack"), "end_snack": act("end_snack"), "hand": lambda e, by, a: e.hand(str(a[0]), by), "most": act("most"), "people_in": act("people_in")}
 
@@ -164,7 +164,7 @@ class Events(LiveDesk):
     @staticmethod
     def _season(e, o): p = e.s["passes"].get(o.get("pass") or ""); return bool(p and p["events"])
     def _card(s, e, o):
-        v = e.event(o["event"]); return {"snacks": o.get("snacks") or [], "handed": bool(o.get("handed")), "pass": o.get("pass") and e.s["passes"][o["pass"]]["told"]["id"], "season": s._season(e, o), **{k: o[k] for k in ("until", "state", "total", "ask", "made")}, "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "stopped")}, "back_until": e.back_until(o), **s._money(o),
+        v = e.event(o["event"]); return {"with": [{"id": f["told"]["id"], "seat": t["seat"] or t["section"], "price": t["price"], "state": f["state"], "taken": not f["friend"]} for f in e.s["orders"].values() if f.get("with") == o["id"] for t in [e.ticket(f["tickets"][0] if f["tickets"] else o["tickets"][0])]], "snacks": o.get("snacks") or [], "handed": bool(o.get("handed")), "pass": o.get("pass") and e.s["passes"][o["pass"]]["told"]["id"], "season": s._season(e, o), **{k: o[k] for k in ("until", "state", "total", "ask", "made")}, "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "stopped")}, "back_until": e.back_until(o), **s._money(o),
                 "tickets": [{k: t[k] for k in ("id", "section", "seat", "price", "state", "group") if k in t} for t in map(e.ticket, o["tickets"])], "gives": [{k: g[k] for k in ("id", "tickets", "price", "taker")} | {"taker": bool(g["taker"])} for g in e.s["gives"].values() if g["order"] == o["id"] and g["state"] == "open"]}
     def _money(s, o): a = s.acct(o); return {"id": o["told"]["id"], "way": a["way"], "paid": s._in(o) - s._out(o), "owed": a["owed_back"], "due": s.due(o)}
 
@@ -213,17 +213,25 @@ class Events(LiveDesk):
     def _ungive(s, e, m, who, a): return e.ungive(str(a["give"]), who)
     def _link(s, e, m, who, a):
         """What somebody reads who opened a link: the event, the places and the price, never from whom."""
-        e.sweep(); g = e.link(str(a["code"])); v = g and e.event(g["event"])
+        e.sweep(); f = e.friend(str(a["code"]))
+        if f: v, t = e.event(f["event"]), e.ticket(f["tickets"][0]); return {"ok": True, "zone": s.zone(m), "currency": s.cur(m), "name": s._biz(m)[1], "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "adult")}, "price": t["price"], "tickets": [{k: t[k] for k in ("section", "seat")}], "until": f["until"], "own": f["customer"] == who}
+        g = e.link(str(a["code"])); v = g and e.event(g["event"])
         if not g or g["taker"] or v["stopped"] or s.t >= v["at"]: return no("none")
         return {"ok": True, "zone": s.zone(m), "currency": s.cur(m), "name": s._biz(m)[1], "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "adult")}, "price": g["price"], "tickets": [{k: e.ticket(t)[k] for k in ("section", "seat")} for t in g["tickets"]], "own": e.order(g["order"])["customer"] == who}
-    def _take(s, e, m, who, a): return s._begun(e, m, e.take(str(a["code"]), who, {"key": f"{who}|{str(a['key'])[:60]}", "adult": a.get("adult") is True}))
+    def _split(s, e, m, who, a):
+        i = s._own(e, m, who, a)["id"]; r = e.split(i, who)
+        if not r["ok"]: return r
+        s._done(m, e); return {"ok": True, "codes": {e.order(j)["told"]["id"]: c for j, c in r["codes"].items()}}
+    def _take(s, e, m, who, a):
+        if e.friend(str(a["code"])): return s._begun(e, m, e.join(str(a["code"]), who, {"adult": a.get("adult") is True}))
+        return s._begun(e, m, e.take(str(a["code"]), who, {"key": f"{who}|{str(a['key'])[:60]}", "adult": a.get("adult") is True}))
 
     # ---- an organiser's desks
     def _desk(s, e, m, who, a):
         """All a desk or a door needs to go on by itself: events of two days ago and later with every ticket's digest. Who only stands at a door gets no money of others."""
         if not e.may(who, "see"): return no("not_allowed")
         e.sweep(); full = e.may(who, "desk"); live = {v["id"] for v in e.s["events"].values() if v["at"] > s.t - 2 * DAY}; l = [o for o in e.s["orders"].values() if (o["event"] in live and (o["state"] != "off" or s._in(o))) or s.acct(o)["owed_back"]]; ev = live | {o["event"] for o in l}; ids, who_is = {o["id"] for o in l}, {}                                                          # one person's tickets belong together for the limit, and nobody learns whose they are
-        bare = lambda o: {**{k: o[k] for k in ("id", "event", "tickets", "made", "until", "state", "total", "source", "ask", "give")}, **{k: o[k] for k in ("snacks", "handed", "pass") if k in o}, "customer": s._name(o["customer"]) if full else "", "key": o["id"], "acct": {**s._money(o), "id": o["id"]} if full else {"id": o["id"], "way": "online", "paid": 0, "owed": 0, "due": 0}}
+        bare = lambda o: {**{k: o[k] for k in ("id", "event", "tickets", "made", "until", "state", "total", "source", "ask", "give")}, **{k: o[k] for k in ("snacks", "handed", "pass", "with", "friend") if k in o}, "customer": s._name(o["customer"]) if full else "", "key": o["id"], "acct": {**s._money(o), "id": o["id"]} if full else {"id": o["id"], "way": "online", "paid": 0, "owed": 0, "due": 0}}
         return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "currency": s.cur(m), "zone": s.zone(m), "house": e.s["house"], "events": [v for v in e.s["events"].values() if v["id"] in ev], "orders": [bare(o) for o in l], "tickets": [{**t, "owner": who_is.setdefault(t["owner"], f"p{len(who_is)}")} for t in e.s["tickets"].values() if t["order"] in ids and t["state"] != "gone"],
                 "plans": [p for p in e.s["plans"].values() if p["on"]], "passes": [{**{k: v for k, v in p.items() if k not in ("told", "acct")}, "before": e.used.get(p["id"], 0) - sum(1 for t in e.s["tickets"].values() if t.get("pass") == p["id"] and t["order"] in ids and t["state"] != "gone"), "customer": s._name(p["customer"]) if full else "", "key": p["id"], "acct": {**s._money(p), "id": p["id"]} if full else {"id": p["id"], "way": "online", "paid": 0, "owed": 0, "due": 0}} for p in e.s["passes"].values() if (p["state"] != "off" and p["ends"] > s.t - 2 * DAY) or s.acct(p)["owed_back"]], "gives": [{**g, "digest": ""} for g in e.s["gives"].values() if g["state"] == "open" and g["order"] in ids], "told": {}}
     def _a_sell(s, e, by, a):

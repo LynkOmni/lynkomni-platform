@@ -954,5 +954,10 @@
  "bc_e_pass_back": "You can give it back unused within {n} days.",
  "bc_e_snacks": "Snacks and Drinks",
  "bc_e_snack_how": "Show your ticket at the counter and take them.",
- "bc_e_snack_had": "You have your snacks."
+ "bc_e_snack_had": "You have your snacks.",
+ "bc_e_each": "Everybody pays their own place",
+ "bc_e_each_how": "Send each friend a link. Who does not pay by {time} loses only their own place.",
+ "bc_e_each_paid": "Paid",
+ "bc_e_each_open": "Not paid yet",
+ "bc_e_each_free": "Not paid in time. The place is free again."
 }

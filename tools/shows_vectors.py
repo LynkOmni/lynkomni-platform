@@ -46,6 +46,11 @@ def day(seed):
             if rnd.random() < .25: a["snacks"] = {rnd.choice(food): rnd.choice([1, 2, 21]) for _ in "ab"}
             r = act("hold", v, x["id"] if rnd.random() < .98 else "Z", W[a["pass"]]["customer"] if a.get("pass") in W and rnd.random() < .97 else f"p{n % 11}", a)
             if r["ok"] and r["id"] not in orders: orders.append(r["id"])
+            if r["ok"] and rnd.random() < .3:
+                i = r["id"]; r = act("split", i, O[i]["customer"] if rnd.random() < .95 else "x")
+                if r["ok"]:
+                    orders.extend(r["codes"])
+                    for c in r["codes"].values(): act("join", c, f"p{rnd.randint(0, 11)}", {"adult": rnd.random() < .8}) if rnd.random() < .8 else None
         elif k < .40:
             r = act("buy", rnd.choice(plans), f"p{rnd.randint(0, 10)}", {"key": f"w{n - (rnd.random() < .05)}", "adult": rnd.random() < .9, "needs_chair": rnd.random() < .5, **({"seat": rnd.choice(["A1", "A5", "B2", "Q1"])} if rnd.random() < .4 else {})})
             if r["ok"] and r["id"] in W:
