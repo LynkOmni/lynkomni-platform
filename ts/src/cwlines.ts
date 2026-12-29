@@ -25,7 +25,7 @@ export class CwLines extends CwMoney {
   private callRow(c: LineCall): string[] {
     const D = this.phones, name = `<bdi>${cwEsc(this.chats().find(([id]) => id === c.who)?.[1] ?? this.t("of_customer"))}</bdi>`, wait = D.about(c.id), note = (s: string): string => `<br><span class="note">${cwEsc(s)}</span>`;
     const state = c.state === "ringing" ? this.t("cw_ln_rings", { name: c.to! }) : c.state === "talking" ? this.t("cw_ln_with", { name: c.to! }) : this.t("cw_ln_place", { n: D.place(c.id) });
-    const acts = c.state === "ringing" ? this.btn(`planswer:${c.id}`, "cw_ln_answer", "primary") : c.state === "talking" ? this.btn(`plend:${c.id}`, "cw_cl_end", "primary") + (c.back ? this.btn(`plnone:${c.id}`, "cw_ln_none") : "") : c.back ? "" : this.btn(`plback:${c.id}`, "cw_cl_back") + this.btn(`plmsg:${c.id}`, "cw_cl_vm");
+    const acts = c.state === "ringing" ? this.btn(`planswer:${c.id}`, "cw_ln_answer", "primary") : c.state === "talking" ? this.btn(`plend:${c.id}`, "cw_cl_end", "primary") + (c.back ? this.btn(`plnone:${c.id}`, "cw_ln_none") : "") : (c.back ? "" : this.btn(`plback:${c.id}`, "cw_cl_back")) + this.btn(`plmsg:${c.id}`, "cw_cl_vm");
     return [name, cwEsc(D.lines.get(c.line)!.name), `<strong>${cwEsc(state)}</strong>${c.back ? note(this.t("cw_ln_keeps")) : c.state === "waiting" && wait ? note(this.t("cw_ln_about", { n: wait })) : ""}`, `<div class="acl-acts">${acts}</div>`];
   }
   private linesPage(): string {
