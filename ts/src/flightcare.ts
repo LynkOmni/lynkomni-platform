@@ -11,7 +11,7 @@ const careSame = (o: TvOffer): string => o.slices.flatMap((s) => s.legs.map((l) 
 /** The very same flights cost less today: what changing would really save after everything the first booking keeps, or null. Never fewer bags
  *  and never a weaker right to cancel. */
 export function tvCheaper(F: LiveFlights, o: TvOrder, now: TvOffer, fee: number): { pay: number; back: number; saves: number } | null {
-  const c = F.cancelling(o.id); if (!c || o.flown.length || now.currency !== o.offer.currency || careSame(now) !== careSame(o.offer) || now.bags < o.offer.bags || KEEP[now.terms.cancel] < KEEP[o.offer.terms.cancel]) return null;
+  const c = F.cancelling(o.id); if (!c || o.flown.length || o.adds.length || o.covers.length || now.brand !== o.offer.brand || now.currency !== o.offer.currency || careSame(now) !== careSame(o.offer) || now.bags < o.offer.bags || KEEP[now.terms.cancel] < KEEP[o.offer.terms.cancel]) return null;
   const pay = tvPrice(now, o.ages, o.bags, fee).total, saves = c.back - pay; return saves > 0 ? { pay, back: c.back, saves } : null;
 }
 
@@ -40,7 +40,7 @@ export function tvRepaired(F: LiveFlights, o: TvOrder, slice: number, x: TvOther
 /** Why these travellers cannot leave the booking on their own, or "". */
 export function tvMaySplit(o: TvOrder, who: readonly string[]): "" | "not_now" | "people" | "infants" | "alone_no" {
   const go = o.people.map((p, i) => (who.includes(p) ? i : -1)).filter((i) => i >= 0), stay = o.people.map((_, i) => i).filter((i) => !go.includes(i)), each = (l: readonly number[], s: number, k: string): number => l.filter((i) => o.ages[i]![s] === k).length;
-  if (o.state !== "ticketed" || o.paid.length !== 1) return "not_now"; if (!go.length || !stay.length || go.length !== who.length) return "people";
+  if (o.state !== "ticketed" || o.paid.length !== 1 || o.covers.length || (o.later && !["done", "back"].includes(o.later.state))) return "not_now"; if (!go.length || !stay.length || go.length !== who.length) return "people";
   for (let s = 0; s < o.offer.slices.length; s++) for (const l of [go, stay]) { if (each(l, s, "infant") > each(l, s, "adult")) return "infants"; if (each(l, s, "child") && !each(l, s, "adult")) return "alone_no"; }
   return "";
 }
@@ -49,11 +49,12 @@ export function tvMaySplit(o: TvOrder, who: readonly string[]): "" | "not_now" |
 export function tvSplit(F: LiveFlights, id: string, who: readonly string[], bags: number, at: number): TvRes {
   const o = F.get(id), no = o ? tvMaySplit(o, who) : "not_now"; if (!o || no) return careNo(no); const go = o.people.map((_, i) => i).filter((i) => who.includes(o.people[i]!)), stay = o.people.map((_, i) => i).filter((i) => !go.includes(i));
   const own = (l: readonly number[]): number => o.offer.bags * l.filter((i) => o.ages[i]![0] !== "infant").length, more = Math.max(0, o.bags - own([...go, ...stay])); if (!Number.isSafeInteger(bags) || bags < 0 || bags > more) return careNo("bags");
-  const pick = <T,>(l: readonly number[], x: readonly T[]): T[] => l.map((i) => x[i]!), b1 = own(go) + bags, b2 = own(stay) + more - bags, p1 = tvPrice(o.offer, pick(go, o.ages), b1, 0), p2 = tvPrice(o.offer, pick(stay, o.ages), b2, o.price.fee);
+  const pick = <T,>(l: readonly number[], x: readonly T[]): T[] => l.map((i) => x[i]!), b1 = own(go) + bags, b2 = own(stay) + more - bags, own_adds = (l: readonly number[]): typeof o.adds => o.adds.filter((x) => l.includes(x.who)), p1 = tvPrice(o.offer, pick(go, o.ages), b1, 0, own_adds(go)), p2 = tvPrice(o.offer, pick(stay, o.ages), b2, o.price.fee, own_adds(stay), o.covers);
   if (p1.total + p2.total !== o.price.total) return careNo("not_whole");
   const paid = o.paid[0]!, nid = `${o.id}-${F.orders.filter((x) => x.id.startsWith(`${o.id}-`)).length + 1}`;
-  F.orders.push({ ...o, id: nid, people: pick(go, o.people), ages: pick(go, o.ages), bags: b1, price: p1, paid: [{ ...paid, amount: p1.total }], tickets: o.tickets.filter((t) => who.includes(t.who)), parts: [], back: [], owed: null, changes: [...o.changes], flown: [...o.flown], log: [...o.log, { t: at, what: `split_from:${o.id}` }] });
-  Object.assign(o, { people: pick(stay, o.people), ages: pick(stay, o.ages), bags: b2, price: p2, paid: [{ ...paid, amount: p2.total }], tickets: o.tickets.filter((t) => !who.includes(t.who)) }); o.log.push({ t: at, what: "split" }); return { ok: true, id: nid };
+  const mine = (l: readonly number[]): typeof o.adds => o.adds.filter((x) => l.includes(x.who)).map((x) => ({ ...x, who: l.indexOf(x.who) })), a1 = mine(go), a2 = mine(stay);
+  F.orders.push({ ...o, adds: a1, covers: [], id: nid, people: pick(go, o.people), ages: pick(go, o.ages), bags: b1, price: p1, paid: [{ ...paid, amount: p1.total }], tickets: o.tickets.filter((t) => who.includes(t.who)), parts: [], back: [], owed: null, changes: [...o.changes], flown: [...o.flown], log: [...o.log, { t: at, what: `split_from:${o.id}` }] });
+  Object.assign(o, { adds: a2, people: pick(stay, o.people), ages: pick(stay, o.ages), bags: b2, price: p2, paid: [{ ...paid, amount: p2.total }], tickets: o.tickets.filter((t) => !who.includes(t.who)) }); o.log.push({ t: at, what: "split" }); return { ok: true, id: nid };
 }
 /** Other dates for a whole booking: the difference in fare when it is dearer, and the airline's change fee for each person. A cheaper fare gives
  *  nothing back unless the airline says so. */

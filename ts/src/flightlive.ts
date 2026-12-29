@@ -23,20 +23,35 @@ export interface TvTerms {
 export interface TvOffer {
   id: string; supplier: string; slices: readonly TvSlice[]; currency: string; terms: TvTerms; /** Bags in the price for each person, and what one more costs for each person and direction. */ bags: number; bag_price: number;
   hold: { until: number; price_kept: boolean } | null; ends: number; /** The airline or supplier takes the card itself (option A). */ card: boolean; /** The youngest age this airline takes alone; null when it takes no child alone. */ alone_age: number | null;
+  /** The airline's fare of this name, the cabin, what can be added and which cover the insurer offers with it. */ brand?: TvBrand; cabin?: TvCabin; adds?: readonly TvMore[]; covers?: readonly TvCover[];
 }
+export type TvBrand = (typeof TV.brands)[number]; export type TvCabin = (typeof TV.cabins)[number]; export type TvAddKind = "seat" | "bag" | "sports" | "priority" | "lounge" | "meal" | "wifi"; export type TvCoverKind = (typeof TV.covers.kinds)[number];
+/** Something the airline sells with this fare: its price for one person and one direction, or for one person and one flight (a meal, internet). */
+export interface TvMore { kind: Exclude<TvAddKind, "seat">; price: number }
+/** What the licensed insurer offers: the price for one person, the most it pays, and who it is. */
+export interface TvCover { kind: TvCoverKind; price: number; most: number; insurer: string }
+/** One flight's own seats as the airline has them now. Rows are named by number, seats by letter; a price is for one person on this flight. */
+export interface TvSeats { across: number; walks: readonly number[]; rows: readonly { from: number; to: number; price: number; kind: "front" | "room" | "usual" }[]; taken: readonly string[] }
+/** What a person asked for: who is the traveller's place in the party; label is the seat or the kind of meal. */
+export interface TvPick { kind: TvAddKind; who: number; slice: number; leg: number; label?: string }
+export interface TvAdd extends TvPick { amount: number }
+export interface TvSafe { kind: TvCoverKind; amount: number; insurer: string }
+/** A change the traveller asked for on a ticket: other seats and extras, or another date. */
+export interface TvLater { kind: "adds" | "date"; adds: TvAdd[]; offer: TvOffer | null; ask: number; fare: number; fee: number; state: (typeof TV.later.states)[number]; ref: string }
 export interface TvPerson { ref: string; born: string; /** The country of the passport. */ passport?: string; /** For a child who flies alone: who brings and who meets them. */ brings?: string; meets?: string }
 export interface TvAsk { people: readonly TvPerson[]; bags: number }
-export interface TvPrice { lines: { what: "person" | "bags" | "fee"; who: number; slice: number; age: TvAge | null; amount: number }[]; fare: number; fee: number; total: number; currency: string }
+export interface TvPrice { lines: { what: "person" | "bags" | "fee" | "add" | "cover" | "change"; who: number; slice: number; age: TvAge | null; amount: number; kind?: string }[]; fare: number; fee: number; /** What the insurer takes. */ cover?: number; total: number; currency: string }
 export interface TvWarn { what: "separate" | "short" | "night" | "long" | "visa_needed" | "visa_unknown"; slice: number; at: string; min: number }
-export interface TvRow { offer: TvOffer; price: TvPrice; min: number; stops: number; /** The same flights sold dearer elsewhere, and why this one is shown. */ beats: { supplier: string; more: number; why: "cheaper" | "refund" | "same" }[]; warns: TvWarn[] }
+export interface TvRow { offer: TvOffer; price: TvPrice; min: number; stops: number; /** The same flights sold dearer elsewhere, and why this one is shown. */ beats: { supplier: string; more: number; why: "cheaper" | "refund" | "same" }[]; warns: TvWarn[]; /** The same flights in each of the airline's fares, the cheapest first. */ fares: TvRow[] }
 export interface TvChange { t: number; slice: number; leg: number; dep: number | null; arr: number | null }
 export interface TvOrder {
   id: string; offer: TvOffer; people: string[]; ages: TvAge[][]; bags: number; price: TvPrice; payer: string; state: TvState; made: number; until: number; route: "supplier" | "partner"; next: TvPrice | null;
   parts: { who: string; amount: number; ref: string }[]; paid: { amount: number; ref: string; how: "card" | "credit"; t: number }[]; paid_at: number | null; tickets: { who: string; number: string }[]; reference: string;
   changes: TvChange[]; right: boolean; accepted: number; flown: number[]; back: { amount: number; ref: string; how: "card" | "credit"; t: number }[]; owed: { card: number; credit: number; by: number; who: "airline" | "partner" } | null; why: string; log: { t: number; what: string }[];
+  /** Seats and extras that are paid, the cover, and a change on its way. */ adds: TvAdd[]; covers: TvSafe[]; later: TvLater | null;
 }
 export interface TvRes { ok: boolean; why?: string; id?: string }
-export interface TvDoors { now: () => number; /** The offer as the supplier has it now, or null when it is gone. */ reprice: (id: string) => TvOffer | null; /** A licensed partner that can hold the money is signed (option B). */ partner_pay: boolean; /** LynkOmni's own fee for one order, shown before paying. */ fee: (o: TvOffer) => number; entry?: (passport: string, place: TvAirport, transit: boolean) => TvVisa }
+export interface TvDoors { now: () => number; /** The offer as the supplier has it now, or null when it is gone. */ reprice: (id: string) => TvOffer | null; /** A licensed partner that can hold the money is signed (option B). */ partner_pay: boolean; /** LynkOmni's own fee for one order, shown before paying. */ fee: (o: TvOffer) => number; entry?: (passport: string, place: TvAirport, transit: boolean) => TvVisa; /** The airline's seats on one flight now, or null when it shows none. */ seats?: (o: TvOffer, slice: number, leg: number) => TvSeats | null }
 
 const tvNo = (why: string): TvRes => ({ ok: false, why });
 const tvWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -53,14 +68,34 @@ export const tvAge = (born: string, day: string): TvAge => { const n = tvYears(b
 export const tvAges = (o: TvOffer, people: readonly TvPerson[]): TvAge[][] => people.map((p) => o.slices.map((s) => tvAge(p.born, bkDate(s.legs[0]!.dep, s.legs[0]!.from.zone))));
 
 // ---- the whole price
-export function tvPrice(o: TvOffer, ages: readonly (readonly TvAge[])[], bags: number, fee: number): TvPrice {
+export function tvPrice(o: TvOffer, ages: readonly (readonly TvAge[])[], bags: number, fee: number, adds: readonly TvAdd[] = [], covers: readonly TvSafe[] = []): TvPrice {
   const lines: TvPrice["lines"] = []; let fare = 0;
   ages.forEach((a, who) => o.slices.forEach((s, slice) => { const f = s.fare[a[slice]!], amount = f.base + f.tax; fare += amount; lines.push({ what: "person", who, slice, age: a[slice]!, amount }); }));
   const more = Math.max(0, bags - o.bags * ages.filter((a) => a[0] !== "infant").length) * o.bag_price * o.slices.length;
   if (more) { fare += more; lines.push({ what: "bags", who: -1, slice: -1, age: null, amount: more }); }
+  for (const x of adds) if (x.amount) { fare += x.amount; lines.push({ what: "add", who: x.who, slice: x.slice, age: null, amount: x.amount, kind: x.kind }); }
+  const cover = covers.reduce((n, x) => n + x.amount, 0); for (const x of covers) lines.push({ what: "cover", who: -1, slice: -1, age: null, amount: x.amount, kind: x.kind });
   if (fee) lines.push({ what: "fee", who: -1, slice: -1, age: null, amount: fee });
-  return { lines, fare, fee, total: fare + fee, currency: o.currency };
+  return { lines, fare, fee, ...(cover ? { cover } : {}), total: fare + fee + cover, currency: o.currency };
 }
+
+// ---- seats and extras
+/** The price of one seat, or null when the airline does not sell it now. */
+export function tvSeat(m: TvSeats | null, label: string): number | null {
+  const x = /^([1-9]\d?)([A-K])$/.exec(label), row = Number(x?.[1]), r = m?.rows.find((y) => row >= y.from && row <= y.to); if (!m || !x || !r || x[2]!.charCodeAt(0) - 65 >= m.across || m.taken.includes(label)) return null; return r.price;
+}
+/** What was asked for at the airline's own prices, or why it cannot be: a price never comes from the page. A baby has no seat of its own. */
+export function tvAdds(o: TvOffer, ages: readonly (readonly TvAge[])[], picks: readonly TvPick[], seats: TvDoors["seats"]): { adds: TvAdd[] } | { why: string } {
+  const out: TvAdd[] = [], used = new Set<string>(), once = new Set<string>(), M: readonly string[] = TV.adds.meals, legs: readonly string[] = TV.adds.person_leg;
+  for (const p of picks) {
+    const a = ages[p.who], s = o.slices[p.slice], per = legs.includes(p.kind); if (!a || !s || (per && !s.legs[p.leg]) || (!per && p.leg !== 0)) return { why: "adds" }; const k = `${p.kind}|${p.who}|${p.slice}|${p.leg}`; if (once.has(k)) return { why: "twice" }; once.add(k);
+    if (p.kind === "seat") { const n = tvSeat(seats?.(o, p.slice, p.leg) ?? null, p.label ?? ""), q = `${p.slice}|${p.leg}|${p.label}`; if (a[p.slice] === "infant") return { why: "lap" }; if (n === null || used.has(q)) return { why: "seat_taken" }; used.add(q); out.push({ ...p, amount: n }); continue; }
+    const x = o.adds?.find((y) => y.kind === p.kind); if (!x || (p.kind === "meal" && !M.includes(p.label ?? "")) || (a[p.slice] === "infant" && p.kind !== "bag")) return { why: "adds" }; out.push({ ...p, amount: x.price });
+  }
+  return { adds: out };
+}
+/** The cover the person said yes to, at the insurer's price for everyone on the booking. */
+export function tvCovers(o: TvOffer, people: number, yes: readonly TvCoverKind[]): TvSafe[] { return (o.covers ?? []).filter((c) => yes.includes(c.kind)).map((c) => ({ kind: c.kind, amount: c.price * people, insurer: c.insurer })); }
 
 // ---- time on the way
 /** The minutes from the first take-off to the last landing, whatever the clocks on the ground say. */
@@ -83,12 +118,16 @@ export function tvWarns(o: TvOffer, people: readonly TvPerson[], visa?: TvDoors[
 }
 /** The same flights, whoever sells them. */
 const tvSame = (o: TvOffer): string => tvOf(o).map((l) => `${l.airline}${l.number}/${l.from.code}/${l.dep}`).join(",");
+/** Which thing it is, so that a new choice takes the place of the old one. */
+const tvThing = (x: TvPick): string => `${x.kind}|${x.who}|${x.slice}|${x.leg}`;
 const BACK = { all: 2, fee: 1, taxes: 0 } as const;
 
 export class LiveFlights {
   offers: TvOffer[] = []; orders: TvOrder[] = []; private n = 0; private seen = new Set<string>();
   constructor(private d: TvDoors) {}
 
+  /** The airline's seats as they are now. */
+  get seats(): TvDoors["seats"] { return this.d.seats; }
   // ---- finding
   /** Why this party cannot buy this offer, or null. */
   can(o: TvOffer, a: TvAsk): string | null {
@@ -110,13 +149,15 @@ export class LiveFlights {
     const same = new Map<string, TvRow[]>();
     for (const offer of this.offers) {
       if (this.can(offer, a) !== null) continue;
-      const legs = offer.slices, row: TvRow = { offer, price: tvPrice(offer, tvAges(offer, a.people), a.bags, this.d.fee(offer)), min: legs.reduce((n, s) => n + tvMinutes(s), 0), stops: legs.reduce((n, s) => n + s.legs.length - 1, 0), beats: [], warns: tvWarns(offer, a.people, this.d.entry) };
-      const k = `${tvSame(offer)}|${offer.currency}`; same.set(k, [...(same.get(k) ?? []), row]);
+      const legs = offer.slices, row: TvRow = { offer, price: tvPrice(offer, tvAges(offer, a.people), a.bags, this.d.fee(offer)), min: legs.reduce((n, s) => n + tvMinutes(s), 0), stops: legs.reduce((n, s) => n + s.legs.length - 1, 0), beats: [], warns: tvWarns(offer, a.people, this.d.entry), fares: [] };
+      const k = `${tvSame(offer)}|${offer.currency}|${offer.brand ?? ""}`; same.set(k, [...(same.get(k) ?? []), row]);
     }
-    const rows = [...same.values()].map((g) => {
+    const each = [...same.values()].map((g) => {
       g.sort((x, y) => x.price.total - y.price.total || BACK[y.offer.terms.cancel] - BACK[x.offer.terms.cancel] || (x.offer.id < y.offer.id ? -1 : 1)); const [top, ...rest] = g as [TvRow, ...TvRow[]];
       top.beats = rest.map((x) => ({ supplier: x.offer.supplier, more: x.price.total - top.price.total, why: x.price.total > top.price.total ? "cheaper" : BACK[top.offer.terms.cancel] > BACK[x.offer.terms.cancel] ? "refund" : "same" })); return top;
     });
+    const flights = new Map<string, TvRow[]>(); for (const r of each) { const k = `${tvSame(r.offer)}|${r.offer.currency}`; flights.set(k, [...(flights.get(k) ?? []), r]); }
+    const rows = [...flights.values()].map((g) => { const l = g.sort((x, y) => x.price.total - y.price.total || (x.offer.id < y.offer.id ? -1 : 1)); l[0]!.fares = l; return l[0]!; });
     const low = Math.min(...rows.map((r) => r.price.total)), quick = Math.min(...rows.map((r) => r.min));
     const score = (r: TvRow): number => r.price.total / Math.max(1, low) + r.min / Math.max(1, quick) + r.stops * 0.25;                      // only price, time and stops: what LynkOmni earns never counts
     const by: Record<TvSort, (r: TvRow) => number> = { best: score, price: (r) => r.price.total, time: (r) => r.min, early: (r) => tvOf(r.offer)[0]!.dep };
@@ -126,10 +167,10 @@ export class LiveFlights {
   // ---- one order
   get(id: string): TvOrder | undefined { return this.orders.find((o) => o.id === id); }
   private set(o: TvOrder, s: TvState, what: string = s): boolean { if (!(TV.moves[o.state] as readonly string[]).includes(s)) return false; o.state = s; o.log.push({ t: this.d.now(), what }); return true; }
-  start(offer: string, a: TvAsk, payer: string): TvRes {
+  start(offer: string, a: TvAsk, payer: string, picks: readonly TvPick[] = [], yes: readonly TvCoverKind[] = []): TvRes {
     const o = this.offers.find((x) => x.id === offer); if (!o || !payer.trim()) return tvNo("no_offer"); const no = this.can(o, a); if (no) return tvNo(no);
-    const id = `fo${++this.n}`, t = this.d.now(), ages = tvAges(o, a.people);
-    this.orders.push({ id, offer: o, people: a.people.map((p) => p.ref), ages, bags: a.bags, price: tvPrice(o, ages, a.bags, this.d.fee(o)), payer, state: o.hold ? "held" : "ready", made: t, until: o.hold ? Math.min(o.hold.until, o.ends) : o.ends, route: o.card ? "supplier" : "partner", next: null, parts: [], paid: [], paid_at: null, tickets: [], reference: "", changes: [], right: false, accepted: 0, flown: [], back: [], owed: null, why: "", log: [{ t, what: "made" }] });
+    const ages = tvAges(o, a.people), x = tvAdds(o, ages, picks, this.d.seats); if ("why" in x) return tvNo(x.why); const id = `fo${++this.n}`, t = this.d.now(), covers = tvCovers(o, a.people.length, yes);
+    this.orders.push({ id, offer: o, people: a.people.map((p) => p.ref), ages, bags: a.bags, price: tvPrice(o, ages, a.bags, this.d.fee(o), x.adds, covers), adds: x.adds, covers, later: null, payer, state: o.hold ? "held" : "ready", made: t, until: o.hold ? Math.min(o.hold.until, o.ends) : o.ends, route: o.card ? "supplier" : "partner", next: null, parts: [], paid: [], paid_at: null, tickets: [], reference: "", changes: [], right: false, accepted: 0, flown: [], back: [], owed: null, why: "", log: [{ t, what: "made" }] });
     return { ok: true, id };
   }
   /** Asks the supplier for the price of this moment. Anything but the same total waits for the person's own yes; nothing is charged before. */
@@ -138,7 +179,7 @@ export class LiveFlights {
     if (this.d.now() >= o.until) { this.set(o, "ended"); return tvNo("over"); }
     if (o.offer.hold?.price_kept && o.state === "held") return { ok: true, id, price: o.price };
     const now = this.d.reprice(o.offer.id); if (!now) { this.set(o, "ended", "gone"); return tvNo("gone"); }
-    const p = tvPrice(now, o.ages, o.bags, this.d.fee(now));
+    const p = tvPrice(now, o.ages, o.bags, this.d.fee(now), o.adds, o.covers);
     if (p.total === o.price.total && p.currency === o.price.currency) { o.offer = now; return { ok: true, id, price: o.price }; }
     o.next = p; o.offer = now; if (o.state !== "asks_yes") this.set(o, "asks_yes"); return { ok: false, why: "price_changed", price: p };
   }
@@ -158,6 +199,7 @@ export class LiveFlights {
   /** The provider's answer. The same reference twice changes nothing. A part of a shared cost names who paid it. */
   paid(id: string, amount: number, ref: string, x: { how?: "card" | "credit"; who?: string } = {}): TvRes {
     const o = this.get(id); if (!o) return tvNo("no_order"); if (!ref || this.seen.has(ref)) return ref ? { ok: true, id } : tvNo("ref"); if (!tvWhole(amount) || !amount) return tvNo("not_whole");
+    if (o.later?.state === "paying" && o.state === "ticketed") { if (amount !== o.later.ask) return tvNo("part"); this.seen.add(ref); o.later.ref = ref; o.later.state = "sent"; return { ok: true, id }; }
     if (o.parts.length) { const p = o.parts.find((y) => y.who === x.who); if (!p || p.ref || p.amount !== amount) return tvNo("part"); p.ref = ref; }
     this.seen.add(ref); o.paid.push({ amount, ref, how: x.how ?? "card", t: this.d.now() });
     const over = ["ended", "failed", "refund_due", "refunded", "cancelled"].includes(o.state); if (over) { this.owe(o, "late"); return tvNo("over"); }
@@ -165,7 +207,7 @@ export class LiveFlights {
     if (o.state !== "paying") { if (!this.set(o, "paying")) return tvNo("not_now"); } o.paid_at = this.d.now(); this.set(o, "ticketing"); return { ok: true, id };
   }
   /** The provider said no: nothing was taken, and the order can be tried again while the seat is kept. */
-  notPaid(id: string): TvRes { const o = this.get(id); if (!o || o.state !== "paying" || o.paid.length) return tvNo("not_now"); o.state = o.offer.hold ? "held" : "ready"; o.log.push({ t: this.d.now(), what: "not_paid" }); return { ok: true, id }; }
+  notPaid(id: string): TvRes { const o = this.get(id); if (o?.later?.state === "paying") { o.later.state = "asks"; return { ok: true, id }; } if (!o || o.state !== "paying" || o.paid.length) return tvNo("not_now"); o.state = o.offer.hold ? "held" : "ready"; o.log.push({ t: this.d.now(), what: "not_paid" }); return { ok: true, id }; }
   /** The supplier's answer: a ticket number for every traveller and its own reference, or that it failed. */
   ticketed(id: string, reference: string, tickets: readonly { who: string; number: string }[]): TvRes {
     const o = this.get(id); if (!o) return tvNo("no_order"); if (o.state === "ticketed") return o.reference === reference ? { ok: true, id } : tvNo("second_answer");
@@ -182,6 +224,31 @@ export class LiveFlights {
     }
     return out;
   }
+
+  // ---- something more, or another date, on a ticket
+  /** Other seats and extras: each at the airline's price now, less what was already paid for the same thing. */
+  more(id: string, picks: readonly TvPick[]): TvRes {
+    const o = this.get(id); if (!o || o.state !== "ticketed" || (o.later && !["done", "back"].includes(o.later.state))) return tvNo("not_now"); if (!picks.length || picks.some((p) => o.flown.includes(p.slice))) return tvNo("adds");
+    const x = tvAdds(o.offer, o.ages, picks, this.d.seats); if ("why" in x) return tvNo(x.why); const had = (p: TvAdd): number => o.adds.find((y) => tvThing(y) === tvThing(p))?.amount ?? 0;
+    o.later = { kind: "adds", adds: x.adds, offer: null, ask: x.adds.reduce((n, p) => n + Math.max(0, p.amount - had(p)), 0), fare: 0, fee: 0, state: "asks", ref: "" }; return { ok: true, id };
+  }
+  /** The same trip on other days: the difference when the fare is dearer, and the airline's change fee for each person. */
+  move(id: string, now: TvOffer): TvRes {
+    const o = this.get(id), T = o?.offer.terms; if (!o || !T || o.state !== "ticketed" || o.flown.length || (o.later && !["done", "back"].includes(o.later.state))) return tvNo("not_now"); if (T.change === "no") return tvNo("no_change");
+    const ends = (f: TvOffer): string => f.slices.map((s) => `${s.legs[0]!.from.code}-${s.legs.at(-1)!.to.code}`).join(); if (now.currency !== o.offer.currency || ends(now) !== ends(o.offer) || now.brand !== o.offer.brand || now.cabin !== o.offer.cabin) return tvNo("other_trip");
+    const fare = Math.max(0, tvPrice(now, o.ages, o.bags, 0).fare - tvPrice(o.offer, o.ages, o.bags, 0).fare), fee = T.change === "fee" && !o.right ? T.change_fee * o.people.length : 0; o.later = { kind: "date", adds: [], offer: now, ask: fare + fee, fare, fee, state: "asks", ref: "" }; return { ok: true, id };
+  }
+  /** The person's yes to exactly this amount. Nothing to pay goes straight to the airline. */
+  laterPay(id: string, ask: number): TvRes & { ask?: number } { const l = this.get(id)?.later; if (!l || l.state !== "asks") return tvNo("not_now"); if (l.ask !== ask) return tvNo("changed"); l.state = ask ? "paying" : "sent"; return { ok: true, id, ask }; }
+  laterDrop(id: string): TvRes { const o = this.get(id); if (o?.later?.state !== "asks") return tvNo("not_now"); o.later = null; return { ok: true, id }; }
+  /** The airline's own answer. A no leaves the ticket as it was, and that payment is owed back in full. */
+  laterAnswer(id: string, ok: boolean): TvRes {
+    const o = this.get(id), l = o?.later; if (!o || !l || l.state !== "sent") return tvNo("not_now"); if (!ok) { l.state = l.ask ? "owed" : "back"; o.log.push({ t: this.d.now(), what: "change_refused" }); return { ok: true, id }; }
+    if (l.ask) o.paid.push({ amount: l.ask, ref: l.ref, how: "card", t: this.d.now() }); if (l.kind === "adds") o.adds = [...o.adds.filter((y) => !l.adds.some((p) => tvThing(p) === tvThing(y))), ...l.adds]; else { o.offer = l.offer!; o.adds = o.adds.map((x) => (x.kind === "seat" ? { ...x, label: "" } : x)); o.changes = []; o.right = false; }
+    const p = tvPrice(o.offer, o.ages, o.bags, o.price.fee, o.adds, o.covers), all = this.paidIn(o); if (all !== p.total) p.lines.push({ what: "change", who: -1, slice: -1, age: null, amount: all - p.total }); o.price = { ...p, total: all }; l.state = "done"; o.log.push({ t: this.d.now(), what: l.kind === "date" ? "new_date" : "added" }); return { ok: true, id };
+  }
+  /** The provider gave the payment of a refused change back. */
+  laterBack(id: string, amount: number): TvRes { const l = this.get(id)?.later; if (l?.state !== "owed" || amount !== l.ask) return tvNo("not_now"); l.state = "back"; return { ok: true, id }; }
   private owe(o: TvOrder, why: string): void {
     const had = (h: "card" | "credit"): number => o.paid.filter((p) => p.how === h).reduce((n, p) => n + p.amount, 0) - o.back.filter((p) => p.how === h).reduce((n, p) => n + p.amount, 0);
     this.due(o, { card: had("card"), credit: had("credit") }, why); if (o.state !== "refund_due") { o.state = "refund_due"; o.log.push({ t: this.d.now(), what: `refund_due:${why}` }); }
@@ -214,13 +281,13 @@ export class LiveFlights {
   // ---- cancelling
   /** What comes back, worked out before the yes: line by line, and how it is split over what was paid. LynkOmni's own fee comes back only
    *  when the airline broke the trip or the free hours are not over. */
-  cancelling(id: string): { lines: { what: "fare" | "tax" | "bags" | "fee" | "airline_fee"; amount: number }[]; back: number; kept: number; card: number; credit: number; free: boolean } | null {
+  cancelling(id: string): { lines: { what: "fare" | "tax" | "bags" | "adds" | "cover" | "fee" | "airline_fee"; amount: number }[]; back: number; kept: number; card: number; credit: number; free: boolean } | null {
     const o = this.get(id); if (!o || o.state !== "ticketed") return null;
     const T = o.offer.terms, free = o.right || (!o.flown.length && this.d.now() < o.made + T.free_s), un = o.offer.slices.map((_, i) => i).filter((i) => !o.flown.includes(i)); let fare = 0, tax = 0;
     o.ages.forEach((a) => un.forEach((i) => { const f = o.offer.slices[i]!.fare[a[i]!]; fare += f.base; tax += f.tax; }));
     const each = o.price.lines.find((l) => l.what === "bags")?.amount ?? 0, bags = Math.floor(each / o.offer.slices.length) * un.length, keepFare = !free && T.cancel === "taxes";
     const cut = free || T.cancel !== "fee" ? 0 : Math.min(fare + bags, T.cancel_fee * o.people.length);
-    const lines = [{ what: "fare" as const, amount: keepFare ? 0 : fare }, { what: "tax" as const, amount: tax }, { what: "bags" as const, amount: keepFare ? 0 : bags }, { what: "fee" as const, amount: free ? o.price.fee : 0 }, { what: "airline_fee" as const, amount: -cut }].filter((l) => l.amount);
+    const lines = [{ what: "fare" as const, amount: keepFare ? 0 : fare }, { what: "tax" as const, amount: tax }, { what: "bags" as const, amount: keepFare ? 0 : bags }, { what: "adds" as const, amount: free ? o.adds.filter((x) => un.includes(x.slice)).reduce((n, x) => n + x.amount, 0) : 0 }, { what: "cover" as const, amount: !o.flown.length && this.d.now() < o.made + TV.covers.free_s ? o.covers.reduce((n, x) => n + x.amount, 0) : 0 }, { what: "fee" as const, amount: free ? o.price.fee : 0 }, { what: "airline_fee" as const, amount: -cut }].filter((l) => l.amount);
     const back = lines.reduce((n, l) => n + l.amount, 0), had = (h: "card" | "credit"): number => o.paid.filter((p) => p.how === h).reduce((n, p) => n + p.amount, 0);
     const first = T.back_order === "credit_first" ? "credit" : "card", a = Math.min(back, had(first)), b = back - a; return { lines, back, kept: this.paidIn(o) - back, card: first === "card" ? a : b, credit: first === "credit" ? a : b, free };
   }

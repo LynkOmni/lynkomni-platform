@@ -2,7 +2,7 @@
 // hand in the comment beside it. Names, airlines and prices are invented.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LiveFlights, tvAge, tvDays, tvMinutes, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
+import { LiveFlights, tvAdds, tvAge, tvDays, tvMinutes, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
 import { tvAskHelp, tvCheaper, tvHelpAnswer, tvHelpState, tvNewDate, tvRepair, tvRepaired, tvSplit } from "../src/flightcare.js";
 import type { TvOther } from "../src/flightcare.js";
 import type { TvAirport, TvAsk, TvDoors, TvLeg, TvOffer, TvPerson, TvSlice, TvTerms } from "../src/flightlive.js";
@@ -175,4 +175,32 @@ test("FLY-21 nine on one booking: three take another date and one cancels", () =
   assert.equal(tvNewDate(A1, offer({ slices: [{ legs: [out], fare: fare([10_000, 4_000]) }, offer().slices[1]!] }))!.ask, 15_000);                // cheaper: only the airline's fee
   assert.equal(w.F.cancelling(b)!.back, 46_500); w.F.cancel(b, 46_500); assert.equal(B1.state, "refund_due"); assert.deepEqual([A1.state, o.state], ["ticketed", "ticketed"]);      // 51,500 - 5,000: only the one who left
   assert.equal(tvSplit(w.F, w.id, ["vault:p9"], 0, T0).ok, false);
+});
+const EXTRA = { brand: "standard" as const, cabin: "economy" as const, adds: [{ kind: "bag" as const, price: 3500 }, { kind: "meal" as const, price: 1200 }, { kind: "priority" as const, price: 900 }], covers: [{ kind: "bags" as const, price: 900, most: 120_000, insurer: "Sample Cover" }] };
+const SEATS = (taken: string[] = []) => () => ({ across: 6, walks: [3], rows: [{ from: 1, to: 4, price: 2200, kind: "front" as const }, { from: 5, to: 28, price: 800, kind: "usual" as const }], taken });
+test("FLY-31 seats, meals and cover: every price is the airline's own, and one total is asked", () => {
+  const w = world([offer(EXTRA)], { seats: SEATS(["6C"]) }), two = { people: grown(2), bags: 0 }, seat = (who: number, slice: number, label: string) => ({ kind: "seat" as const, who, slice, leg: 0, label });
+  assert.equal(w.F.start("f1", two, "x", [seat(0, 0, "6C")]).why, "seat_taken"); assert.equal(w.F.start("f1", two, "x", [seat(0, 0, "6A"), seat(1, 0, "6A")]).why, "seat_taken"); assert.equal(w.F.start("f1", two, "x", [seat(0, 0, "29A")]).why, "seat_taken", "no such row");
+  const r = w.F.start("f1", two, "x", [seat(0, 0, "2A"), seat(1, 0, "6B"), { kind: "meal", who: 0, slice: 0, leg: 0, label: "halal" }, { kind: "priority", who: 1, slice: 1, leg: 0 }], ["bags"]), o = w.F.get(r.id!)!;
+  // fares 2 x (24,000 + 21,500) = 91,000; seats 2,200 + 800; meal 1,200; board first 900; cover 2 x 900 = 1,800; LynkOmni's fee 500
+  assert.equal(o.price.total, 91_000 + 3_000 + 1_200 + 900 + 1_800 + 500); assert.equal(o.price.total, 98_400); assert.equal(o.price.cover, 1_800); assert.equal(o.price.fare, 96_100, "the airline's part");
+  assert.equal(w.F.pay(o.id).ask, 98_400); w.F.paid(o.id, 98_400, "p1"); w.F.ticketed(o.id, "R1", o.people.map((who, i) => ({ who, number: `T${i}` }))); assert.equal(w.F.cancelling(o.id)!.back, 98_400, "all of it while cancelling is free");
+  w.pass(86_401); // after a day: fares 91,000 less 2 x 5,000; seats and extras stay with the airline; cover 1,800 comes back for 14 days
+  assert.equal(w.F.cancelling(o.id)!.back, 91_000 - 10_000 + 1_800); w.pass(14 * 86_400); assert.equal(w.F.cancelling(o.id)!.back, 81_000);
+});
+test("FLY-32 a better seat after booking: only the difference, the ticket stays when the airline says no", () => {
+  const w = world([offer(EXTRA)], { seats: SEATS() }), id = w.F.start("f1", { people: grown(1), bags: 0 }, "x", [{ kind: "seat", who: 0, slice: 0, leg: 0, label: "6A" }]).id!, o = w.F.get(id)!; w.F.pay(id); w.F.paid(id, 46_800, "p1"); w.F.ticketed(id, "R", [{ who: o.people[0]!, number: "T" }]);   // 24,000 + 21,500 + 800 + 500
+  const front = [{ kind: "seat" as const, who: 0, slice: 0, leg: 0, label: "2A" }]; w.F.more(id, front); assert.equal(o.later!.ask, 1_400, "2,200 less the 800 already paid"); assert.equal(w.F.laterPay(id, 1_300).why, "changed"); w.F.laterPay(id, 1_400); w.F.paid(id, 1_400, "p2"); assert.equal(o.adds[0]!.label, "6A", "not theirs yet");
+  w.F.laterAnswer(id, false); assert.deepEqual([o.later!.state, o.adds[0]!.label, o.state, o.price.total], ["owed", "6A", "ticketed", 46_800]); w.F.laterBack(id, 1_400); assert.equal(o.later!.state, "back");
+  w.F.more(id, front); w.F.laterPay(id, 1_400); w.F.paid(id, 1_400, "p3"); w.F.paid(id, 1_400, "p3"); w.F.laterAnswer(id, true); assert.deepEqual([o.adds.length, o.adds[0]!.label, o.price.total, w.F.paidIn(o)], [1, "2A", 48_200, 48_200]);
+});
+test("FLY-33 another date: the dearer fare and the change fee, shown first and paid once", () => {
+  const later = (n: number): TvOffer => ({ ...offer(EXTRA), id: "f2", slices: [{ legs: [{ ...out, dep: out.dep + 86_400, arr: out.arr + 86_400 }], fare: fare([20_000 + n, 4_000]) }, offer().slices[1]!] }), w = world([offer(EXTRA)], { seats: SEATS() }), id = w.F.start("f1", { people: grown(2), bags: 0 }, "x", [{ kind: "seat", who: 0, slice: 0, leg: 0, label: "6A" }]).id!, o = w.F.get(id)!; w.F.pay(id); w.F.paid(id, 92_300, "p1"); w.F.ticketed(id, "R", o.people.map((who, i) => ({ who, number: `T${i}` })));
+  assert.equal(w.F.move(id, { ...later(0), brand: "light" }).why, "other_trip"); w.F.move(id, later(3_000)); assert.deepEqual([o.later!.fare, o.later!.fee, o.later!.ask], [6_000, 10_000, 16_000], "2 x 3,000 and 2 x 5,000"); w.F.laterPay(id, 16_000); w.F.paid(id, 16_000, "p2"); w.F.laterAnswer(id, true);
+  assert.equal(o.offer.id, "f2"); assert.equal(o.adds[0]!.label, "", "a seat is chosen again on the new flight"); assert.deepEqual([o.price.total, w.F.paidIn(o)], [108_300, 108_300]); w.pass(86_401); assert.equal(w.F.cancelling(id)!.back, 97_000 - 10_000);   // fares 91,000 + 6,000 less 2 x 5,000
+  w.F.move(id, later(-9_000)); assert.deepEqual([o.later!.fare, o.later!.ask], [0, 10_000], "a cheaper fare gives nothing back; the fee stays"); const fixed = world([offer({ ...EXTRA, brand: "light", terms: { ...TERMS, change: "no" } })]), f = fixed.F.start("f1", { people: grown(1), bags: 0 }, "x").id!; fixed.F.pay(f); fixed.F.paid(f, 46_000, "p"); fixed.F.ticketed(f, "R", [{ who: "vault:p0", number: "T" }]); assert.equal(fixed.F.move(f, later(0)).why, "no_change");
+});
+test("FLY-34 three fares of one flight are one row, and a baby has no seat of its own", () => {
+  const w = world([offer(EXTRA), offer({ ...EXTRA, id: "f1l", brand: "light", bags: 0, slices: offer().slices.map((s) => ({ ...s, fare: fare([10_000, 4_000]) })) }), offer({ ...EXTRA, id: "f1f", brand: "flex", slices: offer().slices.map((s) => ({ ...s, fare: fare([30_000, 4_000]) })) })]), l = w.F.find({ people: grown(1), bags: 0 }); assert.equal(l.length, 1); assert.deepEqual(l[0]!.fares.map((r) => [r.offer.brand, r.price.total]), [["light", 28_500], ["standard", 46_000], ["flex", 68_500]]);
+  const x = tvAdds(offer(EXTRA), [["adult", "adult"], ["infant", "infant"]], [{ kind: "seat", who: 1, slice: 0, leg: 0, label: "6A" }], SEATS()); assert.equal("why" in x && x.why, "lap");
 });
