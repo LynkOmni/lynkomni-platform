@@ -41,7 +41,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** It belongs to somebody under Attack mode. */ tight?: boolean; /** And the sender is a colleague. */ home?: boolean; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; /** A practice scam of the company: it reaches the inbox and goes nowhere else. */ drill?: string; /** It asks to look at an email before it leaves, or brings one back: the same. */ check?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "chat" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
+export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "chat" | "came" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -363,6 +363,7 @@ export class Mailbox {
     for (const d of x.doings) if (d.do === "forward" && !how.drill) this.climb(family, d.to, x.path, how.wroteTo, answered, how.now, how.tight);
     if (this.get("desk", false) && p.machine === "" && x.from && !how.mine.includes(x.from)) this.job("ticket", `ticket:${family}`, { family, to: how.wroteTo }, how.now);
     if (this.get("chat", false) && theirs && !p.list && !how.drill && !this.colleague(x.from, how.mine)) this.job("chat", `chat:${family}`, { family }, how.now);
+    if (this.get("flow", false) && theirs && !p.list && !how.drill && !this.colleague(x.from, how.mine)) this.job("came", `came:${family}`, { family, first: !x.known && one<{ came: number }>(this.s, "SELECT came FROM known WHERE address = ?", x.from)?.came === 1 }, how.now);
     this.toRead(family, how.now); if (one(this.s, "SELECT 1 FROM files f JOIN messages m ON m.n = f.message WHERE m.id = ? AND (f.type = 'text/calendar' OR lower(f.name) LIKE '%.ics') LIMIT 1", family)) this.job("invite", `invite:${family}`, { family }, how.now);
     const thread = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family)!.thread; if (p.machine === "" && !x.quiet) this.handOut(how.now);
     if (!x.quiet || x.vip) { const c = x.vip ? null : this.callers(thread, how.now); this.job("alert", `alert:${family}`, { family, vip: x.vip, ...(c?.people ? { people: c.people, fresh: true } : {}) }, c?.at ?? how.now); }
@@ -858,6 +859,8 @@ export class Mailbox {
   private fresh(l: Letter): Letter { const { counted: _c, sent: _s, check: _k, asks: _a, passed: _p, back: _b, waits: _w, leak: _l, hand: _h, ...rest } = l; return rest; }
   /** The same draft, written on two devices, went out from the other one already. */
   wentApart(id: string, l: { apart?: string }): boolean { return !!one(this.s, "SELECT 1 FROM gone WHERE apart = ? OR letter = ? OR apart = ?", id, l.apart ?? "", l.apart ?? id); }
+  /** A draft an automation made: once, also when a person sent it or threw it away since. */
+  prepared(id: string, l: Letter, now: number): boolean { return this.s.tx(() => { const had = this.get<string[]>("flowed", []); if (had.includes(id)) return false; this.set("flowed", [...had, id].slice(-5000)); this.saveLetter(id, l, now); return true; }); }
   dropLetter(id: string, now: number): void { this.s.tx(() => { const l = this.letter(id); if (!l) return; need(l.state === "draft", "letter_on_its_way", id); if (this.joint.has(id)) this.joint.end(id, "dropped", "", now); this.s.run("DELETE FROM letters WHERE id = ?", id); this.letGoFiles(l.letter.files, now); }); }
   /** A file goes when no draft uses it any more. */
   private letGoFiles(files: LetterFile[], now: number): void { for (const f of files) if (!one(this.s, "SELECT 1 FROM letters WHERE instr(data, ?) > 0", JSON.stringify(f.key))) this.job("files", `files:${f.key}:${now}`, { key: f.key }, now); }
@@ -1126,6 +1129,7 @@ export class Mailbox {
   // ---- the inbox of LynkChat, where the emails of a mailbox several people share stand beside the chats
   private colleague(from: string, mine: string[]): boolean { return mine.some((m) => domainOf(m) === domainOf(from)); }
   setChat(on: boolean): void { this.set("chat", on); }
+  setFlow(on: boolean): void { this.set("flow", on); }
   chatOf(family: string): string { const m = this.message(family); return m ? this.chats.of(m.thread) : ""; }
   /** One after the other, so a conversation begins over there with its first email. */
   chatTurn(family: string): boolean { return !one(this.s, "SELECT 1 FROM messages a JOIN messages b ON b.thread = a.thread AND b.n < a.n JOIN jobs j ON j.key = 'chat:' || b.id AND j.state = 'open' WHERE a.id = ? LIMIT 1", family); }

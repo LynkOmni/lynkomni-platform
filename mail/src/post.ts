@@ -301,6 +301,10 @@ export class PostRoom {
         const own = String(d["mine"] ?? ""), conv = await box.chatOf(family); if (own && !conv) return []; const raw = await k.read(m.raw), mail = raw ? readMail(raw) : null, words = freshWords(mail?.text || htmlWords(mail?.html ?? "")).trim().slice(0, 50_000), by = own ? (await co.people()).find((p) => p.id === own) : null;
         const said = await h.chat({ key: `${c}.${family}`, company: c, mailbox: me.id, at: m.at, from: own ? { name: me.name, address: me.address } : m.from, subject: m.subject, text: words, lang: languageOf(words, ""), files: m.info.files.filter((f) => !f.inline).map((f) => f.name).slice(0, 50), conv, mine: own ? { name: by?.name ?? "", address: by?.login ?? "" } : null }); await box.setChatOf(family, said.conv, now); return [];
       }
+      case "came": {                                                    // an automation of LynkFlow may begin with it: who wrote and when, never the words
+        const m = await box.message(family); if (!m || this.w.has && !await this.w.has(c, "lynkomni_links") || !(await co.flowBoxes()).includes(me.id) || !await box.chatMay(family)) return []; const h = await this.w.work?.(c) ?? null; if (!h?.came) return []; const raw = await k.read(m.raw), mail = raw ? readMail(raw) : null;
+        await h.came({ key: `${c}.${family}`, company: c, mailbox: me.address, at: m.at, from: m.from, first: d["first"] === true, files: m.info.files.filter((f) => !f.inline).length, lang: languageOf(freshWords(mail?.text || htmlWords(mail?.html ?? "")), "") }); return [];
+      }
       case "files": await k.dropFile(String(d["key"])); return [];
       case "post": {
         if (await this.looksFirst(c, me, String(d["id"]), now) || await this.growsFirst(c, me, String(d["id"]), now)) return []; const l = await box.leaves(String(d["id"]), now); if (!l) return [];

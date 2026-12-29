@@ -2193,6 +2193,16 @@
    "build_section": 11
   },
   {
+   "id": "mail-flow",
+   "from": "mail",
+   "to": "lynkcrm",
+   "what": "An email to a mailbox the business chose can start one of its automations, and an approved automation can leave a prepared email among the drafts of that mailbox; a person sends it. Over goes who wrote and when, never the words",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
    "id": "crm-mail-known",
    "from": "lynkcrm",
    "to": "mail",
