@@ -46,12 +46,12 @@ export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
   const err = problem === "bad_amount" ? t("ck_e_bad_amount") : problem === "more_than_due" ? t("ck_e_more_than_due") : "";
   const how = problem === "more_than_due" ? t("ck_e_most", { amount: o.money(v.due ?? 0) }) : t("ck_e_bad_how");
   const field = v.kind === "pay_link" || v.kind === "donation"
-    ? `<div class="ck-field"><label for="ckAmount">${esc(t("ck_amount"))}</label><input id="ckAmount" data-in="ck:amount" inputmode="decimal" autocomplete="off" value="${esc(v.typed)}" placeholder="${esc(o.amountHint)}"${err ? ' aria-invalid="true" aria-describedby="ckAmount-msg"' : ""}>${v.kind === "pay_link" && K.parts ? `<p class="ck-note">${esc(t("ck_part_note"))}</p>` : ""}${err ? noticeHtml(t, { level: "error", text: err, how, field: "ckAmount" }) : ""}</div>` : "";
+    ? `<div class="ck-field"><label for="ckAmount">${esc(t("ck_amount"))}</label><input id="ckAmount" data-must data-in="ck:amount" inputmode="decimal" autocomplete="off" value="${esc(v.typed)}" placeholder="${esc(o.amountHint)}"${err ? ' aria-invalid="true" aria-describedby="ckAmount-msg"' : ""}>${v.kind === "pay_link" && K.parts ? `<p class="ck-note">${esc(t("ck_part_note"))}</p>` : ""}${err ? noticeHtml(t, { level: "error", text: err, how, field: "ckAmount" }) : ""}</div>` : "";
   const picks = v.kind === "donation" && v.suggested?.length ? `<div class="ck-picks" role="group" aria-label="${esc(t("ck_amount"))}" data-order="fixed" data-why="time_size">${v.suggested.map((a) => `<button type="button" data-act="ck:pick:${a}" aria-pressed="${v.amount === a && !v.typed}">${esc(o.money(a))}</button>`).join("")}</div>` : "";
   const receipt = v.kind === "donation" ? `<label class="ck-check"><input type="checkbox" data-act="toggle:ck:receipt"${v.receipt ? " checked" : ""}><span>${esc(t("ck_receipt"))}</span></label>${v.receiptKind === "payment_receipt" ? `<p class="ck-note">${esc(t("ck_receipt_note"))}</p>` : ""}` : "";
   const digital = v.kind === "digital" ? `<p class="ck-note">${o.icon("ui-doc")}<span>${esc(t("ck_files_after"))}</span></p>` : "";
   const offline = v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
-  return `<section class="ck-card">${body}${digital}${picks}${field}${receipt}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t("ck_continue"))}</button></div>
+  return `<section class="ck-card" data-form>${body}${digital}${picks}${field}${receipt}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-send data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t("ck_continue"))}</button></div>
     <p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 
