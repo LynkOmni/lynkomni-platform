@@ -2,7 +2,7 @@
 name: mail
 on:
   push: {branches: [main]}
-  pull_request: {paths: ["mail/**", "cruxmail/**", "tests/test_cruxmail.py", ".github/workflows/mail.yml", "tests/test_mail.py"]}
+  pull_request: {paths: ["mail/**", "cruxmail/**", "tests/test_cruxmail.py", "contract/vectors/mail-facts.v1.json", ".github/workflows/mail.yml", "tests/test_mail.py"]}
 permissions: {contents: read}
 env: {GIT_HTTP_LOW_SPEED_LIMIT: 50000, GIT_HTTP_LOW_SPEED_TIME: 60}   # a stuck download of the code is dropped after a minute and tried again, instead of using up the whole job
 concurrency: {group: "mail-${{ github.ref }}", cancel-in-progress: true}

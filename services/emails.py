@@ -6,6 +6,7 @@ a paused stream is never sent by email, so the message goes by the person's next
 import datetime as dt
 
 from core import emails as E
+from services.mail_facts import script
 
 
 class EmailDoor:
@@ -39,13 +40,23 @@ class EmailDesk:
     """profile(person) gives what the vault and the account hold for one email: to, word, year and any lines; it is read for the
     one email and never kept. other is the sender of the other channels."""
 
-    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None, own=None):
+    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None, own=None, facts=None):
+        self.facts, self._about = facts, (None, None)             # services/mail_facts.py: the receipt, bill or booking an email is about
         self.own = own                                             # services/mail_name.py: the business's own mail, for its own customers
         self.stopped = stopped or (lambda address: False)          # services/message_care.py: addresses whose emails came back
         self.door, self.profile, self.other, self.on_tell = door, profile, other, on_tell
         self.today = today or (lambda: dt.datetime.now(dt.timezone.utc).date())
         self.totals = {s["id"]: {"sent": 0, "bounced": 0, "complained": 0} for s in E.REG["streams"]}
         self.paused, self.told, self.held = {}, set(), []
+
+    def about(self, business, record):
+        """The Notifier says which record the next message is about; it holds for that one message."""
+        self._about = (business, record)
+
+    def _card(self, kind, seller):
+        business, record = self._about
+        c = self.facts.of(business, kind, record, seller) if self.facts and business and record and seller else None
+        return script(c) if c else None
 
     def deliver(self, channel, person, kind, lang):
         if channel != "email":
@@ -69,7 +80,7 @@ class EmailDesk:
         if self.stopped(who["to"]):
             return self._held(kind, "came_back")
         try:
-            message = E.compose(kind, lang, self.today().year, **who)
+            message = E.compose(kind, lang, self.today().year, card=self._card(kind, who.get("business")), **who)
         except ValueError:
             return self._held(kind, "not_ready")
         if not self.door.deliver(message, stream):
@@ -83,7 +94,7 @@ class EmailDesk:
             who = dict(self.profile(person) or {})
             if who.get("to") and who.get("business") and not self.stopped(who["to"]):
                 try:
-                    message = E.compose(kind, lang, self.today().year, **{**who, "word": None}, own=True)
+                    message = E.compose(kind, lang, self.today().year, card=self._card(kind, who["business"]), **{**who, "word": None}, own=True)
                 except ValueError:
                     message = None
                 if message is not None and self.own.send(business, E.own_kind(kind), key, message, who.get("record")):

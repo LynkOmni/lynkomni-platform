@@ -186,6 +186,8 @@ class Notifier:
         for c in outside:
             if delivered_one and k["priority"] != "critical":
                 break                                         # one outside channel is enough, except for critical
+            if c == "email" and hasattr(self.sender, "about"):
+                self.sender.about(business, line["record"])
             own = getattr(self.sender, "for_business", None) if c == "email" and business else None      # from the business's own address, when it chose so
             if own(business, person, k["id"], lang, line["nid"]) if own else self.sender.deliver(c, person, k["id"], lang):
                 out.append(c)

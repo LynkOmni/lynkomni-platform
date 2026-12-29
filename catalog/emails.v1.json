@@ -197,5 +197,10 @@
   "blog_check_flagged": "https://staff.lynkomni.com/blog",
   "idea_status_changed": "https://lynkomni.com/feedback",
   "idea_shipped_thanks": "https://lynkomni.com/feedback"
+ },
+ "facts": {
+  "note": "What an automatic email of a business is about, as plain facts in the open standard schema.org beside its words, so a mailbox can show it as a neat card (services/mail_facts.py; read by mail/src/card.ts). Read from the event log when the email leaves: the number, the state, the total and the time. Never the goods, a customer's name or a contact.",
+  "shapes": {"booking": {"states": {"confirmed": "http://schema.org/ReservationConfirmed", "cancelled": "http://schema.org/ReservationCancelled"}}, "bill": {"states": {"due": "http://schema.org/PaymentDue", "late": "http://schema.org/PaymentPastDue", "paid": "http://schema.org/PaymentComplete", "cancelled": "http://schema.org/OrderCancelled"}}},
+  "kinds": {"receipt": {"shape": "bill", "from": "receipt"}, "document": {"shape": "bill", "from": "invoice"}, "booking_confirmed": {"shape": "booking", "from": "booking"}, "booking_reminder": {"shape": "booking", "from": "booking"}, "booking_trip_changed": {"shape": "booking", "from": "booking"}}
  }
 }

@@ -112,10 +112,11 @@ def own_kind(kind):
     return r["of_kind"].get(kind) or r["of_area"].get(k["area"]) or r["otherwise"]
 
 
-def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None, own=False):
+def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None, own=False, card=None):
     """One complete email of a kind. lines are short facts already in the reader's language (a device, a place, a time); path opens
     the signed-in account; link is the private LynkOmni link of someone who may have no account (a signer, a voter); word is the person's own secret word; stop_url is the one-tap stop of an optional email.
-    own: the business sends it itself, from its own address, so it carries the business's name and nothing of LynkOmni's."""
+    own: the business sends it itself, from its own address, so it carries the business's name and nothing of LynkOmni's.
+    card: what the email is about as plain facts, already made safe (services/mail_facts.py script)."""
     k, T = KINDS[kind], REG["template"]
     if own and (not business or not own_kind(kind)):
         raise ValueError(f"{kind} does not go out in a business's own name")
@@ -191,7 +192,7 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     top = f'<span class="t1" dir="auto" style="font:700 20px/1.3 Montserrat,{FONT};color:{L("text-primary")}">{e(business)}</span>' if own else _logo("email-header", T["logo_height_px"])
     foot += "" if own else f'<p style="margin:16px 0 8px">{_logo("email-footer", T["mark_height_px"])}</p>' + p(f'<span dir="ltr">{e(rights)}</span>', "t2", 12, "text-secondary")
     doc = (f'<!doctype html><html lang="{e(lang)}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-           f'<meta name="color-scheme" content="light dark"><title>{e(title)}</title><style>{_style()}</style></head>'
+           f'<meta name="color-scheme" content="light dark"><title>{e(title)}</title><style>{_style()}</style>{card or ""}</head>'
            f'<body class="bg" style="margin:0;padding:0;background:{L("bg-base")}"><div style="display:none;max-height:0;overflow:hidden">{e(pre)}</div>'
            f'<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{L("bg-base")}"><tr><td align="center" style="padding:24px 12px">'
            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:{T["width_px"]}px"><tr><td align="{side}" style="padding:0 8px 16px">{top}</td></tr>'

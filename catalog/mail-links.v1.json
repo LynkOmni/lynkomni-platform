@@ -6,8 +6,8 @@
   "cards": {
    "what": "Its automatic emails arrive in the mailbox as neat cards",
    "state": "built",
-   "code": "mail/src/card.ts",
-   "test": "mail/test/card.test.ts"
+   "code": "services/mail_facts.py",
+   "test": "tests/test_mail_facts.py"
   },
   "answers": {
    "what": "An answer to its email lands on the same record",
@@ -18,8 +18,8 @@
   "alerts": {
    "what": "What needs somebody reaches the mailbox the business chose",
    "state": "built",
-   "code": "mail/src/target.ts",
-   "test": "mail/test/target.test.ts"
+   "code": "mail/src/turn.ts",
+   "test": "mail/test/turn.test.ts"
   },
   "name": {
    "what": "Its automatic emails leave from the business's own address",
@@ -60,8 +60,8 @@
   "follow": {
    "what": "A customer follows a request from a link, without an account",
    "state": "built",
-   "code": "mail/src/promise.ts",
-   "test": "mail/test/promise.test.ts"
+   "code": "mail/src/ask.ts",
+   "test": "mail/test/ask.test.ts"
   },
   "calendar": {
    "what": "Its days stand in the calendar beside the mail, and never move there by themselves",

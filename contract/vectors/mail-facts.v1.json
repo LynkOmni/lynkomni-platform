@@ -1,0 +1,87 @@
+{
+ "note": "What services/mail_facts.py writes beside an automatic email's words, and what the mail (mail/src/card.ts) reads there.",
+ "cases": [
+  {
+   "facts": {
+    "shape": "booking",
+    "number": "b1",
+    "seller": "Corner </script> Shop",
+    "state": "confirmed",
+    "total": 5050,
+    "currency": "USD",
+    "start": "2026-12-09T23:00:00Z",
+    "end": "2026-12-10T00:30:00Z"
+   },
+   "html": "<script type=\"application/ld+json\">{\"@context\": \"http://schema.org\", \"@type\": \"EventReservation\", \"reservationNumber\": \"b1\", \"reservationStatus\": \"http://schema.org/ReservationConfirmed\", \"reservationFor\": {\"@type\": \"Event\", \"name\": \"Corner \\u003c/script\\u003e Shop\", \"startDate\": \"2026-12-09T23:00:00Z\", \"endDate\": \"2026-12-10T00:30:00Z\"}, \"totalPrice\": \"50.50\", \"priceCurrency\": \"USD\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Corner \\u003c/script\\u003e Shop\"}}</script>",
+   "card": {
+    "kind": "event",
+    "title": "Corner Shop",
+    "number": "b1",
+    "state": "confirmed",
+    "total": {
+     "amount": "50.50",
+     "currency": "USD"
+    }
+   }
+  },
+  {
+   "facts": {
+    "shape": "booking",
+    "number": "b2",
+    "seller": "Salon & Co",
+    "state": "cancelled",
+    "start": "2026-12-09T23:00:00Z"
+   },
+   "html": "<script type=\"application/ld+json\">{\"@context\": \"http://schema.org\", \"@type\": \"EventReservation\", \"reservationNumber\": \"b2\", \"reservationStatus\": \"http://schema.org/ReservationCancelled\", \"reservationFor\": {\"@type\": \"Event\", \"name\": \"Salon \\u0026 Co\", \"startDate\": \"2026-12-09T23:00:00Z\"}, \"provider\": {\"@type\": \"Organization\", \"name\": \"Salon \\u0026 Co\"}}</script>",
+   "card": {
+    "kind": "event",
+    "title": "Salon & Co",
+    "number": "b2",
+    "state": "cancelled"
+   }
+  },
+  {
+   "facts": {
+    "shape": "bill",
+    "number": "KD-0007",
+    "seller": "Corner Shop",
+    "state": "paid",
+    "total": 1500,
+    "currency": "JPY"
+   },
+   "html": "<script type=\"application/ld+json\">{\"@context\": \"http://schema.org\", \"@type\": \"Invoice\", \"confirmationNumber\": \"KD-0007\", \"paymentStatus\": \"http://schema.org/PaymentComplete\", \"totalPaymentDue\": {\"@type\": \"PriceSpecification\", \"price\": \"1500\", \"priceCurrency\": \"JPY\"}, \"provider\": {\"@type\": \"Organization\", \"name\": \"Corner Shop\"}}</script>",
+   "card": {
+    "kind": "bill",
+    "who": "Corner Shop",
+    "number": "KD-0007",
+    "state": "paid",
+    "total": {
+     "amount": "1500",
+     "currency": "JPY"
+    }
+   }
+  },
+  {
+   "facts": {
+    "shape": "bill",
+    "number": "41",
+    "seller": "Corner Shop",
+    "state": "late",
+    "total": 15000,
+    "currency": "USD",
+    "due": "2026-12-22"
+   },
+   "html": "<script type=\"application/ld+json\">{\"@context\": \"http://schema.org\", \"@type\": \"Invoice\", \"confirmationNumber\": \"41\", \"paymentStatus\": \"http://schema.org/PaymentPastDue\", \"totalPaymentDue\": {\"@type\": \"PriceSpecification\", \"price\": \"150.00\", \"priceCurrency\": \"USD\"}, \"paymentDueDate\": \"2026-12-22\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Corner Shop\"}}</script>",
+   "card": {
+    "kind": "bill",
+    "who": "Corner Shop",
+    "number": "41",
+    "state": "late",
+    "total": {
+     "amount": "150.00",
+     "currency": "USD"
+    }
+   }
+  }
+ ]
+}
