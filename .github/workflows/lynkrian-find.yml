@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-find-${{ github.ref }}", cancel-in-progress: true
 jobs:
   find:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {model: [zap, bekko, bekko25, granite, e5, gemma2]}}
+    strategy: {fail-fast: false, matrix: {model: [bekko25, gemma2, granite]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
