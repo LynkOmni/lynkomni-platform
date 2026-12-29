@@ -89,3 +89,25 @@ test("what to ask next has a ready answer, and a remembered line can be changed"
   const { v, asked } = make("LynkPOS works offline.", { memory }); await v.send("Tell me a story of LynkPOS in Huye"); assert.match(v.html(), /You could also ask[^]*rn:say:What is LynkPOS\?/); v.act("rn:say:What is LynkPOS?"); await new Promise((r) => setTimeout(r, 5)); assert.equal(asked.length, 1); assert.match(v.html(), /The till\./);
   v.act("rn:go:use"); v.act("rn:memedit:0"); v.input("rn:typed", "4111111111111111"); v.act("rn:memsave"); assert.deepEqual(kept, ["We open at eight"]); v.input("rn:typed", "We open at nine"); v.act("rn:memsave"); assert.deepEqual(kept, ["We open at nine"]);
 });
+test("a helper with its questions and files, shared with the team; every file in one place", async () => {
+  const seen: { system: string; messages: { content: string }[] }[] = [], model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } seen.push(p); yield "Fine."; };
+  const { v } = make("", { models: { flex: model, volt: model }, pickFile: (got) => got("Rules.txt", { ok: true, text: "Give back within 14 days.", pages: 1, left_out: 0 } as never) });
+  v.act("rn:hp:"); v.input("rn:pjname", "Returns"); v.input("rn:pjhow", "Answer about returns"); v.input("rn:pjstarts", "May I give it back?"); v.act("rn:pjshare"); v.act("rn:pjsave"); v.act("rn:pjfile"); v.act("rn:new:h:helper-1"); assert.match(v.html(), /rn:say:May I give it back\?/);
+  await v.send("tell me about giving back"); assert.match(seen[0]!.system, /made by the person or their team: "Answer about returns"/); assert.match(seen[0]!.messages.at(-1)!.content, /\(Rules\.txt\)/);
+  v.act("rn:go:files"); assert.match(v.html(), /Rules\.txt[^]*Returns/); v.act("rn:fileoff:0"); assert.match(v.html(), /No files yet/);
+  v.h.me.id = "joe"; v.h.me.role = "cashier"; v.act("rn:hp:helper-1"); assert.doesNotMatch(v.html(), /rn:pjsave|rn:pjdelete|rn:ask:nopj/); v.act("rn:pjdelete"); assert.equal(Object.keys(v.h.stores["helpers"]!).length, 1);
+});
+test("not helpful mends something at once, keeps no words, and only the owner sees the sums", async () => {
+  const asks: string[] = [], model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } asks.push(p.system); yield "Fine words."; }; const { v } = make("", { models: { flex: model, volt: model } }); await v.send("tell me a story"); v.act("rn:up:1"); assert.match(v.html(), /rn:up:1" aria-pressed="true"/); v.act("rn:dn:1"); assert.match(v.html(), /Too long/); v.act("rn:why:long"); await new Promise((r) => setTimeout(r, 20));
+  assert.equal(asks.length, 2); assert.doesNotMatch(asks[0]!, /three sentences/); assert.match(asks[1]!, /three sentences/); assert.equal(v.h.stores["ways"], undefined); assert.doesNotMatch(JSON.stringify(v.h.stores["votes"]), /story|ama/); v.act("rn:go:controls"); assert.match(v.html(), /<dt>1<\/dt><dd>Not helpful/); v.h.me.role = "manager"; assert.doesNotMatch(v.html(), /Not helpful/);
+});
+test("a table shows as a chart with its own figures; a text is changed in place and can be brought back", async () => {
+  const table = "| Name | Owed |\n|---|---|\n| Ama | 500 |\n| Jean | 250 |\n"; let n = 0; const model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } yield n++ ? "Dear Ama, kindly pay." : table; };
+  const { v } = make("", { models: { flex: model, volt: model }, records: () => [{ name: "R", text: "Ama 500, Jean 250" }] }); await v.send("make a table of who owes"); v.act("rn:chart:1"); assert.match(v.html(), /rn-chart[^]*inline-size:50%[^]*<strong dir="auto">250</); v.act("rn:chart:1");
+  v.act("rn:edit:1"); v.input("rn:edtext", "Dear Ama, pay."); v.input("rn:typed", "Make it friendlier"); v.act("rn:edask"); await new Promise((r) => setTimeout(r, 20)); assert.match(v.html(), /<textarea[^>]*>Dear Ama, kindly pay\.</); v.act("rn:edundo"); assert.match(v.html(), /<textarea[^>]*>Dear Ama, pay\.</);
+});
+test("a question at a set time is asked beside what the person does, once, and waits for them", async () => {
+  const { v, asked } = make("Fine."); await v.send("tell me a story"); v.act("rn:save:0"); v.act("rn:at:0"); v.input("rn:attime", "00:00"); v.act("rn:atsave"); assert.match(v.html(), /tell me a story[^]*Every day/); const open = v.chat.id; v.act("rn:go:chat");
+  await v.tick("2026-12-25", 1439); assert.equal(asked.length, 1); await v.tick("2026-12-26", 1); assert.equal(asked.length, 2); assert.equal(v.chat.id, open); assert.match(v.html(), /At a set time: tell me a story[^]*/); assert.match(v.html(), /rn-new/); v.act("rn:news:0"); assert.notEqual(v.chat.id, open); assert.equal(v.chat.turns.length, 2); assert.doesNotMatch(v.html(), /rn-new/);
+  await v.tick("2026-12-26", 900); assert.equal(asked.length, 2);
+});

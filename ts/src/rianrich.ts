@@ -38,3 +38,14 @@ export function rwHtml(text: string, safe: RwEsc, copy: (n: number) => string = 
 export const rwCode = (text: string, n: number): string => { const c = rwParts(text).filter((p) => p.kind === "code")[n]; return c?.kind === "code" ? c.text : ""; };
 /** The same words without the marks, for reading aloud and easier reading. */
 export const rwPlain = (text: string): string => rwParts(text).map((p) => (p.kind === "ul" || p.kind === "ol" ? p.items.map((x, i) => (p.kind === "ol" ? `${p.start + i}. ${x}` : x)).join("\n") : p.kind === "table" ? [p.head, ...p.rows].map((r) => r.join(" \u00b7 ")).join("\n") : p.text)).map((x) => rwAddress(x).replace(/\*\*(?=\S)([^*\n]*?\S)\*\*/g, "$1").replace(/`([^`\n]+)`/g, "$1").replace(/(?<![\p{L}\p{N}*])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![\p{L}\p{N}*])/gu, "$1")).join("\n");
+export interface RwChart { title: string; bars: { label: string; says: string; size: number }[] }
+/** The first table of an answer as bars: the names from its first column that holds no figure, the sizes from the first column that is all figures. Every bar keeps the figure exactly as
+ *  the table writes it; nothing is worked out, so a chart can never show a figure the answer does not hold. null where there is nothing to draw. */
+export function rwChart(text: string, value: (cell: string) => number | null): RwChart | null {
+  for (const p of rwParts(text)) {
+    if (p.kind !== "table" || p.rows.length < 2 || p.rows.length > 24) continue; const plain = (x: string): string => x.replace(/\*\*|\x60/g, "").trim(), cols = p.head.map((_, k) => p.rows.map((r) => value(plain(r[k]!))));
+    const is = cols.findIndex((c, k) => k > 0 && c.every((v) => v !== null && v >= 0) && c.some((v) => v! > 0)); if (is < 0) continue; const most = Math.max(...cols[is]!.map((v) => v!)), named = cols.findIndex((c, k) => k !== is && c.every((v) => v === null)), by = named < 0 ? 0 : named;
+    return { title: plain(p.head[is]!), bars: p.rows.map((r, n) => ({ label: plain(r[by]!), says: plain(r[is]!), size: Math.round(1000 * cols[is]![n]! / most) / 10 })) };
+  }
+  return null;
+}

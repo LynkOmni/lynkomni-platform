@@ -117,6 +117,7 @@ def sources(chat, records=()):
     """What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question."""
     out = [{"name": "you", "text": "\n".join(t["text"] for t in chat["turns"] if t["who"] == "person")}]
     out[0]["text"] += "".join("\n" + t["text"] for t in chat["turns"] if t["who"] == "assistant" and t["check"] == "yours")   # still the person's figures
+    out[0]["text"] += "".join("\n" + t["whole"] for t in chat["turns"] if t.get("whole"))
     out += [{"name": "earlier", "text": t["text"]} for t in chat["turns"] if t["who"] == "assistant" and t["check"] == "checked" and t["text"]]
     return out + [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
 
@@ -464,11 +465,12 @@ def way(length, text):
     return {"ok": True, "way": {"length": length, "about": text}}
 
 
-def own_words(way=None, project=None):
+def own_words(way=None, project=None, helper=None):
     """What the person's own words add to the prompt, after LynkOmni's rules."""
     w = way or {"length": "usual", "about": ""}
     return (CHAT["way"]["lengths"][w["length"]] + (CHAT["way"]["about"].replace("{about}", w["about"]) if w["about"] else "")
-            + (CHAT["projects"]["how"].replace("{how}", project["how"]) if project and project["how"] else ""))
+            + (CHAT["projects"]["how"].replace("{how}", project["how"]) if project and project["how"] else "")
+            + (CHAT["helpers"]["how"].replace("{how}", helper["how"]) if helper and helper["how"] else ""))
 
 
 def project_save(projects, who, project_id, name, how):
@@ -509,6 +511,100 @@ def project_delete(projects, chats, who, project_id):
         if c.get("project") == project_id:
             del c["project"]
     return True
+
+
+def helper_save(helpers, who, helper_id, name, how, starts, shared):
+    """A new helper, or new words for one this person made. starts: questions to start with, one on each line."""
+    lines = [re.sub(r"\s+", " ", x).strip() for x in starts.split("\n")]
+    lines, h = list(dict.fromkeys(x for x in lines if x)), CHAT["helpers"]
+    if len(lines) > h["starts_max"] or any(len(x) > h["start_chars"] for x in lines):
+        return {"ok": False, "why": "too_long"}
+    if helper_id not in helpers and sum(x["by"] == who for x in helpers.values()) >= h["max"]:
+        return {"ok": False, "why": "too_many"}
+    r = project_save(helpers, who, helper_id, name, how)
+    if r["ok"]:
+        helpers[helper_id].update(starts=lines, shared=bool(shared))
+    return r
+
+
+def helper_use(chat, helpers, who, helper_id):
+    """A new chat with a helper: one's own, or one shared with the team."""
+    h = helpers.get(helper_id)
+    if who != chat["by"] or chat["turns"] or not h or h["by"] != who and not h["shared"]:
+        return False
+    chat["helper"] = helper_id
+    return True
+
+
+def helper_delete(helpers, chats, who, role, helper_id):
+    """The helper goes with its files; its chats stay. Only who made it, or the owner for a shared one."""
+    h = helpers.get(helper_id)
+    if not h or h["by"] != who and not (role == "owner" and h["shared"]):
+        return False
+    del helpers[helper_id]
+    for c in chats.values():
+        if c.get("helper") == helper_id:
+            del c["helper"]
+    return True
+
+
+# ---- helpful or not ----
+def vote(stores, chat, i, up, why=None):
+    """Helpful (True) or not (False), with a reason; the same once more takes it back. What stands now: {"chat", "up", "why"} or None."""
+    t = chat["turns"][i] if 0 <= i < len(chat["turns"]) else None
+    if not t or t["who"] != "assistant" or t["state"] not in ("done", "stopped") or not t["text"] or not chat["kept"] or why is not None and (up or why not in CHAT["votes"]["why"]):
+        return None
+    held, key, now = stores.setdefault("votes", {}), f"{chat['id']}|{i}", {"chat": chat["id"], "up": up, "why": why}
+    if held.get(key) == now:
+        del held[key]
+        return None
+    held[key] = now
+    return now
+
+
+def votes(stores):
+    """The sums the business sees: how many were helpful, how many were not and why. No chat and no person."""
+    v = list(stores.get("votes", {}).values())
+    return {"up": sum(x["up"] for x in v), "down": sum(not x["up"] for x in v), "why": {k: sum(x["why"] == k for x in v) for k in CHAT["votes"]["why"]}}
+
+
+# ---- at a set time ----
+def _planned(p, day, minute):
+    """The newest day on which this question was to be asked, up to now."""
+    d, (h, m) = datetime.date.fromisoformat(day), map(int, p["time"].split(":"))
+    if p["every"] == "day":
+        back = 0 if minute >= h * 60 + m else 1
+    else:
+        back = (d.weekday() - p["weekday"]) % 7
+        back = 7 if back == 0 and minute < h * 60 + m else back
+    return (d - datetime.timedelta(days=back)).isoformat()
+
+
+def plan_save(plans, who, plan_id, ask, every, weekday, time, day, minute):
+    """A question to ask every day or every week. weekday: 0 is Monday. It is first asked at its next time, never at once."""
+    ask, p = re.sub(r"\s+", " ", ask).strip(), CHAT["plans"]
+    if not ask or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", time) or every not in p["every"] or weekday not in range(7):
+        return {"ok": False, "why": "empty"}
+    if len(ask) > CHAT["text_max"]:
+        return {"ok": False, "why": "too_long"}
+    if rian_safe.act(ask):
+        return {"ok": False, "why": "help" if rian_safe.act(ask) == "help" else "harmful"}
+    if plan_id not in plans and sum(x["by"] == who for x in plans.values()) >= p["max"]:
+        return {"ok": False, "why": "too_many"}
+    plans[plan_id] = {"id": plan_id, "by": who, "ask": ask, "every": every, "weekday": weekday, "time": time}
+    plans[plan_id]["last"] = _planned(plans[plan_id], day, minute)
+    return {"ok": True}
+
+
+def plans_due(plans, who, day, minute):
+    """This person's questions whose time has come; each is given once and counts as asked."""
+    out = []
+    for p in sorted(plans.values(), key=lambda p: (p["time"], p["id"])):
+        at = _planned(p, day, minute)
+        if p["by"] == who and at > p["last"]:
+            p["last"] = at
+            out.append(p["id"])
+    return out
 
 
 def _says(text, phrases):
@@ -559,6 +655,15 @@ def about(chat, part):
     if not part or not writing(chat) or len(chat["turns"]) < 2:
         return False
     chat["turns"][-2]["part"] = part
+    return True
+
+
+def edits(chat, text):
+    """The question just asked is about changing this whole text."""
+    text = text.strip()
+    if not text or len(text) > CHAT["text_max"] or not writing(chat) or len(chat["turns"]) < 2:
+        return False
+    chat["turns"][-2]["whole"] = text
     return True
 
 
@@ -720,7 +825,8 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
     near = sorted(sorted(range(len(ps)), key=lambda i: (-len(want & set(rian_zap.words(ps[i][1]))), i))[:rian.D["chunk_passages"]])
     def part(n):
         held = chat["turns"][n].get("part")
-        return CHAT["part"]["note"].replace("{part}", held) if held else ""
+        whole = chat["turns"][n].get("whole")
+        return CHAT["part"]["note"].replace("{part}", held) if held else CHAT["edit"]["note"].replace("{text}", whole) if whole else ""
     messages = [{"role": "user" if t["who"] == "person" else "assistant", "content": part(t["n"]) + t["text"]} for t in seen]
     if near and messages:
         held = "\n".join(f"[{k + 1}] ({ps[i][0]}) {ps[i][1]}" for k, i in enumerate(near))

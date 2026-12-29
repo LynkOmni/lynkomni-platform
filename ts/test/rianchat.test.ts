@@ -100,3 +100,10 @@ test("what to ask next, how to answer, and projects agree with the reference", (
     assert.deepEqual(is, got, `${act} ${a}`); assert.deepEqual(projects, after); assert.deepEqual(R.rhHistory(chats, "ama", "max", "2026-12-25"), list);
   }
 });
+test("helpers, votes, questions at a set time and changing a text agree with the reference", () => {
+  const helpers = {}, chats = structuredClone(V.chats); chats.n = R.rhNew("n", "joe", "2026-12-29");
+  for (const [act, a, got, after, n] of V.helpers) { const is = act === "save" ? R.rhHelperSave(helpers, a[0], a[1], a[2], a[3], a[4], a[5]) : act === "use" ? R.rhHelperUse(chats[a[0]], helpers, a[1], a[2]) : R.rhHelperDelete(helpers, chats, a[0], a[1], a[2]); assert.deepEqual(is, got, `${act} ${a}`); assert.deepEqual(helpers, after); assert.deepEqual(chats.n, n); }
+  const stores = { chats: structuredClone(V.kept_start) } as unknown as R.RhStores; for (const [who, i, up, why, got, sums] of V.votes) { assert.deepEqual(R.rhVote(stores, stores.chats[who]!, i, up, why), got); assert.deepEqual(R.rhVotes(stores), sums); } R.rhDelete(stores, "a", "ama"); assert.deepEqual(R.rhVotes(stores), V.voted);
+  const plans = {}; for (const [act, a, got, after] of V.plans) { assert.deepEqual(act === "save" ? R.rhPlanSave(plans, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]) : R.rhPlansDue(plans, a[0], a[1], a[2]), got, `${act} ${a}`); assert.deepEqual(plans, after); }
+  const c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, "Make it friendlier", "2026-12-29", true); R.rhEdits(c, " Dear Jean, you owe 95,000 RWF. "); assert.deepEqual(R.rhPrompt(c, "English"), V.edit[0]); R.rhWrite(c, "Dear Jean, kindly pay the 95,000 RWF. And 7,777 RWF more. ", "records", []); R.rhFinish(c, "records", "volt", "device", []); assert.deepEqual(JSON.parse(JSON.stringify(c.turns)), V.edit[1]);
+});
