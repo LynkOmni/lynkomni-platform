@@ -42,7 +42,7 @@ export class TimetableView {
   private rows(all: readonly string[]): string { return all.length ? `<ul class="rows">${all.slice(0, TMV_SHOWN).join("")}</ul>${all.length > TMV_SHOWN ? `<p class="note">${tmvEsc(this.t("dv_l_more", { n: all.length - TMV_SHOWN }))}</p>` : ""}` : `<p class="note">${tmvEsc(this.t("sd_none"))}</p>`; }
   private row(name: string, note: string, side = ""): string { return `<li><span><div><strong><bdi>${tmvEsc(name)}</bdi></strong>${note ? `<br><span class="note">${note}</span>` : ""}</div></span>${side ? `<span class="acl-acts">${side}</span>` : ""}</li>`; }
   private count(b: TfBook): string { return this.t("dv_l_got", { stops: b.stops.length, lines: b.lines.length, runs: b.runs.length }); }
-  private day(): string { return new Intl.DateTimeFormat("en-CA", { timeZone: this.L.on("9999-12-31")?.agency.tz || this.h.zone() || "UTC" }).format(this.h.now() * 1000); }
+  private day(): string { return new Intl.DateTimeFormat("en-CA", { timeZone: this.L.on("9999-12-31")?.agency.tz || this.h.zone() }).format(this.h.now() * 1000); }
 
   draw(page: string): string {
     const top = this.h.top(page), b = this.book, boss = this.h.boss();
@@ -121,7 +121,7 @@ export class TimetableView {
   input(k: string, value: string): boolean { if (k.startsWith("grid:")) { const g = k.slice(5); this.grid(g.startsWith("ls") ? "ls" : "ll").input(g, value); return false; } if (!k.startsWith("f:")) return false; this.f[k.slice(2)] = value; return k === "f:bstop"; }
   /** A bus line and a ferry of a small invented town, published. */
   sample(): void {
-    const day = this.day(); this.book = lineSample(this.h.company() || "Sample City Lines", this.h.zone() || "UTC", this.h.lang(), Number(day.slice(0, 4)));
+    const day = this.day(); this.book = lineSample(this.h.company() || "Sample City Lines", this.h.zone(), this.h.lang(), Number(day.slice(0, 4)));
     this.L = new LiveLineBook(this.h.people(), () => this.h.now()); const w = this.L.write(this.book, day, "grace"); if (w.n) this.L.publish(w.n, "eric"); this.f = {};
   }
 }
