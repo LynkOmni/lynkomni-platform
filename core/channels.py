@@ -853,6 +853,62 @@ def hire_step(state, text, ctx):
     return s, True, None
 
 
+# ---- Where is my vehicle? on a basic phone (LynkMotion and LynkGuard, build section 7B): nothing is said before the PIN. A place is given in
+# words, how far from the owner's own nearest place, never as a map position. A duress PIN shows an empty list and the action carries duress.
+# Theft mode asks once more; a vehicle is never stopped from here (catalog/protection.v1.json).
+def own_start():
+    return {"screen": "pin", "id": "", "off": 0, "quiet": False}
+
+
+def own_page(state, ctx):
+    """ctx: vehicles [(id, name)], where(id) -> {name, place, km, min, moving, theft} (place None: none of the owner's places is known;
+    min None: no position yet), names {stolen, sure}, left (tries of the PIN)."""
+    s, end, back = state["screen"], ("ch_end", {"n": 0}), [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s in ("pin", "wrong"): return ([("bp_wrong_pin", {"left": ctx["left"]})] if s == "wrong" else []) + [("ppl_door_pin", {}), end]
+    if s == "locked": return [("bp_locked", {})]
+    if s == "list":
+        rows = [] if state["quiet"] else ctx["vehicles"]
+        shown = rows[state["off"]:state["off"] + PER_PAGE]
+        return [("ow_title" if rows else "ow_none", {})] + [("ch_s_choice", {"n": i + 1, "name": x[1]}) for i, x in enumerate(shown)] + ([("ch_more", {"n": MORE})] if len(rows) > state["off"] + PER_PAGE else []) + [("ch_back", {"n": 0}) if state["off"] else end]
+    if s == "one":
+        w = ctx["where"](state["id"])
+        if w["min"] is None: said = [("ow_unknown", {"name": w["name"]})]
+        else: said = [("ow_somewhere", {"name": w["name"]}) if w["place"] is None else ("ow_near", {"name": w["name"], "place": w["place"]}) if w["km"] < 1 else ("ow_far", {"name": w["name"], "n": w["km"], "place": w["place"]}), ("ow_moving" if w["moving"] else "ow_still", {"n": w["min"]})]
+        return said + ([("ow_on", {})] if w["theft"] else [("ch_s_choice", {"n": 1, "name": ctx["names"]["stolen"]})]) + back
+    if s == "sure": return [("ch_s_choice", {"n": 1, "name": ctx["names"]["sure"]})] + back
+    if s == "on": return [("ow_on", {})]
+    return [("ch_bye", {})]
+
+
+def own_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None): {"duress": True} at sign-in, {"theft": id}. ctx also: pin(typed) -> ok, duress, wrong or locked."""
+    s, t = dict(state), (text or "").strip()
+    scr = s["screen"]
+    if scr in ("pin", "wrong"):
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        r = ctx["pin"](t)
+        s.update(screen="list" if r in ("ok", "duress") else r, quiet=r == "duress")
+        return s, r == "locked", {"duress": True} if r == "duress" else None
+    if t == MAIN_MENU and scr in ("one", "sure"): s.update(screen="list", id="", off=0); return s, False, None
+    if scr == "list":
+        rows = [] if s["quiet"] else ctx["vehicles"]
+        if t == "0":
+            if s["off"]: s["off"] -= PER_PAGE; return s, False, None
+            s["screen"] = "bye"; return s, True, None
+        if t == MORE and len(rows) > s["off"] + PER_PAGE: s["off"] += PER_PAGE
+        elif t.isdigit() and 1 <= int(t) <= PER_PAGE and s["off"] + int(t) <= len(rows): s.update(screen="one", id=rows[s["off"] + int(t) - 1][0])
+        return s, False, None
+    if scr == "one":
+        if t == "0": s.update(screen="list", id="")
+        elif t == "1" and not ctx["where"](s["id"])["theft"]: s["screen"] = "sure"
+        return s, False, None
+    if scr == "sure":
+        if t == "0": s["screen"] = "one"; return s, False, None
+        if t == "1": s["screen"] = "on"; return s, True, {"theft": s["id"]}
+        return s, False, None
+    return s, True, None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

@@ -1,0 +1,248 @@
+/** LynkQuery's own rankings and what moved them (improvements 40 to 55; tasks QRY-25 to QRY-33): positions kept apart for every website,
+ *  share of voice, why visits fell, proof that a fix worked, a search engine's update against your own change, the map of a branch, what
+ *  AI assistants say, and server logs. When the figures cannot tell, the answer is "not sure". */
+import { QUERY_REG } from "./query.generated.js";
+import { qyRound } from "./querywords.js";
+import { qyParts100 } from "./queryrivals.js";
+export class QyRankBook {
+    by = new Map();
+    rows = 0;
+    /** A repeat of the same word, device and day replaces the figure; it is never counted twice. */
+    add(site, p) { const d = this.by.get(site) ?? this.by.set(site, new Map()).get(site), k = `${p.day}|${p.device}|${p.word}`; if (!d.has(k))
+        this.rows++; d.set(k, { ...p }); }
+    read(site, day) { return [...(this.by.get(site)?.values() ?? [])].filter((p) => !day || p.day === day).map((p) => ({ ...p })); }
+    count(day) { let n = 0; for (const d of this.by.values())
+        for (const p of d.values())
+            if (p.day === day)
+                n++; return n; }
+    forget(site) { const n = this.by.get(site)?.size ?? 0; this.by.delete(site); this.rows -= n; return n; }
+}
+/** Share of voice: your visits from the words you follow, out of all of them. 10,000 parts are the whole. */
+export function qyVoice(rows) {
+    const mine = rows.reduce((s, r) => s + r.mine, 0), all = rows.reduce((s, r) => s + r.all, 0);
+    if (!all)
+        return null;
+    return { bp: qyRound(mine * 10_000, all), mine, all, working: rows.length > 20 ? `${mine} / ${all}` : `(${rows.map((r) => r.mine).join(" + ")}) / (${rows.map((r) => r.all).join(" + ")}) = ${mine} / ${all}` };
+}
+export function qyDrop(rows) {
+    const R = QUERY_REG.drops, by = new Map(), down = (a, b, pct) => b * 100 <= a * (100 - pct);
+    for (const r of rows) {
+        const seen = (s) => s.counted ?? s.clicks, lost = seen(r.before) - seen(r.after);
+        if (lost <= 0)
+            continue;
+        const b = r.before, a = r.after, cause = r.status === 0 || r.status >= 400 ? "page_broken" : r.hidden ? "hidden" : a.counted !== null && b.counted !== null && !down(b.clicks, a.clicks, R.clicks_down_pct) ? "counter_broken" : a.position_x10 - b.position_x10 >= R.position_worse * 10 ? "position" : down(b.shows, a.shows, R.shows_down_pct) ? "demand" : down(b.clicks, a.clicks, R.clicks_down_pct) ? "fewer_clicks" : "not_known";
+        const x = by.get(cause) ?? { lost: 0, pages: [] };
+        x.lost += lost;
+        x.pages.push(r.page);
+        by.set(cause, x);
+    }
+    const l = [...by].map(([cause, x]) => ({ cause, ...x })).sort((a, b) => b.lost - a.lost || (a.cause < b.cause ? -1 : 1)), p = qyParts100(l.map((x) => x.lost));
+    return { lost: l.reduce((s, x) => s + x.lost, 0), causes: l.map((x, i) => ({ ...x, share_bp: p[i] })) };
+}
+const qyChangeOf = (l) => { const c = l.filter((p) => p.before > 0).map((p) => ((p.after - p.before) * 100) / p.before), n = c.length, mean = n ? c.reduce((a, b) => a + b, 0) / n : 0; return { n, mean, v: n > 1 ? c.reduce((s, x) => s + (x - mean) ** 2, 0) / (n - 1) : 0 }; };
+/** Changed pages against similar pages nobody touched, in the same days. */
+export function qyProve(changed, same) {
+    const a = qyChangeOf(changed), b = qyChangeOf(same), d = a.mean - b.mean, e = (Math.sqrt(a.v / Math.max(1, a.n) + b.v / Math.max(1, b.n)) * QUERY_REG.proof.sure_z100) / 100, base = { changed: a.n, same: b.n, effect_pct: Math.round(d), low_pct: Math.floor(d - e), high_pct: Math.ceil(d + e) };
+    if (a.n < QUERY_REG.proof.min_pages || b.n < QUERY_REG.proof.min_pages)
+        return { ...base, answer: "not_sure", why: "too_few_pages" };
+    return d - e > 0 ? { ...base, answer: "worked", why: "clear" } : d + e < 0 ? { ...base, answer: "made_worse", why: "clear" } : { ...base, answer: "not_sure", why: "too_close" };
+}
+/** A search engine's update on the day you changed something: untouched pages show the update alone, the rest is your change. */
+export function qySeparate(changed, same) {
+    const b = qyChangeOf(same), a = qyChangeOf(changed);
+    if (!b.n)
+        return { state: "cannot", why: "no_untouched_pages" };
+    if (a.n < QUERY_REG.proof.min_pages || b.n < QUERY_REG.proof.min_pages)
+        return { state: "cannot", why: "too_few_pages" };
+    return { state: "separated", update_pct: Math.round(b.mean), change: qyProve(changed, same) };
+}
+/** The places around a branch where a ranking is asked: a square of points, so many metres apart. */
+export function qyGridPoints(lat_e6, lng_e6, step_m) {
+    const side = Math.round(Math.sqrt(QUERY_REG.grid.points)), h = (side - 1) / 2, out = [], dl = (step_m * 1_000_000) / 111_320, dg = dl / Math.max(0.01, Math.cos((lat_e6 / 1e6) * Math.PI / 180));
+    for (let r = 0; r < side; r++)
+        for (let c = 0; c < side; c++)
+            out.push({ lat_e6: Math.round(lat_e6 + (h - r) * dl), lng_e6: Math.round(lng_e6 + (c - h) * dg) });
+    return out;
+}
+export function qyBranch(at, points) {
+    const G = QUERY_REG.grid, o = { asked: points.length, good: 0, middle: 0, weak: 0, not_found: 0, weak_areas: [] }, q = new Map();
+    for (const p of points) {
+        const bad = p.position === null || p.position > G.weak;
+        if (p.position === null)
+            o.not_found++;
+        else if (p.position <= G.good)
+            o.good++;
+        else if (bad)
+            o.weak++;
+        else
+            o.middle++;
+        if (p.lat_e6 === at.lat_e6 && p.lng_e6 === at.lng_e6)
+            continue;
+        const k = `${p.lat_e6 >= at.lat_e6 ? "north" : "south"}_${p.lng_e6 >= at.lng_e6 ? "east" : "west"}`, x = q.get(k) ?? [0, 0];
+        x[0]++;
+        if (bad)
+            x[1]++;
+        q.set(k, x);
+    }
+    o.weak_areas = [...q].filter(([, [n, b]]) => b * 2 > n).sort((a, b) => b[1][1] * a[1][0] - a[1][1] * b[1][0]).map(([k]) => k);
+    return o;
+}
+/** The same from a list of places, row by row from the north-west; 0 where the branch is not among the first ones shown. */
+export function qyBranchSpots(spots) {
+    const side = Math.round(Math.sqrt(QUERY_REG.grid.points)), h = (side - 1) / 2;
+    return qyBranch({ lat_e6: 0, lng_e6: 0 }, spots.map((p, i) => ({ lat_e6: h - Math.floor(i / side), lng_e6: (i % side) - h, position: p || null })));
+}
+/** How often an assistant names you: lowest and highest over the times it was asked, never one figure pretending to be exact. */
+export function qyAnswers(rows) {
+    const by = new Map(), src = new Map();
+    for (const r of rows) {
+        const t = by.get(r.assistant) ?? by.set(r.assistant, new Map()).get(r.assistant), x = t.get(r.time) ?? [0, 0];
+        x[0]++;
+        if (r.named)
+            x[1]++;
+        t.set(r.time, x);
+        const s = src.get(r.assistant) ?? src.set(r.assistant, new Map()).get(r.assistant);
+        for (const c of r.cited)
+            s.set(c, (s.get(c) ?? 0) + 1);
+    }
+    return { answers: rows.length, assistants: [...by].map(([assistant, t]) => { const v = [...t.values()].map(([n, y]) => qyRound(y * 10_000, n)), ok = v.length >= QUERY_REG.answers.repeat_min; return { assistant, asked: [...t.values()].reduce((s, [n]) => s + n, 0), low_bp: ok ? Math.min(...v) : null, high_bp: ok ? Math.max(...v) : null, sources: [...src.get(assistant)].map(([site, n]) => ({ site, n })).sort((a, b) => b.n - a.n || (a.site < b.site ? -1 : 1)).slice(0, 10) }; }).sort((a, b) => (a.assistant < b.assistant ? -1 : 1)) };
+}
+/** Answers that differ from your own facts page, with the page that carries the wrong value. The correction is a draft. */
+export function qyWrongs(rows, truth, pages, today) {
+    const out = [], again = new Date(Date.parse(`${today}T00:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10), seen = new Set(), same = (a, b) => a.replace(/[\s,]/g, "").toLowerCase() === b.replace(/[\s,]/g, "").toLowerCase();
+    for (const r of rows)
+        for (const [fact, said] of Object.entries(r.says)) {
+            const right = truth[fact];
+            if (right === undefined || same(said, right))
+                continue;
+            const k = `${r.assistant}|${fact}|${said}`;
+            if (seen.has(k))
+                continue;
+            seen.add(k);
+            const found = pages.filter((p) => p.text.includes(said)), cited = new Set(r.cited), order = [...found].sort((a, b) => Number(cited.has(new URL(b.address).hostname)) - Number(cited.has(new URL(a.address).hostname))).map((p) => p.address);
+            out.push({ question: r.question, assistant: r.assistant, fact, said, right, found_on: order, draft: `${fact}: ${said} -> ${right}`, state: "draft", check_again: again });
+        }
+    return out;
+}
+export const qyCheckAgain = (w, now) => ({ ...w, state: now.says[w.fact] === undefined ? w.state : now.says[w.fact] === w.right ? "right_now" : "still_wrong" });
+// ---- server logs
+const qyIp4 = (s) => { let v = 0, n = 0, p = 0, d = 0; for (let i = 0; i <= s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (i === s.length || c === 46) {
+        if (!d || v > 255)
+            return null;
+        p = p * 256 + v;
+        v = 0;
+        d = 0;
+        n++;
+    }
+    else if (c >= 48 && c <= 57) {
+        v = v * 10 + c - 48;
+        d++;
+    }
+    else
+        return null;
+} return n === 4 ? p : null; };
+const qyIp6 = (s) => { if (!s.includes(":") || /[^0-9a-f:]/i.test(s))
+    return null; const [a, b, ...x] = s.split("::"); if (x.length)
+    return null; const h = (t) => (t ? t.split(":") : []), l = h(a), r = h(b), gap = 8 - l.length - r.length; if (b === undefined ? l.length !== 8 : gap < 1)
+    return null; return [...l, ...Array(b === undefined ? 0 : gap).fill("0"), ...r].reduce((v, t) => (v << 16n) | BigInt(`0x${t || "0"}`), 0n); };
+/** The address ranges a search engine publishes for its own robots. */
+export class QyRanges {
+    v4 = [];
+    v6 = [];
+    constructor(list) { for (const r of list) {
+        const [ip, m] = r.split("/"), a = qyIp4(ip);
+        if (a !== null) {
+            const size = 2 ** (32 - Number(m ?? 32)), from = Math.floor(a / size) * size;
+            this.v4.push([from, from + size - 1]);
+            continue;
+        }
+        const b = qyIp6(ip);
+        if (b !== null) {
+            const w = BigInt(128 - Number(m ?? 128)), from = (b >> w) << w;
+            this.v6.push([from, from + (1n << w) - 1n]);
+        }
+    } this.v4.sort((a, b) => a[0] - b[0]); }
+    has(ip) { const a = qyIp4(ip); if (a !== null) {
+        let l = 0, h = this.v4.length - 1;
+        while (l <= h) {
+            const m = (l + h) >> 1, r = this.v4[m];
+            if (a < r[0])
+                h = m - 1;
+            else if (a > r[1])
+                l = m + 1;
+            else
+                return true;
+        }
+        return false;
+    } const b = qyIp6(ip); return b !== null && this.v6.some(([f, t]) => b >= f && b <= t); }
+}
+/** Reads a server's log line by line and keeps totals only: no visitor's address stays. */
+export class QyLogReader {
+    robots;
+    sum = { lines: 0, broken: 0, people: 0, robots: {} };
+    waste = new Set(QUERY_REG.logs.waste_status);
+    known = new Map();
+    constructor(robots) {
+        this.robots = robots;
+        for (const r of robots)
+            this.sum.robots[r.name] = { unchecked: 0, real: 0, fake: 0, wasted: {}, pages: {} };
+    }
+    line(s) {
+        this.sum.lines++;
+        const a = s.indexOf(" "), q = s.indexOf("\""), q2 = s.indexOf("\"", q + 1), last = s.lastIndexOf("\""), ua = s.lastIndexOf("\"", last - 1);
+        if (a < 1 || q < 0 || q2 < 0 || ua <= q2) {
+            this.sum.broken++;
+            return;
+        }
+        const who = s.slice(ua + 1, last), r = this.robots.find((x) => who.includes(x.name));
+        if (!r) {
+            this.sum.people++;
+            return;
+        }
+        const ip = s.slice(0, a), o = this.sum.robots[r.name], k = `${r.name} ${ip}`;
+        let real = this.known.get(k);
+        if (r.ranges === null)
+            real = true;
+        else if (real === undefined) {
+            real = r.ranges.has(ip);
+            if (this.known.size > 100_000)
+                this.known.clear();
+            this.known.set(k, real);
+        }
+        if (!real) {
+            o.fake++;
+            return;
+        }
+        if (r.ranges)
+            o.real++;
+        else
+            o.unchecked++;
+        const p1 = s.indexOf(" ", q), p2 = s.indexOf(" ", p1 + 1), path = s.slice(p1 + 1, p2 < 0 || p2 > q2 ? q2 : p2), status = Number(s.slice(q2 + 2, q2 + 5)), why = this.waste.has(status) ? ["status_", status].join("") : path.includes("?") ? "address_with_extras" : null;
+        if (why)
+            o.wasted[why] = (o.wasted[why] ?? 0) + 1;
+        const top = path.split("?")[0].split("/")[1] ?? "", part = `/${top}`;
+        if (part in o.pages || Object.keys(o.pages).length < 200)
+            o.pages[part] = (o.pages[part] ?? 0) + 1;
+    }
+}
+/** Logs are read in parts on many machines; the parts add up to the whole. */
+export function qyLogJoin(parts) {
+    const o = { lines: 0, broken: 0, people: 0, robots: {} }, add = (a, b) => { for (const [k, v] of Object.entries(b))
+        a[k] = (a[k] ?? 0) + v; };
+    for (const p of parts) {
+        o.lines += p.lines;
+        o.broken += p.broken;
+        o.people += p.people;
+        for (const [n, r] of Object.entries(p.robots)) {
+            const x = (o.robots[n] ??= { unchecked: 0, real: 0, fake: 0, wasted: {}, pages: {} });
+            x.unchecked += r.unchecked;
+            x.real += r.real;
+            x.fake += r.fake;
+            add(x.wasted, r.wasted);
+            add(x.pages, r.pages);
+        }
+    }
+    return o;
+}

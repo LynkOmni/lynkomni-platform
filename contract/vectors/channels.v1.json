@@ -10027,6 +10027,1478 @@
    ]
   ]
  },
+ "own": {
+  "ctx": {
+   "vehicles": [
+    [
+     "a",
+     "Van 7"
+    ],
+    [
+     "b",
+     "Truck 2"
+    ],
+    [
+     "c",
+     "Bus 3"
+    ],
+    [
+     "d",
+     "Moto 4"
+    ],
+    [
+     "e5",
+     "Car 5"
+    ],
+    [
+     "e6",
+     "Car 6"
+    ],
+    [
+     "e7",
+     "Car 7"
+    ],
+    [
+     "e8",
+     "Car 8"
+    ],
+    [
+     "e9",
+     "Car 9"
+    ],
+    [
+     "e10",
+     "Car 10"
+    ]
+   ],
+   "names": {
+    "stolen": "It has been stolen",
+    "sure": "Yes, switch theft mode on"
+   },
+   "left": 2,
+   "where": {
+    "a": {
+     "name": "Van 7",
+     "place": "Depot",
+     "km": 0,
+     "min": 4,
+     "moving": false,
+     "theft": false
+    },
+    "b": {
+     "name": "Truck 2",
+     "place": "Depot",
+     "km": 14,
+     "min": 1,
+     "moving": true,
+     "theft": false
+    },
+    "c": {
+     "name": "Bus 3",
+     "place": null,
+     "km": null,
+     "min": 90,
+     "moving": false,
+     "theft": true
+    },
+    "d": {
+     "name": "Moto 4",
+     "place": null,
+     "km": null,
+     "min": null,
+     "moving": false,
+     "theft": false
+    },
+    "e5": {
+     "name": "Car 5",
+     "place": "Depot",
+     "km": 0,
+     "min": 4,
+     "moving": false,
+     "theft": false
+    },
+    "e6": {
+     "name": "Car 6",
+     "place": "Depot",
+     "km": 0,
+     "min": 4,
+     "moving": false,
+     "theft": false
+    },
+    "e7": {
+     "name": "Car 7",
+     "place": "Depot",
+     "km": 0,
+     "min": 4,
+     "moving": false,
+     "theft": false
+    },
+    "e8": {
+     "name": "Car 8",
+     "place": "Depot",
+     "km": 0,
+     "min": 4,
+     "moving": false,
+     "theft": false
+    },
+    "e9": {
+     "name": "Car 9",
+     "place": "Depot",
+     "km": 0,
+     "min": 4,
+     "moving": false,
+     "theft": false
+    },
+    "e10": {
+     "name": "Car 10",
+     "place": "Depot",
+     "km": 0,
+     "min": 4,
+     "moving": false,
+     "theft": false
+    }
+   }
+  },
+  "pin": "1234",
+  "duress": "8642",
+  "locked": "9999",
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1111",
+     "page": [
+      [
+       "bp_wrong_pin",
+       {
+        "left": 2
+       }
+      ],
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ow_near",
+       {
+        "name": "Van 7",
+        "place": "Depot"
+       }
+      ],
+      [
+       "ow_still",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ow_far",
+       {
+        "name": "Truck 2",
+        "n": 14,
+        "place": "Depot"
+       }
+      ],
+      [
+       "ow_moving",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Yes, switch theft mode on"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ow_far",
+       {
+        "name": "Truck 2",
+        "n": 14,
+        "place": "Depot"
+       }
+      ],
+      [
+       "ow_moving",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Yes, switch theft mode on"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ow_on",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "theft": "b"
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Car 9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Car 10"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ow_near",
+       {
+        "name": "Car 10",
+        "place": "Depot"
+       }
+      ],
+      [
+       "ow_still",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Car 9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Car 10"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ow_somewhere",
+       {
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ow_still",
+       {
+        "n": 90
+       }
+      ],
+      [
+       "ow_on",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ow_somewhere",
+       {
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ow_still",
+       {
+        "n": 90
+       }
+      ],
+      [
+       "ow_on",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4",
+     "page": [
+      [
+       "ow_unknown",
+       {
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "ow_near",
+       {
+        "name": "Car 7",
+        "place": "Depot"
+       }
+      ],
+      [
+       "ow_still",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ow_near",
+       {
+        "name": "Car 7",
+        "place": "Depot"
+       }
+      ],
+      [
+       "ow_still",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ow_near",
+       {
+        "name": "Car 7",
+        "place": "Depot"
+       }
+      ],
+      [
+       "ow_still",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "It has been stolen"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ow_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Van 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Truck 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Bus 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Moto 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Car 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Car 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Car 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Car 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "page": [
+      [
+       "ow_none",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "duress": true
+     }
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ow_none",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9999",
+     "page": [
+      [
+       "bp_locked",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ]
+  ]
+ },
  "check": {
   "found": {
    "RECE-2345-AB67": {

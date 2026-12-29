@@ -127,3 +127,12 @@ test("a seller's requests from layouts run the reference's sessions step by step
   const { hpStart, hpPage, hpStep } = await import("../src/hirephone.js"), B = V.hire, ctx = { ...B.ctx, pin_ok: (t: string) => t === B.pin }; assert.deepEqual(hpPage(hpStart(), { requests: [] }), B.empty);
   for (const steps of B.sessions) { let st = hpStart(); assert.deepEqual(hpPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = hpStep(st, x.input, ctx); st = next; assert.deepEqual([hpPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
 });
+
+test("Where is my vehicle? on a basic phone gives the reference's pages, ends and actions", async () => {
+  const { owStart, owPage, owStep } = await import("../src/ownphone.js"), B = V.own;
+  const ctx = { ...B.ctx, where: (id: string) => B.ctx.where[id], pin: (t: string) => (t === B.pin ? "ok" : t === B.duress ? "duress" : t === B.locked ? "locked" : "wrong") };
+  for (const steps of B.sessions) {
+    let s = owStart(); assert.deepEqual(owPage(s, ctx), steps[0].page);
+    for (const x of steps.slice(1)) { const [n, ends, act] = owStep(s, x.input, ctx); s = n; assert.deepEqual([owPage(s, ctx), ends, act], [x.page, x.ends, x.action], x.input); }
+  }
+});

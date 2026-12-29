@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "104e11997d58ed0a836f5addb8a3301afe7458700f3cb36212d568929612b3fb",
+ "source_sha256": "a36603a8bf84f874d3480bda5e4157a4c617e56e3b10208ae7dea6ffa63aff6e",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -680,6 +680,17 @@
   "why_sync_retry": "The link came back; sales and payments were sent first, pictures last.",
   "wrong_code": "Wrong code",
   "wrong_pin": "Wrong PIN",
-  "your_total": "Your total"
+  "your_total": "Your total",
+  "ow_far": "{name}: {n} km from {place}",
+  "ow_moving": "Seen {n} min ago, moving",
+  "ow_near": "{name}: near {place}",
+  "ow_none": "No vehicles to show.",
+  "ow_on": "Theft mode is on. LynkOmni never calls the police for you. Call them yourself.",
+  "ow_somewhere": "{name}: far from every place of yours",
+  "ow_still": "Seen {n} min ago, standing still",
+  "ow_stolen": "It has been stolen",
+  "ow_sure": "Yes, switch theft mode on",
+  "ow_title": "Where is my vehicle?",
+  "ow_unknown": "{name}: its place has not come in yet"
  }
 }

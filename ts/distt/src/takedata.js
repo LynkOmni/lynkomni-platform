@@ -1,0 +1,150 @@
+/** Take your data with you, choices that follow you and saved addresses (LynkID, build section 7; catalog/my-data.v1.json download and
+ *  follow, account.lynkomni.com/privacy). The rules are core/my_data.py, identity/take_data.py and identity/follow.py: the cloud makes the
+ *  file when the person fetches it, after a fresh check, and keeps none; only the person's own storage says that a copy arrived. Words: the
+ *  account site's own (prefix pd_); acts are `${prefix}...`. */
+import { mask } from "./chat.js";
+import { CHAT } from "./chat.generated.js";
+import { noticeHtml } from "./errorbox.js";
+import { MY_DATA } from "./mydata.generated.js";
+import { zip } from "./outputs.js";
+const TD_FOLLOW = MY_DATA.follow, TD_CHOICES = TD_FOLLOW.choices;
+export const TD_PARTS = MY_DATA.download.parts;
+export const TD_LABELS = TD_FOLLOW.addresses.labels;
+const tdSorted = (v) => JSON.stringify(v, (_k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x);
+export function tdChoiceProblem(key, value, languages) {
+    const c = TD_CHOICES.find((x) => x.id === key);
+    if (!c)
+        return "choice";
+    if (c.is === "language")
+        return typeof value === "string" && languages.includes(value) ? null : "value";
+    if (c.is === "one_of")
+        return typeof value === "string" && !!c.of?.includes(value) ? null : "value";
+    if (!value || typeof value !== "object" || Array.isArray(value))
+        return "value";
+    const text = tdSorted(value);
+    return new TextEncoder().encode(text).length > TD_FOLLOW.most_bytes ? "size" : mask(CHAT, text).found.length ? "secret" : null;
+}
+/** The later change counts, and on a tie the same one on every device. */
+export const tdNewer = (old, at, device) => !old || at > old.at || (at === old.at && device > old.device);
+export function tdAddressProblem(label, text, held) {
+    const a = TD_FOLLOW.addresses;
+    if (!TD_LABELS.includes(label))
+        return "label";
+    if (!text.trim())
+        return "empty";
+    if (text.length > a.most_letters)
+        return "long";
+    return held >= a.most ? "full" : mask(CHAT, text).found.length ? "secret" : null;
+}
+export const tdPartsProblem = (parts) => (!parts.length || parts.some((p) => !TD_PARTS.includes(p)) || new Set(parts).size !== parts.length ? "parts" : null);
+const tdEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tdHex = async (b) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map((x) => x.toString(16).padStart(2, "0")).join("");
+function tdShow(v) {
+    if (Array.isArray(v))
+        return v.length ? `<ul>${v.map((x) => `<li>${tdShow(x)}</li>`).join("")}</ul>` : "0";
+    return v && typeof v === "object" ? `<dl>${Object.entries(v).map(([k, x]) => `<dt>${tdEsc(k)}</dt><dd>${tdShow(x)}</dd>`).join("")}</dl>` : tdEsc(v);
+}
+/** The file itself, built the same way as identity/take_data.py build: a page to read, one data file for each part and the list with fingerprints. */
+export async function tdFile(rows, parts, name, lang, dir, madeAt) {
+    const mine = TD_PARTS.filter((p) => parts.includes(p)), files = mine.map((p) => [`data/${p}.json`, JSON.stringify({ part: p, made_at: madeAt, data: rows[p] ?? [] }, null, 1)]);
+    files.push(["read-me.html", `<!doctype html><html lang="${tdEsc(lang)}" dir="${tdEsc(dir)}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>LynkOmni</title><style>body{font:16px/1.5 sans-serif;margin:2rem auto;max-width:50rem;padding:0 1rem;overflow-wrap:anywhere}dt{font-weight:700}dd{margin:0 0 .5rem}</style><h1>LynkOmni</h1>${mine.map((p) => `<h2>${tdEsc(name(p))}</h2>${tdShow(rows[p] ?? [])}`).join("")}</html>`]);
+    const enc = new TextEncoder(), list = await Promise.all(files.map(async ([n, x]) => { const b = enc.encode(x); return { name: n, bytes: b.length, sha256: await tdHex(b) }; }));
+    return zip([...files, ["list.json", JSON.stringify({ kind: "lynkomni.my-data", version: 1, made_at: madeAt, files: list }, null, 1)]]);
+}
+/** The settings inside an earlier file, or null when it is not one or was changed. The cloud checks it again. */
+export async function tdSettings(bytes) {
+    try {
+        if (bytes.length > MY_DATA.download.most_bytes)
+            return null;
+        const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), got = {};
+        let end = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--)
+            if (dv.getUint32(i, true) === 0x06054b50) {
+                end = i;
+                break;
+            }
+        if (end < 0)
+            return null;
+        let p = dv.getUint32(end + 16, true);
+        for (let k = dv.getUint16(end + 10, true); k > 0; k--) {
+            const how = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), n = dv.getUint16(p + 28, true), at = dv.getUint32(p + 42, true), name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + n));
+            if (name === "list.json" || name === "data/settings.json") {
+                const from = at + 30 + dv.getUint16(at + 26, true) + dv.getUint16(at + 28, true), raw = bytes.slice(from, from + size);
+                got[name] = how === 0 ? raw : new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+            }
+            p += 46 + n + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+        }
+        const s = got["data/settings.json"], l = got["list.json"];
+        if (!s || !l)
+            return null;
+        const want = JSON.parse(new TextDecoder().decode(l)).files.find((f) => f.name === "data/settings.json")?.sha256;
+        return want === await tdHex(s) ? JSON.parse(new TextDecoder().decode(s)).data : null;
+    }
+    catch {
+        return null;
+    }
+}
+export class TakeData {
+    addresses;
+    parts = new Set(TD_PARTS);
+    told = null;
+    storage = "none";
+    copy = "";
+    apart = false;
+    constructor(addresses = []) {
+        this.addresses = addresses;
+    }
+    say(word, how, n) { this.told = { level: how ? "error" : "success", word, ...(how ? { how } : {}), ...(n === undefined ? {} : { n }) }; }
+    /** One act of the person; the host makes and delivers the file when it says "make" or "send", after the fresh check. */
+    act(a, online) {
+        const [what = "", x = ""] = a.split(":");
+        this.told = null;
+        if (what === "part") {
+            if (TD_PARTS.includes(x) && !this.parts.delete(x))
+                this.parts.add(x);
+            return "";
+        }
+        if (!online) {
+            this.say("pd_err_online", "fd_go_online");
+            return "";
+        }
+        if (what === "make" || (what === "send" && this.storage === "on"))
+            return tdPartsProblem([...this.parts]) ? "" : what;
+        if (what === "connect" && this.storage === "none")
+            this.storage = "asked";
+        if (what === "disconnect") {
+            this.storage = "none";
+            this.copy = "";
+        }
+        if (what === "apart")
+            this.apart = !this.apart;
+        if (what === "addrdrop") {
+            const i = this.addresses.findIndex((v) => v.id === x);
+            if (i >= 0) {
+                this.addresses.splice(i, 1);
+                this.say("pd_ok_deleted");
+            }
+        }
+        return "";
+    }
+    /** Only the storage's own answers, brought by the cloud. */
+    answer(kind, yes) { if (kind === "consent" && this.storage === "asked")
+        this.storage = yes ? "on" : "none"; if (kind === "file" && this.copy === "sent")
+        this.copy = yes ? "confirmed" : "failed"; }
+}
+export const tdPartWord = (p) => (p === "sharing" || p === "memory" ? `pd_s_${p}` : p === "addresses" ? "pd_addr" : `pd_${p === "profile" || p === "settings" ? "p" : "k"}_${p}`);
+export function takeDataHtml(D, L) {
+    const { t, prefix: p } = L, e = tdEsc, btn = (act, word, cls = "secondary", say = "", more = "") => `<button type="button" class="${cls}" data-act="${e(p + act)}"${say ? ` aria-label="${e(`${t(word)}: ${say}`)}"` : ""}${more}><span>${e(t(word))}</span></button>`;
+    const x = D.told, told = !x ? "" : x.how ? noticeHtml(t, { level: "error", text: t(x.word, { n: x.n ?? 0 }), how: t(x.how) }) : noticeHtml(t, { level: "success", text: t(x.word, { n: x.n ?? 0 }) });
+    const tick = (act, on, text) => `<label class="switch"><input type="checkbox" data-act="${e(p + act)}"${on ? " checked" : ""}><span>${e(text)}</span></label>`;
+    const copy = L.soon ?? (D.storage === "on" ? `${D.copy ? `<p class="md-state" role="status">${L.icon(D.copy === "confirmed" ? "ui-check" : D.copy === "failed" ? "ui-close" : "ui-sync")}<span>${e(t(`pd_copy_${D.copy}`))}</span></p>` : ""}<div class="actions">${btn("send", "pd_send", "primary", "", D.parts.size ? " data-wait" : ` disabled data-why="${e(t("pd_how_parts"))}"`)}${btn("disconnect", "remove", "secondary", t("pd_copy"))}</div>`
+        : D.storage === "asked" ? `<p class="md-state" role="status">${L.icon("ui-sync")}<span>${e(t("pd_copy_asked"))}</span></p>` : `<div class="actions">${btn("connect", "pd_connect")}</div>`);
+    const list = D.addresses.map((a) => `<li><span class="md-what">${e(t(`pd_l_${a.label}`))}<span class="note"><bdi>${e(a.text || a.look_for)}</bdi></span></span>${btn(`addrdrop:${a.id}`, "pd_delete", "secondary", a.text || a.look_for)}</li>`).join("");
+    return `<section class="md md-take">${told}<ul class="md-list">
+    <li data-item="take"><h2>${e(t("pd_take"))}</h2><p class="muted">${e(t("pd_take_note"))}</p>${L.held}<div class="md-ticks">${TD_PARTS.map((k) => tick(`part:${k}`, D.parts.has(k), t(tdPartWord(k)))).join("")}</div><div class="actions">${btn("make", "pd_make", "primary", "", D.parts.size ? " data-wait" : ` disabled data-why="${e(t("pd_how_parts"))}"`)}</div></li>
+    <li data-item="copy"><h2>${e(t("pd_copy"))}</h2><p class="muted">${e(t("pd_copy_note"))}</p>${copy}</li>
+    <li data-item="follow"><h2>${e(t("pd_follow"))}</h2><p class="muted">${e(t("pd_follow_note"))}</p>${tick("apart", D.apart, t("pd_apart"))}</li>
+    <li data-item="back"><h2>${e(t("pd_back"))}</h2><p class="muted">${e(t("pd_back_note"))}</p><div class="bd-acts"><input class="bd-file" id="tdFile" type="file" accept=".zip" data-file="${e(p)}back"><label class="secondary bd-upload" for="tdFile">${L.icon("ui-plus")}<span>${e(t("pd_pick"))}</span></label></div></li>
+    <li data-item="addresses"><h2>${e(t("pd_addr"))}</h2>${list ? `<ul class="md-lines">${list}</ul>` : ""}
+      <div class="actions"><button type="button" class="secondary" data-act="go:addresses"><span>${e(t("ad_add"))}</span></button></div></li></ul></section>`;
+}

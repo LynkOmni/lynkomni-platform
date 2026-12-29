@@ -673,5 +673,16 @@
  "ch_h_pin": "Type your PIN.",
  "ch_h_dial": "Requests from layouts",
  "ch_h_eg_1": "Sample: tables and chairs",
- "ch_h_eg_2": "Sample: a cake"
+ "ch_h_eg_2": "Sample: a cake",
+ "ow_title": "Where is my vehicle?",
+ "ow_none": "No vehicles to show.",
+ "ow_near": "{name}: near {place}",
+ "ow_far": "{name}: {n} km from {place}",
+ "ow_somewhere": "{name}: far from every place of yours",
+ "ow_unknown": "{name}: its place has not come in yet",
+ "ow_moving": "Seen {n} min ago, moving",
+ "ow_still": "Seen {n} min ago, standing still",
+ "ow_stolen": "It has been stolen",
+ "ow_sure": "Yes, switch theft mode on",
+ "ow_on": "Theft mode is on. LynkOmni never calls the police for you. Call them yourself."
 }

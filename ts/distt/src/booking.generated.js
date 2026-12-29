@@ -1,0 +1,1 @@
+export const COMMISSION = { "appointment_first_visit_bps": 500, "appointment_first_visit_cap_cents": 500, "stay_bps": 800, "tour_bps": 1000, "event_bps": 200, "event_ticket_cents": 25, "transport_bps": 300, "rental_and_space_bps": 600, "table_guest_cents": 25, "class_bps": 500, "own_customers_bps": 0 };
