@@ -16,6 +16,7 @@
   P.press = async (n, quick) => {
     const e = all().find((x) => name(x) === n); if (!e) return { gone: true }; P.done = ""; P.wrong.length = 0; const was = now(), st = state(e), v = e.dataset.v, sw = e.getAttribute("role") === "switch" || (e.hasAttribute("aria-expanded") && !e.hasAttribute("aria-haspopup")); e.focus?.({ preventScroll: true }); const calm = now(); e.click();
     for (const ms of quick ? [25] : [25, 60, 150, 400, 700]) { await wait(ms); if (now() !== calm || P.wrong.length) break; } if (!quick) for (let k = 0; k < 12 && root().querySelector(".sk, [aria-busy=true]"); k++) await wait(80);
-    const after = now(), again = all().find((x) => name(x) === n && x.dataset.v === v); return { nothing: after === calm, chosen: /true|page|date|step/.test(st), stuck: sw && !!again && state(again) === st, wrong: [...P.wrong], odd: quick ? [] : odd(), done: P.done };
+    const find = () => all().find((x) => name(x) === n && x.dataset.v === v); if (sw && !quick) for (let k = 0; k < 9 && find() && state(find()) === st; k++) await wait(80);  // something else on the page may have changed first
+    const after = now(), again = find(); return { nothing: after === calm, chosen: /true|page|date|step/.test(st), stuck: sw && !!again && state(again) === st, wrong: [...P.wrong], odd: quick ? [] : odd(), done: P.done };
   };
 })();

@@ -49,7 +49,7 @@ export function recordWith(old: string, policy: Policy, reports: string): string
   return [["v", "DMARC1"], ["p", policy], ...l].map(([k, v]) => `${k}=${v}`).join("; ");
 }
 const goes = (rua: string, reports: string): boolean => rua.toLowerCase().split(",").some((x) => x.trim().replace(/!\d+[kmgt]?$/, "") === `mailto:${reports.toLowerCase()}`);
-export function liveOf(state: "right" | "missing" | "several" | "unknown" | "other", seen: string[], reports: string): Live {
+export function liveOf(state: "right" | "missing" | "several" | "unknown" | "other" | "full", seen: string[], reports: string): Live {
   if (state !== "right" || !seen[0]) return { policy: "none", reports: false, state: state === "several" || state === "unknown" ? state : "missing", record: "" }; const t = new Map(parts(seen[0])); let p = LEVEL.indexOf(level(t.get("p") ?? "")); if (t.get("t") === "y" && p) p--; const part = Number(t.get("pct") ?? 100); if (part < 100 && p) p--; const sub = t.has("sp") ? LEVEL.indexOf(level(t.get("sp")!)) : p;
   return { policy: LEVEL[Math.min(p, Math.max(sub, 0))]!, reports: !!reports && goes(t.get("rua") ?? "", reports), state: "right", record: seen[0].trim() };
 }

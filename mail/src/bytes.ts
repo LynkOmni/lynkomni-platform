@@ -97,3 +97,7 @@ export const hex = (b: Uint8Array): string => Array.from(b, (x) => x.toString(16
 export async function sha256Hex(b: Uint8Array): Promise<string> { return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", b as Uint8Array<ArrayBuffer>))); }
 /** A random name nobody can guess: 128 bits, letters and digits only. */
 export function randomName(bytes = 16): string { return hex(crypto.getRandomValues(new Uint8Array(bytes))); }
+/** A chance number below `n`, every one as likely as the others. */
+export const below = (n: number): number => { const top = 2 ** 32 - 2 ** 32 % n; for (;;) { const x = crypto.getRandomValues(new Uint32Array(1))[0]!; if (x < top) return x % n; } };
+/** A text without everything between two marks. A piece that is opened and never closed takes the rest with it, so no half mark stays. */
+export function without(s: string, from: string, to: string): string { let out = "", i = 0; for (;;) { const a = s.indexOf(from, i); if (a < 0) return out + s.slice(i); out += s.slice(i, a); const b = s.indexOf(to, a + from.length); if (b < 0) return out; i = b + to.length; } }

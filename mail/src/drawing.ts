@@ -1,5 +1,5 @@
 /** A company's logo as other mail services want it beside an email: a drawing (SVG) in the small safe form called SVG Tiny Portable/Secure. What a drawing program saves is rarely in that form, so it is read and written anew: styles become plain attributes, doubles are copied in, round corners become curves, and it is made square. What can't be kept true is named, never guessed. Nothing of the file itself is ever passed on. */
-import { MailError } from "./wrong.js";
+import { without } from "./bytes.js"; import { MailError } from "./wrong.js";
 export interface Shown { /** The colour behind the logo, or "" for none. */ ground: string; /** Empty space around it, in hundredths of its width. */ room: number }
 /** Why a drawing can't be used. `kind`: no drawing. `image`: a photo inside. `text`: letters that need a font. `cut`: cut out with another shape. `effect`: a shadow or a blur. `shade`: a colour run that can't be written down. `colour`: a colour we don't know. `style`: rules we can't read. `big`: too large in the end. `plain`: only one colour, so nothing would be seen. */
 export type Wrong = "kind" | "image" | "text" | "cut" | "effect" | "shade" | "colour" | "style" | "big" | "plain";
@@ -121,6 +121,6 @@ export function drawing(text: string, title: string, look: Shown): { svg: string
 const QUIET = new Set(["svg", "title", "desc", "g", "defs", "use", "stop", "solidColor", "linearGradient", "radialGradient", ...Object.keys(GEO)]);
 /** A drawing that comes sealed inside a certificate has to be passed on letter for letter. This says whether it may be: nothing in it runs, loads or leads anywhere. */
 export function harmless(text: string): boolean {
-  if (text.length > FILE_MOST || /<!|<\?(?!xml\s)/i.test(text.replace(/<!--[\s\S]*?-->/g, ""))) return false; const root = tree(text); if (!root || local(root.n) !== "svg") return false;
+  if (text.length > FILE_MOST || (text.match(/<!--/g) ?? []).length !== (text.match(/-->/g) ?? []).length || /<!|<\?(?!xml\s)/i.test(without(text, "<!--", "-->"))) return false; const root = tree(text); if (!root || local(root.n) !== "svg") return false;
   const ok = (x: Node): boolean => (QUIET.has(local(x.n)) || local(x.n) === "metadata" && !x.k.length) && [...x.a].every(([k, v]) => !/^on/i.test(local(k)) && (/^xmlns(:|$)/.test(k) || !/(^|[^\w])(javascript|data|https?|file|ftp):|\/\//i.test(v) && !/url\(\s*['"]?[^#'"\s]/i.test(v)) && (!/(^|:)href$/.test(k) || /^#[\w.-]+$/.test(v)) && k !== "style" && k !== "xml:base") && x.k.every(ok); return ok(root);
 }

@@ -117,3 +117,9 @@ test("Two of our servers over a locked line: sealed on one side, checked on the 
     assert.deepEqual([m.subject, m.info.proof.spf, m.info.proof.dkim, m.info.proof.dmarc, m.info.proof.seals], ["Größe 价格", "pass", "pass", "pass", ["out.example"]]); assert.deepEqual([m.info.proof.locked, m.info.by], [true, "out.example"], "the email remembers that its way was locked, and who handed it over"); assert.deepEqual(await send(from(true)), ["going"], "a certificate nobody vouches for is not a real lock"); assert.equal(locks.length, 1);
   } finally { await server.stop(200); }
 });
+test("Sending: an email that waits while the key is changed leaves with the new one; without a key it waits, and nothing is lost", async () => {
+  const one = await newSeal("ama.example", "k1"), two = await newSeal("ama.example", "k2"), got: string[] = []; let now = [one.seal], none = false, busy = true;
+  const { h, clock } = home(async (l, raw) => { if (busy) return l.to.map((address) => ({ address, how: "later", code: 451, words: "later" })); got.push(text(raw)); return yes(l); }, { seals: async () => { if (none) throw new Error("no key just now"); return now; } }), b = h.mailboxHere("ama", "ama");
+  const { id } = b.saveLetter("", write({ to: [who("eve@out.example"), who("bob@far.example")] }), T0); b.sendLetter(id, go); await h.clock(clock.now += MIN); assert.equal(got.length, 0); now = [two.seal]; none = true; busy = false; await h.clock(clock.now += DAY / 4); assert.equal(got.length, 0); none = false; await h.clock(clock.now += DAY / 4);
+  assert.equal(got.length, 2); const dns = { txt: async (n: string) => n === "k2._domainkey.ama.example" ? [two.record] : [] } as unknown as Dns; for (const raw of got) { assert.equal(raw.match(/^DKIM-Signature:/gm)!.length, 1); assert.equal((await checkSeals(bytes(raw), dns, clock.now)).seals[0]!.ok, true); }
+});

@@ -1,6 +1,6 @@
 /** Where a domain's records are kept, and how that place writes them. Made-up domains; the machines are shaped like the real ones. */
 import { test } from "node:test"; import assert from "node:assert/strict";
-import { keeperOf, quoted, shortOf, zoneOf } from "../src/providers.js"; import { dns, zone } from "./home.js";
+import { keeperOf, quoted, shortOf, zoneOf } from "../src/providers.js"; import { dns, zone } from "./home.js"; import { lookAt, type Home, type Line } from "../src/domain.js";
 
 test("the place is known by its machines, and never guessed", () => {
   const of = (...ns: string[]): string | undefined => keeperOf(ns)?.id;
@@ -16,4 +16,12 @@ test("the name is typed as that place wants it", () => {
 test("a branch without machines of its own is kept with the domain above it", async () => {
   zone["ns shop.example"] = ["ns1.domaincontrol.com"]; assert.deepEqual(await zoneOf(dns, "eu.mail.shop.example"), { zone: "shop.example", ns: ["ns1.domaincontrol.com"] }); assert.deepEqual(await zoneOf(dns, "none.example"), { zone: "none.example", ns: [] });
   zone["ns shop.example"] = ["?"]; assert.deepEqual((await zoneOf(dns, "shop.example")).ns, [], "no answer just now is no guess"); delete zone["ns shop.example"];
+});
+test("the key of a customer's domain stands with us, and the domain only points there", async () => {
+  const home: Home = { mx: [], spf: "", keys: [{ selector: "k1", record: "v=DKIM1; k=rsa; p=AAAA", at: "k1.c7.Keys.mail.example." }], reports: "" }, n = "k1._domainkey.points.example", see = async (): Promise<Line> => (await lookAt(dns, "points.example", "x", home)).find((l) => l.what === "dkim")!;
+  let l = await see(); assert.deepEqual([l.type, l.name, l.value, l.state, l.seen], ["CNAME", n, "k1.c7.keys.mail.example", "missing", []]);
+  zone[n] = ["v=DKIM1; k=rsa; p=BBBB"]; l = await see(); assert.deepEqual([l.state, l.seen], ["other", ["v=DKIM1; k=rsa; p=BBBB"]], "an old key in its place has to go");
+  zone[`cname ${n}`] = ["k1.other-post.example."]; l = await see(); assert.deepEqual([l.state, l.seen], ["other", ["k1.other-post.example"]]);
+  zone[`cname ${n}`] = ["K1.c7.keys.mail.example."]; assert.equal((await see()).state, "right"); zone[`cname ${n}`] = ["?"]; assert.equal((await see()).state, "unknown", "no answer just now is no fault");
+  delete zone[`cname ${n}`]; zone[n] = ["v=DKIM1; k=rsa;  p=AAAA"]; assert.equal((await see()).state, "right", "who put the key itself there may leave it"); delete zone[n];
 });
