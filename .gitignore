@@ -1,6 +1,8 @@
 __pycache__/
 *.db
 ts/dist/
+mail/dist/
+mail/private/
 cli/dist/
 ts/node_modules
 node_modules

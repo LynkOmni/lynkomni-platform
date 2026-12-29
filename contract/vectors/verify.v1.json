@@ -111,20 +111,20 @@
    ]
   },
   {
-   "text": "receipts@mail.lynkomni.com",
+   "text": "receipts@notify.lynkomni.com",
    "found": [
     {
-     "what": "receipts@mail.lynkomni.com",
+     "what": "receipts@notify.lynkomni.com",
      "native": "email_ours",
      "result": "please_check"
     }
    ]
   },
   {
-   "text": "Receipts@mail.LynkOmni.com",
+   "text": "Receipts@notify.LynkOmni.com",
    "found": [
     {
-     "what": "Receipts@mail.LynkOmni.com",
+     "what": "Receipts@notify.LynkOmni.com",
      "native": "email_ours",
      "result": "please_check"
     }
@@ -181,20 +181,20 @@
    ]
   },
   {
-   "text": "reply+ab12cd@mail.lynkomni.com",
+   "text": "reply+ab12cd@notify.lynkomni.com",
    "found": [
     {
-     "what": "reply+ab12cd@mail.lynkomni.com",
+     "what": "reply+ab12cd@notify.lynkomni.com",
      "native": "email_ours",
      "result": "please_check"
     }
    ]
   },
   {
-   "text": "reply+@mail.lynkomni.com",
+   "text": "reply+@notify.lynkomni.com",
    "found": [
     {
-     "what": "reply+@mail.lynkomni.com",
+     "what": "reply+@notify.lynkomni.com",
      "native": "email_outside",
      "result": "not_passed"
     }
@@ -265,7 +265,7 @@
    "found": []
   },
   {
-   "text": "Your parcel waits: https://lynkomni-parcel.example/pay, or write to receipts@mail.lynkomni.com (LOORD-1234-5678-9015). See https://lynkomni.com/track!",
+   "text": "Your parcel waits: https://lynkomni-parcel.example/pay, or write to receipts@notify.lynkomni.com (LOORD-1234-5678-9015). See https://lynkomni.com/track!",
    "found": [
     {
      "what": "https://lynkomni-parcel.example/pay",
@@ -273,7 +273,7 @@
      "result": "not_passed"
     },
     {
-     "what": "receipts@mail.lynkomni.com",
+     "what": "receipts@notify.lynkomni.com",
      "native": "email_ours",
      "result": "please_check"
     },
