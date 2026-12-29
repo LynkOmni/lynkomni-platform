@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Sarado ang hintuang ito sa araw na iyon. Pumili ng ibang hintuan.",
   "ln_why_deck": "Masyado itong mahaba o mabigat para sa layag na ito.",
   "ln_why_jackets": "Kulang ang mga life jacket.",
+  "ln_why_left": "May ibang nakabenta na ng upuang ito. Nasa manlalakbay pa rin ang tiket at kailangan pa niyang pumili.",
   "ln_why_lift": "Walang lift ang sasakyang ito. Pumili ng ibang sasakyan.",
   "ln_why_mix": "Hindi puwedeng magkasama ang mga ito, o masyadong maraming tao para sa mapanganib na kargamento.",
   "ln_why_room": "Masyadong mabigat ang bagaheng ito, o walang puwesto. Pumili ng ibang uri o biyahe.",

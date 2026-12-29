@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Hållplatsen är stängd den dagen. Välj en annan hållplats.",
   "ln_why_deck": "Detta är för långt eller för tungt för denna avgång.",
   "ln_why_jackets": "Det finns inte tillräckligt med flytvästar.",
+  "ln_why_left": "Någon annan sålde den här platsen först. Resenären behåller biljetten och måste fortfarande välja.",
   "ln_why_lift": "Det här fordonet har ingen lyft. Välj ett annat fordon.",
   "ln_why_mix": "Dessa får inte resa tillsammans, eller så är det för många personer för farligt gods.",
   "ln_why_room": "Bagaget är för tungt eller får inte plats. Välj en annan typ eller tur.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "这个站点当天关闭。请另选站点。",
   "ln_why_deck": "对这个航次来说太长或太重。",
   "ln_why_jackets": "救生衣不够。",
+  "ln_why_left": "这个座位已先被其他人售出。旅客保留车票，仍需做出选择。",
   "ln_why_lift": "这辆车没有升降机。请另选车辆。",
   "ln_why_mix": "这些不能同船，或者运载危险品时人数过多。",
   "ln_why_room": "这件行李太重或没有空间。请另选种类或班次。",

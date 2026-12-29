@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "그날은 이 정류장이 닫혀 있어요. 다른 정류장을 고르세요.",
   "ln_why_deck": "이 운항에는 너무 길거나 너무 무겁습니다.",
   "ln_why_jackets": "구명조끼가 부족합니다.",
+  "ln_why_left": "이 좌석은 다른 사람이 먼저 판매했습니다. 여행자는 표를 그대로 가지고 있으며 아직 선택해야 합니다.",
   "ln_why_lift": "이 차량에는 리프트가 없어요. 다른 차량을 고르세요.",
   "ln_why_mix": "함께 갈 수 없거나, 위험물에 비해 사람이 너무 많습니다.",
   "ln_why_room": "수하물이 너무 무겁거나 자리가 없어요. 다른 종류나 운행을 고르세요.",

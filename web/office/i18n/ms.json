@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Hentian ini ditutup pada hari itu. Pilih hentian lain.",
   "ln_why_deck": "Ini terlalu panjang atau terlalu berat untuk pelayaran ini.",
   "ln_why_jackets": "Jaket keselamatan tidak mencukupi.",
+  "ln_why_left": "Tempat duduk ini telah dijual dahulu oleh orang lain. Penumpang menyimpan tiketnya dan masih perlu memilih.",
   "ln_why_lift": "Kenderaan ini tiada alat angkat. Pilih kenderaan lain.",
   "ln_why_mix": "Ini tidak boleh pergi bersama, atau terlalu ramai orang untuk barang berbahaya.",
   "ln_why_room": "Bagasi ini terlalu berat, atau tiada ruang. Pilih jenis atau perjalanan lain.",

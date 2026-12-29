@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Điểm dừng này đóng vào ngày đó. Hãy chọn điểm khác.",
   "ln_why_deck": "Quá dài hoặc quá nặng cho chuyến này.",
   "ln_why_jackets": "Không đủ áo phao.",
+  "ln_why_left": "Chỗ này đã được người khác bán trước. Hành khách giữ vé và vẫn cần chọn.",
   "ln_why_lift": "Phương tiện này không có thang nâng. Hãy chọn phương tiện khác.",
   "ln_why_mix": "Những thứ này không được đi cùng nhau, hoặc có quá nhiều người khi chở hàng nguy hiểm.",
   "ln_why_room": "Hành lý này quá nặng hoặc không còn chỗ. Hãy chọn loại hoặc chuyến khác.",

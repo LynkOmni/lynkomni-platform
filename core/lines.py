@@ -12,6 +12,8 @@ L = json.load(open(os.path.join(ROOT, "catalog", "lines.v1.json"), encoding="utf
 RULES = json.load(open(os.path.join(ROOT, "catalog", "bookings.v1.json"), encoding="utf-8"))
 KINDS = ("routes", "vehicles", "trips", "tickets", "orders", "passes", "bags", "contracts", "costs", "asked")
 
+RAIL = ("platforms", "staff", "ramps", "helps", "claims")                       # small notes of a company, kept together
+
 
 def whole(n, least=0): return isinstance(n, int) and not isinstance(n, bool) and least <= n <= SAFE
 def shares(amount, bps):
@@ -28,7 +30,7 @@ class Lines:
 
     def __init__(s, people, now, code, digest, state=None):
         s.people, s.now, s._code, s._digest = people, now, code, digest
-        s.s = state or {"n": 0, **{k: {} for k in KINDS}, "linked": {}, "resume": {}, "quiet": []}
+        s.s = state or {"n": 0, **{k: {} for k in KINDS}, "linked": {}, "resume": {}, "quiet": [], **{k: {} for k in RAIL}}
         s.made, s.touched, s.seen_full, s.on, s.by_trip, s.by_customer, s.keys, s.codes, s.held = [], set(), {}, {}, {}, {}, {}, {}, []
         for o in s.s["orders"].values():
             s.keys[o["key"]] = o["id"]; s.by_customer.setdefault(o["customer"], []).append(o)
@@ -456,3 +458,39 @@ class Lines:
         if not c or c["yes"]: return no("state")
         if by == c["by"] or not s.may(by, "decide"): return no("not_allowed")
         c["yes"] = by; s._t("bags", bag); return {"ok": True}
+
+    # ---- platforms, help at both ends, money for a delay (ts/src/raillive.ts)
+    def platform(s, trip, stop, platform, by):
+        """One truth for phones, boards and the voice. When it changes shortly before leaving, whoever was promised help is named."""
+        if not s.may(by, "crew"): return no("not_allowed")
+        t = s.trip(trip)
+        if not t or not 0 <= stop < len(s.route(t)["stops"]) or not isinstance(platform, str) or not 0 < len(platform) <= 8: return no("no_trip")
+        k = f"{trip}|{stop}"; x = s.s["platforms"].get(k)
+        if x and x["platform"] == platform: return {"ok": True, "help": []}
+        s.s["platforms"][k] = {"stop": stop, "platform": platform, "was": x["platform"] if x else None, "version": (x["version"] if x else 0) + 1}
+        return {"ok": True, "help": [y["id"] for y in s.aboard(trip) if y["from"] == stop and y["state"] == "live" and y["id"] in s.s["helps"]] if x and s.at(trip, stop, True) - s.now() <= L["rail"]["platform_help_min"] * 60 else []}
+    def set_help(s, stop, date, people, ramp, by):
+        if not s.may(by, "crew"): return no("not_allowed")
+        if not whole(people): return no("not_whole")
+        s.s["staff"][f"{stop}|{date}"] = people
+        if ramp: s.s["ramps"][stop] = True
+        else: s.s["ramps"].pop(stop, None)
+        return {"ok": True}
+    def help_for(s, ticket):
+        """A ramp and a person at both ends, or nothing."""
+        t = s.ticket(ticket)
+        if not t or t["state"] != "live": return no("state")
+        if ticket in s.s["helps"]: return {"ok": True}
+        r = s.route(s.trip(t["trip"])); ends = [(r["stops"][i]["name"], f"{r['stops'][i]['name']}|{date_of(s.at(t['trip'], i), r['stops'][i]['zone'])}") for i in (t["from"], t["to"])]
+        if any(n not in s.s["ramps"] or s.s["staff"].get(k, 0) < 1 for n, k in ends): return no("help")
+        for _, k in ends: s.s["staff"][k] -= 1
+        s.s["helps"][ticket] = {"trip": t["trip"], "from": ends[0][0], "to": ends[1][0]}; return {"ok": True}
+    def delay(s, trip, late_min, by):
+        """Every ticket on a late trip gets its share by itself, once; a longer delay later adds only the rest."""
+        if not s.may(by, "desk"): return no("not_allowed")
+        bp, made = ([d["bp"] for d in L["rail"]["delay"] if late_min >= d["from_min"]] or [0])[-1], []
+        for t in s.aboard(trip) if bp else []:
+            every, had = share(t["price"], bp), s.s["claims"].get(t["id"], 0)
+            if every <= had: continue
+            s.s["claims"][t["id"]] = every; o = s.order(t["order"]); o["extra"] -= every - had; s.settle(o); made.append({"ticket": t["id"], "amount": every - had})
+        return {"ok": True, "made": made}

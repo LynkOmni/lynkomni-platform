@@ -5,13 +5,15 @@ import { test } from "node:test";
 import { LiveLine } from "../src/linelive.js";
 import type { LnPerson } from "../src/linelive.js";
 import { LineOps } from "../src/lineops.js";
+import { LiveRail } from "../src/raillive.js";
 
 type Any = Record<string, unknown>;
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/lines.v1.json", import.meta.url).pathname, "utf8")) as { people: Record<string, string>; days: { zone: string; steps: { t: number; op: string; a: unknown[]; out: unknown }[]; end: { tickets: unknown[]; orders: unknown[]; bags: unknown[] } }[] };
 for (const [n, d] of V.days.entries()) test(`day ${n + 1} of a line in ${d.zone}`, () => {
-  let now = 0, c = 0; const L = new LiveLine(Object.entries(V.people).map(([id, role]) => ({ id, role })), () => now, { code: () => `C${++c}`, digest: (x) => `#${x}` }), O = new LineOps(L), P = (a: unknown[]): never[] => a as never[];
+  let now = 0, c = 0; const L = new LiveLine(Object.entries(V.people).map(([id, role]) => ({ id, role })), () => now, { code: () => `C${++c}`, digest: (x) => `#${x}` }), O = new LineOps(L), R = new LiveRail(L), P = (a: unknown[]): never[] => a as never[];
   const door: Record<string, (a: unknown[]) => unknown> = {
     add_route: (a) => L.addRoute(...(P(a) as unknown as Parameters<LiveLine["addRoute"]>)), set_fares: (a) => L.setFares(...(P(a) as unknown as Parameters<LiveLine["setFares"]>)), add_vehicle: (a) => L.addVehicle(...(P(a) as unknown as Parameters<LiveLine["addVehicle"]>)), refit: (a) => L.refit(...(P(a) as unknown as Parameters<LiveLine["refit"]>)), add_trip: (a) => L.addTrip(...(P(a) as unknown as Parameters<LiveLine["addTrip"]>)),
+    platform: (a) => R.platform(...(P(a) as unknown as Parameters<LiveRail["platform"]>)), set_help: ([p, d, n, ramp]) => { R.setHelp(p as string, d as string, n as number, ramp as boolean); return { ok: true }; }, help_for: ([k]) => R.helpFor(k as string), delay: (a) => R.delay(...(P(a) as unknown as Parameters<LiveRail["delay"]>)),
     late: ([t, s]) => { const x = L.trips.get(t as string); if (!x || x.state !== "planned") return { ok: false, why: "no_trip" }; x.late_s = s as number; return { ok: true }; }, reseat: (a) => L.reseat(...(P(a) as unknown as Parameters<LiveLine["reseat"]>)),
     hold: ([t, f, z, people, customer, key, source, payer, code]) => L.hold(t as string, f as number, z as number, people as LnPerson[], { customer: customer as string, key: key as string, source: source as "agent", code: code as string, ...(payer ? { payer: payer as string } : {}) }), paid: (a) => L.paid(...(P(a) as unknown as Parameters<LiveLine["paid"]>)), agree: (a) => L.agree(...(P(a) as unknown as Parameters<LiveLine["agree"]>)), refunded: (a) => L.refunded(...(P(a) as unknown as Parameters<LiveLine["refunded"]>)),
     cancel: (a) => O.cancel(...(P(a) as unknown as Parameters<LineOps["cancel"]>)), swap: (a) => L.swap(...(P(a) as unknown as Parameters<LiveLine["swap"]>)), left_out: ([t, how, by]) => (how === "back" ? O.leftOut(t as string, by as string) : L.leftOut(t as string, "next", by as string)), close_stop: (a) => L.closeStop(...(P(a) as unknown as Parameters<LiveLine["closeStop"]>)), other_stop: ([t, o, by]) => (o === null && L.tickets.get(t as string)?.state === "live" ? O.cancel(t as string, "operator", by as string) : L.otherStop(t as string, o as number | null, by as string)),

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Dette stoppet er stengt den dagen. Velg et annet stopp.",
   "ln_why_deck": "Dette er for langt eller for tungt for denne avgangen.",
   "ln_why_jackets": "Det er ikke nok redningsvester.",
+  "ln_why_left": "Noen andre solgte dette setet først. Den reisende beholder billetten og må fortsatt velge.",
   "ln_why_lift": "Dette kjøretøyet har ingen heis. Velg et annet kjøretøy.",
   "ln_why_mix": "Disse kan ikke reise sammen, eller det er for mange personer for farlig gods.",
   "ln_why_room": "Denne bagasjen er for tung, eller det er ikke plass. Velg en annen type eller tur.",

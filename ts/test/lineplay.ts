@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import type { BdAnswer } from "../src/bookcloud.js";
 import { LineDesk, LineRide } from "../src/linecloud.js";
+import { lrOpen } from "../src/bookride.js";
 import { LiveLine } from "../src/linelive.js";
 import type { LnPerson, LnRules } from "../src/linelive.js";
 import { LineOps } from "../src/lineops.js";
@@ -42,8 +43,17 @@ export async function linePlay(s: LpSetup, ask: LpAsk): Promise<void> {
   now = s.t + 5 * H - 20 * M; await A.sync(); await A.net(false); const see = (c: string, trip_: string): string => A.L.look({ digest: (A.L as unknown as { d: { digest: (x: string) => string } }).d.digest(c), trip: trip_, stop: 0, by: "dee", t: now }), [c1, c2] = [...ann.codes.values()] as [string, string]; assert.equal(see(c1, t1), "ok"); now += 9; assert.equal(see(c1, t1), "used"); assert.equal(see(old, t1), "not_valid"); assert.equal(see(c2, t2), "other_trip"); await A.net(true); await A.sync(); await B.sync(); assert.equal([...B.L.tickets.values()].filter((x) => x.state === "boarded").length, 1);
   await ann.R.open(s.business); assert.equal([...ann.L.tickets.values()].filter((x) => x.state === "boarded").length, 1);
 
+  // a third traveller buys on the page itself: search, trip, pay, ticket, luggage, and the money back
+  now = s.t + M; const cat = phone("cat"), asked: { order: string; amount: number }[] = [], look = { t: (w: string, v?: object) => (v ? `${w}(${Object.values(v).join("|")})` : w), esc: (x: string) => x, icon: () => "", lang: "en", locale: "en", money: (n: number, c?: string) => `${c}${n}`, num: (n: number) => String(n) } as unknown as Parameters<typeof lrOpen>[0]["look"] extends () => infer R ? R : never;
+  const V = lrOpen({ look: () => look, me: "cat", by: "", online: () => true, now: () => now, zone: () => ZONE, currency: () => "USD", unit: () => 100, code: () => "", digest: (x) => x, codes: cat.codes, live: { C: cat.R, paying: (order, amount) => void asked.push({ order, amount }), draw: () => undefined } }), html = (): string => { const x = V.html(); assert.ok(!/undefined|NaN/.test(x), x.match(/.{40}(undefined|NaN)/)?.[0]); return x; };
+  V.start("bus"); assert.ok(html().includes("loading")); await quiet(); V.input("from", "Kigali"); V.input("to", "Huye"); V.S.day = "2026-12-08"; assert.ok(html().includes("RWF5000"), "the line's own money"); assert.ok(!html().includes("bc_p_buy")); V.act(`trip:${T(t2)}`); assert.ok(html().includes("bc_pay_now")); V.act("pay"); await quiet(); assert.equal(asked[0]!.amount, 5000); const co = asked[0]!.order; assert.ok(html().includes("bc_held"));
+  assert.ok((await ask("", s.business, "paid", { order: co, amount: 5000, ref: "pay_3" }, now)).ok); await cat.R.open(s.business); V.act(`order:${co}`); await quiet(); assert.ok(html().includes("bc-qr")); V.act("bag"); V.input("bag", "big"); V.input("kg", "22"); V.act("bagok"); await quiet(); assert.ok(html().includes("RWF900")); V.act("rest"); await quiet(); assert.equal(asked[1]!.amount, 900); V.act("cancelling"); html(); V.act("cancel"); await quiet(); assert.ok(html().includes("bo_s_cancelled")); assert.equal(V.owes(co), 2500, "less than a day before: half is kept, by the rule that was shown; the bag was never paid"); assert.ok(V.trips().includes("bc_back_waits"));
+
+  // a platform that changes, and money for a long delay: the traveller's phone has both
+  assert.ok(B.D.R.platform(t1, 1, "2", "max").ok); assert.ok(B.D.R.platform(t1, 1, "4", "max").ok); assert.equal(B.D.R.delay(t1, 70, "max").made!.length, 2, "a quarter back from an hour on: 1250 and 625"); await B.sync(); await ann.R.open(s.business); assert.equal(ann.R.R.say(T(t1), 1, "phone")!.was, "2"); assert.equal(ann.L.orders.get(h.order)!.owed_back, 1875);
+
   // the evening trip does not run: bob's money is owed back, and he cancels nothing himself
-  now += M; const off = B.L.cancelTrip(t2, "max"), out = B.L.rescue(off.people!, new Set(), now + 2 * 86_400, "max"); assert.equal(out.waiting.length, 2); for (const x of out.waiting) B.O.cancel(x, "operator", "max"); await B.sync(); await bob.R.open(s.business); const o = bob.L.orders.get(hb.order)!; assert.equal(o.owed_back, 2000); assert.ok((await ask("", s.business, "refunded", { order: hb.order, amount: 2000, ref: "back_1" }, now)).ok); await bob.R.open(s.business); assert.equal(bob.L.orders.get(hb.order)!.owed_back, 0);
+  now = s.t + 5 * H - 19 * M; const off = B.L.cancelTrip(t2, "max"), out = B.L.rescue(off.people!, new Set(), now + 2 * 86_400, "max"); assert.equal(out.waiting.length, 2); for (const x of out.waiting) B.O.cancel(x, "operator", "max"); await B.sync(); await bob.R.open(s.business); const o = bob.L.orders.get(hb.order)!; assert.equal(o.owed_back, 2000); assert.ok((await ask("", s.business, "refunded", { order: hb.order, amount: 2000, ref: "back_1" }, now)).ok); await bob.R.open(s.business); assert.equal(bob.L.orders.get(hb.order)!.owed_back, 0);
 
   // a closed browser loses nothing, and what the desk makes next has a name of its own
   await A.net(false); A.L.late(t1, 1500, "dee"); await quiet(); const A2 = desk("A", "dee", 2); assert.equal(A2.D.waits, 1); await A2.sync(); await B.sync(); assert.equal(B.L.trips.get(t1)!.late_s, 1500); assert.ok(Number(A2.L.id("x").slice(1)) > Number(nx.id!.slice(2))); assert.equal(no.length, 1, no.join()); void one;

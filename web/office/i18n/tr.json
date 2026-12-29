@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Bu durak o gün kapalı. Başka bir durak seçin.",
   "ln_why_deck": "Bu sefer için fazla uzun veya ağır.",
   "ln_why_jackets": "Yeterli can yeleği yok.",
+  "ln_why_left": "Bu koltuğu daha önce başka biri sattı. Yolcu biletini korur ve hâlâ seçim yapmalıdır.",
   "ln_why_lift": "Bu araçta asansör yok. Başka bir araç seçin.",
   "ln_why_mix": "Bunlar birlikte gidemez veya tehlikeli madde için çok fazla kişi var.",
   "ln_why_room": "Bu bagaj çok ağır ya da yer yok. Başka bir tür veya sefer seçin.",

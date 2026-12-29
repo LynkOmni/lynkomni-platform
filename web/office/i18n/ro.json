@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Această stație este închisă în ziua aceea. Alegeți altă stație.",
   "ln_why_deck": "Este prea lung sau prea greu pentru această traversare.",
   "ln_why_jackets": "Nu sunt destule veste de salvare.",
+  "ln_why_left": "Altcineva a vândut primul acest loc. Călătorul păstrează biletul și mai trebuie să aleagă.",
   "ln_why_lift": "Acest vehicul nu are lift. Alegeți alt vehicul.",
   "ln_why_mix": "Acestea nu pot călători împreună sau sunt prea multe persoane pentru mărfuri periculoase.",
   "ln_why_room": "Acest bagaj este prea greu sau nu este loc. Alegeți alt tip sau altă cursă.",

@@ -7,6 +7,7 @@ import { BOOKINGS } from "./bookings.generated.js";
 import type { DeskCloud, DkCall } from "./deskcloud.js";
 import { DeskRecords } from "./deskrecords.js";
 import type { DrHost } from "./deskrecords.js";
+import type { LcTold, LineDesk } from "./linecloud.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
 import { LiveBookingPlus } from "./bookplus.js";
@@ -35,17 +36,19 @@ import { CV_PAGES, CarPages } from "./carview.js";
 import { LN_PAGES, LinePages } from "./lineview.js";
 import { LiveLine } from "./linelive.js";
 import { LineOps } from "./lineops.js";
+import { LiveBoat } from "./boatlive.js";
+import type { LiveRail } from "./raillive.js";
 import { HOMES } from "./homes.generated.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 type Bf = (k: string, v?: Record<string, string | number>) => string;
 /** A real business: its live bookings (ts/src/deskcloud.ts) and who is signed in here. */
-export interface BoDesk { cloud: DeskCloud; who: string; name: string; people: readonly { id: string; role: string }[]; now: () => number; /** The records of a hotel or a host beside its bookings (services/desk_records.py). */ records?: DkCall; /** Keeps on this device what has not reached the cloud. */ box?: (app: string) => Pick<DrHost, "keep" | "kept">; /** What could not stand, and why. */ refused?: (c: string, why: string) => void }
+export interface BoDesk { cloud: DeskCloud; who: string; name: string; people: readonly { id: string; role: string }[]; now: () => number; /** Buses, trains and boats of a real business (ts/src/linecloud.ts). */ line?: LineDesk; /** The records of a hotel or a host beside its bookings (services/desk_records.py). */ records?: DkCall; /** Keeps on this device what has not reached the cloud. */ box?: (app: string) => Pick<DrHost, "keep" | "kept">; /** What could not stand, and why. */ refused?: (c: string, why: string) => void }
 export interface BoCtx { /** Booking for work of a real business (services/booking_work.py). */ work?: WkCall; /** What was brought to a place and paid, for the till of this device. */ sold?: (sale: PvSale) => void; desk?: BoDesk; /** One of the five states, with its word (ts/src/officeview.ts). */ chip?: (state: "queued") => string; t: Bf; icon: (id: string) => string; today: string; /** The reader's language. */ locale: () => string; /** The time zone of the business's own country. */ zone: () => string; /** False while there is no internet. */ online?: () => boolean; /** The door to the cloud for the layouts of a real business (ts/src/layoutcloud.ts). */ layouts?: { call: LcCall; who: string }; /** The whole page once more, after the cloud answered. */ redraw?: () => void; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
 export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES, ...HIRE_PAGES, "bk_plan", "bk_prices", "bk_passes", "bk_work", "bk_reviews", "bk_setup"] as const;
 const boEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BO_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
-const BO_WHY: Record<string, string> = { too_much: "bo_why_number", parts: "bo_why_number", changed: "sd_why_state", other: "bo_why_other", full: "bo_why_full", past: "bo_why_past", guests: "bo_why_guests", not_whole: "bo_why_number", rules: "bo_why_number", share: "bo_why_number", times: "bo_why_number", limit: "bo_why_number", fits: "bo_why_number", name: "bo_why_name", customer: "bo_why_name", units: "bo_why_units", no_service: "bo_why_service", time: "bo_why_time", nights: "bo_why_time", hours: "bo_why_hours", season: "bo_why_time",
+const BO_WHY: Record<string, string> = { too_much: "bo_why_number", parts: "bo_why_number", changed: "sd_why_state", other: "bo_why_other", left: "ln_why_left", full: "bo_why_full", past: "bo_why_past", guests: "bo_why_guests", not_whole: "bo_why_number", rules: "bo_why_number", share: "bo_why_number", times: "bo_why_number", limit: "bo_why_number", fits: "bo_why_number", name: "bo_why_name", customer: "bo_why_name", units: "bo_why_units", no_service: "bo_why_service", time: "bo_why_time", nights: "bo_why_time", hours: "bo_why_hours", season: "bo_why_time",
   someone_else: "bo_why_someone_else", work_rules: "bo_w_why_rules", offline: "bo_w_lost", too_early: "bo_why_too_early", pay_first: "bo_why_pay_first", hold_over: "bo_why_hold_over", stay_too_short: "bo_why_nights", stay_too_long: "bo_why_nights", no_arrival: "bo_why_arrival", too_soon: "bo_why_notice", too_far: "bo_why_ahead", too_many_at_once: "bo_why_at_once", no_session: "bo_why_time", per_person: "bo_why_per_person", file: "bo_why_file", no_uses: "bo_why_uses", over: "bo_why_over", no_gift: "bo_why_gift", no_pass: "bo_why_uses", used: "bo_why_gift", currency: "bo_why_currency", form: "bo_why_name", already: "bo_why_already", free_now: "bo_why_free_now", seats: "bo_why_number", seat_taken: "bo_why_full", choose_seats: "bo_why_seats", nothing_owed: "bo_why_nothing" };
 const boInt = (s: string | undefined): number => (/^\d{1,9}$/.test((s ?? "").trim()) ? Number((s ?? "").trim()) : NaN);
 const boDate = (s: string | undefined): string | null => { const d = (s ?? "").trim(), t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? d : null; };
@@ -60,7 +63,7 @@ export class BookView {
   private B!: LiveBooking; private lu!: LayoutUse; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.real(); this.make(); }
   /** On a real business the clock and the person are never a choice of the page. */
-  private real(): void { const d = this.c.desk; if (!d) return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; }
+  private real(): void { const d = this.c.desk; if (!d) return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; d.line?.who(d.who); }
   wk!: WorkPages;
   private make(): void {
     this.wk = new WorkPages({ t: (k, v) => this.t(k, v), e: boEsc, f: () => this.f, who: () => this.who, money: (n, c) => this.c.money(n, c), minor: (s) => this.c.minor(s, this.cur()), cur: () => this.cur(), day: (t) => this.when(t), today: () => this.c.today, month: (m) => new Intl.DateTimeFormat(this.c.locale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${m}-15T00:00:00Z`)),
@@ -69,8 +72,8 @@ export class BookView {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
     this.B = this.c.desk?.cloud.book ?? new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
     this.X = this.c.desk?.cloud.plus ?? new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
-    this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this); this.beside();
-    this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
+    this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
+    const ln = this.c.desk?.line; this.N = ln?.L ?? new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = ln?.O ?? new LineOps(this.N); this.boats = new LiveBoat(this.N.people, this.N.now); this.beside(); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
     this.ly = new LiveLayouts(this.people, () => this.now);
     this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn && !this.c.layouts ? this.c.unit(this.cur()) : null), price: (x) => this.sy.price(x), places: () => this.B.places.map((p) => p.name), online: () => this.c.online?.() ?? true, ...(this.c.sold ? { sold: this.c.sold } : {}), currency: () => this.cur(), ...(this.c.layouts ? { cloud: this.c.layouts, ...(this.c.redraw ? { draw: this.c.redraw } : {}) } : {}) });
     this.lu = new LayoutUse({ t: this.t, e: boEsc, n: (n) => this.digits(n), f: () => this.f, now: () => this.now, who: () => this.who, people: () => this.people.map((p) => [p.id, this.t(BO_STAFF.find((q) => q.id === p.id)?.word ?? "")] as const).filter(([, w]) => w), manages: () => this.manages(), btn: (a, w, c) => this.btn(a, w, c), field: (k, l, e, m) => this.field(k, l, e, m), select: (k, l, o) => this.select(k, l, o), sel: (k, o) => this.sel(k, o), when: (x) => this.when(x), stamp: (x) => this.stamp(x), day: () => this.day, tell: (ok, text) => { this.note = { ok, text }; } }, this.ly, this.pp);
@@ -320,11 +323,15 @@ export class BookView {
   private recs: DeskRecords[] = [];
   /** On a real business the bills, rooms, taxes and homes are kept together with the other desks. */
   private beside(): void {
-    const d = this.c.desk, call = d?.records; if (!d || !call) return; const one = (app: string, e: object): DeskRecords => new DeskRecords(app, e, d.cloud.book, { refused: (c, why) => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, ...d.box?.(app) });
-    this.recs = [one("hotel", this.H), one("homes", this.L)]; d.cloud.beside = this.recs.map((r) => ({ send: () => r.send(call) }));
+    const d = this.c.desk, call = d?.records; if (!d) return; const no = (c: string, why: string): void => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, one = (app: string, e: object): DeskRecords => new DeskRecords(app, e, d.cloud.book, { refused: no, ...d.box?.(app) });
+    this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats)] : []; if (d.line) d.line.heard = no; d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call!) })), ...(d.line ? [{ send: () => d.line!.flush() }] : [])];
   }
   /** Whether a bill, a room or a home changed here and the cloud does not have it yet. */
-  get besideWaits(): number { return this.recs.reduce((n, r) => n + r.waits, 0); }
+  get besideWaits(): number { return this.recs.reduce((n, r) => n + r.waits, this.c.desk?.line?.waits ?? 0); }
+  get lineRail(): LiveRail | null { return this.c.desk?.line?.R ?? null; }
+  /** Sailings with their limits, kept with the other desks of a real business. */ boats!: LiveBoat;
+  /** Who still has to choose after a change of a trip, as the cloud knows it for every desk. */
+  get lineTold(): Record<string, LcTold> | null { return this.c.desk?.line?.told ?? null; }
   private stamp(s: string | undefined): number { const m = /^(\d{4}-\d\d-\d\d)[ T](\d{1,2}:\d\d)$/.exec((s ?? "").trim()), d = m && boDate(m[1]), h = m && boClock(m[2]); return d && h !== null ? bkAt(d, h as number, this.zone()) : NaN; }
   act(x: string): boolean {
     const r = this.acted(x); if (r && this.recs.length) { for (const y of this.recs) y.note(); if (this.besideWaits) void this.c.desk!.cloud.flush(); } return r;

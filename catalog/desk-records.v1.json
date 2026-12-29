@@ -43,6 +43,12 @@
     "moves": {"kind": "map", "write": "desk", "booking": "key"},
     "paidOut": {"kind": "map", "write": "decide"}
    }
+  },
+  "boats": {
+   "engine": "ts/src/boatlive.ts LiveBoat",
+   "collections": {
+    "sailings": {"kind": "map", "write": "see"}
+   }
   }
  }
 }

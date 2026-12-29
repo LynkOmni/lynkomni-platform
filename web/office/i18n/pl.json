@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Ten przystanek jest tego dnia zamknięty. Wybierz inny przystanek.",
   "ln_why_deck": "To jest za długie lub za ciężkie na ten rejs.",
   "ln_why_jackets": "Nie ma dość kamizelek ratunkowych.",
+  "ln_why_left": "To miejsce wcześniej sprzedał ktoś inny. Podróżny zachowuje bilet i musi jeszcze wybrać.",
   "ln_why_lift": "Ten pojazd nie ma podnośnika. Wybierz inny pojazd.",
   "ln_why_mix": "Nie mogą podróżować razem albo jest za dużo osób przy towarach niebezpiecznych.",
   "ln_why_room": "Ten bagaż jest za ciężki albo nie ma na niego miejsca. Wybierz inny rodzaj lub kurs.",

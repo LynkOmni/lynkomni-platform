@@ -23,10 +23,15 @@ export interface RlRule { change: "free" | "fee" | "never"; fee_bp: number }
 export interface RlOption { id: string; price: number; minutes: number; changes: number; grams: number | null; /** Where the figure for emissions comes from. */ source: string }
 export interface RlSleeper { ref: string; n: number; kind: "family" | "women" | "any" }
 
+export interface RlWhole { platforms: Record<string, { stop: number; platform: string; was: string | null; version: number }>; claims: Record<string, number>; helps: Record<string, { trip: string; from: string; to: string }>; staff?: Record<string, number>; ramps?: Record<string, boolean> }
+
 export class LiveRail {
   trains = new Map<string, { number: string; parts: string[] }>(); platforms = new Map<string, { stop: number; platform: string; was: string | null; version: number }>(); claims = new Map<string, number>(); helped = new Set<string>();
   ramps = new Set<string>(); private staff = new Map<string, number>(); helps = new Map<string, { trip: string; from: string; to: string }>(); extras: { ticket: string; what: string; price: number; back: boolean }[] = [];
   constructor(public L: LiveLine) {}
+
+  /** What the cloud knows of platforms, help and money for a delay (ts/src/linecloud.ts). */
+  whole(x: RlWhole): void { this.platforms = new Map(Object.entries(x.platforms)); this.claims = new Map(Object.entries(x.claims)); this.helps = new Map(Object.entries(x.helps)); this.staff = new Map(Object.entries(x.staff ?? {})); this.ramps = new Set(Object.keys(x.ramps ?? {})); this.helped = new Set(Object.keys(x.helps).flatMap((k) => this.L.tickets.get(k)?.who ?? [])); }
 
   // ---- a train that divides
   /** Its parts are trips that share the way until they part. */

@@ -10400,6 +10400,7 @@
  "ln_please_check": "Please check",
  "ln_check_how": "People more than tickets: {n}. Cash missing: {amount}. It can have a good reason.",
  "ln_agrees": "People and cash agree with the tickets.",
+ "ln_why_left": "This seat was sold by somebody else first. The traveller keeps the ticket and still has to choose.",
  "ln_why_stops": "Give at least two stops, each later than the one before.",
  "ln_why_busy": "The vehicle or the driver is not free then. Choose another one or another time.",
  "ln_why_taken": "This place is not free for this person. Choose another.",

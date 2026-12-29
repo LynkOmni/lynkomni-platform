@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Diese Haltestelle ist an dem Tag geschlossen. Wählen Sie eine andere.",
   "ln_why_deck": "Das ist zu lang oder zu schwer für diese Überfahrt.",
   "ln_why_jackets": "Es gibt nicht genug Rettungswesten.",
+  "ln_why_left": "Diesen Platz hat vorher schon jemand anderes verkauft. Der Reisende behält das Ticket und muss noch wählen.",
   "ln_why_lift": "Dieses Fahrzeug hat keinen Hebelift. Wählen Sie ein anderes.",
   "ln_why_mix": "Das darf nicht zusammen reisen, oder es sind zu viele Personen für Gefahrgut an Bord.",
   "ln_why_room": "Dieses Gepäck ist zu schwer oder es gibt keinen Platz. Wählen Sie eine andere Art oder Fahrt.",

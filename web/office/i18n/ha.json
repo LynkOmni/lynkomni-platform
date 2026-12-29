@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "An rufe wannan tashar a ranar. Zaɓi wata tasha.",
   "ln_why_deck": "Wannan ya yi tsawo ko nauyi da yawa ga wannan tafiya.",
   "ln_why_jackets": "Babu isassun rigunan ceto.",
+  "ln_why_left": "Wani ya riga ya sayar da wannan kujera. Matafiyi yana riƙe da tikitinsa kuma har yanzu sai ya zaɓa.",
   "ln_why_lift": "Wannan abin hawan ba shi da na’urar ɗagawa. Zaɓi wani.",
   "ln_why_mix": "Waɗannan ba za su iya tafiya tare ba, ko mutane sun yi yawa ga kaya masu haɗari.",
   "ln_why_room": "Wannan kayan ya yi nauyi da yawa, ko babu wuri. Zaɓi wani iri ko wata tafiya.",

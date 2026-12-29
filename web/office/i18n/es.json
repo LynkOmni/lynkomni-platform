@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Esta parada está cerrada ese día. Elija otra parada.",
   "ln_why_deck": "Es demasiado largo o pesado para esta travesía.",
   "ln_why_jackets": "No hay suficientes chalecos salvavidas.",
+  "ln_why_left": "Otra persona vendió antes este asiento. El viajero conserva el billete y todavía tiene que elegir.",
   "ln_why_lift": "Este vehículo no tiene elevador. Elija otro vehículo.",
   "ln_why_mix": "No pueden viajar juntos, o hay demasiadas personas para mercancías peligrosas.",
   "ln_why_room": "Este equipaje pesa demasiado o no hay sitio. Elija otro tipo u otro viaje.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "這個站點當天關閉。請另選站點。",
   "ln_why_deck": "對這個航次來說太長或太重。",
   "ln_why_jackets": "救生衣不夠。",
+  "ln_why_left": "這個座位已先被其他人售出。旅客保留車票，仍需做出選擇。",
   "ln_why_lift": "這輛車沒有升降機。請另選車輛。",
   "ln_why_mix": "這些不能同船，或者運載危險品時人數過多。",
   "ln_why_room": "這件行李太重或沒有空間。請另選種類或班次。",

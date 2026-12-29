@@ -68,6 +68,9 @@ def day(seed, zone, rules):
         elif k < .83 and bags: b = rnd.choice(bags); act("claim", b, rnd.choice([500, 90000]), "d"); act("claim_yes", b, rnd.choice(["d", "m"]))
         elif k < .86: x = act("sell_pass", f"cu{n}", 2, 3000, "d"); passes.append(x["id"])
         elif k < .91 and passes: act(rnd.choice(["use_pass", "use_pass", "use_pass", "pass_back"]), rnd.choice(passes), rnd.choice(trips), rnd.choice(["a", "b"]))
+        elif k < .915: act("platform", trip, rnd.randrange(last), rnd.choice(["1", "2", "3a"]), "c")
+        elif k < .92: act("set_help", rnd.choice(names), "2026-12-08", rnd.choice([0, 1, 3]), rnd.random() < .8, "c"); act("help_for", tk)
+        elif k < .925: act("delay", trip, rnd.choice([30, 60, 130]), "d")
         elif k < .93: act("late", trip, rnd.choice([0, 1500, 4000]), "c")
         elif k < .95 and orders: o = rnd.choice(orders); act("refunded", o, rnd.choice([max(1, e.order(o)["owed_back"]), 5]), f"b{n}")
         elif k < .97 and len(tickets) > 1:

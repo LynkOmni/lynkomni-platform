@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Ez a megálló aznap zárva van. Válasszon másik megállót.",
   "ln_why_deck": "Ez túl hosszú vagy túl nehéz ehhez a járathoz.",
   "ln_why_jackets": "Nincs elég mentőmellény.",
+  "ln_why_left": "Ezt az ülést valaki más előbb eladta. Az utas megtartja a jegyét, és még választania kell.",
   "ln_why_lift": "Ebben a járműben nincs emelő. Válasszon másik járművet.",
   "ln_why_mix": "Ezek nem utazhatnak együtt, vagy túl sok az ember a veszélyes áruhoz.",
   "ln_why_room": "Ez a poggyász túl nehéz, vagy nincs hely. Válasszon másik fajtát vagy járatot.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Ova stanica je taj dan zatvorena. Izaberite drugu.",
   "ln_why_deck": "Ovo je predugo ili preteško za ovu plovidbu.",
   "ln_why_jackets": "Nema dovoljno prsluka za spašavanje.",
+  "ln_why_left": "Ovo sjedište je neko drugi prodao prije. Putnik zadržava kartu i još mora izabrati.",
   "ln_why_lift": "Ovo vozilo nema lift. Izaberite drugo vozilo.",
   "ln_why_mix": "Oni ne smiju putovati zajedno ili ima previše ljudi za opasnu robu.",
   "ln_why_room": "Ovaj prtljag je pretežak ili nema mjesta. Izaberite drugu vrstu ili vožnju.",

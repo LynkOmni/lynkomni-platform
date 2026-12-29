@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
+ "source_sha256": "0d924ac49858ff3b54bc2099b4ee5d53d5cafdb6fc721c346eace710a1183fa6",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -7185,6 +7185,7 @@
   "ln_why_closed": "Questa fermata è chiusa quel giorno. Scelga un’altra fermata.",
   "ln_why_deck": "È troppo lungo o pesante per questa traversata.",
   "ln_why_jackets": "Non ci sono abbastanza giubbotti di salvataggio.",
+  "ln_why_left": "Questo posto è stato venduto prima da qualcun altro. Il viaggiatore tiene il biglietto e deve ancora scegliere.",
   "ln_why_lift": "Questo veicolo non ha un elevatore. Scelga un altro veicolo.",
   "ln_why_mix": "Non possono viaggiare insieme, o ci sono troppe persone per merci pericolose.",
   "ln_why_room": "Questo bagaglio è troppo pesante o non c’è posto. Scelga un altro tipo o un’altra corsa.",

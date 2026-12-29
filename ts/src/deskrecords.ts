@@ -12,9 +12,9 @@ interface DrOut { c: string; id: string; v: number; by: string; data: unknown }
 export interface DrBook { by: string; renamed: ReadonlyMap<string, string>; open: (id: string) => boolean }
 export interface DrHost { /** What could not stand, and why. */ refused: (c: string, why: string) => void; keep?: (s: string | null) => void; kept?: () => string | null; /** This device's own name, made once. */ device?: () => string }
 
-/** Lists of names by booking (a Map) travel as pairs under one word of their own. */
-const drOut = (x: unknown): unknown => (x instanceof Map ? { $map: [...x].map(([k, v]) => [k, drOut(v)]) } : Array.isArray(x) ? x.map(drOut) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined).map(([k, v]) => [k, drOut(v)])) : x);
-const drIn = (x: unknown): unknown => (Array.isArray(x) ? x.map(drIn) : x && typeof x === "object" ? ("$map" in x ? new Map((x as { $map: [unknown, unknown][] }).$map.map(([k, v]) => [k, drIn(v)])) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, drIn(v)]))) : x);
+/** Lists by name (a Map) and sets travel under a word of their own. */
+const drOut = (x: unknown): unknown => (x instanceof Map ? { $map: [...x].map(([k, v]) => [k, drOut(v)]) } : x instanceof Set ? { $set: [...x].map(drOut) } : Array.isArray(x) ? x.map(drOut) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined).map(([k, v]) => [k, drOut(v)])) : x);
+const drIn = (x: unknown): unknown => (Array.isArray(x) ? x.map(drIn) : x && typeof x === "object" ? ("$map" in x ? new Map((x as { $map: [unknown, unknown][] }).$map.map(([k, v]) => [k, drIn(v)])) : "$set" in x ? new Set((x as { $set: unknown[] }).$set.map(drIn)) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, drIn(v)]))) : x);
 /** The same text whatever order the fields came in, to see whether two are the same. */
 const drText = (x: unknown): string => JSON.stringify(x, (_k, v: unknown) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
 const drId = (r: Record<string, unknown>, f: readonly string[]): string => f.map((k) => String(r[k])).join(DR_SEP);
@@ -45,7 +45,7 @@ export class DeskRecords {
   /** A booking made here has the cloud's own id once the cloud answered: every record follows it. */
   private follow(): void {
     const l = new Map([...this.book.renamed].filter(([k]) => k.startsWith("bk") || !this.moved.has(k))); for (const k of l.keys()) this.moved.add(k); if (!l.size) return; const one = (s: string): string => { const p = s.split(/([|\u001f])/), q = p.map((x) => l.get(x) ?? x); return q.join(""); };
-    const deep = (x: unknown): unknown => (typeof x === "string" ? one(x) : x instanceof Map ? new Map([...x].map(([k, v]) => [typeof k === "string" ? one(k) : k, deep(v)])) : Array.isArray(x) ? x.map(deep) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, deep(v)])) : x);
+    const deep = (x: unknown): unknown => (typeof x === "string" ? one(x) : x instanceof Set ? new Set([...x].map(deep)) : x instanceof Map ? new Map([...x].map(([k, v]) => [typeof k === "string" ? one(k) : k, deep(v)])) : Array.isArray(x) ? x.map(deep) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, deep(v)])) : x);
     for (const c of Object.keys(this.spec)) {
       const h = (this.e as DrEngine)[c]; if (h instanceof Map) { for (const [k, v] of [...h]) { const k2 = one(String(k)), v2 = deep(v); if (k2 !== k) h.delete(k); if (k2 !== k || drText(drOut(v2)) !== drText(drOut(v))) h.set(k2, v2); } }
       else { const a = h as Record<string, unknown>[]; a.forEach((r, i) => { const r2 = deep(r) as Record<string, unknown>; if (drText(drOut(r2)) !== drText(drOut(r))) a[i] = r2; }); }

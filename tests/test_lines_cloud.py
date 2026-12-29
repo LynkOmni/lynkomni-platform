@@ -90,6 +90,10 @@ class OnTheLine(Base):
         o = self.booked(); k = self.mine()[0]["tickets"][0]["id"]; self.assertEqual(self.ok("cu1", "bag", order=o, ticket=k, kind="big", kg=22)["price"], 900); r = self.ok("cu1", "pay", order=o); self.assertEqual(r["amount"], 900); self.assertEqual(self.do("cu1", "pay", order=self.booked())["why"], "nothing_due")
         h = self.hold("cu5", trip=self.t2); self.t += 11 * 60; self.assertEqual(self.s.tick(self.t), [{"business": self.m, "released": [h["order"]]}]); self.assertEqual(self.do("cu5", "pay", order=h["order"])["why"], "hold_over"); self.s.paid(h["order"], 5000, "late_1", self.t); self.assertEqual(self.s.owed(self.m)[-1]["amount"], 5000, "it came too late: all of it goes back"); self.assertNotIn(h["order"], json.dumps(self.log()))
 
+    def test_a_platform_help_and_money_for_a_delay(self):
+        o = self.booked(); self.act("dee", "platform", [self.t1, 0, "2"]); self.t = T0 + H + 30 * 60; self.assertNotIn(("booking_trip_changed", "cu1"), self.sent, "the first word on a platform is no change"); self.act("dee", "platform", [self.t1, 0, "5"]); self.assertIn(("booking_trip_changed", "cu1"), self.sent); self.assertEqual(self.ok("cu2", "look")["platforms"][f"{self.t1}|0"]["was"], "2")
+        self.assertEqual(self.do("cu1", "help", order=o)["why"], "state", "nobody with a wheelchair here"); self.act("dee", "delay", [self.t1, 130]); self.assertEqual(self.mine()[0]["owed_back"], 2500, "half from two hours on"); self.act("dee", "delay", [self.t1, 130]); self.assertEqual(self.mine()[0]["owed_back"], 2500, "once"); self.assertEqual(self.raw("cleo", "delay", [self.t1, 130])["why"], "not_allowed")
+
     def test_only_a_checked_company_is_found(self):
         self.assertEqual([(x["line"], x["svc"], x["stops"]) for x in self.s.call("cu1", "", "shelf", {}, self.t)["rows"]], [("South", "bus", ["Kigali", "Muhanga", "Huye"])]); self.assertEqual(self.s.shelf("train", self.t), []); self.p.account.identity_confirmed = lambda who: False; self.assertEqual(self.s.shelf(None, self.t), [])
 
