@@ -7,7 +7,7 @@ import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { RIAN_ZAP } from "./rianzap.generated.js";
 import { rcChoose, rcControl, rcCount, rcMeter } from "./rianchoice.js";
 import type { RcKind, RcMeter, RcNow, RcPerson, RcPlan, RcRules } from "./rianchoice.js";
-import { rhAgain, rhAsked, rhDaysBeside, rhBeside, rhChange, rhDelete, rhDoubt, rhFile, rhFinish, rhHistory, rhNew, rhOtherDay, rhOtherName, rhPrompt, rhRemembered, rhRename, rhSay, rhStop, rhToRemember, rhTurnInto, rhWhere, rhWrite, rhWriting } from "./rianchat.js";
+import { rhAgain, rhAsked, rhDaysBeside, rhBeside, rhChange, rhDelete, rhDoubt, rhFile, rhFinish, rhHistory, rhNew, rhOtherDay, rhOtherName, rhOtherPaper, rhPercentBeside, rhPrompt, rhRemembered, rhRename, rhSay, rhStop, rhToRemember, rhTurnInto, rhWhere, rhWrite, rhWriting } from "./rianchat.js";
 import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzTaskSave } from "./rianzap.js";
 import { rsTopic } from "./riansafe.js";
@@ -84,7 +84,7 @@ export class RianView {
   constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack, true); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
 
   // ---- the talk ----
-  private fresh(kept: boolean): RhChat { let id: string; do { id = `chat-${++this.n}`; } while (Object.hasOwn(this.h.stores.chats, id)); return rhNew(id, this.h.me.id, this.h.day(), kept); }
+  private fresh(kept: boolean): RhChat { let id: string; do { id = `chat-${++this.n}`; } while (Object.hasOwn(this.h.stores.chats, id)); return rhNew(id, this.h.me.id, this.h.day(), kept, riHomeDecimal(this.h.lang, this.h.country)); }
   private side(n = this.chat.turns.length - 1): RnBeside { const k = `${this.chat.id}|${n}`, held = this.beside.get(k) ?? { zap: null, why: null, next: [], back: false, tried: [] }; this.beside.set(k, held); return held; }
   private nowOf(): RcNow { const n = this.h.now(); return { ...n, plan: this.h.plan, rules: this.h.rules, person: this.h.me, only_here: this.onlyHere, used: { volt_day: this.h.meter.volt_day, crux_month: this.h.meter.crux_month }, pack: this.h.meter.pack }; }
   private kind(): RcKind { return this.chat.files.length ? "document" : "chat"; }
@@ -337,10 +337,11 @@ export class RianView {
     if (z?.kind === "close") out.push(`<p>${esc(t("rn_mean"))}</p><div class="rn-chips" data-order="fixed" data-why="most_used">${z.options.map((o) => `<button type="button" data-act="rn:pick:${esc(o.id)}">${esc(o.q)}</button>`).join("")}${last ? this.b("ai", "rn_ask_ai", { cls: "rn-plain" }) : ""}</div>`);
     if (b.back) out.push(`<p>${esc(t("rn_back_q"))}</p>`);
     if (x.doubt && x.state !== "writing") out.push(this.say(t("rn_no_costs"), "", "ui-info")); else if (x.state === "held") out.push(this.say(t(x.repeats ? "rn_repeats" : "rn_held"), "warn", "ui-warning"));
-    const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "", i - 1) : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs));   // the figure of another day or of someone else is no checked answer
+    const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "", i - 1) : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherPaper(this.chat, i, recs) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs));   // the figure of another day or of someone else is no checked answer
     const beside = recs ? rhAsked(this.chat, i, recs) : [], says = beside.some((f) => f.line !== undefined);   // an answer that leaves out what the record says of the figure ("paid") is no checked answer
     if (recs) for (const f of [...beside, ...(day ? [day] : [])]) out.push(this.say(t(f.line === undefined ? "rn_asked_none" : "rn_asked_here", { figure: f.value }) + (f.line === undefined ? "" : ` ${f.line}`), "", "ui-info")); if (x.state === "stopped" && !b.why) out.push(this.say(t("rn_stopped"))); if (b.why) out.push(this.say(t(`rn_why_${b.why}`), "", "ui-info"));
     const days = !z && !old && x.state !== "writing" ? rhDaysBeside(this.chat, i) : null; if (days) out.push(this.say(`${this.h.dayText(days.from)} \u2192 ${this.h.dayText(days.to)}: ${t("rn_days", { n: this.h.number(String(days.n)) })}`, "", "ui-info"));   // LynkOmni's own count, when the answer leaves it out
+    const part = recs || !z && !old && x.state === "held" ? rhPercentBeside(this.chat, i, recs ?? this.recordsOf(this.chat.turns[i - 1]?.text ?? "", i - 1)) : null; if (part) out.push(`<p class="rn-lab">${esc(t("rn_figures_from"))}</p><dl class="rn-where">${part.map(([sum, is]) => `<div><dt>${esc(this.h.number(is))}</dt><dd dir="ltr">${esc(sum.split(" ").map((w) => (w === "*" ? "\u00d7" : w === "/" ? "\u00f7" : this.h.number(w))).join(" "))}</dd></div>`).join("")}</dl>`);   // LynkOmni's own sums for a percent, when the answer holds none of them
     if (b.why && last) out.push(`<div class="rn-chips">${b.next.includes("keep") ? this.b("keep", "rn_keep") : ""}${b.next.includes("person") ? this.b("person", "rn_person") : ""}</div>`);
     if (x.state !== "writing" && versions[v] && !b.why) {
       const from = z ? (z.from === "own" || z.source === "approved_answers" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : z.from === "remembered" ? "rn_mem_title" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);

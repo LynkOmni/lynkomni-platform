@@ -2,7 +2,7 @@
  *  counts, the meter, the owner's controls, the ceiling and the off switches; and the check of every figure before it is shown. Rules:
  *  catalog/rian-choice.v1.json; cases: contract/vectors/rian-choice.v1.json (python3 tools/rian_choice_vectors.py). */
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
-import { riDigits, riFrac, riMarks, riNumber, riNumbersIn, riPercentsIn, riPlain, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
+import { riDigits, riFrac, riMarks, riNumber, riNumbersIn, riPercentsIn, riPlain, riSame, riShown, riSpaces, riUnclear, riWorkOut, riWrittenIn } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 
 export type RcPlan = keyof typeof RIAN_CHOICE.plans;
@@ -112,7 +112,9 @@ export function rcCheck(text: string, sources: readonly { name: string; text: st
   }).replace(/\s*=\s*\0/g, "");
   const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
   const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: [...stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name), ...(worked.some((x) => riSame(x, v)) ? ["sum"] : [])] }));
-  if (mine.length && !bad) riNumbersIn(left, decimal).forEach((v, i) => {   // a right sum without its braces is looked for before the answer is held back
+  // one that nobody can read for sure counts only when it stands there written the same way
+  const odd = [...new Set(riWrittenIn(left).filter((x) => riUnclear(x, decimal)))].sort(), clear = figures.length; for (const x of odd) figures.push({ value: x, from: sources.filter((s) => riWrittenIn(s.text).includes(x)).map((s) => s.name) });
+  if (mine.length && !bad && clear) riNumbersIn(left, decimal).forEach((v, i) => {   // a right sum without its braces is looked for before the answer is held back
     const f = figures[i]!, how = f.from.length ? null : rcFoundSum(v, allowed, mine); if (how) { f.from = ["sum"]; given ||= yours(riNumbersIn(how, ".")); worked.push(v); sums.push([how, f.value]); }
   });
   const quotes = [...left.matchAll(/"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»/g)].map((m) => { const q = riMarks(riSpaces((m[1] ?? m[2] ?? m[3])!)).replace(/^[ .,;:]+|[ .,;:]+$/g, ""); return { value: q, from: stands.filter((s) => s.flat.includes(q)).map((s) => s.name) }; });

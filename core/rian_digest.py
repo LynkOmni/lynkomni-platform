@@ -95,12 +95,12 @@ def _checked(job, part, x):
     if p is None:
         return None
     stands = rian.numbers_in(p["text"], job["decimal"])
-    if any(v not in stands for v in rian.numbers_in(point, job["decimal"])):
+    if any(v not in stands for v in rian.numbers_in(point, job["decimal"])) or rian.strange(point, p["text"], job["decimal"]):
         return None
     whole = rian._SPACES.sub(" ", p["text"])
     at = rian._plain_marks(whole).index(rian._plain_marks(q))
     figures = rian.numbers_in(point, job["decimal"])
-    if not job["own"] or other_language(point, job["code"]) or any(v not in figures for v in rian.numbers_in(q, job["decimal"])) or strange_day(p["text"], point):
+    if not job["own"] or other_language(point, job["code"]) or any(v not in figures for v in rian.numbers_in(q, job["decimal"])) or rian.strange(q, point, job["decimal"]) or strange_day(p["text"], point):
         point = ""                                                           # 12 months said as "two years" holds no wrong figure, only a missing one: the document speaks for itself
     return {"point": point, "page": p["page"], "quote": whole[at:at + len(q)], "passage": p["n"]}
 
