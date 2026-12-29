@@ -532,6 +532,18 @@
    "build_section": 9
   },
   {
+   "id": "essential-exchange",
+   "from": "lynkessential",
+   "to": "lynkexchange",
+   "what": "Buying from a provider in another country in the person's own money: the licensed partner's price for that amount, and the order carried out only when the provider delivered",
+   "events": [],
+   "planned_events": [
+    "EssentialDelivered"
+   ],
+   "consent": "person",
+   "build_section": "10"
+  },
+  {
    "id": "exchange-inv",
    "from": "lynkexchange",
    "to": "lynkinv",

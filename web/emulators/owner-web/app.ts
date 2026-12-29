@@ -117,6 +117,8 @@ function sgHome(): string {
   if (!SG.open["home"]) for (const f of MINE_ON()) if (SG.card("home", f, "home", "owner", sgCounts())) break;
   return sgCardHtml(SG, "home", sgLook(), sgCounts());
 }
+/** Pages where money is placed or approved: no suggestion stands there (catalog/suggest.v1.json protected_screens, payment). */
+const SG_MONEY: ReadonlySet<string> = new Set(["xd_pay", "xd_approve", "xd_lists"]);
 /** In a service's own pages: "Works well with" on its first open, a card after a save, and "What else works with this?" below. */
 function sgRoom(svc: string, inner: string): string {
   const after = SG.open[`after:${svc}`] ? sgCardHtml(SG, `after:${svc}`, sgLook(), sgCounts()) : "";
@@ -371,7 +373,7 @@ const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).incl
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
 function page(): string { const o = office(), w0 = work(); if ((o || w0) && !lateReady()) { whenLate(() => draw()); return `<div class="of-room">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
   if (o === "lynkexchange" && xdWaits()) { WY.now = Math.floor(Date.now() / 1000); WY.online = S.online; return `<div class="of-room"><div class="xd-step">${stepUpHtml(wyLook(), WY)}</div></div>`; }
-  if (o) return `<div class="of-room">${sgRoom(o, OV.draw(o, S.office || OV.pages(o)[0]!.id))}</div>`; const w = work(); if (w) return `<div class="of-room">${sgRoom(w, WV.draw(w, S.office || WV.pages(w)[0]!.id))}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking, suggestions: sgPage, adverts: advertsPage, work_apps: waPage, passes: psPage } as Record<string, () => string>)[S.page]!(); }
+  if (o) { const at = S.office || OV.pages(o)[0]!.id, inner = OV.draw(o, at); return `<div class="of-room">${SG_MONEY.has(at) ? inner : sgRoom(o, inner)}</div>`; } const w = work(); if (w) return `<div class="of-room">${sgRoom(w, WV.draw(w, S.office || WV.pages(w)[0]!.id))}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking, suggestions: sgPage, adverts: advertsPage, work_apps: waPage, passes: psPage } as Record<string, () => string>)[S.page]!(); }
 
 // ---- the app shell on a computer: the two-level side bar (INTERFACE UPDATE 73.3, ts/src/appshell.ts) ---------------------------
 const look: BarLook = { t, icon: (id) => icon(id) };

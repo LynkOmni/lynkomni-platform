@@ -26,9 +26,24 @@ class ExchangePartner:
     def place(self, order_id, quote, payer_ref, payee_ref):
         raise NotImplementedError
 
+    # True for a partner that can deliver an exact amount to a provider abroad and keep the order until the provider answered
+    # (services/essential_abroad.py). Without it, buying from a provider abroad stays in the provider's own currency.
+    exact = False
+
+    def carry_out(self, order_id):
+        raise NotImplementedError
+
+    def give_back(self, order_id):
+        raise NotImplementedError
+
 
 class SandboxExchangePartner(ExchangePartner):
     """SANDBOX: the practice partner. A fixed practice rate a little below a practice mid-market rate; never moves money."""
+    exact = True
+
+    def carry_out(self, order_id): return {"ok": True, "order_id": order_id, "practice": True, "status": "sandbox"}
+    def give_back(self, order_id): return {"ok": True, "order_id": order_id, "practice": True, "status": "sandbox"}
+
     def quote(self, from_currency, to_currency, amount):
         pair = (from_currency, to_currency)
         if pair not in PRACTICE:

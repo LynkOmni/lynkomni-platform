@@ -27366,25 +27366,26 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "essential-map",
+     "link": "check-essential",
      "from": "lynkessential",
-     "to": "lynkmap",
+     "to": "lynkcheck",
      "value": 6,
      "in_plan": false,
      "journey": null
     },
     {
-     "link": "check-essential",
+     "link": "essential-exchange",
      "from": "lynkessential",
-     "to": "lynkcheck",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -27396,25 +27397,26 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "essential-map",
+     "link": "check-essential",
      "from": "lynkessential",
-     "to": "lynkmap",
+     "to": "lynkcheck",
      "value": 6,
      "in_plan": false,
      "journey": null
     },
     {
-     "link": "check-essential",
+     "link": "essential-exchange",
      "from": "lynkessential",
-     "to": "lynkcheck",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -27426,26 +27428,19 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     }
@@ -27456,25 +27451,223 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "essential-map",
+     "link": "check-essential",
      "from": "lynkessential",
-     "to": "lynkmap",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": null,
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
      "value": 6,
      "in_plan": false,
      "journey": null
     },
     {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-acc",
+     "from": "lynkessential",
+     "to": "lynkacc",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "business",
+   "out": [
+    {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-acc",
+     "from": "lynkessential",
+     "to": "lynkacc",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "school",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-acc",
+     "from": "lynkessential",
+     "to": "lynkacc",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "household",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-acc",
+     "from": "lynkessential",
+     "to": "lynkacc",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [
+    "lynkmap"
+   ],
+   "moment": "after_save",
+   "kind": null,
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -27486,10 +27679,96 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
-   "in_plan": [],
+   "in_plan": [
+    "lynkmap"
+   ],
+   "moment": "after_save",
+   "kind": "business",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [
+    "lynkmap"
+   ],
+   "moment": "after_save",
+   "kind": "school",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [
+    "lynkmap"
+   ],
+   "moment": "after_save",
+   "kind": "household",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [
+    "lynkmap"
+   ],
    "moment": "first_open",
    "kind": null,
    "out": [
@@ -27497,14 +27776,22 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
+     "value": 2,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -27524,10 +27811,13 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
-   "in_plan": [],
+   "in_plan": [
+    "lynkmap"
+   ],
    "moment": "first_open",
    "kind": "business",
    "out": [
@@ -27535,14 +27825,22 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
+     "value": 2,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -27562,10 +27860,13 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
-   "in_plan": [],
+   "in_plan": [
+    "lynkmap"
+   ],
    "moment": "first_open",
    "kind": "school",
    "out": [
@@ -27573,15 +27874,15 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
+     "value": 2,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -27600,10 +27901,13 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
-   "in_plan": [],
+   "in_plan": [
+    "lynkmap"
+   ],
    "moment": "first_open",
    "kind": "household",
    "out": [
@@ -27611,15 +27915,15 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
+     "value": 2,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -27635,11 +27939,278 @@
   },
   {
    "service": "lynkessential",
-   "on": [],
+   "on": [
+    "lynkacc"
+   ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": null,
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "business",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "school",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "household",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": null,
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "business",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "school",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "household",
+   "out": [
+    {
+     "link": "check-essential",
+     "from": "lynkessential",
+     "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-map",
+     "from": "lynkessential",
+     "to": "lynkmap",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkessential",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -27648,17 +28219,17 @@
    "kind": null,
    "out": [
     {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -27667,11 +28238,14 @@
   },
   {
    "service": "lynkessential",
-   "on": [],
+   "on": [
+    "lynkacc"
+   ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -27680,17 +28254,17 @@
    "kind": "business",
    "out": [
     {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -27699,11 +28273,14 @@
   },
   {
    "service": "lynkessential",
-   "on": [],
+   "on": [
+    "lynkacc"
+   ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -27712,18 +28289,10 @@
    "kind": "school",
    "out": [
     {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     }
@@ -27731,11 +28300,14 @@
   },
   {
    "service": "lynkessential",
-   "on": [],
+   "on": [
+    "lynkacc"
+   ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -27744,178 +28316,10 @@
    "kind": "household",
    "out": [
     {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "first_open",
-   "kind": null,
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
      "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "essential-acc",
-     "from": "lynkessential",
-     "to": "lynkacc",
-     "value": 0,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "first_open",
-   "kind": "business",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "essential-acc",
-     "from": "lynkessential",
-     "to": "lynkacc",
-     "value": 0,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "first_open",
-   "kind": "school",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "essential-acc",
-     "from": "lynkessential",
-     "to": "lynkacc",
-     "value": 0,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "first_open",
-   "kind": "household",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "essential-acc",
-     "from": "lynkessential",
-     "to": "lynkacc",
-     "value": 0,
      "in_plan": false,
      "journey": null
     }
@@ -27928,400 +28332,9 @@
    ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": null,
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "business",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "school",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "household",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": null,
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": "business",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": "school",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": "household",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "after_save",
-   "kind": null,
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "after_save",
-   "kind": "business",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "after_save",
-   "kind": "school",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
-   },
-   "in_plan": [
-    "lynkmap"
-   ],
-   "moment": "after_save",
-   "kind": "household",
-   "out": [
-    {
-     "link": "essential-map",
-     "from": "lynkessential",
-     "to": "lynkmap",
-     "value": 6,
-     "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "check-essential",
-     "from": "lynkessential",
-     "to": "lynkcheck",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkessential",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -28333,7 +28346,7 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
+     "value": 2,
      "in_plan": true,
      "journey": null
     },
@@ -28341,6 +28354,14 @@
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -28354,8 +28375,9 @@
    ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -28367,7 +28389,7 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
+     "value": 2,
      "in_plan": true,
      "journey": null
     },
@@ -28375,6 +28397,14 @@
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkessential",
+     "to": "lynkexchange",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -28388,8 +28418,9 @@
    ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -28401,7 +28432,7 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
+     "value": 2,
      "in_plan": true,
      "journey": null
     },
@@ -28409,7 +28440,7 @@
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     }
@@ -28422,8 +28453,9 @@
    ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 3,
-    "essential-map": 6
+    "essential-exchange": 3,
+    "check-essential": 6,
+    "essential-map": 2
    },
    "in_plan": [
     "lynkmap"
@@ -28435,7 +28467,7 @@
      "link": "essential-map",
      "from": "lynkessential",
      "to": "lynkmap",
-     "value": 6,
+     "value": 2,
      "in_plan": true,
      "journey": null
     },
@@ -28443,7 +28475,7 @@
      "link": "check-essential",
      "from": "lynkessential",
      "to": "lynkcheck",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     }
@@ -28454,251 +28486,24 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "business",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
      "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "school",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "household",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": null,
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
      "in_plan": false,
      "journey": null
     },
@@ -28706,7 +28511,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -28714,7 +28519,7 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
-     "value": 1,
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -28722,6 +28527,278 @@
      "link": "check-exchange",
      "from": "lynkexchange",
      "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "business",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "school",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "household",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": null,
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
      "value": 0,
      "in_plan": false,
      "journey": null
@@ -28733,47 +28810,24 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -28781,7 +28835,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -28789,7 +28843,47 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
      "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
+     "value": 0,
      "in_plan": false,
      "journey": null
     }
@@ -28800,47 +28894,24 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -28848,7 +28919,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -28856,7 +28927,47 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
      "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
+     "value": 0,
      "in_plan": false,
      "journey": null
     }
@@ -28867,47 +28978,24 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [],
    "moment": "first_open",
    "kind": "household",
    "out": [
     {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -28915,7 +29003,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -28923,9 +29011,49 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
      "value": 1,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -28934,269 +29062,34 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
    ],
    "moment": "after_save",
-   "kind": null,
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "after_save",
-   "kind": "business",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "after_save",
-   "kind": "school",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "after_save",
-   "kind": "household",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "first_open",
    "kind": null,
    "out": [
     {
      "link": "check-exchange",
      "from": "lynkexchange",
      "to": "lynkcheck",
-     "value": 0,
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
     {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -29204,7 +29097,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -29212,7 +29105,15 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
-     "value": 1,
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
      "in_plan": false,
      "journey": null
     }
@@ -29223,497 +29124,34 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
    ],
-   "moment": "first_open",
-   "kind": "business",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-crm",
-     "from": "lynkexchange",
-     "to": "lynkcrm",
-     "value": 2,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-files",
-     "from": "lynkexchange",
-     "to": "lynkfiles",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "first_open",
-   "kind": "school",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-crm",
-     "from": "lynkexchange",
-     "to": "lynkcrm",
-     "value": 2,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-files",
-     "from": "lynkexchange",
-     "to": "lynkfiles",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "first_open",
-   "kind": "household",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-bills",
-     "from": "lynkexchange",
-     "to": "lynkacc",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-crm",
-     "from": "lynkexchange",
-     "to": "lynkcrm",
-     "value": 2,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-files",
-     "from": "lynkexchange",
-     "to": "lynkfiles",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": null,
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
    "moment": "after_save",
    "kind": "business",
    "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "school",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "household",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": null,
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-crm",
-     "from": "lynkexchange",
-     "to": "lynkcrm",
-     "value": 2,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-files",
-     "from": "lynkexchange",
-     "to": "lynkfiles",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    },
     {
      "link": "check-exchange",
      "from": "lynkexchange",
      "to": "lynkcheck",
-     "value": 0,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": "business",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
+     "value": 3,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -29721,7 +29159,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -29729,175 +29167,14 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": "school",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
     {
-     "link": "exchange-stat",
+     "link": "essential-exchange",
      "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-crm",
-     "from": "lynkexchange",
-     "to": "lynkcrm",
-     "value": 2,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-files",
-     "from": "lynkexchange",
-     "to": "lynkfiles",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": "household",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-crm",
-     "from": "lynkexchange",
-     "to": "lynkcrm",
-     "value": 2,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-files",
-     "from": "lynkexchange",
-     "to": "lynkfiles",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "after_save",
-   "kind": null,
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
+     "to": "lynkessential",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -29906,65 +29183,17 @@
   },
   {
    "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
+   "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
-   },
-   "in_plan": [
-    "lynkcheck"
-   ],
-   "moment": "after_save",
-   "kind": "business",
-   "out": [
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-inv",
-     "from": "lynkexchange",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
-   "counts": {
-    "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
@@ -29973,25 +29202,41 @@
    "kind": "school",
    "out": [
     {
-     "link": "exchange-chat",
+     "link": "check-exchange",
      "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -30000,18 +29245,17 @@
   },
   {
    "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
+   "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
@@ -30020,25 +29264,41 @@
    "kind": "household",
    "out": [
     {
-     "link": "exchange-chat",
+     "link": "check-exchange",
      "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
      "value": 3,
      "in_plan": false,
      "journey": null
@@ -30047,18 +29307,17 @@
   },
   {
    "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
+   "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
@@ -30070,31 +29329,15 @@
      "link": "check-exchange",
      "from": "lynkexchange",
      "to": "lynkcheck",
-     "value": 0,
+     "value": 3,
      "in_plan": true,
-     "journey": null
-    },
-    {
-     "link": "exchange-chat",
-     "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
      "journey": null
     },
     {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -30102,7 +29345,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -30110,7 +29353,39 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
      "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
+     "value": 0,
      "in_plan": false,
      "journey": null
     }
@@ -30118,18 +29393,17 @@
   },
   {
    "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
+   "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
@@ -30138,26 +29412,18 @@
    "kind": "business",
    "out": [
     {
-     "link": "exchange-chat",
+     "link": "check-exchange",
      "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -30165,7 +29431,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -30173,7 +29439,39 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
      "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
+     "value": 0,
      "in_plan": false,
      "journey": null
     }
@@ -30181,18 +29479,17 @@
   },
   {
    "service": "lynkexchange",
-   "on": [
-    "lynkacc"
-   ],
+   "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
@@ -30201,26 +29498,18 @@
    "kind": "school",
    "out": [
     {
-     "link": "exchange-chat",
+     "link": "check-exchange",
      "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -30228,7 +29517,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -30236,6 +29525,450 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "first_open",
+   "kind": "household",
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-acc",
+     "from": "lynkexchange",
+     "to": "lynkacc",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": null,
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "business",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "school",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "household",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": null,
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
      "value": 1,
      "in_plan": false,
      "journey": null
@@ -30249,13 +29982,744 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 3,
-    "exchange-chat": 6,
-    "exchange-crm": 2,
-    "exchange-stat": 5,
-    "exchange-files": 1,
-    "exchange-bills": 4,
-    "check-exchange": 0
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "business",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "school",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "household",
+   "out": [
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "after_save",
+   "kind": null,
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "after_save",
+   "kind": "business",
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "after_save",
+   "kind": "school",
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "after_save",
+   "kind": "household",
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "first_open",
+   "kind": null,
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "first_open",
+   "kind": "business",
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
+   },
+   "in_plan": [
+    "lynkcheck"
+   ],
+   "moment": "first_open",
+   "kind": "school",
+   "out": [
+    {
+     "link": "check-exchange",
+     "from": "lynkexchange",
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
+     "journey": null
+    },
+    {
+     "link": "exchange-inv",
+     "from": "lynkexchange",
+     "to": "lynkinv",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-crm",
+     "from": "lynkexchange",
+     "to": "lynkcrm",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-files",
+     "from": "lynkexchange",
+     "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkexchange",
+   "on": [
+    "lynkacc"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 3,
+    "exchange-inv": 6,
+    "exchange-chat": 2,
+    "exchange-crm": 5,
+    "exchange-stat": 1,
+    "exchange-files": 4,
+    "exchange-bills": 0,
+    "check-exchange": 3
    },
    "in_plan": [
     "lynkcheck"
@@ -30264,26 +30728,18 @@
    "kind": "household",
    "out": [
     {
-     "link": "exchange-chat",
+     "link": "check-exchange",
      "from": "lynkexchange",
-     "to": "lynkchat",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "exchange-stat",
-     "from": "lynkexchange",
-     "to": "lynkstat",
-     "value": 5,
-     "in_plan": false,
+     "to": "lynkcheck",
+     "value": 3,
+     "in_plan": true,
      "journey": null
     },
     {
      "link": "exchange-inv",
      "from": "lynkexchange",
      "to": "lynkinv",
-     "value": 3,
+     "value": 6,
      "in_plan": false,
      "journey": null
     },
@@ -30291,7 +30747,7 @@
      "link": "exchange-crm",
      "from": "lynkexchange",
      "to": "lynkcrm",
-     "value": 2,
+     "value": 5,
      "in_plan": false,
      "journey": null
     },
@@ -30299,6 +30755,30 @@
      "link": "exchange-files",
      "from": "lynkexchange",
      "to": "lynkfiles",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "essential-exchange",
+     "from": "lynkexchange",
+     "to": "lynkessential",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-chat",
+     "from": "lynkexchange",
+     "to": "lynkchat",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "exchange-stat",
+     "from": "lynkexchange",
+     "to": "lynkstat",
      "value": 1,
      "in_plan": false,
      "journey": null
@@ -85769,8 +86249,9 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 2,
-    "essential-map": 4
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
    },
    "out": "not_yet"
   },
@@ -85782,8 +86263,9 @@
    ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 2,
-    "essential-map": 4
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
    },
    "out": "on"
   },
@@ -85793,10 +86275,11 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 2,
-    "essential-map": 4
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
    },
-   "out": "not_yet"
+   "out": "yes"
   },
   {
    "service": "lynkessential",
@@ -85806,8 +86289,35 @@
    ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 2,
-    "essential-map": 4
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkessential",
+   "other": "lynkexchange",
+   "on": [],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
+   },
+   "out": "not_yet"
+  },
+  {
+   "service": "lynkessential",
+   "other": "lynkexchange",
+   "on": [
+    "lynkexchange"
+   ],
+   "counts": {
+    "essential-acc": 0,
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
    },
    "out": "on"
   },
@@ -85817,10 +86327,11 @@
    "on": [],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 2,
-    "essential-map": 4
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
    },
-   "out": "yes"
+   "out": "not_yet"
   },
   {
    "service": "lynkessential",
@@ -85830,8 +86341,9 @@
    ],
    "counts": {
     "essential-acc": 0,
-    "check-essential": 2,
-    "essential-map": 4
+    "essential-exchange": 2,
+    "check-essential": 4,
+    "essential-map": 0
    },
    "out": "on"
   },
@@ -85841,13 +86353,14 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "not_yet"
   },
@@ -85859,13 +86372,14 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "on"
   },
@@ -85875,15 +86389,16 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
-   "out": "yes"
+   "out": "not_yet"
   },
   {
    "service": "lynkexchange",
@@ -85893,13 +86408,14 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "on"
   },
@@ -85909,15 +86425,16 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
-   "out": "not_yet"
+   "out": "yes"
   },
   {
    "service": "lynkexchange",
@@ -85927,13 +86444,14 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "on"
   },
@@ -85943,13 +86461,14 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "not_yet"
   },
@@ -85961,13 +86480,50 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkexchange",
+   "other": "lynkessential",
+   "on": [],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
+   },
+   "out": "not_yet"
+  },
+  {
+   "service": "lynkexchange",
+   "other": "lynkessential",
+   "on": [
+    "lynkessential"
+   ],
+   "counts": {
+    "exchange-acc": 0,
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "on"
   },
@@ -85977,15 +86533,16 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
-   "out": "yes"
+   "out": "not_yet"
   },
   {
    "service": "lynkexchange",
@@ -85995,13 +86552,14 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "on"
   },
@@ -86011,15 +86569,16 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
-   "out": "not_yet"
+   "out": "yes"
   },
   {
    "service": "lynkexchange",
@@ -86029,13 +86588,14 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "on"
   },
@@ -86045,15 +86605,16 @@
    "on": [],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
-   "out": "not_yet"
+   "out": "yes"
   },
   {
    "service": "lynkexchange",
@@ -86063,13 +86624,14 @@
    ],
    "counts": {
     "exchange-acc": 0,
-    "exchange-inv": 2,
-    "exchange-chat": 4,
-    "exchange-crm": 0,
-    "exchange-stat": 2,
-    "exchange-files": 4,
-    "exchange-bills": 0,
-    "check-exchange": 2
+    "essential-exchange": 2,
+    "exchange-inv": 4,
+    "exchange-chat": 0,
+    "exchange-crm": 2,
+    "exchange-stat": 4,
+    "exchange-files": 0,
+    "exchange-bills": 2,
+    "check-exchange": 4
    },
    "out": "on"
   },

@@ -14,6 +14,7 @@ import time
 
 from contract.tools.validate_contract import uuid7
 from core import essential as E, regions
+from services.essential_abroad import Abroad
 
 ENDED = ("delivered", "payment_failed", "refunded", "stopped")
 
@@ -24,7 +25,7 @@ def _digest(service, detail): return hashlib.sha256(f"lynkessential|{service}|{d
 
 class Essential:
     def __init__(s, platform, ready=None):
-        s.p = platform; s.ready = ready or s._signed
+        s.p = platform; s.ready = ready or s._signed; s.abroad = Abroad(platform)
         s.providers, s.said, s.answers = {}, {}, {}          # provider id -> {name, services, countries, adapter, currency}; id -> "down"; id -> its last answers
         s.quotes = {}                                         # quote id -> what the person was shown, kept until it ends
         s.of, s.pruned = {}, 0                               # person -> their purchase ids, so a busy day never reads everybody's
@@ -84,17 +85,18 @@ class Essential:
         if amount is None and "due" in c: amount = c["due"]
         r = p["adapter"].rule(service)
         if not E.whole(amount) or amount <= 0 or (r.get("least") and amount < r["least"]) or (r.get("most") and amount > r["most"]): return {"refused": "amount"}
-        cur = p["currency"]; pr = E.price(amount, cur, mine or cur, s._rate(cur, mine or cur, t), r.get("fee", 0), int(t))
+        cur = p["currency"]; rate = s._rate(cur, mine or cur, t, person, amount); pr = E.price(amount, cur, mine or cur, rate, r.get("fee", 0), int(t))
         past = [{"service": b["service"], "detail": b["digest"], "total": b["total"], "currency": b["currency"], "at": b["at"], "state": b["state"]} for b in s._own(person)]
         found = E.signs({"service": service, "detail": _digest(service, detail), "total": pr["total"], "currency": pr["currency"], "name_known": None if E.SERVICES[service]["detail"] in ("none", "device", "passengers", "plate", "phone") else bool(c.get("holder")), "moved": c.get("moved", False)}, past, int(t))
         i = uuid7()
         if t - s.pruned >= 60 or t < s.pruned: s.pruned = t; s.quotes = {k: v for k, v in s.quotes.items() if t - v["made"] < E.RULES["quote_keep_s"]}
-        s.quotes[i] = {"id": i, "person": person, "made": int(t), "detail": detail, "mine": mine, "provider": pid, "service": service, "country": country, "offer": offer, "amount": amount, "amount_currency": cur, **pr, "holder": c.get("holder"), "signs": found, "must_confirm": E.must_confirm(found), "step_up": bool(E.SERVICES[service].get("step_up"))}
+        s.quotes[i] = {"id": i, "person": person, "made": int(t), "detail": detail, "mine": mine, "provider": pid, "service": service, "country": country, "offer": offer, "amount": amount, "amount_currency": cur, "rate": rate if pr["currency"] != cur else None, **pr, "holder": c.get("holder"), "signs": found, "must_confirm": E.must_confirm(found), "step_up": bool(E.SERVICES[service].get("step_up"))}
         return dict(s.quotes[i])
 
-    def _rate(s, a, b, t):
+    def _rate(s, a, b, t, person, amount):
         """A live rate from the licensed exchange partner, as a fraction with its source; None where there is none."""
-        f = getattr(s, "rate", None); return f(a, b, int(t)) if f and a != b else None
+        if a == b: return None
+        f = getattr(s, "rate", None); return f(a, b, int(t)) if f else s.abroad.rate(person, a, b, amount, t, E.RULES["rate_hold_s"])
 
     # ---- buying
     def buy(s, person, quote_id, key, confirmed=(), taken_by=None, stepped_up=False, for_whom=None, merchant=None, lang="en", now=None):
@@ -119,7 +121,7 @@ class Essential:
             if left["over"]: ask = home["payer"]
         i = uuid7(); s.keys[(person, key)] = i; s.of.setdefault(person, []).append(i)
         s.buys[i] = {"id": i, "person": person, "merchant": merchant, "service": q["service"], "provider": q["provider"], "country": q["country"], "offer": q["offer"], "detail": detail, "digest": _digest(q["service"], detail), "for": for_whom,
-                     "amount": q["amount"], "amount_currency": q["amount_currency"], "pay": q["pay"], "fee": q["fee"], "total": q["total"], "currency": q["currency"], "cash": bool(taken_by), "taken_by": taken_by, "at": int(t), "paid_at": None, "delivered_at": None, "asked": 0,
+                     "amount": q["amount"], "amount_currency": q["amount_currency"], "pay": q["pay"], "rate": q["rate"], "fee": q["fee"], "total": q["total"], "currency": q["currency"], "cash": bool(taken_by), "taken_by": taken_by, "at": int(t), "paid_at": None, "delivered_at": None, "asked": 0,
                      "state": "approval" if ask else "waiting_payment", "result": None, "commission": 0, "payment": None, "lang": lang, "asks": ask, "why": None}
         if not ask: s._ask_payment(i, t)
         s._tell(i, t); return {"purchase": i, "payment": s.buys[i]["payment"], **({"asks": ask} if ask else {})}
@@ -151,6 +153,7 @@ class Essential:
         if not confirmed: s._to(i, "payment_failed", t); return p["state"]
         if b["state"] == "stopped": b["state"] = "paid"; s._owe(i, "stopped", t); return p["state"]      # it was stopped while the money was on its way: all of it goes back
         b["paid_at"] = int(t); s._to(i, "paid", t)
+        if b["rate"] and b["rate"]["source"] == "exchange_partner" and not s.abroad.begin(b): s._owe(i, "rate", t); return p["state"]      # nothing was asked of the provider
         a = s.providers[b["provider"]]["adapter"]; o = b["offer"]
         s._answer(i, a.buy(i, b["service"], o, b["detail"], b["amount"], b["amount_currency"]), t); return p["state"]
 
@@ -162,7 +165,7 @@ class Essential:
             return
         s.answers.setdefault(b["provider"], []).append((t, a["state"])); del s.answers[b["provider"]][:-E.RULES["health"]["last"]]
         if a["state"] == "delivered":
-            b["result"], b["commission"], b["delivered_at"] = a.get("result"), a.get("commission", 0), int(t); s._to(i, "delivered", t); s._books(b); s._receipt(b, t)
+            b["result"], b["commission"], b["delivered_at"] = a.get("result"), a.get("commission", 0), int(t); s.abroad.end(b, True); s._to(i, "delivered", t); s._books(b); s._receipt(b, t)
         else: s._owe(i, a.get("why", "provider"), t)
 
     def _receipt(s, b, t):
@@ -182,7 +185,7 @@ class Essential:
 
     def _owe(s, i, why, t):
         """Owed back in full, and asked for by itself."""
-        b = s.buys[i]; b["why"] = why; s._to(i, "refund_due", t); s._ask_back(i, t)
+        b = s.buys[i]; b["why"] = why; s.abroad.end(b, False); s._to(i, "refund_due", t); s._ask_back(i, t)
 
     def _ask_back(s, i, t):
         b = s.buys[i]; pid = uuid7(); s.pays[pid] = {"purchase": i, "kind": "refund", "state": "asked"}; b["payment"] = pid; s._to(i, "refund_asked", t)
