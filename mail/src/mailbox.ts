@@ -5,7 +5,7 @@ import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; imp
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
-import { Asks, type Standing, type Track } from "./ask.js";
+import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type LockWish } from "./lock.js";
 import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
@@ -38,7 +38,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "unopened" | "bring" | "unbring";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "unopened" | "bring" | "unbring";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -119,8 +119,8 @@ export const subjectKey = (s: string): string => { let t = s.trim(); for (let i 
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  private asks: Asks; private moves: Moves; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private moves: Moves; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.locks = new Locks(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -201,6 +201,17 @@ export class Mailbox {
     const first = theirs[0]!, last = theirs[theirs.length - 1]!, marks = theirs.flatMap((m) => this.handled(m.id)).filter((m) => m.at >= last.at), least = (n: number[]): number | null => n.length ? Math.min(...n) : null, answered = least([...l.filter((m) => m.mine && m.at >= last.at).map((m) => m.at), ...marks.filter((m) => m.what === "answered").map((m) => m.at)]), given = this.talk.given(thread);
     return { subject: first.subject, first: first.at, came: last.at, handled: least([...marks.filter((m) => m.what === "opened" || m.what === "closed").map((m) => m.at), ...(given ? [Math.max(given.at, last.at)] : []), ...(answered === null ? [] : [answered])]), answered, closed: last.closed === 1, ticket: this.ticket(thread) };
   }
+  // ---- locked emails: what stays here when only a notice travels
+  lockMake(letter: string, w: LockWish, from: Person, people: string[], now: number): ReturnType<Locks["make"]> { return this.locks.make(letter, w, from, people, now); }
+  lockHolds(id: string, key: string): void { this.locks.holds(id, key); }
+  lockOf(family: string, now: number): ReturnType<Locks["of"]> { return this.locks.of(family, now); }
+  lockLook(id: string, code: string, now: number): ReturnType<Locks["look"]> { return this.locks.look(id, code, now); }
+  async lockCode(id: string, code: string, to: string, now: number): Promise<boolean> { const go = await this.locks.wants(id, code, to, now); if (go) this.job("lock_code", `lock:${id}:${plain(to)}:${now}`, { lock: id, to: plain(to) }, now); return go; }
+  lockDigits(id: string, to: string, now: number): ReturnType<Locks["digits"]> { return this.locks.digits(id, to, now); }
+  lockOpen(id: string, code: string, by: { to?: string; digits?: string; password?: string }, now: number): ReturnType<Locks["open"]> { return this.locks.open(id, code, by, now); }
+  lockPassed(id: string, pass: string, now: number): Promise<string> { return this.locks.passed(id, pass, now); }
+  /** Ends it at once: the link opens nothing any more, and the email behind it is deleted. The writer's own copy stays. */
+  lockEnd(family: string, now: number): boolean { const l = this.locks.of(family, now); if (!l || l.over) return false; const key = this.locks.end(l.id, true); if (key) this.job("files", `files:${key}:${now}`, { key }, now); return true; }
   autoReply(): AutoReply { return this.get<AutoReply>("auto", { on: false, from: null, until: null, subject: "", text: "", html: "", again_days: 4, known_only: false, inside: "" }); }
 
   // ---- arriving -------------------------------------------------------------------------------------------------------------------
@@ -544,7 +555,7 @@ export class Mailbox {
   // ---- one email to many --------------------------------------------------------------------------------------------------------------
   /** `id` is a draft: it stays beside the list until the last one is made, so its files stay too. */
   massStart(id: string, x: { people: Reader[]; links: string[]; words: { stop: string; why: string }; who: string; mine: string[]; limits: Limited; now: number }): void {
-    this.s.tx(() => { const l = this.letter(id); need(l && l.state === "draft", "letter_unknown", id); const e = l!.letter; need(e.subject.trim(), "subject_missing"); need(e.text.trim() || e.html.trim(), "words_missing"); need(x.mine.includes(plain(e.from)), "from_not_yours", e.from); const empty = emptyFor(e, x.people); need(!empty.length, "places_empty", empty[0]?.place); this.many.start(id, { subject: e.subject, words: x.words, people: x.people, links: x.links }, x.who, x.limits, x.now); this.s.run("UPDATE letters SET state = 'many', changed = ? WHERE id = ?", x.now, id); this.job("mass", `mass:${id}:0`, { id, step: 0 }, x.now); });
+    this.s.tx(() => { const l = this.letter(id); need(l && l.state === "draft", "letter_unknown", id); const e = l!.letter; need(!e.lock, "lock_many"); need(e.subject.trim(), "subject_missing"); need(e.text.trim() || e.html.trim(), "words_missing"); need(x.mine.includes(plain(e.from)), "from_not_yours", e.from); const empty = emptyFor(e, x.people); need(!empty.length, "places_empty", empty[0]?.place); this.many.start(id, { subject: e.subject, words: x.words, people: x.people, links: x.links }, x.who, x.limits, x.now); this.s.run("UPDATE letters SET state = 'many', changed = ? WHERE id = ?", x.now, id); this.job("mass", `mass:${id}:0`, { id, step: 0 }, x.now); });
   }
   massNext(id: string): Going[] { return this.many.about(id)?.state === "going" ? this.many.waiting(id, AT_ONCE) : []; }
   /** Makes the letters for these people. What the day still allows goes now; the rest waits for tomorrow by itself. */
@@ -752,7 +763,7 @@ export class Mailbox {
   sendLetter(id: string, how: { now: number; who: string; mine: string[]; undo?: number; at?: number; free?: string[]; limits?: SendLimits }): { id: string; due: number } {
     return this.s.tx(() => {
       const l = this.letter(id); need(l, "letter_unknown", id); if (l!.state !== "draft") return { id, due: l!.due ?? how.now };
-      const { now } = how, letter = l!.letter, at = how.at ?? 0; if (how.at !== undefined) need(at > now && at < now + 400 * DAY, "time_past"); checkLetter(letter, how.mine);
+      const { now } = how, letter = l!.letter, at = how.at ?? 0; if (how.at !== undefined) need(at > now && at < now + 400 * DAY, "time_past"); checkLetter(letter, how.mine); need(letter.lock?.how !== "password" || letter.lock.pass, "lock_password_missing");
       const due = Math.max(at, now + Math.min(60, Math.max(0, how.undo ?? 10)) * 1000), out = addressesIn(letter).filter((a) => !(how.free ?? []).includes(a.slice(a.lastIndexOf("@") + 1))).length;
       if (out && how.limits) { const left = this.left(now, how.limits); need(left.day === null || left.day >= out, "day_full", String(left.day)); need(left.month === null || left.month >= out, "month_full", String(left.month)); }
       if (out) this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(now / DAY), out);
@@ -773,8 +784,8 @@ export class Mailbox {
     return this.s.tx(() => { const l = this.letter(id); if (!l || l.state === "draft") return null; if (l.state === "waiting") this.s.run("UPDATE letters SET state = 'leaving', due = ? WHERE id = ?", l.due ?? now, id); return { ...this.letter(id)!, who: one<{ who: string }>(this.s, "SELECT who FROM letters WHERE id = ?", id)!.who }; });
   }
   /** The email is kept among the sent ones and handed to the way out: the letter itself is no longer needed. */
-  leftNow(id: string, family: string, trips: Trip[], now: number, who = ""): void {
-    this.s.tx(() => { for (const t of trips) this.trip(family, t, now); const l = this.letter(id); if (!l) return; this.s.run("DELETE FROM letters WHERE id = ?", id); if (l.letter.stop) this.many.became(id, family); const th = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family)?.thread; if (th !== undefined) { if (l.letter.remind) this.remind(th, now + l.letter.remind, now); else if (this.s.run("DELETE FROM waits WHERE thread = ? AND late = 1", th)) this.settle([th]); }
+  leftNow(id: string, family: string, trips: Trip[], now: number, who = "", notice = ""): void {
+    this.s.tx(() => { for (const t of trips) this.trip(family, t, now); const l = this.letter(id); if (!l) return; if (notice) this.locks.sent(id, family, notice); this.s.run("DELETE FROM letters WHERE id = ?", id); if (l.letter.stop) this.many.became(id, family); const th = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family)?.thread; if (th !== undefined) { if (l.letter.remind) this.remind(th, now + l.letter.remind, now); else if (this.s.run("DELETE FROM waits WHERE thread = ? AND late = 1", th)) this.settle([th]); }
       const { every, counted = 0 } = l.letter; if (!every) { this.letGoFiles(l.letter.files, now); return; }                       // it goes again: the next one is written down now
       let due = nextTime(l.due ?? now, every, this.zone()); while (due <= now) due = nextTime(due, every, this.zone()); const again = randomName(12); if (counted) this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(due / DAY), counted);
       this.s.run("INSERT INTO letters (id, state, version, made, changed, due, later, who, data) VALUES (?, 'waiting', 1, ?, ?, ?, 1, ?, ?)", again, l.made, now, due, who, JSON.stringify({ ...l.letter, answers: "", sent: due })); this.job("post", `post:${again}`, { id: again }, due);
@@ -996,7 +1007,7 @@ export class Mailbox {
   }
   private clockTurns(now: number): void {
     for (const r of this.rota.calls(now)) { const g = this.talk.given(r.thread), c = this.callers(r.thread, now), people = r.late ? undefined : c.at === now ? c.people : g ? [g.person] : undefined; this.job("ring", `clock:${r.thread}:${r.family}:${r.late ? "late" : "soon"}`, { mail: r.family, ...(people ? { people } : {}) }, now); }
-    this.handOut(now); this.rota.tidy(now); this.asks.tidy(now);
+    this.handOut(now); this.rota.tidy(now); this.asks.tidy(now); for (const key of this.locks.tidy(now)) this.job("files", `files:${key}:${now}`, { key }, now);
   }
   private nextTurn(): number | null { const c = this.rota.clock; return c.on && c.turns && one(this.s, "SELECT 1 FROM clocks c LEFT JOIN given g ON g.thread = c.thread WHERE g.thread IS NULL") ? this.rota.nextDuty(this.get("clock_now", 0)) : null; }
 

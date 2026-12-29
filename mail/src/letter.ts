@@ -1,7 +1,7 @@
 /** What a person writes, from the first word until it leaves, and the quiet questions asked before it goes. */
 import { domainOf, isAddress, plain, type Person } from "./address.js";
 import { MailError } from "./company.js";
-import { htmlWords } from "./mime.js";
+import { htmlWords } from "./mime.js"; import type { LockWish } from "./lock.js";
 
 export interface LetterFile { key: string; name: string; type: string; size: number; cid?: string }
 export interface Letter {
@@ -11,6 +11,7 @@ export interface Letter {
   every?: "day" | "week" | "month";                      // sent again and again until it is called back
   /** One of many: the link that stops it, and the words around it in the writer's language. */ stop?: { link: string; why: string; stop: string }; /** How long after it left it comes back when nobody answered. */ remind?: number; /** Asks the other side to say when it is read; they decide. */ receipt?: boolean;
   /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };
+  /** Only a notice with a link travels; the email itself stays here and opens with a code or a password. */ lock?: LockWish;
   counted?: number; sent?: number;                       // filled in when it is sent
 }
 export type LetterState = "draft" | "waiting" | "leaving" | "many";

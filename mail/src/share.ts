@@ -22,7 +22,7 @@ const SHAPE = [[
   "CREATE TABLE door_days (door TEXT NOT NULL, day INTEGER NOT NULL, files INTEGER NOT NULL, bytes INTEGER NOT NULL, PRIMARY KEY (door, day)) WITHOUT ROWID",
 ], ["CREATE TABLE passes (pass TEXT PRIMARY KEY, link TEXT NOT NULL, ends INTEGER NOT NULL)"]];
 /** Slow on purpose, so a stolen list of passwords is of little use. Cloudflare allows at most 100,000 rounds. */
-async function slow(password: string, salt: string): Promise<string> { const k = await crypto.subtle.importKey("raw", utf8(password.normalize("NFC")) as Uint8Array<ArrayBuffer>, "PBKDF2", false, ["deriveBits"]); return `${salt}:${hex(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: utf8(salt) as Uint8Array<ArrayBuffer>, iterations: 100_000 }, k, 256)))}`; }
+export async function slow(password: string, salt: string): Promise<string> { const k = await crypto.subtle.importKey("raw", utf8(password.normalize("NFC")) as Uint8Array<ArrayBuffer>, "PBKDF2", false, ["deriveBits"]); return `${salt}:${hex(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: utf8(salt) as Uint8Array<ArrayBuffer>, iterations: 100_000 }, k, 256)))}`; }
 /** Compares without telling, by the time it takes, how much of it was right. */
 export function same(a: string, b: string): boolean { let d = a.length ^ b.length; for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0); return d === 0; }
 

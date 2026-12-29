@@ -16,7 +16,7 @@ import { PHOTO_MOST, readPicture } from "./picture.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
-import { REACTION, seenPart, whoGets } from "./small.js"; import { sha256Hex, utf8 } from "./bytes.js";
+import { REACTION, seenPart, whoGets } from "./small.js"; import { randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js";
 import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
@@ -47,8 +47,9 @@ export function inviteIn(raw: Uint8Array, home: string): IcsFile | null { const 
 /** Takes an email back from everybody who has their mailbox on this system and has not opened it, also where it climbed on. What went to other mail services stays there: nobody can reach into those. */
 export async function takeBack(w: Pick<World, "registry" | "company" | "mailbox" | "wake">, company: string, mailbox: string, id: string, now: number): Promise<{ address: string; how: "back" | "read" | "outside" | "none" }[]> {
   const box = w.mailbox(company, mailbox), m = await box.message(id); if (!m || !m.mine) throw new MailError("message_unknown", id); if (now - m.at > 30 * 86_400_000) throw new MailError("recall_too_old"); const out: { address: string; how: "back" | "read" | "outside" | "none" }[] = [];
+  const lock = await box.lockOf(id, now), saw = (a: string): boolean => !!lock && (lock.how === "password" ? lock.used > 0 : lock.people.some((p) => p.address === a && p.first !== null)); if (lock && await box.lockEnd(id, now)) await w.wake(company, mailbox);      // behind a lock it can be taken back from everybody
   for (const t of await box.trips(id)) {
-    if (t.state === "refused") continue; const c = await w.registry().companyOf(t.address); if (!c) { out.push({ address: t.address, how: "outside" }); continue; }
+    if (t.state === "refused") continue; if (lock) { out.push({ address: t.address, how: saw(plain(t.address)) ? "read" : "back" }); continue; } const c = await w.registry().companyOf(t.address); if (!c) { out.push({ address: t.address, how: "outside" }); continue; }
     const seen = new Set([`${company}/${mailbox}`]), ask = (await w.company(c).route(t.address)).boxes.map((b) => b.id); let back = 0, read = 0;
     while (ask.length && seen.size < 500) { const b = ask.shift()!; if (seen.has(`${c}/${b}`)) continue; seen.add(`${c}/${b}`); const r = await w.mailbox(c, b).takenBack(id, m.from.address, now); if (r.how === "back") { back++; await w.wake(c, b); } if (r.how === "read") read++; ask.push(...r.on); }
     out.push({ address: t.address, how: read ? "read" : back ? "back" : "none" });
@@ -145,6 +146,11 @@ export class PostRoom {
         const raw = buildMail({ from: who, to: [to], subject: auto && a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
+      case "lock_code": {                                               // the code for a locked email: made now, told once, and only to the reader's own address
+        const to = String(d["to"]), l = await box.lockDigits(String(d["lock"]), to, now); if (!l) return []; const raw = codeMail(l, to, `code.${randomName(8)}@${domainOf(l.from.address)}`, now);
+        if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: l.from.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(l.from.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return []; }
+        await this.w.send(c, { key: `code:${randomName(8)}`, mailbox: me.id, from: "", to: [to], raw }); return [];
+      }
       case "day": {                                                     // once a day, each mailbox at its own minute of the night
         const n = await box.clearOld(await co.keepFor(me.id), now); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
         await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.dayDone(now); return [];
@@ -193,15 +199,19 @@ export class PostRoom {
         const raw = buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.receipt && !w.stop ? { more: [["Disposition-Notification-To", from]] as [string, string][] } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), ...(w.calendar ? { calendar: w.calendar } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)], locked: true }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
         await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined, await this.vows(c));
+        let go = raw, notice = ""; if (w.lock && !stop) {                                           // only the notice travels; without a link to open it, nothing does
+          if (!this.w.site) throw new MailError("lock_no_link"); const who = { name: w.name || (secret ? "" : me.name), address: from }, lock = await box.lockMake(l.id, w.lock, who, addressesIn(w), now); if (!lock.key) await box.lockHolds(lock.id, await k.saveFile(raw)); await this.w.registry().putLink(lock.id, `${c}/${me.id}`, lock.ends, now);
+          go = lockMail(w.lock, { from: who, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, refs: w.refs, mid: `${l.id}@${domainOf(from)}`, date: l.due ?? now, link: linkTo(this.w.site, `locked=${lock.id}.${lock.code}`) }); notice = (await toParcel(go, from, proof, now)).parcel.family;
+        }
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
         for (const a of addressesIn(w)) {
           const hidden = !seen.has(a); if (stop) { trips.push({ address: a, hidden, state: "refused", code: 550, words: `company_rule ${stop.text}` }); continue; } const ours = (await this.w.registry().companyOf(a)) !== null;
           if (!ours) { far.push(a); trips.push({ address: a, hidden, state: "going" }); } else if (await this.knows(a)) { here.push(a); trips.push({ address: a, hidden, state: "there" }); } else trips.push({ address: a, hidden, state: "refused", code: 550, words: "There is no such address here." });
         }
-        if (here.length) { const r = await this.receive({ from, to: here, raw, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }      // people on the same system get it at once, without leaving the house
-        if (far.length) await this.w.send(c, { key: `post:${parcel.family}`, mailbox: me.id, from, to: far, raw });
+        if (here.length) { const r = await this.receive({ from, to: here, raw: go, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }      // people on the same system get it at once, without leaving the house
+        if (far.length) await this.w.send(c, { key: `post:${parcel.family}`, mailbox: me.id, from, to: far, raw: go });
         if (!stop) for (const d of then) if (d.do === "copy" && !here.includes(d.to)) await this.receive({ from, to: [d.to], raw, proof, at: now });
-        await box.leftNow(l.id, parcel.family, [], now, l.who); await box.news(parcel.family, trips, now); return [];
+        await box.leftNow(l.id, parcel.family, [], now, l.who, notice); await box.news(parcel.family, trips, now); return [];
       }
       case "unopened": {                                                // nobody opened it in time: the next ones on the ladder are called
         const m = await box.message(family); if (!m || ["trash", "spam", "held", "door"].includes(m.place) || await box.touched(family)) return [];
