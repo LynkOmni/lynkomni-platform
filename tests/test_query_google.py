@@ -89,6 +89,18 @@ class Google(unittest.TestCase):
         self.db("delete from qy_gday where day=?", (day(40),)); K.anew("m", S); r = K.label_visits("m", S, today); self.assertEqual((r["Loaves"]["now"], r["Loaves"]["before"]), (112, None), "a day that was not read: nothing is said, never less"); self.assertNotIn(day(40)[:7], [m for m, _ in r["Loaves"]["months"]])
         tag("bread kigali", "Loaves", False); self.assertEqual(K.label_visits("m", S, today)["Loaves"]["now"], 84, "always the words that carry the label now")
 
+    def test_words_new_in_search_and_words_that_left_it(self):
+        """By hand: a shown 1 a day in the last 28 days only (28, clicked 28); b twice in them (chance); c before only, 3 x 10 shown, clicked 0; d on both sides; e now, one day, 5 shown and never clicked."""
+        self.on(); K = self.q.keep; self.db("delete from qy_place"); today = day(0)
+        for i in range(1, 57):
+            self.db("insert into qy_gday values('m',?,?)", (S, day(i))); put = lambda w, n, c: self.db("insert into qy_place values('m',?,?,'phone',?,10,?,?)", (S, w, day(i), n, c)); put("d", 5, 1)
+            if i <= 28: put("a", 1, 1)
+            if i in (3, 4): put("b", 1, 0)
+            if i in (30, 40, 56): put("c", 10, 0)
+            if i == 28: put("e", 5, 0)
+        self.db("update qy_google set last=?", (day(1),)); want = {"new": {"all": 2, "rows": [["a", 28, 28], ["e", 5, 0]]}, "lost": {"all": 1, "rows": [["c", 30, 0]]}}
+        self.assertEqual(K.arrivals("m", S, today), want); self.db("delete from qy_gday where day=?", (day(40),)); K.anew("m", S); self.assertIsNone(K.arrivals("m", S, today), "a day was not read: a word may only seem new"); self.assertIsNone(K.arrivals("other", S, today))
+
     def test_ending_it_takes_everything_that_came_through_it(self):
         self.on(); self.g.step("m", T); self.q.end_google("m", S, "owner")
         self.assertEqual([self.one(f"select count(*) from {t}") for t in ("qy_place", "qy_shown", "qy_google", "qy_gday")], [0] * 4); self.assertEqual(self.g.state("m", S), "off"); self.src.asked = []; self.assertEqual((self.g.step("m", T), self.src.asked), (({}, []), []))

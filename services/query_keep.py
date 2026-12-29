@@ -156,14 +156,32 @@ class QueryKeep:
         if not s.db.execute("select 1 from qy_tag where owner=? and site=?", (owner, site)).fetchone(): return {}
         return s.known(owner, site, "labels", today, lambda: s._label_visits(owner, site, today))
 
-    def _label_visits(s, owner, site, today):
+    def _spans(s, owner, site, today, months=0):
+        """{now, before, 2026-11...: (first day, last day)}: the last 28 days whose figures are read, the 28 before, and whole months; only stretches of which every day was read."""
         end = s.q.google.until(owner, site, today); a, b = s.db.execute("select min(day), max(day) from qy_place where owner=? and site=? and clicks is not null", (owner, site)).fetchone()
         if end is None or not a: return {}
         read, d = {x for x, in s.db.execute("select day from qy_gday where owner=? and site=?", (owner, site))}, dt.date.fromisoformat
         whole = lambda f, t: all((f + dt.timedelta(days=i)).isoformat() in read for i in range((t - f).days + 1)) if read else a <= f.isoformat() and t.isoformat() <= max(b, (d(end) - dt.timedelta(days=1)).isoformat())
         last = d(end) - dt.timedelta(days=1); spans = {"now": (last - dt.timedelta(days=27), last), "before": (last - dt.timedelta(days=55), last - dt.timedelta(days=28))}; m = d(end).replace(day=1)
-        for _ in range(REG["see"]["label_months"]): t = m - dt.timedelta(days=1); m = t.replace(day=1); spans[m.isoformat()[:7]] = (m, t)
-        spans = {k: (f.isoformat(), t.isoformat()) for k, (f, t) in spans.items() if whole(f, t)}; out = {t: {"now": None, "before": None, "months": []} for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))}
+        for _ in range(months): t = m - dt.timedelta(days=1); m = t.replace(day=1); spans[m.isoformat()[:7]] = (m, t)
+        return {k: (f.isoformat(), t.isoformat()) for k, (f, t) in spans.items() if whole(f, t)}
+
+    def arrivals(s, owner, site, today): return s.known(owner, site, "arrivals", today, lambda: s._arrivals(owner, site, today))
+
+    def _arrivals(s, owner, site, today):
+        """Words that are new in search, and words that showed the website no more (catalog "arrivals"): [word, shown, clicked]. None: a day of the two stretches was not read."""
+        A, S = REG["arrivals"], s._spans(owner, site, today)
+        if "now" not in S or "before" not in S: return None
+        q = "select word, sum(shows) n, sum(clicks) c from qy_place p where owner=? and site=? and day between ? and ? and shows>0 group by word having n>=? order by c desc, n desc, word"; out = {}
+        here = {k: {w for w, in s.db.execute("select distinct word from qy_place where owner=? and site=? and day between ? and ? and shows>0", (owner, site, *S[k]))} for k in ("now", "before")}
+        for k, a, b in (("new", "now", "before"), ("lost", "before", "now")):
+            l = [[w, n, c or 0] for w, n, c in s.db.execute(q, (owner, site, *S[a], A["shows_least"])) if w not in here[b]]; out[k] = {"all": len(l), "rows": l[:A["shown"]]}
+        return out
+
+    def _label_visits(s, owner, site, today):
+        spans = s._spans(owner, site, today, REG["see"]["label_months"])
+        if not s.db.execute("select 1 from qy_place where owner=? and site=? and clicks is not null limit 1", (owner, site)).fetchone() or s.q.google.until(owner, site, today) is None: return {}
+        out = {t: {"now": None, "before": None, "months": []} for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))}
         for k in sorted(spans):
             got = dict(s.db.execute("select g.tag, sum(p.clicks) from qy_tag g join qy_place p on p.owner=g.owner and p.site=g.site and p.word=g.word where g.owner=? and g.site=? and p.day between ? and ? group by g.tag", (owner, site, *spans[k])))
             for t, x in out.items():
@@ -429,7 +447,7 @@ class QueryKeep:
         shown = dict(q("select word, sum(shows) from qy_place where owner=? and site=? and substr(day,1,7)=? group by word", month)); words = sorted((w for x, w in s.followed(owner) if x == site), key=lambda w: (-(shown.get(w) or 0), w))[:10]
         return {"visits": n[0] if n[1] else None, "sources": q(f"select source, sum(visits) {of} group by source having sum(visits)>0 order by 2 desc, 1", month), "pages": q(f"select page, sum(visits) {of} group by page having sum(visits)>0 order by 2 desc, 1 limit 5", month),
                 "places": [[w, s._place(owner, site, w, end)] for w in words], "health": run[0] if run else None,
-                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month), "pace": s.q.site.pace(owner, site, (first - dt.timedelta(days=1)).isoformat()), "steps": s.steps(owner, site, [w for x, w in s.followed(owner) if x == site], (first - dt.timedelta(days=1)).isoformat(), {w: n or 0 for w, n in shown.items()})}}          # as they stand when the report is prepared, on the first of the next month
+                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month), "pace": s.q.site.pace(owner, site, (first - dt.timedelta(days=1)).isoformat()), "steps": s.steps(owner, site, [w for x, w in s.followed(owner) if x == site], (first - dt.timedelta(days=1)).isoformat(), {w: n or 0 for w, n in shown.items()}), "arrivals": s._arrivals(owner, site, first.isoformat())}}          # as they stand when the report is prepared, on the first of the next month
 
     def client_reports(s, owner, now=None):
         """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""

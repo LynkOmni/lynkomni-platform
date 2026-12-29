@@ -3,7 +3,7 @@
  *  themselves, so it works the same in every language; when it is not clear it says so and never guesses an answer. Nothing typed is kept or sent. */
 import { qyNorm } from "./querywords.js";
 
-export const QY_ASKS = ["first", "fell", "visits", "places", "missing", "goals", "health", "seldom", "far", "rules", "did", "camps", "write", "steps"] as const;
+export const QY_ASKS = ["first", "fell", "visits", "places", "missing", "goals", "health", "seldom", "far", "rules", "did", "camps", "write", "steps", "arrivals"] as const;
 export type QyAskId = typeof QY_ASKS[number];
 export type QyAskHit = { kind: "question"; id: QyAskId } | { kind: "word"; word: string } | null;
 /** Words of a text; writing without spaces is cut into pairs of signs. */
