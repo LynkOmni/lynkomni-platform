@@ -8,6 +8,8 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 # (text, its other meaning, languages where one word truly serves both)
 PAIRS = [
     ("support-own:ohv_helper", "support-own:olv_p_assistant", ()),         # a person who helps / the automatic assistant
+    ("office:of_stage_lost", "office:wh_r_lost", ("bs", "de", "hr", "nb", "pt", "qu", "ro", "sr-Latn", "sr", "sv", "yi", "zu")),   # a deal lost / a thing mislaid
+    ("office:ct_st_terminated", "office:ct_st_expired", ()),   # ended by someone / its time ran out
     ("office:acl_col_credit", "office:cm_col_credit", ("fr", "pt", "fil", "id", "ms")),   # the accounting column / whose sale it was
     ("office:hb_leave", "work:wk_page_hr_leave", ()),                     # leave a hub / holidays
     ("shell:hi_leave", "work:wk_page_hr_leave", ()),                     # leave without saving / holidays
