@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "Kwanza weka bidhaa kwenye kikapu.",
   "fd_ask_manager": "Meneja au mmiliki anaweza kusaidia.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "Msimbo mpya uko njiani.",
   "fd_code_wait": "Msimbo mpya baada ya {time}",
   "fd_contact_support": "Wasiliana na msaada",
+  "fd_copied": "Imenakiliwa",
+  "fd_copy": "Nakili",
+  "fd_copy_hold": "Bonyeza na ushikilie maandishi ili kuyanakili.",
   "fd_country": "Nchi",
   "fd_country_find": "Tafuta nchi",
   "fd_country_none": "Hakuna nchi inayolingana. Jaribu msimbo wake wa kupiga simu, kama 237.",

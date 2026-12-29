@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "Qala ufake into kubhasikidi.",
   "fd_ask_manager": "Umphathi noma umnikazi angasiza.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "Ikhodi entsha isendleleni.",
   "fd_code_wait": "Ikhodi entsha ngemva kuka-{time}",
   "fd_contact_support": "Xhumana nosizo",
+  "fd_copied": "Kukopishiwe",
+  "fd_copy": "Kopisha",
+  "fd_copy_hold": "Cindezela umbhalo uwubambe ukuze uwukopishe.",
   "fd_country": "Izwe",
   "fd_country_find": "Thola izwe",
   "fd_country_none": "Alikho izwe elifanayo. Zama ikhodi yalo yokushayela, njenge-237.",

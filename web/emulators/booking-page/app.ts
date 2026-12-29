@@ -279,7 +279,7 @@ function giveBack(id: string): void {
   const b = F.book.get(id)!; if (b.owed_back) window.setTimeout(() => { const n = b.owed_back; if (S.fail || !n) return; F.book.refunded(b.id, n, `back-${b.id}-${b.back.length}`); LOG.emit("BookingRefunded", { booking_id: b.id, amount: n, currency: b.quote.currency }, "server"); draw(); }, 6000);
 }
 /** The event of a step, without a name, a contact or a code. */
-function wrote(a: Exclude<NonNullable<BcAsked>, { do: "copy" }>): void {
+function wrote(a: NonNullable<BcAsked>): void {
   const b = F.book.get(a.booking)!, kind = F.book.service(b.service)!.kind;
   if (a.do === "booked") LOG.emit("BookingConfirmed", { booking_id: b.id, kind, starts_at: new Date(b.from * 1000).toISOString(), guests: b.guests, source: b.source, total: b.quote.total, currency: b.quote.currency }, "server");
   if (a.do === "came") LOG.emit("BookingCheckedIn", { booking_id: b.id }, "server");
@@ -383,7 +383,7 @@ function act(a: string): void {
     const H = stays(), r = H?.act(v, B); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } if (r?.do === "ticket") { B.place = { at: "ticket", id: r.id }; if (r.back) giveBack(r.back); const b = F.book.get(r.id)!; if (r.id !== r.back && b.state === "confirmed") wrote({ do: "booked", booking: r.id }); }
     if (r?.do === "kept") { B.planned = { ids: r.ids, until: Math.min(...r.ids.map((id) => F.book.get(id)!.until!)) }; B.place = { at: "mine" }; } if (v.startsWith("out:") && B.place.at === "ticket") giveBack(B.place.id); draw(); return;
   }
-  if (k === "bc") { const r = bcAct(B, view(), v, look(), CODES, amount); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r?.do === "copy") void navigator.clipboard?.writeText(r.text).catch(() => undefined); else if (r) wrote(r); if (v.startsWith("share:")) others(v.slice(6)); if (v === "keepall" && B.planned && more()?.adopt(B.planned.ids)) MORE = true; }
+  if (k === "bc") { const r = bcAct(B, view(), v, look(), CODES, amount); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r) wrote(r); if (v.startsWith("share:")) others(v.slice(6)); if (v === "keepall" && B.planned && more()?.adopt(B.planned.ids)) MORE = true; }
   if (k === "ch") {
     bcChat(B, view(), look(), rest[0] ?? "", rest.slice(1).join(":")); const id = B.place.at === "chat" ? B.place.id : "";
     window.setTimeout(() => { if (S.online && (B.chats[id] ?? []).some((m) => m.waits)) { for (const m of B.chats[id]!) m.waits = false; if (B.place.at === "chat" && !(document.activeElement instanceof HTMLInputElement)) draw(); } }, 1200);   // the cloud alone accepts

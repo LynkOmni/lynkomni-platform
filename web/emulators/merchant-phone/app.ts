@@ -6,6 +6,7 @@
  *  catalog/business-app.v1.json with its address; tests/test_business_app.py checks the emulator shows each one. Rules come from
  *  ts/src/pos.ts, merchant.ts, business.ts and agent.ts; payments and the cloud are sandboxes (test money only).
  *  Draft until a designer reviews it. Built into one offline HTML file by web/build.mjs; colours only from the design tokens. */
+import { copyFieldHtml, copyIconHtml } from "../../../ts/src/copyfield.js";
 import { sampleAdverts } from "../../../ts/src/adpagesview.js";
 import { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
@@ -1001,7 +1002,7 @@ function deliveryScreen(): string {
   const v = d ? TRK.view("delivery", d.id, "merchant") : null;
   if (!d || !v) return deliveriesScreen();
   return `${topBar(t("trk_k_delivery"), "view:deliveries")}<div class="body">${trackerHtml(v, trackLook, trackTitle(v))}
-    <div class="card" data-item="track_link"><h2>${esc(t("trk_link"))}</h2><p class="mono">shop.lynkomni.com/track/${esc(d.pid)}</p><button class="ghost inline" data-act="copylink">${icon("ui-copy")}<span>${esc(t("trk_copy"))}</span></button></div>
+    <div class="card" data-item="track_link"><h2>${esc(t("trk_link"))}</h2>${copyFieldHtml(t, { name: t("trk_link"), value: `https://shop.lynkomni.com/track/${d.pid}`, shown: `shop.lynkomni.com/track/${d.pid}` })}</div>
     <p class="sub" data-item="tracking_privacy">${esc(t("trk_privacy"))}</p><p class="sub">${esc(t(d.own ? "own_rider" : "partner"))}</p>${flash()}</div>`;
 }
 /** Book a delivery for the sale just made: the shop's own rider when the plan has one, else the sandbox partner. The partner (or the
@@ -1925,7 +1926,7 @@ function notifications(): string {
 }
 function account(): string {
   const it = (k: string, value: string, act = ""): string => row(t("am_" + k), value, act).replace("<li>", `<li data-item="${k}">`);
-  return `${topBar(t("account"), "view:main")}<div class="body"><ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail, "copyid")}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
+  return `${topBar(t("account"), "view:main")}<div class="body"><ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail).replace("</li>", `${copyIconHtml(t, { name: "LynkID", value: `LOID-4821-9035-${S.lynkTail}` })}</li>`)}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
     ${it("language_region", `${PACKS[S.lang]?.native ?? S.lang} · ${pack().currency}`, "localecard")}${it("theme", t("theme_" + S.theme), "theme")}${it("security_center", "account.lynkomni.com/security")}${it("help", "", "help")}${it("sign_out", "", "signout")}</ul>${flash()}</div>`;
 }
 
@@ -2392,8 +2393,8 @@ function act(a: string): void {
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); hubPageInView(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
-  if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
-  if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.copy) { void navigator.clipboard?.writeText(r.copy).catch(() => undefined); toast(t("copied")); } if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
+  if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); draw(); return; }   // LynkCart for the seller
+  if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
   if (k === "ot" && lateReady()) { otDesk().act(a.slice(3), { online: online(), now: nowS() }); draw(); return; }                 // an order from another sales channel
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); hubPageInView(); return; }   // an office page inside its hub
@@ -2471,7 +2472,6 @@ function act(a: string): void {
       case "kind": S.kind = pick([...(DATA.workspaces.entities[S.entity]?.kinds ?? ["business"])], v, S.kind); draw(); return;
       case "deliver": bookDelivery(); return;
       case "delivery": S.delivery = S.deliveries.some((x) => x.id === v) ? v : ""; S.view = "delivery"; draw(); return;
-      case "copylink": toast(t("copied")); return;
       // navigation
       case "tab": S.tab = pick(tabs(), v, "home"); S.view = "main"; S.note = ""; S.req = ""; S.hub = ""; S.setting = "";
         if (S.tab === "float") for (const p of PARTNERS) emit("FloatBalanceRead", { partner_id: p.id, balance: p.float, currency: pack().currency, read_at: new Date().toISOString().slice(0, 19) + "Z" }, "server");
@@ -2573,7 +2573,6 @@ function act(a: string): void {
       case "tier": S.tier = pick(TIERS as readonly string[], v, "free") as (typeof TIERS)[number]; PH.att.tier = S.tier; PH.q.tier = S.tier; PH.s.tier = S.tier; ($("#cTier") as HTMLSelectElement).value = S.tier; draw(); return;
       case "matchstatement": toast(t("statement_matched", { n: S.reqs.filter((r) => r.state === "confirmed").length })); return;
       // account menu
-      case "copyid": toast(t("copied")); return;
       case "switchrole": S.role = S.role === "owner" ? "manager" : S.role === "manager" ? "cashier" : "owner"; ($("#cRole") as HTMLSelectElement).value = S.role; draw(); return;
       case "theme": S.theme = S.theme === "dark" ? "light" : "dark"; ($("#cDark") as HTMLInputElement).checked = S.theme === "dark"; draw(); return;
       case "help": DSH.act("dsh:help"); return;

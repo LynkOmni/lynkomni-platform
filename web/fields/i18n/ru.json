@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "Сначала добавьте товар в корзину.",
   "fd_ask_manager": "Помочь может менеджер или владелец.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "Новый код уже в пути.",
   "fd_code_wait": "Новый код через {time}",
   "fd_contact_support": "Связаться с поддержкой",
+  "fd_copied": "Скопировано",
+  "fd_copy": "Копировать",
+  "fd_copy_hold": "Чтобы скопировать, нажмите на текст и удерживайте его.",
   "fd_country": "Страна",
   "fd_country_find": "Найти страну",
   "fd_country_none": "Страна не найдена. Попробуйте код страны, например 237.",

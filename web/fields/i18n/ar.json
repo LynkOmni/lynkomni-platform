@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "أضف صنفًا إلى السلة أولًا.",
   "fd_ask_manager": "يمكن للمدير أو المالك المساعدة.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "رمز جديد في الطريق إليك.",
   "fd_code_wait": "رمز جديد بعد {time}",
   "fd_contact_support": "تواصل مع الدعم",
+  "fd_copied": "تم النسخ",
+  "fd_copy": "نسخ",
+  "fd_copy_hold": "اضغط مطولًا على النص لنسخه.",
   "fd_country": "البلد",
   "fd_country_find": "ابحث عن بلد",
   "fd_country_none": "لا يوجد بلد مطابق. جرّب رمز الاتصال، مثل 237.",

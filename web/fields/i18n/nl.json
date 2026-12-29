@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "Voeg eerst een artikel toe aan het mandje.",
   "fd_ask_manager": "Een manager of de eigenaar kan helpen.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "Er is een nieuwe code onderweg.",
   "fd_code_wait": "Nieuwe code over {time}",
   "fd_contact_support": "Contact opnemen met support",
+  "fd_copied": "Gekopieerd",
+  "fd_copy": "Kopiëren",
+  "fd_copy_hold": "Houd de tekst ingedrukt om die te kopiëren.",
   "fd_country": "Land",
   "fd_country_find": "Land zoeken",
   "fd_country_none": "Geen land gevonden. Probeer het landnummer, zoals 237.",

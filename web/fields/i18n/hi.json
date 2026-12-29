@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "पहले टोकरी में कोई सामान जोड़ें।",
   "fd_ask_manager": "मैनेजर या मालिक मदद कर सकते हैं।",
@@ -14,6 +14,9 @@
   "fd_code_sent": "नया कोड आ रहा है।",
   "fd_code_wait": "नया कोड {time} में",
   "fd_contact_support": "सहायता से संपर्क करें",
+  "fd_copied": "कॉपी हो गया",
+  "fd_copy": "कॉपी करें",
+  "fd_copy_hold": "कॉपी करने के लिए टेक्स्ट को दबाकर रखें।",
   "fd_country": "देश",
   "fd_country_find": "देश खोजें",
   "fd_country_none": "कोई देश नहीं मिला। उसका डायल कोड आज़माएँ, जैसे 237।",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "پهريان ٽوڪري ۾ ڪا شيءِ شامل ڪريو.",
   "fd_ask_manager": "مئنيجر يا مالڪ مدد ڪري سگهن ٿا.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "نئون ڪوڊ رستي ۾ آهي.",
   "fd_code_wait": "نئون ڪوڊ {time} ۾",
   "fd_contact_support": "مدد سان رابطو ڪريو",
+  "fd_copied": "ڪاپي ٿي وئي",
+  "fd_copy": "ڪاپي",
+  "fd_copy_hold": "ڪاپي ڪرڻ لاءِ لکت کي دٻائي رکو.",
   "fd_country": "ملڪ",
   "fd_country_find": "ملڪ ڳوليو",
   "fd_country_none": "ڪو ملڪ نه مليو. ان جو ڊائلنگ ڪوڊ آزمايو، جهڙوڪ 237.",

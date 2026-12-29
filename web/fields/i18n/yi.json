@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "לייגט ערשט אַרײַן אַ זאַך אין קאָרב.",
   "fd_ask_manager": "אַ פֿאַרוואַלטער אָדער דער אייגנטימער קען העלפֿן.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "אַ נײַער קאָד איז אויפֿן וועג.",
   "fd_code_wait": "נײַער קאָד אין {time}",
   "fd_contact_support": "קאָנטאַקטירט שטיצע",
+  "fd_copied": "קאָפּירט",
+  "fd_copy": "קאָפּירן",
+  "fd_copy_hold": "דריקט און האַלט דעם טעקסט צו קאָפּירן אים.",
   "fd_country": "לאַנד",
   "fd_country_find": "זוכט אַ לאַנד",
   "fd_country_none": "קיין לאַנד פּאַסט נישט. פּרוּווט זײַן טעלעפֿאָן־קאָד, ווי 237.",

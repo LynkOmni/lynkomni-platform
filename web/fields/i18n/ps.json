@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
+ "source_sha256": "212fefad0f628307b1ea2e8d01e7d2bce8805b2fdd2fbb2adcb30c4701c1a619",
  "texts": {
   "fd_add_item": "لومړی یو توکی ټوکرۍ ته ورزیات کړئ.",
   "fd_ask_manager": "مدیر یا مالک مرسته کولی شي.",
@@ -14,6 +14,9 @@
   "fd_code_sent": "نوی کوډ په لاره کې دی.",
   "fd_code_wait": "نوی کوډ له {time} وروسته",
   "fd_contact_support": "له ملاتړ سره اړیکه",
+  "fd_copied": "کاپي شو",
+  "fd_copy": "کاپي",
+  "fd_copy_hold": "د کاپي کولو لپاره متن کېکاږئ او ونیسئ.",
   "fd_country": "هېواد",
   "fd_country_find": "هېواد ولټوئ",
   "fd_country_none": "هېڅ هېواد سمون نه خوري. د زنګ کوډ یې وازمویئ، لکه 237.",
