@@ -38,3 +38,5 @@
 /* Turned sideways from the panel: the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
 .tab[data-turn="sideways"] { inline-size: 500px; } .tab[data-turn="sideways"] .tscreen { min-block-size: 660px; }
 .tscreen[dir="rtl"] .link .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
+.tscreen .field textarea, .tscreen .field select { min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; inline-size: 100%; }
+.tscreen .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }

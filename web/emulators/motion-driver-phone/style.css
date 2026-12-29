@@ -70,3 +70,5 @@
 .mreasons button{min-height:44px;text-align:start}
 .backcode input{letter-spacing:.12em}
 .mcard button{margin-block:6px 2px}
+.notebox{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.notebox input{min-block-size:48px;padding:8px 10px;border-radius:var(--radius-control);border:1px solid var(--border-input);background:var(--bg-base);color:var(--text-primary);font:inherit;font-weight:400}

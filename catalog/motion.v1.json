@@ -215,6 +215,12 @@
   "week_s": 604800,
   "rule": "LynkOmni never invents a legal limit. The organisation writes its own rule with its source and someone else approves it; a country's rule counts only once it is confirmed, and then the stricter of the two applies to each limit. The hours come from the trips and what the driver adds; a gap counts as a break or a rest only by the rule's own length. Going over is shown to the driver first and is a fact, never an accusation, and nothing here stops a vehicle. A day the driver confirmed never changes: a correction is a new line with its reason. This is the organisation's own record, not a certified logbook; that comes only from a certified partner."
  },
+ "day": {
+  "notes": {"quick": ["late", "road_closed", "cannot_find", "call_me", "understood"], "text_max": 200, "keep_days": 30, "most": 50},
+  "plan": {"on_time_s": 900, "keep_days": 30},
+  "paste_most": 200,
+  "rule": "A note belongs to one job and is read only by its driver and the office; it is not a chat, and it is deleted 30 days after the job ended. Nobody types while on the way: only the ready words can be sent then. An email address, a phone number or a card number is refused, because a customer's details never travel here. The plan that was agreed is kept as it was, beside what the driver's own marks say; a job without a mark is shown as not known, and nobody is given a score."
+ },
  "desk": {
   "zones_most": 200,
   "groups_most": 100,
