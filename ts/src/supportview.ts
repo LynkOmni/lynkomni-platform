@@ -2,6 +2,7 @@
  *  page: help offered first, ask for help with the promise shown before writing, the person's requests with one opened in place, and
  *  what support may see, with one tap to stop. The conversation itself is always the shared chat part (ts/src/chatview.ts). Text on a
  *  tinted box is the primary text colour. Words: the page's pack with the prefix sup_. Acts are sup:<what>:<id>; the chat's are ch:. */
+import { copyIconHtml } from "./copyfield.js";
 import { SUPPORT_RULES } from "./support.generated.js";
 import { suFastTopic, suPack, suPromise } from "./supportlive.js";
 import type { LiveSupport, SuAsk, SuCase, SuConsent, SuMate, SuTopic } from "./supportlive.js";
@@ -33,7 +34,7 @@ export interface SupState { who: Pick<SuAsk, "account" | "side" | "asks" | "serv
   /** The exact problem; what helps the person, before they said yes; inviting someone; LynkAssist's step-by-step help by ticket. */ issue: string; needs: string[] | null; mate: { open: boolean; who: string; as: SuMate["as"]; said: "" | "sent" | "empty" | "full" }; steps: Record<string, SupportSteps> }
 export const newSupMore = (): Pick<SupState, "shop" | "issue" | "needs" | "mate" | "steps"> => ({ shop: "", issue: "", needs: null, mate: { open: false, who: "", as: "colleague", said: "" }, steps: {} })
 
-const supBtn = (L: SupLook, act: string, key: string, cls = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}">${L.esc(L.t(key))}</button>`;
+const supBtn = (L: SupLook, act: string, key: string, cls = "", more = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${more}>${L.esc(L.t(key))}</button>`;
 const supP = (L: SupLook, text: string, cls = ""): string => `<p${cls ? ` class="${cls}"` : ""}>${L.esc(text)}</p>`;
 
 /** Help offered first when a known problem touches the person: once, with why, and a real No. */
@@ -54,16 +55,16 @@ function supAsk(L: SupLook, st: SupState): string {
   const o = sortedOptions(SUPPORT_RULES.topics.filter((x) => x !== "general").map((x) => ({ value: x as string, label: L.t(`sup_t_${x}`) })), L.lang).rest;
   const all = [...o, { value: "general", label: L.t("sup_t_general") }];      // "Something else" always closes the list
   const p = suPromise({ ...st.who, topic: st.topic }, st.now), fast = suFastTopic(st.topic), issues = [...sortedOptions(SUPPORT_RULES.routing.issues.filter((x) => x.topic === st.topic).map((x) => ({ value: x.id as string, label: L.t(`sup_is_${x.id}`) })), L.lang).rest, { value: "", label: L.t("sup_t_general") }], v = { when: L.when(p.due) }, shop = supShop(L, st);
-  return `<section class="sup-card"><h2>${L.esc(L.t("sup_new"))}</h2>
+  return `<section class="sup-card" data-form><h2>${L.esc(L.t("sup_new"))}</h2>
     <label class="sup-field" for="supTopic"><span>${L.esc(L.t("sup_topic"))}</span><select id="supTopic" data-in="sup:topic">${all.map((x) => `<option value="${L.esc(x.value)}"${x.value === st.topic ? " selected" : ""}>${L.esc(x.label)}</option>`).join("")}</select></label>
     ${issues.length > 2 ? `<label class="sup-field" for="supIssue"><span>${L.esc(L.t("sup_issue"))}</span><select id="supIssue" data-in="sup:issue">${issues.map((x) => `<option value="${L.esc(x.value)}"${x.value === st.issue ? " selected" : ""}>${L.esc(x.label)}</option>`).join("")}</select></label>` : ""}
     ${st.topic === "safety" ? alertNoteHtml(L.t, { word: "take_care", text: L.t("sup_danger") }) : st.topic === "access" ? noticeHtml(L.t, { level: "info", text: L.t("sup_access") }) : ""}
     ${shop.html}${!shop.ours ? "" : `<label class="sup-field" for="supStops"><span>${L.esc(L.t("sup_stops"))}</span><select id="supStops" data-in="sup:stops">${["", ...SUPPORT_RULES.routing.stops].map((x) => `<option value="${x}"${x === st.stops ? " selected" : ""}>${L.esc(L.t(x ? `sup_st_${x}` : "sup_st_none"))}</option>`).join("")}</select></label>
-    <label class="sup-field" for="supText"><span>${L.esc(L.t("sup_text"))}</span><textarea id="supText" rows="3" data-in="sup:text" data-draft="support:new" placeholder="${L.esc(L.t("sup_text_hint"))}">${L.esc(st.text)}</textarea></label>
+    <label class="sup-field" for="supText"><span>${L.esc(L.t("sup_text"))}</span><textarea id="supText" rows="3" data-must data-must-say="${L.esc(L.t("sup_text_missing"))}" data-in="sup:text" data-draft="support:new" placeholder="${L.esc(L.t("sup_text_hint"))}">${L.esc(st.text)}</textarea></label>
     ${st.missing ? noticeHtml(L.t, { level: "error", text: L.t("sup_text_missing"), fix: { label: L.t("sup_text"), focus: "supText" } }) : ""}
     ${st.same ? noticeHtml(L.t, { level: "info", text: L.t("sup_similar"), fix: { label: L.t("sup_add"), act: `sup:add:${st.same}` }, also: [{ label: L.t("sup_start"), act: "sup:startnew" }] }) : ""}
     ${supP(L, L.t(fast ? "sup_fast" : p.open ? "sup_promise_open" : "sup_promise_closed", v))}
-    <div class="sup-btns">${supBtn(L, "sup:start", "sup_start", "sup-primary")}</div>`}${supP(L, L.t("sup_never"), "sup-note")}</section>`;
+    <div class="sup-btns">${supBtn(L, "sup:start", "sup_start", "sup-primary", " data-send")}</div>`}${supP(L, L.t("sup_never"), "sup-note")}</section>`;
 }
 /** A helper asks to see something: who, what, why, how long, and exactly which facts; Yes and No are equal. */
 function supConsent(L: SupLook, st: SupState, k: SuConsent): string {
@@ -132,8 +133,8 @@ function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
 function supCases(H: LiveSupport, L: SupLook, st: SupState): string {
   const every = sfMine(H, st.who.account), mine = sfMine(H, st.who.account, st.show, st.words).filter((c, i, l) => l.indexOf(c) === i), many = every.length > 3;
   if (st.open && !mine.some((c) => c.id === st.open)) { const o = every.find((c) => c.id === st.open); if (o) mine.unshift(o); }
-  const rows = mine.map((c) => { const open = st.open === c.id;
-    return `<li class="sup-row"><button type="button" class="sup-q" data-act="sup:open:${L.esc(c.id)}" aria-expanded="${open}"><span class="sup-title">${L.esc(c.text)}</span><span class="sup-step">${L.esc(L.t(sfStep(c)))}</span><span class="sup-ref" data-names="off">${L.esc(L.t("sud_no", { id: c.ref }))}</span></button>${open ? supCase(H, L, st, c) : ""}</li>`; }).join("");
+  const rows = mine.map((c) => { const open = st.open === c.id, supRef = `<span class="sup-ref" data-names="off">${L.esc(L.t("sud_no", { id: c.ref }))}</span>`;
+    return `<li class="sup-row"><button type="button" class="sup-q" data-act="sup:open:${L.esc(c.id)}" aria-expanded="${open}"><span class="sup-title">${L.esc(c.text)}</span><span class="sup-step">${L.esc(L.t(sfStep(c)))}</span>${open ? "" : supRef}</button>${open ? `<p class="sup-numb">${supRef}${copyIconHtml(L.t, { name: L.t("sud_no", { id: c.ref }), value: c.ref })}</p>${supCase(H, L, st, c)}` : ""}</li>`; }).join("");
   return `<section class="sup-sec"><h2>${L.esc(L.t("sup_cases"))}</h2>${many ? `<div class="sup-find"><label class="sup-field" for="supFind"><span>${L.esc(L.t("sup_find"))}</span><input id="supFind" data-in="sup:find" data-recents="support-tickets" value="${L.esc(st.words)}" placeholder="LOCASE-" autocomplete="off"></label><label class="sup-field" for="supShow"><span>${L.esc(L.t("sup_show"))}</span><select id="supShow" data-in="sup:show">${(["all", "open", "solved"] as const).map((x) => `<option value="${x}"${x === st.show ? " selected" : ""}>${L.esc(L.t(x === "all" ? "sup_all" : x === "open" ? "sup_s_in_progress" : "sup_s_resolved"))}</option>`).join("")}</select></label></div>` : ""}${rows ? `<ul class="sup-list">${rows}</ul>` : supP(L, L.t(every.length ? "sup_no_match" : "sup_none"), "sup-note")}</section>`;
 }
 /** Everything the person ever allowed, newest first: a yes that still counts can be stopped here too. */

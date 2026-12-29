@@ -9,6 +9,7 @@ import type { SpBad, SpLimit, SpLook, SpTier } from "./supportplan.js";
 import { newSvState, visitorHtml } from "./supportvisit.js";
 import type { SvState } from "./supportvisit.js";
 import { caDomain } from "./cart.js";
+import { copyFieldHtml } from "./copyfield.js";
 import { emailFieldHtml } from "./emailfield.js";
 import { OwnLooks, newOlMore, olCheck } from "./ownlook.js";
 import type { OlMore, OlNow } from "./ownlook.js";
@@ -69,20 +70,22 @@ function sowBrandHtml(L: SowView, st: SowState): string {
 function sowBrandGo(st: SowState, to: string): void {
   if (!st.looks.now.has(to)) return; if (st.looks.now.has(st.now.brand)) st.drafts.set(st.now.brand, { now: st.now, more: st.more.more }); const d = st.drafts.get(to); st.now = { ...st.now, brand: to }; sowBack(st); if (d) { st.now = d.now; st.more.more = d.more; } st.tried = false; st.done = false; st.more.planned = "";
 }
+/** One record for the business's web host: the kind to choose there, and the two texts to take over exactly, each with the copy icon. */
+const sowRecord = (L: SowView, r: { type: string; name: string; value: string }, title = ""): string => { const line = (key: string, value: string): string => `<div class="lo-copyline"><span>${L.esc(L.t(key))}</span>${copyFieldHtml(L.t, { name: L.t(key), value })}</div>`; return `<div class="lo-copylines">${title ? `<h3>${L.esc(title)}</h3>` : ""}<p>${L.esc(L.t("ows_type"))}: <strong data-names="off">${L.esc(r.type)}</strong></p>${line("ohv_name", r.name)}${line("ows_value", r.value)}</div>`; };
 /** The business's own web address for this brand's page. Customers use LynkOmni's address until the record is found, and again when it is gone. */
 function sowSiteHtml(L: SowView, st: SowState): string {
-  const { t, esc } = L, D = st.sites.get(st.now.brand), can = spHas(st.tier, "own_address"), row = (label: string, value: string): string => `<div class="sow-row"><dt>${esc(t(label))}</dt><dd data-names="off"><bdi dir="ltr">${esc(value)}</bdi></dd></div>`, max = spLimit(st.tier, "own_addresses");
+  const { t, esc } = L, D = st.sites.get(st.now.brand), can = spHas(st.tier, "own_address"), max = spLimit(st.tier, "own_addresses");
   const why = st.siteWhy === "limit" ? noticeHtml(t, { level: "info", text: t("ohv_full", { n: L.num(max ?? 0) }), fix: { label: t("ohv_see_plan"), act: "sow:tab:plan" } }) : st.siteWhy ? noticeHtml(t, { level: "error", text: t(st.siteWhy === "taken" ? "ohv_same" : "ows_e_host"), fix: { label: t("sow_addr"), focus: "sowAddress" } }) : "";
   return `<section class="sup-card"><h2>${esc(t("sow_addr"))}</h2>${!D ? `${sowBox(L, "sowAddress", "site", "gw_slug", st.siteText, "help.example.com", { off: !can, from: sowFrom(L, st, "own_address"), ltr: true })}${why}${can ? `<div class="sup-btns">${sowBtn(L, "sow:site:ask", "sow_save")}</div>` : ""}`
-    : D.on ? `${noticeHtml(t, { level: "success", text: t("ows_on") })}<p data-names="off"><bdi dir="ltr">${esc(D.host)}</bdi></p><div class="sup-btns">${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`
-    : `<p>${esc(t("ows_how"))}</p><dl class="sow-rows">${row("ows_type", "TXT")}${row("ohv_name", D.name)}${row("ows_value", D.value)}</dl>${D.asked ? noticeHtml(t, { level: "info", text: t("ows_not") }) : ""}<div class="sup-btns">${sowBtn(L, "sow:site:check", "ows_check", "sup-primary")}${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`}</section>`;
+    : D.on ? `${noticeHtml(t, { level: "success", text: t("ows_on") })}${copyFieldHtml(t, { name: t("sow_addr"), value: `https://${D.host}`, shown: D.host })}<div class="sup-btns">${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`
+    : `<p>${esc(t("ows_how"))}</p>${sowRecord(L, { type: "TXT", name: D.name, value: D.value })}${D.asked ? noticeHtml(t, { level: "info", text: t("ows_not") }) : ""}<div class="sup-btns">${sowBtn(L, "sow:site:check", "ows_check", "sup-primary")}${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`}</section>`;
 }
 function sowMailHtml(L: SowView, st: SowState): string {
-  const { t, esc } = L, D = st.mails.get(st.now.brand), can = !sowAt(L, st, SUPPORT_PLANS.look.parts.mail.from), max = spLimit(st.tier, "own_addresses"), drop = D ? sowBtn(L, "sow:mail:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.address)}"`) : "", row = (label: string, value: string): string => `<div class="sow-row"><dt>${esc(t(label))}</dt><dd data-names="off"><bdi dir="ltr">${esc(value)}</bdi></dd></div>`;
+  const { t, esc } = L, D = st.mails.get(st.now.brand), can = !sowAt(L, st, SUPPORT_PLANS.look.parts.mail.from), max = spLimit(st.tier, "own_addresses"), drop = D ? sowBtn(L, "sow:mail:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.address)}"`) : "";
   const why = st.mailWhy === "limit" ? noticeHtml(t, { level: "info", text: t("ohv_full", { n: L.num(max ?? 0) }), fix: { label: t("ohv_see_plan"), act: "sow:tab:plan" } }) : st.mailWhy ? noticeHtml(t, { level: "error", text: t(st.mailWhy === "taken" ? "ohv_same" : "olm_bad"), fix: { label: t("olv_mail"), focus: "sowMail" } }) : "";
   return `<section class="sup-card"><h2>${esc(t("olm_title"))}</h2>${!can ? `<p>${esc(t("olm_rule"))} ${sowAt(L, st, SUPPORT_PLANS.look.parts.mail.from)}</p>` : !D ? `<p>${esc(t("olm_rule"))}</p>${emailFieldHtml({ t }, { id: "sowMail", label: t("olv_mail"), text: st.mailText, dataIn: "sow:mail" })}${why}<div class="sup-btns">${sowBtn(L, "sow:mail:ask", "sow_save")}</div>`
-    : D.on ? `${noticeHtml(t, { level: "success", text: t("olm_on") })}<p data-names="off"><bdi dir="ltr">${esc(D.address)}</bdi></p><div class="sup-btns">${drop}</div>`
-    : `<p>${esc(t("olm_how"))}</p>${D.records.map((r, i) => `<h3>${esc(L.num(i + 1))}</h3><dl class="sow-rows">${row("ows_type", r.type)}${row("ohv_name", r.name)}${row("ows_value", r.value)}</dl>`).join("")}${D.asked ? noticeHtml(t, { level: "info", text: t("olm_not") }) : ""}<div class="sup-btns">${sowBtn(L, "sow:mail:check", "ows_check", "sup-primary")}${drop}</div>`}</section>`;
+    : D.on ? `${noticeHtml(t, { level: "success", text: t("olm_on") })}${copyFieldHtml(t, { name: t("olm_title"), value: D.address })}<div class="sup-btns">${drop}</div>`
+    : `<p>${esc(t("olm_how"))}</p>${D.records.map((r, i) => sowRecord(L, r, L.num(i + 1))).join("")}${D.asked ? noticeHtml(t, { level: "info", text: t("olm_not") }) : ""}<div class="sup-btns">${sowBtn(L, "sow:mail:check", "ows_check", "sup-primary")}${drop}</div>`}</section>`;
 }
 /** The cloud's answer about an own email address. */
 export function supportMail(st: SowState, brand: string, r: SowMail | SowMailWhy | null): void { st.mailAsk = null; if (typeof r === "string") { st.mailWhy = r; return; } st.mailWhy = ""; st.mailText = ""; if (r) st.mails.set(brand, r); else st.mails.delete(brand); }

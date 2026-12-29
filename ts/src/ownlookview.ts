@@ -8,6 +8,7 @@ import type { SpLook, SpTier } from "./supportplan.js";
 import { noticeHtml } from "./errorbox.js";
 import { sortedOptions } from "./menuorder.js";
 import { qrSvg } from "./qr.js";
+import { copyFieldHtml } from "./copyfield.js";
 import { avatarHtml } from "./avatar.js";
 import { contrastX100, parseColour } from "./branding.js";
 import type { Mode } from "./branding.js";
@@ -95,7 +96,7 @@ export function olvRatingHtml(L: OlvLook, m: OlMore): string {
 }
 /** The printed code: black on white for reading, or the business's own readable colour, as long as a phone can read it. */
 export function olvCodeHtml(L: OlvLook, look: SpLook, m: OlMore, address: string, logo = ""): string {
-  const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${m.code === "framed" ? olvLogo(look.name, logo) : ""}${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure><p class="sup-ref" data-names="off"><bdi>${L.esc(address.replace("https://", ""))}</bdi></p>`;
+  const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${m.code === "framed" ? olvLogo(look.name, logo) : ""}${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure>${copyFieldHtml(L.t, { name: L.t("gw_slug"), value: address, shown: address.replace("https://", "") })}`;
 }
 /** The printed code on paper: once, on a poster (A4) or as a sheet of 24 labels. Only what the page carries itself; dark on white, or a phone cannot read it. */
 export function olvPrintHtml(L: OlvLook, look: SpLook, m: OlMore, address: string, logo: string, what: "code" | "poster" | "labels"): string {
