@@ -196,5 +196,9 @@
  "sx_cmp_plan": "Comparing discounts comes with the Pro plan.",
  "sx_again": "Make another one like it",
  "sx_rd_pair": "Two together",
- "sx_rd_full": "Full basket"
+ "sx_rd_full": "Full basket",
+ "sb_want": "Ask the owner for a plan",
+ "sb_wanted": "Asked. The owner sees what it really adds.",
+ "sb_want_which": "Which level",
+ "sb_want_team": "Asked by your team"
 }
