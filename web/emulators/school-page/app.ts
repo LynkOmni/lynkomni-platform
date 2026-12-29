@@ -5,6 +5,7 @@
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -69,7 +70,7 @@ function about(): string {
   const p = P.page(); if (!p) return `<p role="status">${esc(t("scp_gone"))}</p>`; const costs = P.costs();
   return `<div class="mcard"><p dir="auto">${esc(p.about)}</p><p><strong>${esc(list(p.kinds.map((k) => t(SCHOOL_KIND[k]!))))}</strong></p><p class="note"><bdi>${esc(t("scp_teach", { list: list(p.languages) }))}</bdi></p>${p.checked ? noticeHtml(t, { level: "success", text: t("scp_checked", { day: date(p.checked) }) }) : note("scp_unchecked")}</div>
     ${costs.length ? costs.map((c) => card(`c${c.cls}`, `${t("sch_class")} ${c.name}`, `<p class="big">${esc(t("scp_year", { amount: `\u2068${money(c.year)}\u2069` }))}</p>${note("scp_all")}${c.terms.map((x) => `<p class="note"><bdi>${esc(x.term)}</bdi> · ${esc(`${t("cs_f_due")}: ${date(x.due)}`)}</p>${ul(x.items.map((i) => row(i.name, "", tag(money(i.amount)))))}`).join("")}`)).join("") : `<p>${esc(t("scp_no_cost"))}</p>`}
-    ${card("report", t("scp_report"), S.me ? (P.reports.length ? `<p role="status">${esc(t("scp_reported"))}</p>` : `<label class="mfield" for="why"><span>${esc(t("mk_f_wrong"))}</span><select id="why">${SCHOOL.public.reports.map((r) => `<option value="${r}"${F.why === r ? " selected" : ""}>${esc(t(SPG_BAD[r]))}</option>`).join("")}</select></label>${F.why === "unsafe" ? noticeHtml(t, { level: "warning", text: t("scp_danger"), how: t("scp_danger_how") }) : ""}${btn("report", t("mk_report"), "secondary", !S.online)}${offline()}`) : signIn())}`;
+    ${card("report", t("scp_report"), S.me ? (P.reports.length ? `<p role="status">${esc(t("scp_reported"))}</p>` : `<label class="mfield" for="why"><span>${esc(t("mk_f_wrong"))}</span><select id="why">${SCHOOL.public.reports.map((r) => `<option value="${r}"${F.why === r ? " selected" : ""}>${esc(t(SPG_BAD[r]))}</option>`).join("")}</select></label>${F.why === "unsafe" ? alertNoteHtml(t, { word: "urgent", text: t("scp_danger"), how: t("scp_danger_how") }) : ""}${btn("report", t("mk_report"), "secondary", !S.online)}${offline()}`) : signIn())}`;
 }
 function applying(): string {
   if (!P.page()) return `<p role="status">${esc(t("scp_gone"))}</p>`; const rounds = P.rounds(), day = TODAY(), mine = S.me ? P.mine(S.me) : [];

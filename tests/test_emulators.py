@@ -96,7 +96,8 @@ class Emulators(unittest.TestCase):
         RUNTIME_VARS = {"--fit",         # emulator.ts fitToWidth: how much a device is shown smaller to fit the window
                         "--mp-under",    # mapview.ts: how tall the next-turn card is, so nothing on the map stands under it
                         "--mp-tools",    # fleetmap.ts: how tall the tools under a narrow map are
-                        "--mp-tools-w"}  # mapframe.ts: how wide the map's buttons are in this language, so nothing stands under them
+                        "--mp-tools-w",  # mapframe.ts: how wide the map's buttons are in this language, so nothing stands under them
+                        "--pf-n", "--pf-at"}  # planfilm.ts: how long the film of a layout is and where it stands
         files = SOURCES + glob.glob(os.path.join(ROOT, "web", "device", "*.css")) + glob.glob(os.path.join(ROOT, "web", "shell", "*.css")) + [os.path.join(ROOT, "ts", "src", "emulator.ts")]
         for f in files:
             txt = read(f); own = set(re.findall(r"(--[\w-]+)\s*:", txt))
