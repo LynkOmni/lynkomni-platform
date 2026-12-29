@@ -1,5 +1,6 @@
 /** What a browser gets from us besides the door itself: the one page, with rules that let nothing foreign run in it. */
 import type { Api } from "./api.js";
+import { homeOf, pathOf } from "./place.js";
 const b64 = (b: ArrayBuffer): string => btoa(String.fromCharCode(...new Uint8Array(b)));
 /** A device in words a person knows, for the list of devices and the warning about a new one. The screens never use it. */
 export function deviceOf(agent: string): string {
@@ -7,23 +8,33 @@ export function deviceOf(agent: string): string {
   const by = /Edg/.test(a) ? "Edge" : /OPR|Opera/.test(a) ? "Opera" : /SamsungBrowser/.test(a) ? "Samsung Internet" : /Firefox|FxiOS/.test(a) ? "Firefox" : /Chrome|CriOS/.test(a) ? "Chrome" : /Safari/.test(a) ? "Safari" : ""; return on && by ? `${by} on ${on}` : on || by || "another device";
 }
 const BESIDE: Record<string, string> = { "/sw.js": "text/javascript; charset=utf-8", "/app.webmanifest": "application/manifest+json", ...Object.fromEntries(["icon-192", "icon-512", "icon-mask", "badge", "apple-touch-icon"].map((n) => [`/${n}.png`, "image/png"])) };
+/** The page as one way in shows it: the page itself is the same everywhere, only what it names beside itself lies below that way in, and it may ask nothing else on that web name. */
+interface Way { path: string; site: string; page: string; rules: string; tag: string }
 export class Front {
-  private constructor(private api: Api, private site: string, private page: string, private rules: string, private tag: string, private file: (name: string) => Promise<Uint8Array | null>) {}
-  /** Only the page's own script may run: it is named by its fingerprint, so a script that got into an email could never start. */
-  static async make(api: Api, o: { site: string; page: string; /** The few files beside the page: what an installed app needs. */ file?: (name: string) => Promise<Uint8Array | null> }): Promise<Front> {
+  private constructor(private api: Api, private origin: string, private ways: Way[], private file: (name: string) => Promise<Uint8Array | null>) {}
+  /** Only the page's own script may run: it is named by its fingerprint, so a script that got into an email could never start.
+   * `also`: further ways in to the same app on the same web name. Each has its own sign-in: being let in at one opens nothing at another. */
+  static async make(api: Api, o: { site: string; also?: string[]; page: string; /** The few files beside the page: what an installed app needs. */ file?: (name: string) => Promise<Uint8Array | null> }): Promise<Front> {
     const hash = async (s: string): Promise<string> => b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), scripts = await Promise.all([...o.page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script[^>]*>/gi)].map(async (m) => `'sha256-${await hash(m[1]!)}'`)); if (!scripts.length) throw new Error("the page has no script");
-    return new Front(api, new URL(o.site).origin, o.page, `default-src 'none'; script-src ${scripts.join(" ")}; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests`, `"${(await hash(o.page)).slice(0, 24)}"`, o.file ?? (async () => null));
+    const origin = new URL(o.site).origin, ways = await Promise.all([o.site, ...(o.also ?? [])].map(async (x): Promise<Way> => {
+      const site = homeOf(x), path = pathOf(x), end = o.page.indexOf("</head>"), page = path && end > 0 ? o.page.slice(0, end).replace(/(<link rel="[^"]+" href=")\/(?=[a-z])/g, `$1${path}/`) + o.page.slice(end) : o.page, own = path ? `${site}/` : "'self'"; if (new URL(x).origin !== origin) throw new Error("one web name for one app");
+      return { path, site, page, tag: `"${(await hash(page)).slice(0, 24)}"`, rules: `default-src 'none'; script-src ${scripts.join(" ")}; style-src 'unsafe-inline'; img-src ${own} data:; font-src data:; connect-src ${own}; worker-src ${own}; manifest-src ${own}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests` };
+    })); return new Front(api, origin, ways.sort((a, b) => b.path.length - a.path.length), o.file ?? (async () => null));
   }
   async answer(r: Request, ip: string): Promise<Response> {
     const u = new URL(r.url), safe: Record<string, string> = { "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "strict-transport-security": "max-age=31536000", "x-robots-tag": "noindex, nofollow" }; let a: Response;
-    if (u.origin !== this.site) a = new Response("", { status: 421 });                                            // asked under another name: never answered as if it were ours
-    else if (u.pathname.startsWith("/api/")) a = await this.api.handle(r, { site: this.site, ip, device: deviceOf(r.headers.get("user-agent") ?? "") });
+    const w = this.ways.find((x) => u.pathname === x.path || u.pathname.startsWith(`${x.path}/`)), at = w ? u.pathname.slice(w.path.length) || "/" : "", body = (x: string | Uint8Array): BodyInit | null => r.method === "HEAD" ? null : x as string;
+    if (u.origin !== this.origin) a = new Response("", { status: 421 });                                            // asked under another name: never answered as if it were ours
+    else if (!w) a = new Response("", { status: 404 });                                                             // on a shared name the rest belongs to others
+    else if (at.startsWith("/api/")) a = await this.api.handle(r, { site: w.site, ip, device: deviceOf(r.headers.get("user-agent") ?? "") });
     else if (r.method !== "GET" && r.method !== "HEAD") a = new Response("", { status: 405 });
-    else if (u.pathname === "/robots.txt") a = new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
-    else if (Object.prototype.hasOwnProperty.call(BESIDE, u.pathname)) { const b = await this.file(u.pathname.slice(1)); a = b ? new Response(r.method === "HEAD" ? null : b as Uint8Array<ArrayBuffer>, { headers: { "content-type": BESIDE[u.pathname]!, "cache-control": u.pathname === "/sw.js" ? "no-cache" : "public, max-age=86400", "content-security-policy": "default-src 'none'", "cross-origin-resource-policy": "same-origin" } }) : new Response("", { status: 404 }); }
-    else if (u.pathname !== "/") a = new Response(null, { status: 303, headers: { location: "/" } });
-    else if (r.headers.get("if-none-match") === this.tag) a = new Response(null, { status: 304, headers: { etag: this.tag } });
-    else a = new Response(r.method === "HEAD" ? null : this.page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-cache", etag: this.tag, "content-security-policy": this.rules, "cross-origin-opener-policy": "same-origin", "cross-origin-resource-policy": "same-origin", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), publickey-credentials-get=(self), publickey-credentials-create=(self)" } });
+    else if (at === "/robots.txt" && !w.path) a = new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
+    else if (Object.prototype.hasOwnProperty.call(BESIDE, at)) { const b = await this.file(at.slice(1)); a = b ? new Response(body(at === "/app.webmanifest" && w.path ? below(b, w.path) : b), { headers: { "content-type": BESIDE[at]!, "cache-control": at === "/sw.js" ? "no-cache" : "public, max-age=86400", "content-security-policy": "default-src 'none'", "cross-origin-resource-policy": "same-origin", ...(at === "/sw.js" && w.path ? { "service-worker-allowed": w.path } : {}) } }) : new Response("", { status: 404 }); }
+    else if (u.pathname !== (w.path || "/")) a = new Response(null, { status: 303, headers: { location: w.path || "/" } });
+    else if (r.headers.get("if-none-match") === w.tag) a = new Response(null, { status: 304, headers: { etag: w.tag } });
+    else a = new Response(body(w.page), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-cache", etag: w.tag, "content-security-policy": w.rules, "cross-origin-opener-policy": "same-origin", "cross-origin-resource-policy": "same-origin", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), publickey-credentials-get=(self), publickey-credentials-create=(self)" } });
     for (const [k, v] of Object.entries(safe)) if (!a.headers.has(k)) a.headers.set(k, v); return a;
   }
 }
+/** The card of an installed app, for one way in: two ways in are two apps on a phone, each with its own place. */
+function below(b: Uint8Array, path: string): string { const m = JSON.parse(new TextDecoder().decode(b)) as { icons?: { src: string }[] }; return JSON.stringify({ ...m, id: path, start_url: path, scope: path, icons: (m.icons ?? []).map((i) => ({ ...i, src: `${path}${i.src}` })) }); }

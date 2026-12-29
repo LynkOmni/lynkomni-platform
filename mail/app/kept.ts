@@ -1,5 +1,6 @@
 /** Mail on this device, for the time without internet. It stands between the screens and the server: what was read is locked with a key that can't leave this browser and kept for the days the
  * person chose; what is done meanwhile waits in its order and goes out when the connection is back. Keeping mail is off until the person switches it on; what somebody writes waits here always, so nothing written is lost. Empty again after signing out or when the device is lost. */
+import { under } from "./base.js";
 import type { Answer, Ask } from "./door.js";
 import { plainOf } from "./net.js";
 /** Where things lie on the device. A test gives one that lives in memory. */
@@ -24,7 +25,7 @@ const hex = (n: number): string => [...crypto.getRandomValues(new Uint8Array(n))
 
 /** Of what was chosen on another device, only what this version knows, in the same kind of value. */
 export const onlyKnown = <L extends object>(kept: Record<string, unknown>, all: L): Partial<L> => Object.fromEntries(Object.entries(kept).filter(([k, v]) => Object.prototype.hasOwnProperty.call(all, k) && typeof v === typeof all[k as keyof L])) as Partial<L>;
-export function browserDrawer(name = "mail"): Drawer {
+export function browserDrawer(name = `mail${under("")}`): Drawer {
   let db: Promise<IDBDatabase> | null = null; const open = (): Promise<IDBDatabase> => db ??= new Promise((ok, no) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => { r.result.createObjectStore("kept"); }; r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result); }; r.onerror = () => { db = null; no(r.error); }; });
   const run = async <T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction("kept", mode), r = f(t.objectStore("kept")); t.oncomplete = () => ok(r.result); t.onabort = t.onerror = () => no(t.error); }); };
   return { get: (k) => run("readonly", (s) => s.get(k)), put: async (k, v) => { await run("readwrite", (s) => s.put(v, k)); }, del: async (k) => { await run("readwrite", (s) => s.delete(k)); }, keys: async (from) => (await run("readonly", (s) => s.getAllKeys(IDBKeyRange.bound(from, `${from}\uffff`)))).map(String), clear: async () => { await run("readwrite", (s) => s.clear()); } };
@@ -147,7 +148,7 @@ export class Kept {
         if (this.set.files && wifi && this.x.get) await this.fetchFiles(box, since);
       } if (this.key) { await this.prune(); if (whole) { this.set.last = this.x.now(); await this.save(); } } } catch { /* a full device keeps what it has */ } finally { this.busy = false; this.x.changed(); }
   }
-  private async fetchFiles(box: string, since: number): Promise<void> { let room = FILES_ROOM; for (const k of await this.d.keys("f:")) room -= (await this.d.get(k) as { size: number }).size; for (const k of (await this.d.keys(`t:${box}:`))) { const t = await this.read<Talk>(k); for (const m of t?.mails ?? []) if (m.at >= since) for (const f of m.info.files) { const at = `f:${box}:${m.id}:${f.path}`; if (f.size > room || f.size > 25 * 1024 * 1024 || await this.d.get(at)) continue; const b = await this.x.get!(`/api/file?box=${encodeURIComponent(box)}&id=${encodeURIComponent(m.id)}&path=${encodeURIComponent(f.path)}`); if (!b) return; await this.shut(at, b.bytes, b.type); room -= b.bytes.length; } } }
+  private async fetchFiles(box: string, since: number): Promise<void> { let room = FILES_ROOM; for (const k of await this.d.keys("f:")) room -= (await this.d.get(k) as { size: number }).size; for (const k of (await this.d.keys(`t:${box}:`))) { const t = await this.read<Talk>(k); for (const m of t?.mails ?? []) if (m.at >= since) for (const f of m.info.files) { const at = `f:${box}:${m.id}:${f.path}`; if (f.size > room || f.size > 25 * 1024 * 1024 || await this.d.get(at)) continue; const b = await this.x.get!(`${under("/api/file")}?box=${encodeURIComponent(box)}&id=${encodeURIComponent(m.id)}&path=${encodeURIComponent(f.path)}`); if (!b) return; await this.shut(at, b.bytes, b.type); room -= b.bytes.length; } } }
   /** What is older than the person wants goes, and the count of what stays is made anew. */
   private async prune(): Promise<void> { const since = this.x.now() - this.set.days * DAY, ids = new Set<string>(); let emails = 0, bytes = 0; for (const k of await this.d.keys("t:")) { const t = await this.read<Talk>(k); if (!t || (t.row.at < since && !t.row.pin)) { await this.d.del(k); continue; } emails += t.mails.length; bytes += (await this.d.get(k) as { data: ArrayBuffer }).data.byteLength; for (const m of t.mails) ids.add(m.id); } for (const k of await this.d.keys("f:")) { if (!this.set.files || !ids.has(k.split(":")[2] ?? "")) await this.d.del(k); else bytes += (await this.d.get(k) as { size: number }).size; } this.size = { emails, bytes }; await this.write("size", this.size); }
 }

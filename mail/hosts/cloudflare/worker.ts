@@ -1,6 +1,7 @@
 /** The same engine on Cloudflare. Email Routing hands each email to `email()`. Every mailbox and company is a small machine with a
  * database of its own (a Durable Object), the originals lie in R2, and an alarm wakes a mailbox when it has something to do. */
 import { webDns } from "../../src/dns.js"; import { NO_HOME, type Home } from "../../src/domain.js";
+import { homeOf } from "../../src/place.js";
 import { Api } from "../../src/api.js";
 import { apiWorld, wayBackMail } from "../../src/notice.js";
 import { SignIn } from "../../src/signin.js";
@@ -33,8 +34,8 @@ export interface Bucket { put(k: string, b: Uint8Array, o?: { onlyIf?: { etagDoe
 export interface Sender { send(m: unknown): Promise<{ messageId?: string }> }
 /** The page itself, put beside the worker when it is set up. */
 export interface Assets { fetch(r: Request): Promise<Response> }
-/** SITE is the address people type, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
-export interface Env { SITE?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
+/** SITE is the address people type (a web name of its own, or a path on one it shares), ALSO further ways in on the same name with a space between them, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
+export interface Env { SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
 export class CloudSql implements Sql {
@@ -87,7 +88,7 @@ const cloudPush: PushAsk = async (url, headers, body) => { const r = await fetch
 function world(env: Env, me?: { name: string; box: Mailbox }): World {
   const blobs = new CloudBlobs(env.MAIL);
   return {
-    dial: cloudDial, site: env.SITE ? new URL(env.SITE).origin : "", registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
+    dial: cloudDial, site: env.SITE ? homeOf(env.SITE) : "", registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
     desk: async (c) => { const d = env.DESKS ? (JSON.parse(env.DESKS) as Record<string, { url: string; key: string } | undefined>)[c] : undefined; return d ? new DeskLine({ ...d, now: Date.now, post: async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers, body, redirect: "manual", signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: new TextDecoder().decode(await readUpTo(r.body as ReadableStream<Uint8Array> | null, 10_000)) }; } }) : null; },
@@ -156,8 +157,8 @@ export const cloudDial: Dial = async (host) => { const { connect } = await impor
 export const cloudPoster: Poster = async (url, type, body, more = {}) => { const r = await fetch(url, { method: "POST", redirect: "manual", headers: { ...more, "content-type": type, "user-agent": "Mozilla/5.0" }, body, signal: AbortSignal.timeout(15_000) }); await r.body?.cancel(); return r.status; };
 let front: { env: Env; made: Promise<Front> } | null = null;
 function frontOf(env: Env): Promise<Front> {
-  if (front?.env.SITE === env.SITE && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);
-  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, poster: cloudPoster, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); }), home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${site}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
+  if (front?.env.SITE === env.SITE && front?.env.ALSO === env.ALSO && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);
+  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, poster: cloudPoster, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); }), home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, also: (env.ALSO ?? "").split(/\s+/).filter(Boolean), page: await (await env.ASSETS!.fetch(new Request(`${new URL(site).origin}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${new URL(site).origin}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
   made.catch(() => { front = null; }); front = { env, made }; return made;
 }
 export default {

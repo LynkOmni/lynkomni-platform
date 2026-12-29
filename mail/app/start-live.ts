@@ -4,19 +4,19 @@ import type { Answer, Ask } from "./door.js";
 import { Firm } from "./firm.js";
 import { Gate } from "./gate.js"; import { browserDrawer, Kept, onlyKnown } from "./kept.js";
 import { NetDoor, webAsk, webPut } from "./net.js";
-import { Asked } from "./asked.js"; import { Stop } from "./stop.js"; import { Visit } from "./visit.js";
+import { setBase, under } from "./base.js"; import { Asked } from "./asked.js"; import { Stop } from "./stop.js"; import { Visit } from "./visit.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { EN, type Word } from "./words.js";
 
 export function go(bag: Bag, id = "app"): void {
-  const net = webAsk(), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null, kept: Kept | null = null, clock: unknown = null; const off = (): boolean => !navigator.onLine;
+  setBase(location.pathname); const net = webAsk(), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null, kept: Kept | null = null, clock: unknown = null; const off = (): boolean => !navigator.onLine;
   /** Every question goes past what this device keeps. */
   const ask: Ask = (n, a) => (kept ? kept.ask : net)(n, a);
   /** Attachments come ahead only where they cost nothing: on WiFi or a cable, or on a computer that can't say. */
   const wifi = (): boolean => { const c = (navigator as { connection?: { type?: string; saveData?: boolean } }).connection; return c?.saveData ? false : c?.type ? c.type === "wifi" || c.type === "ethernet" : matchMedia("(pointer: fine)").matches; };
   const ahead = async (): Promise<void> => { const d = door; if (!kept || !d) return; await kept.flush(); if (!kept.state().days || document.visibilityState === "hidden") return; for (const b of d.boxes()) { const box = d.real(b.id); await Promise.all([ask("letters", { box, state: "draft" }), ask("letters", { box, state: "waiting" }), ask("labels", { box }), ask("mail.counts", { box }), ask("templates", { box }), ask("signatures.look", { box, address: b.email }), ask("sort", { box }), ask("searches", { box }), ask("steps", { box })]); } await kept.ahead(d.boxes().map((b) => d.real(b.id)), (box) => { const s = d.sorted(d.boxes().find((b) => d.real(b.id) === box)?.id ?? "")?.tabs ?? []; return ["inbox", ...s.map((x) => `t:${x}`), "first", "starred", "sent", "snoozed"]; }, wifi()); };
   /** The app itself opens without internet only on a device that keeps mail. */
-  const shell = async (): Promise<void> => { try { if (kept?.state().days) await navigator.serviceWorker.register("/sw.js", { scope: "/" }); const w = (await navigator.serviceWorker.getRegistration("/"))?.active ?? (kept?.state().days ? (await navigator.serviceWorker.ready).active : null); w?.postMessage({ mail: kept?.state().days ? "keep" : "forget" }); } catch { /* a browser without it keeps the mail, not the page */ } };
+  const shell = async (): Promise<void> => { try { if (kept?.state().days) await navigator.serviceWorker.register(under("/sw.js"), { scope: under("") || "/" }); const w = (await navigator.serviceWorker.getRegistration(under("") || "/"))?.active ?? (kept?.state().days ? (await navigator.serviceWorker.ready).active : null); w?.postMessage({ mail: kept?.state().days ? "keep" : "forget" }); } catch { /* a browser without it keeps the mail, not the page */ } };
   const fresh = (): HTMLElement => { const at = document.createElement("div"); at.id = id; document.getElementById(id)!.replaceWith(at); return at; };
   const gate = (link = ""): void => { clearInterval(clock as number); door?.stop(); door = null; app = null; new Gate(fresh(), { ...bag, ask }, ask, () => void inside(), undefined, typeof link === "string" ? link : ""); };
   const wrong = (a: Answer): void => { if (a.error === "signed_out" || a.error === "second_step_first") gate(); else app?.trouble(a); };
