@@ -48,7 +48,13 @@ export const bkShare = (amount: number, bp: number): number => Math.floor((amoun
 // ---- a place's own clock
 const FMT = new Map<string, Intl.DateTimeFormat>();
 /** The offset of a zone from UTC in seconds at a moment. */
+/** Asked for every free time on a page, so a day whose first and last moment agree answers for all of it (v0.476.0: the booking page opened too slowly). */
+const DAYS = new Map<string, number>();
 export function bkOffset(t: number, zone: string): number {
+  const day = Math.floor(t / BK_DAY_S), at = (d: number): number => { const k = `${zone}|${d}`; let o = DAYS.get(k); if (o === undefined) { if (DAYS.size > 4000) DAYS.clear(); DAYS.set(k, o = offsetAt(d * BK_DAY_S, zone)); } return o; };
+  const a = at(day); return a === at(day + 1) ? a : offsetAt(t, zone);
+}
+function offsetAt(t: number, zone: string): number {
   let f = FMT.get(zone);
   if (!f) FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
   const p = Object.fromEntries(f.formatToParts(new Date(t * 1000)).map((x) => [x.type, Number(x.value)])) as Record<string, number>;

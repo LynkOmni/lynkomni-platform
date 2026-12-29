@@ -85,7 +85,7 @@ class ShellParts(unittest.TestCase):
                         pg.click('#display [data-act="menu"]')
                         pg.click('#display [data-act="tile:settings"]')
                     pg.click('[data-act="dsh:account"]')
-                    self.assertEqual(pg.locator('.dsh-panel [data-act="copy:lynkid"]').count(), 1)
+                    self.assertEqual(pg.locator('.dsh-panel .lynkid .lo-copy').count(), 1)
                     pg.click(".dsh-x")
                     pg.click('.dsh-chip, #statusbar [data-act="dsh:sync"]')
                     self.assertEqual(pg.locator(".dsh-panel.dsh-sync").count(), 1)
