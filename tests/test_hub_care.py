@@ -56,7 +56,8 @@ class Care(unittest.TestCase):
     def test_a_page_with_pictures_languages_and_plans(self):
         from services.images import PictureRefused
         from tools import picture_samples as S
-        shot = S.png_bytes(S.with_text(S.scene(800, 500), "SALES BY HOUR", (100, 200), 40)); one = self.c.picture(self.app, "dev", "app_screen", shot); self.assertEqual(one["state"], "confirmed", "the writing of a screen belongs to it")
+        shot = S.png_bytes(S.scene(800, 500)); one = self.c.picture(self.app, "dev", "app_screen", shot); self.assertEqual(one["state"], "confirmed")
+        with self.assertRaises(PictureRefused): self.c.picture(self.app, "dev", "app_screen", S.png_bytes(S.with_text(S.scene(800, 500), "SALES BY HOUR", (100, 200), 40)))      # writing is refused on every kind (owner, 1 December 2026)
         with self.assertRaises(PictureRefused): self.c.picture(self.app, "dev", "app_screen", S.png_bytes(S.scene(200, 200)))
         with self.assertRaises(PermissionError): self.c.picture(self.app, "eve", "app_screen", shot)
         self.assertEqual([e for e in self.p.c.store.since(self.app, 0) if e["type"].startswith("Picture")] if hasattr(self.p.c.store, "since") else [], [])

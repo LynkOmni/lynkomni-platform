@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -99,7 +99,6 @@
   "bd_rule_best": "Saiz terbaik: {w} × {h} piksel",
   "bd_rule_clean": "Tiada tulisan, tera air, bingkai atau kod. Tajam, tidak kabur.",
   "bd_rule_clean_logo": "Nama logo anda sendiri dibenarkan. Tiada tulisan lain, tera air atau kod. Tajam, tidak kabur.",
-  "bd_rule_clean_screen": "Aplikasi seperti rupa sebenarnya. Tiada kod untuk diimbas. Jelas, tidak kabur.",
   "bd_rule_file": "Saiz fail: hingga {n} MB",
   "bd_rule_logo_shape": "Bentuk: segi empat sama, atau hingga empat kali lebih lebar daripada tinggi",
   "bd_rule_max": "Terbesar: {w} × {h} piksel",
@@ -487,7 +486,6 @@
   "emp_why_printer": "Kertas pencetak habis atau tinggal sedikit.",
   "emp_why_reapproval": "Perlu diluluskan semula.",
   "emp_why_unsent": "Banyak rekod belum dihantar.",
-  "ex_empty": "Tiada apa untuk ditekan pada skrin ini.",
   "ex_fill": "Anda boleh mengisi atau memilih",
   "ex_more": "dan {n} lagi",
   "ex_off": "Tidak tersedia sekarang: {why}",
@@ -1597,6 +1595,7 @@
   "your_handle_business": "Pengendali perniagaan anda",
   "your_handle_partner": "Pengendali rakan kongsi anda",
   "your_handle_shop": "Pengendali kedai anda",
-  "your_handle_user": "Nama pengguna anda"
+  "your_handle_user": "Nama pengguna anda",
+  "ex_empty": "Tiada apa untuk ditekan pada skrin ini."
  }
 }

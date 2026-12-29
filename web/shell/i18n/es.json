@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -99,7 +99,6 @@
   "bd_rule_best": "Mejor tamaño: {w} × {h} píxeles",
   "bd_rule_clean": "Sin texto, marca de agua, marco ni código. Nítida, no borrosa.",
   "bd_rule_clean_logo": "El nombre de su logotipo está bien. Ningún otro texto, marca de agua ni código. Nítido, no borroso.",
-  "bd_rule_clean_screen": "La aplicación tal como es. Sin código para escanear. Nítida, no borrosa.",
   "bd_rule_file": "Tamaño del archivo: hasta {n} MB",
   "bd_rule_logo_shape": "Forma: cuadrada, o hasta cuatro veces más ancha que alta",
   "bd_rule_max": "Más grande: {w} × {h} píxeles",
@@ -487,7 +486,6 @@
   "emp_why_printer": "La impresora no tiene papel o le queda poco.",
   "emp_why_reapproval": "Necesita aprobarse de nuevo.",
   "emp_why_unsent": "Quedan muchos registros por enviar.",
-  "ex_empty": "No hay nada que pulsar en esta pantalla.",
   "ex_fill": "Puede rellenar o elegir",
   "ex_more": "y {n} más",
   "ex_off": "No disponible ahora: {why}",
@@ -1597,6 +1595,7 @@
   "your_handle_business": "El identificador de su empresa",
   "your_handle_partner": "Su identificador de socio",
   "your_handle_shop": "El identificador de su tienda",
-  "your_handle_user": "Su nombre de usuario"
+  "your_handle_user": "Su nombre de usuario",
+  "ex_empty": "No hay nada que pulsar en esta pantalla."
  }
 }

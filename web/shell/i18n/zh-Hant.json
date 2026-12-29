@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -99,7 +99,6 @@
   "bd_rule_best": "最佳尺寸：{w} × {h} 像素",
   "bd_rule_clean": "不要文字、浮水印、邊框或條碼。要清晰，不要模糊。",
   "bd_rule_clean_logo": "標誌本身的名稱可以保留。不要其他文字、浮水印或條碼。要清晰，不要模糊。",
-  "bd_rule_clean_screen": "應用的真實介面。不含可掃描的碼。清晰，不模糊。",
   "bd_rule_file": "檔案大小：最多 {n} MB",
   "bd_rule_logo_shape": "形狀：正方形，或寬最多是高的四倍",
   "bd_rule_max": "最大：{w} × {h} 像素",
@@ -487,7 +486,6 @@
   "emp_why_printer": "印表機缺紙或紙張不足。",
   "emp_why_reapproval": "需要重新核准。",
   "emp_why_unsent": "還有許多紀錄待傳送。",
-  "ex_empty": "此畫面上沒有可按的內容。",
   "ex_fill": "您可以填寫或選擇",
   "ex_more": "以及另外 {n} 項",
   "ex_off": "現在無法使用：{why}",
@@ -1597,6 +1595,7 @@
   "your_handle_business": "你的企業帳號名稱",
   "your_handle_partner": "你的合作夥伴帳號名稱",
   "your_handle_shop": "你的商店帳號名稱",
-  "your_handle_user": "你的使用者名稱"
+  "your_handle_user": "你的使用者名稱",
+  "ex_empty": "此畫面上沒有可按的內容。"
  }
 }

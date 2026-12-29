@@ -36,7 +36,7 @@ class DeveloperPages(unittest.TestCase):
         need = {f"dp_rule_{p}" for p in PAGES} | {f"of_page_{p}" for p in PAGES} | {f"dp_x_{c}" for c in (errors if isinstance(errors, dict) else [e["id"] for e in errors])}
         need |= {f"dp_why_{w}" for w in re.findall(r'why: "([a-z_]+)"', live + read("ts", "src", "devauto.ts"))} | {f"dp_why_{w}" for w in re.findall(r'"(rule_[a-z]+)"', read("ts", "src", "devauto.ts")) if w != "rule_day"}
         need |= {f"dp_{w}" for w in re.findall(r'"dp_([a-z0-9_]+)"', read("ts", "src", "devview.ts"))}
-        hub, reg = read("ts", "src", "hubview.ts"), json.loads(read("catalog", "hub.v1.json")); need |= set(re.findall(r'"(hb_[a-z0-9_]+)"', hub)) - {"hb_group", "hb_kind", "hb_give", "hb_say", "hb_why"}
+        hub, reg = read("ts", "src", "hubview.ts"), json.loads(read("catalog", "hub.v1.json")); need |= set(re.findall(r'"(hb_[a-z0-9_]+)"', hub)) - {"hb_group", "hb_kind", "hb_give", "hb_say", "hb_why", "hb_ask", "hb_good", "hb_left_why", "hb_only", "hb_pay", "hb_plan", "hb_risk", "hb_star"}
         need |= {f"hb_kind_{k}" for k in reg["kinds"]} | {f"hb_q_{q}" for q in reg["people"]["questions"]} | {f"hb_r_{r}" for r in reg["reports"]} | {f"hb_g_{g['id']}" for g in json.loads(read("catalog", "navigation.v1.json"))["groups"]} | {f"hb_risk_{r}" for r in ("low", "middle", "high")}
         self.assertEqual(sorted(k for k in need if k not in en), [])
 

@@ -235,7 +235,7 @@
     "needs_description": true,
     "note": "Owner, 2026-12-25: photos in adverts (LynkAds Studio). One photo of any shape is kept whole; core/ad_media.py cuts it for each place by the shapes of catalog/ad-sales.v1.json media. It is no part of a business's look and writes no brand event."
    },
-   "app_screen": {"who": "developer", "shape": "any", "best": [1600, 1000], "min": [480, 480], "max": [6000, 6000], "max_ratio": 3, "max_bytes": 8388608, "ratio": [16, 10], "whole": true, "sizes": [480, 1080, 1920], "default": "none", "count": 6, "needs_description": true, "note": "Lane M1, LynkHub (section 11): a picture of an app's own screen, on its page. Its writing belongs to the screen, so writing is not refused; a code to scan, a blank or a blurry picture is. It is no part of a business's look and writes no brand event."}, "gate_photo": {
+   "app_screen": {"who": "developer", "shape": "any", "best": [1600, 1000], "min": [480, 480], "max": [6000, 6000], "max_ratio": 3, "max_bytes": 8388608, "ratio": [16, 10], "whole": true, "sizes": [480, 1080, 1920], "default": "none", "count": 6, "needs_description": true, "note": "Lane M1, LynkHub (section 11): a picture of an app's own screen, on its page. It follows the same picture rules as every other kind (owner, 1 December 2026), writing refused. It is no part of a business's look and writes no brand event."}, "gate_photo": {
     "who": "place",
     "shape": "any",
     "best": [
@@ -381,7 +381,7 @@
      "watermark",
      "code"
     ],
-    "app_screen": ["blank", "blurry", "code"], "gate_photo": [
+    "app_screen": ["blank", "blurry", "text", "watermark", "code"], "gate_photo": [
      "blank",
      "too_dark",
      "too_bright",

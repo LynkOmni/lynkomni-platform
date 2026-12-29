@@ -1589,6 +1589,5 @@
  "sn_title": "Names on shared screens",
  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
  "sn_initials": "Initials only",
- "ex_empty": "There is nothing to press on this screen.",
- "bd_rule_clean_screen": "The app as it really looks. No code to scan. Sharp, not blurry."
+ "ex_empty": "There is nothing to press on this screen."
 }

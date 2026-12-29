@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -99,7 +99,6 @@
   "bd_rule_best": "Aswan allin sayay: {w} × {h} pixel",
   "bd_rule_clean": "Mana qillqa, unu unancha, muyuyuq nitaq codigo. Sut'i, mana q'aytu.",
   "bd_rule_clean_logo": "Logoykipa kikin sutinqa allinmi. Mana huk qillqa, unu unancha nitaq codigo. Sut'i, mana q'aytu.",
-  "bd_rule_clean_screen": "Aplicacion chiqap kasqanman hina. Mana codigo escaneanapaq. Sutʼi, mana pʼukuqchu.",
   "bd_rule_file": "Willakuy p'anqapa sayaynin: {n} MB kama",
   "bd_rule_logo_shape": "Rikch'ay: tawa k'uchu kikin, utaq tawa kutikama aswan kinray sayayninmanta",
   "bd_rule_max": "Aswan hatun: {w} × {h} pixel",
@@ -487,7 +486,6 @@
   "emp_why_printer": "Imprimiqpaqa p'anqan tukukun utaq pisiñam.",
   "emp_why_reapproval": "Wakmanta arinikunanmi.",
   "emp_why_unsent": "Achka qillqakunaraqmi kachanapaq kachkan.",
-  "ex_empty": "Kay pantallapi manam ñit'inapaq kanchu.",
   "ex_fill": "Kayta hunt'ayta utaq akllayta atinki",
   "ex_more": "hinaspa {n} aswan",
   "ex_off": "Kunan mana kanchu: {why}",
@@ -1597,6 +1595,7 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki"
+  "your_handle_user": "Usuario sutiyki",
+  "ex_empty": "Kay pantallapi manam ñit'inapaq kanchu."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -99,7 +99,6 @@
   "bd_rule_best": "Best size: {w} × {h} pixels",
   "bd_rule_clean": "No writing, watermark, frame or code. Sharp, not blurry.",
   "bd_rule_clean_logo": "Your logo's own name is fine. No other writing, watermark or code. Sharp, not blurry.",
-  "bd_rule_clean_screen": "The app as it really looks. No code to scan. Sharp, not blurry.",
   "bd_rule_file": "File size: up to {n} MB",
   "bd_rule_logo_shape": "Shape: square, or up to four times wider than high",
   "bd_rule_max": "Largest: {w} × {h} pixels",
@@ -487,7 +486,6 @@
   "emp_why_printer": "The printer is out of paper or low.",
   "emp_why_reapproval": "It needs approving again.",
   "emp_why_unsent": "Many records are still to be sent.",
-  "ex_empty": "There is nothing to press on this screen.",
   "ex_fill": "You can fill in or choose",
   "ex_more": "and {n} more",
   "ex_off": "Not available now: {why}",
@@ -1597,6 +1595,7 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "ex_empty": "There is nothing to press on this screen."
  }
 }

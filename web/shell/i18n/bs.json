@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -99,7 +99,6 @@
   "bd_rule_best": "Najbolja veličina: {w} × {h} piksela",
   "bd_rule_clean": "Bez natpisa, vodenog žiga, okvira ili koda. Oštra, ne mutna.",
   "bd_rule_clean_logo": "Vlastito ime logoa je u redu. Bez drugog natpisa, vodenog žiga ili koda. Oštra, ne mutna.",
-  "bd_rule_clean_screen": "Aplikacija onakva kakva zaista jeste. Bez koda za skeniranje. Oštro, ne mutno.",
   "bd_rule_file": "Veličina datoteke: do {n} MB",
   "bd_rule_logo_shape": "Oblik: kvadrat ili do četiri puta šira nego viša",
   "bd_rule_max": "Najveća: {w} × {h} piksela",
@@ -487,7 +486,6 @@
   "emp_why_printer": "Štampaču je nestalo papira ili ga je malo.",
   "emp_why_reapproval": "Treba ga ponovo odobriti.",
   "emp_why_unsent": "Još je mnogo zapisa za slanje.",
-  "ex_empty": "Na ovom ekranu nema ničega za pritisnuti.",
   "ex_fill": "Možete popuniti ili izabrati",
   "ex_more": "i još {n}",
   "ex_off": "Trenutno nije dostupno: {why}",
@@ -1597,6 +1595,7 @@
   "your_handle_business": "Identifikator vaše kompanije",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "ex_empty": "Na ovom ekranu nema ničega za pritisnuti."
  }
 }
