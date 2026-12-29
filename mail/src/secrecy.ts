@@ -15,11 +15,11 @@ export function markRules(x: MarkRules, now: MarkRules = MARK_START): MarkRules 
   const rules = structuredClone(now.rules); for (const m of MARKS) { const r = x.rules?.[m]; if (!r) continue; need(MARK_OUT.includes(r.out), "asked_wrong", "out"); rules[m] = { out: r.out, lock: r.lock === true && r.out !== "stop", pass: r.pass !== false }; }
   need(x.start === "" || isMark(x.start), "asked_wrong", "start"); need(Array.isArray(x.who), "asked_wrong", "who"); return { on: x.on === true, start: x.start, lower: x.lower === true, rules, who: [...new Set(x.who.map(String))].slice(0, 20) };
 }
-export interface Marked { mark: Secrecy | ""; /** How many people outside get it, and the first of them. */ out: number; first: string; does: Exclude<MarkOut, "yes"> | "choose" | "lock" | ""; /** The mark of the email it answers, when this one is lower. */ from?: Secrecy }
-/** What the rules say about one letter. `old`: the mark of the email it answers. */
+export interface Marked { mark: Secrecy | ""; /** How many people outside get it, and the first of them. */ out: number; first: string; does: Exclude<MarkOut, "yes"> | "choose" | "lock" | "pass" | ""; /** The mark of the email it answers, when this one is lower. */ from?: Secrecy }
+/** What the rules say about one letter. `old`: the mark of the email it answers or passes on. */
 export function markOn(r: MarkRules, l: Letter, old: Secrecy | "" | undefined, ours: string[]): Marked {
   if (!r.on) return { mark: "", out: 0, first: "", does: "" }; const own = new Set(ours), away = addressesIn(l).filter((a) => !own.has(domainOf(a))), mark = l.secrecy ? l.secrecy : higher(r.start, old), low = !!l.secrecy && rank(l.secrecy) < rank(old), at = { mark, out: away.length, first: away[0] ?? "", ...(low ? { from: old as Secrecy } : {}) };
-  if (!mark) return { ...at, does: "choose" }; if (low && !r.lower) return { ...at, mark: old as Secrecy, does: away.length ? outside(r.rules[old as Secrecy], l) : "" }; return { ...at, does: away.length ? outside(r.rules[mark], l) : "" };
+  if (l.passes && old && !r.rules[old].pass) return { ...at, mark: old, does: "pass" }; if (!mark) return { ...at, does: "choose" }; if (low && !r.lower) return { ...at, mark: old as Secrecy, does: away.length ? outside(r.rules[old as Secrecy], l) : "" }; return { ...at, does: away.length ? outside(r.rules[mark], l) : "" };
 }
 const outside = (r: MarkRule, l: Letter): Marked["does"] => r.out === "stop" ? "stop" : r.lock && !l.lock && !l.full ? "lock" : r.out === "yes" ? "" : r.out;
 /** An email with this mark never climbs by itself to an address outside. */
