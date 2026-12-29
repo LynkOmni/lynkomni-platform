@@ -3,7 +3,7 @@
 import { bkAt } from "./booklive.js";
 import type { TvOther } from "./flightcare.js";
 import type { TdStatus } from "./flightday.js";
-import type { FvWish } from "./flightview.js";
+import type { FvCode, FvLoan, FvWish } from "./flightview.js";
 import type { TvAirport, TvCabin, TvLeg, TvOffer, TvOrder, TvSeats, TvSlice, TvTerms } from "./flightlive.js";
 import { locDistanceM } from "./location.js";
 
@@ -53,3 +53,11 @@ export function fsMany(parts: readonly { from: string; to: string; out: string }
 export const fsNear = (code: string): { code: string; km: number }[] => { const a = fsPlace(code); return FS_AIRPORTS.filter((b) => b.code !== code).map((b) => ({ code: b.code, km: Math.round(km(a, b)) })).filter((x) => x.km <= 450).sort((x, y) => x.km - y.km).slice(0, 2); };
 /** How a sample flight is doing: mostly on time, sometimes late, always the same for the same flight. */
 export function fsStatus(l: TvLeg, now: number): TdStatus { const h = Number(l.number.replace(/\D/g, "")) + Math.floor(l.dep / 86_400), late = h % 4 === 1 ? 35 * 60 : 0, dep = l.dep + late, arr = l.arr + late; return { state: now > arr ? "landed" : late ? "late" : "on_time", dep, arr, terminal: String((h % 3) + 1), gate: `${"ABC"[h % 3]}${(h % 18) + 1}`, belt: now > arr ? String((h % 9) + 1) : "" }; }
+/** Two sample codes: one takes 20 off the fares, the other is a gift card with 50 on it. Every other code is unknown. */
+export function fsCode(text: string, unit: number, now: number): FvCode | null { const c = text.trim().toUpperCase(); return c === "SAMPLE20" ? { ref: "sample-off", off: 20 * unit } : c === "SAMPLEGIFT" ? { card: "sample-card", left: 50 * unit, until: now + 90 * 86_400 } : null; }
+/** What sample points are worth: always the same for the same number. */
+export const fsPoints = (number: string, unit: number, now: number): { left: number; until: number } | null => { const n = Number(number.replace(/\D/g, "")); return number.length < 5 || !n ? null : { left: ((n % 60) + 15) * unit, until: now + 365 * 86_400 }; };
+/** A sample lender: three payments cost nothing more, six and twelve do. */
+export function fsLoans(total: number, unit: number): FvLoan[] { if (total < 150 * unit) return []; return ([[3, 100], [6, 104], [12, 109]] as const).map(([n, pc]) => { const all = Math.ceil((total * pc) / 100), each = Math.ceil(all / n); return { id: `loan${n}`, lender: "Sample Lender", n, each, total: pc === 100 ? total : each * n }; }); }
+/** Sample prices of the sixty days before today. */
+export function fsPast(o: TvOffer, low: number, unit: number): number[] { let h = [...o.id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 2147483648, 7); return Array.from({ length: 60 }, () => { h = (h * 1103515245 + 12345) % 2147483648; return Math.round((low * (0.95 + (h / 2147483648) * 0.32)) / unit) * unit; }); }

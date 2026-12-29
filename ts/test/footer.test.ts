@@ -70,7 +70,7 @@ test("the main footer is drawn from the model: fixed copyright, unticked newslet
 });
 test("the short footer inside apps is one line: the fixed copyright", () => {
   const h = shortFooterHtml(new Date("2026-11-09T12:00:00Z"), "UTC");
-  assert.equal(h, '<footer class="shortfoot" role="contentinfo"><p>© 2026 CruxOmni Group. All rights reserved. LynkOmni is a product of CruxOmni Group.</p></footer>');
+  assert.equal(h, '<footer class="shortfoot" role="contentinfo"><p><bdi lang="en" dir="ltr">© 2026 CruxOmni Group. All rights reserved. LynkOmni is a product of CruxOmni Group.</bdi></p></footer>');
 });
 test("the full logo stands above the tagline, one artwork per theme (owner, 9 November 2026)", () => {
   const f = buildFooter({ now: new Date(), pack: null, lang: "en" });

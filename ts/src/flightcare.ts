@@ -40,7 +40,7 @@ export function tvRepaired(F: LiveFlights, o: TvOrder, slice: number, x: TvOther
 /** Why these travellers cannot leave the booking on their own, or "". */
 export function tvMaySplit(o: TvOrder, who: readonly string[]): "" | "not_now" | "people" | "infants" | "alone_no" {
   const go = o.people.map((p, i) => (who.includes(p) ? i : -1)).filter((i) => i >= 0), stay = o.people.map((_, i) => i).filter((i) => !go.includes(i)), each = (l: readonly number[], s: number, k: string): number => l.filter((i) => o.ages[i]![s] === k).length;
-  if (o.state !== "ticketed" || o.paid.length !== 1 || o.covers.length || (o.later && !["done", "back"].includes(o.later.state))) return "not_now"; if (!go.length || !stay.length || go.length !== who.length) return "people";
+  if (o.state !== "ticketed" || o.paid.length !== 1 || o.covers.length || o.offer.off || o.lender || (o.later && !["done", "back"].includes(o.later.state))) return "not_now"; if (!go.length || !stay.length || go.length !== who.length) return "people";
   for (let s = 0; s < o.offer.slices.length; s++) for (const l of [go, stay]) { if (each(l, s, "infant") > each(l, s, "adult")) return "infants"; if (each(l, s, "child") && !each(l, s, "adult")) return "alone_no"; }
   return "";
 }

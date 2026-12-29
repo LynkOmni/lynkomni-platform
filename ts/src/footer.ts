@@ -165,7 +165,7 @@ ${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols
 <div class="fnews" role="group" aria-labelledby="fnewsTitle"><div class="fnews-text"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p>${art ? `<span class="fart" aria-hidden="true"><span class="on-light">${art.light}</span><span class="on-dark">${art.dark}</span></span>` : ""}</div><div class="fnews-form">${emailBox ? emailBox(n.email) : ""}
 <fieldset><legend>${esc(f.labels.topics)}</legend><span class="ftopics" data-order="alpha" data-find="off" data-menu="foot:topics">${topics}</span></fieldset><label class="fconsent"><input type="checkbox" required> <span>${esc(n.consent)}</span></label>
 <button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div></div>
-<div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul data-order="alpha" data-find="off" data-menu="foot:legal">${az(f.legal.links, (i) => i.label).map(link).join("")}</ul></div></footer>`;
+<div class="flegal"><p class="fcopy"><bdi lang="en" dir="ltr">${esc(f.legal.copyright)}</bdi></p><ul data-order="alpha" data-find="off" data-menu="foot:legal">${az(f.legal.links, (i) => i.label).map(link).join("")}</ul></div></footer>`;
 }
 /** The short footer inside apps (section 26 C): one line, the fixed copyright text with the year in the viewer's time zone. */
-export const shortFooterHtml = (now: Date, tz: string): string => `<footer class="shortfoot" role="contentinfo"><p>${shortFooter(now, tz)}</p></footer>`;
+export const shortFooterHtml = (now: Date, tz: string): string => `<footer class="shortfoot" role="contentinfo"><p><bdi lang="en" dir="ltr">${shortFooter(now, tz)}</bdi></p></footer>`;
