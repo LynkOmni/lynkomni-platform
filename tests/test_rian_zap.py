@@ -6,7 +6,7 @@ from tools import rian_zap_vectors as V
 from tools.assist import knowledge_pack as K
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EN = Z.index(V.pack("en"))
+EN = Z.index(V.pack("en"), True)
 NOW = {"ai": True, "online": True, "tasks": True}
 
 
@@ -20,7 +20,7 @@ class Zap(unittest.TestCase):
 
     def test_every_ready_question_finds_its_own_answer_in_every_language(self):
         for lang in K.LANGS:
-            ix = Z.index(V.pack(lang))
+            ix = Z.index(V.pack(lang), True)
             says = {e["id"]: e["a"] for e in ix["entries"]}
             sure = 0
             for e in ix["entries"]:
@@ -34,7 +34,7 @@ class Zap(unittest.TestCase):
         from tools.assist import knowledge_pack as K
         pack = K.build("2026-12-25", "en")
         for q, not_sure in (("is my money safe", "help-where_money"), ("why was my payment stopped", "help-ad_stopped"), ("how do i rent a car safely", "help-rent_home")):
-            self.assertNotEqual(Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": ""} for e in pack["entries"]]), q)["kind"], "sure", (q, not_sure))
+            self.assertNotEqual(Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": ""} for e in pack["entries"]], True), q)["kind"], "sure", (q, not_sure))
 
     def test_open_chat_is_not_held_up_by_a_weak_match(self):
         self.assertEqual([Z.ask("tell me a story", Z.index([]), Z.index([]), EN, {"ai": x})["kind"] for x in (True, False)], ["none", "close"])

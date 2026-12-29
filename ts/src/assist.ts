@@ -95,7 +95,7 @@ export function helpArticles(w: Record<string, string>): { id: string; q: string
 let kpMade: { pack: Entry[]; index: RzIndex } | null = null;
 /** The answers for a question, found by LynkRian Zap: the one that surely fits, a few to choose from, or none rather than a wrong one. */
 export function lookup(pack: Entry[], query: string): Entry[] {
-  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source }))) };
+  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), true) };
   return rzMatch(kpMade.index, query).ids.map((id) => pack.find((e) => e.id === id)!);
 }
 

@@ -79,7 +79,7 @@ export class RianView {
   crux: { q: string; docs: string; job: RiJob | null; step: "ask" | "see" | "work" | "done"; why: string | null } = { q: "", docs: "", job: null, step: "ask", why: null };
   mic: "" | "ask" | "on" | "work" = ""; heard: string[] = []; private sound: RjListening | null = null; private micEnd: ReturnType<typeof setTimeout> | null = null;
   private beside = new Map<string, RnBeside>(); private pack: RzIndex; private n = 0; private halt = false; private cruxPack: RiPack = riNewPack("crux_30");
-  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
+  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack, true); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
 
   // ---- the talk ----
   private fresh(kept: boolean): RhChat { let id: string; do { id = `chat-${++this.n}`; } while (Object.hasOwn(this.h.stores.chats, id)); return rhNew(id, this.h.me.id, this.h.day(), kept); }

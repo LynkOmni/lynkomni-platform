@@ -27,9 +27,9 @@ def files():
     for lang in LANGS:
         e = pack(lang)
         packs[lang] = [x for x in e if x["id"].split("-")[0] in ("help", "state") or x["id"].endswith(("pos", "-crm", "stat"))]
-        ix = Z.index(packs[lang])
+        ix = Z.index(packs[lang], True)
         matches += [[lang, q, Z.match(ix, q)] for q in ASKED.get(lang, []) + [x["qs"][0] for x in packs[lang]]]
-    en, empty = Z.index(packs["en"]), Z.index([])
+    en, empty = Z.index(packs["en"], True), Z.index([])
     shop = Z.index([{"id": "biz-hours", "qs": ["When are you open?", "What are your opening hours?"], "a": "08:00 to 18:00", "source": "the shop's page"}, {"id": "biz-rice", "qs": ["How much is rice?"], "a": "1,200 RWF a kg", "source": "the shop's prices"}])
     book = []
     steps = [Z.own_propose(book, "ama", "Do you deliver on Sunday?", " No, Monday to Saturday. ", "2026-12-25"), Z.own_propose(book, "ama", " ", "x", "2026-12-25"), Z.own_propose(book, "ama", "q" * 201, "x", "2026-12-25"),
