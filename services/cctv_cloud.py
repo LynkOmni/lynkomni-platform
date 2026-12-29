@@ -7,7 +7,7 @@ reference in the PII vault. No event carries a picture, a name, a plate, a face 
 accusation, and nothing here calls the police, opens a door or closes an alarm by itself."""
 import time
 
-from core import checks as CK
+from core import checks as CK, power as PW
 from core.cctv import REG
 from services.camera_cloud import CameraCloud
 from services.flow import REGISTER
@@ -79,9 +79,10 @@ class CctvCloud:
             raise ValueError("no site with that id at this business")
         return x
 
-    def heard(s, m, site, now=None):
-        """The recorder on the site said it is there; it does so every few minutes while it has a network."""
-        x = s._site(m, site); x["heard"] = int(time.time() if now is None else now)
+    def heard(s, m, site, now=None, power=None):
+        """The recorder on the site said it is there, with what its backup power says (core/power.py); it does so every few minutes while it
+        has a network."""
+        x = s._site(m, site); x["heard"] = int(time.time() if now is None else now); PW.keep(x, power)
         if x["quiet"]:
             x["quiet"] = False
 
@@ -277,7 +278,7 @@ class CctvCloud:
 
     # ---- the automations -----------------------------------------------------------------------------------------------------------------
     def handlers(s):
-        mine = {"cctv-alarm-call": s.alarm_call, "cctv-alarm-next": s.alarm_next, "cctv-camera-down": s.camera_down, "cctv-site-quiet": s.site_quiet,
+        mine = {"cctv-alarm-call": s.alarm_call, "cctv-alarm-next": s.alarm_next, "cctv-camera-down": s.camera_down, "cctv-site-quiet": s.site_quiet, "cctv-power-low": s.power_low,
                 "cctv-video-copy-lost": s.copy_lost, "cctv-request-due": s.request_due, "cctv-request-answered": s.request_answered,
                 "cctv-share-opened": s.share_told, "cctv-monitoring-ending": s.monitoring_ending, "cctv-software-back": s.software_back,
                 "cctv-day-summary": s.day_summary}
@@ -326,6 +327,13 @@ class CctvCloud:
                 x["quiet"] = True; n += 1
                 s._desk(m, "cctv_site_quiet", site, f"quiet:{site}:{x['heard']}", now, facts={"minutes": (now - x["heard"]) // 60}, record=site)
         return {"sites": n, "why": "a site has not been heard from; its cameras keep recording there by themselves, but nobody is called from here until it is back"} if n else None
+
+    def power_low(s, m, p, now):
+        n = 0
+        for site, x in s._mine(s.sites, m):
+            if PW.tell(x, now):
+                n += 1; s._desk(m, "site_power_low", site, f"power:{site}:{x['power']['t']}", now, facts={"minutes": x["power"]["minutes"]} if x["power"]["minutes"] is not None else None, record=site)
+        return {"sites": n, "why": "a site runs on its battery and it is nearly empty; when it is empty its cameras stop recording"} if n else None
 
     def copy_lost(s, m, p, now):
         """One message a day for a site, and the worst first: what has no copy left."""

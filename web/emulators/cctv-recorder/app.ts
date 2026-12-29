@@ -26,6 +26,7 @@ import { LiveMovingIn, type MvKind } from "../../../ts/src/cammove.js";
 import { CC_SOFT_WORDS, CC_WORDS, LiveConnect, SandboxCameraDoor } from "../../../ts/src/camconnect.js";
 import { cvBytesADay, cvDaysOnDisk, cvKeepDays, cvKeeperHealth, type CvKeeper } from "../../../ts/src/cctv.js";
 import { CCTV_RULES } from "../../../ts/src/cctv.generated.js";
+import { LivePower, pwWarn, pwWords } from "../../../ts/src/power.js";
 import { camSample } from "../../../ts/src/camsample.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -52,16 +53,16 @@ const now = (): number => Math.floor(Date.now() / 1000), me = (): string => GATE
 let W0 = camSample(""), CAMS = W0.cams, CAM = W0.cam, SITE = W0.site;
 const PATH = "/cctv/recorder", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (n: number): string => C.clock(n * 1000);
 const L: CvLook = { t, esc, icon: (id) => icon(id), clock };
-/** What the person typed and chose; battery: minutes left when the power is off. */
+/** What the person typed and chose. */
 const DOOR = new SandboxCameraDoor(), LINK = new LiveConnect(DOOR), WELL: CvKeeper = { used_bp: 4200, disk_ok: true, heat_tenths_c: 520, busy_bp: 3100, late_s: 0, lost_bp: 0, spare_quiet_s: 2, clock_ok: true };
 let KEEPER = WELL;
 const moving = (): LiveMovingIn => new LiveMovingIn(CAMS, () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), (id) => camName(id), () => ({ name: t("cv_j_pname"), address: t("cv_v_col"), place: t("cv_r_where"), cameras: t("cv_cameras") }));
 let MOVE = moving();
-const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", battery: 0, list: "cameras" as MvKind, paste: "", waiting: "", code: "", at: "", names: {} as Record<string, string> };
+const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", list: "cameras" as MvKind, paste: "", waiting: "", code: "", at: "", names: {} as Record<string, string> };
 function clear(): void { CLOUD.code = ""; CLOUD.last = ""; LINK.clear(); MOVE.report = null; F.paste = ""; F.waiting = ""; F.user = ""; F.secret = ""; F.name = ""; F.place = "public"; F.quality = "mid"; F.msg = ""; F.how = ""; F.field = ""; }
 /** One recorder at the shop and its spare. */
 function seed(): void {
-  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; MOVE = moving(); F.list = "cameras"; clear(); DOOR.why = null; DOOR.care = null; DOOR.soft = null; F.code = ""; F.at = ""; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.battery = 0; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
+  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; MOVE = moving(); F.list = "cameras"; clear(); DOOR.why = null; DOOR.care = null; DOOR.soft = null; F.code = ""; F.at = ""; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
   CAMS.addRecorder({ site: SITE, disk: 2_000_000_000_000, room: 8, spare: true }, "o1");
 }
 const mine = () => CAMS.recorders.filter((x) => x.site === SITE), cams = () => CAMS.cameras.filter((x) => x.site === SITE), camName = (id: string): string => F.names[id] ?? t(CAMS.camera(id)!.name);
@@ -72,10 +73,13 @@ const btn = (a: string, word: string, main = false): string => `<button class="$
 const error = (field: string): string => (F.msg && F.field === field ? noticeHtml(t, { level: "error", text: F.msg, field, how: F.how }) : "");
 const facts = (...l: string[]): string => l.filter(Boolean).map((x) => `<bdi>${esc(x)}</bdi>`).join(" · ");
 const choices = <K extends string>(name: string, now_: K, opts: readonly (readonly [K, string])[]): string => `<div class="acts" role="group" data-order="fixed" data-why="most_used">${opts.map(([v, w]) => `<button class="secondary" aria-pressed="${now_ === v}" data-act="${name}:${v}">${esc(t(w))}</button>`).join("")}</div>`;
+/** The made-up backup power of this site says something else; the panel plays it. */
+function cut(percent: number, minutes: number, ago = 0, source: "battery" | "mains" = "battery", worn = false): void { W0.power = new LivePower(now); W0.power.says(SITE, { t: now() + ago, source, percent, minutes, low: false, worn }); }
 function recordingView(): string {
   const all = cams(), on = all.filter((c) => !c.off && c.at.state !== "offline" && c.at.state !== "not_recording" && CAMS.records(c.id)).length, moved = all.filter((c) => c.home && c.recorder !== c.home).length;
-  return `<h2>${esc(t("cv_r_now"))}</h2><section class="card" aria-labelledby="r_a"><h3 id="r_a">${esc(on === all.length ? t("cv_r_all", { n: num(on) }) : t("cv_r_some", { n: num(on), m: num(all.length) }))}</h3>
-      <p>${esc(F.battery ? t("cv_r_battery", { n: num(F.battery) }) : t("cv_r_power"))}</p><p>${esc(t(S.online ? "cv_r_net" : "cv_r_nonet"))}</p><p>${esc(t(all.some((c) => CAMS.broken(c.id)) ? "cv_changed" : "cv_r_sealed"))}</p></section>
+  const warn = pwWarn(W0.power.of(SITE), t, num);
+  return `<h2>${esc(t("cv_r_now"))}</h2>${warn ? noticeHtml(t, { level: "warning", ...warn }) : ""}<section class="card" aria-labelledby="r_a"><h3 id="r_a">${esc(on === all.length ? t("cv_r_all", { n: num(on) }) : t("cv_r_some", { n: num(on), m: num(all.length) }))}</h3>
+      ${warn ? "" : `<p>${esc(pwWords(W0.power.of(SITE), t, num))}</p>`}<p>${esc(t(S.online ? "cv_r_net" : "cv_r_nonet"))}</p><p>${esc(t(all.some((c) => CAMS.broken(c.id)) ? "cv_changed" : "cv_r_sealed"))}</p></section>
     ${moved ? noticeHtml(t, { level: "info", text: t("cv_r_moved", { n: num(moved) }) }) : ""}
     ${careHtml()}${camGridHtml(L, all.map((c) => picture(c.id)), null)}
     <section class="card" aria-labelledby="r_c"><h3 id="r_c">${esc(t("cv_cameras"))}</h3>${all.map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${facts(c.off ? t("cv_r_off_now") : c.at.state !== "ok" ? cvBad(L, c.at.state, c.at.t) : !CAMS.records(c.id) ? t("cv_r_staff") : t("cv_live"), t(quality(c.kbps)))}</span></div>${!boss() ? "" : MOVE.waiting[c.id] ? btn(`join:${c.id}`, "cv_n_go", true) : btn(`off:${c.id}`, c.off ? "cv_r_on" : "cv_r_off")}</div>${passwordHtml(c.id)}${softwareHtml(c.id)}`).join("")}</section>`;
@@ -216,16 +220,16 @@ function act(a: string): void {
   if (k === "view") { clear(); F.done = ""; S.view = v; F.days = String(CAMS.site(SITE)!.keep_days); } else work(k, v); draw();
 }
 /** The sample recorders speak by themselves, as real ones do. */
-function alive(): boolean { if (S.ticks % 25 === 0) { for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); CAMS.watchRecorders(); } return live() !== SHOWN; }
+function alive(): boolean { if (S.ticks % 25 === 0) W0.power.still(); if (S.ticks % 25 === 0) { for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); CAMS.watchRecorders(); } return live() !== SHOWN; }
 let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "address_wrong", "address_typed", "video_only", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on", "weak_password", "password_line", "password_new", "password_refused", "password_unsure", "software_old", "software_file", "software_wrong", "software_refused", "software_quiet", "software_new", "list_checked", "list_wrong", "list_people", "list_added", "list_sign_in"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "battery_low", "power_quiet", "battery_worn", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "address_wrong", "address_typed", "video_only", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on", "weak_password", "password_line", "password_new", "password_refused", "password_unsure", "software_old", "software_file", "software_wrong", "software_refused", "software_quiet", "software_new", "list_checked", "list_wrong", "list_people", "list_added", "list_sign_in"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); CLOUD.on = false; CLOUD.region = "africa"; QUIET = ""; S.view = "recording"; const main_ = mine()[0]!;
       if ((REC_VIEWS as readonly string[]).includes(k)) act(`view:${k}`);
-      if (k === "one_stopped") act(`off:${CAM["till"]!}`); if (k === "on_battery") F.battery = 45;
+      if (k === "one_stopped") act(`off:${CAM["till"]!}`); if (k === "on_battery") cut(48, 45); if (k === "battery_low") cut(9, 6); if (k === "power_quiet") cut(100, 90, -400, "mains"); if (k === "battery_worn") cut(100, 90, 0, "mains", true);
       if (k === "spare_working") { QUIET = main_.id; main_.beat = now() - 120; CAMS.watchRecorders(); }
       const link = (): void => { act("find"); act("choose:f1"); F.user = "admin"; F.secret = "sample"; act("connect"); };
       if (k === "needs_care") KEEPER = { ...WELL, used_bp: 9200, heat_tenths_c: 910, spare_quiet_s: null };

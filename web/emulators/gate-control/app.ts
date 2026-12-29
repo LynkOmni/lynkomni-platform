@@ -4,6 +4,7 @@
  *  says are wrong. The emergency opening needs no PIN. The real engines are ts/src/gatelive.ts LiveGate, ts/src/gatewatchlive.ts
  *  LiveGateWatch and ts/src/gatespotslive.ts LiveGateSpots. A signal never closes an alert, and the barrier's own safety sensor always
  *  wins. Sample data only. */
+import { LivePower, pwWarn, pwWords } from "../../../ts/src/power.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -61,7 +62,7 @@ let SHIFT = 0;                                                     // the sample
 const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 const me = (): string => GATE.me()?.person ?? "";
 const LINE = (): string[] => ["g1", "m1", "o1"];                   // who is called, in this order
-let P = new LiveGate(PEOPLE, "sample", now), A = new LiveGateWatch(P, LINE), B = new LiveGateSpots(P), SITE = "", IN = "", OUT = "", BOTH = "", TICKET = "";
+let P = new LiveGate(PEOPLE, "sample", now), A = new LiveGateWatch(P, LINE), B = new LiveGateSpots(P), SITE = "", IN = "", OUT = "", BOTH = "", TICKET = "", POWER = new LivePower(now);
 /** The sample barriers answer a moment later; `busy`: the sample lane still has something in it. */
 let SOON: { lane: string; at: number; what: "opened" | "closed" }[] = [], busy = false;
 const PATH = "/gate/control", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
@@ -77,12 +78,15 @@ function seed(): void {
   TICKET = goIn("LK 204 A", 5.5); const ev = goIn("LK 317 B", 4); goIn("LK 588 C", 3);
   SHIFT = -2 * H; P.arrive(OUT, { plate: "LK 588 C" }); P.openDrawer(SITE, "g1", 5000); P.payHere(OUT, "cash", "g1", 500); const out = P.open(OUT, "g1"); if (out.id) { P.through(out.id, 1); P.dispute(out.id, "driver", t("ga_p_wrong_hint")); }
   B.addRow({ site: SITE, level: "1", row: "A", first: 1, count: 8, kind: "any", walk_m: 20 }, "m1"); B.addRow({ site: SITE, level: "2", row: "C", first: 1, count: 8, kind: "any", walk_m: 60 }, "m1"); B.addRow({ site: SITE, level: "1", row: "E", first: 1, count: 3, kind: "charging", walk_m: 15 }, "m1");
+  POWER = new LivePower(now); cut(100, 90, 0, "mains");
   B.bayRule(SITE, { back_s: 900, block_s: 1800, price: 200, most: 2000, gift_s: 0 }, "m1");
   const spot = (row: string, no: number): string => B.spots.find((s) => s.row === row && s.no === no)!.id;
   SHIFT = -4 * H; B.charger(spot("E", 1), "began", ev); SHIFT = -H; B.charger(spot("E", 1), "done"); SHIFT = -0.5 * H; B.charger(spot("E", 2), "began");
   SHIFT = 0; refresh();
   SHIFT = -150; for (const l of [IN, OUT, BOTH]) A.says(l, "ok"); A.help(OUT); SHIFT = -60; P.arrive(IN, { plate: "LK 900 Z" }); const s = P.open(IN); if (s.id) { P.through(s.id, 2); } A.look(); SHIFT = 0; for (const l of [IN, OUT, BOTH]) A.says(l, "ok");
 }
+/** The made-up backup power of the site. */
+function cut(percent: number, minutes: number, ago = 0, source: "battery" | "mains" = "battery"): void { POWER.says(SITE, { t: now() + ago, source, percent, minutes, low: false, worn: false }); }
 /** The sample spaces' sensors speak every few minutes, as real ones do. */
 function refresh(): void { for (const s of B.spots) if (s.kind === "any") B.seen(s.id, (s.row === "A" && s.no <= 5) || (s.row === "C" && s.no === 3), now(), s.row === "C" && s.no === 3 ? "LK 204 A" : undefined); const b = B.spots.find((s) => s.row === "E" && s.no === 3)!; B.seen(b.id, false, now()); }
 const laneName = (id: string): string => { const l = P.lane(id); return l ? t(l.dir === "in" ? "ga_lane_in" : "ga_lane_out", { n: l.name }) : ""; };
@@ -121,10 +125,10 @@ function urgentHtml(): string {
 }
 const says = (l: GtLane): { word: string; icon: string; tone: string } => (l.turn ? { word: t("ppl_counter_closed"), icon: "ui-close", tone: "stop" } : gvSign(P.sign(l.id), { due: P.waitingAt(l.id), urgent: !!l.urgent, dir: l.dir }, t, money));
 function nowView(): string {
-  const list = A.open(), left = P.spacesLeft(SITE);
-  return `<h2>${esc(t("ga_r_now"))}</h2>${list.length ? alertsHtml(list) : `<p class="sub">${esc(t("ga_r_calm"))}</p>`}
+  const list = A.open(), left = P.spacesLeft(SITE), warn = pwWarn(POWER.of(SITE), t, num);
+  return `<h2>${esc(t("ga_r_now"))}</h2>${warn ? noticeHtml(t, { level: "warning", ...warn }) : ""}${list.length ? alertsHtml(list) : `<p class="sub">${esc(t("ga_r_calm"))}</p>`}
     <section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("ga_lanes"))}${left === null ? "" : ` <span class="sub">${esc(t("ga_spaces", { n: num(left) }))}</span>`}</h3>${P.lanes.map((l) => { const s = says(l), n = list.filter((a) => a.lane === l.id).length;
-      return `<div class="row"><div><strong>${esc(laneName(l.id))}</strong><span class="lane ${s.tone}">${icon(s.icon)}<span>${esc(s.word)}</span></span></div>${n ? `<span class="tag">${esc(t("ga_r_alerts", { n: num(n) }))}</span>` : ""}${btn(`lane:${l.id}`, "ga_r_lane")}</div>`; }).join("")}</section><div class="acts">${urgentHtml()}</div>`;
+      return `<div class="row"><div><strong>${esc(laneName(l.id))}</strong><span class="lane ${s.tone}">${icon(s.icon)}<span>${esc(s.word)}</span></span></div>${n ? `<span class="tag">${esc(t("ga_r_alerts", { n: num(n) }))}</span>` : ""}${btn(`lane:${l.id}`, "ga_r_lane")}</div>`; }).join("")}</section>${warn ? "" : `<section class="card" aria-labelledby="c_pw"><h3 id="c_pw">${esc(t("pw_t"))}</h3><p>${esc(pwWords(POWER.of(SITE), t, num))}</p></section>`}<div class="acts">${urgentHtml()}</div>`;
 }
 const STEPS = ["ga_r_t_closed", "ga_r_t_empty", "ga_r_t_second", "ga_r_t_lights", "ga_r_t_open"] as const;
 function turnHtml(l: GtLane): string {
@@ -253,13 +257,13 @@ function act(a: string): void {
 function lanes(): boolean {
   const due = SOON.filter((x) => Date.now() >= x.at); SOON = SOON.filter((x) => !due.includes(x));
   for (const x of due) { A.says(x.lane, x.what); if (x.what === "closed") for (const p of P.passed) if (p.lane === x.lane && p.went === null) P.through(p.id, 1); }
-  if (S.ticks % 150 === 0) { for (const l of P.lanes) A.says(l.id, "ok"); refresh(); }
+  if (S.ticks % 150 === 0) { for (const l of P.lanes) A.says(l.id, "ok"); refresh(); POWER.still(); }
   A.look(); ring(); return live() !== SHOWN;
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "guard_view", "car_found", "car_not_found", "decide", "emergency_ask", "emergency", "locked_emergency"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "on_battery", "battery_low", "guard_view", "car_found", "car_not_found", "decide", "emergency_ask", "emergency", "locked_emergency"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "locked_emergency") { GATE.lockNow(); clear(); act("urgent:ask"); return; }
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); act(`lane:${OUT}`); draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
@@ -271,6 +275,7 @@ function panel(): void {
       if (["one_lane", "open_reason", "lane_shut", "shut_ask", "service_due", "emergency"].includes(k)) act(`lane:${IN}`);
       if (k === "open_reason") { act("ask:open"); act("open"); } if (k === "shut_ask" || k === "lane_shut") { act("ask:shut"); if (k === "lane_shut") F.note = t("ga_r_why_hint"); act("shut:1"); }
       if (k.startsWith("turn_")) { act(`lane:${BOTH}`); if (k === "turn_confirm" || k === "turn_lights") P.turnLane(BOTH, me() === "o1" ? "m1" : "o1"); else act("turn"); busy = k === "turn_full"; if (k !== "turn_empty") act("empty"); if (k === "turn_lights") act("confirm"); }
+      if (k === "on_battery") cut(48, 45); if (k === "battery_low") cut(9, 6);
       if (k === "service_due") A.lanes.get(IN)!.opens = 100_000;
       if (k === "car_found" || k === "car_not_found") { act("view:spaces"); F.ticket = k === "car_found" ? TICKET.slice(2) : "999"; act("find"); }
       if (k === "decide") { act("view:wrong"); act(`ask:${P.disputes[0]?.id ?? ""}`); act("settle:yes"); }

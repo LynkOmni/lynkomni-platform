@@ -1373,5 +1373,26 @@
    "tried"
   ],
   "topic": "technical"
+ },
+ "power": {
+  "rule": "The backup power of a site: what its own unit says, read only and never made up. A unit that says nothing for silent_s seconds is quiet, never fine. On battery it is told; nearly empty is told to the site's people once for each power cut. Used by LynkCCTV and LynkGate; the reader is services/backup_power.py. Working values.",
+  "sources": [
+   "mains",
+   "battery",
+   "solar",
+   "unknown"
+  ],
+  "states": [
+   "none",
+   "quiet",
+   "fine",
+   "worn",
+   "battery",
+   "low"
+  ],
+  "silent_s": 300,
+  "low_percent": 20,
+  "low_minutes": 15,
+  "minutes_max": 100000
  }
 }

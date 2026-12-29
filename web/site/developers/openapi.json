@@ -31181,6 +31181,12 @@
            "motion.hangar",
            "sentry.control_room",
            "trace.rider",
+           "station.attendant",
+           "station.delivery",
+           "station.till",
+           "station.price_sign",
+           "station.network",
+           "station.tanks",
            "gate.lane_booth",
            "gate.guard",
            "gate.kiosk",
@@ -31200,7 +31206,11 @@
            "cctv.wall",
            "cctv.viewer",
            "cctv.guard",
-           "cctv.camera"
+           "cctv.camera",
+           "station.pay_at_pump",
+           "station.charger",
+           "station.wash",
+           "exchange.rate_board"
           ]
          }
         },

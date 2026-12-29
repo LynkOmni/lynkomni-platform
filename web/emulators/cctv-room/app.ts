@@ -118,7 +118,7 @@ function act(a: string): void {
   D.act(a); draw();
 }
 /** The sample recorders speak by themselves, as real ones do. */
-function alive(): boolean { if (S.ticks % 25 === 0) for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); W0.own.tick(); W0.own.warn(); alarmRing(); return D.live() !== SHOWN; }
+function alive(): boolean { if (S.ticks % 25 === 0) W0.power.still(); if (S.ticks % 25 === 0) for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); W0.own.tick(); W0.own.warn(); alarmRing(); return D.live() !== SHOWN; }
 let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();

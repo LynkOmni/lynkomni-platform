@@ -1,0 +1,557 @@
+{
+ "cases": [
+  {
+   "reading": null,
+   "now": 1000,
+   "state": "none"
+  },
+  {
+   "reading": null,
+   "now": 1300,
+   "state": "none"
+  },
+  {
+   "reading": null,
+   "now": 1301,
+   "state": "none"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "fine"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "fine"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "now": 1000,
+   "state": "worn"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "now": 1300,
+   "state": "worn"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "solar",
+    "percent": 5,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "fine"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "solar",
+    "percent": 5,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "fine"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "solar",
+    "percent": 5,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 20,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "low"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 20,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "low"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 20,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 21,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 21,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 21,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": 15,
+    "low": false,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "low"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": 15,
+    "low": false,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "low"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": 15,
+    "low": false,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 90,
+    "minutes": 16,
+    "low": false,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 90,
+    "minutes": 16,
+    "low": false,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 90,
+    "minutes": 16,
+    "low": false,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": true,
+    "worn": false
+   },
+   "now": 1000,
+   "state": "low"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": true,
+    "worn": false
+   },
+   "now": 1300,
+   "state": "low"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": true,
+    "worn": false
+   },
+   "now": 1301,
+   "state": "quiet"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "now": 1000,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "now": 1300,
+   "state": "battery"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "now": 1301,
+   "state": "quiet"
+  }
+ ],
+ "refused": [
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "solar",
+    "percent": 5,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 20,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 21,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": null,
+    "minutes": 15,
+    "low": false,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 90,
+    "minutes": 16,
+    "low": false,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": true,
+    "worn": false
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "battery",
+    "percent": 80,
+    "minutes": null,
+    "low": false,
+    "worn": true
+   },
+   "why": null
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": 101,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": "reading"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": -1,
+    "low": false,
+    "worn": false
+   },
+   "why": "reading"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "wind",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": "reading"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": 20.5,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": "reading"
+  },
+  {
+   "reading": {
+    "t": null,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": false,
+    "worn": false
+   },
+   "why": "reading"
+  },
+  {
+   "reading": {
+    "t": 1000,
+    "source": "mains",
+    "percent": null,
+    "minutes": null,
+    "low": 1,
+    "worn": false
+   },
+   "why": "reading"
+  }
+ ]
+}

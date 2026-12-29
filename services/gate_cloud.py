@@ -8,7 +8,7 @@ No event carries a plate, a tag, a name, a code or a place, and nothing here eve
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import checks as CK
+from core import checks as CK, power as PW
 from core.gate import REG
 from services.flow import REGISTER
 from services.improvements import Table
@@ -63,14 +63,14 @@ class GateCloud:
         had = s.sites.get(site)
         if had is not None and had["m"] != m:
             raise ValueError("no site with that id")
-        s.sites.put(site, {"m": m, "desk": list(desk), "heard": had["heard"] if had else None, "quiet": had["quiet"] if had else False})
+        s.sites.put(site, {"m": m, "desk": list(desk), "heard": had["heard"] if had else None, "quiet": had["quiet"] if had else False, "power": had.get("power") if had else None, "power_told": had.get("power_told", False) if had else False})
 
-    def heard(s, m, site, now=None):
+    def heard(s, m, site, now=None, power=None):
         """The keeper on the site said it is there (it does so every few minutes while it has a network)."""
         x = s.sites[site]
         if x["m"] != m:
             raise ValueError("no site with that id")
-        x["heard"] = int(time.time() if now is None else now)
+        x["heard"] = int(time.time() if now is None else now); PW.keep(x, power)
         if x["quiet"]:
             x["quiet"] = False
 
@@ -319,7 +319,7 @@ class GateCloud:
         mine = {"gate-pass-sent": s.pass_sent, "gate-visitor-came": s.visitor_came, "gate-arriving-soon": s.arriving_told, "gate-please-check": s.please_check,
                 "gate-balance-low": s.balance_low, "gate-bill-ready": s.bill_ready, "gate-bill-reminder": s.bill_reminder, "gate-month-draft": s.month_draft,
                 "gate-dispute-steps": s.dispute_steps, "gate-dispute-waiting": s.dispute_waiting, "gate-permit-offered": s.permit_offered,
-                "gate-permit-ending": s.permit_ending, "gate-emergency-told": s.emergency_told, "gate-remote-told": s.remote_told, "gate-site-quiet": s.site_quiet,
+                "gate-permit-ending": s.permit_ending, "gate-emergency-told": s.emergency_told, "gate-remote-told": s.remote_told, "gate-site-quiet": s.site_quiet, "gate-power-low": s.power_low,
                 "gate-day-summary": s.day_summary}
         return {a: (lambda f, m, p, now, a=a, fn=fn: fn(m, p, int(now)) if s._plan(m, a) else None) for a, fn in mine.items()}
 
@@ -362,6 +362,15 @@ class GateCloud:
         if nobody:
             s._alert(m, "gate_bill_nobody", str(now // 3600), {"bills": nobody}, "gate-bill-reminder", now)
         return {"reminded": n, "nobody_to_tell": nobody, "why": "a charge is nearly due; the driver is always reminded before the site may add a late fee"} if n or nobody else None
+
+    def power_low(s, m, p, now):
+        out = []
+        for site, x in s.sites.items():
+            if x["m"] == m and PW.tell(x, now):
+                out.append(site)
+                for who in x["desk"]:
+                    s.p.notifier.notify("site_power_low", who, f"power:{site}:{x['power']['t']}", now, business=m, record=site, facts={"minutes": x["power"]["minutes"]} if x["power"]["minutes"] is not None else None)
+        return {"sites": len(out), "why": "a site runs on its battery and it is nearly empty; after that its gates stay as the site set them for a power cut"} if out else None
 
     def month_draft(s, m, p, now):
         out = []

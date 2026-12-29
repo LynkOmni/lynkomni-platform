@@ -6072,6 +6072,23 @@
    "implemented_by": "services/gate_cloud.py site_quiet"
   },
   {
+   "id": "gate-power-low",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "schedule:minutely",
+   "action": "Tell the site's people when a site runs on its battery and it is nearly empty, once for each power cut",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py power_low"
+  },
+  {
    "id": "gate-day-summary",
    "area": "Gates",
    "build_section": 9,
@@ -7043,6 +7060,23 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/cctv_cloud.py site_quiet"
+  },
+  {
+   "id": "cctv-power-low",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "plus",
+   "trigger": "schedule:minutely",
+   "action": "Tell the site's people when a site runs on its battery and it is nearly empty, once for each power cut",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py power_low"
   },
   {
    "id": "cctv-video-copy-lost",

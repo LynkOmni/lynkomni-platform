@@ -171,8 +171,6 @@
  "cv_r_store": "Storage",
  "cv_r_all": "All {n} cameras are recording.",
  "cv_r_some": "{n} of {m} cameras are recording.",
- "cv_r_power": "Power from the wall.",
- "cv_r_battery": "On battery. About {n} minutes are left.",
  "cv_r_net": "The internet works.",
  "cv_r_nonet": "No internet. Recording goes on here.",
  "cv_r_moved": "{n} cameras record on the spare recorder now. They come back by themselves.",

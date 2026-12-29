@@ -4780,6 +4780,26 @@
    "note": "LynkCCTV: a site has not been heard from; its cameras keep recording"
   },
   {
+   "id": "site_power_low",
+   "area": "devices",
+   "trigger": "SitePowerLow",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV and LynkGate: a site runs on its battery and it is nearly empty; once for each power cut"
+  },
+  {
    "id": "cctv_video_lost",
    "area": "devices",
    "trigger": "VideoCopyLost",
