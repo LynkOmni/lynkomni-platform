@@ -10,6 +10,7 @@ import type { EsServiceId } from "../../../ts/src/essential.js";
 import { EssentialView } from "../../../ts/src/essentialview.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
+import { Interpreter } from "../../../ts/src/interpret.js";
 import { NameHelpDesk } from "../../../ts/src/namehelpview.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { shortPrinted } from "../../../ts/src/shortpay.js";
@@ -74,7 +75,7 @@ declare const DATA: BuildData;
 const pack = (): CountryPack => DATA.packs[S.country] ?? DATA.packs[DATA.packOrder[0] ?? ""] as CountryPack;
 
 type Screen = "lock" | "home" | "sell" | "cart" | "pay" | "cash" | "momo" | "card" | "waiting" | "done" | "off" | "menu" | "sales" | "sale" | "count" | "shopqr"
-  | "pick" | "agent" | "agentdone" | "provider" | "code" | "credit" | "staff" | "door" | "reception" | "counter" | "namehelp";
+  | "pick" | "agent" | "agentdone" | "provider" | "code" | "credit" | "staff" | "door" | "reception" | "counter" | "namehelp" | "interpret";
 type Step = "number" | "amount" | "confirm";
 interface Req { id: string; service: string; amount: number; fee: number; commission: number; state: AgentState; ref: string }
 type Lang = string;   // a language code from design/fonts/scripts.v1.json, or one of TEST_LANGS
@@ -302,7 +303,7 @@ function clearKey(): void { if (S.screen === "provider") { pvType(null); return;
 function cancelKey(): void {
   if (PART.back()) { draw(); return; }
   const back: Partial<Record<Screen, Screen>> = { sell: "home", cart: "sell", pay: "cart", cash: "pay", momo: "pay", card: "pay", off: "pay", menu: "home", sales: "home", sale: "sales", count: "menu", shopqr: "menu",
-    pick: "home", agent: S.tileGroup ? "pick" : "home", agentdone: "home", provider: "home", code: "pick", credit: "home", door: "menu", reception: "menu", counter: "menu", namehelp: "menu" };
+    pick: "home", agent: S.tileGroup ? "pick" : "home", agentdone: "home", provider: "home", code: "pick", credit: "home", door: "menu", reception: "menu", counter: "menu", namehelp: "menu", interpret: "menu" };
   if (S.screen === "agent" && S.step !== "number") { S.step = S.step === "confirm" ? "amount" : "number"; S.input = S.step === "number" ? S.number : String(S.amount || ""); draw(); return; }
   if (S.screen === "provider" && pvView().step !== "home") { pvView().doAct("es:back"); draw(); return; }   // one step back inside the flow, then the tiles
   if (S.screen === "lock") { S.input = ""; draw(); return; }
@@ -396,6 +397,14 @@ function pvType(d: string | null): void {
   box.value = d === null ? box.value.slice(0, -1) : box.value + d; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus();
 }
 
+/** The counter interpreter (ts/src/interpret.ts; CONNECT UPDATE 71.9). The cloud's translation is played here: words that are already on this
+ *  device in both languages come back translated, anything else is said to be not translated well. */
+const langNow = (): string => (isTest() ? "en" : S.lang);
+const IP: Interpreter = new Interpreter({ t: (lang) => (!lang || lang === langNow() ? (k, v) => t(k, v ?? {}) : (k, v = {}) => (PACKS[lang]?.texts[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m))),
+  esc, icon: (id) => icon(id), lang: langNow, languages: () => Object.entries(PACKS).map(([code, p]) => ({ code, native: p.native, dir: p.dir })), online: () => S.online, now: Date.now, redraw: () => { if (S.screen === "interpret") draw(); },
+  money: (n, lang) => formatMoney(n, pack().currency, `${lang}-${pack().code}`), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2,
+  translate: (text, from, to) => { window.setTimeout(() => { const w = (l: string, k: string): string => PACKS[l]?.texts[k] ?? EN[k] ?? "", k = Object.keys(EN).find((x) => x.startsWith("ip_") && w(from, x).toLowerCase() === text.toLowerCase()); IP.heard(k ? w(to, k) : null); if (S.screen === "interpret") draw(); }, 900); } });
+
 /** A customer changes a name with help (services/name_help.py; blueprint 103.9). The cloud and the customer's own phone are played here: the
  *  sample phone shows the code 4MN 8RT, reads the new name and says yes a moment later. */
 let NH_WRONG = 0, NH_TIMER = 0;
@@ -453,7 +462,7 @@ function redeem(): void {
 // ---- the shell parts on the terminal (41 B): search, help, account menu, first-run language card, every screen's address ---------
 const SCREEN_PATH: Record<Screen, string> = { lock: "/", home: "/", sell: "/pos", cart: "/pos/basket", pay: "/pos/payment", cash: "/pos/payment", momo: "/pos/payment",
   card: "/pos/payment", waiting: "/pos/payment", off: "/pos/payment", done: "/pos/receipt", menu: "/business", sales: "/pos/sales", sale: "/pos/sales", count: "/pos/shifts",
-  shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", provider: "/essential", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter", namehelp: "/services" };
+  shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", provider: "/essential", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter", namehelp: "/services", interpret: "/services" };
 /** Back and Forward (NAVIGATION UPDATE 102): the payment's ways, a sale and the agent steps are steps of one address. */
 const STEP_OF: Partial<Record<Screen, true>> = { cash: true, momo: true, card: true, waiting: true, off: true, sale: true, agent: true, agentdone: true, code: true };
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
@@ -470,7 +479,7 @@ function entries(): Entry[] {
   return [
     { id: "new-sale", kind: "action", title: t("new_sale"), act: "newsale", keywords: [t("sell")] },
     go("sales", "sales", "report"), go("count", "count"), go("shopqr", "shop_qr"), go("menu", "menu", "setting"),
-    go("door", "ppl_door_title"), go("reception", "ppl_reception_title"), go("counter", "ppl_counter_title"), go("namehelp", "nh_title"),
+    go("door", "ppl_door_title"), go("reception", "ppl_reception_title"), go("counter", "ppl_counter_title"), go("namehelp", "nh_title"), go("interpret", "ip_title"),
     { id: "lowlit", kind: "setting", title: t("low_literacy"), act: "lowlit" },
     ...HANDHELD_TILES.map((k): Entry => ({ id: `tile-${k}`, kind: "action", title: t(`tile_${k}`), act: `tile:${k}` })),
     ...CATALOG.map((p): Entry => ({ id: p.id, kind: "product", title: p.name, subtitle: money(p.price), act: `add:${p.id}`, keywords: [p.barcode ?? ""] })),
@@ -616,6 +625,7 @@ function view(): string {
     case "staff": return staffScreen();
     // NEW UPDATE 4 (section 3): the door (LynkAttend), reception and counter (LynkQueue) on LynkPOS, offline like the till
     case "door": return `${top(t("ppl_door_title"))}${atDoor(PH.att, atLook(), SPEAK)}${wasThisYou(PH.att, atLook())}<p class="keyhint">${icon("ui-info")}${doorSamples(PH.att, t).map((x) => esc(x)).join("<br>")}</p>`;
+    case "interpret": return IP.facing ? IP.html() : `${top(t("ip_title"))}${IP.html()}`;   // turned to the customer, the whole screen is in their language
     case "namehelp": return `${top(t("nh_title"))}${NH.html()}`;
     case "reception": return `${top(t("ppl_reception_title"))}<div class="ph-wrap">${quReceptionView(PH.q, quLook())}</div>`;
     case "counter": return `${top(t("ppl_counter_title"))}<div class="ph-wrap">${quCounterView(PH.q, quLook())}</div>`;
@@ -628,6 +638,7 @@ function view(): string {
         <li><button data-act="go:door">${icon("product-attend")}<span>${esc(t("ppl_door_title"))} <span class="pn">LynkAttend</span></span>${icon("ui-chevron-right")}</button></li>
         <li><button data-act="go:reception">${icon("product-queue")}<span>${esc(t("ppl_reception_title"))} <span class="pn">LynkQueue</span></span>${icon("ui-chevron-right")}</button></li>
         <li><button data-act="go:counter">${icon("product-queue")}<span>${esc(t("ppl_counter_title"))} <span class="pn">LynkQueue</span></span>${icon("ui-chevron-right")}</button></li>
+        <li><button data-act="go:interpret">${icon("ui-globe")}${esc(t("ip_title"))}${icon("ui-chevron-right")}</button></li>
         <li><button data-act="go:namehelp">${icon("ui-user")}${esc(t("nh_title"))}${icon("ui-chevron-right")}</button></li>
         <li><button data-act="dsh:account">${icon("ui-user")}${esc(t("account_menu"))}${icon("ui-chevron-right")}</button></li>
         <li><button data-act="dsh:sync" data-wait>${icon(S.online ? "ui-sync" : "ui-offline")}${esc(t("sync"))}${icon("ui-chevron-right")}</button></li>
@@ -732,6 +743,7 @@ function settled(): void { if (PART.goesOn()) S.screen = "pay"; const x = PART.s
 function act(a: string): void {
   if (DSH.act(a)) return;
   if (a.startsWith("al:") && S.view !== "limited" && HELP_DESK.act(a, helpMe())) { draw(); return; }
+  if (S.screen === "interpret" && S.view !== "limited" && IP.act(a)) { draw(); return; }
   if (a.startsWith("nh:")) { NH.act(a.slice(3)); draw(); return; }
   if (a.startsWith("es:")) {  pvView().doAct(a); draw(); return; }
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
@@ -753,13 +765,13 @@ function act(a: string): void {
       case "handcash": if (S.req && mayHandOverCash(S.req.state)) { S.flash = t("done"); S.screen = "home"; } draw(); return;
       case "cust": S.selected = Math.max(0, Math.min(S.credit.length - 1, Number(v) || 0)); S.input = ""; draw(); return;
       case "lowlit": S.lowLiteracy = !S.lowLiteracy; DSH.pictures = S.lowLiteracy; draw(); return;
-      case "lock": PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); return;
-      case "gate": if (v === "lock") { emit("DeviceLocked", { device_id: DEVICE, after_s: 0, by_automation: false }, "device"); PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); } return;   // Lock beside the name on Home (owner, 2026-11-25)
+      case "lock": PART.shut(); IP.clear(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); return;
+      case "gate": if (v === "lock") { emit("DeviceLocked", { device_id: DEVICE, after_s: 0, by_automation: false }, "device"); PART.shut(); IP.clear(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); } return;   // Lock beside the name on Home (owner, 2026-11-25)
       case "cat": S.category = v; draw(); return;
       case "add": { const p = CATALOG.find((x) => x.id === v); if (p) { S.cart.add(p); if (CART.why) S.flash = PART.refused(); } draw(); if (S.flash) window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
       case "dec": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli - 1000); if (!S.cart.lines().length) S.screen = "sell"; draw(); return; }
-      case "go": if (v === "pay" && S.screen !== "pay" && !PART.ready()) { S.screen = "cart"; draw(); return; } PART.view = ""; if (v === "count") S.counted = false; S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter", "namehelp"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; NH.reset(); S.input = ""; S.note = ""; draw(); return;
+      case "go": if (v === "pay" && S.screen !== "pay" && !PART.ready()) { S.screen = "cart"; draw(); return; } PART.view = ""; if (v === "count") S.counted = false; S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter", "namehelp", "interpret"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; NH.reset(); IP.clear(); S.input = ""; S.note = ""; draw(); return;
       case "method": {
         const m = v as PaymentMethod; S.method = m; S.input = "";
         S.screen = !methodOk(m) ? "off" : m === "cash" ? "cash" : m === "card" ? "card" : "momo"; draw(); return;
@@ -833,7 +845,7 @@ function wire(): void {
     if (el && !(el as HTMLButtonElement).disabled) act(el.dataset["act"] ?? "");
   });
   $("#display").addEventListener("focusin", (ev) => { const b = ev.target as HTMLInputElement; if (b.closest?.(".es") && b.matches("input")) PV_BOX = b.id; });
-  $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["field"] === "al_text") { HELP_DESK.input(b.value); return; } if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } if (b.dataset["in"]?.startsWith("nh:")) { NH.input(b.dataset["in"].slice(3), b.value); return; } DSH.input(ev.target as HTMLInputElement); });
+  $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["field"] === "al_text") { HELP_DESK.input(b.value); return; } if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } if (b.dataset["in"]?.startsWith("ip:")) { IP.input(b.dataset["in"].slice(3), b.value); return; } if (b.dataset["in"]?.startsWith("nh:")) { NH.input(b.dataset["in"].slice(3), b.value); return; } DSH.input(ev.target as HTMLInputElement); });
   $("#display").addEventListener("change", (ev) => { const el = ev.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   $("#tapzone").addEventListener("click", tapCard);
@@ -876,7 +888,7 @@ function wire(): void {
   };
   addEventListener("resize", fit); fit();
   window.setInterval(tick, 350);
-  window.setInterval(drawStatus, 30000);
+  window.setInterval(() => { drawStatus(); if (IP.tick() && S.screen === "interpret") draw(); }, 30000);
 }
 
 wire(); draw(); startTrail(); drawLog();

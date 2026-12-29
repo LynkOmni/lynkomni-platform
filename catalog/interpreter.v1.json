@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "rule": "The counter interpreter (CONNECT UPDATE 71.6 and 71.9, section 7): a staff member and a customer who share no language talk through fixed sentences that every pack already carries in every interface language, so it works without the internet. Each side reads and answers in its own language; yes, no, a number or a choice comes back in the staff member's language. Typed words are translated only on LynkOmni's own servers, only online, are always marked as translated by a machine, and are never kept; an amount or a number is never changed by a translation. The screen says plainly that health, the law and contracts need a trained interpreter. Never on a payment, PIN, cash-count, void, refund, signature or fiscal screen. Everything is cleared at End, at Lock and after the quiet time; nothing said goes into an event.",
+ "typed_most": 200,
+ "quiet_seconds": 120,
+ "kept_turns": 6,
+ "replies": ["none", "yes_no", "number", "choice"],
+ "staff": [
+  {"id": "hello", "reply": "none"},
+  {"id": "looking", "reply": "none"},
+  {"id": "right_one", "reply": "yes_no"},
+  {"id": "how_many", "reply": "number"},
+  {"id": "total", "reply": "yes_no", "amount": true},
+  {"id": "how_pay", "reply": "choice", "choices": ["card", "cash"]},
+  {"id": "bag", "reply": "yes_no"},
+  {"id": "receipt", "reply": "yes_no"},
+  {"id": "allergy", "reply": "yes_no"},
+  {"id": "wait", "reply": "none"},
+  {"id": "none_left", "reply": "none"},
+  {"id": "show_receipt", "reply": "none"},
+  {"id": "show_id", "reply": "none"},
+  {"id": "follow", "reply": "none"},
+  {"id": "thanks", "reply": "none"}
+ ],
+ "customer": [
+  {"id": "price"},
+  {"id": "return"},
+  {"id": "allergy"},
+  {"id": "toilet"},
+  {"id": "write"},
+  {"id": "not_understood"},
+  {"id": "help"}
+ ]
+}

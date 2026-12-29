@@ -134,6 +134,11 @@ class TranslationLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act="go:namehelp"]'); check("name help code")
         for box, value, go, name in (("nhCode", "222222", "nh:code", "wrong code"), ("nhCode", "4MN8RT", "nh:code", "name"), ("nhName", "Ama Serwaa Mensah", "nh:ask", "asked")):
             pg.evaluate("([b, v, a]) => { const e = document.getElementById(b); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector(`[data-act='${a}']`).click(); }", [box, value, go]); check(f"name help {name}")
+        # The counter interpreter (71.9): choosing a language, a question, the customer's side in their own language, an answer
+        pg.click('.keypad [data-act="menu"]'); pg.click('[data-act="tile:settings"]'); pg.click('[data-act="go:interpret"]'); check("interpreter languages")
+        pg.locator('[data-act^="ip:lang:"]').first.click(); check("interpreter"); pg.click('[data-act="ip:say:how_many"]'); check("interpreter asked")
+        pg.click('[data-act="ip:turn"]'); check("interpreter customer"); pg.evaluate("() => { const e = document.getElementById('ipCount'); e.value = '3'; e.dispatchEvent(new Event('input', { bubbles: true })); }")
+        pg.click('[data-act="ip:answer:number"]'); pg.click('[data-act="ip:turn"]'); check("interpreter answered"); pg.click('[data-act="ip:end"]')
         pg.click('.keypad [data-act="menu"]'); pg.click('[data-act="tile:settings"]')
         pg.click('[data-act="go:count"]')
         for k in "5000":
