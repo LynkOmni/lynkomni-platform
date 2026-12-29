@@ -20,7 +20,10 @@ jobs:
       - name: the maker's own program (Apache 2.0)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libsndfile1
-          pip install omnilingual-asr --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-deps fairseq2n==0.6 --index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu   # the build for ordinary processors
+          pip install omnilingual-asr fairseq2==0.6 --extra-index-url https://download.pytorch.org/whl/cpu
+          python -c "import fairseq2n, torch; print('ready', torch.__version__)"
           pip show omnilingual-asr | grep -i "version\|licen"; df -h / | tail -1; free -g | head -2
       - name: real voices
         run: python tools/assist/omni_speech_try.py ${{ matrix.card }} "${{ matrix.ask }}"
