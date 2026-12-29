@@ -6632,15 +6632,15 @@
      "id": "hiring_tools",
      "leader": "Templates, search and sorting, notes, labels, ready messages, interview questions, kept people, referrals, agencies, files out",
      "lynkomni": "A named person decides every step; labels never say who a person is",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "ts/src/jobshire.ts and services/job_tools.py (ts/test/jobsdesk.test.ts, tests/test_job_tools.py)"
     },
     {
      "id": "video_interview",
      "leader": "Interviews by video",
      "lynkomni": "A room for the people invited, never recorded",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "ts/src/jobsvideo.ts and services/job_video.py (tests/test_job_video.py); real video waits for the partner"
     }
    ],
    "tasks_target": 20,

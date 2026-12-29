@@ -560,8 +560,8 @@
   "jobs-desk": {
    "first_tap": "[data-act=\"jd:new\"]",
    "root": "#screen",
-   "file_kb": 2300,
-   "file_kb_reason": "New in build section 8B (LynkJobs): the hiring team's pages on a phone, a tablet and a computer, with the same engines and shared parts as the person's page and their own 374 texts in all 51 language packs. A real app downloads one language at a time."
+   "file_kb": 2350,
+   "file_kb_reason": "New in build section 8B (LynkJobs): the hiring team's pages on a phone, a tablet and a computer, with the same engines and shared parts as the person's page their own texts in all 51 language packs, and since 29 December 2026 the team's own tools and interviews by video (claude/lynkomni-options-lynkjobs.md piece 4). A real app downloads one language at a time."
   },
   "jobs-person": {
    "first_tap": "[data-act^=\"jo:job:\"]",
