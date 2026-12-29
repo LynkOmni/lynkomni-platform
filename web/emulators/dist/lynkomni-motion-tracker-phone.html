@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-C5bXrLJsd3eMg7W1VlOeB/zf9099xyJVCCMGJ4r70gk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-N5yyT12hayQ1ab0tG/wKskMpPLt/puPY0Iv9fWKwgwc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Tracker App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a worker&#39;s phone used as a tracker with LynkMotion: the worker agrees first, the position is shared only during the shift and only with the owner and managers, sharing stops in one tap, the phone reports less often on a low battery, and positions made offline are kept and sent when a link exists.">
@@ -13573,7 +13573,7 @@ function act(a) {
 function panel() {
     $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting", "crash_asked", "crash_locked", "crash_called", "crash_waiting"], (k) => {
+    stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting", "crash_asked", "crash_called", "crash_waiting"], (k) => {
         if (k === "lock_screen" || k === "duress") {
             GATE.lockNow();
             draw();
@@ -13607,8 +13607,6 @@ function panel() {
             freshKnock(k.startsWith("crash_"));
             if (k.startsWith("crash_")) {
                 sampleKnock(k === "crash_called" || k === "crash_waiting" ? 61 : 0);
-                if (k === "crash_locked")
-                    GATE.lockNow();
             }
             if (k === "team_waiting")
                 sayOut("fine");

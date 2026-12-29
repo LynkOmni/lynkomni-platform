@@ -260,12 +260,12 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting", "crash_asked", "crash_locked", "crash_called", "crash_waiting"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting", "crash_asked", "crash_called", "crash_waiting"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); freshSos(); freshOut(k === "team_asked" ? 0 : k === "team_out" || k === "team_waiting" ? 900 : k === "team_due" ? 3700 : k === "team_late" ? 4400 : null); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift" && !k.startsWith("team_")) ON_SHIFT.add(who); S.moving = k !== "still"; KIT.access.location = k !== "device_off"; SCOPE = k === "only_open" ? "while_using" : k === "phone_refused" ? "none" : "always"; const was = S.battery = 80;
       S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
       S.asked = k.startsWith("safe_"); S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; const off = k === "safe_waiting" || k === "team_waiting" || k === "sos_waiting" || k === "crash_waiting"; if (off || !S.online) { S.online = !off; panel(); }
-      freshKnock(k.startsWith("crash_")); if (k.startsWith("crash_")) { sampleKnock(k === "crash_called" || k === "crash_waiting" ? 61 : 0); if (k === "crash_locked") GATE.lockNow(); }
+      freshKnock(k.startsWith("crash_")); if (k.startsWith("crash_")) { sampleKnock(k === "crash_called" || k === "crash_waiting" ? 61 : 0); }
       if (k === "team_waiting") sayOut("fine");
       if (k.startsWith("sos_")) { S.sos = "count"; S.sosAt = now(); if (k !== "sos_count") sendSos(false); if (k === "sos_has_it") DESK.hasIt(DESK.incidents[0]!.id, "m1"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
