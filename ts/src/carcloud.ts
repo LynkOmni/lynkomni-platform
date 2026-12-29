@@ -6,7 +6,7 @@ import type { ActOnce, AdHost } from "./actdesk.js";
 import type { BdAnswer, BdKeep } from "./bookcloud.js";
 import { CarCare } from "./carcare.js";
 import { LiveCars } from "./carlive.js";
-import type { CrAsk, CrBranch, CrCar, CrDriver, CrMeter, CrRate, CrRental, CrRes, CrRules, CrShop } from "./carlive.js";
+import type { CrAsk, CrBranch, CrCar, CrDriver, CrMeter, CrRate, CrRental, CrRes, CrReview, CrRules, CrShop } from "./carlive.js";
 import type { DkCall } from "./deskcloud.js";
 
 /** No vehicle is left for them: the business did not keep its word. */
@@ -55,17 +55,19 @@ export class CarDesk extends ActDesk<CcTold> {
   /** Rentals that are back and whose deposit is on the customer's card. */ onCard = new Set<string>();
   /** What is open on the bill comes out of the deposit; it counts once the partner said so. */
   async takeDeposit(rental: string): Promise<boolean> { try { const r = await this.door("deposit_take", { rental }); if (r.ok) this.onCard.delete(rental); else this.host.refused("deposit_take", r.why ?? ""); this.host.after(); return r.ok; } catch { this.host.refused("deposit_take", "offline"); return false; } }
+  /** The business answers what somebody wrote with their stars. */
+  async reply(rental: string, words: string): Promise<boolean> { try { const r = await this.door("review_reply", { rental, words }); if (r.ok) { const y = this.C.rentals.get(rental)?.review; if (y) y.reply = words; } else this.host.refused("review_reply", r.why ?? ""); this.host.after(); return r.ok; } catch { this.host.refused("review_reply", "offline"); return false; } }
   protected take(x: Record<string, unknown>): void {
     this.onCard = new Set(x["on_card"] as string[] | undefined); const C = this.C, by = <T extends { id: string }>(l: unknown): Map<string, T> => new Map((l as T[]).map((y) => [y.id, y])); C.branches = by<CrBranch>(x["branches"]); C.rates = new Map(Object.entries(x["rates"] as Record<string, CrRate>)); C.rules = x["rules"] as CrRules; C.shop = (x["shop"] as CrShop | undefined) ?? null; C.ages = new Map(Object.entries(x["ages"] as object)) as LiveCars["ages"];
     C.cars = new Map((x["cars"] as CcCar[]).map((c) => [c.id, { ...c, fitted: new Map(Object.entries(c.fitted)) }])); C.rentals = by<CrRental>(x["rentals"]); C.plan = new Map(Object.entries(x["plan"] as Record<string, string>)); this.W.known(x["tolls"] as string[]);
   }
 }
 
-export interface CdShop { business: string; name: string; handle: string; C: LiveCars; W: CarCare }
+export interface CdShop { business: string; name: string; handle: string; C: LiveCars; W: CarCare; /** Of five, from the people who had a vehicle; null: too few to say. */ stars: { n: number; tenths: number | null } }
 export interface CdLonger { pays: number; same: boolean; others: { id: string; name: string; kind: CrCar["kind"]; cls: number }[]; why?: string }
-interface CdLook { branches: CrBranch[]; rates: Record<string, CrRate>; rules: CrRules; ages: Record<string, number>; shop: CrShop | null; cars: CcCar[]; taken: (Pick<CrAsk, "cls" | "kind" | "out" | "back" | "from" | "to" | "needs" | "colour" | "countries"> & { state: CrRental["state"]; until: number; due: number; home: number | null; at: number | null; car: string | null })[] }
+interface CdLook { branches: CrBranch[]; rates: Record<string, CrRate>; rules: CrRules; ages: Record<string, number>; shop: CrShop | null; stars?: { n: number; tenths: number | null }; cars: CcCar[]; taken: (Pick<CrAsk, "cls" | "kind" | "out" | "back" | "from" | "to" | "needs" | "colour" | "countries"> & { state: CrRental["state"]; until: number; due: number; home: number | null; at: number | null; car: string | null })[] }
 /** The deposit on the customer's own card, by rental. */
-interface CdMine extends Pick<CrRental, "id" | "quote" | "state" | "until" | "made" | "due" | "accident" | "home" | "owed_back" | "keep" | "why" | "paid" | "back"> { card?: { ready: boolean; now: BdKeep["now"] }; ask: Omit<CrAsk, "drivers"> & { drivers: { n: string; age: number; licence: CrDriver["licence"]; checked: number | null }[] }; car: { id: string; name: string; plate: string } | null; out: { km: number; fuel: number; at: number } | null; in: { km: number; fuel: number; at: number } | null; used: CrRental["used"]; deposits: Omit<CrRental["deposits"][number], "ref">[]; told: CcTold | null; ready?: CrRental["ready"] | null; parts?: CdPart[] }
+interface CdMine extends Pick<CrRental, "id" | "quote" | "state" | "until" | "made" | "due" | "accident" | "home" | "owed_back" | "keep" | "why" | "paid" | "back"> { card?: { ready: boolean; now: BdKeep["now"] }; ask: Omit<CrAsk, "drivers"> & { drivers: { n: string; age: number; licence: CrDriver["licence"]; checked: number | null }[] }; car: { id: string; name: string; plate: string } | null; out: { km: number; fuel: number; at: number } | null; in: { km: number; fuel: number; at: number } | null; used: CrRental["used"]; deposits: Omit<CrRental["deposits"][number], "ref">[]; told: CcTold | null; ready?: CrRental["ready"] | null; parts?: CdPart[]; review?: CrReview | null }
 export interface CdPart { who: string; amount: number; paid: boolean }
 type CdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export class CarRide {
@@ -83,11 +85,11 @@ export class CarRide {
     C.rules = k.rules; C.shop = k.shop; C.branches = new Map(k.branches.map((y) => [y.id, y])); C.rates = new Map(Object.entries(k.rates)); C.ages = new Map(Object.entries(k.ages)) as LiveCars["ages"]; C.cars = new Map(k.cars.map((c) => [c.id, { ...c, name: c.model, plate: "", km: 0, litres: 0, electric: null, charge: 0, owner: null, busy: [], fitted: new Map(Object.entries(c.fitted)) }])); C.rentals = new Map(); C.plan = new Map();
     const none = { payer: "", source: "lynkbooking" as const, made: 0, used: [], deposits: [], paid: [], drive: [], accident: null, why: "", keep: null, group: null, owed_back: 0, back: [], in: null };
     k.taken.forEach(({ state, until, due, home, at, car, ...ask }, i) => { const id = `x${i + 1}`; C.rentals.set(id, { ...none, id, key: id, customer: "", ask: { ...ask, drivers: [] }, quote: null as never, state, until, due, home, car, out: at === null ? null : { at, km: 0, fuel: 0, photos: [] } }); });
-    for (const { told, car, ask, out, in: back, deposits, parts, ready, ...r } of b["orders"] as CdMine[]) {
+    for (const { told, car, ask, out, in: back, deposits, parts, ready, review, ...r } of b["orders"] as CdMine[]) {
       this.at.set(r.id, x.business); this.parts.set(r.id, parts ?? []); if (r.card) this.cards.set(r.id, r.card); if (told) this.told.set(r.id, told); else this.told.delete(r.id); if (car && C.cars.has(car.id)) Object.assign(C.cars.get(car.id)!, { name: car.name, plate: car.plate });
-      C.rentals.set(r.id, { ...none, ...r, key: r.id, customer: me, payer: me, ask: { ...ask, drivers: ask.drivers.map(({ n, ...d }) => ({ ...d, who: n ? `${me}-${n}` : me })) }, car: car?.id ?? null, out: out && { ...out, photos: [] }, in: back && { ...back, photos: [] }, deposits: deposits.map((d, i) => ({ ...d, ref: String(i) })), ...(ready ? { ready } : {}) });
+      C.rentals.set(r.id, { ...none, ...r, key: r.id, customer: me, payer: me, ask: { ...ask, drivers: ask.drivers.map(({ n, ...d }) => ({ ...d, who: n ? `${me}-${n}` : me })) }, car: car?.id ?? null, out: out && { ...out, photos: [] }, in: back && { ...back, photos: [] }, deposits: deposits.map((d, i) => ({ ...d, ref: String(i) })), ...(ready ? { ready } : {}), ...(review ? { review } : {}) });
     }
-    this.shops.set(x.business, { business: x.business, name: x.name ?? had?.name ?? "", handle: x.handle ?? had?.handle ?? "", C, W }); return true;
+    this.shops.set(x.business, { business: x.business, name: x.name ?? had?.name ?? "", handle: x.handle ?? had?.handle ?? "", C, W, stars: k.stars ?? { n: 0, tenths: null } }); return true;
   }
   /** Whose rental this is. */
   shop(order: string): string { return this.at.get(order) ?? ""; }
