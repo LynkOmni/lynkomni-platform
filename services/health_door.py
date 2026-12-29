@@ -80,6 +80,8 @@ class HealthDoor:
             "mine": (own, {}, lambda d, t, x: h().mine(d["place"], now=t)),
             "my_looks": (own, {}, lambda d, t, x: h().looks(d["place"], now=t)),
             "my_ask": (own, {"place": str, "by": str, "at": int}, lambda d, t, x: h().ask_why(d["place"], x["place"], x["by"], x["at"], now=t)),
+            "my_all": (own, {}, lambda d, t, x: h().my_all(d["place"], now=t)),
+            "my_find": (own, {"name": str}, lambda d, t, x: h().find_place(d["place"], x["name"], now=t)),
             "my_cover": (own, {}, lambda d, t, x: h().my_cover(d["place"], now=t)),
             "my_look": (own, {"place": str, "claim": str}, lambda d, t, x: h().ask_look(d["place"], x["place"], x["claim"], now=t)),
             "my_shares": (own, {}, lambda d, t, x: h().shares(d["place"], now=t)),

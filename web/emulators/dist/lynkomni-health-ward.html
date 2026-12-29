@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-tl3dKFRq5j8TXJi7MVH8cEWs1cMH1rbkJe72qtlWBUw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FxVzCos9QEff/NBrIqie7oGC/6wglIG4r88BnVpJMUE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ward on LynkTab</title>
 <meta name="description" content="Interactive emulator of a hospital ward's tablet: beds, medicine rounds with the wristband read first, signs that are due, shift handover and leaving.">
@@ -10235,12 +10235,20 @@ class LiveMed {
             return mcNo("reason");
         return { ok: true, id: this.put(by, p, "note", { text, topic: o.topic ?? null, fixes: o.fixes ?? null, why: o.why ?? null }).id };
     }
+    problem(by, p, what, topic) { if (!this.can(by, "note"))
+        return mcNo("role"); const w = what.trim(); if (!w)
+        return mcNo("empty"); const old = this.problems(p).find((x) => x.over === null && x.what.toLowerCase() === w.toLowerCase()); return { ok: true, id: old?.id ?? this.put(by, p, "problem", { what: w, topic: topic ?? null }).id }; }
+    problemOver(by, id) { if (!this.can(by, "note"))
+        return mcNo("role"); const o = this.all().find((x) => x.id === id && x.kind === "problem"); if (!o || this.problems(o.p).find((x) => x.id === id)?.over !== null)
+        return mcNo("unknown"); this.put(by, o.p, "problem_over", { id }); return { ok: true }; }
+    problems(p) { const end = new Map(this.of(p, "problem_over").map((o) => [mcS(o.d.id), o.at])); return this.of(p, "problem").map((o) => ({ id: o.id, what: mcS(o.d.what), by: o.by, since: o.at, over: end.get(o.id) ?? null, locked: HEALTH_REG.locked_topics.includes(mcS(o.d.topic)) })); }
+    notes(p) { const l = this.of(p, "note"), old = new Set(l.map((o) => o.d.fixes).filter(Boolean)); return l.filter((o) => !old.has(o.id)).map((o) => ({ id: o.id, text: mcS(o.d.text), by: o.by, at: o.at })); }
     seen(by, p) { if (!this.can(by, "note"))
         return mcNo("role"); this.put(by, p, "seen", {}); return { ok: true }; }
     order(by, p, test) { if (!this.can(by, "order"))
         return mcNo("role"); return { ok: true, id: this.put(by, p, "order", { test }).id }; }
     danger(test, value) { const l = this.opt.limits?.[test]; return !!l && ((l.low !== undefined && value < l.low) || (l.high !== undefined && value > l.high)); }
-    result(by, order, value) {
+    result(by, order, value, t) {
         if (!this.can(by, "result"))
             return mcNo("role");
         const o = this.all().find((x) => x.id === order && x.kind === "order");
@@ -10249,7 +10257,8 @@ class LiveMed {
         if (!Number.isSafeInteger(value))
             return mcNo("whole_number");
         const critical = this.danger(mcS(o.d.test), value);
-        this.put(by, o.p, "result", { order, value, critical });
+        t ??= this.opt.tests?.find((x) => x.id === o.d.test);
+        this.put(by, o.p, "result", { order, value, critical, ...(t ? { unit: t.unit, places: t.places, usual: [t.usual.low, t.usual.high] } : {}) });
         return { ok: true, critical };
     }
     confirm(by, order) { if (!this.can(by, "confirm"))
@@ -10259,12 +10268,14 @@ class LiveMed {
         const m = new Map();
         for (const o of p === undefined ? this.all() : this.of(p)) {
             if (o.kind === "order")
-                m.set(o.id, { id: o.id, p: o.p, test: mcS(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null, steps: [] });
+                m.set(o.id, { id: o.id, p: o.p, test: mcS(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null, steps: [], range: null });
             const x = m.get(mcS(o.d.order));
             if (!x)
                 continue;
             if (o.kind === "result") {
                 x.result = mcN(o.d.value);
+                const u = o.d.usual;
+                x.range = u ? { unit: mcS(o.d.unit), places: mcN(o.d.places), low: u[0], high: u[1] } : null;
                 x.critical = o.d.critical === true;
                 x.released = o.at;
                 x.confirmed = null;
@@ -10599,7 +10610,7 @@ class LiveMed {
                 on = false;
         } return on; }
     forPlace(p, place) { if (!this.shared(p, place))
-        return mcNo("not_shared"); return { ok: true, ops: this.of(p).filter((o) => o.kind !== "look" && !(o.kind === "note" && HEALTH_REG.locked_topics.includes(mcS(o.d.topic)))) }; }
+        return mcNo("not_shared"); return { ok: true, ops: this.of(p).filter((o) => o.kind !== "look" && !((o.kind === "note" || o.kind === "problem") && HEALTH_REG.locked_topics.includes(mcS(o.d.topic)))) }; }
     card(p) { const f = (k) => encodeURIComponent(this.field(p, k).value ?? ""); return [HEALTH_REG.rights.card_starts_with, f("blood_group"), this.allergies(p).map(encodeURIComponent).join(","), f("conditions"), [...new Set(this.rx(p).map((r) => r.item))].map(encodeURIComponent).join(","), f("contact")].join("|"); }
     static readCard(s) {
         const x = s.trim().split("\n").at(-1).split("|"); // plain words for anybody come first, the reader's line last if (x[0] !== HEALTH_REG.rights.card_starts_with || x.length !== 6) return mcNo("not_a_card");

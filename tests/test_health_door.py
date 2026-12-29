@@ -370,6 +370,34 @@ class Door(Case):
         self.h.db.execute("update hc_orgs set yes='[]' where org='ins'")
         self.assertEqual(self.ask(k, "my_cover")[1]["ok"]["covers"][0]["state"], None, "an insurer that is not connected: nothing is said")
 
+    def test_everything_for_the_phone_comes_in_one_answer_with_names(self):
+        k = self.phone()
+        self.h.link("acc-ann", self.h.person_code(self.place, "rex", self.ann))
+        self.h.title(self.place, "North Clinic")
+        t, order = self.now // 60, "t1:910"
+        for n, kind, d in ((910, "order", {"test": "glucose"}), (911, "result", {"order": order, "value": 112, "critical": False, "unit": "mg/dL", "places": 0, "usual": [70, 100]}), (912, "problem", {"what": "Asthma", "topic": None})):
+            self.h._add(self.place, {"id": f"t1:{n}", "at": t, "by": "lab" if kind == "result" else "ama", "p": self.ann, "kind": kind, "d": d})
+        ref, day = self.a.ref(self.place, self.ann), 86400
+        self.a.fact(self.place, "BookingMade", "b1", self.now, who=ref, at=self.now + 3 * day, important=False)
+        self.a.fact(self.place, "BookingMade", "b2", self.now, who=self.a.ref(self.place, self.ben), at=self.now + 2 * day, important=False)
+        a = self.ask(k, "my_all")[1]["ok"]
+        self.assertEqual(a["coming"], [{"place": self.place, "at": self.now + 3 * day}], "somebody else's visit is never shown")
+        self.assertEqual((a["names"], a["people"][f"{self.place}|ama"]["role"]), ({self.place: "North Clinic"}, "doctor"))
+        self.assertEqual([e["d"]["usual"] for e in a["records"][0]["entries"] if e["kind"] == "result"], [[70, 100]], "the range is the laboratory's own")
+        self.assertIn("problem", {e["kind"] for e in a["records"][0]["entries"]})
+        self.assertEqual(set(a), {"records", "looks", "shares", "cover", "coming", "names", "people"})
+        self.assertEqual(self.ask(self.open(), "my_all")[1]["why"], "device")
+
+    def test_a_person_finds_a_place_by_its_name_only(self):
+        k = self.phone()
+        lake = self.h.open_place("m-lake", "RW")
+        self.h.title(self.place, "Clinique Élise"), self.h.title(lake, "Clinique du Lac")
+        find = lambda x: self.ask(k, "my_find", name=x)[1]
+        self.assertEqual(find("clinique lac")["ok"], [], "a place with no working tablet is not found")
+        self.open()
+        self.assertEqual(find("elise")["ok"], [{"place": self.place, "name": "Clinique Élise", "country": "RW"}])
+        self.assertEqual((find("el")["why"], find("  ")["why"], find("lise")["ok"]), ("name", "name", []))
+
     def test_guessing_a_persons_code_has_an_end(self):
         k = self.phone()
         self.assertEqual([self.ask(k, "my_link", code="A" * 10, guardian=False)[1]["why"] for _ in range(6)], ["unknown"] * 5 + ["wait"])

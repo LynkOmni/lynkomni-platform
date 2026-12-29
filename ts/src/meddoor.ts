@@ -109,6 +109,9 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
 }
 
 export interface MedMyRecord { place: string; p: string; entries: MedOp[] }
+/** Everything the person's phone shows, asked for once. */
+export interface MedMyAll { records: MedMyRecord[]; looks: MedMyLook[]; shares: { place: string; until: number; topics: string[] }[]; cover: MedMyCover; coming: { place: string; at: number }[]; names: Record<string, string>; people: Record<string, { name: string | null; role: string | null }> }
+export interface MedFound { place: string; name: string; country: string }
 /** The person's own cover: state null means that the insurer is not connected now. */
 export interface MedMyCoverOne { insurer: string; member: string; state: MedCoverState | null; paid_to: number | null; left_cents: number | null }
 export interface MedMyClaim { place: string; insurer: string; id: string; code: string; day: number; cents: number; state: string; pays: number | null; why: string | null; name: string | null; asked: boolean }
@@ -118,6 +121,9 @@ export interface MedMyLook { place: string; by: string; at: number; what: "recor
 export class MedMyDoor extends MedDoorBase {
   constructor(private readonly session: () => string, key: MedDoorKey, wire: MedDoorWire, now: () => number, ended?: () => void) { super(key, wire, now, ended); }
   protected async greet(ts: number, nonce: string) { const session = this.session(); return { what: "my", body: { session, key: this.key.pub, ts, nonce, sig: await this.key.sign(medDoorText({ what: "my", session_tail: session.slice(-8), ts, nonce })) } }; }
+  all() { return this.ask<MedMyAll>("my_all"); }
+  /** Health places by their name, to let one read. */
+  find(name: string) { return this.ask<MedFound[]>("my_find", { name }); }
   mine() { return this.ask<MedMyRecord[]>("mine"); }
   looks() { return this.ask<MedMyLook[]>("my_looks"); }
   /** Why did this person look? It goes to the privacy lead of that place. */

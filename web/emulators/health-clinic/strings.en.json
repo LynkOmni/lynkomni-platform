@@ -256,5 +256,8 @@
  "hd_staff": "Staff",
  "hd_kiosk": "Check In",
  "hd_name": "Name",
- "hd_sure": "This device gets nothing more at once. What it wrote stays."
+ "hd_sure": "This device gets nothing more at once. What it wrote stays.",
+ "hc_since": "Since {day}",
+ "hc_ill_over": "It is over",
+ "hc_ill_hint": "Asthma"
 }

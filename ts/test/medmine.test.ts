@@ -1,7 +1,7 @@
 /** My health on the person's own phone (ts/src/medmine.ts). */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LiveMedMine, MedSandMine } from "../src/medmine.js";
+import { LiveMedMine, MedSandMine, medUsual } from "../src/medmine.js";
 import type { MedOp } from "../src/medcare.js";
 
 const T = 1_800_000_000, DAY = 86_400, op = (n: number, kind: string, d: Record<string, unknown>): MedOp => ({ id: `d1:${n}`, at: Math.floor(T / 60) - 100 + n, by: "ama", p: "P1", kind, d }) as MedOp;
@@ -36,4 +36,16 @@ test("the cover is the cloud's own; a claim is looked at again once, and never s
   L.lookAgain("north", "K-3"); sand.sure.claims[2]!.state = "appealed"; await L.round(); assert.deepEqual([L.looksAgain("north", "K-3"), L.cover().claims[2]!.state], [null, "appealed"], "the clinic was quicker");
   L.lookAgain("north", "K-4"); sand.no.set("K-4", "not_connected"); await L.round(); assert.equal(L.looksAgain("north", "K-4"), "no");
   const { cover: _c, ...old } = L.keep(); assert.deepEqual(new LiveMedMine(sand, () => true, () => T, old as never).cover().claims, [], "a copy from an earlier version");
+});
+test("visits, notes, illnesses and results come together from every place, with the laboratory's own range", async () => {
+  const { sand, L, net } = phone(), R = { unit: "mg/dL", places: 0, usual: [70, 100] }; sand.names = { north: "North Clinic", lake: "Lake Hospital" }; sand.people = { "north|ama": { name: "Ama", role: "doctor" } }; sand.next = [{ place: "north", at: T + DAY }];
+  sand.records = [{ place: "north", p: "P1", entries: [op(1, "arrived", {}), op(2, "note", { text: "Cough", topic: null, fixes: null, why: null }), op(3, "note", { text: "Cough, three days", topic: null, fixes: "d1:2", why: "x" }), op(4, "order", { test: "glucose" }), op(5, "result", { order: "d1:4", value: 112, critical: false, ...R }), op(6, "problem", { what: "Asthma", topic: null }), op(7, "rx", { item: "Paracetamol", qty: 20, warned: [], reason: null, how: "1 a day" })] },
+    { place: "lake", p: "Q", entries: [{ ...op(1, "order", { test: "glucose" }), p: "Q", at: 100 }, { ...op(2, "result", { order: "d1:1", value: 92, critical: false, ...R }), p: "Q", at: 200 }] }]; await L.round();
+  const [v, old] = L.visits(); assert.deepEqual([v!.notes, v!.people, v!.medicines.length, v!.tests.length, old!.place], [[{ text: "Cough, three days", by: "Ama" }], [{ name: "Ama", role: "doctor" }], 1, 1, "lake"]);
+  assert.deepEqual(L.overTime(L.tests()[0]!).map((x) => x.value), [92, 112], "both places, the oldest first"); assert.deepEqual([medUsual(L.tests()[0]!), medUsual(L.tests()[1]!), medUsual({ value: 5, range: null })], ["above", "inside", null]); assert.deepEqual(L.problems().map((x) => [x.what, x.over]), [["Asthma", null]]);
+  assert.equal(L.coming().length, 1); net.t += 2 * DAY; assert.equal(L.coming().length, 0, "a visit that has passed is no coming visit"); assert.deepEqual([L.nameOf("north"), L.nameOf("x")], ["North Clinic", null]);
+});
+test("a place is found by the beginning of its words, never without the internet, and never one that is already the person's own", async () => {
+  const { sand, L, net } = phone(); sand.names = { north: "North Clinic", hill: "Clinique Élise" }; await L.round(); assert.deepEqual(await L.find("elise cli"), { ok: true, places: [{ place: "hill", name: "Clinique Élise", country: "" }] }); assert.deepEqual(await L.find("north"), { ok: true, places: [] }, "their own already"); assert.deepEqual(await L.find("el"), { ok: false, why: "name" });
+  L.share("hill", net.t + DAY); await L.round(); assert.equal(L.nameOf("hill"), "Clinique Élise"); net.on = false; assert.deepEqual(await L.find("clinique"), { ok: false, why: "offline" });
 });

@@ -108,6 +108,8 @@
    ],
    "part": "notes"
   },
+    "problem": {"act": ["note"], "part": "notes"},
+    "problem_over": {"act": ["note"], "part": "notes"},
   "order": {
    "act": [
     "order"
@@ -646,7 +648,7 @@
    "parted",
    "parted_seen"
   ],
-  "dangerous_result_waits_for_a_person": true,
+  "dangerous_result_waits_for_a_person": true, "find_letters": 3, "find_most": 8,
   "code_minutes": 30
  },
  "emergency": {

@@ -1061,7 +1061,13 @@ class HealthScreens(unittest.TestCase):
         self.assertRegex(pg.inner_text(".bigcode"), r"^([2-9A-HJ-NP-Z]{4} ){3}[2-9A-HJ-NP-Z]{4}$")
         self.tap(pg, "view:records"); self.tap(pg, "view:card")
         self.assertEqual(pg.locator(".bigcode").count(), 0)                              # shown once and kept nowhere
-        self.tap(pg, "view:sharing"); self.tap(pg, "view:looks"); self.tap(pg, "ask"); has(w["mh_asked"])
+        self.tap(pg, "view:records"); self.assertIn(w["mh_ill_hint"], text())
+        pg.locator('#screen [data-act^="test:"]').first.click()                          # one test over time, from two places, in words too
+        self.assertIn("108", pg.locator(".mline").get_attribute("aria-label")); self.assertIn(w["mh_above"], text())
+        self.tap(pg, "view:visits"); self.assertIn(w["mh_vi_next"], text())
+        pg.locator('#screen [data-act^="visit:"]').first.click(); has(w["mh_back"])
+        self.tap(pg, "view:sharing"); pg.fill("#f_find", "la"); self.tap(pg, "find"); has(w["mh_find_short"])
+        self.tap(pg, "view:looks"); self.tap(pg, "ask"); has(w["mh_asked"])
         pg.click('#stateButtons [data-state="waits_to_go"]')
         has(w["mh_waits"])
         self.assertNotIn(w["mh_shared"].split("} ")[1].split(" {")[0], text())           # offline nobody is told that it is shared
@@ -1072,12 +1078,21 @@ class HealthScreens(unittest.TestCase):
         self.assertEqual(pg.locator('#screen [data-act="share:lake"]').count(), 1)
         self.assertEqual(self.errors, [])
 
+    def test_a_place_is_found_by_its_name_and_may_read_from_then_on(self):
+        w, pg = words("health-my"), self.page("health-my")
+        has = lambda x: pg.wait_for_function("(x) => document.querySelector('#screen').innerText.includes(x)", arg=x, timeout=9000)
+        self.tap(pg, "view:sharing"); self.assertEqual(pg.locator('#screen [data-act^="share:"]').count(), 0)
+        pg.fill("#f_find", "zzz"); self.tap(pg, "find"); has(w["mh_find_none"])
+        pg.fill("#f_find", "lake"); self.tap(pg, "find"); has(w["mh_p_lake"]); self.tap(pg, "share:lake"); has(w["mh_shared"].split("} ")[1].split(" {")[0])
+        pg.click('#stateButtons [data-state="visit"]'); has(w["mh_note_sample"]); has(w["mh_pulse"])
+        self.assertEqual(self.errors, [])
+
     def test_my_health_is_the_persons_own(self):
         w, pg = words("health-my"), self.page("health-my")
         self.tap(pg, "view:card")
         self.assertEqual(pg.locator("#screen svg").count() > 0, True)
         self.assertIn(w["mh_card_note"], pg.inner_text("#screen"))
-        self.tap(pg, "view:sharing")
+        self.tap(pg, "view:sharing"); pg.fill("#f_find", "lake"); self.tap(pg, "find")
         give = pg.locator('#screen [data-act^="share:"]').first
         place = give.get_attribute("data-act").split(":")[1]
         give.click()

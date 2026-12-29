@@ -53,13 +53,13 @@ export class MedLog {
 }
 
 export interface MedBatch { batch: string; item: string; expiry: number; left: number; hold: string | null }
-export interface MedOrder { id: string; p: string; test: string; by: string; at: number; result: number | null; critical: boolean; released: number | null; confirmed: { by: string; at: number } | null; steps: AlertStep[] }
+export interface MedOrder { id: string; p: string; test: string; by: string; at: number; result: number | null; critical: boolean; released: number | null; confirmed: { by: string; at: number } | null; steps: AlertStep[]; range: { unit: string; places: number; low: number; high: number } | null }
 export interface MedRx { id: string; p: string; item: string; qty: number; by: string; at: number; warned: string[]; reason: string | null; how: string | null; given: { batch: string; qty: number; at: number; by: string; second: string | null }[]; days: number | null; left: number; asked: { id: string; by: string; why: string; at: number } | null; stopped: string | null; ready: number | null; door: number | null; handed: number | null }
 /** The parts a country's health lawyer must say yes to, and that country's confirmed answers (catalog/health-countries.v1.json, core/health_rules.py
  *  law). null is a practice place: every part is there, on invented people only. A missing answer is never a yes. */
 export type MedLawPart = (typeof HEALTH_REG.law)[number];
 export type MedLaw = Readonly<Record<string, boolean | number>> | null;
-export interface MedOptions { law?: () => MedLaw; list?: MedList; limits?: MedLimits; danger?: (signs: Record<string, number>) => MedColour | null }
+export interface MedOptions { law?: () => MedLaw; list?: MedList; limits?: MedLimits; tests?: readonly { id: string; unit: string; places: number; usual: { low: number; high: number } }[]; danger?: (signs: Record<string, number>) => MedColour | null }
 
 export class LiveMed {
   readonly log: MedLog;
@@ -198,28 +198,35 @@ export class LiveMed {
     if (o.fixes && !o.why?.trim()) return mcNo("reason");
     return { ok: true, id: this.put(by, p, "note", { text, topic: o.topic ?? null, fixes: o.fixes ?? null, why: o.why ?? null }).id };
   }
+  /** A long illness, in the clinician's own words, until somebody writes that it is over. Extra-locked topics stay locked here too. */
+  problem(by: string, p: string, what: string, topic?: string): MedR<{ id: string }> { if (!this.can(by, "note")) return mcNo("role"); const w = what.trim(); if (!w) return mcNo("empty"); const old = this.problems(p).find((x) => x.over === null && x.what.toLowerCase() === w.toLowerCase()); return { ok: true, id: old?.id ?? this.put(by, p, "problem", { what: w, topic: topic ?? null }).id }; }
+  problemOver(by: string, id: string): MedR { if (!this.can(by, "note")) return mcNo("role"); const o = this.all().find((x) => x.id === id && x.kind === "problem"); if (!o || this.problems(o.p).find((x) => x.id === id)?.over !== null) return mcNo("unknown"); this.put(by, o.p, "problem_over", { id }); return { ok: true }; }
+  problems(p: string): { id: string; what: string; by: string; since: number; over: number | null; locked: boolean }[] { const end = new Map(this.of(p, "problem_over").map((o) => [mcS(o.d.id), o.at])); return this.of(p, "problem").map((o) => ({ id: o.id, what: mcS(o.d.what), by: o.by, since: o.at, over: end.get(o.id) ?? null, locked: (HEALTH_REG.locked_topics as readonly string[]).includes(mcS(o.d.topic)) })); }
+  /** Every note as it reads today: a corrected one shows its newest words. */
+  notes(p: string): { id: string; text: string; by: string; at: number }[] { const l = this.of(p, "note"), old = new Set(l.map((o) => o.d.fixes).filter(Boolean)); return l.filter((o) => !old.has(o.id)).map((o) => ({ id: o.id, text: mcS(o.d.text), by: o.by, at: o.at })); }
   seen(by: string, p: string): MedR { if (!this.can(by, "note")) return mcNo("role"); this.put(by, p, "seen", {}); return { ok: true }; }
 
   // ---- tests: every one is followed until somebody closes it
   order(by: string, p: string, test: string): MedR<{ id: string }> { if (!this.can(by, "order")) return mcNo("role"); return { ok: true, id: this.put(by, p, "order", { test }).id }; }
   /** Past the limits the laboratory lead handed in. */
   danger(test: string, value: number): boolean { const l = this.opt.limits?.[test]; return !!l && ((l.low !== undefined && value < l.low) || (l.high !== undefined && value > l.high)); }
-  result(by: string, order: string, value: number): MedR<{ critical: boolean }> {
+  /** `t`: how the laboratory measures this test and what is usual there. It stays with the result, so nobody later guesses a unit or a range. */
+  result(by: string, order: string, value: number, t?: { unit: string; places: number; usual: { low: number; high: number } }): MedR<{ critical: boolean }> {
     if (!this.can(by, "result")) return mcNo("role");
     const o = this.all().find((x) => x.id === order && x.kind === "order");
     if (!o) return mcNo("unknown");
     if (!Number.isSafeInteger(value)) return mcNo("whole_number");
-    const critical = this.danger(mcS(o.d.test), value);
-    this.put(by, o.p, "result", { order, value, critical });
+    const critical = this.danger(mcS(o.d.test), value); t ??= this.opt.tests?.find((x) => x.id === o.d.test);
+    this.put(by, o.p, "result", { order, value, critical, ...(t ? { unit: t.unit, places: t.places, usual: [t.usual.low, t.usual.high] } : {}) });
     return { ok: true, critical };
   }
   confirm(by: string, order: string): MedR { if (!this.can(by, "confirm")) return mcNo("role"); const o = this.orders().find((x) => x.id === order); if (!o || o.released === null) return mcNo("no_result"); this.put(by, o.p, "confirmed", { order }); return { ok: true }; }
   orders(p?: string): MedOrder[] {
     const m = new Map<string, MedOrder>();
     for (const o of p === undefined ? this.all() : this.of(p)) {
-      if (o.kind === "order") m.set(o.id, { id: o.id, p: o.p, test: mcS(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null, steps: [] });
+      if (o.kind === "order") m.set(o.id, { id: o.id, p: o.p, test: mcS(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null, steps: [], range: null });
       const x = m.get(mcS(o.d.order)); if (!x) continue;
-      if (o.kind === "result") { x.result = mcN(o.d.value); x.critical = o.d.critical === true; x.released = o.at; x.confirmed = null; x.steps = [{ t: o.at, by: o.by, what: "raised" }]; }
+      if (o.kind === "result") { x.result = mcN(o.d.value); const u = o.d.usual as [number, number] | undefined; x.range = u ? { unit: mcS(o.d.unit), places: mcN(o.d.places), low: u[0], high: u[1] } : null; x.critical = o.d.critical === true; x.released = o.at; x.confirmed = null; x.steps = [{ t: o.at, by: o.by, what: "raised" }]; }
       if (o.kind === "confirmed") { x.confirmed ??= { by: o.by, at: o.at }; x.steps.push({ t: o.at, by: o.by, what: "seen" }); }
       if (o.kind === "answered") x.steps.push({ t: o.at, by: o.by, what: o.d.what as AlertDo, ...(o.d.to ? { to: mcS(o.d.to) } : {}), ...(o.d.text ? { text: mcS(o.d.text) } : {}) });
     }
@@ -412,7 +419,7 @@ export class LiveMed {
   stop(p: string, place: string, person: string): MedR { if (person !== `person:${this.id(p)}`) return mcNo("only_the_person"); this.put(person, p, "unshare", { place }); return { ok: true }; }
   shared(p: string, place: string): boolean { let on = false; for (const o of this.of(p)) if (o.d.place === place) { if (o.kind === "share") on = mcN(o.d.until) > this.now(); if (o.kind === "unshare") on = false; } return on; }
   /** What another place gets: the summary while shared; afterwards nothing new, only what the law makes that place keep. */
-  forPlace(p: string, place: string): MedR<{ ops: MedOp[] }> { if (!this.shared(p, place)) return mcNo("not_shared"); return { ok: true, ops: this.of(p).filter((o) => o.kind !== "look" && !(o.kind === "note" && (HEALTH_REG.locked_topics as readonly string[]).includes(mcS(o.d.topic)))) }; }
+  forPlace(p: string, place: string): MedR<{ ops: MedOp[] }> { if (!this.shared(p, place)) return mcNo("not_shared"); return { ok: true, ops: this.of(p).filter((o) => o.kind !== "look" && !((o.kind === "note" || o.kind === "problem") && (HEALTH_REG.locked_topics as readonly string[]).includes(mcS(o.d.topic)))) }; }
 
   // ---- the emergency card: short enough for a printed code, readable with no internet
   card(p: string): string { const f = (k: string) => encodeURIComponent(this.field(p, k).value ?? ""); return [HEALTH_REG.rights.card_starts_with, f("blood_group"), this.allergies(p).map(encodeURIComponent).join(","), f("conditions"), [...new Set(this.rx(p).map((r) => r.item))].map(encodeURIComponent).join(","), f("contact")].join("|"); }

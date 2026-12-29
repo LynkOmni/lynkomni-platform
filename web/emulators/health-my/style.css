@@ -48,3 +48,6 @@
 .mtabs span { overflow-wrap: break-word; max-inline-size: 100%; }
 .mfield { display: flex; flex-direction: column; gap: 4px; font: 600 13px var(--font-body); } .mfield input { min-height: 48px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); padding: 8px 12px; font: 600 16px var(--font-body); inline-size: 100%; box-sizing: border-box; }
 .macts { display: flex; flex-wrap: wrap; gap: 8px; } .bigcode { font: 700 20px var(--font-heading); text-align: center; overflow-wrap: normal; }
+.mline { inline-size: 100%; block-size: auto; display: block; } .mline .band { fill: var(--status-success-bg); stroke: var(--status-success-border); } .mline polyline { fill: none; stroke: var(--brand-primary); stroke-width: 3; } .mline circle { fill: var(--bg-surface); stroke: var(--brand-primary); stroke-width: 3; }
+.tag .ic { inline-size: 12px; block-size: 12px; }
+.tag .up { transform: rotate(180deg); }

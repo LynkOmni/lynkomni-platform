@@ -91,6 +91,7 @@ class HealthCloud:
         create table if not exists hc_cover(insurer text, kind text, k text, box blob, n integer, primary key(insurer, kind, k));
         create table if not exists hc_used(insurer text, k text, claim text, place text, day integer, cents integer, primary key(insurer, claim, place));
         create table if not exists hc_asked(insurer text, k text, place text, person text, at integer);
+        create table if not exists hc_titles(id text primary key, name text);
         create table if not exists hc_count(what text primary key, n integer);
         create index if not exists hc_rows_owner on hc_rows(place, owner);
         create index if not exists hc_letters_to on hc_letters(receiver, changed);""")
@@ -730,10 +731,61 @@ class HealthCloud:
         return len(owners)
 
     # ---- insurers and suppliers
-    def org_asks(s, org, kind, country, licence_to):
+    # ---- names of places and organisations, as they call themselves
+    def title(s, id_, name):
+        name = " ".join(str(name).split())
+        if not 0 < len(name) <= 80:
+            raise ValueError("name")
+        s.db.execute("insert or replace into hc_titles values(?,?)", (id_, name))
+
+    def name_of(s, id_):
+        """The name this place or organisation gave itself, else its business's own name; None when there is none, and then no page makes
+        one up."""
+        r = s.db.execute("select name from hc_titles where id=?", (id_,)).fetchone()
+        if r:
+            return r[0]
+        m = s.db.execute("select merchant from hc_places where place=?", (id_,)).fetchone()
+        b = getattr(s.p, "business", None)
+        r = b.db.execute("select name from biz where lynkoid=?", (m[0],)).fetchone() if m and b else None
+        return r[0] if r else None
+
+    def find_place(s, account, asked, now=None):
+        """A person looks for a health place by its name, to let it read. Only places with a working staff tablet are found, by name alone:
+        nothing says who is a patient where. The place's own country comes with it."""
+        t, R = s._t(now), H.REG["person"]
+        if len(H.plain_name(asked).replace(" ", "")) < R["find_letters"]:
+            raise ValueError("name")
+        out = []
+        for place, country in s.db.execute("select p.place, p.country from hc_places p where exists(select 1 from hc_devices d where d.place=p.place and d.kind='staff' and (d.ends is null or d.ends>?))", (t,)).fetchall():
+            name = s.name_of(place)
+            if name and H.finds(name, asked):
+                out.append({"place": place, "name": name, "country": country})
+        return sorted(out, key=lambda x: (len(x["name"]), x["name"], x["place"]))[:R["find_most"]]
+
+    def coming(s, account, now=None):
+        """The person's next visits, from the appointments LynkBooking told their places about: when and where, never why."""
+        t, out = s._t(now), []
+        for place, p in s._links(account, t):
+            who = s.p.health_auto.ref(place, p)
+            out += [{"place": place, "at": b["at"]} for b in s.p.health_auto._facts(place, "BookingMade") if b["who"] == who and b["at"] > t]
+        return sorted(out, key=lambda x: x["at"])
+
+    def my_all(s, account, now=None):
+        """Everything the person's phone shows, in one answer, so a weak connection asks once: with the names of the places, the insurers and
+        the people who cared for them, each by the display name they chose."""
+        t = s._t(now)
+        r = {"records": s.mine(account, now=t), "looks": s.looks(account, now=t), "shares": s.shares(account, now=t), "cover": s.my_cover(account, now=t), "coming": s.coming(account, now=t)}
+        ids = {x["place"] for k in ("records", "looks", "shares", "coming") for x in r[k]} | {x["place"] for x in r["cover"]["claims"]} | {x["insurer"] for k in ("covers", "claims") for x in r["cover"][k]}
+        r["names"] = {i: n for i in sorted(ids) if (n := s.name_of(i))}
+        r["people"] = {f"{x['place']}|{o['by']}": {"name": s._shown_as(o["by"]), "role": s.role_at(x["place"], o["by"], o["at"] * 60)} for x in r["records"] for o in x["entries"] if not o["by"].startswith("person:") and o["by"] != "machine"}
+        return r
+
+    def org_asks(s, org, kind, country, licence_to, name=None):
         if kind not in H.REG["organisations"] or kind == "approve_people":
             raise ValueError("unknown kind")
         s.db.execute("insert or replace into hc_orgs values(?,?,?,?,'[]')", (org, kind, country, int(licence_to)))
+        if name:
+            s.title(org, name)
         s.db.commit()
 
     def org_yes(s, org, staff):

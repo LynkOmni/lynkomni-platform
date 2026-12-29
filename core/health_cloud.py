@@ -69,7 +69,7 @@ def may_write(op, device_kind, role):
 
 
 def locked(op):
-    return op["kind"] == "note" and op["d"].get("topic") in CARE["locked_topics"]
+    return op["kind"] in ("note", "problem") and op["d"].get("topic") in CARE["locked_topics"]
 
 
 def for_other_place(op, topics=()):
@@ -94,6 +94,12 @@ def plain_name(name):
     """One name written in two ways reads the same: small letters, no marks, and the parts in any order."""
     x = "".join(c for c in unicodedata.normalize("NFD", str(name)) if not unicodedata.combining(c)).casefold()
     return " ".join(sorted("".join(c if c.isalnum() else " " for c in x).split()))
+
+
+def finds(name, asked):
+    """A place is found by the beginning of every word that was typed, in any order, with or without marks."""
+    have = plain_name(name).split()
+    return all(any(w.startswith(q) for w in have) for q in plain_name(asked).split())
 
 
 def may_be_same(a, b):
