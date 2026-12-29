@@ -3446,6 +3446,20 @@
      "lynkomni": "A question with several wishes gives one plan with its stops in the quickest order, worked out on the device, and nothing starts until the person uses it",
      "built": true,
      "where": "ts/src/mapview.ts planned_for"
+    },
+    {
+     "id": "timetables",
+     "leader": "Public transport with timetables, fewest changes, least walking, step-free, departures and how full a line is",
+     "lynkomni": "The same worked out on the device with no internet, the last way that is still in time, a change that a late bus misses is never promised, and how full a line is only from five riders; proven on a sample timetable",
+     "built": true,
+     "where": "ts/src/maptransit.ts, ts/src/mapride.ts"
+    },
+    {
+     "id": "official_warnings",
+     "leader": "Air quality, fires and floods on the map",
+     "lynkomni": "On the card of a place, only from official stations and offices, each with its source and time, never guessed between stations; proven on samples",
+     "built": true,
+     "where": "ts/src/mapride.ts air"
     }
    ],
    "tasks_target": 20,

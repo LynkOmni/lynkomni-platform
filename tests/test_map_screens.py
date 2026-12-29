@@ -1249,5 +1249,28 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.act("map:x-lshare:0")
         self.assertNotIn("♥", self.text("#mpLists"))
 
+    def test_public_transport_and_what_official_stations_say(self):
+        self.state("route")
+        self.act("map:mode:bus", 900)
+        seen = self.text("#mpTransit")
+        self.assertRegex(seen, r"(Fastest|Nothing more leaves)")
+        self.assertIn("Timetable: Sample", seen)
+        self.pg.fill("#mp-by", "16:30")
+        self.act("map:by", 1200)
+        self.assertRegex(self.text("#mpTransit"), r"towards .*Get off at")
+        self.shot("transit")
+        self.act("map:tt-full:seats")
+        self.assertIn("helps others", self.text("#mpTransit"))
+        self.act("map:tt-step", 900)
+        self.act("map:tt-ticket")
+        self.assertIn("This opens LynkBooking", self.text())
+        self.state("place")
+        self.assertRegex(self.text("#mpAir"), r"Air quality: Fair")
+        self.shot("air")
+        self.pg.fill("#mp-q", "Eastleigh")
+        self.pg.wait_for_timeout(300)
+        self.act("map:hit:0", 900)
+        self.assertRegex(self.text("#mpAir"), r"Official warning: Fire")
+
 if __name__ == "__main__":
     unittest.main()

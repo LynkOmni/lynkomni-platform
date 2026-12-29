@@ -680,6 +680,51 @@
   "min_trips": 5,
   "rule": "Usual fares and waits come from at least five different trips and are shown as usual, never as a promise."
  },
+ "air": {
+  "steps": [
+   50,
+   100,
+   150
+  ],
+  "near_m": 25000,
+  "old_s": 10800,
+  "alerts": [
+   "fire",
+   "flood",
+   "storm"
+  ],
+  "rule": "The air and warnings come only from official stations and offices through the weather partner, each with its source and its time. A reading older than three hours or farther than 25 km is not shown, and nothing is guessed between stations."
+ },
+ "timetable": {
+  "wishes": [
+   "quick",
+   "few_changes",
+   "little_walk"
+  ],
+  "walk_mms": 1250,
+  "walk_slow_mms": 800,
+  "detour_bp": 12500,
+  "walk_most_m": 1500,
+  "walk_steps_m": [
+   500,
+   900,
+   1500
+  ],
+  "between_m": 400,
+  "change_s": 60,
+  "changes_most": 3,
+  "look_back_s": 10800,
+  "look_step_s": 300,
+  "next_most": 6,
+  "full": [
+   "seats",
+   "standing",
+   "full"
+  ],
+  "full_s": 1800,
+  "riders_from": 5,
+  "rule": "Ways by public transport come only from the timetable file of the transport company, with its name, and only until its last day; a city without one says so. A way without steps uses only stops the company calls step-free. How full a line is shows only from five different riders in the last half hour. Real tickets are bought in LynkBooking."
+ },
  "card": {
   "has": [
    "step_free",

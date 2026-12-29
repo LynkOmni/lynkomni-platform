@@ -4473,6 +4473,15 @@
    "done_when": "Map tiles, geocoding and offline packs are served from LynkOmni's own servers in every region cell."
   },
   {
+   "id": "map_timetables",
+   "name": "Timetables of buses, trains and ferries for LynkMap: the open timetable files that transport companies publish for each city, with their live delays",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The build has no online account that may fetch the files, and each city's company is asked first. The page runs on a sample timetable that says so (ts/src/maptransit.ts, ts/src/mapride.ts).",
+   "placeholders": [],
+   "done_when": "The files of a city's transport companies are fetched and checked every day, and that city's page shows their name instead of the sample."
+  },
+  {
    "id": "successor_law",
    "name": "The business successor rule, per country",
    "blocks": [],
