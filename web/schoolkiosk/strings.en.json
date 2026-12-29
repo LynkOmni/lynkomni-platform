@@ -57,5 +57,17 @@
  "kg_book_1": "Our river",
  "kg_book_2": "Stars at night",
  "kg_book_3": "The red bicycle",
- "kg_nobody": "Nobody is waiting."
+ "kg_nobody": "Nobody is waiting.",
+ "kg_rent": "Pay the rent",
+ "kg_rent_sub": "With today's code from your phone.",
+ "kg_rent_where": "Make the code in your LynkOmni account, under Rent.",
+ "kg_rent_paid": "{amount} is paid. Thank you.",
+ "kg_rent_none": "Nothing is due today.",
+ "kg_rent_code": "Code for the kiosk",
+ "kg_rent_once": "It works once, today only.",
+ "kg_rent_due": "To pay",
+ "kg_rent_tap": "Hold your card on the reader.",
+ "kg_rent_wait": "Waiting for the payment partner to confirm the payment.",
+ "kg_rent_failed": "The payment did not go through. Nothing was taken.",
+ "kg_rent_pay": "Pay by card"
 }
