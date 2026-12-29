@@ -30,6 +30,8 @@ class Hub:
         create table if not exists hb_seen(app text, day text, n integer, primary key(app, day));""")
         from services.hub_money import Money
         s.money = Money(s)
+        from services.hub_care import HubCare
+        s.care = HubCare(s)                                    # what stands beside the list: saved, asked, helped, left, and the developer's totals
     def _row(s, app):
         r = s.db.execute("select state,live,draft,mark,looked_at,version,stopped_why from hb_apps where app=?", (app,)).fetchone()
         if not r: raise KeyError("this app has no page yet")
@@ -313,7 +315,7 @@ class Hub:
     # ---- the clock
     def tick(s, now=None):
         """Leave notices again, trials that end, answers that are late, and apps whose check is a year old."""
-        t = _now(now); s._send_leaves(t); s.money.tick(t)
+        t = _now(now); s._send_leaves(t); s.money.tick(t); s.care.tidy(t)
         for app, b, ends, told in s.db.execute("select app,business,trial_ends,told from hb_joined where left is null and trial_ends is not null").fetchall():
             if ends <= t: s._out(b, app, t); s._say(b, "hub_trial_ended", app)
             elif not told and ends - t <= H["trial"]["tell_before_days"] * DAY: s.db.execute("update hb_joined set told=1 where app=? and business=?", (app, b)); s._say(b, "hub_trial_ends", app)

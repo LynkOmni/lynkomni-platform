@@ -7174,7 +7174,10 @@
     "https://techtitanconsulting.com/agentexchange-private-listing-security-review",
     "https://www.stingrai.io/blog/salesforce-appexchange-security-review-penetration-test-2026",
     "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
-    "https://shopify.dev/docs/apps/launch/built-for-shopify/requirements"
+    "https://shopify.dev/docs/apps/launch/built-for-shopify/requirements",
+    "https://help.shopify.com/en/manual/apps/finding-choosing-apps.md",
+    "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_listings",
+    "https://developer.salesforce.com/docs/platform/isvforce/guide/appexchange-listing-builder-overview.html"
    ],
    "gaps": [
     {
@@ -7281,6 +7284,48 @@
      "lynkomni": "Closing takes one person with a reason, removing two; the developer is told why and appeals to somebody else",
      "built": true,
      "where": "services/hub.py close, remove, appeal"
+    },
+    {
+     "id": "filters_and_compare",
+     "leader": "Filters by product, price and rating; badges; recommendations",
+     "lynkomni": "Eight choices and four orders that money never moves, two or three apps beside each other, saved apps, and what fits what the business already uses",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "reviews_in_full",
+     "leader": "Rating summary, filters, likes, replies, time in use",
+     "lynkomni": "The same, never saying which business wrote it; its writer changes it or takes it away",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "talk_to_the_developer",
+     "leader": "Contact and leads",
+     "lynkomni": "A question only the two of them see; nobody is turned into a lead",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "change_a_yes_later",
+     "leader": "Permissions reviewed after installing",
+     "lynkomni": "Each permission changed later with one tap; what the app needs stays or the business leaves",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "listing_figures",
+     "leader": "Listing analytics: views, visits, installs, searches",
+     "lynkomni": "Totals only; a searched word shows from 5 searches and a reason for leaving from 5 businesses",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "listing_care",
+     "leader": "Preview, private listing, take off the list, appeal",
+     "lynkomni": "See it as a business does, invite and take back, pause and open again, ask for another look",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
     }
    ],
    "tasks_target": 20,

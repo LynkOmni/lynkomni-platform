@@ -10,10 +10,10 @@ export interface HbAsk { why: string; needed: boolean }
 export interface HbPrice { cents: number; period: string }
 export interface HbPage { name: string; short: string; long: string; notes: string; kind: string; group: string; seen_by: string; privacy: string; help: string; permissions: Record<string, HbAsk>; price: HbPrice | null; leave_hook: string }
 export type HbState = "draft" | "sent" | "checking" | "returned" | "listed" | "paused" | "removed";
-export interface HbRow { app: string; state: HbState; live: HbPage | null; draft: HbPage | null; mark: string; looked: number; version: number; sent: number | null; yes: number; note: string; test: { id: string; answered: boolean } | null; invited: string[]; news: { n: number; notes: string; at: number }[] }
+export interface HbRow { app: string; state: HbState; live: HbPage | null; draft: HbPage | null; mark: string; looked: number; version: number; sent: number | null; yes: number; note: string; test: { id: string; answered: boolean } | null; invited: string[]; rest?: boolean; appeal?: string; news: { n: number; notes: string; at: number }[] }
 export interface HbJoined { app: string; business: string; at: number; ends: number | null; left: number | null; price: HbPrice | null }
 export interface HbLeft { id: string; app: string; business: string; at: number; done: number | null; late: boolean }
-export interface HbReview { app: string; business: string; stars: number; words: string; at: number }
+export interface HbReview { app: string; business: string; stars: number; words: string; at: number; answer?: string }
 export type HbRisk = "low" | "middle" | "high";
 export type HbWhy = "owner" | "changed" | "tried" | "early" | "needed" | "trial_reads" | "closed" | "gone" | "mend" | "nothing";
 export type HbDone<X = object> = ({ ok: true } & X) | { ok: false; why: HbWhy };
@@ -53,6 +53,9 @@ export class LiveHub {
   private mine(app: string, who: string): DevApp | null { const a = this.X.app(app); return a && devMay(this.X.role(a, who) ?? "", "team") ? a : null; }
   private hook(a: DevApp, p: HbPage | null): DevHook | undefined { return a.hooks.find((h) => h.id === p?.leave_hook && h.on === "on"); }
   private mark(p: HbPage, a: DevApp): string { return JSON.stringify([p.kind, p.leave_hook, p.price, Object.entries(p.permissions).map(([s, v]) => [s, v.needed]).sort(), a.rules.filter((r) => r.on).map((r) => JSON.stringify([r.when, r.do, r.how, r.fields])).sort()]); }
+
+  /** A way to reach somebody outside, in a text meant for everyone. */
+  reaches(text: string): boolean { return HB_REACH.test(text); }
 
   // ---- the developer
   write(app: string, who: string, page: HbPage): HbDone {
@@ -106,9 +109,11 @@ export class LiveHub {
     const s = hbStars(this.reviews.filter((v) => v.app === app).map((v) => v.stars)); if (s.tenths === null || s.tenths < Q.least_stars_tenths) out.push("stars"); if (this.gone.some((g) => g.app === app && g.late)) out.push("leaves"); return out;
   }
   private stop(business: string, app: string): void { for (const s of [...this.X.gives(business, app)]) this.X.allow(business, app, s, false); for (const r of this.X.app(app)?.rules ?? []) { r.yes = r.yes.filter((b) => b !== business); for (const x of r.runs) if (x.from === business && x.state === "waiting") { x.state = "failed"; x.code = "no_consent"; } } }
+  /** LynkOmni takes an app away: nobody new, and everything it was allowed stops everywhere. */
+  remove(app: string): void { const r = this.row(app); if (!r) return; for (const j of [...this.joined]) if (j.app === app && j.left === null) this.leave(j.business, app); r.state = "removed"; }
   leave(business: string, app: string): HbDone { const j = this.inside(app, business); if (!j) return hbNo("gone"); j.left = this.X.now(); this.stop(business, app); this.gone.unshift({ id: `lv${this.X.next()}`, app, business, at: j.left, done: null, late: false }); return { ok: true }; }
   /** The app says that everything of this business is gone. */
-  deleted(id: string): void { const g = this.gone.find((x) => x.id === id); if (!g) return; g.done ??= this.X.now(); g.late = false; const r = this.row(g.app); if (r?.state === "paused" && !this.gone.some((x) => x.app === g.app && x.late)) r.state = "listed"; }
+  deleted(id: string): void { const g = this.gone.find((x) => x.id === id); if (!g) return; g.done ??= this.X.now(); g.late = false; const r = this.row(g.app); if (r?.state === "paused" && !r.rest && !this.gone.some((x) => x.app === g.app && x.late)) r.state = "listed"; }
   deleteBy(g: HbLeft): number { return g.at + HB.leave.answer_days * HB_DAY; }
   review(business: string, app: string, stars: number, words: string): HbDone {
     const j = this.joined.find((x) => x.app === app && x.business === business), t = this.X.now(); if (!j || t - j.at < HB.reviews.after_days * HB_DAY || !this.X.log.some((q) => q.app === app && q.business === business && q.env === "live" && q.status < 400)) return hbNo("early");

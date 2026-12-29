@@ -14285,5 +14285,22 @@
  "dp_calm": "Nothing needs you now.",
  "dp_blocked": "This key was used from a network you do not allow. If it was not you, replace the key.",
  "dp_secret_for": "The old secret works on for",
- "dp_why_in_use": "A key still uses this list. Change the key first."
+ "dp_why_in_use": "A key still uses this list. Change the key first.",
+ "hb_sort": "Sort by",
+ "hb_fit": "Best fit",
+ "hb_works": "Works with",
+ "hb_suits": "Fits what you already use",
+ "hb_keep": "Save for later",
+ "hb_more_by": "More from this developer",
+ "hb_used_for": "In use for {n} days",
+ "hb_helps": "This review helps",
+ "hb_ask_dev": "Ask the developer",
+ "hb_why_leave": "Why do you leave? (optional)",
+ "hb_saw": "Seen in the list: {a}. Opened: {b}.",
+ "hb_searched": "Words people searched with",
+ "hb_from": "Words show from {n} searches.",
+ "hb_apps_in": "Businesses in the app",
+ "hb_second_look": "Ask for another look",
+ "hb_was_closed": "LynkOmni closed this app",
+ "hb_q_private": "Only you and the developer see it."
 }
