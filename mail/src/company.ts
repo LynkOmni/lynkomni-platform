@@ -1,5 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
+import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
 import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
@@ -68,8 +69,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.cases = new Cases(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.cases = new Cases(s); this.checks = new Checks(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -422,6 +423,22 @@ export class Company {
   keepFor(mailbox: string): Keep[] { return this.house.keepFor(mailbox); }
   saveKeep(k: Keep): void { for (const b of k.boxes) this.mailbox(b); this.house.saveKeep(k); }
   dropKeep(id: string): void { this.house.dropKeep(id); }
+  // ---- somebody looks at an email before it leaves
+  private ownersOf(): string[] { return this.admins().filter((a) => a.kind === "owner").map((a) => a.person); }
+  /** Who can look for these people: whoever is still here and has a mailbox of their own, but never who wrote it. */
+  private lookers(l: string[], writer: string): string[] { return [...new Set(l)].filter((p) => p !== writer && this.person(p)?.state === "on" && this.ownBox(p)); }
+  /** Begins a check, or finds the one that runs. Nothing when nobody but the writer could look: the owner who works alone isn't stopped. */
+  checkAsk(x: CheckAsk, now: number): (Check & { names: string[] }) | null {
+    const had = this.checks.get(x.id), names = (c: Check): Check & { names: string[] } => ({ ...c, names: c.people.map((p) => this.person(p.person)?.name ?? "") }); if (had) return names(had);
+    const groups = x.groups.map((g) => { const l = this.lookers(g, x.writer); return l.length ? l : this.lookers(this.ownersOf(), x.writer); }).filter((g) => g.length), people = [...new Set(groups.flat())].map((person): Checker => ({ person, mailbox: this.ownBox(person)!.id, family: "", yes: false })); return groups.length ? names(this.checks.ask({ ...x, groups }, people, now)) : null;
+  }
+  /** Who would look at an email of this person. */
+  checkWho(groups: string[][], writer: string): string[] { return [...new Set(groups.flatMap((g) => { const l = this.lookers(g, writer); return l.length ? l : this.lookers(this.ownersOf(), writer); }))].map((p) => this.person(p)?.name ?? ""); }
+  checkGet(id: string): Check | null { return this.checks.get(id); }
+  checkMailed(id: string, person: string, family: string): void { this.checks.mailed(id, person, family); }
+  checkSay(id: string, person: string, yes: boolean, words: string, now: number): Check { return this.checks.say(id, person, yes, words, this.admin(person) === "owner", now); }
+  /** Who decided, as the other side sees them. */ checker(person: string): { name: string; address: string } | null { const p = this.person(person); return p ? { name: p.name, address: this.ownBox(person)?.address ?? this.loginOf(person) } : null; }
+  checkGone(id: string, now: number): void { this.checks.gone(id, now); }
   // ---- cases before a court
   caseList(): Case[] { return this.cases.all(); }
   caseSave(c: CaseAsk, by: string, now: number): void { for (const b of c.boxes) this.mailbox(b); this.cases.save(c, by, now); }

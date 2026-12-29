@@ -11,7 +11,7 @@ import { readIcs, type IcsFile } from "./ics.js";
 import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
 import type { Gone } from "./office.js"; import { moanIn } from "./doctor.js"; import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
-import { addressesIn, type Trip } from "./letter.js";
+import { addressesIn, type Letter, type Trip } from "./letter.js";
 import { htmlWords, readMail } from "./mime.js";
 import { isTicket, ticketsIn, withTicket, type HelpDesk } from "./ticket.js";
 import { clean, escapeText } from "./clean.js";
@@ -21,12 +21,14 @@ import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { REACTION, seenPart, whoGets } from "./small.js"; import { randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
-import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
+import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
 export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown ? K : never]: T[K] extends (...a: infer A) => infer R ? (...a: A) => Promise<Awaited<R>> : never };
 /** What one letter would meet on its way out of the company. */
 export async function wayOut(co: Far<Company>, l: { from: string; name: string; to: Person[]; cc: Person[]; subject: string; words: string; files: { name: string; inline?: boolean; size: number }[]; all: string[] }): Promise<FlowDo[]> { const flows = (await co.flows()).filter((f) => f.on && f.way === "out"); return flows.length ? doingsOf(flowFor(flows, "out", { from: { name: l.name, address: l.from }, to: l.to, cc: l.cc, subject: l.subject, words: l.words, files: l.files, size: l.files.reduce((t, f) => t + f.size, l.words.length), list: "", machine: "" }, (await co.domains()).map((d) => d.name), l.all)) : []; }
+/** The same for a letter as it stands in the mailbox. */
+export const wayOutOf = (co: Far<Company>, me: { name: string; address: string }, l: Letter): Promise<FlowDo[]> => wayOut(co, { from: plain(l.from) || me.address, name: me.name, to: l.to, cc: l.cc, subject: l.subject, words: l.text || htmlWords(l.html), files: l.files.map((f) => ({ name: f.name, inline: f.cid !== undefined, size: f.size })), all: addressesIn(l) });
 /** Mail that leaves for the rest of the world. `key` names it, and the same key is never sent twice. */
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
 export interface World {
@@ -229,6 +231,13 @@ export class PostRoom {
         const id = String(d["id"]), step = Number(d["step"]), m = await co.mustGet(id); if (!m || m.over) return []; const l = await co.mustNext(id, 200); for (const r of l) { await this.w.mailbox(c, r.mailbox).mustDue(id, m.morning, now); await this.w.wake(c, r.mailbox); }
         await co.mustHanded(id, l.map((r) => r.person)); if (l.length === 200) await box.mustGo(id, step + 1, now); else if (m.every) await box.mustAgain(id, 1, now + m.every * 86_400_000); return [];
       }
+      case "check_again": {                                             // nobody has looked yet: once a day it comes back to the top
+        const n = Number(d["n"]), id = String(d["check"]), x = await co.checkGet(id); if (x?.state !== "open") return []; for (const p of x.people) if (!p.yes && p.family) { await this.w.mailbox(c, p.mailbox).mustBack(p.family, now); await this.w.wake(c, p.mailbox); } if (n < CHECK_AGAIN) await box.checkAgain(id, n + 1, now); return [];
+      }
+      case "check_back": {
+        const x = await co.checkGet(String(d["check"])); if (x?.state !== "no") return []; const by = await co.checker(x.by), from = by ?? { name: "", address: me.address };
+        await this.bringCheck(c, me, x.id, checkBackMail({ from, to: { name: me.name, address: me.address }, subject: x.subject, words: x.words }, `check.${(await sha256Hex(utf8(`${x.id} back`))).slice(0, 32)}@${domainOf(me.address)}`, now), from.address, now); return [];
+      }
       case "must_mine": {
         const id = String(d["id"]), m = await co.mustCopy(id, me.id); if (!m) return []; const from = await co.mailbox(m.mailbox), html = m.text.split(/\n{2,}/).map((p) => `<p>${escapeText(p).replace(/\n/g, "<br>")}</p>`).join(""), host = domainOf(from.address);
         const raw = buildMail({ from: { name: from.name, address: from.address }, to: [{ name: me.name, address: me.address }], subject: m.subject, text: m.text, html, date: now, mid: `must.${id}.${me.id}@${host}` }), { parcel } = await toParcel(raw, from.address, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), key = k.key(parcel.family); await k.hold(key, me.id, now); await k.save(key, raw);
@@ -246,7 +255,7 @@ export class PostRoom {
       }
       case "files": await k.dropFile(String(d["key"])); return [];
       case "post": {
-        const l = await box.leaves(String(d["id"]), now); if (!l) return [];
+        if (await this.looksFirst(c, me, String(d["id"]), now)) return []; const l = await box.leaves(String(d["id"]), now); if (!l) return [];
         const w = l.letter, from = plain(w.from), files: { name: string; type: string; bytes: Uint8Array; cid?: string }[] = [];
         for (const f of w.files) { const bytes = await k.readFile(f.key); if (!bytes) throw new MailError("file_missing", f.name); files.push({ name: f.name, type: f.type, bytes, ...(f.cid ? { cid: f.cid } : {}) }); }
         const secret = await co.isHidden(from);                                                     // an address without a name stays without one
@@ -287,6 +296,19 @@ export class PostRoom {
       }
       case "climb": return this.up(c, me.id, family, String(d["to"]), d["path"] as string[], String(d["wroteTo"] ?? ""), d["answered"] === true, now);
     }
+  }
+  /** True when somebody has to look at this email first, or when it only waits for its hour now that nobody has to. */
+  private async looksFirst(c: string, me: MailboxInfo, id: string, now: number): Promise<boolean> {
+    const co = this.w.company(c), box = this.w.mailbox(c, me.id), l = await box.letter(id); if (!l || l.state === "asking") return true; if (l.state !== "waiting") return false; if (l.letter.passed) return (l.due ?? now) > now;                // its own job comes at that hour
+    const w = l.letter, then = await wayOutOf(co, me, w), groups = then.flatMap((d) => d.do === "check" ? [d.who] : []); if (!groups.length || then.some((d) => d.do === "refuse")) return (l.due ?? now) > now && !await box.goesFree(id, "", now);
+    const run = w.stop ? id.slice(0, id.lastIndexOf("-")) : "", x = await co.checkAsk({ id: `${me.id}.${run || `${id}.${l.version}`}`, mailbox: me.id, letter: id, many: run !== "", writer: await box.writerOf(id), subject: w.subject, groups }, now);
+    if (!x || x.state === "yes") return !await box.goesFree(id, x?.by ?? "", now); const from = { name: w.name || me.name, address: plain(w.from) || me.address };
+    if (x.state === "open") for (const p of x.people) if (!p.family) { const to = await co.mailbox(p.mailbox), family = await this.bringCheck(c, to, x.id, checkMail({ from, to: { name: to.name, address: to.address }, subject: x.subject }, `check.${(await sha256Hex(utf8(`${x.id} ${p.person}`))).slice(0, 32)}@${domainOf(me.address)}`, now), from.address, now); await co.checkMailed(x.id, p.person, family); }
+    if (!await box.asking(id, x.id, x.names, now)) await co.checkGone(x.id, now); else if (x.state === "no") await box.checkNo(x.id, x.by, x.words, now); return true;
+  }
+  private async bringCheck(c: string, to: MailboxInfo, id: string, raw: Uint8Array, from: string, now: number): Promise<string> {
+    const k = this.w.keeper(c, to.branch), { parcel } = await toParcel(raw, from, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, now), key = k.key(parcel.family); await k.hold(key, to.id, now); await k.save(key, raw);
+    await this.w.mailbox(c, to.id).deliver({ ...parcel, raw: key }, { check: id, wroteTo: to.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [to.address, ...await this.w.company(c).addressesOf(to.id)], now }); await this.w.wake(c, to.id); return parcel.family;
   }
   /** Makes the list of the business and ours the same. Without another list there is nothing to do; one that can't be reached is an error, and the job is tried again. */
   private async sameStops(c: string): Promise<void> { const h = await this.w.stops?.(c); if (h) await tradeStops(h, this.w.company(c), c); }

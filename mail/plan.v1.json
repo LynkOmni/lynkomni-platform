@@ -80,7 +80,7 @@
   {"id": "delegate", "group": "Teams", "name": "Delegate", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "group_addresses", "group": "Teams", "name": "Group addresses", "for": "both", "step": 1, "tiers": [false, "5", "No limit", "No limit"], "state": "engine"},
   {"id": "ticket_numbers", "group": "Teams", "name": "Ticket numbers", "for": "both", "step": 1, "tiers": [false, true, true, true], "state": "engine"},
-  {"id": "approval_before_sending", "group": "Teams", "name": "Approval before sending", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
+  {"id": "approval_before_sending", "group": "Teams", "name": "Approval before sending", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "engine"},
   {"id": "receipts_orders_and_bookings", "group": "Automatic emails and forwarding", "name": "Receipts, orders and bookings", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "alerts_to_the_right_mailbox", "group": "Automatic emails and forwarding", "name": "Alerts to the right mailbox", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "answers_find_their_place", "group": "Automatic emails and forwarding", "name": "Answers find their place", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "part"},

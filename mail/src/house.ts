@@ -1,6 +1,6 @@
 /** The house rules of one company: how long each kind of mail stays, what happens to mail on its way in and out, and the figures of
  * every mailbox. The company keeps them; each mailbox and the post room ask for them. */
-import { TURN_KINDS, type Turn } from "./turn.js";
+import { CHECKERS } from "./check.js"; import { TURN_KINDS, type Turn } from "./turn.js";
 import { asciiDomain, domainOf, isAddress, plain, type Person } from "./address.js";
 import { mustBe as need } from "./deeds.js";
 import { fits, type Condition, type Field } from "./rules.js";
@@ -14,8 +14,8 @@ export const KEPT = ["all", "sent", "received", "news", "bills", "from"] as cons
 export interface Keep { id: string; what: (typeof KEPT)[number]; value: string; days: number; /** Only these mailboxes; empty: all. */ boxes: string[]; /** Emails with a star stay. */ stars: boolean }
 
 // ---- mail on its way
-/** What happens to an email the rule fits. Outgoing: a footer, a copy, or it is stopped. Incoming: refused, put into spam, a copy, or it goes to another mailbox. */
-export type FlowDo = { do: "footer"; text: string } | { do: "refuse"; text: string } | { do: "spam" } | { do: "copy" | "route"; to: string };
+/** What happens to an email the rule fits. Outgoing: a footer, a copy, somebody looks at it first, or it is stopped. Incoming: refused, put into spam, a copy, or it goes to another mailbox. */
+export type FlowDo = { do: "footer"; text: string } | { do: "refuse"; text: string } | { do: "spam" } | { do: "copy" | "route"; to: string } | { do: "check"; /** Whoever of these people looks first; nobody: the owners of the mail. */ who: string[] };
 export interface Flow { id: string; name: string; way: "in" | "out"; all: boolean; when: Condition[]; /** Only when somebody outside the company is part of it. */ outside: boolean; /** File endings; one of them is enough. */ endings: string[]; then: FlowDo[]; on: boolean }
 const FIELDS: Field[] = ["from", "to", "subject", "words", "file", "list", "larger", "smaller", "has_file", "machine"];
 /** The endings that can run something on a computer. */
@@ -58,6 +58,7 @@ export class HouseRules {
         case "refuse": need(d.text.trim() && d.text.length <= 500, "words_missing"); return { do: "refuse", text: d.text.replace(/\s+/g, " ").trim() };
         case "spam": need(f.way === "in", "flow_way"); return { do: "spam" };
         case "copy": case "route": { need(d.do === "copy" || f.way === "in", "flow_way"); const to = plain(d.to); need(isAddress(to), "address_wrong", d.to); need(ours(to), "address_unknown", to); return { do: d.do, to }; }          // only to a mailbox of the company, so mail never leaves by a rule nobody sees
+        case "check": need(f.way === "out", "flow_way"); need(Array.isArray(d.who) && d.who.length <= CHECKERS && d.who.every((p) => typeof p === "string" && p.length <= 100), "asked_wrong", "who"); return { do: "check", who: [...new Set(d.who)] };
         default: need(false, "asked_wrong", "then"); return { do: "spam" };
       }
     });

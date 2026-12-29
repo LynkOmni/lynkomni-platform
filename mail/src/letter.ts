@@ -12,11 +12,12 @@ export interface Letter {
   /** One of many: the link that stops it, and the words around it in the writer's language. */ stop?: { link: string; why: string; stop: string }; /** How long after it left it comes back when nobody answered. */ remind?: number; /** Asks the other side to say when it is read; they decide. */ receipt?: boolean;
   /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };
   /** Only a notice with a link travels; the email itself stays here and opens with a code or a password. */ lock?: LockWish; /** A question to everybody it goes to. */ poll?: PollWish;
+  /** Somebody looks at it before it leaves: which check, and who was asked. Only the engine writes these four. */ check?: string; asks?: string[]; passed?: { by: string; at: number }; /** Sent back by whoever looked at it, with their words. */ back?: { by: string; words: string; at: number };
   counted?: number; sent?: number;                       // filled in when it is sent
 }
 /** The lines above the words. */
 export type Head = Pick<Letter, "subject" | "to" | "cc" | "bcc">;
-export type LetterState = "draft" | "waiting" | "leaving" | "many";
+export type LetterState = "draft" | "waiting" | "asking" | "leaving" | "many";
 export interface LetterRow { id: string; state: LetterState; version: number; made: number; changed: number; due: number | null; later: boolean; letter: Letter }
 export interface SendLimits { day: number | null; month: number | null }
 /** going: on its way; late: that server asked us to wait, we keep trying; there: taken by the other side; refused: it will not arrive. */
