@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Súgóoldal",
   "hp_heading": "Súgó",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Mennyibe kerül nekem egy elrendezés?",
   "hp_a_layout_costs_s": "A készítés és a mentés ingyenes. Az eladó fizet a LynkOmninak, soha nem az, aki az elrendezést készíti.",
   "hp_a_layout_costs_b1": "Ha az elrendezésen át termet, asztalt vagy tortát rendel, az eladó saját árát fizeti, és azt előre teljesen látja. A LynkOmni az eladótól veszi ki a részét.",
-  "hp_a_layout_costs_b2": "Egy vállalkozás csak a LynkOmni által hozott ügyfél után fizet részt. A saját ügyfelei semmibe sem kerülnek."
+  "hp_a_layout_costs_b2": "Egy vállalkozás csak a LynkOmni által hozott ügyfél után fizet részt. A saját ügyfelei semmibe sem kerülnek.",
+  "hp_a_saver_t": "Hogyan működik a LynkSaver?",
+  "hp_a_saver_s": "Minél több fizetős csomagja van, annál kevesebbe kerül mindegyik. A második csomaggal magától elindul.",
+  "hp_a_saver_b1": "A megtakarítás minden csomaggal nő, egészen az ötödikig. A csomagok oldala a jóváhagyás előtt megmutatja a valódi megtakarítást.",
+  "hp_a_saver_b2": "Minden hozzáadott csomag legalább a saját ára negyedébe kerül, ezért a legmagasabb százaléknál kevesebbet is megtakaríthat.",
+  "hp_a_saver_b3": "A leállított csomag a kifizetett időszak végéig számít. Utána a többi csomag kissé drágább. A már kifizetett összeget soha nem számítjuk fel újra.",
+  "hp_a_saver_b4": "A csomagok oldalán bármikor leállíthat, szüneteltethet vagy kicserélhet egy csomagot."
  }
 }

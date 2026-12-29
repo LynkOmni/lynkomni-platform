@@ -1004,5 +1004,16 @@
    "sch_returns": ["early_years", "schools", "further", "refugee"]
   },
   "rule": "The owner or a head says what kind of school it is, and the menu shows the pages such a school needs. Nothing is deleted and no page is closed: a page outside the menu stays one tap away, says when it holds records, and may be put into the menu by hand. Health, the gate, the register and the records are always in the menu. Until a kind is chosen every page is there. Prices, limits and rules never change by kind."
+ },
+ "kiosk": {
+  "gate": ["owner", "head", "office"],
+  "library": ["owner", "head", "office", "teacher"],
+  "pass_digits": 8,
+  "tries": 5,
+  "wait_seconds": 60,
+  "loan_days": 14,
+  "most_books": 5,
+  "text_max": 40,
+  "rule": "A kiosk at the gate or in the library is opened by a member of staff who may do that work, for that day, and does nothing by itself that a person must decide. A guardian makes a code for whoever collects their learner: it is for one learner, one person and one day, is used once and is kept only as a fingerprint. At the gate the screen says only Please wait or Please see the office, never a learner's name before the code, never why, and never whether somebody is kept away. The learner leaves only when the office has looked at the person and said yes, and the gate's own rule is asked again at that moment. A learner who comes late shows their card and goes to the office; the register says late only once the office has seen them. In the library a learner's card opens only their own books. A book is one learner's until it comes back, a late book never keeps a learner from borrowing, and bringing one back needs no card. Too many wrong codes make the kiosk wait a little. Nothing of a visit stays on the screen when it ends. No event carries a name, a code or a title."
  }
 }

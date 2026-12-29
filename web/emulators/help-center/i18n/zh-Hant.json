@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "說明頁面",
   "hp_heading": "說明",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "配置圖要花我多少錢？",
   "hp_a_layout_costs_s": "製作和儲存都免費。付錢給 LynkOmni 的是商家，絕不是製作配置圖的人。",
   "hp_a_layout_costs_b1": "透過配置圖訂場地、桌子或蛋糕時，您支付商家自己的價格，並先看到全部金額。LynkOmni 從商家那裡收取份額。",
-  "hp_a_layout_costs_b2": "商家只為 LynkOmni 帶來的客戶支付份額。它自己的客戶不花一分錢。"
+  "hp_a_layout_costs_b2": "商家只為 LynkOmni 帶來的客戶支付份額。它自己的客戶不花一分錢。",
+  "hp_a_saver_t": "LynkSaver 如何運作？",
+  "hp_a_saver_s": "您的付費方案越多，每個的費用就越低。從第二個方案起自動開始。",
+  "hp_a_saver_b1": "直到第五個方案，每增加一個，節省就更多。方案頁面會在您同意之前顯示真正節省的金額。",
+  "hp_a_saver_b2": "每個新增方案至少要付其自身價格的四分之一，因此您節省的可能低於最高百分比。",
+  "hp_a_saver_b3": "您停用的方案會計算到已付期限結束。之後其他方案會稍貴一些。已付的費用絕不會再次收取。",
+  "hp_a_saver_b4": "您可以隨時在方案頁面停用、暫停或更換方案。"
  }
 }

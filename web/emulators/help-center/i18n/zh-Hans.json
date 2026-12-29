@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "帮助页面",
   "hp_heading": "帮助",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "布局图要花我多少钱？",
   "hp_a_layout_costs_s": "制作和保存都免费。付钱给 LynkOmni 的是商家，绝不是制作布局图的人。",
   "hp_a_layout_costs_b1": "通过布局图订场地、桌子或蛋糕时，您支付商家自己的价格，并先看到全部金额。LynkOmni 从商家那里收取份额。",
-  "hp_a_layout_costs_b2": "商家只为 LynkOmni 带来的客户支付份额。它自己的客户不花一分钱。"
+  "hp_a_layout_costs_b2": "商家只为 LynkOmni 带来的客户支付份额。它自己的客户不花一分钱。",
+  "hp_a_saver_t": "LynkSaver 如何运作？",
+  "hp_a_saver_s": "您的付费套餐越多，每个的费用就越低。从第二个套餐起自动开始。",
+  "hp_a_saver_b1": "直到第五个套餐，每增加一个，节省就更多。套餐页面会在您同意之前显示真正节省的金额。",
+  "hp_a_saver_b2": "每个新增套餐至少要付其自身价格的四分之一，因此您节省的可能低于最高百分比。",
+  "hp_a_saver_b3": "您停用的套餐会计算到已付期限结束。之后其他套餐会稍贵一些。已付的费用绝不会再次收取。",
+  "hp_a_saver_b4": "您可以随时在套餐页面停用、暂停或更换套餐。"
  }
 }

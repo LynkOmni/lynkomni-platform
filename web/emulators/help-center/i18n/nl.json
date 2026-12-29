@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Hulppagina",
   "hp_heading": "Hulp",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Wat kost een plattegrond mij?",
   "hp_a_layout_costs_s": "Maken en bewaren is gratis. De verkoper betaalt LynkOmni, nooit degene die de plattegrond maakt.",
   "hp_a_layout_costs_b1": "Als u via uw plattegrond een zaal, tafels of een taart bestelt, betaalt u de prijs van de verkoper en ziet u die vooraf helemaal. LynkOmni neemt zijn deel van de verkoper.",
-  "hp_a_layout_costs_b2": "Een bedrijf betaalt alleen een deel voor een klant die LynkOmni bracht. Zijn eigen klanten kosten niets."
+  "hp_a_layout_costs_b2": "Een bedrijf betaalt alleen een deel voor een klant die LynkOmni bracht. Zijn eigen klanten kosten niets.",
+  "hp_a_saver_t": "Hoe werkt LynkSaver?",
+  "hp_a_saver_s": "Hoe meer betaalde abonnementen u hebt, hoe minder elk kost. Het begint vanzelf bij uw tweede abonnement.",
+  "hp_a_saver_b1": "De besparing groeit met elk abonnement, tot en met het vijfde. De pagina met abonnementen toont uw echte besparing voordat u akkoord gaat.",
+  "hp_a_saver_b2": "Elk toegevoegd abonnement kost minstens een kwart van de eigen prijs, dus u kunt minder besparen dan het hoogste percentage.",
+  "hp_a_saver_b3": "Een gestopt abonnement telt tot het einde van de betaalde periode. Daarna kosten de andere iets meer. Wat al betaald is, wordt nooit opnieuw in rekening gebracht.",
+  "hp_a_saver_b4": "U kunt een abonnement op elk moment stoppen, pauzeren of ruilen op de pagina met abonnementen."
  }
 }

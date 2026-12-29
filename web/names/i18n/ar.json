@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "الدورات والتدريب",
   "nm_acc": "المحاسبة",
@@ -58,7 +58,6 @@
   "nm_motion": "تتبع يومي",
   "nm_mpay": "المدفوعات",
   "nm_now_called": "أصبح {old} الآن {name}.",
-  "nm_ops": "حزمة المكتب",
   "nm_part_of": "جزء من {name}",
   "nm_pc": "حاسوب",
   "nm_pos": "نقطة البيع",
@@ -85,7 +84,6 @@
   "nm_stat": "التحليلات",
   "nm_status": "حالة الخدمة",
   "nm_stock": "المخزون",
-  "nm_suite": "الكل في واحد",
   "nm_support": "مساعدة",
   "nm_survey": "الاستبيانات",
   "nm_tab": "جهاز لوحي",
@@ -93,6 +91,7 @@
   "nm_vcard": "بطاقات افتراضية",
   "nm_vote": "التصويت",
   "nm_welcome_start": "ابدأ من هنا",
-  "nm_welcome_title": "مرحبًا بك في {name}"
+  "nm_welcome_title": "مرحبًا بك في {name}",
+  "nm_saver": "خصم على عدة خطط"
  }
 }

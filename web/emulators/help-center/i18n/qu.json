@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Yanapay p'anqa",
   "hp_heading": "Yanapay",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Haykatam huk plano gastachiwan?",
   "hp_a_layout_costs_s": "Ruway waqaychaypas mana pagayuqmi. Rantikuqmi LynkOmniman pagan, manam plano ruwaqchu.",
   "hp_a_layout_costs_b1": "Planoykiwan salonta, mesakunata utaq tortata mañakuspaykiqa rantikuqpa precionta paganki, ñawpaqtataq llapanta rikunki. LynkOmniqa rantikuqmanta rakinta hapin.",
-  "hp_a_layout_costs_b2": "Negocioqa LynkOmnipa apamusqan clientellamanta pagan. Kikinpa clientenkunaqa mana imatapas gastachinchu."
+  "hp_a_layout_costs_b2": "Negocioqa LynkOmnipa apamusqan clientellamanta pagan. Kikinpa clientenkunaqa mana imatapas gastachinchu.",
+  "hp_a_saver_t": "¿Imaynatam LynkSaver llamkan?",
+  "hp_a_saver_s": "Aswan achka pagasqa planniyki kaptinqa, sapa huk aswan pisillam chanin. Iskay kaq planniykiwan kikinmanta qallarin.",
+  "hp_a_saver_b1": "Waqaychayqa sapa planwan wiñan pichqa kaqkama. Plankunapa pankanqa manaraq uyakuptiyki chiqap waqaychasqaykita qawachin.",
+  "hp_a_saver_b2": "Sapa yapasqayki planqa tawa rakimanta hukllatapas chaninmanta qun, chayrayku aswan hatun porcentajemanta pisillata waqaychankiman.",
+  "hp_a_saver_b3": "Sayachisqayki planqa pagasqayki tiempopa tukuyninkama yupasqa. Chaymanta huk plankuna aslla aswan chaninniyuq kanku. Ña pagasqaykiqa manam haykapipas yapamanta mañasqachu.",
+  "hp_a_saver_b4": "Plankunapa pankanpi ima pachapas planta sayachiyta, samachiyta utaq tikrayta atinki."
  }
 }

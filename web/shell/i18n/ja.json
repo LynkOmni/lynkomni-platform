@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "送信待ちの記録が多くあります。",
   "ex_fill": "入力または選択できるもの",
   "ex_more": "ほか{n}件",
-  "ex_none": "この画面には押せるものがありません。",
   "ex_off": "今は使えません:{why}",
   "ex_press": "押せるもの",
   "ex_tap": "行を選ぶと、どこにあるかがわかります。何も押されません。",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名"
+  "your_handle_user": "あなたのユーザー名",
+  "ex_empty": "この画面には押せるものがありません。"
  }
 }

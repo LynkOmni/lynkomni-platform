@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Ikhasi losizo",
   "hp_heading": "Usizo",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Uhlelo lungibiza malini?",
   "hp_a_layout_costs_s": "Ukwenza nokulondoloza kumahhala. Umthengisi ukhokhela i-LynkOmni, hhayi umuntu owenza uhlelo.",
   "hp_a_layout_costs_b1": "Uma u-oda ihholo, amatafula noma ikhekhe ngohlelo lwakho, ukhokha intengo yomthengisi futhi uyibona yonke kuqala. I-LynkOmni ithatha ingxenye yayo kumthengisi.",
-  "hp_a_layout_costs_b2": "Ibhizinisi likhokha ingxenye kuphela ngekhasimende elilethwe yi-LynkOmni. Amakhasimende alo uqobo awabizi lutho."
+  "hp_a_layout_costs_b2": "Ibhizinisi likhokha ingxenye kuphela ngekhasimende elilethwe yi-LynkOmni. Amakhasimende alo uqobo awabizi lutho.",
+  "hp_a_saver_t": "Isebenza kanjani i-LynkSaver?",
+  "hp_a_saver_s": "Uma unezinhlelo eziningi ozikhokhelayo, luyehla intengo yohlelo ngalunye. Iziqalela yona ngohlelo lwakho lwesibili.",
+  "hp_a_saver_b1": "Okongayo kuyakhula ngohlelo ngalunye kuze kube olwesihlanu. Ikhasi lezinhlelo likhombisa okongayo ngempela ngaphambi kokuba uvume.",
+  "hp_a_saver_b2": "Uhlelo ngalunye olwengezayo lubiza okungenani ingxenye yesine yentengo yalo, ngakho ungonga ngaphansi kwephesenti eliphezulu kakhulu.",
+  "hp_a_saver_b3": "Uhlelo olumisayo lubalwa kuze kuphele isikhathi osikhokhele. Ngemva kwalokho ezinye izinhlelo zibiza kancane ngaphezulu. Osekukhokhiwe akuphindi kukhokhiswe.",
+  "hp_a_saver_b4": "Ungamisa, umise okwesikhashana noma ushintshe uhlelo noma nini ekhasini lezinhlelo."
  }
 }

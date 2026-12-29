@@ -13,7 +13,7 @@ import brand  # noqa: E402
 from services import billing  # noqa: E402
 from finance import revenue_model  # noqa: E402
 
-SKIP_PRICE_CHART = ("lynkdev", "lynksuite")   # other price scales; the chart says so
+SKIP_PRICE_CHART = ("lynkdev",)   # another price scale; the chart says so
 
 
 def _inner(svg):
@@ -60,10 +60,10 @@ def pricing_ladder(theme):
             w = max(2, scale_w * price / vmax)
             body.append(rr(left, y + t * 8, w, 7, 2, fills[t], stroke=p.ink, stroke_width=1))
         body.append(text(left + scale_w + 16, y + 16, " · ".join(f"${v[3][t + 1]:g}" for t in range(3)), p, 13, 400, fill=p.ink2))
-    body.append(text(24, H - 28, "LynkSuite and LynkDev use their own price scales and are not shown. Free tier is $0.", p, 12, fill=p.ink2))
+    body.append(text(24, H - 28, "LynkDev uses its own price scale and is not shown. Free tier is $0.", p, 12, fill=p.ink2))
     body.append(text(24, H - 10, "Source: services/billing.py (prices locked v2).", p, 12, fill=p.ink2))
     alt = ("Bar chart of the standard monthly price in US dollars for the Plus, Pro and Max tiers of each LynkOmni product family, "
-           "with the three prices written beside every row. LynkSuite and LynkDev are not shown.")
+           "with the three prices written beside every row. LynkDev is not shown.")
     return frame("chart-pricing-ladder", alt, "".join(body), W, H)
 
 

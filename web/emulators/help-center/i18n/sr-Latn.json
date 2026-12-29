@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Stranica pomoći",
   "hp_heading": "Pomoć",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Koliko me košta raspored?",
   "hp_a_layout_costs_s": "Pravljenje i čuvanje je besplatno. Prodavac plaća LynkOmni, nikada onaj ko pravi raspored.",
   "hp_a_layout_costs_b1": "Kada kroz raspored naručite salu, stolove ili tortu, plaćate cenu samog prodavca i vidite je celu unapred. LynkOmni uzima svoj deo od prodavca.",
-  "hp_a_layout_costs_b2": "Firma plaća deo samo za kupca koga je doveo LynkOmni. Njeni sopstveni kupci je ništa ne koštaju."
+  "hp_a_layout_costs_b2": "Firma plaća deo samo za kupca koga je doveo LynkOmni. Njeni sopstveni kupci je ništa ne koštaju.",
+  "hp_a_saver_t": "Kako radi LynkSaver?",
+  "hp_a_saver_s": "Što više plaćenih planova imate, to svaki manje košta. Počinje sam sa vašim drugim planom.",
+  "hp_a_saver_b1": "Ušteda raste sa svakim planom do petog. Stranica sa planovima pokazuje stvarnu uštedu pre vašeg pristanka.",
+  "hp_a_saver_b2": "Svaki dodati plan košta najmanje četvrtinu svoje cene, pa možete da uštedite manje od najvišeg procenta.",
+  "hp_a_saver_b3": "Plan koji zaustavite broji se do kraja plaćenog perioda. Zatim ostali planovi koštaju malo više. Već plaćeno se nikad ne naplaćuje ponovo.",
+  "hp_a_saver_b4": "Plan možete da zaustavite, pauzirate ili zamenite u bilo koje vreme na stranici sa planovima."
  }
 }

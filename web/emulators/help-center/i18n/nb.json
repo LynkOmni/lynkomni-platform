@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Hjelpeside",
   "hp_heading": "Hjelp",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Hva koster et oppsett meg?",
   "hp_a_layout_costs_s": "Å lage og lagre er gratis. Selgeren betaler LynkOmni, aldri den som lager oppsettet.",
   "hp_a_layout_costs_b1": "Når du bestiller et lokale, bord eller en kake gjennom oppsettet, betaler du selgerens egen pris og ser alt først. LynkOmni tar sin del fra selgeren.",
-  "hp_a_layout_costs_b2": "En bedrift betaler en del bare for en kunde som LynkOmni ga den. Egne kunder koster ingenting."
+  "hp_a_layout_costs_b2": "En bedrift betaler en del bare for en kunde som LynkOmni ga den. Egne kunder koster ingenting.",
+  "hp_a_saver_t": "Hvordan virker LynkSaver?",
+  "hp_a_saver_s": "Jo flere betalte abonnementer du har, desto mindre koster hvert av dem. Det starter av seg selv med det andre abonnementet.",
+  "hp_a_saver_b1": "Besparelsen vokser med hvert abonnement til og med det femte. Siden for abonnementer viser hva du virkelig sparer før du sier ja.",
+  "hp_a_saver_b2": "Hvert abonnement du legger til, koster minst en fjerdedel av sin egen pris, så du kan spare mindre enn den høyeste prosenten.",
+  "hp_a_saver_b3": "Et abonnement du stopper, teller til slutten av det du har betalt for. Deretter koster de andre litt mer. Det som er betalt, belastes aldri på nytt.",
+  "hp_a_saver_b4": "Du kan stoppe, sette på pause eller bytte et abonnement når som helst på siden for abonnementer."
  }
 }

@@ -733,6 +733,31 @@
    "code": "services/check_watch.py CheckWatch.helper_may"
   },
   {
+   "id": "helper.proof",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "A software helper's proof of who it acts for, what it may do, its limits and its end date, shown by the helper itself to anyone it deals with",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "acts_for": "passed",
+    "not_heard": "please_check",
+    "unknown": "not_passed",
+    "not_the_holder": "not_passed",
+    "too_old": "not_passed",
+    "ended": "not_passed",
+    "stopped": "not_passed",
+    "not_allowed": "not_passed",
+    "over_limit": "not_passed"
+   },
+   "billed": "helper_proofs",
+   "status": "built",
+   "code": "services/helper_proofs.py HelperProofs.check"
+  },
+  {
    "id": "school.fetch",
    "service": "lynkschool",
    "group": "people",
@@ -917,12 +942,6 @@
    "group": "people",
    "what": "Address, right to work, qualification, reference and background checks through licensed partners, a record check only where the law allows",
    "build_section": "8B"
-  },
-  {
-   "id": "helper.proof",
-   "group": "things",
-   "what": "A software helper's proof of who it acts for, what it may do, its limits and its end date",
-   "build_section": "11"
   },
   {
    "id": "thing.register",
@@ -1661,5 +1680,18 @@
    "new_rider",
    "school_staff"
   ]
+ },
+ "helper_proof": {
+  "rule": "A software helper is never treated as a person. It shows a proof signed by LynkOmni: for whom it acts, what it may do, up to which amount at a time, how many times a day and until when. The proof is tied to the helper's own key, and the helper signs a fresh number the other side chose, so a copied proof is worthless. Anyone can check it with no internet; what only LynkOmni knows, that it was stopped, is asked online, and a check made offline says how old its news is. The owner or a manager stops a helper in one tap. Every use that was checked with LynkOmni stands in the owner's record. No helper can ever sign, vote, borrow, change a password or a payout account, or agree for a person's health.",
+  "does": ["ask", "book", "order", "change", "cancel", "receive"],
+  "with_money": ["book", "order", "change"],
+  "never": ["sign", "vote", "borrow", "credentials", "payout_account", "health_consent"],
+  "most_days": 365,
+  "most_a_day": 10000,
+  "fresh_seconds": 300,
+  "news_hours": 24,
+  "nonce_least": 16,
+  "to_most": 80,
+  "record_days": 365
  }
 }

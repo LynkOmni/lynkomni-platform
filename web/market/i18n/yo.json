@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -362,6 +362,11 @@
   "mk_where": "Níbo",
   "mk_where_add": "Fi àdírẹ́sì kún un",
   "mk_where_need": "Ẹ fi àdírẹ́sì kún un, kí ilé ìtajà lè gbé e wá.",
-  "mk_where_pin": "Àdírẹ́sì yìí kò ní ibi lórí máàpù, nítorí náà a kò mọ owó tó bá jíjìnnà mu."
+  "mk_where_pin": "Àdírẹ́sì yìí kò ní ibi lórí máàpù, nítorí náà a kò mọ owó tó bá jíjìnnà mu.",
+  "mk_all": "Gbogbo ilé ìtajà lẹ́ẹ̀kan ṣoṣo",
+  "mk_all_go": "Béèrè láti gbogbo ilé ìtajà",
+  "mk_all_note": "Ilé ìtajà kọ̀ọ̀kan gba ìbéèrè tirẹ̀ àti owó tirẹ̀, ohun tí o rà lọ́dọ̀ rẹ̀ nìkan ló ń rí.",
+  "mk_all_save": "Tí o bá rà wọ́n pọ̀, o máa fi {amount} ({pct}) pamọ́.",
+  "mk_all_sent": "Àwọn ìbéèrè yín ti dé àwọn ilé ìtajà."
  }
 }

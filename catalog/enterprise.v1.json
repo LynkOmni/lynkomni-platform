@@ -36,7 +36,6 @@
   "files",
   "jobs",
   "ops",
-  "suite",
   "check",
   "map"
  ],
@@ -353,14 +352,6 @@
      "export",
      "admin"
     ],
-    "suite": [
-     "view",
-     "prepare",
-     "approve",
-     "post",
-     "export",
-     "admin"
-    ],
     "check": [
      "view",
      "prepare",
@@ -539,11 +530,6 @@
      "approve"
     ],
     "ops": [
-     "view",
-     "prepare",
-     "approve"
-    ],
-    "suite": [
      "view",
      "prepare",
      "approve"
@@ -1180,8 +1166,6 @@
   "lynkproperty": "property",
   "lynkfiles": "files",
   "lynkjobs": "jobs",
-  "lynkops": "ops",
-  "lynksuite": "suite",
   "lynkcheck": "check",
   "lynkmap": "map",
   "lynksupport": "support",

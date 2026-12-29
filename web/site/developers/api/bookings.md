@@ -24,6 +24,65 @@ curl "https://api.lynkomni.com/v1/bookings/availability" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-16",
+      "name": "Sample haircut",
+      "kind": "appointment",
+      "way": "time",
+      "minutes": 60,
+      "price_minor": 5000,
+      "currency": "USD",
+      "place": "Sample shop",
+      "times": null
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/bookings/bookings" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"service":"sample-16","start":1800252000,"guests":1,"customer":"Practice person"}'
+```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/bookings/availability?after= |
+| only | GET /v1/bookings/availability?only= |
+
+## bookings:availability.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| way | text | No |
+| minutes | whole | Yes |
+| price_minor | money | No |
+| currency | text | No |
+| place | text | No |
+| times | list | Yes |
+
+## bookings:bookings.write
+
+| Field | Type | Optional |
+|---|---|---|
+| service | text | No |
+| start | whole | No |
+| guests | whole | No |
+| customer | text | No |
+
 ## bookings:layouts.read
 
 | Field | Type | Optional |

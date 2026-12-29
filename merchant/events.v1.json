@@ -822,6 +822,22 @@
    ],
    "note": "An order took its next step or ended, with the shop's reason where it gave one."
   },
+  "DeliveryJobMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "job",
+    "state"
+   ],
+   "note": "A delivery was offered to a delivery company or took its next step (LynkAPI). Written for the company, by the order's tracking code: never the buyer, an address, a rider or a code."
+  },
+  "DeliveryTurnedDown": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "reason"
+   ],
+   "note": "The delivery company of a shop's order turned it down: the shop brings it another way. One reason of the register, nobody's words."
+  },
   "MarketOrderReceived": {
    "written_by": "cloud",
    "payload": [
@@ -1555,6 +1571,24 @@
    ],
    "note": "The owner or a manager decided what a fixed screen shows, which way it is held and when it rests (catalog/shared-screens.v1.json plan). The device keeps it."
   },
+  "SchoolGateAsked": {
+   "written_by": "device",
+   "payload": [
+    "ask_id",
+    "kind",
+    "state"
+   ],
+   "note": "Somebody stands at a school's kiosk: to collect a learner, a learner who comes late, or for help. Never who, for whom or with which code."
+  },
+  "SchoolGateAnswered": {
+   "written_by": "device",
+   "payload": [
+    "ask_id",
+    "kind",
+    "state"
+   ],
+   "note": "The office looked and said yes or no. Never who or why."
+  },
   "PlaceTrackerLooked": {
    "written_by": "device",
    "payload": [
@@ -1585,6 +1619,47 @@
     "by_automation"
    ],
    "note": "LynkSchool: one guardian the school and a court allow, or a grown learner, was sent a school message or reminded that a question waits for an answer. Never the words, a name, a contact or that a limit exists."
+  },
+  "SaverRuleKept": {
+   "written_by": "cloud",
+   "payload": [
+    "rule",
+    "area",
+    "steps"
+   ],
+   "note": "LynkSaver for a business's own customers: a rule was kept or changed; it stays off until its effect was seen and somebody said yes."
+  },
+  "SaverSwitched": {
+   "written_by": "cloud",
+   "payload": [
+    "rule",
+    "on",
+    "rate_bps"
+   ],
+   "note": "LynkSaver: an owner or a manager switched a rule on (after seeing LynkOmni's share) or off."
+  },
+  "SaverGiven": {
+   "written_by": "cloud",
+   "payload": [
+    "sale",
+    "rule",
+    "area",
+    "count",
+    "saved",
+    "share",
+    "taken_by"
+   ],
+   "note": "LynkSaver: a sale got the discount. What was given and LynkOmni's share, taken by the payment partner or joined to the seller's bill; never who bought or what."
+  },
+  "SaverGivenBack": {
+   "written_by": "cloud",
+   "payload": [
+    "sale",
+    "rule",
+    "refund",
+    "share_back"
+   ],
+   "note": "LynkSaver: things came back; the refund and the share follow the rule of that day."
   }
  }
 }

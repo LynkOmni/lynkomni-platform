@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Tambah",
   "ab_bay": "Gerbang",
@@ -26,6 +26,9 @@
   "ab_out": "Keberangkatan",
   "ab_plan": "Jadwal",
   "ab_ramp": "Tanpa tangga",
+  "ab_runs": "Kinerja tempat ini",
+  "ab_runs_few": "Angka tampil mulai dari {n} kedatangan.",
+  "ab_runs_stay": "Rerata singgah di sini",
   "ab_say": "{line}, {place}: sudah tiba di gerbang {bay}.",
   "ab_stale": "Waktu mungkin telah berubah. Layar ini belum diperbarui.",
   "ab_time": "Waktu",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "دوره‌ها و آموزش",
   "nm_acc": "حسابداری",
@@ -58,7 +58,6 @@
   "nm_motion": "ردیابی روزانه",
   "nm_mpay": "پرداخت‌ها",
   "nm_now_called": "{old} اکنون {name} است.",
-  "nm_ops": "بسته اداری",
   "nm_part_of": "بخشی از {name}",
   "nm_pc": "رایانه",
   "nm_pos": "صندوق فروش",
@@ -85,7 +84,6 @@
   "nm_stat": "تحلیل",
   "nm_status": "وضعیت سرویس",
   "nm_stock": "انبار",
-  "nm_suite": "همه در یکی",
   "nm_support": "کمک",
   "nm_survey": "نظرسنجی‌ها",
   "nm_tab": "تبلت",
@@ -93,6 +91,7 @@
   "nm_vcard": "کارت مجازی",
   "nm_vote": "رأی‌گیری",
   "nm_welcome_start": "از اینجا شروع کنید",
-  "nm_welcome_title": "به {name} خوش آمدید"
+  "nm_welcome_title": "به {name} خوش آمدید",
+  "nm_saver": "تخفیف برای چند طرح"
  }
 }

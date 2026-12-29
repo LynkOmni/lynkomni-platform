@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Ọ̀pọ̀ àkọsílẹ̀ ṣì wà láti fi ránṣẹ́.",
   "ex_fill": "Ẹ lè kún tàbí yan",
   "ex_more": "àti {n} míràn",
-  "ex_none": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí.",
   "ex_off": "Kò sí báyìí: {why}",
   "ex_press": "Ẹ lè tẹ",
   "ex_tap": "Ẹ yan ìlà kan láti rí ibi tí ó wà. A kò ní tẹ ohunkóhun.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Orúkọ ìdánimọ̀ iṣẹ́ yín",
   "your_handle_partner": "Orúkọ ìdánimọ̀ alábàáṣiṣẹ́pọ̀ yín",
   "your_handle_shop": "Orúkọ ìdánimọ̀ ṣọ́ọ̀bù yín",
-  "your_handle_user": "Orúkọ olùmúlò yín"
+  "your_handle_user": "Orúkọ olùmúlò yín",
+  "ex_empty": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Hilfeseite",
   "hp_heading": "Hilfe",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Was kostet mich ein Layout?",
   "hp_a_layout_costs_s": "Erstellen und Speichern ist kostenlos. Der Verkäufer zahlt LynkOmni, nie die Person, die das Layout macht.",
   "hp_a_layout_costs_b1": "Wenn Sie über Ihr Layout einen Saal, Tische oder eine Torte bestellen, zahlen Sie den Preis des Verkäufers und sehen ihn vorher ganz. LynkOmni nimmt seinen Teil vom Verkäufer.",
-  "hp_a_layout_costs_b2": "Ein Betrieb zahlt einen Teil nur für Kunden, die LynkOmni gebracht hat. Seine eigenen Kunden kosten ihn nichts."
+  "hp_a_layout_costs_b2": "Ein Betrieb zahlt einen Teil nur für Kunden, die LynkOmni gebracht hat. Seine eigenen Kunden kosten ihn nichts.",
+  "hp_a_saver_t": "Wie funktioniert LynkSaver?",
+  "hp_a_saver_s": "Je mehr bezahlte Tarife Sie haben, desto weniger kostet jeder. Es beginnt von selbst mit Ihrem zweiten Tarif.",
+  "hp_a_saver_b1": "Die Ersparnis wächst mit jedem Tarif bis zum fünften. Die Tarifseite zeigt Ihre echte Ersparnis, bevor Sie zustimmen.",
+  "hp_a_saver_b2": "Jeder zusätzliche Tarif kostet mindestens ein Viertel seines eigenen Preises, deshalb können Sie weniger sparen als den höchsten Prozentsatz.",
+  "hp_a_saver_b3": "Ein gekündigter Tarif zählt bis zum Ende der bezahlten Zeit. Danach kosten die anderen Tarife etwas mehr. Bereits Bezahltes wird nie noch einmal berechnet.",
+  "hp_a_saver_b4": "Auf der Tarifseite können Sie einen Tarif jederzeit beenden, pausieren oder tauschen."
  }
 }

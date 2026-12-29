@@ -14,6 +14,7 @@
  *  - Getting paid: reminders (before, friendly, firm, final) only on a channel the customer agreed to, paused by a promise to pay
  *    or a dispute; payment plans; ageing; statements of account; the collection queue; every message kept in the history.
  *  Public ids are LOINV- (invoices and credit notes) and LORCP- (receipts) from the identifier registry. */
+import type { SaverDoor } from "./saverdoor.js";
 import { INVOICES } from "./invoices.generated.js";
 import { ageing, applyPayment, dueDate, instalments, invMove, needsApproval, prorate, reminderDue, stages, totals, usage, toBase } from "./invoices.js";
 import type { Band, InvoicesRegister, OpenInv } from "./invoices.js";
@@ -34,7 +35,7 @@ export interface IvPerson { id: string; role: string }
 export interface IvCustomer { id: string; name: string; currency: string; terms: string; limit: number | null; channels: string[]; lang: string; owner: string; /** The payer's name in LynkAcc's books when the customer came from a sales order (one party, whichever way it is invoiced). */ party?: string }
 export interface IvLine { text: string; qty: number; unit: number; tax_bp: number }
 export interface Rate { num: number; den: number; source: string }
-export interface Invoice {
+export interface Invoice { /** The price before LynkSaver, on a subscription's invoice. */ list?: number;
   id: string; no: string | null; kind: "invoice" | "credit_note"; customer: string; currency: string; rate: Rate | null;
   source: IvSource; ref: string; lines: IvLine[]; net: number; tax: number; total: number; base: { net: number; tax: number; total: number };
   state: string; issued: string | null; due: string | null; term: string; preparedBy: string; approvedBy: string | null;
@@ -44,7 +45,7 @@ export interface Invoice {
 export interface Receipt { id: string; customer: string; currency: string; amount: number; way: IvWay; date: string; ref: string; state: "sent" | "confirmed" | "failed"; alloc: { inv: string; amount: number }[]; unapplied: number; named: string[] }
 export interface Refund { id: string; customer: string; currency: string; amount: number; date: string; way: IvWay; state: "sent" | "confirmed" | "failed" }
 export interface WriteOff { id: string; inv: string; amount: number; by: string; date: string; state: "waiting" | "approved"; approvedBy: string | null }
-export interface Subscription { id: string; customer: string; text: string; price: number; tax_bp: number; start: string; next: string; state: "active" | "paused" | "cancelled" | "ended"; ends: string | null; billed: string[] }
+export interface Subscription { id: string; customer: string; text: string; price: number; tax_bp: number; start: string; next: string; state: "active" | "paused" | "cancelled" | "ended"; ends: string | null; billed: string[]; /** What the last period really cost, tax apart. */ net?: number }
 export interface Comm { at: string; customer: string; inv: string | null; kind: string; channel: string }
 
 const ivDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
@@ -70,6 +71,9 @@ export class LiveInvoices {
   /** LynkAcc's revenue engine as a door (ts/src/revlive.ts): an invoice with source "contract" and its contract id as ref credits
    *  the contract asset first and the contract liability for the rest, never revenue (catalog/revenue.v1.json accounts). */
   contracts: { billingLines(id: string, net: number): [string, number][] | string; billed(id: string, no: string, day: string, net: number): void } | null = null;
+  /** The seller's own LynkSaver rule on one client's subscriptions, as a door (ts/src/saverdoor.ts, area lynkinv.contracts): what each
+   *  costs beside all the client has now, or null when no rule is on. */
+  saver: SaverDoor | null = null;
   constructor(public people: readonly IvPerson[], public today: () => string) {}
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   private pid(code: "INV" | "RCP"): string {
@@ -227,6 +231,15 @@ export class LiveInvoices {
   private settle(i: Invoice, how: "pay" | "credit" | "write_off"): void {
     if (this.open(i) > 0) { if (how === "pay" && i.state !== "overdue" && i.state !== "disputed") i.state = "part_paid"; return; }
     i.state = how === "write_off" ? "written_off" : how === "credit" && i.paid === 0 ? "credited" : "paid";
+    if (i.state === "paid" && how === "pay") this.paidUp(i);
+  }
+  /** Told when an invoice is paid in full: the order it came from (ts/src/saleslive.ts paidUp), or LynkSaver on a subscription. */
+  onPaid: ((no: string, cash: boolean) => void) | null = null;
+  private paidUp(i: Invoice): void {
+    const ways = this.receipts.filter((r) => r.alloc.some((a) => a.inv === i.no)), cash = ways.length > 0 && ways.every((r) => r.way === "cash"); this.onPaid?.(i.no!, cash);
+    const s = i.source === "subscription" ? this.subs.find((x) => i.ref.startsWith(`${x.id}@`)) : undefined, from = i.ref.split("@")[1] ?? ""; if (!s || !this.saver?.tell) return;
+    const rest = this.subs.filter((x) => x !== s && x.customer === s.customer).flatMap((x) => this.invoices.filter((y) => y.ref.startsWith(`${x.id}@`) && y.ref.split("@")[1]!.slice(0, 7) === from.slice(0, 7) && y.state === "paid").map((y) => y.no!));
+    this.saver.tell({ what: "paid", ref: i.no!, rest, things: [{ id: s.id, price: i.list ?? i.net }], pays: i.net, saver: i.net < (i.list ?? i.net), day: this.today(), cash });
   }
 
   // ---- getting paid ------------------------------------------------------------------------------------------------------------
@@ -385,15 +398,22 @@ export class LiveInvoices {
     this.subs.push(s);
     return { ok: true, id: s.id };
   }
+  /** What a subscription costs for the period that starts on this day: its price, or less when the client has several (SAVER everywhere). An
+   *  ended or paused one is not counted, so what is left goes back up at the next period. */
+  subPrice(s: Subscription, day = this.today()): { net: number; count: number; percent: number } {
+    const all = this.subs.filter((x) => x.customer === s.customer && x.start <= day && (x.id === s.id || (x.state === "active" && (!x.ends || day < x.ends)))), q = this.saver?.today(day, all.map((x) => ({ id: x.id, price: x.price }))) ?? null;
+    return q && q.saved > 0 ? { net: q.lines[all.indexOf(s)]!, count: q.count, percent: q.percent } : { net: s.price, count: 0, percent: 0 };
+  }
   /** Bills every active subscription whose period has started, once per period (running it twice changes nothing). */
   runSubscriptions(by: string, day = this.today(), rate?: Rate): string[] {
     const out: string[] = [];
     for (const s of this.subs.filter((x) => x.state === "active")) {
       while (s.next <= day && (!s.ends || s.next < s.ends)) {
-        const c = this.customer(s.customer)!, r = this.draft({ customer: c.id, lines: [{ text: `${s.text} ${s.next}`, qty: 1000, unit: s.price, tax_bp: s.tax_bp }], source: "subscription", ref: `${s.id}@${s.next}`, ...(rate ? { rate } : {}) }, by);
+        const c = this.customer(s.customer)!, p = this.subPrice(s, s.next), r = this.draft({ customer: c.id, lines: [{ text: `${s.text} ${s.next}${p.net < s.price ? ` · LynkSaver ${p.count} (${p.percent}%)` : ""}`, qty: 1000, unit: p.net, tax_bp: s.tax_bp }], source: "subscription", ref: `${s.id}@${s.next}`, ...(rate ? { rate } : {}) }, by);
         if (!r.ok) break;
+        this.inv(r.id!)!.list = s.price;
         const iss = this.issue(r.id!, by);
-        s.billed.push(s.next); out.push(iss.id ?? ""); s.next = ivNextMonth(s.next);
+        s.net = p.net; s.billed.push(s.next); out.push(iss.id ?? ""); s.next = ivNextMonth(s.next);
       }
     }
     return out;
@@ -403,14 +423,13 @@ export class LiveInvoices {
     const s = this.subs.find((x) => x.id === id);
     if (!s || s.state !== "active" || !s.billed.length || !ivWhole(price) || price <= 0 || price === s.price) return { ok: false, why: "iv_why_state" };
     const from = s.billed[s.billed.length - 1]!, period = dayNumber(s.next) - dayNumber(from), left = dayNumber(s.next) - dayNumber(this.today());
-    const diff = prorate(s.price, price, period, left), was = s.price; s.price = price;
+    const was = s.net ?? s.price; s.price = price; s.net = this.subPrice(s, from).net; const diff = prorate(was, s.net, period, left);
     if (diff === 0) return { ok: true, id: "" };
     if (diff > 0) {
       const r = this.draft({ customer: s.customer, lines: [{ text: `${s.text}: ${left}/${period}`, qty: 1000, unit: diff, tax_bp: s.tax_bp }], source: "subscription", ref: `${s.id} change`, ...(rate ? { rate } : {}) }, by);
       return r.ok ? this.issue(r.id!, by) : r;
     }
     const last = this.invoices.find((i) => i.kind === "invoice" && i.ref === `${s.id}@${from}`)!, back = -diff + Math.round((-diff * s.tax_bp) / 10000);
-    void was;
     return this.creditNote(last.no!, Math.min(back, this.open(last)), `${s.text}: ${left}/${period}`, by);
   }
   pause(id: string, on: boolean): IvRes {

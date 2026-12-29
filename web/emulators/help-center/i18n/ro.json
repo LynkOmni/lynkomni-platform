@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Pagina de ajutor",
   "hp_heading": "Ajutor",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Cât mă costă o așezare?",
   "hp_a_layout_costs_s": "Crearea și salvarea sunt gratuite. Vânzătorul plătește LynkOmni, niciodată persoana care face așezarea.",
   "hp_a_layout_costs_b1": "Când comandați o sală, mese sau un tort prin așezare, plătiți prețul vânzătorului și îl vedeți întreg înainte. LynkOmni își ia partea de la vânzător.",
-  "hp_a_layout_costs_b2": "O afacere plătește o parte doar pentru un client adus de LynkOmni. Proprii ei clienți nu costă nimic."
+  "hp_a_layout_costs_b2": "O afacere plătește o parte doar pentru un client adus de LynkOmni. Proprii ei clienți nu costă nimic.",
+  "hp_a_saver_t": "Cum funcționează LynkSaver?",
+  "hp_a_saver_s": "Cu cât aveți mai multe planuri plătite, cu atât fiecare costă mai puțin. Pornește singur cu al doilea plan.",
+  "hp_a_saver_b1": "Economia crește cu fiecare plan, până la al cincilea. Pagina planurilor arată economia reală înainte să fiți de acord.",
+  "hp_a_saver_b2": "Fiecare plan adăugat costă cel puțin un sfert din propriul preț, deci puteți economisi mai puțin decât procentul cel mai mare.",
+  "hp_a_saver_b3": "Un plan oprit contează până la sfârșitul perioadei plătite. Apoi celelalte planuri costă puțin mai mult. Ce s-a plătit deja nu se mai percepe niciodată.",
+  "hp_a_saver_b4": "Puteți opri, întrerupe sau schimba un plan oricând pe pagina planurilor."
  }
 }

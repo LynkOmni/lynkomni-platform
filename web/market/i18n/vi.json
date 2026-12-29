@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Chấp nhận",
   "mk_add": "Thêm vào giỏ",
@@ -362,6 +362,11 @@
   "mkd_up": "Nhiều hơn trước {n}%",
   "mkd_visits": "Lượt xem: {n}",
   "mkd_wants": "Người mua muốn: {what}",
-  "mkd_words_few": "Một từ chỉ hiện sau {n} lượt xem."
+  "mkd_words_few": "Một từ chỉ hiện sau {n} lượt xem.",
+  "mk_all": "Tất cả cửa hàng một lần",
+  "mk_all_go": "Đặt hàng từ tất cả cửa hàng",
+  "mk_all_note": "Mỗi cửa hàng nhận đơn và khoản thanh toán riêng, và chỉ thấy những gì bạn mua ở đó.",
+  "mk_all_save": "Mua chung, bạn tiết kiệm {amount} ({pct}).",
+  "mk_all_sent": "Đơn hàng của bạn đã đến các cửa hàng."
  }
 }

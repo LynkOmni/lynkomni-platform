@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Gönderilecek çok kayıt var.",
   "ex_fill": "Doldurabilir veya seçebilirsiniz",
   "ex_more": "ve {n} tane daha",
-  "ex_none": "Bu ekranda basılacak bir şey yok.",
   "ex_off": "Şu anda kullanılamıyor: {why}",
   "ex_press": "Basabilirsiniz",
   "ex_tap": "Nerede olduğunu görmek için bir satır seçin. Hiçbir şeye basılmaz.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız"
+  "your_handle_user": "Kullanıcı adınız",
+  "ex_empty": "Bu ekranda basılacak bir şey yok."
  }
 }

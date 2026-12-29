@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Page d'aide",
   "hp_heading": "Aide",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Combien me coûte une disposition ?",
   "hp_a_layout_costs_s": "La créer et l’enregistrer est gratuit. C’est le vendeur qui paie LynkOmni, jamais la personne qui fait la disposition.",
   "hp_a_layout_costs_b1": "Quand vous commandez une salle, des tables ou un gâteau par votre disposition, vous payez le prix du vendeur et le voyez en entier avant. LynkOmni prend sa part chez le vendeur.",
-  "hp_a_layout_costs_b2": "Un commerce ne paie une part que pour un client amené par LynkOmni. Ses propres clients ne lui coûtent rien."
+  "hp_a_layout_costs_b2": "Un commerce ne paie une part que pour un client amené par LynkOmni. Ses propres clients ne lui coûtent rien.",
+  "hp_a_saver_t": "Comment fonctionne LynkSaver ?",
+  "hp_a_saver_s": "Plus vous avez de formules payantes, moins chacune coûte. La remise démarre toute seule avec votre deuxième formule.",
+  "hp_a_saver_b1": "L’économie augmente avec chaque formule, jusqu’à la cinquième. La page des formules montre ce que vous économisez vraiment avant votre accord.",
+  "hp_a_saver_b2": "Chaque formule ajoutée coûte au moins un quart de son propre prix : vous pouvez donc économiser moins que le pourcentage le plus élevé.",
+  "hp_a_saver_b3": "Une formule arrêtée compte jusqu’à la fin de la période payée. Ensuite, les autres formules coûtent un peu plus. Ce qui est déjà payé n’est jamais facturé de nouveau.",
+  "hp_a_saver_b4": "Vous pouvez arrêter, mettre en pause ou échanger une formule à tout moment sur la page des formules."
  }
 }

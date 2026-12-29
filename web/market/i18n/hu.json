@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Elfogadom",
   "mk_add": "Kosárba teszem",
@@ -362,6 +362,11 @@
   "mkd_up": "{n}%-kal több, mint korábban",
   "mkd_visits": "Látogatások: {n}",
   "mkd_wants": "A vásárló ezt szeretné: {what}",
-  "mkd_words_few": "Egy szó csak {n} látogatás után jelenik meg."
+  "mkd_words_few": "Egy szó csak {n} látogatás után jelenik meg.",
+  "mk_all": "Minden bolt egyszerre",
+  "mk_all_go": "Rendelés minden boltból",
+  "mk_all_note": "Minden bolt a saját rendelését és fizetését kapja, és csak azt látja, amit tőle vásárol.",
+  "mk_all_save": "Együtt vásárolva {amount} ({pct}) a megtakarítása.",
+  "mk_all_sent": "A rendelései megérkeztek a boltokhoz."
  }
 }

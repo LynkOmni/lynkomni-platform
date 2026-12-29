@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Pagina di aiuto",
   "hp_heading": "Aiuto",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Quanto mi costa una pianta?",
   "hp_a_layout_costs_s": "Crearla e salvarla è gratuito. È il venditore a pagare LynkOmni, mai chi fa la pianta.",
   "hp_a_layout_costs_b1": "Quando ordina una sala, tavoli o una torta con la sua pianta, paga il prezzo del venditore e lo vede tutto prima. LynkOmni prende la sua parte dal venditore.",
-  "hp_a_layout_costs_b2": "Un’attività paga una parte solo per un cliente portato da LynkOmni. I suoi clienti non le costano nulla."
+  "hp_a_layout_costs_b2": "Un’attività paga una parte solo per un cliente portato da LynkOmni. I suoi clienti non le costano nulla.",
+  "hp_a_saver_t": "Come funziona LynkSaver?",
+  "hp_a_saver_s": "Più piani a pagamento ha, meno costa ciascuno. Parte da solo con il Suo secondo piano.",
+  "hp_a_saver_b1": "Il risparmio cresce con ogni piano, fino al quinto. La pagina dei piani mostra quanto risparmia davvero prima del Suo consenso.",
+  "hp_a_saver_b2": "Ogni piano aggiunto costa almeno un quarto del proprio prezzo, quindi può risparmiare meno della percentuale più alta.",
+  "hp_a_saver_b3": "Un piano interrotto conta fino alla fine del periodo pagato. Poi gli altri piani costano un po’ di più. Quanto già pagato non viene mai addebitato di nuovo.",
+  "hp_a_saver_b4": "Può interrompere, mettere in pausa o cambiare un piano in qualsiasi momento nella pagina dei piani."
  }
 }

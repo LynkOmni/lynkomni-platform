@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Página de ayuda",
   "hp_heading": "Ayuda",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "¿Cuánto me cuesta un plano?",
   "hp_a_layout_costs_s": "Hacerlo y guardarlo es gratis. El vendedor paga a LynkOmni, nunca la persona que hace el plano.",
   "hp_a_layout_costs_b1": "Cuando pide un salón, mesas o un pastel con su plano, paga el precio del propio vendedor y lo ve entero antes. LynkOmni toma su parte del vendedor.",
-  "hp_a_layout_costs_b2": "Un negocio paga una parte solo por un cliente que trajo LynkOmni. Sus propios clientes no le cuestan nada."
+  "hp_a_layout_costs_b2": "Un negocio paga una parte solo por un cliente que trajo LynkOmni. Sus propios clientes no le cuestan nada.",
+  "hp_a_saver_t": "¿Cómo funciona LynkSaver?",
+  "hp_a_saver_s": "Cuantos más planes de pago tenga, menos cuesta cada uno. Empieza solo con su segundo plan.",
+  "hp_a_saver_b1": "El ahorro crece con cada plan, hasta el quinto. La página de planes muestra lo que ahorra de verdad antes de que acepte.",
+  "hp_a_saver_b2": "Cada plan que añade cuesta al menos una cuarta parte de su precio, por lo que puede ahorrar menos que el porcentaje más alto.",
+  "hp_a_saver_b3": "Un plan que deja cuenta hasta el final de lo que ya pagó. Después, los demás planes cuestan un poco más. Lo ya pagado nunca se cobra otra vez.",
+  "hp_a_saver_b4": "Puede dejar, pausar o cambiar un plan en cualquier momento en la página de planes."
  }
 }

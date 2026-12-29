@@ -138,18 +138,18 @@ export class LivePartners {
   /** The business's own tiers: each tier's minimum won amount rises, protection days within the register's limit, fees and discounts
    *  in whole basis points. Only an owner or manager sets them; LynkOmni never invents a tier, a fee or a discount. */
   setProgramme(o: { currency: string; tiers: Record<PtTierName, PtBenefits> }, who: string): PtRes {
-    if (!this.may(who, "run")) return { ok: false, why: "pt_why_role" };
-    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "pt_why_currency" };
+    if (!this.may(who, "run")) return { ok: false, why: "prt_why_role" };
+    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "prt_why_currency" };
     let last = -1;
     for (const t of PT_TIERS) {
       const b = o.tiers[t];
-      if (!b || !ptWhole(b.min_won) || b.min_won <= last && t !== PT_TIERS[0]) return { ok: false, why: "pt_why_tier_order" };
-      if (!Number.isInteger(b.protection_days) || b.protection_days < 1 || b.protection_days > PT_REG.tiers.protection_days_max) return { ok: false, why: "pt_why_days" };
-      if (!ptBp(b.fee_bp) || !ptBp(b.discount_bp)) return { ok: false, why: "pt_why_bp" };
+      if (!b || !ptWhole(b.min_won) || b.min_won <= last && t !== PT_TIERS[0]) return { ok: false, why: "prt_why_tier_order" };
+      if (!Number.isInteger(b.protection_days) || b.protection_days < 1 || b.protection_days > PT_REG.tiers.protection_days_max) return { ok: false, why: "prt_why_days" };
+      if (!ptBp(b.fee_bp) || !ptBp(b.discount_bp)) return { ok: false, why: "prt_why_bp" };
       last = b.min_won;
     }
-    if (o.tiers[PT_TIERS[0]!]!.min_won !== 0) return { ok: false, why: "pt_why_tier_order" };
-    if (this.programme && this.programme.currency !== o.currency && this.statements.length) return { ok: false, why: "pt_why_currency_fixed" };
+    if (o.tiers[PT_TIERS[0]!]!.min_won !== 0) return { ok: false, why: "prt_why_tier_order" };
+    if (this.programme && this.programme.currency !== o.currency && this.statements.length) return { ok: false, why: "prt_why_currency_fixed" };
     this.programme = { currency: o.currency, tiers: JSON.parse(JSON.stringify(o.tiers)) as Record<PtTierName, PtBenefits>, setBy: who, at: this.today() };
     this.note(who, "programme", o.currency); return { ok: true };
   }
@@ -157,14 +157,14 @@ export class LivePartners {
   // ---- partners --------------------------------------------------------------------------------------------------------------------
   /** A partner applies from the portal (by "portal:<account>", who becomes its first admin once approved) or the business invites one. */
   apply(o: { name: string; kind: PtKind; country: string }, by: string): PtRes {
-    if (!this.programme) return { ok: false, why: "pt_why_no_programme" };
+    if (!this.programme) return { ok: false, why: "prt_why_no_programme" };
     const portal = by.startsWith("portal:");
-    if (!portal && !this.may(by, "run")) return { ok: false, why: "pt_why_role" };
-    if (!o.name.trim()) return { ok: false, why: "pt_why_name" };
-    if (!(PT_KINDS as readonly string[]).includes(o.kind)) return { ok: false, why: "pt_why_kind" };
-    if (!/^[A-Z]{2}$/.test(o.country)) return { ok: false, why: "pt_why_country" };
+    if (!portal && !this.may(by, "run")) return { ok: false, why: "prt_why_role" };
+    if (!o.name.trim()) return { ok: false, why: "prt_why_name" };
+    if (!(PT_KINDS as readonly string[]).includes(o.kind)) return { ok: false, why: "prt_why_kind" };
+    if (!/^[A-Z]{2}$/.test(o.country)) return { ok: false, why: "prt_why_country" };
     const key = ptKey(o.name, o.country);
-    if (this.partners.some((p) => ptKey(p.name, p.country) === key && !["ended", "declined"].includes(p.state))) return { ok: false, why: "pt_why_twice" };
+    if (this.partners.some((p) => ptKey(p.name, p.country) === key && !["ended", "declined"].includes(p.state))) return { ok: false, why: "prt_why_twice" };
     const id = this.next("PT");
     this.partners.push({ id, name: o.name.trim(), kind: o.kind, country: o.country, account: null, state: "applied", tier: PT_TIERS[0]!, askedBy: by, asked: this.today(), decidedBy: null, decided: null, reason: "", steps: {}, tiers: [] });
     if (portal) this.people.push({ id: this.next("PT_REG"), account: by.slice(7), partner: id, role: PT_REG.portal.first_role as PtRole, state: "waiting", invitedBy: by, joined: null });
@@ -172,35 +172,35 @@ export class LivePartners {
   }
   /** An onboarding step is recorded by an owner or manager, with its reference (the signed agreement, the check, the course). */
   recordStep(id: string, step: PtStep, ref: string, who: string): PtRes {
-    const p = this.partner(id); if (!p || p.state !== "applied") return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.onboarding.record as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (!(PT_STEPS as readonly string[]).includes(step)) return { ok: false, why: "pt_why_step" };
-    if (!ref.trim()) return { ok: false, why: "pt_why_ref" };
+    const p = this.partner(id); if (!p || p.state !== "applied") return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.onboarding.record as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (!(PT_STEPS as readonly string[]).includes(step)) return { ok: false, why: "prt_why_step" };
+    if (!ref.trim()) return { ok: false, why: "prt_why_ref" };
     p.steps[step] = { by: who, at: this.today(), ref: ref.trim() }; this.note(who, `step_${step}`, id, true, id); return { ok: true };
   }
   missingSteps(p: Partner): PtStep[] { return PT_STEPS.filter((s) => !p.steps[s]); }
   /** Approved only when every onboarding step is recorded, by an owner or manager who did not ask; the partner joins LynkCRM's accounts. */
   decidePartner(id: string, yes: boolean, who: string, reason = ""): PtRes {
-    const p = this.partner(id); if (!p || p.state !== "applied") return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.onboarding.approve as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (p.askedBy === who) return { ok: false, why: "pt_why_own" };
-    if (!yes && !reason.trim()) return { ok: false, why: "pt_why_reason" };
-    if (yes && this.missingSteps(p).length) return { ok: false, why: "pt_why_steps" };
+    const p = this.partner(id); if (!p || p.state !== "applied") return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.onboarding.approve as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (p.askedBy === who) return { ok: false, why: "prt_why_own" };
+    if (!yes && !reason.trim()) return { ok: false, why: "prt_why_reason" };
+    if (yes && this.missingSteps(p).length) return { ok: false, why: "prt_why_steps" };
     p.decidedBy = who; p.decided = this.today(); p.reason = reason.trim();
     if (!yes) { p.state = "declined"; for (const x of this.people.filter((q) => q.partner === id)) x.state = "removed"; this.note(who, "decline", id, true, id); return { ok: true }; }
     const same = this.crm.accounts.find((a) => !a.gone && ptKey(a.name, a.country) === ptKey(p.name, p.country));
     if (same) { if (same.lifecycle !== "partner") this.crm.editAccount(same.id, "lifecycle", "partner", who); p.account = same.id; }
-    else { const r = this.crm.addAccount({ name: p.name, country: p.country, lifecycle: "partner" }, who); if (!r.ok) return { ok: false, why: r.why ?? "pt_why_state" }; p.account = r.id!; }
+    else { const r = this.crm.addAccount({ name: p.name, country: p.country, lifecycle: "partner" }, who); if (!r.ok) return { ok: false, why: r.why ?? "prt_why_state" }; p.account = r.id!; }
     p.state = "active"; p.tiers.push({ tier: p.tier, from: this.today(), by: who, reason: "" });
     for (const x of this.people.filter((q) => q.partner === id && q.state === "waiting")) { x.state = "active"; x.joined = this.today(); }
     this.note(who, "approve", id, true, id); return { ok: true };
   }
   /** Suspend, bring back or end a partner, always with a reason; an ended partner's open registrations end with it. */
   setPartnerState(id: string, to: PtState, who: string, reason: string): PtRes {
-    const p = this.partner(id); if (!p) return { ok: false, why: "pt_why_state" };
-    if (!this.may(who, "run")) return { ok: false, why: "pt_why_role" };
-    if (!((PT_REG.moves as Record<string, readonly string[]>)[p.state] ?? []).includes(to) || p.state === "applied") return { ok: false, why: "pt_why_move" };
-    if (!reason.trim()) return { ok: false, why: "pt_why_reason" };
+    const p = this.partner(id); if (!p) return { ok: false, why: "prt_why_state" };
+    if (!this.may(who, "run")) return { ok: false, why: "prt_why_role" };
+    if (!((PT_REG.moves as Record<string, readonly string[]>)[p.state] ?? []).includes(to) || p.state === "applied") return { ok: false, why: "prt_why_move" };
+    if (!reason.trim()) return { ok: false, why: "prt_why_reason" };
     p.state = to; p.reason = reason.trim();
     if (to === "ended") for (const r of this.regs.filter((x) => x.partner === id && ["submitted", "conflict", "approved"].includes(x.state))) { r.state = r.state === "approved" ? "expired" : "rejected"; r.reason ||= "outside_programme"; }
     this.note(who, `state_${to}`, id, true, id); return { ok: true };
@@ -224,12 +224,12 @@ export class LivePartners {
   }
   /** A person sets the tier; a tier other than the review's proposal needs a reason. */
   setTier(id: string, tier: PtTierName, who: string, reason = ""): PtRes {
-    const p = this.partner(id); if (!p || p.state !== "active") return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.tiers.set as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (!(PT_TIERS as readonly string[]).includes(tier)) return { ok: false, why: "pt_why_tier" };
+    const p = this.partner(id); if (!p || p.state !== "active") return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.tiers.set as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (!(PT_TIERS as readonly string[]).includes(tier)) return { ok: false, why: "prt_why_tier" };
     const proposed = this.tierReview().find((x) => x.partner === id)?.proposed;
-    if (tier !== proposed && !reason.trim()) return { ok: false, why: "pt_why_reason" };
-    if (tier === p.tier) return { ok: false, why: "pt_why_same" };
+    if (tier !== proposed && !reason.trim()) return { ok: false, why: "prt_why_reason" };
+    if (tier === p.tier) return { ok: false, why: "prt_why_same" };
     p.tier = tier; p.tiers.push({ tier, from: this.today(), by: who, reason: reason.trim() }); this.note(who, "tier", `${id}:${tier}`, true, id); return { ok: true };
   }
 
@@ -245,10 +245,10 @@ export class LivePartners {
   /** A partner's person (or the business's own staff for them) registers a deal. Another partner's protected registration or an open
    *  deal of the business's own on the same customer makes it a conflict for a person to settle. */
   register(partnerId: string, o: { customer: PtCustomer; product: string; amount: number; currency: string; close: string }, by: string): PtRes {
-    const p = this.partner(partnerId); if (!p) return { ok: false, why: "pt_why_state" };
+    const p = this.partner(partnerId); if (!p) return { ok: false, why: "prt_why_state" };
     const portal = this.person(by);
     if (portal) { const m = this.mayPortal(by, partnerId, "register", "register", o.customer.name); if (!m.ok) return m; }
-    else if (!this.may(by, "register_for") && !this.may(by, "run")) return { ok: false, why: "pt_why_role" };
+    else if (!this.may(by, "register_for") && !this.may(by, "run")) return { ok: false, why: "prt_why_role" };
     const r = this.registerChecked(p, o, by);
     // a portal action is logged once: by the access check, then marked refused when the registration itself was refused
     if (portal) { const last = this.log[this.log.length - 1]!; last.ok = r.ok; if (r.id) last.ref = r.id; }
@@ -257,17 +257,17 @@ export class LivePartners {
   }
   private registerChecked(p: Partner, o: { customer: PtCustomer; product: string; amount: number; currency: string; close: string }, by: string): PtRes {
     const partnerId = p.id;
-    if (p.state !== "active") return { ok: false, why: "pt_why_not_active" };
+    if (p.state !== "active") return { ok: false, why: "prt_why_not_active" };
     const c = { name: o.customer.name.trim(), country: o.customer.country.trim().toUpperCase(), industry: o.customer.industry.trim() };
-    if (!c.name) return { ok: false, why: "pt_why_name" };
-    if (!/^[A-Z]{2}$/.test(c.country)) return { ok: false, why: "pt_why_country" };
-    if (!o.product.trim()) return { ok: false, why: "pt_why_product" };
-    if (!ptWhole(o.amount) || o.amount === 0) return { ok: false, why: "pt_why_amount" };
-    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "pt_why_currency" };
-    if (!ptDayOk(o.close) || o.close < this.today()) return { ok: false, why: "pt_why_date" };
+    if (!c.name) return { ok: false, why: "prt_why_name" };
+    if (!/^[A-Z]{2}$/.test(c.country)) return { ok: false, why: "prt_why_country" };
+    if (!o.product.trim()) return { ok: false, why: "prt_why_product" };
+    if (!ptWhole(o.amount) || o.amount === 0) return { ok: false, why: "prt_why_amount" };
+    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "prt_why_currency" };
+    if (!ptDayOk(o.close) || o.close < this.today()) return { ok: false, why: "prt_why_date" };
     const account = this.accountFor(c), key = ptKey(c.name, c.country), b = this.benefits(p)!;
     const live = this.regs.filter((r) => this.sameCustomer(r, account, key) && (["submitted", "conflict"].includes(r.state) || this.protects(r)));
-    if (live.some((r) => r.partner === partnerId)) return { ok: false, why: "pt_why_twice" };
+    if (live.some((r) => r.partner === partnerId)) return { ok: false, why: "prt_why_twice" };
     const conflicts: Registration["conflicts"] = live.filter((r) => this.protects(r)).map((r) => ({ kind: "registration", ref: r.id }));
     if (account) for (const d of this.deals.deals.filter((x) => x.account === account && !["won", "lost"].includes(x.stage) && !this.linked(x.n))) conflicts.push({ kind: "deal", ref: String(d.n) });
     const id = this.next("DR");
@@ -279,19 +279,19 @@ export class LivePartners {
   /** A person settles a registration: approve (for the partner), co-sell with the partner's share, the business's own deal (direct) or
    *  reject; never the person who registered it, and a conflict or a rejection always with a reason. */
   decide(id: string, outcome: PtOutcome, who: string, o: { reason?: string; share_bp?: number; deal?: number } = {}): PtRes {
-    const r = this.reg(id); if (!r || !["submitted", "conflict"].includes(r.state)) return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.registration.decide as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (r.by === who) return { ok: false, why: "pt_why_own" };
+    const r = this.reg(id); if (!r || !["submitted", "conflict"].includes(r.state)) return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.registration.decide as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (r.by === who) return { ok: false, why: "prt_why_own" };
     const reason = (o.reason ?? "").trim();
-    if ((r.state === "conflict" || outcome === "rejected" || outcome === "direct") && !reason) return { ok: false, why: "pt_why_reason" };
-    if ((outcome === "rejected" || outcome === "direct") && !PT_REASONS.includes(reason)) return { ok: false, why: "pt_why_reason" };
+    if ((r.state === "conflict" || outcome === "rejected" || outcome === "direct") && !reason) return { ok: false, why: "prt_why_reason" };
+    if ((outcome === "rejected" || outcome === "direct") && !PT_REASONS.includes(reason)) return { ok: false, why: "prt_why_reason" };
     const p = this.partner(r.partner)!;
-    if (outcome === "co_sell" && (!Number.isInteger(o.share_bp) || o.share_bp! <= 0 || o.share_bp! >= 10000)) return { ok: false, why: "pt_why_share" };
-    if ((outcome === "partner" || outcome === "co_sell") && p.state !== "active") return { ok: false, why: "pt_why_not_active" };
+    if (outcome === "co_sell" && (!Number.isInteger(o.share_bp) || o.share_bp! <= 0 || o.share_bp! >= 10000)) return { ok: false, why: "prt_why_share" };
+    if ((outcome === "partner" || outcome === "co_sell") && p.state !== "active") return { ok: false, why: "prt_why_not_active" };
     const dealConf = r.conflicts.filter((c) => c.kind === "deal").map((c) => Number(c.ref));
-    if (o.deal !== undefined && !dealConf.includes(o.deal)) return { ok: false, why: "pt_why_deal" };
+    if (o.deal !== undefined && !dealConf.includes(o.deal)) return { ok: false, why: "prt_why_deal" };
     // another partner's protection is honoured: while it lasts, this registration can only be rejected
-    if (outcome !== "rejected" && r.conflicts.some((c) => c.kind === "registration" && this.protects(this.reg(c.ref)!))) return { ok: false, why: "pt_why_protected" };
+    if (outcome !== "rejected" && r.conflicts.some((c) => c.kind === "registration" && this.protects(this.reg(c.ref)!))) return { ok: false, why: "prt_why_protected" };
     r.decidedBy = who; r.decided = this.today(); r.outcome = outcome; r.reason = reason;
     if (outcome === "rejected" || outcome === "direct") { r.state = "rejected"; this.note(who, `decide_${outcome}`, id, true, r.partner); return { ok: true }; }
     r.state = "approved"; r.share_bp = outcome === "co_sell" ? o.share_bp! : 10000;
@@ -302,10 +302,10 @@ export class LivePartners {
   }
   /** Once, before it ends, with a reason. */
   extend(id: string, who: string, reason: string): PtRes {
-    const r = this.reg(id); if (!r || r.state !== "approved" || !this.protects(r)) return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.registration.decide as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (r.extended >= PT_REG.registration.extend_max) return { ok: false, why: "pt_why_extended" };
-    if (!reason.trim()) return { ok: false, why: "pt_why_reason" };
+    const r = this.reg(id); if (!r || r.state !== "approved" || !this.protects(r)) return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.registration.decide as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (r.extended >= PT_REG.registration.extend_max) return { ok: false, why: "prt_why_extended" };
+    if (!reason.trim()) return { ok: false, why: "prt_why_reason" };
     r.extended++; r.expires = ptAddDays(r.expires!, PT_REG.registration.extend_days); this.note(who, "extend", `${id}:${reason.trim()}`, true, r.partner); return { ok: true };
   }
   /** Approved registrations past their end expire; the business's own deals on a protected customer become channel conflicts. */
@@ -323,24 +323,24 @@ export class LivePartners {
   /** A person settles a channel conflict: for the partner (the deal joins the registration), as co-selling with the partner's share,
    *  or for the business (direct), always with a reason. */
   settle(id: string, outcome: Exclude<PtOutcome, "rejected">, who: string, reason: string, share_bp = 0): PtRes {
-    const c = this.conflicts.find((x) => x.id === id); if (!c || c.state !== "open") return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.registration.decide as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
+    const c = this.conflicts.find((x) => x.id === id); if (!c || c.state !== "open") return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.registration.decide as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
     const r = this.reg(c.reg)!, d = this.deals.deal(c.deal);
-    if (r.by === who || d?.owner === who) return { ok: false, why: "pt_why_own" };
-    if (!reason.trim()) return { ok: false, why: "pt_why_reason" };
-    if (outcome === "co_sell" && (!Number.isInteger(share_bp) || share_bp <= 0 || share_bp >= 10000)) return { ok: false, why: "pt_why_share" };
-    if (outcome !== "direct" && r.deal !== null) return { ok: false, why: "pt_why_has_deal" };
+    if (r.by === who || d?.owner === who) return { ok: false, why: "prt_why_own" };
+    if (!reason.trim()) return { ok: false, why: "prt_why_reason" };
+    if (outcome === "co_sell" && (!Number.isInteger(share_bp) || share_bp <= 0 || share_bp >= 10000)) return { ok: false, why: "prt_why_share" };
+    if (outcome !== "direct" && r.deal !== null) return { ok: false, why: "prt_why_has_deal" };
     c.state = "settled"; c.outcome = outcome; c.by = who; c.at = this.today(); c.reason = reason.trim(); c.share_bp = outcome === "co_sell" ? share_bp : outcome === "partner" ? 10000 : 0;
     if (outcome !== "direct") { r.deal = c.deal; r.share_bp = c.share_bp; r.state = "converted"; }
     this.note(who, `settle_${outcome}`, id, true, r.partner); return { ok: true };
   }
   /** An approved registration becomes a LynkCRM deal (and the customer an account when LynkCRM did not know it). */
   convert(id: string, o: { pipeline: string; owner: string }, who: string): PtRes {
-    const r = this.reg(id); if (!r || r.state !== "approved") return { ok: false, why: "pt_why_state" };
-    if (!this.may(who, "decide")) return { ok: false, why: "pt_why_role" };
-    if (!r.account) { const a = this.crm.addAccount({ name: r.customer.name, country: r.customer.country, industry: r.customer.industry }, who); if (!a.ok) return { ok: false, why: a.why ?? "pt_why_state" }; r.account = a.id!; }
+    const r = this.reg(id); if (!r || r.state !== "approved") return { ok: false, why: "prt_why_state" };
+    if (!this.may(who, "decide")) return { ok: false, why: "prt_why_role" };
+    if (!r.account) { const a = this.crm.addAccount({ name: r.customer.name, country: r.customer.country, industry: r.customer.industry }, who); if (!a.ok) return { ok: false, why: a.why ?? "prt_why_state" }; r.account = a.id!; }
     const d = this.deals.open({ name: `${r.product} · ${r.customer.name}`, account: r.account, pipeline: o.pipeline, amount: r.amount, currency: r.currency, close: r.close, owner: o.owner, source: `partner:${r.partner}` }, who);
-    if (!d.ok) return { ok: false, why: d.why ?? "pt_why_state" };
+    if (!d.ok) return { ok: false, why: d.why ?? "prt_why_state" };
     r.deal = Number(d.id); r.state = "converted"; this.note(who, "convert", id, true, r.partner); return { ok: true, id: d.id };
   }
 
@@ -367,44 +367,44 @@ export class LivePartners {
     return { lines, apart };
   }
   prepareStatement(partnerId: string, month: string, who: string): PtRes {
-    if (!(PT_REG.fees.prepare as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || ptMonthEnd(month) >= this.today()) return { ok: false, why: "pt_why_month" };
+    if (!(PT_REG.fees.prepare as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || ptMonthEnd(month) >= this.today()) return { ok: false, why: "prt_why_month" };
     const { lines, apart } = this.earned(partnerId, month);
-    if (!lines.length && !apart.length) return { ok: false, why: "pt_why_nothing" };
+    if (!lines.length && !apart.length) return { ok: false, why: "prt_why_nothing" };
     const id = this.next("PS");
     this.statements.push({ id, partner: partnerId, month, lines, apart, total: lines.reduce((s, l) => s + l.fee, 0), state: "draft", preparedBy: who, approvedBy: null, journal: null, payRef: null, paid: null });
     this.note(who, "statement", id, true, partnerId); return { ok: true, id, value: lines.reduce((s, l) => s + l.fee, 0) };
   }
   approveStatement(id: string, who: string): PtRes {
-    const s = this.statement(id); if (!s || s.state !== "draft") return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.fees.approve as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (s.preparedBy === who) return { ok: false, why: "pt_why_own" };
+    const s = this.statement(id); if (!s || s.state !== "draft") return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.fees.approve as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (s.preparedBy === who) return { ok: false, why: "prt_why_own" };
     s.state = "approved"; s.approvedBy = who; this.note(who, "approve_statement", id, true, s.partner); return { ok: true };
   }
   /** LynkAcc: one journal per statement (key prt:<statement>) that a second person approves there. */
   post(id: string, books: LiveBooks, who: string): PtRes {
-    const s = this.statement(id); if (!s || s.state !== "approved") return { ok: false, why: "pt_why_state" };
-    if (!this.may(who, "fees")) return { ok: false, why: "pt_why_role" };
+    const s = this.statement(id); if (!s || s.state !== "approved") return { ok: false, why: "prt_why_state" };
+    if (!this.may(who, "fees")) return { ok: false, why: "prt_why_role" };
     if (!s.total) { s.state = "posted"; return { ok: true, value: 0 }; }
     const res = books.sendKeyed({ date: ptMonthEnd(s.month), lines: [[PT_REG.fees.accounts.expense, s.total, 0], [PT_REG.fees.accounts.payable, 0, s.total]], ref: `${this.partner(s.partner)!.name} ${s.month}`, by: who, key: `prt:${s.id}`, src: "partners" });
-    if (!res.ok) return { ok: false, why: res.why ?? "pt_why_state" };
+    if (!res.ok) return { ok: false, why: res.why ?? "prt_why_state" };
     s.journal = res.id ?? null; s.state = "posted"; this.note(who, "post", id, true, s.partner); return { ok: true, id: res.id ?? undefined, value: s.total };
   }
   /** Paid only through the payment partner; with LynkAcc joined, only once the journal is approved there. */
   pay(id: string, who: string, books: LiveBooks | null = null): PtRes {
-    const s = this.statement(id); if (!s) return { ok: false, why: "pt_why_state" };
-    if (!this.may(who, "fees")) return { ok: false, why: "pt_why_role" };
-    if (books ? s.state !== "posted" || !books.gl.posted(`prt:${s.id}`) : s.state !== "approved") return { ok: false, why: books ? "pt_why_not_in_books" : "pt_why_state" };
-    if (!this.rail) return { ok: false, why: "pt_why_rail" };
+    const s = this.statement(id); if (!s) return { ok: false, why: "prt_why_state" };
+    if (!this.may(who, "fees")) return { ok: false, why: "prt_why_role" };
+    if (books ? s.state !== "posted" || !books.gl.posted(`prt:${s.id}`) : s.state !== "approved") return { ok: false, why: books ? "prt_why_not_in_books" : "prt_why_state" };
+    if (!this.rail) return { ok: false, why: "prt_why_rail" };
     if (!s.total) { s.state = "paid"; s.paid = this.today(); return { ok: true }; }
     const sent = this.rail.submit(s.id, [{ person: s.partner, amount: s.total }]);
-    if (!sent.ok) return { ok: false, why: sent.why ?? "pt_why_rail" };
+    if (!sent.ok) return { ok: false, why: sent.why ?? "prt_why_rail" };
     s.payRef = sent.ref ?? s.id; s.state = "sent"; this.note(who, "pay", id, true, s.partner); return { ok: true, id: s.payRef };
   }
   /** The payment partner confirmed (cloud only): paid; LynkAcc clears what was owed. */
   paidConfirmed(payRef: string, date: string, books: LiveBooks | null = null): PtRes {
-    const s = this.statements.find((x) => x.payRef === payRef); if (!s || s.state !== "sent") return { ok: false, why: "pt_why_state" };
-    if (books) { const r = books.partnerFeesPaid({ date, ref: payRef, amount: s.total, by: "partner" }); if (!r.ok) return { ok: false, why: r.why ?? "pt_why_state" }; }
+    const s = this.statements.find((x) => x.payRef === payRef); if (!s || s.state !== "sent") return { ok: false, why: "prt_why_state" };
+    if (books) { const r = books.partnerFeesPaid({ date, ref: payRef, amount: s.total, by: "partner" }); if (!r.ok) return { ok: false, why: r.why ?? "prt_why_state" }; }
     s.state = "paid"; s.paid = date; this.note("partner", "paid", s.id, true, s.partner); return { ok: true };
   }
   /** What LynkAcc should hold in partner fees payable (2460): posted statements and fund claims not yet paid. */
@@ -414,29 +414,29 @@ export class LivePartners {
   /** May this person do this for this partner? Every answer, yes or no, is logged. */
   mayPortal(person: string, partnerId: string, right: PtRight, what: string, ref: string): PtRes {
     const p = this.person(person), pt = this.partner(partnerId);
-    const why = !p || p.state !== "active" ? "pt_why_not_in" : p.partner !== partnerId ? "pt_why_not_yours" : !(PT_REG.portal.roles[p.role] as readonly string[]).includes(right) ? "pt_why_portal_role" : !pt || pt.state !== "active" ? "pt_why_not_active" : "";
+    const why = !p || p.state !== "active" ? "prt_why_not_in" : p.partner !== partnerId ? "prt_why_not_yours" : !(PT_REG.portal.roles[p.role] as readonly string[]).includes(right) ? "prt_why_portal_role" : !pt || pt.state !== "active" ? "prt_why_not_active" : "";
     this.note(person, what, ref, !why, partnerId);
     return why ? { ok: false, why } : { ok: true };
   }
   /** The business, or an admin of that partner, invites a person (their LynkOmni account) with a role. */
   invite(by: string, account: string, partnerId: string, role: PtRole): PtRes {
-    const pt = this.partner(partnerId); if (!pt) return { ok: false, why: "pt_why_state" };
-    if (!PT_ROLES.includes(role)) return { ok: false, why: "pt_why_portal_role" };
+    const pt = this.partner(partnerId); if (!pt) return { ok: false, why: "prt_why_state" };
+    if (!PT_ROLES.includes(role)) return { ok: false, why: "prt_why_portal_role" };
     if (this.person(by)) { const m = this.mayPortal(by, partnerId, "invite", "invite", account); if (!m.ok) return m; }
-    else if (!this.may(by, "run")) return { ok: false, why: "pt_why_role" };
-    if (!account.trim()) return { ok: false, why: "pt_why_name" };
-    if (this.people.some((x) => x.partner === partnerId && x.account === account.trim() && x.state !== "removed")) return { ok: false, why: "pt_why_twice" };
+    else if (!this.may(by, "run")) return { ok: false, why: "prt_why_role" };
+    if (!account.trim()) return { ok: false, why: "prt_why_name" };
+    if (this.people.some((x) => x.partner === partnerId && x.account === account.trim() && x.state !== "removed")) return { ok: false, why: "prt_why_twice" };
     const id = this.next("PT_REG"); this.people.push({ id, account: account.trim(), partner: partnerId, role, state: "invited", invitedBy: by, joined: null });
     this.note(by, "invite", id, true, partnerId); return { ok: true, id };
   }
-  join(person: string): PtRes { const p = this.person(person); if (!p || p.state !== "invited") return { ok: false, why: "pt_why_state" }; p.state = "active"; p.joined = this.today(); this.note(person, "join", person, true, p.partner); return { ok: true }; }
+  join(person: string): PtRes { const p = this.person(person); if (!p || p.state !== "invited") return { ok: false, why: "prt_why_state" }; p.state = "active"; p.joined = this.today(); this.note(person, "join", person, true, p.partner); return { ok: true }; }
   /** Nobody changes their own role; an admin of the partner or the business changes another person's. */
   setRole(by: string, person: string, role: PtRole): PtRes {
-    const p = this.person(person); if (!p || p.state === "removed") return { ok: false, why: "pt_why_state" };
-    if (by === person) { this.note(by, "role", person, false, p.partner); return { ok: false, why: "pt_why_own_role" }; }
-    if (!PT_ROLES.includes(role)) return { ok: false, why: "pt_why_portal_role" };
+    const p = this.person(person); if (!p || p.state === "removed") return { ok: false, why: "prt_why_state" };
+    if (by === person) { this.note(by, "role", person, false, p.partner); return { ok: false, why: "prt_why_own_role" }; }
+    if (!PT_ROLES.includes(role)) return { ok: false, why: "prt_why_portal_role" };
     if (this.person(by)) { const m = this.mayPortal(by, p.partner, "invite", "role", person); if (!m.ok) return m; }
-    else if (!this.may(by, "run")) return { ok: false, why: "pt_why_role" };
+    else if (!this.may(by, "run")) return { ok: false, why: "prt_why_role" };
     p.role = role; this.note(by, "role", `${person}:${role}`, true, p.partner); return { ok: true };
   }
   /** The partner's own records as its person sees them: frozen copies, for that partner alone. */
@@ -458,7 +458,7 @@ export class LivePartners {
   portalRegistration(person: string, id: string): { ok: true; reg: PtView["registrations"][number] } | { ok: false; why: string } {
     const r = this.reg(id), p = this.person(person);
     const m = this.mayPortal(person, r?.partner ?? `?${id}`, "see", "registration", id);
-    if (!m.ok || !p) return { ok: false, why: m.why ?? "pt_why_not_in" };
+    if (!m.ok || !p) return { ok: false, why: m.why ?? "prt_why_not_in" };
     const v = this.portal(person); if (!v.ok) return v;
     return { ok: true, reg: v.view.registrations.find((x) => x.id === id)! };
   }
@@ -467,21 +467,21 @@ export class LivePartners {
   /** An owner or manager offers a lead to one active partner at a time, with a time to answer in days. A customer another partner
    *  protects is never offered. */
   offerLead(o: { lead: string; customer: PtCustomer; product: string; amount: number; currency: string; close: string }, partnerId: string, days: number, who: string): PtRes {
-    if (!(PT_REG.leads.offer as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    const p = this.partner(partnerId); if (!p || p.state !== "active") return { ok: false, why: "pt_why_not_active" };
-    if (!Number.isInteger(days) || days < 1 || days > PT_REG.leads.answer_days.max) return { ok: false, why: "pt_why_days" };
+    if (!(PT_REG.leads.offer as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    const p = this.partner(partnerId); if (!p || p.state !== "active") return { ok: false, why: "prt_why_not_active" };
+    if (!Number.isInteger(days) || days < 1 || days > PT_REG.leads.answer_days.max) return { ok: false, why: "prt_why_days" };
     this.sweepLeads();
-    if (!o.lead.trim()) return { ok: false, why: "pt_why_name" };
-    if (this.offers.some((x) => x.lead === o.lead && (x.state === "offered" || x.state === "accepted"))) return { ok: false, why: "pt_why_offered" };
+    if (!o.lead.trim()) return { ok: false, why: "prt_why_name" };
+    if (this.offers.some((x) => x.lead === o.lead && (x.state === "offered" || x.state === "accepted"))) return { ok: false, why: "prt_why_offered" };
     const c = { name: o.customer.name.trim(), country: o.customer.country.trim().toUpperCase(), industry: o.customer.industry.trim() };
-    if (!c.name) return { ok: false, why: "pt_why_name" };
-    if (!/^[A-Z]{2}$/.test(c.country)) return { ok: false, why: "pt_why_country" };
-    if (!o.product.trim()) return { ok: false, why: "pt_why_product" };
-    if (!ptWhole(o.amount) || o.amount === 0) return { ok: false, why: "pt_why_amount" };
-    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "pt_why_currency" };
-    if (!ptDayOk(o.close) || o.close < this.today()) return { ok: false, why: "pt_why_date" };
+    if (!c.name) return { ok: false, why: "prt_why_name" };
+    if (!/^[A-Z]{2}$/.test(c.country)) return { ok: false, why: "prt_why_country" };
+    if (!o.product.trim()) return { ok: false, why: "prt_why_product" };
+    if (!ptWhole(o.amount) || o.amount === 0) return { ok: false, why: "prt_why_amount" };
+    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "prt_why_currency" };
+    if (!ptDayOk(o.close) || o.close < this.today()) return { ok: false, why: "prt_why_date" };
     const account = this.accountFor(c), key = ptKey(c.name, c.country);
-    if (this.regs.some((r) => r.partner !== partnerId && this.sameCustomer(r, account, key) && this.protects(r))) return { ok: false, why: "pt_why_protected" };
+    if (this.regs.some((r) => r.partner !== partnerId && this.sameCustomer(r, account, key) && this.protects(r))) return { ok: false, why: "prt_why_protected" };
     const id = this.next("LO"), due = ptAddDays(this.today(), days);
     this.offers.push({ id, lead: o.lead.trim(), partner: partnerId, customer: c, product: o.product.trim(), amount: o.amount, currency: o.currency, close: o.close,
       days, offered: this.today(), due, by: who, state: "offered", answered: null, answeredBy: null, reason: "", reg: null });
@@ -498,8 +498,8 @@ export class LivePartners {
     this.sweepLeads();
     const x = this.offers.find((y) => y.id === id);
     const m = this.mayPortal(person, x?.partner ?? `?${id}`, "leads", yes ? "accept_lead" : "decline_lead", id); if (!m.ok) return m;
-    if (!x || x.state !== "offered") { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: x?.state === "expired" ? "pt_why_expired" : "pt_why_state" }; }
-    if (!yes && !PT_DECLINE_REASONS.includes(reason)) { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: "pt_why_reason" }; }
+    if (!x || x.state !== "offered") { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: x?.state === "expired" ? "prt_why_expired" : "prt_why_state" }; }
+    if (!yes && !PT_DECLINE_REASONS.includes(reason)) { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: "prt_why_reason" }; }
     x.answered = this.today(); x.answeredBy = person;
     if (!yes) { x.state = "declined"; x.reason = reason; return { ok: true }; }
     const p = this.partner(x.partner)!, b = this.benefits(p)!, rid = this.next("DR");
@@ -521,12 +521,12 @@ export class LivePartners {
   // ---- marketing funds -------------------------------------------------------------------------------------------------------------
   /** An owner or manager budgets a partner's fund for a quarter (YYYY-Qn) in the programme's currency; never below what is claimed. */
   setFund(partnerId: string, quarter: string, amount: number, who: string): PtRes {
-    if (!(PT_REG.funds.budget as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    const p = this.partner(partnerId); if (!p || p.state !== "active") return { ok: false, why: "pt_why_not_active" };
-    if (!this.programme) return { ok: false, why: "pt_why_programme" };
-    if (!/^\d{4}-Q[1-4]$/.test(quarter)) return { ok: false, why: "pt_why_quarter" };
-    if (!ptWhole(amount)) return { ok: false, why: "pt_why_amount" };
-    if (amount < this.fundUsed(partnerId, quarter)) return { ok: false, why: "pt_why_below_claimed" };
+    if (!(PT_REG.funds.budget as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    const p = this.partner(partnerId); if (!p || p.state !== "active") return { ok: false, why: "prt_why_not_active" };
+    if (!this.programme) return { ok: false, why: "prt_why_programme" };
+    if (!/^\d{4}-Q[1-4]$/.test(quarter)) return { ok: false, why: "prt_why_quarter" };
+    if (!ptWhole(amount)) return { ok: false, why: "prt_why_amount" };
+    if (amount < this.fundUsed(partnerId, quarter)) return { ok: false, why: "prt_why_below_claimed" };
     const f = this.funds.find((x) => x.partner === partnerId && x.quarter === quarter);
     if (f) { f.amount = amount; f.by = who; f.at = this.today(); } else this.funds.push({ partner: partnerId, quarter, amount, by: who, at: this.today() });
     this.note(who, "fund", `${partnerId}:${quarter}`, true, partnerId); return { ok: true, value: amount };
@@ -539,15 +539,15 @@ export class LivePartners {
   claim(partnerId: string, o: { quarter: string; activity: string; day: string; amount: number; proofs: { kind: string; ref: string }[] }, by: string): PtRes {
     const portal = this.person(by);
     if (portal) { const m = this.mayPortal(by, partnerId, "funds", "claim", o.activity); if (!m.ok) return m; }
-    else if (!this.may(by, "run")) return { ok: false, why: "pt_why_role" };
+    else if (!this.may(by, "run")) return { ok: false, why: "prt_why_role" };
     const fail = (why: string): PtRes => { if (portal) this.log[this.log.length - 1]!.ok = false; return { ok: false, why }; };
-    if (!this.funds.some((x) => x.partner === partnerId && x.quarter === o.quarter)) return fail("pt_why_no_fund");
-    if (!o.activity.trim()) return fail("pt_why_activity");
-    if (!ptDayOk(o.day) || ptQuarter(o.day) !== o.quarter || o.day > this.today()) return fail("pt_why_date");
-    if (ptAddDays(o.day, PT_REG.funds.claim_days) < this.today()) return fail("pt_why_too_late");
-    if (!ptWhole(o.amount) || o.amount === 0) return fail("pt_why_amount");
-    if (!o.proofs.length || o.proofs.some((x) => !PT_PROOF_KINDS.includes(x.kind) || !x.ref.trim())) return fail("pt_why_proof");
-    if (o.amount > this.fundLeft(partnerId, o.quarter)) return fail("pt_why_over_fund");
+    if (!this.funds.some((x) => x.partner === partnerId && x.quarter === o.quarter)) return fail("prt_why_no_fund");
+    if (!o.activity.trim()) return fail("prt_why_activity");
+    if (!ptDayOk(o.day) || ptQuarter(o.day) !== o.quarter || o.day > this.today()) return fail("prt_why_date");
+    if (ptAddDays(o.day, PT_REG.funds.claim_days) < this.today()) return fail("prt_why_too_late");
+    if (!ptWhole(o.amount) || o.amount === 0) return fail("prt_why_amount");
+    if (!o.proofs.length || o.proofs.some((x) => !PT_PROOF_KINDS.includes(x.kind) || !x.ref.trim())) return fail("prt_why_proof");
+    if (o.amount > this.fundLeft(partnerId, o.quarter)) return fail("prt_why_over_fund");
     const id = this.next("MC");
     this.claims.push({ id, partner: partnerId, quarter: o.quarter, activity: o.activity.trim(), day: o.day, amount: o.amount, proofs: o.proofs.map((x) => ({ kind: x.kind, ref: x.ref.trim() })),
       by, submitted: this.today(), state: "submitted", decidedBy: null, reason: "", journal: null, payRef: null, paid: null });
@@ -556,35 +556,35 @@ export class LivePartners {
   }
   /** An owner or manager who did not make the claim approves it, or rejects it with a reason. */
   decideClaim(id: string, yes: boolean, who: string, reason = ""): PtRes {
-    const c = this.claims.find((x) => x.id === id); if (!c || c.state !== "submitted") return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.funds.approve as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (c.by === who) return { ok: false, why: "pt_why_own" };
-    if (!yes && !reason.trim()) return { ok: false, why: "pt_why_reason" };
+    const c = this.claims.find((x) => x.id === id); if (!c || c.state !== "submitted") return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.funds.approve as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (c.by === who) return { ok: false, why: "prt_why_own" };
+    if (!yes && !reason.trim()) return { ok: false, why: "prt_why_reason" };
     c.state = yes ? "approved" : "rejected"; c.decidedBy = who; c.reason = reason.trim();
     this.note(who, yes ? "approve_claim" : "reject_claim", id, true, c.partner); return { ok: true };
   }
   /** LynkAcc: one journal per approved claim (key mdf:<claim>) that a second person approves there. */
   postClaim(id: string, books: LiveBooks, who: string): PtRes {
-    const c = this.claims.find((x) => x.id === id); if (!c || c.state !== "approved") return { ok: false, why: "pt_why_state" };
-    if (!this.may(who, "fees")) return { ok: false, why: "pt_why_role" };
+    const c = this.claims.find((x) => x.id === id); if (!c || c.state !== "approved") return { ok: false, why: "prt_why_state" };
+    if (!this.may(who, "fees")) return { ok: false, why: "prt_why_role" };
     const res = books.sendKeyed({ date: this.today(), lines: [[PT_REG.funds.accounts.expense, c.amount, 0], [PT_REG.funds.accounts.payable, 0, c.amount]], ref: `${this.partner(c.partner)!.name} ${c.activity}`, by: who, key: `mdf:${c.id}`, src: "partners" });
-    if (!res.ok) return { ok: false, why: res.why ?? "pt_why_state" };
+    if (!res.ok) return { ok: false, why: res.why ?? "prt_why_state" };
     c.journal = res.id ?? null; c.state = "posted"; this.note(who, "post_claim", id, true, c.partner); return { ok: true, id: res.id ?? undefined, value: c.amount };
   }
   /** Paid only through the payment partner; with LynkAcc joined, only once the journal is approved there. */
   payClaim(id: string, who: string, books: LiveBooks | null = null): PtRes {
-    const c = this.claims.find((x) => x.id === id); if (!c) return { ok: false, why: "pt_why_state" };
-    if (!this.may(who, "fees")) return { ok: false, why: "pt_why_role" };
-    if (books ? c.state !== "posted" || !books.gl.posted(`mdf:${c.id}`) : c.state !== "approved") return { ok: false, why: books ? "pt_why_not_in_books" : "pt_why_state" };
-    if (!this.rail) return { ok: false, why: "pt_why_rail" };
+    const c = this.claims.find((x) => x.id === id); if (!c) return { ok: false, why: "prt_why_state" };
+    if (!this.may(who, "fees")) return { ok: false, why: "prt_why_role" };
+    if (books ? c.state !== "posted" || !books.gl.posted(`mdf:${c.id}`) : c.state !== "approved") return { ok: false, why: books ? "prt_why_not_in_books" : "prt_why_state" };
+    if (!this.rail) return { ok: false, why: "prt_why_rail" };
     const sent = this.rail.submit(c.id, [{ person: c.partner, amount: c.amount }]);
-    if (!sent.ok) return { ok: false, why: sent.why ?? "pt_why_rail" };
+    if (!sent.ok) return { ok: false, why: sent.why ?? "prt_why_rail" };
     c.payRef = sent.ref ?? c.id; c.state = "sent"; this.note(who, "pay_claim", id, true, c.partner); return { ok: true, id: c.payRef };
   }
   /** The payment partner confirmed (cloud only): paid; LynkAcc clears what was owed to the partner. */
   claimPaid(payRef: string, date: string, books: LiveBooks | null = null): PtRes {
-    const c = this.claims.find((x) => x.payRef === payRef); if (!c || c.state !== "sent") return { ok: false, why: "pt_why_state" };
-    if (books) { const r = books.partnerFeesPaid({ date, ref: payRef, amount: c.amount, by: "partner" }); if (!r.ok) return { ok: false, why: r.why ?? "pt_why_state" }; }
+    const c = this.claims.find((x) => x.payRef === payRef); if (!c || c.state !== "sent") return { ok: false, why: "prt_why_state" };
+    if (books) { const r = books.partnerFeesPaid({ date, ref: payRef, amount: c.amount, by: "partner" }); if (!r.ok) return { ok: false, why: r.why ?? "prt_why_state" }; }
     c.state = "paid"; c.paid = date; this.note("partner", "claim_paid", c.id, true, c.partner); return { ok: true };
   }
 
@@ -594,15 +594,15 @@ export class LivePartners {
   writePost(by: string, o: { kind: PtPostKind; text: string; audience: "all" | "tier"; parent?: string }): PtRes {
     const portal = this.person(by), partnerId = portal?.partner ?? "";
     if (portal) { const m = this.mayPortal(by, partnerId, "community", "post", o.kind); if (!m.ok) return m; }
-    else if (!(PT_REG.community.moderate as readonly string[]).includes(this.role(by))) return { ok: false, why: "pt_why_role" };
+    else if (!(PT_REG.community.moderate as readonly string[]).includes(this.role(by))) return { ok: false, why: "prt_why_role" };
     const fail = (why: string): PtRes => { if (portal) this.log[this.log.length - 1]!.ok = false; return { ok: false, why }; };
     const text = o.text.trim();
-    if (!PT_POST_KINDS.includes(o.kind)) return fail("pt_why_kind");
-    if (!text || [...text].length > PT_REG.community.text_max) return fail("pt_why_text");
-    if (ptHasContact(text)) return fail("pt_why_contact");
-    if (!(PT_REG.community.audience as readonly string[]).includes(o.audience)) return fail("pt_why_audience");
+    if (!PT_POST_KINDS.includes(o.kind)) return fail("prt_why_kind");
+    if (!text || [...text].length > PT_REG.community.text_max) return fail("prt_why_text");
+    if (ptHasContact(text)) return fail("prt_why_contact");
+    if (!(PT_REG.community.audience as readonly string[]).includes(o.audience)) return fail("prt_why_audience");
     const parent = o.parent ? this.posts.find((x) => x.id === o.parent) : undefined;
-    if (o.parent && (!parent || parent.state !== "shown" || parent.parent)) return fail("pt_why_state");
+    if (o.parent && (!parent || parent.state !== "shown" || parent.parent)) return fail("prt_why_state");
     const tier = o.audience === "tier" ? (portal ? this.partner(partnerId)!.tier : PT_TIERS[PT_TIERS.length - 1]!) : null, id = this.next("CP");
     this.posts.push({ id, partner: partnerId, by, kind: o.kind, text, tier: parent ? parent.tier : tier, parent: parent?.id ?? null, state: portal ? "held" : "shown",
       posted: this.today(), decidedBy: portal ? null : by, reason: "", reports: 0 });
@@ -611,10 +611,10 @@ export class LivePartners {
   }
   /** An owner or manager shows a held post, or removes any post with a reason. */
   moderate(id: string, show: boolean, who: string, reason = ""): PtRes {
-    const x = this.posts.find((y) => y.id === id); if (!x || x.state === "removed") return { ok: false, why: "pt_why_state" };
-    if (!(PT_REG.community.moderate as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
-    if (show) { if (x.state !== "held") return { ok: false, why: "pt_why_state" }; x.state = "shown"; }
-    else { if (!PT_REMOVE_REASONS.includes(reason)) return { ok: false, why: "pt_why_reason" }; x.state = "removed"; x.reason = reason; }
+    const x = this.posts.find((y) => y.id === id); if (!x || x.state === "removed") return { ok: false, why: "prt_why_state" };
+    if (!(PT_REG.community.moderate as readonly string[]).includes(this.role(who))) return { ok: false, why: "prt_why_role" };
+    if (show) { if (x.state !== "held") return { ok: false, why: "prt_why_state" }; x.state = "shown"; }
+    else { if (!PT_REMOVE_REASONS.includes(reason)) return { ok: false, why: "prt_why_reason" }; x.state = "removed"; x.reason = reason; }
     x.decidedBy = who; this.note(who, show ? "show_post" : "remove_post", id, true, x.partner); return { ok: true };
   }
   /** Whether a partner may see a post: shown, and for all or for its tier and above. */
@@ -626,7 +626,7 @@ export class LivePartners {
   report(id: string, person: string): PtRes {
     const x = this.posts.find((y) => y.id === id), p = this.person(person);
     const m = this.mayPortal(person, p?.partner ?? "", "see", "report", id); if (!m.ok) return m;
-    if (!x || !this.seesPost(p!.partner, x)) { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: "pt_why_state" }; }
+    if (!x || !this.seesPost(p!.partner, x)) { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: "prt_why_state" }; }
     x.reports += 1; x.state = "held"; return { ok: true };
   }
   /** The community as a partner's person sees it: shown posts for their tier, and their own partner's posts still held. */
@@ -645,13 +645,13 @@ export class LivePartners {
     const m = this.mayPortal(person, partnerId, "register", "api_in", "registration"); if (!m.ok) return m;
     const fail = (why: string): PtRes => { this.log[this.log.length - 1]!.ok = false; return { ok: false, why }; };
     const x = (msg && typeof msg === "object" ? msg : {}) as Record<string, unknown>, c = (x["customer"] && typeof x["customer"] === "object" ? x["customer"] : {}) as Record<string, unknown>;
-    if (x["format"] !== PT_REG.exchange.formats.in) return fail("pt_why_format");
+    if (x["format"] !== PT_REG.exchange.formats.in) return fail("prt_why_format");
     const ref = typeof x["partner_ref"] === "string" ? x["partner_ref"] : "";
-    if (!/^[A-Za-z0-9._:-]+$/.test(ref) || ref.length > PT_REG.exchange.ref_max) return fail("pt_why_ref");
+    if (!/^[A-Za-z0-9._:-]+$/.test(ref) || ref.length > PT_REG.exchange.ref_max) return fail("prt_why_ref");
     const str = (v: unknown): string => (typeof v === "string" ? v : ""), num = (v: unknown): number => (typeof v === "number" ? v : NaN);
     const body = { customer: { name: str(c["name"]), country: str(c["country"]), industry: str(c["industry"]) }, product: str(x["product"]), amount: num(x["amount"]), currency: str(x["currency"]), close: str(x["close"]) };
     const hash = JSON.stringify(body), seen = this.refs.find((r) => r.partner === partnerId && r.ref === ref);
-    if (seen) { if (seen.hash !== hash) return fail("pt_why_changed"); this.log[this.log.length - 1]!.ref = seen.reg; return { ok: true, id: seen.reg, value: 0 }; }
+    if (seen) { if (seen.hash !== hash) return fail("prt_why_changed"); this.log[this.log.length - 1]!.ref = seen.reg; return { ok: true, id: seen.reg, value: 0 }; }
     const r = this.registerChecked(this.partner(partnerId)!, body, person);
     if (!r.ok) return fail(r.why!);
     this.refs.push({ partner: partnerId, ref, reg: r.id!, hash }); this.log[this.log.length - 1]!.ref = r.id!;

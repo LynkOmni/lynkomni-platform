@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Strona pomocy",
   "hp_heading": "Pomoc",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Ile kosztuje mnie układ?",
   "hp_a_layout_costs_s": "Tworzenie i zapisywanie jest bezpłatne. LynkOmni płaci sprzedawca, nigdy osoba, która robi układ.",
   "hp_a_layout_costs_b1": "Gdy przez układ zamawiasz salę, stoły lub tort, płacisz cenę samego sprzedawcy i widzisz ją całą wcześniej. LynkOmni bierze swoją część od sprzedawcy.",
-  "hp_a_layout_costs_b2": "Firma płaci część tylko za klienta, którego przyprowadził LynkOmni. Jej właśni klienci nic nie kosztują."
+  "hp_a_layout_costs_b2": "Firma płaci część tylko za klienta, którego przyprowadził LynkOmni. Jej właśni klienci nic nie kosztują.",
+  "hp_a_saver_t": "Jak działa LynkSaver?",
+  "hp_a_saver_s": "Im więcej masz płatnych planów, tym mniej kosztuje każdy z nich. Zaczyna się samo przy drugim planie.",
+  "hp_a_saver_b1": "Oszczędność rośnie z każdym planem, aż do piątego. Strona planów pokazuje prawdziwą oszczędność, zanim się zgodzisz.",
+  "hp_a_saver_b2": "Każdy dodany plan kosztuje co najmniej jedną czwartą swojej ceny, więc możesz zaoszczędzić mniej niż najwyższy procent.",
+  "hp_a_saver_b3": "Plan, z którego rezygnujesz, liczy się do końca opłaconego okresu. Potem pozostałe plany kosztują trochę więcej. Tego, co już opłacone, nigdy nie pobieramy ponownie.",
+  "hp_a_saver_b4": "Na stronie planów możesz w każdej chwili zakończyć, wstrzymać lub zamienić plan."
  }
 }

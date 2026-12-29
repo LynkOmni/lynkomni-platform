@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Itulau fesoasoani",
   "hp_heading": "Fesoasoani",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "E fia le tau o se ata iā te aʻu?",
   "hp_a_layout_costs_s": "E leai se totogi o le faia ma le teuina. E totogi e le tagata faʻatau le LynkOmni, ae lē o le tagata e faia le ata.",
   "hp_a_layout_costs_b1": "A e oka se faletele, laulau po o se keke i lau ata, e te totogia le tau a le tagata faʻatau ma e te vaʻai muamua i ai atoa. E ave e LynkOmni lana vaega mai le tagata faʻatau.",
-  "hp_a_layout_costs_b2": "E totogi e le pisinisi se vaega mo na o le tagata faʻatau na aumaia e LynkOmni. E leai se totogi mo ana lava tagata faʻatau."
+  "hp_a_layout_costs_b2": "E totogi e le pisinisi se vaega mo na o le tagata faʻatau na aumaia e LynkOmni. E leai se totogi mo ana lava tagata faʻatau.",
+  "hp_a_saver_t": "E faʻapefea ona galue le LynkSaver?",
+  "hp_a_saver_s": "O le tele o au fuafuaga totogi, o le taugofie foʻi lea o fuafuaga taʻitasi. E amata lava ia i lau fuafuaga lona lua.",
+  "hp_a_saver_b1": "E faʻatupulaia le faʻasaoga i fuafuaga taʻitasi seia oʻo i le lona lima. E faʻaalia e le itulau o fuafuaga le faʻasaoga moni aʻo e leʻi ioe.",
+  "hp_a_saver_b2": "O fuafuaga taʻitasi e te faʻaopoopoina e tau i le itiiti ifo i le kuata o lona lava tau, o lea e ono itiiti ai lau faʻasaoga i le pasene aupito maualuga.",
+  "hp_a_saver_b3": "O se fuafuaga e taofi e faitau seia uma le vaitaimi na totogiina. Ona siʻi teisi lea o isi fuafuaga. E le toe totogia lava mea ua uma ona totogi.",
+  "hp_a_saver_b4": "E mafai ona e taofi, faʻamalolo pe suia se fuafuaga i soʻo se taimi i le itulau o fuafuaga."
  }
 }

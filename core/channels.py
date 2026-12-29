@@ -12,7 +12,7 @@ action carries duress so the cloud raises the silent alert; owner rule 2026-11-2
 import re
 
 USSD_MAX = 182
-MENU = ("sell", "today", "stock", "help", "suggest", "sos")   # suggest: an idea for LynkOmni in a few words (FEEDBACK UPDATE 115.2)
+MENU = ("sell", "today", "stock", "help", "sos", "suggest")   # suggest: an idea for LynkOmni in a few words (FEEDBACK UPDATE 115.2)
 IDEA_MIN, IDEA_MAX = 3, 160      # a new line goes at the end: a number never changes its meaning
 SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "suggest", "suggested", "sos", "sos_sent", "bye")
 MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
@@ -156,7 +156,7 @@ def idea(text):
 
 def parse_sms(text):
     """A text-message command, the same numbers as the menu so it works in every language: "1 <product> <quantity> <PIN>" sells,
-    "2" today's sales, "3" stock, "4" help, "5 <words>" an idea. None when the message is not a command."""
+    "2" today's sales, "3" stock, "4" help, "6 <words>" an idea, "5" asks whether to send an SOS and "5 1" sends it, like the word SOS. None when the message is not a command."""
     if asks_sos(text):
         return {"command": "sos_sent"}
     parts = re.split(r"\s+", (text or "").strip())

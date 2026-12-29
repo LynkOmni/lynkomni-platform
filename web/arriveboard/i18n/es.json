@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Añadir",
   "ab_bay": "Andén",
@@ -26,6 +26,9 @@
   "ab_out": "Salidas",
   "ab_plan": "Horario",
   "ab_ramp": "Sin escalones",
+  "ab_runs": "Cómo funciona este lugar",
+  "ab_runs_few": "Las cifras se muestran a partir de {n} llegadas.",
+  "ab_runs_stay": "Estancia media aquí",
   "ab_say": "{line}, {place}: ya está en el andén {bay}.",
   "ab_stale": "Las horas pueden haber cambiado. Esta pantalla no está al día.",
   "ab_time": "Tiempo",

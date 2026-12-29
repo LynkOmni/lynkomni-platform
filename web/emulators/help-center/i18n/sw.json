@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Ukurasa wa msaada",
   "hp_heading": "Msaada",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Mpangilio unanigharimu nini?",
   "hp_a_layout_costs_s": "Kutengeneza na kuhifadhi ni bure. Muuzaji ndiye analipa LynkOmni, kamwe si mtu anayetengeneza mpangilio.",
   "hp_a_layout_costs_b1": "Unapoagiza ukumbi, meza au keki kupitia mpangilio wako, unalipa bei ya muuzaji mwenyewe na kuiona yote kwanza. LynkOmni huchukua sehemu yake kwa muuzaji.",
-  "hp_a_layout_costs_b2": "Biashara hulipa sehemu tu kwa mteja aliyeletwa na LynkOmni. Wateja wake yenyewe hawagharimu chochote."
+  "hp_a_layout_costs_b2": "Biashara hulipa sehemu tu kwa mteja aliyeletwa na LynkOmni. Wateja wake yenyewe hawagharimu chochote.",
+  "hp_a_saver_t": "LynkSaver inafanyaje kazi?",
+  "hp_a_saver_s": "Kadiri ulivyo na mipango mingi ya kulipia, ndivyo kila mmoja unavyogharimu kidogo. Huanza yenyewe na mpango wako wa pili.",
+  "hp_a_saver_b1": "Akiba hukua kwa kila mpango hadi wa tano. Ukurasa wa mipango huonyesha akiba halisi kabla hujakubali.",
+  "hp_a_saver_b2": "Kila mpango unaoongeza hugharimu angalau robo ya bei yake, hivyo unaweza kuokoa chini ya asilimia ya juu zaidi.",
+  "hp_a_saver_b3": "Mpango unaousimamisha huhesabiwa hadi mwisho wa muda uliolipiwa. Kisha mipango mingine hugharimu zaidi kidogo. Kilicholipwa hakitozwi tena kamwe.",
+  "hp_a_saver_b4": "Unaweza kuacha, kusitisha kwa muda au kubadilisha mpango wakati wowote kwenye ukurasa wa mipango."
  }
 }

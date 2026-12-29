@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Halaman bantuan",
   "hp_heading": "Bantuan",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Berapa biaya denah untuk saya?",
   "hp_a_layout_costs_s": "Membuat dan menyimpan itu gratis. Penjual yang membayar LynkOmni, tidak pernah orang yang membuat denah.",
   "hp_a_layout_costs_b1": "Saat Anda memesan aula, meja, atau kue lewat denah, Anda membayar harga penjual dan melihat semuanya dulu. LynkOmni mengambil bagiannya dari penjual.",
-  "hp_a_layout_costs_b2": "Usaha membayar bagian hanya untuk pelanggan yang dibawa LynkOmni. Pelanggannya sendiri tidak dikenai biaya."
+  "hp_a_layout_costs_b2": "Usaha membayar bagian hanya untuk pelanggan yang dibawa LynkOmni. Pelanggannya sendiri tidak dikenai biaya.",
+  "hp_a_saver_t": "Bagaimana cara kerja LynkSaver?",
+  "hp_a_saver_s": "Makin banyak paket berbayar Anda, makin murah setiap paketnya. Ini mulai sendiri dengan paket kedua Anda.",
+  "hp_a_saver_b1": "Penghematan bertambah dengan setiap paket, sampai yang kelima. Halaman paket menunjukkan penghematan sebenarnya sebelum Anda setuju.",
+  "hp_a_saver_b2": "Setiap paket yang ditambahkan berharga paling sedikit seperempat harganya sendiri, jadi Anda bisa hemat kurang dari persentase tertinggi.",
+  "hp_a_saver_b3": "Paket yang dihentikan dihitung sampai akhir masa yang sudah dibayar. Setelah itu paket lain sedikit lebih mahal. Yang sudah dibayar tidak pernah ditagih lagi.",
+  "hp_a_saver_b4": "Anda dapat menghentikan, menjeda, atau menukar paket kapan saja di halaman paket."
  }
 }

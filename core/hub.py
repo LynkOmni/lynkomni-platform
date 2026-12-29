@@ -38,12 +38,39 @@ def listing_problems(x, scopes):
     p = x.get("price")
     if p is not None and not price_ok(p): bad.append(["price", "price"])
     return bad
+LANGUAGES = sorted(_load("design", "fonts", "scripts.v1.json")["languages"])
+def more_problems(m, langs=None):
+    """What a page may hold besides: pictures, the app's languages, its words in other languages, further plans, two more addresses."""
+    M, bad, langs, n = H["more"], [], langs or LANGUAGES, lambda t: len(t.strip()) if isinstance(t, str) else -1
+    def words(at, v): bad.extend([at, "never_say:" + w] for w in NEVER if isinstance(v, str) and has(v, w)); bad.extend([[at, "reach_outside"]] if isinstance(v, str) and REACH.search(v) else [])
+    if any(x not in langs for x in m["langs"]) or len(m["langs"]) > M["languages"]: bad.append(["langs", "choose"])
+    for l, x in sorted(m["texts"].items()):
+        if l not in langs: bad.append([f"texts.{l}", "choose"])
+        for k in ("short", "long"):
+            if not _length(x.get(k), k): bad.append([f"texts.{l}", "length:" + k])
+            words(f"texts.{l}", x.get(k))
+    if len(m["plans"]) > M["plans"]: bad.append(["plans", "too_many"])
+    for p in m["plans"]:
+        if not M["plan_name"][0] <= n(p.get("name")) <= M["plan_name"][1]: bad.append(["plans", "length:plan"])
+        elif not price_ok({k: v for k, v in p.items() if k != "name"}): bad.append(["plans", "price"])
+        words("plans", p.get("name"))
+    if len({str(p.get("name")).strip().lower() for p in m["plans"]}) < len(m["plans"]): bad.append(["plans", "taken"])
+    if len(m["shots"]) > M["pictures"]: bad.append(["shots", "too_many"])
+    if any(not M["alt"][0] <= n(x.get("alt")) <= M["alt"][1] for x in m["shots"]): bad.append(["shots", "length:alt"])
+    return bad + [[k, "address"] for k in ("terms", "video", "demo") if m.get(k) and D.endpoint_problem(m[k])]
+def more_of(m):
+    """Only the known parts, each of its own kind; anything else is left out."""
+    m = m if isinstance(m, dict) else {}; dicts = lambda v: [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    return {"logo": m["logo"] if isinstance(m.get("logo"), str) else "", "shots": [{"src": str(x.get("src") or ""), "alt": x.get("alt")} for x in dicts(m.get("shots"))], "langs": [x for x in m.get("langs") or [] if isinstance(x, str)] if isinstance(m.get("langs"), list) else [],
+            "texts": {k: {"short": v.get("short"), "long": v.get("long")} for k, v in m["texts"].items() if isinstance(v, dict)} if isinstance(m.get("texts"), dict) else {}, "plans": [{k: x.get(k) for k in ("name", "cents", "period")} for x in dicts(m.get("plans"))],
+            **{k: m[k] if isinstance(m.get(k), str) else "" for k in ("terms", "video", "demo")}}
 def price_ok(p): return isinstance(p, dict) and set(p) == {"cents", "period"} and type(p["cents"]) is int and 0 < p["cents"] <= 10**8 and p["period"] in H["offers"]["periods"]
 
 
 def looked_at(x, rules):
     """What a check covers, as one mark. A change of any of it is looked at again; better words are not."""
     y = {k: x.get(k) for k in H["looks_again"] if k not in ("permissions", "rules")}
+    if (x.get("more") or {}).get("plans"): y["plans"] = [[p["cents"], p["period"]] for p in x["more"]["plans"]]
     y["permissions"] = {s: a["needed"] for s, a in sorted(x["permissions"].items())}
     y["rules"] = sorted(json.dumps([r["when"], r["do"], r["how"], r["fields"]], sort_keys=True) for r in rules)
     return hashlib.sha256(json.dumps(y, sort_keys=True, ensure_ascii=False).encode()).hexdigest()

@@ -15,8 +15,6 @@
   "lynkinv": "4",
   "lynkcrm": "4",
   "lynkstat": "4",
-  "lynkops": "4",
-  "lynksuite": "4",
   "lynkassist": "4",
   "lynkattend": "4",
   "lynkqueue": "4",
@@ -48,10 +46,7 @@
   "lynksupport": "6"
  },
  "home_sections_note": "The section where the family is finished; a rule not yet met is due there (or in the section being built now, if that is later). LynkAttend, LynkQueue and LynkSurvey were finished in the locked section 3B, so anything still missing for them is a section 4 leftover.",
- "bundles": [
-  "lynksuite",
-  "lynkops"
- ],
+ "bundles": [],
  "bundles_note": "Bundles are tiers over their member services: every rule is met through their members, so they are checked for the catalog, places, picture and build tables only.",
  "rules": [
   {
@@ -352,6 +347,11 @@
    "id": "feedback",
    "what": "Every service, sub-service and feature has Suggest an improvement and Rate this service, drawn only by the shared part ts/src/ideasview.ts from catalog/ideas.v1.json; always skippable, never asked twice in a row; ratings are seen only by LynkOmni staff (Control Center), never shown to the business, partners, advertisers, other users or the public",
    "enforced_by": "tests/test_ideas.py"
+  },
+  {
+   "id": "saver",
+   "what": "LynkSaver applies by itself (owner, 26 December 2026): every service answers the eight questions of catalog/saver-areas.v1.json for each thing somebody could buy several of, and the answers decide; every plan counts from its first day; no service works out a discount for several things by itself (core/saver.py, ts/src/saver.ts)",
+   "enforced_by": "tests/test_saver_areas.py"
   },
   {
    "id": "menu_order",

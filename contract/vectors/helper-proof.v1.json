@@ -1,0 +1,353 @@
+{
+ "roots": [
+  "BMz3qHvlyhbqwAiSPaseKLgSMQWqPM2ZGHBSIspdOnzGuycuqOVTCPkCUslqLpVr6LY25XjjLTZj_1tv_l6dbLI"
+ ],
+ "shown": {
+  "good": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ~eyJhY3QiOiJvcmRlciIsImF0IjoxODAwMDAwMDEwLCJjdXJyZW5jeSI6IlhBRiIsIm1pbm9yIjo0MDAwMCwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.--ve5O3yeBibJwY9xFiDHqaqq7bNrfwP3yokF3GbdWtPxs5AAWKleqOY2hXBAtFnpqvNkdQmpvoWDAp6kllYFg",
+  "copied": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ",
+  "wrong_key": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ~eyJhY3QiOiJvcmRlciIsImF0IjoxODAwMDAwMDEwLCJjdXJyZW5jeSI6IlhBRiIsIm1pbm9yIjo0MDAwMCwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.mGI6tkTO8uQgbKDQ2pRAILUtz6LPsnh3tspakEsf6_YGvBbGD6eBXLP_3RqDwrL_sJLRy352E8Acrue5Keq1vQ",
+  "false_root": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNGVlYjFiMTAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.olXTqFzvDAslraUs_2Q0RnSkb-5bACRvPMQkB8rL98Ox_gcERaU1Rs23RhvoAK3RW7-Mt6wD_u5yiyHyXsJf1Q~eyJhY3QiOiJvcmRlciIsImF0IjoxODAwMDAwMDEwLCJjdXJyZW5jeSI6IlhBRiIsIm1pbm9yIjo0MDAwMCwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.--ve5O3yeBibJwY9xFiDHqaqq7bNrfwP3yokF3GbdWtPxs5AAWKleqOY2hXBAtFnpqvNkdQmpvoWDAp6kllYFg",
+  "ask": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ~eyJhY3QiOiJhc2siLCJhdCI6MTgwMDAwMDAxMCwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.SxU0Q66ubvDCGr3ORi-9OGVFvtyaWn7kX87BfdmhJZFHQyW8Qd4jd2LlDLNkaZTzCG2DDX5JLaQ7e6br6_DY7A",
+  "book": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ~eyJhY3QiOiJib29rIiwiYXQiOjE4MDAwMDAwMTAsIm5vbmNlIjoiNGYwYzlhN2JlMjFkNTUzOCIsInRvIjoic2hvcC5hIn0.EYRrmV87jHBTQQwne6uXTcM09S5zJVEk5aH9e79Lv47bJM2uVTUvl4hHEDVjbM4Ri3htSAZBf3GCHMwi2Vp9zA",
+  "much": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ~eyJhY3QiOiJvcmRlciIsImF0IjoxODAwMDAwMDEwLCJjdXJyZW5jeSI6IlhBRiIsIm1pbm9yIjo1MDAwMSwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.kww65OH8dMVMwKPkGkM4S4ZZ5pr-9-gzOutJLYbDaqhcvuHzwLEwQVdlpVu_i5jwIYC0h9IK4H-TKr7pHGNimA",
+  "euros": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ~eyJhY3QiOiJvcmRlciIsImF0IjoxODAwMDAwMDEwLCJjdXJyZW5jeSI6IkVVUiIsIm1pbm9yIjo0MDAwMCwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.dIrnXKDlTPr4U6W-bVuuk4If3MTTBq9CUeaR6KkWax4UhZzQb9peIFBGgh0HqNKH4nQFUcYMx-akQMmYzc-CGg",
+  "late": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoDrFQ~eyJhY3QiOiJvcmRlciIsImF0IjoxODAwMDg2NDAwLCJjdXJyZW5jeSI6IlhBRiIsIm1pbm9yIjo0MDAwMCwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.zcnLDrT9z5QOBpZsczdr2bT6NWS4WMRWgQOM3KFy5v3wUEJ3UcKjBYakX7Hfh0UAjFsPmud0wuJIa9S4DxZoCA",
+  "changed": "eyJhX2RheSI6MywiZG9lcyI6WyJhc2siLCJvcmRlciJdLCJmb3IiOiJtYW1hcy5raXRjaGVuIiwiaWQiOiIwMTIzNDU2Nzg5YWIiLCJrIjoiNmQyZGJmZDAiLCJtb3N0Ijp7ImN1cnJlbmN5IjoiWEFGIiwibWlub3IiOjUwMDAwfSwicHViIjoiQkFTVXZxWUEwUFpNOG1OYVNick52M2lCY3RqcmNnaDRKUENPaFUxempseTV5RHplS1lGRmhWRlhlRG5mMkpJdGp1MmUwVXlVXzJpT3FYa0x1LVhuSkZNIiwic2luY2UiOjE4MDAwMDAwMDAsInVudGlsIjoxODAwMDg2NDAwLCJ2IjoxfQ.WrYHZfL0WhgYHG1EbiIBrS_C4rE_J1CiK17w4X-GMVKhqsb2wAgnuiqWfmST69zypv6Ug8ba1GaKIopjkoAAAA~eyJhY3QiOiJvcmRlciIsImF0IjoxODAwMDAwMDEwLCJjdXJyZW5jeSI6IlhBRiIsIm1pbm9yIjo0MDAwMCwibm9uY2UiOiI0ZjBjOWE3YmUyMWQ1NTM4IiwidG8iOiJzaG9wLmEifQ.--ve5O3yeBibJwY9xFiDHqaqq7bNrfwP3yokF3GbdWtPxs5AAWKleqOY2hXBAtFnpqvNkdQmpvoWDAp6kllYFg",
+  "junk": "x.y~z"
+ },
+ "cases": [
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "acts_for"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": null,
+   "heard": null,
+   "expect": "not_heard"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": 1799910000,
+   "expect": "not_heard"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": true,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "stopped"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 3
+   },
+   "heard": null,
+   "expect": "over_limit"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000400,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "too_old"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "0000000000000000",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "not_the_holder"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.b",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "not_the_holder"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 90000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "not_the_holder"
+  },
+  {
+   "shown": "good",
+   "asked": {
+    "nonce": "short",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "not_the_holder"
+  },
+  {
+   "shown": "copied",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "not_the_holder"
+  },
+  {
+   "shown": "wrong_key",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "not_the_holder"
+  },
+  {
+   "shown": "false_root",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "unknown"
+  },
+  {
+   "shown": "ask",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "ask"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "acts_for"
+  },
+  {
+   "shown": "book",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "book"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "not_allowed"
+  },
+  {
+   "shown": "much",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 50001,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "over_limit"
+  },
+  {
+   "shown": "euros",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "EUR"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "over_limit"
+  },
+  {
+   "shown": "late",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800086400,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "ended"
+  },
+  {
+   "shown": "changed",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "unknown"
+  },
+  {
+   "shown": "junk",
+   "asked": {
+    "nonce": "4f0c9a7be21d5538",
+    "to": "shop.a",
+    "act": "order",
+    "minor": 40000,
+    "currency": "XAF"
+   },
+   "now": 1800000020,
+   "news": {
+    "stopped": false,
+    "today": 0
+   },
+   "heard": null,
+   "expect": "unknown"
+  }
+ ]
+}

@@ -1563,6 +1563,14 @@
    "side": "external"
   },
   {
+   "address": "/business/settings/saver",
+   "side": "internal"
+  },
+  {
+   "address": "/e/business/settings/saver",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -3211,6 +3219,14 @@
   {
    "path": "/e/gate/desk",
    "kind": "storefront_only"
+  },
+  {
+   "path": "/business/settings/saver",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/e/business/settings/saver",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -3673,6 +3689,10 @@
   {
    "workspace": "/assistant/chat",
    "storefront": "/e/assistant/chat"
+  },
+  {
+   "workspace": "/business/settings/saver",
+   "storefront": "/e/business/settings/saver"
   }
  ],
  "moved": [

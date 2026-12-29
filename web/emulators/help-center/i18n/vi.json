@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Trang trợ giúp",
   "hp_heading": "Trợ giúp",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Sơ đồ tốn của tôi bao nhiêu?",
   "hp_a_layout_costs_s": "Tạo và lưu là miễn phí. Người bán trả cho LynkOmni, không bao giờ là người tạo sơ đồ.",
   "hp_a_layout_costs_b1": "Khi bạn đặt hội trường, bàn hay bánh qua sơ đồ, bạn trả đúng giá của người bán và thấy toàn bộ trước. LynkOmni lấy phần của mình từ người bán.",
-  "hp_a_layout_costs_b2": "Doanh nghiệp chỉ trả một phần cho khách do LynkOmni mang đến. Khách của riêng họ không tốn gì."
+  "hp_a_layout_costs_b2": "Doanh nghiệp chỉ trả một phần cho khách do LynkOmni mang đến. Khách của riêng họ không tốn gì.",
+  "hp_a_saver_t": "LynkSaver hoạt động như thế nào?",
+  "hp_a_saver_s": "Bạn càng có nhiều gói trả phí thì mỗi gói càng rẻ. Việc này tự bắt đầu từ gói thứ hai.",
+  "hp_a_saver_b1": "Khoản tiết kiệm tăng theo từng gói, đến gói thứ năm. Trang gói cho thấy số tiền bạn thật sự tiết kiệm trước khi bạn đồng ý.",
+  "hp_a_saver_b2": "Mỗi gói thêm vào tốn ít nhất một phần tư giá của chính nó, nên bạn có thể tiết kiệm ít hơn tỷ lệ cao nhất.",
+  "hp_a_saver_b3": "Gói bạn dừng vẫn được tính đến hết thời gian đã trả. Sau đó các gói khác đắt hơn một chút. Khoản đã trả không bao giờ bị thu lại lần nữa.",
+  "hp_a_saver_b4": "Bạn có thể dừng, tạm dừng hoặc đổi gói bất cứ lúc nào ở trang gói."
  }
 }

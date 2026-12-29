@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Pahina ng tulong",
   "hp_heading": "Tulong",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Magkano sa akin ang isang ayos?",
   "hp_a_layout_costs_s": "Libre ang paggawa at pag-save. Ang nagbebenta ang nagbabayad sa LynkOmni, hindi kailanman ang gumagawa ng ayos.",
   "hp_a_layout_costs_b1": "Kapag umorder ka ng bulwagan, mesa o cake gamit ang ayos mo, presyo mismo ng nagbebenta ang babayaran mo at makikita mo muna ang kabuuan. Kinukuha ng LynkOmni ang bahagi nito sa nagbebenta.",
-  "hp_a_layout_costs_b2": "Nagbabayad lang ang negosyo ng bahagi para sa customer na dinala ng LynkOmni. Walang gastos ang sarili nitong mga customer."
+  "hp_a_layout_costs_b2": "Nagbabayad lang ang negosyo ng bahagi para sa customer na dinala ng LynkOmni. Walang gastos ang sarili nitong mga customer.",
+  "hp_a_saver_t": "Paano gumagana ang LynkSaver?",
+  "hp_a_saver_s": "Kapag mas marami ang bayad mong plan, mas mababa ang halaga ng bawat isa. Kusa itong nagsisimula sa ikalawang plan mo.",
+  "hp_a_saver_b1": "Lumalaki ang natitipid sa bawat plan hanggang sa ikalima. Ipinapakita ng pahina ng mga plan ang totoong matitipid mo bago ka pumayag.",
+  "hp_a_saver_b2": "Ang bawat plan na idaragdag mo ay hindi bababa sa sangkapat ng sarili nitong presyo, kaya puwedeng mas mababa sa pinakamataas na porsiyento ang matipid mo.",
+  "hp_a_saver_b3": "Binibilang ang itinigil na plan hanggang matapos ang binayaran mo. Pagkatapos, bahagyang tataas ang ibang plan. Hindi na muling sisingilin ang nabayaran na.",
+  "hp_a_saver_b4": "Puwede mong itigil, i-pause o palitan ang isang plan anumang oras sa pahina ng mga plan."
  }
 }

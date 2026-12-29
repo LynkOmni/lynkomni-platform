@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "215885dc5575364249063acb553b82e2bd61ea64fb5ae7067bb97f4c56aa776c",
+ "source_sha256": "3dde62c9e644c1274d3f97cbaab2f5810295f0ffee9d322811936e09e303b5b8",
  "texts": {
   "title": "Yardım sayfası",
   "hp_heading": "Yardım",
@@ -309,6 +309,12 @@
   "hp_a_layout_costs_t": "Bir yerleşim bana kaça mal olur?",
   "hp_a_layout_costs_s": "Yapmak ve kaydetmek ücretsizdir. LynkOmni’ye satıcı öder, yerleşimi yapan kişi asla ödemez.",
   "hp_a_layout_costs_b1": "Yerleşiminiz üzerinden salon, masa veya pasta sipariş ettiğinizde satıcının kendi fiyatını öder ve önceden tümünü görürsünüz. LynkOmni payını satıcıdan alır.",
-  "hp_a_layout_costs_b2": "Bir işletme yalnızca LynkOmni’nin getirdiği müşteri için pay öder. Kendi müşterileri ona hiçbir şeye mal olmaz."
+  "hp_a_layout_costs_b2": "Bir işletme yalnızca LynkOmni’nin getirdiği müşteri için pay öder. Kendi müşterileri ona hiçbir şeye mal olmaz.",
+  "hp_a_saver_t": "LynkSaver nasıl çalışır?",
+  "hp_a_saver_s": "Ücretli planlarınız arttıkça her biri daha az tutar. İkinci planınızla kendiliğinden başlar.",
+  "hp_a_saver_b1": "Tasarruf beşinci plana kadar her planla büyür. Planlar sayfası, siz onaylamadan önce gerçek tasarrufunuzu gösterir.",
+  "hp_a_saver_b2": "Eklediğiniz her plan en az kendi fiyatının dörtte biri kadar tutar; bu yüzden en yüksek yüzdeden daha az tasarruf edebilirsiniz.",
+  "hp_a_saver_b3": "Bıraktığınız plan, ödediğiniz sürenin sonuna kadar sayılır. Sonra diğer planlar biraz pahalanır. Ödenmiş olan hiçbir zaman yeniden alınmaz.",
+  "hp_a_saver_b4": "Planlar sayfasında bir planı istediğiniz zaman bırakabilir, duraklatabilir veya değiştirebilirsiniz."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Adăugați în coș",
@@ -362,6 +362,11 @@
   "mk_where": "Unde",
   "mk_where_add": "Adăugați o adresă",
   "mk_where_need": "Adăugați o adresă, ca magazinul să poată livra.",
-  "mk_where_pin": "Această adresă nu are loc pe hartă, așa că taxa în funcție de distanță nu este cunoscută."
+  "mk_where_pin": "Această adresă nu are loc pe hartă, așa că taxa în funcție de distanță nu este cunoscută.",
+  "mk_all": "Toate magazinele deodată",
+  "mk_all_go": "Comandați de la toate magazinele",
+  "mk_all_note": "Fiecare magazin primește propria comandă și propria plată și vede doar ce cumpărați de la el.",
+  "mk_all_save": "Cumpărând împreună, economisiți {amount} ({pct}).",
+  "mk_all_sent": "Magazinele au primit comenzile dumneavoastră."
  }
 }
