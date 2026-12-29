@@ -5,7 +5,7 @@ import copy
 import math
 import re
 
-from core.jobs import APPLY, JOB, JOBS, add, contact, day_ok, days, key, no, whole, yes
+from core.jobs import APPLY, JOB, JOBS, add, contact, day_ok, days, key, no, past_bad, whole, yes
 from core.location import distance_m
 
 SEEK, PASS, REVIEWS = JOBS["seeker"], JOBS["passport"], JOBS["reviews"]
@@ -28,6 +28,8 @@ class Seek:
         if p["from"] is not None and not day_ok(p["from"]): return no("start")
         if p["pay"] and (not whole(p["pay"]["least"], 1) or not re.fullmatch(r"[A-Z]{3}", p["pay"]["currency"])): return no("pay")
         if contact(p["note"]): return no("contact")
+        past = past_bad(p.get("past") or [])
+        if past: return no(past)
         s.profiles = [x for x in s.profiles if x["person"] != p["person"]] + [copy.deepcopy(p)]; return yes()
 
     def profile(s, person): return next((p for p in s.profiles if p["person"] == person), None)
@@ -41,7 +43,7 @@ class Seek:
     def gives(s, person):
         """What goes with an application: the saved profile, with the skills that somebody proved."""
         p = s.profile(person)
-        return p and {"name": p["name"], **({"school": p["school"]} if p["school"] else {}), "skills": list(p["skills"]), "proved": s._proved(person), "langs": list(p["langs"]), "note": p["note"]}
+        return p and {"name": p["name"], **({"school": p["school"]} if p["school"] else {}), "skills": list(p["skills"]), "proved": s._proved(person), "langs": list(p["langs"]), "note": p["note"], **({"past": copy.deepcopy(p["past"])} if p.get("past") else {})}
 
     def _proved(s, person):
         wrong = {l["fixes"] for l in s.lines if l["fixes"]}

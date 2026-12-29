@@ -25,13 +25,15 @@ import { jobCalendar, jobCalendarKeep, jobWay } from "../../../ts/src/jobsway.js
 import type { JyTime } from "../../../ts/src/jobsway.js";
 import type { JbJob } from "../../../ts/src/jobslive.js";
 import { jfLook } from "../../../ts/src/jobsfind.js";
+import { jcChoose } from "../../../ts/src/jobscv.js";
+import { deliverOutput } from "../../../ts/src/outputs.js";
 import { ckParseAmount } from "../../../ts/src/checkout.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ReportHost } from "../../../ts/src/reportform.js";
 
 declare const DATA: Build & { jobsShareBp: number };
-const STAGES = ["find", "find_choices", "jobs_map", "job_open", "business", "apply_missing", "work_abroad", "applications", "interview_time", "interview_set", "offer", "offer_letter", "not_chosen", "work", "passport", "profile", "profile_help", "no_profile", "waits_offline"] as const;
+const STAGES = ["find", "find_choices", "jobs_map", "job_open", "apply_more", "business", "apply_missing", "work_abroad", "applications", "interview_time", "ask_times", "interview_set", "offer", "ask_offer", "offer_letter", "not_chosen", "work", "passport", "profile", "work_school", "profile_help", "no_profile", "waits_offline"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "find", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -63,7 +65,7 @@ const ahead = (): number => { const d = new Date(), at = (z: string): number => 
 const REPORT = new ReportHost({ look: () => ({ t, esc, lang: W.htmlLang(), when: (m) => C.date(m * 60_000) }), account: () => JB_ME, online: () => S.online, mint: () => Math.random().toString(36).slice(2, 10).toUpperCase(), redraw: () => draw(), sent: () => undefined });
 const look = (): JmLook => ({ t, esc, lang: W.htmlLang(), online: S.online, money: (m, cur) => C.money(m, cur), date: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)),
   when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(n),
-  chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, langs: [...new Set(["en", ...Object.keys(DATA.i18n)])].filter((x) => x !== "sr-Latn"),
+  chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, dir: $("#screen").getAttribute("dir") === "rtl" ? "rtl" : "ltr", out: (d, kind) => deliverOutput(d, kind), langs: [...new Set(["en", ...Object.keys(DATA.i18n)])].filter((x) => x !== "sr-Latn"),
   currency: CUR, amount: (s, cur) => ckParseAmount(s, digits(cur)), whole: (s) => ckParseAmount(s, 0), typed: (m, cur) => { const d = digits(cur), s = String(m).padStart(d + 1, "0"); return d ? `${s.slice(0, -d)}${/^0+$/.test(s.slice(-d)) ? "" : `.${s.slice(-d)}`}` : s; },
   way: ways, map: { any: () => MAP.any(), list: () => MAP.list.html(), way: () => MAP.one.html() },
   calendar: (i) => { const m = X.H.meets.find((y) => y.id === i), j = m && X.H.job(X.H.app(m.app)!.job); if (m && j && m.picked !== null) jobCalendarKeep(jobCalendar({ ref: `interview-${i}`, title: `${j.title}, ${X.H.org(j.org)!.name}`, ...m.times[m.picked]! }, NOW())); },
@@ -100,8 +102,10 @@ function stage(k: Stage): void {
   S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); SIGNED.clear(); sample(); Object.assign(ST, newJmState(JB_ME)); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
   if (k === "jobs_map") ST.map = true; if (k === "find_choices") { ST.f = { open: "1", sort: "pay", within: "25", checked: "1" }; } if (k === "business") ST.biz = "umu"; if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
   if (k === "applications" || k === "not_chosen" || k === "interview_time" || k === "interview_set" || k === "offer" || k === "offer_letter") ST.tab = "apps"; if (k === "interview_time" || k === "interview_set") ST.open = job("Shop"); if (k === "interview_set") { const m = X.H.meets.find((y) => !y.off && X.H.app(y.app)!.person === JB_ME); if (m) X.H.pick(JB_ME, m.id, 0); } if (k === "not_chosen") ST.open = job("Van");
-  if (k === "offer" || k === "offer_letter") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); } if (k === "offer_letter") jobsMeAct(L, X, ST, `jo:letter:${X.H.offers.at(-1)?.id ?? ""}`);
-  if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
+  if (k === "offer" || k === "offer_letter" || k === "ask_offer") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); } if (k === "ask_offer") { ST.tab = "apps"; jobsMeAct(L, X, ST, `jo:askform:offer:${X.H.offers.at(-1)?.id ?? ""}`); } if (k === "offer_letter") jobsMeAct(L, X, ST, `jo:letter:${X.H.offers.at(-1)?.id ?? ""}`);
+  if (k === "apply_more") { ST.open = job("Baker"); ST.answers = { "~letter": "I live ten minutes away and like early mornings." }; ST.cv = { name: "Amina K CV.pdf", size: 84_000, ref: "sample" }; }
+  if (k === "ask_times") { ST.tab = "apps"; ST.open = job("Shop"); jobsMeAct(L, X, ST, `jo:askform:times:${X.H.meets.find((y) => !y.off && X.H.app(y.app)!.person === JB_ME)?.id ?? ""}`); }
+  if (k === "work_school") { ST.tab = "me"; ST.more = "past"; } if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
   if (k === "waits_offline") { ST.open = job("Baker"); ST.answers = { early: "yes", years: "3" }; jobsMeAct(L, X, ST, "jo:apply"); }
   panel(); draw();
 }
@@ -115,6 +119,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   const typed = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("jo:") && jobsMeInput(ST, k, i.value, i.checked) && e.type === "change") draw(); };
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, f = i.dataset?.["file"] === "jo:cv" ? i.files?.[0] : undefined; if (f) void f.slice(0, 8).arrayBuffer().then((b) => { jcChoose(ST, { name: f.name, size: f.size, ref: "chosen" }, new Uint8Array(b)); draw(); }); });
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "jo:q") { e.preventDefault(); ST.q = i.value; draw(); } });
   document.addEventListener("submit", (e) => { e.preventDefault(); });

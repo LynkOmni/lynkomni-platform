@@ -15,8 +15,8 @@ from core import secretbox
 from core.secrethash import lookup_digest
 
 PARTS = ("recruiter", "interviewer")
-BY_BUSINESS = {"write", "change", "open", "pause", "close", "move", "not_chosen", "second_look", "meet", "mark", "tie", "offer", "approve_offer"}
-BY_PERSON = {"withdraw", "ask_second", "keep_me", "pick", "answer_offer"}
+BY_BUSINESS = {"write", "change", "open", "pause", "close", "move", "not_chosen", "second_look", "meet", "mark", "tie", "offer", "approve_offer", "keep_offer"}
+BY_PERSON = {"withdraw", "ask_second", "keep_me", "pick", "ask_times", "ask_offer", "answer_offer"}
 
 
 class JobsCloud:
@@ -95,6 +95,11 @@ class JobsCloud:
             s._do(m, "move", (by, app, "seen"), t); e = s._engine(m, t); x = e.view(by, app)
         return {**x, "misses": e.misses(app), "signs": e.signs(app), "score": e.score(app)}
 
+    def cv(s, m, by, app, now=None):
+        """The CV file somebody sent, for who may read this application; with blind hiring only once its name shows."""
+        e = s._engine(m, _now(now)); x = e and e.view(by, app); f = x and x["gave"].get("file")
+        return {"name": f["name"], **s.p.files.open(m, f["ref"], by)} if f else None
+
     def applications(s, m, by, job, now=None):
         e = s._engine(m, _now(now)); return [x for a in e.apps if a["job"] == job and (x := e.view(by, a["id"]))] if e else []
 
@@ -118,11 +123,17 @@ class JobsCloud:
         return out
 
     # ---- the person
-    def apply(s, person, ref, gave, answers, now=None, way="web", read_abroad=None):
-        t = _now(now); m, _, job = ref.partition("/"); e = s._engine(m, t)
+    def apply(s, person, ref, gave, answers, now=None, way="web", read_abroad=None, cv=None):
+        """cv: (name, bytes) of a file the person sends with it. LynkFiles looks at it before anything is kept, and only its number stays here."""
+        t = _now(now); m, _, job = ref.partition("/"); e = s._engine(m, t); gave = {k: v for k, v in gave.items() if k != "file"}
         if not e: return J.no("closed")
+        if cv:
+            try: s.p.files._check_bytes(m, cv[1])
+            except (ValueError, PermissionError): return J.no("file")
+            gave["file"] = {"name": cv[0], "size": len(cv[1]), "ref": "new"}
         r = e.apply(person, job, gave, answers, way=way, staff_of=m if s.p.shared.held(m, person or "") else None, read_abroad=read_abroad)
         if r["ok"]:
+            if cv: e.app(r["id"])["gave"]["file"]["ref"] = s.p.files.store(m, "applicant", "other", r["id"], "other", cv[1])     # never the account, only that somebody applied
             s._keep(m, e); s.db.execute("insert into jobs_mine values(?,?,?)", (_who(person), m, r["id"])); s.db.commit()
             s.p.flow.user_action(m, "application_sent", {"application": r["id"], "job": job}, now=t)
         return r
@@ -134,8 +145,8 @@ class JobsCloud:
             e = s._engine(m, _now(now)); a = e.app(app); j = e.job(a["job"])
             out.append({"ref": f"{m}/{app}", "job": f"{m}/{j['id']}", "title": j["title"], "business": e.org(m)["name"], "stage": a["stage"], "end": a["end"], "reason": a["reason"], "words": a["words"], "due": a["due"], "kept_until": a["pool"],
                         "steps": [{k: l[k] for k in ("at", "stage", "reason", "words") if k in l} for l in a["log"]], "gave": a["gave"], "answers": a["answers"], "second": a["second"] and {"day": a["second"]["day"], "kept": a["second"]["kept"]},
-                        "interviews": [{"id": x["id"], "picked": x["times"][x["picked"]] if x["picked"] is not None else None, "times": e.times(person, x["id"])} for x in e.meets if x["app"] == app and not x["off"]],
-                        "offers": [{k: o[k] for k in ("id", "amount", "start", "until", "state")} for o in e.offers if o["app"] == app and o["ok"]]})
+                        "interviews": [{"id": x["id"], "picked": x["times"][x["picked"]] if x["picked"] is not None else None, "times": e.times(person, x["id"]), "asked": x.get("asked")} for x in e.meets if x["app"] == app and not x["off"]],
+                        "offers": [{k: o[k] for k in ("id", "amount", "start", "until", "state", "asked") if k in o} for o in e.offers if o["app"] == app and o["ok"]]})
         return out
 
     def mine_do(s, person, ref, step, *args, now=None):
@@ -174,15 +185,15 @@ class JobsCloud:
     def _do(s, m, step, args, now):
         t, told = _now(now), []; e = s._engine(m, t, told)
         if not e: return J.no("not_allowed")
-        before = {a["id"]: (a["stage"], a["end"], json.dumps(a["second"]), [o["id"] for o in e.offers if o["app"] == a["id"] and o["state"] == "approved"]) for a in e.apps}
+        before = {a["id"]: (a["stage"], a["end"], json.dumps(a["second"]), [(o["id"], bool((o.get("asked") or {}).get("kept"))) for o in e.offers if o["app"] == a["id"] and o["state"] == "approved"]) for a in e.apps}
         r = getattr(e, step)(*args)
         if not r["ok"]:
             if r["why"] == "expired": s._keep(m, e)                                      # an offer past its day is written down as such
             return r
         s._keep(m, e)
         for person, what, job in told:
-            a = next(a for a in e.apps if a["person"] == person and a["job"] == job and before.get(a["id"]) != (a["stage"], a["end"], json.dumps(a["second"]), [o["id"] for o in e.offers if o["app"] == a["id"] and o["state"] == "approved"]))
-            before[a["id"]] = (a["stage"], a["end"], json.dumps(a["second"]), [o["id"] for o in e.offers if o["app"] == a["id"] and o["state"] == "approved"])
+            a = next(a for a in e.apps if a["person"] == person and a["job"] == job and before.get(a["id"]) != (a["stage"], a["end"], json.dumps(a["second"]), [(o["id"], bool((o.get("asked") or {}).get("kept"))) for o in e.offers if o["app"] == a["id"] and o["state"] == "approved"]))
+            before[a["id"]] = (a["stage"], a["end"], json.dumps(a["second"]), [(o["id"], bool((o.get("asked") or {}).get("kept"))) for o in e.offers if o["app"] == a["id"] and o["state"] == "approved"])
             s.p.cloud.signal(m, "ApplicationStateChanged", {"application": a["id"], "job": job, "step": what}, now=t)
         return r
 
@@ -190,7 +201,9 @@ class JobsCloud:
         """Once a day: jobs and offers past their day end, and what was given for a job goes when it is no longer needed."""
         t = _now(now)
         for (m,) in s.db.execute("select m from jobs_business").fetchall():
-            e = s._engine(m, t); e.tidy(); s._keep(m, e)
+            e = s._engine(m, t); had = {a["id"]: a["gave"]["file"]["ref"] for a in e.apps if a["gave"].get("file")}; e.tidy(); s._keep(m, e)
+            for a in e.apps:
+                if a["id"] in had and a["gone"]: s.p.files.delete(m, had[a["id"]], "lynkjobs", "kept_long_enough")
         return []
 
 

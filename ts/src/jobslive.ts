@@ -25,14 +25,18 @@ export interface JbDraft {
   abroad: { from: string; says: Record<string, string>; lang: string } | null; permit: boolean; access: string[]; featuredTo?: string | null;
 }
 export interface JbJob extends JbDraft { id: string; org: string; by: string; ok: string | null; state: JbState; opened: string | null; ended: string | null; looked: string | null }
-export interface JbShares { name: string; photo?: boolean; school?: string; skills: string[]; proved: string[]; langs: string[]; note: string }
+/** Work or school the person wrote down themself; what somebody confirmed stands in the work passport. */
+export interface JbPast { kind: (typeof JR.apply.past_kinds)[number]; what: string; where: string; from: string; to: string | null; words: string }
+/** A CV file: its bytes are kept and looked at by LynkFiles, here only what it is called. */
+export interface JbFile { name: string; size: number; ref: string }
+export interface JbShares { name: string; photo?: boolean; school?: string; skills: string[]; proved: string[]; langs: string[]; note: string; /** For this job only. */ letter?: string; file?: JbFile; past?: JbPast[] }
 export interface JbLog { at: string; by: string; stage: JbStage | JbEnd; reason?: JbReason; words?: string }
 export interface JbApp {
   id: string; job: string; person: string; day: string; way: (typeof JR.apply.ways)[number]; agency: string | null; gave: JbShares; answers: Record<string, string>; stage: JbStage; end: JbEnd | null; reason: JbReason | null; words: string;
   log: JbLog[]; due: string; answered: string | null; second: { day: string; by: string | null; kept: boolean | null } | null; pool: string | null; gone: boolean; shown: boolean;
 }
-export interface JbMeet { id: string; app: string; panel: string[]; times: { from: number; to: number }[]; picked: number | null; off: boolean }
-export interface JbOffer { id: string; app: string; amount: number; start: string; by: string; ok: string | null; state: (typeof JR.offer.states)[number]; until: string; share: boolean }
+export interface JbMeet { id: string; app: string; panel: string[]; times: { from: number; to: number }[]; picked: number | null; off: boolean; /** The person asks for other times, in their words. */ asked?: string }
+export interface JbOffer { id: string; app: string; amount: number; start: string; by: string; ok: string | null; state: (typeof JR.offer.states)[number]; until: string; share: boolean; /** What the person asks to change; kept: the business keeps the offer as it is. */ asked?: { amount: number | null; start: string | null; words: string; day: string; kept: boolean } }
 /** What a plan holds; the numbers come from services/billing.py. null: no limit. */
 export interface JbPlan { openJobs: number | null; contacts: number | null }
 
@@ -47,6 +51,10 @@ const jbIn = jbIsIn;
 /** Skills are compared without capitals, accents or double spaces; what a person typed stays as typed. */
 export const jbKey = (s: string): string => s.normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 export const jbContact = ciContact;
+/** What is wrong with the work and school a person wrote down, or null. */
+export function jbPastBad(l: readonly JbPast[]): string | null { return l.length > JR.apply.past_most || l.some((x) => !jbIn(JR.apply.past_kinds, x.kind) || !x.what.trim() || !jbDayOk(x.from) || (x.to !== null && (!jbDayOk(x.to) || x.to < x.from))) ? "past" : l.some((x) => [x.what, x.where, x.words].some((w) => jbContact(w) !== null)) ? "contact" : null; }
+/** A CV file is one of the kinds in the register and no bigger than allowed. */
+export const jbCvOk = (f: JbFile): boolean => jbIn(JR.apply.cv.types, f.name.split(".").at(-1)!.toLowerCase()) && f.name.includes(".") && jbWhole(f.size, 1) && f.size <= JR.apply.cv.mb * 1_048_576 && !!f.ref;
 /** Half of the numbers are below it; between two middle ones, the lower half-way rounded half up. */
 export function jbMiddle(l: readonly number[]): number | null { if (!l.length) return null; const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m]! : Math.floor((s[m - 1]! + s[m]! + 1) / 2); }
 
@@ -140,16 +148,16 @@ export class LiveJobs {
   }
   apply(person: string | null, id: string, gave: JbShares, answers: Record<string, string>, d: { way?: JbApp["way"]; agency?: string | null; staffOf?: string | null; readAbroad?: string | null } = {}): JbRes {
     if (!person) return jbNo("sign_in"); const shut = this.shut(person, id, d.staffOf ?? null); if (shut) return jbNo(shut); const j = this.job(id)!;
-    if (!gave.name.trim()) return jbNo("name"); if (j.abroad && d.readAbroad !== j.abroad.lang) return jbNo("read_abroad");
+    if (!gave.name.trim()) return jbNo("name"); if (gave.letter !== undefined && [...gave.letter].length > JR.apply.letter_most) return jbNo("long"); if (gave.letter !== undefined && jbContact(gave.letter) !== null) return jbNo("contact"); if (gave.file && !jbCvOk(gave.file)) return jbNo("file"); const past = jbPastBad(gave.past ?? []); if (past) return jbNo(past); if (j.abroad && d.readAbroad !== j.abroad.lang) return jbNo("read_abroad");
     for (const q of j.asks) { const v = (answers[q.id] ?? "").trim(); if (!v) return jbNo("question"); if (q.kind === "yes_no" && v !== "yes" && v !== "no") return jbNo("question"); if (q.kind === "choice" && !q.choices!.includes(v)) return jbNo("question"); if (q.kind === "number" && !/^\d{1,9}$/.test(v)) return jbNo("question"); }
     const t = this.today(), x = this.next("a"), o = this.org(j.org)!;
     this.apps.push({ id: x, job: id, person, day: t, way: d.way ?? "web", agency: d.agency ?? null, gave: structuredClone(gave), answers: Object.fromEntries(j.asks.map((q) => [q.id, answers[q.id]!.trim()])), stage: "sent", end: null, reason: null, words: "", log: [{ at: t, by: person, stage: "sent" }], due: jbAdd(t, o.answerDays), answered: null, second: null, pool: null, gone: false, shown: !j.blind });
     return { ok: true, id: x };
   }
-  /** What the employer sees. With blind hiring the name, the picture and the school wait for a named person's shortlist; the person's id is never given. */
+  /** What the employer sees. With blind hiring the name, the picture, the school and a CV file wait for a named person's shortlist; the person's id is never given. */
   view(by: string, id: string): (Omit<JbApp, "person" | "gave"> & { gave: Partial<JbShares>; before: number }) | null {
     const a = this.app(id), j = a && this.job(a.job); if (!a || !j || !this.may(by, j.org, JR.roles)) return null; if (this.staff.find((s) => s.id === by)!.role === "interviewer" && !this.meets.some((m) => m.app === id && !m.off && m.panel.includes(by))) return null;
-    const { person, gave, ...rest } = structuredClone(a), g: Partial<JbShares> = gave; for (const l of rest.log) if (l.by === person) l.by = ""; if (!a.shown) { delete g.name; delete g.photo; delete g.school; }
+    const { person, gave, ...rest } = structuredClone(a), g: Partial<JbShares> = gave; for (const l of rest.log) if (l.by === person) l.by = ""; if (!a.shown) { delete g.name; delete g.photo; delete g.school; delete g.file; for (const x of g.past ?? []) if (x.kind === "school") x.where = ""; }
     return { ...rest, gave: g, before: this.apps.filter((x) => x.person === person && x.id !== id && !x.gone && x.day <= a.day && this.job(x.job)?.org === j.org).length };
   }
   /** Which must-haves and which asked answers do not fit, for the person who decides. It never moves anybody. */
@@ -197,12 +205,17 @@ export class LiveJobs {
     const a = this.app(app), j = a && this.job(a.job), I = JR.interview; if (!a || !j || !this.may(by, j.org, JR.apply.decide)) return jbNo("not_allowed"); if (a.end || a.stage !== "interview") return jbNo("order");
     if (!panel.length || panel.length > I.panel_most || new Set(panel).size !== panel.length || panel.some((p) => !this.may(p, j.org, JR.roles))) return jbNo("panel"); if (panel.some((p) => this.tied(app, p))) return jbNo("tie");
     if (!times.length || times.length > I.times_most || times.some((x) => !jbWhole(x.from) || !jbWhole(x.to) || x.from <= this.now() || x.to - x.from < I.shortest_minutes * 60 || x.to - x.from > I.longest_minutes * 60)) return jbNo("times"); if (times.some((x) => panel.some((p) => this.busy(p, x.from, x.to)))) return jbNo("busy");
-    for (const m of this.meets) if (m.app === app && !m.off && m.picked === null) m.off = true; const id = this.next("m"); this.meets.push({ id, app, panel: [...panel], times: structuredClone(times), picked: null, off: false }); return { ok: true, id };
+    for (const m of this.meets) if (m.app === app && !m.off && (m.picked === null || (m.asked !== undefined && m.times[m.picked]!.from > this.now()))) m.off = true; const id = this.next("m"); this.meets.push({ id, app, panel: [...panel], times: structuredClone(times), picked: null, off: false }); return { ok: true, id };
   }
   private busy(who: string, from: number, to: number, not = ""): boolean { return this.meets.some((m) => m.id !== not && !m.off && m.picked !== null && m.panel.includes(who) && m.times[m.picked]!.from < to && from < m.times[m.picked]!.to); }
   /** The times still free, for the person to pick from. */
   times(person: string, id: string): { i: number; from: number; to: number }[] { const m = this.meets.find((x) => x.id === id); if (!m || m.off || this.app(m.app)?.person !== person) return []; return m.times.flatMap((x, i) => (x.from > this.now() && !m.panel.some((p) => this.busy(p, x.from, x.to, id)) ? [{ i, ...x }] : [])); }
   pick(person: string, id: string, i: number): JbRes { const t = this.times(person, id); if (!t.some((x) => x.i === i)) return jbNo("gone"); this.meets.find((x) => x.id === id)!.picked = i; return { ok: true, id }; }
+  /** Before the interview the person may ask once for other times; a time already picked stays until new ones come. */
+  askTimes(person: string, id: string, words: string): JbRes {
+    const m = this.meets.find((x) => x.id === id), a = m && this.app(m.app); if (!m || !a || a.person !== person) return jbNo("not_yours"); if (m.off || a.end || (m.picked !== null && m.times[m.picked]!.from <= this.now())) return jbNo("gone"); if (m.asked !== undefined) return jbNo("twice"); if (!words.trim()) return jbNo("words"); if ([...words].length > JR.apply.ask_most) return jbNo("long"); if (jbContact(words) !== null) return jbNo("contact");
+    m.asked = words.trim(); return { ok: true, id };
+  }
   tied(app: string, who: string): boolean { return this.ties.some((x) => x.app === app && x.who === who); }
   /** An interviewer says they know the person: they leave the panel, and their marks with them. */
   tie(who: string, app: string): JbRes { const a = this.app(app); if (!a || !this.may(who, this.job(a.job)!.org, JR.roles)) return jbNo("not_allowed"); if (!this.tied(app, who)) this.ties.push({ app, who }); this.scored = this.scored.filter((s) => !(s.app === app && s.who === who)); return { ok: true }; }
@@ -229,6 +242,13 @@ export class LiveJobs {
     const o = this.offers.find((x) => x.id === id), a = o && this.app(o.app), j = a && this.job(a.job); if (!o || !a || !j || o.state !== "made") return jbNo("nothing_waiting"); if (!this.may(by, j.org, o.amount > j.pay.max && j.pay.per !== "none" ? ["owner"] : JR.offer.approve)) return jbNo("not_allowed"); if (o.by === by && !this.alone(j.org)) return jbNo("own_work"); if (o.until < this.today()) return jbNo("expired");
     o.ok = by; o.state = "approved"; this.told(a.person, "offer_ready", j.id); return { ok: true, id };
   }
+  /** The person asks once to change an approved offer: the pay, the first day or something in words. The offer and its last day stay as they are until a new one is made. */
+  askOffer(person: string, id: string, amount: number | null, start: string | null, words: string): JbRes {
+    const o = this.offers.find((x) => x.id === id), a = o && this.app(o.app), j = a && this.job(a.job); if (!o || !a || !j || a.person !== person) return jbNo("not_yours"); if (o.state !== "approved" || o.until < this.today()) return jbNo("nothing_waiting"); if (o.asked) return jbNo("twice"); if (amount !== null && (j.pay.per === "none" || !jbWhole(amount, 1))) return jbNo("amount"); if (start !== null && (!jbDayOk(start) || start < this.today())) return jbNo("start");
+    if (amount === null && start === null && !words.trim()) return jbNo("words"); if ([...words].length > JR.apply.ask_most) return jbNo("long"); if (jbContact(words) !== null) return jbNo("contact"); o.asked = { amount, start, words: words.trim(), day: this.today(), kept: false }; return { ok: true, id };
+  }
+  /** The business keeps the offer as it is; to change it, somebody makes a new one and a second person says yes, as always. */
+  keepOffer(by: string, id: string): JbRes { const o = this.offers.find((x) => x.id === id), a = o && this.app(o.app), j = a && this.job(a.job); if (!o || !a || !j || !this.may(by, j.org, JR.offer.make)) return jbNo("not_allowed"); if (o.state !== "approved" || !o.asked || o.asked.kept) return jbNo("nothing_waiting"); o.asked.kept = true; this.told(a.person, "offer_same", j.id); return { ok: true, id }; }
   /** Only the person. share: their checked details may go to the employer's LynkHR. When the last place is taken the job is filled. */
   answerOffer(person: string, id: string, yes: boolean, share = false): JbRes {
     const o = this.offers.find((x) => x.id === id), a = o && this.app(o.app); if (!o || !a || a.person !== person) return jbNo("not_yours"); if (o.state !== "approved") return jbNo("nothing_waiting"); if (o.until < this.today()) { o.state = "expired"; return jbNo("expired"); }

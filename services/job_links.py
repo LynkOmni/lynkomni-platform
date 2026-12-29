@@ -93,9 +93,9 @@ class JobLinks:
     def notes(s, person, now=None):
         e, _ = s._seek(_now(now), person); return [{"id": n["id"], "business": e.H.org(n["org"])["name"], "day": n["day"], "words": n["words"], "state": n["state"]} for n in e.notes]
 
-    def apply(s, person, ref, answers, now=None, **more):
+    def apply(s, person, ref, answers, now=None, letter="", **more):
         """With the saved profile and the skills somebody proved; what goes is exactly what the person's page showed."""
-        gave = s._seek(_now(now), person)[0].gives(person); return s.jobs.apply(person, ref, gave, answers, now=now, **more) if gave else J.no("name")
+        gave = s._seek(_now(now), person)[0].gives(person); return s.jobs.apply(person, ref, {**gave, **({"letter": letter.strip()} if letter.strip() else {})}, answers, now=now, **more) if gave else J.no("name")
 
     def forget(s, person, now=None):
         e, _ = s._seek(_now(now), person); e.forget(person); e.keys.pop(person, None); s._keep(e, person)

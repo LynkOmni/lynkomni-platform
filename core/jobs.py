@@ -65,6 +65,18 @@ def middle(l):
     return s[m] if len(s) % 2 else (s[m - 1] + s[m] + 1) // 2
 
 
+def past_bad(l):
+    """What is wrong with the work and school a person wrote down, or None."""
+    if len(l) > APPLY["past_most"] or any(x["kind"] not in APPLY["past_kinds"] or not x["what"].strip() or not day_ok(x["from"]) or (x["to"] is not None and (not day_ok(x["to"]) or x["to"] < x["from"])) for x in l): return "past"
+    return "contact" if any(contact(w) is not None for x in l for w in (x["what"], x["where"], x["words"])) else None
+
+
+def cv_ok(f):
+    """A CV file is one of the kinds in the register and no bigger than allowed."""
+    name, cv = f["name"], APPLY["cv"]
+    return "." in name and name.split(".")[-1].lower() in cv["types"] and whole(f["size"], 1) and f["size"] <= cv["mb"] * 1_048_576 and bool(f["ref"])
+
+
 class Jobs:
     """staff: [{id, name, role, org}]. now(): seconds. plan(org): {"openJobs": n or None}. told(person, what, job) hands a line to the
     person's own way of hearing; hired(offer, app, job) is LynkHR's door, only with the person's yes."""
@@ -221,6 +233,12 @@ class Jobs:
         if shut: return no(shut)
         j = s.job(i)
         if not gave["name"].strip(): return no("name")
+        letter = gave.get("letter")
+        if letter is not None and len(letter) > APPLY["letter_most"]: return no("long")
+        if letter is not None and contact(letter) is not None: return no("contact")
+        if gave.get("file") and not cv_ok(gave["file"]): return no("file")
+        past = past_bad(gave.get("past") or [])
+        if past: return no(past)
         if j["abroad"] and read_abroad != j["abroad"]["lang"]: return no("read_abroad")
         for q in j["asks"]:
             v, k = (answers.get(q["id"]) or "").strip(), q["kind"]
@@ -231,7 +249,7 @@ class Jobs:
         return yes(id=x)
 
     def view(s, by, i):
-        """What the employer sees. With blind hiring the name, the picture and the school wait; the person's id is never given."""
+        """What the employer sees. With blind hiring the name, the picture, the school and a CV file wait; the person's id is never given."""
         a = s.app(i); j = a and s.job(a["job"])
         if not a or not s.may(by, j["org"], JOBS["roles"]): return None
         if s._of(s.staff, by)["role"] == "interviewer" and not any(m["app"] == i and not m["off"] and by in m["panel"] for m in s.meets): return None
@@ -239,7 +257,9 @@ class Jobs:
         for l in r["log"]:
             if l["by"] == person: l["by"] = ""
         if not a["shown"]:
-            for k in ("name", "photo", "school"): r["gave"].pop(k, None)
+            for k in ("name", "photo", "school", "file"): r["gave"].pop(k, None)
+            for x in r["gave"].get("past") or []:
+                if x["kind"] == "school": x["where"] = ""
         r["before"] = sum(x["person"] == person and x["id"] != i and not x["gone"] and x["day"] <= a["day"] and s.job(x["job"])["org"] == j["org"] for x in s.apps)
         return r
 
@@ -337,7 +357,7 @@ class Jobs:
         if not times or len(times) > MEET["times_most"] or any(not whole(x["from"]) or not whole(x["to"]) or x["from"] <= s.now() or not MEET["shortest_minutes"] * 60 <= x["to"] - x["from"] <= MEET["longest_minutes"] * 60 for x in times): return no("times")
         if any(s._busy(p, x["from"], x["to"]) for x in times for p in panel): return no("busy")
         for m in s.meets:
-            if m["app"] == app and not m["off"] and m["picked"] is None: m["off"] = True
+            if m["app"] == app and not m["off"] and (m["picked"] is None or ("asked" in m and m["times"][m["picked"]]["from"] > s.now())): m["off"] = True
         i = s.next("m"); s.meets.append({"id": i, "app": app, "panel": list(panel), "times": copy.deepcopy(times), "picked": None, "off": False}); return yes(id=i)
 
     def _busy(s, who, a, b, but=""):
@@ -351,6 +371,17 @@ class Jobs:
     def pick(s, person, i, k):
         if not any(x["i"] == k for x in s.times(person, i)): return no("gone")
         s._of(s.meets, i)["picked"] = k; return yes(id=i)
+
+    def ask_times(s, person, i, words):
+        """Before the interview the person may ask once for other times; a time already picked stays until new ones come."""
+        m = s._of(s.meets, i); a = m and s.app(m["app"])
+        if not a or a["person"] != person: return no("not_yours")
+        if m["off"] or a["end"] or (m["picked"] is not None and m["times"][m["picked"]]["from"] <= s.now()): return no("gone")
+        if "asked" in m: return no("twice")
+        if not words.strip(): return no("words")
+        if len(words) > APPLY["ask_most"]: return no("long")
+        if contact(words) is not None: return no("contact")
+        m["asked"] = words.strip(); return yes(id=i)
 
     def tied(s, app, who): return {"app": app, "who": who} in s.ties
 
@@ -405,6 +436,27 @@ class Jobs:
         if o["by"] == by and not s._alone(j["org"]): return no("own_work")
         if o["until"] < s.today(): return no("expired")
         o.update(ok=by, state="approved"); s.told(a["person"], "offer_ready", j["id"]); return yes(id=i)
+
+    def ask_offer(s, person, i, amount, start, words):
+        """The person asks once to change an approved offer; it stays as it is until a new one is made."""
+        o = s._of(s.offers, i); a = o and s.app(o["app"])
+        if not a or a["person"] != person: return no("not_yours")
+        j = s.job(a["job"])
+        if o["state"] != "approved" or o["until"] < s.today(): return no("nothing_waiting")
+        if o.get("asked"): return no("twice")
+        if amount is not None and (j["pay"]["per"] == "none" or not whole(amount, 1)): return no("amount")
+        if start is not None and (not day_ok(start) or start < s.today()): return no("start")
+        if amount is None and start is None and not words.strip(): return no("words")
+        if len(words) > APPLY["ask_most"]: return no("long")
+        if contact(words) is not None: return no("contact")
+        o["asked"] = {"amount": amount, "start": start, "words": words.strip(), "day": s.today(), "kept": False}; return yes(id=i)
+
+    def keep_offer(s, by, i):
+        """The business keeps the offer as it is; to change it somebody makes a new one and a second person says yes."""
+        o = s._of(s.offers, i); a = o and s.app(o["app"]); j = a and s.job(a["job"])
+        if not a or not s.may(by, j["org"], OFFER["make"]): return no("not_allowed")
+        if o["state"] != "approved" or not o.get("asked") or o["asked"]["kept"]: return no("nothing_waiting")
+        o["asked"]["kept"] = True; s.told(a["person"], "offer_same", j["id"]); return yes(id=i)
 
     def answer_offer(s, person, i, ok, share=False):
         """Only the person. share: their checked details may go to the employer's LynkHR."""

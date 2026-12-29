@@ -387,5 +387,16 @@
  "jd_l_passed": "Passed",
  "jd_l_look": "Please check",
  "jd_l_soon": "Coming to your country soon.",
- "jd_l_sites_wait": "Sent. Waiting for the answer."
+ "jd_l_sites_wait": "Sent. Waiting for the answer.",
+ "jd_letter_got": "Words for this job",
+ "jd_past_got": "Work and school they wrote down",
+ "jd_cv_open": "Open the CV",
+ "jd_asks_times": "Asks for other times",
+ "jd_asks_offer": "Asks to change the offer",
+ "jd_new_offer": "Make a new offer",
+ "jd_keep_offer": "Keep the offer as it is",
+ "jd_kept_offer": "The offer stays as it is. The person was told.",
+ "jd_do_times": "{who} asks for other times",
+ "jd_do_ask": "{who} asks to change the offer",
+ "jd_cv": "CV file"
 }

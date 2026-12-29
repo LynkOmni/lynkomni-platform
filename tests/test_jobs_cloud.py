@@ -50,6 +50,23 @@ class Cloud(unittest.TestCase):
         steps = [e["payload"]["step"] for e in self.p.c.store.of(self.m, "ApplicationStateChanged")]; self.assertEqual(steps, ["seen", "shortlisted", "interview", "offer", "offer_ready"])
         self.assertEqual([x["person"] for x in self.told("application_update")], ["amina"])                                                    # one line that is brought up to date
 
+    def test_words_for_this_job_and_a_cv_file_go_only_where_they_may(self):
+        i = self.opened(); r = self.j.apply("amina", f"{self.m}/{i}", {**ME, "letter": "I live next door."}, {"early": "yes"}, now=T0, cv=("Amina Keza.pdf", b"MZ program")); self.assertEqual(r["why"], "file")                     # a program with a paper's name
+        a = self.j.apply("amina", f"{self.m}/{i}", {**ME, "letter": "I live next door."}, {"early": "yes"}, now=T0, cv=("Amina Keza.pdf", b"%PDF-1.7 my work"))["id"]
+        x = self.j.look(self.m, "rui", a, T0)["gave"]; self.assertEqual(x["letter"], "I live next door."); self.assertNotIn("file", x); self.assertIsNone(self.j.cv(self.m, "rui", a, T0))                              # the file would say the name
+        self.act("rui", "move", a, "shortlisted"); self.assertEqual(self.j.cv(self.m, "rui", a, T0)["data"], b"%PDF-1.7 my work"); self.assertIsNone(self.j.cv(self.m, "pia", a, T0)); self.assertIsNone(self.j.cv(self.m, "sam", a, T0))
+        log = json.dumps([e["payload"] for e in self.p.c.store.of(self.m, "DocumentFiled")]); self.assertNotIn("Amina", log); self.assertNotIn("amina", str([v["versions"] for _, v in self.p.files.docs.items()]))
+        ref = self.j._engine(self.m, T0).app(a)["gave"]["file"]["ref"]; self.act("rui", "not_chosen", a, "another_chosen"); self.j.tidy(T0 + 179 * DAY); self.assertFalse(self.p.files.docs.get(ref).get("deleted")); self.j.tidy(T0 + 180 * DAY); self.assertTrue(self.p.files.docs.get(ref)["deleted"])
+
+    def test_the_person_asks_for_other_times_and_to_change_the_offer(self):
+        i = self.opened(); a = self.sent(i)["id"]
+        for x in ("seen", "shortlisted", "interview"): self.act("rui", "move", a, x)
+        m = self.act("rui", "meet", a, ["eve"], [{"from": int(T0 + DAY), "to": int(T0 + DAY + 1800)}])["id"]; self.assertTrue(self.j.mine_do("amina", f"{self.m}/{m}", "ask_times", "Mornings, please.", now=T0)["ok"]); self.assertEqual(self.j.mine("amina", T0)[0]["interviews"][0]["asked"], "Mornings, please.")
+        m = self.act("rui", "meet", a, ["eve"], [{"from": int(T0 + DAY + 3600), "to": int(T0 + DAY + 5400)}])["id"]; self.assertEqual(len(self.j.mine("amina", T0)[0]["interviews"]), 1); self.j.mine_do("amina", f"{self.m}/{m}", "pick", 0, now=T0)
+        t = T0 + 2 * DAY; self.act("eve", "mark", a, [4], t=t); self.act("rui", "move", a, "offer", t=t); o = self.act("rui", "offer", a, 50000, "2027-02-10", t=t)["id"]; self.act("eve", "approve_offer", o, t=t)
+        self.assertEqual(self.act("rui", "keep_offer", o, t=t)["why"], "nothing_waiting"); self.assertTrue(self.j.mine_do("amina", f"{self.m}/{o}", "ask_offer", 52000, None, "", now=t)["ok"]); self.assertTrue(self.act("rui", "keep_offer", o, t=t)["ok"])
+        self.assertEqual([e["payload"]["step"] for e in self.p.c.store.of(self.m, "ApplicationStateChanged")][-1], "offer_same"); self.assertTrue(self.j.mine_do("amina", f"{self.m}/{o}", "answer_offer", True, now=t)["ok"])
+
     def test_no_event_message_or_table_says_who_applied_or_what_they_wrote(self):
         i = self.opened(); a = self.sent(i)["id"]; self.act("rui", "not_chosen", a, "another_chosen", "Thank you for coming")
         log = json.dumps([e["payload"] for e in self.p.c.store.of(self.m, "ApplicationStateChanged", "AutomationRan")]) + json.dumps([x["facts"] for x in self.p.notifier.lines.values()])

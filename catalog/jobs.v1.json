@@ -130,6 +130,11 @@
   "second_look_days": 14,
   "keep_days": 180,
   "pool_days": 365,
+  "letter_most": 1500,
+  "ask_most": 300,
+  "past_most": 20,
+  "past_kinds": ["work", "school"],
+  "cv": {"types": ["pdf", "docx", "odt", "jpg", "jpeg", "png"], "mb": 10, "starts": {"pdf": "25504446", "docx": "504b0304", "odt": "504b0304", "jpg": "ffd8ff", "jpeg": "ffd8ff", "png": "89504e47"}},
   "rate_from": 10,
   "blind_hides": [
    "name",

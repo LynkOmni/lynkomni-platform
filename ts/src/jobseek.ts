@@ -3,13 +3,13 @@
  *  free. A match is never a score and a paid place never moves it. */
 import { JOBS } from "./jobs.generated.js";
 import { locDistanceM } from "./location.js";
-import { jbAdd, jbContact, jbDayOk, jbDays, jbIsIn, jbKey, jbWhole } from "./jobslive.js";
-import type { JbJob, JbKind, JbPer, JbRes, JbShares, JbSpot, LiveJobs } from "./jobslive.js";
+import { jbAdd, jbContact, jbDayOk, jbDays, jbIsIn, jbKey, jbPastBad, jbWhole } from "./jobslive.js";
+import type { JbJob, JbKind, JbPast, JbPer, JbRes, JbShares, JbSpot, LiveJobs } from "./jobslive.js";
 
 const JS = JOBS.seeker, JP = JOBS.passport, jsNo = (why: string): JbRes => ({ ok: false, why });
 export interface JsProfile {
   person: string; name: string; school: string; skills: string[]; langs: string[]; note: string; country: string; spot: JbSpot | null; far: number | null; kinds: JbKind[]; remote: boolean; pay: { least: number; currency: string; per: JbPer } | null;
-  from: string | null; hours: number | null; permits: string[]; access: string[]; open: (typeof JS.open_to)[number]; hide: string[]; worksAt: string | null;
+  from: string | null; hours: number | null; permits: string[]; access: string[]; open: (typeof JS.open_to)[number]; hide: string[]; worksAt: string | null; /** Work and school the person wrote down. */ past?: JbPast[];
 }
 export interface JsLook { words?: string; country?: string; kinds?: JbKind[]; remote?: boolean; near?: JbSpot | null; within?: number; pay?: { least: number; currency: string; per: JbPer } | null; by?: string; hours?: number; access?: string[]; permit?: boolean; today?: boolean; where?: JbJob["where"][]; /** Shown for fewer days than this. */ fresh?: number; checked?: boolean; org?: string; sort?: (typeof JS.sorts)[number] }
 export interface JsFit { has: string[]; missing: string[]; nice: string[]; proved: string[]; far: number | null; fits: string[]; not: string[] }
@@ -26,13 +26,13 @@ export class LiveSeek {
   // ---- the profile ----
   keep(p: JsProfile): JbRes {
     if (!p.name.trim()) return jsNo("name"); if (!/^[A-Z]{2}$/.test(p.country)) return jsNo("place"); if (p.skills.length > JS.skill_most || new Set(p.skills.map(jbKey)).size !== p.skills.length) return jsNo("skills"); if (p.from !== null && !jbDayOk(p.from)) return jsNo("start");
-    if (p.pay && (!jbWhole(p.pay.least, 1) || !/^[A-Z]{3}$/.test(p.pay.currency))) return jsNo("pay"); if (jbContact(p.note) !== null) return jsNo("contact"); this.profiles = [...this.profiles.filter((x) => x.person !== p.person), structuredClone(p)]; return { ok: true };
+    if (p.pay && (!jbWhole(p.pay.least, 1) || !/^[A-Z]{3}$/.test(p.pay.currency))) return jsNo("pay"); if (jbContact(p.note) !== null) return jsNo("contact"); const past = jbPastBad(p.past ?? []); if (past) return jsNo(past); this.profiles = [...this.profiles.filter((x) => x.person !== p.person), structuredClone(p)]; return { ok: true };
   }
   profile(person: string): JsProfile | undefined { return this.profiles.find((p) => p.person === person); }
   /** Everything about the person goes: profile, saved jobs, alerts, passport, shares and letters. Running applications are taken back first. */
   forget(person: string): void { for (const a of this.H.apps) if (a.person === person && !a.end && a.stage !== "hired") this.H.withdraw(person, a.id); const not = <T extends { person: string }>(l: T[]): T[] => l.filter((x) => x.person !== person); this.profiles = not(this.profiles); this.saved = not(this.saved); this.hidden = not(this.hidden); this.alerts = not(this.alerts); this.shares = not(this.shares); this.notes = not(this.notes); this.lines = not(this.lines); }
   /** What goes with an application: the saved profile, with the skills that somebody proved. */
-  gives(person: string): JbShares | null { const p = this.profile(person); return p ? { name: p.name, ...(p.school ? { school: p.school } : {}), skills: [...p.skills], proved: this.proved(person), langs: [...p.langs], note: p.note } : null; }
+  gives(person: string): JbShares | null { const p = this.profile(person); return p ? { name: p.name, ...(p.school ? { school: p.school } : {}), skills: [...p.skills], proved: this.proved(person), langs: [...p.langs], note: p.note, ...(p.past?.length ? { past: structuredClone(p.past) } : {}) } : null; }
   private proved(person: string): string[] { const wrong = new Set(this.lines.flatMap((l) => (l.fixes ? [l.fixes] : []))); return [...new Set(this.lines.filter((l) => l.person === person && l.kind === "skill" && !wrong.has(l.id)).map((l) => l.what))]; }
 
   // ---- finding ----
