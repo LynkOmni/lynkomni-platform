@@ -89,8 +89,6 @@ import { CHAT } from "../../../ts/src/chat.generated.js";
 import type { RianDemo } from "../../../ts/src/riandemo.js";
 import type { rpEntry } from "../../../ts/src/rianplans.js";
 import { mask } from "../../../ts/src/chat.js";
-import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
-import type { RianDemo } from "../../../ts/src/riandemo.js";
 import { chatDigest, chatPictureHtml, chatToEnd, codeWords, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import { chatWords } from "../../../ts/src/chatlinks.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";

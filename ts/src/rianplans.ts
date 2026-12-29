@@ -31,7 +31,7 @@ function rpSaid(k: string, list: readonly TierFeatures[], t: T): string[][] {
   return [featureLabel(k, t), ...[...values].map((v) => t(`pv_${v}`)), ...Object.entries(RIAN_PLANS.same).filter(([, ks]) => (ks as readonly string[]).includes(k)).flatMap(([s]) => t(`rn_ps_${s}`).split(", "))].map((x) => [...new Set(rzWords(x))]);
 }
 /** usual: rzCommon() of the ready answers. Null when it is no question about one product's plans. */
-export function rpFind(question: string, t: T, usual: ReadonlySet<string>): RpFound | null {
+export function rpWhich(question: string, t: T, usual: ReadonlySet<string>): RpFound | null {
   const said = rzWords(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), there = new Set(said), named = FAMILIES.filter((f) => RP_LISTS[f[0]] && rzWords(f[1]).every((x) => there.has(x)));
   if (named.length !== 1 || [...there].filter((x) => x.startsWith("lynk") && x !== "lynkomni").length !== 1) return null;
   const [family, name, tierNames] = named[0]!, tiers = tierNames.flatMap((x, i) => (there.has(x) ? [i] : [])), own = new Set([...rzWords(name), ...tierNames, "lynkomni"]);
@@ -65,6 +65,6 @@ let rpUsual: { pack: readonly Entry[]; words: Set<string> } | null = null;
 /** The same answer for an Ask box, or none. pack: the saved ready answers of this device. */
 export function rpEntry(question: string, pack: readonly Entry[], t: T, locale: string): Entry[] {
   if (rpUsual?.pack !== pack) rpUsual = { pack, words: rzCommon(rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })))) };
-  const f = rpFind(question, t, rpUsual.words); if (!f) return []; const said = rpTell(f, t, locale, pack.find((e) => e.id === `where-${f.family}`)?.a ?? "");
+  const f = rpWhich(question, t, rpUsual.words); if (!f) return []; const said = rpTell(f, t, locale, pack.find((e) => e.id === `where-${f.family}`)?.a ?? "");
   return [{ id: `plan-${f.family}`, topic: "price", q: said.q, a: said.a, source: "services/billing.py" }];
 }
