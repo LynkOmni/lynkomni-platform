@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Shirya wannan na'ura",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Matakai kaɗan gajeru, sannan gwaji mai ƙara. Za ka iya tsayawa a kowane lokaci."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ba wani wannan na'ura",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sanarwarka, sautuka, zaɓuɓɓuka, daftari da shigarka suna barin wannan na'ura. Asusunka yana nan yadda yake."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Zaɓi sautinka",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Kamfanin inshorarka, ba LynkMedix ba ko kaɗan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya LynkSaver yake aiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yayin da kuke da ƙarin tsarukan da kuke biya, kowanne yana ƙara araha. Yana farawa da kansa da tsari na biyu."
    }
   }
  ]

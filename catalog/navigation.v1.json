@@ -31,11 +31,9 @@
     "lynkacc",
     "lynkinv",
     "lynkcrm",
-    "lynkops",
     "lynkstat",
     "lynkfiles",
-    "lynkproperty",
-    "lynksuite"
+    "lynkproperty"
    ]
   },
   {
@@ -643,6 +641,10 @@
    },
    {
     "screen": "suggestions",
+    "via": "tap"
+   },
+   {
+    "screen": "saver_tool",
     "via": "tap"
    },
    {

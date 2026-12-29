@@ -4,7 +4,7 @@ The free, open way every browser maker has (Web Push: RFC 8030, 8188, 8291 and 8
 words are locked for the one device before they leave, so Apple, Google, Microsoft and Mozilla carry them and cannot read them.
 A device that was off gets only the newest line of each matter (Topic), and nothing whose last useful minute has passed (TTL).
 The sending key is a secret reference handed in; until LynkOmni's online account exists the transport is the sandbox."""
-import base64, hashlib, json, os, struct, time
+import base64, functools, hashlib, json, os, struct, time
 from urllib.parse import urlsplit
 
 from cryptography.hazmat.primitives import hashes, serialization
@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from core import notice as N
+from core import notice_device as ND
 
 # only the browser makers' own push hosts: a subscription is a web address that comes from outside, never called unless it is one of these
 HOSTS = ("fcm.googleapis.com", "updates.push.services.mozilla.com")
@@ -20,6 +21,16 @@ HOST_ENDS = (".push.apple.com", ".notify.windows.com")
 RECORD = 4096
 LONGEST_TTL = 28 * 86400
 URGENCY = {"critical": "high", "time_sensitive": "high", "active": "normal", "passive": "low"}
+
+
+@functools.lru_cache(maxsize=None)
+def plain_words(lang):
+    """What a browser may show alone, in the device's language: {line, over, lang, rtl}; English where LynkOmni does not speak it."""
+    at = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web", "notice", "i18n")
+    lang = lang if isinstance(lang, str) and lang + ".json" in os.listdir(at) else "en"
+    with open(os.path.join(at, f"{lang}.json"), encoding="utf-8") as f:
+        pack = json.load(f)
+    return {"line": pack["texts"]["nx_d_plain"], "over": pack["texts"]["nx_d_over"], "lang": lang, "rtl": pack["dir"] == "rtl"}
 
 
 def b64(b):
@@ -79,15 +90,19 @@ class WebPush:
         self.key, self.contact, self.transport, self.subs = private_key, contact, transport or SandboxTransport(), {}
 
     # ---- devices
-    def join(self, person, device, endpoint, p256dh, auth):
-        """A device the person allowed. One browser belongs to one person at a time: a new sign-in there ends the old one's."""
+    def join(self, person, device, endpoint, p256dh, auth, lang="en", home="https://account.lynkomni.com"):
+        """A device the person allowed. One browser belongs to one person at a time: a new sign-in there ends the old one's.
+        lang: the language it shows; home: the LynkOmni host it signed up on (its addresses open there)."""
+        host = urlsplit(home).hostname or ""
+        if home != f"https://{host}" or not (host == "lynkomni.com" or host.endswith(".lynkomni.com")):
+            raise ValueError("only LynkOmni's own hosts")
         if not allowed_host(endpoint):
             raise ValueError("not a browser maker's push address")
         if len(unb64(p256dh)) != 65 or len(unb64(auth)) != 16:
             raise ValueError("not a push key")
         for k in [k for k, s in self.subs.items() if s["endpoint"] == endpoint]:
             del self.subs[k]
-        self.subs[(person, device)] = {"endpoint": endpoint, "p256dh": p256dh, "auth": auth, "arrived": None}
+        self.subs[(person, device)] = {"endpoint": endpoint, "p256dh": p256dh, "auth": auth, "arrived": None, "lang": lang, "home": home}
 
     def leave(self, person, device=None):
         """Sign out, Lock everything or a lost phone: nothing more goes there."""
@@ -121,13 +136,20 @@ class WebPush:
         return m
 
     def send(self, person, kind, message, now, at=None, until=None):
-        """To every device of the person. Returns {device: sent, gone, later or refused}."""
+        """To every device of the person. Returns {device: sent, gone, later or refused}. A browser that can show a message without the
+        page's own program (NOTICE point 144) gets the plain line in its language too, so something shows even when LynkOmni's program
+        fails there. The words themselves are never in that part."""
         end = N.useful_until(kind, at or now, until)
         ttl = LONGEST_TTL if end is None else int(min(LONGEST_TTL, end - now))
         if ttl < 0:
             return {}
-        out, body = {}, json.dumps(message, ensure_ascii=False, separators=(",", ":")).encode()
+        out = {}
         for k, s in [(k, s) for k, s in self.subs.items() if k[0] == person]:
+            letter = message
+            if (urlsplit(s["endpoint"]).hostname or "").endswith(tuple(ND.R["plain"]["hosts"])):
+                w, over = plain_words(s["lang"]), bool(message.get("x"))
+                letter = {**message, **ND.plain_letter("LynkOmni", w["over"] if over else w["line"], s["home"] + message.get("u", "/notifications"), message["t"], w["lang"], w["rtl"], over or bool(message.get("s")), bool(message.get("k")))}
+            body = json.dumps(letter, ensure_ascii=False, separators=(",", ":")).encode()
             status = self.transport.post(s["endpoint"], {"TTL": str(ttl), "Urgency": URGENCY[N.level(kind)], "Topic": hashlib.sha256(message["t"].encode()).hexdigest()[:32], "Content-Encoding": "aes128gcm",
                                                          "Content-Type": "application/octet-stream", "Authorization": who_sends(s["endpoint"], self.key, self.contact, now)}, lock(body, s["p256dh"], s["auth"]))
             if status in (404, 410):

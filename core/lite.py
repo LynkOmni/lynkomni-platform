@@ -62,3 +62,13 @@ def meter_state(kept, month, limit_mb=0):
 def may_use_data(what, level, wifi=False):
     """Past the limit only messages the person chose and security and safety alerts use mobile data."""
     return wifi or level != "reached" or what in METER["past_limit"]
+
+
+def light_day(day, line, home=True, started=None, said=None, light=False):
+    """{state, started}: use less data today (NOTICE point 145). day: today where the person is (YYYY-MM-DD); line: wifi, mobile or None
+    (the browser cannot say); home: whether the device stands in its own country's time (the browser cannot name roaming); started: the
+    day the person switched it on; said: the day it was last offered; light: light mode is on already."""
+    if started == day and line != "wifi":
+        return {"state": "on", "started": day}
+    offer = line == "mobile" and not home and not light and started != day and said != day
+    return {"state": "offer" if offer else "none", "started": None}

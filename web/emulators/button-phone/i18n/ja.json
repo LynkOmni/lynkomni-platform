@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. 同意する",
   "bp_alert": "セキュリティのお知らせがあります。メッセージを開いて読んでください。",
@@ -118,6 +118,11 @@
   "ch_text": "SMS を送る",
   "ch_voice": "音声メニューに電話する",
   "ch_working": "少々お待ちください。処理しています。",
-  "title": "ボタン式携帯電話の LynkPOS"
+  "title": "ボタン式携帯電話の LynkPOS",
+  "bp_pl_next": "次回のお支払い：{date}、{price}",
+  "bp_pl_on": "LynkSaver {n}：{amount} ({pct})お得です",
+  "bp_pl_one": "LynkSaver 1：あと一つでお得に",
+  "bp_pl_zero": "LynkSaver：最大{pct}お得",
+  "bp_plans": "{n}. ご利用中のプラン"
  }
 }

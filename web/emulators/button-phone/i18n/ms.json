@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. Saya bersetuju",
   "bp_alert": "Ada amaran keselamatan menunggu. Buka Mesej untuk membacanya.",
@@ -118,6 +118,11 @@
   "ch_text": "Hantar SMS",
   "ch_voice": "Hubungi menu suara",
   "ch_working": "Sebentar, sedang diproses.",
-  "title": "LynkPOS pada telefon butang"
+  "title": "LynkPOS pada telefon butang",
+  "bp_pl_next": "Bayaran seterusnya pada {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: anda jimat {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: satu lagi untuk jimat",
+  "bp_pl_zero": "LynkSaver: jimat hingga {pct}",
+  "bp_plans": "{n}. Pelan anda"
  }
 }

@@ -130,10 +130,10 @@ class Sending(unittest.TestCase):
     def test_nothing_leaves_a_domain_without_its_proof(self):
         good = {"spf": True, "dkim_bits": 2048, "dmarc": "reject"}
         for change, name in (({"spf": False}, "spf"), ({"dkim_bits": 1024}, "dkim"), ({"dmarc": "none"}, "dmarc")):
-            self.assertEqual(E.proof("notify.lynkomni.com", {**good, **change}), [name])
-            d = self.desk(found={"notify.lynkomni.com": {**good, **change}})
+            self.assertEqual(E.proof("mail.lynkomni.com", {**good, **change}), [name])
+            d = self.desk(found={"mail.lynkomni.com": {**good, **change}})
             self.assertEqual((d.send("p1", "new_sign_in", "en"), self.door.sent), ("no_proof", []))
-        self.assertEqual(E.proof("notify.lynkomni.com", good), [])
+        self.assertEqual(E.proof("mail.lynkomni.com", good), [])
         self.assertEqual(E.proof("evil.example", good), ["domain"])
 
     def test_the_message_engine_sends_through_it(self):

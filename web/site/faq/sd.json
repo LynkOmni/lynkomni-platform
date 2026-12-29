@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "هن ڊوائيس کي تيار ڪريو",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ڪجهه ننڍا قدم، پوءِ هڪ آزمائش جيڪا وڄي ٿي. توهان ڪنهن به وقت روڪي سگهو ٿا."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هيءَ ڊوائيس ڪنهن ٻئي کي ڏيو",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "توهان جا اطلاع، آواز، چونڊون، مسودا ۽ سائن اِن هن ڊوائيس مان نڪري وڃن ٿا. توهان جو اڪائونٽ جيئن آهي تيئن رهي ٿو."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "پنھنجا آواز چونڊيو",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "توهان جي بيما ڪمپني، LynkMedix ڪڏهن به نه."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver ڪيئن ڪم ڪري ٿو؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "جيترا وڌيڪ ادا ٿيل پلان، اوترو هر هڪ سستو. اهو ٻئي پلان سان پاڻ شروع ٿئي ٿو."
    }
   }
  ]

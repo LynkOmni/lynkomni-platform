@@ -27,4 +27,11 @@ curl "https://api.lynkomni.com/v1/medix-care/visits" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/medix-care/visits?after= |
+| only | GET /v1/medix-care/visits?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

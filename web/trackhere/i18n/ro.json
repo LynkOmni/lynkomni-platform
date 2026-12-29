@@ -4,14 +4,14 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "source_sha256": "a5de4a1da5629dfd6d8f523247af267f9e7d4f5e4b57ceb32a12409a6be970e0",
  "texts": {
   "kt_another": "Caută alt număr",
   "kt_box": "Numărul de pe bonul dumneavoastră",
   "kt_go": "Afișează",
   "kt_how": "Țineți codul în fața cititorului sau scrieți numărul de sub el.",
   "kt_how_type": "Scrieți numărul de sub cod.",
-  "kt_none": "Nu găsim acest număr.",
+  "kth_none": "Nu găsim acest număr.",
   "kt_none_how": "Verificați-l și scrieți-l din nou sau întrebați personalul.",
   "kt_offline": "Această căutare are nevoie de internet.",
   "kt_offline_how": "Încercați din nou peste puțin timp sau întrebați personalul.",
@@ -19,6 +19,6 @@
   "kt_phone_how": "Scanați-l cu camera telefonului.",
   "kt_private": "Aici se văd doar pașii, niciodată un nume sau o adresă.",
   "kt_sub": "Comandă, livrare sau bon de ordine",
-  "kt_title": "Urmăriți o comandă"
+  "kth_title": "Urmăriți o comandă"
  }
 }

@@ -1579,6 +1579,14 @@
    "side": "external"
   },
   {
+   "address": "/business/settings/saver",
+   "side": "internal"
+  },
+  {
+   "address": "/e/business/settings/saver",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -3243,6 +3251,14 @@
   {
    "path": "/e/health/supply",
    "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/saver",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/e/business/settings/saver",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -3717,6 +3733,10 @@
   {
    "workspace": "/health/supply",
    "storefront": "/e/health/supply"
+  },
+  {
+   "workspace": "/business/settings/saver",
+   "storefront": "/e/business/settings/saver"
   }
  ],
  "moved": [

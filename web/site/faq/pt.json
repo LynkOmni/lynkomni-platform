@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configurar este dispositivo",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alguns passos curtos e depois um teste que toca. Pode parar a qualquer momento."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dar este dispositivo a outra pessoa",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "As suas notificações, sons, escolhas, rascunhos e sessão saem deste dispositivo. A sua conta fica como está."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Escolher os seus sons",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "A sua seguradora, nunca o LynkMedix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como funciona o LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quantos mais planos pagos tiver, menos custa cada um. Começa sozinho com o seu segundo plano."
    }
   }
  ]

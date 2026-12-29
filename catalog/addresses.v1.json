@@ -91,12 +91,7 @@
   },
   {
    "host": "mail.lynkomni.com",
-   "purpose": "Kept free for a web address: no sending and no pages yet",
-   "indexed": false
-  },
-  {
-   "host": "notify.lynkomni.com",
-   "purpose": "Automatic email sending only, no pages",
+   "purpose": "Email sending only, no pages",
    "indexed": false
   },
   {
@@ -180,7 +175,6 @@
   "/motion/sea",
   "/names",
   "/newsroom",
-  "/ops",
   "/partners",
   "/partners/accountants",
   "/payments",
@@ -204,7 +198,6 @@
   "/solutions/suppliers",
   "/start",
   "/stock",
-  "/suite",
   "/suppliers",
   "/support",
   "/support-desk",
@@ -669,7 +662,9 @@
   "/health",
   "/e/health",
   "/e/health/cover",
-  "/e/health/supply"
+  "/e/health/supply",
+  "/business/settings/saver",
+  "/e/business/settings/saver"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -690,7 +685,9 @@
   "/rewards": "/loyalty",
   "/grow": "/marketing",
   "/ai": "/assistant",
-  "/bet": "/betting"
+  "/bet": "/betting",
+  "/ops": "/pricing",
+  "/suite": "/pricing"
  },
  "receipt_check": "https://pay.lynkomni.com/r/{LORCP}",
  "account_paths": [
@@ -957,7 +954,8 @@
    "/assistant/chat",
    "/health",
    "/health/cover",
-   "/health/supply"
+   "/health/supply",
+   "/business/settings/saver"
   ],
   "storefront_only": [
    "/e/cctv/monitoring",
@@ -1327,10 +1325,7 @@
    }
   ],
   "plans_not_words": {
-   "families": [
-    "lynkops",
-    "lynksuite"
-   ],
+   "families": [],
    "reason": "A bundle is a tier, never a service of its own: its website page is its plain word and in the app it opens the business's plans."
   },
   "languages": {

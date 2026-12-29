@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ṣètò ẹ̀rọ yìí",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Àwọn ìgbésẹ̀ kúkúrú díẹ̀, lẹ́yìn náà ìdánwò kan tó ń dún. Ẹ lè dúró nígbàkigbà."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Fún ẹlòmíràn ní ẹ̀rọ yìí",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ìfitónilétí, ohùn, àṣàyàn, àkọsílẹ̀ àti ìwọlé yín ń kúrò lórí ẹ̀rọ yìí. Àkáǹtì yín dúró bó ṣe wà."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Yan àwọn ohùn yín",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ilé iṣẹ́ ìdíwọ́fò yín, kì í ṣe LynkMedix láé."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni LynkSaver ṣe ń ṣiṣẹ́?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bí ètò tí ẹ ń sanwó fún bá ṣe pọ̀ tó, bẹ́ẹ̀ ni ọ̀kọ̀ọ̀kan ń dínwó. Ó máa bẹ̀rẹ̀ fúnra rẹ̀ pẹ̀lú ètò yín kejì."
    }
   }
  ]

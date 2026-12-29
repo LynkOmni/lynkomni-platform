@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Sett opp denne enheten",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Noen korte trinn, så en test som ringer. Du kan stoppe når som helst."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gi denne enheten til noen andre",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Varslene, lydene, valgene, utkastene og innloggingen din forlater denne enheten. Kontoen din blir som den er."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Velg lydene dine",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Forsikringsselskapet ditt, aldri LynkMedix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan virker LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jo flere betalte abonnementer du har, desto mindre koster hvert av dem. Det starter av seg selv med det andre abonnementet."
    }
   }
  ]

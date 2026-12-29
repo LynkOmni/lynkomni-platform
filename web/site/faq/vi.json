@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Thiết lập thiết bị này",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vài bước ngắn, rồi một lần thử có chuông. Bạn có thể dừng bất cứ lúc nào."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Đưa thiết bị này cho người khác",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Thông báo, âm thanh, lựa chọn, bản nháp và phiên đăng nhập của bạn rời khỏi thiết bị này. Tài khoản của bạn vẫn giữ nguyên."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Chọn âm thanh của bạn",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Công ty bảo hiểm của bạn, không bao giờ là LynkMedix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver hoạt động như thế nào?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bạn càng có nhiều gói trả phí thì mỗi gói càng rẻ. Việc này tự bắt đầu từ gói thứ hai."
    }
   }
  ]

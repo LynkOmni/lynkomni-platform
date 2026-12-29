@@ -72,6 +72,7 @@
 .mk-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .mk-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
 .mk-lname { grid-column: 1 / -1; font-weight: 600; overflow-wrap: anywhere; } .mk-line { font-weight: 600; text-align: end; }
 .mk-qty { display: inline-flex; align-items: center; gap: 12px; } .mk-q { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; }
+.ck-saver { margin: 0; padding: 10px 12px; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; } .ck-note { margin: 0; color: var(--text-secondary); font-size: 13px; }
 .mk-sums { margin: 0; display: grid; gap: 6px; } .mk-sums > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .mk-sums dt { color: var(--text-secondary); } .mk-sums dd { margin: 0; font-weight: 600; }
 .mk-total { border-block-start: 1px solid var(--border-subtle); padding-block-start: 8px; } .mk-total dt { color: var(--text-primary); font-weight: 600; } .mk-total dd { font: 700 20px var(--font-heading); }
 .mk-choose { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; min-inline-size: 0; } .mk-choose legend { font-weight: 600; padding: 0; margin-block-end: 6px; }

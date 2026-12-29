@@ -63,3 +63,5 @@ export function yesAnswerHtml(Y: YesAnswer, l: { t: Tf; icon: (id: string) => st
     : `<label for="ynCode">${ynEsc(t("yn_code"))}</label><input id="ynCode" data-in="${ynEsc(l.prefix)}yncode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${ynEsc(Y.typed)}" placeholder="AB23-CD45-EF67"><div class="actions">${b("ynlook", "yn_look", "primary")}</div>${Y.samples.length ? `<p class="muted">${ynEsc(t("kc_sample"))}</p><div class="actions">${Y.samples.map((c, i) => `<button type="button" class="secondary" dir="ltr" data-act="${ynEsc(l.prefix)}ynlook${i}:">${ynEsc(c)}</button>`).join("")}</div>` : ""}`;
   return `<section class="card mc-yn" aria-labelledby="mc-yn"><h2 id="mc-yn">${ynEsc(t("yn_title"))}</h2>${told}${box}</section>`;
 }
+/** The code in the link behind a business's Check button (account.lynkomni.com/checks#CODE): it is only typed for the person, who still sees who asks and says yes. */
+export const ynFromLink = (hash: string): string => ynTidy(hash.replace(/^#/, "")) ?? "";

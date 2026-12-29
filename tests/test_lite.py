@@ -1,5 +1,6 @@
 """LynkOmni Lite (LITE UPDATE 96, build section 5): light mode's rules, and the Lite web app really opened in a browser from its
 own small server: only the person's language and fonts arrive, it opens with no internet, and it updates by itself. CI layout job."""
+from tests.waits import until
 import functools, http.server, json, os, shutil, subprocess, sys, tempfile, threading, unittest
 
 from core import lite as LT, storage as ST
@@ -90,7 +91,7 @@ class TheLiteWebApp(unittest.TestCase):
         pg = self.open(); pg.wait_for_timeout(1500)
         self.assertEqual([x for x in Server.asked if "/lang/" in x], [], "English needs no language file")
         self.assertFalse([x for x in Server.asked if "/fonts/" in x and "-latin" not in x], Server.asked)
-        pg.wait_for_function("navigator.serviceWorker.controller")
+        until(pg, "navigator.serviceWorker.controller")
         # Arabic: its one file, its fonts, and nothing of any other language
         self.speak(pg, "ar"); pg.wait_for_selector('#screen[lang="ar"][dir="rtl"]'); pg.wait_for_timeout(900)
         self.assertEqual(len([x for x in Server.asked if "/lang/" in x]), 1); self.assertTrue([x for x in Server.asked if "arabic" in x])
@@ -116,7 +117,7 @@ class TheLiteWebApp(unittest.TestCase):
 
     def test_anything_that_is_not_the_app_is_never_kept(self):
         with open(os.path.join(self.site, "private.json"), "w") as f: f.write('{"a":1}')
-        pg = self.open(); pg.wait_for_function("navigator.serviceWorker.controller")
+        pg = self.open(); until(pg, "navigator.serviceWorker.controller")
         pg.evaluate("async () => { await fetch('/private.json'); await fetch('/pricing?q=1'); }"); pg.wait_for_timeout(300)
         files = pg.evaluate("async () => (await (await caches.open((await caches.keys())[0])).keys()).map((r) => r.url)")
         self.assertFalse([f for f in files if "private" in f or "?" in f], files)

@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Dieses Gerät einrichten",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ein paar kurze Schritte, dann ein Test, der klingelt. Sie können jederzeit aufhören."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dieses Gerät jemand anderem geben",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ihre Benachrichtigungen, Töne, Einstellungen, Entwürfe und Ihre Anmeldung verlassen dieses Gerät. Ihr Konto bleibt, wie es ist."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Eigene Töne wählen",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ihre Versicherung, nie LynkMedix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie funktioniert LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Je mehr bezahlte Tarife Sie haben, desto weniger kostet jeder. Es beginnt von selbst mit Ihrem zweiten Tarif."
    }
   }
  ]

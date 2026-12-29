@@ -71,7 +71,7 @@ export const focusHeadHtml = (look: PersonLook, o: { chip: string; act: string; 
 /** The payment itself: who, what for and the full amount first, then the way, then only what the provider answers. */
 export function payHtml(look: PersonLook, v: PayView): string {
   const { t } = look;
-  const who = `<dl class="pn-bill"><div><dt>${pnEsc(t("pn_pay_to"))}</dt><dd><strong>${pnEsc(v.name)}</strong><span class="sub" dir="ltr">@${pnEsc(v.handle)}</span></dd></div><div><dt>${pnEsc(t("pn_pay_for"))}</dt><dd>${pnEsc(v.what)}</dd></div><div class="pn-total"><dt>${pnEsc(t("pn_pay_total"))}</dt><dd>${pnEsc(v.amount)}</dd></div></dl>`;
+  const who = `<dl class="pn-bill"><div><dt>${pnEsc(t("pn_pay_to"))}</dt><dd><strong>${pnEsc(v.name)}</strong>${v.handle ? `<span class="sub" dir="ltr">@${pnEsc(v.handle)}</span>` : ""}</dd></div><div><dt>${pnEsc(t("pn_pay_for"))}</dt><dd>${pnEsc(v.what)}</dd></div><div class="pn-total"><dt>${pnEsc(t("pn_pay_total"))}</dt><dd>${pnEsc(v.amount)}</dd></div></dl>`;
   const back = `<button type="button" class="secondary" data-act="pay:close">${pnEsc(t("close"))}</button>`;
   const step = v.step === "review"
     ? `<p class="muted">${pnEsc(t("pn_pay_check"))}</p><fieldset class="pn-ways" data-order="fixed" data-why="most_used"><legend>${pnEsc(t("pn_pay_way"))}</legend>${v.ways.map((w) => `<label><input type="radio" name="pnWay" value="${pnEsc(w.id)}" data-act="toggle:payway:${pnEsc(w.id)}"${w.id === v.way ? " checked" : ""}>${look.icon(w.icon)}<span>${pnEsc(w.label)}</span></label>`).join("")}</fieldset>${v.extra ?? ""}`

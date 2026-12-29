@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "دا وسیله تیاره کړئ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "څو لنډ ګامونه، بیا یوه ازموینه چې زنګ وهي. هر وخت چې وغواړئ درېدلی شئ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "دا وسیله بل چا ته ورکړئ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ستاسو خبرتیاوې، غږونه، انتخابونه، مسودې او ننوتل دا وسیله پرېږدي. ستاسو حساب همداسې پاتې کېږي."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "خپل غږونه وټاکئ",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "ستاسو بیمه کوونکی، هېڅکله LynkMedix نه."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver څنګه کار کوي؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "څومره چې ستاسو د پیسو پلانونه ډېر وي، د هر یوه بیه کمېږي. له دویم پلان سره پخپله پیلېږي."
    }
   }
  ]

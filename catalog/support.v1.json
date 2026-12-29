@@ -491,9 +491,7 @@
     "lynkstat",
     "lynkfiles",
     "flow",
-    "lynkproject",
-    "lynkops",
-    "lynksuite"
+    "lynkproject"
    ],
    "people": [
     "lynkhr",

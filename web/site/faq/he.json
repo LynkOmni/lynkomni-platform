@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "הגדרת המכשיר הזה",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כמה צעדים קצרים, ואז בדיקה שמצלצלת. אפשר לעצור בכל רגע."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "לתת את המכשיר הזה למישהו אחר",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ההתראות, הצלילים, הבחירות, הטיוטות והכניסה שלכם עוזבים את המכשיר הזה. החשבון שלכם נשאר כמו שהוא."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "בחירת הצלילים שלך",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "חברת הביטוח שלך, אף פעם לא LynkMedix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך LynkSaver עובד?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ככל שיש יותר תוכניות בתשלום, כל אחת עולה פחות. זה מתחיל לבד עם התוכנית השנייה."
    }
   }
  ]

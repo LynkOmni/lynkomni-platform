@@ -21,7 +21,7 @@ class IsItReal(unittest.TestCase):
             self.assertEqual({r for _, r in self.one(bad)}, {"not_passed"}, bad)
         self.assertEqual(self.one("https://example.org"), [("link_outside", "please_check")])
     def test_a_right_sender_is_never_called_real(self):
-        self.assertEqual(self.one("receipts@notify.lynkomni.com"), [("email_ours", "please_check")])
+        self.assertEqual(self.one("receipts@mail.lynkomni.com"), [("email_ours", "please_check")])
         self.assertEqual(self.one("prize@lynkomni.com"), [("email_outside", "not_passed")])
         self.assertNotIn("marvin@cruxomni.com", V.OURS + tuple(json.loads(_read("contract", "vectors", "verify.v1.json"))))
         self.assertNotIn("marvin@", _read("ts", "src", "verify.generated.ts"))

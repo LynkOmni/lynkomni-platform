@@ -8,6 +8,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | crm:contacts.write | Makes changes |
 | crm:partners.registrations.write | Makes changes |
 | crm:partners.updates.read | Reads only |
+| crm:tasks.read | Reads only |
 | crm:tasks.write | Makes changes |
 | crm:tracking.read | Reads only |
 | crm:tracking.events | Reads only |
@@ -24,8 +25,9 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | PATCH /v1/crm/partners.registrations/{record} | crm:partners.registrations.write |
 | GET /v1/crm/partners.updates | crm:partners.updates.read |
 | GET /v1/crm/partners.updates/{record} | crm:partners.updates.read |
+| GET /v1/crm/tasks | crm:tasks.read |
+| GET /v1/crm/tasks/{record} | crm:tasks.read |
 | POST /v1/crm/tasks | crm:tasks.write |
-| PATCH /v1/crm/tasks/{record} | crm:tasks.write |
 
 ```
 curl "https://api.lynkomni.com/v1/crm/contacts" \
@@ -57,6 +59,13 @@ curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
   -d '{"kind":"customer","tags":["sample"]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/crm/contacts?after= |
+| only | GET /v1/crm/contacts?only= |
+
 ## crm:contacts.read
 
 | Field | Type | Optional |
@@ -77,6 +86,26 @@ curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
 | phone | text | Yes |
 | tags | list | Yes |
 | fields | object | Yes |
+
+## crm:tasks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| deal | text | No |
+| due | day | No |
+| state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## crm:tasks.write
+
+| Field | Type | Optional |
+|---|---|---|
+| deal | text | No |
+| owner | text | No |
+| due | day | No |
+| text | text | No |
 
 ## What your server can hear about
 

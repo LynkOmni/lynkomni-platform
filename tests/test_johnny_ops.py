@@ -1,4 +1,4 @@
-"""Johnny's tasks for LynkOps, OPS-13 to OPS-20 (catalog/requirements.v1.json; the first twelve are in ts/test/johnny_ops.test.ts): the bundle's bill,
+"""Johnny's tasks for the four office services together (once LynkOps), OPS-13 to OPS-20 (catalog/requirements.v1.json; the first twelve are in ts/test/johnny_ops.test.ts): their bill,
 its own apps in the cloud, outside apps, AI agents, phones that were offline and other businesses. Every expected figure is worked by hand beside it."""
 import json, os, random, sys, unittest
 
@@ -16,18 +16,19 @@ ASKS = ["accounting:books.read", "invoicing:invoices.read", "crm:contacts.read",
 class Bill(Base):
     def bill(self, m="us"): b = self.p.billing.bill(m); return b["total_minor"], sorted((l["family"], l["amount_minor"]) for l in b["lines"])
     def test_ops_13_a_year_of_changing_plans_and_nothing_paid_twice(self):
-        """US list prices a month: LynkAcc Plus 6, LynkInv Plus 7, LynkCRM Plus 6 and Pro 19, LynkStat Plus 12; LynkOps Plus 21, Pro 51; LynkSuite Plus 32, Pro 81."""
-        self.p.register("us", "US"); plan = lambda f, t: self.p.billing.set_plan("us", f, t); [plan(f, "plus") for f in FOUR]; self.assertEqual(self.bill()[0], 3100)                          # 6 + 7 + 6 + 12 = 31
-        plan("lynkops", "plus"); self.assertEqual(self.bill(), (2100, [("lynkops", 2100)])); plan("lynkcrm", "pro"); self.assertEqual(self.bill(), (3400, [("lynkcrm", 1300), ("lynkops", 2100)]))       # only what Pro adds: 19 - 6 = 13
-        plan("lynkops", "pro"); self.assertEqual(self.bill(), (5100, [("lynkops", 5100)])); plan("lynksuite", "plus"); self.assertEqual(self.bill(), (6200, [("lynkops", 3000), ("lynksuite", 3200)]))   # LynkSuite Plus holds LynkOps Plus: 51 - 21 = 30 more
-        plan("lynksuite", "pro"); self.assertEqual(self.bill(), (8100, [("lynksuite", 8100)])); self.assertEqual([self.p.billing.tier("us", f) for f in FOUR], ["pro"] * 4)
-        self.assertEqual([self.p.billing.invoice("us", "2027-01")["status"] for _ in range(3)], ["invoiced", "already_invoiced", "already_invoiced"]); [plan(f, "free") for f in ("lynksuite", "lynkops", *FOUR)]; self.assertEqual(self.bill(), (0, []))
+        """US list prices a month: LynkAcc Plus 6, Pro 19; LynkInv Plus 7, Pro 19; LynkCRM Plus 6, Pro 19; LynkStat Plus 12, Pro 29; LynkPOS Pro 35."""
+        self.p.register("us", "US"); plan = lambda f, t: self.p.billing.set_plan("us", f, t); total = lambda: self.bill()[0]; [plan(f, "plus") for f in FOUR]
+        self.assertEqual(self.bill(), (2480, [("lynkacc", 480), ("lynkcrm", 480), ("lynkinv", 560), ("lynkstat", 960)]))                     # 6 + 7 + 6 + 12 = 31, four plans: LynkSaver, 20% off = 24.80
+        plan("lynkcrm", "pro"); self.assertEqual(total(), 3520); plan("lynkpos", "pro"); self.assertEqual(total(), 5990)                     # 44 x 80% = 35.20; the till makes five: 79 x 75% = 59.25, but a plan added costs at least a quarter of its price: (35 + 19 + 12 + 7) x 80% + 6 x 25% = 59.90
+        plan("lynkcrm", "free"); self.assertEqual(total(), 4800); plan("lynkpos", "free"); [plan(f, "pro") for f in FOUR]; self.assertEqual(total(), 6880)      # 60 x 80% = 48.00; then 19 + 19 + 19 + 29 = 86 x 80% = 68.80
+        self.assertEqual([self.p.billing.tier("us", f) for f in FOUR], ["pro"] * 4)
+        self.assertEqual([self.p.billing.invoice("us", "2027-01")["status"] for _ in range(3)], ["invoiced", "already_invoiced", "already_invoiced"]); [plan(f, "free") for f in FOUR]; self.assertEqual(self.bill(), (0, []))
 
-    def test_ops_14_two_hundred_companies_move_to_the_bundle(self):
-        """200 companies hold the four at Plus; every fifth (40) moves to LynkOps Plus. Counted once each: 160 of each of the four, and 40 bundles."""
+    def test_ops_14_two_hundred_companies_and_forty_add_the_till(self):
+        """200 companies hold the four at Plus; every fifth (40) adds LynkPOS Plus. The four cost 24.80 (31 x 80%), the five 34.50 (46 x 75%)."""
         for i in range(200): self.p.register(f"c{i}", "US"); [self.p.billing.set_plan(f"c{i}", f, "plus") for f in FOUR]
-        for i in range(0, 200, 5): self.p.billing.set_plan(f"c{i}", "lynkops", "plus")
-        n = self.p.billing.counts(); self.assertEqual([n[f]["plus"] for f in FOUR] + [n["lynkops"]["plus"]], [160] * 4 + [40]); self.assertEqual(sum(self.p.billing.bill(f"c{i}")["total_minor"] for i in range(200)), 160 * 3100 + 40 * 2100)                # 496,000 + 84,000 = 580,000
+        for i in range(0, 200, 5): self.p.billing.set_plan(f"c{i}", "lynkpos", "plus")
+        n = self.p.billing.counts(); self.assertEqual([n[f]["plus"] for f in FOUR] + [n["lynkpos"]["plus"]], [200] * 4 + [40]); self.assertEqual(sum(self.p.billing.bill(f"c{i}")["total_minor"] for i in range(200)), 160 * 2480 + 40 * 3450)                # 396,800 + 138,000 = 534,800
 
 
 class Johnny(Shop):

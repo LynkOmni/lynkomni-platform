@@ -136,23 +136,6 @@
    "section": 1
   },
   {
-   "id": "lynkops",
-   "kind": "product",
-   "places": [
-    "app_nav",
-    "footer",
-    "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
-   ],
-   "section": 1
-  },
-  {
    "id": "lynkstock",
    "kind": "product",
    "places": [
@@ -256,23 +239,6 @@
    "also_footer": [
     "ai"
    ]
-  },
-  {
-   "id": "lynksuite",
-   "kind": "product",
-   "places": [
-    "app_nav",
-    "footer",
-    "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
-   ],
-   "section": 1
   },
   {
    "id": "lynkdev",
@@ -3542,6 +3508,17 @@
    "section": 5
   },
   {
+   "id": "sh_saver_tool",
+   "kind": "feature",
+   "what": "LynkSaver for a business's own customers: the more different things a customer takes, the less each one costs, in the business's own steps and never below its cost",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
    "id": "sh_work_apps",
    "kind": "feature",
    "what": "Work apps: other companies' apps the team signs in to with a LynkOmni work account, only those the owner allows, with rules for all of them and leavers out within a minute",
@@ -3743,6 +3720,17 @@
    "id": "lynkmarket",
    "kind": "service",
    "what": "LynkMarket, the public marketplace of every Storefront, and its Delivery page (lynkomni.com/marketplace; it opens in build section 7)",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
+   "id": "lynksaver",
+   "kind": "service",
+   "what": "LynkSaver, the discount for several plans: the orbit in the top bar and on the home page, and Pricing",
    "places": [
     "help",
     "search",

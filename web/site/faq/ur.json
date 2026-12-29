@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "اس آلے کو ترتیب دیں",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "چند مختصر قدم، پھر ایک آزمائش جو بجتی ہے۔ آپ کسی بھی وقت رک سکتے ہیں۔"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "یہ آلہ کسی اور کو دیں",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "آپ کی اطلاعات، آوازیں، پسندیں، مسودے اور سائن اِن اس آلے سے چلے جاتے ہیں۔ آپ کا اکاؤنٹ ویسا ہی رہتا ہے۔"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "اپنی آوازیں منتخب کریں",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "آپ کی بیمہ کمپنی، LynkMedix کبھی نہیں۔"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver کیسے کام کرتا ہے؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "آپ کے بامعاوضہ پلان جتنے زیادہ ہوں، ہر ایک اتنا سستا پڑتا ہے۔ یہ دوسرے پلان سے خود شروع ہوتا ہے۔"
    }
   }
  ]

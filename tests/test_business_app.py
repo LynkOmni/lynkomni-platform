@@ -1,6 +1,7 @@
 """The Business app as the blueprint lays it out (41 E, with 42 C, 42 I and 44 L row 3): catalog/business-app.v1.json lists every
 screen with what it must hold and its address. The merchant phone emulator must show each screen, with each item, at its
 address, for the business types that have it, with no script error. Needs Playwright with Chromium (CI's layout job)."""
+from tests.waits import tick
 import json, os, unittest
 from tests.phone_sample import fill_phone, pass_age, sign_in_business
 
@@ -253,7 +254,7 @@ class Screens(unittest.TestCase):
             pg.select_option("#cRole", "manager")
             self.assertEqual(pg.locator('#display [data-act^="m3req:approve:"]').count(), 1, "another manager or the owner confirms it")
             pg.select_option("#cRole", "owner")
-            pg.check('#display [data-in="la:pause"]')
+            tick(pg, '#display [data-in="la:pause"]')
             pg.click('#display [data-act="la:try:price"]')
             self.assertEqual(pg.locator("#display .at-stopped").count(), 1, "Pause LynkAssist actions stops every action")
             pg.click('#display [data-item="assist_preview"] [data-act="la:deny"]')

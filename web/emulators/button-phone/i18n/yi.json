@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. איך בין מסכים",
   "bp_alert": "אַ זיכערהייט־וואָרענונג וואַרט. עפֿנט מעלדונגען צו לייענען.",
@@ -118,6 +118,11 @@
   "ch_text": "שיקן אַ טעקסט",
   "ch_voice": "אָנקלינגען דעם קול־מעניו",
   "ch_working": "איין מאָמענט, מע אַרבעט דערויף.",
-  "title": "LynkPOS אויף אַ קנעפּל טעלעפֿאָן"
+  "title": "LynkPOS אויף אַ קנעפּל טעלעפֿאָן",
+  "bp_pl_next": "קומענדיקע צאָלונג {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: איר שפּאָרט {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: נאָך איינעם צו שפּאָרן",
+  "bp_pl_zero": "LynkSaver: שפּאָרט ביז {pct}",
+  "bp_plans": "{n}. אײַערע פּלענער"
  }
 }

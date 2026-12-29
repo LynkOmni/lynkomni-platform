@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Ongeraho",
   "ab_bay": "Irembo",
@@ -26,6 +26,9 @@
   "ab_out": "Ibigenda",
   "ab_plan": "Ingengabihe",
   "ab_ramp": "Nta ngazi",
+  "ab_runs": "Uko aha hantu hakora",
+  "ab_runs_few": "Imibare igaragara guhera ku kuhagera inshuro {n}.",
+  "ab_runs_stay": "Impuzandengo y’igihe bahamara",
   "ab_say": "{line}, {place}: byageze ku irembo {bay}.",
   "ab_stale": "Amasaha ashobora kuba yahindutse. Iyi ekara ntijyanye n'igihe.",
   "ab_time": "Igihe",

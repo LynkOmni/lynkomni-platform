@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
+ "source_sha256": "877b09f7d9de254c2a2ad0c0b46bf28a57a5c0079263437701797f68088f0580",
  "texts": {
   "pf_accountant_access": "بوغالتىرنىڭ كىرىش ھوقۇقى",
   "pf_active_cards": "ئاكتىپ كارتىلار",
@@ -108,7 +108,6 @@
   "pf_consent_records": "رازىلىق خاتىرىلىرى",
   "pf_consented_messages": "قوشۇلغان خېرىدارلارغا ئۇچۇرلار",
   "pf_consolidation": "بىرلەشتۈرۈش",
-  "pf_contains": "ھەر بىر ئىشخانا مۇلازىمىتى بۇ دەرىجىدە",
   "pf_contractors_volunteers": "ھۆددىگەرلەر ۋە پىدائىيلار",
   "pf_control_room": "كونترول ئۆيى",
   "pf_control_room_wall": "كونترول ئۆيى ئېكران تېمى",

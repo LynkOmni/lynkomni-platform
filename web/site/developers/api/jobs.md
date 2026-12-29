@@ -34,6 +34,13 @@ curl -X POST "https://api.lynkomni.com/v1/jobs/jobs" \
   -d '{"title":"Sample baker","words":"Sample job: you bake bread in the early morning.","kind":"full_time","where":"on_site","country":"RW","town":"Riverside","pay_min_minor":42000,"pay_max_minor":56000,"currency":"RWF","per":"month","must":["Baking"],"places":1,"last_day":"2027-03-01","free_for_people":true}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/jobs/jobs?after= |
+| only | GET /v1/jobs/jobs?only= |
+
 ## jobs:jobs.read
 
 | Field | Type | Optional |

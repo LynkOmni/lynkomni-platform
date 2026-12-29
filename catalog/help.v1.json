@@ -263,7 +263,9 @@
    "service": ""
   },
   {
-   "id": "sounds_choose",
+   "id": "set_device", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "give_device", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "sounds_choose",
    "kind": "how_to",
    "audience": "everyone",
    "body": 1,
@@ -493,6 +495,7 @@
    "body": 1,
    "topic": "selling",
    "service": "medix"
-  }
+  },
+  {"id": "saver", "kind": "money", "audience": "everyone", "body": 4, "topic": "money", "service": ""}
  ]
 }

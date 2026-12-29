@@ -68,6 +68,13 @@ curl -X POST "https://api.lynkomni.com/v1/chat/conversations" \
   -d '{"channel":"chat","customer":"sample-4","text":"Where is my order?"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/chat/conversations?after= |
+| only | GET /v1/chat/conversations?only= |
+
 ## chat:conversations.read
 
 | Field | Type | Optional |

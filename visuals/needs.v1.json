@@ -90,26 +90,6 @@
    "budget_kb": 12
   },
   {
-   "id": "product-ops",
-   "kind": "illustration",
-   "scene": "ops",
-   "accent": "brand",
-   "themes": [
-    "light",
-    "dark",
-    "contrast-light",
-    "contrast-dark"
-   ],
-   "alt": "Three tiles for books, invoices and customers held together in one frame above a coin",
-   "purpose": "Feature header and plan page for LynkOps, the plan that bundles LynkAcc, LynkInv and LynkCRM",
-   "used_in": [
-    "empty-state",
-    "feature-header",
-    "onboarding"
-   ],
-   "budget_kb": 12
-  },
-  {
    "id": "product-stock",
    "kind": "illustration",
    "scene": "stock",
@@ -522,26 +502,6 @@
    ],
    "alt": "A parked car inside a dashed protection ring, with a padlock badge and a signal",
    "purpose": "Empty state, feature header and onboarding for LynkGuard",
-   "used_in": [
-    "empty-state",
-    "feature-header",
-    "onboarding"
-   ],
-   "budget_kb": 12
-  },
-  {
-   "id": "product-suite",
-   "kind": "illustration",
-   "scene": "suite",
-   "accent": "brand",
-   "themes": [
-    "light",
-    "dark",
-    "contrast-light",
-    "contrast-dark"
-   ],
-   "alt": "A hub linked to nine tiles, for the nine services in LynkSuite",
-   "purpose": "Empty state, feature header and onboarding for LynkSuite",
    "used_in": [
     "empty-state",
     "feature-header",

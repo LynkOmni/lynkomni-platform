@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "设置这台设备",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "几个简短的步骤，然后做一次会响铃的测试。您可以随时停止。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "把这台设备交给别人",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的通知、声音、选择、草稿和登录会离开这台设备。您的账户保持不变。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "选择您的声音",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -313,6 +329,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "您的保险公司，绝不是 LynkMedix。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver 如何运作？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的付费套餐越多，每个的费用就越低。从第二个套餐起自动开始。"
    }
   }
  ]

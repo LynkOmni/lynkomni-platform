@@ -53,6 +53,7 @@
    "feedback_lead",
    "feedback_staff"
   ],
+  "saver": ["owner"],
   "senders": [
    "owner",
    "check_lead",
