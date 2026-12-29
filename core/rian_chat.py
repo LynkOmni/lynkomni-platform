@@ -389,6 +389,8 @@ def beside(chat, i, records=()):
     said = list(dict.fromkeys(v for v in rian.numbers_in(_CODE.sub(" ", t["text"]), dec) if v >= CHAT["new_figures"]["least"]))
     lines = [(s["name"], x.strip()) for s in stands for x in re.split(_PART, s["text"]) if len(said) == 1 and said[0] in rian.numbers_in(x, dec)]
     told = _about(asked) | _about(t["text"])
+    if not all(_about(line) for _, line in lines):
+        return None                                                          # a line without a telling word ("Costs · 28 December: 60.00") says nothing of whom it is about
     if not lines or any(rian_zap._same(w, x) for _, line in lines for w in _about(line) for x in told):
         return None
     return {"value": rian.shown(said[0])[0], "name": lines[0][0], "line": lines[0][1][:CHAT["where_chars"]]}

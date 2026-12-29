@@ -210,6 +210,7 @@ export function rhBeside(chat: RhChat, i: number, records: readonly RhSource[] =
   for (const v of riNumbersIn(t.text.replace(RH_CODE, " "), dec)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !said.some((x) => riSame(x, v))) said.push(v);
   if (said.length !== 1) return null;
   const lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => riNumbersIn(l, dec).some((x) => riSame(x, said[0]!))).map((l) => ({ name: s.name, line: l.trim() })));
+  if (lines.some((l) => !rhAbout(l.line).size)) return null;   // a line without a telling word ("Costs \u00b7 28 December: 60.00") says nothing of whom it is about
   const told = [...rhAbout(asked), ...rhAbout(t.text)]; if (!lines.length || lines.some((l) => [...rhAbout(l.line)].some((w) => told.some((x) => rzSame(w, x))))) return null;
   return { value: riShown(said[0]!).text, name: lines[0]!.name, line: Array.from(lines[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
 }
