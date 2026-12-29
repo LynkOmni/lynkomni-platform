@@ -1909,6 +1909,8 @@
    "leader": "Stripe's developer platform (owner, 23 December 2026), with Shopify and Twilio compared",
    "sources": [
     "https://docs.stripe.com/workbench/overview",
+    "https://shopify.dev/docs/apps/build/dev-dashboard",
+    "https://www.twilio.com/docs/usage/troubleshooting/alarms",
     "https://docs.stripe.com/development",
     "https://docs.stripe.com/webhooks",
     "https://hookdeck.com/webhooks/stripe/guide-duplicates-ordering-retries-timeouts",
@@ -2068,6 +2070,55 @@
      "lynkomni": "The notices of every address in one list by event, state and record; each address says its version",
      "built": true,
      "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "own_alarms",
+     "leader": "An alarm the developer sets on a number of errors in a time",
+     "lynkomni": "On any reason or on failed notices; it shows in Health with the way to its requests, and only tells",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "answer_times",
+     "leader": "How fast requests and the app's server answer",
+     "lynkomni": "Half and almost all, each a value really measured, for LynkOmni's answers, the developer's own server and each kind of request, the slowest first",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "own_events",
+     "leader": "The app's own events beside its requests",
+     "lynkomni": "Written with the app's key and found by the same record number; an email address is refused, and the page says never to write a name or a contact",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "all_apps_health",
+     "leader": "What needs attention over all apps",
+     "lynkomni": "One list, each with the way to it",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "earlier_settings",
+     "leader": "Earlier versions of an app's settings, and going back",
+     "lynkomni": "Every change makes one, with what would differ before going back; no permission, key or secret comes back by itself",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "hand_over",
+     "leader": "Handing an app to another owner",
+     "lynkomni": "Both prove who they are, old live keys end within a week and every business the app works for is told",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "own_time",
+     "leader": "Requests of a time the developer types",
+     "lynkomni": "From and to, also for the figures and the reasons",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
     }
    ],
    "tasks_target": 20,

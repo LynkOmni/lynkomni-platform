@@ -4,6 +4,8 @@ import { copyFieldHtml } from "./copyfield.js";
 import { DEVELOPERS } from "./developers.generated.js";
 import { devWrites } from "./devrules.js";
 import { cliWords, DevCli } from "./devcli.js";
+import type { DevMore } from "./devmore.js";
+import { DkMore } from "./devmoreview.js";
 import type { CliOut } from "./devcli.js";
 import type { DevAlert, DevApp, DevHook, DevKey, DevReq, DevSeek, DevSend, LiveDev } from "./devlive.js";
 import { noticeHtml } from "./errorbox.js";
@@ -11,9 +13,10 @@ import { noticeHtml } from "./errorbox.js";
 export interface DkHost {
   readonly X: LiveDev; f: Record<string, string>; ticks: Set<string>; t(k: string, v?: Record<string, string | number>): string; esc(s: unknown): string; when(at: number | null): string; day(at: number): string; num(n: number): string;
   btn(act: string, word: string, cls?: string): string; box(title: string, body: string, rule?: string): string; field(id: string, key: string, label: string, hint: string, mode?: string): string; table(head: string[], rows: string[][]): string;
-  pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed?: boolean): string; scope(s: string): string; why(code: string): string; place(a: DevApp, id: string): string; readonly me: string;
+  pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed?: boolean): string; scope(s: string): string; why(code: string): string; place(a: DevApp, id: string): string; readonly me: string; readonly more: DevMore;
 }
-const DK_TIMES: readonly (readonly [string, string])[] = [["24", "dp_col_day"], ["168", "hf_week"], ["720", "hf_month"]];
+export interface DkRow { id: string; bad: boolean; top: string; under: string; end: string; open: string; more?: string; plain?: boolean }
+const DK_TIMES: readonly (readonly [string, string])[] = [["24", "dp_col_day"], ["168", "hf_week"], ["720", "hf_month"], ["own", "dp_own_time"]];
 /** Ready choices of what a key may do; "own" shows each permission with its own box. */
 export const DK_USES: readonly (readonly [string, string])[] = [["read", "dp_reads"], ["all", "dp_use_all"], ["own", "dp_use_own"]];
 export const dkScopes = (a: DevApp, use: string, own: readonly string[]): string[] => (use === "all" ? a.scopes : use === "own" ? a.scopes.filter((s) => own.includes(s)) : a.scopes.filter((s) => !devWrites(s)));
@@ -33,7 +36,8 @@ export class DkDesk {
   /** Which key is being changed or replaced, which request and which notice is open. */
   edit = ""; rolling = ""; req = ""; send = ""; hook = ""; gone = ""; net = ""; secret = ""; about = ""; private wide = false;
   private cli: DevCli | null = null; private said_: { line: string; out: CliOut }[] = [];
-  constructor(private readonly h: DkHost) {}
+  readonly more: DkMore;
+  constructor(private readonly h: DkHost) { this.more = new DkMore(h, () => h.more, (head, l) => this.list(head, l)); }
   close(): void { this.edit = this.rolling = this.req = this.send = this.hook = this.gone = this.net = this.secret = this.about = ""; }
   private code(s: string): string { return `<code dir="ltr" data-names="off">${this.h.esc(s)}</code>`; }
   private json(v: unknown): string { return `<pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${this.h.esc(JSON.stringify(v, null, 2))}</pre>`; }
@@ -42,8 +46,8 @@ export class DkDesk {
   private ticksOf(a: DevApp, p: string): string { const h = this.h; return `<fieldset class="dp-ticks"><legend>${h.esc(h.t("dp_permissions"))}</legend>${a.scopes.map((s) => { const v = `${p}|${s}`; return `<label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:${h.esc(v)}"${h.ticks.has(v) ? " checked" : ""}>${h.scope(s)}</label>`; }).join("")}</fieldset>`; }
 
   /** A short list: what it is, what it means, when, and its whole story opened in its own place. */
-  private list(head: readonly string[], l: readonly { id: string; bad: boolean; top: string; under: string; end: string; open: string; more?: string; plain?: boolean }[]): string {
-    return `<ul class="ddk-list" data-order="fixed" data-why="time_size" data-out-head="${this.h.esc(head.map((k) => this.h.t(k)).join("|"))}">${l.map((x) => `<li${x.bad ? ' class="bad"' : x.plain ? ' class="plain"' : ""}><div class="ddk-row"><div><p data-out>${x.top}</p><p class="of-why" data-out>${x.under}</p>${x.end ? `<p class="of-why" data-out>${x.end}</p>` : ""}</div>${x.open}</div>${x.more ?? ""}</li>`).join("")}</ul>`;
+  private list(head: readonly string[], l: readonly DkRow[]): string {
+    return `<ul class="ddk-list" data-order="fixed" data-why="time_size" data-out-head="${this.h.esc(head.map((k) => this.h.t(k)).join("|"))}">${l.map((x) => `<li${x.bad ? ' class="bad"' : x.plain ? ' class="plain"' : ""}><div class="ddk-row"><div><p data-out>${x.top}</p>${x.under ? `<p class="of-why" data-out>${x.under}</p>` : ""}${x.end ? `<p class="of-why" data-out>${x.end}</p>` : ""}</div>${x.open}</div>${x.more ?? ""}</li>`).join("")}</ul>`;
   }
 
   // ---- keys
@@ -82,21 +86,21 @@ export class DkDesk {
 
   // ---- requests
   seek(): DevSeek {
-    const f = this.h.f, s = (k: string): string => f[k] ?? ""; return { hours: Number(s("rqhours") || "168"), bad: s("rqres") === "bad", ...(s("rqmethod") ? { method: s("rqmethod") } : {}), ...(s("rqscope") ? { scope: s("rqscope") } : {}), ...(s("rqcode") ? { code: s("rqcode") } : {}), ...(s("rqkey") ? { key: s("rqkey") } : {}), ...(s("rqshop") ? { business: s("rqshop") } : {}), ...(s("rqabout") ? { about: /[?&]view=([\w-]+)/.exec(s("rqabout"))?.[1] ?? s("rqabout") } : {}) };
+    const f = this.h.f, s = (k: string): string => f[k] ?? ""; const w = this.more.time(); return { hours: w.hours, ...(w.own ? { from: w.from, to: w.to } : {}), bad: s("rqres") === "bad", ...(s("rqmethod") ? { method: s("rqmethod") } : {}), ...(s("rqscope") ? { scope: s("rqscope") } : {}), ...(s("rqcode") ? { code: s("rqcode") } : {}), ...(s("rqkey") ? { key: s("rqkey") } : {}), ...(s("rqshop") ? { business: s("rqshop") } : {}), ...(s("rqabout") ? { about: /[?&]view=([\w-]+)/.exec(s("rqabout"))?.[1] ?? s("rqabout") } : {}) };
   }
   clear(): void { for (const k of ["rqres", "rqmethod", "rqscope", "rqcode", "rqkey", "rqshop", "rqabout"]) this.h.f[k] = ""; this.req = ""; }
   private bars(a: DevApp, hours: number): string {
-    const h = this.h, parts = hours === 24 ? 24 : hours === 168 ? 7 : 30, g = h.X.graph(a.id, hours, parts), all = g.reduce((n, x) => n + x.good + x.bad, 0), bad = g.reduce((n, x) => n + x.bad, 0), top = Math.max(1, ...g.map((x) => x.good + x.bad)), told = g.reduce((n, x) => n + x.told, 0), lost = g.reduce((n, x) => n + x.lost, 0);
-    return `<p>${h.esc(h.t("dp_day", { n: h.num(all), bad: h.num(bad) }))}</p><div class="ddk-bars" role="img" aria-label="${h.esc(h.t("dp_day", { n: h.num(all), bad: h.num(bad) }))}">${g.map((x) => `<span title="${h.esc(h.when(x.from))}"><i class="bad" style="block-size:${Math.round((x.bad * 100) / top)}%"></i><i style="block-size:${Math.round((x.good * 100) / top)}%"></i></span>`).join("")}</div><p class="ddk-ends"><span>${h.esc(h.when(g[0]!.from))}</span><span>${h.esc(h.when(h.X.now()))}</span></p>${told + lost ? `<p>${h.esc(h.t("of_page_dev_notices"))}: ${h.esc(h.num(told + lost))} · ${h.esc(h.t("bu_p_failed"))}: ${h.esc(h.num(lost))}</p>` : ""}`;
+    const h = this.h, w = this.more.time(), parts = w.own ? 24 : hours === 24 ? 24 : hours === 168 ? 7 : 30, g = h.X.graph(a.id, hours, parts, w.to), all = g.reduce((n, x) => n + x.good + x.bad, 0), bad = g.reduce((n, x) => n + x.bad, 0), top = Math.max(1, ...g.map((x) => x.good + x.bad)), told = g.reduce((n, x) => n + x.told, 0), lost = g.reduce((n, x) => n + x.lost, 0);
+    return `<p>${h.esc(h.t("dp_day", { n: h.num(all), bad: h.num(bad) }))}</p><div class="ddk-bars" role="img" aria-label="${h.esc(h.t("dp_day", { n: h.num(all), bad: h.num(bad) }))}">${g.map((x) => `<span title="${h.esc(h.when(x.from))}"><i class="bad" style="block-size:${Math.round((x.bad * 100) / top)}%"></i><i style="block-size:${Math.round((x.good * 100) / top)}%"></i></span>`).join("")}</div><p class="ddk-ends"><span>${h.esc(h.when(g[0]!.from))}</span><span>${h.esc(h.when(w.to))}</span></p>${told + lost ? `<p>${h.esc(h.t("of_page_dev_notices"))}: ${h.esc(h.num(told + lost))} · ${h.esc(h.t("bu_p_failed"))}: ${h.esc(h.num(lost))}</p>` : ""}`;
   }
   requests(a: DevApp): string {
     const h = this.h, q = this.seek(), hours = q.hours ?? 168; h.f["rqhours"] ||= "168"; const l = h.X.seek(a.id, q).slice(0, 50), known = h.X.requests(a.id), uniq = (x: (string | null)[]): string[] => [...new Set(x.filter((y): y is string => !!y))].sort(), any = ["", h.t("cc_any")] as const;
-    const groups = h.X.groups(a.id, hours), busy = Object.entries(q).some(([k, v]) => k !== "hours" && !!v);
+    const groups = h.X.groups(a.id, hours, q), busy = Object.entries(q).some(([k, v]) => !["hours", "from", "to"].includes(k) && !!v);
     const pick = (id: string, key: string, label: string, opts: readonly (readonly [string, string])[]): string => h.pick(id, key, label, [any, ...opts]);
-    const seek = `<div class="acl-form ddk-seek">${h.pick("dkHoursOf", "rqhours", "gl_col_period", DK_TIMES.map(([v, w]) => [v, h.t(w)] as const), true)}${h.pick("dkRes", "rqres", "dp_answer", [any, ["bad", h.t("dp_only_bad")]])}${pick("dkMethod", "rqmethod", "of_col_method", uniq(known.map((r) => r.method)).map((x) => [x, x] as const))}${pick("dkScope", "rqscope", "dp_permission", uniq(known.map((r) => r.scope)).map((x) => [x, x] as const))}${pick("dkCode", "rqcode", "acl_f_reason", uniq(known.map((r) => r.code)).map((x) => [x, x] as const))}${pick("dkKey", "rqkey", "dp_key", a.keys.map((k) => [k.id, `${k.name || h.t(`dp_env_${k.env}`)} …${k.hint}`] as const))}${pick("dkShop", "rqshop", "of_entity_business", uniq(known.map((r) => r.place ?? r.business)).map((x) => [x, h.place(a, x)] as const))}${h.field("dkAbout", "rqabout", "dk_number", h.t("of_grid_eg", { x: "sample-1" }), ' dir="ltr"')}</div><div class="acl-acts">${h.btn("rqgo", "tc_find", "primary")}${busy ? h.btn("rqclear", "dp_all") : ""}</div>`;
-    return `${h.box("of_page_stat_overview", this.bars(a, hours))}
+    const seek = `<div class="acl-form ddk-seek">${h.pick("dkHoursOf", "rqhours", "gl_col_period", DK_TIMES.map(([v, w]) => [v, h.t(w)] as const), true)}${this.more.timeFields()}${h.pick("dkRes", "rqres", "dp_answer", [any, ["bad", h.t("dp_only_bad")]])}${pick("dkMethod", "rqmethod", "of_col_method", uniq(known.map((r) => r.method)).map((x) => [x, x] as const))}${pick("dkScope", "rqscope", "dp_permission", uniq(known.map((r) => r.scope)).map((x) => [x, x] as const))}${pick("dkCode", "rqcode", "acl_f_reason", uniq(known.map((r) => r.code)).map((x) => [x, x] as const))}${pick("dkKey", "rqkey", "dp_key", a.keys.map((k) => [k.id, `${k.name || h.t(`dp_env_${k.env}`)} …${k.hint}`] as const))}${pick("dkShop", "rqshop", "of_entity_business", uniq(known.map((r) => r.place ?? r.business)).map((x) => [x, h.place(a, x)] as const))}${h.field("dkAbout", "rqabout", "dk_number", h.t("of_grid_eg", { x: "sample-1" }), ' dir="ltr"')}</div><div class="acl-acts">${h.btn("rqgo", "tc_find", "primary")}${busy ? h.btn("rqclear", "dp_all") : ""}</div>`;
+    return `${this.more.timeWrong()}${h.box("of_page_stat_overview", this.bars(a, hours))}${this.more.speed(a)}
       ${groups.length ? h.box("dp_failed_by", this.list(["dp_request", "acl_f_reason", "dr_f_time"], groups.map((g) => ({ id: `${g.code}${g.method}${g.scope}`, bad: true, top: `<strong>${this.code(g.code)}</strong> ${this.code(`${g.method} ${g.scope}`)}`, under: `${h.esc(h.why(g.code))}`, end: `${h.esc(h.t("bd_unit_count"))}: ${h.esc(h.num(g.times))} · ${h.esc(h.when(g.last))}`, open: h.btn(`rqgroup:${g.code}:${g.method}:${g.scope}`, "dp_open") })))) : ""}
-      ${h.box("of_page_dev_requests", `${seek}${l.length ? this.list(["dp_request", "dp_answer", "dr_f_time"], l.map((r) => ({ id: r.id, bad: !!r.code, top: `<strong>${h.esc(r.status)}</strong> ${this.code(`${r.method} ${r.scope}`)}`, under: h.esc(r.code ? h.why(r.code) : h.t(r.again ? "dp_same" : "dp_fine")), end: `<span data-names="off">${h.esc(h.place(a, r.place ?? r.business))}</span> · ${h.esc(h.when(r.at))}`, open: this.req === r.id ? "" : h.btn(`rqopen:${r.id}`, "dp_open"), more: this.req === r.id ? this.request(a, r) : "" }))) : `<p class="note">${h.esc(h.t(known.length ? "dp_no_match" : "dp_no_requests"))}</p>`}`)}`;
+      ${h.box("of_page_dev_requests", `${seek}${l.length ? this.list(["dp_request", "dp_answer", "dr_f_time"], l.map((r) => ({ id: r.id, bad: !!r.code, top: `<strong>${h.esc(r.status)}</strong> ${this.code(`${r.method} ${r.scope}`)}`, under: h.esc(r.code ? h.why(r.code) : h.t(r.again ? "dp_same" : "dp_fine")), end: `<span data-names="off">${h.esc(h.place(a, r.place ?? r.business))}</span> · ${h.esc(h.when(r.at))}`, open: this.req === r.id ? "" : h.btn(`rqopen:${r.id}`, "dp_open"), more: this.req === r.id ? this.request(a, r) : "" }))) : `<p class="note">${h.esc(h.t(known.length ? "dp_no_match" : "dp_no_requests"))}</p>`}`)}${this.more.events(a)}`;
   }
   private said(r: DevReq): string { const h = this.h; return `<strong>${h.esc(r.status)}</strong> <span class="of-why">${h.esc(r.code ? h.why(r.code) : h.t(r.again ? "dp_same" : "dp_fine"))}</span>`; }
   /** The address of one request: it opens for the app's own team and nobody else. Pasted where a number goes, it finds the request too. */
@@ -104,7 +108,7 @@ export class DkDesk {
   /** Everything about one request; its number is what support asks for. A key or a card number is never in what was kept. */
   private request(a: DevApp, r: DevReq): string {
     const h = this.h, k = a.keys.find((x) => x.id === r.key), facts: [string, string][] = [["dr_f_time", h.esc(h.when(r.at))], ["dp_answer", this.said(r)], ["dp_key", k ? this.keyName(k) : "–"], ["of_entity_business", h.esc(h.place(a, r.place ?? r.business))], ["crl_f_address", this.code(r.address || "–")], ["gl_col_version", this.code(r.version || a.version)]];
-    return `<div class="ddk-one">${copyFieldHtml(h.t, { name: h.t("dk_number"), value: r.id })}${copyFieldHtml(h.t, { name: h.t("gl_col_link"), value: this.link(r) })}<dl class="ddk-facts">${facts.map(([n, v]) => `<div><dt>${h.esc(h.t(n))}</dt><dd>${v}</dd></div>`).join("")}</dl>${r.sent === null || r.sent === undefined ? "" : `<h3>${h.esc(h.t("bd_deliveries"))}</h3>${this.json(r.sent)}`}${r.got === null || r.got === undefined ? "" : `<h3>${h.esc(h.t("dp_answer"))}</h3>${this.json(r.got)}`}<div class="acl-acts">${h.btn(`rqtry:${r.scope}`, "of_page_dev_try", "primary")}${r.record && r.place ? h.btn(`rqrec:${r.place}:${r.record}`, "of_page_dev_record") : ""}${h.btn("rqclose", "gr_close")}</div></div>`;
+    return `<div class="ddk-one">${copyFieldHtml(h.t, { name: h.t("dk_number"), value: r.id })}${copyFieldHtml(h.t, { name: h.t("gl_col_link"), value: this.link(r) })}<dl class="ddk-facts">${facts.map(([n, v]) => `<div><dt>${h.esc(h.t(n))}</dt><dd>${v}</dd></div>`).join("")}</dl>${r.sent === null || r.sent === undefined ? "" : `<h3>${h.esc(h.t("bd_deliveries"))}</h3>${this.json(r.sent)}`}${r.got === null || r.got === undefined ? "" : `<h3>${h.esc(h.t("dp_answer"))}</h3>${this.json(r.got)}`}${this.more.beside(a, r.record)}<div class="acl-acts">${h.btn(`rqtry:${r.scope}`, "of_page_dev_try", "primary")}${r.record && r.place ? h.btn(`rqrec:${r.place}:${r.record}`, "of_page_dev_record") : ""}${h.btn("rqclose", "gr_close")}</div></div>`;
   }
 
   // ---- server addresses and their notices
@@ -132,9 +136,12 @@ export class DkDesk {
     const h = this.h, l = [...h.X.check(a.id)].reverse(), on = l.filter((x) => x.ended === null), was = l.filter((x) => x.ended !== null);
     return h.box("cs_col_health", `${on.length ? this.list(["of_col_what", "acl_f_reason", "pa_col_since"], on.map((x) => this.alert(a, x))) : `<p>${h.esc(h.t("dp_calm"))}</p>`}${was.length ? `<h3>${h.esc(h.t("ct_history"))}</h3>${this.list(["of_col_what", "acl_f_reason", "pa_col_since"], was.slice(0, 10).map((x) => ({ ...this.alert(a, x), bad: false, open: "" })))}` : ""}`);
   }
+  /** One line of what needs the developer, for the list over all apps. */
+  need(a: DevApp, x: DevAlert): string { const l = this.alert(a, x); return `${l.top} · ${l.under}`; }
   private alert(a: DevApp, x: DevAlert): { id: string; bad: boolean; top: string; under: string; end: string; open: string } {
     const h = this.h, k = a.keys.find((y) => y.id === x.about), w = a.hooks.find((y) => y.id === x.about), day = h.X.health(a.id), limit = DEVELOPERS.plans[h.X.plan];
     const [top, under, open]: [string, string, string] = x.kind === "failing" ? [h.esc(h.t("dp_failed_by")), h.esc(`${h.t("dp_day", { n: h.num(day.calls), bad: h.num(day.bad) })} ${h.why(x.code)}`), h.btn(`rqshow:${x.code}`, "dp_open")]
+      : x.kind === "own" ? [this.more.alarmName(a, x.about), h.esc(`${h.t("bu_p_failed")}: ${h.num(x.n)}`), h.btn(x.code === "notices" ? "goto:dev_notices" : `rqshow:${x.code === "any" ? "" : x.code}`, "dp_open")]
       : x.kind === "limit" ? [h.esc(h.t("of_page_dev_usage")), h.esc(h.t("dp_used_of", { n: h.num(x.n), limit: h.num(limit ?? 0) })), h.btn("goto:dev_usage", "dp_open")]
       : x.kind === "address" ? [w ? this.code(w.url) : h.esc(h.t("of_page_dev_notices")), h.esc(x.code ? `${h.t("dp_hook_stopped")} ${h.t("dp_hook_fix")}` : `${h.t("bu_p_failed")}: ${h.num(x.n)}`), h.btn("goto:dev_notices", "dp_open")]
       : [k ? this.keyName(k) : h.esc(h.t("dp_key")), h.esc(x.kind === "blocked" ? h.t("dp_blocked") : `${h.t("dp_ends")}: ${k ? h.day(k.ends) : "–"}`), k ? (x.kind === "blocked" ? h.btn(`keyreqs:${k.id}`, "of_page_dev_requests") : h.btn(`keyroll:${k.id}`, "dp_roll")) : ""];
@@ -147,7 +154,7 @@ export class DkDesk {
   /** The name of the app, and the app gone. */
   itself(a: DevApp): string {
     const h = this.h; if (this.about !== a.id) return "";
-    return `<section class="of-form"><h2 data-names="off">${h.esc(a.name)}</h2><div class="acl-form">${h.field("dkAppName", "appname", "crl_f_name", h.t("of_grid_eg", { x: "Till Reports" }))}</div><div class="acl-acts">${h.btn("appsave", "acl_save", "primary")}${h.btn("appback", "dp_cancel")}</div><p>${h.esc(h.t("dp_app_sure", { name: a.name }))}</p><div class="acl-acts">${h.btn("appgone", "gl_delete_record")}</div></section>`;
+    return `<section class="of-form"><h2 data-names="off">${h.esc(a.name)}</h2><div class="acl-form">${h.field("dkAppName", "appname", "crl_f_name", h.t("of_grid_eg", { x: "Till Reports" }))}</div><div class="acl-acts">${h.btn("appsave", "acl_save", "primary")}${h.btn("appback", "dp_cancel")}</div>${this.more.hand(a)}<p>${h.esc(h.t("dp_app_sure", { name: a.name }))}</p><div class="acl-acts">${h.btn("appgone", "gl_delete_record")}</div></section>`;
   }
   // ---- commands typed on the page: the very ones of lynkdev on a computer
   shell(a: DevApp): string {
@@ -203,7 +210,7 @@ export class DkDesk {
       case "hooksave": if (say(X.setEvents(a.id, me, v, chosen("hev")), "dp_saved")) { X.noteHook(a.id, me, v, h.f["hnote"] ?? ""); this.hook = ""; } return true;
       case "hooksure": this.close(); this.gone = v; return true;
       case "hookgone": if (say(X.removeHook(a.id, me, v), "gl_ok_deleted")) this.gone = ""; return true;
-      default: return null;
+      default: return this.more.act(a, k, v, say, prove);
     }
   }
   saveNet(a: DevApp, proved: boolean, say: (r: { ok: boolean; why?: string }, word: string) => boolean, prove: (what: string) => void): void {

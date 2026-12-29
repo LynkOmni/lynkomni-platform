@@ -72,6 +72,8 @@ class Developers:
         create table if not exists dv_seen(business text primary key, seq integer);""")
         s.agents = AgentDoor(s)
         from services.dev_desk import DevDesk
+        from services.dev_more import DevMore
+        s.more = DevMore(s)                                   # own alarms, answer times, own events, earlier settings, an app handed over
         s.desk = DevDesk(s)                                   # names and notes of keys, requests found and grouped, one notice again
         from services.cloud_events import SandboxCloudEvents
         s.clouds = SandboxCloudEvents()
@@ -122,7 +124,7 @@ class Developers:
         app = secrets.token_hex(6)
         s.db.execute("insert into dv_apps values(?,?,?,?,?,?,?,?)", (app, person, name, json.dumps(scopes), "on", D.REG["versions"]["current"], own_business, _now(now)))
         s.db.execute("insert into dv_team values(?,?,?)", (app, person, "owner")); s.db.commit()
-        s._fact("dev.app.made", now, app_id=app, scopes=scopes, own=bool(own_business))
+        s._fact("dev.app.made", now, app_id=app, scopes=scopes, own=bool(own_business)); s.more.remember(app, person, now)
         return app
     def set_role(s, app, by, person, role, now=None):
         """The app's owner sets the team; nobody changes their own role, and an app always keeps an owner."""
@@ -136,7 +138,7 @@ class Developers:
         """An app may ask for more. Nothing opens by itself: each business still has to allow the new permission."""
         a = s._need(app, by, "build"); new = sorted(set(a["scopes"]) | set(D.check_scopes(scopes)))
         s.db.execute("update dv_apps set scopes=? where app=?", (json.dumps(new), app)); s.db.commit()
-        s._fact("dev.app.asks", now, app_id=app, scopes=new); return new
+        s._fact("dev.app.asks", now, app_id=app, scopes=new); s.more.remember(app, by, now); return new
     def ask_less(s, app, by, scopes, now=None):
         """The app gives permissions up: gone from every business and every key at once. A key left with nothing stops."""
         a = s._need(app, by, "team"); gone = set(scopes) & set(a["scopes"])
@@ -149,7 +151,7 @@ class Developers:
         for h in [s._hook(x[0]) for x in s.db.execute("select hook from dv_hooks where app=? and state!='removed'", (app,)).fetchall()]:
             ev = [e for e in h["events"] if D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in gone]
             if ev != h["events"]: s.db.execute("update dv_hooks set events=?, state=? where hook=?", (json.dumps(ev), h["state"] if ev else "removed", h["hook"]))
-        s.db.commit(); s._fact("dev.app.asks", now, app_id=app, scopes=sorted(set(a["scopes"]) - gone)); return sorted(set(a["scopes"]) - gone)
+        s.db.commit(); s._fact("dev.app.asks", now, app_id=app, scopes=sorted(set(a["scopes"]) - gone)); s.more.remember(app, by, now); return sorted(set(a["scopes"]) - gone)
     def set_app(s, app, by, on, now=None):
         s._need(app, by, "team"); s.db.execute("update dv_apps set state=? where app=?", ("on" if on else "stopped", app)); s.db.commit()
         s._fact("dev.app.state", now, app_id=app, on=bool(on))
@@ -327,6 +329,8 @@ class Developers:
         scope = next((x for x in fits if x in held), fits[0] if fits else "")
         try: body = json.loads(raw, parse_float=lambda x: float(x)) if raw else None
         except ValueError: body = "not JSON"
+        if u.path == D.REG["more"]["own"]["path"] and method == "POST":           # what the app writes about itself: no business, no permission, nothing counted
+            st, out = s.more.http_own(key, body, address, _now(now)); return st, {"Content-Type": "application/json", "Cache-Control": "private, no-store"}, json.dumps(out, ensure_ascii=False).encode()
         if len(parts) > 4: scope = ""
         r = s.call(key, scope, business, method, path, body, h.get("idempotency-key"), address, h.get("lynkomni-version"), now, None, h.get("if-none-match"))
         return r["status"], {"Content-Type": "application/json", "Cache-Control": "private, no-store", **r["headers"]}, b"" if r["status"] == 304 else json.dumps(r["body"], ensure_ascii=False).encode()
@@ -459,7 +463,7 @@ class Developers:
         if s.db.execute("select count(*) from dv_hooks where app=? and state!='removed'", (app,)).fetchone()[0] >= W["per_app"]: raise ValueError(f"at most {W['per_app']} endpoints")
         hook, secret = "we_" + secrets.token_hex(8), "lkwh_" + secrets.token_urlsafe(32)
         ref = s._keep(secret)
-        s.db.execute("insert into dv_hooks values(?,?,?,?,?,?,?,?,?,?)", (hook, app, env, url, json.dumps(sorted(set(events))), json.dumps([[ref, None]]), "on", 0, None, _now(now))); s.db.commit()
+        s.db.execute("insert into dv_hooks values(?,?,?,?,?,?,?,?,?,?)", (hook, app, env, url, json.dumps(sorted(set(events))), json.dumps([[ref, None]]), "on", 0, None, _now(now))); s.db.commit(); s.more.remember(app, by, now)
         s._fact("dev.endpoint.made", now, app_id=app, hook=hook, events=sorted(set(events))); return {"hook": hook, "secret": secret}
     def _keep(s, secret):
         ref = uuid.uuid4().hex; s.db.execute("create table if not exists dv_vault(ref text primary key, sealed blob)")
@@ -482,14 +486,14 @@ class Developers:
     def remove_endpoint(s, hook, by, now=None):
         """Gone for good, with what still waited for it."""
         h = s._hook(hook); s._need(h["app"], by, "build"); s.db.execute("update dv_hooks set state='removed' where hook=?", (hook,))
-        s.db.execute("update dv_sends set state='failed', last_code='endpoint_removed' where hook=? and state in ('queued','sent')", (hook,)); s.db.commit(); s._fact("dev.endpoint.removed", now, app_id=h["app"], hook=hook)
+        s.db.execute("update dv_sends set state='failed', last_code='endpoint_removed' where hook=? and state in ('queued','sent')", (hook,)); s.db.commit(); s._fact("dev.endpoint.removed", now, app_id=h["app"], hook=hook); s.more.remember(h["app"], by, now)
     def set_events(s, hook, by, events, now=None):
         h = s._hook(hook); a = s._need(h["app"], by, "build")
         if not events or any(e not in D.EVENTS or D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in a["scopes"] for e in events): raise ValueError("choose events the app has permission for")
-        s.db.execute("update dv_hooks set events=? where hook=?", (json.dumps(sorted(set(events))), hook)); s.db.commit()
+        s.db.execute("update dv_hooks set events=? where hook=?", (json.dumps(sorted(set(events))), hook)); s.db.commit(); s.more.remember(h["app"], by, now)
     def set_endpoint(s, hook, by, on, now=None):
         h = s._hook(hook); s._need(h["app"], by, "build")
-        s.db.execute("update dv_hooks set state=?, failing_since=null where hook=?", ("on" if on else "off", hook)); s.db.commit()
+        s.db.execute("update dv_hooks set state=?, failing_since=null where hook=?", ("on" if on else "off", hook)); s.db.commit(); s.more.remember(h["app"], by, now)
 
     def follow(s, business, now=None):
         """Reads the business's new events once and puts a notice in line for every endpoint that may have it. The order is the log's own."""
@@ -543,7 +547,7 @@ class Developers:
             h = s._hook(hook)
             if h["state"] != "on" or s._app(h["app"])["state"] != "on" or hook in held: continue
             if s._waits(json.loads(body)["type"], business, t): continue             # its service is switched off for work: it waits, and no try is counted
-            got = s._post(h, send, body, t); s.db.execute("insert into dv_tries values(?,?,?)", (send, t, str(got))); ok = type(got) is int and 200 <= got < 300
+            began = time.perf_counter(); got = s._post(h, send, body, t); type(got) is int and s.db.execute("insert into dv_try_ms values(?,?,?)", (send, t, int((time.perf_counter() - began) * 1000))); s.db.execute("insert into dv_tries values(?,?,?)", (send, t, str(got))); ok = type(got) is int and 200 <= got < 300
             if ok:
                 done += 1; s.db.execute("update dv_sends set state='confirmed', tries=tries+1, last_code=?, at=? where send=?", (str(got), t, send))
                 s.db.execute("update dv_hooks set failing_since=null where hook=?", (hook,)); continue
@@ -581,7 +585,7 @@ class Developers:
     def tidy(s, now=None):
         t = _now(now)
         s.db.execute("delete from dv_log where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_repeat where at<?", (t - D.REG["idempotency"]["keep_days"] * DAY,))
-        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.db.execute("delete from dv_tries where send not in (select send from dv_sends)"); s.desk.tidy(t); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
+        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.db.execute("delete from dv_tries where send not in (select send from dv_sends)"); s.desk.tidy(t); s.more.tidy(t); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
 
 
 def register(flow, p):

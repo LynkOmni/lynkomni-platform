@@ -10,6 +10,7 @@ import type { DocsHost } from "./docsview.js";
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devApi, devMay, devWrites } from "./devrules.js";
 import { LiveDev, devRandom } from "./devlive.js";
+import { DevMore } from "./devmore.js";
 import { EL_FACTS, elCheck, elHosts, elLater, elLink, elPractise, EL_SAMPLES, elProblem } from "./elsewhere.js";
 import { ELSEWHERE } from "./elsewhere.generated.js";
 import { SIGNIN_BUTTON } from "./signinbutton.generated.js";
@@ -60,6 +61,8 @@ export class DpView {
   constructor(readonly c: DpCtx) {}
   readonly shops = DP_SHOPS;
   /** Keys, requests and server addresses in full. */
+  private M: DevMore | null = null;
+  get more(): DevMore { return (this.M ??= new DevMore(this.X)); }
   readonly me = DP_ME; esc = dpEsc; private D: DkDesk | null = null;
   get desk(): DkDesk { return (this.D ??= new DkDesk(this)); }
   place(a: DevApp, id: string): string { return this.X.spot(a, id)?.doc.name ?? DP_SHOPS.find((s) => s.id === id)?.name ?? (id || "–"); }
@@ -112,8 +115,8 @@ export class DpView {
     const about = a ? this.box("dp_permissions", `<ul class="rows dp-list" data-order="alpha">${a.scopes.map((s) => `<li data-label="${dpEsc(s)}">${this.scope(s)}</li>`).join("")}</ul>${this.scopeForm("more", "dp_ask_more")}`, "dp_permissions_rule")
       + this.box("dp_team", this.table(["gl_col_person", "of_col_role", "of_col_action"], a.team.map((m) => [`<span data-names="off">@${dpEsc(m.person)}</span>`, dpEsc(this.t(`dp_role_${m.role}`)), own && m.role !== "owner" ? this.btn(`leave:${m.person}`, "of_grid_remove_short") : ""]))
         + (own ? `<div class="acl-form">${this.field("dpWho", "who", "dp_username", hintFor("username", this.t).replace("@", ""))}${this.pick("dpRole", "role", "of_col_role", [["developer", this.t("dp_role_developer")], ["viewer", this.t("dp_role_viewer")]])}</div><div class="acl-acts">${this.btn("join", "ex_add_line")}</div>` : ""), "dp_team_rule") : "";
-    return `${this.top("dev_apps", false)}${this.proveBox}${a ? this.desk.itself(a) + this.desk.health(a) : ""}${list.length ? this.box("dp_apps", this.table(["crl_f_name", "of_col_state", "dp_col_day", "of_col_action"], list)) : `<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}
-      ${this.box("dp_make", `<div class="acl-form">${this.field("dpName", "name", "crl_f_name", this.t("of_grid_eg", { x: "Till Reports" }))}</div>${this.scopeForm("make", "dp_make", !list.length ? "secondary" : "primary")}`, "dp_make_rule")}${a ? this.desk.before(a) : ""}${about}`;
+    return `${this.top("dev_apps", false)}${this.proveBox}${a ? this.desk.itself(a) + this.desk.health(a) : ""}${this.desk.more.offered()}${this.desk.more.needs(a?.id ?? "", (x, y) => this.desk.need(x, y))}${list.length ? this.box("dp_apps", this.table(["crl_f_name", "of_col_state", "dp_col_day", "of_col_action"], list)) : `<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}
+      ${this.box("dp_make", `<div class="acl-form">${this.field("dpName", "name", "crl_f_name", this.t("of_grid_eg", { x: "Till Reports" }))}</div>${this.scopeForm("make", "dp_make", !list.length ? "secondary" : "primary")}`, "dp_make_rule")}${a ? this.desk.before(a) + this.desk.more.alarms(a) : ""}${about}${a ? this.desk.more.versions(a) : ""}`;
   }
   /** Permissions are chosen product by product, each by its own name; there is no choice for everything. */
   private scopeForm(act: string, word: string, cls = "secondary"): string {
@@ -226,21 +229,22 @@ export class DpView {
   /** A practice app that is already joined to a shop: requests that worked, one that failed, and a notice on its way. */
   private sample(): void {
     const X = this.X, today = this.skip; this.skip -= 6 * 86400; X.currency = this.c.currency(); const r = X.create(DP_ME, "Till Reports", ["pos:sales.read", "pos:catalog.read", "pos:catalog.write", "stock:stock.read", "invoicing:invoices.read", "invoicing:invoices.write"]); if (!r.ok) { this.skip = today; return; }
-    const a = r.app, shop = DP_SHOPS[0]!.id; this.open = a.id; this.sampleOn = true; this.mkOwn(); X.setRole(a.id, DP_ME, "kofi.dev", "developer"); X.setRole(a.id, DP_ME, "lin.w", "viewer");
+    const a = r.app, shop = DP_SHOPS[0]!.id; this.open = a.id; this.sampleOn = true; this.mkOwn(); X.setRole(a.id, DP_ME, "kofi.dev", "developer"); X.setRole(a.id, DP_ME, "lin.w", "viewer"); this.more.remember(a.id, DP_ME); X.took = 38;
     X.addHook(a.id, DP_ME, "live", ["https:", "", "tillreports.example.com", "lynkomni"].join("/"), ["SaleRecorded", "StockReceived"]); this.hb.joinSample(a, DP_ME, shop, ["pos:sales.read", "stock:stock.read"]);
     const k = X.newKey(a.id, DP_ME, "live", true, { name: "Nightly report", note: "Server 2" });
-    if (k.ok) { for (const day of [1, 1, 2, 1, 1]) { X.call(k.key, "pos:sales.read", shop); if (day === 2) X.call(k.key, "invoicing:invoices.read", shop); else X.call(k.key, "stock:stock.read", shop); this.skip += day * 86400; } X.call(k.key, "pos:sales.read", DP_SHOPS[1]!.id); }
+    if (k.ok) { for (const day of [1, 1, 2, 1, 1]) { X.took += 17; X.call(k.key, "pos:sales.read", shop); if (day === 2) X.call(k.key, "invoicing:invoices.read", shop); else X.call(k.key, "stock:stock.read", shop); this.skip += day * 86400; } X.call(k.key, "pos:sales.read", DP_SHOPS[1]!.id); }
     const old = X.newKey(a.id, DP_ME, "live", true, { name: "Old server", scopes: ["pos:sales.read"], networks: ["203.0.113.0/24"], days: 14 }); this.skip = today; if (old.ok) X.call(old.key, "pos:sales.read", shop, "GET", null, "", "198.51.100.20");      // from a place that is not allowed
-    X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1");
+    X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1"); this.more.remember(a.id, DP_ME); X.noteHook(a.id, DP_ME, a.hooks[0]!.id, "Server 2"); this.more.setAlarm(a.id, DP_ME, "wrong_network", 1, 24); X.took = 64;
     const p = X.newPlace(a.id, DP_ME, "Corner Shop practice"); X.addHook(a.id, DP_ME, "test", ["https:", "", "practice.tillreports.example.com", "lynkomni"].join("/"), ["InvoiceIssued", "SaleRecorded"]);
-    const pk = X.newKey(a.id, DP_ME, "test", false, { place: p.ok ? p.place.id : null, name: "Explorer" }); if (pk.ok) { this.skip++; X.call(pk.key, "invoicing:invoices.write", "", "POST", { customer: "sample-4", lines: [{ quantity_thousandths: 3000, unit_minor: 2000 }] }, "sample-invoice"); X.call(pk.key, "invoicing:invoices.read", "", "GET", null, "", undefined, "/v1/invoices/sample-10"); }
+    const pk = X.newKey(a.id, DP_ME, "test", false, { place: p.ok ? p.place.id : null, name: "Explorer" }); if (pk.ok) { this.skip++; X.call(pk.key, "invoicing:invoices.write", "", "POST", { customer: "sample-4", lines: [{ quantity_thousandths: 3000, unit_minor: 2000 }] }, "sample-invoice"); X.call(pk.key, "invoicing:invoices.read", "", "GET", null, "", undefined, "/v1/invoices/sample-10"); this.more.wrote(a, "test", pk.id, "invoice.shown", "sample-10"); }
     if (p.ok) { const g = this.door.make(a.id, DP_ME, "Sales helper", ["pos:sales.read", "invoicing:invoices.read", "invoicing:invoices.write"], "ask", p.place.id); if (g.ok) { const x = { a, g: g.agent }; this.door.use(x, "pos_sales_list", {}); this.door.use(x, "invoicing_invoices_make", { fields: this.bodyFor("invoicing:invoices.write") }); } }
     if (p.ok) {
       const rk = X.newKey(a.id, DP_ME, "test", false, { place: p.place.id, name: "Bill each sale" }), doc = { name: "Bill each sale", when: "SaleRecorded", do: "invoicing:invoices.write", how: "make", fields: { ...devSample("invoicing:invoices.write")!, customer: "{record}" } };
       if (rk.ok) this.rules.make(a.id, DP_ME, rk.id, doc); if (k.ok) this.rules.make(a.id, DP_ME, k.id, doc);
       this.skip++; X.happenIn(a.id, DP_ME, p.place.id, "pos.sales", this.madeUp("pos.sales")); this.rules.run();
     }
-    X.deliver();
+    X.took = 180; X.deliver(); X.took = null;
+    const o = X.create("kofi.dev", "Stock Alerts", ["stock:stock.read"]); if (o.ok) { X.newKey(o.app.id, "kofi.dev", "live", true, { name: "Shop server" }); this.more.offer(o.app.id, "kofi.dev", DP_ME, true); }      // somebody hands their app over
   }
   // ---- outside AI agents, on the agents' door
   private get door(): LiveDoor { return new LiveDoor(this.X, (c) => [this.why(c), ""]); }
@@ -405,7 +409,7 @@ export class DpView {
     const [k = "", v = "", ...more] = a.slice(6).split(":"), X = this.X, app = this.app, chosen = (p: string): string[] => [...this.ticks].filter((x) => x.startsWith(`${p}|`)).map((x) => x.slice(p.length + 1)), clear = (p: string): void => { for (const x of [...this.ticks]) if (x.startsWith(`${p}|`)) this.ticks.delete(x); };
     if (k === "dx") { const what = a.slice(9); if (what.startsWith("try:")) { this.f["try_scope"] = what.slice(4); this.f["try_record"] = ""; this.answer = null; this.jump = "dev_try"; return true; } if (what.startsWith("go:")) { this.doc = what.slice(3); this.docs.left(); return true; } const r = this.docs.act(this.dh, this.doc || null, what); if (r?.file && typeof document !== "undefined") docsKeep(r.file); return r !== null; }
     if (k === "tick") { const x = a.slice(11); if (this.ticks.has(x)) this.ticks.delete(x); else this.ticks.add(x); return true; }
-    this.note = null; X.currency = this.c.currency(); this.shown = null;
+    this.note = null; X.currency = this.c.currency(); this.shown = null; if (app) this.more.remember(app.id, DP_ME);
     if (k === "hub") { const go = this.hb.act(v, more.join(":"), DP_ME); if (go) this.jump = go; return go !== null; }
     if (k === "sample") { this.sample(); return true; }
     if (k === "make") { const r = X.create(DP_ME, this.f["name"] ?? "", chosen("make")); if (this.said(r, "dp_made") && r.ok) { this.open = r.app.id; this.f["name"] = ""; clear("make"); } return true; }
@@ -426,7 +430,7 @@ export class DpView {
       case "keyreqs": this.desk.act(app, k, v, more, (r, w) => this.saidAny(r, w), () => undefined); this.jump = "dev_requests"; break;
       case "rqrec": this.f["place"] = v; this.f["record"] = more.join(":"); this.looking = true; this.jump = "dev_record"; break;
       case "rqtry": this.f["try_scope"] = [v, ...more].join(":"); this.f["try_record"] = ""; this.answer = null; this.jump = "dev_try"; break;
-      case "proved": { const p = this.prove; this.prove = null; if (p === "key") this.makeKey("live", true); else if (p === "keysave") this.desk.save(app, true, (r, w) => this.saidAny(r, w), () => undefined); else if (p === "netsave") this.desk.saveNet(app, true, (r, w) => this.saidAny(r, w), () => undefined); else if (p === "appgone") { if (this.said(X.deleteApp(app.id, DP_ME, true), "gl_ok_deleted")) this.open = ""; } else if (p === "signin") this.signinSave(app, true); else if (p === "sisecret") { this.shown = { what: "secret", value: `lks_${devRandom(43)}` }; this.note = { ok: true, text: this.t("dp_si_old") }; } else if (p === "sileave") this.spot(app).leaves = X.now() + ELSEWHERE.limits.leave_days * 86400; else if (p) this.rollKey(p, true); break; }
+      case "proved": { const p = this.prove; this.prove = null; if (p === "handgo" || p?.startsWith("handyes:")) this.desk.more.proved(p, app, (r, w) => this.saidAny(r, w)); else if (p === "key") this.makeKey("live", true); else if (p === "keysave") this.desk.save(app, true, (r, w) => this.saidAny(r, w), () => undefined); else if (p === "netsave") this.desk.saveNet(app, true, (r, w) => this.saidAny(r, w), () => undefined); else if (p === "appgone") { if (this.said(X.deleteApp(app.id, DP_ME, true), "gl_ok_deleted")) this.open = ""; } else if (p === "signin") this.signinSave(app, true); else if (p === "sisecret") { this.shown = { what: "secret", value: `lks_${devRandom(43)}` }; this.note = { ok: true, text: this.t("dp_si_old") }; } else if (p === "sileave") this.spot(app).leaves = X.now() + ELSEWHERE.limits.leave_days * 86400; else if (p) this.rollKey(p, true); break; }
       case "unprove": this.prove = null; break;
       case "stop": this.said(X.stopKey(app.id, DP_ME, v), "dp_key_stopped"); break;
       case "run": this.skip++; this.run(`try-${X.now()}`); break;

@@ -62,8 +62,9 @@
   "percent": 20,
   "ending_days": 14,
   "keep_days": 30,
-  "kinds": ["address", "blocked", "ending", "failing", "limit"]
+  "kinds": ["address", "blocked", "ending", "failing", "limit", "own"]
  },
+ "more": {"note": "What a developer sets and sees beside the requests: own alarms, answer times, the app's own events, earlier settings and handing an app over. The limits are placeholders until measured.", "alarms": {"per_app": 20, "most": 100000, "hours": [1, 24]}, "swift": {"shown": 5}, "own": {"path": "/v1/app/events", "per_day": 10000, "name": "^[a-z][a-z0-9_.]{1,59}$", "about": "^[A-Za-z0-9_.:-]{1,64}$"}, "versions": {"kept": 30}, "hand_over": {"days": 7, "keys_end_days": 7}},
  "idempotency": {
   "keep_days": 30,
   "longest": 200,

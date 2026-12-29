@@ -93,7 +93,7 @@ class DevDesk:
     def rename(s, app, by, name):
         s.d._need(app, by, "team"); name = name.strip()
         if not 1 <= len(name) <= 50: raise ValueError("a name of 1 to 50 characters")
-        s.db.execute("update dv_apps set name=? where app=?", (name, app)); s.db.commit()
+        s.db.execute("update dv_apps set name=? where app=?", (name, app)); s.db.commit(); s.d.more.remember(app, by)
     def delete_app(s, app, by, token=None, now=None):
         """Its keys, addresses and lists end and every business's permission goes; what happened stays written down. An app people sign in with gives them notice first."""
         s.d._need(app, by, "team"); t = s.d.now(now)
@@ -117,6 +117,7 @@ class DevDesk:
             now_["address", h] = ("endpoint_stopped" if state == "stopped" else "", s.db.execute("select count(*) from dv_sends where hook=? and state<>'confirmed'", (h,)).fetchone()[0])
         u = s.d.usage(a["owner"], s.d.day(t)[:7]); used = u["days"].get(s.d.day(t), 0)
         if u["per_day"] and used * 100 >= u["per_day"] * D.REG["alerts_percent"][0]: now_["limit", ""] = ("", used)
+        now_.update(s.d.more.ringing(app, t))
         for i, kind, about in s.db.execute("select alert,kind,about from dv_alerts where app=? and ended is null", (app,)).fetchall():
             y = now_.pop((kind, about), None); s.db.execute("update dv_alerts set code=?, n=? where alert=?", (*y, i)) if y else s.db.execute("update dv_alerts set ended=? where alert=?", (t, i))
         for (kind, about), (code, n) in sorted(now_.items()): s.db.execute("insert into dv_alerts(app,kind,about,code,n,at) values(?,?,?,?,?,?)", (app, kind, about, code, n, t))
@@ -156,7 +157,7 @@ class DevDesk:
         return [{"code": c, "method": m, "scope": x, "times": n, "last": at, "fix": (D.REG["errors"].get(c) or [0, "", ""])[2]} for c, m, x, n, at in s.db.execute(f"select code,method,scope,count(*) n,max(at) from dv_log where {w} and code is not null group by code,method,scope order by n desc, code||'|'||method||'|'||scope", v).fetchall()]
 
     # ---- server addresses
-    def note_endpoint(s, hook, by, note): s.d._need(s.d._hook(hook)["app"], by, "build"); s._note(hook, note[:100]); s.db.commit()
+    def note_endpoint(s, hook, by, note): s.d._need(s.d._hook(hook)["app"], by, "build"); s._note(hook, note[:100]); s.db.commit(); s.d.more.remember(s.d._hook(hook)["app"], by)
     def tries(s, send, by):
         r = s.db.execute("select hook from dv_sends where send=?", (send,)).fetchone()
         if not r: raise KeyError("no such notice")
