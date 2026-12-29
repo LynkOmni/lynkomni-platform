@@ -8966,43 +8966,43 @@
      "id": "review_tools",
      "leader": "Sorting and filtering reviews, how the stars are spread",
      "lynkomni": "All reviews counted alike",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "where": "core/market_talk.py, ts/src/markettalk.ts, markettalkview.ts"
     },
     {
      "id": "item_questions",
      "leader": "Public questions and answers on an item",
      "lynkomni": "People who own it and the shop answer; no names",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "where": "services/market_talk.py, ts/src/markettalkview.ts, marketdesk.ts"
     },
     {
      "id": "gift_orders",
      "leader": "A gift with a message, wrapping and no price inside",
      "lynkomni": "The receiver never sees a price",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "where": "services/market_wishes.py, ts/src/marketwishview.ts"
     },
     {
      "id": "order_wishes",
      "leader": "A note, the day and time, and another receiver",
-     "lynkomni": "Only real times of the shop; the number is seen only by who brings it",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "Only real times of the shop; somebody else receives it with a link of their own, so no name or number of theirs is asked",
+     "built": true,
+     "where": "core/market_times.py, ts/src/markettimes.ts, marketwishview.ts, markettimesdesk.ts"
     },
     {
      "id": "change_order",
      "leader": "Changing or partly cancelling an order",
      "lynkomni": "Until the shop starts; the new amount is asked again",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "where": "services/market_wishes.py change, ts/src/marketview.ts"
     },
     {
      "id": "closed_days",
      "leader": "A shop away for some days",
      "lynkomni": "Buyers see the day it opens again",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "where": "services/market_wishes.py set_away, ts/src/markettimesdesk.ts"
     },
     {
      "id": "small_helps",
