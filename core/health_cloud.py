@@ -183,6 +183,25 @@ def answer_problem(kind, state, to, side, a, body, history):
     return None
 
 
+DESKS = {"insurer": CARE["cover_desk"]["roles"], "supplier": CARE["supply_desk"]["roles"]}
+
+
+def letter_right(kind, state, to):
+    """The right that starts a letter (state None) or takes it to its next step."""
+    r = REG["letter_rights"][kind]
+    return r["start"] if state is None else r.get(f"after_{state}") or r.get(to)
+
+
+def has_right(side, role, right):
+    """side: place, insurer or supplier. A place's owner reads and starts nothing by that alone; care rights belong to who does the work."""
+    return right is not None and (role in CARE["can"].get(right, []) if side == "place" else right in DESKS[side].get(role, []))
+
+
+def may_read(side, role, kind):
+    r = REG["letter_rights"][kind]
+    return any(has_right(side, role, x) for x in r["read_place" if side == "place" else "read_org"])
+
+
 def problems(reg=REG, care=CARE):
     """What is wrong in the register itself (tests/test_health_cloud.py)."""
     out = []
@@ -199,4 +218,9 @@ def problems(reg=REG, care=CARE):
                     out.append(f"{n}: {s} to {t} is not complete")
         if L["start"] not in L["moves"] or set(L["fields"]) & set(reg["never_in_a_letter"]):
             out.append(f"{n}: start or fields")
+        r = reg["letter_rights"].get(n, {})
+        for t, who in L["who"].items():                        # every step a person takes has its right, and somebody holds it
+            side = L[who] if who in ("from", "to") else None
+            if side and not (any(r.get(t) in v for v in DESKS[side].values()) if side in DESKS else r.get(t) in care["can"]):
+                out.append(f"{n}: nobody may take the step {t}")
     return out

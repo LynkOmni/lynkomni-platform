@@ -28,25 +28,27 @@ export async function medDoorJoin(wire: MedDoorWire, key: MedDoorKey, code: stri
   if (r.status !== 200) throw new Error(r.answer.why ?? "offline"); return r.answer.ok as { device: string; code: string; kind: string };
 }
 
-export class MedDoor implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinksDoor, MedDevicesDoor {
+abstract class MedDoorBase {
   private token = "";
   private ahead = 0;
   private opening: Promise<void> | null = null;
   /** ended: the owner took this device out of the place; the screen says so and asks no more. */
-  constructor(private readonly device: string, private readonly key: MedDoorKey, private readonly wire: MedDoorWire, private readonly now: () => number, private readonly ended: () => void = () => undefined) {}
+  constructor(protected readonly key: MedDoorKey, private readonly wire: MedDoorWire, private readonly now: () => number, private readonly ended: () => void = () => undefined) {}
+  /** What opens a session: a place's device shows its key, a person's phone its key and that the person is signed in. */
+  protected abstract greet(ts: number, nonce: string): Promise<{ what: string; body: Record<string, unknown> }>;
   private nonce(): string { return mdHex(crypto.getRandomValues(new Uint8Array(12))); }
   private time(): number { return Math.floor(this.now() / 1000) + this.ahead; }
   private clock(now: number | undefined): void { if (typeof now === "number") this.ahead = now - Math.floor(this.now() / 1000); }
   private hello(): Promise<void> { return (this.opening ??= this.open().finally(() => { this.opening = null; })); }
   private async open(): Promise<void> {
     for (let again = true; ; again = false) {
-      const ts = this.time(), nonce = this.nonce(), sig = await this.key.sign(medDoorText({ what: "hello", device: this.device, ts, nonce })), r = await this.wire("hello", JSON.stringify({ device: this.device, ts, nonce, sig }), null);
+      const ts = this.time(), nonce = this.nonce(), g = await this.greet(ts, nonce), r = await this.wire(g.what, JSON.stringify(g.body), null);
       if (r.status === 200) { this.token = (r.answer.ok as { token: string }).token; return; }
       if (again && r.answer.why === "proof_too_old") { this.clock(r.answer.now); continue; }
-      if (r.answer.why === "device") this.ended(); throw new Error(r.answer.why ?? "offline");
+      if (r.answer.why === "device" || r.answer.why === "signed_out") this.ended(); throw new Error(r.answer.why ?? "offline");
     }
   }
-  private async ask<T>(what: string, d: Record<string, unknown> = {}): Promise<T> {
+  protected async ask<T>(what: string, d: Record<string, unknown> = {}): Promise<T> {
     const body = JSON.stringify(d);
     for (let again = true; ; again = false) {
       if (!this.token) await this.hello();
@@ -57,6 +59,24 @@ export class MedDoor implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinks
       if (r.answer.why === "device") { this.token = ""; this.ended(); } throw new Error(r.answer.why ?? "offline");
     }
   }
+}
+
+/** A letter between a place and its insurer or supplier, as it stands now. */
+export interface MedLetter { n: number; kind: "claim" | "approval" | "supply" | "recall"; id: string; from: string; to: string; state: string; body: Record<string, unknown>; history: { state: string; at: number; by: string | null; d: Record<string, unknown> }[] }
+/** A tablet or computer of a health place, an insurer or a supplier. */
+export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinksDoor, MedDevicesDoor {
+  constructor(private readonly device: string, key: MedDoorKey, wire: MedDoorWire, now: () => number, ended?: () => void) { super(key, wire, now, ended); }
+  protected async greet(ts: number, nonce: string) { return { what: "hello", body: { device: this.device, ts, nonce, sig: await this.key.sign(medDoorText({ what: "hello", device: this.device, ts, nonce })) } }; }
+  /** A piece of a visit's sound, 16 bits, 16,000 a second; the words come back and are kept nowhere in the cloud. */
+  listen(by: string, lang: string, saidYes: boolean, sound: Uint8Array) { let s = ""; for (let i = 0; i < sound.length; i += 8192) s += String.fromCharCode(...sound.subarray(i, i + 8192)); return this.ask<unknown[]>("listen", { by, lang, said_yes: saidYes, sound: btoa(s) }); }
+  inbox(by: string, after: number) { return this.ask<{ letters: MedLetter[]; at: number }>("inbox", { by, after }); }
+  send(by: string, kind: "claim" | "approval" | "supply", to: string, body: Record<string, unknown>) { return this.ask<{ state: string; again: boolean }>("send", { by, kind, to, body }); }
+  answer(by: string, kind: MedLetter["kind"], id: string, other: string, to: string, d: Record<string, unknown> = {}) { return this.ask<{ state: string; again: boolean }>("answer", { by, kind, id, other, to, d }); }
+  recall(by: string, batch: string, item: string, why: string) { return this.ask<string[]>("recall", { by, batch, item, why }); }
+  payPrepare(by: string, place: string) { return this.ask<{ ref: string; claims: string[]; cents: number }>("pay_prepare", { by, place }); }
+  async payRelease(by: string, ref: string): Promise<void> { await this.ask("pay_release", { by, ref }); }
+  /** role "" ends that person's work here. */
+  async personSet(by: string, person: string, role: string): Promise<void> { await this.ask("person_set", { by, person, role }); }
   take(entries: readonly MedOp[]) { return this.ask<{ got: string[]; aside: { id: string | null; why: string }[]; clock_ahead: boolean }>("take", { entries }); }
   give(after: number) { return this.ask<{ entries: MedOp[]; at: number; more: boolean }>("give", { after }); }
   rules() { return this.ask<Record<string, unknown>>("rules"); }
@@ -77,4 +97,20 @@ export class MedDoor implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinks
   async notOurs(by: string, kind: MedLinkKind, theirs: string): Promise<void> { await this.ask("link_not", { by, kind, theirs }); }
   async unpair(by: string, kind: MedLinkKind, theirs: string): Promise<void> { await this.ask("link_undo", { by, kind, theirs }); }
   async switch(by: string, link: string, on: boolean): Promise<void> { await this.ask("link_switch", { by, link, on }); }
+}
+
+export interface MedMyRecord { place: string; p: string; entries: MedOp[] }
+export interface MedMyLook { place: string; by: string; at: number; what: "record" | "elsewhere" | "emergency"; why: string | null }
+/** A person's own phone: their own record and nobody else's. Signed out in the account is signed out here at the next request. */
+export class MedMyDoor extends MedDoorBase {
+  constructor(private readonly session: () => string, key: MedDoorKey, wire: MedDoorWire, now: () => number, ended?: () => void) { super(key, wire, now, ended); }
+  protected async greet(ts: number, nonce: string) { const session = this.session(); return { what: "my", body: { session, key: this.key.pub, ts, nonce, sig: await this.key.sign(medDoorText({ what: "my", session_tail: session.slice(-8), ts, nonce })) } }; }
+  mine() { return this.ask<MedMyRecord[]>("mine"); }
+  looks() { return this.ask<MedMyLook[]>("my_looks"); }
+  shares() { return this.ask<{ place: string; until: number; topics: string[] }[]>("my_shares"); }
+  link(code: string, guardian = false) { return this.ask<string>("my_link", { code, guardian }); }
+  async share(to: string, until: number, topics: readonly string[] = []): Promise<void> { await this.ask("my_share", { to, until, topics }); }
+  async stop(to: string): Promise<void> { await this.ask("my_stop", { to }); }
+  /** A new code for the emergency card; the old one ends. */
+  newCard() { return this.ask<string>("my_card"); }
 }

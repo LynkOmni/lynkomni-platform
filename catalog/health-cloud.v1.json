@@ -672,7 +672,8 @@
   "supplier": {
    "licence": true
   },
-  "approve_people": 2
+  "approve_people": 2,
+  "people": "An organisation's first senior person is added by the two people at LynkOmni who read its licence; after that its senior people add, change and end the others, never themselves, and one senior always stays."
  },
  "letters": {
   "claim": {
@@ -881,5 +882,68 @@
   "rule": "A name never enters the record's log. It is kept beside it, encrypted under the person's own key, and only the place's own staff devices get it. A kiosk hands a name in and always hears the same answer. A likely match is only shown to the desk, and a person says whether it is the same person.",
   "most": 5,
   "longest": 120
+ },
+ "letter_rights": {
+  "note": "Who may start a letter, take its next step and read it. A place's rights are those of the care engine (health.v1.json can); an insurer's and a supplier's are those of their own desks (cover_desk and supply_desk roles). appealed: whose step it is after an appeal.",
+  "claim": {
+   "start": "bill",
+   "sent": "bill",
+   "appealed": "bill",
+   "asked": "decide",
+   "approved": "decide",
+   "part_approved": "decide",
+   "refused": "decide",
+   "after_appealed": "appeal",
+   "read_place": [
+    "bill"
+   ],
+   "read_org": [
+    "decide",
+    "appeal",
+    "pay",
+    "release"
+   ]
+  },
+  "approval": {
+   "start": "cover",
+   "yes": "approval",
+   "no": "approval",
+   "read_place": [
+    "cover",
+    "bill"
+   ],
+   "read_org": [
+    "approval"
+   ]
+  },
+  "supply": {
+   "start": "stock",
+   "delivered": "stock",
+   "short": "stock",
+   "accepted": "accept",
+   "refused": "accept",
+   "sent": "pack",
+   "settled": "answer",
+   "read_place": [
+    "stock"
+   ],
+   "read_org": [
+    "accept",
+    "answer",
+    "pack"
+   ]
+  },
+  "recall": {
+   "start": "recall",
+   "kept": "stock",
+   "read_place": [
+    "stock"
+   ],
+   "read_org": [
+    "recall",
+    "answer",
+    "pack"
+   ]
+  }
  }
 }

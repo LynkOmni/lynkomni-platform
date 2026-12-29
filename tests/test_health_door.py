@@ -167,6 +167,146 @@ class Door(Case):
         for word in ("SECRET", "Unconscious", "ama"):
             self.assertNotIn(word, kept)
 
+    # ---- insurers and suppliers
+    def org(self, org="ins", kind="insurer", people=(("sen", "senior"), ("cla", "claims"), ("mem", "members"), ("pay", "payments"))):
+        self.h.org_asks(org, kind, "RW", self.now + 900 * 86400)
+        for x in ("lynk1", "lynk2"):
+            self.h.org_yes(org, x)
+        self.h.set_person(org, people[0][0], "senior", "lynk1", now=self.now)
+        for p, r in people[1:]:
+            self.h.set_person(org, p, r, people[0][0], now=self.now)
+        key, code = DeviceKey(), self.d.invite(org, people[0][0], "desk", "Front desk")
+        a = self.d.handle("join", json.dumps({"code": code, "key": key.public, "sig": key.sign({"what": "join", "code": code})}))[1]["ok"]
+        return key, a["device"], self.hello(key, a["device"], nonce=f"o-{org}")[1]["ok"]["token"]
+
+    def test_the_first_senior_comes_from_two_at_lynkomni_and_nobody_changes_their_own_role(self):
+        self.h.org_asks("ins", "insurer", "RW", self.now + 86400)
+        self.h.org_yes("ins", "lynk1")
+        with self.assertRaises(PermissionError):
+            self.h.set_person("ins", "sen", "senior", "lynk1")
+        self.h.org_yes("ins", "lynk2")
+        for person, role, by in (("sen", "claims", "lynk1"), ("lynk1", "senior", "lynk1"), ("sen", "senior", "nobody")):
+            with self.assertRaises(PermissionError):
+                self.h.set_person("ins", person, role, by)
+        self.h.set_person("ins", "sen", "senior", "lynk1")
+        with self.assertRaises(PermissionError):
+            self.h.set_person("ins", "two", "senior", "lynk2")                                            # from now on it is theirs
+        k = (*self.org("sup", "supplier", (("sue", "senior"),)),)
+        self.assertEqual(self.ask(k, "person_set", by="sue", person="wes", role="warehouse"), (200, {"ok": None}))
+        self.assertEqual(self.ask(k, "person_set", by="wes", person="wes", role="senior")[1]["why"], "role")
+        self.assertEqual(self.ask(k, "person_set", by="sue", person="sue", role="")[1]["why"], "role")
+        self.assertEqual(self.ask(k, "person_set", by="sue", person="wes", role="claims")[0], 400, "an insurer's role is none of a supplier's")
+        self.assertEqual(self.ask(k, "person_set", by="sue", person="wes", role=""), (200, {"ok": None}))
+        self.assertEqual(self.ask(k, "inbox", by="wes", after=0)[1]["why"], "role", "their work here ended")
+
+    def test_a_claim_goes_the_whole_way_each_step_by_somebody_whose_work_it_is(self):
+        place, ins = self.open(), self.org()
+        claim = {"id": "K1", "member": "M-1", "code": "C1", "day": 20000, "cents": 5000}
+        send = lambda by: self.ask(place, "send", by=by, kind="claim", to="ins", body=claim)
+        self.assertEqual(send("nia")[1]["why"], "role", "a nurse sends no bills")
+        self.assertEqual(send("rex")[1]["ok"], {"state": "sent", "again": False})
+        self.assertEqual(send("rex")[1]["ok"], {"state": "sent", "again": True})
+        self.assertEqual(self.ask(ins, "inbox", by="mem", after=0)[1]["ok"]["letters"], [], "members' cards only")
+        self.assertEqual([x["id"] for x in self.ask(ins, "inbox", by="cla", after=0)[1]["ok"]["letters"]], ["K1"])
+        step = lambda k, by, other, to, **d: self.ask(k, "answer", by=by, kind="claim", id="K1", other=other, to=to, d=d)
+        self.assertEqual(step(ins, "mem", self.place, "refused", why="x")[1]["why"], "role")
+        self.assertEqual(self.ask(ins, "answer", by="cla", kind="claim", id="K1", other=self.place, to="refused", d={"why": "x", "by": "sen"})[0], 400, "who decides is who is signed in")
+        self.assertEqual(step(ins, "cla", self.place, "refused")[1]["why"], "reason")
+        self.assertEqual(step(ins, "cla", self.place, "refused", why="No note")[0], 200)
+        self.assertEqual(step(place, "rex", "ins", "approved", pays=5000)[1]["why"], "role")
+        self.assertEqual(step(place, "rex", "ins", "appealed", why="Here is the note")[0], 200)
+        self.assertEqual(step(ins, "cla", self.place, "approved", pays=5000)[1]["why"], "role", "an appeal needs the right to settle appeals")
+        self.assertEqual(step(ins, "sen", self.place, "approved", pays=4000)[0], 200)
+        self.assertEqual(self.h.inbox("ins")["letters"][0]["history"][-1]["by"], "sen")
+        self.assertEqual(self.ask(ins, "pay_prepare", by="cla", place=self.place)[1]["why"], "role")
+        run = self.ask(ins, "pay_prepare", by="pay", place=self.place)[1]["ok"]
+        self.assertEqual((run["claims"], run["cents"]), (["K1"], 4000))
+        self.assertEqual(self.ask(ins, "pay_release", by="pay", ref=run["ref"])[1]["why"], "another_person")
+        self.assertEqual(self.ask(ins, "pay_release", by="sen", ref=run["ref"])[0], 200)
+        self.assertEqual(self.h.inbox("ins")["letters"][0]["state"], "approved", "paid only on the payment partner's answer")
+
+    def test_an_order_and_a_recall(self):
+        place, sup = self.open(), self.org("sup", "supplier", (("sue", "senior"), ("ord", "orders"), ("wes", "warehouse")))
+        order = {"id": "O1", "lines": [{"item": "Sample A", "qty": 40}]}
+        self.assertEqual(self.ask(place, "send", by="rex", kind="supply", to="sup", body=order)[1]["why"], "role")
+        self.assertEqual(self.ask(place, "send", by="pia", kind="supply", to="sup", body=order)[0], 200)
+        step = lambda k, by, kind, lid, other, to, **d: self.ask(k, "answer", by=by, kind=kind, id=lid, other=other, to=to, d=d)
+        self.assertEqual(step(sup, "wes", "supply", "O1", self.place, "accepted", lines=order["lines"])[1]["why"], "role")
+        self.assertEqual(step(sup, "ord", "supply", "O1", self.place, "accepted", lines=order["lines"])[0], 200)
+        self.assertEqual(step(sup, "wes", "supply", "O1", self.place, "sent", batches=[{"item": "Sample A", "batch": "B7", "qty": 40}])[0], 200)
+        self.assertEqual(self.ask(sup, "send", by="sue", kind="recall", to=self.place, body={})[0], 400)
+        self.assertEqual(self.ask(sup, "recall", by="wes", batch="B7", item="Sample A", why="Wrong label")[1]["why"], "role")
+        self.assertEqual(self.ask(sup, "recall", by="sue", batch="B7", item="Sample A", why="Wrong label")[1], {"ok": [self.place]})
+        self.assertEqual(step(place, "pia", "recall", "B7", "sup", "kept", qty=12)[0], 200)
+        self.assertEqual({x["kind"] for x in self.ask(place, "inbox", by="pia", after=0)[1]["ok"]["letters"]}, {"supply", "recall"})
+        self.assertEqual(self.ask(place, "inbox", by="lab", after=0)[1]["ok"]["letters"], [])
+
+    def test_a_desk_never_reaches_a_place(self):
+        ins, place, me = self.org(), self.open(), self.phone()
+        kinds = {"staff": place, "desk": ins, "person": me}
+        for w, c in self.d.calls.items():
+            for kind, k in kinds.items():
+                if kind not in c[0]:
+                    self.now += 1
+                    self.assertEqual(self.ask(k, w)[1]["why"], "device", f"{kind} {w}")
+        self.h.db.execute("update hc_orgs set licence_to=?", (self.now - 1,))
+        self.assertEqual(self.ask(ins, "pay_prepare", by="pay", place=self.place)[1]["why"], "licence")
+
+    # ---- the person's own phone
+    def phone(self, person="acc-ann", nonce="p1"):
+        key = DeviceKey()
+        session = self.p.account.auth.sign_in(person, "account", self.now)
+        self.session = session
+        status, a = self.my(key, session, nonce)
+        self.assertEqual(status, 200, a)
+        return key, person, a["ok"]["token"]
+
+    def my(self, key, session, nonce, signer=None):
+        ts = self.now
+        return self.d.handle("my", json.dumps({"session": session, "key": key.public, "ts": ts, "nonce": nonce, "sig": (signer or key).sign({"what": "my", "session_tail": session[-8:], "ts": ts, "nonce": nonce})}))
+
+    def test_a_person_reads_only_their_own_record_and_decides_who_else_may(self):
+        k, staff = self.phone(), self.open()
+        self.assertEqual(self.ask(k, "mine")[1], {"ok": []})
+        code = self.ask(staff, "person_code", by="rex", p=self.ann)[1]["ok"]
+        self.assertEqual(self.ask(k, "my_link", code=code, guardian=False)[1], {"ok": self.place})
+        r, = self.ask(k, "mine")[1]["ok"]
+        self.assertEqual((r["place"], r["p"], {e["p"] for e in r["entries"]}), (self.place, self.ann, {self.ann}))
+        lake = self.h.open_place("m-lake", "RW")
+        until = self.now + 7 * 86400
+        self.assertEqual(self.ask(k, "my_share", to=lake, until=until, topics=[])[0], 200)
+        self.assertEqual(self.ask(k, "my_shares")[1]["ok"], [{"place": lake, "until": until, "topics": []}])
+        self.assertEqual(self.ask(k, "my_share", to=lake, until=self.now + 9999 * 86400, topics=[])[1]["why"], "needs_an_end")
+        self.assertEqual(self.ask(k, "my_stop", to=lake)[0], 200)
+        self.assertEqual(self.ask(k, "my_shares")[1]["ok"], [])
+        card = self.ask(k, "my_card")[1]["ok"]
+        self.assertEqual(self.ask(staff, "emergency", by="ama", code=card, why="Unconscious")[0], 200)
+        self.assertEqual(self.ask(k, "my_looks")[1]["ok"][0]["why"], "Unconscious")
+        self.assertNotIn("acc-ann", str(self.d.db.execute("select * from hd_count").fetchall()), "never who it is")
+
+    def test_signed_out_in_the_account_is_signed_out_here(self):
+        k = self.phone()
+        self.assertEqual(self.ask(k, "mine")[0], 200)
+        self.p.account.auth.db.execute("delete from isessions where token=?", (self.session,))
+        self.assertEqual(self.ask(k, "mine")[1]["why"], "signed_out")
+        self.assertEqual(self.ask(k, "mine")[1]["why"], "session_ended")
+        self.assertEqual(self.my(k[0], self.session, "p2")[1]["why"], "signed_out")
+        s = self.p.account.auth.sign_in("acc-ann", "merchant", self.now)
+        self.assertEqual(self.my(k[0], s, "p3")[1]["why"], "signed_out", "a session of another site opens nothing")
+        s = self.p.account.auth.sign_in("acc-ann", "account", self.now)
+        self.assertEqual(self.my(k[0], s, "p4", signer=DeviceKey())[1]["why"], "not_this_device")
+
+    def test_guessing_a_persons_code_has_an_end(self):
+        k = self.phone()
+        self.assertEqual([self.ask(k, "my_link", code="A" * 10, guardian=False)[1]["why"] for _ in range(6)], ["unknown"] * 5 + ["wait"])
+
+    def test_listening_through_the_door(self):
+        k = self.open()
+        self.h.ears.answers = [{"text": "I have no fever."}]
+        say = lambda **o: self.ask(k, "listen", **{"by": "ama", "lang": "en", "said_yes": True, "sound": "AAAA" * 800, **o})
+        self.assertEqual(say()[1], {"ok": [{"text": "I have no fever."}]})
+        self.assertEqual([say(said_yes=False)[1]["why"], say(by="rex")[1]["why"], say(sound="%%")[1]["why"], say(sound="")[1]["why"]], ["needs_a_yes", "role", "sound", "sound"])
+
     def test_the_vectors_are_up_to_date(self):
         with open(V.OUT, encoding="utf-8") as f:
             self.assertEqual(json.load(f), V.build(), "run tools/health_door_vectors.py")
@@ -194,6 +334,10 @@ class Door(Case):
         self.p.health_links._wait("m-clinic", "customer", cust, self.place, "BookingConfirmed", {"booking_id": cust, "kind": "appointment", "place_id": cust, "starts_at": "2027-03-20T08:00:00Z", "customer_id": cust}, self.now)
         self.a.task(self.place, "missed_visit", "nurse", "R1", "x", self.now)
         code = self.d.invite(self.place, "own", "staff")
+        self.org()
+        desk = self.d.invite("ins", "sen", "desk")
+        self.h.link("acc-ben", self.h.person_code(self.place, "rex", self.ben))
+        session = self.p.account.auth.sign_in("acc-ben", "account", self.now)
         self.p.c.store.db.commit()
         # the test's own thread made the database, so the requests are answered in it, one after the other
         srv = http.server.HTTPServer(("127.0.0.1", 0), Front)
@@ -202,7 +346,7 @@ class Door(Case):
             path = os.path.join(tmp, "day.mjs")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(DAY.replace("%SRC%", os.path.join(ROOT, "ts", "dist", "src")))
-            run = subprocess.Popen(["node", path, f"http://127.0.0.1:{srv.server_port}", code, self.ben], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            run = subprocess.Popen(["node", path, f"http://127.0.0.1:{srv.server_port}", code, self.ben, desk, session, self.place], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             while run.poll() is None:
                 srv.handle_request()
             out, err = run.communicate()
@@ -214,6 +358,8 @@ class Door(Case):
         self.assertEqual(a["names"], {a["p"]: "Zoe"})
         self.assertEqual(a["people"], 3, "the two of the cloud and the one written here")
         self.assertEqual((a["tasks"], a["left"], a["nurse_asides"], a["links"], a["links_left"]), (1, 0, "role", 1, 0))
+        self.assertEqual(a["claim"], "approved")
+        self.assertEqual((a["mine"], a["shares"]), ([self.ben], 0))
         self.assertEqual(self.tasks("missed_visit"), [])
         self.assertEqual(self.p.health_links._pair("m-clinic", "customer", cust), (self.place, self.ben))
 
@@ -222,8 +368,8 @@ DAY = """
 import { LiveMed } from "%SRC%/medcare.js";
 import { LiveMedDesk, LiveMedNames, LiveMedSync } from "%SRC%/medcloud.js";
 import { LiveMedTodo } from "%SRC%/medtodo.js";
-import { MedDoor, medDoorJoin, medDoorKey } from "%SRC%/meddoor.js";
-const [, , url, code, ben] = process.argv;
+import { MedDoor, MedMyDoor, medDoorJoin, medDoorKey } from "%SRC%/meddoor.js";
+const [, , url, code, ben, deskCode, session, place] = process.argv;
 const wire = async (what, body, p) => { const r = await fetch(`${url}/health/door/${what}`, { method: "POST", body, headers: p ? { "x-token": p.token, "x-ts": String(p.ts), "x-nonce": p.nonce, "x-sig": p.sig } : {} }); return { status: r.status, answer: await r.json() }; };
 const key = await medDoorKey(), me = await medDoorJoin(wire, key, code), door = new MedDoor(me.device, key, wire, () => Date.now());
 const M = new LiveMed(me.code, [{ id: "rex", role: "reception" }, { id: "nia", role: "nurse" }], () => Math.floor(Date.now() / 60000));
@@ -232,7 +378,11 @@ N.hand(r.p, "Zoe", ""); if (!(await S.round())) throw new Error("the first round
 const T = new LiveMedTodo(door, () => true); await T.load("nia"); const tasks = T.for("nia").length; await T.finish("nia", T.for("nia")[0].id, "Called");
 const D = new LiveMedDesk(M, door, () => true), aside = await D.load("nia"), l = await door.overview("rex");
 await door.pair("rex", "customer", l.open[0].theirs, ben);
-console.log(JSON.stringify({ p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
+await door.send("rex", "claim", "ins", { id: "K1", member: "M-1", code: "C1", day: 20000, cents: 5000 });
+const dk = await medDoorKey(), dj = await medDoorJoin(wire, dk, deskCode), desk = new MedDoor(dj.device, dk, wire, () => Date.now()), post = await desk.inbox("cla", 0);
+await desk.answer("cla", "claim", post.letters[0].id, post.letters[0].from, "approved", { pays: 5000 });
+const claim = (await door.inbox("rex", 0)).letters[0].state, phone = new MedMyDoor(() => session, await medDoorKey(), wire, () => Date.now()), mine = (await phone.mine()).map((x) => x.p), shares = (await phone.shares()).length;
+console.log(JSON.stringify({ claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
 """
 
 del Case

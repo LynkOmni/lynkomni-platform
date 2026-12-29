@@ -85,6 +85,7 @@ class HealthCloud:
         create table if not exists hc_cards(code text primary key, account text);
         create table if not exists hc_looks(place text, person text, role text, owner text, account text, at integer, what text, why blob);
         create table if not exists hc_orgs(org text primary key, kind text, country text, licence_to integer, yes text);
+        create table if not exists hc_people(org text, person text, role text, starts integer, ends integer);
         create table if not exists hc_letters(kind text, id text, sender text, receiver text, state text, box blob, bh text, changed integer, primary key(kind, id, sender, receiver));
         create table if not exists hc_runs(ref text primary key, insurer text, place text, ids text, cents integer, prepared text, released text, state text);
         create table if not exists hc_count(what text primary key, n integer);
@@ -213,7 +214,7 @@ class HealthCloud:
     def end_device(s, place, device, by, now=None):
         """A lost or sold device gets nothing more. What it wrote before stays."""
         t = s._t(now)
-        if s.role_at(place, by, t) not in ("owner", "clinical_lead"):
+        if not s.leads(place, by, t):
             raise PermissionError("role")
         s.db.execute("update hc_devices set ends=? where place=? and device=? and ends is null", (t, place, device))
         s.db.commit()
@@ -664,6 +665,10 @@ class HealthCloud:
             except Exception:
                 s._say("lynkomni", "message_failed", kind="health_card_opened")
 
+    def shares(s, account, now=None):
+        """Who may read this person's record now, and until when."""
+        return [{"place": p, "until": e, "topics": json.loads(x)} for p, e, x in s.db.execute("select place, ends, topics from hc_shares where account=? and ends>? order by ends", (account, s._t(now)))]
+
     def looks(s, account, now=None):
         """Everybody who looked: in the person's own places, from another place, and in an emergency with its reason. The newest first."""
         out = []
@@ -717,6 +722,47 @@ class HealthCloud:
         s.db.execute("update hc_orgs set yes=? where org=?", (json.dumps(yes), org))
         s.db.commit()
         return len(yes) >= H.REG["organisations"]["approve_people"]
+
+    def org_kind(s, org):
+        r = s.db.execute("select kind from hc_orgs where org=?", (org,)).fetchone()
+        return r[0] if r else None
+
+    def org_role_at(s, org, person, t):
+        r = s.db.execute("select role from hc_people where org=? and person=? and starts<=? and (ends is null or ends>?) order by rowid desc", (org, person, t, t)).fetchone()
+        return r[0] if r else None
+
+    def leads(s, place, person, t):
+        """Who adds devices and ends lost ones: a place's owner and clinical lead, an organisation's senior people."""
+        return s.role_at(place, person, t) in ("owner", "clinical_lead") or s.org_role_at(place, person, t) == "senior"
+
+    def set_person(s, org, person, role, by, now=None):
+        """Adds somebody at an insurer or a supplier, changes their role, or ends it (role None). Nobody changes their own."""
+        t = s._t(now)
+        r = s.db.execute("select kind, yes from hc_orgs where org=?", (org,)).fetchone()
+        if not r:
+            raise KeyError("unknown")
+        if role is not None and role not in H.DESKS[r[0]]:
+            raise ValueError("unknown role")
+        seniors = {p for p, in s.db.execute("select person from hc_people where org=? and role='senior' and starts<=? and (ends is null or ends>?)", (org, t, t))}
+        first = not seniors and role == "senior" and by in json.loads(r[1]) and len(json.loads(r[1])) >= H.REG["organisations"]["approve_people"]
+        if person == by or not (first or by in seniors):
+            raise PermissionError("role")
+        s.db.execute("update hc_people set ends=? where org=? and person=? and ends is null", (t, org, person))
+        if role is not None:
+            s.db.execute("insert into hc_people values(?,?,?,?,null)", (org, person, role, t))
+        s.db.commit()
+
+    def add_desk(s, org, device, by, now=None):
+        t = s._t(now)
+        if s.org_role_at(org, by, t) != "senior":
+            raise PermissionError("role")
+        s._org(org, s.org_kind(org), t)
+        if s.db.execute("select 1 from hc_devices where device=?", (device,)).fetchone():
+            raise ValueError("this device already belongs to a place")
+        code = f"d{s._next('device')}"
+        s.db.execute("insert into hc_devices values(?,?,'desk',?,?,null)", (device, org, code, t))
+        s.db.commit()
+        return code
 
     def _org(s, org, kind, t):
         r = s.db.execute("select kind, licence_to, yes from hc_orgs where org=?", (org,)).fetchone()

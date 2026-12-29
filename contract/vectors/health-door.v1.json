@@ -1,5 +1,14 @@
 {
  "version": 1,
+ "my": {
+  "fields": {
+   "what": "my",
+   "session_tail": "9f8e7d6c",
+   "ts": 1804575600,
+   "nonce": "efefefefefefefefefefefef"
+  },
+  "text": "{\"nonce\":\"efefefefefefefefefefefef\",\"session_tail\":\"9f8e7d6c\",\"ts\":1804575600,\"what\":\"my\"}"
+ },
  "ask": [
   {
    "what": "take",

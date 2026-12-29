@@ -20,7 +20,8 @@ def build():
             "text": _canon(Sessions.proof_body("abcdefgh_-12345678", "POST", address(w, b), 1804575600 + i, "ab" * 12)).decode()} for i, (w, b) in enumerate(bodies)]
     hello = {"what": "hello", "device": "hd-1", "ts": 1804575600, "nonce": "cd" * 12}
     join = {"what": "join", "code": "K7P2M9QRT4"}
-    return {"version": 1, "ask": ask, "hello": {"fields": hello, "text": _canon(hello).decode()}, "join": {"fields": join, "text": _canon(join).decode()}}
+    my = {"what": "my", "session_tail": "9f8e7d6c", "ts": 1804575600, "nonce": "ef" * 12}
+    return {"version": 1, "my": {"fields": my, "text": _canon(my).decode()}, "ask": ask, "hello": {"fields": hello, "text": _canon(hello).decode()}, "join": {"fields": join, "text": _canon(join).decode()}}
 
 
 if __name__ == "__main__":
