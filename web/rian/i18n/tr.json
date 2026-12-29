@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Bu bilgisayar, yapay zekâyı kendi cihazlarınız için Wi-Fi ağınız üzerinden çalıştırır, internet olmadan da.",
   "rn_own_let": "Bir cihaza izin ver",
   "rn_own_name": "Cihazın adı",
+  "rn_own_near": "Ne demek istediğinizi anlayan yardım",
+  "rn_own_near_no": "Yardım o zaman yalnızca yazdığınız sözcükleri arar.",
   "rn_own_none": "Henüz yok.",
   "rn_own_on": "Bu bilgisayar cihazlarımıza yanıt verir",
   "rn_own_room": "Bu bilgisayarda yeterli boş alan yok.",

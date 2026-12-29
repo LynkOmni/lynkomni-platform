@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Datei hinzufügen",
   "rn_agreed": "{n} getrennte Versuche stimmen überein, einer davon ein gründlicher.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Dieser Computer betreibt die KI für Ihre eigenen Geräte über Ihr Wi-Fi, auch ohne Internet.",
   "rn_own_let": "Gerät zulassen",
   "rn_own_name": "Name des Geräts",
+  "rn_own_near": "Hilfe, die versteht, was Sie meinen",
+  "rn_own_near_no": "Die Hilfe sucht dann nur nach den Wörtern, die Sie eintippen.",
   "rn_own_none": "Noch keine.",
   "rn_own_on": "Dieser Computer antwortet unseren Geräten",
   "rn_own_room": "Auf diesem Computer ist nicht genug Platz frei.",

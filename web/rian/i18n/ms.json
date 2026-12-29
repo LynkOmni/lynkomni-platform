@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Tambah fail",
   "rn_agreed": "{n} percubaan berasingan bersetuju, satu daripadanya percubaan teliti.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Komputer ini menjalankan AI untuk peranti anda sendiri melalui Wi-Fi anda, juga tanpa internet.",
   "rn_own_let": "Benarkan peranti",
   "rn_own_name": "Nama peranti",
+  "rn_own_near": "Bantuan yang memahami maksud anda",
+  "rn_own_near_no": "Bantuan kemudian hanya mencari perkataan yang anda taip.",
   "rn_own_none": "Belum ada.",
   "rn_own_on": "Komputer ini menjawab peranti kami",
   "rn_own_room": "Ruang kosong pada komputer ini tidak mencukupi.",

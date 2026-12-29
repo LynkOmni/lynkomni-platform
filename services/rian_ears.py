@@ -4,10 +4,12 @@ import os, shutil, tarfile, threading
 
 from core.rian_speech import SPEECH, reader
 from core.rian_photo import PHOTO
+from core.rian_zap import ZAP
 from services import rian_eye
 from services.rian_package import PACKAGE, Shelf, genuine
 
 EYE = PHOTO["second"]["id"]                                                   # the second reader of photographed bills is chosen on the same page
+FINDER = ZAP["finder"]["id"]                                                  # so is the finder of ready answers by meaning
 
 
 def languages(model):
@@ -16,7 +18,7 @@ def languages(model):
 
 
 def ours(model):
-    return model == EYE or bool(languages(model))
+    return model in (EYE, FINDER) or bool(languages(model))
 
 
 def _open_folder(path, folder):
@@ -47,7 +49,7 @@ class Ears:
 
     def shelves_all(self):
         """Every speech model's shelf, for the shop's other computers to copy from."""
-        return [self._shelf(m) for m in [SPEECH["model"]["id"], *(o["id"] for o in SPEECH["others"]), EYE] if ours(m)]
+        return [self._shelf(m) for m in [SPEECH["model"]["id"], *(o["id"] for o in SPEECH["others"]), EYE, FINDER] if ours(m)]
 
     def _offered(self):
         out = {}
@@ -84,7 +86,7 @@ class Ears:
         look = self._shelf(model).offer(m)
         if not look["ok"]:
             return {"ok": False, "why": look["why"]}
-        twice = m["size"] if model != SPEECH["model"]["id"] else 0               # an archive is opened beside itself
+        twice = m["size"] if model not in (SPEECH["model"]["id"], FINDER) else 0               # an archive is opened beside itself
         return {"ok": True, "why": None} if self.free(self.folder) >= look["download"] + twice + PACKAGE["room_left"] else {"ok": False, "why": "no_room"}
 
     def fetch(self, role, model, sources):
@@ -137,6 +139,11 @@ class Ears:
         """The second reader's (archive, step) that is in use, or None, for services/rian_eye.py."""
         now = self._shelf(EYE).current()
         return (self._shelf(EYE).file(now), now["step"]) if now else None
+
+    def finder(self):
+        """The meaning finder's (file, step) that is in use, or None, for services/rian_meaning.py."""
+        now = self._shelf(FINDER).current()
+        return (self._shelf(FINDER).file(now), now["step"]) if now else None
 
     def files(self):
         """{speech model: its file or folder}, for services/rian_speech.py hear."""

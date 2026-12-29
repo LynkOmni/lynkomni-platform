@@ -47,6 +47,11 @@ class RianEars(unittest.TestCase):
         self.assertTrue(e.fetch("owner", E.EYE, [self.parts.get])["ok"]); path, step = e.eye(); self.assertTrue(os.path.isfile(path)); self.assertEqual({}, e.files())                        # it hears nothing
         self.assertEqual({"model.gguf", "mmproj.gguf"}, set(os.listdir(os.path.join(self.box, "ears", E.EYE, f"open-{step}")))); self.assertTrue(e.remove("owner", E.EYE)["ok"]); self.assertIsNone(e.eye())
 
+    def test_the_finder_by_meaning_travels_the_same_way_and_needs_no_double_room(self):
+        self.add(b"g" * 900, E.FINDER); e = self.ears(); self.free = P.PACKAGE["room_left"] + 900; self.assertEqual([(E.FINDER, [])], [(r["model"], r["languages"]) for r in e.rows()]); self.assertIsNone(e.finder())
+        self.assertTrue(e.fetch("owner", E.FINDER, [self.parts.get])["ok"]); path, step = e.finder(); self.assertEqual((900, 1), (os.path.getsize(path), step)); self.assertEqual(({}, None), (e.files(), e.eye()))
+        self.assertTrue(e.remove("owner", E.FINDER)["ok"]); self.assertIsNone(e.finder())
+
     def test_no_room_a_stop_and_going_on(self):
         self.add(bytes(range(256)) * 4); e = self.ears(); self.free = P.PACKAGE["room_left"] + 1000
         self.assertEqual("no_room", e.fetch("owner", MAIN, [self.parts.get])["why"]); self.free += 100

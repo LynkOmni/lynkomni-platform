@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "파일 추가",
   "rn_agreed": "독립된 계산 {n}회가 일치했으며, 그중 하나는 꼼꼼한 계산입니다.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "이 컴퓨터가 인터넷 없이도 매장 Wi-Fi로 자체 기기에 AI를 제공합니다.",
   "rn_own_let": "기기 허용",
   "rn_own_name": "기기 이름",
+  "rn_own_near": "뜻을 이해하는 도움말",
+  "rn_own_near_no": "그러면 도움말은 입력한 단어로만 찾습니다.",
   "rn_own_none": "아직 없습니다.",
   "rn_own_on": "이 컴퓨터가 우리 기기에 답합니다",
   "rn_own_room": "이 컴퓨터에 여유 공간이 부족합니다.",

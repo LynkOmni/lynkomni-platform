@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Legg til en fil",
   "rn_agreed": "{n} separate forsøk ga samme svar, ett av dem grundig.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Denne datamaskinen kjører KI for dine egne enheter over ditt Wi-Fi, også uten internett.",
   "rn_own_let": "Slipp inn en enhet",
   "rn_own_name": "Navn på enheten",
+  "rn_own_near": "Hjelp som forstår hva du mener",
+  "rn_own_near_no": "Hjelpen søker da bare etter ordene du skriver.",
   "rn_own_none": "Ingen ennå.",
   "rn_own_on": "Denne datamaskinen svarer enhetene våre",
   "rn_own_room": "Det er ikke nok ledig plass på denne datamaskinen.",

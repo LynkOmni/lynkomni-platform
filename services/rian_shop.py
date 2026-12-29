@@ -13,6 +13,7 @@ from services.rian_chat_runner import ChatModel
 from services.rian_ears import EYE
 from services.rian_eye import Eye
 from services.rian_line import Line
+from services.rian_meaning import Finder, Meaning
 from services.rian_package import Shelf
 from services.rian_program import Program
 from services.rian_runner import LocalModel, Pair
@@ -49,12 +50,13 @@ class FileKeys:
 
 
 class ShopComputer:
-    """facts() -> {"memory_gb", "free_disk_gb"}; make(file) -> a Program; records as in services/rian_host.py."""
-    def __init__(self, folder, public, business, plan, people, records, clock, minute, facts, make=Program, ears=None, keys=None):
+    """facts() -> {"memory_gb", "free_disk_gb"}; make(file) -> a Program; records as in services/rian_host.py; packs: {language: the entries of the signed help pack}."""
+    def __init__(self, folder, public, business, plan, people, records, clock, minute, facts, make=Program, ears=None, keys=None, packs=None):
         os.makedirs(folder, exist_ok=True)
         self.folder, self.clock, self.minute, self.facts, self.make, self.wifi = folder, clock, minute, facts, make, None
         self.shelves = {m: Shelf(os.path.join(folder, m), public) for m in (*CHAT, CAREFUL)}
         self.eye = Eye(os.path.join(ears.folder, EYE), ears.eye, facts, make) if ears else None   # chosen and fetched where the speech is
+        self.finder = Finder(ears.finder, facts, make) if ears else None
         self.programs = {}
         db = rian_host.connect(os.path.join(folder, "shop.db"))
         self.line = Line(db)
@@ -63,6 +65,7 @@ class ShopComputer:
         h.key, h.priv = _Kept(sign), seal
         h.pub = X25519PrivateKey.from_private_bytes(seal).public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
         h.eye = self.eye.read if self.eye else None
+        h.meaning = Meaning(self.finder.encode, packs, self.finder.here, self.finder.step) if self.finder and packs else None
         self.line.accept("owner", ITSELF)
         kept = self._kept()
         if kept["on"]:
@@ -135,6 +138,7 @@ class ShopComputer:
         self._offer()
         if self.eye:
             self.eye.tick()
+            self.finder.tick()
         return self._crux()
 
     def _crux(self):
@@ -158,4 +162,5 @@ class ShopComputer:
             p.stop()
         if self.eye:
             self.eye.stop()
+            self.finder.stop()
         self.host.models = {}

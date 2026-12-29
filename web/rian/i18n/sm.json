@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "E faagaoioia e lenei komepiuta le AI mo au lava masini i lau Wi-Fi, e oʻo lava pe a leai se initaneti.",
   "rn_own_let": "Faatagaina se masini",
   "rn_own_name": "Igoa o le masini",
+  "rn_own_near": "Fesoasoani e malamalama i lou uiga",
+  "rn_own_near_no": "Ona saʻili lea e le fesoasoani naʻo upu e te taina.",
   "rn_own_none": "E leai lava se mea.",
   "rn_own_on": "E tali lenei komepiuta i a matou masini",
   "rn_own_room": "E lē lava le avanoa i lenei komepiuta.",

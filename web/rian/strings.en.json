@@ -152,6 +152,8 @@
  "rn_own_lead": "This computer runs the AI for your own devices over your Wi-Fi, also without internet.",
  "rn_own_let": "Let a device in",
  "rn_own_name": "Name of the device",
+ "rn_own_near": "Help that finds what you mean",
+ "rn_own_near_no": "Help then looks only for the words you typed.",
  "rn_own_none": "None yet.",
  "rn_own_on": "This computer answers for our devices",
  "rn_own_room": "Not enough free space on this computer.",

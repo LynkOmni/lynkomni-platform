@@ -4,6 +4,7 @@
 import { qrSvg } from "./qr.js";
 import { esc } from "./shell.js";
 import { RIAN_EYE } from "./rianeye.generated.js";
+import { RIAN_NEAR } from "./riannear.generated.js";
 import { RIAN_SPEECH } from "./rianspeech.generated.js";
 import type { Icon, T } from "./shell.js";
 
@@ -70,10 +71,10 @@ export class RnOwnView {
     const row = (e: RnOwnEar): string => {
       const known = e.languages.map((l) => names.of(l) ?? l).sort((a, b) => a.localeCompare(b, lang)), done = e.size - e.left, sure = this.sure === e.model, here = e.state === "ready" || e.state === "newer";
       const how = e.busy ? `<progress max="100" value="${Math.floor((done * 100) / e.size)}" aria-label="${esc(t("rn_own_get"))}"></progress>${this.b(`halt:${e.model}`, "rn_stop")}` : here ? `${e.state === "newer" ? this.b(`get:${e.model}`, "rn_own_get") : ""}${sure ? "" : this.b(`sure:${e.model}`, "rn_ts_remove", "rn-plain")}` : this.b(`get:${e.model}`, "rn_own_get");
-      return `<li>${known.length ? `<strong dir="auto">${esc(known.join(" · "))}</strong>` : ""}<span>${esc(size(e.busy || e.state === "coming" || e.state === "newer" ? e.left : e.size))}</span><div class="rn-row">${how}</div>${sure ? `<div class="rn-row"><span>${esc(t(known.length ? "rn_own_deaf" : "rn_own_blind"))}</span>${this.b(`unload:${e.model}`, "rn_ts_remove")}${this.b(`sure:${e.model}`, "rn_back", "rn-plain")}</div>` : ""}${this.why === `room:${e.model}` ? this.note("rn_own_room") : ""}</li>`;
+      return `<li>${known.length ? `<strong dir="auto">${esc(known.join(" · "))}</strong>` : ""}<span>${esc(size(e.busy || e.state === "coming" || e.state === "newer" ? e.left : e.size))}</span><div class="rn-row">${how}</div>${sure ? `<div class="rn-row"><span>${esc(t(known.length ? "rn_own_deaf" : e.model === RIAN_NEAR.id ? "rn_own_near_no" : "rn_own_blind"))}</span>${this.b(`unload:${e.model}`, "rn_ts_remove")}${this.b(`sure:${e.model}`, "rn_back", "rn-plain")}</div>` : ""}${this.why === `room:${e.model}` ? this.note("rn_own_room") : ""}</li>`;
     };
-    // a model without languages is the second reader of photographed bills
-    return [["rn_own_ear", list.filter((e) => e.languages.length)] as const, ["rn_own_eye", list.filter((e) => !e.languages.length)] as const].map(([head, some]) => (some.length ? `<section class="rn-card"><h3>${esc(t(head))}</h3><p class="rn-dim">${esc(t("rn_own_ear_l"))}</p><ul class="rn-figs" data-order="fixed" data-why="time_size">${some.map(row).join("")}</ul></section>` : "")).join("");
+    // a model without languages is the finder of ready answers by meaning or the second reader of photographed bills
+    return [["rn_own_ear", list.filter((e) => e.languages.length)] as const, ["rn_own_near", list.filter((e) => e.model === RIAN_NEAR.id)] as const, ["rn_own_eye", list.filter((e) => !e.languages.length && e.model !== RIAN_NEAR.id)] as const].map(([head, some]) => (some.length ? `<section class="rn-card"><h3>${esc(t(head))}</h3><p class="rn-dim">${esc(t("rn_own_ear_l"))}</p><ul class="rn-figs" data-order="fixed" data-why="time_size">${some.map(row).join("")}</ul></section>` : "")).join("");
   }
   /** used and limit: the plan's own words for how many computers it holds ("2 of 3 used"), empty without a limit. */
   html(counted: string): string {
@@ -89,7 +90,7 @@ export class RnOwnView {
 export class RnOwnSample implements RnOwnPlace {
   private n = 2; private on = true; private times: readonly [string, string] | null = ["19:00", "07:00"]; private readonly got = new Set<string>(); private readonly devices: { key: string; name: string; people: readonly string[] }[]; private readonly computers: { key: string; name: string }[] = [];
   constructor(private readonly limit: () => number | null, first: string, people: readonly string[]) { this.devices = [{ key: "d1", name: first, people }]; }
-  state(): RnOwnState { return { on: this.on, weak: false, used: (this.on ? 1 : 0) + this.computers.length, devices: this.devices, computers: this.computers, hours: this.times, speech: [[RIAN_SPEECH.first.id, RIAN_SPEECH.open, RIAN_SPEECH.first.megabytes] as const, [RIAN_EYE.id, [], RIAN_EYE.megabytes] as const].map(([model, languages, mb]) => ({ model, languages, size: mb * 1e6, left: this.got.has(model) ? 0 : mb * 1e6, state: this.got.has(model) ? "ready" as const : "none" as const, busy: false })) }; }
+  state(): RnOwnState { return { on: this.on, weak: false, used: (this.on ? 1 : 0) + this.computers.length, devices: this.devices, computers: this.computers, hours: this.times, speech: [[RIAN_SPEECH.first.id, RIAN_SPEECH.open, RIAN_SPEECH.first.megabytes] as const, [RIAN_EYE.id, [], RIAN_EYE.megabytes] as const, [RIAN_NEAR.id, [], RIAN_NEAR.megabytes] as const].map(([model, languages, mb]) => ({ model, languages, size: mb * 1e6, left: this.got.has(model) ? 0 : mb * 1e6, state: this.got.has(model) ? "ready" as const : "none" as const, busy: false })) }; }
   ear(model: string, what: "get" | "stop" | "remove"): boolean { if (what === "get") this.got.add(model); else this.got.delete(model); return true; }
   private room(): boolean { const l = this.limit(); return l === null || this.state().used < l; }
   turn(on: boolean): boolean { if (on && !this.room()) return false; this.on = on; return true; }

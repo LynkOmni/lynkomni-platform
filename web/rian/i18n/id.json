@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Tambah berkas",
   "rn_agreed": "{n} percobaan terpisah sepakat, salah satunya percobaan teliti.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Komputer ini menjalankan AI untuk perangkat Anda sendiri lewat Wi-Fi Anda, juga tanpa internet.",
   "rn_own_let": "Izinkan perangkat",
   "rn_own_name": "Nama perangkat",
+  "rn_own_near": "Bantuan yang memahami maksud Anda",
+  "rn_own_near_no": "Bantuan lalu hanya mencari kata yang Anda ketik.",
   "rn_own_none": "Belum ada.",
   "rn_own_on": "Komputer ini menjawab perangkat kami",
   "rn_own_room": "Ruang kosong di komputer ini tidak cukup.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "ፋይል ጨምር",
   "rn_agreed": "{n} የተለያዩ ሙከራዎች ተስማምተዋል፣ ከእነሱ አንዱ በጥንቃቄ የተደረገ ነው።",
@@ -180,6 +180,8 @@
   "rn_own_lead": "ይህ ኮምፒውተር AIውን በWi-Fiዎ በኩል ለራስዎ መሣሪያዎች ያንቀሳቅሳል፣ ያለ ኢንተርኔትም ጭምር።",
   "rn_own_let": "መሣሪያ ይፍቀዱ",
   "rn_own_name": "የመሣሪያው ስም",
+  "rn_own_near": "ሊሉ የፈለጉትን የሚረዳ እገዛ",
+  "rn_own_near_no": "ከዚያ እገዛው የሚፈልገው የጻፏቸውን ቃላት ብቻ ነው።",
   "rn_own_none": "እስካሁን ምንም የለም።",
   "rn_own_on": "ይህ ኮምፒውተር ለመሣሪያዎቻችን ይመልሳል",
   "rn_own_room": "በዚህ ኮምፒውተር ላይ በቂ ነፃ ቦታ የለም።",

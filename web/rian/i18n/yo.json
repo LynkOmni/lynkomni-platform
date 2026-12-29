@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Fi fáìlì kún un",
   "rn_agreed": "Ìgbìyànjú ọ̀tọ̀ọ̀tọ̀ {n} gbà, ọ̀kan nínú wọn jẹ́ ti ìṣọ́ra.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Kọ̀ǹpútà yìí ń ṣiṣẹ́ AI fún àwọn ẹ̀rọ tìrẹ nípasẹ̀ Wi-Fi rẹ, àní láìsí íńtánẹ́ẹ̀tì.",
   "rn_own_let": "Gba ẹ̀rọ kan láàyè",
   "rn_own_name": "Orúkọ ẹ̀rọ náà",
+  "rn_own_near": "Ìrànlọ́wọ́ tó lóye ohun tí o ní lọ́kàn",
+  "rn_own_near_no": "Lẹ́yìn náà ìrànlọ́wọ́ yóò máa wá àwọn ọ̀rọ̀ tí o bá tẹ̀ nìkan.",
   "rn_own_none": "Kò tíì sí.",
   "rn_own_on": "Kọ̀ǹpútà yìí ń dá àwọn ẹ̀rọ wa lóhùn",
   "rn_own_room": "Kò sí àyè tó pọ̀ tó lórí kọ̀ǹpútà yìí.",

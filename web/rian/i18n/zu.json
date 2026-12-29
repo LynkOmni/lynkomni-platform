@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Engeza ifayela",
   "rn_agreed": "Imizamo ehlukene engu-{n} iyavumelana, omunye wayo ngowokucophelela.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Le khompyutha isebenzisa i-AI yamadivayisi akho nge-Wi-Fi yakho, nangaphandle kwe-inthanethi.",
   "rn_own_let": "Vumela idivayisi",
   "rn_own_name": "Igama ledivayisi",
+  "rn_own_near": "Usizo oluqonda ukuthi usho ukuthini",
+  "rn_own_near_no": "Ngemva kwalokho usizo lufuna kuphela amagama owabhalayo.",
   "rn_own_none": "Akukabikho.",
   "rn_own_on": "Le khompyutha iphendula amadivayisi ethu",
   "rn_own_room": "Asikho isikhala esanele kule khompyutha.",

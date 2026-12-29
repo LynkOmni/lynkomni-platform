@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "添加文件",
   "rn_agreed": "{n} 次独立计算结果一致，其中一次为仔细计算。",
@@ -180,6 +180,8 @@
   "rn_own_lead": "这台电脑通过您的 Wi-Fi 为您自己的设备运行 AI，没有互联网也可以。",
   "rn_own_let": "允许一台设备",
   "rn_own_name": "设备名称",
+  "rn_own_near": "能理解您意思的帮助",
+  "rn_own_near_no": "之后帮助只会按您输入的字词查找。",
   "rn_own_none": "还没有。",
   "rn_own_on": "由这台电脑为我们的设备作答",
   "rn_own_room": "这台电脑的可用空间不足。",

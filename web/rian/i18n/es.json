@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Este ordenador ejecuta la IA para sus propios dispositivos por su Wi-Fi, también sin internet.",
   "rn_own_let": "Admitir un dispositivo",
   "rn_own_name": "Nombre del dispositivo",
+  "rn_own_near": "Ayuda que entiende lo que busca",
+  "rn_own_near_no": "La ayuda buscará entonces solo las palabras que escriba.",
   "rn_own_none": "Ninguno todavía.",
   "rn_own_on": "Este ordenador responde a nuestros dispositivos",
   "rn_own_room": "No hay suficiente espacio libre en este ordenador.",

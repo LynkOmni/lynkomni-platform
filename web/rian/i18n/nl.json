@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Deze computer draait de AI voor uw eigen apparaten via uw Wi-Fi, ook zonder internet.",
   "rn_own_let": "Een apparaat toelaten",
   "rn_own_name": "Naam van het apparaat",
+  "rn_own_near": "Hulp die begrijpt wat u bedoelt",
+  "rn_own_near_no": "De hulp zoekt dan alleen naar de woorden die u typt.",
   "rn_own_none": "Nog geen.",
   "rn_own_on": "Deze computer antwoordt onze apparaten",
   "rn_own_room": "Er is niet genoeg vrije ruimte op deze computer.",

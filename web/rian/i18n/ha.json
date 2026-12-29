@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Ƙara fayil",
   "rn_agreed": "Gwaji {n} da aka yi a ware sun yarda, ɗaya daga cikinsu na tsanaki.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Wannan kwamfuta tana gudanar da AI don na'urorinka ta Wi-Fi ɗinka, ko babu intanet.",
   "rn_own_let": "Yarda da na'ura",
   "rn_own_name": "Sunan na'urar",
+  "rn_own_near": "Taimako mai fahimtar abin da kake nufi",
+  "rn_own_near_no": "Sannan taimako zai nemi kalmomin da ka rubuta kawai.",
   "rn_own_none": "Babu tukuna.",
   "rn_own_on": "Wannan kwamfuta tana amsa wa na'urorinmu",
   "rn_own_room": "Babu isasshen sarari a wannan kwamfuta.",

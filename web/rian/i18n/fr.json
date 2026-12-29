@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Ajouter un fichier",
   "rn_agreed": "{n} essais séparés sont d'accord, dont un essai approfondi.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Cet ordinateur fait tourner l'IA pour vos propres appareils par votre Wi-Fi, même sans Internet.",
   "rn_own_let": "Admettre un appareil",
   "rn_own_name": "Nom de l'appareil",
+  "rn_own_near": "Une aide qui comprend ce que vous cherchez",
+  "rn_own_near_no": "L’aide cherche alors seulement les mots que vous avez tapés.",
   "rn_own_none": "Aucun pour l'instant.",
   "rn_own_on": "Cet ordinateur répond à nos appareils",
   "rn_own_room": "Il n’y a pas assez d’espace libre sur cet ordinateur.",

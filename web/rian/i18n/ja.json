@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "ファイルを追加",
   "rn_agreed": "{n} 回の独立した計算が一致しました。うち 1 回は念入りな計算です。",
@@ -180,6 +180,8 @@
   "rn_own_lead": "このコンピューターが、お店のWi-Fiを通じて自社の端末のためにAIを動かします。インターネットがなくても使えます。",
   "rn_own_let": "端末を許可する",
   "rn_own_name": "端末の名前",
+  "rn_own_near": "意味から探せるヘルプ",
+  "rn_own_near_no": "ヘルプは入力した言葉だけで検索するようになります。",
   "rn_own_none": "まだありません。",
   "rn_own_on": "このコンピューターが自社の端末に答える",
   "rn_own_room": "このコンピューターの空き容量が足りません。",

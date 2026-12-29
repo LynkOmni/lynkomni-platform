@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
+ "source_sha256": "d6683474dbe5a9016789fb291b90ccf19f0d7d0c2a8f46ee71bfd0b1b0988596",
  "texts": {
   "rn_add_file": "Ongeza faili",
   "rn_agreed": "Majaribio {n} tofauti yanakubaliana, moja likiwa la makini.",
@@ -180,6 +180,8 @@
   "rn_own_lead": "Kompyuta hii inaendesha AI kwa vifaa vyako kupitia Wi-Fi yako, hata bila intaneti.",
   "rn_own_let": "Ruhusu kifaa",
   "rn_own_name": "Jina la kifaa",
+  "rn_own_near": "Msaada unaoelewa unachomaanisha",
+  "rn_own_near_no": "Msaada utatafuta tu maneno unayoandika.",
   "rn_own_none": "Bado hakuna.",
   "rn_own_on": "Kompyuta hii inajibu vifaa vyetu",
   "rn_own_room": "Hakuna nafasi ya kutosha kwenye kompyuta hii.",

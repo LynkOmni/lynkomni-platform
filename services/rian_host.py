@@ -260,7 +260,7 @@ class Host:
 
     def _find(self, a, reply):
         """Which ready questions are near in meaning. Without the finder the device simply goes on with Zap's own answer."""
-        if self.meaning is None:
+        if self.meaning is None or not self.meaning.here():
             return reply(last=True, ok=False, why="no_reader")
         if not self.room.acquire(blocking=False):
             return reply(last=True, ok=False, why="busy")
