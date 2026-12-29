@@ -16,6 +16,12 @@ const mlNo = (why: string): { ok: false; why: string } => ({ ok: false, why });
 /** One insurer's answer as a clinic keeps it: with no internet the last answer shows, with its day. */
 export interface MedAnswer { state: MedCoverState; pays_bp: number; needs_yes: boolean; left_cents: number | null; day: number; insurer: string }
 
+/** The first day of the cover year in which this day lies: the member's own first day and each anniversary of it (29 February becomes
+ *  1 March); the same as cover_year in core/health_cloud.py. */
+export function medCoverYear(first: number, day: number): number {
+  const D = 86_400_000, a = new Date(first * D), d = new Date(day * D), start = (y: number): number => { const x = Date.UTC(y, a.getUTCMonth(), a.getUTCDate()) / D; return x; };   // Date.UTC turns 29 February of another year into 1 March by itself
+  const x = start(d.getUTCFullYear()); return x <= day ? x : start(d.getUTCFullYear() - 1);
+}
 export class LiveCover {
   readonly plans = new Map<string, MedPlan>();
   readonly members = new Map<string, MedMember>();
@@ -47,11 +53,12 @@ export class LiveCover {
     return day <= m.paid_to ? "covered" : day <= m.paid_to + m.grace ? "grace" : "ended";
   }
   /** The insurer's answer at the desk. What is not covered is said, never why the person came. */
-  check(insurer: string, member: string, code: string): MedAnswer {
+  /** `day`: the day of care whose cover year counts for what is left; today when it is left out. */
+  check(insurer: string, member: string, code: string, day: number = this.today()): MedAnswer {
     const s = this.state(insurer, member, code), m = this.members.get(`${insurer}/${member}`), p = m ? this.plans.get(`${insurer}/${m.plan}`)! : null, on = s === "covered" || s === "grace";
-    return { state: s, pays_bp: on && p ? p.pays_bp[code] ?? 0 : 0, needs_yes: on && !!p?.needs_yes.includes(code), left_cents: p?.limit_cents === undefined ? null : Math.max(0, p.limit_cents - this.used(insurer, member)), day: this.today(), insurer };
+    return { state: s, pays_bp: on && p ? p.pays_bp[code] ?? 0 : 0, needs_yes: on && !!p?.needs_yes.includes(code), left_cents: p?.limit_cents === undefined ? null : Math.max(0, p.limit_cents - this.used(insurer, member, m!.from, day)), day: this.today(), insurer };
   }
-  private used(insurer: string, member: string): number { let c = 0; for (const x of this.claims.values()) if (x.insurer === insurer && x.member === member && (x.state === "approved" || x.state === "part_approved" || x.state === "paid")) c += x.pays; return c; }
+  private used(insurer: string, member: string, from: number, day: number): number { const y = medCoverYear(from, day); let c = 0; for (const x of this.claims.values()) if (x.insurer === insurer && x.member === member && medCoverYear(from, x.day) === y && (x.state === "approved" || x.state === "part_approved" || x.state === "paid")) c += x.pays; return c; }
 
   /** The price before care: what each insurer says it pays, first one first, and what is left for the person. An estimate until the insurer decides. */
   price(member: readonly { insurer: string; member: string }[], code: string, cents: number): { parts: { insurer: string; cents: number; state: MedCoverState; day: number }[]; person: number; estimate: true } {
@@ -76,6 +83,9 @@ export class LiveCover {
     this.claims.set(c.id, x); this.history.push({ claim: c.id, state: "sent", by: c.place, day: this.today() });
     return { ok: true, claim: x, again: false };
   }
+  /** A plan or a member exactly as the cloud has it; the person of the insurer who wrote it was checked there. */
+  adoptPlan(p: MedPlan): void { this.plans.set(`${p.insurer}/${p.id}`, p); }
+  adoptMember(m: MedMember): void { this.members.set(`${m.insurer}/${m.member}`, m); (this.byInsurer.get(m.insurer) ?? this.byInsurer.set(m.insurer, new Set()).get(m.insurer)!).add(m.member); }
   /** The claim exactly as the cloud has it, with its days; what stood here before is replaced. */
   adopt(c: MedClaim, days: readonly { state: MedClaimState; by: string; day: number }[]): void { this.claims.set(c.id, { ...c, missing: [...c.missing] }); const rest = this.history.filter((h) => h.claim !== c.id); this.history.splice(0, this.history.length, ...rest, ...days.map((d) => ({ claim: c.id, ...d }))); }
   /** The days of one claim, as they were written. */

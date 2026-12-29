@@ -27,6 +27,7 @@ import { medMinuteDraw } from "../../../ts/src/medalert.js";
 import { LiveCoverDesk } from "../../../ts/src/medcover.js";
 import type { MedAsk, MedCoverRole, MedFlag } from "../../../ts/src/medcover.js";
 import { LiveMedPost, MedCoverPost } from "../../../ts/src/medpost.js";
+import { MedCoverBook, MedSandBook } from "../../../ts/src/medbook.js";
 import { MedPostView, MedSandPost } from "../../../ts/src/medpostview.js";
 import type { MedClaim } from "../../../ts/src/medlink.js";
 
@@ -57,7 +58,7 @@ const hidden = (): boolean => GATE.limited;               // the quiet duress vi
 // ---- the real engine, with sample members; the insurer's own plan, rule and grace days
 const today = (): number => Math.floor(Date.now() / 86_400_000), GRACE = 15, QUICK = 6_000;
 const NAMES: Record<string, string> = { "M-1041": "Alma", "M-1042": "Omar", "M-1043": "Lina", "M-1044": "Jean", "M-1045": "Bea", "M-1046": "Sam", "M-1047": "Noor" };
-let D: LiveCoverDesk, CLOUD: MedSandPost, POST: LiveMedPost, DESK: MedCoverPost, sent = 0;
+let D: LiveCoverDesk, CLOUD: MedSandPost, POST: LiveMedPost, DESK: MedCoverPost, BOOK: MedCoverBook, sent = 0;
 /** Sample tasks, as the automations of the cloud would write them. */
 let TASKS = new MedSandTasks(() => null);
 function taskSeed(): void {
@@ -66,7 +67,7 @@ function taskSeed(): void {
   TODO.use(new LiveMedTodo(TASKS, () => S.online));
 }
 /** The desk works on the cloud's letters (ts/src/medpost.ts); in this demo a stand-in keeps them. */
-function link(): void { CLOUD = new MedSandPost(() => S.online, () => Math.floor(Date.now() / 1000)); CLOUD.fromCover(D, INS); const door = CLOUD.door(INS); POST = new LiveMedPost(INS, door, (by) => TEAM.find((x) => x.id === by)?.role ?? "", () => S.online, CLOUD.kept(INS, ["claims", "senior", "members", "payments"])); DESK = new MedCoverPost(D, POST, door); DESK.sync(); }
+function link(): void { CLOUD = new MedSandPost(() => S.online, () => Math.floor(Date.now() / 1000)); CLOUD.fromCover(D, INS); const door = CLOUD.door(INS); POST = new LiveMedPost(INS, door, (by) => TEAM.find((x) => x.id === by)?.role ?? "", () => S.online, CLOUD.kept(INS, ["claims", "senior", "members", "payments"])); DESK = new MedCoverPost(D, POST, door); DESK.sync(); const book = new MedSandBook(() => S.online, D); BOOK = new MedCoverBook(D, INS, book, () => S.online, book.start(INS)); }
 function seed(): void {
   let back = 0; const n = today(); sent = 0; S.told = [];
   D = new LiveCoverDesk(TEAM.map((x) => ({ id: x.id, insurer: INS, role: x.role })), () => today() - back);
@@ -102,6 +103,10 @@ const PO = new MedPostView({ t, esc, me, open: () => GATE.open, hidden, online: 
   label: (x) => { const id = x.go.do === "answer" ? x.go.id : "", c = D.L.claims.get(id) ?? D.approvals.get(id); return [c ? `${codeWord(c.code)} · ${money(c.cents)}` : id, x.go.do === "answer" ? doneWord(x.go.to) : ""].filter(Boolean).join(": "); },
   sync: async () => { DESK.sync(); if (S.online && tabs().includes("pay")) await DESK.pays(me()); } }, () => POST);
 
+/** Plans and members go to the cloud, so that a clinic can ask whether somebody is covered today (ts/src/medbook.ts). */
+const mayBook = (): boolean => GATE.open && !hidden() && role() !== "payments";
+function bookRound(): void { if (!mayBook()) return; const u = me(); BOOK.mark(u); if (S.online) void BOOK.round(u).then((moved) => { if (moved && me() === u) medMinuteDraw($("#screen"), draw); }); }
+const bookCard = (): string => { const w = BOOK.waiting(), lost = [...new Set(BOOK.lost)]; return `${lost.length ? alertNoteHtml(t, { word: "please_check", text: `${t("cv_changed")} ${lost.map((k) => k.slice(k.indexOf("/") + 1)).join(", ")}`, how: t("cv_open_again") }) : ""}${w.length ? card("book", t("td_po_title"), list(w.map((k) => line(k.slice(k.indexOf("/") + 1), "", tag(t("td_po_waits")))), "")) : ""}`; };
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
@@ -148,7 +153,7 @@ function approvals(): string {
 }
 function members(): string {
   const all = hidden() ? [] : D.openAsks(INS), late = hidden() ? [] : D.late(INS), nm = (m: string): string => `${NAMES[m] ?? ""} · ${m}`;
-  return `<h2>${esc(t("cv_members"))}</h2>${notice()}${all.length ? `${all.map((a) => card(a.id, nm(a.member), `<p>${esc(kindWord(a.kind))}</p>${a.state === "accepted" ? (a.signed && a.paid_to !== null ? `<div class="acts">${btn(`issue:${a.id}`, t("cv_issue"), true)}</div>` : tag(t(a.signed ? "cv_wait_money" : "cv_wait_sign"))) : `${field(`n_${a.id}`, t("cv_reason"), t("cv_reason_hint"), { max: 200 })}<div class="acts">${btn(`accept:${a.id}`, t("cv_accept"), true)}${btn(`refuse:${a.id}`, t("cv_refuse"))}</div>`}`)).join("")}` : `<p class="sub">${esc(t("cv_none"))}</p>`}
+  return `<h2>${esc(t("cv_members"))}</h2>${notice()}${bookCard()}${all.length ? `${all.map((a) => card(a.id, nm(a.member), `<p>${esc(kindWord(a.kind))}</p>${a.state === "accepted" ? (a.signed && a.paid_to !== null ? `<div class="acts">${btn(`issue:${a.id}`, t("cv_issue"), true)}</div>` : tag(t(a.signed ? "cv_wait_money" : "cv_wait_sign"))) : `${field(`n_${a.id}`, t("cv_reason"), t("cv_reason_hint"), { max: 200 })}<div class="acts">${btn(`accept:${a.id}`, t("cv_accept"), true)}${btn(`refuse:${a.id}`, t("cv_refuse"))}</div>`}`)).join("")}` : `<p class="sub">${esc(t("cv_none"))}</p>`}
     ${late.length ? card("late", t("cv_ending"), list(late.map((m) => `<li class="row"><div><strong>${esc(nm(m.member))}</strong><span class="sub">${esc(t("cv_until", { day: day(m.ends) }))}</span>${m.grace ? alertTagHtml(t, "overdue", t("cv_late")) : ""}</div>${S.told.includes(m.member) ? tag(t("cv_sent")) : `<button class="secondary" data-act="remind:${esc(m.member)}">${esc(t("cv_remind"))}</button>`}</li>`), "")) : ""}`;
 }
 function pay(): string {
@@ -199,7 +204,7 @@ function act(a: string): void {
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim();
   if (k === "back") { back(); return; }
   S.msg = null;
-  if (k === "view") { S.view = v as View; S.id = ""; fresh(); }
+  if (k === "view") { S.view = v as View; S.id = ""; fresh(); BOOK.lost.length = 0; }
   else if (k === "claim") { S.view = "claim"; S.id = v; fresh(); }
   else if (k === "quick") { const r = DESK.runRule(); for (const id of r.yes) LOG.emit("claim_approved_by_rule", { ref: id }); S.msg = { level: r.yes.length ? "success" : "info", text: `${t("cv_r_approved")}: ${num(r.yes.length)}` }; }
   else if (k === "decide") { const part = v === "part_approved" ? amount("pays") : undefined; if (part === null) need("pays"); else if (go(DESK.decide(u, S.id, v as "approved", { why: f("why"), ...(part ? { pays: part } : {}) }))) { LOG.emit(`claim_${v}`, { ref: S.id }); S.view = "todo"; S.id = ""; } }
@@ -208,7 +213,8 @@ function act(a: string): void {
   else if (k === "accept") go(D.accept(u, v)); else if (k === "refuse") go(D.refuse(u, v, f(`n_${v}`)), `n_${v}`); else if (k === "issue") go(D.issue(u, v, GRACE));
   else if (k === "remind") { if (!S.told.includes(v)) { S.told = [...S.told, v]; LOG.emit("member_reminded", { ref: "T" }); } done(); }
   else if (k === "prepare") void DESK.prepare(u, v).then((r) => { if (go(r)) LOG.emit("payment_prepared", { ref: v }); draw(); }); else if (k === "release") void DESK.release(u, v).then((r) => { if (go(r)) LOG.emit("payment_released", { ref: v }); draw(); });
-  tell(); draw(); void PO.kick();
+  if (mayBook()) BOOK.mark(u);
+  tell(); draw(); void PO.kick(); bookRound();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
@@ -228,7 +234,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); PO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); PO.tick(Date.now()); if (S.ticks % 12 === 0) bookRound(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
     if (S.online && S.ticks % 12 === 0) { if (CLOUD.partner(!S.fail) && GATE.open && !hidden() && tabs().includes("pay")) void DESK.pays(me()).then(() => medMinuteDraw($("#screen"), draw)); } }, 400);   // the payment partner's answer, played here
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();

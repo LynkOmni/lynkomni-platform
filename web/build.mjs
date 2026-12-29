@@ -141,6 +141,7 @@ for (const e of EMULATORS) {
   e.modules.splice(at < 0 ? e.modules.length - 1 : at, 0, ...add);
   if (appSrc.includes("ts/src/medtodo.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/medtodo.js");   // what waits for the person signed in (MED)
   if (appSrc.includes("ts/src/medpostview.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/medpost.js", "ts/src/medpostview.js");   // the letters between a health place, its insurer and its supplier (MED)
+  if (appSrc.includes("ts/src/medbook.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/medbook.js");   // is this member covered today (MED)
   if (appSrc.includes("ts/src/medlinks.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/medlinks.js");   // what the other services tell a health place (MED)
   if (appSrc.includes("ts/src/meddevices.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/meddevices.js");   // the devices of a health place (MED)
   // EXTERNAL LINKS (owner 2026-12-08): a page that draws links leaving LynkOmni carries the one outside-link part, its QR and the

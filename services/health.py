@@ -88,6 +88,9 @@ class HealthCloud:
         create table if not exists hc_people(org text, person text, role text, starts integer, ends integer);
         create table if not exists hc_letters(kind text, id text, sender text, receiver text, state text, box blob, bh text, changed integer, primary key(kind, id, sender, receiver));
         create table if not exists hc_runs(ref text primary key, insurer text, place text, ids text, cents integer, prepared text, released text, state text);
+        create table if not exists hc_cover(insurer text, kind text, k text, box blob, n integer, primary key(insurer, kind, k));
+        create table if not exists hc_used(insurer text, k text, claim text, place text, day integer, cents integer, primary key(insurer, claim, place));
+        create table if not exists hc_asked(insurer text, k text, place text, person text, at integer);
         create table if not exists hc_count(what text primary key, n integer);
         create index if not exists hc_rows_owner on hc_rows(place, owner);
         create index if not exists hc_letters_to on hc_letters(receiver, changed);""")
@@ -784,6 +787,11 @@ class HealthCloud:
     def _write(s, kind, lid, sender, receiver, state, x, t):
         text = H.text({"body": x["body"], "history": x["history"]})
         s.db.execute("insert or replace into hc_letters values(?,?,?,?,?,?,?,?)", (kind, lid, sender, receiver, state, s._lock(f"letter/{sender}", text), _h(text), s._next("letter")))
+        if kind == "claim":                                   # what counts towards the member's yearly limit, kept beside the letter
+            s.db.execute("delete from hc_used where insurer=? and claim=? and place=?", (receiver, lid, sender))
+            if state in ("approved", "part_approved", "paid"):
+                pays = next((h["d"]["pays"] for h in reversed(x["history"]) if "pays" in h["d"]), 0)
+                s.db.execute("insert into hc_used values(?,?,?,?,?,?)", (receiver, s._member(receiver, x["body"]["member"]), lid, sender, x["body"]["day"], pays))
         s._new(sender, "letter", kind, lid, sender, receiver, state, x)
         s._say(sender, "letter_moved", kind=kind, state=state)
 
@@ -837,6 +845,73 @@ class HealthCloud:
             x = json.loads(s._open(f"letter/{a}", box))
             out.append({"n": n, "kind": kind, "id": lid, "from": a, "to": b, "state": state, "body": x["body"], "history": x["history"]})
         return {"letters": out, "at": out[-1]["n"] if out else after}
+
+    # ---- is this member covered today
+    @staticmethod
+    def _member(insurer, member):
+        return lookup_digest(f"{insurer}|{str(member).strip().upper()}")
+
+    def _cover(s, insurer, kind, k):
+        r = s.db.execute("select box from hc_cover where insurer=? and kind=? and k=?", (insurer, kind, k)).fetchone()
+        return json.loads(s._open(f"cover/{insurer}", r[0])) if r else None
+
+    def cover_put(s, insurer, plans, members, now=None):
+        """The insurer's own plans and members, as its desk has them. `was` is the version the desk knew: when another of its computers
+        changed the same one meanwhile, nothing is overwritten, and the desk is told which."""
+        t = s._t(now)
+        s._org(insurer, "insurer", t)
+        most = H.REG["cover"]["most_at_once"]
+        if len(plans) + len(members) > most:
+            raise ValueError("too_big")
+        rows = [("plan", x, H.plan_ok) for x in plans] + [("member", x, H.member_ok) for x in members]
+        if any(not isinstance(x, dict) or set(x) != {"was", "x"} or type(x["was"]) is not int or not ok(x["x"]) for _, x, ok in rows):
+            raise ValueError("not_right")
+        known = {x["x"]["id"] for x in plans}
+        if any(x["x"]["plan"] not in known and not s._cover(insurer, "plan", x["x"]["plan"]) for x in members):
+            raise ValueError("not_right")
+        kept, changed = {}, []
+        for kind, y, _ in rows:
+            x = y["x"]
+            name = x["id"] if kind == "plan" else x["member"]
+            k = name if kind == "plan" else s._member(insurer, name)
+            r = s.db.execute("select n, box from hc_cover where insurer=? and kind=? and k=?", (insurer, kind, k)).fetchone()
+            if r and json.loads(s._open(f"cover/{insurer}", r[1])) == x:
+                kept[f"{kind}/{name}"] = r[0]
+            elif (r[0] if r else 0) != y["was"]:
+                changed.append(f"{kind}/{name}")
+            else:
+                n = kept[f"{kind}/{name}"] = s._next("cover")
+                s.db.execute("insert or replace into hc_cover values(?,?,?,?,?)", (insurer, kind, k, s._lock(f"cover/{insurer}", H.text(x)), n))
+        s.db.commit()
+        return {"kept": kept, "changed": changed}
+
+    def cover_list(s, insurer, after=0, now=None):
+        """For the insurer's other computers: what changed since, a part at a time."""
+        s._org(insurer, "insurer", s._t(now))
+        r = s.db.execute("select kind, box, n from hc_cover where insurer=? and n>? order by n limit ?", (insurer, after, H.REG["cover"]["most_at_once"])).fetchall()
+        return {"rows": [{"kind": k, "n": n, "x": json.loads(s._open(f"cover/{insurer}", box))} for k, box, n in r], "at": r[-1][2] if r else after}
+
+    def cover_check(s, place, by, insurer, member, code, now=None):
+        """One member at a time, by somebody whose work it is, and the look is written down. The place learns nothing about why."""
+        t = s._t(now)
+        if s.role_at(place, by, t) not in H.CARE["can"]["cover"]:
+            raise PermissionError("role")
+        s._need(place, "insurer_link")
+        s._org(insurer, "insurer", t)
+        k, day = s._member(insurer, member), t // 86400
+        m = s._cover(insurer, "member", k)
+        s.db.execute("insert into hc_asked values(?,?,?,?,?)", (insurer, k, place, by, t))
+        s.db.execute("delete from hc_asked where at<?", (t - H.REG["cover"]["keep_looks_days"] * 86400,))
+        used = 0
+        if m and day >= m["from"]:
+            y = H.cover_year(m["from"], day)
+            used = sum(c for d, c in s.db.execute("select day, cents from hc_used where insurer=? and k=?", (insurer, k)) if d >= m["from"] and H.cover_year(m["from"], d) == y)
+        s.db.commit()
+        return H.cover_answer(insurer, m, s._cover(insurer, "plan", m["plan"]) if m else None, code, day, used)
+
+    def cover_looks(s, insurer, member):
+        """Who asked about this member, for the insurer's own answer to the member."""
+        return [{"place": r[0], "by": r[1], "at": r[2]} for r in s.db.execute("select place, person, at from hc_asked where insurer=? and k=? order by at", (insurer, s._member(insurer, member)))]
 
     def recall(s, supplier, batch, item, why, now=None):
         """A letter to every place this supplier sent the batch to, from the cloud's own list of what was sent."""

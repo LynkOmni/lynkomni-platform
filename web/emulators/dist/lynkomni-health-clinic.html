@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4XRo/pf3MVH40wXDTX3yGGRJFd5Y8xiFI215gNi4RAY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wSC7nx+b2Btwn/s5e/3/5QOvDqvNhnqYUOSgQMojWLU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -11206,6 +11206,11 @@ function medTheatre(cases, day, late = {}, urgent) {
 // ---- ts/src/medlink.js
 
 const mlNo = (why) => ({ ok: false, why });
+function medCoverYear(first, day) {
+    const D = 86_400_000, a = new Date(first * D), d = new Date(day * D), start = (y) => { const x = Date.UTC(y, a.getUTCMonth(), a.getUTCDate()) / D; return x; }; // Date.UTC turns 29 February of another year into 1 March by itself
+    const x = start(d.getUTCFullYear());
+    return x <= day ? x : start(d.getUTCFullYear() - 1);
+}
 class LiveCover {
     people;
     today;
@@ -11249,12 +11254,12 @@ class LiveCover {
             return "waiting";
         return day <= m.paid_to ? "covered" : day <= m.paid_to + m.grace ? "grace" : "ended";
     }
-    check(insurer, member, code) {
+    check(insurer, member, code, day = this.today()) {
         const s = this.state(insurer, member, code), m = this.members.get(`${insurer}/${member}`), p = m ? this.plans.get(`${insurer}/${m.plan}`) : null, on = s === "covered" || s === "grace";
-        return { state: s, pays_bp: on && p ? p.pays_bp[code] ?? 0 : 0, needs_yes: on && !!p?.needs_yes.includes(code), left_cents: p?.limit_cents === undefined ? null : Math.max(0, p.limit_cents - this.used(insurer, member)), day: this.today(), insurer };
+        return { state: s, pays_bp: on && p ? p.pays_bp[code] ?? 0 : 0, needs_yes: on && !!p?.needs_yes.includes(code), left_cents: p?.limit_cents === undefined ? null : Math.max(0, p.limit_cents - this.used(insurer, member, m.from, day)), day: this.today(), insurer };
     }
-    used(insurer, member) { let c = 0; for (const x of this.claims.values())
-        if (x.insurer === insurer && x.member === member && (x.state === "approved" || x.state === "part_approved" || x.state === "paid"))
+    used(insurer, member, from, day) { const y = medCoverYear(from, day); let c = 0; for (const x of this.claims.values())
+        if (x.insurer === insurer && x.member === member && medCoverYear(from, x.day) === y && (x.state === "approved" || x.state === "part_approved" || x.state === "paid"))
             c += x.pays; return c; }
     price(member, code, cents) {
         let left = cents;
@@ -11295,6 +11300,8 @@ class LiveCover {
         this.history.push({ claim: c.id, state: "sent", by: c.place, day: this.today() });
         return { ok: true, claim: x, again: false };
     }
+    adoptPlan(p) { this.plans.set(`${p.insurer}/${p.id}`, p); }
+    adoptMember(m) { this.members.set(`${m.insurer}/${m.member}`, m); (this.byInsurer.get(m.insurer) ?? this.byInsurer.set(m.insurer, new Set()).get(m.insurer)).add(m.member); }
     adopt(c, days) { this.claims.set(c.id, { ...c, missing: [...c.missing] }); const rest = this.history.filter((h) => h.claim !== c.id); this.history.splice(0, this.history.length, ...rest, ...days.map((d) => ({ claim: c.id, ...d }))); }
     days(id) { return this.history.filter((h) => h.claim === id).map(({ state, by, day }) => ({ state, by, day })); }
     forInsurer(by, id) { const c = this.claims.get(id); if (!c || !this.insurer(by, c.insurer))
@@ -11453,7 +11460,7 @@ class LiveCoverDesk {
             out.push("not_in_plan");
         if (s !== "covered" && s !== "grace")
             out.push("not_covered_that_day");
-        const a = this.L.check(c.insurer, c.member, c.code);
+        const a = this.L.check(c.insurer, c.member, c.code, c.day);
         if (p && a.left_cents !== null && c.state !== "paid" && c.state !== "approved" && this.share(c) > a.left_cents)
             out.push("over_the_limit");
         return out;
@@ -11468,7 +11475,7 @@ class LiveCoverDesk {
             return cvNo("role");
         if (to === "approved" && this.share(c) < 1)
             return cvNo("amount");
-        const left = this.L.check(c.insurer, c.member, c.code).left_cents;
+        const left = this.L.check(c.insurer, c.member, c.code, c.day).left_cents;
         if ((to === "approved" ? this.share(c) : to === "part_approved" ? o.pays ?? 0 : 0) > (left ?? Number.MAX_SAFE_INTEGER))
             return cvNo("over_the_limit");
         const r = this.L.decide(by, id, to, o);
@@ -11492,7 +11499,7 @@ class LiveCoverDesk {
     openAppeals(insurer) { return [...this.appeals.values()].filter((a) => a.open).map((a) => ({ claim: this.L.claims.get(a.claim), why: a.why, days: this.today() - a.day })).filter((a) => a.claim.insurer === insurer).sort((a, b) => b.days - a.days); }
     settleAppeal(by, claim, to, why) { const a = this.appeals.get(claim), c = this.L.claims.get(claim); if (!a?.open || !c)
         return cvNo("unknown"); if (!this.can(by, c.insurer, "appeal"))
-        return cvNo("role"); if (to === "approved" && this.share(c) > (this.L.check(c.insurer, c.member, c.code).left_cents ?? Number.MAX_SAFE_INTEGER))
+        return cvNo("role"); if (to === "approved" && this.share(c) > (this.L.check(c.insurer, c.member, c.code, c.day).left_cents ?? Number.MAX_SAFE_INTEGER))
         return cvNo("over_the_limit"); const r = this.L.appeal(by, claim, to, why); if (r.ok) {
         a.open = false;
         this.note(`appeal_${to}`, claim, by);
@@ -13632,6 +13639,7 @@ class MedTodoView {
 }
 
 // ---- ts/src/medpost.js
+
 const mpNo = (why) => ({ ok: false, why });
 const MP_NO = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
 const mpDay = (seconds) => Math.floor(seconds / 86_400);
@@ -13788,17 +13796,18 @@ class MedCoverPost {
     }
     tried(id, f) { const l = this.P.letter("claim", id); if (!l || this.P.waits("claim", id))
         return { r: mpNo("unknown"), c: null }; const n = this.D.log.length, r = f(), c = r.ok ? structuredClone(this.D.L.claims.get(id)) : null; this.D.log.length = n; this.apply(l); return { r, c }; }
+    sameYear(a, b) { const m = this.D.L.members.get(`${b.insurer}/${b.member}`); return !m || medCoverYear(m.from, a.day) === medCoverYear(m.from, b.day); }
     promised(c) { let n = 0; for (const x of this.P.steps())
         if (x.go.do === "answer" && x.go.kind === "claim" && typeof x.go.d["pays"] === "number") {
             const o = this.D.L.claims.get(x.go.id);
-            if (o && o.id !== c.id && o.member === c.member)
+            if (o && o.id !== c.id && o.member === c.member && this.sameYear(o, c))
                 n += x.go.d["pays"];
         } return n; }
     post(by, id, to, f) {
         const { r, c } = this.tried(id, f);
         if (!r.ok || !c)
             return r;
-        const yes = to === "approved" || to === "part_approved", left = this.D.L.check(c.insurer, c.member, c.code).left_cents;
+        const yes = to === "approved" || to === "part_approved", left = this.D.L.check(c.insurer, c.member, c.code, c.day).left_cents;
         if (yes && left !== null && c.pays + this.promised(c) > left)
             return mpNo("over_the_limit");
         this.P.put(by, { do: "answer", kind: "claim", id, other: c.place, to, d: { ...(yes ? { pays: c.pays } : {}), ...(c.why ? { why: c.why } : {}) } });
@@ -14095,6 +14104,190 @@ class MedSandPost {
         for (const n of D.notices)
             this.put("recall", n.batch, D.supplier, n.place, { id: n.batch, batch: n.batch, item: n.item, why: n.why }, [["called", n.day, null, {}], ...(n.answered === null ? [] : [["kept", n.answered, null, { qty: n.kept }]])]);
     }
+}
+
+// ---- ts/src/medbook.js
+
+const planRow = (p) => ({ id: p.id, pays_bp: { ...p.pays_bp }, needs_yes: [...p.needs_yes], wait_days: { ...(p.wait_days ?? {}) }, limit_cents: p.limit_cents ?? null });
+const memberRow = (m) => ({ member: m.member, plan: m.plan, from: m.from, paid_to: m.paid_to, grace: m.grace, ended: m.ended ?? null, employer: m.employer ?? null });
+const bkText = (x) => JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
+const bkRows = (D, insurer) => { const r = new Map(); for (const p of D.L.plans.values())
+    if (p.insurer === insurer)
+        r.set(`plan/${p.id}`, planRow(p)); for (const m of D.L.members.values())
+    if (m.insurer === insurer)
+        r.set(`member/${m.member}`, memberRow(m)); return r; };
+const AT_ONCE = 400;
+class MedCoverBook {
+    D;
+    insurer;
+    door;
+    online;
+    at;
+    known;
+    wait;
+    busy = false;
+    lost = [];
+    constructor(D, insurer, door, online, kept = { at: 0, known: [], wait: [] }) {
+        this.D = D;
+        this.insurer = insurer;
+        this.door = door;
+        this.online = online;
+        this.at = kept.at;
+        this.known = new Map(kept.known);
+        this.wait = new Map(kept.wait);
+    }
+    keep() { return structuredClone({ at: this.at, known: [...this.known], wait: [...this.wait] }); }
+    rows() { return bkRows(this.D, this.insurer); }
+    mark(by) { for (const [k, x] of this.rows())
+        if (this.known.get(k)?.text !== bkText(x)) {
+            if (!this.wait.has(k))
+                this.wait.set(k, by);
+        }
+        else
+            this.wait.delete(k); return this.wait.size; }
+    waiting() { return [...this.wait.keys()]; }
+    adopt(kind, x) {
+        if (kind === "plan") {
+            const p = x;
+            this.D.L.adoptPlan({ insurer: this.insurer, id: p.id, pays_bp: { ...p.pays_bp }, needs_yes: [...p.needs_yes], ...(Object.keys(p.wait_days).length ? { wait_days: { ...p.wait_days } } : {}), ...(p.limit_cents === null ? {} : { limit_cents: p.limit_cents }) });
+        }
+        else {
+            const m = x;
+            this.D.L.adoptMember({ insurer: this.insurer, member: m.member, plan: m.plan, from: m.from, paid_to: m.paid_to, grace: m.grace, ...(m.ended === null ? {} : { ended: m.ended }), ...(m.employer === null ? {} : { employer: m.employer }) });
+        }
+    }
+    async round(by) {
+        if (this.busy || !this.online())
+            return false;
+        this.busy = true;
+        let moved = false;
+        try {
+            for (const who of new Set(this.wait.values())) {
+                const all = this.rows(), mine = [...this.wait].filter(([, b]) => b === who).map(([k]) => k).sort((a, b) => Number(b.startsWith("plan/")) - Number(a.startsWith("plan/"))).slice(0, AT_ONCE), sent = new Map(mine.map((k) => [k, all.get(k)]));
+                const part = (kind) => mine.filter((k) => k.startsWith(kind)).map((k) => ({ was: this.known.get(k)?.n ?? 0, x: sent.get(k) }));
+                try {
+                    const r = await this.door.coverPut(who, part("plan/"), part("member/"));
+                    moved = true;
+                    for (const [k, n] of Object.entries(r.kept)) {
+                        this.known.set(k, { n, text: bkText(sent.get(k)) });
+                        this.wait.delete(k);
+                    }
+                    for (const k of r.changed) {
+                        this.wait.delete(k);
+                        this.lost.push(k);
+                        this.at = 0;
+                    }
+                }
+                catch (e) {
+                    if (!MP_NO.has(e instanceof Error ? e.message : ""))
+                        return moved;
+                    for (const k of mine) {
+                        this.wait.delete(k);
+                        this.lost.push(k);
+                    }
+                    this.at = 0;
+                    moved = true;
+                } // the cloud's own no: its version comes back
+            }
+            for (;;) {
+                const r = await this.door.coverList(by, this.at);
+                for (const y of r.rows) {
+                    const k = `${y.kind}/${y.kind === "plan" ? y.x.id : y.x.member}`;
+                    if (this.wait.has(k))
+                        continue;
+                    this.known.set(k, { n: y.n, text: bkText(y.x) });
+                    const now = this.rows().get(k);
+                    if (!now || bkText(now) !== bkText(y.x)) {
+                        this.adopt(y.kind, y.x);
+                        moved = true;
+                    }
+                }
+                if (!r.rows.length || r.at === this.at)
+                    break;
+                this.at = r.at;
+            }
+        }
+        catch { /* the next round */ }
+        finally {
+            this.busy = false;
+        }
+        return moved;
+    }
+}
+class MedCoverAsk {
+    door;
+    online;
+    now;
+    kept;
+    fresh = new Map();
+    no = new Map();
+    constructor(door, online, now, kept = []) {
+        this.door = door;
+        this.online = online;
+        this.now = now;
+        this.kept = new Map(kept);
+    }
+    key(insurer, member, code) { return `${insurer}/${member}/${code}`; }
+    async ask(by, insurer, member, code) {
+        const k = this.key(insurer, member, code);
+        if (!this.online() || this.isFresh(k))
+            return false;
+        const was = JSON.stringify([this.kept.get(k), this.no.get(k)]);
+        try {
+            this.kept.set(k, await this.door.coverCheck(by, insurer, member, code));
+            this.fresh.set(k, this.now());
+            this.no.delete(k);
+        }
+        catch (e) {
+            const w = e instanceof Error ? e.message : "";
+            if (w === "wait" || MP_NO.has(w)) {
+                this.no.set(k, w);
+                this.fresh.set(k, this.now());
+            }
+        }
+        return was !== JSON.stringify([this.kept.get(k), this.no.get(k)]);
+    }
+    isFresh(k) { return this.now() - (this.fresh.get(k) ?? -Infinity) < 300; }
+    check(insurer, member, code) { const k = this.key(insurer, member, code); return { answer: this.kept.get(k) ?? null, fresh: this.online() && this.isFresh(k) && !this.no.has(k), why: this.no.get(k) ?? null }; }
+    stale(insurer, member) { for (const k of this.fresh.keys())
+        if (k.startsWith(`${insurer}/${member}/`))
+            this.fresh.delete(k); }
+    price(insurer, member, code, cents) { const a = this.check(insurer, member, code).answer; if (!a)
+        return null; const c = Math.min(Math.floor((cents * a.pays_bp) / 10_000), a.left_cents ?? cents); return { insurer: c, person: cents - c }; }
+}
+class MedSandBook {
+    online;
+    cover;
+    m = new Map();
+    n = 0;
+    constructor(online, cover) {
+        this.online = online;
+        this.cover = cover;
+    }
+    start(insurer) { for (const [k, x] of bkRows(this.cover, insurer))
+        this.m.set(k, { kind: "id" in x ? "plan" : "member", n: ++this.n, x: structuredClone(x) }); return { at: this.n, known: [...this.m].map(([k, y]) => [k, { n: y.n, text: bkText(y.x) }]), wait: [] }; }
+    async coverPut(_by, plans, members) {
+        if (!this.online())
+            throw new Error("offline");
+        const kept = {}, changed = [];
+        for (const [kind, l] of [["plan", plans], ["member", members]])
+            for (const y of l) {
+                const k = `${kind}/${"id" in y.x ? y.x.id : y.x.member}`, o = this.m.get(k);
+                if (o && bkText(o.x) === bkText(y.x))
+                    kept[k] = o.n;
+                else if ((o?.n ?? 0) !== y.was)
+                    changed.push(k);
+                else {
+                    this.m.set(k, { kind, n: ++this.n, x: structuredClone(y.x) });
+                    kept[k] = this.n;
+                }
+            }
+        return { kept, changed };
+    }
+    async coverList(_by, after) { if (!this.online())
+        throw new Error("offline"); const rows = [...this.m.values()].filter((y) => y.n > after).sort((a, b) => a.n - b.n); return { rows: structuredClone(rows), at: rows.at(-1)?.n ?? after }; }
+    async coverCheck(_by, insurer, member, code) { if (!this.online())
+        throw new Error("offline"); return this.cover.L.check(insurer, member, code); }
 }
 
 // ---- ts/src/medlinks.js
@@ -14460,6 +14653,7 @@ class MedJoinView {
 
 
 
+
 const S = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "waiting", p: "", f: {}, sure: false, msg: null, ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang);
 const t = W.t;
@@ -14540,7 +14734,7 @@ function seed() {
     KIOSK.help("fr");
     const d0 = coverDay(), cover = (p, member) => { M.put("rosa", p, "cover_link", { insurer: "sample", member }); };
     DESK = new LiveCoverDesk([{ id: "Ines", insurer: "sample", role: "senior" }], coverDay);
-    COV = new LiveCoverPlace(DESK, "north", () => S.online);
+    COV = new MedCoverAsk(new MedSandBook(() => S.online, DESK), () => S.online, () => Date.now() / 1000);
     DESK.plan("Ines", { insurer: "sample", id: "std", pays_bp: { C1: 8_000, S1: 9_000 }, needs_yes: ["S1"], limit_cents: 150_000 });
     for (const [m, to] of [["M-1041", 200], ["M-1042", 90], ["M-1043", -4]])
         DESK.L.issue("Ines", { insurer: "sample", member: m, plan: "std", from: d0 - 300, paid_to: d0 + to, grace: 15 });
@@ -14566,11 +14760,13 @@ function seed() {
     cloudSeed(omar, alma);
     taskSeed(omar, alma, lina);
 }
-async function insurerSays() { const I = INSURER; await I.P.round("Ines"); I.sync(); const n = I.runRule().yes.length, q = DESK.waitingApprovals("sample").filter((x) => !I.P.waits("approval", x.id)); for (const x of q)
+async function insurerSays() { const was = DESK.log.length; const I = INSURER; await I.P.round("Ines"); I.sync(); const n = I.runRule().yes.length, q = DESK.waitingApprovals("sample").filter((x) => !I.P.waits("approval", x.id)); for (const x of q)
     I.answerApproval("Ines", x.id, true); if (n || q.length) {
     await I.P.round("Ines");
     I.sync();
-} }
+} if (DESK.log.length !== was || n)
+    for (const m of DESK.L.members.values())
+        COV.stale(m.insurer, m.member); }
 const memberOf = (x) => x.go.do === "send" ? String(x.go.body["member"] ?? "") : x.go.do === "answer" ? String(POST.letter(x.go.kind, x.go.id)?.body["member"] ?? "") : "";
 const PO = new MedPostView({ t, esc, me: () => me(), open: () => GATE.open, hidden: () => hidden(), online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who: (id) => who(id), leads: () => M.can(me(), "bill"),
     label: (x) => { const b = x.go.do === "send" ? x.go.body : x.go.do === "answer" ? POST.letter(x.go.kind, x.go.id)?.body ?? {} : {}; return `${C.money(Number(b["cents"] ?? 0))} · ${x.go.do !== "recall" && x.go.kind === "approval" ? t("hc_cv_scan") : t("hc_cover")}`; },
@@ -14827,10 +15023,10 @@ function coverCard(p) {
     const l = coverOf(p);
     if (!l)
         return card("cover", t("hc_cover"), `<div class="inline">${field("member", t("hc_cv_number"), "M-1041", { max: 20 })}${btn("cv_link", t("hc_add"))}</div>`);
-    const { answer: a, fresh } = COV.check(l.insurer, l.member, "C1"), price = COV.price(l.insurer, l.member, "C1", VISIT), scan = `Q-${l.member}`, q = POST.letter("approval", scan, l.insurer), claims = POST.letters("claim").filter((c) => c.to === l.insurer && c.body["member"] === l.member), pays = M.can(me(), "bill");
+    const { answer: a, fresh, why: noAnswer } = COV.check(l.insurer, l.member, "C1"), price = COV.price(l.insurer, l.member, "C1", VISIT), scan = `Q-${l.member}`, q = POST.letter("approval", scan, l.insurer), claims = POST.letters("claim").filter((c) => c.to === l.insurer && c.body["member"] === l.member), pays = M.can(me(), "bill");
     const bill = M.of(p, "bill").some((b) => { const id = claimId(b.id); return !POST.letter("claim", id) && !POST.waits("claim", id); }), on = a && (a.state === "covered" || a.state === "grace"), free = (state) => claims.find((c) => c.state === state && !POST.waits("claim", c.id));
     const row = (c) => { const h = c.history.at(-1), said = [...c.history].reverse().find((x) => typeof x.d["pays"] === "number"), why = h.by && typeof h.d["why"] === "string" ? `${h.by}: ${h.d["why"]}` : ""; return line(`${C.money(Number(c.body["cents"]))} · ${cvDay(Number(c.body["day"]))}`, why || (said ? C.money(Number(said.d["pays"])) : ""), `<span class="tag">${esc(c.state === "appealed" ? t("hc_cv_again") : claimWord(c.state))}</span>`); };
-    return `${card("cover", t("hc_cover"), `<p><strong>${esc(`${t("hc_cv_insurer")} · ${l.member}`)}</strong> ${a ? `<span class="tag">${esc(coverWord(a.state))}</span>` : ""}</p>${a ? (fresh ? "" : `<p class="sub">${esc(t("hc_cv_old", { day: cvDay(a.day) }))}</p>`) : `<p class="sub">${esc(t("hc_cv_waits"))}</p>`}
+    return `${card("cover", t("hc_cover"), `<p><strong>${esc(`${t("hc_cv_insurer")} · ${l.member}`)}</strong> ${a ? `<span class="tag">${esc(coverWord(a.state))}</span>` : ""}</p>${noAnswer ? `<p class="sub" role="status">${esc(t(noAnswer === "wait" ? "fd_wait_retry" : "td_po_refused"))}</p>` : a ? (fresh || S.online ? "" : `<p class="sub">${esc(t("hc_cv_old", { day: cvDay(a.day) }))}</p>`) : S.online ? "" : `<p class="sub">${esc(t("hc_cv_waits"))}</p>`}
     ${price && on ? `<p>${esc(t("hc_cv_about", { a: C.money(price.insurer), b: C.money(price.person) }))}</p><p class="sub">${esc(t("hc_cv_decides"))}</p>` : ""}
     ${claims.length ? list(claims.map(row), "") : ""}
     ${pays && free("asked") ? `<div class="inline">${field("cv_answer", t("hc_cv_asked"), t("hc_cv_right_hint"), { max: 200 })}${btn("cv_mend", t("hc_cv_send"))}</div>` : ""}
@@ -14945,8 +15141,16 @@ function draw() {
     else
         TRAIL?.seen();
 }
+function askCover() {
+    if (S.view !== "patient" || !GATE.open || hidden() || !S.online || !M.can(me(), "cover") || !M.allows("insurer_link"))
+        return;
+    const l = coverOf(S.p), u = me(), p = S.p;
+    if (l)
+        void COV.ask(u, l.insurer, l.member, "C1").then((moved) => { if (moved && me() === u && S.p === p && S.view === "patient")
+            medMinuteDraw($("#screen"), draw); });
+}
 function look() { SHOWN = {}; if (S.view !== "patient" || !GATE.open || hidden())
-    return; const v = M.view(me(), S.p); if (v.ok)
+    return; askCover(); const v = M.view(me(), S.p); if (v.ok)
     SHOWN = v.parts; tell(); }
 const refresh = () => { const v = S.view === "patient" ? SHOWN : null; if (v?.notes)
     v.notes = M.of(S.p, "note").filter((o) => !o.d.topic).map((o) => String(o.d.text)); };
@@ -15126,6 +15330,7 @@ function act(a) {
         else {
             M.put(u, p, "cover_link", { insurer: "sample", member: m });
             done("member");
+            askCover();
         }
     }
     else if (k === "cv_claim") {
@@ -15397,7 +15602,7 @@ function act(a) {
 function panel() {
     $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "waits_to_go", "not_accepted", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
+    stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "insurer_asks", "waits_to_go", "not_accepted", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
         MEDJOIN.on = false;
         if (k === "new_device") {
             GATE.lockNow();
@@ -15512,6 +15717,14 @@ function panel() {
                 look();
                 void PO.kick();
             }
+            if (k === "insurer_asks") {
+                S.view = "patient";
+                S.p = omar;
+                const d = coverDay();
+                LETTERS.put("claim", "K-2", "north", "sample", { id: "K-2", member: "M-1042", code: "C1", day: d - 4, cents: VISIT }, [["sent", d - 3, null, {}], ["asked", d - 1, "Ines", { why: t("hc_cv_why") }]]);
+                look();
+                void PO.kick();
+            }
             if (k === "cover" || k === "cover_no") {
                 S.view = "patient";
                 S.p = k === "cover" ? alma : omar;
@@ -15570,7 +15783,8 @@ function main() {
         panel(); if (c.dataset["ctl"] === "turn")
         turnNow(); draw(); });
     window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); MEDDEVS.tick(Date.now(), tabs().includes("devices")); if (S.ticks % 15 === 0)
-        void insurerSays(); PO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0)
+        void insurerSays(); PO.tick(Date.now()); if (S.ticks % 12 === 0)
+        askCover(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0)
         el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) {
         CDESK.clear();
         draw();

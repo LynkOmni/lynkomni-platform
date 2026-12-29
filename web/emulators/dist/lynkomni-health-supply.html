@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AY3d243Sv/x0UMZ7OI8iG69I3fc50cNAEy/onuLF6oU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-28RzVhhJ3yziJwF1vg97lxLga9zIkrFr1KfVv+5y+7A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply Desk on LynkTab</title>
 <meta name="description" content="Interactive emulator of a medicine supplier's own desk: orders from clinics, packing, stock, what arrived and recalls.">
@@ -10789,6 +10789,11 @@ function medDraft(facts, heard) {
 // ---- ts/src/medlink.js
 
 const mlNo = (why) => ({ ok: false, why });
+function medCoverYear(first, day) {
+    const D = 86_400_000, a = new Date(first * D), d = new Date(day * D), start = (y) => { const x = Date.UTC(y, a.getUTCMonth(), a.getUTCDate()) / D; return x; }; // Date.UTC turns 29 February of another year into 1 March by itself
+    const x = start(d.getUTCFullYear());
+    return x <= day ? x : start(d.getUTCFullYear() - 1);
+}
 class LiveCover {
     people;
     today;
@@ -10832,12 +10837,12 @@ class LiveCover {
             return "waiting";
         return day <= m.paid_to ? "covered" : day <= m.paid_to + m.grace ? "grace" : "ended";
     }
-    check(insurer, member, code) {
+    check(insurer, member, code, day = this.today()) {
         const s = this.state(insurer, member, code), m = this.members.get(`${insurer}/${member}`), p = m ? this.plans.get(`${insurer}/${m.plan}`) : null, on = s === "covered" || s === "grace";
-        return { state: s, pays_bp: on && p ? p.pays_bp[code] ?? 0 : 0, needs_yes: on && !!p?.needs_yes.includes(code), left_cents: p?.limit_cents === undefined ? null : Math.max(0, p.limit_cents - this.used(insurer, member)), day: this.today(), insurer };
+        return { state: s, pays_bp: on && p ? p.pays_bp[code] ?? 0 : 0, needs_yes: on && !!p?.needs_yes.includes(code), left_cents: p?.limit_cents === undefined ? null : Math.max(0, p.limit_cents - this.used(insurer, member, m.from, day)), day: this.today(), insurer };
     }
-    used(insurer, member) { let c = 0; for (const x of this.claims.values())
-        if (x.insurer === insurer && x.member === member && (x.state === "approved" || x.state === "part_approved" || x.state === "paid"))
+    used(insurer, member, from, day) { const y = medCoverYear(from, day); let c = 0; for (const x of this.claims.values())
+        if (x.insurer === insurer && x.member === member && medCoverYear(from, x.day) === y && (x.state === "approved" || x.state === "part_approved" || x.state === "paid"))
             c += x.pays; return c; }
     price(member, code, cents) {
         let left = cents;
@@ -10878,6 +10883,8 @@ class LiveCover {
         this.history.push({ claim: c.id, state: "sent", by: c.place, day: this.today() });
         return { ok: true, claim: x, again: false };
     }
+    adoptPlan(p) { this.plans.set(`${p.insurer}/${p.id}`, p); }
+    adoptMember(m) { this.members.set(`${m.insurer}/${m.member}`, m); (this.byInsurer.get(m.insurer) ?? this.byInsurer.set(m.insurer, new Set()).get(m.insurer)).add(m.member); }
     adopt(c, days) { this.claims.set(c.id, { ...c, missing: [...c.missing] }); const rest = this.history.filter((h) => h.claim !== c.id); this.history.splice(0, this.history.length, ...rest, ...days.map((d) => ({ claim: c.id, ...d }))); }
     days(id) { return this.history.filter((h) => h.claim === id).map(({ state, by, day }) => ({ state, by, day })); }
     forInsurer(by, id) { const c = this.claims.get(id); if (!c || !this.insurer(by, c.insurer))
@@ -12025,6 +12032,7 @@ function wireBrowserBar(doc, ways) {
 }
 
 // ---- ts/src/medpost.js
+
 const mpNo = (why) => ({ ok: false, why });
 const MP_NO = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
 const mpDay = (seconds) => Math.floor(seconds / 86_400);
@@ -12181,17 +12189,18 @@ class MedCoverPost {
     }
     tried(id, f) { const l = this.P.letter("claim", id); if (!l || this.P.waits("claim", id))
         return { r: mpNo("unknown"), c: null }; const n = this.D.log.length, r = f(), c = r.ok ? structuredClone(this.D.L.claims.get(id)) : null; this.D.log.length = n; this.apply(l); return { r, c }; }
+    sameYear(a, b) { const m = this.D.L.members.get(`${b.insurer}/${b.member}`); return !m || medCoverYear(m.from, a.day) === medCoverYear(m.from, b.day); }
     promised(c) { let n = 0; for (const x of this.P.steps())
         if (x.go.do === "answer" && x.go.kind === "claim" && typeof x.go.d["pays"] === "number") {
             const o = this.D.L.claims.get(x.go.id);
-            if (o && o.id !== c.id && o.member === c.member)
+            if (o && o.id !== c.id && o.member === c.member && this.sameYear(o, c))
                 n += x.go.d["pays"];
         } return n; }
     post(by, id, to, f) {
         const { r, c } = this.tried(id, f);
         if (!r.ok || !c)
             return r;
-        const yes = to === "approved" || to === "part_approved", left = this.D.L.check(c.insurer, c.member, c.code).left_cents;
+        const yes = to === "approved" || to === "part_approved", left = this.D.L.check(c.insurer, c.member, c.code, c.day).left_cents;
         if (yes && left !== null && c.pays + this.promised(c) > left)
             return mpNo("over_the_limit");
         this.P.put(by, { do: "answer", kind: "claim", id, other: c.place, to, d: { ...(yes ? { pays: c.pays } : {}), ...(c.why ? { why: c.why } : {}) } });

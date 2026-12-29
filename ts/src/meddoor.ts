@@ -2,6 +2,7 @@
  *  place of the stand-ins of medcloud.ts, medtodo.ts and medlinks.ts on a real device. The device's own key signs every request over its
  *  address, its time, a number used once and the fingerprint of its body; the private half never leaves the device. A session that ended
  *  is opened again by itself, and a device whose clock is wrong takes the cloud's time for its signatures. */
+import type { MedAnswer } from "./medlink.js";
 import type { MedOp } from "./medcare.js";
 import type { MedAside, MedCardFacts, MedDeskDoor, MedElsewhere, MedNamesDoor } from "./medcloud.js";
 import type { MedDevice, MedDevicesDoor } from "./meddevices.js";
@@ -61,6 +62,9 @@ abstract class MedDoorBase {
   }
 }
 
+/** A plan and a member as the cloud keeps them (catalog/health-cloud.v1.json cover): numbers and days, never a name. */
+export interface MedCoverPlanRow { id: string; pays_bp: Record<string, number>; needs_yes: string[]; wait_days: Record<string, number>; limit_cents: number | null }
+export interface MedCoverMemberRow { member: string; plan: string; from: number; paid_to: number; grace: number; ended: number | null; employer: string | null }
 /** A letter between a place and its insurer or supplier, as it stands now. */
 export interface MedLetter { n: number; kind: "claim" | "approval" | "supply" | "recall"; id: string; from: string; to: string; state: string; body: Record<string, unknown>; history: { state: string; at: number; by: string | null; d: Record<string, unknown> }[] }
 /** A tablet or computer of a health place, an insurer or a supplier. */
@@ -75,6 +79,10 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
   recall(by: string, batch: string, item: string, why: string) { return this.ask<string[]>("recall", { by, batch, item, why }); }
   payPrepare(by: string, place: string) { return this.ask<{ ref: string; claims: string[]; cents: number }>("pay_prepare", { by, place }); }
   async payRelease(by: string, ref: string): Promise<void> { await this.ask("pay_release", { by, ref }); }
+  /** The insurer's plans and members; what another of its computers changed meanwhile comes back in `changed`, and is not overwritten. */
+  coverPut(by: string, plans: readonly { was: number; x: MedCoverPlanRow }[], members: readonly { was: number; x: MedCoverMemberRow }[]) { return this.ask<{ kept: Record<string, number>; changed: string[] }>("cover_put", { by, plans, members }); }
+  coverList(by: string, after: number) { return this.ask<{ rows: ({ kind: "plan"; n: number; x: MedCoverPlanRow } | { kind: "member"; n: number; x: MedCoverMemberRow })[]; at: number }>("cover_list", { by, after }); }
+  coverCheck(by: string, insurer: string, member: string, code: string) { return this.ask<MedAnswer>("cover_check", { by, insurer, member, code }); }
   payRuns(by: string) { return this.ask<{ ref: string; place: string; claims: string[]; cents: number; by: string; released: string | null; state: "prepared" | "released" | "paid" | "failed" }[]>("pay_runs", { by }); }
   /** role "" ends that person's work here. */
   async personSet(by: string, person: string, role: string): Promise<void> { await this.ask("person_set", { by, person, role }); }

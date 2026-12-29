@@ -6,6 +6,7 @@
 import type { MedR } from "./medcare.js";
 import type { LiveCoverDesk } from "./medcover.js";
 import type { MedDoor, MedLetter } from "./meddoor.js";
+import { medCoverYear } from "./medlink.js";
 import type { MedClaim, MedClaimState } from "./medlink.js";
 import type { LiveSupplyDesk, MedArrivalAnswer, MedArrivalCount, MedSupplyLine, MedSupplySent } from "./medsupply.js";
 
@@ -16,7 +17,7 @@ export interface MedStep { key: string; by: string; go: Go; fail: string | null 
 export interface MedPostKept { letters: MedLetter[]; out: MedStep[]; at: Record<string, number> }
 const mpNo = (why: string): { ok: false; why: string } => ({ ok: false, why });
 /** The cloud's own no. Anything else (no internet, a session that ended, too many at once) is tried again later; a failure of ours holds back only its own letter. */
-const MP_NO = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
+export const MP_NO: ReadonlySet<string> = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
 const mpDay = (seconds: number): number => Math.floor(seconds / 86_400);
 const mpLast = (l: MedLetter): MedLetter["history"][number] => l.history[l.history.length - 1]!;
 const mpKey = (kind: Kind, id: string, other: string): string => `${kind}|${id}|${other}`;
@@ -105,9 +106,10 @@ export class MedCoverPost {
   /** The desk's own engine tries the step with all its rules; what it wrote is taken back, and the step waits for the cloud. */
   private tried(id: string, f: () => MedR): { r: MedR; c: MedClaim | null } { const l = this.P.letter("claim", id); if (!l || this.P.waits("claim", id)) return { r: mpNo("unknown"), c: null }; const n = this.D.log.length, r = f(), c = r.ok ? structuredClone(this.D.L.claims.get(id)!) : null; this.D.log.length = n; this.apply(l); return { r, c }; }
   /** What waits here for the same member counts as given, so a limit is never passed by two answers that have not gone yet. */
-  private promised(c: MedClaim): number { let n = 0; for (const x of this.P.steps()) if (x.go.do === "answer" && x.go.kind === "claim" && typeof x.go.d["pays"] === "number") { const o = this.D.L.claims.get(x.go.id); if (o && o.id !== c.id && o.member === c.member) n += x.go.d["pays"]; } return n; }
+  private sameYear(a: MedClaim, b: MedClaim): boolean { const m = this.D.L.members.get(`${b.insurer}/${b.member}`); return !m || medCoverYear(m.from, a.day) === medCoverYear(m.from, b.day); }
+  private promised(c: MedClaim): number { let n = 0; for (const x of this.P.steps()) if (x.go.do === "answer" && x.go.kind === "claim" && typeof x.go.d["pays"] === "number") { const o = this.D.L.claims.get(x.go.id); if (o && o.id !== c.id && o.member === c.member && this.sameYear(o, c)) n += x.go.d["pays"]; } return n; }
   private post(by: string, id: string, to: string, f: () => MedR): MedR {
-    const { r, c } = this.tried(id, f); if (!r.ok || !c) return r; const yes = to === "approved" || to === "part_approved", left = this.D.L.check(c.insurer, c.member, c.code).left_cents;
+    const { r, c } = this.tried(id, f); if (!r.ok || !c) return r; const yes = to === "approved" || to === "part_approved", left = this.D.L.check(c.insurer, c.member, c.code, c.day).left_cents;
     if (yes && left !== null && c.pays + this.promised(c) > left) return mpNo("over_the_limit"); this.P.put(by, { do: "answer", kind: "claim", id, other: c.place, to, d: { ...(yes ? { pays: c.pays } : {}), ...(c.why ? { why: c.why } : {}) } }); return { ok: true };
   }
   decide(by: string, id: string, to: "approved" | "part_approved" | "refused" | "asked", o: { pays?: number; why?: string } = {}): MedR { return this.post(by, id, to, () => this.D.decide(by, id, to, o)); }

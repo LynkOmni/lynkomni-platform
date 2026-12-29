@@ -883,6 +883,14 @@
   "most": 5,
   "longest": 120
  },
+ "cover": {
+  "note": "What an insurer gives the cloud, so that a health place can ask whether one member is covered today: its plans, and for each member the number, the plan and the days. Never a name, an illness or a reason. A place asks for one member at a time and every look is written down. The cover year of the yearly limit starts on the member's first day and again on each anniversary (29 February becomes 1 March).",
+  "plan_fields": ["id", "pays_bp", "needs_yes", "wait_days", "limit_cents"],
+  "member_fields": ["member", "plan", "from", "paid_to", "grace", "ended", "employer"],
+  "read_org": ["decide", "approval", "issue", "plan"],
+  "most_at_once": 500,
+  "keep_looks_days": 400
+ },
  "letter_rights": {
   "note": "Who may start a letter, take its next step and read it. A place's rights are those of the care engine (health.v1.json can); an insurer's and a supplier's are those of their own desks (cover_desk and supply_desk roles). appealed: whose step it is after an appeal.",
   "claim": {

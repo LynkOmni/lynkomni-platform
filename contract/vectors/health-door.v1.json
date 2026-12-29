@@ -1,5 +1,284 @@
 {
  "version": 1,
+ "cover": {
+  "plan": {
+   "id": "std",
+   "pays_bp": {
+    "C1": 8000
+   },
+   "needs_yes": [
+    "C1"
+   ],
+   "wait_days": {
+    "M1": 90
+   },
+   "limit_cents": 10000
+  },
+  "years": [
+   [
+    20000,
+    20000,
+    20000
+   ],
+   [
+    20000,
+    20364,
+    20000
+   ],
+   [
+    20000,
+    20365,
+    20365
+   ],
+   [
+    19782,
+    20147,
+    19782
+   ],
+   [
+    19782,
+    20148,
+    20148
+   ],
+   [
+    19782,
+    21243,
+    21243
+   ],
+   [
+    19782,
+    21242,
+    20878
+   ],
+   [
+    20088,
+    20450,
+    20088
+   ]
+  ],
+  "cases": [
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "C1",
+    "day": 19999,
+    "used": 0,
+    "answer": {
+     "state": "ended",
+     "pays_bp": 0,
+     "needs_yes": false,
+     "left_cents": 10000,
+     "day": 19999,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "C1",
+    "day": 20000,
+    "used": 0,
+    "answer": {
+     "state": "covered",
+     "pays_bp": 8000,
+     "needs_yes": true,
+     "left_cents": 10000,
+     "day": 20000,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "M1",
+    "day": 20089,
+    "used": 0,
+    "answer": {
+     "state": "waiting",
+     "pays_bp": 0,
+     "needs_yes": false,
+     "left_cents": 10000,
+     "day": 20089,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "M1",
+    "day": 20090,
+    "used": 0,
+    "answer": {
+     "state": "covered",
+     "pays_bp": 0,
+     "needs_yes": false,
+     "left_cents": 10000,
+     "day": 20090,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "C1",
+    "day": 20100,
+    "used": 4000,
+    "answer": {
+     "state": "covered",
+     "pays_bp": 8000,
+     "needs_yes": true,
+     "left_cents": 6000,
+     "day": 20100,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "C1",
+    "day": 20101,
+    "used": 0,
+    "answer": {
+     "state": "grace",
+     "pays_bp": 8000,
+     "needs_yes": true,
+     "left_cents": 10000,
+     "day": 20101,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "C1",
+    "day": 20115,
+    "used": 0,
+    "answer": {
+     "state": "grace",
+     "pays_bp": 8000,
+     "needs_yes": true,
+     "left_cents": 10000,
+     "day": 20115,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "C1",
+    "day": 20116,
+    "used": 0,
+    "answer": {
+     "state": "ended",
+     "pays_bp": 0,
+     "needs_yes": false,
+     "left_cents": 10000,
+     "day": 20116,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": null,
+     "employer": null
+    },
+    "code": "X9",
+    "day": 20050,
+    "used": 12000,
+    "answer": {
+     "state": "covered",
+     "pays_bp": 0,
+     "needs_yes": false,
+     "left_cents": 0,
+     "day": 20050,
+     "insurer": "ins"
+    }
+   },
+   {
+    "member": {
+     "member": "M-1",
+     "plan": "std",
+     "from": 20000,
+     "paid_to": 20100,
+     "grace": 15,
+     "ended": 20040,
+     "employer": null
+    },
+    "code": "C1",
+    "day": 20040,
+    "used": 0,
+    "answer": {
+     "state": "ended",
+     "pays_bp": 0,
+     "needs_yes": false,
+     "left_cents": 10000,
+     "day": 20040,
+     "insurer": "ins"
+    }
+   }
+  ]
+ },
  "my": {
   "fields": {
    "what": "my",

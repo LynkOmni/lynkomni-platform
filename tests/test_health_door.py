@@ -241,6 +241,38 @@ class Door(Case):
         self.assertEqual({x["kind"] for x in self.ask(place, "inbox", by="pia", after=0)[1]["ok"]["letters"]}, {"supply", "recall"})
         self.assertEqual(self.ask(place, "inbox", by="lab", after=0)[1]["ok"]["letters"], [])
 
+    def test_a_place_asks_whether_one_member_is_covered_today(self):
+        place, ins = self.open(), self.org()
+        day = self.now // 86400
+        plan = {"id": "std", "pays_bp": {"C1": 8000}, "needs_yes": [], "wait_days": {}, "limit_cents": 10000}
+        m = {"member": "M-1", "plan": "std", "from": day - 400, "paid_to": day + 30, "grace": 5, "ended": None, "employer": None}
+        put = lambda by, plans, members: self.ask(ins, "cover_put", by=by, plans=plans, members=members)
+        self.assertEqual(put("cla", [], [{"was": 0, "x": m}])[1]["why"], "role", "claims staff issue no cards")
+        self.assertEqual(put("mem", [{"was": 0, "x": plan}], [])[1]["why"], "role", "a plan is a senior person's")
+        self.assertEqual(put("mem", [], [{"was": 0, "x": m}])[0], 400, "a plan nobody wrote")
+        self.assertEqual(put("sen", [{"was": 0, "x": plan}], [{"was": 0, "x": {**m, "name": "Zoe"}}])[0], 400, "never a name")
+        kept = put("sen", [{"was": 0, "x": plan}], [{"was": 0, "x": m}])[1]["ok"]["kept"]
+        self.assertEqual(put("sen", [], [{"was": 0, "x": m}])[1]["ok"], {"kept": {"member/M-1": kept["member/M-1"]}, "changed": []}, "sent twice is once")
+        self.assertEqual(put("mem", [], [{"was": 0, "x": {**m, "paid_to": day + 60}}])[1]["ok"], {"kept": {}, "changed": ["member/M-1"]}, "another computer was first")
+        self.assertEqual(self.ask(ins, "cover_list", by="pay", after=0)[1]["why"], "role")
+        self.assertEqual([r["kind"] for r in self.ask(ins, "cover_list", by="cla", after=0)[1]["ok"]["rows"]], ["plan", "member"])
+        see = lambda by="rex", member="M-1", **x: self.ask(place, "cover_check", by=by, insurer=x.get("insurer", "ins"), member=member, code="C1")
+        self.assertEqual(see()[1]["ok"], {"state": "covered", "pays_bp": 8000, "needs_yes": False, "left_cents": 10000, "day": day, "insurer": "ins"})
+        self.assertEqual(see("lab")[1]["why"], "role")
+        self.assertEqual(see(insurer="nobody")[1]["why"], "not_connected")
+        self.assertEqual(self.ask(ins, "cover_check", by="cla", insurer="ins", member="M-1", code="C1")[1]["why"], "device", "a desk asks nothing about a place's people")
+        # last year's 9 000 no longer counts; of this year's limit 4 000 is used, so 6 000 is left
+        for lid, d, pays in (("K8", day - 380, 9000), ("K9", day, 4000)):
+            self.ask(place, "send", by="rex", kind="claim", to="ins", body={"id": lid, "member": "m-1", "code": "C1", "day": d, "cents": pays})
+            self.assertEqual(self.ask(ins, "answer", by="cla", kind="claim", id=lid, other=self.place, to="approved", d={"pays": pays})[0], 200)
+        self.assertEqual(see(member=" m-1 ")[1]["ok"]["left_cents"], 6000)
+        self.assertEqual([x["by"] for x in self.h.cover_looks("ins", "M-1")], ["rex", "rex"])
+        raw = b"".join(bytes(r[0]) for r in self.p.c.store.db.execute("select box from hc_cover"))
+        self.assertNotIn(b"M-1", raw)
+        for i in range(5):
+            self.assertEqual(see(member=f"M-9{i}")[1]["ok"]["state"], "unknown")
+        self.assertEqual(see()[1]["why"], "wait", "many wrong numbers are guessing")
+
     def test_a_desk_never_reaches_a_place(self):
         ins, place, me = self.org(), self.open(), self.phone()
         kinds = {"staff": place, "desk": ins, "person": me}
@@ -365,6 +397,7 @@ class Door(Case):
         self.assertEqual((a["k2"], a["run"], a["same"]), (["approved", 8000], ["released", 8000 + 5000], "another_person"))
         # 40 were sent and 38 counted, so 2 are missing and are sent again
         self.assertEqual((a["o1"], a["again"], a["recall"]), ("settled", {"id": "O1-R", "lines": [{"item": "para", "qty": 2}]}, [[self.place, 40, 5]]))
+        self.assertEqual(a["cover"], ["covered", 8000, 0])
         self.assertEqual(a["waiting"], 0, "nothing is left in anybody's queue")
         self.assertEqual((a["mine"], a["shares"]), ([self.ben], 0))
         self.assertEqual(self.tasks("missed_visit"), [])
@@ -378,6 +411,7 @@ import { LiveMedTodo } from "%SRC%/medtodo.js";
 import { MedDoor, MedMyDoor, medDoorJoin, medDoorKey } from "%SRC%/meddoor.js";
 import { LiveCoverDesk } from "%SRC%/medcover.js";
 import { LiveSupplyDesk } from "%SRC%/medsupply.js";
+import { MedCoverAsk, MedCoverBook } from "%SRC%/medbook.js";
 import { LiveMedPost, MedCoverPost, MedPlacePost, MedSupplyPost } from "%SRC%/medpost.js";
 const [, , url, code, ben, deskCode, session, place, shopCode] = process.argv, good = (r) => { if (!r.ok) throw new Error(JSON.stringify(r)); return r; };
 const wire = async (what, body, p) => { const r = await fetch(`${url}/health/door/${what}`, { method: "POST", body, headers: p ? { "x-token": p.token, "x-ts": String(p.ts), "x-nonce": p.nonce, "x-sig": p.sig } : {} }); return { status: r.status, answer: await r.json() }; };
@@ -395,6 +429,7 @@ const claim = (await door.inbox("rex", 0)).letters[0].state, phone = new MedMyDo
 const on = () => true, today = () => 20000, team = [{ id: "sen", insurer: "ins", role: "senior" }, { id: "cla", insurer: "ins", role: "claims" }, { id: "pay", insurer: "ins", role: "payments" }], C = new LiveCoverDesk(team, today);
 good(C.plan("sen", { insurer: "ins", id: "std", pays_bp: { C1: 8000 }, needs_yes: [] })); good(C.L.issue("sen", { insurer: "ins", member: "M-2", plan: "std", from: 0, paid_to: 30000, grace: 0 }));
 const Q = new LiveMedPost("ins", desk, (by) => team.find((x) => x.id === by).role, on), cover = new MedCoverPost(C, Q, desk), H = new MedPlacePost(new LiveMedPost(place, door, (by) => by, on));
+const book = new MedCoverBook(C, "ins", desk, on); book.mark("sen"); await book.round("sen"); const asked = new MedCoverAsk(door, on, () => Date.now() / 1000); await asked.ask("rex", "ins", "M-2", "C1"); const cov = asked.check("ins", "M-2", "C1").answer;
 H.claim("rex", "ins", { id: "K2", member: "M-2", code: "C1", day: 20000, cents: 10000 }); await H.P.round("rex"); await Q.round("cla"); cover.sync(); good(cover.decide("cla", "K2", "approved")); await Q.round("cla"); cover.sync();
 good(await cover.prepare("pay", place)); const run = [...C.runs.keys()][0], same = (await cover.release("pay", run)).why; good(await cover.release("sen", run)); await Q.round("cla"); cover.sync();
 const sk = await medDoorKey(), sj = await medDoorJoin(wire, sk, shopCode), shop = new MedDoor(sj.device, sk, wire, () => Date.now()), crew = [{ id: "sue", supplier: "sup", role: "senior" }, { id: "ord", supplier: "sup", role: "orders" }, { id: "wes", supplier: "sup", role: "warehouse" }];
@@ -403,7 +438,7 @@ const Z = new LiveMedPost("sup", shop, (by) => crew.find((x) => x.id === by).rol
 H.order("pia", "sup", "O1", [{ item: "para", qty: 40 }]); await all(); good(sup.accept("ord", "O1", 20002)); await all(); good(G.pack("wes", "O1", ["B7"])); good(sup.send("wes", "O1")); await all();
 good(H.arrive("pia", "O1", { B7: { counted: 38 } })); await all(); good(sup.answer("ord", "O1/B7/short", "send_again")); await all(); const again = H.toOrderAgain("O1");
 good(sup.recall("sue", "B7", "Wrong label")); await all(); good(H.kept("pia", "B7", 5)); await all();
-const more = { k2: [C.L.claims.get("K2").state, C.L.claims.get("K2").pays], run: [C.runs.get(run).state, C.runs.get(run).cents], same, o1: H.P.letter("supply", "O1").state, again, recall: G.notices.map((n) => [n.place, n.sent, n.kept]), waiting: H.P.steps().length + Q.steps().length + Z.steps().length };
+const more = { cover: [cov.state, cov.pays_bp, book.waiting().length], k2: [C.L.claims.get("K2").state, C.L.claims.get("K2").pays], run: [C.runs.get(run).state, C.runs.get(run).cents], same, o1: H.P.letter("supply", "O1").state, again, recall: G.notices.map((n) => [n.place, n.sent, n.kept]), waiting: H.P.steps().length + Q.steps().length + Z.steps().length };
 console.log(JSON.stringify({ ...more, claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
 """
 

@@ -7,6 +7,7 @@ import json
 import os
 import re
 import unicodedata
+from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -200,6 +201,64 @@ def has_right(side, role, right):
 def may_read(side, role, kind):
     r = REG["letter_rights"][kind]
     return any(has_right(side, role, x) for x in r["read_place" if side == "place" else "read_org"])
+
+
+# ---- is this member covered today
+EPOCH = date(1970, 1, 1)
+
+
+def cover_year(first, day):
+    """The first day of the cover year in which this day lies: the member's own first day, and each anniversary of it."""
+    a, d = EPOCH + timedelta(first), EPOCH + timedelta(day)
+
+    def start(y):
+        try:
+            return date(y, a.month, a.day)
+        except ValueError:                                     # 29 February in another year
+            return date(y, 3, 1)
+    x = start(d.year)
+    return ((x if x <= d else start(d.year - 1)) - EPOCH).days
+
+
+def _count(x):
+    return type(x) is int and 0 <= x < 2 ** 53
+
+
+def _word(x, most=60):
+    return isinstance(x, str) and 0 < len(x) <= most and x == x.strip()
+
+
+def plan_ok(x):
+    return (isinstance(x, dict) and set(x) == set(REG["cover"]["plan_fields"]) and _word(x["id"])
+            and isinstance(x["pays_bp"], dict) and all(_word(k) and _count(v) and v <= 10_000 for k, v in x["pays_bp"].items())
+            and isinstance(x["needs_yes"], list) and all(_word(k) for k in x["needs_yes"])
+            and isinstance(x["wait_days"], dict) and all(_word(k) and _count(v) for k, v in x["wait_days"].items())
+            and (x["limit_cents"] is None or _count(x["limit_cents"])))
+
+
+def member_ok(x):
+    return (isinstance(x, dict) and set(x) == set(REG["cover"]["member_fields"]) and _word(x["member"]) and _word(x["plan"])
+            and all(_count(x[k]) and x[k] < 1_000_000 for k in ("from", "paid_to", "grace")) and (x["ended"] is None or (_count(x["ended"]) and x["ended"] < 1_000_000)) and (x["employer"] is None or _word(x["employer"])))
+
+
+def cover_state(m, plan, code, day):
+    """The same answer as LiveCover.state (ts/src/medlink.ts)."""
+    if m is None:
+        return "unknown"
+    if day < m["from"] or (m["ended"] is not None and day >= m["ended"]):
+        return "ended"
+    if code in plan["wait_days"] and day < m["from"] + plan["wait_days"][code]:
+        return "waiting"
+    return "covered" if day <= m["paid_to"] else "grace" if day <= m["paid_to"] + m["grace"] else "ended"
+
+
+def cover_answer(insurer, m, plan, code, day, used):
+    """What a place is told: covered or not, what the plan pays, whether a yes is needed first and what is left of this year's limit."""
+    s = cover_state(m, plan, code, day)
+    on = s in ("covered", "grace")
+    limit = plan["limit_cents"] if m else None
+    return {"state": s, "pays_bp": plan["pays_bp"].get(code, 0) if on else 0, "needs_yes": on and code in plan["needs_yes"],
+            "left_cents": None if limit is None else max(0, limit - used), "day": day, "insurer": insurer}
 
 
 def problems(reg=REG, care=CARE):

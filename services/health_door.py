@@ -71,6 +71,9 @@ class HealthDoor:
             "recall": (desk, {"by": str, "batch": str, "item": str, "why": str}, s._recall),
             "pay_prepare": (desk, {"by": str, "place": str}, lambda d, t, x: s._right(d, x["by"], "pay", t) and h().prepare_pay(d["place"], x["place"], x["by"], now=t)),
             "pay_release": (desk, {"by": str, "ref": str}, lambda d, t, x: s._right(d, x["by"], "release", t) and h().release_pay(d["place"], x["ref"], x["by"], now=t)),
+            "cover_put": (desk, {"by": str, "plans": list, "members": list}, s._cover_put),
+            "cover_list": (desk, {"by": str, "after": int}, s._cover_list),
+            "cover_check": (staff, {"by": str, "insurer": str, "member": str, "code": str}, s._cover_check),
             "pay_runs": (desk, {"by": str}, s._runs),
             "person_set": (desk, {"by": str, "person": str, "role": str}, lambda d, t, x: h().set_person(d["place"], x["person"], x["role"] or None, x["by"], now=t)),
             # the person's own phone: their own record, and only theirs
@@ -297,6 +300,32 @@ class HealthDoor:
             raise KeyError("unknown")
         s._right(d, x["by"], H.letter_right(x["kind"], y["state"], x["to"]), t)
         return h.answer(d["place"], x["kind"], x["id"], x["other"], x["to"], {**x["d"], "by": x["by"]}, now=t)
+
+    def _cover_put(s, d, t, x):
+        for k, right in (("plans", "plan"), ("members", "issue")):
+            if x[k]:
+                s._right(d, x["by"], right, t)
+        return s.p.health.cover_put(d["place"], x["plans"], x["members"], now=t)
+
+    def _cover_list(s, d, t, x):
+        side, role = s._side(d, x["by"], t)
+        if side != "insurer" or not any(H.has_right(side, role, r) for r in H.REG["cover"]["read_org"]):
+            raise PermissionError("role")
+        return s.p.health.cover_list(d["place"], x["after"], now=t)
+
+    def _cover_check(s, d, t, x):
+        """A number the insurer does not know may be a slip; many are guessing, and then the device waits."""
+        def go():
+            a = s.p.health.cover_check(d["place"], x["by"], x["insurer"], x["member"], x["code"], now=t)
+            if a["state"] == "unknown":
+                raise KeyError("no such member", a)
+            return a
+        try:
+            return s._guess(d, t, go, lambda e: len(e.args) == 2)
+        except KeyError as e:
+            if len(e.args) == 2:
+                return e.args[1]
+            raise
 
     def _runs(s, d, t, x):
         side, role = s._side(d, x["by"], t)

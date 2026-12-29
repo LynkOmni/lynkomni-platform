@@ -917,6 +917,32 @@ class HealthScreens(unittest.TestCase):
         self.assertIn(w["hc_cv_again"], pg.inner_text("#screen"))
         self.assertEqual(self.errors, [])
 
+    def test_the_clinic_answers_the_insurers_question(self):
+        w, pg = words("health-clinic"), self.page("health-clinic")
+        self.sign(pg, "rosa")
+        pg.click('#stateButtons [data-state="insurer_asks"]')
+        pg.wait_for_selector("#f_cv_answer", timeout=8000)
+        self.assertIn(w["hc_cv_why"], pg.inner_text("#screen"))                                          # what the insurer asked
+        self.tap(pg, "cv_mend")
+        self.assertIn(w["hc_need"], pg.inner_text("#screen"))
+        pg.fill("#f_cv_answer", "It was the 9th"); self.tap(pg, "cv_mend")
+        pg.wait_for_selector("#f_cv_answer", state="detached", timeout=8000)
+        self.assertEqual(self.errors, [])
+
+    def test_a_new_card_waits_for_the_internet_and_then_the_clinic_can_ask(self):
+        with open(os.path.join(ROOT, "web", "todo", "strings.en.json"), encoding="utf-8") as f:
+            todo = json.load(f)
+        pg = self.page("health-cover")
+        self.sign(pg, "mia", "2468")
+        self.tap(pg, "view:members")
+        self.assertNotIn(todo["td_po_title"], pg.inner_text("#screen"))
+        pg.locator('#panel [data-ctl="online"]').first.uncheck()
+        self.tap(pg, "issue:R-2")
+        self.assertIn(todo["td_po_title"], pg.inner_text("#screen")); self.assertIn("M-1047", pg.inner_text("#c_book >> xpath=.."))
+        pg.locator('#panel [data-ctl="online"]').first.check()
+        pg.wait_for_function("(x) => !document.querySelector('#screen').innerText.includes(x)", arg=todo["td_po_title"], timeout=12000)
+        self.assertEqual(self.errors, [])
+
     def test_too_few_arrived_and_the_rest_is_ordered_again_once(self):
         w, pg = words("health-pharmacy"), self.page("health-pharmacy")
         self.sign(pg, "paul")

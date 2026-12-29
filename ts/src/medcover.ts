@@ -45,7 +45,7 @@ export class LiveCoverDesk {
     const m = this.L.members.get(`${c.insurer}/${c.member}`), p = m && this.L.plans.get(`${c.insurer}/${m.plan}`), out: MedFlag[] = [], s = this.L.state(c.insurer, c.member, c.code, c.day);
     if (this.claimsOf(c.insurer).some((x) => x.id !== c.id && x.member === c.member && x.code === c.code && x.day === c.day && x.place === c.place && x.state !== "refused")) out.push("likely_double");
     if (p && p.pays_bp[c.code] === undefined) out.push("not_in_plan"); if (s !== "covered" && s !== "grace") out.push("not_covered_that_day");
-    const a = this.L.check(c.insurer, c.member, c.code); if (p && a.left_cents !== null && c.state !== "paid" && c.state !== "approved" && this.share(c) > a.left_cents) out.push("over_the_limit"); return out;
+    const a = this.L.check(c.insurer, c.member, c.code, c.day); if (p && a.left_cents !== null && c.state !== "paid" && c.state !== "approved" && this.share(c) > a.left_cents) out.push("over_the_limit"); return out;
   }
   /** What the plan would pay, before the insurer has said anything. */
   share(c: MedClaim): number { const m = this.L.members.get(`${c.insurer}/${c.member}`), p = m && this.L.plans.get(`${c.insurer}/${m.plan}`); return p ? Math.floor((c.cents * (p.pays_bp[c.code] ?? 0)) / 10_000) : 0; }
@@ -53,7 +53,7 @@ export class LiveCoverDesk {
   todo(insurer: string): { claim: MedClaim; flags: MedFlag[]; days: number }[] { return this.claimsOf(insurer).filter((c) => c.state === "sent").map((claim) => ({ claim, flags: this.flags(claim), days: this.today() - claim.day })).sort((a, b) => b.days - a.days || (a.claim.id < b.claim.id ? -1 : 1)); }
   decide(by: string, id: string, to: "approved" | "part_approved" | "refused" | "asked", o: { pays?: number; why?: string } = {}): MedR {
     const c = this.L.claims.get(id); if (!c) return cvNo("unknown"); if (!this.can(by, c.insurer, "decide")) return cvNo("role");
-    if (to === "approved" && this.share(c) < 1) return cvNo("amount"); const left = this.L.check(c.insurer, c.member, c.code).left_cents;
+    if (to === "approved" && this.share(c) < 1) return cvNo("amount"); const left = this.L.check(c.insurer, c.member, c.code, c.day).left_cents;
     if ((to === "approved" ? this.share(c) : to === "part_approved" ? o.pays ?? 0 : 0) > (left ?? Number.MAX_SAFE_INTEGER)) return cvNo("over_the_limit");
     const r = this.L.decide(by, id, to, o); if (r.ok) this.note(`claim_${to}`, id, by); return r;
   }
@@ -66,7 +66,7 @@ export class LiveCoverDesk {
   // ---- an appeal goes to somebody who did not say no
   askAppeal(claim: string, why: string): MedR { const c = this.L.claims.get(claim); if (!c || c.state !== "refused" || this.appeals.get(claim)?.open) return cvNo("not_refused"); if (!why.trim()) return cvNo("reason"); this.appeals.set(claim, { claim, why: why.trim(), day: this.today(), open: true }); this.note("appeal", claim, c.place); return { ok: true }; }
   openAppeals(insurer: string): { claim: MedClaim; why: string; days: number }[] { return [...this.appeals.values()].filter((a) => a.open).map((a) => ({ claim: this.L.claims.get(a.claim)!, why: a.why, days: this.today() - a.day })).filter((a) => a.claim.insurer === insurer).sort((a, b) => b.days - a.days); }
-  settleAppeal(by: string, claim: string, to: "approved" | "refused", why: string): MedR { const a = this.appeals.get(claim), c = this.L.claims.get(claim); if (!a?.open || !c) return cvNo("unknown"); if (!this.can(by, c.insurer, "appeal")) return cvNo("role"); if (to === "approved" && this.share(c) > (this.L.check(c.insurer, c.member, c.code).left_cents ?? Number.MAX_SAFE_INTEGER)) return cvNo("over_the_limit"); const r = this.L.appeal(by, claim, to, why); if (r.ok) { a.open = false; this.note(`appeal_${to}`, claim, by); } return r; }
+  settleAppeal(by: string, claim: string, to: "approved" | "refused", why: string): MedR { const a = this.appeals.get(claim), c = this.L.claims.get(claim); if (!a?.open || !c) return cvNo("unknown"); if (!this.can(by, c.insurer, "appeal")) return cvNo("role"); if (to === "approved" && this.share(c) > (this.L.check(c.insurer, c.member, c.code, c.day).left_cents ?? Number.MAX_SAFE_INTEGER)) return cvNo("over_the_limit"); const r = this.L.appeal(by, claim, to, why); if (r.ok) { a.open = false; this.note(`appeal_${to}`, claim, by); } return r; }
 
   // ---- approval before treatment
   askApproval(q: Omit<MedApproval, "day" | "answer">): MedR<{ treat_now: boolean; again: boolean }> { if (!Number.isSafeInteger(q.cents) || q.cents < 1) return cvNo("amount"); const old = this.approvals.get(q.id); if (!old) { this.approvals.set(q.id, { ...q, day: this.today(), answer: null }); this.note("approval_asked", q.id, q.place); } return { ok: true, treat_now: this.L.ask(q.id, { emergency: q.emergency }).treat_now, again: !!old }; }
