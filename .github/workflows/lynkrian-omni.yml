@@ -1,0 +1,26 @@
+name: lynkrian-omni
+# Measures a second free speech reader on real African voices, on GitHub's free machine for public repositories. Testing only: it never serves people.
+on:
+  workflow_dispatch:
+  push:
+    branches: [lynkomni-africa-try]
+    paths: [tools/assist/omni_speech_try.py, .github/workflows/lynkrian-omni.yml]
+permissions: {contents: read}
+concurrency: {group: "lynkrian-omni-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  omni:
+    if: ${{ !github.event.repository.private }}
+    strategy: {fail-fast: false, matrix: {include: [{card: omniASR_CTC_1B_v2, ask: "sw:100,ha:20,zu:20,am:10,yo:10"}, {card: omniASR_CTC_3B_v2, ask: "sw:100,ha:20,zu:20,am:10,yo:10"}]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: the maker's own program (Apache 2.0)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libsndfile1
+          pip install omnilingual-asr --extra-index-url https://download.pytorch.org/whl/cpu
+          pip show omnilingual-asr | grep -i "version\|licen"; df -h / | tail -1; free -g | head -2
+      - name: real voices
+        run: python tools/assist/omni_speech_try.py ${{ matrix.card }} "${{ matrix.ask }}"
