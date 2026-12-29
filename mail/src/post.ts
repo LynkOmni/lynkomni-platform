@@ -1,7 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
-import type { WorkHouse } from "./work.js";
+import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
 import { linkTo } from "./place.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
@@ -124,8 +124,8 @@ export class PostRoom {
     return n;
   }
   /** The company's signature for this address comes first; without one, the mailbox's own. A picture that is gone is left out, never an email. */
-  private async signature(c: string, me: MailboxInfo, box: Far<Mailbox>, k: Keeper, from: string, sender: string, answer: boolean, chosen?: string): Promise<{ html: string; text: string; files: { name: string; type: string; bytes: Uint8Array; cid: string }[] } | null> {
-    const firm = await this.w.company(c).signatureFor(from, sender), own = firm ? null : await box.signatureFor(from, answer, chosen); if (!firm && !own) return null;
+  private async signature(c: string, me: MailboxInfo, box: Far<Mailbox>, k: Keeper, from: string, sender: string, answer: boolean, chosen: string | undefined, words: string): Promise<{ html: string; text: string; files: { name: string; type: string; bytes: Uint8Array; cid: string }[] } | null> {
+    const firm = await this.w.company(c).signatureFor(from, sender, languageOf(freshWords(words), "")), own = firm ? null : await box.signatureFor(from, answer, chosen); if (!firm && !own) return null;
     const made = makeSignature(firm?.design ?? own!.design, firm?.who ?? { name: me.name, email: from, photo: (await this.w.company(c).photo("mailbox", me.id)) ?? "" }), files: { name: string; type: string; bytes: Uint8Array; cid: string }[] = []; let html = made.html;
     for (const p of made.pictures) { const bytes = await k.readPicture(p.key); if (bytes) { const { type } = readPicture(bytes, PHOTO_MOST); files.push({ name: `${p.cid.split("@")[0]!}.${type.slice(6)}`, type, bytes, cid: p.cid }); } else html = html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); }
     return { html, text: made.text, files };
@@ -152,7 +152,7 @@ export class PostRoom {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];
         const a = await box.autoReply(), mine = await co.addressesOf(me.id), as = mine.includes(String(d["as"])) ? String(d["as"]) : me.address, auto = d["auto"] !== false, led = d["ask"] === true && this.w.site && (!this.w.has || await this.w.has(c, "follow_my_request")) ? await box.askLink(family, now) : null, follow = led ? { words: (await box.track()).text, link: linkTo(this.w.site!, `ask=${led.id}.${led.code}`) } : null, text = [auto ? String(d["text"] ?? "") || a.text : "", follow ? `${follow.words}\n${follow.link}` : ""].filter(Boolean).join("\n\n"); if (!text) return []; if (led) await this.w.registry().putLink(led.id, `${c}/${me.id}`, led.ends, now);
         const who: Person = { name: me.name, address: as }, to = m.info.replyTo[0]?.address ? m.info.replyTo[0] : m.from;
-        const sig = await this.signature(c, me, box, k, as, "", true), more = follow ? `<p>${escapeText(follow.words).replace(/\n/g, "<br>")}<br><a href="${follow.link}">${follow.link}</a></p>` : "", page = auto && !d["text"] && a.html ? clean(a.html, { keepCid: true }).html + more : follow ? `${auto ? `<div style="white-space:pre-wrap">${escapeText(String(d["text"] ?? "") || a.text)}</div><br>` : ""}${more}` : sig?.html ? `<div style="white-space:pre-wrap">${escapeText(text)}</div>` : "";
+        const sig = await this.signature(c, me, box, k, as, "", true, undefined, text), more = follow ? `<p>${escapeText(follow.words).replace(/\n/g, "<br>")}<br><a href="${follow.link}">${follow.link}</a></p>` : "", page = auto && !d["text"] && a.html ? clean(a.html, { keepCid: true }).html + more : follow ? `${auto ? `<div style="white-space:pre-wrap">${escapeText(String(d["text"] ?? "") || a.text)}</div><br>` : ""}${more}` : sig?.html ? `<div style="white-space:pre-wrap">${escapeText(text)}</div>` : "";
         const raw = buildMail({ from: who, to: [to], subject: auto && a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
@@ -203,7 +203,7 @@ export class PostRoom {
         const w = l.letter, from = plain(w.from), files: { name: string; type: string; bytes: Uint8Array; cid?: string }[] = [];
         for (const f of w.files) { const bytes = await k.readFile(f.key); if (!bytes) throw new MailError("file_missing", f.name); files.push({ name: f.name, type: f.type, bytes, ...(f.cid ? { cid: f.cid } : {}) }); }
         const secret = await co.isHidden(from);                                                     // an address without a name stays without one
-        const sig = w.signature === "" || secret && w.signature === undefined ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature), own = w.text || htmlWords(w.html); files.push(...(sig && !w.plain ? sig.files : []));
+        const own = w.text || htmlWords(w.html), sig = w.signature === "" || secret && w.signature === undefined ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature, own); files.push(...(sig && !w.plain ? sig.files : []));
         const then = await wayOut(co, { from, name: me.name, to: w.to, cc: w.cc, subject: w.subject, words: own, files: files.map((f) => ({ name: f.name, inline: f.cid !== undefined, size: f.bytes.length })), all: addressesIn(w) });
         const feet = then.flatMap((d) => d.do === "footer" && !(w.quote?.text ?? "").includes(d.text.split("\n")[0]!) ? [d.text] : []), under = feet.length ? `<div style="margin-top:16px;font-size:12px;color:#5b6472;white-space:pre-wrap">${escapeText(feet.join("\n\n"))}</div>` : "";           // once in a conversation is enough
         const text = [own, sig?.text, ...feet, w.quote?.text].filter(Boolean).join("\n\n"), stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse");

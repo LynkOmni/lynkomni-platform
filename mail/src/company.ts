@@ -22,7 +22,7 @@ export interface Rung extends Step { within: number; boxes: string[]; outside: s
 const CALL_MOST = 14 * 1440;
 export type Right = "read" | "answer" | "manage";
 const RIGHTS: Right[] = ["read", "answer", "manage"];
-export class MailError extends Error { constructor(readonly code: string, readonly detail = "") { super(detail ? `${code}: ${detail}` : code); this.name = "MailError"; } }
+import { MailError } from "./wrong.js"; import { SIGN_STEP, SignRules, landOk, type SignRule } from "./signs.js"; export { MailError };
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 
 const SHAPE = [[
@@ -50,7 +50,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -67,8 +67,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -84,7 +84,7 @@ export class Company {
   }
   domainOn(name: string): void { need(this.s.run("UPDATE domains SET state = 'on' WHERE name = ?", asciiDomain(name)), "domain_unknown", name); }
   /** Only a domain nobody has an address on can go. */
-  dropDomain(name: string): void { const d = asciiDomain(name); need(!this.s.all<{ address: string }>("SELECT address FROM addresses").some((r) => domainOf(r.address) === d), "domain_used", d); this.s.run("DELETE FROM domains WHERE name = ?", d); }
+  dropDomain(name: string): void { const d = asciiDomain(name); need(!this.s.all<{ address: string }>("SELECT address FROM addresses").some((r) => domainOf(r.address) === d), "domain_used", d); this.s.run("DELETE FROM domains WHERE name = ?", d); this.signs.gone("domain", d); }
   domains(): { name: string; branch: string; catch_all: string | null; state: string; proof: string }[] { return this.s.all("SELECT name, branch, catch_all, state, proof FROM domains ORDER BY name"); }
   /** Mail to an address nobody has arrives in this mailbox; null sends it back to its sender instead. */
   setCatchAll(domain: string, mailbox: string | null): void {
@@ -216,13 +216,13 @@ export class Company {
   addPerson(id: string, name: string, about: { role?: string; phone?: string } = {}): void { this.s.run("INSERT INTO people (id, name, role, phone) VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, role = excluded.role, phone = excluded.phone", id, name, about.role ?? "", about.phone ?? ""); }
   setLogin(person: string, login: string): void { this.s.run("UPDATE people SET login = ? WHERE id = ?", login, person); }
   loginOf(person: string): string { return one<{ login: string }>(this.s, "SELECT login FROM people WHERE id = ?", person)?.login ?? ""; }
-  people(): { id: string; name: string; role: string; state: string; login: string; admin: string }[] { return this.s.all("SELECT p.id, p.name, p.role, p.state, p.login, coalesce(a.kind, '') admin FROM people p LEFT JOIN admins a ON a.person = p.id ORDER BY p.name, p.id"); }
+  people(): { id: string; name: string; role: string; state: string; login: string; land: string; admin: string }[] { return this.s.all("SELECT p.id, p.name, p.role, p.state, p.login, p.land, coalesce(a.kind, '') admin FROM people p LEFT JOIN admins a ON a.person = p.id ORDER BY p.name, p.id"); }
   given(): { person: string; mailbox: string; may: Right }[] { return this.s.all("SELECT person, mailbox, may FROM access ORDER BY mailbox, person"); }
   teams(): { id: string; address: string; name: string; members: string[] }[] { return this.s.all<{ id: string; address: string; name: string }>("SELECT id, address, name FROM teams ORDER BY address").map((t) => ({ ...t, members: this.s.all<{ member: string }>("SELECT member FROM team_members WHERE team = ? ORDER BY member", t.id).map((m) => m.member) })); }
-  dropTeam(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM team_members WHERE team = ?", id); this.s.run("DELETE FROM addresses WHERE team = ?", id); this.s.run("DELETE FROM teams WHERE id = ?", id); }); }
+  dropTeam(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM team_members WHERE team = ?", id); this.s.run("DELETE FROM addresses WHERE team = ?", id); this.s.run("DELETE FROM teams WHERE id = ?", id); this.signs.gone("team", id); }); }
   /** Whether an address may still be given to someone; says why not. */
   freeAddress(address: string): string { const o = this.ours(address); need(!this.isTaken(o.address), "address_taken", o.address); return o.address; }
-  person(id: string): { id: string; name: string; role: string; phone: string; state: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
+  person(id: string): { id: string; name: string; role: string; phone: string; state: string; land: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
   setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); if (state === "left") this.roles.give(id, "", []); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
   /** A device that wants to be told while the app is closed. Ten for each person; the oldest makes room. */
@@ -266,7 +266,7 @@ export class Company {
     this.s.run("INSERT INTO masters (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data", id, name, JSON.stringify(design));
   }
   masters(): Signature[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM masters ORDER BY name").map((r) => ({ id: r.id, name: r.name, design: JSON.parse(r.data) as Design })); }
-  dropMaster(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM master_of WHERE master = ?", id); this.s.run("DELETE FROM masters WHERE id = ?", id); }); }
+  dropMaster(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM master_of WHERE master = ?", id); this.s.run("DELETE FROM masters WHERE id = ?", id); this.signs.gone("master", id); }); }
   /** An address, or "*" for every address without one of its own. `person` is whose details fill it; empty means whoever is sending. */
   giveMaster(address: string, master: string | null, person: string | null = null): void {
     const a = address === "*" ? "*" : plain(address); need(a === "*" || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", a), "address_unknown", address); if (master === null) { this.s.run("DELETE FROM master_of WHERE address = ?", a); return; }
@@ -290,9 +290,15 @@ export class Company {
   private known(person: string): Details { const p = this.person(person), b = p && this.ownBox(person); return p ? { name: p.name, role: p.role, phone: p.phone, photo: this.photo("person", person) ?? (b ? this.photo("mailbox", b.id) : null) ?? "", ...this.details(person) } : {}; }
   setPhoto(kind: "person" | "mailbox", id: string, picture: string | null): void { need(kind === "person" ? this.person(id) : this.mailbox(id), "person_unknown", id); if (picture === null) this.s.run("DELETE FROM photos WHERE owner = ?", `${kind}:${id}`); else this.s.run("INSERT INTO photos (owner, picture) VALUES (?, ?) ON CONFLICT (owner) DO UPDATE SET picture = excluded.picture", `${kind}:${id}`, picture); }
   photo(kind: "person" | "mailbox", id: string): string | null { return one<{ picture: string }>(this.s, "SELECT picture FROM photos WHERE owner = ?", `${kind}:${id}`)?.picture ?? null; }
-  /** The company's signature for this address, filled in. Null when the company has none for it: then the mailbox's own one is used. */
-  signatureFor(address: string, sender: string): { design: Design; who: Details } | null {
-    const a = plain(address), r = one<{ master: string; person: string | null }>(this.s, "SELECT master, person FROM master_of WHERE address = ?", a) ?? one<{ master: string; person: string | null }>(this.s, "SELECT master, person FROM master_of WHERE address = '*'"); if (!r) return null;
+  /** Another design for a domain, a group, a country or a language; the first rule that fits counts. */
+  signRules(): SignRule[] { return this.signs.all(); }
+  setSignRules(l: SignRule[]): void { this.signs.set(l, { masters: this.masters().map((m) => m.id), domains: this.domains().map((d) => d.name), teams: this.teams().map((t) => t.id) }); }
+  /** The country somebody works in, for the rules of the signature. */
+  setLand(person: string, land: string): void { need(!land || landOk(land), "land_unknown", land); need(this.s.run("UPDATE people SET land = ? WHERE id = ?", land, person), "person_unknown", person); }
+  private groupsOf(person: string): string[] { const at = new Set([this.ownBox(person)?.address ?? "", this.loginOf(person)].filter(Boolean)); return this.teams().filter((t) => t.members.some((m) => this.filled(m).some((a) => at.has(a)))).map((t) => t.id); }
+  /** The company's signature for this address, filled in: its own line first, then the rules, then the one for everybody. Null when the company has none for it: then the mailbox's own one is used. */
+  signatureFor(address: string, sender: string, language = ""): { design: Design; who: Details } | null {
+    const a = plain(address), line = (x: string): { master: string; person: string | null } | undefined => one(this.s, "SELECT master, person FROM master_of WHERE address = ?", x), own = line(a), rule = own || !this.signs.all().length ? null : this.signs.fits({ domain: domainOf(a), teams: this.groupsOf(sender), land: this.person(sender)?.land ?? "", language }), r = own ?? (rule ? { master: rule, person: null } : line("*")); if (!r) return null;
     const m = this.masters().find((x) => x.id === r.master); return m ? { design: m.design, who: { email: a, ...this.known(r.person ?? sender) } } : null;
   }
 

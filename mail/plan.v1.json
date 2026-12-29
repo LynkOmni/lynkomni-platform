@@ -53,7 +53,7 @@
   {"id": "master_signature", "group": "Profile photos and signatures", "name": "Master signature", "for": "both", "step": 1, "tiers": [false, false, "1 master", "No limit"], "state": "engine"},
   {"id": "assigned_to_staff", "group": "Profile photos and signatures", "name": "Assigned to staff", "for": "both", "step": 1, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "locked_and_open_parts", "group": "Profile photos and signatures", "name": "Locked and open parts", "for": "both", "step": 1, "tiers": [false, false, true, true], "state": "engine"},
-  {"id": "rules_for_signatures", "group": "Profile photos and signatures", "name": "Rules for signatures", "for": "both", "step": 2, "tiers": [false, false, false, true], "state": "to_build"},
+  {"id": "rules_for_signatures", "group": "Profile photos and signatures", "name": "Rules for signatures", "for": "both", "step": 2, "tiers": [false, false, false, true], "state": "engine"},
   {"id": "preview_and_test", "group": "Profile photos and signatures", "name": "Preview and test", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "search_bar_on_top", "group": "Search", "name": "Search bar on top", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "search_inside_files", "group": "Search", "name": "Search inside files", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},

@@ -4,13 +4,7 @@ import { deviceVoice, sentencesOf, type RaVoice } from "../../ts/src/readaloud.j
 import type { Word } from "./words.js";
 import { plainOf } from "./net.js";
 
-const LETTERS: [RegExp, string][] = [[/\p{Script=Hiragana}|\p{Script=Katakana}/gu, "ja"], [/\p{Script=Hangul}/gu, "ko"], [/\p{Script=Han}/gu, "zh"], [/\p{Script=Arabic}/gu, "ar"], [/\p{Script=Hebrew}/gu, "he"], [/\p{Script=Cyrillic}/gu, "ru"], [/\p{Script=Greek}/gu, "el"], [/\p{Script=Devanagari}/gu, "hi"], [/\p{Script=Bengali}/gu, "bn"], [/\p{Script=Tamil}/gu, "ta"], [/\p{Script=Thai}/gu, "th"], [/\p{Script=Ethiopic}/gu, "am"]];
-const SMALL: Record<string, string> = { en: "the and you for is are with this that have your we to of", fr: "le la les et vous pour est une des que nous avec dans votre du", de: "der die das und sie für ist nicht ein eine mit wir ihre auf zu", es: "el la los y usted para es una que con por su nosotros del en", pt: "o a os e você para é uma que com por seu nós do não", it: "il la gli e lei per è una che con di suo noi del non", nl: "de het een en u voor is van met dat wij uw op niet te", sw: "na ya wa kwa ni za la katika hii yako asante", id: "yang dan di untuk dengan ini itu anda kami dari tidak", tr: "ve bir bu için ile da de siz çok değil", pl: "i w na z do jest nie się że dla", sv: "och att det är för med en du vi inte" };
-/** The language an email is written in, by its letters and its small words; the reader's own when it is too short to tell. */
-export function languageOf(text: string, own: string): string {
-  const t = text.slice(0, 4000), letters = (t.match(/\p{L}/gu) ?? []).length; if (!letters) return own; for (const [r, l] of LETTERS) if ((t.match(r) ?? []).length > letters * 0.25) return l;
-  const words = t.toLowerCase().match(/\p{L}+/gu) ?? []; let best = own, most = 1; for (const [l, s] of Object.entries(SMALL)) { const set = new Set(s.split(" ")), n = words.filter((w) => set.has(w)).length; if (n > most) { most = n; best = l; } } return best;
-}
+import { languageOf } from "../src/language.js"; export { languageOf };
 interface Host { t(w: Word, x?: Record<string, string | number>): string; i(n: string): string; pop(html: string | null, from?: HTMLElement | null): void; root(): HTMLElement }
 export class Aloud {
   private lines: { who: string; s: string }[] = []; private at = 0; private on = false; private none = false; private lang = "en"; private title = "";

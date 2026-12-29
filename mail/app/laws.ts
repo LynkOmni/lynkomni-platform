@@ -1,5 +1,5 @@
 /** The rules of the house, for whoever runs a company's mail: who did what, who may do what, what happens to mail on its way in and out, how long it stays, the figures, and taking a bad email back. */
-import { KINDS, RISKY } from "./kinds.js"; import { esc, type Bag } from "./app.js";
+import type { SignRule } from "../src/signs.js"; import { KINDS, RISKY } from "./kinds.js"; import { esc, type Bag } from "./app.js";
 import type { Ask } from "./door.js";
 import type { Keys } from "./gate.js";
 import { SignSheet } from "./signer.js";
@@ -7,13 +7,13 @@ import { EN, type Word } from "./words.js";
 
 export type Right = "read" | "answer" | "manage";
 export interface Box { id: string; address: string; name: string; kind: string; state: string; addresses: string[] }
-export interface Person { id: string; name: string; role: string; state: string; login: string; admin: string }
+export interface Person { id: string; name: string; role: string; state: string; login: string; land: string; admin: string }
 export interface Team { id: string; address: string; name: string; members: string[] }
 export interface Domain { name: string; state: string; proof: string; catch_all: string | null }
 export interface Role { id: string; name: string; areas: string[]; ready: boolean }
-export interface Run { me: string; owner: boolean; /** The parts of running the mail this person may do, and the only domains when it is one office. */ areas: string[]; only: string[]; boxes: Box[]; people: Person[]; given: { person: string; mailbox: string; may: Right }[]; teams: Team[]; steps: { from: string; to: string; when: string; within?: number }[]; domains: Domain[]; masters: { id: string; name: string }[]; signs: { address: string; master: string; person: string | null }[]; roles: Role[]; held: { person: string; role: string; only: string[] }[]; /** Everybody here may use the help with writing. */ smart?: boolean; /** What this plan has. */ has: Record<"roles" | "own_roles" | "flows" | "keeping" | "reports" | "devices" | "hand" | "must" | "ladder" | "turns", boolean> }
+export interface Run { me: string; owner: boolean; /** The parts of running the mail this person may do, and the only domains when it is one office. */ areas: string[]; only: string[]; boxes: Box[]; people: Person[]; given: { person: string; mailbox: string; may: Right }[]; teams: Team[]; steps: { from: string; to: string; when: string; within?: number }[]; domains: Domain[]; masters: { id: string; name: string }[]; signs: { address: string; master: string; person: string | null }[]; sign_rules: SignRule[]; roles: Role[]; held: { person: string; role: string; only: string[] }[]; /** Everybody here may use the help with writing. */ smart?: boolean; /** What this plan has. */ has: Record<"roles" | "own_roles" | "flows" | "keeping" | "reports" | "devices" | "hand" | "must" | "ladder" | "turns" | "signs", boolean> }
 export type LawView = "record" | "onward" | "roles" | "role" | "flows" | "flow" | "turns" | "keeping" | "keep" | "report" | "pull" | "musts" | "must" | "must_new" | "ladder";
-export type View = LawView | "stops" | "many" | "masters" | "master" | "follow" | "home" | "people" | "person" | "person_new" | "boxes" | "box" | "box_new" | "teams" | "team" | "domains" | "domain";
+export type View = LawView | "stops" | "many" | "masters" | "master" | "signrule" | "follow" | "home" | "people" | "person" | "person_new" | "boxes" | "box" | "box_new" | "teams" | "team" | "domains" | "domain";
 
 export interface Deed { n: number; at: number; who: string; name: string; what: string; about: Record<string, string>; device: string }
 interface Cond { field: string; value: string; not?: boolean }
