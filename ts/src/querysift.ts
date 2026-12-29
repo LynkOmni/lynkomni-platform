@@ -33,3 +33,25 @@ export function qyAllLands(figs: QyFigure[]): { low: number; high: number; lands
   const lands = [...new Set(figs.map((f) => f.country ?? ""))].filter(Boolean).flatMap((country) => { const j = qyJoin(figs.filter((f) => f.country === country)); return j.state === "no_data" ? [] : [{ country, low: j.low, high: j.high }]; }).sort((a, b) => b.high - a.high || a.country.localeCompare(b.country));
   return lands.length ? { low: lands.reduce((n, x) => n + x.low, 0), high: lands.reduce((n, x) => n + x.high, 0), lands } : null;
 }
+
+/** The place (times ten) of each followed word on each of these days; 0 where it had none (services/query_keep.py path). */
+export interface QyPath { days: string[]; rows: Record<string, number[]> }
+export interface QyPlaceRow { word: string; now: number; before: number }
+export const QY_PLACE_ORDERS = ["best", "rise", "fall", "az"] as const;
+/** The words of the list day by day: their average place, in how many words it was measured, and how many stand in the first 3, 10 and 20. */
+export function qyWeeks(p: QyPath, words: string[], firsts: readonly number[]): { day: string; average: number | null; seen: number; firsts: number[] }[] {
+  return p.days.map((day, i) => { const l = words.map((w) => p.rows[w]?.[i] ?? 0).filter((x) => x > 0); return { day, average: l.length ? Math.round(l.reduce((a, x) => a + x, 0) / l.length) : null, seen: l.length, firsts: firsts.map((n) => l.filter((x) => Math.floor((x + 5) / 10) <= n).length) }; });
+}
+/** Up, down or the same between two days; a word without a place on one of them has no way. A word that came or left stands beside the largest moves. */
+export const qyWay = (r: { now: number; before: number }): "rose" | "fell" | "same" | null => (!r.now && !r.before ? null : r.now && (!r.before || r.now < r.before) ? "rose" : r.before && (!r.now || r.now > r.before) ? "fell" : "same");
+/** Which step of a search result a place stands on, from the steps' last places; the last one is "no place". */
+export const qyStepOf = (x10: number, to: readonly number[]): number => { if (!x10) return to.length + 1; const n = Math.floor((x10 + 5) / 10), i = to.findIndex((x) => n <= x); return i < 0 ? to.length : i; };
+export function qyPlaceList<T extends QyPlaceRow>(rows: T[], by: string): T[] {
+  const gain = (r: T): number => (r.before || 1_010) - (r.now || 1_010), last = (r: T): number => r.now || 100_000;
+  return [...rows].sort((a, b) => (by === "az" ? 0 : by === "rise" ? gain(b) - gain(a) : by === "fall" ? gain(a) - gain(b) : last(a) - last(b)) || a.word.localeCompare(b.word));
+}
+/** Websites that stand on the pages listed for several of the business's words, without its own and the rivals it already named. */
+export function qyBeside(lists: { word: string; sites: string[] }[], known: Set<string>, least: number): { site: string; words: string[] }[] {
+  const at = new Map<string, Set<string>>(); for (const l of lists) for (const s of l.sites) if (!known.has(s)) (at.get(s) ?? at.set(s, new Set()).get(s)!).add(l.word);
+  return [...at].map(([site, w]) => ({ site, words: [...w].sort() })).filter((x) => x.words.length >= least).sort((a, b) => b.words.length - a.words.length || a.site.localeCompare(b.site));
+}

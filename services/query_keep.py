@@ -395,6 +395,14 @@ class QueryKeep:
             if n: out[w] = (2 * a + n) // (2 * n)
         return out
 
+    def path(s, owner, site, words, today):
+        """{days, rows}: the place of each word today and on the same weekday of the weeks before (catalog "place_path"); 0 where it had none."""
+        n = REG["place_path"]["weeks"]; days = [_back(today, 7 * i) for i in range(n - 1, -1, -1)]; words = list(dict.fromkeys(words))
+        if not words or s._newest(owner, site, today) is None: return None
+        def get(l): at = [s.standing(owner, site, l, d) for d in days]; return {w: [x.get(w, 0) for x in at] for w in l}
+        have = s.known(owner, site, "path", today, lambda: get(words)); have |= get([w for w in words if w not in have])
+        return {"days": days, "rows": {w: have[w] for w in words}}
+
     def shown(s, owner, site, today):
         """{word: [shows, clicks]} of the last 28 days, worked out once a day."""
         return s.known(owner, site, "month", today, lambda: s.db.execute("select word, sum(shows), sum(clicks) from qy_place where owner=? and site=? and day>? group by word", (owner, site, _back(today, 28))).fetchall())

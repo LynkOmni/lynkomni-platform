@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { qyAllLands, qyCommas, qyOrder, qySift, qySums, qyCount, type QySiftRow } from "../src/querysift.js";
+import { qyAllLands, qyBeside, qyCommas, qyOrder, qyPlaceList, qySift, qyStepOf, qySums, qyCount, qyWay, qyWeeks, type QyPath, type QySiftRow } from "../src/querysift.js";
 
 const row = (word: string, low: number | null, high = low, more: Partial<QySiftRow> = {}): QySiftRow => ({ word, low, high, hard: null, want: null, price: 0, tags: [], ...more });
 const R = [row("rye bread", 2_000, 2_400, { price: 80, want: "buy", hard: { score: 63, level: "middle" }, tags: ["Loaves"] }), row("bread kigali", 8_000), row("birthday cake kigali", 900, 900, { price: 250, hard: { score: 20, level: "easy" } }), row("free bread recipe", null)];
@@ -20,4 +20,12 @@ test("totals, all countries, and typed numbers", () => {
   const f = (value: number, country?: string, source = "planner_file") => ({ value, day: "2026-12-01", source, ...(country ? { country } : {}) }) as never;
   assert.deepEqual(qyAllLands([f(9_000), f(40, "KE"), f(700, "RW"), f(900, "RW")]), { low: 740, high: 940, lands: [{ country: "RW", low: 700, high: 900 }, { country: "KE", low: 40, high: 40 }] }, "what names no country is not counted twice"); assert.equal(qyAllLands([f(5)]), null);
   assert.deepEqual([qyCount(""), qyCount("1,200"), qyCount("٥٠٠"), qyCount("many")], [null, 1_200, 500, undefined]); assert.deepEqual(qyCommas("Rye, cake،خبز\nrye"), ["rye", "cake", "خبز"]);
+});
+test("places: averages, ways, steps and who stands beside", () => {
+  const p: QyPath = { days: ["d1", "d2"], rows: { a: [30, 14], b: [0, 105], c: [250, 0] } };
+  assert.deepEqual(qyWeeks(p, ["a", "b", "c"], [3, 10, 20]), [{ day: "d1", average: 140, seen: 2, firsts: [1, 1, 1] }, { day: "d2", average: 60, seen: 2, firsts: [1, 1, 2] }]);   // (30 + 250) / 2; (14 + 105) / 2 = 59.5; 10.5 is place 11
+  assert.equal(qyWeeks(p, ["z"], [3])[0]!.average, null); assert.deepEqual([[14, 30], [30, 14], [20, 20], [0, 0], [105, 0], [0, 250]].map(([now, before]) => qyWay({ now: now!, before: before! })), ["rose", "fell", "same", null, "rose", "fell"]);
+  assert.deepEqual([14, 105, 0, 990].map((x) => qyStepOf(x, [3, 10, 20, 50])), [0, 2, 5, 4]); const l = [{ word: "a", now: 14, before: 30 }, { word: "b", now: 105, before: 0 }, { word: "c", now: 0, before: 250 }];
+  assert.deepEqual([qyPlaceList(l, "best"), qyPlaceList(l, "rise"), qyPlaceList(l, "fall")].map((x) => x.map((y) => y.word).join("")), ["abc", "bac", "cab"]);
+  assert.deepEqual(qyBeside([{ word: "a", sites: ["x.example", "me.example"] }, { word: "b", sites: ["x.example", "y.example"] }, { word: "a", sites: ["y.example", "x.example"] }], new Set(["me.example"]), 2), [{ site: "x.example", words: ["a", "b"] }, { site: "y.example", words: ["a", "b"] }]);
 });

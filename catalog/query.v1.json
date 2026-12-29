@@ -3499,6 +3499,8 @@
  "shared_links": {"name_max": 60, "tongue_pct": 10, "acts": ["call", "write", "file", "away", "form"]},
  "page_search": {"least": 5, "shown": 10, "rule": "What each own page brings from search in the last 28 days whose figures are read, beside the 28 before, and only when every day of both was read. A page wins or loses when its visits changed by at least five and by more than chance usually explains: the change times itself is more than four times both numbers together."},
  "arrivals": {"days": 28, "shows_least": 5, "shown": 10, "rule": "Searches that showed the business's website in the last 28 days whose figures are read but not in the 28 before, and the other way round, from its own search figures alone and only when every day of both stretches was read. Shown fewer than five times, a word is chance and is left out."},
+ "place_path": {"weeks": 13, "beside": 2, "shown": 10,
+  "rule": "The place of each followed word a device holds, today and on the same weekday of the weeks before, by the rule of \"steps\". An average counts only words that had a place that day and always says how many. Another website is named beside the business only when it stands on the pages a person listed for this many words or more."},
  "steps": {
   "to": [3, 10, 20, 50],
   "first": 10,
