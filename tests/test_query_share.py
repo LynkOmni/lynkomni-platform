@@ -58,7 +58,7 @@ class Share(unittest.TestCase):
         for path, why in (("/private/a", "closed"), ("//evil.example/a", "fields"), ("rye", "fields"), (None, "fields")):
             with self.assertRaisesRegex(ValueError, why): self.s.page_text("m", "owner", SITE, path, T)
         self.assertEqual(len(asked), 2); page["status"] = 404
-        with self.assertRaises(LookupError): self.s.page_text("m", "owner", SITE, "/rye", T)
+        with self.assertRaises(LookupError): self.s.page_text("m", "owner", SITE, "/rye", T + 60)
         with self.assertRaises(PermissionError): self.s.page_text("m", "viewer", SITE, "/rye", T)
 
     def test_a_plan_keeps_its_note(self):

@@ -3821,6 +3821,8 @@ class LiveQuery {
         return qyNo("not_allowed"); if (!lines.length)
         return qyNo("fields"); if (lines.length > QUERY_REG.table.lines)
         return qyNo("too_many"); return this.doors.table?.(site, lines) ? { ok: true } : qyNo("no_door"); }
+    /** The robot looks at one own page once more, now. */
+    again(by, site, path) { const w = this.may(by, "research"); return w ? qyNo(w) : !path ? qyNo("fields") : this.doors.again?.(site, path) ? { ok: true } : qyNo("no_door"); }
     /** The own text of one own page, for the text check. */
     bringPageText(by, site, path) { const w = this.may(by, "research"); return w ? qyNo(w) : !path ? qyNo("fields") : this.doors.pageText?.(site, path) ? { ok: true } : qyNo("no_door"); }
     bringReviews(by, site) { const w = this.may(by, "research"); return w ? qyNo(w) : this.doors.reviews?.(site) ? { ok: true } : qyNo("no_door"); }
@@ -5095,6 +5097,307 @@ function qrSvg(text, label, esc) {
 return { QR_MAX_BYTES, qrMatrix, qrSvg };
 })();
 
+// ---- outputs.js
+PART["outputs.js"] = (() => {
+/** Finished results as files and print (owner rule 2026-12-02: every finished process can be exported, printed and sent). One
+ *  document model for every service: a title, who and what period it is for, when it was made, and sections of tables or lines,
+ *  built only from the service's real figures. From it come a Word document (.docx), an Excel workbook (.xlsx), a CSV file and a
+ *  page laid out for print (and Save as PDF in the print dialog). Files are made on the device with no network and no outside
+ *  library: Office Open XML parts in a plain zip. Text keeps its own script and direction (dir "rtl" sets right-to-left in every
+ *  format). Amounts arrive already formatted for people plus their whole minor units for spreadsheets, never as floats. */
+const OUTPUT_KINDS = ["print", "pdf", "docx", "xlsx", "csv"];
+const outText = (c) => (typeof c === "string" ? c : c.text);
+const outXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+/** A file name people can keep: letters and digits of any script, others become hyphens. */
+const fileName = (base, ext) => `${base.normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "lynkomni"}.${ext}`;
+// ---- CSV ----------------------------------------------------------------------------------------------------------------------
+/** CSV of every table, one block per section, with a byte order mark so spreadsheets read every script correctly. */
+function toCsv(d) {
+    const safe = (s) => (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-[\d\p{Sc}]/u.test(s)) ? `'${s}` : s); // a cell never runs as a formula
+    const q = (raw) => { const s = safe(raw); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const out = [q(d.title), ...d.about.map(q)];
+    for (const s of d.sections) {
+        out.push("", q(s.heading));
+        if (s.table) {
+            out.push(s.table.head.map(q).join(","));
+            for (const r of s.table.rows)
+                out.push(r.map((c) => q(outText(c))).join(","));
+        }
+        for (const l of s.lines ?? [])
+            out.push(q(l));
+    }
+    return "﻿" + out.join("\r\n");
+}
+// ---- print (and Save as PDF) ----------------------------------------------------------------------------------------------------
+/** A complete page for printing: A4, the registered fonts of the page that prints it, tables that repeat their heading on each page. */
+function toPrintHtml(d) {
+    const table = (t) => `<table><thead><tr>${t.head.map((h, i) => `<th${t.num?.includes(i) ? ' class="n"' : ""}>${outXml(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => `<td${t.num?.includes(i) ? ' class="n"' : ""}>${outXml(outText(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const body = d.sections.map((s) => `<section><h2>${outXml(s.heading)}</h2>${s.table ? table(s.table) : ""}${(s.lines ?? []).map((l) => `<p>${outXml(l)}</p>`).join("")}</section>`).join("");
+    return `<!DOCTYPE html><html lang="${outXml(d.lang)}" dir="${d.dir}"><head><meta charset="utf-8"><title>${outXml(d.title)}</title><style>
+@page { size: A4; margin: 16mm; }
+body { font: 11pt/1.4 var(--font-body, sans-serif); color: #000; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 4pt; } h2 { font-size: 12pt; margin: 14pt 0 6pt; break-after: avoid; } .about { margin: 0; color: #333; }
+table { border-collapse: collapse; inline-size: 100%; } thead { display: table-header-group; } tr { break-inside: avoid; }
+th, td { text-align: start; padding: 4pt 6pt; border-block-end: 0.5pt solid #999; } th { font-weight: 700; } .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+${d.mark?.colour && /^#[0-9a-f]{6}$/i.test(d.mark.colour) ? `body { border-block-start: 4pt solid ${d.mark.colour}; padding-block-start: 8pt; }\n` : ""}.mark { display: block; inline-size: 48pt; block-size: 48pt; margin: 0 0 8pt; }
+</style></head><body>${d.mark?.logo?.startsWith("data:image/") ? `<svg class="mark" role="img" aria-label="${outXml(d.title)}" viewBox="0 0 100 100"><image href="${outXml(d.mark.logo)}" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>` : ""}<h1>${outXml(d.title)}</h1>${d.about.map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}</body></html>`;
+}
+// ---- a plain zip (stored, no compression) -------------------------------------------------------------------------------------
+const CRC_TABLE = (() => { const t = []; for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++)
+        c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t.push(c >>> 0);
+} return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (const x of b)
+    c = CRC_TABLE[(c ^ x) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+/** The bytes of a zip holding these files, stored as they are (Office opens stored parts like compressed ones). */
+function zip(files) {
+    const enc = new TextEncoder(), parts = [], central = [];
+    let offset = 0;
+    const head = (size) => { const a = new Uint8Array(size); return [a, new DataView(a.buffer)]; };
+    for (const [name, text] of files) {
+        const nm = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+        const [lh, lv] = head(30);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x21, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nm.length, true);
+        lv.setUint16(28, 0, true);
+        parts.push(lh, nm, data);
+        const [ch, cv] = head(46);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x21, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nm.length, true);
+        cv.setUint32(42, offset, true);
+        central.push(ch, nm);
+        offset += 30 + nm.length + data.length;
+    }
+    const size = central.reduce((s, x) => s + x.length, 0), [eh, ev] = head(22);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, size, true);
+    ev.setUint32(16, offset, true);
+    const all = [...parts, ...central, eh], out = new Uint8Array(all.reduce((s, x) => s + x.length, 0));
+    let p = 0;
+    for (const x of all) {
+        out.set(x, p);
+        p += x.length;
+    }
+    return out;
+}
+// ---- Word (.docx) -------------------------------------------------------------------------------------------------------------
+const OUT_W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+function toDocx(d) {
+    const rtl = d.dir === "rtl", bidi = rtl ? "<w:bidi/>" : "", rr = rtl ? "<w:rtl/>" : "";
+    const run = (t, bold = false, size = 22) => `<w:r><w:rPr>${bold ? "<w:b/>" : ""}${rr}<w:sz w:val="${size}"/><w:lang w:val="${outXml(d.lang)}"/></w:rPr><w:t xml:space="preserve">${outXml(t)}</w:t></w:r>`;
+    const para = (t, bold = false, size = 22, end = false) => `<w:p><w:pPr>${bidi}${end ? '<w:jc w:val="end"/>' : ""}</w:pPr>${run(t, bold, size)}</w:p>`;
+    const table = (t) => {
+        const cell = (c, i, bold) => `<w:tc><w:tcPr><w:tcBorders><w:bottom w:val="single" w:sz="4" w:color="999999"/></w:tcBorders></w:tcPr>${para(c, bold, 20, !!t.num?.includes(i))}</w:tc>`;
+        const colW = Math.floor(9900 / Math.max(1, t.head.length));
+        return `<w:tbl><w:tblPr>${rtl ? "<w:bidiVisual/>" : ""}<w:tblW w:w="5000" w:type="pct"/></w:tblPr><w:tblGrid>${t.head.map(() => `<w:gridCol w:w="${colW}"/>`).join("")}</w:tblGrid><w:tr><w:trPr><w:tblHeader/></w:trPr>${t.head.map((h, i) => cell(h, i, true)).join("")}</w:tr>${t.rows.map((r) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((c, i) => cell(outText(c), i, false)).join("")}</w:tr>`).join("")}</w:tbl>`;
+    };
+    const body = [para(d.title, true, 32), ...d.about.map((a) => para(a, false, 20)),
+        ...d.sections.map((s) => para(s.heading, true, 26) + (s.table ? table(s.table) : "") + (s.lines ?? []).map((l) => para(l)).join(""))].join("");
+    return zip([
+        ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+        ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+        ["word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${OUT_W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000"/>${bidi}</w:sectPr></w:body></w:document>`],
+    ]);
+}
+// ---- Excel (.xlsx) ------------------------------------------------------------------------------------------------------------
+/** One sheet per section with a table; amounts are real numbers (exact: whole minor units divided once by a power of ten). */
+function toXlsx(d) {
+    const sheets = d.sections.filter((s) => s.table);
+    const col = (i) => { let s = "", n = i + 1; while (n) {
+        const m = (n - 1) % 26;
+        s = String.fromCharCode(65 + m) + s;
+        n = Math.floor((n - 1) / 26);
+    } return s; };
+    const num = (c) => { const neg = c.minor < 0, a = String(Math.abs(c.minor)).padStart(c.decimals + 1, "0"); return (neg ? "-" : "") + (c.decimals ? `${a.slice(0, -c.decimals)}.${a.slice(-c.decimals)}` : a); };
+    const cellXml = (c, r, i, bold) => typeof c === "string"
+        ? `<c r="${col(i)}${r}" t="inlineStr"${bold ? ' s="1"' : ""}><is><t xml:space="preserve">${outXml(c)}</t></is></c>`
+        : `<c r="${col(i)}${r}" s="2"><v>${num(c)}</v></c>`;
+    const sheetXml = (s) => {
+        const t = s.table, rows = [`<row r="1">${cellXml(s.heading, 1, 0, true)}</row>`, `<row r="2">${t.head.map((h, i) => cellXml(h, 2, i, true)).join("")}</row>`,
+            ...t.rows.map((r, j) => `<row r="${j + 3}">${r.map((c, i) => cellXml(c, j + 3, i, false)).join("")}</row>`)];
+        return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${d.dir === "rtl" ? '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews>' : ""}<sheetData>${rows.join("")}</sheetData></worksheet>`;
+    };
+    const names = sheets.map((s, i) => (s.heading.replace(/[\\/?*[\]:]/g, " ").trim().slice(0, 31) || "Sheet") + (sheets.slice(0, i).some((x) => x.heading === s.heading) ? ` ${i + 1}` : ""));
+    const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    return zip([
+        ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+        ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+        ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets>${names.map((n, i) => `<sheet name="${outXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`],
+        ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+        ["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/></font><font><b/><sz val="11"/></font></fonts><fills count="1"><fill><patternFill patternType="none"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+        ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)]),
+    ]);
+}
+/** The file for a kind: its name, type and bytes (or text). Print and PDF have no file here: the print window prints toPrintHtml
+ *  and saves it as a PDF (a PDF made by LynkOmni's own renderer for email attachments is ledger later item pdf_renderer). */
+function outputFile(d, kind) {
+    if (kind === "csv")
+        return { name: fileName(d.file, "csv"), type: "text/csv;charset=utf-8", data: toCsv(d) };
+    if (kind === "docx")
+        return { name: fileName(d.file, "docx"), type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", data: toDocx(d) };
+    return { name: fileName(d.file, "xlsx"), type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", data: toXlsx(d) };
+}
+/** The row of output buttons under a finished result (acts "<act>:<kind>", words of_out_*). */
+function outputsHtml(t, esc, act = "out", cls = "secondary") {
+    return `<div class="acl-acts out-row" role="group" aria-label="${esc(t("of_out_label"))}"><span class="out-label">${esc(t("of_out_label"))}</span>${OUTPUT_KINDS.map((k) => `<button class="${cls}" data-act="${act}:${k}">${esc(t(`of_out_${k}`))}</button>`).join("")}</div>`;
+}
+/** A whole page to the print window, through a hidden frame (the print dialog also saves as PDF). */
+function printPage(html) {
+    const f = document.createElement("iframe");
+    f.setAttribute("aria-hidden", "true");
+    f.style.position = "fixed";
+    f.style.inlineSize = "0";
+    f.style.blockSize = "0";
+    f.style.border = "0";
+    f.srcdoc = html;
+    document.body.appendChild(f);
+    f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
+}
+/** In a browser: save the file, or print the page through a hidden frame (the print dialog also saves as PDF). */
+function deliverOutput(d, kind) {
+    if (typeof document === "undefined")
+        return;
+    if (kind === "print" || kind === "pdf") {
+        printPage(toPrintHtml(d));
+        return;
+    }
+    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });
+    const plain = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    };
+    // A page shown inside a host that saves files for it (the review viewer the owner opens) hands the file to the host;
+    // the person still confirms there. Anywhere else, the browser's own download.
+    const host = globalThis.claude;
+    if (!host?.use) {
+        plain();
+        return;
+    }
+    void host.use("downloads").then((dl) => {
+        const save = dl?.save;
+        if (!save) {
+            plain();
+            return;
+        }
+        save({ filename: file.name, data: blob }).catch(() => undefined); // declined or not possible: nothing is saved and nothing else happens
+    }, plain);
+}
+/** The outputs row for a page whose finished results are its tables: added only when the page shows a table (an editable grid
+ *  is typing, not a result). The act is "<act>:<kind>"; the host turns it into a file with screenDoc. */
+function withOutputs(html, t, esc, act) {
+    return /<table class="of-table(?! dg)|<ul[^>]* data-out-head=/.test(html) ? `${html}${outputsHtml(t, esc, act)}` : html;
+}
+/** What a page shows as a result: a table, or a short list whose heads are in data-out-head and whose cells carry data-out. */
+const OUT_SHOWN = "table.of-table:not(.dg), ul[data-out-head]";
+/** One OutDoc from the very figures on screen: every result table of the page the pressed button belongs to, each under the
+ *  heading above it, cells as shown (buttons and typing boxes left out). Amounts stay the text the page shows, never floats. */
+function screenDoc(act, title, about) {
+    if (typeof document === "undefined")
+        return null;
+    const btn = document.querySelector(`[data-act^="${act}:"]`);
+    let root = btn?.parentElement ?? null;
+    while (root && !root.querySelector(OUT_SHOWN))
+        root = root.parentElement;
+    if (!root)
+        return null;
+    const text = (el) => { const c = el.cloneNode(true); c.querySelectorAll("button, input, select, textarea, .sr-only, .acl-acts").forEach((x) => x.remove()); return (c.textContent ?? "").replace(/\s+/g, " ").trim(); };
+    const sections = [];
+    root.querySelectorAll(OUT_SHOWN).forEach((tb) => {
+        if (tb.parentElement?.closest("ul[data-out-head]"))
+            return;
+        let h = tb.closest(".dg-wrap") ?? tb, heading = "";
+        while (h && !heading) {
+            let p = h.previousElementSibling;
+            while (p && !/^H[1-3]$/.test(p.tagName))
+                p = p.previousElementSibling;
+            if (p)
+                heading = text(p);
+            h = h.parentElement;
+            if (h === root.parentElement)
+                break;
+        }
+        const list = tb.getAttribute("data-out-head");
+        if (list !== null) {
+            sections.push({ heading: heading || title, table: { head: list.split("|"), rows: [...tb.children].map((li) => [...li.querySelectorAll("[data-out]")].map(text)) } });
+            return;
+        }
+        const head = [...tb.querySelectorAll("thead th")].map(text), keep = head.map((x) => x !== "");
+        const rows = [...tb.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map(text).filter((_, i) => keep[i] ?? true));
+        sections.push({ heading: heading || title, table: { head: head.filter((x) => x !== ""), rows } });
+    });
+    const root2 = document.documentElement;
+    return { title, about, sections, lang: root2.lang || "en", dir: root2.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${about[0] ?? ""}`.trim() };
+}
+return { OUTPUT_KINDS, fileName, toCsv, toPrintHtml, crc32, zip, toDocx, toXlsx, outputFile, outputsHtml, printPage, deliverOutput, withOutputs, screenDoc };
+})();
+
+// ---- queryslides.js
+PART["queryslides.js"] = (() => {
+/** LynkQuery: a page's result as slides (.pptx, the open Office format, read by PowerPoint, Keynote and others), and bars as a picture that stays
+ *  sharp at any size (.svg). Made on the device from the same finished lines as the other files; nothing is fetched and no code is inside. */
+const { zip } = PART["outputs.js"];
+const qsX = (s) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const QS_NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"', QS_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", QS_HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', QS_LINES = 9, QS_LONG = 220;
+const qsRels = (l) => `${QS_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(([t, to], i) => `<Relationship Id="rId${i + 1}" Type="${QS_REL}/${t}" Target="${to}"/>`).join("")}</Relationships>`;
+const QS_TREE = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>';
+/** One slide for each part, more when a part is long; the first one carries the title and what it is about. */
+function toSlides(d) {
+    const rtl = d.dir === "rtl", lines = (s) => [...(s.lines ?? []), ...(s.table?.rows ?? []).map((r) => { const c = r.map((x) => (typeof x === "string" ? x : x.text)), h = s.table.head; return c.length > 1 ? `${c[0]}: ${c.slice(1).map((x, i) => (x && c.length > 2 && h[i + 1] ? `${h[i + 1]} ${x}` : x)).filter(Boolean).join(" · ")}` : c[0] ?? ""; })].map((x) => (x.length > QS_LONG ? `${x.slice(0, QS_LONG - 1)}…` : x));
+    const slides = [[d.title, [...d.about]]];
+    for (const s of d.sections) {
+        const l = lines(s);
+        for (let i = 0; i < Math.max(1, l.length); i += QS_LINES)
+            slides.push([s.heading, l.slice(i, i + QS_LINES)]);
+    }
+    const box = (id, kind, y, h, size, bold, l) => `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${kind}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="${kind}"${kind === "body" ? ' idx="1"' : ""}/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="609600" y="${y}"/><a:ext cx="10972800" cy="${h}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr wrap="square"><a:normAutofit/></a:bodyPr><a:lstStyle/>${(l.length ? l : [""]).map((x) => `<a:p><a:pPr marL="0" indent="0" algn="${rtl ? "r" : "l"}"${rtl ? ' rtl="1"' : ""}><a:spcAft><a:spcPts val="600"/></a:spcAft><a:buNone/></a:pPr><a:r><a:rPr lang="${qsX(d.lang)}" sz="${size}"${bold ? ' b="1"' : ""}/><a:t>${qsX(x)}</a:t></a:r></a:p>`).join("")}</p:txBody></p:sp>`;
+    const slide = ([h, l], i) => `${QS_HEAD}<p:sld ${QS_NS}><p:cSld><p:spTree>${QS_TREE}${box(2, "title", i ? 380_000 : 2_100_000, 900_000, i ? 3000 : 4000, true, [h])}${box(3, "body", i ? 1_450_000 : 3_200_000, i ? 4_900_000 : 2_000_000, 2000, false, l)}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+    const map = '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>', col = (n, v) => `<a:${n}><a:srgbClr val="${v}"/></a:${n}>`, fill = '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>', font = '<a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface="Arial"/>';
+    const kinds = [["/ppt/presentation.xml", "presentation.main"], ["/ppt/slideMasters/slideMaster1.xml", "slideMaster"], ["/ppt/slideLayouts/slideLayout1.xml", "slideLayout"], ...slides.map((_, i) => [`/ppt/slides/slide${i + 1}.xml`, "slide"])];
+    return zip([["[Content_Types].xml", `${QS_HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${kinds.map(([p, k]) => `<Override PartName="${p}" ContentType="application/vnd.openxmlformats-officedocument.presentationml.${k}+xml"/>`).join("")}<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/></Types>`],
+        ["_rels/.rels", qsRels([["officeDocument", "ppt/presentation.xml"]])],
+        ["ppt/presentation.xml", `${QS_HEAD}<p:presentation ${QS_NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${slides.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 2}"/>`).join("")}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`],
+        ["ppt/_rels/presentation.xml.rels", qsRels([["slideMaster", "slideMasters/slideMaster1.xml"], ...slides.map((_, i) => ["slide", `slides/slide${i + 1}.xml`]), ["theme", "theme/theme1.xml"]])],
+        ["ppt/slideMasters/slideMaster1.xml", `${QS_HEAD}<p:sldMaster ${QS_NS}><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>${QS_TREE}</p:spTree></p:cSld>${map}<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>`],
+        ["ppt/slideMasters/_rels/slideMaster1.xml.rels", qsRels([["slideLayout", "../slideLayouts/slideLayout1.xml"], ["theme", "../theme/theme1.xml"]])],
+        ["ppt/slideLayouts/slideLayout1.xml", `${QS_HEAD}<p:sldLayout ${QS_NS} type="obj" preserve="1"><p:cSld name="Title and text"><p:spTree>${QS_TREE}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`],
+        ["ppt/slideLayouts/_rels/slideLayout1.xml.rels", qsRels([["slideMaster", "../slideMasters/slideMaster1.xml"]])],
+        ["ppt/theme/theme1.xml", `${QS_HEAD}<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Plain"><a:themeElements><a:clrScheme name="Plain">${[["dk1", "000000"], ["lt1", "FFFFFF"], ["dk2", "333333"], ["lt2", "EEEEEE"], ["accent1", "444444"], ["accent2", "555555"], ["accent3", "666666"], ["accent4", "777777"], ["accent5", "888888"], ["accent6", "999999"], ["hlink", "0000EE"], ["folHlink", "551A8B"]].map(([n, v]) => col(n, v)).join("")}</a:clrScheme><a:fontScheme name="Plain"><a:majorFont>${font}</a:majorFont><a:minorFont>${font}</a:minorFont></a:fontScheme><a:fmtScheme name="Plain"><a:fillStyleLst>${fill.repeat(3)}</a:fillStyleLst><a:lnStyleLst>${`<a:ln w="6350">${fill}</a:ln>`.repeat(3)}</a:lnStyleLst><a:effectStyleLst>${"<a:effectStyle><a:effectLst/></a:effectStyle>".repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${fill.repeat(3)}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`],
+        ...slides.flatMap((s, i) => [[`ppt/slides/slide${i + 1}.xml`, slide(s, i)], [`ppt/slides/_rels/slide${i + 1}.xml.rels`, qsRels([["slideLayout", "../slideLayouts/slideLayout1.xml"]])]])]);
+}
+/** Bars with their exact figures as a picture of its own, for a letter, a website or a talk. */
+function qyBarsPicture(title, bars, dir) {
+    const W = 800, top = 64, h = 52, rtl = dir === "rtl", x = rtl ? W - 24 : 24, far = rtl ? 24 : W - 24, cut = (s) => (s.length > 60 ? `${s.slice(0, 59)}…` : s), H = top + bars.length * h + 12;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${qsX(title)}" direction="${dir}" font-family="sans-serif" font-size="17"><rect width="${W}" height="${H}" fill="white"/><text x="${x}" y="36" font-size="22" font-weight="bold">${qsX(cut(title))}</text>${bars.map((b, i) => { const y = top + i * h, w = Math.max(4, Math.round(((W - 48) * Math.min(10_000, b.bp)) / 10_000)); return `<text x="${x}" y="${y + 16}">${qsX(cut(b.name))}</text><text x="${far}" y="${y + 16}" text-anchor="end">${qsX(cut(b.text))}</text><rect x="${rtl ? W - 24 - w : 24}" y="${y + 24}" width="${w}" height="12" rx="3" fill="#444"/>`; }).join("")}</svg>`;
+}
+return { toSlides, qyBarsPicture };
+})();
+
 // ---- queryshare.js
 PART["queryshare.js"] = (() => {
 /** LynkQuery: a text that others read and comment on through a link, without signing in (services/query_share.py; catalog/query.v1.json "passing").
@@ -5766,266 +6069,6 @@ function qsTable(w, lines) {
     });
 }
 return { QS_REVIEWS, qsNear, qsPath, qsLogo, qsOther, qsNew, qsWorld, qsPair, qsTable };
-})();
-
-// ---- outputs.js
-PART["outputs.js"] = (() => {
-/** Finished results as files and print (owner rule 2026-12-02: every finished process can be exported, printed and sent). One
- *  document model for every service: a title, who and what period it is for, when it was made, and sections of tables or lines,
- *  built only from the service's real figures. From it come a Word document (.docx), an Excel workbook (.xlsx), a CSV file and a
- *  page laid out for print (and Save as PDF in the print dialog). Files are made on the device with no network and no outside
- *  library: Office Open XML parts in a plain zip. Text keeps its own script and direction (dir "rtl" sets right-to-left in every
- *  format). Amounts arrive already formatted for people plus their whole minor units for spreadsheets, never as floats. */
-const OUTPUT_KINDS = ["print", "pdf", "docx", "xlsx", "csv"];
-const outText = (c) => (typeof c === "string" ? c : c.text);
-const outXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
-/** A file name people can keep: letters and digits of any script, others become hyphens. */
-const fileName = (base, ext) => `${base.normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "lynkomni"}.${ext}`;
-// ---- CSV ----------------------------------------------------------------------------------------------------------------------
-/** CSV of every table, one block per section, with a byte order mark so spreadsheets read every script correctly. */
-function toCsv(d) {
-    const safe = (s) => (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-[\d\p{Sc}]/u.test(s)) ? `'${s}` : s); // a cell never runs as a formula
-    const q = (raw) => { const s = safe(raw); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-    const out = [q(d.title), ...d.about.map(q)];
-    for (const s of d.sections) {
-        out.push("", q(s.heading));
-        if (s.table) {
-            out.push(s.table.head.map(q).join(","));
-            for (const r of s.table.rows)
-                out.push(r.map((c) => q(outText(c))).join(","));
-        }
-        for (const l of s.lines ?? [])
-            out.push(q(l));
-    }
-    return "﻿" + out.join("\r\n");
-}
-// ---- print (and Save as PDF) ----------------------------------------------------------------------------------------------------
-/** A complete page for printing: A4, the registered fonts of the page that prints it, tables that repeat their heading on each page. */
-function toPrintHtml(d) {
-    const table = (t) => `<table><thead><tr>${t.head.map((h, i) => `<th${t.num?.includes(i) ? ' class="n"' : ""}>${outXml(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => `<td${t.num?.includes(i) ? ' class="n"' : ""}>${outXml(outText(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    const body = d.sections.map((s) => `<section><h2>${outXml(s.heading)}</h2>${s.table ? table(s.table) : ""}${(s.lines ?? []).map((l) => `<p>${outXml(l)}</p>`).join("")}</section>`).join("");
-    return `<!DOCTYPE html><html lang="${outXml(d.lang)}" dir="${d.dir}"><head><meta charset="utf-8"><title>${outXml(d.title)}</title><style>
-@page { size: A4; margin: 16mm; }
-body { font: 11pt/1.4 var(--font-body, sans-serif); color: #000; margin: 0; }
-h1 { font-size: 16pt; margin: 0 0 4pt; } h2 { font-size: 12pt; margin: 14pt 0 6pt; break-after: avoid; } .about { margin: 0; color: #333; }
-table { border-collapse: collapse; inline-size: 100%; } thead { display: table-header-group; } tr { break-inside: avoid; }
-th, td { text-align: start; padding: 4pt 6pt; border-block-end: 0.5pt solid #999; } th { font-weight: 700; } .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-${d.mark?.colour && /^#[0-9a-f]{6}$/i.test(d.mark.colour) ? `body { border-block-start: 4pt solid ${d.mark.colour}; padding-block-start: 8pt; }\n` : ""}.mark { display: block; inline-size: 48pt; block-size: 48pt; margin: 0 0 8pt; }
-</style></head><body>${d.mark?.logo?.startsWith("data:image/") ? `<svg class="mark" role="img" aria-label="${outXml(d.title)}" viewBox="0 0 100 100"><image href="${outXml(d.mark.logo)}" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>` : ""}<h1>${outXml(d.title)}</h1>${d.about.map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}</body></html>`;
-}
-// ---- a plain zip (stored, no compression) -------------------------------------------------------------------------------------
-const CRC_TABLE = (() => { const t = []; for (let n = 0; n < 256; n++) {
-    let c = n;
-    for (let k = 0; k < 8; k++)
-        c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
-    t.push(c >>> 0);
-} return t; })();
-function crc32(b) { let c = 0xFFFFFFFF; for (const x of b)
-    c = CRC_TABLE[(c ^ x) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
-/** The bytes of a zip holding these files, stored as they are (Office opens stored parts like compressed ones). */
-function zip(files) {
-    const enc = new TextEncoder(), parts = [], central = [];
-    let offset = 0;
-    const head = (size) => { const a = new Uint8Array(size); return [a, new DataView(a.buffer)]; };
-    for (const [name, text] of files) {
-        const nm = enc.encode(name), data = enc.encode(text), crc = crc32(data);
-        const [lh, lv] = head(30);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0x21, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, data.length, true);
-        lv.setUint32(22, data.length, true);
-        lv.setUint16(26, nm.length, true);
-        lv.setUint16(28, 0, true);
-        parts.push(lh, nm, data);
-        const [ch, cv] = head(46);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0x21, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, data.length, true);
-        cv.setUint32(24, data.length, true);
-        cv.setUint16(28, nm.length, true);
-        cv.setUint32(42, offset, true);
-        central.push(ch, nm);
-        offset += 30 + nm.length + data.length;
-    }
-    const size = central.reduce((s, x) => s + x.length, 0), [eh, ev] = head(22);
-    ev.setUint32(0, 0x06054b50, true);
-    ev.setUint16(8, files.length, true);
-    ev.setUint16(10, files.length, true);
-    ev.setUint32(12, size, true);
-    ev.setUint32(16, offset, true);
-    const all = [...parts, ...central, eh], out = new Uint8Array(all.reduce((s, x) => s + x.length, 0));
-    let p = 0;
-    for (const x of all) {
-        out.set(x, p);
-        p += x.length;
-    }
-    return out;
-}
-// ---- Word (.docx) -------------------------------------------------------------------------------------------------------------
-const OUT_W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-function toDocx(d) {
-    const rtl = d.dir === "rtl", bidi = rtl ? "<w:bidi/>" : "", rr = rtl ? "<w:rtl/>" : "";
-    const run = (t, bold = false, size = 22) => `<w:r><w:rPr>${bold ? "<w:b/>" : ""}${rr}<w:sz w:val="${size}"/><w:lang w:val="${outXml(d.lang)}"/></w:rPr><w:t xml:space="preserve">${outXml(t)}</w:t></w:r>`;
-    const para = (t, bold = false, size = 22, end = false) => `<w:p><w:pPr>${bidi}${end ? '<w:jc w:val="end"/>' : ""}</w:pPr>${run(t, bold, size)}</w:p>`;
-    const table = (t) => {
-        const cell = (c, i, bold) => `<w:tc><w:tcPr><w:tcBorders><w:bottom w:val="single" w:sz="4" w:color="999999"/></w:tcBorders></w:tcPr>${para(c, bold, 20, !!t.num?.includes(i))}</w:tc>`;
-        const colW = Math.floor(9900 / Math.max(1, t.head.length));
-        return `<w:tbl><w:tblPr>${rtl ? "<w:bidiVisual/>" : ""}<w:tblW w:w="5000" w:type="pct"/></w:tblPr><w:tblGrid>${t.head.map(() => `<w:gridCol w:w="${colW}"/>`).join("")}</w:tblGrid><w:tr><w:trPr><w:tblHeader/></w:trPr>${t.head.map((h, i) => cell(h, i, true)).join("")}</w:tr>${t.rows.map((r) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((c, i) => cell(outText(c), i, false)).join("")}</w:tr>`).join("")}</w:tbl>`;
-    };
-    const body = [para(d.title, true, 32), ...d.about.map((a) => para(a, false, 20)),
-        ...d.sections.map((s) => para(s.heading, true, 26) + (s.table ? table(s.table) : "") + (s.lines ?? []).map((l) => para(l)).join(""))].join("");
-    return zip([
-        ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
-        ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-        ["word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${OUT_W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000"/>${bidi}</w:sectPr></w:body></w:document>`],
-    ]);
-}
-// ---- Excel (.xlsx) ------------------------------------------------------------------------------------------------------------
-/** One sheet per section with a table; amounts are real numbers (exact: whole minor units divided once by a power of ten). */
-function toXlsx(d) {
-    const sheets = d.sections.filter((s) => s.table);
-    const col = (i) => { let s = "", n = i + 1; while (n) {
-        const m = (n - 1) % 26;
-        s = String.fromCharCode(65 + m) + s;
-        n = Math.floor((n - 1) / 26);
-    } return s; };
-    const num = (c) => { const neg = c.minor < 0, a = String(Math.abs(c.minor)).padStart(c.decimals + 1, "0"); return (neg ? "-" : "") + (c.decimals ? `${a.slice(0, -c.decimals)}.${a.slice(-c.decimals)}` : a); };
-    const cellXml = (c, r, i, bold) => typeof c === "string"
-        ? `<c r="${col(i)}${r}" t="inlineStr"${bold ? ' s="1"' : ""}><is><t xml:space="preserve">${outXml(c)}</t></is></c>`
-        : `<c r="${col(i)}${r}" s="2"><v>${num(c)}</v></c>`;
-    const sheetXml = (s) => {
-        const t = s.table, rows = [`<row r="1">${cellXml(s.heading, 1, 0, true)}</row>`, `<row r="2">${t.head.map((h, i) => cellXml(h, 2, i, true)).join("")}</row>`,
-            ...t.rows.map((r, j) => `<row r="${j + 3}">${r.map((c, i) => cellXml(c, j + 3, i, false)).join("")}</row>`)];
-        return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${d.dir === "rtl" ? '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews>' : ""}<sheetData>${rows.join("")}</sheetData></worksheet>`;
-    };
-    const names = sheets.map((s, i) => (s.heading.replace(/[\\/?*[\]:]/g, " ").trim().slice(0, 31) || "Sheet") + (sheets.slice(0, i).some((x) => x.heading === s.heading) ? ` ${i + 1}` : ""));
-    const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-    return zip([
-        ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
-        ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-        ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets>${names.map((n, i) => `<sheet name="${outXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`],
-        ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
-        ["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/></font><font><b/><sz val="11"/></font></fonts><fills count="1"><fill><patternFill patternType="none"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-        ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)]),
-    ]);
-}
-/** The file for a kind: its name, type and bytes (or text). Print and PDF have no file here: the print window prints toPrintHtml
- *  and saves it as a PDF (a PDF made by LynkOmni's own renderer for email attachments is ledger later item pdf_renderer). */
-function outputFile(d, kind) {
-    if (kind === "csv")
-        return { name: fileName(d.file, "csv"), type: "text/csv;charset=utf-8", data: toCsv(d) };
-    if (kind === "docx")
-        return { name: fileName(d.file, "docx"), type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", data: toDocx(d) };
-    return { name: fileName(d.file, "xlsx"), type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", data: toXlsx(d) };
-}
-/** The row of output buttons under a finished result (acts "<act>:<kind>", words of_out_*). */
-function outputsHtml(t, esc, act = "out", cls = "secondary") {
-    return `<div class="acl-acts out-row" role="group" aria-label="${esc(t("of_out_label"))}"><span class="out-label">${esc(t("of_out_label"))}</span>${OUTPUT_KINDS.map((k) => `<button class="${cls}" data-act="${act}:${k}">${esc(t(`of_out_${k}`))}</button>`).join("")}</div>`;
-}
-/** A whole page to the print window, through a hidden frame (the print dialog also saves as PDF). */
-function printPage(html) {
-    const f = document.createElement("iframe");
-    f.setAttribute("aria-hidden", "true");
-    f.style.position = "fixed";
-    f.style.inlineSize = "0";
-    f.style.blockSize = "0";
-    f.style.border = "0";
-    f.srcdoc = html;
-    document.body.appendChild(f);
-    f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
-}
-/** In a browser: save the file, or print the page through a hidden frame (the print dialog also saves as PDF). */
-function deliverOutput(d, kind) {
-    if (typeof document === "undefined")
-        return;
-    if (kind === "print" || kind === "pdf") {
-        printPage(toPrintHtml(d));
-        return;
-    }
-    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });
-    const plain = () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = file.name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-    };
-    // A page shown inside a host that saves files for it (the review viewer the owner opens) hands the file to the host;
-    // the person still confirms there. Anywhere else, the browser's own download.
-    const host = globalThis.claude;
-    if (!host?.use) {
-        plain();
-        return;
-    }
-    void host.use("downloads").then((dl) => {
-        const save = dl?.save;
-        if (!save) {
-            plain();
-            return;
-        }
-        save({ filename: file.name, data: blob }).catch(() => undefined); // declined or not possible: nothing is saved and nothing else happens
-    }, plain);
-}
-/** The outputs row for a page whose finished results are its tables: added only when the page shows a table (an editable grid
- *  is typing, not a result). The act is "<act>:<kind>"; the host turns it into a file with screenDoc. */
-function withOutputs(html, t, esc, act) {
-    return /<table class="of-table(?! dg)|<ul[^>]* data-out-head=/.test(html) ? `${html}${outputsHtml(t, esc, act)}` : html;
-}
-/** What a page shows as a result: a table, or a short list whose heads are in data-out-head and whose cells carry data-out. */
-const OUT_SHOWN = "table.of-table:not(.dg), ul[data-out-head]";
-/** One OutDoc from the very figures on screen: every result table of the page the pressed button belongs to, each under the
- *  heading above it, cells as shown (buttons and typing boxes left out). Amounts stay the text the page shows, never floats. */
-function screenDoc(act, title, about) {
-    if (typeof document === "undefined")
-        return null;
-    const btn = document.querySelector(`[data-act^="${act}:"]`);
-    let root = btn?.parentElement ?? null;
-    while (root && !root.querySelector(OUT_SHOWN))
-        root = root.parentElement;
-    if (!root)
-        return null;
-    const text = (el) => { const c = el.cloneNode(true); c.querySelectorAll("button, input, select, textarea, .sr-only, .acl-acts").forEach((x) => x.remove()); return (c.textContent ?? "").replace(/\s+/g, " ").trim(); };
-    const sections = [];
-    root.querySelectorAll(OUT_SHOWN).forEach((tb) => {
-        if (tb.parentElement?.closest("ul[data-out-head]"))
-            return;
-        let h = tb.closest(".dg-wrap") ?? tb, heading = "";
-        while (h && !heading) {
-            let p = h.previousElementSibling;
-            while (p && !/^H[1-3]$/.test(p.tagName))
-                p = p.previousElementSibling;
-            if (p)
-                heading = text(p);
-            h = h.parentElement;
-            if (h === root.parentElement)
-                break;
-        }
-        const list = tb.getAttribute("data-out-head");
-        if (list !== null) {
-            sections.push({ heading: heading || title, table: { head: list.split("|"), rows: [...tb.children].map((li) => [...li.querySelectorAll("[data-out]")].map(text)) } });
-            return;
-        }
-        const head = [...tb.querySelectorAll("thead th")].map(text), keep = head.map((x) => x !== "");
-        const rows = [...tb.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map(text).filter((_, i) => keep[i] ?? true));
-        sections.push({ heading: heading || title, table: { head: head.filter((x) => x !== ""), rows } });
-    });
-    const root2 = document.documentElement;
-    return { title, about, sections, lang: root2.lang || "en", dir: root2.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${about[0] ?? ""}`.trim() };
-}
-return { OUTPUT_KINDS, fileName, toCsv, toPrintHtml, crc32, zip, toDocx, toXlsx, outputFile, outputsHtml, printPage, deliverOutput, withOutputs, screenDoc };
 })();
 
 // ---- querysift.js
@@ -7691,6 +7734,7 @@ const { QyClean, qyDemand, qyFault, qyAdGroups, qyAhead, qyKeptOut, qyForecast, 
 const { qyBranchSpots, qyDrop, qyProve, qySeparate, qyVoice } = PART["queryrank.js"];
 const { qyAddress, qyAllowed, qyRobots, qyRuleFor } = PART["queryweb.js"];
 const { qrSvg } = PART["qr.js"];
+const { qyBarsPicture, toSlides } = PART["queryslides.js"];
 const { qyParagraphs, qyRemarkWhy } = PART["queryshare.js"];
 const { qyLetters } = PART["querylinks.js"];
 const { qyMerge, qyMove, qyParts100, qySameRival } = PART["queryrivals.js"];
@@ -7744,7 +7788,7 @@ const qvSum = (l, num) => { const m = new Map(); for (const x of l) {
 const CR_BOXES = ["crmost", "crleave", "crevery", "cronly", "crhow", "crdrop", "crpace", "crday", "crhour", "crlang", "crtitle_long", "crtitle_short", "crdescription_long", "crdescription_short", "crcopy"];
 const QV_CITY = "Kigali";
 const SIFTS = ["fifind", "filow", "fihigh", "ficlow", "fichigh", "fihas", "finot", "filevel", "fiwant", "fisize", "ficomp", "finame"];
-const QV_RIGHT = { ...Object.fromEntries(["go", "who", "line", "all", "ask", "find", "sift", "siftoff", "placesoff", "placesift", "lnshow", "tog", "fgshow", "fgoff", "apshow", "apfix", "apoff", "crmoreon", "lnmore", "lnoff", "lnone", "col", "tick", "tickall", "tickoff", "sum", "save", "read", "text", "clean", "copied", "mv", "pv", "ss", "themes", "table", "pair", "beside", "wayon", "onepage", "pageopen", "oneword", "onegroup", "onerival", "ideas", "groupopen", "sheet", "part", "partup", "partadd", "homeup", "homeout", "homeadd", "homeback", "out", "open", "seen", "hmout", "remarkon", "remark", "reviewtext"].map((k) => [k, "read"])), ...Object.fromEntries(["yes", "no", "live", "undo", "club", "law", "scope", "aside", "asidego", "asideout", "slip", "announce", "hmsave", "hmfine"].map((k) => [k, "approve"])), ...Object.fromEntries(["ai", "aiyes", "aiend", "logkey", "prove", "counter", "siteout", "sitekeep", "everything", "lgend", "gend", "gtask", "gtyes", "gtno", "gtend"].map((k) => [k, "connect"])), ...Object.fromEntries(["asktitle", "clashtask", "plantask", "fadetask", "twintask", "worktask", "askfix", "fact", "factout", "corrected", "draft", "noletter", "letters", "mvwatch", "site"].map((k) => [k, "draft"])), ...Object.fromEntries(["shownew", "showend"].map((k) => [k, "approve"])), ...Object.fromEntries(["grouphide", "groupback", "passnew", "passend", "pagetext"].map((k) => [k, "research"])), ...Object.fromEntries(["client", "gsdo", "gsout", "clsend", "clout"].map((k) => [k, "clients"])), dryes: "approve", drno: "approve", dropen: "read", accept: "read" };
+const QV_RIGHT = { ...Object.fromEntries(["go", "who", "line", "all", "ask", "find", "sift", "siftoff", "placesoff", "placesift", "lnshow", "tog", "fgshow", "fgoff", "apshow", "apfix", "apoff", "crmoreon", "lnmore", "lnoff", "lnone", "col", "tick", "tickall", "tickoff", "sum", "save", "read", "text", "clean", "copied", "mv", "pv", "ss", "themes", "table", "pair", "beside", "wayon", "onepage", "pageopen", "oneword", "onegroup", "onerival", "ideas", "groupopen", "sheet", "part", "partup", "partadd", "homeup", "homeout", "homeadd", "homeback", "out", "open", "seen", "hmout", "remarkon", "remark", "reviewtext"].map((k) => [k, "read"])), ...Object.fromEntries(["yes", "no", "live", "undo", "club", "law", "scope", "aside", "asidego", "asideout", "slip", "announce", "hmsave", "hmfine"].map((k) => [k, "approve"])), ...Object.fromEntries(["ai", "aiyes", "aiend", "logkey", "prove", "counter", "siteout", "sitekeep", "everything", "lgend", "gend", "gtask", "gtyes", "gtno", "gtend"].map((k) => [k, "connect"])), ...Object.fromEntries(["asktitle", "clashtask", "plantask", "fadetask", "twintask", "worktask", "askfix", "fact", "factout", "corrected", "draft", "noletter", "letters", "mvwatch", "site"].map((k) => [k, "draft"])), ...Object.fromEntries(["shownew", "showend"].map((k) => [k, "approve"])), ...Object.fromEntries(["grouphide", "groupback", "passnew", "passend", "pagetext", "again"].map((k) => [k, "research"])), ...Object.fromEntries(["client", "gsdo", "gsout", "clsend", "clout"].map((k) => [k, "clients"])), dryes: "approve", drno: "approve", dropen: "read", accept: "read" };
 /** Buttons and boxes that show the same word but do different things also say what they belong to: the row's name, else the card's. What is seen stays. */
 function qvNamed(html) {
     const acts = new Map(), boxes = new Map(), box = /<(?:input|select|textarea) [^>]*?aria-label="([^"]*)"/g;
@@ -7842,7 +7886,8 @@ class QueryView {
     fresh(w) { this.w = w; if (w.once?.key)
         this.logkey = w.once.key; if (w.once?.invite)
         this.invite = w.once.invite; if (w.once?.show)
-        this.showcode = w.once.show; if (w.once?.pass)
+        this.showcode = w.once.show; if (w.once?.again)
+        this.note = this.againNote(w.once.again); if (w.once?.pass)
         this.passcode = w.once.pass; if (w.once?.page_text)
         this.f["mytext"] = w.once.page_text.text; if (w.live.me)
         this.who = w.live.me; if (!this.pages().includes(this.page) && !["report", "shop", "invited", "shown", "reading"].includes(this.page))
@@ -8132,7 +8177,17 @@ class QueryView {
         return S.length ? { title, ...(this.page === "report" ? { mark: this.markOf(this.w.look) } : {}), about: [w.site, this.page === "report" ? this.when() : this.c.day(w.today), ...(this.page === "report" && (this.f["rpnote"] ?? "").trim() ? [this.f["rpnote"].trim()] : [])], sections: S, lang, dir, file: `lynkquery-${w.site}-${this.page}${this.page === "report" && this.period ? `-${this.period.month}` : ""}` } : null;
     }
     /** Print, PDF, Word, Excel or CSV: "out:pdf" and the like. True when it was one of these. */
-    out(a, lang, dir) { if (a === "save:qr") {
+    out(a, lang, dir) { if (a === "save:slides") {
+        const d = this.doc(lang, dir);
+        if (d)
+            qySaveFile(`${d.file}.pptx`, "application/vnd.openxmlformats-officedocument.presentationml.presentation", toSlides(d));
+        return true;
+    } if (a.startsWith("chart:")) {
+        const x = this.reportSections(dir === "rtl").filter((y) => y.bars)[Number(a.slice(6))];
+        if (x)
+            qySaveFile("chart.svg", "image/svg+xml", qyBarsPicture(`${x.heading} · ${this.w.site}`, x.bars, dir));
+        return true;
+    } if (a === "save:qr") {
         qySaveFile("link-code.svg", "image/svg+xml", qrSvg(this.linked, this.linked, qvEsc).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" color="black" `).replace(`class="qr-bg"`, `fill="white"`));
         return true;
     } if (a === "save:facts") {
@@ -9002,6 +9057,17 @@ class QueryView {
             else
                 said(r, "qy_moment");
         }
+        else if (k === "again") {
+            const path = a.slice(6), r = q.again(this.who, this.w.site, path);
+            if (r.ok)
+                said(r, "qy_moment");
+            else if (r.why === "no_door") {
+                const y = this.tabled?.[0];
+                this.note = this.againNote({ path, gone: 0, left: y?.kind === "page" ? y.fix ?? 0 : 0 });
+            }
+            else
+                said(r, "qy_moment");
+        }
         else if (k === "remarkon") {
             this.remarkOn = this.remarkOn === Number(x) ? -1 : Number(x);
             this.f["rmtext"] = "";
@@ -9532,7 +9598,7 @@ class QueryView {
         const t = this.c.t, q = this.w.live, wait = [...q.fixes.values()].filter((x) => x.state === "draft").length + this.w.drafts.length;
         return `<div class="qv"><header class="qv-head"><div><p class="qv-name" role="heading" aria-level="1">LynkQuery</p><p class="qv-sub">${qvEsc(t("qy_plain"))}</p>${q.mySites(this.who).length > 1 && this.mine() ? `<p class="qv-at">${qvEsc(qvApart(this.w.site))}</p>` : ""}</div>${this.c.host ? "" : this.btn("line", t(q.online ? "qy_go_offline" : "qy_go_online"))}</header>
 <nav class="qv-nav tabs" aria-label="${qvEsc(t("qy_menu"))}" data-order="fixed" data-why="most_used">${this.pages().map((p) => `<button type="button" data-qy="go:${p}"${p === this.page ? ` aria-current="page"` : ""}>${qvEsc(t(`qy_p_${p}`))}${p === "approve" && wait ? ` <span class="qv-n">${this.c.num(wait)}</span>` : ""}</button>`).join("")}</nav>
-${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${this.how()}${!q.sites.size && this.can("site") ? this.gate(this.firstSite()) : this.mine() ? this.tidy(this.gate(this[this.page]())) : this.card("LynkQuery", `<p>${qvEsc(t("qy_not_shared"))}</p>`)}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + (this.can("send") ? this.sendHtml() : "") : ""}</main></div>`;
+${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${this.how()}${!q.sites.size && this.can("site") ? this.gate(this.firstSite()) : this.mine() ? this.tidy(this.gate(this[this.page]())) : this.card("LynkQuery", `<p>${qvEsc(t("qy_not_shared"))}</p>`)}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=").replace(/<\/div>\s*$/, `${this.btn("save:slides", "PowerPoint")}</div>`) + (this.can("send") ? this.sendHtml() : "") : ""}</main></div>`;
     }
     /** Every folded card stands open: for the review states and tests that look into each one. */
     allOpen = false;
@@ -10035,7 +10101,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
     }
     report() {
         const t = this.c.t, who = (this.f["rpfor"] ?? "").trim(), page = { title: who || this.w.site, site: this.w.site, when: this.when(), note: (this.f["rpnote"] ?? "").trim(), sections: this.reportSections().map((x) => ({ heading: x.heading, lines: [...(x.lines ?? [])], ...(x.bars ? { bars: x.bars } : {}) })) };
-        return `${this.btn("go:home", t("qy_rp_back"))}${this.paper(page, this.w.look)}${this.period ? "" : this.showCard()}`;
+        return `${this.btn("go:home", t("qy_rp_back"))}${this.paper(page, this.w.look, this.reportSections().some((x) => x.bars) ? `<div class="qv-acts">${this.reportSections().filter((x) => x.bars).map((x, i) => this.btn(`chart:${i}`, `${t("qy_chp")}: ${x.heading}`)).join("")}</div>` : "")}${this.period ? "" : this.showCard()}`;
     }
     /** What a new website still needs, each step with its own button; gone once all is done. */
     startCard() {
@@ -11075,6 +11141,8 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
         return `<article class="qv-card qv-paper"${L.style}${lang ? ` lang="${qvEsc(lang)}" dir="${/^(ar|ckb|fa|he|ps|sd|ug|ur|yi)$/.test(lang) ? "rtl" : "ltr"}"` : ""}>${L.logo}<h2${lang ? ' role="heading" aria-level="1"' : ""}>${qvEsc(x.title)}</h2><p class="qv-sub">${x.title === x.site ? "" : `${qvEsc(qvApart(x.site))} · `}${qvEsc(x.when)}</p>${x.note ? `<p dir="auto">${qvEsc(x.note).replace(/\n/g, "<br>")}</p>` : ""}${x.sections.length ? x.sections.map((s) => `<h3>${qvEsc(s.heading)}</h3>${this.barless(s).length ? `<ul class="qv-list">${this.barless(s).map((y) => `<li class="qv-row"><span>${qvEsc(y)}</span></li>`).join("")}</ul>` : ""}${s.bars ? this.bars(s.bars) : ""}`).join("") : `<p>${qvEsc(this.c.t("qy_nothing"))}</p>`}${foot}</article>`;
     }
     shown() { const t = this.c.t, x = this.w.shown; return `<div class="qv">${x ? this.paper(x, x.look, `<p class="qv-sub" dir="auto">${qvEsc(t("qy_nl_new", { d: this.c.day(x.day) }))}<br>${qvEsc(t("qy_nl_ends", { d: this.c.day(x.until) }))}</p>`, x.lang) : `<header class="qv-head"><p class="qv-name" role="heading" aria-level="1">${qvEsc(t("qy_rp"))}</p></header><p>${qvEsc(t("qy_gs_end"))}</p>`}</div>`; }
+    againNote(x) { const y = this.tabled?.[0]; if (y?.kind === "page" && y.path === x.path)
+        y.fix = x.left; return { ok: true, text: this.c.t("qy_agn", { a: qvApart(x.path), b: this.c.num(x.gone), c: this.c.num(x.left) }) }; }
     /** What others wrote, each beside the paragraph it speaks of. */
     remarkRows(l, part) { return l.length ? `<ul class="qv-list">${l.map(([p, x, d]) => `<li class="qv-row"><span class="qv-main"><b dir="auto">${qvEsc(x)}</b><span>${qvEsc([part(p), this.c.day(d)].filter(Boolean).join(" · "))}</span></span></li>`).join("")}</ul>` : ""; }
     /** The page of a text that waits for comments: anybody with the link, no menu and no way into the business. */
@@ -11196,7 +11264,7 @@ ${this.card(t("qy_left"), `<dl class="qv-dl">${[["qy_left_sites", l.sites], ["qy
         const t = this.c.t, c = this.tableCells(), h = this.tableHeads();
         const all = this.opened.has("qy_tb"), many = c.pages.length + c.words.length, cut = (l) => l.slice(0, all ? 1000 : 50);
         const side = (heads, rows, num) => (rows.length ? `<div class="qv-wide"><table class="qv-side"><thead><tr>${heads.map((x, i) => `<th scope="col"${i >= num ? ' class="n"' : ""}>${qvEsc(x)}</th>`).join("")}</tr></thead><tbody>${cut(rows).map((r) => `<tr><th scope="row">${qvEsc(qvApart(r[0]))}</th>${r.slice(1).map((v, i) => `<td data-l="${qvEsc(heads[i + 1])}"${i + 1 >= num ? ' class="n"' : ""}>${qvEsc(v ? qvApart(v) : "–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "");
-        return this.card(t("qy_tb"), `${this.area("tbin", t("qy_tb_in"), `${QV_SITE}/cakes\n${t("qy_clean_hint").split("\n")[0]}`, false)}${this.btn("table", t("qy_tb_do"), "main")}${this.tabled ? `<div role="status">${side(h.pages, c.pages, 3)}${side(h.words, c.words, 1)}${this.pageAll().map((x) => `<h3>${qvEsc(x.name)}</h3><ul class="qv-list">${x.rows.map((r) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(r.name)}</b>${r.text ? `<span>${qvEsc(r.text)}</span>` : ""}</span></li>`).join("")}</ul>`).join("")}${c.rest.length ? `<ul class="qv-list">${c.rest.slice(0, 50).map((r) => `<li class="qv-row"><span class="qv-main"><span>${qvEsc(r)}</span></span></li>`).join("")}</ul>` : ""}${many > 50 ? this.btn("all:qy_tb", t(all ? "qy_fewer" : "qy_see_all"), "soft", ` aria-expanded="${all}"`) : ""}</div>` : ""}`, t("qy_tb_sub"));
+        return this.card(t("qy_tb"), `${this.area("tbin", t("qy_tb_in"), `${QV_SITE}/cakes\n${t("qy_clean_hint").split("\n")[0]}`, false)}${this.btn("table", t("qy_tb_do"), "main")}${this.tabled ? `<div role="status">${side(h.pages, c.pages, 3)}${side(h.words, c.words, 1)}${this.tabled.length === 1 && this.tabled[0].kind === "page" && this.can("again") ? this.btn(`again:${this.tabled[0].path}`, t("qy_nb_again")) : ""}${this.pageAll().map((x) => `<h3>${qvEsc(x.name)}</h3><ul class="qv-list">${x.rows.map((r) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(r.name)}</b>${r.text ? `<span>${qvEsc(r.text)}</span>` : ""}</span></li>`).join("")}</ul>`).join("")}${c.rest.length ? `<ul class="qv-list">${c.rest.slice(0, 50).map((r) => `<li class="qv-row"><span class="qv-main"><span>${qvEsc(r)}</span></span></li>`).join("")}</ul>` : ""}${many > 50 ? this.btn("all:qy_tb", t(all ? "qy_fewer" : "qy_see_all"), "soft", ` aria-expanded="${all}"`) : ""}</div>` : ""}`, t("qy_tb_sub"));
     }
     /** One page beside another: a rival's page that is watched, a page read for a page plan, or another own one. */
     paired = null;

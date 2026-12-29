@@ -13,7 +13,7 @@ from services.query_screen import nothing_yet, screen
 D = Q.REG["door"]
 VISIT = re.compile(r"[a-z0-9]{16,40}\Z")
 LOOKS = {"page_list", "reviews", "table", "pair"}                   # these only look: when their answer was lost, it is given again
-SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many", "fields", "no_consent", "closed", "wait"}
+SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many", "fields", "no_consent", "closed", "wait", "again"}
 
 
 class QueryDoor:
@@ -62,6 +62,7 @@ class QueryDoor:
             elif kind == "invite": more = {"invite": {"client": d["client"], "code": s.q.guests.invite(me.owner, me.role, me.name, d["client"], t)}}
             elif kind == "show": more = {"show": s.q.show.make(me.owner, me.role, me.name, site, d, t)}
             elif kind == "pass": more = {"pass": s.q.share.make(me.owner, me.role, me.name, site, d, t)}
+            elif kind == "again": more = {"again": s.q.check.again(me.owner, me.role, site, d["path"], t)}
             elif kind == "page_text": more = {"page_text": s.q.share.page_text(me.owner, me.role, site, d["path"], t)}
             elif kind == "page_list": more = {"list": s.q.see.page_list(me.owner, site)}
             elif kind == "table": more = {"table": s.q.see.table(me.owner, me.role, site, d["lines"], t)}

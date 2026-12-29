@@ -1,0 +1,45 @@
+"""One own page looked at once more right after it was mended (services/query_check.py again)."""
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from services import query as Q  # noqa: E402
+from tests.test_query import platform  # noqa: E402
+
+T, S, F = 1798156800, "bakery.example", "https://bakery.example/"
+
+
+class Again(unittest.TestCase):
+    def setUp(self):
+        self.title, self.status = "", 200; self.q = Q.QueryCloud(platform("pro"), self.web); self.q.peek = self.web; self.q.add_site("m", F); self.t = T; c = self.q.check; c.start("m", "owner", S, T)
+        while c.running("m", S): self.t += 2; c.step(self.t)
+        self.t += 60
+
+    def web(self, url, *a, **k):
+        ok = url in (F, F + "rye"); b = f'<html lang="en"><head><title>{self.title}</title></head><body><h1>Rye bread</h1><p>{"We bake rye bread every day in Kigali. " * 20}</p><a href="/rye">Rye</a><a href="/lost">Lost</a></body></html>'
+        return {"address": url, "status": self.status if ok else 404, "headers": {"content-type": "text/html"}, "body": b.encode() if ok else b"", "ms": 5, "hops": [], "loop": False}
+
+    def of(self, i): return self.q.db.execute("select state, times_back from qy_found where page=? and id=?", (F + "rye", i)).fetchone()
+
+    def test_what_was_mended_goes_and_what_was_not_looked_at_stays(self):
+        self.assertEqual(self.of("title_empty")[0], "open"); self.assertEqual(self.of("link_broken")[0], "open"); self.title = "Rye bread from our bakery in Kigali"; r = self.q.check.again("m", "owner", S, "/rye", self.t)
+        self.assertGreaterEqual(r["gone"], 1); self.assertEqual(self.of("title_empty")[0], "fixed"); self.assertEqual(self.of("link_broken")[0], "open", "it needs the whole website"); self.assertEqual(r["left"], self.q.db.execute("select count(*) from qy_found where page=? and state='open'", (F + "rye",)).fetchone()[0])
+        self.title = ""; self.q.check.again("m", "owner", S, "/rye", self.t + 60); self.assertEqual(self.of("title_empty"), ("open", 1))
+
+    def test_what_is_refused(self):
+        with self.assertRaises(PermissionError): self.q.check.again("m", "viewer", S, "/rye", self.t)
+        self.q.check.again("m", "owner", S, "/rye", self.t)
+        with self.assertRaisesRegex(ValueError, "wait"): self.q.check.again("m", "owner", S, "/rye", self.t)
+        self.status = 503
+        with self.assertRaisesRegex(ValueError, "again"): self.q.check.again("m", "owner", S, "/rye", self.t + 60)
+        self.assertEqual(self.of("title_empty")[0], "open"); self.q.check.start("m", "owner", S, self.t + 90)
+        with self.assertRaisesRegex(ValueError, "wait"): self.q.check.again("m", "owner", S, "/rye", self.t + 120)
+
+    def test_a_page_that_is_gone_says_so(self):
+        self.status = 404; self.q.check.again("m", "owner", S, "/rye", self.t); self.assertIn("page_gone", {json.loads(a)["id"] for a, in self.q.db.execute("select about from qy_found where page=? and state='open'", (F + "rye",))})
+
+
+if __name__ == "__main__": unittest.main()

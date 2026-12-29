@@ -2395,7 +2395,7 @@ function qyJob(j) {
             const seen = j.list && r.status === 200 && !r.hops && !p.hidden ? { list: { heads: qyOutline(r.rendered ?? r.html).headings.join(" · ").slice(0, 1_000), text: qyParts(r.rendered ?? r.html).words.join(" ").slice(0, j.list) } } : {};
             const c = qyCheck(p.facts, p.address, p.data, j.limits);
             const kept = qyOwnChanges(j.was ?? null, { status: p.status, hops: p.hops, hidden: p.hidden, title: p.title.slice(0, 300), desc: p.desc.slice(0, 600), h1: p.h1.slice(0, 300), words: Number(p.facts["words"] ?? 0), out: p.own.length, main: p.main, drawn: r.rendered !== undefined, to: j.to ?? "", ...(r.html ? qyEase(qyParts(r.rendered ?? r.html)) : {}) });
-            return { ...p, kept, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later, ...(j.rules?.length && r.status === 200 && !r.hops ? { rules: qyRules(r.html, r.rendered, new URL(r.address).pathname, j.rules) } : {}) };
+            return { ...p, kept, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later, ...(j.asked ? { asked: QUERY_REG.checks.filter((x) => p.facts[x.fact] !== undefined).map((x) => x.id) } : {}), ...(j.rules?.length && r.status === 200 && !r.hops ? { rules: qyRules(r.html, r.rendered, new URL(r.address).pathname, j.rules) } : {}) };
         }
         catch {
             return null;

@@ -66,19 +66,23 @@ class QueryShare:
         s.db.execute("insert into qy_passed(digest, owner, site, title, text, lang, by_who, ends) values(?,?,?,?,?,?,?,?)", (lookup_digest(code), owner, site, " ".join(title.split()), "\n".join(paragraphs(text)), d["lang"], by, t + R["days"] * Q.DAY)); s.db.commit()
         return code
 
-    def page_text(s, owner, role, site, path, now=None):
-        """The own text of one own page, read now by its robots file and at its pace; it counts as one page of the month."""
+    def own_page(s, owner, role, site, path, t):
+        """One own page, asked for by a person: read now by its robots file and at its pace; it counts as one page of the month."""
         if role not in Q.REG["roles"]["research"]: raise PermissionError("not_allowed")
-        t = Q._now(now); x = s.q._site(owner, site)
+        x = s.q._site(owner, site)
         if not isinstance(path, str) or not path.startswith("/") or path.startswith("//") or len(path) > Q.COUNTER["page_max"]: raise ValueError("fields")
         address = x["front"].rstrip("/") + path
         if s.q.host_of(address) != site: raise ValueError("fields")
         if not s.q.left(owner, t) or site not in s.q.within(owner): raise ValueError("plan_limit")
-        pace = s.db.execute("select next_at from qy_pace where site=?", (site,)).fetchone(); rules = s.q._robots(address, t) or s.q._robots(address, t)
-        if pace and pace[0] > t: raise ValueError("wait")
+        pace = s.db.execute("select next_at, pace_ms from qy_pace where site=?", (site,)).fetchone(); rules = s.q._robots(address, t) or s.q._robots(address, t)
         if rules == "closed" or not Q.allowed(rules, address): raise ValueError("closed")
-        a = s.q.visit(address); s.q._use(owner, t); s.db.commit()
-        text = own_text(text_of(a["body"], a["headers"])) if a["status"] == 200 else ""
+        if pace and pace[0] > t: raise ValueError("wait")
+        ms = pace[1] if pace else Q.ROBOT["pace_ms"]; s.db.execute("insert or replace into qy_pace values(?,?,?)", (site, t + -(-ms // 1000), ms))
+        sign = s.q.gate.sign(owner, site, address); a = s.q.visit(address, **({"sign": sign} if sign else {})); s.q._use(owner, t); s.db.commit(); return address, a
+
+    def page_text(s, owner, role, site, path, now=None):
+        """The own text of one own page, for the text check; it is not kept."""
+        address, a = s.own_page(owner, role, site, path, Q._now(now)); text = own_text(text_of(a["body"], a["headers"])) if a["status"] == 200 else ""
         if not text: raise LookupError("not_found")
         return {"path": path, "text": text[:R["text_max"]]}
 

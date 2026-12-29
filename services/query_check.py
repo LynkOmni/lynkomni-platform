@@ -508,6 +508,28 @@ class QueryCheck:
         s.db.execute("update qy_run set facts=? where id=?", (json.dumps({"lost": lost, "counts": dict(s.db.execute("select id, count(*) from qy_found where owner=? and site=? and state='open' group by id", (owner, site)))}), run)); s._health(owner, site)
         s._clear(owner, site)
 
+    def again(s, owner, role, site, path, now=None):
+        """One own page once more, right after somebody mended it: what is no longer found there and what still is. What needs the whole website (the same title
+        twice, links that open, files) and the health wait for the next check, so nothing is called fixed that was not looked at."""
+        t = Q._now(now)
+        if s.running(owner, site): raise ValueError("wait")
+        address, a = s.q.share.own_page(owner, role, site, path, t)
+        if a["status"] in (0, 429) or a["status"] >= 500: raise ValueError("again")
+        got = s.reader({"do": "pages", "names": [], "robots_text": None, "rules": s._rules_for(owner, site, address), "limits": s.scope(owner, site)["limits"], "asked": True,
+                        "reads": [{"address": address, "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}]})
+        page = got and got[0]
+        if not page: raise ValueError("again")
+        asked, found, off = set(page["asked"]), {}, s._off(owner, site)
+        for f in page["found"]["findings"]: found[f["id"]] = {**f, "same": found[f["id"]].get("same", 1) + 1} if f["id"] in found else f
+        old = dict(s.db.execute("select id, state from qy_found where owner=? and site=? and page=?", (owner, site, address))); gone = [i for i, st in old.items() if st == "open" and i in asked and i not in found]
+        for i in gone: s.db.execute("update qy_found set state='fixed', fixed_at=? where owner=? and site=? and page=? and id=?", (t, owner, site, address, i))
+        for i, f in found.items():
+            s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,?,0,?,null) on conflict do update set fixed_at=null, about=excluded.about, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state=excluded.state", (owner, site, address, i, json.dumps(f), f["level"], t, t, "aside" if off(address, i) else "open", -WEIGHT[f["level"]] * 1000))
+        own = page.get("rules")
+        if own:
+            s.db.execute("delete from qy_rulehit where owner=? and site=? and address=?", (owner, site, address)); s.db.executemany("insert into qy_rulehit values(?,?,?,?,?)", [(owner, site, i, address, int(i in own["broken"])) for i in own["asked"]])
+        s.db.commit(); return {"path": path, "gone": len(gone), "left": s.db.execute("select count(*) from qy_found where owner=? and site=? and page=? and state='open'", (owner, site, address)).fetchone()[0]}
+
     # ---- set aside: a person decided to live with it
     def _off(s, owner, site):
         rules = set(s.db.execute("select id, page from qy_aside where owner=? and site=?", (owner, site))); return lambda page, i: (i, page) in rules or (i, "") in rules
