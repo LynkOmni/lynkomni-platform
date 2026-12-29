@@ -8,7 +8,7 @@ import { plainOf } from "./net.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { LANGS } from "../src/smart.js";
 import type { Word } from "./words.js";
-interface State { paper?: boolean; sees?: boolean; voice?: boolean; hears?: boolean; talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
+interface State { /** How many days the time machine goes back; 0 without it. */ past?: number; paper?: boolean; sees?: boolean; voice?: boolean; hears?: boolean; talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
 interface Short { points: string[]; check: string[]; cut: boolean; count: number }
 interface Words { subject: string; text: string; from: string; check: string[] }
 export interface AssistHost { t: (w: Word, x?: Record<string, string | number>) => string; i: (n: string) => string; ask: Ask | undefined; door: Door; real(box: string): string; pop(html: string | null, from?: HTMLElement | null): void; toast(text: string, undo?: () => void): void; trouble(a: Answer): void; root(): HTMLElement; /** Whether real answers come; in the preview they are prepared ones, and it says so. */ live: boolean; reading(): void; prefs(): void
@@ -23,12 +23,14 @@ const SHAPED = /<(?:img|table|ul|ol|a|b|i|u|strong|em|font|span)\b/i;
 const NEVER = new Set(["spam", "trash", "door", "drafts", "scheduled"]);
 
 export class Assist {
-  private st: State | null = null; private asked = false;
+  private st: State | null = null; private asked: Promise<void> | null = null;
   constructor(private h: AssistHost) {}
   private ui(): string { const l = document.documentElement.lang || "en"; return (LANGS as readonly string[]).includes(l) ? l : (LANGS as readonly string[]).includes(l.split("-")[0]!) ? l.split("-")[0]! : "en"; }
   private name(lang: string): string { try { const n = new Intl.DisplayNames([this.ui(), "en"], { type: "language" }).of(lang) ?? lang; return n; } catch { return lang; } }
   /** Asks once what is there; a screen that is open already shows it then. */
-  async look(again = false): Promise<void> { if (!this.h.ask || this.asked && !again) return; this.asked = true; const a = await this.h.ask("smart"); if (a.error) { this.asked = false; return; } const was = this.on; this.st = a.v as State; if (this.on !== was) this.h.reading(); }
+  look(again = false): Promise<void> { if (this.asked && !again) return this.asked; return this.asked = this.fetch(); }
+  private async fetch(): Promise<void> { if (!this.h.ask) return; const a = await this.h.ask("smart"); if (a.error) { this.asked = null; return; } const was = this.on; this.st = a.v as State; if (this.on !== was) this.h.reading(); }
+  get past(): number { return this.st?.past ?? 0; }
   /** Letters on paper are in the plan; a model may read a picture. */ paper(): { on: boolean; sees: boolean } { return { on: this.st?.paper === true, sees: this.on && this.st?.sees === true }; }
   /** Voice messages are in the plan; a model may write down what is said. */ voice(): { voice: boolean; hears: boolean } { return { voice: this.st?.voice === true, hears: this.on && this.st?.hears === true }; }
   get on(): boolean { return !!this.st && this.st.ready && this.st.company && this.st.mine; }

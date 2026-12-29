@@ -41,7 +41,7 @@ export interface World {
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
   /** Where the big mail services send their daily reports about who writes in our names. */ reports?: string;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
-  /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>;
+  /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>; /** How many days the time machine of its plan goes back, 0 for none; null: a year. */ pastDays?(company: string): Promise<number | null>;
   /** Tells the host that this mailbox has work to do now. */
   wake(company: string, mailbox: string): Promise<void>;
 }
@@ -184,13 +184,14 @@ export class PostRoom {
         const n = what === "code" ? await co.trustDigits(id, now) : null; if (what === "code" && !n) return []; const raw = trustMail(what, { from: { name: me.name, address: me.address }, to: { name: x.name, address: x.address }, app: "", link: linkTo(this.w.site ?? "", `trust=${x.link}`), days: x.days, opens: x.opens, ...(n ? { digits: n.digits } : {}) }, `trust.${randomName(8)}@${host}`, now); await this.outOrHere(c, me, x.address, raw, j.key, now); return [];
       }
       case "stops": await this.sameStops(c); return [];
+      case "past": await box.pastRound(now); return [];
       case "lock_code": {                                               // the code for a locked email: made now, told once, and only to the reader's own address
         const to = String(d["to"]), l = await box.lockDigits(String(d["lock"]), to, now); if (!l) return []; const raw = codeMail(l, to, `code.${randomName(8)}@${domainOf(l.from.address)}`, now);
         if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: l.from.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(l.from.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return []; }
         await this.w.send(c, { key: `code:${randomName(8)}`, mailbox: me.id, from: "", to: [to], raw }); return [];
       }
       case "day": {                                                     // once a day, each mailbox at its own minute of the night
-        const n = await box.clearOld(await co.keepFor(me.id), now); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
+        const rules = await co.keepFor(me.id), n = await box.clearOld(rules, now); await box.pastTidy((await this.w.pastDays?.(c)) ?? 365, rules, now); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
         await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.stopsGo(now); } await box.dayDone(now); return [];
       }
       case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), d["as"] === "bad" ? "bad" : "good", now); } return []; }

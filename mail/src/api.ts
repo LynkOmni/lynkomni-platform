@@ -74,6 +74,8 @@ export class Read {
 }
 const ACTIONS = ["read", "unread", "star", "unstar", "pin", "unpin", "archive", "inbox", "trash", "spam", "not_spam", "snooze", "label", "unlabel", "mute", "unmute", "delete"] as const satisfies readonly Action[];
 const FN_OF: Partial<Record<Action, string>> = { snooze: "snooze", mute: "mute", unmute: "mute", star: "stars_flags_and_pins", unstar: "stars_flags_and_pins", pin: "stars_flags_and_pins", unpin: "stars_flags_and_pins", label: "labels_and_folders", unlabel: "labels_and_folders", spam: "block_and_report", not_spam: "block_and_report" };
+/** The time machine writes down each quarter of an hour. */
+const quarter = (a: Read): number => Math.floor(a.n("at") / 900_000) * 900_000;
 const pick = (a: Read, k: Kit): Pick => ({ inside: has("search_inside_files", k.tier), ...(a.has("ids") ? { ids: a.l("ids", 5000) } : {}), ...(a.has("threads") ? { threads: a.o<number[]>("threads").filter(Number.isSafeInteger) } : {}), ...(a.has("search") ? { search: a.s("search") } : {}) });
 /** What a screen may know of an email: never where it lies in the store. */
 /** A device keeps the last emails of a long conversation, and one answer never grows far past some megabytes. */
@@ -146,7 +148,7 @@ export const CALLS: Record<string, Call> = {
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
 
   // ---- smart help: a model reads and writes, a person decides
-  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), voice: has("voice_email", k.tier), hears: usable(k.w.smart) && !!k.w.smart.hear, paper: has("paper_letters_in", k.tier), sees: usable(k.w.smart) && !!k.w.smart.see, talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
+  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), voice: has("voice_email", k.tier), hears: usable(k.w.smart) && !!k.w.smart.hear, past: has("time_machine", k.tier) ? k.most("time_machine_days") ?? 365 : 0, paper: has("paper_letters_in", k.tier), sees: usable(k.w.smart) && !!k.w.smart.see, talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
   "smart.set": { fn: "off_switch", may: "me", run: (k, a) => k.co.setSmart(k.who.person, a.b("on")) },
   "smart.write": { fn: "write_and_reply", may: "answer", run: async (k, a) => {
     const how = a.one("how", WRITES), id = a.so("id"), l = how === "reply" ? await talkOf(k, (await message(k, id)).thread, id) : [];
@@ -212,7 +214,12 @@ export const CALLS: Record<string, Call> = {
   "labels": { fn: "labels_and_folders", may: "read", run: (k) => k.box.labels() },
   "labels.add": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.addLabel(a.s("name", 200), { parent: a.has("parent") ? a.n("parent") : null, colour: a.so("colour", 30) }) },
   "labels.change": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.changeLabel(a.n("id"), { ...(a.has("name") ? { name: a.s("name", 200) } : {}), ...(a.has("colour") ? { colour: a.s("colour", 30) } : {}), ...(a.has("parent") ? { parent: a.n("parent") || null } : {}) }) },
-  "labels.drop": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.dropLabel(a.n("id")) },
+  // ---- the time machine
+  "past": { fn: "time_machine", may: "read", run: (k, a) => { const l = a.o<number[]>("days", 4000); need(Array.isArray(l) && l.length <= 40 && l.every((x, i) => Number.isInteger(x) && (!i || x < l[i - 1]!)), "asked_wrong", "days"); return k.box.pastDays(l); } },
+  "past.look": { fn: "time_machine", may: "manage", run: (k, a) => k.box.pastLook(quarter(a), k.now) },
+  "past.back": { fn: "time_machine", may: "manage", run: async (k, a) => ({ id: await k.box.pastBack(quarter(a), k.now, k.who.person) }) },
+  "past.undo": { fn: "time_machine", may: "manage", run: async (k, a) => ({ id: await k.box.pastUndo(a.s("id", 20), k.now, k.who.person) }) },
+  "labels.drop": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.dropLabel(a.n("id"), k.now) },
   "rules": { fn: "rules", may: "read", run: (k) => k.box.rules() },
   "rules.add": { fn: "rules", may: "manage", run: (k, a) => k.box.addRule(rule(a), k.most("rules")) },
   "rules.change": { fn: "rules", may: "manage", run: (k, a) => k.box.changeRule(a.n("id"), rule(a)) },
@@ -472,7 +479,7 @@ export const CALLS: Record<string, Call> = {
   "run.must.over": { fn: "must_read_notice", may: "run", run: (k, a) => k.co.mustOver(a.s("id", 60)) },
   "run.must.file": { fn: "must_read_notice", may: "run", run: async (k, a) => { const id = a.s("id", 60), m = await k.co.mustGet(id); need(m, "message_unknown", id); const out: string[][] = [["Name", "Arrived (UTC)", "Read (UTC)"]], when = (t: number | null): string => t === null ? "" : new Date(t).toISOString(); for (const read of [false, true]) for (let after = "", more = true; more;) { const l = await k.co.mustReaders(id, read, after, 1000); for (const r of l.rows) out.push([r.name, when(r.came), when(r.read)]); after = l.next; more = !!after; } return { name: `${safeName(m!.subject)}.csv`, text: csv(out), count: out.length - 1 }; } },
   "run.pull": { fn: "pull_back_bad_mail", may: "run", run: async (k, a) => { const x = pullOf(k, a); let count = 0, boxes = 0; await overBoxes(k, async (_b, box) => { const n = await box.pull(x, k.now); count += n; if (n) boxes++; }); return { count, boxes }; } },
-  "run.pull.back": { fn: "pull_back_bad_mail", may: "run", run: async (k, a) => { const x = pullOf(k, a); let count = 0; await overBoxes(k, async (_b, box) => { const n = await box.pullBack(x); count += n; }); return { count }; } },
+  "run.pull.back": { fn: "pull_back_bad_mail", may: "run", run: async (k, a) => { const x = pullOf(k, a); let count = 0; await overBoxes(k, async (_b, box) => { const n = await box.pullBack(x, k.now); count += n; }); return { count }; } },
   // ---- somebody who helps in one's own mailbox, and handing it on
   "help": { fn: "delegate", may: "manage", run: async (k) => ({ mine: await k.co.holder(k.info.id) === k.who.person || k.info.kind !== "person", helpers: await k.co.helpers(k.info.id), people: (await k.co.people()).filter((p) => p.state === "on" && p.id !== k.who.person).map((p) => ({ id: p.id, name: p.name, role: p.role })) }) },
   "help.give": { fn: "delegate", may: "manage", run: async (k, a) => { await mineToGive(k); const person = a.s("person", 100), until = a.has("until") ? a.n("until") : null; await k.co.help(k.info.id, person, a.one<Right>("may", ["read", "answer"]), k.who.person, until, k.now); if (a.has("note") && until !== null) await k.co.noteHand(k.info.id, { from: k.who.person, to: person, at: k.now, until, note: a.s("note", 5000) }); } },
@@ -543,7 +550,7 @@ const tellTrust = async (k: { w: ApiWorld; who: { company: string } }, box: stri
 async function endTrust(w: ApiWorld, company: string, co: Far<Company>, box: string): Promise<void> { const t = await co.trustDrop(box); if (!t?.guest?.startsWith(GUEST)) return; const login = await co.loginOf(t.guest), shard = await shardOf(plain(login)); await co.setPersonState(t.guest, "left"); await w.signin(shard).setState(`${shard}-${company}-${t.guest}`, "off"); }
 /** Somebody they trust asked to read their mailbox, or reads it by now. The mail app shows it on top until they answer. */
 const knocks = async (k: Kit): Promise<{ name: string; opens: number; open: boolean } | null> => { const b = await myBox(k), t = b ? await k.co.trustOf(b) : null; return t && (t.state === "asked" || t.state === "open") ? { name: t.name || t.address, opens: t.opens, open: t.state === "open" } : null; };
-const WATCHED = ["mail.work.make", "me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.trust.set", "me.trust.stop", "me.trust.drop", "me.totp.finish", "me.key.finish", "rules.add", "rules.change", "rules.drop", "cal.share", "files.door", "files.link", "copy", "many.start", "help.give", "help.take", "move.go", "move.undo"];
+const WATCHED = ["mail.work.make", "me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.trust.set", "me.trust.stop", "me.trust.drop", "me.totp.finish", "me.key.finish", "rules.add", "rules.change", "rules.drop", "cal.share", "files.door", "files.link", "copy", "many.start", "help.give", "help.take", "move.go", "move.undo", "past.back", "past.undo"];
 export const noted = (name: string): boolean => name.startsWith("run.") ? RUNS[name]?.look !== true : WATCHED.includes(name);
 /** The name of what an action made, when it says so itself. */
 const madeOf = (v: unknown): Record<string, string> => { const id = v && typeof v === "object" && !Array.isArray(v) ? (v as { id?: unknown }).id : undefined; return typeof id === "string" ? { id: id.slice(0, 100) } : {}; };

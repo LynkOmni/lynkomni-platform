@@ -84,12 +84,12 @@ test("the store: a cut at any moment, a sender who tries again, and an email tha
   for (const stop of [1, 2, 2, 2]) { let n = 0; blobs.put = async (k, b) => { if (++n === stop) throw new Error("no answer"); return real(k, b); }; const r = await h.post.receive(m); assert.ok(!r.ok && r.again && r.code === 451, `stop ${stop}`); }
   blobs.put = real; assert.ok((await h.post.receive(m)).ok); assert.ok((await h.post.receive(m)).ok); await h.run(T0); for (const b of ["one-billing", "two-billing", "top-billing", "finance", "owner"]) assert.equal(h.mailboxHere("group", b).counts().emails, 1, b);
   const raws = (): number => [...blobs.kept.keys()].filter((k) => k.includes("/raw/")).length; assert.equal(raws(), 3); const f = h.mailboxHere("group", "one-billing").list("inbox").rows[0]!.thread;
-  for (const [b, part] of [["one-billing", 2], ["finance", 2]] as const) { const x = h.mailboxHere("group", b); x.act({ threads: [b === "one-billing" ? f : x.list("inbox").rows[0]!.thread] }, "trash", { now: T0 }); x.act({ search: "in:trash" }, "delete", { now: T0 }); await h.wake("group", b); await h.run(T0); void part; }
+  for (const [b, part] of [["one-billing", 2], ["finance", 2]] as const) { const x = h.mailboxHere("group", b); x.pastTidy(0, [], T0); x.act({ threads: [b === "one-billing" ? f : x.list("inbox").rows[0]!.thread] }, "trash", { now: T0 }); x.act({ search: "in:trash" }, "delete", { now: T0 }); await h.wake("group", b); await h.run(T0); void part; }
   assert.equal(await h.keeper("group", "one").sweep(T0 + DAY - 1), 0); assert.equal(await h.keeper("group", "one").sweep(T0 + DAY), 1); assert.equal(await h.keeper("group", "top").sweep(T0 + DAY), 0, "the others still hold it"); assert.equal(raws(), 2);
   assert.ok((await h.post.receive({ ...m, at: T0 + 2 * DAY })).ok); assert.equal(raws(), 3, "and it can come again");
   // saved, never accepted, and its sender gave up: gone after a week, and nothing else with it
   const box = h.mailboxHere("group", "owner"), real2 = box.deliver.bind(box); box.deliver = () => { throw new Error("stopped"); }; assert.ok(!(await h.post.receive({ ...m, to: ["owner@top.example"], raw: mail({ from: who("cloud@host.example"), subject: "Lost" }) })).ok); box.deliver = real2; assert.equal(raws(), 4);
-  const k = h.keeper("group", "top"), knows = async (b: string, f: string): Promise<boolean> => h.mailboxHere("group", b).message(f) !== null; assert.equal(await k.strays(T0 + 6 * DAY, knows), 0); assert.equal(await k.strays(T0 + 8 * DAY, knows), 1); await k.sweep(T0 + 9 * DAY); assert.equal(raws(), 3);
+  const k = h.keeper("group", "top"), knows = async (b: string, f: string): Promise<boolean> => h.mailboxHere("group", b).holds(f); assert.equal(await k.strays(T0 + 6 * DAY, knows), 0); assert.equal(await k.strays(T0 + 8 * DAY, knows), 1); await k.sweep(T0 + 9 * DAY); assert.equal(raws(), 3);
 });
 
 test("a job that fails is tried again, later and later, and never lost", async () => {

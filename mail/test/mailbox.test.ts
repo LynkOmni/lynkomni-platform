@@ -50,7 +50,7 @@ test("lists: newest first, pinned on top, page after page with nothing missing o
 });
 
 test("trash keeps 30 days, snoozed emails come back unread, and what is gone is let go of", async () => {
-  const b = box(), p = await parcel({ from: who("bob@y.example"), subject: "Old" }), q = await parcel({ from: who("bob@y.example"), subject: "Later" });
+  const b = box(), p = await parcel({ from: who("bob@y.example"), subject: "Old" }), q = await parcel({ from: who("bob@y.example"), subject: "Later" }); b.pastTidy(0, [], T0);   // a plan without the time machine
   b.deliver(p, how()); b.deliver(q, how()); b.act({ ids: [p.family] }, "trash", { now: T0 }); b.act({ ids: [q.family] }, "read", { now: T0 }); b.act({ ids: [q.family] }, "snooze", { now: T0, until: T0 + DAY });
   assert.deepEqual(names(b, "inbox"), []); assert.deepEqual(b.tick(T0 + DAY), { woke: 1, gone: 0 }); assert.deepEqual(b.list("inbox").rows.map((r) => [r.subject, r.unread]), [["Later", 1]]);
   assert.deepEqual(b.tick(T0 + 30 * DAY - 1), { woke: 0, gone: 0 }); assert.deepEqual(b.tick(T0 + 30 * DAY), { woke: 0, gone: 1 }); assert.equal(b.message(p.family), null); assert.equal(b.search("in:anywhere subject:old", { now: T0 }).rows.length, 0);
@@ -78,7 +78,7 @@ test("labels in folders, rules in their order, and limits", async () => {
   assert.throws(() => b.addRule({ name: "x", when: [{ field: "from", value: "a" }], then: [{ do: "star" }] }, 2), /rules_full/); assert.throws(() => b.addRule({ name: "x", when: [], then: [{ do: "trash" }] }), /rule_empty/, "a rule without a condition would take everything");
   b.deliver(await parcel({ from: who("a@shop.example"), subject: "Your ORDER 5" }), how()); b.deliver(await parcel({ from: who("a@shop.example"), subject: "News" }), how({ now: T0 + 1000 }));
   assert.deepEqual(b.list("inbox").rows.map((r) => [r.subject, r.star, r.labels]), [["Your ORDER 5", true, [o]]]); assert.deepEqual(b.list("all").rows.map((r) => r.unread), [0, 1]); assert.deepEqual(b.search("label:clients/orders", { now: T0 }).rows.map((r) => r.subject), ["Your ORDER 5"]);
-  b.dropLabel(a); assert.equal(b.labelNamed("orders"), o); b.setVip("x@y.example", true, 1); assert.throws(() => b.setVip("z@y.example", true, 1), /vips_full/);
+  b.dropLabel(a, 1); assert.equal(b.labelNamed("orders"), o); b.setVip("x@y.example", true, 1); assert.throws(() => b.setVip("z@y.example", true, 1), /vips_full/);
 });
 
 test("the door: a stranger waits, someone you wrote to does not, and letting in counts for good", async () => {
