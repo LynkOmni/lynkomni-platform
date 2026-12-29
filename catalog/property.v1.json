@@ -530,7 +530,27 @@
    "wishes_most": 3,
    "wish_days": 90,
    "note_most": 400,
-   "rule": "What a home has is ticked by the business and nothing is guessed: what is not ticked is shown as not said, never as no. Every picture has words that say what it shows, for people who cannot see it, and is checked before anybody sees it. Pets and step-free are facts about the home; nobody is asked about their own body, family or beliefs. A person may ask to hear when a home like the one they want is free: it is seen only by them, ends by itself after the days kept here, tells them once for each home, and gives nobody a place before others. A person may add to an application the day they would like and their own words; their phone number and email address are not given, and what they added goes when they do not get the home."
+   "plan_rooms": 30,
+   "side_cm": [
+    50,
+    5000
+   ],
+   "ask_most": 300,
+   "asks_open": 3,
+   "topics": [
+    "cost",
+    "deposit",
+    "free",
+    "rooms",
+    "pets",
+    "step_free",
+    "lift",
+    "parking",
+    "internet",
+    "visit"
+   ],
+   "cars_most": 10,
+   "rule": "What a home has is ticked by the business and nothing is guessed: what is not ticked is shown as not said, never as no. Every picture has words that say what it shows, for people who cannot see it, and is checked before anybody sees it. Pets and step-free are facts about the home; nobody is asked about their own body, family or beliefs. A person may ask to hear when a home like the one they want is free: it is seen only by them, ends by itself after the days kept here, tells them once for each home, and gives nobody a place before others. A person may add to an application the day they would like and their own words; their phone number and email address are not given, and what they added goes when they do not get the home. The rooms are drawn to one scale from the lengths the business measured, and the drawing says that it does not show how they join. A question that the ad answers is answered at once from the ad and from nothing else; any other goes to a person, and the answer is shown to everybody without who asked. A question or an answer with a phone number or an email address is not taken. Pets and cars are asked for only by the person's own choice."
   }
  },
  "asking": {
@@ -680,7 +700,20 @@
    "deposit_back"
   ],
   "begin_days": 120,
-  "rule": "A tenant may pay any part of what is open, and sees at once what stays open. Paying by itself runs only under the tenant's own instruction, held by the provider, with a most they set; they are told the days ahead, one payment can be left out, and it ends at once when they say so. Never more than the most: then nothing is taken and the tenant is told. People who share a home may agree on parts that make exactly 100 percent, only when each of them said yes; each sees only their own part, and the agreement with the landlord does not change. A receipt is given only for money that was confirmed, and its code tells a stranger only whether it is real, the day and the amount. The list for moving in and out is read from what really happened and is never ticked by hand. A notice to a building is read by a second person first, unless it is urgent; the office sees how many homes read it, never who. A photo loses the place where it was taken before it is kept. A tenant's own times to come in are a yes to those times only."
+  "events": {
+   "set": [
+    "owner",
+    "manager",
+    "caretaker"
+   ],
+   "approve": [
+    "owner",
+    "manager"
+   ],
+   "people_most": 10,
+   "ahead_days": 365
+  },
+  "rule": "A tenant may pay any part of what is open, and sees at once what stays open. Paying by itself runs only under the tenant's own instruction, held by the provider, with a most they set; they are told the days ahead, one payment can be left out, and it ends at once when they say so. Never more than the most: then nothing is taken and the tenant is told. People who share a home may agree on parts that make exactly 100 percent, only when each of them said yes; each sees only their own part, and the agreement with the landlord does not change. A receipt is given only for money that was confirmed, and its code tells a stranger only whether it is real, the day and the amount. The list for moving in and out is read from what really happened and is never ticked by hand. A notice to a building is read by a second person first, unless it is urgent; the office sees how many homes read it, never who. A photo loses the place where it was taken before it is kept. A tenant's own times to come in are a yes to those times only. An event of the building is looked at by a second person first; a tenant says how many people come, and everybody sees only the number. A tenant who has their own insurance may show the insurer and the last day; the number of the policy is not asked for."
  },
  "many": {
   "set": [

@@ -12,6 +12,8 @@ const TNL = PROPERTY.tenant;
 export interface TnSplit { lease: string; from: string; parts: { person: string; bp: number }[]; yes: string[] }
 export interface TnStanding { lease: string; person: string; most: number; state: "asked" | "on" | "refused" | "ended"; told: { bill: string; amount: number; day: string; state: "told" | "asked" | "held" | "left_out"; pay: string | null }[] }
 export interface TnNotice { id: string; place: string; kind: (typeof TNL.notices.kinds)[number]; title: string; text: string; day: string; until: string; by: string; ok: string | null; read: string[] }
+export interface TnEvent { id: string; place: string; title: string; text: string; from: number; to: number; by: string; ok: string | null; coming: Record<string, number> }
+export interface TnProof { person: string; lease: string; insurer: string; until: string; day: string }
 export interface TnReceipt { pay: string; code: string; day: string; amount: number; way: LetPay["way"]; home: string; place: string; by: string; put: { bill: string; amount: number }[] }
 export interface TnPaper { kind: "agreement" | "change" | "receipt" | "written" | "deposit"; id: string; at: number; day: string }
 export interface TnTell { what: "soon" | "held"; person: string; lease: string; bill: string; amount: number; day: string }
@@ -19,7 +21,7 @@ const tnNo = (why: string): LetRes => ({ ok: false, why });
 const tnWhole = (n: number, least = 1): boolean => Number.isSafeInteger(n) && n >= least;
 
 export class LiveTenant {
-  splits: TnSplit[] = []; standing: TnStanding[] = []; notices: TnNotice[] = []; times: Record<string, { by: string; list: { from: number; to: number }[] }> = {}; private n = 0;
+  splits: TnSplit[] = []; standing: TnStanding[] = []; notices: TnNotice[] = []; events: TnEvent[] = []; proofs: TnProof[] = []; times: Record<string, { by: string; list: { from: number; to: number }[] }> = {}; private n = 0;
   constructor(public h: LiveProperty, public care: LiveUpkeep, public now: () => number) {}
   private mine(person: string, lease: string): LetLease | undefined { const l = this.h.lease(lease); return l?.tenants.includes(person) && l.ok ? l : undefined; }
   private lives(person: string, place: string): LetLease | undefined { return this.h.leases.find((l) => l.tenants.includes(person) && this.h.state(l) === "running" && this.h.unit(l.unit)!.place === place); }
@@ -124,6 +126,20 @@ export class LiveTenant {
   sawNotice(id: string, person: string): LetRes { const x = this.notices.find((y) => y.id === id && y.ok); if (!x || !this.lives(person, x.place)) return tnNo("not_allowed"); if (!x.read.includes(person)) x.read.push(person); return { ok: true }; }
   /** For the office: how many homes read it, of how many. Never which. */
   readBy(id: string): { homes: number; of: number } { const x = this.notices.find((y) => y.id === id)!, on = this.h.leases.filter((l) => this.h.state(l) === "running" && this.h.unit(l.unit)!.place === x.place); return { homes: on.filter((l) => l.tenants.some((t) => x.read.includes(t))).length, of: on.length }; }
+
+  // ---- events of the building ----
+  addEvent(by: string, d: { place: string; title: string; text: string; from: number; to: number }): LetRes { const e = TNL.events; if (!this.h.can(by, e.set)) return tnNo("not_allowed"); if (!this.h.place(d.place)) return tnNo("place"); if (!d.title.trim() || !d.text.trim() || d.title.length > TNL.notices.title_most || d.text.length > TNL.notices.most) return tnNo("what"); if (!(d.from > this.now()) || !(d.to > d.from) || d.from > this.now() + e.ahead_days * 86_400) return tnNo("days"); const id = `e${++this.n}`; this.events.push({ id, place: d.place, title: d.title.trim(), text: d.text.trim(), from: d.from, to: d.to, by, ok: null, coming: {} }); return { ok: true, id }; }
+  okEvent(id: string, by: string): LetRes { const x = this.events.find((y) => y.id === id); if (!this.h.can(by, TNL.events.approve)) return tnNo("not_allowed"); if (!x || x.ok) return tnNo("nothing_waiting"); if (x.by === by) return tnNo("own_work"); x.ok = by; return { ok: true }; }
+  dropEvent(id: string, by: string): LetRes { const x = this.events.find((y) => y.id === id); if (!this.h.can(by, TNL.events.approve)) return tnNo("not_allowed"); if (!x) return tnNo("nothing_waiting"); this.events = this.events.filter((y) => y !== x); return { ok: true }; }
+  /** How many come, counted by people. Nobody sees who. */
+  people(id: string): number { return Object.values(this.events.find((x) => x.id === id)?.coming ?? {}).reduce((n, x) => n + x, 0); }
+  eventsFor(person: string): (Omit<TnEvent, "by" | "ok" | "coming"> & { people: number; mine: number | null })[] { return this.events.filter((x) => x.ok && x.to > this.now() && this.lives(person, x.place)).sort((a, b) => a.from - b.from).map(({ by: _b, ok: _o, coming, ...x }) => ({ ...x, people: this.people(x.id), mine: coming[person] ?? null })); }
+  /** None takes it back. */
+  come(person: string, id: string, n: number): LetRes { const x = this.events.find((y) => y.id === id && y.ok && y.from > this.now()); if (!x || !this.lives(person, x.place)) return tnNo("not_allowed"); if (!tnWhole(n, 0) || n > TNL.events.people_most) return tnNo("limit"); if (n) x.coming[person] = n; else delete x.coming[person]; return { ok: true }; }
+
+  // ---- a tenant's own insurance ----
+  showProof(person: string, lease: string, insurer: string, until: string): LetRes { if (!this.mine(person, lease)) return tnNo("not_allowed"); if (!insurer.trim() || !letDayOk(until) || until < this.h.today()) return tnNo("days"); this.proofs = this.proofs.filter((p) => !(p.person === person && p.lease === lease)); this.proofs.push({ person, lease, insurer: insurer.trim().slice(0, 80), until, day: this.h.today() }); return { ok: true }; }
+  dropProof(person: string, lease: string): LetRes { const n = this.proofs.length; this.proofs = this.proofs.filter((p) => !(p.person === person && p.lease === lease)); return n === this.proofs.length ? tnNo("nothing_waiting") : { ok: true }; }
 
   // ---- shared spaces ----
   /** The spaces of the building a person lives in, with the times taken: a time is taken, never by whom. */

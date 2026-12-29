@@ -72,3 +72,11 @@ test("a shared space is never booked twice, and nobody sees who took it", () => 
   const { h, T, place } = home(), g = new LiveTogether(h, place, now), s = g.addSpace("mia", "Garden", 4, 1).id!, at = now() + 86400; assert.equal(T.book("Zed", g, s, at, at + 3600).why, "not_allowed"); const b = T.book("Nadia", g, s, at, at + 3600).id!; assert.equal(T.book("Tom", g, s, at + 1800, at + 5400).why, "taken");
   assert.deepEqual(T.spaces("Tom", g)[0]!.taken, [{ from: at, to: at + 3600, mine: null }]); assert.equal(T.unbook("Tom", g, b).why, "not_allowed"); assert.equal(T.unbook("Nadia", g, b).ok, true); assert.equal(T.book("Tom", g, s, at, at + 3600).ok, true);
 });
+
+test("an event of the building: a second person looks first, and only the number of people is seen", () => {
+  const { T, place } = home(), at = now() + 5 * 86400, d = { place, title: "Garden day", text: "Bring a plant.", from: at, to: at + 7200 }; assert.equal(T.addEvent("bea", d).why, "not_allowed"); assert.equal(T.addEvent("mia", { ...d, to: at }).why, "days"); const e = T.addEvent("mia", d).id!; assert.deepEqual(T.eventsFor("Nadia"), []); assert.equal(T.okEvent(e, "mia").why, "own_work"); T.okEvent(e, "olu");
+  assert.equal(T.come("Zed", e, 1).why, "not_allowed"); assert.equal(T.come("Nadia", e, 11).why, "limit"); T.come("Nadia", e, 2); T.come("Tom", e, 3); const x = T.eventsFor("Nadia")[0]!; assert.deepEqual([x.people, x.mine], [5, 2]); assert.ok(!JSON.stringify(x).includes("Tom")); T.come("Nadia", e, 0); assert.equal(T.people(e), 3); day = "2026-11-09"; assert.deepEqual(T.eventsFor("Tom"), []);
+});
+test("a tenant shows their own insurance by its insurer and last day, and may take it back", () => {
+  const { T, a } = home(); assert.equal(T.showProof("Tom", a, "Insurer A", "2027-01-01").why, "not_allowed"); assert.equal(T.showProof("Nadia", a, "Insurer A", "2026-10-01").why, "days"); T.showProof("Nadia", a, "Insurer A", "2027-01-01"); T.showProof("Nadia", a, "Insurer B", "2027-06-01"); assert.deepEqual(T.proofs.map((p) => p.insurer), ["Insurer B"]); assert.equal(T.dropProof("Nadia", a).ok, true); assert.equal(T.proofs.length, 0);
+});
