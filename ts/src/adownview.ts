@@ -5,6 +5,7 @@ import { AD_BRING } from "./adown.generated.js";
 import { adBillWrong, adGoodsFile, adMadeWrong, adSalesFile, adTable } from "./adown.js";
 import type { AoBad, AoBill, AoFigure, AoGood, AoHow, AoKind, AoPart, AoSale } from "./adown.js";
 import { noticeHtml } from "./errorbox.js";
+import { uploadHtml } from "./placeholder.js";
 import { readXlsx, splitCsv } from "./statements.js";
 
 export interface AoLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; locale: string; btn: { primary: string; secondary: string } }
@@ -15,12 +16,12 @@ const AO_WHY: Readonly<Record<string, readonly [string, string]>> = { many: ["",
 export interface AoHost { may: () => boolean; practice: () => boolean; today: () => number; currency: () => string; decimals: (currency: string) => number; /** what may stand in the column with the ad */ codes: () => Record<string, string>; had: () => string[]; sold: (rows: readonly AoSale[]) => void; log: (type: string, payload: Record<string, unknown>) => void }
 
 export class AdOwnPage {
-  goods: AoGood[] = []; first = "day"; private text: Record<AoKind, string> = { goods: "", sales: "" }; private read: { kind: AoKind; good: (AoGood | AoSale)[]; bad: AoBad[]; person: number } | null = null; private unreadable = "";
+  goods: AoGood[] = []; first = "day"; private text: Record<AoKind, string> = { goods: "", sales: "" }; private read: { kind: AoKind; good: (AoGood | AoSale)[]; bad: AoBad[]; person: number; file: boolean } | null = null; private filed = false; private unreadable = "";
   constructor(private h: AoHost) {}
   private btn(L: AoLook, act: string, word: string, main = false, say = "", v: Record<string, string | number> = {}): string { return `<button type="button" class="${main ? L.btn.primary : L.btn.secondary}" data-act="adp:${act}"${say ? ` aria-label="${L.esc(`${L.t(word, v)}: ${say}`)}"` : ""}>${L.esc(L.t(word, v))}</button>`; }
   private part(L: AoLook, kind: AoKind): string {
     const { t, esc } = L, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), id = `adOw_${kind}`, r = this.read?.kind === kind ? this.read : null, word = kind === "goods" ? "adp_ow_goods" : "adp_ow_sales", cur = this.h.currency();
-    const rows = r ? `<div aria-live="polite">${r.bad.length ? noticeHtml(t, { level: "warning", text: t("adp_ow_bad", { n: num(r.bad.length) }) }) : ""}${r.person ? `<p class="sv-note">${esc(t("adp_ow_person"))}</p>` : ""}${r.bad.length ? `<ul class="sv-rows">${r.bad.slice(0, 20).map(([n, why]) => `<li><span class="sv-main"><span class="sv-nm">${n ? esc(t("adp_ow_line", { n: num(n) })) : esc(t(word))}</span><span class="sv-sub">${AO_WHY[why]![0] ? `${esc(t(AO_WHY[why]![0]))}: ` : ""}${esc(t(AO_WHY[why]![1], { n: num(AD_BRING.sales.back) }))}</span></span></li>`).join("")}</ul>` : ""}
+    const rows = r ? `<div aria-live="polite">${r.file ? uploadHtml(t("adp_ow_file"), 0, "queued", t) : ""}${r.bad.length ? noticeHtml(t, { level: "warning", text: t("adp_ow_bad", { n: num(r.bad.length) }) }) : ""}${r.person ? `<p class="sv-note">${esc(t("adp_ow_person"))}</p>` : ""}${r.bad.length ? `<ul class="sv-rows">${r.bad.slice(0, 20).map(([n, why]) => `<li><span class="sv-main"><span class="sv-nm">${n ? esc(t("adp_ow_line", { n: num(n) })) : esc(t(word))}</span><span class="sv-sub">${AO_WHY[why]![0] ? `${esc(t(AO_WHY[why]![0]))}: ` : ""}${esc(t(AO_WHY[why]![1], { n: num(AD_BRING.sales.back) }))}</span></span></li>`).join("")}</ul>` : ""}
       ${r.good.length ? `<ul class="sv-rows">${r.good.slice(0, 5).map((g) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc("name" in g ? g.name : g.id)}</span></span><strong>${"name" in g ? (g.cents === null ? "–" : esc(adOwnMoney(L.locale, cur, g.cents, this.h.decimals(cur)))) : g.value === null ? "–" : esc(adOwnMoney(L.locale, cur, g.value, this.h.decimals(cur)))}</strong></li>`).join("")}</ul>${r.good.length > 5 ? `<p class="sv-note">${esc(t("adp_ow_more", { n: num(r.good.length - 5) }))}</p>` : ""}<p class="sv-btns">${this.btn(L, `o_ow_use:${kind}`, kind === "goods" ? "adp_ow_use" : "adp_ow_count", true, "", { n: num(r.good.length) })}</p>` : ""}</div>` : "";
     return `<h2>${esc(t(word))}</h2><p class="sv-note">${esc(t(kind === "goods" ? "adp_ow_goods_h" : "adp_ow_sales_h"))}</p>${kind === "goods" && this.goods.length ? `<p><strong>${esc(t("adp_ow_have", { n: num(this.goods.length) }))}</strong></p><p class="sv-btns">${this.btn(L, "o_ow_none", "adp_c_remove", false, t(word))}</p>` : ""}${this.h.may() ? `<p class="sv-note">${esc(t("adp_ow_cols"))} ${esc(AO_COL[kind].map((c, i) => `${num(i + 1)}. ${t(c)}`).join(" · "))}. ${esc(t("adp_ow_money", { n: cur }))}</p>
       ${kind === "sales" ? `<label class="sv-field" for="adOwFirst"><span>${esc(t("adp_ow_c_day"))}</span><select id="adOwFirst" data-in="adp:o_ow_first">${([["day", "adp_ow_dmy"], ["month", "adp_ow_mdy"]] as const).map(([k, w]) => `<option value="${k}"${k === this.first ? " selected" : ""}>${esc(t(w))}</option>`).join("")}</select></label>` : ""}
@@ -31,17 +32,17 @@ export class AdOwnPage {
   input(w: string, v: string): "typed" | "" { const k = w.slice(5); if (k === "goods" || k === "sales") { this.text[k] = v; if (this.read?.kind === k) this.read = null; return "typed"; } if (k === "first") { this.first = v; return "typed"; } return ""; }
   /** Rows of a chosen file: an Excel file by its bytes, any other as text with columns. */
   async file(kind: AoKind, bytes: Uint8Array): Promise<void> {
-    this.unreadable = ""; this.read = null;
+    this.unreadable = ""; this.read = null; this.filed = true;
     try { if (bytes[0] === 0x50 && bytes[1] === 0x4b) this.look(kind, await readXlsx(bytes)); else { const s = new TextDecoder("utf-8", { fatal: true }).decode(bytes).replace(/^\ufeff/, ""); if (s.includes("\u0000")) throw new Error("bytes"); this.look(kind, splitCsv(s)); } } catch { this.unreadable = kind; }
   }
   private look(kind: AoKind, rows: string[][]): void {
-    const dec = this.h.decimals(this.h.currency()), [good, bad] = kind === "goods" ? adGoodsFile(rows, dec) : adSalesFile(rows, this.h.codes(), this.h.had(), this.h.today(), dec, this.first === "day"); if (!rows.length) { this.unreadable = kind; return; } this.read = { kind, good, bad, person: adTable(kind, rows)[2] };
+    const dec = this.h.decimals(this.h.currency()), [good, bad] = kind === "goods" ? adGoodsFile(rows, dec) : adSalesFile(rows, this.h.codes(), this.h.had(), this.h.today(), dec, this.first === "day"); if (!rows.length) { this.unreadable = kind; return; } this.read = { kind, good, bad, person: adTable(kind, rows)[2], file: this.filed };
   }
   /** "" done, a word to say, null when it is not of this page. */
   act(w: string, v: string): "" | "adp_ok_kept" | null {
     if (!w.startsWith("o_ow_") || !["o_ow_see", "o_ow_use", "o_ow_none"].includes(w)) return null; if (!this.h.may()) return ""; const kind: AoKind = v === "sales" ? "sales" : "goods";
     if (w === "o_ow_none") { this.goods = []; this.h.log("adown.goods", { products: 0 }); return "adp_ok_kept"; }
-    if (w === "o_ow_see") { this.unreadable = ""; this.read = null; this.look(kind, splitCsv(this.text[kind])); return ""; }
+    if (w === "o_ow_see") { this.filed = false; this.unreadable = ""; this.read = null; this.look(kind, splitCsv(this.text[kind])); return ""; }
     const r = this.read; if (!r || r.kind !== kind || !r.good.length) return "";
     if (kind === "goods") { this.goods = r.good as AoGood[]; this.h.log("adown.goods", { products: r.good.length }); } else { this.h.sold(r.good as AoSale[]); this.h.log("adown.sales", { sales: r.good.length }); }
     this.read = null; this.text[kind] = ""; return "adp_ok_kept";
