@@ -136,3 +136,12 @@ test("Where is my vehicle? on a basic phone gives the reference's pages, ends an
     for (const x of steps.slice(1)) { const [n, ends, act] = owStep(s, x.input, ctx); s = n; assert.deepEqual([owPage(s, ctx), ends, act], [x.page, x.ends, x.action], x.input); }
   }
 });
+
+test("My family and my home on a basic phone gives the reference's pages, ends and actions", async () => {
+  const { fpStart, fpPage, fpStep } = await import("../src/familyphone.js"), B = V.fam;
+  const ctx = { ...B.ctx, facts: (id: string) => B.ctx.facts[id], pin: (t: string) => (t === B.pin ? "ok" : t === B.duress ? "duress" : t === B.locked ? "locked" : "wrong") };
+  for (const steps of B.sessions) {
+    let s = fpStart(); assert.deepEqual(fpPage(s, ctx), steps[0].page);
+    for (const x of steps.slice(1)) { const [n, ends, act] = fpStep(s, x.input, ctx); s = n; assert.deepEqual([fpPage(s, ctx), ends, act], [x.page, x.ends, x.action], x.input); }
+  }
+});

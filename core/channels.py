@@ -909,6 +909,84 @@ def own_step(state, text, ctx):
     return s, True, None
 
 
+# ---- My family and my home on a basic phone (LynkSchool and LynkProperty, build section 9B): how a child's day went, the report card in one
+# line, a school bill, the rent, and a repair reported by its number. Nothing is said before the PIN; a duress PIN shows an empty list.
+# Paying only asks the licensed provider: this page never says that anything is paid. A repair is told by its kind, never by voice.
+FAM_DAYS = ("present", "late", "absent", "open", "none")
+
+
+def fam_start():
+    return {"screen": "pin", "id": "", "off": 0, "quiet": False, "what": ""}
+
+
+def fam_acts(kind, f):
+    """What can be done with one line of the list, in this order: a number never changes while the page is open."""
+    pay = ["pay"] if f["owed"] and f["pays"] else []             # pays: the licensed provider is signed there and no payment is on its way
+    return (["card"] if f["card"] else []) + pay if kind == "learner" else pay + ["report"] + (["repairs"] if f["repairs"] else [])
+
+
+def fam_page(state, ctx):
+    """ctx: things [(id, name, "learner" or "home")], facts(id) -> {day, card (percent or None), owed (money as said, or None), due, pays,
+    repairs [(kind, state)]}, kinds [(id, word)] danger first, names {card, pay, report, repairs, yes}, left (tries of the PIN)."""
+    s, back = state["screen"], [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s in ("pin", "wrong"): return ([("bp_wrong_pin", {"left": ctx["left"]})] if s == "wrong" else []) + [("ppl_door_pin", {}), ("ch_end", {"n": 0})]
+    if s == "locked": return [("bp_locked", {})]
+    if s in ("asked", "sent"): return [("fp_asked" if s == "asked" else "fp_sent", {})]
+    if s == "bye": return [("ch_bye", {})]
+    if s in ("list", "kinds"):
+        rows = ([] if state["quiet"] else [x[1] for x in ctx["things"]]) if s == "list" else [x[1] for x in ctx["kinds"]]
+        shown, more = rows[state["off"]:state["off"] + PER_PAGE], len(rows) > state["off"] + PER_PAGE
+        head = ("fp_what", {}) if s == "kinds" else ("fp_title", {}) if rows else ("fp_none", {})
+        return [head] + [("ch_s_choice", {"n": i + 1, "name": x}) for i, x in enumerate(shown)] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}) if s == "kinds" or state["off"] else ("ch_end", {"n": 0})]
+    name, kind = next((x[1], x[2]) for x in ctx["things"] if x[0] == state["id"])
+    f = ctx["facts"](state["id"])
+    if s == "one":
+        said = [(f"fp_day_{f['day']}", {"name": name})] if kind == "learner" else [("fp_name", {"name": name})]
+        money = [("fp_owed", {"amount": f["owed"], "day": f["due"]})] if f["owed"] else [("fp_nothing", {})]
+        return said + money + [("ch_s_choice", {"n": i + 1, "name": ctx["names"][a]}) for i, a in enumerate(fam_acts(kind, f))] + back
+    if s == "card": return [("fp_card", {"name": name, "n": f["card"]})] + back
+    if s == "repairs": return [("ch_s_choice", {"n": i + 1, "name": f"{k}: {st}"}) for i, (k, st) in enumerate(f["repairs"][:PER_PAGE])] + back
+    if s == "pay": return [("fp_pay", {"amount": f["owed"], "name": name}), ("ch_s_choice", {"n": 1, "name": ctx["names"]["yes"]})] + back
+    word = next(w for k, w in ctx["kinds"] if k == state["what"])
+    return [("fp_sure", {"what": word})] + ([("fp_danger", {})] if state["what"] in ctx["urgent"] else []) + [("ch_s_choice", {"n": 1, "name": ctx["names"]["yes"]}), ("ch_back", {"n": 0})]
+
+
+def fam_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None): {"duress": True}, {"pay": id} or {"report": [id, kind]}. ctx also: pin(typed) and urgent (kinds)."""
+    s, t = dict(state), (text or "").strip()
+    scr = s["screen"]
+    if scr in ("pin", "wrong"):
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        r = ctx["pin"](t)
+        s.update(screen="list" if r in ("ok", "duress") else r, quiet=r == "duress")
+        return s, r == "locked", {"duress": True} if r == "duress" else None
+    if t == MAIN_MENU and scr in ("one", "card", "repairs", "pay", "kinds", "sure"): s.update(screen="list", id="", off=0, what=""); return s, False, None
+    n = int(t) if t.isdigit() else 0
+    if scr in ("list", "kinds"):
+        rows = ([] if s["quiet"] else ctx["things"]) if scr == "list" else ctx["kinds"]
+        if t == "0":
+            if s["off"]: s["off"] -= PER_PAGE; return s, False, None
+            if scr == "kinds": s.update(screen="one", off=0); return s, False, None
+            s["screen"] = "bye"; return s, True, None
+        if t == MORE and len(rows) > s["off"] + PER_PAGE: s["off"] += PER_PAGE
+        elif 1 <= n <= PER_PAGE and s["off"] + n <= len(rows):
+            x = rows[s["off"] + n - 1][0]
+            s.update(**({"screen": "one", "id": x, "off": 0} if scr == "list" else {"screen": "sure", "what": x}))
+        return s, False, None
+    if scr == "one":
+        if t == "0": s.update(screen="list", id=""); return s, False, None
+        acts = fam_acts(next(x[2] for x in ctx["things"] if x[0] == s["id"]), ctx["facts"](s["id"]))
+        if 1 <= n <= len(acts): s.update(screen={"report": "kinds"}.get(acts[n - 1], acts[n - 1]), off=0)
+        return s, False, None
+    if scr in ("card", "repairs", "pay") and t == "0": s["screen"] = "one"; return s, False, None
+    if scr == "pay" and t == "1": s["screen"] = "asked"; return s, True, {"pay": s["id"]}
+    if scr == "sure":
+        if t == "0": s["screen"] = "kinds"
+        elif t == "1": s["screen"] = "sent"; return s, True, {"report": [s["id"], s["what"]]}
+        return s, False, None
+    return s, scr in ("asked", "sent", "bye", "locked"), None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

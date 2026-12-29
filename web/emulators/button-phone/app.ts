@@ -36,6 +36,8 @@ import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
 import { sampleRate } from "../../../ts/src/samplefx.js";
 import { owPage, owStart, owStep } from "../../../ts/src/ownphone.js";
 import type { OwCtx, OwState, OwWhere } from "../../../ts/src/ownphone.js";
+import { fpPage, fpStart, fpStep } from "../../../ts/src/familyphone.js";
+import type { FpCtx, FpFacts, FpState } from "../../../ts/src/familyphone.js";
 import { hpPage, hpStart, hpStep } from "../../../ts/src/hirephone.js";
 import type { HpCtx, HpState } from "../../../ts/src/hirephone.js";
 import { spPage, spStart, spStep } from "../../../ts/src/seatphone.js";
@@ -68,7 +70,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "own" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "own" | "family" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -145,6 +147,15 @@ const OW = { st: owStart() as OwState, theft: new Set<string>(), tries: 0 };
 const OW_AT: Record<string, Omit<OwWhere, "theft">> = { v1: { name: "Van 7", place: "Lakeside", km: 0, min: 4, moving: false }, v2: { name: "Truck 2", place: "Lakeside", km: 14, min: 1, moving: true }, v3: { name: "Moto 4", place: null, km: null, min: null, moving: false } };
 const owCtx = (): OwCtx => ({ vehicles: Object.entries(OW_AT).map(([id, x]) => [id, x.name] as const), where: (id) => ({ ...OW_AT[id]!, theft: OW.theft.has(id) }), names: { stolen: t("ow_stolen"), sure: t("ow_sure") }, left: Math.max(0, 5 - OW.tries),
   pin: (x) => { if (x === PIN || x === DURESS_PIN) { OW.tries = 0; return x === PIN ? "ok" : "duress"; } return ++OW.tries >= 5 ? "locked" : "wrong"; } });
+/** My family and my home (core/channels.py family menu): a sample learner and a sample home. The cloud knows whose they are, asks the licensed
+ *  provider and sends a repair to whoever looks after the place (services/family_phone.py). Paying never says that it is paid. */
+const FP = { st: fpStart() as FpState, tries: 0, asked: new Set<string>(), told: [] as string[] };
+const FP_KINDS: readonly [string, string][] = [["gas", "prp_gas_smell"], ["fire", "prp_fire"], ["flood", "prp_water_coming_in"], ["no_power", "prp_no_power"], ["no_water", "prp_no_water"], ["locked_out", "prp_locked_out"], ["heating", "prp_heating"], ["plumbing", "prp_plumbing"], ["electric", "prp_electric"], ["appliance", "prp_appliance"], ["door_window", "prp_door_window"], ["pest", "prp_pests"], ["shared_area", "prp_shared_area"], ["other", "acl_bk_other"]];
+const fpKind = (id: string): string => t(FP_KINDS.find((x) => x[0] === id)![1]);
+const fpCtx = (): FpCtx => { const u = PRODUCTS[0]!.price, day = (n: number): string => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short" }).format(Date.now() + n * 86_400_000), facts: Record<string, FpFacts> = {
+  l1: { day: "present", card: 74, owed: C.money(u * 20), due: day(9), pays: !FP.asked.has("l1"), repairs: [] }, h1: { day: "none", card: null, owed: C.money(u * 60), due: day(3), pays: !FP.asked.has("h1"), repairs: [...FP.told.map((k): [string, string] => [fpKind(k), t("ctr_received")]), [fpKind("plumbing"), t("prp_given_out")]] } };
+  return { things: [["l1", "Ana", "learner"], ["h1", "River House A1", "home"]], facts: (id) => facts[id]!, kinds: FP_KINDS.map(([id, w]) => [id, t(w)] as const), urgent: ["gas", "fire", "flood", "no_power", "no_water", "locked_out"], names: { card: t("fp_a_card"), pay: t("pay"), report: t("fp_a_report"), repairs: t("fp_a_repairs"), yes: t("ln_yes") }, left: Math.max(0, 5 - FP.tries),
+    pin: (x) => { if (x === PIN || x === DURESS_PIN) { FP.tries = 0; return x === PIN ? "ok" : "duress"; } return ++FP.tries >= 5 ? "locked" : "wrong"; } }; };
 /** LynkLayout by basic phone (SEAT; core/channels.py seats menu): a sample concert. The cloud offers free places together from its layout (services/layouts.py offers). */
 const SP = { st: spStart() as SpState }, SP_FREE = ["A1, A2, A3", "A6, A7", "B2, B3, B4, B5"];
 const spCtx = (): SpCtx => { const p = PRODUCTS[0]!.price * 3; return { name: t("ch_b_sample"), sections: [[t("ch_b_sec_1"), C.money(p), 9], [t("ch_b_sec_2"), C.money(p / 3), 0]],
@@ -154,7 +165,7 @@ const AFH = { st: afStart() as AfState, tries: 0, ads: [] as { id: string; name:
 const afCtx = (): AfCtx => ({ names: { new: t("adp_new"), mine: t("adp_title"), stop: t("adp_o_stop") }, items: PRODUCTS.map((x): [string, string] => [x.name, t(x.name)]), ads: AFH.ads.map((x): [string, string] => [x.id, x.name]), money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(cents / 100),
   one: (id) => { const x = AFH.ads.find((y) => y.id === id)!; return { spent: x.spent, most: x.most, state: x.on ? "on" : "off" }; }, left: Math.max(0, 5 - AFH.tries), pin: (typed) => { if (typed === ACCT_PIN) { AFH.tries = 0; return "ok"; } return ++AFH.tries >= 5 ? "locked" : "wrong"; } });
 /** What this phone can do, in one list: eight on a page, and 9 is More (the same key as on every menu of a basic phone). */
-const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"], ["own", "ow_title"]] as const;
+const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"], ["own", "ow_title"], ["family", "fp_title"]] as const;
 const MODE_PAGE = 8, modePage = (): number => Math.floor(S.sel / MODE_PAGE), modeMore = (): void => { const next = (modePage() + 1) * MODE_PAGE; S.sel = next < MODES.length ? next : 0; };
 /** Pay a provider by basic phone (blueprint 85; core/channels.py provider menu, services/essential_phone.py): sample providers whose names
  *  say so; "*" types the sample number. The payment partner's request comes to the phone, and the code is read under My purchases. */
@@ -235,6 +246,7 @@ function channelBody(): string {
   if (PH.mode === "rates") return `${head}<pre class="bussd" role="status">${esc(chRender(xqPage(XQ.st, xqCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong><bdi dir="ltr">${esc(PH.input)}</bdi></strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "check") return `${head}<pre class="bussd" role="status">${esc(chRender(cyPage(CY.st, cyCtx), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "own") return `${head}<pre class="bussd" role="status">${esc(chRender(owPage(OW.st, owCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(OW.st.screen === "pin" || OW.st.screen === "wrong" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "family") return `${head}<pre class="bussd" role="status">${esc(chRender(fpPage(FP.st, fpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(FP.st.screen === "pin" || FP.st.screen === "wrong" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "hire") return `${head}<pre class="bussd" role="status">${esc(chRender(hpPage(HP.st, hpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(HP.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "seats") return `${head}<pre class="bussd" role="status">${esc(chRender(spPage(SP.st, spCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "ads") return `${head}<pre class="bussd" role="status">${esc(chRender(afPage(AFH.st, afCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(AFH.st.screen === "sure" || AFH.st.screen === "wrong" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
@@ -262,7 +274,7 @@ function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); OW.st = owStart(); OW.tries = 0; PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); OW.st = owStart(); OW.tries = 0; FP.st = fpStart(); FP.tries = 0; PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
     if (n && n[1] === "9") modeMore(); else if (n && /^[1-8]$/.test(n[1]!)) pickMode(modePage() * MODE_PAGE + Number(n[1]) - 1);
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
     else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(MODES.length - 1, S.sel + 1);
@@ -365,6 +377,10 @@ function channelAct(a: string): void {
   }
   if (PH.mode === "own") {
     if (n) PH.input = (PH.input + n[1]).slice(0, 6); else if (a === "call" || a === "soft:left") { const [st, ends, act] = owStep(OW.st, PH.input, owCtx()); PH.input = ""; OW.st = st; PH.ended = ends; if (act && "theft" in act) OW.theft.add(act.theft); }
+    draw(); return;
+  }
+  if (PH.mode === "family") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 6); else if (a === "call" || a === "soft:left") { const [st, ends, act] = fpStep(FP.st, PH.input, fpCtx()); PH.input = ""; FP.st = st; PH.ended = ends; if (act && "pay" in act) FP.asked.add(act.pay); if (act && "report" in act) FP.told.unshift(act.report[1]); }
     draw(); return;
   }
   if (PH.mode === "hire") {

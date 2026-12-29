@@ -349,6 +349,8 @@ class Platform(_Base):
         s.line_feed = LineFeed(s)                           # a timetable for map apps (section 13)
         from services.own_phone import OwnPhone
         s.own_phone = OwnPhone(s)                             # Where is my vehicle? on a basic phone (section 7B)
+        from services.family_phone import FamilyPhone
+        s.family_phone = FamilyPhone(s)                       # my family and my home on a basic phone (section 9B)
         register_map_7b(s.flow, s)
         from services.notice_care import NoticeCare
         s.notice_care = NoticeCare(s.notifier, s.notify_settings, lead=lambda b, p: next((k.split("|", 1)[1] for want in ("manager", "owner") for k, r in sorted(s.shared.roles.items()) if k.startswith(f"{b}|") and r["role"] == want and k.split("|", 1)[1] != p), None))   # NOTICE for people, teams and guests: how much, quiet times, one cause

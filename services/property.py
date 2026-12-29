@@ -43,15 +43,16 @@ class PropertyCloud:
             raise ValueError("a way the person chose")
         s.carers.put(f"{m}|{place}|{person}", {"m": m, "place": place, "person": person, "way": way, "lang": lang, "on": on})
 
-    def report(s, m, job, place, kind, haste="normal", photos=0, now=None):
-        """A tenant's report reached the cloud, at once or after days without internet. Sent again, it tells nobody twice."""
+    def report(s, m, job, place, kind, haste="normal", photos=0, now=None, by=None):
+        """A tenant's report reached the cloud, at once or after days without internet. Sent again, it tells nobody twice.
+        by: the person, only when they reported it on a basic phone, so that only they hear of it there."""
         if kind not in UPKEEP["kinds"] or haste not in UPKEEP["hours"]:
             raise ValueError("a kind and a haste of LynkProperty's register")
         now, k = int(time.time() if now is None else now), f"{m}|{job}"
         if k in s.jobs:
             return []
         haste = "urgent" if kind in UPKEEP["urgent"] else haste              # danger is urgent, whatever the device said
-        s.jobs.put(k, {"m": m, "place": place, "state": None, "kind": kind, "haste": haste, "made": now})
+        s.jobs.put(k, {"m": m, "place": place, "state": None, "kind": kind, "haste": haste, "made": now, **({"by": by} if by else {})})
         s.move(m, job, "received")
         return s.p.flow.user_action(m, "repair_reported", {"job": job, "place": place, "kind": kind, "haste": haste, "photos": int(photos)}, now=now)
 
