@@ -103,6 +103,14 @@ function rqAhead(r: { when: RqWhen; from: string; to: string }, today: string): 
   const [kind, n] = r.when; if (kind === "day") { const day = iso(now + ((n - (d.getUTCDay() + 6) % 7 + 7) % 7) * 864e5); return { from: day, to: day }; }
   const y = d.getUTCFullYear() + (n < d.getUTCMonth() ? 1 : 0); return { from: iso(Date.UTC(y, n, 1)), to: end(y, n) };
 }
+/** "Who is on leave today?", "Is anyone off on Friday?", "staff on holiday this week"; today when no time is said. null for anything else, for why somebody is away, and for one
+ *  person by name: that goes to the chat. */
+export function rqAway(question: string, t: T, today: string): { from: string; to: string } | null {
+  const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text), of = (...ks: string[]): string[] => ks.flatMap((k) => rzWords(t(`rn_rq_${k}`).normalize("NFC"))), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y));
+  const small = of("small", "did"), away = of("away").filter((y) => !small.includes(y)), team = of("team"), r = rqAsked(question, t, today), ok = new Set(said.filter((x) => like(x, [...small, ...away, ...team, ...rzWords(t("rn_ow_away").normalize("NFC"))]))), beside = rpBeside(said, ok);
+  if (r?.what || !said.some((x) => like(x, away)) || !(said.some((x) => like(x, team)) || t("rn_rq_team").split(", ").some((x) => rzUnspaced(x[0]!) && text.includes(x))) || !(r ? r.left : said).every((x) => ok.has(x) || beside.has(x) || (rqSize(x) < 2 && !RZ_NUMBER.test(x)))) return null;
+  return r ? rqAhead(r, today) : { from: today, to: today };
+}
 /** "How much money do we have?", "What is in the bank today?", "bank balance". Only the present: what stood there at another time goes to the chat, and any word that says something else. */
 export function rqCash(question: string, t: T, today: string): boolean {
   const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), of = (...ks: string[]): string[] => ks.flatMap((k) => rzWords(t(`rn_rq_${k}`).normalize("NFC"))), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y));
@@ -202,6 +210,10 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
     const his = bills!.filter((b) => (!owe.who.length || owe.who.includes(b.supplier)) && (owe.from === null || b.due >= owe.from && b.due <= owe.to!) && (!owe.late || b.due < c.today)), due = his.filter((b) => !b.held && b.left > 0).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), held = his.filter((b) => b.held).length;
     const m = new Map<string, number>(); for (const b of due) m.set(b.currency, (m.get(b.currency) ?? 0) + b.left); const n = (d: string): string => { const days = Math.round((Date.parse(c.today) - Date.parse(d)) / 864e5); return days > 0 ? t("rn_tk_late", { n: c.count(days) }) : c.day(d); };
     return { q: [t("rn_ow_bills"), ...(owe.who.length ? [owe.who.join(", ")] : []), ...(owe.from === null ? [] : [span({ from: owe.from, to: owe.to! })])].join(" · "), a: [`${[...m].map(([cur, x]) => c.money(x, cur)).join(" · ") || c.count(0)} (${c.count(due.length)})`, ...due.slice(0, RQ_LINES).map((b) => `• ${b.id} · ${b.supplier}: ${c.money(b.left, b.currency)} · ${n(b.due)}`), ...(held ? [t("rn_ow_held", { n: c.count(held) })] : [])].join("\n") };
+  }
+  const off = all.away ? rqAway(question, t, c.today) : null;
+  if (off) {   // only whom this person may see, and never why
+    const rows = all.away!(off.from, off.to); return { q: `${t("rn_ow_away")} · ${span(off)}`, a: rows.length ? rows.slice(0, 20).map((x) => `• ${x.name}${x.from && x.to ? `: ${span({ from: x.from, to: x.to })}` : ""}`).join("\n") + (rows.length > 20 ? `\n… ${c.count(rows.length)}` : "") : t("rn_ow_nobody") };
   }
   if (all.cash?.length && may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) && rqCash(question, t, c.today)) {   // by the business's own books; two currencies are never added together
     const m = new Map<string, number>(); for (const x of all.cash) m.set(x.currency, (m.get(x.currency) ?? 0) + x.amount);

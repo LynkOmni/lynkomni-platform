@@ -364,6 +364,8 @@ export class OfficeView {
       const prices = this.sales.sales.prices.filter((p) => p.price > 0), cur = this.acc.books.gl.entity.currency;
       if (prices.length) out.prices = prices.map((p) => { const h = there.get(p.sku); return { id: p.sku, name: S.items.find((i) => i.sku === p.sku)?.name ?? p.sku, currency: cur, price: p.price, cost: h && h.qty > 0 && h.value >= 0 ? Number((2000n * BigInt(h.value) + BigInt(h.qty)) / (2n * BigInt(h.qty))) : null }; });
     }
+    const W = this.c.workforce?.(), who = W?.users.find((u) => u.id === this.c.chat?.me || (this.c.chat?.role?.() ?? "owner") === "owner" && u.role === "owner")?.id ?? (this.c.chat?.me && W?.staff.some((x) => x.id === this.c.chat!.me) ? this.c.chat.me : null);
+    if (W && who && W.awayFor(who, today, today)) out.away = (from, to) => W.awayFor(who, from, to) ?? [];   // LynkHR's own limits: the people this person may see, never why
     const booked = this.bo.forTomorrow(); if (booked) out.bookings = booked;
     return out;
   }

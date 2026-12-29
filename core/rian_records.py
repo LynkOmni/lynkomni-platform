@@ -244,6 +244,22 @@ def bills_asked(question, w, today, names=()):
     return {"who": who, "from": span["from"], "to": span["to"], "late": any(like(x, late) for x in said)}
 
 
+def away_asked(question, w, today):
+    """"Who is on leave today?", "Is anyone off on Friday?", "staff on holiday this week": {"from", "to"}, today when no time is said, or None. Never why somebody is away, and
+    nothing about one person by name: that goes to the chat."""
+    said = _plain(question)[1]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    small = of("small", "did")
+    away, team = [y for y in of("away") if y not in small], of("team")
+    r = _asked(question, w, today)
+    ok = {x for x in said if like(x, small + away + team + Z.words(unicodedata.normalize("NFC", w["rn_ow_away"])))}
+    beside = P._beside(said, ok)
+    if r and r["what"] or not any(like(x, away) for x in said) or not (any(like(x, team) for x in said) or any(_un(x[0]) and x in _plain(question)[0] for x in w["rn_rq_team"].split(", "))) or not all(x in ok or x in beside or len(x) < 2 and not Z._number(x) for x in (r["left"] if r else said)):
+        return None
+    return _ahead(r, today) if r else {"from": today, "to": today}
+
+
 def cash_asked(question, w, today):
     """"How much money do we have?", "What is in the bank today?", "bank balance": True, or False. Only the present: what stood there at another time goes to the chat, and any
     word that says something else ("sales", "customers", "we owe")."""
