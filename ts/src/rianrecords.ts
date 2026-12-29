@@ -70,7 +70,7 @@ function rqSpan(when: RqWhen, today: string): [string, string] {
   return spans[when];
 }
 /** "How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November", or null. what: null when neither is said; left: the words that say something else. */
-function rqAsked(question: string, t: T, today: string): { what: "sales" | "costs" | null; from: string; to: string; left: string[] } | null {
+function rqAsked(question: string, t: T, today: string): { when: RqWhen; what: "sales" | "costs" | null; from: string; to: string; left: string[] } | null {
   const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text), small = new Set(rzWords(`${t("rn_rq_small")} ${t("rn_rq_did")}`)), own = (k: string): string[] => rzWords(t(k)).filter((x) => !small.has(x));
   const phrases: Record<(typeof RQ_TIMES)[number], string> = { yesterday: t("rn_rq_yesterday"), today: t("rn_rq_today"), this_week: t("rn_rq_this_week"), last_week: t("rn_rq_last_week"), this_month: t("rn_rq_this_month"), last_month: t("rn_rq_last_month") };
   const all = RQ_TIMES.flatMap((k) => phrases[k].split(", ").map((p) => ({ k, p, ws: rzWords(p) }))).filter((x) => x.ws.length > 0 && x.ws.every((y) => said.includes(y))), most = Math.max(0, ...all.map((x) => x.ws.length)), times = all.filter((x) => x.ws.length === most);   // the longest one: "kunan" alone is no "kunan punchaw"
@@ -85,7 +85,7 @@ function rqAsked(question: string, t: T, today: string): { what: "sales" | "cost
   const what = (["sales", "costs"] as const).filter((k) => t(k === "sales" ? "rn_rq_sold" : "rn_rq_costs").split(", ").some((p) => { const ws = rzWords(p).filter((x) => !small.has(x)); return ws.length > 0 && ws.every((x) => like(x, rest)); }));
   const known = [...small, ...own("rn_rq_sold"), ...own("rn_rq_costs")], ok = new Set(said.filter((x) => day.has(x) || like(x, known))), beside = rpBeside(said, ok);
   if (what.length > 1) return null;
-  const [from, to] = rqSpan(when, today); return { what: what[0] ?? null, from, to, left: said.filter((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x))) };
+  const [from, to] = rqSpan(when, today); return { when, what: what[0] ?? null, from, to, left: said.filter((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x))) };
 }
 /** The same, only when nothing else is said. */
 export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string } | null { const r = rqAsked(question, t, today); return r?.what && !r.left.length ? { what: r.what, from: r.from, to: r.to } : null; }
@@ -95,6 +95,18 @@ export function rqOwed(question: string, t: T): boolean {
   if (t("rn_rq_not").split(", ").some((x) => { const p = rzWords(x), one = [...p].sort().join(" "); return p.length > 0 && said.some((_, i) => said.slice(i, i + p.length).sort().join(" ") === one); })) return false;
   const small = of(`${t("rn_rq_small")} ${t("rn_rq_did")}`), tell = of(`${t("rn_rq_owes")} ${t("rn_rq_late")}`).filter((y) => !small.includes(y)), all = of(t("rn_rq_all")), whom = all.filter((y) => !small.includes(y)), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y));
   const ok = new Set(said.filter((x) => like(x, [...small, ...tell, ...all]))), beside = rpBeside(said, ok); return said.some((x) => like(x, tell)) && said.some((x) => like(x, whom)) && said.every((x) => ok.has(x) || beside.has(x) || (rqSize(x) < 2 && !RZ_NUMBER.test(x)));
+}
+/** "What is due this week?", "Which invoices are due in January?", "due on Friday", or null. A week and a month count whole here, and a day or a month by its name is the next one,
+ *  because what is due mostly lies ahead. */
+export function rqDue(question: string, t: T, today: string): { from: string; to: string } | null {
+  const r = rqAsked(question, t, today); if (!r || r.what) return null; const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), of = (...ks: string[]): string[] => ks.flatMap((k) => rzWords(t(`rn_rq_${k}`).normalize("NFC")));
+  if (t("rn_rq_not").split(", ").some((x) => { const p = rzWords(x), one = [...p].sort().join(" "); return p.length > 0 && said.some((_, i) => said.slice(i, i + p.length).sort().join(" ") === one); })) return null;
+  const small = of("small", "did"), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y)), due = of("due").filter((y) => !small.includes(y)), ok = new Set(said.filter((x) => like(x, [...due, ...of("late", "owes", "all")]))), beside = rpBeside(said, ok);
+  if (!said.some((x) => like(x, due)) || !r.left.every((x) => ok.has(x) || beside.has(x))) return null;
+  const now = Date.parse(`${today}T00:00:00Z`), d = new Date(now), iso = (ms: number): string => new Date(ms).toISOString().slice(0, 10), end = (y: number, m: number): string => iso(Date.UTC(y, m + 1, 0));
+  if (r.when === "this_week") return { from: r.from, to: iso(Date.parse(`${r.from}T00:00:00Z`) + 6 * 864e5) }; if (r.when === "this_month") return { from: r.from, to: end(d.getUTCFullYear(), d.getUTCMonth()) }; if (typeof r.when === "string") return { from: r.from, to: r.to };
+  const [kind, n] = r.when; if (kind === "day") { const day = iso(now + ((n - (d.getUTCDay() + 6) % 7 + 7) % 7) * 864e5); return { from: day, to: day }; }
+  const y = d.getUTCFullYear() + (n < d.getUTCMonth() ? 1 : 0); return { from: iso(Date.UTC(y, n, 1)), to: end(y, n) };
 }
 /** "What profit did we make last week?", "How much did we earn yesterday?", or null. The sales, the costs and what is left then stand side by side, because people mean one or the other. */
 export function rqGain(question: string, t: T, today: string): { from: string; to: string } | null {
@@ -160,6 +172,11 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
     return of.items.length === 1 ? { q: `${name(of.items[0]!)} · ${t("rn_tk_sales")} · ${span(of)}`, a: many(of.items[0]!) } : { q: `${t("rn_tk_sales")} · ${span(of)}`, a: of.items.map((id) => `${name(id)}: ${many(id)}`).join("\n") };
   }
   const prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [], paid = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left === 0 && i.paid !== undefined).sort((a, b) => (a.paid! > b.paid! ? -1 : a.paid! < b.paid! ? 1 : 0)) : [];
+  const soon = open.length + paid.length ? rqDue(question, t, c.today) : null;
+  if (soon) {   // what customers have to pay in that time, the earliest first
+    const due = open.filter((i) => !i.held && i.due >= soon.from && i.due <= soon.to).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), m = new Map<string, number>(); for (const i of due) m.set(i.currency, (m.get(i.currency) ?? 0) + i.left);
+    return { q: `${t("rn_ow_total")} · ${span(soon)}`, a: [`${[...m].map(([cur, n]) => c.money(n, cur)).join(" · ") || c.count(0)} (${c.count(due.length)})`, ...due.slice(0, RQ_LINES).map((i) => `• ${i.id} · ${i.customer}: ${c.money(i.left, i.currency)} · ${c.day(i.due)}`)].join("\n") };
+  }
   if (open.length + paid.length && rqOwed(question, t)) {   // everything that is still open, and what of it is late; the longest late first
     const due = open.filter((i) => !i.held), late = due.filter((i) => i.due < c.today).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), held = open.length - due.length, sum = (xs: readonly { currency: string; left: number }[]): string => { const m = new Map<string, number>(); for (const i of xs) m.set(i.currency, (m.get(i.currency) ?? 0) + i.left); return [...m].map(([cur, n]) => c.money(n, cur)).join(" · "); };
     const days = (d: string): string => t("rn_tk_late", { n: c.count(Math.round((Date.parse(c.today) - Date.parse(d)) / 864e5)) });

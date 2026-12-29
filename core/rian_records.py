@@ -137,7 +137,7 @@ def _asked(question, w, today):
     if len(what) > 1:
         return None
     first, last = _span(when, today)
-    return {"what": what[0] if what else None, "from": first.isoformat(), "to": last.isoformat(), "left": [x for x in said if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]}
+    return {"when": when, "what": what[0] if what else None, "from": first.isoformat(), "to": last.isoformat(), "left": [x for x in said if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]}
 
 
 def day_asked(question, w, today):
@@ -177,6 +177,33 @@ def gain_asked(question, w, today):
     asks, ok = like(gain) | like(made), like(gain + made)
     beside = P._beside(said, ok)
     return {"from": r["from"], "to": r["to"]} if asks and all(x in ok or x in beside for x in r["left"]) else None
+
+
+def due_asked(question, w, today):
+    """"What is due this week?", "Which invoices are due in January?", "due on Friday": {"from", "to"}, or None. A week and a month count whole here, and a day or
+    a month by its name is the next one, because what is due mostly lies ahead."""
+    r = _asked(question, w, today)
+    said = _plain(question)[1]
+    if not r or r["what"] or any(_run(said, Z.words(x)) for x in w["rn_rq_not"].split(", ")):
+        return None
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    small = of("small", "did")
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    due = [y for y in of("due") if y not in small]
+    ok = {x for x in said if like(x, due + of("late", "owes", "all"))}
+    beside = P._beside(said, ok)
+    if not any(like(x, due) for x in said) or not all(x in ok or x in beside for x in r["left"]):
+        return None
+    now, one, first, last = datetime.date.fromisoformat(today), datetime.timedelta(days=1), datetime.date.fromisoformat(r["from"]), datetime.date.fromisoformat(r["to"])
+    if isinstance(r["when"], tuple):
+        kind, n = r["when"]
+        first = now + ((n - now.weekday()) % 7) * one if kind == "day" else datetime.date(now.year + (n + 1 < now.month), n + 1, 1)
+        last = first
+    if r["when"] == "this_week":
+        last = first + 6 * one
+    elif r["when"] == "this_month" or isinstance(r["when"], tuple) and r["when"][0] == "month":
+        last = (first + 31 * one).replace(day=1) - one
+    return {"from": first.isoformat(), "to": last.isoformat()}
 
 
 _UNITS = {"yesterday": "day", "today": "day", "this_week": "week", "last_week": "week", "this_month": "month", "last_month": "month"}

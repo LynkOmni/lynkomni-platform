@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { rqDay, rqSold, rqGain, rqOwed, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
+import { rqDay, rqDue, rqSold, rqGain, rqOwed, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
 import type { RqRecord } from "../src/rianrecords.js";
 
 const root = new URL("../../../", import.meta.url), read = (p: string): any => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -14,6 +14,7 @@ test("both languages of the finder agree on every shared case", () => {
   for (const c of v.cases) for (const [q, want] of c.asked) { assert.deepEqual(rqFind(q, words(c.lang), v.records as RqRecord[]), want, `${c.lang}: ${q}`); n++; }
   for (const [q, want] of v.asked_waits) assert.deepEqual(rqFind(q, words("en"), v.waits as RqRecord[]), want, q);
   for (const [l, q, want] of v.owed) assert.equal(rqOwed(q, words(l)), want, q);
+  for (const [l, q, want] of v.due) assert.deepEqual(rqDue(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.gain) assert.deepEqual(rqGain(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.than) assert.deepEqual(rqThan(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.top) assert.deepEqual(rqTop(q, words(l), "2026-12-26"), want, q);
@@ -30,6 +31,7 @@ test("the answer is the figure in the records: no cost, no currencies added toge
   assert.deepEqual(rqTell("Is INV-4 paid?", more, ctx), { q: "INV-4 · Contoso", a: "Paid · 2026-09-28" }); assert.equal(rqTell("Is INV-1 paid?", more, ctx)!.a, "RWF 500 · Days late: 25"); assert.equal(rqTell("When is INV-2 due?", more, ctx)!.a, "USD 70 · 2027-01-05");
   assert.equal(rqTell("What does Contoso owe?", more, ctx)!.a, owes.a); assert.equal(rqTell("What does Fabrikam owe?", more, ctx)!.a, "RWF 0\nINV-5 · Paid · 2026-10-03"); assert.equal(rqTell("Is INV-4 paid?", more, { ...ctx, role: "cashier" }), null);
   assert.match(rqTell("How much does everyone owe us together?", more, ctx)!.a, /^Owed to you: RWF 500 · USD 70 \(2\)\nLate: RWF 500 \(1\)/);   // what is not due yet belongs to the total
+  assert.deepEqual(rqTell("What is due in January?", more, ctx), { q: "Owed to you · 2027-01-01 – 2027-01-31", a: "USD 70 (1)\n• INV-2 · Contoso: USD 70 · 2027-01-05" }); assert.equal(rqTell("What is due today?", more, ctx)!.a, "0 (0)");
   const both = rqTell("rice", all, ctx)!; assert.equal(both.q, "From your records"); assert.doesNotMatch(both.a, /900/);
 });
 test("what the person may not read is never told", () => {
