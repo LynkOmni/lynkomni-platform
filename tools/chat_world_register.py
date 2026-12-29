@@ -249,6 +249,29 @@ def job_vectors():
              "ready": r.randrange(35), "welcome": [{"when": "open", "text": "Hi (sample)"}] * r.randrange(5), "footer": {"kind": r.choice(J.FOOT), "text": "Thanks (sample)"}, "poweredBy": r.random() < .5, "button": r.randrange(12), "before": ["name"] * r.randrange(5), "address": r.choice([None, "chat.example.com"])}
         out["look"].append({"in": x, "out": {p: {"check": J.check_look(x, billing.CHAT_LIMITS[p]["look"], known, "hill"), "nearest": J.nearest_look(x, billing.CHAT_LIMITS[p]["look"])} for p in ("free", "plus", "pro", "max")}})
     out["known"] = known
+    from core import chat_lines as L
+    r = random.Random(37); out["phone_lines"] = []
+    cal = {"id": "shop", "offset": 120, "days": [1, 2, 3, 4, 5], "open": 480, "close": 1020, "holidays": ["2027-01-20"], "changes": [{"from": 30_010_000, "offset": 60}]}
+    out["line_open"] = [{"at": t, "open": L.open_at(cal, t)} for t in (r.randrange(1_799_000_000, 1_801_500_000) for _ in range(200))]
+    always = {**cal, "days": [1, 2, 3, 4, 5, 6, 7], "open": 0, "close": 1440, "holidays": [], "changes": []}
+    for g in range(48):
+        x, at, steps = L.Lines(), 1_800_000_000 + r.randrange(86400), []
+        for i, u in (("main", False), ("gas", True)): x.line(i, i, cal if g % 5 == 0 else always, ["ama", "ben", "cy"][: r.randrange(1, 4)], r.choice([1, 3, 50]), u)
+        lines = json.loads(json.dumps(x.d["lines"]))
+        for n in range(r.randrange(30, 110)):
+            talks = [c["id"] for c in x.d["calls"] if c["state"] == "talking"]
+            at += r.choice([0, 1, 1, 5, 9, 9, 19, 21, 45, 300]); k = "sign" if n < 3 else r.choice(["sign", *["come"] * 5, *["tick"] * 6, *["answer"] * 5, *["end"] * 4, "ready", "back", "no", "message"]); i = f"pc-{r.randrange(max(1, x.d['n'] - 6), x.d['n'] + 2)}"; w = ["ama", "ben", "cy"][n] if n < 3 else r.choice(["ama", "ben", "cy", "dan"])
+            if talks and k in ("end", "no") and r.random() < .8: i = r.choice(talks)
+            if k == "sign": a = [w, n < 3 or r.random() < .8]; why = x.sign(*a, at)
+            elif k == "come": a = [r.choice(["main", "main", "gas"]), f"c{r.randrange(9)}", f"r{r.randrange(n + 2)}"]; why = x.come(*a, at)
+            elif k == "tick": a = []; why = x.tick(at)
+            elif k == "answer":
+                c = next((c for c in x.d["calls"] if c["state"] == "ringing"), None); a = [c["id"], c["to"]] if c and r.random() < .8 else [i, w]; why = x.answer(*a, at)
+            elif k == "ready": a = [w]; why = x.ready(w, at)
+            elif k == "back": a = [i]; why = x.ask_back(i)
+            else: a = [i]; why = {"end": x.end, "no": x.no_reply, "message": x.message}[k](i, at)
+            steps.append([k, a, at, why, [[c["id"], c["state"], x.place(c["id"]), x.about(c["id"], at)] for c in x.d["calls"][-4:]]])
+        out["phone_lines"].append({"lines": lines, "steps": steps, "calls": x.d["calls"], "report": x.report("main", 0, at)})
     return out
 
 

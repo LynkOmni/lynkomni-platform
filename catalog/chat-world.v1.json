@@ -565,6 +565,26 @@
  "team": {
   "call_break_minutes": 30,
   "voicemail_seconds": 180,
+  "lines": {
+   "waiting_max": 200,
+   "ring_s": 20,
+   "missed_then_away": 2,
+   "wrap_s": 30,
+   "keep_place_s": 600,
+   "back_tries": 2,
+   "back_again_s": 600,
+   "urgent_in_a_row": 3,
+   "in_time_s": 60,
+   "about_after_calls": 5,
+   "about_from_last": 20,
+   "ends": [
+    "answered",
+    "left",
+    "voicemail",
+    "not_reached"
+   ],
+   "rule": "Who called first is helped first; how much a customer spends never counts. Only a line the business marks as urgent goes before the others, and after three urgent calls in a row someone from another line is helped. A caller may hang up and be called back without losing the place, and a dropped call keeps its place for ten minutes. Outside the hours, when nobody is there or when the line is full, the caller leaves a voice message at once and never rings into nothing. The waiting time is always shown as about, and not at all while there is too little to go by. Businesses see who called by name or conversation, never the phone number."
+  },
   "path_steps_max": 60,
   "path_kinds": [
    "say",
@@ -970,7 +990,7 @@
    "name": "The call desk",
    "group": "team",
    "state": "screen",
-   "where": "chatteam.ts call, voicemail; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
+   "where": "chatlines.ts PhoneLines; services/chat_world.py phone_come, phone_step; pages cht_lines and cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 38,

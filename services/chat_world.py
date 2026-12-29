@@ -13,6 +13,7 @@ import secrets
 import time
 
 from core import chat_jobs as J
+from core import chat_lines as L
 from core import chat_world as W
 from core import emails as E
 from core.chat import mask
@@ -266,6 +267,49 @@ class ChatWorld:
         with s.db: s.db.execute("delete from cw_voice where business=? and conv=?", (business, conv)); s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
         return {"ok": True, "words": n, "voices": voices}
 
+    # ---- the phone lines (37) --------------------------------------------------------------------------------------------------------
+    # One desk for each business, sealed whole; the call partner tells what happens on the line, and every answer goes back to it.
+    def _phone(s, business, act):
+        """act works on the desk; every call that ended by it is told once, with its line and times and never who called."""
+        if "call_desk" not in CHAT_LIMITS[s._plan(business)]["calls"]: return {"ok": False, "why": "plan"}
+        row = s._one("select id from cw_job where kind='phone' and business=?", business)
+        i = row[0] if row else s._new("phone", business, "", L.Lines().d)
+        ref, d = s._job(i, "phone"); x = L.Lines(d); over = {c["id"] for c in d["calls"] if c["state"] == "ended"}
+        got = act(x)
+        s.p.vault.replace(ref, json.dumps(x.d))
+        for c in x.d["calls"]:
+            if c["state"] == "ended" and c["id"] not in over:
+                s.p.cloud.fact(business, "PhoneCallEnded", {"line": _key(c["line"]), "call": _own(f"{i}:{c['id']}"), "how": c["how"], "waited": (c["began"] or c["ended"]) - c["at"], "talked": c["ended"] - c["began"] if c["began"] else 0, "called_back": c["back"]})
+        return got
+
+    @staticmethod
+    def _step(why): return {"ok": not why, **({"why": why} if why else {})}
+
+    def phone_line(s, business, role, line, name, cal, people, most, urgent=False):
+        if role not in ("owner", "manager"): return {"ok": False, "why": "role"}
+        return s._phone(business, lambda x: s._step(x.line(line, name, cal, people, most, urgent)))
+
+    def phone_sign(s, business, who, on, at): return s._phone(business, lambda x: s._step(x.sign(who, on, at)))
+
+    def phone_come(s, business, line, conv, ref, at):
+        """The partner's call reached this line. conv is the caller's conversation, so the business sees a name or a chat, never the number."""
+        def act(x):
+            got = x.come(line, conv, ref, at)
+            return {"ok": got["go"] != "missing", **got, "rings": x.tick(at), "place": x.place(got.get("id")), "about": x.about(got.get("id"), at)}
+        return s._phone(business, act)
+
+    def phone_tick(s, business, at): return s._phone(business, lambda x: {"ok": True, "rings": x.tick(at)})
+
+    def phone_step(s, business, step, at, call=None, who=None):
+        """step: answer, end, ready, back, no_reply or message; whoever is free then gets the next call at once."""
+        def act(x):
+            do = {"answer": lambda: x.answer(call, who, at), "end": lambda: x.end(call, at), "ready": lambda: x.ready(who, at), "back": lambda: x.ask_back(call), "no_reply": lambda: x.no_reply(call, at), "message": lambda: x.message(call, at)}.get(step)
+            why = do() if do else "missing"
+            return {**s._step(why), "rings": [] if why else x.tick(at)}
+        return s._phone(business, act)
+
+    def phone_report(s, business, line, since, to): return s._phone(business, lambda x: {"ok": True, **x.report(line, since, to)} if line in x.d["lines"] else {"ok": False, "why": "missing"})
+
     # ---- the month's conversations ---------------------------------------------------------------------------------------------------
     @staticmethod
     def _month(at):
@@ -462,7 +506,7 @@ class ChatWorld:
     # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------
     # Each is one record, sealed whole in the vault; the table holds only its kind, its business and whether it is still open.
     def _new(s, kind, business, about, state):
-        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-", "advice": "av-", "sale": "as-"}[kind] + secrets.token_hex(8)
+        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-", "advice": "av-", "sale": "as-", "phone": "pl-"}[kind] + secrets.token_hex(8)
         with s.db: s.db.execute("insert into cw_job(id, kind, business, about, sealed) values(?,?,?,?,?)", (i, kind, business, about, s.p.vault.put(i, "chat_job", json.dumps(state))))
         return i
 

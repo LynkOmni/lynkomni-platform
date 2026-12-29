@@ -36,6 +36,7 @@ def one_of(values): return {"enum": list(values)}
 SRV, DEV = ["server"], ["device", "server"]
 U7, MONEY, CURRENCY = ({"$ref": f"#/$defs/{x}"} for x in ("uuid7", "money", "currency"))
 KEY = {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$", "description": "The service's own reference of a record; never a name, and it opens nothing by itself."}
+SECONDS = {"type": "integer", "minimum": 0}
 LANGUAGE = {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"}
 ADVICE_ENDS = ["given", "left_early", "adviser_absent", "customer_absent", "not_answered", "cancelled", "not_paid", "taken", "too_late"]
 CHAT = "125 CHAT UPDATE"
@@ -62,6 +63,8 @@ EVENTS = {
         ["app", "reason"], {"app": KEY, "reason": one_of(["secret", "link", "name"])}),
     "ChatAppAllowed": ev(SRV, CHAT, "The owner or a manager let a stopped small app back in.",
         ["app"], {"app": KEY}),
+    "PhoneCallEnded": ev(SRV, CHAT, "A call on a business's phone line ended: how, and how long somebody waited and talked. Never who called.",
+        ["line", "call", "how", "waited", "talked", "called_back"], {"line": KEY, "call": KEY, "how": one_of(["answered", "left", "voicemail", "not_reached"]), "waited": SECONDS, "talked": SECONDS, "called_back": {"type": "boolean"}}),
 }
 
 

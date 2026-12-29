@@ -12,6 +12,8 @@ import { Senders, closeBusiness, fairHour, scam, takeBack } from "../src/chattru
 import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { OfflineDesk } from "../src/chatreach.js";
+import { PhoneLines, lineOpen } from "../src/chatlines.js";
+import type { BizCalendar } from "../src/bizcal.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/chat-world.v1.json", import.meta.url).pathname, "utf8")) as Record<string, never[]>;
 interface Case<I, O> { in: I; out: O }
@@ -76,4 +78,16 @@ test("customers walk the approved path while a newer one is written", () => {
 test("branches, closing for good, the day and the week agree", () => {
   for (const c of V["branches"] as unknown as Any[]) { const B = new Branches(); for (const [id, b] of Object.entries(c.branches as Record<string, Any>)) B.add({ id, strict: null, ...b }); for (const [[branch, brand, lang, at], want] of c.asks as Any[]) { const r = B.branchFor({ ...(branch ? { branch } : {}), brand, lang }, at); assert.deepEqual(r && [r.branch, r.why], want); } }
   for (const c of V["closing"] as unknown as Any[]) assert.deepEqual(closeBusiness(c.chats, c.goes), c.out); for (const c of V["week"] as unknown as Any[]) assert.deepEqual(week(c.rows), c.out); for (const c of V["at_close"] as unknown as Any[]) assert.deepEqual(openAtClose(c.convs, 20, 80), c.out);
+});
+test("the phone lines ring, wait and end the same, step by step", () => {
+  const cal: BizCalendar = { id: "shop", offset: 120, days: [1, 2, 3, 4, 5], open: 480, close: 1020, holidays: ["2027-01-20"], changes: [{ from: 30_010_000, offset: 60 }] };
+  for (const c of V["line_open"] as unknown as Any[]) assert.equal(lineOpen(cal, c.at), c.open, String(c.at));
+  for (const c of V["phone_lines"] as unknown as Any[]) {
+    const P = new PhoneLines(); for (const [id, x] of Object.entries(c.lines) as Any[]) assert.equal(P.line(id, x.name, x.cal, x.people, x.most, x.urgent), "");
+    for (const [k, a, at, want, seen] of c.steps as Any[]) {
+      const got = k === "sign" ? P.sign(a[0], a[1], at) : k === "come" ? P.come(a[0], a[1], a[2], at) : k === "tick" ? P.tick(at) : k === "answer" ? P.answer(a[0], a[1], at) : k === "ready" ? P.ready(a[0], at) : k === "back" ? P.askBack(a[0]) : k === "end" ? P.end(a[0], at) : k === "no" ? P.noReply(a[0], at) : P.message(a[0], at);
+      assert.deepEqual(got, want, `${k} ${a} ${at}`); assert.deepEqual(P.calls.slice(-4).map((x) => [x.id, x.state, P.place(x.id), P.about(x.id)]), seen);
+    }
+    assert.deepEqual(P.calls, c.calls); assert.deepEqual(P.report("main", 0, c.steps.at(-1)[2]), c.report);
+  }
 });

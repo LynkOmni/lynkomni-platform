@@ -6553,6 +6553,29 @@
    ]
   },
   {
+   "type": "PhoneCallEnded",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "call",
+    "called_back",
+    "how",
+    "line",
+    "side",
+    "talked",
+    "waited"
+   ],
+   "required": [
+    "call",
+    "called_back",
+    "how",
+    "line",
+    "talked",
+    "waited"
+   ]
+  },
+  {
    "type": "PickupHandedOver",
    "written_by": [
     "device"

@@ -23879,6 +23879,61 @@
      }
     }
    }
+  },
+  "PhoneCallEnded": {
+   "schema_version": 29,
+   "origins": [
+    "server"
+   ],
+   "since": "v29",
+   "blueprint": "125 CHAT UPDATE",
+   "note": "A call on a business's phone line ended: how, and how long somebody waited and talked. Never who called.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "line",
+     "call",
+     "how",
+     "waited",
+     "talked",
+     "called_back"
+    ],
+    "properties": {
+     "line": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "The service's own reference of a record; never a name, and it opens nothing by itself."
+     },
+     "call": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "The service's own reference of a record; never a name, and it opens nothing by itself."
+     },
+     "how": {
+      "enum": [
+       "answered",
+       "left",
+       "voicemail",
+       "not_reached"
+      ]
+     },
+     "waited": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "talked": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "called_back": {
+      "type": "boolean"
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     }
+    }
+   }
   }
  }
 }
