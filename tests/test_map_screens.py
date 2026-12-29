@@ -1287,5 +1287,27 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.act(self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:w-front:\"]').dataset.act"))
         self.assertRegex(self.text(), r"This opens Storefront with ")
 
+    def test_a_business_writes_its_own_card(self):
+        self.state("shop")
+        pid = self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:w-bc-edit:\"]').dataset.act")
+        self.act(pid, 700)
+        self.pg.fill("#mp-bz-offers", "")
+        self.act("map:w-bc-save")
+        self.assertIn("Write what people find here first.", self.text())
+        self.pg.fill("#mp-bz-offers", "Lamps, Batteries")
+        for k, v in (("a0", "00:00"), ("b0", "00:00")):
+            self.pg.fill(f"#mp-bz-{k}-all", v)
+        self.act("map:w-bc-day:0")
+        self.act("map:w-bc-has:toilet")
+        self.act("map:w-bc-phone")
+        self.shot("biz")
+        self.act("map:w-bc-save", 700)
+        self.assertIn("Saved. Tap the place on the map", self.text())
+        self.act("map:tab:explore", 700)
+        self.open_part("#mpShops")
+        self.pg.fill("#mp-shop", "lamps")
+        self.act("map:shops", 700)
+        self.assertRegex(self.text("#mpShops"), r"Safi Shop[\s\S]*Lamps, Batteries[\s\S]*Open now")
+
 if __name__ == "__main__":
     unittest.main()

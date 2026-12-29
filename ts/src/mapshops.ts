@@ -10,7 +10,7 @@ import { locDistanceM } from "./location.js";
 import type { LocPlace } from "./location.js";
 
 /** offers: the business's own words for what it sells or does. stars_sum: all stars given, whole numbers. */
-export interface MbShop { id: string; name: string; at: LocPlace; offers: readonly string[]; hours: readonly MpHours[] | null; reviews?: number; stars_sum?: number; ended?: boolean; /** How many gave 1, 2, 3, 4 and 5 stars. */ dist?: readonly number[]; phone?: string; site?: string; /** Pictures the business showed, checked by LynkOmni. */ photos?: readonly string[]; items?: readonly { name: string; minor: number; currency: string }[]; books?: boolean; has?: readonly (typeof MAP_REG.card.has)[number][]; /** This person bought or visited here; the business is this person's own. */ bought?: boolean; mine?: boolean }
+export interface MbShop { id: string; name: string; at: LocPlace; offers: readonly string[]; hours: readonly MpHours[] | null; reviews?: number; stars_sum?: number; ended?: boolean; /** How many gave 1, 2, 3, 4 and 5 stars. */ dist?: readonly number[]; phone?: string; site?: string; /** Pictures the business showed, checked by LynkOmni. */ photos?: readonly string[]; items?: readonly { name: string; minor: number; currency: string }[]; books?: boolean; has?: readonly (typeof MAP_REG.card.has)[number][]; /** This person bought or visited here; the business is this person's own. */ bought?: boolean; mine?: boolean; /** Closed from one day to another, both included, in the place's own days. */ off?: { from: string; to: string } }
 /** until or opens: a moment; both are null when the hours are not known or it never changes in the coming week. */
 export interface MbOpen { open: boolean | null; until: number | null; opens: number | null }
 export interface MbFound { shop: MbShop; m: number; now: MbOpen; stars: number | null }
@@ -24,6 +24,11 @@ export function mbOpen(h: readonly MpHours[] | null, t: number, offset_min: numb
   if (end !== null) return { open: true, until: end - at >= WEEK ? null : moment(end), opens: null };
   const next = spans.find(([a]) => a > at); return { open: false, until: null, opens: next && next[0] - at < WEEK ? moment(next[0]) : null };
 }
+/** Open now or not, with the days the business said it is closed. */
+export function mbNow(s: Pick<MbShop, "hours" | "off">, t: number, offset_min: number): MbOpen {
+  const F = s.off, day = new Date((t + offset_min * 60) * 1000).toISOString().slice(0, 10); if (!F || day < F.from || day > F.to) return mbOpen(s.hours, t, offset_min);
+  const back = Date.parse(`${F.to}T00:00:00Z`) / 1000 + 86_400 - offset_min * 60, r = mbOpen(s.hours, back, offset_min); return { open: false, until: null, opens: r.open ? back : r.opens };
+}
 /** Tenths of a star, or null from too few reviews. */
 export const mbStars = (x: Pick<MbShop, "reviews" | "stars_sum">): number | null => ((x.reviews ?? 0) >= MB.stars_from ? Math.round(((x.stars_sum ?? 0) * 10) / x.reviews!) : null);
 const mbLike = (q: string, words: readonly string[]): boolean => q.split(" ").filter(Boolean).every((a) => words.some((w) => w.startsWith(a) || (a.length > 3 && mpDiffer(a, w.slice(0, Math.max(a.length, w.length)), a.length > 7 ? 2 : 1) <= (a.length > 7 ? 2 : 1))));
@@ -32,7 +37,7 @@ export function mbFind(shops: readonly MbShop[], near: LocPlace, o: { text?: str
   for (const s of shops) {
     if (s.ended) continue; const m = Math.round(locDistanceM(s.at, near)); if (m > MB.within_m) continue;
     if (q && !mbLike(q, [s.name, ...s.offers].flatMap((x) => mpFold(x).split(" ")))) continue;
-    const now = mbOpen(s.hours, o.at, o.offset(s.at)); if (o.open && now.open !== true) continue; out.push({ shop: s, m, now, stars: mbStars(s) });
+    const now = mbNow(s, o.at, o.offset(s.at)); if (o.open && now.open !== true) continue; out.push({ shop: s, m, now, stars: mbStars(s) });
   }
   const rank = (x: MbFound): number => (x.now.open ? 0 : x.now.open === null ? 1 : 2);
   return out.sort((a, b) => rank(a) - rank(b) || a.m - b.m || (a.shop.id < b.shop.id ? -1 : 1)).slice(0, MB.most);

@@ -15,7 +15,9 @@ export type MpPlaceKind = (typeof MAP_REG.places.kinds)[number];
 export interface MpRes { ok: boolean; why?: string; id?: string }
 /** Hours of one week day (0 is Sunday): minutes after local midnight; a close after midnight is above 1440. */
 export interface MpHours { day: number; open: number; close: number }
-export interface MpSpot { id: string; kind: MpPlaceKind; name: string; names: Record<string, string>; nicknames: string[]; at: LocPlace; gate: LocPlace | null; floor: string | null; landmark: string | null; note: string | null; photo: string | null; hours: MpHours[] | null; seen_at: number; public: boolean; by: string; v: number; from: string }
+/** What a business says about its place on the map for everyone (mapbiz.ts). off: closed from one day to another, both days included. */
+export interface MpBiz { offers: string[]; phone?: string; books?: boolean; has?: (typeof MAP_REG.card.has)[number][]; off?: { from: string; to: string } }
+export interface MpSpot { id: string; kind: MpPlaceKind; name: string; names: Record<string, string>; nicknames: string[]; at: LocPlace; gate: LocPlace | null; floor: string | null; landmark: string | null; note: string | null; photo: string | null; hours: MpHours[] | null; seen_at: number; public: boolean; by: string; v: number; from: string; biz?: MpBiz }
 export interface MpArea { id: string; name: string; kind: (typeof MAP_REG.areas.kinds)[number]; points: LocPlace[]; price: { minor: number; currency: string } | null; m2: number }
 export interface MpFix2 { id: string; kind: (typeof MAP_REG.corrections.kinds)[number]; target: string; say: string; change: Record<string, unknown> | null; by: string; t: number; state: (typeof MAP_REG.corrections.states)[number]; held: boolean; decided_by: string | null; decided_at: number | null; why: string | null; before: Record<string, unknown> | null }
 
@@ -95,6 +97,8 @@ export class LiveMap {
     this.note(by, "place_changed", id);
     return { ok: true, id };
   }
+  /** A business says what people see of its place, and with that shows it on the map. */
+  setBiz(id: string, biz: MpBiz, hours: MpHours[], by: string): MpRes { const p = this.place(id); if (!p) return mpNo("no_place"); const r = this.change(id, { hours: hours.length ? hours : null, public: true }, by, p.v); if (r.ok) p.biz = biz; return r; }
   remove(id: string, by: string): MpRes {
     if (!this.may(by, "edit")) return mpNo("not_allowed");
     const i = this.places.findIndex((p) => p.id === id);

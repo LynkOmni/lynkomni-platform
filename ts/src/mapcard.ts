@@ -1,6 +1,6 @@
 /** The card of a shop or service on the map (MAP; the leader's options, 29 December 2026): its hours for the week, how to reach it, what it
  *  sells with its prices, what it has, reviews and questions, and one place to say what is wrong or missing, with where each correction
- *  stands. Everything comes from the business's own Storefront; a review only from a person who bought or visited; calling, messages,
+ *  stands. Everything comes from the business itself, here (mapbiz.ts) or in its Storefront; a review only from a person who bought or visited; calling, messages,
  *  orders and bookings open the service that owns them. Rules: catalog/map.v1.json shops, card and corrections. Words: web/map (mp_ca_). */
 import { MAP_REG } from "./map.generated.js";
 import type { LiveMap, MpFix2 } from "./maplive.js";
@@ -17,7 +17,8 @@ export type McdHas = (typeof MCD.has)[number];
 export type McdOpen = "chat" | "order" | "book" | "taxi" | "flights";
 /** The service that owns what a button opens; its name is never translated. */
 const MCD_OWNER: Readonly<Record<McdOpen, string>> = { chat: "LynkChat", order: "LynkMarket", book: "LynkBooking", taxi: "LynkBooking", flights: "LynkBooking" };
-const MCD_HAS: Readonly<Record<McdHas, string>> = { step_free: "mp_ca_step", parking: "mp_ca_parking", card: "mp_ca_card", cash: "mp_ca_cash", toilet: "mp_ca_toilet" }, MCD_STATE: Readonly<Record<string, string>> = { sent: "mp_ca_sent", checking: "mp_ca_wait", accepted: "mp_ca_yes", refused: "mp_ca_no", undone: "mp_ca_no" };
+export const MCD_HAS: Readonly<Record<McdHas, string>> = { step_free: "mp_ca_step", parking: "mp_ca_parking", card: "mp_ca_card", cash: "mp_ca_cash", toilet: "mp_ca_toilet" };
+const MCD_STATE: Readonly<Record<string, string>> = { sent: "mp_ca_sent", checking: "mp_ca_wait", accepted: "mp_ca_yes", refused: "mp_ca_no", undone: "mp_ca_no" };
 /** What a person can say about a place, with what the register calls it. */
 const MCD_WRONG = [["hours", "mp_ca_w_hours"], ["place_moved", "mp_ca_w_moved"], ["place_gone", "mp_ca_w_gone"], ["entrance", "mp_ca_w_door"], ["place_missing", "mp_ca_w_place"], ["road_missing", "mp_ca_w_road"]] as const;
 

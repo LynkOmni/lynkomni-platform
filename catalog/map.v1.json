@@ -738,7 +738,7 @@
   "text_max": 500,
   "flight_from_m": 300000,
   "guest_most": 20,
-  "rule": "The card of a business shows only what the business wrote in its Storefront. A review comes only from a person who bought or visited, once, never from the business itself, and shows after the check. A question goes to the business in LynkChat. Calls, messages, orders and bookings open the service that owns them; the map never takes an order or money."
+  "rule": "The card of a business shows only what the business wrote here or in its Storefront. A review comes only from a person who bought or visited, once, never from the business itself, and shows after the check. A question goes to the business in LynkChat. Calls, messages, orders and bookings open the service that owns them; the map never takes an order or money."
  },
  "journey": {
   "stops_most": 8,

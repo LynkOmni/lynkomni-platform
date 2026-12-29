@@ -13,12 +13,12 @@ export type McCall = (op: string, a: Record<string, unknown>) => Promise<McAnswe
 export interface McJob { op: "put" | "remove" | "put_area" | "remove_area"; key: string; a: Record<string, unknown>; name: string; /** The device's own count of the place when it was put here. */ lv: number }
 export interface McHost { now: () => number; after: () => void; /** The cloud said no, with its reason and what it was about. */ refused: (why: string, name: string) => void; /** Somebody else changed it first; theirs is shown now. */ changed: (name: string) => void; keep?: (s: string | null) => void; kept?: () => string | null; key?: () => string }
 interface McThere { id: string; places: McPlace[]; areas: McArea[] }
-type McPlace = { place_id: string; kind: MpSpot["kind"]; public: boolean; version: number; name: string; at: LocPlace; landmark: string } & Partial<Pick<MpSpot, "nicknames" | "gate" | "floor" | "note" | "hours">>;
+type McPlace = { place_id: string; kind: MpSpot["kind"]; public: boolean; version: number; name: string; at: LocPlace; landmark: string } & Partial<Pick<MpSpot, "nicknames" | "gate" | "floor" | "note" | "hours" | "biz">>;
 type McArea = { area_id: string; kind: MpArea["kind"]; name: string; points: LocPlace[]; price_minor: number | null; currency: string | null; state: string; version: number };
 /** What waits is kept for one person of one business, never for all who use this device. */
 export const mcBox = (who: string): Pick<McHost, "keep" | "kept"> => { const k = `lynkomni.map.wait.v1.${who}`; return { keep: (s) => keepValue(k, s), kept: () => keptValue(k) }; };
 const mcKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
-const mcMore = (p: MpSpot): Record<string, unknown> => ({ ...(p.nicknames.length ? { nicknames: p.nicknames } : {}), ...(p.gate ? { gate: p.gate } : {}), ...(p.floor ? { floor: p.floor } : {}), ...(p.note ? { note: p.note } : {}), ...(p.hours ? { hours: p.hours } : {}) });
+const mcMore = (p: MpSpot): Record<string, unknown> => ({ ...(p.nicknames.length ? { nicknames: p.nicknames } : {}), ...(p.gate ? { gate: p.gate } : {}), ...(p.floor ? { floor: p.floor } : {}), ...(p.note ? { note: p.note } : {}), ...(p.hours ? { hours: p.hours } : {}), ...(p.biz ? { biz: p.biz } : {}) });
 
 export class MapCloudSide {
   jobs: McJob[] = []; loaded = false; tier = ""; private busy = false;
@@ -70,5 +70,5 @@ export class MapCloudSide {
   }
   private keyOf(id: string): string { return [...this.gone].find(([, i]) => i === id)?.[0] ?? id; }
 }
-const mcSpot = (c: McPlace, seen: number): MpSpot => ({ id: c.place_id, kind: c.kind, name: c.name, names: {}, nicknames: c.nicknames ?? [], at: c.at, gate: c.gate ?? null, floor: c.floor ?? null, landmark: c.landmark || null, note: c.note ?? null, photo: null, hours: c.hours ?? null, seen_at: seen, public: c.public, by: "me", v: 1, from: "cloud" });
+const mcSpot = (c: McPlace, seen: number): MpSpot => ({ id: c.place_id, kind: c.kind, name: c.name, names: {}, nicknames: c.nicknames ?? [], at: c.at, gate: c.gate ?? null, floor: c.floor ?? null, landmark: c.landmark || null, note: c.note ?? null, photo: null, hours: c.hours ?? null, seen_at: seen, public: c.public, by: "me", v: 1, from: "cloud", ...(c.biz ? { biz: c.biz } : {}) });
 const mcArea = (c: McArea): MpArea => ({ id: c.area_id, name: c.name, kind: c.kind, points: c.points, price: c.price_minor !== null && c.currency ? { minor: c.price_minor, currency: c.currency } : null, m2: mpAreaM2(c.points) });

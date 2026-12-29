@@ -305,6 +305,23 @@ class ListsAndCards(unittest.TestCase):
         self.assertEqual((got["phone"], got["has"]), ("+254 700 000 000", ["cash", "step_free"]))
         self.assertFalse(c("eve", "m1", "card", {"id": s, "card": {}}, self.T)["ok"])
 
+    def test_what_a_business_writes_travels_with_its_place(self):
+        c = self.p.map_door.call
+        self.p.shared.set_role("m1", "ada", "owner", "x")
+        box = {"box": [-1_300_000, 36_800_000, -1_260_000, 36_840_000]}
+        biz = {"offers": ["Bread", "Cakes"], "phone": "+254 712 123456", "books": True, "has": ["cash"], "off": {"from": "2026-12-28", "to": "2027-01-02"}}
+        put = {"key": "k1", "kind": "shop", "name": "Safi", "at": [-1_283_300, 36_830_400], "landmark": "Blue door", "public": True, "more": {"note": "Key under the mat", "hours": [{"day": 1, "open": 480, "close": 1080}], "biz": biz}}
+        r = c("ada", "m1", "put", put, self.T)
+        self.assertTrue(r["ok"], r)
+        got = self.p.map_door.public("look", box, self.T)["shops"][0]
+        self.assertEqual((got["offers"], got["hours"], got["phone"], got["off"], got["books"]), (["Bread", "Cakes"], [{"day": 1, "open": 480, "close": 1080}], "+254 712 123456", biz["off"], True))
+        self.assertNotIn("mat", str(got), "the business's own note stays with it")
+        self.assertEqual(c("ada", "m1", "list", {}, self.T)["places"][0]["biz"], biz, "the next device has it too")
+        for bad in ({**biz, "offers": []}, {**biz, "off": {"from": "2027-01-02", "to": "2027-01-01"}}, {**biz, "off": {"from": "soon", "to": "later"}}, {**biz, "price": 5}):
+            self.assertFalse(c("ada", "m1", "put", {**put, "id": r["id"], "v": r["v"], "more": {"biz": bad}}, self.T)["ok"], bad)
+        self.assertTrue(c("ada", "m1", "put", {**put, "id": r["id"], "v": r["v"], "public": False}, self.T)["ok"])
+        self.assertEqual(self.p.map_door.public("look", box, self.T)["shops"], [], "hidden again")
+
     def test_a_person_sees_where_their_own_corrections_stand_and_nobody_elses(self):
         f = self.m.correct("ama", "s1", "hours", "Open from 7", self.T)["fix_id"]
         self.m.correct("kofi", "s1", "place_missing", "A clinic", self.T)

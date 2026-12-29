@@ -9,6 +9,7 @@ import re
 import secrets
 import time
 import uuid
+from datetime import date
 
 from core import map_rules as R
 from core.regions import enabled
@@ -74,11 +75,12 @@ class MapCloud:
         if row: s.db.execute("delete from pii_vault where ref=?", (row["ref"],))
         pid = place_id or str(uuid.uuid4())
         s.db.execute("insert or replace into map_place values(?,?,?,?,?,?,?,?)", (pid, owner, kind, ref, int(public), (row["version"] + 1) if row else 1, row["made"] if row else t, t)); s.db.commit()
+        if more.get("biz") and public: s.on_the_map(owner, pid, more["biz"]["offers"], more.get("hours")); s.card(owner, pid, {k: v for k, v in more["biz"].items() if k != "offers"})
         return s.get(owner, pid)
 
     @staticmethod
     def _more(x):
-        """What else the owner wrote about a place, for its own eyes: other names, the gate, the floor, a note and the hours. Nothing else is taken."""
+        """What else the owner wrote about a place: other names, the gate, the floor, a note and the hours, for its own eyes; biz, what everyone sees of a business. Nothing else is taken."""
         X = R.MAP["places"]; out = {}
         if x.get("nicknames"):
             out["nicknames"] = [str(n).strip()[:X["name_max"]] for n in list(x["nicknames"])[:X["nicknames_max"]] if str(n).strip()]
@@ -91,7 +93,29 @@ class MapCloud:
             h = [{k: q.get(k) for k in ("day", "open", "close")} for q in list(x["hours"])[:50]]
             if any(type(v) is not int for q in h for v in q.values()) or not all(0 <= q["day"] <= 6 and 0 <= q["open"] < q["close"] <= 2880 for q in h): raise ValueError("hours")
             out["hours"] = h
+        if x.get("biz"): out["biz"] = MapCloud._biz(x["biz"])
         return out
+
+    @staticmethod
+    def _words(offers):
+        X, words = R.MAP["shops"], [str(w).strip() for w in offers]
+        if not 1 <= len(words) <= X["offers_most"] or any(not w or len(w) > X["offer_max"] for w in words): raise ValueError("offers")
+        return words
+
+    @staticmethod
+    def _card(x):
+        """What a business writes on its card besides its offers and hours."""
+        C, off = R.MAP["card"], x.get("off")
+        if set(x) - {"phone", "books", "has", "off"} or any(k not in C["has"] for k in x.get("has") or []) or type(x.get("books", False)) is not bool: raise ValueError("kind")
+        if x.get("phone") and not (str(x["phone"]).startswith("+") and str(x["phone"])[1:].replace(" ", "").isdigit() and 7 <= len(str(x["phone"]).replace(" ", "")) <= 16): raise ValueError("number")
+        if off is not None:
+            a, b = (date.fromisoformat(str(off.get(k))) for k in ("from", "to"))
+            if b < a: raise ValueError("days")
+            x = {**x, "off": {"from": a.isoformat(), "to": b.isoformat()}}
+        return x
+
+    @staticmethod
+    def _biz(b): return {"offers": MapCloud._words(b.get("offers") or []), **MapCloud._card({k: v for k, v in b.items() if k != "offers"})}
 
     def _row(s, owner, place_id):
         r = s.db.execute("select place_id, owner, kind, ref, public, version, made, seen_at from map_place where place_id=? and owner=?", (place_id, owner)).fetchone()
@@ -111,23 +135,19 @@ class MapCloud:
     def on_the_map(s, owner, place_id, offers, hours=None):
         """A business puts one of its shown places on the map for everyone, with its own words for what it offers and its hours
         [{day, open, close}] in minutes. None as offers takes it off again."""
-        p, X = s.get(owner, place_id), R.MAP["shops"]
+        p = s.get(owner, place_id)
         if offers is None:
             s.db.execute("delete from map_shop where place_id=? and owner=?", (place_id, owner)); s.db.commit(); return False
         if not p or not p["public"]: raise ValueError("not_shown")
-        words = [w.strip() for w in offers]
-        if not 1 <= len(words) <= X["offers_most"] or any(not w or len(w) > X["offer_max"] for w in words): raise ValueError("offers")
+        words = s._words(offers)
         for h in hours or []:
             if any(type(h.get(k)) is not int for k in ("day", "open", "close")) or not (0 <= h["day"] <= 6 and 0 <= h["open"] < h["close"] <= 2880): raise ValueError("hours")
         s.db.execute("insert or replace into map_shop values(?,?,?,?)", (place_id, owner, json.dumps(words), json.dumps(hours) if hours is not None else None)); s.db.commit(); return True
 
     def card(s, owner, place_id, x):
         """What the business writes on its card besides its offers and hours: phone, whether it takes bookings, what it has. Prices come from its Storefront."""
-        C = R.MAP["card"]
         if not s.db.execute("select 1 from map_shop where place_id=? and owner=?", (place_id, owner)).fetchone(): raise LookupError("no such place")
-        if set(x) - {"phone", "books", "has"} or any(k not in C["has"] for k in x.get("has") or []) or type(x.get("books", False)) is not bool: raise ValueError("kind")
-        if x.get("phone") and not (str(x["phone"]).startswith("+") and str(x["phone"])[1:].replace(" ", "").isdigit() and 7 <= len(str(x["phone"]).replace(" ", "")) <= 16): raise ValueError("number")
-        s.db.execute("insert or replace into map_card values(?,?,?)", (place_id, owner, json.dumps(x))); s.db.commit()
+        x = s._card(x); s.db.execute("insert or replace into map_card values(?,?,?)", (place_id, owner, json.dumps(x))); s.db.commit()
 
     def businesses(s, box, stars=None):
         """Everyone's view of an area [south, west, north, east]: name, place, offers, hours and, from stars(owner), the reviews of real buyers."""

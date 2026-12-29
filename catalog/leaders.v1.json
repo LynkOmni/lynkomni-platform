@@ -3460,6 +3460,20 @@
      "lynkomni": "On the card of a place, only from official stations and offices, each with its source and time, never guessed between stations; proven on samples",
      "built": true,
      "where": "ts/src/mapride.ts air"
+    },
+    {
+     "id": "charging_plug",
+     "leader": "Only charging points that fit the vehicle's plug",
+     "lynkomni": "The plug is chosen beside the battery and the stops on the way use only points that have it; when none fits, it says so and promises nothing; proven on sample points",
+     "built": true,
+     "where": "ts/src/mapview.ts chargers"
+    },
+    {
+     "id": "business_writes_card",
+     "leader": "A business edits its hours, closed days, phone, what it offers and what it has",
+     "lynkomni": "On the map itself, with one set of hours for all days or each its own, two openings a day, closed days that end by themselves, and the number already confirmed in the account; without internet too",
+     "built": true,
+     "where": "ts/src/mapbiz.ts, services/map_cloud.py"
     }
    ],
    "tasks_target": 20,
