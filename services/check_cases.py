@@ -231,7 +231,14 @@ class CheckCases:
         st, rule = s.cases[cid]["steps"][x], K.STEPS[x]; res = {"passed": "passed", "unclear": "please_check", "failed": "please_check" if rule.get("sensitive") else "not_passed"}[native]
         st.update(state="done", result=res, native=native, until=min(until or t + rule["good_months"] * K.MONTH, t + rule["good_months"] * K.MONTH))
         if native == "passed" and st["until"] > t: s.good[(s.cases[cid]["subject"], x)] = {"check": cid, "at": t, "until": st["until"], "country": s.cases[cid]["country"]}                  # only a real answer is a proof; a reviewer's yes counts in their own business only
+        if x == "owners" and native == "passed": s._owner(cid)
         s._settle(cid, t)
+
+    def _owner(s, cid):
+        """LynkSaver counts companies of one owner together: when a business has itself checked and one person owns more than half, LynkSaver is told
+        who that is. It keeps only a one-way code; with no such person nothing is told."""
+        c = s.cases[cid]; main = [p["who"] for p in c["steps"]["owners"].get("people", ()) if p["share_bp"] > 5000]
+        if c["subject"] == c["merchant"] and len(main) == 1 and hasattr(s.p, "plans"): s.p.plans.owner_answer(c["merchant"], cid, main[0])
 
     def _settle(s, cid, t):
         c = s.cases[cid]

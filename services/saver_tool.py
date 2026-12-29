@@ -137,6 +137,7 @@ class SaverTool:
         if not x["rows"]: x["saved"] = 0
         s._emit(m, "SaverGivenBack", {"sale": x["id"], "rule": x["rule"]["id"], "refund": fact["pays"], "share_back": back}, now); return -back
 
+    def lines(s, m, sale): return s.sales[m][sale]["lines"]
     def price_of(s, m, sale, kept):
         """What the things that are kept cost by the rule of that day; nothing changes."""
         x = s.sales[m][sale]

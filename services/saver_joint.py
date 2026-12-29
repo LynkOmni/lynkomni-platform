@@ -80,6 +80,16 @@ class JointOffers:
             s.sales[k] = y = {"day": day, "area": o["rule"]["area"], "lines": copy.deepcopy(baskets[m]), "each": x["lines"], "pay": x["pay"], "saved": x["saved"], "cut": x["cut"], "rate": x["rate"], "cash": bool(cash)}
             s.t._share(m, y, y["cut"], day, now); s.t._emit(m, "SaverGiven", {"sale": sale, "rule": q["offer"], "area": y["area"], "count": q["count"], "saved": y["saved"], "share": y["cut"], "taken_by": "bill" if cash else "partner"}, now)
 
+    def _keeps(s, id_, sale, m, keep):
+        """What the things a buyer keeps from one shop cost: with their own number and the other shops' things of that day, never less than was
+        paid for them and never more than the shop got. (pay, each thing's part, whether a step still counts)."""
+        o, x = s.offers[id_], s.sales[(id_, m, sale)]; ids = {l["id"] for l in keep}
+        rest = [(k[1], v["lines"]) for k, v in s.sales.items() if k[0] == id_ and k[2] == sale and k[1] != m]; lines = [{**l, "id": f"{k}|{l['id']}"} for k, L in [(m, keep), *rest] for l in L]
+        p, out = R.price_with(o["rule"], lines, s.t.tier(m, x["area"])) if lines else (None, []); hit = p is not None and p["count"] >= o["rule"]["steps"][0][0]; each = out[: len(keep)] if hit else [l["price"] for l in keep]
+        return min(max(sum(e for l, e in zip(x["lines"], x["each"]) if l["id"] in ids), sum(each)), x["pay"]), each
+
+    def price_of(s, id_, sale, m, kept): return s._keeps(id_, sale, m, list(kept))[0] if kept else 0
+
     def give_back(s, id_, sale, m, back, day, now=None):
         """Things of one shop come back to it: it returns what was paid for them, less what the rest of its own part now costs more. The other shops
         keep what they were paid and never pay for it. The kept things are priced with their own number and the others' of that day."""
@@ -87,11 +97,18 @@ class JointOffers:
         if not x: raise ValueError("unknown sale")
         keep = [l for l in x["lines"] if l["id"] not in back]
         if len(keep) == len(x["lines"]): raise ValueError("nothing of this sale comes back")
-        o = s.offers[id_]; rest = {k[1]: v for k, v in s.sales.items() if k[0] == id_ and k[2] == sale and k[1] != m}; lines = [{**l, "id": f"{k}|{l['id']}"} for k, v in [(m, {"lines": keep}), *rest.items()] for l in v["lines"]]
-        p, out = R.price_with(o["rule"], lines, s.t.tier(m, x["area"])) if lines else (None, []); was = sum(e for l, e in zip(x["lines"], x["each"]) if l["id"] not in back)
-        hit = p is not None and p["count"] >= o["rule"]["steps"][0][0]
-        now_ = max(was, sum(out[: len(keep)]) if hit else sum(l["price"] for l in keep)); pay = min(now_, x["pay"]); cut = x["cut"] * pay // x["pay"] if x["pay"] and pay < sum(l["price"] for l in keep) else 0
+        pay, each = s._keeps(id_, sale, m, keep); cut = x["cut"] * pay // x["pay"] if x["pay"] and pay < sum(l["price"] for l in keep) else 0
         refund, less = x["pay"] - pay, x["cut"] - cut
-        x.update(lines=keep, each=out[: len(keep)] if hit else [l["price"] for l in keep], pay=pay, saved=sum(l["price"] for l in keep) - pay, cut=cut)
+        x.update(lines=keep, each=each, pay=pay, saved=sum(l["price"] for l in keep) - pay, cut=cut)
         s.t._share(m, x, -less, day, now); s.t._emit(m, "SaverGivenBack", {"sale": sale, "rule": id_, "refund": refund, "share_back": less}, now)
         return {"refund": refund, "pay": pay, "share_back": less}
+
+
+class JointSale:
+    """One order of a joint basket, asked in the same words as services/saver_tool.py: what a shop's own order needs to know, nothing more."""
+    def __init__(s, joint, offer, sale): s.j, s.o, s.n = joint, offer, sale
+    def lines(s, m, _): return s.j.sales[(s.o, m, s.n)]["lines"]
+    def price_of(s, m, _, kept): return s.j.price_of(s.o, s.n, m, kept)
+    def give_back(s, m, _, kept, now=None):
+        ids = {l["id"] for l in kept}; back = [l["id"] for l in s.lines(m, _) if l["id"] not in ids]
+        return s.j.give_back(s.o, s.n, m, back, s.j.t.day(m, now), now) if back else {"refund": 0, "share_back": 0}
