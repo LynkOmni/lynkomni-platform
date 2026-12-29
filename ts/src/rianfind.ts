@@ -71,11 +71,12 @@ export function rzMatch(ix: RzIndex, question: string, plain: ReadonlySet<string
   if (!asked.size || !ix.size) return none;
   const weight = (k: string, c: number): number => c * rzBits(Math.floor(ix.size / (ix.seen.get(k) ?? 1)));
   let whole = 0; for (const [k, c] of asked) whole += weight(k, c);
-  const names = rzNames(question), usual = rzCommon(ix), best = new Map<number, number>();
+  const names = rzNames(question), usual = rzCommon(ix), brand = !!ix.told && !rzWords(question).some((w) => w.startsWith("lynk")), best = new Map<number, number>();
   for (const r of ix.rows) {
     let both = 0, its = 0; for (const [k, c] of asked) if (r.marks.has(k)) both += weight(k, c); for (const [k, c] of r.marks) its += weight(k, c);
     let score = Math.floor((2 * Math.floor(10000 * both / whole) + Math.floor(10000 * both / its)) / 3);
     if (r.names.size !== names.size || [...r.names].some((x) => !names.has(x)) || score >= RZ.sure && !rzTelling(question, r.ready, plain) || score >= RZ.sure && score < RZ.sure_missing && rzMissing(question, r.ready, usual)) score = Math.min(score, RZ.sure - 1);
+    if (brand && score < RZ.sure && rzWords(r.ready).includes("lynkomni") && new Set(rzWords(r.ready)).size <= RZ.brand_words && rzMissing(question, r.ready, usual)) continue;   // "Tell me a joke" is no "Tell me about LynkOmni"
     if (score > (best.get(r.n) ?? 0)) best.set(r.n, score);
   }
   let order = [...best.keys()].sort((a, b) => best.get(b)! - best.get(a)! || a - b); const said = ix.entries, first = order[0]; if (first === undefined) return none;

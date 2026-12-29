@@ -120,6 +120,7 @@ def match(ix, question, plain=None):
     whole = sum(weight(k, c) for k, c in asked.items())
     names = _names(question)
     usual = common(ix)
+    brand = ix["told"] is not None and not any(w.startswith("lynk") for w in words(question))
     best = {}
     for n, marks, own, ready in ix["rows"]:
         both = sum(weight(k, c) for k, c in asked.items() if k in marks)
@@ -127,6 +128,8 @@ def match(ix, question, plain=None):
         score = (2 * (10000 * both // whole) + 10000 * both // its) // 3
         if own != names or score >= Z["sure"] and not _telling(question, ready, plain) or Z["sure"] <= score < Z["sure_missing"] and _missing(question, ready, usual):
             score = min(score, Z["sure"] - 1)                               # another product's name, another number, or a telling word that does not match: never sure
+        if brand and score < Z["sure"] and "lynkomni" in words(ready) and len(set(words(ready))) <= Z["brand_words"] and _missing(question, ready, usual):
+            continue                                                         # "Tell me a joke" is no "Tell me about LynkOmni"
         if score > best.get(n, 0):
             best[n] = score
     order = sorted(best, key=lambda n: (-best[n], n))
