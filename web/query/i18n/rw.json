@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Ibyo abashyitsi bakoze",
   "qy_ac_away": "Bagiye ku rundi rubuga",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Abasura bagomba gusoma aya magambo",
   "qy_rl_sub": "Vuga ibyo impapuro zawe zigomba kugira cyangwa zitagomba kugira na rimwe. Buri suzuma ry'urubuga rireba impapuro zose.",
   "qy_rl_words": "Amagambo ashakishwa",
+  "qy_ro_both": "Amagambo mwembi mufite",
+  "qy_ro_pages": "Impapuro zasomwe",
   "qy_role_manager": "umuyobozi",
   "qy_role_owner": "nyir'ubucuruzi",
   "qy_role_staff": "umukozi",

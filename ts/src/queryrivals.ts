@@ -12,6 +12,8 @@ export function qyParts100(v: number[], total = 10_000): number[] {
   const out = v.map((x) => Math.floor((x * total) / sum)), left = total - out.reduce((a, b) => a + b, 0), order = v.map((x, i) => ({ i, r: (x * total) % sum })).sort((a, b) => b.r - a.r || a.i - b.i);
   for (let i = 0; i < left; i++) out[order[i]!.i]!++; return out;
 }
+/** A name a person typed ("Good Oven") is this rival's website (good-oven.example) only when the letters are the very same; never a guess. */
+export function qySameRival(name: string, rival: string): boolean { const f = (x: string): string => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""), n = f(name); return !!n && (n === f(rival) || n === f(rival.split(".")[0]!)); }
 export interface QyRivalWord { word: string; value: number; position: number }
 /** Words rivals are found for and you are not: each once, with who has it, the most valuable first. */
 export function qyWordGap(mine: Set<string>, rivals: Record<string, QyRivalWord[]>): { word: string; value: number; rivals: string[] }[] {

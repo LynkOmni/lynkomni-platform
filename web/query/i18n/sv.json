@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Vad besökarna gjorde",
   "qy_ac_away": "Gick till en annan webbplats",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Besökare måste läsa de här orden",
   "qy_rl_sub": "Säg vad dina sidor måste ha eller aldrig får ha. Varje webbplatskontroll ser på alla sidor.",
   "qy_rl_words": "Ord att leta efter",
+  "qy_ro_both": "Ord som ni båda har",
+  "qy_ro_pages": "Lästa sidor",
   "qy_role_manager": "chef",
   "qy_role_owner": "ägare",
   "qy_role_staff": "personal",

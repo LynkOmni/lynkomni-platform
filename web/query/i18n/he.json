@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "מה עשו המבקרים",
   "qy_ac_away": "עברו לאתר אחר",
@@ -659,6 +659,8 @@
   "qy_rl_say": "המבקרים חייבים לקרוא את המילים האלה",
   "qy_rl_sub": "כאן קובעים מה חייב להיות בעמודים שלך או מה אסור שיהיה בהם לעולם. כל בדיקה של האתר עוברת על כל העמודים.",
   "qy_rl_words": "מילים לחיפוש",
+  "qy_ro_both": "מילים שיש לשניכם",
+  "qy_ro_pages": "עמודים שנקראו",
   "qy_role_manager": "מנהל",
   "qy_role_owner": "בעלים",
   "qy_role_staff": "עובד",

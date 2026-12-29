@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Okwenziwe yizivakashi",
   "qy_ac_away": "Baye kwenye iwebhusayithi",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Izivakashi kufanele ziwafunde la magama",
   "qy_rl_sub": "Yisho ukuthi amakhasi akho kufanele abe nani noma angalokothi abe nani. Ukuhlola ngakunye kwewebhusayithi kubheka wonke amakhasi.",
   "qy_rl_words": "Amagama okufanele afunwe",
+  "qy_ro_both": "Amagama eninawo nobabili",
+  "qy_ro_pages": "Amakhasi afundiwe",
   "qy_role_manager": "umphathi",
   "qy_role_owner": "umnikazi",
   "qy_role_staff": "umsebenzi",

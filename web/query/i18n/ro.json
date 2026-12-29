@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Ce au făcut vizitatorii",
   "qy_ac_away": "Au mers pe alt site",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Vizitatorii trebuie să citească aceste cuvinte",
   "qy_rl_sub": "Spuneți ce trebuie să aibă paginile dumneavoastră sau ce nu trebuie să aibă niciodată. Fiecare verificare a site-ului se uită la toate paginile.",
   "qy_rl_words": "Cuvinte de căutat",
+  "qy_ro_both": "Cuvinte pe care le aveți amândoi",
+  "qy_ro_pages": "Pagini citite",
   "qy_role_manager": "manager",
   "qy_role_owner": "proprietar",
   "qy_role_staff": "personal",

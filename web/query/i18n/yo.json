@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Àwọn àlejò gbọ́dọ̀ ka àwọn ọ̀rọ̀ yìí",
   "qy_rl_sub": "Ẹ sọ ohun tí àwọn ojú ìwé yín gbọ́dọ̀ ní tàbí tí wọn kò gbọ́dọ̀ ní láé. Àyẹ̀wò ojúlé kọ̀ọ̀kan ń wo gbogbo ojú ìwé.",
   "qy_rl_words": "Àwọn ọ̀rọ̀ láti wá",
+  "qy_ro_both": "Ọ̀rọ̀ tí ẹ̀yin méjèèjì ní",
+  "qy_ro_pages": "Ojú ìwé tí a kà",
   "qy_role_manager": "alákòóso",
   "qy_role_owner": "olùní",
   "qy_role_staff": "òṣìṣẹ́",

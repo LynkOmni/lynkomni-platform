@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Ziyaretçiler ne yaptı",
   "qy_ac_away": "Başka bir siteye gitti",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Ziyaretçiler bu kelimeleri okumalı",
   "qy_rl_sub": "Sayfalarınızda ne olması gerektiğini veya asla ne olmaması gerektiğini söyleyin. Her web sitesi kontrolü bütün sayfalara bakar.",
   "qy_rl_words": "Aranacak kelimeler",
+  "qy_ro_both": "İkinizde de olan sözcükler",
+  "qy_ro_pages": "Okunan sayfalar",
   "qy_role_manager": "yönetici",
   "qy_role_owner": "sahip",
   "qy_role_staff": "personel",

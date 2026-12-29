@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -659,6 +659,8 @@
   "qy_rl_say": "E tatau i tagata asiasi ona faitau nei upu",
   "qy_rl_sub": "Taʻu mai mea e tatau ona i ai i au itulau, po o mea e le tatau lava ona i ai. E vaai siaki uma o le upega tafailagi i itulau uma.",
   "qy_rl_words": "Upu e suʻe",
+  "qy_ro_both": "Upu o loʻo iā te oulua uma",
+  "qy_ro_pages": "Itulau ua faitauina",
   "qy_role_manager": "pule faʻatonu",
   "qy_role_owner": "pule",
   "qy_role_staff": "aufaigaluega",

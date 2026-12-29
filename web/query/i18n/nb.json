@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Hva besøkende gjorde",
   "qy_ac_away": "Gikk til et annet nettsted",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Besøkende må lese disse ordene",
   "qy_rl_sub": "Si hva sidene dine må ha eller aldri må ha. Hver sjekk av nettstedet ser på alle sidene.",
   "qy_rl_words": "Ord å se etter",
+  "qy_ro_both": "Ord dere begge har",
+  "qy_ro_pages": "Leste sider",
   "qy_role_manager": "leder",
   "qy_role_owner": "eier",
   "qy_role_staff": "ansatt",

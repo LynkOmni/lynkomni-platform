@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Što su posjetitelji učinili",
   "qy_ac_away": "Otišli na drugo web-mjesto",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Posjetitelji moraju pročitati ove riječi",
   "qy_rl_sub": "Recite što vaše stranice moraju imati ili nikada ne smiju imati. Svaka provjera web-stranice gleda sve stranice.",
   "qy_rl_words": "Riječi koje se traže",
+  "qy_ro_both": "Riječi koje imate oboje",
+  "qy_ro_pages": "Pročitane stranice",
   "qy_role_manager": "voditelj",
   "qy_role_owner": "vlasnik",
   "qy_role_staff": "osoblje",

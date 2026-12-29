@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Dapat mabasa ng mga bisita ang mga salitang ito",
   "qy_rl_sub": "Sabihin kung ano ang dapat mayroon o hindi kailanman dapat mayroon ang mga pahina mo. Tinitingnan ng bawat pagsusuri ng website ang lahat ng pahina.",
   "qy_rl_words": "Mga salitang hahanapin",
+  "qy_ro_both": "Mga salitang mayroon kayong dalawa",
+  "qy_ro_pages": "Nabasang pahina",
   "qy_role_manager": "manager",
   "qy_role_owner": "may-ari",
   "qy_role_staff": "staff",

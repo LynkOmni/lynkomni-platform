@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Co zrobili odwiedzający",
   "qy_ac_away": "Przeszli na inną witrynę",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Odwiedzający muszą przeczytać te słowa",
   "qy_rl_sub": "Powiedz, co Twoje strony muszą mieć albo czego nigdy nie mogą mieć. Każde sprawdzenie witryny przegląda wszystkie strony.",
   "qy_rl_words": "Szukane słowa",
+  "qy_ro_both": "Słowa, które macie oboje",
+  "qy_ro_pages": "Przeczytane strony",
   "qy_role_manager": "przełożony",
   "qy_role_owner": "właściciel",
   "qy_role_staff": "personel",

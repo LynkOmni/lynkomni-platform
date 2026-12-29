@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -659,6 +659,8 @@
   "qy_rl_say": "訪客必須能讀到這些詞",
   "qy_rl_sub": "寫明您的頁面必須有什麼，或絕不能有什麼。每次網站檢查都會查看所有頁面。",
   "qy_rl_words": "要尋找的詞",
+  "qy_ro_both": "雙方都有的詞",
+  "qy_ro_pages": "已讀頁面",
   "qy_role_manager": "經理",
   "qy_role_owner": "擁有者",
   "qy_role_staff": "員工",

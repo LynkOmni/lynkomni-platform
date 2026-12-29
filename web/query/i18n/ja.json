@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "訪問者がしたこと",
   "qy_ac_away": "別のサイトへ移動した",
@@ -659,6 +659,8 @@
   "qy_rl_say": "訪問者がこの言葉を読めること",
   "qy_rl_sub": "ページに必ず必要なもの、または決してあってはいけないものを決めます。ウェブサイトの確認のたびに全ページを調べます。",
   "qy_rl_words": "探す言葉",
+  "qy_ro_both": "両方にある言葉",
+  "qy_ro_pages": "読んだページ",
   "qy_role_manager": "マネージャー",
   "qy_role_owner": "オーナー",
   "qy_role_staff": "スタッフ",

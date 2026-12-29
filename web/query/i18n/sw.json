@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Walichofanya wageni",
   "qy_ac_away": "Walienda tovuti nyingine",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Wageni lazima wasome maneno haya",
   "qy_rl_sub": "Sema kurasa zako lazima ziwe na nini au zisiwe na nini kamwe. Kila ukaguzi wa tovuti huangalia kurasa zote.",
   "qy_rl_words": "Maneno ya kutafuta",
+  "qy_ro_both": "Maneno ambayo nyote wawili mnayo",
+  "qy_ro_pages": "Kurasa zilizosomwa",
   "qy_role_manager": "meneja",
   "qy_role_owner": "mmiliki",
   "qy_role_staff": "mfanyakazi",

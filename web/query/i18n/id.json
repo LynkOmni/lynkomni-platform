@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Pengunjung harus membaca kata berikut",
   "qy_rl_sub": "Tentukan apa yang harus ada atau tidak boleh pernah ada di halaman Anda. Setiap pemeriksaan situs web melihat semua halaman.",
   "qy_rl_words": "Kata yang dicari",
+  "qy_ro_both": "Kata yang dimiliki Anda berdua",
+  "qy_ro_pages": "Halaman dibaca",
   "qy_role_manager": "manajer",
   "qy_role_owner": "pemilik",
   "qy_role_staff": "staf",

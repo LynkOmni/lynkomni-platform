@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Bezoekers moeten deze woorden lezen",
   "qy_rl_sub": "Zeg wat uw pagina’s moeten hebben of nooit mogen hebben. Elke websitecontrole bekijkt alle pagina’s.",
   "qy_rl_words": "Woorden om te zoeken",
+  "qy_ro_both": "Woorden die u allebei hebt",
+  "qy_ro_pages": "Gelezen pagina’s",
   "qy_role_manager": "leidinggevende",
   "qy_role_owner": "eigenaar",
   "qy_role_staff": "medewerker",

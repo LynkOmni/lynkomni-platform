@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Ce que les visiteurs ont fait",
   "qy_ac_away": "Sont allés sur un autre site",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Les visiteurs doivent lire ces mots",
   "qy_rl_sub": "Dites ce que vos pages doivent contenir ou ne jamais contenir. Chaque vérification du site regarde toutes les pages.",
   "qy_rl_words": "Mots à chercher",
+  "qy_ro_both": "Mots que vous avez tous les deux",
+  "qy_ro_pages": "Pages lues",
   "qy_role_manager": "responsable",
   "qy_role_owner": "propriétaire",
   "qy_role_staff": "membre du personnel",

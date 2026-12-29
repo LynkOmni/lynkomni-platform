@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Apa yang dilakukan pelawat",
   "qy_ac_away": "Pergi ke laman web lain",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Pelawat mesti membaca perkataan ini",
   "qy_rl_sub": "Nyatakan apa yang mesti ada atau tidak boleh sekali-kali ada pada halaman anda. Setiap pemeriksaan laman web melihat semua halaman.",
   "qy_rl_words": "Perkataan untuk dicari",
+  "qy_ro_both": "Perkataan yang ada pada kedua-dua pihak",
+  "qy_ro_pages": "Halaman dibaca",
   "qy_role_manager": "pengurus",
   "qy_role_owner": "pemilik",
   "qy_role_staff": "kakitangan",

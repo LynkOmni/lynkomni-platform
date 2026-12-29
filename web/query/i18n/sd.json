@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "مهمانن ڇا ڪيو",
   "qy_ac_away": "ٻي ويب سائيٽ تي ويا",
@@ -659,6 +659,8 @@
   "qy_rl_say": "گهمڻ وارن کي هي لفظ پڙهڻ گهرجن",
   "qy_rl_sub": "ٻڌايو ته توهان جي صفحن ۾ ڇا هجڻ گهرجي يا ڪڏهن به نه هجڻ گهرجي. ويب سائيٽ جي هر جانچ سڀ صفحا ڏسي ٿي.",
   "qy_rl_words": "ڳولڻ لاءِ لفظ",
+  "qy_ro_both": "لفظ جيڪي توهان ٻنهي وٽ آهن",
+  "qy_ro_pages": "پڙهيل صفحا",
   "qy_role_manager": "مئنيجر",
   "qy_role_owner": "مالڪ",
   "qy_role_staff": "عملو",

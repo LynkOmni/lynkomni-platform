@@ -1390,6 +1390,8 @@ function qyParts100(v, total = 10_000) {
         out[order[i].i]++;
     return out;
 }
+/** A name a person typed ("Good Oven") is this rival's website (good-oven.example) only when the letters are the very same; never a guess. */
+function qySameRival(name, rival) { const f = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""), n = f(name); return !!n && (n === f(rival) || n === f(rival.split(".")[0])); }
 /** Words rivals are found for and you are not: each once, with who has it, the most valuable first. */
 function qyWordGap(mine, rivals) {
     const by = new Map();
@@ -1584,7 +1586,7 @@ function qyMerge(pages, host) {
     }
     return { homes, dropped, joined };
 }
-return { qyParts100, qyWordGap, qyVisits, qyShares, qyChanges, qyOwnChanges, qyRivalFall, qyAdverts, qyMove, qyMerge };
+return { qyParts100, qySameRival, qyWordGap, qyVisits, qyShares, qyChanges, qyOwnChanges, qyRivalFall, qyAdverts, qyMove, qyMerge };
 })();
 
 // ---- queryrank.js

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Khách ghé thăm đã làm gì",
   "qy_ac_away": "Sang trang web khác",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Khách truy cập phải đọc được những từ này",
   "qy_rl_sub": "Cho biết trang của bạn phải có gì hoặc không bao giờ được có gì. Mỗi lần kiểm tra trang web đều xem mọi trang.",
   "qy_rl_words": "Từ cần tìm",
+  "qy_ro_both": "Từ mà cả hai đều có",
+  "qy_ro_pages": "Trang đã đọc",
   "qy_role_manager": "quản lý",
   "qy_role_owner": "chủ",
   "qy_role_staff": "nhân viên",

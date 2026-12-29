@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Besucher müssen diese Wörter lesen",
   "qy_rl_sub": "Legen Sie fest, was auf Ihren Seiten stehen muss oder nie stehen darf. Jede Website-Prüfung sieht sich alle Seiten an.",
   "qy_rl_words": "Gesuchte Wörter",
+  "qy_ro_both": "Wörter, die Sie beide haben",
+  "qy_ro_pages": "Gelesene Seiten",
   "qy_role_manager": "Vorgesetzte Person",
   "qy_role_owner": "Inhaber",
   "qy_role_staff": "Mitarbeitende Person",

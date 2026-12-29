@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -659,6 +659,8 @@
   "qy_rl_say": "访客必须能读到这些词",
   "qy_rl_sub": "写明您的页面必须有什么，或绝不能有什么。每次网站检查都会查看所有页面。",
   "qy_rl_words": "要查找的词",
+  "qy_ro_both": "双方都有的词",
+  "qy_ro_pages": "已读页面",
   "qy_role_manager": "经理",
   "qy_role_owner": "所有者",
   "qy_role_staff": "员工",

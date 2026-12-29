@@ -28,6 +28,7 @@ import { qyFault, qyNorm } from "../src/querywords.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { LiveQuery, qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
+import { qySameRival } from "../src/queryrivals.js";
 
 const W = Object.assign({}, ...["query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")))) as Record<string, string>;
 const make = (): { v: QueryView; w: ReturnType<typeof qsWorld> } => { const w = qsWorld(Date.UTC(2026, 11, 25) / 1000); return { w, v: new QueryView({ t: (k, x = {}) => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])); }, num: String, money: (n) => `$${n}`, day: (d) => d }, w) }; };
@@ -473,4 +474,11 @@ test("everything about one word: from its place, its search numbers, months, pag
   const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "ranks"; assert.ok(v.draw().includes('data-qy="oneword:rye bread"')); v.act("oneword:rye bread"); assert.equal(v.page, "tools"); assert.equal(v.f["tbin"], "rye bread"); const h = plain(v.draw());
   for (const x of [W["qy_searches"]!, W["qy_sp_months"]!, W["qy_ps_top"]!, W["qy_kd"]!, W["qy_wp"]!, "Place: 1.2 · shown 620, clicked 31", "How hard: 53 of 100"]) assert.ok(h.includes(x), x); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("shown 620, clicked 31"));
   v.f["tbin"] = "never followed"; v.act("table"); assert.ok(!v.draw().includes(W["qy_kd"]!)); v.who = "Lina"; v.page = "ranks"; assert.ok(v.draw().includes("oneword:")); assert.ok(w.live.followed(w.site).length > 0);
+});
+test("everything about one rival: opened from the list or Home's news, only what is known, and closed again", () => {
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""), r = "good-oven.example"; v.page = "links"; assert.ok(v.draw().includes(`data-qy="onerival:${r}"`)); v.act(`onerival:${r}`); const h = plain(v.draw());
+  for (const x of [W["qy_ro_pages"]!, W["qy_ro_both"]!, W["qy_gp"]!, W["qy_hp"]!, W["qy_tm"]!, "Rye bread → Rye bread from 3,200", "bread delivery kigali", `${r}: 1 · `, `${W["qy_lk_mine"]}: 2 · `, "Words on the page: 640", "visit-kigali.example"]) assert.ok(h.includes(x), x);
+  assert.ok(!h.includes(W["qy_rv_add_label"]!)); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(`${r}: ${W["qy_ro_pages"]}`)); v.act("onerival:"); assert.ok(v.draw().includes(W["qy_rv_add_label"]!));
+  v.act("onerival:not-mine.example"); assert.equal(v.f["onerival"], ""); v.act("onerival:sun-bakery.example"); assert.ok(!plain(v.draw()).includes(W["qy_ro_both"]!)); w.live.dropRival("Ama", w.site, "sun-bakery.example"); assert.ok(v.draw().includes(W["qy_rv_add_label"]!)); assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(`sun-bakery.example: ${W["qy_ro_pages"]}`));
+  assert.ok(qySameRival("Good Oven", r) && qySameRival("good-oven.example", r) && !qySameRival("Good", r) && !qySameRival("", r));
 });

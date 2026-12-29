@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b7f00c91e2950a8ee306821e981a9e8c7634ffff37b40e2c273e2966c8acce44",
+ "source_sha256": "007b6ed592bfd8fb13c34aa2dae663089926cbb220b70a5658ca57a1b490eec4",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -659,6 +659,8 @@
   "qy_rl_say": "Dole baƙi su karanta waɗannan kalmomi",
   "qy_rl_sub": "Faɗi abin da dole shafukanka su ƙunsa ko abin da bai kamata su taɓa ƙunsa ba. Kowane binciken shafin yanar gizo yana duba dukkan shafuka.",
   "qy_rl_words": "Kalmomin da za a nema",
+  "qy_ro_both": "Kalmomin da ku biyu kuke da su",
+  "qy_ro_pages": "Shafukan da aka karanta",
   "qy_role_manager": "manaja",
   "qy_role_owner": "mai shi",
   "qy_role_staff": "ma'aikaci",
