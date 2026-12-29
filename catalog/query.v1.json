@@ -3408,6 +3408,17 @@
   "review_letters": 1000,
   "out": 100
  },
+ "rest": {
+  "held_most": 50000,
+  "held_bytes": 6000,
+  "held_a_minute": 5000,
+  "given_most": 2000,
+  "jobs_a_minute": 20,
+  "gap_s": 600,
+  "unsure_days": 60,
+  "each": ["query-source-stopped", "query-page-moved", "query-before-publish"],
+  "rule": "While LynkQuery's switch stands on look only or off (catalog/switches.v1.json): visits that come in are held and counted afterwards on their own day, customers' websites go on with what was given last, the robot visits nobody, automations wait and run once, devices and servers send again, and apps get the time to try again. Days on which the service itself stood still never count as a fall in visits."
+ },
  "keeping": {
   "gone_page_days": 180,
   "changes_a_device": 10000,

@@ -27,6 +27,9 @@ class QueryDoor:
         if not isinstance(body, dict) or not isinstance(body.get("visit"), str) or not VISIT.match(body["visit"]): raise ValueError("visit")
         changes, asks = body.get("changes") or [], body.get("asks") or []
         if not all(isinstance(x, list) and all(isinstance(y, dict) and type(y.get(k)) is int and y[k] > 0 for y in x) for x, k in ((changes, "seq"), (asks, "id"))) or len(asks) > D["asks_most"]: raise ValueError("not_complete")
+        rest = s.q.rest.at(me.owner, t)
+        if rest and rest["position"] == "off": return {"state": "rest", "rest": rest, "changes": [], "asks": [], "site": None, "version": None, "screen": None}
+        if rest: changes, asks = [], []                       # look only: everything can be seen, and the device keeps what waits
         device = f"{me.device}:{body['visit']}"
         did = s.q.keep.apply(me.owner, me.name, me.role, device, changes, t) if changes else []
         done = [s._ask(me, device, a, t) for a in sorted(asks, key=lambda a: a["id"])]
@@ -35,7 +38,7 @@ class QueryDoor:
         x = {**nothing_yet(s.q.tier(me.owner), me.name, me.team, t)} if not site else screen(s.q, me.owner, me.name, me.role, site, me.team, me.client, t)
         x["kept"]["role"] = me.role
         version = hashlib.sha256(json.dumps(x, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:24]
-        return {"state": "ok", "changes": did, "asks": done, "site": site, "version": version, "screen": None if body.get("have") == version else x}
+        return {**({"state": "rest", "rest": rest} if rest else {"state": "ok"}), "changes": did, "asks": done, "site": site, "version": version, "screen": None if body.get("have") == version else x}
 
     def _site(s, me, asked):
         """The website asked for when this person may see it, else the first one that person may; "" for a business that has none yet."""

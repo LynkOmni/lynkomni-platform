@@ -39,6 +39,10 @@ class QueryLogs:
         if role not in Q.REG["roles"]["connect"]: raise PermissionError("not_allowed")
         s.db.execute("delete from qy_log_key where owner=? and site=?", (owner, site)); s.db.commit()
 
+    def owner(s, sent):
+        """Whose key this is, as it stands in the Authorization header; None when it opens nothing."""
+        r = s.db.execute("select owner from qy_log_key where digest=?", (lookup_digest(sent.removeprefix("Bearer").strip()),)).fetchone() if sent.startswith("Bearer ") else None; return r and r[0]
+
     def receive(s, key, body, how="", now=None):
         """One batch of lines. The same batch sent twice counts once. {lines, robots} or None when the key opens nothing."""
         r = s.db.execute("select owner, site from qy_log_key where digest=?", (lookup_digest(str(key)),)).fetchone() if key else None

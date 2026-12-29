@@ -6,6 +6,7 @@ import sys
 import types
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core.switches import Switches  # noqa: E402
 from services import query as Q  # noqa: E402
 from tests.test_query import platform  # noqa: E402
 from tests.test_query_screen import full, web  # noqa: E402
@@ -39,6 +40,7 @@ def real():
 
 def main():
     p, j = real() if os.environ.get("QY_REAL") else (None, None); q = j.q if j else full() if os.environ.get("QY_FULL") else Q.QueryCloud(platform("pro"), visit); door, now = q.door, [T]
+    sw = Switches({"lena": "status_lead", "omar": "owner"}, ("lynkquery",)); q.rest.page = lambda country, minute: sw.page("lynkquery", country, minute)
     if os.environ.get("QY_FULL"): tier = q.p.billing.tier; q.p.billing.tier = lambda o, *a: "free" if o == "new" else tier(o, *a)          # "Ben@new" is a business that begins on Free
     for line in sys.stdin:
         x = json.loads(line)
@@ -59,6 +61,10 @@ def main():
             at, name = q, x["run"].split(".")
             for n in name: at = getattr(at, n)
             out = {"done": at(*x["args"]) is None}
+        elif "switch" in x:                    # LynkOmni's own switch (core/switches.py): "look", "off", or "on" again
+            if x["switch"] == "on": sw.now.pop("lynkquery", None)
+            else: r = sw.switch({"by": "lena", "second": "omar", "what": "lynkquery", "to": x["switch"], "why": "New storage", "minutes": 60}, now[0] // 60); assert r["ok"], r
+            out = {}
         elif "sql" in x: q.db.execute(x["sql"]); q.db.commit(); out = {}
         elif "line" in x: extra["line"] = x["line"]; out = {}
         elif j: out = j.call(x["me"], "m", x["device"], x["body"], now[0])

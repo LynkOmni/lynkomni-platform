@@ -234,6 +234,8 @@ class QueryCloud:
         s.harm = QueryHarm(s)
         from services.query_door import QueryDoor
         s.door = QueryDoor(s)
+        from services.query_rest import QueryRest
+        s.rest = QueryRest(s)                           # its switch: set by services/query_join.py
 
     # ---- websites
     def tier(s, owner):
@@ -356,8 +358,10 @@ class QueryCloud:
     def step(s, now=None, most=50):
         """Visits whose turn has come: at most one for each website now, whoever asked. The robots file is asked first and always obeyed."""
         t, done = _now(now), []
+        if s.rest.at(None, t): return done                      # LynkQuery is switched off for everybody
         rows = s.db.execute("select w.id, w.owner, w.site, w.address, w.why, w.tries, coalesce(p.pace_ms, ?) from qy_wait w left join qy_pace p on p.site=w.site where w.due<=? and coalesce(p.next_at, 0)<=? group by w.site order by min(w.id) limit ?", (ROBOT["pace_ms"], t, t, most)).fetchall()
         for i, owner, site, address, why, tries, pace in rows:
+            if (rest := s.rest.at(owner, t)): s.db.execute("update qy_wait set due=? where owner=?", (t + rest["try_again_s"], owner)); continue
             probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
             mine = why not in ("outline", "rival", "listing") and not why.startswith(("door:", "linked:"))                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
             free = probe or why == "prove"                      # costs no page, so it goes on when the month's pages are used
@@ -517,7 +521,7 @@ class QueryCloud:
         """Everything that is only kept for a time goes when that time is over; the weekly check calls it."""
         t = _now(now); today = time.strftime("%Y-%m-%d", time.gmtime(t))
         if not s.once("", "", "tidy", today, t): return                                    # once a day, whichever business comes first
-        for x in (s, s.site, s.logs, s.door): x.tidy(now)
+        for x in (s, s.site, s.logs, s.door, s.rest): x.tidy(now)
         old, K = t - COUNTER["keep_months"] * 31 * DAY, REG["keeping"]; day = time.strftime("%Y-%m-%d", time.gmtime(old))
         for x in ("qy_place", "qy_shown", "qy_gday", "qy_answer", "qy_moved"): s.db.execute(f"delete from {x} where day<?", (day,))
         for x, at in (("qy_log", "at"), ("qy_text", "at"), ("qy_run", "ended"), ("qy_once", "at"), ("qy_robots", "read_at")): s.db.execute(f"delete from {x} where {at}<?", (old,))
@@ -599,7 +603,8 @@ class QueryAutomations:
         return {"websites": out} if out else None
 
     def crawl(s, subject, payload, now=None):
-        s.q.check.step(now)                                    # every minute, so it leaves no line in the history: a day has more minutes than runs, and the check itself says what it read
+        if s.q.rest.at(None, now): s.q.rest.sleep(); return
+        s.q.rest.wake(now); s.q.check.step(now)                # every minute, so it leaves no line in the history: a day has more minutes than runs, and the check itself says what it read
 
     def weekly_check(s, subject, payload, now=None):
         s.q.tidy_all(now)
@@ -742,5 +747,5 @@ def register(flow, platform, cloud):
     from services.flow import REGISTER
     a = QueryAutomations(platform, cloud)
     for aid, fn in a.handlers().items():
-        if aid in REGISTER: flow.handle(aid, lambda f, m, p, t, fn=fn: fn(m, p, t))         # LynkFlow hands itself over first
+        if aid in REGISTER: flow.handle(aid, lambda f, m, p, t, fn=fn, aid=aid: None if aid != "query-crawl" and cloud.rest.wait(aid, m, p, fn, t) else fn(m, p, t))         # LynkFlow hands itself over first
     return a

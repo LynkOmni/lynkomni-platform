@@ -23,8 +23,10 @@ def _names():
 
 class QueryJoin:
     def __init__(s, platform, visit=Q.fetch):
-        from services import query_api, query_market, query_near, query_partners
+        from services import query_api, query_market, query_near, query_partners, query_rest
         s.p = platform; s.q = platform.query = Q.QueryCloud(platform, visit)
+        s.q.rest.page = lambda country, minute: platform.switches.page(query_rest.SERVICE, country, minute) if getattr(platform, "switches", None) else None          # SWITCHES: core/switches.py, once the platform holds it
+        s.q.rest.country = lambda owner: platform.c.profile(owner)["country"]
         s.q.near.places = query_near.MapDoor(platform.map_cloud)
         if getattr(platform, "rian_model", None): s.q.write.writer = query_partners.RianWriter(platform.rian_model, _names())          # LynkRian on LynkOmni's own server, once it runs
         s.q.shop.shop = query_market.MarketDoor(platform.market)

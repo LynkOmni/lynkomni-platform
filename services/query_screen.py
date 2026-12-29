@@ -31,7 +31,8 @@ def drops(c, owner, site, t, most):
     if until is None: return [], 0
     d = dt.date.fromisoformat(until); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
     seen = lambda a, b: {p: (x, y) for p, x, y in db.execute("select page, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (owner, site, a, b))}
-    counted = lambda a, b: dict(db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and source='search' group by page", (owner, site, a, b)))
+    still = set(c.rest.unsure(day(56), day(1))); gap = {x for n in range(1, 57) if day(n) in still for x in (day(n), day(n + 28 if n < 29 else n - 28))}                    # a day the count stood still, and the same day of the other four weeks
+    counted = lambda a, b: dict(db.execute(f"select page, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and source='search' and day not in ({','.join('?' * len(gap))}) group by page", (owner, site, a, b, *gap)))
     was, new, cold, cnew = seen(day(56), day(29)), seen(day(28), day(1)), counted(day(56), day(29)), counted(day(28), day(1)); drop = []
     for p, (x, y) in sorted(was.items()) if new else ():                      # a connection that stopped is not a fall
         path = Q.urllib.parse.urlsplit(p).path or "/"; a = new.get(p, (0, 0))

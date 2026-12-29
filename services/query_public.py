@@ -33,6 +33,10 @@ def _say(status, x=None, keep=0):
     return (status, h, b"") if x is None else (status, {**h, "content-type": "application/json; charset=utf-8"}, json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode())
 
 
+def _later(rest, x=None):
+    st, h, b = _say(503, x); return st, {**h, "retry-after": str(rest["try_again_s"])}, b
+
+
 def answer(c, method, path, headers, body=b"", now=None):
     """c: QueryCloud. path without the host; what stands after ? is not read. headers: any mapping of names to texts."""
     h = {str(k).lower(): str(v) for k, v in dict(headers).items()}; path = path.split("?", 1)[0]; get, post = method in ("GET", "HEAD"), method == "POST"
@@ -40,6 +44,7 @@ def answer(c, method, path, headers, body=b"", now=None):
     if path == "/lynk.js": return (200, {**SAFE, "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=3600"}, _script()) if get else _say(405)
     if path == "/log":
         if not post: return _say(405)
+        if (r := c.rest.at(None, now) or c.rest.at(c.logs.owner(h.get("authorization", "")), now)): return _later(r)
         m = re.fullmatch(r"Bearer +(\S{10,200})", h.get("authorization", ""))
         try: r = c.logs.receive(m[1], body, h.get("content-encoding", ""), now) if m else None
         except ValueError: return _say(413)
@@ -47,13 +52,17 @@ def answer(c, method, path, headers, body=b"", now=None):
     m = re.fullmatch(f"/{KEY}/(count|found|speed|pages\\.json|fixes\\.json|check)(?:/{TICKET})?", path)
     if not m or (m[3] and m[2] != "check"): return _say(404)
     key, what, ticket = m.groups(); origin, agent = h.get("origin", ""), h.get("user-agent", "")
+    rest = c.rest.at(None, now) or c.rest.at(c.rest._owner(key), now)
     if what in ("count", "found", "speed"):
         if not post: return _say(405)
+        if rest: c.rest.hold(what, (key, origin, agent, body), now); return _say(204)
         {"count": c.count, "found": c.found, "speed": c.site.speed}[what](key, origin, agent, body, now); return _say(204)
     if what != "check":
         if not get: return _say(405)
+        if rest and rest["position"] == "off": return c.rest.give(path, None, True) or _later(rest, [] if what == "pages.json" else {})
         l = c.pages(key) if what == "pages.json" else c.site.shown(key)
-        return _say(404) if l is None else _say(200, l, 300)
+        return _say(404) if l is None else c.rest.give(path, _say(200, l, 300), False)
     if get != bool(ticket) or not (get or post): return _say(405)
+    if rest: return _say(200, {"state": "later"})             # the box says: please try again later
     r = c.site.answer(ticket, now) if ticket else c.site.ask(key, origin, agent, body, now)
     return _say(404, {"state": "fault"}) if r is None else _say(200, r)

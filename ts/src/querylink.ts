@@ -11,19 +11,22 @@ import type { QsWorld } from "./querysample.js";
 
 export interface QyAsk { id: number; kind: "check" | "outline" | "draft" | "log_key" | "page_list" | "everything" | "reviews" | "invite"; data: Record<string, unknown> }
 export interface QyCall { visit: string; site: string | null; changes: Pick<QyChange, "seq" | "at" | "kind" | "data">[]; asks: QyAsk[]; have: string | null }
+/** LynkQuery's switch stands on look only or off (services/query_rest.py): why, when it is expected back, and when to ask again. */
+export interface QyRest { position: "look" | "off"; why: string; /** Seconds since 1970; null when nobody can say. */ back_at: number | null; late: boolean; try_again_s: number }
 export interface QyReply {
-  state: "ok" | "closed"; changes: { seq: number; state: "accepted" | "failed"; why: string | null }[]; asks: { id: number; state: "accepted" | "failed"; why: string | null; key?: string; list?: string; reviews?: string[]; ticket?: string; invite?: { client: string; code: string } }[];
+  rest?: QyRest; state: "ok" | "closed" | "rest"; changes: { seq: number; state: "accepted" | "failed"; why: string | null }[]; asks: { id: number; state: "accepted" | "failed"; why: string | null; key?: string; list?: string; reviews?: string[]; ticket?: string; invite?: { client: string; code: string } }[];
   site: string | null; version: string | null; screen: QyScreen | null;
 }
 /** The one value kept on the device; null forgets it. */
 export interface QyStore { read(): string | null; write(v: string | null): void }
 interface QyKeptHere { v: 1; me: string; visit: string; seq: number; ask: number; at: number; version: string | null; screen: QyScreen; changes: QyChange[]; asks: QyAsk[] }
-export type QyRound = "fresh" | "same" | "offline" | "closed" | "waits";
-const qlAnswer = (x: unknown): x is QyReply => { const r = x as QyReply | null; return !!r && (r.state === "ok" || r.state === "closed") && Array.isArray(r.changes) && Array.isArray(r.asks); };
+export type QyRound = "fresh" | "same" | "offline" | "closed" | "waits" | "rests";
+const qlAnswer = (x: unknown): x is QyReply => { const r = x as QyReply | null; return !!r && (r.state === "ok" || r.state === "closed" || (r.state === "rest" && !!r.rest)) && Array.isArray(r.changes) && Array.isArray(r.asks); };
 
 export class QyLink {
   world: QsWorld | null = null; /** When the figures on the screen came from the cloud; null before the first answer. */ at: number | null = null;
   /** What the cloud did not do of what was asked for, and a key that is shown once. */ refused: { kind: QyAsk["kind"]; why: string | null }[] = []; key = ""; private list = "";
+  /** Set while LynkQuery is switched off or can only be looked at: the host shows the maintenance page or line from it. */ rest: QyRest | null = null;
   private visit: string; private version: string | null = null; private asks: QyAsk[] = []; private lastAsk = 0; private busy = false; private again = false; private tried = 0; private wanted: string | null = null;
   constructor(private me: string, private post: (c: QyCall) => Promise<unknown>, private store: QyStore, private now: () => number, random: () => string, private other: QyDoors = {}) { this.visit = random(); }
 
@@ -60,6 +63,11 @@ export class QyLink {
         const changes = (live?.send() ?? []).slice(0, QUERY_REG.door.changes_most), asks = this.asks.slice(), whole = this.wanted === null && !changes.length && !asks.length;
         let r: unknown; try { r = await this.post({ visit: this.visit, site: this.wanted ?? this.world?.site ?? null, changes: changes.map(({ seq, at, kind, data }) => ({ seq, at, kind, data })), asks, have: whole ? this.version : null }); } catch { r = null; }
         if (!qlAnswer(r)) { if (live) live.online = false; this.keep(); return "offline"; }
+        this.rest = r.state === "rest" ? r.rest ?? null : null;
+        if (this.rest) {                                                                                     // nothing was taken: all that waits stays here, and what can be seen is seen
+          if (r.screen && !this.waits) { const w = qyWorld(r.screen, this.now, this.doors()); w.live.lastSeq = live?.lastSeq ?? 0; w.live.changes.push(...(live?.changes.filter((c) => c.state === "failed") ?? [])); this.world = w; this.version = r.version; this.at = this.now(); this.wanted = null; }
+          if (this.world) this.world.live.online = false; this.keep(); return "rests";
+        }
         if (r.state === "closed") { this.world = null; this.asks = []; this.version = this.at = null; this.wanted = null; this.store.write(null); return "closed"; }
         live?.answered(r.changes); for (const a of r.asks) { const x = this.asks.find((y) => y.id === a.id); if (!x) continue; if (a.state === "failed") this.refused.push({ kind: x.kind, why: a.why }); if (a.key) this.key = key = a.key; if (a.invite) invite = a.invite; if (a.list) this.list = a.list; if (a.reviews) reviews = a.reviews; if (a.ticket) this.other.take?.(a.ticket); this.asks = this.asks.filter((y) => y !== x); }
         if (this.waits || this.again) continue;                                                             // more was done meanwhile: that goes first
@@ -71,5 +79,5 @@ export class QyLink {
     } finally { this.busy = false; }
   }
   /** Called often by the page; asks the cloud only when it is time, or when something waits. */
-  due(): boolean { return !this.busy && this.now() - this.tried >= (this.waits ? 5 : QUERY_REG.door.every_s); }
+  due(): boolean { return !this.busy && this.now() - this.tried >= (this.rest ? Math.min(this.rest.try_again_s, 300) + this.lastAsk % 30 : this.waits ? 5 : QUERY_REG.door.every_s); }
 }

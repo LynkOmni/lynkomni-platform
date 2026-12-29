@@ -29,6 +29,14 @@ def _days(q, now):
     return first.isoformat(), last.isoformat()
 
 
+def _maintenance(try_again_s):
+    if "maintenance" in D.REG["errors"]:                  # the shared answer, once LynkAPI's register has it
+        return D.ApiError("maintenance", retry_after=try_again_s)
+    e = D.ApiError("our_side", retry_after=try_again_s)
+    e.code, e.status, e.message, e.fix = "maintenance", 503, "LynkQuery is being worked on.", "Wait for the time in Retry-After, then try again with the same Idempotency-Key. Nothing is lost."
+    return e
+
+
 def register(p, now=time.time):
     """Joins the front door once catalog/apis.v1.json carries LynkQuery's row; before that nothing answers. Gives the permissions joined."""
     d, c = p.developers, p.query
@@ -134,6 +142,15 @@ def register(p, now=time.time):
     reports = each(lambda m, w: [(r["name"], {k: r[k] for k in ("name", "note", "parts", "monthly")}) for r in c.write.sheets(m, w)])
     ways = {"speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "branches.read": branches, "reports.read": reports, "findings.read": walk(c.check.rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
+    def open_now(scope, fn):
+        """While LynkQuery is switched off an app gets the time to try again; while it can only be looked at, reading goes on."""
+        def run(m, *rest):
+            r = c.rest.at(m, now())
+            if r and (r["position"] == "off" or D.is_write(scope)):
+                raise _maintenance(r["try_again_s"])
+            return fn(m, *rest)
+        return run
+
     for scope, fn in ways.items():
-        d.route(f"query:{scope}", fn)
+        d.route(f"query:{scope}", open_now(scope, fn))
     return sorted(ways)
