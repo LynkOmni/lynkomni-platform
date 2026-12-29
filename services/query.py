@@ -5,6 +5,7 @@ One pace for each website, however many customers ask about it. A visit goes onl
 of a redirect is checked again, a page is read up to the register's size, and the crawler always says who it is. A search engine's own
 pages are never read. A customer's Google connection is only a reference in the secret store, given by the owner for a website proven to be
 theirs. No record here carries a visitor, a contact or a key."""
+import calendar
 import hashlib
 import http.client
 import json
@@ -114,6 +115,15 @@ def clean_word(typed):
     return w
 
 
+def clean_name(typed):
+    """The same as qeName in ts/src/queryembed.ts: the name a shared link carries. None: it is not counted."""
+    if not isinstance(typed, str): return None
+    w = " ".join(unicodedata.normalize("NFKC", typed).lower().replace("_", " ").split())
+    bare = re.sub(r"[\s().+-]", "", re.sub(r"(19|20)\d\d([-. ]?\d\d){0,2}", "", w, flags=re.A))
+    if not any(c.isalnum() for c in w) or re.search(r"@|\d{6,}", bare) or any(unicodedata.category(c) == "Cc" for c in w) or len(w) > REG["shared_links"]["name_max"] or any(len(x) >= 20 and re.search(r"\d", x) for x in re.split("[ -]", w)): return None
+    return w
+
+
 def _unpack(body, how, most):
     """Unpacked up to the size limit, so a small file cannot grow without end."""
     if how in ("gzip", "x-gzip", "deflate"):
@@ -193,6 +203,8 @@ class QueryCloud:
         create table if not exists qy_reported(owner text, month text, n integer, primary key(owner, month));
         create table if not exists qy_used(owner text, month text, pages integer, primary key(owner, month));
         create table if not exists qy_visit(owner text, site text, day text, page text, source text, device text, views integer, visits integer, primary key(owner, site, day, page, source, device));
+        create table if not exists qy_camp(owner text, site text, day text, link text, n integer, primary key(owner, site, day, link));
+        create table if not exists qy_done(owner text, site text, day text, page text, kind text, n integer, primary key(owner, site, day, page, kind));
         create table if not exists qy_find(owner text, site text, day text, word text, found integer, n integer, primary key(owner, site, day, word, found));
         create table if not exists qy_minute(site_key text primary key, minute integer, n integer);
         create table if not exists qy_key(site_key text primary key, owner text, site text, on_since integer);
@@ -443,16 +455,37 @@ class QueryCloud:
         t = _now(now)
         who = s._from(key, origin, agent, t)
         b = _small(body)
-        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first", "before"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
+        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first", "before", "name"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
             owner, site = who
             day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
             if not s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, page)).fetchone() and s.db.execute("select count(distinct page) from qy_visit where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] >= COUNTER["pages_a_day"]:
                 page = "/*"
             s.db.execute("insert into qy_visit values(?,?,?,?,?,?,1,?) on conflict do update set views=views+1, visits=visits+excluded.visits", (owner, site, day, page, b["kind_of_source"] if b["first"] else "inside", b["kind_of_device"], int(b["first"])))
+            if b["first"] and (name := clean_name(b.get("name"))) and (s.db.execute("select 1 from qy_camp where owner=? and site=? and day=? and link=?", (owner, site, day, name)).fetchone() or s.db.execute("select count(*) from qy_camp where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] < COUNTER["names_a_day"]):
+                s.db.execute("insert into qy_camp values(?,?,?,?,1) on conflict do update set n=n+1", (owner, site, day, name))
             came = b.get("before")
             if not b["first"] and isinstance(came, str) and came.startswith("/") and page != "/*" and (came := clean_page(came)) != page and s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, came)).fetchone() and (s.db.execute("select 1 from qy_way where owner=? and site=? and day=? and came=? and page=?", (owner, site, day, came, page)).fetchone() or s.db.execute("select count(*) from qy_way where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] < COUNTER["ways_a_day"]):
                 s.db.execute("insert into qy_way values(?,?,?,?,?,1) on conflict do update set n=n+1", (owner, site, day, came, page))      # one step, only between pages counted that day
         s.db.commit()
+
+    def done(s, key, origin, agent, body, now=None):
+        """What a visitor did on a page (called, wrote, opened a file, left, sent a form), as a total: never the number, the address or what was typed."""
+        t = _now(now); who, b = s._from(key, origin, agent, t), _small(body)
+        if who and b and set(b) == {"page", "kind"} and b["kind"] in COUNTER["acts"] and isinstance(b["page"], str) and b["page"].startswith("/"):
+            day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
+            if s.db.execute("select 1 from qy_visit where owner=? and site=? and day>=? and page=? limit 1", (*who, time.strftime("%Y-%m-%d", time.gmtime(t - DAY)), page)).fetchone():       # only a page that was counted
+                s.db.execute("insert into qy_done values(?,?,?,?,?,1) on conflict do update set n=n+1", (*who, day, page, b["kind"]))
+        s.db.commit()
+
+    def did(s, owner, site, today, unsure=()):
+        """The last 28 days beside the 28 before: names of shared links from the smallest group up, and what visitors did. No earlier figure where counting had not begun or stood still."""
+        at = lambda n: time.strftime("%Y-%m-%d", time.gmtime(calendar.timegm(time.strptime(today, "%Y-%m-%d")) - n * DAY)); least = REG["privacy"]["min_group"]
+        began = s.db.execute("select min(day) from qy_visit where owner=? and site=?", (owner, site)).fetchone()[0]; whole = bool(began) and began <= at(55) and not any(at(55) <= d <= today for d in unsure)
+        def two(table, col): return s.db.execute(f"select {col}, sum(case when day>=? then n else 0 end) a, sum(case when day<? then n else 0 end) from {table} where owner=? and site=? and day between ? and ? group by {col} having a>0 order by a desc, {col}", (at(27), at(27), owner, site, at(55), today)).fetchall()
+        started = lambda table: (s.db.execute(f"select min(day) from {table} where owner=? and site=?", (owner, site)).fetchone()[0] or today) <= at(55)
+        camps, acts = started("qy_camp") and whole, started("qy_done") and whole
+        return {"camps": [[w, n, b if camps and b >= least else None] for w, n, b in two("qy_camp", "link") if n >= least][:50],
+                "acts": [[k, n, b if acts else None, [list(r) for r in s.db.execute("select page, sum(n) from qy_done where owner=? and site=? and kind=? and day between ? and ? group by page having sum(n)>=? order by sum(n) desc, page limit 5", (owner, site, k, at(27), today, least))]] for k, n, b in two("qy_done", "kind")]}
 
     def found(s, key, origin, agent, body, now=None):
         """One search in the website's box, as a total. What looks like a person's contact is thrown away, also when a browser sends it."""
@@ -493,7 +526,7 @@ class QueryCloud:
         y, m = (int(x) for x in time.strftime("%Y %m", time.gmtime(_now(now))).split())
         n = y * 12 + m - 1 - COUNTER["keep_months"]
         day = f"{n // 12:04d}-{n % 12 + 1:02d}-01"
-        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find", "qy_way")); s.db.commit()
+        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find", "qy_way", "qy_camp", "qy_done")); s.db.commit()
         return gone
 
     def once(s, owner, site, kind, about, t):

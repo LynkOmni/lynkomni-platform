@@ -7,6 +7,7 @@
 import { QUERY_EMBED } from "./queryembed.generated.js";
 import { QxIndex } from "./querysearch.js";
 import type { QxPage } from "./querysearch.js";
+import { qeName } from "./queryname.js";
 
 export type QeSource = "search" | "assistant" | "social" | "website" | "direct";
 /** The kind of place a visitor came from. The address itself never leaves the browser. */
@@ -25,6 +26,14 @@ export const qeDevice = (width: number, touch: boolean): "phone" | "tablet" | "c
 /** What a visitor typed, only when it cannot be a person's contact. Null: nothing is counted. */
 export function qeTyped(s: string): string | null { const w = s.normalize("NFKC").toLowerCase().replace(/[\p{Z}\s]+/gu, " ").trim(), W = QUERY_EMBED.words; return !/[\p{L}\p{N}]/u.test(w) || /@|\d{6,}/.test(w.replace(/[\s().+-]/g, "")) || [...w].length > W.max_letters || w.split(" ").length > W.max_words ? null : w; }
 
+export type QeAct = "call" | "write" | "file" | "away";
+/** What a tap on a link is: only its kind is sent, never the number, the address or the file. */
+export function qeAct(href: string, here: string): QeAct | null {
+  let u: URL; try { u = new URL(href); } catch { return null; } const bare = (x: string): string => x.toLowerCase().replace(/^www\./, "");
+  if (u.protocol === "tel:") return "call"; if (u.protocol === "mailto:" || u.protocol === "sms:") return "write"; if (!/^https?:$/.test(u.protocol)) return null;
+  return (QUERY_EMBED.counter.files as readonly string[]).includes(/\.([a-z0-9]+)$/i.exec(u.pathname)?.[1]?.toLowerCase() ?? "") ? "file" : bare(u.hostname) !== bare(here) ? "away" : null;
+}
+
 export interface QeWords { label: string; hint: string; button: string; none: string; found: string; by: string; wait: string; fault: string }
 /** Starts on a real page. Everything is wrapped, so the customer's page is never harmed. */
 export function qeStart(w: Window & typeof globalThis): void {
@@ -32,9 +41,14 @@ export function qeStart(w: Window & typeof globalThis): void {
   const n = w.navigator as Navigator & { globalPrivacyControl?: boolean }, quiet = n.globalPrivacyControl === true || n.doNotTrack === "1" || n.webdriver === true;
   const send = (kind: string, b: Record<string, string | boolean | number>): void => { if (quiet) return; try { n.sendBeacon(`${to}/${kind}`, JSON.stringify(b)); } catch { /* the page matters more than a figure */ } };
   if ("count" in me.dataset) {
-    let last = ""; const one = (): void => { const page = qePage(w.location.pathname); if (page === last) return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}) }); };
+    const name = qeName(w.location.search, QUERY_EMBED.counter.name_max); let last = ""; const one = (): void => { const page = qePage(w.location.pathname); if (page === last) return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}), ...(s !== "inside" && name ? { name } : {}) }); };
     const start = (): void => { one(); w.addEventListener("popstate", one); w.addEventListener("pageshow", (e) => { if ((e as PageTransitionEvent).persisted) { last = ""; one(); } }); };
     if ((d as Document & { prerendering?: boolean }).prerendering) d.addEventListener("prerenderingchange", start, { once: true }); else start();
+  }
+  if ("count" in me.dataset) {
+    const told = new Set<string>(), did = (kind: string | null): void => { const page = qePage(w.location.pathname), k = `${kind} ${page}`; if (kind && !told.has(k)) { told.add(k); send("done", { page, kind }); } };
+    d.addEventListener("click", (e) => { const a = (e.composedPath()[0] as Element | undefined)?.closest?.("a[href]"); if (a) did(qeAct((a as HTMLAnchorElement).href, w.location.hostname)); }, true);
+    d.addEventListener("submit", (e) => { const f = e.target as HTMLFormElement; if (f.getAttribute("role") !== "search" && !f.querySelector("input[type=search],input[type=password]")) did("form"); }, true);
   }
   if ("count" in me.dataset && w.PerformanceObserver && d.visibilityState !== "hidden") {
     const x: Record<string, number> = {}, page = qePage(w.location.pathname), from = (): number => (w.performance.getEntriesByType("navigation")[0] as (PerformanceEntry & { activationStart?: number }) | undefined)?.activationStart ?? 0; let sent = false, sum = 0, first = 0, before = 0;

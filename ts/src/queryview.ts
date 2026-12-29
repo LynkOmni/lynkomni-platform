@@ -21,7 +21,7 @@ import { qyDraftCheck, qyHard, qyWants } from "./queryhard.js";
 import type { QyHard } from "./queryhard.js";
 import { qyHistAll, qyReadHistory, qyTrails } from "./queryhist.js";
 import type { QyDayOrder, QyHistKind } from "./queryhist.js";
-import { qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts } from "./querysee.js";
+import { qyLabelTrail, qyOverTime, qyShareLink, qySiteList, qyWays, qyWebParts } from "./querysee.js";
 import { qhPlain } from "./queryhard.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "./querymore.js";
 import type { QyTheme } from "./querymore.js";
@@ -134,7 +134,7 @@ export class QueryView {
     if (this.page === "site") add(this.many("findings") > this.finds.length ? `${t("qy_found", { n: this.c.num(this.many("findings")) })}. ${t("qy_shown_of", { a: this.c.num(this.finds.length), b: this.c.num(this.many("findings")) })}` : t("qy_found", { n: this.c.num(this.finds.length) }), ["soon", "found", "do", "page"], this.finds.map((f) => { const [say, fix] = this.said(f); return [t(`qy_l_${f.level}`), f.count > 1 ? `${say} (${this.c.num(f.count)})` : say, fix, f.page]; }));
     if (this.page === "site") shares(t("qy_sa"), this.asideRows());
     if (this.page === "ranks") { shares(t("qy_kb"), this.seldomRows()); shares(t("qy_ka"), this.clashRows()); shares(t("qy_kd"), this.deviceRows()); }
-    if (this.page === "visitors") { const r = this.timeRows(); if (r.lines.length) S.push({ heading: t("qy_vt"), lines: r.lines.map(plain) }); shares(t("qy_vt"), r.bars); }
+    if (this.page === "visitors") { const r = this.timeRows(); if (r.lines.length) S.push({ heading: t("qy_vt"), lines: r.lines.map(plain) }); shares(t("qy_vt"), r.bars); shares(t("qy_sn"), this.campRows().map((x) => ({ name: x.name, text: [x.text, x.before].filter(Boolean).join(" · ") }))); shares(t("qy_ac"), this.actRows().map((x) => ({ name: x.name, text: [x.text, x.before, x.pages].filter(Boolean).join(" · ") }))); }
     if (this.page === "site") shares(t("qy_rl"), this.ruleRows().map((x) => ({ name: x.name, text: [x.what, x.text, x.shown].filter(Boolean).join(" · ") })));
     if (this.page === "site") { shares(t("qy_wb"), this.webBars()); for (const x of this.webParts()) shares(x.name, x.rows); shares(t("qy_sz"), [...this.shareGaps(), ...(this.w.web?.share.rows ?? []).map((x) => ({ name: x.path, text: [x.title, x.text, x.picture, ...this.shareNotes(x)].filter(Boolean).join(" · ") }))]); }
     if (this.page === "site") shares(t("qy_oc"), this.ownLines().map((x) => ({ name: `${x.day} · ${x.name}`, text: x.about.join(" · ") })));
@@ -254,6 +254,7 @@ export class QueryView {
     else if (k === "draft") { const p = this.pagePlan(), old = this.w.drafted[0]; if (p?.state !== "draft") this.note = { ok: false, text: t("qy_tx_first") }; else if ((this.f["mytext"] ?? "").trim()) this.note = { ok: false, text: t("qy_dr_full") }; else { const r = q.draftText(this.who, this.w.site, { word: p.word, lang: p.lang, parts: p.parts.map((y) => y.heading), words_low: p.words_low, words_high: p.words_high }); if (!r.ok) said(r, ""); else if (r.waits) this.note = { ok: true, text: t("qy_waits") }; else { const d = this.w.drafted[0]; if (d && d !== old) { this.f["mytext"] = d.text; this.texted = true; } } } }
     else if (k === "takereviews") { if (q.hasCloud) said(q.bringReviews(this.who, this.w.site), "qy_moment"); else this.w.brought = [...QS_REVIEWS]; }
     else if (k === "onepage") { const l = this.onePages(), p = l.find((y) => y === this.f["onepage"]) ?? l[0]; if (p) { this.f["tbin"] = p; this.tabled = null; this.page = "tools"; this.all = this.sending = false; this.act("table"); } }
+    else if (k === "sharelink") { this.linked = qyShareLink(this.w.site, this.f["snpage"] ?? "", this.f["snname"] ?? "") ?? ""; if (!this.linked) this.note = { ok: false, text: t("qy_sn_bad") }; }
     else if (k === "table") { const l = (this.f["tbin"] ?? "").split("\n").map((y) => y.trim()).filter(Boolean), r = q.bringTable(this.who, this.w.site, l); if (r.ok) said(r, "qy_moment"); else if (r.why === "no_door") this.tabled = qsTable(this.w, l); else said(r, "qy_moment"); }
     else if (k === "themes") { const q2 = q.tones(this.w.site), words = (g: boolean): string[] => q2.filter((y) => y.good === g).map((y) => y.word); this.themes = qyThemes((this.f["reviews"] ?? "").split("\n"), q.followed(this.w.site), words(true), words(false)); if (!this.themes) this.note = { ok: false, text: t("qy_rw_need") }; }
     else if (k === "result") { const n = (id: string): number => { const v = asciiDigits(this.f[id] ?? "").replace(/[\s,.\u00a0\u202f\u066c]/g, ""); return /^\d{1,9}$/.test(v) ? Number(v) : -1; }, m = qvCents(this.f["lrcost"] ?? ""), r = q.adResult(this.who, this.w.site, { clicks: n("lrclicks"), cost: m ?? -1, orders: n("lrorders"), expected: (this.f["lrexp"] ?? "").trim() ? n("lrexp") : null }); if (!r.ok && r.why === "fields") this.note = { ok: false, text: t("qy_lr_need") }; else said(r, "qy_said_kept"); if (r.ok) for (const id of ["lrclicks", "lrcost", "lrorders", "lrexp"]) this.f[id] = ""; }
@@ -518,6 +519,16 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
   private timeCard(): string {
     const t = this.c.t, r = this.timeRows(); if (!r.lines.length) return this.card(t("qy_vt"), "");
     return this.card(t("qy_vt"), `${this.choose("span", t("qy_vt_pick"), QUERY_REG.trail.spans.map((x) => [String(x[0]), t("qy_vt_days", { n: x[0]! })]))}<p><b>${qvEsc(r.lines[0]!)}</b></p>${r.lines.slice(1).map((x) => `<p class="qv-sub">${qvEsc(x)}</p>`).join("")}${this.bars(r.bars)}`); }
+  /** Visits that links with a name brought, and a link to share. */
+  private campRows(): { name: string; text: string; before: string }[] { const n = (x: number): string => this.c.num(x); return this.w.did.camps.map(([w, a, b]) => ({ name: w, text: n(a), before: b === null ? "" : this.c.t("qy_vt_before", { n: n(b) }) })); }
+  private actRows(): { name: string; text: string; before: string; pages: string }[] { const n = (x: number): string => this.c.num(x); return this.w.did.acts.map(([k, a, b, p]) => ({ name: this.c.t(`qy_ac_${k}`), text: n(a), before: b === null ? "" : this.c.t("qy_vt_before", { n: n(b) }), pages: p.map(([x, m]) => `${qvApart(x)} (${n(m)})`).join(" · ") })); }
+  private counted(l: { name: string; text: string; before: string; pages?: string }[]): string { return l.length ? `<ul class="qv-list">${l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.name)}</b>${[x.before, x.pages ?? ""].filter(Boolean).map((y) => `<span>${qvEsc(y)}</span>`).join("")}</span><strong>${x.text}</strong></li>`).join("")}</ul>` : ""; }
+  private campCard(): string {
+    const t = this.c.t, l = this.campRows(), has = this.can("research"), link = this.linked;
+    return this.card(t("qy_sn"), `${this.counted(l) || `<p>${qvEsc(t("qy_no_data"))}</p>`}${has ? `${this.input("snname", t("qy_sn_name"), t("qy_sn_hint"))}${this.input("snpage", t("qy_sn_page"), "/", true)}${this.btn("sharelink", t("qy_sn_do"), "main")}${link ? `<p role="status">${qvEsc(t("qy_sn_ready"))}</p>${this.code(link, t("qy_sn_ready"))}` : ""}` : ""}`, this.days("qy_sn_sub"));
+  }
+  private linked = "";
+  private actCard(): string { return this.card(this.c.t("qy_ac"), this.counted(this.actRows()), this.days("qy_ac_sub")); }
   private topCard(): string {
     const t = this.c.t, r = qyTopPages(this.w.live.visitsOf(this.w.site, "page", this.since())), row = (a: string, b: string, c = ""): string => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(a))}</b>${c ? `<span>${qvEsc(c)}</span>` : ""}</span><strong>${b}</strong></li>`;
     return this.card(t("qy_tp"), r.all ? `<ul class="qv-list">${r.pages.map((x) => row(x.path, this.c.num(x.visits), this.pct(x.share_bp))).join("")}</ul>${r.parts.length > 1 ? `<h3>${qvEsc(t("qy_tp_parts"))}</h3><ul class="qv-list">${r.parts.slice(0, 10).map((x) => row(x.part, this.c.num(x.visits))).join("")}</ul>` : ""}` : `<p>${qvEsc(t("qy_no_data"))}</p>`, this.days());
@@ -903,7 +914,7 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
     const t = this.c.t, q = this.w.live, s = this.w.site, bars = (by: "source" | "device") => this.visitBars(by);
     const list = (found: boolean): string => { const l = q.searches(s, found); return l.length ? `<ul class="qv-list">${l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.word)}</b></span><strong>${this.c.num(x.n)}</strong></li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_no_data"))}</p>`; };
     const add = this.embed("", "\n<lynk-search></lynk-search>");
-    this.f["span"] ??= "28"; return `<div class="qv-cols">${this.timeCard()}${this.card(t("qy_came"), this.bars(bars("source")), this.days("qy_came_sub"))}${this.card(t("qy_nothing_found"), list(false), this.days("qy_nothing_found_sub"))}${this.card(t("qy_typed"), list(true), this.days("qy_typed_sub"))}${this.card(t("qy_devices"), this.bars(bars("device")), this.days())}${this.speedCard()}${this.topCard()}${this.waysCard()}${this.doorCard()}${add ? this.card(t("qy_add"), add, t("qy_add_sub")) : ""}</div>`;
+    this.f["span"] ??= "28"; return `<div class="qv-cols">${this.timeCard()}${this.card(t("qy_came"), this.bars(bars("source")), this.days("qy_came_sub"))}${this.actCard()}${this.campCard()}${this.card(t("qy_nothing_found"), list(false), this.days("qy_nothing_found_sub"))}${this.card(t("qy_typed"), list(true), this.days("qy_typed_sub"))}${this.card(t("qy_devices"), this.bars(bars("device")), this.days())}${this.speedCard()}${this.topCard()}${this.waysCard()}${this.doorCard()}${add ? this.card(t("qy_add"), add, t("qy_add_sub")) : ""}</div>`;
   }
   /** What an invitation says before anybody accepts; the person is signed in, and nothing of the business is shown yet. */
   private invited(): string {

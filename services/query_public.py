@@ -3,7 +3,7 @@
     status, headers, body = answer(cloud, method, path, headers, body)
 
 /lynk.js                      the script a business puts on its own website (web/query/lynk.js)
-/<key>/count, found, speed    a visit, a search in the website's box, how fast a page felt: totals only; the answer is always the same
+/<key>/count, found, speed    a visit, a search in the website's box, how fast a page felt, and done (a call, an email, a file, a form): totals only; the answer is always the same
 /<key>/pages.json             the pages the search box reads
 /<key>/fixes.json             approved titles and descriptions
 /<key>/check, check/<ticket>  the free check an agency offers
@@ -49,14 +49,14 @@ def answer(c, method, path, headers, body=b"", now=None):
         try: r = c.logs.receive(m[1], body, h.get("content-encoding", ""), now) if m else None
         except ValueError: return _say(413)
         return _say(401) if r is None else _say(200, r)
-    m = re.fullmatch(f"/{KEY}/(count|found|speed|pages\\.json|fixes\\.json|check)(?:/{TICKET})?", path)
+    m = re.fullmatch(f"/{KEY}/(count|found|speed|done|pages\\.json|fixes\\.json|check)(?:/{TICKET})?", path)
     if not m or (m[3] and m[2] != "check"): return _say(404)
     key, what, ticket = m.groups(); origin, agent = h.get("origin", ""), h.get("user-agent", "")
     rest = c.rest.at(None, now) or c.rest.at(c.rest._owner(key), now)
-    if what in ("count", "found", "speed"):
+    if what in ("count", "found", "speed", "done"):
         if not post: return _say(405)
         if rest: c.rest.hold(what, (key, origin, agent, body), now); return _say(204)
-        {"count": c.count, "found": c.found, "speed": c.site.speed}[what](key, origin, agent, body, now); return _say(204)
+        {"count": c.count, "found": c.found, "speed": c.site.speed, "done": c.done}[what](key, origin, agent, body, now); return _say(204)
     if what != "check":
         if not get: return _say(405)
         if rest and rest["position"] == "off": return c.rest.give(path, None, True) or _later(rest, [] if what == "pages.json" else {})

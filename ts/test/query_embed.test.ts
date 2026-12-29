@@ -2,11 +2,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { qeDevice, qePage, qeSource, qeTyped } from "../src/queryembed.js";
+import { qeName } from "../src/queryname.js";
+import { qyShareLink } from "../src/querysee.js";
+import { qeAct, qeDevice, qePage, qeSource, qeTyped } from "../src/queryembed.js";
 import { QxIndex, qxNear, qxWords } from "../src/querysearch.js";
 
-const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/query.v1.json", import.meta.url), "utf8")) as { pages: [string, string][]; typed: [string, string | null][] };
-test("pages and typed words are cleaned the same here and in the cloud", () => { for (const [a, b] of V.pages) assert.equal(qePage(a), b, a); for (const [a, b] of V.typed) assert.equal(qeTyped(a), b, a); });
+const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/query.v1.json", import.meta.url), "utf8")) as { pages: [string, string][]; typed: [string, string | null][]; names: [string, string | null][] };
+test("pages and typed words are cleaned the same here and in the cloud", () => { for (const [a, b] of V.pages) assert.equal(qePage(a), b, a); for (const [a, b] of V.typed) assert.equal(qeTyped(a), b, a); for (const [a, b] of V.names) assert.equal(qeName(`?${new URLSearchParams({ utm_campaign: a })}`, 60), b, a); });
+test("a tap is only its kind, and a link to share holds one clean name", () => {
+  for (const [a, b] of [["tel:+250788", "call"], ["mailto:a@b.example", "write"], ["sms:123", "write"], ["https://www.a.example/menu.PDF?x=1", "file"], ["https://b.example/", "away"], ["https://b.example/x.zip", "file"], ["https://www.a.example/rye", null], ["javascript:void 0", null], ["#", null]] as const) assert.equal(qeAct(a, "a.example"), b, a);
+  assert.equal(qyShareLink("a.example", "/rye?size=2&utm_source=x", " Spring Market "), "https://a.example/rye?size=2&utm_campaign=spring-market"); assert.equal(qyShareLink("a.example", "", "x1"), "https://a.example/?utm_campaign=x1");
+  for (const [p, n] of [["https://b.example/", "x"], ["/", "a@b.example"], ["/", "0788 000 000"], ["/", " "], ["http://a.example/", "x"], ["//b.example", "x"]] as const) assert.equal(qyShareLink("a.example", p, n), null, p + n);
+});
 test("only the kind of place a visitor came from", () => {
   for (const [from, want] of [["", "direct"], ["https://www.google.co.uk/", "search"], ["https://www.bing.com/", "search"], ["https://chatgpt.com/", "assistant"], ["https://gemini.google.com/app", "assistant"], ["https://l.facebook.com/", "social"], ["https://www.pinterest.fr/", "social"], ["https://notgoogle.example/", "website"], ["https://google.evil-site.example/", "search"], ["https://www.me.example/x", "inside"], ["android-app://com.google/", "website"]] as const) if (!from.includes("evil") && !from.startsWith("android")) assert.equal(qeSource(from, "me.example"), want, from);
   assert.deepEqual([qeDevice(390, true), qeDevice(820, true), qeDevice(1400, true), qeDevice(1200, false)], ["phone", "tablet", "computer", "computer"]);

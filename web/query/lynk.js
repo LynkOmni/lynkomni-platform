@@ -1,6 +1,6 @@
 /* LynkOmni website script: counter and search box. No cookies, nothing kept about a visitor. */
 (()=>{"use strict";try{
-const QUERY_EMBED = { "counter": { "hosts": { "search": ["google", "bing", "duckduckgo", "yahoo", "yandex", "baidu", "ecosia", "naver", "qwant", "startpage"], "assistant": ["chatgpt.com", "chat.openai.com", "perplexity.ai", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "meta.ai"], "social": ["facebook.com", "instagram.com", "t.co", "x.com", "linkedin.com", "tiktok.com", "pinterest", "youtube.com", "reddit.com", "threads.net"] }, "page_max": 200 }, "box": { "pages": 2000, "text_max": 4000, "results": 10, "typo_letters": 5, "title_worth": 8, "head_worth": 4, "text_worth": 1, "near_pct": 40 }, "words": { "max_letters": 80, "max_words": 10 } };
+const QUERY_EMBED = { "counter": { "hosts": { "search": ["google", "bing", "duckduckgo", "yahoo", "yandex", "baidu", "ecosia", "naver", "qwant", "startpage"], "assistant": ["chatgpt.com", "chat.openai.com", "perplexity.ai", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "meta.ai"], "social": ["facebook.com", "instagram.com", "t.co", "x.com", "linkedin.com", "tiktok.com", "pinterest", "youtube.com", "reddit.com", "threads.net"] }, "page_max": 200, "files": ["pdf", "doc", "docx", "xls", "xlsx", "csv", "ppt", "pptx", "zip", "epub", "ics", "mp3", "apk"], "name_max": 60 }, "box": { "pages": 2000, "text_max": 4000, "results": 10, "typo_letters": 5, "title_worth": 8, "head_worth": 4, "text_worth": 1, "near_pct": 40 }, "words": { "max_letters": 80, "max_words": 10 } };
 const QX = QUERY_EMBED.box;
 const QX_JOINED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
 const qxPlain = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u0652\u0591-\u05c7]/g, "").normalize("NFC").toLowerCase();
@@ -85,6 +85,16 @@ b = s;
 }
 return `${a > 0 ? "… " : ""}${text.slice(a, b).trim()}${b < text.length ? " …" : ""}`;
 }
+function qeName(search, most) {
+let s = "";
+try {
+const q = new URLSearchParams(search);
+s = q.get("utm_campaign") || q.get("utm_source") || "";
+}
+catch { /* no name */ }
+const w = s.normalize("NFKC").toLowerCase().replace(/[_\p{Z}\s]+/gu, " ").trim(), bare = w.replace(/(19|20)\d\d([-. ]?\d\d){0,2}/g, "").replace(/[\s().+-]/g, "");
+return !/[\p{L}\p{N}]/u.test(w) || /[@\p{Cc}]|\d{6,}/u.test(bare) || [...w].length > most || w.split(/[ -]/).some((x) => x.length >= 20 && /\d/.test(x)) ? null : w;
+}
 function qeSource(from, here) {
 let h;
 try {
@@ -111,6 +121,23 @@ return `/${p.split("/").filter(Boolean).map((s) => (/@|\d{6,}/.test(s.replace(/[
 }
 const qeDevice = (width, touch) => (touch && width < 600 ? "phone" : touch && width < 1200 ? "tablet" : width < 600 ? "phone" : "computer");
 function qeTyped(s) { const w = s.normalize("NFKC").toLowerCase().replace(/[\p{Z}\s]+/gu, " ").trim(), W = QUERY_EMBED.words; return !/[\p{L}\p{N}]/u.test(w) || /@|\d{6,}/.test(w.replace(/[\s().+-]/g, "")) || [...w].length > W.max_letters || w.split(" ").length > W.max_words ? null : w; }
+function qeAct(href, here) {
+let u;
+try {
+u = new URL(href);
+}
+catch {
+return null;
+}
+const bare = (x) => x.toLowerCase().replace(/^www\./, "");
+if (u.protocol === "tel:")
+return "call";
+if (u.protocol === "mailto:" || u.protocol === "sms:")
+return "write";
+if (!/^https?:$/.test(u.protocol))
+return null;
+return QUERY_EMBED.counter.files.includes(/\.([a-z0-9]+)$/i.exec(u.pathname)?.[1]?.toLowerCase() ?? "") ? "file" : bare(u.hostname) !== bare(here) ? "away" : null;
+}
 function qeStart(w) {
 const d = w.document, me = d.currentScript;
 if (!me)
@@ -125,9 +152,10 @@ n.sendBeacon(`${to}/${kind}`, JSON.stringify(b));
 }
 catch { /* the page matters more than a figure */ } };
 if ("count" in me.dataset) {
+const name = qeName(w.location.search, QUERY_EMBED.counter.name_max);
 let last = "";
 const one = () => { const page = qePage(w.location.pathname); if (page === last)
-return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}) }); };
+return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}), ...(s !== "inside" && name ? { name } : {}) }); };
 const start = () => { one(); w.addEventListener("popstate", one); w.addEventListener("pageshow", (e) => { if (e.persisted) {
 last = "";
 one();
@@ -136,6 +164,16 @@ if (d.prerendering)
 d.addEventListener("prerenderingchange", start, { once: true });
 else
 start();
+}
+if ("count" in me.dataset) {
+const told = new Set(), did = (kind) => { const page = qePage(w.location.pathname), k = `${kind} ${page}`; if (kind && !told.has(k)) {
+told.add(k);
+send("done", { page, kind });
+} };
+d.addEventListener("click", (e) => { const a = e.composedPath()[0]?.closest?.("a[href]"); if (a)
+did(qeAct(a.href, w.location.hostname)); }, true);
+d.addEventListener("submit", (e) => { const f = e.target; if (f.getAttribute("role") !== "search" && !f.querySelector("input[type=search],input[type=password]"))
+did("form"); }, true);
 }
 if ("count" in me.dataset && w.PerformanceObserver && d.visibilityState !== "hidden") {
 const x = {}, page = qePage(w.location.pathname), from = () => w.performance.getEntriesByType("navigation")[0]?.activationStart ?? 0;

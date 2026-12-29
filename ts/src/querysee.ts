@@ -2,6 +2,7 @@
  *  list of pages a search engine may read. Only totals: a way is one step from page to page, never one person's walk, and fewer than the
  *  register's smallest group is not shown. */
 import { QUERY_REG } from "./query.generated.js";
+import { qeName } from "./queryname.js";
 import { qyNorm } from "./querywords.js";
 import type { QyHist } from "./queryhist.js";
 import type { QyPage } from "./querycheck.js";
@@ -34,6 +35,14 @@ export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string
   | { line: string; kind: "word"; word: string; figs: QyFigure[]; now: number | null; before: number | null; shows: number | null; clicks: number | null };
 /** Everything known about one page (services/query_see.py _page); null: not known. */
 export interface QyPageAll { desc: string; links: number | null; taps: number | null; share: QyShared | null; words: { word: string; shows: number; clicks: number; place_x10: number | null }[] | null; sources: [source: string, visits: number][]; found: { id: string; level: string; page: string; count: number; group: string; type?: string; part?: string }[]; changes: { day: string; what: string; was: string; now: string }[]; rules: { how: string; words: string }[]; named: string[]; outside: number | null }
+/** The last 28 days beside the 28 before (services/query.py did); null where nothing can be compared. */
+export interface QyDid { camps: [name: string, n: number, before: number | null][]; acts: [kind: string, n: number, before: number | null, pages: [string, number][]][] }
+/** The address to share: the own page with a name in it, so the visits it brings are counted by that name. Null: the page is not the business's own, or the name says nothing or could point at a person. */
+export function qyShareLink(site: string, page: string, name: string): string | null {
+  let u: URL; try { u = new URL(page.trim() || "/", `https://${site}`); } catch { return null; } if (u.protocol !== "https:" || u.hostname.replace(/^www\./, "") !== site || u.username || u.port) return null;
+  const q = new URLSearchParams({ utm_campaign: name }), clean = qeName(`?${q}`, QUERY_REG.shared_links.name_max); if (clean === null) return null; for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k)) u.searchParams.delete(k);
+  u.searchParams.set("utm_campaign", clean.replace(/ /g, "-")); return u.href;
+}
 /** Two ways to more visits without a new page (services/query_desk.py chances): own pages that compete for one word, and words shown often but seldom clicked. */
 export interface QyChances { clash: { word: string; shows: number; pages: { path: string; shows: number; clicks: number }[] }[]; seldom: { word: string; path: string | null; place_x10: number; shows: number; rate_bp: number; usual_bp: number; missed: number }[]; /** Words whose place on phones and on computers differs much. */ devices: { word: string; phone_x10: number; computer_x10: number; shows: number }[] }
 /** How the own pages hang together (services/query_check.py web): pages by taps from the start (null: no way there), and a few of each kind. */

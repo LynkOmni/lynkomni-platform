@@ -369,6 +369,10 @@ test("what a website check reads: left out addresses, most pages, how often; an 
   assert.match(v.draw(), /value="month" selected/); v.f["crleave"] = "tag"; v.act("scope"); assert.equal(v.note!.ok, false); assert.equal(v.f["crleave"], "tag", "a wrong entry stays typed"); v.f["crleave"] = ""; v.f["crmost"] = ""; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: [], most: null, every: "month" });
   assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).every, "month"); v.who = "Keza"; assert.ok(!v.draw().includes(W["qy_cr"]!)); assert.ok(!q.setScope("Keza", w.site, { leave: [], most: null, every: "week" }).ok);
 });
+test("shared links and what visitors did: the rows, a link made here, and a wrong name said beside its button", () => {
+  const { v } = make(); v.page = "visitors"; const h = v.draw(); for (const x of [W["qy_ac_call"]!, "/order (38)", "christmas market", "In the same number of days before: 28"]) assert.ok(h.includes(x) || h.replace(/[\u2066\u2069]/g, "").includes(x), x);
+  v.f["snname"] = "Ama 0788 000 000"; v.act("sharelink"); assert.equal(v.note?.ok, false); v.f["snname"] = "School letter"; v.f["snpage"] = "/cakes"; v.act("sharelink"); assert.equal(v.note, null); assert.ok(v.draw().includes("/cakes?utm_campaign=school-letter")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ac_form"]!));
+});
 test("visits over a time a person picks: worked out by hand, and nothing compared where counting had not begun or stood still", () => {
   const day = (n: number): string => new Date(Date.UTC(2026, 11, 25) - n * 86_400_000).toISOString().slice(0, 10), days = Array.from({ length: 392 }, (_, i): [string, number] => [day(391 - i), 391 - i < 28 ? 3 : 391 - i < 56 ? 2 : 1]);
   const a = qyOverTime({ days, doubt: [] }, day(0), 28, 7, 364); assert.deepEqual([a.now, a.before, a.year], [84, 56, 28]); assert.deepEqual(a.bars.map((b) => b.n), [21, 21, 21, 21]); assert.deepEqual([a.bars[0]!.from, a.bars[3]!.to], [day(27), day(0)]);

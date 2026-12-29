@@ -65,7 +65,7 @@ class QueryRest:
         for _ in range(min(len(s.held), R["held_a_minute"])):
             what, args, at = s.held.popleft(); owner = s._owner(args[0])
             if owner and s.at(owner, t): s.held.append((what, args, at)); continue          # this business's country still rests
-            {"count": s.q.count, "found": s.q.found, "speed": s.q.site.speed}[what](*args, at)
+            {"count": s.q.count, "found": s.q.found, "speed": s.q.site.speed, "done": s.q.done}[what](*args, at)
         for k in list(s.jobs)[:R["jobs_a_minute"]]:
             fn, payload = s.jobs[k]
             if s.at(k[1], t) is None: del s.jobs[k]; fn(k[1], payload, t)
