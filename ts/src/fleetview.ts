@@ -2,6 +2,10 @@
  *  catalog/motion.v1.json fleet). ts/src/coachview.ts holds the one LynkMotion engine, who is signed in and the notices, and hands
  *  its pages here. Figures come only from ts/src/motionlive.ts and ts/src/fleetlive.ts. No position is shown. Words live in
  *  web/office (prefix dv_); acts are of:dv:fv:... and inputs of:dv:fv:... */
+import { noticeHtml } from "./errorbox.js";
+import { FN_KINDS, LiveFleetIn } from "./fleetmovein.js";
+import type { FnKind } from "./fleetmovein.js";
+import type { CheckError } from "./enterprise.js";
 import { MOTION } from "./motion.generated.js";
 import type { LiveMotion, MoCheckItem, MoCostKind, MoDocKind, MoEnergy, MoRes, MoUnit } from "./motionlive.js";
 import { LiveFleet, flMilli } from "./fleetlive.js";
@@ -24,6 +28,7 @@ const fvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").rep
 const fvApart = (s: string): string => `\u2068${s}\u2069`;
 const FV_KIND: Record<MoCostKind, string> = { fuel: "ex_cat_fuel", repair: "fa_mk_repair", service: "fa_mk_service", toll: "dv_c_toll", parking: "dv_c_parking", insurance: "of_acct_6120", tax: "dv_c_tax", fine: "dv_c_fine", other: "ex_cat_other" };
 const FV_DOC: Record<Exclude<MoDocKind, "driver_licence">, string> = { insurance: "of_acct_6120", registration: "dv_p_registration", inspection: "fa_mk_inspection", permit: "dv_p_permit", certificate: "dv_p_certificate" };
+const FV_IN: Record<FnKind, readonly [string, string]> = { vehicles: ["of_page_dv_fleet", "ref, name, energy, tank, reading km"], service_plans: ["fa_mk_service", "vehicle ref, name, every km, every days, last done on, last km"], vehicle_papers: ["dv_papers", "vehicle ref, kind, ends on"], vehicle_costs: ["fa_col_costs", "vehicle ref, paid on, kind, amount, currency, reference"] };
 const FV_SIZE = [["h_cm", "dv_height", "260"], ["w_cm", "dv_width", "205"], ["l_cm", "dv_length", "590"], ["kg", "dv_weight", "3500"]] as const;
 const FV_CHECK = { over_tank: "dv_ck_over_tank", far_from_unit: "dv_ck_far", high_use: "dv_ck_high" } as const;
 const FV_STATE = { here: "dv_not_sent", waiting: "of_state_awaiting_approval", posted: "rv_in_books", there: "dv_already_there", other_currency: "dv_not_sent" } as const;
@@ -34,7 +39,7 @@ export class FleetView {
   private grids: Record<"units" | "costs", DataGrid> = { units: new DataGrid("fu", [], 0), costs: new DataGrid("fc", [], 0) }; private bad: Record<"units" | "costs", (string | null)[]> = { units: [], costs: [] };
   constructor(private h: FvHost) { this.F = new LiveFleet(h.motion, () => h.books, () => h.offset()); }
   private t = (k: string, v?: Record<string, string | number>): string => this.h.t(k, v);
-  fresh(): void { this.reply = null; this.f = {}; this.grids.units.reset(2); this.grids.costs.reset(2); this.bad = { units: [], costs: [] }; }
+  fresh(): void { this.reply = null; this.report = null; this.f = {}; this.grids.units.reset(2); this.grids.costs.reset(2); this.bad = { units: [], costs: [] }; }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
   private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:dv:fv:${fvEsc(act)}">${fvEsc(this.t(word))}</button>`; }
@@ -62,7 +67,7 @@ export class FleetView {
 
   draw(page: string): string {
     const top = this.h.top(page), any = this.h.motion().units.length > 0;
-    if (page === "dv_fleet") return `${top}${any ? this.fleet() : this.empty()}${this.h.boss() ? this.addUnits() : ""}`;
+    if (page === "dv_fleet") return `${top}${any ? this.fleet() : this.empty()}${this.h.boss() ? this.addUnits() + this.moveIn() : ""}`;
     if (!any) return top + this.empty();
     return page === "dv_costs" ? top + this.costs() : page === "dv_ask" ? top + this.askPart() : "";
   }
@@ -103,6 +108,23 @@ export class FleetView {
 
   // ---- vehicles ----------------------------------------------------------------------------------------------------------------
   private addUnits(): string { return this.section(this.t("dv_add_vehicles"), `${this.grid("units").html(this.h.t, fvEsc, "of:dv:fv:grid", this.bad.units)}<div class="acl-acts">${this.btn("saveunits", "acl_save")}</div>`); }
+  /** A fleet from another system, one file at a time: the report first, and nothing joins while a row has a mistake. */
+  private moving: { m: LiveMotion; x: LiveFleetIn } | null = null; private report: CheckError[] | null = null;
+  private get I(): LiveFleetIn { const m = this.h.motion(); if (this.moving?.m !== m) this.moving = { m, x: new LiveFleetIn(m, (c) => Math.max(0, String(this.h.minor("1", c) ?? 100).length - 1), () => this.today()) }; return this.moving!.x; }
+  private moveIn(): string {
+    const kinds: [string, string][] = FN_KINDS.map((k) => [k, this.t(FV_IN[k][0])]), k = this.pick("mkind", kinds) as FnKind, bad = this.report;
+    const said = !bad ? "" : bad.length ? this.table(["of_col_row", "of_col_column", "of_col_problem"], bad.slice(0, 20).map((e) => [String(e.row), `<span dir="ltr">${fvEsc(e.column.replace(/_/g, " "))}</span>`, fvEsc(this.t(`of_issue_${e.issue}`))])) : noticeHtml(this.h.t, { level: "success", text: this.t("sch_file_ok") });
+    const file = `<label class="of-field" for="fvmfile"><span>${fvEsc(this.t("sch_paste"))}</span><textarea class="of-note" id="fvmfile" rows="4" dir="ltr" data-draft data-in="of:dv:fv:f:mfile" placeholder="${fvEsc(this.t("of_grid_eg", { x: FV_IN[k][1] }))}">${fvEsc(this.f["mfile"] ?? "")}</textarea></label>`;
+    return this.section(this.t("of_page_ent_movein"), `<p class="note">${fvEsc(this.t("sch_movein_rule"))}</p><div class="acl-form">${this.select("mkind", "crl_f_kind", kinds)}${this.select("mdate", "of_col_date", [["iso", "2026-03-31"], ["day_first", "31/03/2026"], ["month_first", "03/31/2026"]])}</div>${file}${said}<div class="acl-acts">${this.btn("mcheck", "fc_check")}${this.btn("mmove", "of_page_ent_movein", "primary")}</div>`);
+  }
+  private moveAct(join: boolean): void {
+    const L = (this.f["mfile"] ?? "").replace(/\r/g, "").split("\n").filter((x) => x.trim()).map((x) => (x.includes("\t") ? x.split("\t") : x.split(",")).map((c) => c.trim())), head = (L[0] ?? []).map((x) => x.toLowerCase().replace(/\s+/g, "_")), rows = L.slice(1);
+    const k = this.pick("mkind", FN_KINDS.map((x) => [x, x])) as FnKind, d = this.f["mdate"] || "iso"; this.report = null;
+    if (!rows.length) { this.h.tell(false, this.t("sch_paste")); return; }
+    if (!join) { this.report = this.I.check(k, head, rows, d).errors; return; }
+    const r = this.I.moveIn(this.h.who(), k, head, rows, d); this.report = r.errors ?? null;
+    if (r.ok) { this.f["mfile"] = ""; this.h.tell(true, this.t("acl_rows_saved", { n: r.n! })); } else this.h.tell(false, r.errors ? this.t("crl_rows_to_fix", { n: r.errors.length }) : this.t(FV_WHY[r.why ?? ""] ?? "sd_why_state"));
+  }
   private fleet(): string {
     const M = this.h.motion(), boss = this.h.boss(), now = this.h.now(), due = M.due();
     const rows = M.units.map((u) => {
@@ -196,6 +218,7 @@ export class FleetView {
     else if (k === "there") f["thereof"] = v;
     else if (k === "thereok") { if (this.tell(this.F.alreadyThere(f["thereof"] ?? "", f["thereref"] ?? "", by))) clear("thereof", "thereref"); }
     else if (k === "send") this.tell(this.F.send(v, by), "ts_ok_sent");
+    else if (k === "mcheck" || k === "mmove") this.moveAct(k === "mmove");
     else if (k === "ask") this.reply = this.F.ask(f["q"] ?? "", this.word, this.period(), by);
     else if (k === "q") this.reply = this.F.answer(v as FlAsk, this.period(), by);
     else return false;
@@ -206,7 +229,8 @@ export class FleetView {
     if (!k.startsWith("f:")) return false;
     this.f[k.slice(2)] = value;
     if (k === "f:period" && this.reply?.ok) this.reply = this.F.answer(this.reply.ask, this.period(), this.h.who(), this.reply.about);
-    return k === "f:period" || k === "f:unit";
+    if (k === "f:mkind" || k === "f:mfile") this.report = null;
+    return k === "f:period" || k === "f:unit" || k === "f:mkind";
   }
 
   /** The sample's fills, costs, services, papers and one fault, on the vehicles LynkMotion's sample already has. */

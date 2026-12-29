@@ -5296,6 +5296,19 @@
    "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "MOT-30",
+   "title": "A fleet of 500 vehicles from another system",
+   "does": "Vehicles, their service plans, papers and two years of costs in three currencies come from another system's files, with seven mistakes in them",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Each mistake is named by its row and column and nothing joins; once put right everything joins once, services count on from the day and distance in the old system, and each currency keeps its own total",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetmovein.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "SEA-01",
    "title": "A voyage from the check before leaving to the voyage report",
    "does": "A voyage is checked before it leaves, and a warning needs a reason; The planned line, the arrival time and the off-line alarm; A silent vessel is told ashore from its deadline, each step once; Anchor watch sounds on board, climbs, and never goes quiet while the boat is still outside; Man overboard is never refused, shows the way back, and only who commands ends it; The logbook is sealed and corrected only by a new line; Rest against the organisation's own rule, and certificates; Fuel, the noon report and the voyage report; The weather is over the limits, within them or unknown, never safe; Areas and catches ask for a look, never accuse",

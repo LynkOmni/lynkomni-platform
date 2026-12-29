@@ -1690,3 +1690,9 @@ test("LynkMotion: the Vehicles at work page, a tank that fell, a trailer, the wa
   type("hdriver", "Rose"); h = clean(); assert.match(h, /Working hours from the trips/); assert.match(h, /24:00/); assert.match(h, /08:00 → 14:00/);
   const p = /of:dv:aw:cash:(\w+)/.exec(clean())![1]!; type(`cash${p}`, "20"); act(`aw:cash:${p}`); h = clean(); assert.match(h, /Left to pay/); assert.match(h, /Kept|kept|Saved|saved/);
 });
+test("LynkMotion: a fleet pasted from another system is checked first and joins only when every row is right", () => {
+  const v = view(), page = (): string => { const h = v.draw("lynkmotion_land", "dv_fleet"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:dv:fv:${a}`), type = (k: string, x: string) => v.input(`of:dv:fv:f:${k}`, x);
+  assert.match(page(), /of:dv:fv:mmove/); type("mfile", "Ref\tName\tReading km\nF1\tLorry 1\t1000\nF1\tLorry 2\t2.5"); act("mcheck"); const h = page(); assert.match(h, /Same reference twice/); assert.match(h, /Not a whole number/);
+  act("mmove"); assert.doesNotMatch(page(), />Lorry 1</); type("mfile", "ref,name,reading km\nF1,Lorry 1,1000\nF2,Lorry 2,2500"); act("mcheck"); assert.match(page(), /No mistakes found/); act("mmove"); assert.match(page(), />Lorry 1</);
+  type("mkind", "vehicle_papers"); type("mdate", "day_first"); type("mfile", "vehicle ref,kind,ends on\nF2,insurance,31/12/2027"); act("mmove"); assert.match(page(), /1 rows saved/);
+});
