@@ -190,6 +190,10 @@ A test counts as passed only for both apps, on real screens where it has them, a
 |---|---|---|
 | EML-02 The whole ladder | The engine passes it at full size. The customers' app is still to come | 20,000 bills, 80,000 copies, 20,000 automatic answers, fifty rules in circles, nothing twice (`test/johnny_eml02.test.ts`) |
 | EML-21 Emails that become work | The engine passes it at full size; between the two running systems it is still to come | 5,000 emails, 1,000 of each kind, 200 pressed twice: 5,000 records, every amount and day the email's own (`mail/test/work.test.ts`) |
+| EML-09 The official name | The engine passes it at full size, on the way a customer signs up | 5,000 tries refused, 1,000 ordinary names opened, a new product closed the minute it is written down (`test/johnny_eml09.test.ts`). The first run let 24 kinds through (a glued second word, a doubled v, three missing job names); the cause is repaired |
+| EML-28 Every bill to the cent | Both halves pass it at full size; on the screens it is still to come | The three bills of the plan with the real prices, kept outside this repository; here 1,000 customers with made-up prices, changed three times in a month and paid the next, all as counted by hand; every function of every plan asked for; 800 emails over 8 mailboxes stay through forty days on the smallest plan (`test/johnny_eml28.test.ts`, `tests/test_mail_eml28.py`) |
+| EML-11 The spam ring | The engine stops the ring at full size of accounts; the other customers' speed is still to be measured | 300 accounts of one person: 90 emails left before the pause, the limit is 1,000; 300 honest accounts were not held (`test/grow.test.ts`) |
+| EML-12 The leak | The engine passes it at full size; words inside pictures wait for a real reader | 50,000 emails with 400 leaks (`test/leaks.test.ts`) |
 | EML-01 Ten million emails | Tried in small, not passed | 1,000 emails, 200 cuts, each arrived once |
 | EML-05 Two systems, one down | One part | The engine needs no other part of LynkOmni (`tests/test_mail.py`) |
 | EML-10 Walls between customers | One part | A company cannot read another's original, even with its exact name |
