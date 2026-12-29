@@ -101,16 +101,20 @@ export function rhWhere(chat: RhChat, i: number, records: readonly RhSource[] = 
 }
 /** The figures of the question itself that an answer must not pass over in silence: one that stands nowhere in the files or records, and one that stands there while the
  *  answer names no figure at all (a bare "Yes") or leaves out something the line says of it ("paid"). */
+const RH_CODE = /[A-Z]+-[A-Z0-9-]*[0-9]+/g, rhCodesIn = (s: string): string[] => s.match(RH_CODE) ?? [];
 const RH_PART = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
 /** The telling words of a line: no numbers, no currency codes, nothing of one letter. */
 const rhAbout = (s: string, usual: ReadonlySet<string> = new Set()): Set<string> => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
 export function rhAsked(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere[] {
   const text = (chat.turns[i] as RhAnswer).text, asked = [...chat.turns.slice(0, i)].reverse().find((t) => t.who === "person")?.text ?? "", stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records]; if (!stands.length || !text) return [];
-  const told = rzWords(text), lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), bare = !riNumbersIn(text).length, seen = new Set<string>(), out: RhWhere[] = [];
-  for (const v of riNumbersIn(asked)) {
+  const told = rzWords(text), papers = rhCodes(asked, stands.map((s) => s.text)), lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), bare = !riNumbersIn(text).length, seen = new Set<string>(), out: RhWhere[] = [];
+  const missing = (words: Iterable<string>): boolean => [...words].some((w) => !told.some((x) => rzSame(w, x))), cut = (line: string): string => Array.from(line.trim()).slice(0, RIAN_CHAT.where_chars).join("");
+  for (const c of papers.known) { const l = lines.find((x) => rhCodesIn(x.line).includes(c))!; if (missing(rhAbout(l.line.replace(RH_CODE, " ")))) out.push({ value: c, name: l.name, line: cut(l.line) }); }   // a paper named by its number: what its line says, when the answer leaves it out
+  out.push(...papers.unknown.map((value) => ({ value })));
+  for (const v of riNumbersIn(papers.rest)) {
     const value = riShown(v).text; if (seen.has(value) || v.n < BigInt(RIAN_CHAT.new_figures.least) * v.d) continue; seen.add(value);
-    const found = lines.find((l) => l.has.some((x) => riSame(x, v))); if (found && !bare && [...rhAbout(found.line)].every((w) => told.some((x) => rzSame(w, x)))) continue;
-    out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : { value });
+    const found = lines.find((l) => l.has.some((x) => riSame(x, v))); if (found && (!bare && !missing(rhAbout(found.line)) || out.some((x) => x.line === cut(found.line)))) continue;
+    out.push(found ? { value, name: found.name, line: cut(found.line) } : { value });
   }
   return out.slice(0, RIAN_CHAT.asked_max);
 }
@@ -144,7 +148,7 @@ export function rhOtherName(chat: RhChat, i: number, records: readonly RhSource[
 export function rhBeside(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
   const t = chat.turns[i] as RhAnswer; if (t.sums?.length || t.check !== "checked") return null;
   const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", said: RiFrac[] = [];
-  for (const v of riNumbersIn(t.text.replace(/[A-Z]+-[A-Z0-9-]*[0-9]+/g, " "))) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !said.some((x) => riSame(x, v))) said.push(v);
+  for (const v of riNumbersIn(t.text.replace(RH_CODE, " "))) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !said.some((x) => riSame(x, v))) said.push(v);
   if (said.length !== 1) return null;
   const lines = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records].flatMap((s) => s.text.split(RH_PART).filter((l) => riNumbersIn(l).some((x) => riSame(x, said[0]!))).map((l) => ({ name: s.name, line: l.trim() })));
   const told = [...rhAbout(asked), ...rhAbout(t.text)]; if (!lines.length || lines.some((l) => [...rhAbout(l.line)].some((w) => told.some((x) => rzSame(w, x))))) return null;
@@ -198,9 +202,18 @@ const rhNaming = (s: string): string[] => [...rhAbout(s)].filter((w) => rhLen(w)
 /** Whether no telling word of the question stands in any passage: sugar is asked for and only rice is there, or the languages differ. */
 export function rhUnnamed(asked: string, texts: readonly string[]): boolean { const want = rhNaming(asked), there = [...new Set(texts.flatMap(rhNaming))]; return want.length > 0 && there.length > 0 && !want.some((w) => there.some((x) => rzSame(w, x))); }
 const RH_MONEY = /[0-9][0-9.,]*\s?[A-Z]{3}(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])[A-Z]{3}\s?[0-9][0-9.,]*/gu;
+/** The numbers of papers a question names: those of the records, however they were typed ("O-312", "o 312", "o312"), those nobody wrote down, and the question without them,
+ *  because no figure of a paper's number is an amount. */
+export function rhCodes(asked: string, texts: readonly string[]): { known: string[]; unknown: string[]; rest: string } {
+  const known: string[] = []; let rest = asked;
+  for (const code of [...new Set(texts.flatMap(rhCodesIn))].sort((a, b) => b.length - a.length || (a < b ? -1 : 1))) {
+    const way = new RegExp(`(?<![\\p{L}\\p{N}])${code.split("-").join("[-\\s]?")}(?![\\p{L}\\p{N}])`, "giu"); if (rest.search(way) >= 0) { known.push(code); rest = rest.replace(way, " "); }
+  }
+  return { known, unknown: [...new Set(rhCodesIn(rest))], rest: rest.replace(RH_CODE, " ") };
+}
 /** The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid". */
-export function rhStanding(asked: string, texts: readonly string[]): string[] {
-  const lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = [], names = rhNames(asked), money = riNumbersIn((asked.match(RH_MONEY) ?? []).join(" "));
+export function rhStanding(question: string, texts: readonly string[]): string[] {
+  const { known, rest: asked } = rhCodes(question, texts), lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = known.flatMap((c) => lines.filter((x) => rhCodesIn(x).includes(c) && rhAbout(x.replace(RH_CODE, " ")).size)), names = rhNames(asked), money = riNumbersIn((asked.match(RH_MONEY) ?? []).join(" "));
   for (const v of riNumbersIn(asked)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d || money.some((n) => riSame(n, v))) { const l = lines.find((x) => riNumbersIn(x).some((n) => riSame(n, v))); if (l && rhAbout(l).size) out.push(l); }   // a small figure counts when a currency stands beside it
   const points = lines.map((l) => [...rhNames(l)].filter((w) => names.has(w)).length), most = Math.max(0, ...points); lines.forEach((l, k) => { if (most > 0 && points[k] === most && rhAbout(l).size > most) out.push(l); });
   return [...new Set(out.map((l) => Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")))].slice(0, RIAN_CHAT.standing.lines_max);
@@ -213,7 +226,7 @@ export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSou
   const near = ps.sort((a, b) => b.near - a.near || a.i - b.i).slice(0, RIAN.crux.chunk_passages).sort((a, b) => a.i - b.i), last = [...messages].reverse().find((m) => m.role === "user");
   if (near.length && last) {
     const there = ps.flatMap((p) => riNumbersIn(p.text)), asked = [...chat.turns].reverse().find((t) => t.who === "person")?.text ?? "", N = RIAN_CHAT.new_figures;   // a wrong figure in a question is easily repeated
-    const fresh = [...new Set(riNumbersIn(asked).filter((v) => v.n >= BigInt(N.least) * v.d && !there.some((x) => riSame(x, v))).map((v) => riShown(v).text))];
+    const papers = rhCodes(asked, ps.map((p) => p.text)), fresh = [...papers.unknown, ...new Set(riNumbersIn(papers.rest).filter((v) => v.n >= BigInt(N.least) * v.d && !there.some((x) => riSame(x, v))).map((v) => riShown(v).text))];
     const says = rhStanding(asked, ps.sort((a, b) => a.i - b.i).map((p) => p.text));
     last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
   }
