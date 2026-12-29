@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Lahat ng pahina sa isang file, para sa mga AI tool",
   "dc_answer": "Sagot",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Naubos na ang mga tawag ngayong araw. Magsisimula ulit ito sa hatinggabi UTC.",
   "dc_x_key_ended": "Tapos na ang key. Gumawa ng bago.",
   "dc_x_key_stopped": "Itinigil ang key. Gumawa ng bago.",
+  "dc_x_maintenance": "Ginagawa na namin ito. Walang mawawala sa mga na-save mo.",
   "dc_x_never_changes": "Hindi na nagbabago ang ganitong tala kapag nagawa na. Gumawa ng bagong magtatama rito.",
   "dc_x_never_here": "Hindi ito kailanman ginagawa sa API. Ang tao mismo ang gumagawa nito sa LynkOmni.",
   "dc_x_no_consent": "Hindi ito pinayagan ng negosyo. Hilingin sa kanilang pumayag sa Mga konektadong app.",

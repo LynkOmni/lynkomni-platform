@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "Današnji pozivi su potrošeni. Počinju ponovo u ponoć po UTC.",
   "dp_x_key_ended": "Ključ je istekao. Napravite novi.",
   "dp_x_key_stopped": "Ključ je zaustavljen. Napravite novi.",
+  "dp_x_maintenance": "Radimo na tome. Ništa što ste sačuvali nije izgubljeno.",
   "dp_x_never_changes": "Takav zapis se nikad ne menja posle izrade. Napravite novi koji ga ispravlja.",
   "dp_x_never_here": "To se nikad ne radi preko API-ja. Osoba to radi sama u LynkOmni.",
   "dp_x_no_consent": "Firma to nije dozvolila. Zamolite je da kaže da u Povezanim aplikacijama.",

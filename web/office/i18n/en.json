@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "The calls of today are used up. They start again at midnight UTC.",
   "dp_x_key_ended": "The key has ended. Make a new one.",
   "dp_x_key_stopped": "The key was stopped. Make a new one.",
+  "dp_x_maintenance": "We are working on it. Nothing you saved is lost.",
   "dp_x_never_changes": "This kind of record never changes once it is made. Make a new one that corrects it.",
   "dp_x_never_here": "This is never done through an API. The person does it themselves in LynkOmni.",
   "dp_x_no_consent": "The business has not allowed this. Ask it to say yes under Connected apps.",
