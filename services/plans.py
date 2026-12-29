@@ -11,6 +11,7 @@ from core.money import to_minor
 from core.plan_clock import PlanClock
 from core.regions import country
 from core.secrethash import lookup_digest
+import secrets
 from services import billing as B
 
 ACTS = ("buy", "change", "drop", "keep", "give_back", "swap", "pause", "wake")
@@ -133,6 +134,21 @@ class PlanDesk:
             on[e["payload"]["person"]] = e["payload"]["on"]
         return s.role(account, person) == "owner" or on.get(person, False)
 
+    def set_second_over(s, account, owner, amount):
+        """Two yeses: above this amount (None: never) a change needs a second person. Only the owner sets it."""
+        if s.role(account, owner) != "owner":
+            raise PermissionError("only the owner sets this")
+        if amount is not None and (not isinstance(amount, int) or amount < 0):
+            raise ValueError("an amount is whole minor units")
+        s.c.store.append(account, "server", "plan.second_over", {"over_minor": amount, "by": owner})
+
+    def second_over(s, account):
+        return next((e["payload"]["over_minor"] for e in reversed(s.c.store.of(account, "plan.second_over"))), None)
+
+    def _owner(s, account, person):
+        if s.role(account, person) != "owner":
+            raise PermissionError("only the owner joins or parts companies")
+
     def _check(s, account, person):
         if not s.may(account, person):
             raise PermissionError("the owner or the billing manager decides about plans")
@@ -162,6 +178,10 @@ class PlanDesk:
         q = s.quotes.get(quote_id)
         if q is None or q["account"] != account:
             raise ValueError("no such price")
+        over = s.second_over(account)
+        if over is not None and max(q["now"]["total"], q["month_more"]) > over and q.get("first") in (None, person):
+            q["first"] = person                                               # above the business's own limit a second person says yes too
+            return {"state": "second_yes", "over": over, "currency": q["currency"]}
         if q["act"] in PAID and q["now"]["total"] > 0:
             q["by"] = person
             return {"state": "sent", "pay": q["now"]["total"], "currency": q["currency"]}
@@ -295,8 +315,8 @@ class PlanDesk:
 
     def see_join(s, account, person, other, day):
         """What counting together would give, before the yes: each side alone now, and all of them together."""
-        s._check(account, person)
-        s._check(other, person)
+        s._owner(account, person)
+        s._owner(other, person)
         no = s._can_join(account, other)
         if no:
             return {"state": "no", "why": no}
@@ -329,7 +349,7 @@ class PlanDesk:
 
     def see_leave(s, account, person, day):
         """What each side would pay a month once this company counts by itself: shown before a yes, a sale or a transfer."""
-        s._check(account, person)
+        s._owner(account, person)
         k, _, us = s.at(account, day)
         if len(us) < 2:
             return {"state": "no", "why": "not_together"}
@@ -367,7 +387,11 @@ class PlanDesk:
 
     def why(s, account, person, day):
         """"Why this price?": every plan with its own price, its part of the saving, and the whole sum, one step after the other."""
-        s._check(account, person)
+        if s.role(account, person) != "accountant":                           # an accountant reads bills and savings, and changes nothing
+            s._check(account, person)
+        return s._why(account, day)
+
+    def _why(s, account, day):
         k = s.clock(account, day)
         held = dict(sorted(k.days.get(day, {}).items()))
         r = k.price(held, 12)
@@ -375,6 +399,62 @@ class PlanDesk:
         lines = [{**name(p), "tier": t, "every": e, "normal": (n + 6) // 12, "pay": a // 12} for (p, (t, e)), n, a in zip(held.items(), r["prices"], r["lines"])]
         tax = s._taxed(account, r["pay"] // 12)
         return {"count": r["count"], "step_bps": saver.step_of(k.steps, r["count"]), "least_bps": k.least, "lines": lines, "normal": (r["normal"] + 6) // 12, "pay": r["pay"] // 12, "tax": tax["tax"], "total": tax["total"]}
+
+    def branches(s, account, person, day, shares):
+        """The month's bill split by branch, department or project, the saving and the tax included; every plan's parts and the whole add up to
+        the cent. shares: {plan: {branch: whole share}}; "*" is for plans not named. LynkAcc takes the lines as they are."""
+        if s.role(account, person) != "accountant":
+            s._check(account, person)
+        bill = s._why(account, day)
+        lines = [x for x in bill["lines"] if x.get("company", account) == account]
+        out, net = {}, sum(x["pay"] for x in lines)
+        rest = bill["pay"] - sum(x["pay"] for x in bill["lines"]) if len(lines) == len(bill["lines"]) else 0
+        for i, x in enumerate(lines):
+            w = shares.get(x["plan"], shares.get("*"))
+            if not w:
+                raise ValueError(f"no branch for {x['plan']}")
+            names = sorted(w)
+            for part, amount in (("normal", x["normal"]), ("pay", x["pay"] + (rest if i == 0 else 0))):
+                for b, v in zip(names, saver.split(amount, [w[b] for b in names])):
+                    out.setdefault(b, {"normal": 0, "pay": 0})[part] += v
+        net += rest
+        tax, names = s._taxed(account, net)["tax"], sorted(out)
+        taxes = saver.split(tax, [out[b]["pay"] for b in names]) if net else [0] * len(names)
+        return {"lines": [{"branch": b, **out[b], "saved": out[b]["normal"] - out[b]["pay"], "tax": t, "total": out[b]["pay"] + t} for b, t in zip(names, taxes)],
+                "pay": net, "tax": tax, "total": net + tax, "currency": s.billing.bill_currency(account)}
+
+    # ---- check my bill (SAVER 7b, 47) and the accountant's clients (51)
+    def check_code(s, account, person, day, days=30):
+        """A code with which an accountant works this bill out again without signing in to the business. It opens the sum and nothing else, and
+        ends by itself; only a one-way code of it is kept."""
+        from datetime import timedelta
+        s._check(account, person)
+        code = secrets.token_urlsafe(18)
+        s.c.store.append(account, "server", "plan.check_code", {"code": lookup_digest(code), "day": day.isoformat(), "until": (day + timedelta(days=min(days, 90))).isoformat(), "by": person})
+        return code
+
+    def bill_check(s, code, day):
+        """The bill worked out again from the log, with every step, for whoever holds the code."""
+        want = lookup_digest(code or "")
+        for e in s.c.store.all_of("plan.check_code"):
+            x = e["payload"]
+            if secrets.compare_digest(x["code"], want) and day.isoformat() <= x["until"]:
+                s.c.store.append(e["merchant"], "server", "plan.checked", {"day": day.isoformat()})
+                return {"state": "ok", "day": x["day"], **s._why(e["merchant"], date.fromisoformat(x["day"])), "currency": s.billing.bill_currency(e["merchant"])}
+        return {"state": "no"}
+
+    def clients(s, person, accounts, day):
+        """An accountant's own clients on one screen: each client's set, price and next date. Each client counts alone, never with another."""
+        out = []
+        for a in accounts:
+            if s.role(a, person) != "accountant":
+                continue
+            k, n, us = s.at(a, day)
+            look = k.look(day)
+            ends = sorted(p["end"] for f, p in k.plans.items() if n(f.split("|")[-1]) == f)
+            out.append({"client": a, "count": look["count"], "price": look["price"], "saved": look["saved"], "percent": look["percent"], "state": look["state"], "next_day": ends[0] if ends else None,
+                        "together": len(us) > 1, "currency": s.billing.bill_currency(a)})
+        return sorted(out, key=lambda x: (x["next_day"] is None, x["next_day"] or day, x["client"]))
 
     def short(s, account, person, day):
         """The basic phone's one page (SAVER 10.6): the number, the real saving and the next payment. Figures only; the page has the words."""

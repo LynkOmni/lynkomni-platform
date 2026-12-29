@@ -196,6 +196,19 @@ def plans(held, steps, least=LEAST, rules=(), includes=None, coin=1):
     return r
 
 
+def split(amount, weights, coin=1):
+    """An amount shared by whole weights (branches, departments, projects): rounded once along the running total, so the parts always add up."""
+    if any(not isinstance(w, int) or w < 0 for w in weights) or not sum(weights) or amount % coin:
+        raise ValueError("give whole shares, at least one above nothing")
+    whole, run, done, out = sum(weights), 0, 0, []
+    for w in weights:
+        run += w
+        now = (2 * amount // coin * run + whole) // (2 * whole) * coin
+        out.append(now - done)
+        done = now
+    return out
+
+
 def _together(held, asked, steps, least, rules, includes, coin, carried, r, items):
     """Many plans that carry another, in different companies: each such pair is worked out by itself at the highest step, which the whole set
     has with or without any of them, so the sum is the same as trying every way."""

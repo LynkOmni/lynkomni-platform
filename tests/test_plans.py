@@ -146,5 +146,49 @@ class Plans(unittest.TestCase):
         self.assertEqual(self.p.billing.tier(a, "lynkgate"), "free")
 
 
+    def test_15_a_bill_split_over_nine_branches_adds_up_to_the_cent(self):
+        a, d = self.shop("nine", "US"), self.d
+        for f, t in (("lynkqueue", "max"), ("lynksupport", "pro"), ("lynkgate", "plus")):
+            self.do(a, "buy", f, t)                                           # 249 + 49 + 29 = 327.00, 15% off: 277.95
+        shares = {"*": {f"b{i}": i + 1 for i in range(9)}, "lynkgate": {"b0": 1}}
+        r = d.branches(a, "eva", J1, shares)
+        self.assertEqual((r["pay"], sum(x["pay"] for x in r["lines"]), sum(x["normal"] for x in r["lines"]), sum(x["total"] for x in r["lines"])), (27795, 27795, 32700, r["total"]))
+        b = {x["branch"]: x for x in r["lines"]}                              # LynkQueue 211.65 and LynkSupport 41.65 over 45 parts, LynkGate 24.65 to b0
+        self.assertEqual((b["b0"]["pay"], b["b8"]["pay"]), (470 + 93 + 2465, 4233 + 833))   # 211.65/45 = 4.703, 41.65/45 = 0.926; 9 parts: 42.33 and 8.33
+        self.assertEqual(saver.split(100, [1, 1, 1]), [33, 34, 33])
+        with self.assertRaises(ValueError): d.branches(a, "ana", J1, {"lynkgate": {"b0": 1}})
+        with self.assertRaises(PermissionError): d.branches(a, "ben", J1, shares)
+
+    def test_two_yeses_above_the_business_s_own_limit(self):
+        a, d = self.shop("two", "US"), self.d
+        with self.assertRaises(PermissionError): d.set_second_over(a, "ben", 5000)
+        d.set_second_over(a, "ana", 5000); d.name_manager(a, "ana", "ben")
+        small = d.quote(a, "buy", "lynkacc", "plus", day=J1); self.assertEqual(d.accept(a, "ana", small["id"])["state"], "sent")
+        q = d.quote(a, "buy", "lynkqueue", "pro", day=J1)
+        self.assertEqual([d.accept(a, "ana", q["id"])["state"] for _ in range(2)], ["second_yes"] * 2)   # the same person twice is one yes
+        self.assertEqual(d.accept(a, "ben", q["id"])["state"], "sent")
+
+    def test_check_my_bill_with_a_code_and_an_accountant_s_clients(self):
+        a, b, d = self.shop("one", "US"), self.shop("other", "AE"), self.d
+        self.do(a, "buy", "lynkqueue", "pro"); self.do(a, "buy", "lynkgate", "plus"); self.do(b, "buy", "lynkinv", "plus", day=D(2027, 1, 3))
+        code = d.check_code(a, "ana", D(2027, 1, 5)); r = d.bill_check(code, D(2027, 1, 20))
+        self.assertEqual((r["state"], r["count"], r["pay"], len(r["lines"])), ("ok", 2, 12960, 2))
+        self.assertNotIn(code, str(d.c.store.of(a, "plan.check_code")))
+        self.assertEqual((d.bill_check(code, D(2027, 3, 1))["state"], d.bill_check("guess", J1)["state"]), ("no", "no"))
+        with self.assertRaises(PermissionError): d.check_code(a, "eva", J1)
+        got = d.clients("eva", [a, b], D(2027, 1, 5))
+        self.assertEqual([(x["client"], x["count"], x["next_day"], x["together"]) for x in got], [("one", 2, D(2027, 2, 1), False), ("other", 1, D(2027, 2, 3), False)])
+        self.assertEqual(d.clients("ben", [a, b], J1), [])
+
+    def test_12_a_week_offline_with_a_plan_dropped_meanwhile(self):
+        """The device keeps the last known set and works its price out; the cloud's own answer counts the moment it is back, and the device charged nothing."""
+        import copy
+        a, d = self.shop("away", "US"), self.d; self.do(a, "buy", "lynkqueue", "pro"); self.do(a, "buy", "lynkgate", "plus")
+        device = copy.deepcopy(d.clock(a, D(2027, 1, 27)))
+        self.do(a, "drop", "lynkgate", day=D(2027, 1, 28)); d.run(a, D(2027, 2, 1))
+        device.run(D(2027, 2, 3)); self.assertEqual(device.look(D(2027, 2, 3))["price"], 12960)   # what it still believes: the last known price
+        self.assertEqual((d.look(a, "ana", D(2027, 2, 3))["price"], d.look(a, "ana", D(2027, 2, 3))["state"]), (11500, "off"))
+        q = d.quote(a, "change", "lynkqueue", "max", day=D(2027, 2, 3)); self.assertEqual(q["month_before"], 11500)   # a yes is given only to the cloud's price
+
 if __name__ == "__main__":
     unittest.main()
