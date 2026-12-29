@@ -1,4 +1,4 @@
-"""Johnny's CRT-01 to CRT-24 (section 7, beat the leader for LynkCart): twenty-four difficult days at a checkout, on LynkCart's real engine used
+"""Johnny's CRT-01 to CRT-28 (section 7, beat the leader for LynkCart): twenty-eight difficult days at a checkout, on LynkCart's real engine used
 on its own. Johnny works at Microsoft; the shops, buyers and figures are invented samples in US cents. Every expected figure is worked by
 hand beside it (TST-001)."""
 import json, os, unittest, uuid
@@ -238,6 +238,52 @@ class Crt(unittest.TestCase):
         L.set_policies(self.m, "own", "owner", terms="Delivery in 9 days.", now=T0 + 10); self.co.provider_answer(a, False, reason="declined", now=T0 + 20)                      # the chair is free again
         self.assertEqual(L.order(code, {"agreed": True, "version": v1}, {"chair": 1}, now=T0 + 21)["refused"], [["agree", "changed"]]); v2 = L.page(code, T0 + 22)["version"]
         b = L.order(code, {"agreed": True, "version": v2}, {"chair": 1}, now=T0 + 23)["payment"]; self.co.provider_answer(b, True, now=T0 + 30); self.assertEqual((self.c.on_hand[(self.m, "chair")], L.orders[b]["agreed"], v1 != v2), (0, v2, True))
+
+    # ---- LynkCart options, piece 2: a link while it runs
+    def test_crt_25_one_offer_in_three_places(self):
+        """One link as itself, a flyer and a poster: 300 orders at 12.50 less 10 %, every tenth declined, every fifth delivered for 3.50."""
+        L = self.p.checkout_links; self.c.set_code(self.m, "SAVE10", now=T0, off_bp=1000)
+        ways = [{"name": "Courier", "kind": "delivery", "fee": 350, "first": 1, "last": 3}, {"name": "Counter", "kind": "pickup", "fee": 0, "first": 0, "last": 0}]
+        made = self.link("sale", {"code": "SAVE10", "receive": ways, "goods": [{"ref": "mug", "name": "Mug", "price": 1250, "least": 0, "most": 9}]}); i = made["link"]
+        codes = [made["code"], *(L.again(self.m, "owner", i, T0, name=n)["code"] for n in ("Flyer", "Poster"))]; self.assertEqual(len(set(codes)), 3)
+        for n in range(300):
+            r = L.order(codes[n % 3], picked={"mug": 1 + n % 2}, receive="Courier" if n % 5 == 0 else "Counter", promo="SAVE10", now=T0 + n); self.assertIn("payment", r, r); self.co.provider_answer(r["payment"], n % 10 != 0, "declined", now=T0 + n)
+        # each copy: 100 orders, 10 declined (all of one mug); 40 of one and 50 of two make 140 mugs at 1,125 = 157,500; 10 deliveries at 350 = 3,500; together 161,000
+        self.assertEqual([(c["name"], c["paid"], c["sum"]) for c in L.copies(self.m, "owner", i)], [(None, 90, 161000), ("Flyer", 90, 161000), ("Poster", 90, 161000)])
+        self.assertEqual(sum(l[1] for e in self.of("journal.posted") if e["kind"] == "link_payment" for l in e["lines"] if l[0] == "1010"), 483000)      # 3 x 161,000, each once in the books
+        self.assertEqual(self.c.codes(self.m)[0]["uses"], 270)
+
+    def test_crt_26_a_course_that_fills_stops_and_grows(self):
+        """Five places at 90.00. The seller stops the link while two people are paying, opens it again, and adds three places."""
+        L = self.p.checkout_links; seat = {"goods": [{"ref": "seat", "name": "Seat", "price": 9000, "least": 1, "most": 1}]}; made = self.link("sale", {**seat, "times": 5}); i, code = made["link"], made["code"]
+        buy = lambda n: L.order(code, picked={"seat": 1}, now=T0 + n); two = [buy(1)["payment"], buy(2)["payment"]]; self.co.stop(self.m, i, "own", T0 + 3); self.assertEqual(buy(4), {"refused": [["link", "stopped"]]})
+        for x in two: self.co.provider_answer(x, True, now=T0 + 5)                                     # they had begun: their places are theirs
+        self.assertEqual(L.change(self.m, "own", "owner", i, {**seat, "times": 1}, now=T0 + 6)["refused"], [["times", "below_used"]]); self.assertEqual(L.restart(self.m, "own", "owner", i, 7, T0 + 7), {})
+        for n in (8, 9, 10): self.co.provider_answer(buy(n)["payment"], True, now=T0 + n)
+        self.assertEqual(buy(11), {"refused": [["link", "full"]]}); self.assertEqual(L.change(self.m, "own", "owner", i, {**seat, "times": 8}, now=T0 + 12), {})
+        for n in (13, 14, 15): self.co.provider_answer(buy(n)["payment"], True, now=T0 + n)
+        self.assertEqual((buy(16), self.co.links[i]["paid"]), ({"refused": [["link", "full"]]}, 72000)); self.assertEqual(len(L.history(self.m, "owner", i)), 2)      # 8 x 9,000; opened again, eight places
+
+    def test_crt_27_forty_companies_want_a_bill(self):
+        """40 companies pay 900.00 each by one link that makes a bill, and the provider says every answer twice."""
+        L = self.p.checkout_links; made = self.link("pay_link", {"bill": True, "asks": {"company": "must"}}, amount=900 * 100 * 40); before = len(self.of("journal.posted"))
+        for n in range(40):
+            r = L.order(made["code"], {"company": f"Contoso {n}", "tax": str(1000 + n)}, amount=90000, now=T0 + n); self.assertIn("payment", r, r)
+            for _ in range(2): self.co.provider_answer(r["payment"], True, now=T0 + n)
+        got = L.payments(self.m, "owner", made["link"], T0 + 50); self.assertEqual((len(got), len({p["bill"] for p in got}), sum(p["amount"] for p in got)), (40, 6, 3600000))      # 40 x 90,000; the free plan makes 5 bills a month, so 5 different numbers and none for the rest
+        self.assertEqual((sum(bool(p["bill"]) for p in got), sum(p["no_bill"] for p in got)), (5, 35))                        # the seller is told beside each payment that has none
+        self.assertEqual(sum(l[1] for e in self.of("journal.posted")[before:] if e["kind"] == "link_payment" for l in e["lines"] if l[0] == "1010"), 3150000); self.assertEqual(self.co.state(made["link"], T0 + 51), "paid")                  # 35 x 90,000 as sales, once each; the five bills post their own
+
+    def test_crt_28_the_buyer_who_comes_back_tomorrow(self):
+        """A buyer leaves, is told once and comes back; another pays the same evening and hears nothing. The one who collects is asked no address."""
+        L = self.p.checkout_links; self.c.set_code(self.m, "ONCE", now=T0, off=500, each_once=True); ways = [{"name": "Courier", "kind": "delivery", "fee": 350, "first": 1, "last": 3}, {"name": "Counter", "kind": "pickup", "fee": 0, "first": 0, "last": 0}]
+        code = self.link("sale", {"receive": ways, "asks": {"email": "must", "address": "must"}, "goods": [{"ref": "mug", "name": "Mug", "price": 1250, "least": 1, "most": 9}]})["code"]
+        for who in ("maria@contoso.com", "Adele@contoso.com", "adele@contoso.com"): L.remind_me(code, who, now=T0)
+        go = lambda who, how, promo=None, now=T0, **a: L.order(code, {"email": who, **a}, {"mug": 1}, receive=how, promo=promo, now=now)
+        self.assertEqual(go("adele@contoso.com", "Courier")["refused"], [["address", "missing"]]); a = go("Adele@Contoso.com", "Counter", "once", T0 + 60); self.assertEqual(a["amount"], 750); self.co.provider_answer(a["payment"], True, now=T0 + 61)      # 1,250 - 500
+        L.tick(T0 + D - 1); self.assertEqual(self.of("CheckoutReminderSent"), []); L.tick(T0 + D); L.tick(T0 + 2 * D); self.assertEqual(len(self.of("CheckoutReminderSent")), 1)      # only Maria, once
+        self.assertEqual(go("adele@contoso.com", "Counter", "ONCE", T0 + D)["refused"], [["code", "already_used"]]); self.assertEqual(go("maria@contoso.com", "Courier", "ONCE", T0 + D, address="One Microsoft Way", country="XX")["amount"], 1100)      # 1,250 - 500 + 350
+        self.assertNotIn("contoso.com", json.dumps(self.p.c.store.since(self.m)))
 
 
 if __name__ == "__main__": unittest.main()

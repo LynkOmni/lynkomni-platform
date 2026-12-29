@@ -7133,9 +7133,8 @@
     {
      "id": "link_running",
      "leader": "A link is changed, switched on again, given its ways to pay, a prefilled code, a campaign name, several kinds of delivery and a bill made by itself; an unfinished order is followed by a message",
-     "lynkomni": "Not yet: piece 2 of claude/lynkomni-options-lynkcart.md",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "A running link is changed under the same address with every change written down, opens again, keeps each place's own copy with its totals, comes with a code, offers up to five ways to receive the order with a price and days, and makes a bill or posts the sale once. The buyer may ask for one message after a day; nobody is followed unasked, and whoever collects gives no address",
+     "built": true
     },
     {
      "id": "link_subscriptions",
@@ -7184,7 +7183,11 @@
     "CRT-21",
     "CRT-22",
     "CRT-23",
-    "CRT-24"
+    "CRT-24",
+    "CRT-25",
+    "CRT-26",
+    "CRT-27",
+    "CRT-28"
    ],
    "status": "building",
    "compared": "2026-12-22"

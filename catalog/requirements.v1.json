@@ -10324,6 +10324,58 @@
    "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
   },
   {
+   "id": "CRT-25",
+   "title": "One offer in three places",
+   "does": "One link as itself, a flyer and a poster: 300 orders with a code and two ways to receive them, every tenth declined, and each place's own total.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-26",
+   "title": "A course that fills, stops and grows",
+   "does": "Five places; the seller stops the link while two people pay, opens it again and adds three places.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-27",
+   "title": "Forty companies want a bill",
+   "does": "40 companies pay by one link that makes a bill, and the provider says every answer twice.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-28",
+   "title": "The buyer who comes back tomorrow",
+   "does": "One buyer is told once and comes back, another pays the same evening and hears nothing; whoever collects is asked no address.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
    "id": "DEV-01",
    "title": "Roll one app out to 120 businesses that allow different things",
    "does": "360 calls across 120 businesses; 40 allow one thing, 40 two and 40 three",

@@ -220,7 +220,7 @@ class CheckoutLinks:
             try:
                 v = s.p.invoicing.issue(m, name, [{"name": link["about"], "qty_milli": 1000, "unit_minor": amount}], included=True, due_days=0)
                 s.p.invoicing.record_payment(m, v["id"], "mobile_money", v["total_minor"], provider_confirmed=True, payment_ref=p["id"]); o["bill"] = v["number"]; return
-            except PermissionError as why: s.failed.append({"merchant": m, "payment": p["id"], "why": str(why)})
+            except PermissionError as why: s.failed.append({"merchant": m, "payment": p["id"], "why": str(why)}); o["no_bill"] = True      # the seller sees it beside the payment; the money still reaches the books below
         if link["kind"] == "donation": lines = [["1010", amount, 0], ["4300", 0, amount]]
         else: tot = s.p.invoicing.totals(m, [{"qty_milli": 1000, "unit_minor": amount}], included=True); lines = [l for l in (["1010", amount, 0], ["4000", 0, tot["net_minor"]], ["2100", 0, tot["tax_minor"]]) if l[1] or l[2]]
         s.p.books._post_journal(m, "link_payment", lines, "lynkcheckout")
@@ -245,7 +245,7 @@ class CheckoutLinks:
         s._may(role, SEE); link, t = s._mine(m, link_id), _now(now); out = []
         for p in sorted((p for p in s.co.pays.values() if p["link"] == link["id"]), key=lambda p: -p["asked_at"]):
             o = s.orders.get(p["id"], {}); names = {g["ref"]: g["name"] for g in link["setup"].get("goods", ())}
-            out.append({"payment": p["id"], "amount": p["amount"], "currency": p["currency"], "state": p["state"], "at": p.get("answered_at", p["asked_at"]), "lines": [{"name": names[l["ref"]], "n": l["n"]} for l in o.get("lines", ())], "told": bool(o.get("told")), "terms": o.get("agreed"), "copy": o.get("copy"), "receive": o.get("receive"), "off": o.get("off", 0), "bill": o.get("bill")})
+            out.append({"payment": p["id"], "amount": p["amount"], "currency": p["currency"], "state": p["state"], "at": p.get("answered_at", p["asked_at"]), "lines": [{"name": names[l["ref"]], "n": l["n"]} for l in o.get("lines", ())], "told": bool(o.get("told")), "terms": o.get("agreed"), "copy": o.get("copy"), "receive": o.get("receive"), "off": o.get("off", 0), "bill": o.get("bill"), "no_bill": bool(o.get("no_bill"))})
         return out
 
     def told(s, m, by, role, payment_id, now=None):
