@@ -13,7 +13,7 @@ import type { Seal } from "../../src/dkim.js";
 export function far<T extends object>(open: () => T): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => { const o = open() as Record<string, (...x: unknown[]) => unknown>; return o[k as string]!(...a); } }) as Far<T>;
 }
-export interface HouseOptions { /** Calls an old mail service over a locked line. */ dial?: Dial; /** The web address people open, for the links in emails. */ site?: string; sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; /** The domains of the business's other services, whose alerts are sent on by their kind. */ alertsFrom?: string[]; /** The services an email can become work in. */ work?: World["work"]; /** The list of everybody who stopped the offers of the business, outside its mail. */ stops?: World["stops"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; /** How long the record of actions of a company is kept, by its plan. */ recordDays?: (company: string) => Promise<number | null>; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
+export interface HouseOptions { /** Where the daily reports about our names arrive. */ reports?: string; /** Calls an old mail service over a locked line. */ dial?: Dial; /** The web address people open, for the links in emails. */ site?: string; sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; /** The domains of the business's other services, whose alerts are sent on by their kind. */ alertsFrom?: string[]; /** The services an email can become work in. */ work?: World["work"]; /** The list of everybody who stopped the offers of the business, outside its mail. */ stops?: World["stops"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; /** How long the record of actions of a company is kept, by its plan. */ recordDays?: (company: string) => Promise<number | null>; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
 
 export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
@@ -24,6 +24,7 @@ export class House implements World {
   dial?: Dial;
   async work(company: string): Promise<WorkHouse | null> { return (await this.o.work?.(company)) ?? null; }
   get alertsFrom(): string[] { return this.o.alertsFrom ?? []; }
+  get reports(): string { return this.o.reports ?? ""; }
   get site(): string { return this.o.site ?? ""; }
   get registryHere(): Registry { return this.reg; }
   companyHere(id: string): Company { let c = this.companies.get(id); if (!c) { c = new Company(this.o.sql(`co/${id}/company`), id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c); } return c; }

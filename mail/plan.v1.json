@@ -159,7 +159,7 @@
   {"id": "trusted_person", "group": "What makes it one of a kind", "name": "Trusted person", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "to_build"},
   {"id": "simple_mode", "group": "What makes it one of a kind", "name": "Simple mode", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "open_health_page", "group": "What makes it one of a kind", "name": "Open health page", "for": "sold", "step": 1, "tiers": [true, true, true, true], "state": "to_build"},
-  {"id": "name_protection", "group": "What makes it one of a kind", "name": "Name protection", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "to_build"},
+  {"id": "name_protection", "group": "What makes it one of a kind", "name": "Name protection", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "lookalike_watch", "group": "What makes it one of a kind", "name": "Lookalike watch", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
   {"id": "everything_about_this_person", "group": "What makes it one of a kind", "name": "Everything about this person", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "write_together", "group": "What makes it one of a kind", "name": "Write together", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "to_build"},

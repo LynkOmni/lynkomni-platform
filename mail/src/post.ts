@@ -1,7 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
-import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
+import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
 import { linkTo } from "./place.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
@@ -39,6 +39,7 @@ export interface World {
   /** The domains of the business's other services, whose alerts may be sent on by their kind. None: every alert arrives where it was written to. */
   alertsFrom?: string[];
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
+  /** Where the big mail services send their daily reports about who writes in our names. */ reports?: string;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
   /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>;
   /** Tells the host that this mailbox has work to do now. */
@@ -74,15 +75,16 @@ export class PostRoom {
   async receive(m: Incoming): Promise<Reply> {
     if (m.raw.length > this.largest) return no(552, "too_large", "This email is too large. Please send the files as a link.");
     try {
-      const homes = new Map<string, { boxes: Map<string, { box: MailboxInfo; wroteTo: string; copy?: boolean }>; outside: Map<string, string> }>(); let found = false;
+      const homes = new Map<string, { boxes: Map<string, { box: MailboxInfo; wroteTo: string; copy?: boolean }>; outside: Map<string, string> }>(); let found = false, report = false;
       for (const to of new Set(m.to.map((x) => plain(x)).filter(Boolean))) {
+        if (this.w.reports && to === plain(this.w.reports)) { found = report = true; continue; }
         const c = await this.w.registry().companyOf(to); if (!c) continue;
         const r = await this.w.company(c).route(to); if (!r.found) continue; found = true;
         const h = homes.get(c) ?? { boxes: new Map(), outside: new Map() }; homes.set(c, h);
         for (const box of r.boxes) if (!h.boxes.has(box.id)) h.boxes.set(box.id, { box, wroteTo: to });
         for (const o of r.outside) h.outside.set(o, to);
       }
-      if (!found) return no(550, "unknown", "There is no such address here.");
+      if (!found) return no(550, "unknown", "There is no such address here."); if (report) await this.reported(m); if (report && !homes.size) return { ok: true, family: "", copies: 0 };
       const { parcel, hops, passed } = await toParcel(m.raw, m.from, m.proof, m.at);
       if (hops > MAX_HOPS) return no(554, "loop", "This email has gone round in a circle.");
       let copies = 0;
@@ -105,6 +107,18 @@ export class PostRoom {
       }
       return { ok: true, family: parcel.family, copies };
     } catch (e) { return no(451, "busy", `Please try again in a few minutes.${e instanceof MailError ? ` (${e.code})` : ""}`); }
+  }
+  /** A daily report about who sends in the name of one of our domains. It counts only from a service whose own name is proven, and only for a domain that is here. */
+  private async reported(m: Incoming): Promise<void> {
+    if (m.proof.dmarc !== "pass") return; const org = domainOf(m.from) || ""; for (const r of await reportsIn(m.raw)) {
+      const c = await this.w.registry().companyOf(`postmaster@${r.domain}`); if (!c || this.w.has && !await this.w.has(c, "name_protection")) continue; const co = this.w.company(c), got = await co.nameReport(org, r, m.at); if (!got.tell) continue;
+      for (const a of await co.admins()) for (const id of (await co.ownBoxes(a.person)).slice(0, 1)) await this.tell(c, id, `name:${r.domain}:${Math.floor(m.at / 86_400_000)}`, `Somebody sends emails as ${r.domain}`, `${got.tell} emails in the name of ${r.domain} came from senders you have not had before, and they could not prove that they belong to you. Open Company settings, Domains, ${r.domain}, Name protection. There you see who they are, and what to press so that other mail services refuse them.`, m.at);
+    }
+  }
+  /** A few words from the mail itself into somebody's own mailbox. The same key twice arrives once. */
+  private async tell(c: string, id: string, key: string, subject: string, text: string, now: number): Promise<void> {
+    const me = await this.w.company(c).mailbox(id), host = domainOf(me.address), raw = buildMail({ from: { name: "", address: `postmaster@${host}` }, to: [{ name: me.name, address: me.address }], subject, text, html: `<p>${escapeText(text)}</p>`, date: now, mid: `${key.replace(/[^a-z0-9.-]+/gi, ".")}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }), { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), k = this.w.keeper(c, me.branch), at = k.key(parcel.family);
+    await k.hold(at, id, now); await k.save(at, raw); const got = await this.w.mailbox(c, id).deliver({ ...parcel, raw: at }, { place: "inbox", wroteTo: me.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [me.address], now }); if (got.jobs) await this.w.wake(c, id);
   }
   private async vows(company: string): Promise<boolean> { return this.w.has ? this.w.has(company, "promises_kept") : true; }
   /** The marker first, then the email, then the mailbox: at every point in between, trying again puts it right. */

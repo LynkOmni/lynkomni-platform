@@ -34,7 +34,7 @@ export class Packed {
   }
 }
 /** Walks through the marks of an XML text: each opening, closing and the words between. Nothing outside the text is ever fetched and no names are filled in. */
-function walk(x: string, on: { open?: (name: string, attrs: string, empty: boolean) => void; shut?: (name: string) => void; words?: (s: string) => void }): void {
+export function walk(x: string, on: { open?: (name: string, attrs: string, empty: boolean) => void; shut?: (name: string) => void; words?: (s: string) => void }): void {
   const cut = (s: string, a: string, z: string, keep: (inside: string) => string): string => s.includes(a) ? s.split(a).map((p, i) => { if (!i) return p; const k = p.indexOf(z); return k < 0 ? "" : keep(p.slice(0, k)) + p.slice(k + z.length); }).join("") : s, y = cut(cut(x, "<!--", "-->", () => ""), "<![CDATA[", "]]>", escapeText);
   const r = /<(?:[?!][^<>]*>|\/([\w:.-]+)\s*>|([\w:.-]+)((?:\s[^<>]*)?)>)|([^<]+)/g; let m: RegExpExecArray | null;
   while ((m = r.exec(y))) { if (m[4] !== undefined) on.words?.(unescapeHtml(m[4])); else if (m[1]) on.shut?.(m[1]); else if (m[2]) { const a = m[3] ?? "", empty = a.endsWith("/"); on.open?.(m[2], a, empty); if (empty) on.shut?.(m[2]); } }

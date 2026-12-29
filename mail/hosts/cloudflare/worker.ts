@@ -88,7 +88,7 @@ const cloudPush: PushAsk = async (url, headers, body) => { const r = await fetch
 function world(env: Env, me?: { name: string; box: Mailbox }): World {
   const blobs = new CloudBlobs(env.MAIL);
   return {
-    dial: cloudDial, site: env.SITE ? homeOf(env.SITE) : "", alertsFrom: (env.ALERTS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean), registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
+    dial: cloudDial, site: env.SITE ? homeOf(env.SITE) : "", reports: env.HOME ? (JSON.parse(env.HOME) as Home).reports : "", alertsFrom: (env.ALERTS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean), registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
     desk: async (c) => { const d = sideOf(env.DESKS, c); return d ? new DeskLine({ ...d, now: Date.now, post: sidePost }) : null; },
