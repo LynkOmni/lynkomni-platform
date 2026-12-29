@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Azu/rIVtgXb95sa4NQSIfjCzZxvLeH88bPa5rEaWYAQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5nyWXQPMJiljdZi7kR3uHbSSUuU7/o0w/cER+YOhMSM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Ticket Checker</title>
 <meta name="description" content="Interactive emulator of the phone at the door with LynkBooking: sign in with your own PIN, scan a ticket or type its code, and see at once whether to let the guests in. A ticket lets in once, and it works with no internet.">
@@ -10776,12 +10776,13 @@ class BookHouse {
 }
 
 // ---- ts/src/lines.generated.js
-const LINES = { "version": 1, "agreed": "2026-12-25", "blueprint": "64.12.12", "rule": "Buses, coaches, trains and boats that run a line with stops, on LynkBooking. A seat is sold for a stretch between two stops, never twice on any part of it. The operator sets its own fares and rules, and each is shown before paying. Nothing is called booked before it is paid or agreed, a ticket opens a door once, and a person decides about people.", "roles": { "set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "crew": ["owner", "manager", "desk", "staff"], "decide": ["owner", "manager"] }, "seat_kinds": ["normal", "women", "wheelchair"], "states": { "order": ["held", "confirmed", "released"], "ticket": ["live", "boarded", "cancelled", "moved"] }, "ages": { "lap_under": 2, "child_under": 12, "senior_from": 65, "rule": "The operator may set other ages. A baby on a lap needs an adult of the same booking and takes no seat." }, "seat": { "rule": "Of the seats that are free for the whole stretch, the one with the least empty time around it is given, so long stretches stay free for long trips. Someone who asks for a place for a wheelchair gets one or a clear no." }, "women": { "kinds": ["law", "choice"], "release_min": 30, "rule": "A seat for women is never sold to a man. Where it is the operator's own choice, the ones still free open to everyone 30 minutes before leaving; where it is the law, never." }, "swap": { "order": ["needs", "with_children", "on_board", "booked_first"], "rule": "When a smaller bus comes, places are given in this order: people with a special need and those with them, people with children, people already on board, then whoever booked first. People of one booking stay together. Everyone else gets the next free trip at no cost, or all their money back, and what the operator's rule promises on top." }, "rush": { "accounts_per_device": 4, "human_ms": 800, "rule": "Everyone who came before the sale opened is put in an order drawn by lot that anyone can work out again; after that, first come, first served. Many accounts on one device, or answers faster than a person can give, wait for a person to look." }, "bags": { "kinds": ["bag", "big", "bicycle", "motorbike", "goods"], "steps": ["taken", "loaded", "moved", "unloaded", "given"], "rule": "What is free and what costs is the operator's own list. The weight on board is checked on every part of the way." }, "care": { "rule": "When a traveller dies, every message to them stops at once and for good, the part not travelled is paid back to whoever paid, and the luggage waits for the family." }, "ask": { "rule": "An office that asks about a passenger gets one record, only with its paper, only after a second person said yes, and the access is written down." }, "door": { "answers": ["ok", "used", "other_trip", "wrong_stop", "stopped", "not_valid"], "early_min": 60 }, "full": { "rule": "A price that follows how full a trip is moves only inside the operator's own least and most. Everyone who asks in the same second sees the same price, and a price shown stays for the ten minutes a place is kept." }, "rail": { "change_min": 8, "platform_help_min": 5, "keep_seat_stops": 1, "free_leader_per": 10, "stale_s": 600, "cabin_beds": 4, "delay": [{ "from_min": 60, "bp": 2500 }, { "from_min": 120, "bp": 5000 }], "night": { "from_hour": 19, "to_hour": 4 }, "rule": "A train that divides seats everyone in the part that goes to their stop. A late train moves whoever would miss the next one before they arrive. Money for a delay comes by itself and once. A place for a wheelchair is confirmed only with the ramp and the help at both ends. A pass counts one day for a night train that starts in the evening. The operator may be kinder than these figures, never less than its country's law." }, "boat": { "kinds": ["foot", "car", "truck", "bus", "motorbike", "bicycle", "animal", "danger"], "forbidden": [["danger", "animal"], ["danger", "bus"]], "danger_people_most": 25, "gate_step_cm": 50, "resident_hours": 48, "cars_per_buyer": 4, "infant_under": 2, "rule": "A sailing is sold only inside every limit at once: people, life jackets, deck length and weight. Goods that may not travel together are refused at booking. Places kept for residents open to everyone two days before. The ramp closes when the list and the people on board agree, or the captain decides and it is written down. The operator sets its own limits; LynkOmni never says that a crossing is safe." }, "crew": { "rule": "Hours at the wheel follow the operator's own limit, and a change that breaks it is refused." }, "gap": { "rule": "Seats counted, tickets checked and cash handed in are put side by side. A difference is shown for a person to look at and never called theft." }, "commission": { "transport_bps": 300, "own_customers_bps": 0 } };
+const LINES = { "version": 1, "agreed": "2026-12-25", "blueprint": "64.12.12", "rule": "Buses, coaches, trains and boats that run a line with stops, on LynkBooking. A seat is sold for a stretch between two stops, never twice on any part of it. The operator sets its own fares and rules, and each is shown before paying. Nothing is called booked before it is paid or agreed, a ticket opens a door once, and a person decides about people.", "roles": { "set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "crew": ["owner", "manager", "desk", "staff"], "decide": ["owner", "manager"] }, "seat_kinds": ["normal", "women", "wheelchair"], "states": { "order": ["held", "confirmed", "released"], "ticket": ["live", "boarded", "cancelled", "moved"] }, "ages": { "lap_under": 2, "child_under": 12, "senior_from": 65, "rule": "The operator may set other ages. A baby on a lap needs an adult of the same booking and takes no seat." }, "seat": { "rule": "Of the seats that are free for the whole stretch, the one with the least empty time around it is given, so long stretches stay free for long trips. Someone who asks for a place for a wheelchair gets one or a clear no." }, "women": { "kinds": ["law", "choice"], "release_min": 30, "rule": "A seat for women is never sold to a man. Where it is the operator's own choice, the ones still free open to everyone 30 minutes before leaving; where it is the law, never." }, "swap": { "order": ["needs", "with_children", "on_board", "booked_first"], "rule": "When a smaller bus comes, places are given in this order: people with a special need and those with them, people with children, people already on board, then whoever booked first. People of one booking stay together. Everyone else gets the next free trip at no cost, or all their money back, and what the operator's rule promises on top." }, "rush": { "accounts_per_device": 4, "human_ms": 800, "rule": "Everyone who came before the sale opened is put in an order drawn by lot that anyone can work out again; after that, first come, first served. Many accounts on one device, or answers faster than a person can give, wait for a person to look." }, "bags": { "kinds": ["bag", "big", "bicycle", "motorbike", "goods"], "steps": ["taken", "loaded", "moved", "unloaded", "given"], "rule": "What is free and what costs is the operator's own list. The weight on board is checked on every part of the way." }, "care": { "rule": "When a traveller dies, every message to them stops at once and for good, the part not travelled is paid back to whoever paid, and the luggage waits for the family." }, "ask": { "rule": "An office that asks about a passenger gets one record, only with its paper, only after a second person said yes, and the access is written down." }, "door": { "answers": ["ok", "used", "other_trip", "wrong_stop", "stopped", "not_valid"], "early_min": 60 }, "full": { "rule": "A price that follows how full a trip is moves only inside the operator's own least and most. Everyone who asks in the same second sees the same price, and a price shown stays for the ten minutes a place is kept." }, "rail": { "change_min": 8, "platform_help_min": 5, "keep_seat_stops": 1, "free_leader_per": 10, "stale_s": 600, "cabin_beds": 4, "delay": [{ "from_min": 60, "bp": 2500 }, { "from_min": 120, "bp": 5000 }], "night": { "from_hour": 19, "to_hour": 4 }, "rule": "A train that divides seats everyone in the part that goes to their stop. A late train moves whoever would miss the next one before they arrive. Money for a delay comes by itself and once. A place for a wheelchair is confirmed only with the ramp and the help at both ends. A pass counts one day for a night train that starts in the evening. The operator may be kinder than these figures, never less than its country's law." }, "boat": { "kinds": ["foot", "car", "truck", "bus", "motorbike", "bicycle", "animal", "danger"], "forbidden": [["danger", "animal"], ["danger", "bus"]], "danger_people_most": 25, "gate_step_cm": 50, "resident_hours": 48, "cars_per_buyer": 4, "infant_under": 2, "deck": { "car": { "kg": 2500, "least_cm": 300, "most_cm": 1100 }, "truck": { "kg": 30000, "least_cm": 600, "most_cm": 2100 }, "motorbike": { "kg": 300, "least_cm": 100, "most_cm": 100 } }, "rule": "A sailing is sold only inside every limit at once: people, life jackets, deck length and weight. Goods that may not travel together are refused at booking. Places kept for residents open to everyone two days before. The ramp closes when the list and the people on board agree, or the captain decides and it is written down. The operator sets its own limits; LynkOmni never says that a crossing is safe." }, "crew": { "rule": "Hours at the wheel follow the operator's own limit, and a change that breaks it is refused." }, "gap": { "rule": "Seats counted, tickets checked and cash handed in are put side by side. A difference is shown for a person to look at and never called theft." }, "commission": { "transport_bps": 300, "own_customers_bps": 0 } };
 
 // ---- ts/src/linelive.js
 
 
 
+const LN_ADDS = ["car", "bed", "meal"]; // what comes with a ticket, goes along with it and is paid back with it
 const lnNo = (why, x) => ({ ok: false, why, ...(x ?? {}) }), lnWhole = (n, least = 0) => Number.isSafeInteger(n) && n >= least;
 function lnShares(amount, bps) { let n = BigInt(amount), d = 1n; for (const b of bps) {
     n *= BigInt(b);
@@ -11081,7 +11082,9 @@ class LiveLine {
             return lnNo("not_allowed");
         if (by === "customer" && this.now() >= this.at(t.trip, t.from, true))
             return lnNo("past");
-        t.fee = by === "operator" || (o.free_until !== null && this.now() <= o.free_until) ? 0 : bkShare(t.price, o.late_bp);
+        t.fee = by === "operator" || (o.free_until !== null && this.now() <= o.free_until) ? 0 : bkShare(t.price, o.late_bp) + LN_ADDS.reduce((n, k) => n + (t[k] ? bkShare(t[k].price, o.late_bp) : 0), 0);
+        for (const k of LN_ADDS)
+            this.addOff(t, k);
         this.rise(t);
         t.state = "cancelled";
         this.stop(t);
@@ -11123,7 +11126,8 @@ class LiveLine {
         this.add(n);
         this.orders.get(t.order).tickets.push(id);
         this.note("moved", ticket, by);
-        return { ok: true, id, code: this.newCode(n) };
+        const off = this.noRoom(n);
+        return { ok: true, id, code: this.newCode(n), ...off };
     }
     onTop(ticket) { const t = this.tickets.get(ticket); return bkShare(t.worth || t.price, this.route(this.trips.get(t.trip)).rules.moved_bp); }
     swap(trip, vehicle, by, from = 0) {
@@ -11165,8 +11169,55 @@ class LiveLine {
                 out.push(...l);
             }
         }
+        const cars = all.filter((x) => x.car && kept.includes(x.id)), had = new Map(cars.map((x) => [x.id, x.car])), off = [];
+        for (const x of cars)
+            x.car = null;
+        for (const x of cars) {
+            x.car = had.get(x.id);
+            if (this.carWhy(trip, x.from, x.to, x.car.kind, x.car.cm, x.id) !== null) {
+                this.addOff(x, "car");
+                off.push(x.id);
+            }
+        }
+        const slept = new Map(), less = [];
+        for (const x of all)
+            if (x.bed && kept.includes(x.id))
+                slept.set(x.order, [...(slept.get(x.order) ?? []), x]);
+        const bed = new Map([...slept].map(([i, l]) => [i, l[0].bed]));
+        for (const l of slept.values())
+            for (const x of l)
+                x.bed = null;
+        for (const [i, l] of [...slept].sort((a, b) => this.orders.get(a[0]).made - this.orders.get(b[0]).made || Number(a[0].slice(2)) - Number(b[0].slice(2)))) {
+            for (const x of l)
+                x.bed = { ...bed.get(i) };
+            if (!this.bedsFit(trip))
+                for (const x of l) {
+                    this.addOff(x, "bed");
+                    less.push(x.id);
+                }
+        }
+        const waits = new Map();
+        for (const x of this.by_trip.get(trip) ?? [])
+            if (x.to > from && this.orders.get(x.order).state === "held")
+                waits.set(x.order, [...(waits.get(x.order) ?? []), x]);
+        for (const [id, l] of waits) {
+            let fits = true;
+            for (const x of l) {
+                if (!x.seat)
+                    continue;
+                const a = Math.max(from, x.from), same = v.seats.find((s) => s.no === x.seat && this.seatNo(t, s, x) === null && this.seatFree(trip, s.no, a, x.to)), seat = same ?? this.free(trip, a, x.to, x)[0];
+                if (!seat) {
+                    fits = false;
+                    break;
+                }
+                x.seat = seat.no;
+                this.sit(x);
+            }
+            if (!fits || l.some((x) => x.car && this.carWhy(trip, x.from, x.to, x.car.kind, x.car.cm, x.id)) || (l.some((x) => x.bed) && !this.bedsFit(trip)))
+                this.letGo(id);
+        }
         this.note("vehicle", trip, by);
-        return { ok: true, kept, left: out.map((x) => ({ ticket: x.id, next: this.next(x, this.due_at(x), true, out.filter((y) => y.order === x.order).length)[0]?.trip ?? null, on_top: this.onTop(x.id) })) };
+        return { ok: true, ...(off.length ? { cars: off } : {}), ...(less.length ? { less } : {}), kept, left: out.map((x) => ({ ticket: x.id, next: this.next(x, this.due_at(x), true, out.filter((y) => y.order === x.order).length)[0]?.trip ?? null, on_top: this.onTop(x.id) })) };
     }
     leftOut(ticket, how, by) {
         const t = this.tickets.get(ticket);
@@ -11192,6 +11243,8 @@ class LiveLine {
         this.tickets.clear();
         this.orders = map(x.orders);
         this.passes = map(x.passes ?? []);
+        this.decks = new Map(Object.entries(x.decks ?? {}));
+        this.sleep = new Map(Object.entries(x.beds ?? {}));
         for (const m of [this.on, this.keys, this.codes, this.by_trip, this.by_customer, this.seen_full])
             m.clear();
         this.held.clear();
@@ -11271,7 +11324,8 @@ class LiveLine {
         if (now < was && was)
             t.price = Math.floor((t.price * now) / was);
         this.sit(t);
-        return { ok: true, id: ticket, owed_back: this.settle(o) };
+        const off = this.noRoom(t);
+        return { ok: true, id: ticket, owed_back: this.settle(o), ...off };
     }
     cancelTrip(trip, by) { const t = this.trips.get(trip); if (!this.may(by, "decide"))
         return lnNo("not_allowed"); if (!t || t.state !== "planned")
@@ -11291,7 +11345,7 @@ class LiveLine {
             }
             for (const x of l) {
                 const r = this.moveTo(x.id, n, by);
-                placed.push({ ticket: x.id, to: n.trip, code: r.code });
+                placed.push({ ticket: x.id, to: n.trip, code: r.code, ...(r.car_off ? { car_off: true } : {}), ...(r.less ? { less: true } : {}) });
             }
         }
         return { placed, waiting };
@@ -11364,6 +11418,108 @@ class LiveLine {
         }
         return out;
     }
+    decks = new Map();
+    setDeck(vehicle, cm, kg, by) { const v = this.vehicles.get(vehicle); if (!this.may(by, "set_up"))
+        return lnNo("not_allowed"); if (!v)
+        return lnNo("no_route"); if (!lnWhole(cm) || !lnWhole(kg))
+        return lnNo("not_whole"); for (const t of this.trips.values())
+        if (t.vehicle === vehicle && t.state === "planned" && this.end(t) > this.now()) {
+            const u = this.deck(t.id, 0, this.route(t).stops.length - 1);
+            if (u.cm > cm || u.kg > kg)
+                return lnNo("lose", { who: t.id });
+        } v.deck = cm ? { cm, kg } : null; return { ok: true }; }
+    setCars(route, prices, by) { const r = this.routes.get(route); if (!this.may(by, "set_up"))
+        return lnNo("not_allowed"); if (!r)
+        return lnNo("no_route"); if (Object.keys(prices).some((k) => !(k in LINES.boat.deck)) || !Object.values(prices).every((n) => lnWhole(n, 1)))
+        return lnNo("not_whole"); r.rules = { ...r.rules, cars: Object.keys(prices).length ? { ...prices } : null }; return { ok: true }; }
+    here(t) { return !t.seat || this.onSeat(t.trip, t.seat).includes(t); }
+    onDeck(t) { return !!t.car && this.live(t) && this.here(t); }
+    deck(trip, from, to, but = "") { const l = [...(this.by_trip.get(trip) ?? []).filter((t) => t.id !== but && this.onDeck(t) && this.orders.get(t.order).state !== "released").map((t) => ({ from: t.from, to: t.to, cm: t.car.cm, kg: t.car.kg })), ...(this.decks.get(trip) ?? [])], u = { cm: 0, kg: 0 }; for (let i = from; i < to; i++)
+        for (const k of ["cm", "kg"])
+            u[k] = Math.max(u[k], l.reduce((n, x) => n + (x.from <= i && x.to > i ? x[k] : 0), 0)); return u; }
+    carPrice(route, kind, cm) { const n = this.routes.get(route).rules.cars?.[kind]; return n === undefined ? null : kind === "motorbike" ? n : n * Math.ceil(cm / 50); }
+    carWhy(trip, from, to, kind, cm, but = "") { const k = LINES.boat.deck[kind], x = this.trips.get(trip); if (!k || this.carPrice(x.route, kind, 100) === null)
+        return "not_taken"; if (!lnWhole(cm, 1))
+        return "not_whole"; if (cm < k.least_cm || cm > k.most_cm)
+        return "length"; const d = this.vehicles.get(x.vehicle).deck ?? { cm: 0, kg: 0 }, u = this.deck(trip, from, to, but); return u.cm + cm > d.cm || u.kg + k.kg > d.kg ? "deck" : null; }
+    putCar(ticket, kind, cm, by) { const t = this.tickets.get(ticket), o = t && this.orders.get(t.order); if (!t || !o || !this.live(t) || !t.seat || t.car || o.state === "released")
+        return lnNo("state"); if (!this.may(by, "crew") && by !== t.who)
+        return lnNo("not_allowed"); const why = this.carWhy(t.trip, t.from, t.to, kind, cm); if (why)
+        return lnNo(why); const price = this.carPrice(this.trips.get(t.trip).route, kind, cm); t.car = { kind, cm, kg: LINES.boat.deck[kind].kg, price }; o.extra += price; if (o.state === "held")
+        o.total += price; this.settle(o); return { ok: true, price }; }
+    measure(ticket, cm, by) { const t = this.tickets.get(ticket); if (!this.may(by, "crew"))
+        return lnNo("not_allowed"); if (!t?.car || !this.live(t))
+        return lnNo("state"); const why = this.carWhy(t.trip, t.from, t.to, t.car.kind, cm, ticket); if (why)
+        return lnNo(why); const o = this.orders.get(t.order), price = this.carPrice(this.trips.get(t.trip).route, t.car.kind, cm), more = price - t.car.price; o.extra += more; t.car = { ...t.car, cm, price }; this.settle(o); return { ok: true, price, more }; }
+    addOff(t, k) { const x = t[k]; if (!x)
+        return; const o = this.orders.get(t.order); o.extra -= x.price; t[k] = null; this.settle(o); }
+    noRoom(t) { const out = {}, R = this.route(this.trips.get(t.trip)).rules; if (t.car && this.carWhy(t.trip, t.from, t.to, t.car.kind, t.car.cm, t.id) !== null) {
+        this.addOff(t, "car");
+        out.car_off = true;
+    } if (t.bed && (!R.bed || !this.bedsFit(t.trip))) {
+        this.addOff(t, "bed");
+        out.less = true;
+    } if (t.meal && !R.meal) {
+        this.addOff(t, "meal");
+        out.less = true;
+    } return out; }
+    /** Who sleeps on a train beside the bookings this page knows: only how many and how. */ sleep = new Map();
+    static cabins(parties, cabins, beds = LINES.rail.cabin_beds) {
+        const out = [], without = [];
+        for (const kind of ["family", "women", "any"])
+            for (const p of parties.filter((x) => x.kind === kind).sort((a, b) => b.n - a.n)) {
+                if (p.n > beds) {
+                    without.push(p.ref);
+                    continue;
+                }
+                const c = kind === "family" ? undefined : out.filter((x) => x.kind === kind && x.n + p.n <= beds).sort((a, b) => b.n - a.n)[0];
+                if (c) {
+                    c.who.push(p.ref);
+                    c.n += p.n;
+                }
+                else if (out.length < cabins)
+                    out.push({ kind, who: [p.ref], n: p.n });
+                else
+                    without.push(p.ref);
+            }
+        return { ok: !without.length, cabins: out, without, empty: out.reduce((n, c) => n + beds - c.n, 0) };
+    }
+    parties(trip) { const m = new Map(); for (const t of this.by_trip.get(trip) ?? [])
+        if (t.bed && this.live(t) && this.here(t) && this.orders.get(t.order).state !== "released") {
+            const p = m.get(t.order);
+            if (p)
+                p.n++;
+            else
+                m.set(t.order, { ref: t.order, kind: t.bed.kind, n: 1 });
+        } return [...m.values(), ...(this.sleep.get(trip) ?? [])]; }
+    bedsFit(trip, more = []) { return LiveLine.cabins([...this.parties(trip), ...more], this.vehicles.get(this.trips.get(trip).vehicle).cabins ?? 0).ok; }
+    setCabins(vehicle, n, by) { const v = this.vehicles.get(vehicle); if (!this.may(by, "set_up"))
+        return lnNo("not_allowed"); if (!v)
+        return lnNo("no_route"); if (!lnWhole(n) || n > 200)
+        return lnNo("not_whole"); for (const t of this.trips.values())
+        if (t.vehicle === vehicle && t.state === "planned" && this.end(t) > this.now() && !LiveLine.cabins(this.parties(t.id), n).ok)
+            return lnNo("lose", { who: t.id }); v.cabins = n; return { ok: true }; }
+    setNight(route, bed, meal, by) { const r = this.routes.get(route); if (!this.may(by, "set_up"))
+        return lnNo("not_allowed"); if (!r)
+        return lnNo("no_route"); if (!lnWhole(bed) || !lnWhole(meal))
+        return lnNo("not_whole"); r.rules = { ...r.rules, bed: bed || null, meal: meal || null }; return { ok: true }; }
+    bedWhy(trip, kind, n) { if (!["family", "women", "any"].includes(kind) || !this.route(this.trips.get(trip)).rules.bed)
+        return "not_taken"; return this.bedsFit(trip, [{ ref: "", kind: kind, n }]) ? null : "beds"; }
+    putBed(order, kind, by) { const o = this.orders.get(order), l = (o?.tickets ?? []).map((k) => this.tickets.get(k)).filter((t) => this.live(t) && t.seat); if (!o || !l.length || o.state === "released" || l.some((t) => t.bed))
+        return lnNo("state"); if (!this.may(by, "crew") && by !== o.customer)
+        return lnNo("not_allowed"); const why = this.bedWhy(l[0].trip, kind, l.length); if (why)
+        return lnNo(why); const price = this.route(this.trips.get(l[0].trip)).rules.bed; for (const t of l)
+        t.bed = { kind, price }; return this.addOn(o, price * l.length); }
+    putMeal(order, by) { const o = this.orders.get(order), l = (o?.tickets ?? []).map((k) => this.tickets.get(k)).filter((t) => t.state === "live" && t.seat && !t.meal); if (!o || !l.length || o.state === "released" || this.now() >= this.at(l[0].trip, l[0].from, true))
+        return lnNo("state"); if (!this.may(by, "crew") && by !== o.customer)
+        return lnNo("not_allowed"); const price = this.route(this.trips.get(l[0].trip)).rules.meal; if (!price)
+        return lnNo("not_taken"); for (const t of l)
+        t.meal = { price }; return this.addOn(o, price * l.length); }
+    addOn(o, n) { o.extra += n; if (o.state === "held")
+        o.total += n; this.settle(o); return { ok: true, price: n }; }
+    noMeal(trip, by) { if (!this.may(by, "desk"))
+        return lnNo("not_allowed"); const l = (this.by_trip.get(trip) ?? []).filter((t) => t.meal && this.live(t)); for (const t of l)
+        this.addOff(t, "meal"); return { ok: true, back: l.map((t) => t.id) }; }
     sellPass(holder, trips, price, by) { if (!this.may(by, "desk"))
         return lnNo("not_allowed"); if (!lnWhole(trips, 1) || !lnWhole(price))
         return lnNo("not_whole"); const id = this.id("pa"); this.passes.set(id, { id, holder, trips, left: trips, price, uses: [], over: [] }); return { ok: true, id }; }
