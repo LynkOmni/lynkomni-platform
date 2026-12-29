@@ -35,7 +35,8 @@ css = css.replace(/@font-face\s*\{[^}]*url\(data:font[^}]*\}\s*/g, "");
 if (css.includes("data:font")) throw new Error("a font is still inside the page");
 const early = "#screen:not([data-columns])", narrow = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(?:^|\})\s*((?:[^{}@]*\[data-columns="1"\][^{}]*))\{([^{}]*)\}/gm)].map((x) => `${x[1].trim().replaceAll('[data-columns="1"]', early)} { ${x[2].trim()} }`);
 if (narrow.length < 20) throw new Error("the narrow layout was not found");
-const style = put("site", "css", `${faces}\n${css}\n/* before the app starts, or without scripts */\n@media (max-width: 759px) {\n${narrow.join("\n")}\n}\n@media (prefers-color-scheme: dark) and (scripting: enabled) { html { background: #09090B; } ${early} { visibility: hidden; } }\n`.replace("#09090B", /\.dark \{[^}]*--bg-base:\s*(#[0-9A-Fa-f]{6})/.exec(read("design", "generated", "tokens.css"))[1]));
+// people read the comments in web/shell; the phone does not download them
+const style = put("site", "css", `${faces}\n${css}\n/* before the app starts, or without scripts */\n@media (max-width: 759px) {\n${narrow.join("\n")}\n}\n@media (prefers-color-scheme: dark) and (scripting: enabled) { html { background: #09090B; } ${early} { visibility: hidden; } }\n`.replace("#09090B", /\.dark \{[^}]*--bg-base:\s*(#[0-9A-Fa-f]{6})/.exec(read("design", "generated", "tokens.css"))[1]).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n"));
 const plain = put("plain", "css", `.ws-globe, .ws-menubtn, #screen [data-act], .ws-page button { display: none !important; } #screen .ws-nav { display: flex !important; flex-wrap: wrap; }\n`);
 
 // the app: every script of the page in one file, with the parts of the review page it still expects kept out of sight

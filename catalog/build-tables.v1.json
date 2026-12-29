@@ -3208,7 +3208,7 @@
      "sections": [
       "7"
      ],
-     "part": "shop.lynkomni.com: LynkMarket at /, /explore with categories and local pages in search only from 5 live listings, one item as /(username)/(list)/(readable-name)-(id) with names in any script turned into plain Latin letters (at most 60 characters, the id decides), the seller's language folders only for translated pages, the seller's own domain as the main address, the product feed the seller switches on, AI readers switchable per Storefront, a deleted Storefront answering gone; the account site's own areas. The app shell: the business in the address (app.lynkomni.com/(business-handle)/...) with service words reserved as usernames, a changed handle redirecting forever for its owner, and the external mirror /(handle)/external/... for every mirrored path",
+     "part": "shop.lynkomni.com: LynkMarket at /, /explore with categories and local pages in search only from 5 live listings, one item as /(username)/(list)/(readable-name)-(id) with names in any script turned into plain Latin letters (at most 60 characters, the id decides), the seller's language folders only for translated pages, the seller's own domain as the main address, the product feed the seller switches on, AI readers switchable per Storefront, a deleted Storefront answering gone; the account site's own areas. The app shell: the business in the address (app.lynkomni.com/(business-handle)/...) with service words reserved as usernames, a changed handle redirecting forever for its owner, and the external mirror /(handle)/e/... for every mirrored path",
      "done": {},
      "progress": {}
     },

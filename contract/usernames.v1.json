@@ -8,7 +8,7 @@
  "reserved_words": [
   "lynkomni", "cruxomni", "lynk", "lynksuite", "suite", "lynkops", "ops", "lynkid", "lynkoid", "lynkcart", "cart", "lynkcheck", "check", "checks", "verify",
   "lynktrace", "lynkgps", "lynksentry", "tracking", "gps", "custody", "sentry", "protection", "lynkmotion", "motion",
-  "admin", "administrator", "support", "security", "pay", "help", "official", "tables", "track", "reviews", "orders", "academy", "external", "explore", "storefront",
+  "admin", "administrator", "support", "security", "pay", "help", "official", "tables", "track", "reviews", "orders", "academy", "external", "ext", "explore", "storefront",
   "staff", "billing", "legal", "privacy", "safety", "abuse", "api", "app", "apps", "shop", "shops", "account", "accounts", "status",
   "login", "signin", "signup", "register", "recover", "root", "system", "www", "mail", "news", "partners", "partner", "hub", "doc", "docs",
   "sdk", "exchange", "booking", "bookings", "essential", "essentials", "developer", "developers", "enterprise", "agents", "agent",

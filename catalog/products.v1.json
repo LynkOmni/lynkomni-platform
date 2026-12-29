@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "One product catalog (review P1, 2026-11-07). Billing, footer, website menus, app launcher and visuals must agree with it; tests/test_catalog.py checks. Every product has two sides (BIZZ & DEVICE, 2026-11-09): internal (the workspace, its app place) and external (the Storefront, /external + the place, or a stated reason); tests/test_catalog.py checks both. Internal payment engines (owner 2026-11-29): LynkMPay, LynkCart and LynkRecover are listed under engines, never products: no product page, no footer or menu place, no price; their features follow the account's highest plan, and the public page about getting paid is /payments.",
+ "note": "One product catalog (review P1, 2026-11-07). Billing, footer, website menus, app launcher and visuals must agree with it; tests/test_catalog.py checks. Every product has two sides (BIZZ & DEVICE, 2026-11-09): internal (the workspace, its app place) and external (the Storefront, /e + the place, or a stated reason); tests/test_catalog.py checks both. Internal payment engines (owner 2026-11-29): LynkMPay, LynkCart and LynkRecover are listed under engines, never products: no product page, no footer or menu place, no price; their features follow the account's highest plan, and the public page about getting paid is /payments.",
  "products": [
   {
    "family": "lynkpos",
@@ -11,7 +11,7 @@
    "footer_id": "pos",
    "sides": {
     "internal": "app.lynkomni.com/pos",
-    "external": "app.lynkomni.com/external/pos",
+    "external": "app.lynkomni.com/e/pos",
     "external_section": 3
    }
   },
@@ -24,7 +24,7 @@
    "footer_id": "vcard",
    "sides": {
     "internal": "app.lynkomni.com/cards",
-    "external": "app.lynkomni.com/external/cards",
+    "external": "app.lynkomni.com/e/cards",
     "external_section": 3
    }
   },
@@ -37,7 +37,7 @@
    "footer_id": "acc",
    "sides": {
     "internal": "app.lynkomni.com/accounting",
-    "external": "app.lynkomni.com/external/accounting",
+    "external": "app.lynkomni.com/e/accounting",
     "external_section": 4
    }
   },
@@ -50,7 +50,7 @@
    "footer_id": "inv",
    "sides": {
     "internal": "app.lynkomni.com/invoicing",
-    "external": "app.lynkomni.com/external/invoicing",
+    "external": "app.lynkomni.com/e/invoicing",
     "external_section": 4
    }
   },
@@ -63,7 +63,7 @@
    "footer_id": "crm",
    "sides": {
     "internal": "app.lynkomni.com/crm",
-    "external": "app.lynkomni.com/external/crm",
+    "external": "app.lynkomni.com/e/crm",
     "external_section": 4
    }
   },
@@ -76,7 +76,7 @@
    "footer_id": "stock",
    "sides": {
     "internal": "app.lynkomni.com/stock",
-    "external": "app.lynkomni.com/external/stock/marketplace",
+    "external": "app.lynkomni.com/e/stock/marketplace",
     "external_section": 3
    }
   },
@@ -89,7 +89,7 @@
    "footer_id": "stat",
    "sides": {
     "internal": "app.lynkomni.com/analytics",
-    "external": "app.lynkomni.com/external/analytics",
+    "external": "app.lynkomni.com/e/analytics",
     "external_section": 4
    }
   },
@@ -102,7 +102,7 @@
    "footer_id": "rewards",
    "sides": {
     "internal": "app.lynkomni.com/loyalty",
-    "external": "app.lynkomni.com/external/loyalty",
+    "external": "app.lynkomni.com/e/loyalty",
     "external_section": 3
    }
   },
@@ -115,7 +115,7 @@
    "footer_id": "chat",
    "sides": {
     "internal": "app.lynkomni.com/chat",
-    "external": "app.lynkomni.com/external/chat",
+    "external": "app.lynkomni.com/e/chat",
     "external_section": 3
    }
   },
@@ -128,7 +128,7 @@
    "footer_id": "supportdesk",
    "sides": {
     "internal": "app.lynkomni.com/support-desk",
-    "external": "app.lynkomni.com/external/support-desk",
+    "external": "app.lynkomni.com/e/support-desk",
     "external_section": 6
    }
   },
@@ -141,7 +141,7 @@
    "footer_id": "grow",
    "sides": {
     "internal": "app.lynkomni.com/marketing",
-    "external": "app.lynkomni.com/external/marketing",
+    "external": "app.lynkomni.com/e/marketing",
     "external_section": 3
    }
   },
@@ -154,7 +154,7 @@
    "footer_id": "assist",
    "sides": {
     "internal": "app.lynkomni.com/assistant",
-    "external": "app.lynkomni.com/external/assistant",
+    "external": "app.lynkomni.com/e/assistant",
     "external_section": 3
    }
   },
@@ -167,7 +167,7 @@
    "footer_id": "motion",
    "sides": {
     "internal": "app.lynkomni.com/motion/land",
-    "external": "app.lynkomni.com/external/motion",
+    "external": "app.lynkomni.com/e/motion",
     "external_section": "7B"
    }
   },
@@ -180,7 +180,7 @@
    "footer_id": "motion",
    "sides": {
     "internal": "app.lynkomni.com/motion/sea",
-    "external": "app.lynkomni.com/external/motion",
+    "external": "app.lynkomni.com/e/motion",
     "external_section": "7B"
    }
   },
@@ -193,7 +193,7 @@
    "footer_id": "motion",
    "sides": {
     "internal": "app.lynkomni.com/motion/air",
-    "external": "app.lynkomni.com/external/motion",
+    "external": "app.lynkomni.com/e/motion",
     "external_section": "7B"
    }
   },
@@ -206,7 +206,7 @@
    "footer_id": "map",
    "sides": {
     "internal": "app.lynkomni.com/map",
-    "external": "app.lynkomni.com/external/map",
+    "external": "app.lynkomni.com/e/map",
     "external_section": 7
    }
   },
@@ -219,7 +219,7 @@
    "footer_id": "trace",
    "sides": {
     "internal": "app.lynkomni.com/tracking",
-    "external": "app.lynkomni.com/external/tracking",
+    "external": "app.lynkomni.com/e/tracking",
     "external_section": 7
    }
   },
@@ -232,7 +232,7 @@
    "footer_id": "guard",
    "sides": {
     "internal": "app.lynkomni.com/guard",
-    "external": "app.lynkomni.com/external/guard",
+    "external": "app.lynkomni.com/e/guard",
     "external_section": "7B"
    }
   },
@@ -245,7 +245,7 @@
    "footer_id": "sentry",
    "sides": {
     "internal": "app.lynkomni.com/protection",
-    "external": "app.lynkomni.com/external/protection",
+    "external": "app.lynkomni.com/e/protection",
     "external_section": "7B"
    }
   },
@@ -258,7 +258,7 @@
    "footer_id": "cctv",
    "sides": {
     "internal": "app.lynkomni.com/cctv",
-    "external": "app.lynkomni.com/external/cctv",
+    "external": "app.lynkomni.com/e/cctv",
     "external_section": 9
    }
   },
@@ -271,7 +271,7 @@
    "footer_id": "gate",
    "sides": {
     "internal": "app.lynkomni.com/gate",
-    "external": "app.lynkomni.com/external/gate",
+    "external": "app.lynkomni.com/e/gate",
     "external_section": 9
    }
   },
@@ -284,9 +284,9 @@
    "footer_id": "dev",
    "sides": {
     "internal": "app.lynkomni.com/developers",
-    "external": "app.lynkomni.com/external/developers",
+    "external": "app.lynkomni.com/e/developers",
     "external_section": 11,
-    "external_reason": "Developers sell apps from app.lynkomni.com/external/developers with the same /external rule, built in section 11."
+    "external_reason": "Developers sell apps from app.lynkomni.com/e/developers with the same /e rule, built in section 11."
    }
   },
   {
@@ -298,7 +298,7 @@
    "footer_id": "booking",
    "sides": {
     "internal": "app.lynkomni.com/booking",
-    "external": "app.lynkomni.com/external/services",
+    "external": "app.lynkomni.com/e/services",
     "external_section": 8
    }
   },
@@ -325,7 +325,7 @@
    "footer_id": "attend",
    "sides": {
     "internal": "app.lynkomni.com/attendance",
-    "external": "app.lynkomni.com/external/attendance",
+    "external": "app.lynkomni.com/e/attendance",
     "external_section": 7
    }
   },
@@ -338,7 +338,7 @@
    "footer_id": "queue",
    "sides": {
     "internal": "app.lynkomni.com/queue",
-    "external": "app.lynkomni.com/external/queue",
+    "external": "app.lynkomni.com/e/queue",
     "external_section": 7
    }
   },
@@ -351,7 +351,7 @@
    "footer_id": "survey",
    "sides": {
     "internal": "app.lynkomni.com/survey",
-    "external": "app.lynkomni.com/external/survey",
+    "external": "app.lynkomni.com/e/survey",
     "external_section": 7
    }
   },
@@ -364,7 +364,7 @@
    "footer_id": "exchange",
    "sides": {
     "internal": "app.lynkomni.com/exchange",
-    "external": "app.lynkomni.com/external/exchange",
+    "external": "app.lynkomni.com/e/exchange",
     "external_section": 10
    }
   },
@@ -377,7 +377,7 @@
    "footer_id": "bet",
    "sides": {
     "internal": "app.lynkomni.com/betting",
-    "external": "app.lynkomni.com/external/betting",
+    "external": "app.lynkomni.com/e/betting",
     "external_section": 9
    }
   },
@@ -390,7 +390,7 @@
    "footer_id": "vote",
    "sides": {
     "internal": "app.lynkomni.com/voting",
-    "external": "app.lynkomni.com/external/voting",
+    "external": "app.lynkomni.com/e/voting",
     "external_section": 14
    }
   },
@@ -403,7 +403,7 @@
    "footer_id": "check",
    "sides": {
     "internal": "app.lynkomni.com/check",
-    "external": "app.lynkomni.com/external/check",
+    "external": "app.lynkomni.com/e/check",
     "external_section": 7
    }
   },
@@ -416,7 +416,7 @@
    "footer_id": "hr",
    "sides": {
     "internal": "app.lynkomni.com/hr",
-    "external": "app.lynkomni.com/external/hr",
+    "external": "app.lynkomni.com/e/hr",
     "external_section": "4B"
    }
   },
@@ -429,7 +429,7 @@
    "footer_id": "project",
    "sides": {
     "internal": "app.lynkomni.com/project",
-    "external": "app.lynkomni.com/external/project",
+    "external": "app.lynkomni.com/e/project",
     "external_section": "4B"
    }
   },
@@ -442,7 +442,7 @@
    "footer_id": "school",
    "sides": {
     "internal": "app.lynkomni.com/school",
-    "external": "app.lynkomni.com/external/school",
+    "external": "app.lynkomni.com/e/school",
     "external_section": "9B"
    }
   },
@@ -455,7 +455,7 @@
    "footer_id": "academy",
    "sides": {
     "internal": "app.lynkomni.com/academy",
-    "external": "app.lynkomni.com/external/academy",
+    "external": "app.lynkomni.com/e/academy",
     "external_section": 7
    }
   },
@@ -468,7 +468,7 @@
    "footer_id": "property",
    "sides": {
     "internal": "app.lynkomni.com/property",
-    "external": "app.lynkomni.com/external/property",
+    "external": "app.lynkomni.com/e/property",
     "external_section": "9B"
    }
   },
@@ -481,7 +481,7 @@
    "footer_id": "files",
    "sides": {
     "internal": "app.lynkomni.com/files",
-    "external": "app.lynkomni.com/external/files",
+    "external": "app.lynkomni.com/e/files",
     "external_section": "4B"
    }
   },
@@ -494,7 +494,7 @@
    "footer_id": "jobs",
    "sides": {
     "internal": "app.lynkomni.com/jobs",
-    "external": "app.lynkomni.com/external/jobs",
+    "external": "app.lynkomni.com/e/jobs",
     "external_section": "8B"
    }
   }
@@ -506,7 +506,7 @@
    "illustration": "product-mpay",
    "sides": {
     "internal": "app.lynkomni.com/business/money",
-    "external": "app.lynkomni.com/external/business/money",
+    "external": "app.lynkomni.com/e/business/money",
     "external_section": 3
    }
   },
@@ -516,7 +516,7 @@
    "illustration": "product-checkout",
    "sides": {
     "internal": "app.lynkomni.com/business/pay-links",
-    "external": "app.lynkomni.com/external/business/pay-links",
+    "external": "app.lynkomni.com/e/business/pay-links",
     "external_section": 3
    }
   },
@@ -526,7 +526,7 @@
    "illustration": "product-recover",
    "sides": {
     "internal": "app.lynkomni.com/business/recovery",
-    "external": "app.lynkomni.com/external/business/recovery",
+    "external": "app.lynkomni.com/e/business/recovery",
     "external_section": 3
    }
   }
