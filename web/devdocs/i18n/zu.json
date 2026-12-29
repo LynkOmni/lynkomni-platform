@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Wonke amakhasi efayeleni elilodwa, elamathuluzi e-AI",
   "dc_answer": "Impendulo",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Izinguquko eziningi kakhulu zilinde uyebo wakho. Phendula lezo kuqala.",
   "dc_x_app_stopped": "Uhlelo lumisiwe. Umnikazi walo angaluvula.",
   "dc_x_bad_key": "Ukhiye awaziwa. Phinda ukopishe wonke ukhiye.",
+  "dc_x_body_too_big": "Okuqukethwe kukhulu kakhulu noma kujule kakhulu. Thumela okuncane esicelweni esisodwa.",
   "dc_x_cap_reached": "Umkhawulo wakho wenyanga usufinyelelwe. Wukhuphule noma ulinde inyanga ezayo.",
   "dc_x_coming_soon": "Kuyeza maduze ezweni lakho.",
   "dc_x_day_used_up": "Izingcingo zanamuhla seziphelile. Ziqala futhi phakathi kwamabili UTC.",

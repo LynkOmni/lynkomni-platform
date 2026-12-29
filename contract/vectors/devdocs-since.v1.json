@@ -55,6 +55,7 @@
   "error:agent_waits": "2026-12-24",
   "error:app_stopped": "2026-12-24",
   "error:bad_key": "2026-12-24",
+  "error:body_too_big": "2026-12-29",
   "error:cap_reached": "2026-12-24",
   "error:coming_soon": "2026-12-24",
   "error:day_used_up": "2026-12-24",

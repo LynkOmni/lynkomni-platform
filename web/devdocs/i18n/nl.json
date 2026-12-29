@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Alle pagina’s in één bestand, voor AI-tools",
   "dc_answer": "Antwoord",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Te veel wijzigingen wachten op uw ja. Beantwoord die eerst.",
   "dc_x_app_stopped": "De app is gestopt. De eigenaar kan hem aanzetten.",
   "dc_x_bad_key": "De sleutel is onbekend. Kopieer de hele sleutel opnieuw.",
+  "dc_x_body_too_big": "De inhoud is te groot of te diep genest. Stuur minder in één verzoek.",
   "dc_x_cap_reached": "Uw maandlimiet is bereikt. Verhoog hem of wacht op de volgende maand.",
   "dc_x_coming_soon": "Binnenkort in uw land.",
   "dc_x_day_used_up": "De aanroepen van vandaag zijn op. Ze beginnen opnieuw om middernacht UTC.",

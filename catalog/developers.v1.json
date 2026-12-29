@@ -50,6 +50,7 @@
   "step_up": "developer_key_new",
   "may_name_networks": true
  },
+ "body": {"note": "The most one request may carry. A bigger or deeper one is refused before it is read; placeholders until tested at scale.", "bytes": 14000000, "deep": 20},
  "networks": {
   "blocked": 50,
   "note": "Named lists of network addresses used by several keys: change the list once and every key follows. One of them may be the start for every new live key.",
@@ -372,6 +373,11 @@
    401,
    "This key was stopped.",
    "Make a new key on the app's Keys page."
+  ],
+  "body_too_big": [
+   413,
+   "The body is too big or nested too deep.",
+   "Send less in one request."
   ],
   "address_blocked": [
    403,

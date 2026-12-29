@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "175c3e18cf5d17063ed86ba02f608713589931581f16525209c0e1259cdc26d7",
+ "source_sha256": "5ac700f3dcc842b296a1bf557f5a1aab8e6b7eec98c9ecbd187a0071b335e0a8",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -4250,6 +4250,7 @@
   "dp_x_agent_waits": "Impinduka nyinshi cyane zitegereje yego yawe. Banza usubize izo.",
   "dp_x_app_stopped": "Porogaramu yahagaritswe. Nyirayo ashobora kuyifungura.",
   "dp_x_bad_key": "Urufunguzo ntiruzwi. Ongera ukoporore urufunguzo rwose.",
+  "dp_x_body_too_big": "Ibirimo ni binini cyane cyangwa byinjiranyemo cyane. Ohereza bike mu busabe bumwe.",
   "dp_x_cap_reached": "Umupaka wawe w'ukwezi wageze. Wongere cyangwa utegereze ukwezi gutaha.",
   "dp_x_coming_soon": "Biraza vuba mu gihugu cyawe.",
   "dp_x_day_used_up": "Ibyagenewe uyu munsi byashize. Bitangira na none saa sita z'ijoro UTC.",

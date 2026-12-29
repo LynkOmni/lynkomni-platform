@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Itulau uma i se faila e tasi, mo meafaigaluega AI",
   "dc_answer": "Tali",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "E tele naua suiga o loʻo faatali i lau ioe. Tali muamua i na suiga.",
   "dc_x_app_stopped": "Ua taofi le polokalame. E mafai e lē e ana ona ki.",
   "dc_x_bad_key": "E lē iloa le ki. Toe kopi le ki atoa.",
+  "dc_x_body_too_big": "Ua telē tele le anotusi pe ua loloto tele. Lafo se mea laʻititi i le talosaga e tasi.",
   "dc_x_cap_reached": "Ua oʻo i lau tapulaʻa o le masina. Siʻi pe faʻatali i le masina e sau.",
   "dc_x_coming_soon": "O le a oʻo vave mai i lou atunuʻu.",
   "dc_x_day_used_up": "Ua uma valaʻau o le aso. E toe amata i le vaeluaga o le po UTC.",

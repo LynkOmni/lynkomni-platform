@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Minden oldal egy fájlban, MI-eszközökhöz",
   "dc_answer": "Válasz",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Túl sok módosítás vár az igenjére. Előbb azokra válaszoljon.",
   "dc_x_app_stopped": "Az alkalmazás leállt. A tulajdonosa bekapcsolhatja.",
   "dc_x_bad_key": "A kulcs ismeretlen. Másolja ki újra a teljes kulcsot.",
+  "dc_x_body_too_big": "A tartalom túl nagy vagy túl mélyen egymásba ágyazott. Küldjön kevesebbet egy kérésben.",
   "dc_x_cap_reached": "Elérte a havi korlátját. Emelje meg, vagy várja meg a következő hónapot.",
   "dc_x_coming_soon": "Hamarosan az Ön országában.",
   "dc_x_day_used_up": "A mai hívások elfogytak. UTC szerint éjfélkor újraindulnak.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Alle Seiten in einer Datei, für KI-Werkzeuge",
   "dc_answer": "Antwort",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Zu viele Änderungen warten auf Ihr Ja. Beantworten Sie zuerst diese.",
   "dc_x_app_stopped": "Die App ist gestoppt. Ihr Inhaber kann sie einschalten.",
   "dc_x_bad_key": "Der Schlüssel ist unbekannt. Kopieren Sie den ganzen Schlüssel noch einmal.",
+  "dc_x_body_too_big": "Der Inhalt ist zu groß oder zu tief verschachtelt. Senden Sie weniger in einer Anfrage.",
   "dc_x_cap_reached": "Ihre Monatsgrenze ist erreicht. Erhöhen Sie diese oder warten Sie auf den nächsten Monat.",
   "dc_x_coming_soon": "Bald in Ihrem Land verfügbar.",
   "dc_x_day_used_up": "Die Aufrufe von heute sind verbraucht. Sie beginnen um Mitternacht UTC neu.",

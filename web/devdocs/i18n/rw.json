@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Paji zose muri dosiye imwe, z’ibikoresho bya AI",
   "dc_answer": "Igisubizo",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Impinduka nyinshi cyane zitegereje yego yawe. Banza usubize izo.",
   "dc_x_app_stopped": "Porogaramu yahagaritswe. Nyirayo ashobora kuyifungura.",
   "dc_x_bad_key": "Urufunguzo ntiruzwi. Ongera ukoporore urufunguzo rwose.",
+  "dc_x_body_too_big": "Ibirimo ni binini cyane cyangwa byinjiranyemo cyane. Ohereza bike mu busabe bumwe.",
   "dc_x_cap_reached": "Umupaka wawe w'ukwezi wageze. Wongere cyangwa utegereze ukwezi gutaha.",
   "dc_x_coming_soon": "Biraza vuba mu gihugu cyawe.",
   "dc_x_day_used_up": "Ibyagenewe uyu munsi byashize. Bitangira na none saa sita z'ijoro UTC.",

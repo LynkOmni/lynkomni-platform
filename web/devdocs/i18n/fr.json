@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Toutes les pages en un fichier, pour les outils d’IA",
   "dc_answer": "Réponse",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Trop de modifications attendent votre accord. Répondez d'abord à celles-ci.",
   "dc_x_app_stopped": "L'application est arrêtée. Son propriétaire peut l'activer.",
   "dc_x_bad_key": "La clé est inconnue. Copiez de nouveau la clé entière.",
+  "dc_x_body_too_big": "Le contenu est trop grand ou a trop de niveaux. Envoyez-en moins par requête.",
   "dc_x_cap_reached": "Votre limite du mois est atteinte. Augmentez-la ou attendez le mois prochain.",
   "dc_x_coming_soon": "Bientôt disponible dans votre pays.",
   "dc_x_day_used_up": "Les appels du jour sont épuisés. Ils reprennent à minuit UTC.",

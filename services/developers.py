@@ -329,8 +329,13 @@ class Developers:
         fits = [f"{api['id']}:{x}" for x in api["scopes"] if x.rsplit(".", 1)[0] == parts[2] and D.is_write(f"{api['id']}:{x}") == (method != "GET")] if api else []
         held = set(json.loads((s.db.execute("select scopes from dv_keys where digest=?", (lookup_digest(key),)).fetchone() or ["[]"])[0])) if key else set()
         scope = next((x for x in fits if x in held), fits[0] if fits else "")
-        try: body = json.loads(raw, parse_float=lambda x: float(x)) if raw else None
+        try:
+            if len(raw) > D.REG["body"]["bytes"]: raise RecursionError
+            body = json.loads(raw, parse_float=lambda x: float(x)) if raw else None
+            if D.deeper(body, D.REG["body"]["deep"]): raise RecursionError
         except ValueError: body = "not JSON"
+        except RecursionError:                                                   # refused before a key is looked up or anything is counted
+            e, rid = D.ApiError("body_too_big"), "req_" + secrets.token_hex(12); return e.status, {"Content-Type": "application/json", "Cache-Control": "private, no-store", "Request-Id": rid}, json.dumps(e.body(rid)).encode()
         if u.path == D.REG["more"]["own"]["path"] and method == "POST":           # what the app writes about itself: no business, no permission, nothing counted
             st, out = s.more.http_own(key, body, address, _now(now)); return st, {"Content-Type": "application/json", "Cache-Control": "private, no-store"}, json.dumps(out, ensure_ascii=False).encode()
         if len(parts) > 4: scope = ""

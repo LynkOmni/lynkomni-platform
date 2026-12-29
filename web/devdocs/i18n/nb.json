@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Alle sidene i én fil, for KI-verktøy",
   "dc_answer": "Svar",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "For mange endringer venter på ditt ja. Svar på dem først.",
   "dc_x_app_stopped": "Appen er stoppet. Eieren kan slå den på.",
   "dc_x_bad_key": "Nøkkelen er ukjent. Kopier hele nøkkelen på nytt.",
+  "dc_x_body_too_big": "Innholdet er for stort eller har for mange nivåer. Send mindre i én forespørsel.",
   "dc_x_cap_reached": "Månedsgrensen din er nådd. Øk den eller vent til neste måned.",
   "dc_x_coming_soon": "Kommer snart til landet ditt.",
   "dc_x_day_used_up": "Dagens kall er brukt opp. De starter igjen ved midnatt UTC.",

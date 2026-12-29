@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "全ページを一つのファイルに (AI ツール用)",
   "dc_answer": "回答",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "承認待ちの変更が多すぎます。先にそれらに答えてください。",
   "dc_x_app_stopped": "アプリは停止しています。オーナーがオンにできます。",
   "dc_x_bad_key": "キーが見つかりません。キー全体をもう一度コピーしてください。",
+  "dc_x_body_too_big": "内容が大きすぎるか、入れ子が深すぎます。一度に送る量を減らしてください。",
   "dc_x_cap_reached": "月の上限に達しました。上限を上げるか、翌月までお待ちください。",
   "dc_x_coming_soon": "まもなくお住まいの国で始まります。",
   "dc_x_day_used_up": "今日の呼び出しを使い切りました。UTC の午前 0 時に再開します。",

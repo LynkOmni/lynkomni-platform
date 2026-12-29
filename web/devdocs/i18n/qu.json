@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Llapan p’anqakuna huk archivollapi, AI llamk’anakunapaq",
   "dc_answer": "Kutichiy",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Ancha achka tikraykuna arí nisqaykita suyachkan. Ñawpaqta chaykunaman kutichiy.",
   "dc_x_app_stopped": "Aplicacion sayachisqa. Dueñon hap'ichiyta atin.",
   "dc_x_bad_key": "Llave mana riqsisqachu. Llapan llaveta watiqmanta copiay.",
+  "dc_x_body_too_big": "Contenidoqa nishu hatunmi utaq nishu ukhunchasqam. Huk mañakuypi aswan pisillata kachay.",
   "dc_x_cap_reached": "Killa tukukuyniykiman chayarqankiña. Wichariychiy utaq qatiq killata suyay.",
   "dc_x_coming_soon": "Pisi p'unchawmanta suyuykiman chayamunqa.",
   "dc_x_day_used_up": "Kunan p'unchaw waqyaykuna tukukunña. Chawpi tuta UTC watiqmanta qallarin.",

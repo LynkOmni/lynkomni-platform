@@ -14341,5 +14341,6 @@
  "dp_safe_networks": "Works from every address. Allow only those of your own servers.",
  "dp_safe_idle": "Not used for {n} days. Stop it if nothing needs it.",
  "dp_safe_many": "Used from {n} addresses in one day. Replace it if they are not all yours.",
- "dp_safe_ok": "Every live key is in order."
+ "dp_safe_ok": "Every live key is in order.",
+ "dp_x_body_too_big": "The body is too big or nested too deep. Send less in one request."
 }

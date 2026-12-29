@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "所有页面合为一个文件，供 AI 工具使用",
   "dc_answer": "回复",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "等待您同意的更改太多。请先答复这些更改。",
   "dc_x_app_stopped": "应用已停止。所有者可以开启它。",
   "dc_x_bad_key": "无法识别此密钥。请重新复制完整密钥。",
+  "dc_x_body_too_big": "内容过大或嵌套过深。请在一次请求中少发一些。",
   "dc_x_cap_reached": "已达到每月限额。请提高限额或等到下个月。",
   "dc_x_coming_soon": "即将在您的国家推出。",
   "dc_x_day_used_up": "今天的调用已用完。将在 UTC 午夜重新开始。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Wszystkie strony w jednym pliku, dla narzędzi AI",
   "dc_answer": "Odpowiedź",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Zbyt wiele zmian czeka na Twoje tak. Najpierw odpowiedz na nie.",
   "dc_x_app_stopped": "Aplikacja jest zatrzymana. Właściciel może ją włączyć.",
   "dc_x_bad_key": "Klucz jest nieznany. Skopiuj cały klucz jeszcze raz.",
+  "dc_x_body_too_big": "Treść jest za duża albo zagnieżdżona zbyt głęboko. Wysyłaj mniej w jednym żądaniu.",
   "dc_x_cap_reached": "Osiągnięto Twój limit miesięczny. Podnieś go lub poczekaj na następny miesiąc.",
   "dc_x_coming_soon": "Wkrótce w Twoim kraju.",
   "dc_x_day_used_up": "Dzisiejsze wywołania się skończyły. Zaczną się od nowa o północy UTC.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Gbogbo ojú ìwé nínú fáìlì kan, fún àwọn irinṣẹ́ AI",
   "dc_answer": "Ìdáhùn",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Àyípadà púpọ̀ jù ń dúró de ìfọwọ́sí yín. Ẹ kọ́kọ́ dáhùn ìwọ̀nyẹn.",
   "dc_x_app_stopped": "A dá áàpù náà dúró. Olóhun rẹ̀ lè tan-án.",
   "dc_x_bad_key": "A kò mọ kọ́kọ́rọ́ náà. Ẹ tún da gbogbo kọ́kọ́rọ́ náà kọ.",
+  "dc_x_body_too_big": "Àkóónú náà ti tóbi jù tàbí ó ní ìpele púpọ̀ jù. Ẹ fi èyí tó kéré ránṣẹ́ nínú ìbéèrè kan.",
   "dc_x_cap_reached": "Ẹ ti dé ààlà oṣù yín. Ẹ gbé e sókè tàbí dúró de oṣù tó ń bọ̀.",
   "dc_x_coming_soon": "Ó ń bọ̀ sí orílẹ̀-èdè yín láìpẹ́.",
   "dc_x_day_used_up": "Àwọn ìpè òní ti tán. Wọ́n máa bẹ̀rẹ̀ padà ní ọ̀gànjọ́ òru UTC.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "ሁሉም ገጾች በአንድ ፋይል፣ ለ AI መሣሪያዎች",
   "dc_answer": "መልስ",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "በጣም ብዙ ለውጦች የእርስዎን እሺታ ይጠብቃሉ። መጀመሪያ ለእነዚያ ይመልሱ።",
   "dc_x_app_stopped": "መተግበሪያው ቆሟል። ባለቤቱ ሊያበራው ይችላል።",
   "dc_x_bad_key": "ቁልፉ አይታወቅም። ሙሉውን ቁልፍ እንደገና ይቅዱ።",
+  "dc_x_body_too_big": "ይዘቱ በጣም ትልቅ ነው ወይም በጣም ጥልቅ ሆኖ ተደራርቧል። በአንድ ጥያቄ ያነሰ ይላኩ።",
   "dc_x_cap_reached": "የወር ገደብዎ ደርሷል። ከፍ ያድርጉት ወይም የሚቀጥለውን ወር ይጠብቁ።",
   "dc_x_coming_soon": "በቅርቡ በአገርዎ።",
   "dc_x_day_used_up": "የዛሬ ጥሪዎች አልቀዋል። በእኩለ ሌሊት UTC እንደገና ይጀምራሉ።",

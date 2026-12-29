@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Semua halaman dalam satu fail, untuk alat AI",
   "dc_answer": "Jawapan",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Terlalu banyak perubahan menunggu persetujuan anda. Jawab yang itu dahulu.",
   "dc_x_app_stopped": "Aplikasi dihentikan. Pemiliknya boleh menghidupkannya.",
   "dc_x_bad_key": "Kunci tidak dikenali. Salin semula keseluruhan kunci.",
+  "dc_x_body_too_big": "Kandungan terlalu besar atau bersarang terlalu dalam. Hantar lebih sedikit dalam satu permintaan.",
   "dc_x_cap_reached": "Had bulanan anda sudah dicapai. Naikkan had atau tunggu bulan depan.",
   "dc_x_coming_soon": "Akan datang ke negara anda.",
   "dc_x_day_used_up": "Panggilan hari ini sudah habis. Ia bermula semula pada tengah malam UTC.",

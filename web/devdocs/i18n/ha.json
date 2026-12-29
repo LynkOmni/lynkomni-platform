@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Duk shafuka a fayil ɗaya, don kayan aikin AI",
   "dc_answer": "Amsa",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Akwai canji da yawa da ke jiran amincewarku. Ku fara amsa su.",
   "dc_x_app_stopped": "An dakatar da manhajar. Mai ita zai iya kunna ta.",
   "dc_x_bad_key": "Ba a san maɓallin ba. Sake kwafa dukan maɓallin.",
+  "dc_x_body_too_big": "Abun da ke ciki ya yi girma ko ya yi zurfi da yawa. Aika kaɗan a buƙata ɗaya.",
   "dc_x_cap_reached": "An kai iyakar watanka. Ƙara ta ko jira wata mai zuwa.",
   "dc_x_coming_soon": "Zai zo ƙasarka nan ba da jimawa ba.",
   "dc_x_day_used_up": "Kiran yau ya ƙare. Za a sake farawa da tsakar dare UTC.",

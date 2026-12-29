@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "All pages in one file, for AI tools",
   "dc_answer": "Answer",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Too many changes wait for your yes. Answer those first.",
   "dc_x_app_stopped": "The app is stopped. Its owner can switch it on.",
   "dc_x_bad_key": "The key is not known. Copy the whole key again.",
+  "dc_x_body_too_big": "The body is too big or nested too deep. Send less in one request.",
   "dc_x_cap_reached": "Your monthly limit is reached. Raise it or wait for next month.",
   "dc_x_coming_soon": "Coming to your country soon.",
   "dc_x_day_used_up": "The calls of today are used up. They start again at midnight UTC.",

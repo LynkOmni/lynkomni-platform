@@ -169,3 +169,12 @@ def problems():
     if REG["versions"]["current"] not in [v["id"] for v in REG["versions"]["known"]]: out.append("the current version is not known")
     if sum(REG["webhooks"]["waits_s"]) > REG["webhooks"]["give_up_hours"] * 3600: out.append("the last try is after giving up")
     return out
+
+
+def deeper(v, most):
+    """Whether a body is nested deeper than `most` levels; it stops looking as soon as it is."""
+    level = [v]
+    for _ in range(most):
+        level = [x for y in level if isinstance(y, (dict, list)) for x in (y.values() if isinstance(y, dict) else y)]
+        if not level: return False
+    return any(isinstance(x, (dict, list)) for x in level)

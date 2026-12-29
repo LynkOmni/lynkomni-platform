@@ -35693,6 +35693,7 @@
          "agent_waits",
          "app_stopped",
          "bad_key",
+         "body_too_big",
          "cap_reached",
          "coming_soon",
          "day_used_up",

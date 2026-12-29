@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Mọi trang trong một tệp, cho công cụ AI",
   "dc_answer": "Câu trả lời",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Quá nhiều thay đổi đang chờ bạn đồng ý. Hãy trả lời chúng trước.",
   "dc_x_app_stopped": "Ứng dụng đã dừng. Chủ sở hữu có thể bật lại.",
   "dc_x_bad_key": "Không nhận ra khóa. Hãy sao chép lại toàn bộ khóa.",
+  "dc_x_body_too_big": "Nội dung quá lớn hoặc lồng nhau quá sâu. Hãy gửi ít hơn trong một yêu cầu.",
   "dc_x_cap_reached": "Đã đạt giới hạn tháng của bạn. Hãy tăng lên hoặc đợi tháng sau.",
   "dc_x_coming_soon": "Sắp có ở nước bạn.",
   "dc_x_day_used_up": "Lượt gọi hôm nay đã hết. Bắt đầu lại lúc nửa đêm UTC.",

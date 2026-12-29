@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Lahat ng pahina sa isang file, para sa mga AI tool",
   "dc_answer": "Sagot",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Masyadong maraming pagbabago ang naghihintay ng oo mo. Sagutin muna ang mga iyon.",
   "dc_x_app_stopped": "Itinigil ang app. Mabubuksan ito ng may-ari.",
   "dc_x_bad_key": "Hindi kilala ang key. Kopyahin ulit ang buong key.",
+  "dc_x_body_too_big": "Masyadong malaki ang nilalaman o masyadong malalim ang pagkakapatong. Magpadala ng mas kaunti sa isang kahilingan.",
   "dc_x_cap_reached": "Naabot mo na ang buwanang limitasyon. Taasan ito o hintayin ang susunod na buwan.",
   "dc_x_coming_soon": "Malapit na sa bansa mo.",
   "dc_x_day_used_up": "Naubos na ang mga tawag ngayong araw. Magsisimula ulit ito sa hatinggabi UTC.",

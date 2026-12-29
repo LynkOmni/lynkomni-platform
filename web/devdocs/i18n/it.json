@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Tutte le pagine in un file, per gli strumenti di IA",
   "dc_answer": "Risposta",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Troppe modifiche attendono il suo sì. Risponda prima a quelle.",
   "dc_x_app_stopped": "L'app è ferma. Il suo titolare può attivarla.",
   "dc_x_bad_key": "La chiave non è conosciuta. Copi di nuovo la chiave intera.",
+  "dc_x_body_too_big": "Il contenuto è troppo grande o ha troppi livelli. Invii meno in una sola richiesta.",
   "dc_x_cap_reached": "Ha raggiunto il limite del mese. Lo alzi o aspetti il mese prossimo.",
   "dc_x_coming_soon": "Presto disponibile nel suo paese.",
   "dc_x_day_used_up": "Le chiamate di oggi sono finite. Ricominciano a mezzanotte UTC.",

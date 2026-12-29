@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Alla sidor i en fil, för AI-verktyg",
   "dc_answer": "Svar",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "För många ändringar väntar på ditt ja. Svara på dem först.",
   "dc_x_app_stopped": "Appen är stoppad. Ägaren kan slå på den.",
   "dc_x_bad_key": "Nyckeln är okänd. Kopiera hela nyckeln igen.",
+  "dc_x_body_too_big": "Innehållet är för stort eller har för många nivåer. Skicka mindre i en förfrågan.",
   "dc_x_cap_reached": "Din månadsgräns är nådd. Höj den eller vänta till nästa månad.",
   "dc_x_coming_soon": "Kommer snart till ditt land.",
   "dc_x_day_used_up": "Dagens anrop är slut. De börjar om vid midnatt UTC.",

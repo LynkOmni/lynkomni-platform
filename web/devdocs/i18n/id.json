@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Semua halaman dalam satu berkas, untuk alat AI",
   "dc_answer": "Jawaban",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Terlalu banyak perubahan menunggu persetujuan Anda. Jawab itu dulu.",
   "dc_x_app_stopped": "Aplikasi dihentikan. Pemiliknya bisa menyalakannya.",
   "dc_x_bad_key": "Kunci tidak dikenal. Salin lagi seluruh kunci.",
+  "dc_x_body_too_big": "Isinya terlalu besar atau bersarang terlalu dalam. Kirim lebih sedikit dalam satu permintaan.",
   "dc_x_cap_reached": "Batas bulanan Anda tercapai. Naikkan atau tunggu bulan depan.",
   "dc_x_coming_soon": "Segera hadir di negara Anda.",
   "dc_x_day_used_up": "Panggilan hari ini sudah habis. Mulai lagi pada tengah malam UTC.",

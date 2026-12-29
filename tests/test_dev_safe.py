@@ -32,5 +32,10 @@ class Safe(unittest.TestCase):
         key = self.live(); one, two = self.call(key)["headers"], self.call(key)["headers"]; limit = int(one["RateLimit-Limit"]); self.assertEqual((int(one["RateLimit-Remaining"]) - int(two["RateLimit-Remaining"]), limit - int(one["RateLimit-Remaining"])), (1, 1))
         self.assertEqual(int(one["RateLimit-Reset"]), DAY - T % DAY); test = self.d.new_key(self.app, self.dev, "test", now=T)["key"]; self.assertNotIn("RateLimit-Limit", self.d.call(test, SALES, "", now=T)["headers"])
 
+    def test_a_body_too_big_or_too_deep_is_refused_before_it_is_looked_at(self):
+        go = lambda raw: self.d.http("POST", "https://api.lynkomni.com/v1/invoicing/invoices?business=" + self.shop, {"Authorization": "Bearer nothing"}, raw, now=T); deep = lambda n: b'{"a":' * n + b"1" + b"}" * n
+        code = lambda r: json.loads(r[2])["error"]["code"]; self.assertEqual([(go(x)[0], code(go(x))) for x in (deep(20), deep(21), deep(200_000), b'"' + b"x" * 14_000_000 + b'"')], [(401, "bad_key")] + [(413, "body_too_big")] * 3)
+        self.assertEqual([D.deeper(x, 2) for x in (1, {}, {"a": [1]}, {"a": [{}]}, [[[]]])], [False, False, False, True, True])
+
 
 if __name__ == "__main__": unittest.main()

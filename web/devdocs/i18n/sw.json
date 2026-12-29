@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Kurasa zote katika faili moja, kwa zana za AI",
   "dc_answer": "Jibu",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Mabadiliko mengi mno yanasubiri ndiyo yako. Yajibu hayo kwanza.",
   "dc_x_app_stopped": "Programu imesimamishwa. Mmiliki wake anaweza kuiwasha.",
   "dc_x_bad_key": "Ufunguo haujulikani. Nakili tena ufunguo wote.",
+  "dc_x_body_too_big": "Maudhui ni makubwa mno au yana ngazi nyingi mno. Tuma machache katika ombi moja.",
   "dc_x_cap_reached": "Umefikia kikomo chako cha mwezi. Kiongeze au subiri mwezi ujao.",
   "dc_x_coming_soon": "Inakuja hivi karibuni nchini kwako.",
   "dc_x_day_used_up": "Miito ya leo imeisha. Huanza tena usiku wa manane UTC.",

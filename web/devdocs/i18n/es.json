@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "2d0cd30ce5d010bcd773c4cbe2066f5e78419dae5effca8eed3bcb0e40f48581",
+ "source_sha256": "6c95a6356c740fd5df4419a913bb2dcb28721bd372ccc9fa7cd5759a587a42c0",
  "texts": {
   "dc_all": "Todas las páginas en un archivo, para herramientas de IA",
   "dc_answer": "Respuesta",
@@ -172,6 +172,7 @@
   "dc_x_agent_waits": "Demasiados cambios esperan su sí. Responda primero a esos.",
   "dc_x_app_stopped": "La aplicación está detenida. Su propietario puede activarla.",
   "dc_x_bad_key": "La clave no se reconoce. Copie otra vez la clave completa.",
+  "dc_x_body_too_big": "El contenido es demasiado grande o tiene demasiados niveles. Envíe menos en cada solicitud.",
   "dc_x_cap_reached": "Llegó a su límite mensual. Súbalo o espere al mes que viene.",
   "dc_x_coming_soon": "Próximamente en su país.",
   "dc_x_day_used_up": "Las llamadas de hoy se agotaron. Empiezan de nuevo a medianoche UTC.",
