@@ -48,6 +48,8 @@ const V = new QueryView({
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, W2);
 
+/** A link to chosen filters, opened by a colleague. */
+const byLink = (): boolean => /[#&]list=/.test(location.hash) && V.openLink(location.hash);
 let FRESH = false;                       // the review states of a business that begins today
 const el = (): HTMLElement => $("#screen");
 const WAIT = new PageWait();
@@ -102,3 +104,5 @@ main();
 TRAIL = deviceTrail(HISTORY_RULES, { where: place, state: N, keys: ["at"], draw: () => draw(), scroll: () => document.querySelector<HTMLElement>("#screen .qscroll"), device: "phone" });
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
+if (byLink()) draw();
+addEventListener("hashchange", () => { if (byLink()) draw(); });

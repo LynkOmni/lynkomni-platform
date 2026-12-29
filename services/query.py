@@ -728,7 +728,7 @@ class QueryAutomations:
             if every == "ask" or s.q.check.scope(subject, x)["day"] is not None or (every == "month" and s.q.db.execute("select 1 from qy_run where owner=? and site=? and began>?", (subject, x, _now(now) - REG["scope"]["month_days"] * DAY + 3600)).fetchone()): continue
             try: s.q.check.start(subject, "owner", x, now); n += 1
             except ValueError: break                           # the month's pages are used
-        l = s.q.write.week(subject, now); return {"waiting": n, **({"drafts": l} if l else {})} if n or l else None
+        return {"waiting": n} if n else None
 
     def page_moved(s, subject, payload, now=None):
         old, new = payload.get("from"), payload.get("to")
@@ -791,7 +791,7 @@ class QueryAutomations:
         d = s.q.see.tell(subject, now); return {"told": d} if d else None
 
     def own_reports(s, subject, payload, now=None):
-        l = s.q.write.month(subject, now); return {"drafts": l} if l else None
+        l = s.q.write.month(subject, now) + s.q.write.week(subject, now); return {"drafts": l} if l else None
 
     def site_day(s, subject, payload, now=None):
         s.q.leave.day(subject, now); n = s.q.site.day(subject, now); l = s.q.site.news(subject)

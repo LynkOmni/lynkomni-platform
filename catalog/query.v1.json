@@ -2953,8 +2953,8 @@
    "build_section": "12",
    "family": "lynkquery",
    "min_tier": "free",
-   "trigger": "schedule:monthly",
-   "action": "Prepare each report the business wants every month, once, for a person to read and send",
+   "trigger": "schedule:daily",
+   "action": "Prepare each report the business wants every week or month, on the day it chose, once, for a person to read and send",
    "level": "draft",
    "assist": null,
    "touches": [],
@@ -3729,7 +3729,7 @@
   "near": 7,
   "rule": "Everything that happened, by day, the newest first: notes, changes on the own pages, checks, fixes put live and a search engine's own updates, beside the visits of as many whole days before and after. Only what is known already; never called a proof. Where a day was not counted, or the days after are not over, nothing is compared."
  },
- "views": {"most": 40, "name_letters": 40, "value_letters": 120, "lists": {
+ "views": {"address": "app.lynkomni.com/search-research#", "most": 40, "name_letters": 40, "value_letters": 120, "lists": {
   "words": ["fifind", "filow", "fihigh", "ficlow", "fichigh", "fihas", "finot", "filevel", "fiwant", "fisize", "ficomp", "finame", "fitag", "filand", "fiorder"],
   "places": ["plorder", "pltag", "plstep", "plway"], "links": ["lnstate", "lntime", "lnfind", "lnorder", "lnway", "lnform", "one"], "faults": ["fgtheme", "fglevel", "fgfind"], "pages": ["aporder", "apstate", "apfind", "fix"]},
   "rule": "The filters of one list kept under a name, for everybody of the team. Only what a person chose or typed there is kept, never what the list showed, so it always opens on the newest figures. A client's person does not see them."},

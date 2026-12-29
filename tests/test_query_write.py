@@ -45,8 +45,8 @@ class Write(Base):
         w.draft("m", "owner", S, PLAN, T + 8 * Q.DAY)                                                  # a new month
 
     def test_reports_each_month_once_for_a_person(self):
-        self.assertEqual([self.go("sheet", name=n, note="", parts=p, monthly=m) for n, p, m in (("Hill", ["visits", "news"], True), ("Mine", ["goals"], False), ("x", ["sites"], True), ("x", [], True), ("x", ["news", "news"], True), (" ", ["news"], True))], ["accepted"] * 2 + ["not_complete"] * 4)
-        a = Q.QueryAutomations(self.p, self.q); self.assertEqual(len(a.own_reports("m", {}, T)["drafts"]), 1); self.assertIsNone(a.own_reports("m", {}, T + 60)); d = self.q.drafts("m")[0]; self.assertEqual((d["kind"], d["name"], d["month"], d["parts"]), ("own_report", "Hill", "2026-11", ["visits", "news"])); self.assertTrue(a.own_reports("m", {}, T + 8 * Q.DAY))
+        self.assertEqual([self.go("sheet", name=n, note="", parts=p, monthly=m, **({"day": 25} if m else {})) for n, p, m in (("Hill", ["visits", "news"], True), ("Mine", ["goals"], False), ("x", ["sites"], True), ("x", [], True), ("x", ["news", "news"], True), (" ", ["news"], True))], ["accepted"] * 2 + ["not_complete"] * 4)
+        a = Q.QueryAutomations(self.p, self.q); self.assertEqual(len(a.own_reports("m", {}, T)["drafts"]), 1); self.assertIsNone(a.own_reports("m", {}, T + 60)); d = self.q.drafts("m")[0]; self.assertEqual((d["kind"], d["name"], d["month"], d["parts"]), ("own_report", "Hill", "2026-11", ["visits", "news"])); self.assertTrue(a.own_reports("m", {}, T + 31 * Q.DAY))
         self.assertEqual([self.go("sheet_out", name=n) for n in ("Hill", "Hill")], ["accepted", "not_found"])
 
 
@@ -82,6 +82,8 @@ class Logs(Base):
         self.assertEqual(self.go("sheet", name="x", note="", parts=["visits"], monthly=True, weekly=True), "not_complete"); self.assertEqual(self.go("sheet", name="Week", note="", parts=["visits"], monthly=False, weekly=True), "accepted"); x = next(x for x in self.q.write.sheets("m") if x["name"] == "Week"); self.assertEqual((x["monthly"], x["weekly"]), (False, True))
         self.assertEqual(len(self.q.write.week("m", tue)), 1); self.assertEqual(self.q.write.week("m", tue + 4 * Q.DAY), [], "once for a week"); self.assertEqual(self.q.write.month("m", tue + 4 * Q.DAY) and [d for d in self.q.draft_cards("m", 9) if d["name"] == "Week" and d["month"] == "2026-12"], [], "not every month too")
         d = next(x for x in self.q.draft_cards("m", 9) if x["name"] == "Week"); self.assertEqual((d["month"], d["figs"][S]["visits"], d["figs"][S]["pages"]), ("2026-12-27", 7, [["/", 7]])); self.assertEqual(len(self.q.write.week("m", tue + 6 * Q.DAY)), 1)
+        self.assertEqual([self.go("sheet", name="Fr", note="", parts=["visits"], monthly=False, weekly=True, day=d) for d in (7, -1, "4", True, 4)], ["not_complete"] * 4 + ["accepted"]); self.assertEqual(self.go("sheet", name="M", note="", parts=["visits"], monthly=True, day=29), "not_complete"); self.assertEqual(self.go("sheet", name="M", note="", parts=["visits"], monthly=True, day=28), "accepted")
+        made = lambda n, t: [x["month"] for x in self.q.draft_cards("m", 30) if x["name"] == n]; go = lambda t: (self.q.write.week("m", t), self.q.write.month("m", t)); go(tue); self.assertEqual((made("Fr", 0), made("M", 0)), ([], ["2026-11"]), "Friday is not here yet; the 28th was yesterday"); go(tue + 2 * Q.DAY); self.assertEqual(made("Fr", 0), []); go(tue + 4 * Q.DAY); self.assertEqual(made("Fr", 0), ["2026-12-27"], "Friday was missed, Saturday makes up for it, with the same week")
         self.assertEqual(Q.span("2028-02"), ("2028-02-01", "2028-02-29")); self.assertEqual(Q.span("2027-01-03"), ("2026-12-28", "2027-01-03"))
 
     def test_a_monthly_report_holds_the_month_that_ended_and_never_changes(self):

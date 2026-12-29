@@ -30,6 +30,8 @@ def honest(text, facts, word):
     return re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip(), out
 
 
+LATE = 3          # a report whose day was missed, because the service stood still, is made up for on the two days after
+
 class QueryWrite:
     TABLES = ("qy_text", "qy_sheet")
 
@@ -37,7 +39,7 @@ class QueryWrite:
         s.q, s.db, s.writer = cloud, cloud.db, writer
         s.db.executescript("""
         create table if not exists qy_text(id integer primary key, owner text, site text, word text, at integer, text text, out text);
-        create table if not exists qy_sheet(owner text, site text, name text, note text, parts text, monthly integer, primary key(owner, site, name));""")
+        create table if not exists qy_sheet(owner text, site text, name text, note text, parts text, monthly integer, day integer, primary key(owner, site, name));""")
         cloud.write = s
 
     # ---- a first draft
@@ -62,7 +64,9 @@ class QueryWrite:
         site, name, note = s.q.keep._own(owner, d["site"]), " ".join(d["name"].split()), d["note"].strip()
         if not 0 < len(name) <= B["name_letters"] or len(note) > B["note_letters"] or type(d["monthly"]) is not bool or type(d.get("weekly", False)) is not bool or (d["monthly"] and d.get("weekly")) or not d["parts"] or len(set(d["parts"])) != len(d["parts"]) or set(d["parts"]) - set(B["parts"]): raise Refused("not_complete")
         if s.db.execute("select count(*) from qy_sheet where owner=? and site=? and name<>?", (owner, site, name)).fetchone()[0] >= B["most"]: raise Refused("plan_limit")
-        s.db.execute("insert or replace into qy_sheet values(?,?,?,?,?,?)", (owner, site, name, note, json.dumps(d["parts"]), 2 if d.get("weekly") else int(d["monthly"])))          # 1: every month, 2: every week
+        low, high = (0, 6) if d.get("weekly") else (1, 28); day = d.get("day", low); day = low if day is None else day                 # Monday is 0; no month is without a 28th
+        if type(day) is not int or not low <= day <= high: raise Refused("not_complete")
+        s.db.execute("insert or replace into qy_sheet values(?,?,?,?,?,?,?)", (owner, site, name, note, json.dumps(d["parts"]), 2 if d.get("weekly") else int(d["monthly"]), day))          # 1: every month, 2: every week
         return site
 
     def _sheet_out(s, owner, d, at, now):
@@ -70,20 +74,20 @@ class QueryWrite:
         if not s.db.execute("delete from qy_sheet where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
         return site
 
-    def sheets(s, owner, site=None): return [{"site": a, "name": b, "note": c, "parts": json.loads(p), "monthly": m == 1, "weekly": m == 2} for a, b, c, p, m in s.db.execute("select site, name, note, parts, monthly from qy_sheet where owner=? and (? is null or site=?) order by site, name", (owner, site, site))]
+    def sheets(s, owner, site=None): return [{"site": a, "name": b, "note": c, "parts": json.loads(p), "monthly": m == 1, "weekly": m == 2, "day": n if m else None} for a, b, c, p, m, n in s.db.execute("select site, name, note, parts, monthly, day from qy_sheet where owner=? and (? is null or site=?) order by site, name", (owner, site, site))]
 
     def month(s, owner, now=None):
-        """On the 1st, each monthly report of the month that ended, once, as a draft for a person to open, read and send."""
-        return s._due(owner, "monthly", _today(Q._now(now) - int(_today(Q._now(now))[8:]) * Q.DAY)[:7], now)
+        """On its day (the 1st when nobody chose one), each monthly report of the month that ended, once, as a draft for a person to open, read and send."""
+        return s._due(owner, "monthly", _today(Q._now(now) - int(_today(Q._now(now))[8:]) * Q.DAY)[:7], now, lambda d: 0 <= int(_today(Q._now(now))[8:]) - d < LATE)
 
     def week(s, owner, now=None):
-        """The same for the week that ended last Sunday, named by its last day."""
-        t = Q._now(now); return s._due(owner, "weekly", _today(t - (time.gmtime(t).tm_wday + 1) * Q.DAY), now)
+        """The same for the week that ended last Sunday, named by its last day; on Monday when nobody chose a day."""
+        t = Q._now(now); return s._due(owner, "weekly", _today(t - (time.gmtime(t).tm_wday + 1) * Q.DAY), now, lambda d: 0 <= time.gmtime(t).tm_wday - d < LATE)
 
-    def _due(s, owner, how, span, now):
+    def _due(s, owner, how, span, now, today):
         have = {(a["website"], a["name"], a["month"]) for a, in ((json.loads(x),) for x, in s.db.execute("select about from qy_draft where owner=? and kind='own_report'", (owner,)))}; out = []
         for x in s.sheets(owner):
-            if x[how] and (x["site"], x["name"], span) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": span, "parts": x["parts"], "figs": {x["site"]: s.q.keep.month_figures(owner, x["site"], span)}}, now))
+            if x[how] and today(x["day"]) and (x["site"], x["name"], span) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": span, "parts": x["parts"], "figs": {x["site"]: s.q.keep.month_figures(owner, x["site"], span)}}, now))
         return out
 
     def forget(s, owner):

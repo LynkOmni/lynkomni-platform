@@ -568,7 +568,8 @@
      "visits"
     ],
     "monthly": true,
-    "weekly": false
+    "weekly": false,
+    "day": 1
    }
   },
   {
@@ -583,7 +584,8 @@
      "goals"
     ],
     "monthly": false,
-    "weekly": false
+    "weekly": false,
+    "day": null
    }
   },
   {

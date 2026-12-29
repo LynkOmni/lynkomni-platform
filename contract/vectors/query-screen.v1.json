@@ -242,7 +242,8 @@
        "visits"
       ],
       "monthly": true,
-      "weekly": false
+      "weekly": false,
+      "day": 1
      }
     ],
     "marks": [
@@ -2633,7 +2634,8 @@
        "visits"
       ],
       "monthly": true,
-      "weekly": false
+      "weekly": false,
+      "day": 1
      }
     ],
     "marks": [
