@@ -127,7 +127,8 @@ class Desks(Base):
 
 
 class Vectors(unittest.TestCase):
-    def test_the_page_and_the_cloud_answer_alike(self): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "cars_vectors.py"), "--check"], capture_output=True, text=True).returncode, 0)
+    def test_the_page_and_the_cloud_answer_alike(self): 
+        for f in ("cars_vectors", "cars_play_vectors"): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", f + ".py"), "--check"], capture_output=True, text=True).returncode, 0, f)
 
 
 if __name__ == "__main__": unittest.main()

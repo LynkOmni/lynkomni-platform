@@ -59,6 +59,8 @@ export class CarCare {
   addDriver(id: string, d: CrDriver): CrRes { const r = this.r(id); if (!r || !["confirmed", "out"].includes(r.state)) return ccNo("state"); const bad = this.C.problems({ ...r.ask, drivers: [d] }); if (bad.length) return ccNo(bad[0]!); r.ask.drivers.push({ ...d, checked: null }); return { ok: true }; }
   checked(id: string, who: string, at: number): CrRes { const d = this.r(id)?.ask.drivers.find((x) => x.who === who); if (!d) return ccNo("no_driver"); d.checked = at; return { ok: true }; }
   covered(id: string, who: string, at: number): boolean { const c = this.r(id)?.ask.drivers.find((x) => x.who === who)?.checked; return c !== undefined && c !== null && c <= at; }
+  /** Tolls that were added before, from the cloud: none is ever added twice. */
+  known(l: readonly string[]): void { this.tolls = new Map(l.map((k) => [k, { rental: "", amount: 0, country: "" }])); }
   toll(list: readonly { ref: string; country: string; plate: string; at: number; amount: number; receipt: string }[]): { added: number; again: number; nobody: string[] } { let added = 0, again = 0; const nobody: string[] = []; for (const t of list) { const k = `${t.country}|${t.ref}`; if (this.tolls.has(k)) { again++; continue; } const car = [...this.C.cars.values()].find((c) => c.plate === t.plate), d = car && this.driverAt(car.id, t.at); if (!d || !t.receipt || !Number.isSafeInteger(t.amount) || t.amount < 1) { nobody.push(k); continue; } this.tolls.set(k, { rental: d.rental, amount: t.amount, country: t.country }); this.r(d.rental)!.used.push({ what: "toll", amount: t.amount, proof: t.receipt }); added++; } return { added, again, nobody }; }
 
   // ---- theft, accidents and recalls

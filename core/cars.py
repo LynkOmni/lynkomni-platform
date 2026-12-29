@@ -142,8 +142,13 @@ class Cars:
             else: over.append(j)
         return on, over
     def work(s, branch, kind, extra=None):
-        """Who gets which vehicle at one branch for one kind. `least` is the fewest upgrades anyone could reach."""
-        s.sweep(); jobs = [s._job(r) for r in [*(r for r in s.s["rentals"].values() if r["state"] in LIVE), *([extra] if extra else [])] if r["ask"]["out"] == branch and (r["ask"].get("kind") or "car") == kind]; fleet = [c for c in s.s["cars"].values() if c["branch"] == branch and c["kind"] == kind]
+        """Who gets which vehicle at one branch for one kind. `least` is the fewest upgrades anyone could reach. When there are too few, whoever was promised one first keeps it."""
+        s.sweep(); l = [r for r in [*(r for r in s.s["rentals"].values() if r["state"] in LIVE), *([extra] if extra else [])] if r["ask"]["out"] == branch and (r["ask"].get("kind") or "car") == kind]; fleet = [c for c in s.s["cars"].values() if c["branch"] == branch and c["kind"] == kind]; p = s._solve([s._job(r) for r in l], fleet)
+        if p["ok"] or extra: return p
+        keep, left = [], []
+        for r in sorted(l, key=lambda r: (0 if r["state"] == "out" else 1, r["made"], num(r["id"]))): j = s._job(r); (keep if s._solve([*keep, j], fleet)["ok"] else left).append(j)
+        return {**s._solve(keep, fleet), "ok": False, "without": [j["id"] for j in left]}
+    def _solve(s, jobs, fleet):
         classes = sorted({c["cls"] for c in fleet}); at = lambda j: next((c["cls"] for c in fleet if c["id"] == j["pin"]), j["cls"]) if j["pin"] else j["cls"]; held, up, without, least, upgrades, cars, of = {}, [], [], 0, 0, {}, lambda k: [c for c in fleet if c["cls"] == k]
         for k in classes:
             mine = [j for j in jobs if at(j) == k]; _, over = s._place(mine, of(k)); gone = {j["id"] for j in over}; held[k] = [j for j in mine if j["id"] not in gone]; least += len(over); up += over

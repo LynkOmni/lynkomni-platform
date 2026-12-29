@@ -94,7 +94,12 @@ export class LiveCars {
   }
   /** Who gets which vehicle at one branch for one kind. `least` is the fewest upgrades anyone could reach; when both are equal the plan is proven best. */
   work(branch: string, kind: CrKind, extra: CrRental | null = null): CrPlan {
-    const all = [...this.live(), ...(extra ? [extra] : [])].filter((r) => r.ask.out === branch && (r.ask.kind ?? "car") === kind).map((r) => this.job(r)), fleet = [...this.cars.values()].filter((c) => c.branch === branch && c.kind === kind), classes = [...new Set(fleet.map((c) => c.cls))].sort((a, b) => a - b), at = (j: CrJob): number => (j.pin ? fleet.find((c) => c.id === j.pin)?.cls ?? j.cls : j.cls), held = new Map<number, CrJob[]>(), up: CrJob[] = [], without: string[] = [];
+    const l = [...this.live(), ...(extra ? [extra] : [])].filter((r) => r.ask.out === branch && (r.ask.kind ?? "car") === kind), fleet = [...this.cars.values()].filter((c) => c.branch === branch && c.kind === kind), p = this.solve(l.map((r) => this.job(r)), fleet); if (p.ok || extra) return p;
+    // too few: whoever was promised one first keeps it
+    const keep: CrJob[] = [], left: CrJob[] = [], rank = (r: CrRental): number => (r.state === "out" ? 0 : 1); for (const r of l.sort((a, b) => rank(a) - rank(b) || a.made - b.made || crNum(a.id) - crNum(b.id))) { const j = this.job(r); (this.solve([...keep, j], fleet).ok ? keep : left).push(j); } return { ...this.solve(keep, fleet), ok: false, without: left.map((j) => j.id) };
+  }
+  private solve(all: readonly CrJob[], fleet: readonly CrCar[]): CrPlan {
+    const classes = [...new Set(fleet.map((c) => c.cls))].sort((a, b) => a - b), at = (j: CrJob): number => (j.pin ? fleet.find((c) => c.id === j.pin)?.cls ?? j.cls : j.cls), held = new Map<number, CrJob[]>(), up: CrJob[] = [], without: string[] = [];
     let least = 0; for (const k of classes) { const mine = all.filter((j) => at(j) === k), p = this.place(mine, fleet.filter((c) => c.cls === k)); held.set(k, mine.filter((j) => !p.over.includes(j))); least += p.over.length; up.push(...p.over); } for (const j of all) if (!classes.includes(at(j))) up.push(j);
     let upgrades = 0; for (const j of up.sort((a, b) => a.from - b.from)) { const k = classes.find((c) => c > at(j) && this.place([...held.get(c)!, j], fleet.filter((x) => x.cls === c)).over.length === 0); if (k === undefined) without.push(j.id); else { held.get(k)!.push(j); upgrades++; } }
     const cars = new Map<string, string>(); for (const k of classes) for (const [a, b] of this.place(held.get(k)!, fleet.filter((c) => c.cls === k)).on) cars.set(a, b); return { ok: !without.length, cars, without, upgrades, least };
