@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Ìtumọ̀",
   "gw_slug": "Àdírẹ́sì wẹ́ẹ̀bù",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Wọ́n sọ rárá",
+  "sch_a_none": "Kò sí ìdáhùn síbẹ̀",
+  "sch_a_title": "Béèrè ìyọ̀ǹda",
+  "sch_a_yes": "Wọ́n sọ bẹ́ẹ̀ ni",
   "sow_addr": "Àdírẹ́sì wẹ́ẹ̀bù tiyín",
   "sow_always": "Nínú gbogbo ètò",
   "sow_always_list": "Ẹni tó tọ́ ní ìgbà àkọ́kọ́, gbogbo èdè, iṣẹ́ láìsí íńtánẹ́ẹ̀tì, àti dátà tiyín láti mú lọ.",
@@ -686,6 +690,7 @@
   "sup_start": "Fi ránṣẹ́",
   "sup_text_hint": "Ẹ̀rọ ìtẹ̀wé dúró lẹ́yìn ìmúdójúìwọ̀n",
   "sup_text_missing": "Ẹ kọ́kọ́ kọ ohun tó ṣẹlẹ̀.",
+  "sv_withdraw": "Fa ìfọwọ́sí sẹ́yìn",
   "title": "Tábìlì ìrànlọ́wọ́ fún òwò yín"
  }
 }

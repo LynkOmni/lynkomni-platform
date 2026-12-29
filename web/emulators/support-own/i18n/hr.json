@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Prijevod",
   "gw_slug": "Web adresa",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Odbili",
+  "sch_a_none": "Još nema odgovora",
+  "sch_a_title": "Zatraži pristanak",
+  "sch_a_yes": "Pristali",
   "sow_addr": "Vlastita web adresa",
   "sow_always": "U svakom paketu",
   "sow_always_list": "Prava osoba otprve, svi jezici, rad bez interneta i vlastiti podaci koje možete ponijeti.",
@@ -686,6 +690,7 @@
   "sup_start": "Pošalji",
   "sup_text_hint": "Pisač računa stao je nakon ažuriranja",
   "sup_text_missing": "Najprije napišite što se dogodilo.",
+  "sv_withdraw": "Povuci",
   "title": "Služba pomoći vašeg poslovanja"
  }
 }

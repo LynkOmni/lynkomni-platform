@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "번역",
   "gw_slug": "웹 주소",
@@ -551,6 +551,10 @@
   "pv_max": "맥스",
   "pv_plus": "플러스",
   "pv_pro": "프로",
+  "sch_a_no": "거절함",
+  "sch_a_none": "아직 답 없음",
+  "sch_a_title": "동의 구하기",
+  "sch_a_yes": "동의함",
   "sow_addr": "나만의 웹 주소",
   "sow_always": "모든 요금제에 포함",
   "sow_always_list": "처음부터 알맞은 담당자, 모든 언어, 인터넷 없이 작업, 가져갈 수 있는 내 데이터.",
@@ -686,6 +690,7 @@
   "sup_start": "보내기",
   "sup_text_hint": "업데이트 후 영수증 프린터가 멈췄습니다",
   "sup_text_missing": "먼저 무슨 일이 있었는지 쓰세요.",
+  "sv_withdraw": "동의 철회",
   "title": "내 비즈니스의 고객 지원 센터"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "תרגום",
   "gw_slug": "כתובת אינטרנט",
@@ -551,6 +551,10 @@
   "pv_max": "מקס",
   "pv_plus": "פלוס",
   "pv_pro": "פרו",
+  "sch_a_no": "אמרו לא",
+  "sch_a_none": "אין עדיין תשובה",
+  "sch_a_title": "בקשת הסכמה",
+  "sch_a_yes": "אמרו כן",
   "sow_addr": "כתובת אינטרנט משלכם",
   "sow_always": "בכל תוכנית",
   "sow_always_list": "האדם הנכון כבר בפעם הראשונה, כל שפה, עבודה בלי אינטרנט והנתונים שלכם שאפשר לקחת.",
@@ -686,6 +690,7 @@
   "sup_start": "שליחה",
   "sup_text_hint": "מדפסת הקבלות הפסיקה לעבוד אחרי העדכון",
   "sup_text_missing": "כתבו קודם מה קרה.",
+  "sv_withdraw": "ביטול הסכמה",
   "title": "מוקד העזרה של העסק שלכם"
  }
 }

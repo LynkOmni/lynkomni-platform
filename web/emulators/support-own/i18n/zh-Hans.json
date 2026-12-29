@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "译文",
   "gw_slug": "网址",
@@ -551,6 +551,10 @@
   "pv_max": "旗舰版",
   "pv_plus": "增强版",
   "pv_pro": "专业版",
+  "sch_a_no": "已拒绝",
+  "sch_a_none": "尚无答复",
+  "sch_a_title": "征求同意",
+  "sch_a_yes": "已同意",
   "sow_addr": "专属网址",
   "sow_always": "每个套餐都有",
   "sow_always_list": "一次就找对人、所有语言、无网络也能工作，以及可带走的自有数据。",
@@ -686,6 +690,7 @@
   "sup_start": "发送",
   "sup_text_hint": "更新后小票打印机停止工作了",
   "sup_text_missing": "请先写下发生了什么。",
+  "sv_withdraw": "撤回同意",
   "title": "您企业的服务台"
  }
 }

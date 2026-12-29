@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Tikray",
   "gw_slug": "Web tiyana",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Mana nirqanku",
+  "sch_a_none": "Manaraq kutichiy kanchu",
+  "sch_a_title": "Uyakuyta mañakuy",
+  "sch_a_yes": "Arí nirqanku",
   "sow_addr": "Kikiykipa web tiyana",
   "sow_always": "Sapa planpi",
   "sow_always_list": "Ñawpaq kutipiraq chiqap runa, llapa simikuna, mana internetwan llamkay, kikiykipa willakuyniykikuna apanaykipaq.",
@@ -686,6 +690,7 @@
   "sup_start": "Kachay",
   "sup_text_hint": "Recibo ruwaq maquina actualizacion qhipata sayarqan",
   "sup_text_missing": "Ñawpaqta qillqay ima pasasqanta.",
+  "sv_withdraw": "Kutichiy hurquy",
   "title": "Negocioykipa yanapay wasin"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Traduzione",
   "gw_slug": "Indirizzo web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Hanno detto no",
+  "sch_a_none": "Ancora nessuna risposta",
+  "sch_a_title": "Chiedi un sì",
+  "sch_a_yes": "Hanno detto sì",
   "sow_addr": "Il suo indirizzo web",
   "sow_always": "In ogni piano",
   "sow_always_list": "La persona giusta al primo colpo, ogni lingua, lavoro senza internet e i suoi dati da portare con sé.",
@@ -686,6 +690,7 @@
   "sup_start": "Invia",
   "sup_text_hint": "La stampante si è fermata dopo l'aggiornamento",
   "sup_text_missing": "Scriva prima che cosa è successo.",
+  "sv_withdraw": "Revoca",
   "title": "Assistenza della sua attività"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Terjemahan",
   "gw_slug": "Alamat web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Tidak bersetuju",
+  "sch_a_none": "Belum ada jawapan",
+  "sch_a_title": "Minta kebenaran",
+  "sch_a_yes": "Bersetuju",
   "sow_addr": "Alamat web anda sendiri",
   "sow_always": "Pada setiap pelan",
   "sow_always_list": "Orang yang tepat pada kali pertama, semua bahasa, bekerja tanpa internet dan data anda sendiri untuk dibawa.",
@@ -686,6 +690,7 @@
   "sup_start": "Hantar",
   "sup_text_hint": "Pencetak resit berhenti selepas kemas kini",
   "sup_text_missing": "Tulis dahulu apa yang berlaku.",
+  "sv_withdraw": "Tarik balik persetujuan",
   "title": "Meja bantuan perniagaan anda"
  }
 }

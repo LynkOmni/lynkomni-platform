@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Salin",
   "gw_slug": "Web address",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Hindi pumayag",
+  "sch_a_none": "Wala pang sagot",
+  "sch_a_title": "Humingi ng pahintulot",
+  "sch_a_yes": "Pumayag",
   "sow_addr": "Sarili ninyong web address",
   "sow_always": "Sa bawat plan",
   "sow_always_list": "Tamang tao sa unang pagkakataon, bawat wika, trabaho nang walang internet, at sarili mong data na madadala mo.",
@@ -686,6 +690,7 @@
   "sup_start": "Ipadala",
   "sup_text_hint": "Huminto ang printer pagkatapos ng update",
   "sup_text_missing": "Isulat muna ang nangyari.",
+  "sv_withdraw": "Bawiin ang pahintulot",
   "title": "Help desk ng negosyo mo"
  }
 }

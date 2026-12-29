@@ -1030,9 +1030,38 @@ class OwnHelp:
         if not text.strip(): return no("empty")
         got[1]["answer"] = s.clean(text.strip()); got[0]["steps"].append({"at": at, "by": who, "what": "team_answered", "to": who}); return yes(ask)
 
+    def ask_yes(s, by, id_, person, text, at):
+        """A yes is asked of one colleague before something is done. The ticket is not solved while it is open, and nobody says yes to their own question."""
+        if not s.sees(by, id_): return no("not_found")
+        if not has(s.tier, "side_tasks"): return no("plan")
+        t, bad = s._mine(by, id_)
+        if bad: return bad
+        if not s._is_open(t): return no("step")
+        if not text.strip(): return no("empty")
+        if not s.person(person) or person not in s.experts(by, id_): return no("not_found")
+        a = s._id("s"); t["asks"].append({"id": a, "team": "", "person": person, "by": by, "text": s.clean(text.strip()), "answer": "", "yes": True}); t["steps"].append({"at": at, "by": by, "what": "asked_yes", "to": person}); return yes(a)
+
+    def say_yes(s, by, id_, ask, ok, text, at):
+        """Yes, or no with the reason; by the one asked, or by whoever leads."""
+        t, p = s.find(id_), s.person(by); a = s._in(t["asks"], ask) if t else None
+        if not a or not a.get("yes") or not p or t["customer"] == by or by in t.get("notFor", ()): return no("not_found")
+        if a["by"] == by: return no("own_ticket")
+        if a["team"] not in p["teams"] and a.get("person") != by and not s.may(by, "review"): return no("rights")
+        if a["answer"] or not s._is_open(t): return no("step")
+        if not ok and not text.strip(): return no("no_reason")
+        a["said"], a["answer"] = ok, s.clean(text.strip()) or "-"; t["steps"].append({"at": at, "by": by, "what": "said_yes" if ok else "said_no", "to": a.get("person") or a["team"]}); return yes(ask)
+
+    def drop_ask(s, by, id_, ask, at):
+        """What was asked and has no answer yet is taken back by the one who asked or has the ticket now."""
+        t = s.sees(by, id_); a = s._in(t["asks"], ask) if t else None
+        if not a: return no("not_found")
+        if a["by"] != by and t["helper"] != by: return no("not_yours")
+        if a["answer"]: return no("step")
+        t["asks"].remove(a); t["steps"].append({"at": at, "by": by, "what": "ask_dropped", "to": a.get("person") or a["team"]}); return yes(ask)
+
     def answer_ask(s, by, ticket, ask, text, at):
         t, p = s.find(ticket), s.person(by); a = s._in(t["asks"], ask) if t else None
-        if not a or not p or t["customer"] == by or by in t.get("notFor", ()): return no("not_found")
+        if not a or a.get("yes") or not p or t["customer"] == by or by in t.get("notFor", ()): return no("not_found")
         if a["team"] not in p["teams"] and a.get("person") != by and not s.may(by, "review"): return no("rights")
         if not text.strip(): return no("empty")
         if a["answer"]: return no("step")

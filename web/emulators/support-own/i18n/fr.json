@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Traduction",
   "gw_slug": "Adresse web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Ont dit non",
+  "sch_a_none": "Pas encore de réponse",
+  "sch_a_title": "Demander un accord",
+  "sch_a_yes": "Ont dit oui",
   "sow_addr": "Votre propre adresse web",
   "sow_always": "Dans chaque formule",
   "sow_always_list": "La bonne personne du premier coup, toutes les langues, le travail sans Internet et vos propres données à emporter.",
@@ -686,6 +690,7 @@
   "sup_start": "Envoyer",
   "sup_text_hint": "L'imprimante de reçus s'est arrêtée après la mise à jour",
   "sup_text_missing": "Écrivez d'abord ce qui s'est passé.",
+  "sv_withdraw": "Retirer",
   "title": "Le service d'aide de votre entreprise"
  }
 }

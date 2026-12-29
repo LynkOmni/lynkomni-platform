@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Traducción",
   "gw_slug": "Dirección web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Dijeron que no",
+  "sch_a_none": "Aún sin respuesta",
+  "sch_a_title": "Pedir un sí",
+  "sch_a_yes": "Dijeron que sí",
   "sow_addr": "Su propia dirección web",
   "sow_always": "En todos los planes",
   "sow_always_list": "La persona adecuada a la primera, todos los idiomas, trabajo sin internet y sus propios datos para llevar.",
@@ -686,6 +690,7 @@
   "sup_start": "Enviar",
   "sup_text_hint": "La impresora de recibos se paró tras la actualización",
   "sup_text_missing": "Escriba primero qué pasó.",
+  "sv_withdraw": "Retirar",
   "title": "Centro de ayuda de su negocio"
  }
 }

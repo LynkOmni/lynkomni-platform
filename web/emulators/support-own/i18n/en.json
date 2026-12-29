@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Translation",
   "gw_slug": "Web address",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Said no",
+  "sch_a_none": "No answer yet",
+  "sch_a_title": "Ask for a yes",
+  "sch_a_yes": "Said yes",
   "sow_addr": "Your own web address",
   "sow_always": "On every plan",
   "sow_always_list": "The right person the first time, every language, work without internet, and your own data to take with you.",
@@ -686,6 +690,7 @@
   "sup_start": "Send",
   "sup_text_hint": "The receipt printer stopped after the update",
   "sup_text_missing": "Write what happened first.",
+  "sv_withdraw": "Withdraw",
   "title": "Help desk for your business"
  }
 }

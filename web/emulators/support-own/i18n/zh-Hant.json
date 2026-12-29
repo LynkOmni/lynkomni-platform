@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "譯文",
   "gw_slug": "網址",
@@ -551,6 +551,10 @@
   "pv_max": "旗艦版",
   "pv_plus": "進階版",
   "pv_pro": "專業版",
+  "sch_a_no": "已拒絕",
+  "sch_a_none": "尚無答覆",
+  "sch_a_title": "徵求同意",
+  "sch_a_yes": "已同意",
   "sow_addr": "專屬網址",
   "sow_always": "每個方案都有",
   "sow_always_list": "一次就找對人、所有語言、沒有網路也能工作，以及可帶走的自有資料。",
@@ -686,6 +690,7 @@
   "sup_start": "寄出",
   "sup_text_hint": "更新後收據印表機停止運作了",
   "sup_text_missing": "請先寫下發生了什麼。",
+  "sv_withdraw": "撤回同意",
   "title": "您企業的服務台"
  }
 }

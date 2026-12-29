@@ -295,6 +295,12 @@ class PlanLines(unittest.TestCase):
         d = k.of("kivu").find(t); self.assertEqual(d["messages"][1]["text"], "We bring order 2101 today"); self.assertEqual(k.in_theirs(d, d["messages"][1]), "Nous livrons la commande 2101 aujourd'hui")      # nothing translated is kept; email and the button phone say it in theirs
         self.assertTrue(k.say("kivu", h, t, "Call 555 now", 2, now=now, lang="en")["ok"]); m = k.read("kivu", "jean", t, "fr")[2]; self.assertEqual((m["text"], m["state"]), ("Call 555 now", "failed"))                # a number that did not come back: the original stands
 
+    def test_asking_for_a_yes_tells_the_one_who_is_asked(self):
+        self.k.tier = lambda b: "plus"; self.do("ama", "add_person", {"id": "lea", "name": "Lea", "role": "lead", "teams": ["t1"], "langs": ["en"]}); self.k.on_shift("kivu", "ama", True, MON); t = self.ask()["id"]; self.k._desk("kivu").assign(int(MON // 60))
+        self.k.say("kivu", "ama", t, "A moment", 1, "s", MON); a = self.do("ama", "ask_yes", t, "lea", "May I give 20 back?")["id"]; self.assertIn(("lea", "own_help_asked"), self.k.about); self.assertEqual(self.k.mine("kivu", "lea", MON)["asked"], [(t, a)])
+        self.assertEqual(self.do("ama", "solve", t, ok=False)["why"], "step"); self.assertEqual(self.do("ama", "say_yes", t, a, True, "", ok=False)["why"], "own_ticket"); self.assertEqual(self.do("lea", "say_yes", t, a, False, "", ok=False)["why"], "no_reason")
+        self.do("lea", "say_yes", t, a, True, ""); self.do("ama", "solve", t)
+
     def test_moving_here_from_another_help_desk(self):
         with open(MV.OUT, encoding="utf-8") as f: self.assertEqual(f.read(), MV.text(), "run python3 tools/own_move_vectors.py")
         k, now, db = self.k, MON * 60, self.p.account.db; db.execute("insert into acct_people(person,username,status) values('p-ben','ben.k','active')"); files = {kind: raw for kind, raw in reversed(MV.FILES)}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Traducere",
   "gw_slug": "Adresa web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Au spus nu",
+  "sch_a_none": "Niciun răspuns încă",
+  "sch_a_title": "Cereți un acord",
+  "sch_a_yes": "Au spus da",
   "sow_addr": "Adresă web proprie",
   "sow_always": "În fiecare plan",
   "sow_always_list": "Persoana potrivită din prima, orice limbă, lucru fără internet și datele proprii pe care le puteți lua.",
@@ -686,6 +690,7 @@
   "sup_start": "Trimiteți",
   "sup_text_hint": "Imprimanta s-a oprit după actualizare",
   "sup_text_missing": "Scrieți mai întâi ce s-a întâmplat.",
+  "sv_withdraw": "Retrageți",
   "title": "Centrul de ajutor al firmei dumneavoastră"
  }
 }

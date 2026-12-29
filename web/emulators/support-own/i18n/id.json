@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Terjemahan",
   "gw_slug": "Alamat web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Menjawab tidak",
+  "sch_a_none": "Belum ada jawaban",
+  "sch_a_title": "Minta persetujuan",
+  "sch_a_yes": "Menjawab ya",
   "sow_addr": "Alamat web Anda sendiri",
   "sow_always": "Di setiap paket",
   "sow_always_list": "Petugas yang tepat sejak awal, semua bahasa, bekerja tanpa internet, dan data Anda sendiri untuk dibawa.",
@@ -686,6 +690,7 @@
   "sup_start": "Kirim",
   "sup_text_hint": "Printer struk berhenti setelah pembaruan",
   "sup_text_missing": "Tulis dulu apa yang terjadi.",
+  "sv_withdraw": "Tarik persetujuan",
   "title": "Pusat bantuan bisnis Anda"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "ትርጉም",
   "gw_slug": "የድር አድራሻ",
@@ -551,6 +551,10 @@
   "pv_max": "ማክስ",
   "pv_plus": "ፕላስ",
   "pv_pro": "ፕሮ",
+  "sch_a_no": "አይ ያሉ",
+  "sch_a_none": "ገና መልስ የለም",
+  "sch_a_title": "ፈቃድ ይጠይቁ",
+  "sch_a_yes": "አዎ ያሉ",
   "sow_addr": "የራስዎ የድር አድራሻ",
   "sow_always": "በእያንዳንዱ ዕቅድ",
   "sow_always_list": "በመጀመሪያው ጊዜ ትክክለኛው ሰው፣ ሁሉም ቋንቋ፣ ያለ ኢንተርኔት ሥራ እና ይዘው የሚሄዱት የራስዎ መረጃ።",
@@ -686,6 +690,7 @@
   "sup_start": "ላክ",
   "sup_text_hint": "የደረሰኝ ማተሚያው ከዝማኔው በኋላ ቆመ",
   "sup_text_missing": "በመጀመሪያ ምን እንደተፈጠረ ይጻፉ።",
+  "sv_withdraw": "ፈቃድ አንሳ",
   "title": "የንግድዎ የእገዛ ዴስክ"
  }
 }

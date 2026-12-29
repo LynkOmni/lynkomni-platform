@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "ترجمہ",
   "gw_slug": "ویب پتا",
@@ -551,6 +551,10 @@
   "pv_max": "میکس",
   "pv_plus": "پلس",
   "pv_pro": "پرو",
+  "sch_a_no": "نہیں کہا",
+  "sch_a_none": "ابھی جواب نہیں",
+  "sch_a_title": "اجازت مانگیں",
+  "sch_a_yes": "ہاں کہا",
   "sow_addr": "آپ کا اپنا ویب پتا",
   "sow_always": "ہر پلان میں",
   "sow_always_list": "پہلی بار میں صحیح شخص، ہر زبان، انٹرنیٹ کے بغیر کام، اور ساتھ لے جانے کے لیے آپ کا اپنا ڈیٹا۔",
@@ -686,6 +690,7 @@
   "sup_start": "بھیجیں",
   "sup_text_hint": "اپ ڈیٹ کے بعد رسید پرنٹر رک گیا",
   "sup_text_missing": "پہلے لکھیں کہ کیا ہوا۔",
+  "sv_withdraw": "رضامندی واپس لیں",
   "title": "آپ کے کاروبار کا ہیلپ ڈیسک"
  }
 }

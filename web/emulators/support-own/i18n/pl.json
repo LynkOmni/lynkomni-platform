@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Tłumaczenie",
   "gw_slug": "Adres strony",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Brak zgody",
+  "sch_a_none": "Jeszcze bez odpowiedzi",
+  "sch_a_title": "Poproś o zgodę",
+  "sch_a_yes": "Zgoda",
   "sow_addr": "Własny adres internetowy",
   "sow_always": "W każdym planie",
   "sow_always_list": "Od razu właściwa osoba, każdy język, praca bez internetu i twoje dane do zabrania.",
@@ -686,6 +690,7 @@
   "sup_start": "Wyślij",
   "sup_text_hint": "Drukarka paragonów przestała działać po aktualizacji",
   "sup_text_missing": "Najpierw napisz, co się stało.",
+  "sv_withdraw": "Wycofaj zgodę",
   "title": "Centrum pomocy twojej firmy"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "翻訳",
   "gw_slug": "ウェブアドレス",
@@ -551,6 +551,10 @@
   "pv_max": "マックス",
   "pv_plus": "プラス",
   "pv_pro": "プロ",
+  "sch_a_no": "「いいえ」と回答",
+  "sch_a_none": "まだ回答なし",
+  "sch_a_title": "同意を求める",
+  "sch_a_yes": "「はい」と回答",
   "sow_addr": "独自のウェブアドレス",
   "sow_always": "すべてのプランで",
   "sow_always_list": "最初から適切な担当者、すべての言語、インターネットなしでの作業、持ち出せるご自身のデータ。",
@@ -686,6 +690,7 @@
   "sup_start": "送信",
   "sup_text_hint": "更新後にレシートプリンターが止まりました",
   "sup_text_missing": "まず何が起きたかを書いてください。",
+  "sv_withdraw": "同意を取り消す",
   "title": "あなたのビジネスのヘルプデスク"
  }
 }

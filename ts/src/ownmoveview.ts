@@ -1,6 +1,7 @@
 /** Bringing articles, helpers and old tickets over from another help desk (SUPPORT, 2026-12-29): choose what it is, choose the file, see what is wrong in which row, change
  *  a column when it was not found, then let it join. Rules and reading: ts/src/ownmove.ts. Nothing joins before the report was seen, and the file is not kept. */
 import { sortedOptions } from "./menuorder.js";
+import { uploadHtml } from "./placeholder.js";
 import { noticeHtml } from "./errorbox.js";
 import type { OwnHelpDesk } from "./ownhelp.js";
 import { OldTickets, omCheck, omFields, omJoin, omKept, omMatch, omMust, omRows } from "./ownmove.js";
@@ -25,7 +26,7 @@ export function omvHtml(L: OmvLook, D: OwnHelpDesk, m: OmvState, me: string, now
   if (!m.rows.length) return head;
   const r = omvReport(D, m, now), header = m.rows[0]!, none = { value: "-1", label: w("ohk_none") }, must = omMust(m.kind), fields = omFields(m.kind), dates = m.kind === "tickets";
   const row = (b: OmBad): string => `<li class="sup-row sup-k"><span class="sup-title">${esc(b.row ? w("ohk_row", { n: L.num(b.row) }) : m.file)}</span><span>${esc(b.field ? `${w(OMV_FIELD[b.field] ?? "ohv_text")}: ` : "")}${esc(w(OMV_WHY[b.why]!))}</span></li>`;
-  return `${head}<section class="sup-card"><h2 dir="auto">${esc(m.file)}</h2>${fields.map((f) => pick(`omv_${f}`, `mvcol_${f}`, w(OMV_FIELD[f]!), String(m.cols[f] ?? -1), [...(must.includes(f) && (m.cols[f] ?? -1) >= 0 ? [] : [none]), ...header.map((h, i) => ({ value: String(i), label: h || L.num(i + 1) }))])).join("")}
+  return `${head}<section class="sup-card">${uploadHtml(m.file, 100, "queued", w)}${fields.map((f) => pick(`omv_${f}`, `mvcol_${f}`, w(OMV_FIELD[f]!), String(m.cols[f] ?? -1), [...(must.includes(f) && (m.cols[f] ?? -1) >= 0 ? [] : [none]), ...header.map((h, i) => ({ value: String(i), label: h || L.num(i + 1) }))])).join("")}
     ${dates ? pick("omvDay", "mvday", w("ohr_day"), m.dayFirst ? "1" : "", [{ value: "1", label: "31/01/2026" }, { value: "", label: "01/31/2026" }]) : ""}${m.kind === "people" && D.teams.length > 1 ? pick("omvTeam", "mvteam", w("ohv_team"), m.team || D.teams[0]!.id, sortedOptions(D.teams.map((x) => ({ value: x.id, label: x.name })), L.lang).rest) : ""}</section>
     <section class="sup-card"><p role="status"><strong>${esc(w("ohk_ready", { n: L.num(r.good.length), m: L.num(r.count) }))}</strong></p>${r.bad.length ? `<ul class="sup-list" data-order="fixed" data-why="numbered">${r.bad.slice(0, 50).map(row).join("")}</ul>` : ""}<div class="sup-btns">${btn("mvgo", "sow_save", "sup-primary", r.good.length ? "" : ` disabled data-why="${esc(w("ohk_e_column"))}"`)}${btn("mvstop", "sul_stay")}</div></section>`;
 }

@@ -679,5 +679,10 @@
  "ohk_e_old": "Older than your desk keeps tickets.",
  "ohk_e_twice": "Already here.",
  "ohk_e_full": "Your plan is full.",
- "ohk_e_file": "This is not a CSV file, or it has too many rows."
+ "ohk_e_file": "This is not a CSV file, or it has too many rows.",
+ "sch_a_title": "Ask for a yes",
+ "sch_a_yes": "Said yes",
+ "sch_a_no": "Said no",
+ "sch_a_none": "No answer yet",
+ "sv_withdraw": "Withdraw"
 }

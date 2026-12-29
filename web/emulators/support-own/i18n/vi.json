@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Bản dịch",
   "gw_slug": "Địa chỉ web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Đã từ chối",
+  "sch_a_none": "Chưa có trả lời",
+  "sch_a_title": "Xin sự đồng ý",
+  "sch_a_yes": "Đã đồng ý",
   "sow_addr": "Địa chỉ web riêng",
   "sow_always": "Có trong mọi gói",
   "sow_always_list": "Đúng người ngay lần đầu, mọi ngôn ngữ, làm việc không cần mạng và dữ liệu của bạn để mang theo.",
@@ -686,6 +690,7 @@
   "sup_start": "Gửi",
   "sup_text_hint": "Máy in hóa đơn ngừng chạy sau khi cập nhật",
   "sup_text_missing": "Trước tiên hãy viết chuyện gì đã xảy ra.",
+  "sv_withdraw": "Rút lại đồng ý",
   "title": "Bộ phận hỗ trợ của doanh nghiệp bạn"
  }
 }

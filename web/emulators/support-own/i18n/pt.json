@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "b70b01faf81da5690a18f96f3021c9c109958f750dc49e2c1e7e3ff11b751c6b",
+ "source_sha256": "b479984ac5774db37026a4370ae0dba64b14b66488e8435503ddaf344f21ed7b",
  "texts": {
   "cw_translation": "Tradução",
   "gw_slug": "Endereço web",
@@ -551,6 +551,10 @@
   "pv_max": "Max",
   "pv_plus": "Plus",
   "pv_pro": "Pro",
+  "sch_a_no": "Disseram não",
+  "sch_a_none": "Ainda sem resposta",
+  "sch_a_title": "Pedir um sim",
+  "sch_a_yes": "Disseram sim",
   "sow_addr": "O seu próprio endereço web",
   "sow_always": "Em todos os planos",
   "sow_always_list": "A pessoa certa à primeira, todas as línguas, trabalho sem internet e os seus próprios dados para levar.",
@@ -686,6 +690,7 @@
   "sup_start": "Enviar",
   "sup_text_hint": "A impressora de recibos parou depois da atualização",
   "sup_text_missing": "Escreva primeiro o que aconteceu.",
+  "sv_withdraw": "Retirar",
   "title": "Centro de apoio do seu negócio"
  }
 }
