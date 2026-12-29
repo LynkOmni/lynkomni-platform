@@ -30,6 +30,15 @@ test("the first day is calm: the first steps alone, empty cards in one closed li
   (v as unknown as { c: { country: () => string } }).c.country = () => "RW"; v.page = "words"; assert.match(v.draw(), /id="qin-mcland"[^>]*><option value="RW"/);
   const full = make("owner").v; full.page = "home"; assert.ok(full.draw().includes(W["qy_health"]!));
 });
+test("a client's person is led to no page that is closed to them, and a word that was not there before did not fall", () => {
+  const { v } = make("client"); for (const p of ["home", "site", "words", "ranks", "links", "answers", "visitors"] as const) { v.page = p; const h = v.draw(); for (const x of h.matchAll(/data-qy="go:([a-z]+)"/g)) assert.ok(["home", "site", "words", "ranks", "links", "answers", "visitors", "report"].includes(x[1]!), `${p}: ${x[1]}`); assert.ok(!h.includes("than No data"), p); }
+  v.page = "links"; assert.ok(!v.draw().includes(W["qy_lk_in"]!)); v.page = "answers"; assert.ok(!/No data<\/b><i/.test(v.draw()));
+});
+test("a business in use sees its results first, and what is needed now and then stands closed under its name", () => {
+  const { v, w } = make("owner"); v.page = "home"; let h = v.draw(); const at = (k: string): number => h.indexOf(`>${W[k]!}</h2>`.replace("{me}", "LynkQuery")), shut = (k: string): boolean => h.includes(`<details class="qv-card qv-fold"><summary><h2>${W[k]!}</h2>`);
+  assert.ok(at("qy_three") > 0 && at("qy_three") < at("qy_ask") && at("qy_health") < at("qy_ask")); assert.ok(shut("qy_rp") && !shut("qy_ask") && !shut("qy_health"));
+  v.page = "setup"; h = v.draw(); assert.ok(shut("qy_goals") && shut("qy_people") && !shut("qy_sites") && !shut("qy_follow")); v.allOpen = true; assert.ok(!v.draw().includes('qv-fold"><summary>')); assert.ok(w);
+});
 test("a business that begins today is led step by step, and the line and the code come only from the cloud", () => {
   const { v, w } = make("new"), q = w.live; v.page = "home"; let h = v.draw(); const s = q.sites.get(w.site)!;
   assert.ok(h.includes("Done: 0 of 5")); assert.ok(h.includes(s.mark!)); assert.match(s.mark!, /^lynkquery-[0-9a-f]{24}$/); assert.ok(!h.includes('data-qy="counter:on"'));

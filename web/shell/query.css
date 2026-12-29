@@ -15,6 +15,13 @@
 .qv-row { display: flex; gap: 12px; align-items: baseline; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
 .qv-list > li:last-child { border-block-end: 0; }
 .qv-main { flex: 1; display: grid; min-inline-size: 0; }
+/* a name and its number or button share the first line; what belongs to it takes the whole width below */
+.qv-row:has(> .qv-main + :is(strong, .qv-btn)) { flex-wrap: wrap; row-gap: 2px; }
+.qv-row:has(> .qv-main + .qv-btn) { align-items: center; }
+.qv-row > .qv-main:has(+ :is(strong, .qv-btn)) { display: contents; }
+.qv-row > .qv-main:has(+ :is(strong, .qv-btn)) > b { flex: 1 1 45%; }
+.qv-row > .qv-main:has(+ :is(strong, .qv-btn)) > :not(b) { flex: 1 0 100%; order: 1; }
+.qv-row > .qv-main:has(+ :is(strong, .qv-btn)) > .qv-btn { flex: none; }
 .qv-at { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; }
 .qv-main > .qv-btn { justify-self: start; margin-block-start: 10px; }
 .qv-main span { color: var(--text-secondary); font-size: 14px; }
@@ -38,9 +45,9 @@
 .qv-field { display: grid; gap: 4px; font: 600 14px var(--font-body); color: var(--text-secondary); min-inline-size: 0; }
 .qv-field :is(input, textarea) { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px/1.4 var(--font-body); }
 .qv-two { display: grid; gap: 12px; }
-.qv-dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.qv-dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr)); gap: 12px; }
 .qv-dl dt { color: var(--text-secondary); font-size: 14px; }
-.qv-dl dd { margin: 0; font: 700 22px var(--font-heading); font-variant-numeric: tabular-nums; }
+.qv-dl dd { margin: 0; font: 700 20px var(--font-heading); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .qv-note { padding: 12px 14px; border-radius: var(--radius-control); border: 1px solid; }
 .qv-note.ok { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
 .qv-note.bad { background: var(--status-danger-bg); color: var(--status-danger-text); border-color: var(--status-danger-border); }

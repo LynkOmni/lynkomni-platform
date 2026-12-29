@@ -53,3 +53,7 @@ test("reviews of the own shop come into the box, and what is out of stock is nam
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w; v.act("go:words"); assert.match(v.draw(), /LynkMarket: 6/); v.act("takereviews"); v.act("themes"); assert.match(v.draw(), /fresh bread/); assert.ok(v.f["reviews"]!.includes("Rye bread still warm"));
   w.shop = { reviews: 0, out: ["Rye bread, small", "Tea"] }; v.f["ppword"] = "rye bread"; const h = v.draw(); assert.match(h, /Out of stock in your shop now: Rye bread, small</); assert.doesNotMatch(h, /LynkMarket: /); w.shop = null; assert.doesNotMatch(v.draw(), /Out of stock/);
 });
+
+test("a day that ends with a full stop does not bring a second one", () => {
+  const v = new QueryView({ t: (k, x = {}) => (W[k] ?? "").replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])), num: String, money: (n) => `$${n}`, day: (d) => `${d}.` }, qsWorld(Date.UTC(2026, 11, 25) / 1000)); assert.ok(!v.draw().includes("..")); assert.ok(v.draw().includes("2027-03-31.</span>") || /\d{4}-\d\d-\d\d\.</.test(v.draw()));
+});
