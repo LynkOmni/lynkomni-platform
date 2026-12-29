@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2y6izEHtZPWfD8N+YVSe9KDh7jNnMC02VIJb/jVhzRI=' 'sha256-ib5LIbTwg8CKZEsjoV3T36uoYSDfX2YV7N6lxfnmpC0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2y6izEHtZPWfD8N+YVSe9KDh7jNnMC02VIJb/jVhzRI=' 'sha256-zEW3NWNqTgHGnDq36WEbpFi6JbqYOSjm82nuN442ez4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -76541,7 +76541,8 @@ function riOwnDecimal(texts, base = ".") {
     return comma === stop ? base : comma ? "," : ".";
 }
 const riUnclear = (text, decimal = ".") => (decimal === "," ? /^[-\u2212]?\s*[1-9][0-9]{0,2},000$/ : /^[-\u2212]?\s*[1-9][0-9]{0,2}\.000$/).test(riDigits(text).trim());
-const riStrange = (text, stands, decimal = ".") => { const there = riWrittenIn(stands); return riWrittenIn(text).some((x) => riUnclear(x, decimal) && !there.includes(x)); };
+const riUnsure = (text, decimal = ".") => riWrittenIn(text).filter((x) => riUnclear(x, decimal));
+const riStrange = (text, stands, decimal = ".") => { const there = riWrittenIn(stands); return riUnsure(text, decimal).some((x) => !there.includes(x)); };
 const riNumber = (text, decimal = ".") => (riUnclear(text, decimal) ? null : riRead(text, decimal) ?? riRead(text, decimal === "," ? "." : ","));
 const riWrittenIn = (text) => riDigits(text).match(RN) ?? [];
 function riRead(text, decimal) {
@@ -78119,10 +78120,12 @@ function rhNamed(text, names) {
     }
     return out;
 }
-function rhOtherPerson(chat, i, records = []) {
+function rhOtherPerson(chat, i, records = [], everyone = []) {
     const dec = rhDecimal(chat, [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records]), t = chat.turns[i], bare = (x) => x.replace(RH_CODE, " "), has = (vs, v) => vs.some((x) => riSame(x, v));
     const rows = records.flatMap((r) => r.text.split("\n").flatMap((x) => { const p = x.split(" \u00b7 "); return p.length > 2 && rhCodesIn(p[0]).length && p[1].trim() ? [{ name: r.name, line: x.trim(), codes: rhCodesIn(p[0]), who: p[1].trim() }] : []; }));
-    const names = [...new Set(rows.map((x) => x.who))].sort(), whole = rhNamed(t.text, names), show = (x, value) => ({ value, name: x.name, line: Array.from(x.line).slice(0, RIAN_CHAT.where_chars).join("") });
+    if (!rows.length)
+        return null;
+    const names = [...new Set([...rows.map((x) => x.who), ...everyone.map((n) => n.trim()).filter((n) => n)])].sort(), whole = rhNamed(t.text, names), show = (x, value) => ({ value, name: x.name, line: Array.from(x.line).slice(0, RIAN_CHAT.where_chars).join("") });
     if (!whole.size)
         return null;
     for (const s of rhSentences(t.text, true)[0]) {
@@ -79554,7 +79557,7 @@ function rqCompare(first, second) {
     const same = rqSame(a, b);
     if (!same)
         return { ok: false, why: "too_long" };
-    const da = riOwnDecimal([first]), db = riOwnDecimal([second]), figures = (t, d) => riNumbersIn(t, d).map((v) => `${v.n}/${v.d}`).sort().join(), inA = new Set(same.map((p) => p[0])), inB = new Set(same.map((p) => p[1]));
+    const da = riOwnDecimal([first]), db = riOwnDecimal([second]), figures = (t, d) => riNumbersIn(t, d).map((v) => `${v.n}/${v.d}`).sort().concat(riUnsure(t, d).sort()).join(), inA = new Set(same.map((p) => p[0])), inB = new Set(same.map((p) => p[1]));
     const left = new Set(a.map((_, i) => i).filter((i) => !inA.has(i))), moved = new Map(), spare = new Map();
     for (const i of left)
         spare.set(a[i], [...(spare.get(a[i]) ?? []), i]);
@@ -79687,7 +79690,7 @@ function rgChecked(job, part, x) {
 function rgStop(job) { if (job.state === "reading")
     job.state = "stopped"; return job; }
 function rgUnsaid(job, p, quotes) {
-    return p.text.split("\n").flatMap((line) => rhSentences(line, true)[0].map(riSpaces).filter((s) => riNumbersIn(s, job.decimal).length > 0 && (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(s) || s.split(" ").length >= RGD.unsaid_words_min) && !quotes.some((q) => s.includes(q) || q.includes(s.replace(/^[ .,;:!?\u3002\u061f\u0964]+|[ .,;:!?\u3002\u061f\u0964]+$/g, "")))).map((text) => ({ page: p.page, text })));
+    return p.text.split("\n").flatMap((line) => rhSentences(line, true)[0].map(riSpaces).filter((s) => riNumbersIn(s, job.decimal).length + riUnsure(s, job.decimal).length > 0 && (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(s) || s.split(" ").length >= RGD.unsaid_words_min) && !quotes.some((q) => s.includes(q) || q.includes(s.replace(/^[ .,;:!?\u3002\u061f\u0964]+|[ .,;:!?\u3002\u061f\u0964]+$/g, "")))).map((text) => ({ page: p.page, text })));
 }
 function rgResult(job) {
     const read = job.passages.filter((p) => p.n <= job.at);
@@ -79795,7 +79798,7 @@ function rxeSide(job, said, own, other, dec, otherDec) {
     if (!s || Array.from(s).length > RXE.side_chars || rgOtherLanguage(s, job.code) || riOrdersIn(s))
         return null;
     const there = riNumbersIn(own, dec), told = riNumbersIn(s, dec), across = riNumbersIn(other, otherDec), has = (l, v) => l.some((x) => riSame(x, v));
-    return told.some((v) => !has(there, v)) || there.some((v) => !has(across, v) && !has(told, v)) || riStrange(s, own, dec) || rgStrangeDay(own, s) ? null : s;
+    return told.some((v) => !has(there, v)) || there.some((v) => !has(across, v) && !has(told, v)) || riStrange(s, own, dec) || riUnsure(own, dec).some((x) => !riDigits(`${s}\n${other}`).includes(x)) || rgStrangeDay(own, s) ? null : s;
 }
 function rxeTake(job, reply) {
     if (job.state !== "asking")
@@ -81318,7 +81321,7 @@ class RianView {
             out.push(this.say(t("rn_no_costs"), "", "ui-info"));
         else if (x.state === "held")
             out.push(this.say(t(x.repeats ? "rn_repeats" : "rn_held"), "warn", "ui-warning"));
-        const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "", i - 1) : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherPaper(this.chat, i, recs) ?? rhOtherPerson(this.chat, i, recs) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs)); // the figure of another day or of someone else is no checked answer
+        const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "", i - 1) : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherPaper(this.chat, i, recs) ?? rhOtherPerson(this.chat, i, recs, [...new Set((this.h.tasks?.records().invoices ?? []).map((x) => x.customer))]) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs)); // the figure of another day or of someone else is no checked answer
         const beside = recs ? rhAsked(this.chat, i, recs) : [], says = beside.some((f) => f.line !== undefined); // an answer that leaves out what the record says of the figure ("paid") is no checked answer
         if (recs)
             for (const f of [...beside, ...(day ? [day] : [])])
