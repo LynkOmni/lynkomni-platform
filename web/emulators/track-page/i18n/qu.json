@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Ukhunpi runakunaqa manam filmasqa kayta akllarqankuchu. Mañakusqallaykipaq llamkachiy.",
+  "cl_ended": "Kay enlaceqa mana huntʼasqachu, utaq tukurqunñam. Apachimusuqniykita tapuy.",
+  "cl_ends": "Enlaceqa {date} punchawpi tukukun",
+  "cl_filmed": "Filmasqa",
+  "cl_get": "Videota uraykachiy",
+  "cl_intro": "{shop} carronmanta videota qusunki. Mana uyariynin kanchu.",
+  "cl_logged": "Kay pʼanqa kichasqa kaptin qillqasqa kachkan.",
+  "cl_print": "Archivopa rukʼa markan",
+  "cl_print_how": "Qhipaman rikuchinqa mana pipas archivota tikrasqanta.",
+  "cl_sample": "Kayqa qhawarichiylla, chayrayku mana video kanchu.",
+  "cl_title": "Qampaq carro cámara video",
   "title": "Rantiqpa qatipay p'anqan",
   "track_heading": "Mañakusqayki"
  }

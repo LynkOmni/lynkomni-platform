@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "画面中的人并未选择被拍摄。请仅用于您所要求的用途。",
+  "cl_ended": "此链接不完整或已失效。请询问发送给您的人。",
+  "cl_ends": "链接于 {date} 失效",
+  "cl_filmed": "拍摄时间",
+  "cl_get": "下载视频",
+  "cl_intro": "{shop} 向您提供其车辆的一段视频。没有声音。",
+  "cl_logged": "每次打开此页面都会被记录。",
+  "cl_print": "文件指纹",
+  "cl_print_how": "日后可证明没有人更改过文件。",
+  "cl_sample": "这是示例，所以没有视频。",
+  "cl_title": "给您的行车记录片段",
   "title": "顾客跟踪页面",
   "track_heading": "你的订单"
  }

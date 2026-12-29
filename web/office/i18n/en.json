@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "6e566ad056e9870e2abe0c593f548861fa1efdf2ecbb4b1d19530b4731116348",
+ "source_sha256": "2b42552af38d5e5bfed8bbdd1e34d782aa84ad8f79650a106d6821f49ab951b1",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14347,6 +14347,19 @@
   "whm_holds": "Holds",
   "whm_rule": "Each mark is a warehouse or a store. A dashed line is goods sent and not all received yet.",
   "whm_title": "Warehouses on the map",
-  "whm_way": "On the way in: {in}. On the way out: {out}."
+  "whm_way": "On the way in: {in}. On the way out: {out}.",
+  "dv_v_ended": "The link has ended",
+  "dv_v_ends": "The link ends on {date}",
+  "dv_v_give": "Give this clip to somebody outside",
+  "dv_v_give_ask": "Ask for a second yes",
+  "dv_v_give_rule": "Only the police or a lawyer who asked in writing. Another person here says yes. An insurer has to wait until faces and number plates can be blurred.",
+  "dv_v_give_yes": "Say yes and make the link",
+  "dv_v_l_gave": "Gave it to somebody outside",
+  "dv_v_link": "The link, shown only once",
+  "dv_v_paper": "The letter that asks for it",
+  "dv_v_paper_eg": "Letter 14/2026",
+  "dv_v_police": "The police",
+  "dv_v_stop": "End the link",
+  "dv_v_to": "Who gets it"
  }
 }

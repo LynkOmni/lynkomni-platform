@@ -1,4 +1,15 @@
 {
  "title": "Customer's tracking page",
- "track_heading": "Your order"
+ "track_heading": "Your order",
+ "cl_title": "A dashcam clip for you",
+ "cl_intro": "{shop} gives you a clip from its vehicle. It has no sound.",
+ "cl_filmed": "Filmed",
+ "cl_print": "Fingerprint of the file",
+ "cl_print_how": "It later proves that nobody changed the file.",
+ "cl_get": "Download the video",
+ "cl_sample": "This is a sample, so there is no video.",
+ "cl_logged": "Each opening of this page is written down.",
+ "cl_care": "The people in it did not choose to be filmed. Use it only for what you asked for.",
+ "cl_ended": "This link is not complete, or it has ended. Ask whoever sent it to you.",
+ "cl_ends": "The link ends on {date}"
 }

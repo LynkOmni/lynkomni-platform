@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Osoby na nagraniu nie wybrały, że będą filmowane. Użyj go tylko do tego, o co prosisz.",
+  "cl_ended": "Ten link jest niepełny albo wygasł. Zapytaj osobę, która go wysłała.",
+  "cl_ends": "Link wygasa {date}",
+  "cl_filmed": "Nagrano",
+  "cl_get": "Pobierz film",
+  "cl_intro": "{shop} przekazuje ci klip ze swojego pojazdu. Nie ma w nim dźwięku.",
+  "cl_logged": "Każde otwarcie tej strony jest zapisywane.",
+  "cl_print": "Odcisk pliku",
+  "cl_print_how": "Później dowodzi, że nikt nie zmienił pliku.",
+  "cl_sample": "To przykład, więc nie ma filmu.",
+  "cl_title": "Klip z kamery samochodowej dla ciebie",
   "title": "Strona śledzenia dla klienta",
   "track_heading": "Twoje zamówienie"
  }

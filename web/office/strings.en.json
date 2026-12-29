@@ -14340,5 +14340,18 @@
  "dv_v_w_sound": "This video has sound. Switch the sound off in the camera.",
  "dv_v_w_length": "This video does not have the length of the clip.",
  "dv_v_w_video": "This file is not a video LynkOmni can read.",
- "dv_v_w_there": "This vehicle already has a dashcam that looks there."
+ "dv_v_w_there": "This vehicle already has a dashcam that looks there.",
+ "dv_v_give": "Give this clip to somebody outside",
+ "dv_v_give_rule": "Only the police or a lawyer who asked in writing. Another person here says yes. An insurer has to wait until faces and number plates can be blurred.",
+ "dv_v_to": "Who gets it",
+ "dv_v_police": "The police",
+ "dv_v_paper": "The letter that asks for it",
+ "dv_v_paper_eg": "Letter 14/2026",
+ "dv_v_give_ask": "Ask for a second yes",
+ "dv_v_give_yes": "Say yes and make the link",
+ "dv_v_link": "The link, shown only once",
+ "dv_v_ends": "The link ends on {date}",
+ "dv_v_stop": "End the link",
+ "dv_v_ended": "The link has ended",
+ "dv_v_l_gave": "Gave it to somebody outside"
 }

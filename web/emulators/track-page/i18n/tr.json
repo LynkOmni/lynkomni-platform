@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "İçindeki kişiler filme alınmayı seçmedi. Yalnızca istediğiniz amaç için kullanın.",
+  "cl_ended": "Bu bağlantı eksik ya da sona ermiş. Size gönderen kişiye sorun.",
+  "cl_ends": "Bağlantı {date} tarihinde sona erer",
+  "cl_filmed": "Çekim zamanı",
+  "cl_get": "Videoyu indirin",
+  "cl_intro": "{shop} size kendi aracından bir klip veriyor. Sesi yok.",
+  "cl_logged": "Bu sayfanın her açılışı kaydedilir.",
+  "cl_print": "Dosyanın parmak izi",
+  "cl_print_how": "Daha sonra dosyayı kimsenin değiştirmediğini kanıtlar.",
+  "cl_sample": "Bu bir örnek, bu yüzden video yok.",
+  "cl_title": "Sizin için bir araç kamerası klibi",
   "title": "Müşteri takip sayfası",
   "track_heading": "Siparişiniz"
  }

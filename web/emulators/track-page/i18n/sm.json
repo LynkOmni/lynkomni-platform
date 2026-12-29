@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "O tagata o i ai latou te leʻi filifili e puʻeina. Faʻaaoga naʻo le mea na e talosaga ai.",
+  "cl_ended": "E lē atoatoa lenei soʻotaga, pe ua muta. Fesili i lē na auina atu.",
+  "cl_ends": "E muta le soʻotaga i le {date}",
+  "cl_filmed": "Na puʻeina",
+  "cl_get": "Laʻuina mai le vitio",
+  "cl_intro": "Ua tuʻu atu e {shop} ia te oe se ata mai lana taʻavale. E leai se leo.",
+  "cl_logged": "E tusia i lalo taimi uma e tatala ai lenei itulau.",
+  "cl_print": "Faʻailoga o le faila",
+  "cl_print_how": "E faʻamaonia mulimuli ane e leai se tasi na suia le faila.",
+  "cl_sample": "O se faʻataʻitaʻiga lenei, o lea e leai se vitio.",
+  "cl_title": "O se ata mai se mea puʻeata taʻavale mo oe",
   "title": "Itulau e mataʻituina ai e le tagata faʻatau",
   "track_heading": "Lau oka"
  }

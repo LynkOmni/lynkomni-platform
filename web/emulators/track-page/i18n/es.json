@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Las personas que aparecen no eligieron ser grabadas. Úselo solo para lo que pidió.",
+  "cl_ended": "Este enlace no está completo o ha terminado. Pregunte a quien se lo envió.",
+  "cl_ends": "El enlace termina el {date}",
+  "cl_filmed": "Grabado",
+  "cl_get": "Descargar el vídeo",
+  "cl_intro": "{shop} le da un clip de su vehículo. No tiene sonido.",
+  "cl_logged": "Cada apertura de esta página queda anotada.",
+  "cl_print": "Huella del archivo",
+  "cl_print_how": "Más adelante demuestra que nadie cambió el archivo.",
+  "cl_sample": "Esto es una muestra, así que no hay vídeo.",
+  "cl_title": "Un clip de cámara de a bordo para usted",
   "title": "Página de seguimiento del cliente",
   "track_heading": "Su pedido"
  }

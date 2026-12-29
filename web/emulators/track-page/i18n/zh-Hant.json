@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "畫面中的人並未選擇被拍攝。請僅用於您所要求的用途。",
+  "cl_ended": "此連結不完整或已失效。請詢問傳送給您的人。",
+  "cl_ends": "連結於 {date} 失效",
+  "cl_filmed": "拍攝時間",
+  "cl_get": "下載影片",
+  "cl_intro": "{shop} 向您提供其車輛的一段影片。沒有聲音。",
+  "cl_logged": "每次開啟此頁面都會被記錄。",
+  "cl_print": "檔案指紋",
+  "cl_print_how": "日後可證明沒有人更改過檔案。",
+  "cl_sample": "這是範例，所以沒有影片。",
+  "cl_title": "給您的行車記錄片段",
   "title": "顧客追蹤頁面",
   "track_heading": "你的訂單"
  }

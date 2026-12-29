@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Những người trong phim không chọn việc bị quay. Chỉ dùng cho mục đích bạn đã yêu cầu.",
+  "cl_ended": "Liên kết này không đầy đủ hoặc đã kết thúc. Hãy hỏi người đã gửi cho bạn.",
+  "cl_ends": "Liên kết hết hạn vào {date}",
+  "cl_filmed": "Quay lúc",
+  "cl_get": "Tải video xuống",
+  "cl_intro": "{shop} đưa cho bạn một đoạn phim từ xe của họ. Phim không có tiếng.",
+  "cl_logged": "Mỗi lần mở trang này đều được ghi lại.",
+  "cl_print": "Dấu vân tay của tệp",
+  "cl_print_how": "Sau này nó chứng minh rằng không ai đã thay đổi tệp.",
+  "cl_sample": "Đây là mẫu nên không có video.",
+  "cl_title": "Một đoạn phim camera hành trình cho bạn",
   "title": "Trang theo dõi của khách",
   "track_heading": "Đơn hàng của bạn"
  }

@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Abantu bayirimo ntibahisemo gufatwa amashusho. Yikoreshe gusa icyo wayisabiye.",
+  "cl_ended": "Uyu murongo ntiwuzuye, cyangwa wararangiye. Baza uwawukoherereje.",
+  "cl_ends": "Umurongo urangira ku wa {date}",
+  "cl_filmed": "Yafashwe",
+  "cl_get": "Manura videwo",
+  "cl_intro": "{shop} iguhaye videwo yo mu modoka yayo. Nta jwi ifite.",
+  "cl_logged": "Buri gihe uru rupapuro rufunguwe birandikwa.",
+  "cl_print": "Ikimenyetso cya dosiye",
+  "cl_print_how": "Nyuma cyemeza ko nta wahinduye dosiye.",
+  "cl_sample": "Uru ni urugero, nta videwo irimo.",
+  "cl_title": "Videwo ya kamera y'imodoka yawe",
   "title": "Urupapuro rw'umukiriya rwo gukurikirana",
   "track_heading": "Komande yawe"
  }

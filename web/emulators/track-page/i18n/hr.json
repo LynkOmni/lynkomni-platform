@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Ljudi na njemu nisu odabrali da ih se snima. Upotrijebite ga samo za ono što ste tražili.",
+  "cl_ended": "Ova poveznica nije potpuna ili je istekla. Pitajte osobu koja vam ju je poslala.",
+  "cl_ends": "Poveznica istječe {date}",
+  "cl_filmed": "Snimljeno",
+  "cl_get": "Preuzmi video",
+  "cl_intro": "{shop} vam daje isječak iz svojeg vozila. Nema zvuka.",
+  "cl_logged": "Svako otvaranje ove stranice se bilježi.",
+  "cl_print": "Otisak datoteke",
+  "cl_print_how": "Kasnije dokazuje da nitko nije mijenjao datoteku.",
+  "cl_sample": "Ovo je primjer, pa nema videa.",
+  "cl_title": "Isječak s autokamere za vas",
   "title": "Stranica za praćenje kupca",
   "track_heading": "Vaša narudžba"
  }

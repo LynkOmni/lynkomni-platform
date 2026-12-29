@@ -783,6 +783,7 @@
   "/{username}/certificates/{LODOC}",
   "/{username}/betting",
   "/track/shared",
+  "/track/clip",
   "/{username}/check",
   "/{username}/chat",
   "/{username}/help",

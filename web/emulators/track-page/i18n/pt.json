@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "As pessoas que aparecem não escolheram ser filmadas. Use-o só para o que pediu.",
+  "cl_ended": "Esta ligação não está completa ou terminou. Pergunte a quem lha enviou.",
+  "cl_ends": "A ligação termina em {date}",
+  "cl_filmed": "Filmado em",
+  "cl_get": "Descarregar o vídeo",
+  "cl_intro": "{shop} dá-lhe um clipe do seu veículo. Não tem som.",
+  "cl_logged": "Cada abertura desta página fica anotada.",
+  "cl_print": "Impressão digital do ficheiro",
+  "cl_print_how": "Mais tarde prova que ninguém alterou o ficheiro.",
+  "cl_sample": "Isto é uma amostra, por isso não há vídeo.",
+  "cl_title": "Um clipe de câmara de bordo para si",
   "title": "Página de acompanhamento do cliente",
   "track_heading": "Seu pedido"
  }

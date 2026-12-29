@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Le persone riprese non hanno scelto di essere filmate. Lo usi solo per ciò che ha chiesto.",
+  "cl_ended": "Questo link non è completo oppure è terminato. Chieda a chi glielo ha inviato.",
+  "cl_ends": "Il link termina il {date}",
+  "cl_filmed": "Filmato il",
+  "cl_get": "Scarica il video",
+  "cl_intro": "{shop} Le dà un filmato dal suo veicolo. Non ha audio.",
+  "cl_logged": "Ogni apertura di questa pagina viene annotata.",
+  "cl_print": "Impronta del file",
+  "cl_print_how": "Più tardi prova che nessuno ha modificato il file.",
+  "cl_sample": "Questo è un esempio, quindi non c'è alcun video.",
+  "cl_title": "Un filmato di dashcam per Lei",
   "title": "Pagina di tracciamento del cliente",
   "track_heading": "Il suo ordine"
  }

@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "영상 속 사람들은 촬영되기를 선택하지 않았습니다. 요청하신 목적으로만 사용하세요.",
+  "cl_ended": "이 링크는 완전하지 않거나 끝났습니다. 보낸 사람에게 물어보세요.",
+  "cl_ends": "링크는 {date}에 끝납니다",
+  "cl_filmed": "촬영 시각",
+  "cl_get": "동영상 내려받기",
+  "cl_intro": "{shop}에서 자기 차량의 영상을 드립니다. 소리는 없습니다.",
+  "cl_logged": "이 페이지를 열 때마다 기록됩니다.",
+  "cl_print": "파일 지문",
+  "cl_print_how": "나중에 아무도 파일을 바꾸지 않았음을 증명합니다.",
+  "cl_sample": "예시이므로 동영상이 없습니다.",
+  "cl_title": "전달된 블랙박스 영상",
   "title": "고객 추적 페이지",
   "track_heading": "내 주문"
  }

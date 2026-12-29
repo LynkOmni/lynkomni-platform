@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "The people in it did not choose to be filmed. Use it only for what you asked for.",
+  "cl_ended": "This link is not complete, or it has ended. Ask whoever sent it to you.",
+  "cl_ends": "The link ends on {date}",
+  "cl_filmed": "Filmed",
+  "cl_get": "Download the video",
+  "cl_intro": "{shop} gives you a clip from its vehicle. It has no sound.",
+  "cl_logged": "Each opening of this page is written down.",
+  "cl_print": "Fingerprint of the file",
+  "cl_print_how": "It later proves that nobody changed the file.",
+  "cl_sample": "This is a sample, so there is no video.",
+  "cl_title": "A dashcam clip for you",
   "title": "Customer's tracking page",
   "track_heading": "Your order"
  }

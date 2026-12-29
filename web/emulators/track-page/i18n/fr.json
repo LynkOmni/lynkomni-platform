@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Les personnes visibles n'ont pas choisi d'être filmées. Utilisez-le seulement pour ce que vous avez demandé.",
+  "cl_ended": "Ce lien est incomplet ou a pris fin. Demandez à la personne qui vous l'a envoyé.",
+  "cl_ends": "Le lien prend fin le {date}",
+  "cl_filmed": "Filmé le",
+  "cl_get": "Télécharger la vidéo",
+  "cl_intro": "{shop} vous donne un clip de son véhicule. Il n'a pas de son.",
+  "cl_logged": "Chaque ouverture de cette page est notée.",
+  "cl_print": "Empreinte du fichier",
+  "cl_print_how": "Elle prouve plus tard que personne n'a modifié le fichier.",
+  "cl_sample": "Ceci est un exemple : il n'y a pas de vidéo.",
+  "cl_title": "Un clip de caméra embarquée pour vous",
   "title": "Page de suivi du client",
   "track_heading": "Votre commande"
  }

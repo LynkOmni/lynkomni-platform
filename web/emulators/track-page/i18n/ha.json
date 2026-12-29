@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Mutanen da ke ciki ba su zaɓi a ɗauke su ba. Yi amfani da shi don abin da ka nema kawai.",
+  "cl_ended": "Wannan hanyar haɗi ba ta cika ba, ko ta ƙare. Tambayi wanda ya aiko maka.",
+  "cl_ends": "Hanyar haɗi za ta ƙare ranar {date}",
+  "cl_filmed": "An ɗauka",
+  "cl_get": "Sauke bidiyo",
+  "cl_intro": "{shop} yana ba ka bidiyo daga motarsa. Ba shi da sauti.",
+  "cl_logged": "Ana rubuta kowane lokaci da aka buɗe wannan shafi.",
+  "cl_print": "Alamar fayil",
+  "cl_print_how": "Daga baya tana tabbatar da cewa babu wanda ya canza fayil ɗin.",
+  "cl_sample": "Wannan misali ne, don haka babu bidiyo.",
+  "cl_title": "Bidiyon kyamarar mota dominka",
   "title": "Shafin bibiyar abokin ciniki",
   "track_heading": "Odarka"
  }

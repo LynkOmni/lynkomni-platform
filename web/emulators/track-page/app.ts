@@ -77,10 +77,23 @@ function ask(action: string, choice: string): void {
   LOG.emit("TrackingRequestMade", { ask_id: newId(), kind: v.kind, record: v.kind === "order" ? ORDER : DELIVERY, action }, "server");
   window.setTimeout(() => { const x = L.asked.find((a) => a.action === action && a.state === "sent"); if (!x) return; x.state = S.fail ? "failed" : "confirmed"; LOG.emit("TrackingRequestAnswered", { ask_id: newId(), agreed: !S.fail }, "server"); draw(); }, 1800);
 }
+/** A dashcam clip given to the police or a lawyer (LynkMotion; catalog/motion.v1.json dashcam, ts/src/dashlive.ts open): the code travels after
+ *  the # and is never sent in the address; no driver's name, no place, and every opening is written down. */
+const CL = { on: false, pressed: false };
+function clipPage(): string {
+  const at = Date.now(), filmed = at - 86_400_000;
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${CLIP_AT}</span></div><div class="tbody"><div class="thead">${ownHeadHtml({ name: t("sample_shop") })}${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div><h1>${esc(t("cl_title"))}</h1>
+    <p>${esc(t("cl_intro", { shop: `\u2068${t("sample_shop")}\u2069` }))}</p><section class="card"><p><strong>${esc(t("cl_filmed"))}</strong><br><bdi>${esc(`${C.date(filmed)}, ${C.clock(filmed)}`)}</bdi></p>
+    ${CL.pressed ? `<p class="note" role="status">${esc(t("cl_sample"))}</p>` : `<div class="btns"><button data-act="clip:get"${S.online ? "" : " disabled"}>${esc(t("cl_get"))}</button></div>`}
+    <h2>${esc(t("cl_print"))}</h2>${copyFieldHtml(t, { name: t("cl_print"), value: CLIP_PRINT, long: true })}<p class="note">${esc(t("cl_print_how"))}</p></section>
+    <p class="note">${esc(t("cl_ends", { date: `\u2068${C.date(at + 14 * 86_400_000)}\u2069` }))}</p><p class="note">${esc(t("cl_logged"))}</p><p class="note">${esc(t("cl_care"))}</p>${appShortFooter(C)}</div>`;
+}
+const CLIP_AT = "shop.lynkomni.com/track/clip", CLIP_PRINT = "9f2c 41d7 0b6e 85aa 3c19 f0d2 7e54 b8c3 16fd 2a90 cb47 5e01 d83b 6f72 a4e5 1c08";
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
 function page(): string {
-  if (L.ended) return `<div class="urlbar">${icon("ui-lock")}<span class="u">shop.lynkomni.com/track/shared</span></div><div class="tbody"><div class="thead">${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div>
-    <p class="banner" role="status">${icon("ui-info")}<span>${esc(t("tl_ended"))}</span></p>${appShortFooter(C)}</div>`;
+  if (L.ended) return `<div class="urlbar">${icon("ui-lock")}<span class="u">${CL.on ? CLIP_AT : "shop.lynkomni.com/track/shared"}</span></div><div class="tbody"><div class="thead">${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div>
+    <p class="banner" role="status">${icon("ui-info")}<span>${esc(t(CL.on ? "cl_ended" : "tl_ended"))}</span></p>${appShortFooter(C)}</div>`;
+  if (CL.on) return clipPage();
   const v = S.online ? replay(S.stage) : S.last;
   if (S.online) S.last = v;
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
@@ -100,7 +113,7 @@ function draw(): void {
   if (!L.ended) for (const part of el.querySelectorAll<HTMLElement>(".tbody > :not(footer)")) part.style.cssText = ownLookVars("tracking_page", { name: "", colour: "#15803D" }, S.dark ? "dark" : "light");   // the shop's own look on its own page, never on LynkOmni's footer (106.9)
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = document.getElementById("address"); if (a) a.textContent = "shop.lynkomni.com/track/shared";
+  const a = document.getElementById("address"); if (a) a.textContent = CL.on ? CLIP_AT : "shop.lynkomni.com/track/shared";
   wireNotices(el);
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the steps wait well on a first open
 }
@@ -111,6 +124,7 @@ function act(a: string): void {
     else if (v === "place") { if (askChoiceProblem("place", L.draft.place)) L.draft.tried = L.draft.place || " "; else ask("place", L.draft.place); }
     else { const [, , action = "", ...rest] = a.split(":"); ask(action, rest.join(":")); }
   }
+  if (a === "clip:get" && S.online) CL.pressed = true;
   if (k === "share" && v === "make" && S.online) { L.shared = true; L.link = newId(); LOG.emit("TrackingLinkMade", { link_id: L.link, kind: "order", record: ORDER, role: "receiver" }, "server"); }
   if (k === "share" && v === "stop") { L.shared = false; LOG.emit("TrackingLinkStopped", { link_id: L.link }, "server"); }
   if (a === "nm:guest") { L.here = true; LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: "push", lang: W.htmlLang() }, "server"); }   // this browser only, for this one order
@@ -123,7 +137,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), [...STAGES, "receiver", "link_ended"], (k) => { L.role = k === "receiver" ? "receiver" : "buyer"; L.ended = k === "link_ended"; L.asked = []; L.draft = { open: null, place: "", tried: null }; L.shared = false; S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "on_the_way"; S.channel = ""; draw(); });
+  stateButtons($("#stateButtons"), [...STAGES, "receiver", "link_ended", "clip", "clip_ended"], (k) => { CL.on = k.startsWith("clip"); CL.pressed = false; L.role = k === "receiver" ? "receiver" : "buyer"; L.ended = k === "link_ended" || k === "clip_ended"; L.asked = []; L.draft = { open: null, place: "", tried: null }; L.shared = false; S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "on_the_way"; S.channel = ""; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";

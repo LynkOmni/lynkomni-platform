@@ -3,9 +3,10 @@
 import { MOTION } from "./motion.generated.js";
 import type { LiveCoach } from "./coachlive.js";
 import { LiveDash } from "./dashlive.js";
-import type { DcClip, DcLook, DcSide } from "./dashlive.js";
+import type { DcClip, DcLook, DcReceiver, DcSide } from "./dashlive.js";
 import type { LiveMotion, MoRes } from "./motionlive.js";
 import { saveFile } from "./outputs.js";
+import { copyFieldHtml } from "./copyfield.js";
 
 export interface DwHost {
   t: (k: string, v?: Record<string, string | number>) => string; motion: () => LiveMotion; coach: () => LiveCoach; who: () => string; boss: () => boolean; now: () => number; offset: () => number;
@@ -14,13 +15,13 @@ export interface DwHost {
 const dwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const DW_WHY: Record<string, string> = { written_over: "dv_v_w_gone", too_many: "dv_v_w_many", sound: "dv_v_w_sound", length: "dv_v_w_length", not_a_video: "dv_v_w_video", already: "dv_v_w_there", driver_first: "dv_v_first", no_yes: "dv_v_f_yes", dash_time: "dv_v_w_time" };
 const DW_STATE: Record<DcClip["state"], string> = { queued: "dv_v_waits", sent: "bu_run_sent", accepted: "bu_run_accepted", confirmed: "bu_run_confirmed", failed: "bu_run_failed" };
-const DW_LOOK: Record<DcLook["what"], string> = { looked: "dv_v_l_looked", refused: "dv_v_l_refused", saved: "dv_v_l_saved", shared: "dv_v_l_saved", opened: "dv_v_l_looked", held: "dv_v_l_held", let_go: "dv_v_l_let", deleted: "gl_ok_deleted" };
+const DW_LOOK: Record<DcLook["what"], string> = { looked: "dv_v_l_looked", refused: "dv_v_l_refused", saved: "dv_v_l_saved", shared: "dv_v_l_gave", opened: "dv_v_l_looked", held: "dv_v_l_held", let_go: "dv_v_l_let", deleted: "gl_ok_deleted" };
 
 export class DashView {
-  D!: LiveDash; f: Record<string, string> = {}; open = ""; private files = new Map<string, Uint8Array>();
+  D!: LiveDash; f: Record<string, string> = {}; open = ""; private files = new Map<string, Uint8Array>(); private once: { id: string; code: string } | null = null;
   constructor(private h: DwHost) { this.fresh(); }
   /** New trips behind the page: the sample, or a start from nothing. */
-  fresh(): void { this.files.clear(); this.open = ""; this.f = {}; this.D = new LiveDash(this.h.motion(), this.h.coach(), { store: (c, data) => { this.files.set(c.id, data); return true; }, drop: (id) => { this.files.delete(id); } }); }
+  fresh(): void { this.files.clear(); this.open = ""; this.f = {}; this.D = new LiveDash(this.h.motion(), this.h.coach(), { store: (c, data) => { this.files.set(c.id, data); return true; }, drop: (id) => { this.files.delete(id); }, code: () => Array.from(globalThis.crypto.getRandomValues(new Uint8Array(MOTION.dashcam.code_bytes)), (b) => b.toString(16).padStart(2, "0")).join("") }); this.once = null; }
   private t = (k: string, v?: Record<string, string | number>): string => this.h.t(k, v);
   private when(s: number): string { return new Date((s + this.h.offset()) * 1000).toISOString().slice(0, 16).replace("T", " "); }
   private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:dv:dw:${dwEsc(act)}">${dwEsc(this.t(word))}</button>`; }
@@ -56,8 +57,18 @@ export class DashView {
     const D = this.D, boss = this.h.boss(), log = D.looks.filter((x) => x.clip === c.id).slice(-8);
     const video = this.files.has(c.id) ? this.btn(`save:${c.id}`, "dv_v_save") : `<p class="note">${dwEsc(this.t("dv_v_sample"))}</p>`;
     const keep = !boss ? "" : c.hold ? (c.hold.by === this.h.who() ? "" : `<div class="acl-acts">${this.btn(`let:${c.id}`, "dv_v_let")}</div>`) : `<div class="acl-form">${this.field("why", "acl_f_reason", this.t("ct_hint_reason"))}</div><div class="acl-acts">${this.btn(`hold:${c.id}`, "dv_v_keep")}</div>`;
-    return `<div class="acl-acts">${video}</div>${keep}<h3>${dwEsc(this.t("bd_log"))}</h3><ul class="rows">${log.map((x) => `<li><span><bdi>${dwEsc(x.who === "lynkmotion" ? "LynkMotion" : this.h.name(x.who))}</bdi> · ${dwEsc(this.t(DW_LOOK[x.what]))}</span><span class="note"><bdi>${dwEsc(this.when(x.t))}</bdi></span></li>`).join("")}</ul>`;
+    return `<div class="acl-acts">${video}</div>${keep}${boss ? this.give(c) : ""}<h3>${dwEsc(this.t("bd_log"))}</h3><ul class="rows">${log.map((x) => `<li><span><bdi>${dwEsc(x.who === "lynkmotion" ? "LynkMotion" : this.h.name(x.who))}</bdi> · ${dwEsc(this.t(DW_LOOK[x.what]))}</span><span class="note"><bdi>${dwEsc(this.when(x.t))}</bdi></span></li>`).join("")}</ul>`;
   }
+  /** Given to the police or a lawyer who asked in writing: one person asks, another says yes, and the link shows once. An insurer waits until
+   *  faces and number plates can be blurred (dashlive.ts refuses it before that). */
+  private give(c: DcClip): string {
+    const D = this.D, who = this.h.who(), now = this.h.now(), l = D.shares.filter((x) => x.clips.includes(c.id));
+    const rows = l.map((x) => { const over = x.stopped || (x.ok !== null && (now >= x.ends || x.wrong >= MOTION.dashcam.wrong_codes)), link = this.once?.id === x.id ? `https://shop.lynkomni.com${MOTION.dashcam.share_path}#${x.id}.${this.once.code}` : "";
+      return `<li><span><div><strong>${dwEsc(this.t(x.to === "police" ? "dv_v_police" : "cd_f_lawyer"))}</strong> · <bdi>${dwEsc(x.reason)}</bdi><br><span class="note">${dwEsc(over ? this.t("dv_v_ended") : x.ok ? this.t("dv_v_ends", { date: `\u2068${this.when(x.ends).slice(0, 10)}\u2069` }) : this.t("gl_reopen_waiting"))}</span></div></span>${over ? "" : `<span class="acl-acts">${x.ok || x.by === who ? "" : this.btn(`agree:${x.id}`, "dv_v_give_yes", "primary")}${this.btn(`end:${x.id}`, x.ok ? "dv_v_stop" : "of_cancel", "link")}</span>`}</li>${link && !over ? `<li><div><span class="note">${dwEsc(this.t("dv_v_link"))}</span>${copyFieldHtml(this.t, { name: this.t("dv_v_link"), value: link, long: true })}</div></li>` : ""}`; }).join("");
+    const open = l.some((x) => !x.stopped && (!x.ok || (now < x.ends && x.wrong < MOTION.dashcam.wrong_codes)));
+    return `<h3>${dwEsc(this.t("dv_v_give"))}</h3><p class="note">${dwEsc(this.t("dv_v_give_rule"))}</p>${rows ? `<ul class="rows">${rows}</ul>` : ""}${open ? "" : `<div class="acl-form">${this.select("to", "dv_v_to", this.outside())}${this.field("paper", "dv_v_paper", this.t("dv_v_paper_eg"))}</div><div class="acl-acts">${this.btn(`give:${c.id}`, "dv_v_give_ask")}</div>`}`;
+  }
+  private outside(): readonly [string, string][] { return MOTION.dashcam.clear_for.map((x) => [x, this.t(x === "police" ? "dv_v_police" : "cd_f_lawyer")] as [string, string]); }
   act(p: string[]): boolean {
     const [k = "", v = ""] = p, D = this.D, f = this.f, who = this.h.who();
     if (k === "add") this.h.said(D.addCamera(this.pick("unit", this.mine()), this.pick("side", this.sides()) as DcSide, who));
@@ -67,8 +78,11 @@ export class DashView {
       const m = /^(\d{1,2}):([0-5]\d)$/.exec((f["atime"] ?? "").trim()), day = Date.parse(`${(f["aday"] ?? "").trim() || this.when(this.h.now() - 86_400).slice(0, 10)}T00:00:00Z`) / 1000, at = m && Number.isSafeInteger(day) ? day - this.h.offset() + Number(m[1]) * 3600 + Number(m[2]) * 60 : NaN;
       const r = Number.isNaN(at) ? { ok: false, why: "dash_time" } : D.askOwn(this.pick("aunit", this.mine()), at, who); if (this.h.said(r.why === "not_yours" ? { ok: false, why: "dash_time" } : r)) f["atime"] = "";
     }
-    else if (k === "look") { if (this.h.said(D.look(v, who))) this.open = v; }
+    else if (k === "look") { this.once = null; if (this.h.said(D.look(v, who))) this.open = v; }
     else if (k === "hold") { if (this.h.said(D.hold(v, who, f["why"] ?? ""))) f["why"] = ""; }
+    else if (k === "give") { if (this.h.said(D.askShare([v], this.pick("to", this.outside()) as DcReceiver, f["paper"] ?? "", true, who))) f["paper"] = ""; }
+    else if (k === "agree") { const r = D.approveShare(v, who); if (this.h.said(r)) this.once = { id: v, code: r.code! }; }
+    else if (k === "end") { if (this.h.said(D.stopShare(v, who)) && this.once?.id === v) this.once = null; }
     else if (k === "let") this.h.said(D.letGo(v, who));
     else if (k === "save") { const c = D.clip(v), data = this.files.get(v); if (c && data && this.h.said(D.saved(v, who))) saveFile(`dashcam-${this.when(c.from).replace(/\D+/g, "-")}.${data[0] === 0x1a ? "webm" : "mp4"}`, data[0] === 0x1a ? "video/webm" : "video/mp4", data); }
     else return false;

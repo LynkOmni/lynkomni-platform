@@ -4,8 +4,19 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "6f4bb9232e51ded405c98ac9f88da3c177762800c94c91babd681f2fdd100735",
+ "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
  "texts": {
+  "cl_care": "Menneskene i klippet valgte ikke å bli filmet. Bruk det bare til det du ba om.",
+  "cl_ended": "Denne lenken er ikke fullstendig eller er utløpt. Spør den som sendte den.",
+  "cl_ends": "Lenken utløper {date}",
+  "cl_filmed": "Filmet",
+  "cl_get": "Last ned videoen",
+  "cl_intro": "{shop} gir deg et klipp fra kjøretøyet sitt. Det har ingen lyd.",
+  "cl_logged": "Hver åpning av denne siden blir notert.",
+  "cl_print": "Filens fingeravtrykk",
+  "cl_print_how": "Det beviser senere at ingen har endret filen.",
+  "cl_sample": "Dette er et eksempel, så det finnes ingen video.",
+  "cl_title": "Et klipp fra et bilkamera til deg",
   "title": "Kundens sporingsside",
   "track_heading": "Din bestilling"
  }
