@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "译文",
   "hlp_size": "屏幕大小",
@@ -32,6 +32,8 @@
   "ohg_hint": "请关闭刷卡机，然后重新打开。\n绿灯亮了吗？",
   "ohg_person": "与真人交谈",
   "ohg_step": "第 {n} 步，共 {of} 步",
+  "ohj_held": "未发送：您离线时此工单有变化。请先阅读，再重新发送。",
+  "ohj_needs": "这需要联网。您写的内容会在这里等待，并自动发出。",
   "ohr_closed": "关闭",
   "ohv_add": "添加",
   "ohv_article_hint": "请在14天内凭收据退回。",

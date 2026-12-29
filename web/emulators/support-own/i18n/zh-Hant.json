@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "譯文",
   "gw_slug": "網址",
@@ -124,6 +124,8 @@
   "ohi_bold": "粗體",
   "ohi_keys": "快捷操作按鍵",
   "ohi_see": "查看大圖",
+  "ohj_held": "未送出：您離線時此工單有變動。請先閱讀，再重新送出。",
+  "ohj_needs": "這需要連上網路。您寫的內容會在這裡等待，並自動送出。",
   "ohj_translate": "翻譯我的回覆",
   "ohl_read": "我已閱讀",
   "ohm_aside": "擱置",

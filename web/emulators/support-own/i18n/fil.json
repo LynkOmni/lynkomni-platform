@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Salin",
   "gw_slug": "Web address",
@@ -124,6 +124,8 @@
   "ohi_bold": "Makapal",
   "ohi_keys": "Mga key para sa mabilis na gawa",
   "ohi_see": "Tingnan nang malaki",
+  "ohj_held": "Hindi naipadala: nagbago ang ticket na ito habang offline ka. Basahin ito, saka ipadala ulit.",
+  "ohj_needs": "Kailangan nito ng internet. Ang isusulat mo ay maghihintay dito at kusang ipapadala.",
   "ohj_translate": "Isalin ang sagot ko",
   "ohl_read": "Nabasa ko na",
   "ohm_aside": "Itabi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Terjemahan",
   "hlp_size": "Saiz skrin",
@@ -32,6 +32,8 @@
   "ohg_hint": "Matikan mesin kad, kemudian hidupkan semula.\nAdakah lampu hijau menyala?",
   "ohg_person": "Bercakap dengan seseorang",
   "ohg_step": "Langkah {n} daripada {of}",
+  "ohj_held": "Tidak dihantar: tiket ini berubah semasa anda di luar talian. Baca dahulu, kemudian hantar semula.",
+  "ohj_needs": "Ini memerlukan internet. Apa yang anda tulis menunggu di sini dan dihantar sendiri.",
   "ohr_closed": "Tutup",
   "ohv_add": "Tambah",
   "ohv_article_hint": "Pulangkan dalam masa 14 hari dengan resitnya.",

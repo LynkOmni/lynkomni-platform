@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Çeviri",
   "gw_slug": "Web adresi",
@@ -124,6 +124,8 @@
   "ohi_bold": "Kalın",
   "ohi_keys": "Hızlı çalışma tuşları",
   "ohi_see": "Büyük gör",
+  "ohj_held": "Gönderilmedi: siz çevrimdışıyken bu talep değişti. Okuyun, sonra yeniden gönderin.",
+  "ohj_needs": "Bunun için internet gerekiyor. Yazdıklarınız burada bekler ve kendiliğinden gider.",
   "ohj_translate": "Yanıtımı çevir",
   "ohl_read": "Okudum",
   "ohm_aside": "Kenara koy",

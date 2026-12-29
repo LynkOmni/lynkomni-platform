@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Translation",
   "gw_slug": "Web address",
@@ -124,6 +124,8 @@
   "ohi_bold": "Bold",
   "ohi_keys": "Keys for quick work",
   "ohi_see": "See it large",
+  "ohj_held": "Not sent: this ticket changed while you were offline. Read it, then send it again.",
+  "ohj_needs": "This needs the internet. What you write waits here and goes by itself.",
   "ohj_translate": "Translate my answer",
   "ohl_read": "I have read it",
   "ohm_aside": "Set aside",

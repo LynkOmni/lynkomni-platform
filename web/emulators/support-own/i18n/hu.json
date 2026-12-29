@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Fordítás",
   "gw_slug": "Webcím",
@@ -124,6 +124,8 @@
   "ohi_bold": "Félkövér",
   "ohi_keys": "Billentyűk a gyors munkához",
   "ohi_see": "Megnézés nagyban",
+  "ohj_held": "Nem ment el: ez a jegy megváltozott, amíg Ön offline volt. Olvassa el, majd küldje el újra.",
+  "ohj_needs": "Ehhez internet kell. Amit ír, itt vár, és magától elmegy.",
   "ohj_translate": "Válaszom lefordítása",
   "ohl_read": "Elolvastam",
   "ohm_aside": "Félretétel",

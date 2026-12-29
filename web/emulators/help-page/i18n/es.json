@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Traducción",
   "hlp_size": "Tamaño de pantalla",
@@ -32,6 +32,8 @@
   "ohg_hint": "Apague y encienda el datáfono.\n¿Está encendida la luz verde?",
   "ohg_person": "Hablar con una persona",
   "ohg_step": "Paso {n} de {of}",
+  "ohj_held": "No enviado: este ticket cambió mientras usted estaba sin conexión. Léalo y vuelva a enviar.",
+  "ohj_needs": "Para esto hace falta internet. Lo que escriba espera aquí y se envía solo.",
   "ohr_closed": "Cerrada",
   "ohv_add": "Añadir",
   "ohv_article_hint": "Tráigalo en un plazo de 14 días con el recibo.",

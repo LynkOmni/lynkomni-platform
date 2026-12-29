@@ -207,5 +207,7 @@
  "sup_mate_of": "{name} added you to this ticket.",
  "sup_mate_leave": "Leave this ticket",
  "sul_stay": "Cancel",
- "cw_translation": "Translation"
+ "cw_translation": "Translation",
+ "ohj_needs": "This needs the internet. What you write waits here and goes by itself.",
+ "ohj_held": "Not sent: this ticket changed while you were offline. Read it, then send it again."
 }

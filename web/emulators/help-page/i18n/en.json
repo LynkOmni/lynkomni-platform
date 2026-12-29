@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Translation",
   "hlp_size": "Screen size",
@@ -32,6 +32,8 @@
   "ohg_hint": "Switch the card machine off and on.\nIs the green light on?",
   "ohg_person": "Talk to a person",
   "ohg_step": "Step {n} of {of}",
+  "ohj_held": "Not sent: this ticket changed while you were offline. Read it, then send it again.",
+  "ohj_needs": "This needs the internet. What you write waits here and goes by itself.",
   "ohr_closed": "Closed",
   "ohv_add": "Add",
   "ohv_article_hint": "Bring it back within 14 days with the receipt.",

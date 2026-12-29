@@ -10,7 +10,7 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, pane
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { OwnHelpDesk, ohAsks } from "../../../ts/src/ownhelp.js";
 import { OwnLooks, newOlMore } from "../../../ts/src/ownlook.js";
-import { newOwpState, owpMayHtml, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
+import { newOwpState, owpMayHtml, ownPageAct, ownPageBack, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
 import type { OwpLook, OwpState } from "../../../ts/src/ownpageview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { mask } from "../../../ts/src/chat.js";
@@ -27,7 +27,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look", "two_languages"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look", "two_languages", "without_internet"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -66,7 +66,7 @@ const pageAddress = (): string => `shop.lynkomni.com/kivufreshmarket/help${P.art
 let SHOWN = "";
 function draw(): void {
   const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0, cal = P.D.hours[0]!.cal, phone = document.querySelector<HTMLElement>(".phone")!, z = SIZES[SIZE];
-  P.online = S.online; P.mode = S.dark ? "dark" : "light"; P.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`;
+  P.online = S.online; ownPageBack(look(), P); P.mode = S.dark ? "dark" : "light"; P.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`;
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   el.innerHTML = `<div class="urlbar">${icon("ui-lock")}<span class="u">${pageAddress()}</span></div><div class="tbody"><div class="twait" data-wait-area data-shape="form">${ownPageHtml(look(), P)}</div></div>`;
   const turned = S.turn ?? "upright"; phone.setAttribute("data-turn", SIZE === "phone" ? turned : "upright"); if (SIZE === "phone") phone.removeAttribute("data-size"); else phone.setAttribute("data-size", SIZE);
@@ -83,7 +83,7 @@ function helper(id: string): void {
 const isTyping = (): boolean => !!document.activeElement?.closest("#screen")?.contains(document.activeElement) && document.activeElement!.matches("input, textarea") && (document.activeElement as HTMLInputElement).value !== "";
 /** A state of the page, reached by what a customer does. */
 function stage(k: Stage): void {
-  S.stage = k; P = sample(); const L = look(), lang = W.htmlLang(), jean = P.D.tickets[1]!.id, w = P.looks.now.get("main")!;
+  if (S.stage === "without_internet" || k === "without_internet") { S.online = k !== "without_internet"; panel(); } S.stage = k; P = sample(); const L = look(), lang = W.htmlLang(), jean = P.D.tickets[1]!.id, w = P.looks.now.get("main")!;
   if (k === "help_page_search") { P.find = t("sup_is_order_wrong").split(" ").sort((x, y) => y.length - x.length)[0]!.slice(0, 16); ownPageAct(L, P, "owp:search"); }
   else if (k === "help_page_sections" || k === "help_page_article") {
     const D = P.D, one = D.articles[0]!, steps = t("ohg_hint").split("\n").map((x, i) => `${i + 1}. ${x}`).join("\n"), c = D.setSection("ama", "", { [lang]: t("sud_t_orders") }, at(8)).id!; D.fileArticle("ama", one.id, c, at(8)); D.addArticle("ama", { title: { [lang]: t("ohg_eg") }, text: { [lang]: steps }, live: true }, at(8));
@@ -93,6 +93,7 @@ function stage(k: Stage): void {
   else if (k === "help_page_ticket") { P.D.say("ama", jean, t("ohv_ready_hint", { name: "Jean", number: "2101" }), at(9, 40), 1); ownPageAct(L, P, `owp:open:${jean}`); }
   else if (k === "help_page_rating") ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`);
   else if (k === "help_page_low_rating") { P.D.setWhy("ama", "", t("sup_is_delivery_late"), at(8)); P.D.setWhy("ama", "", t("sup_is_order_wrong"), at(8)); ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`); ownPageAct(L, P, "owp:rate:2"); }
+  else if (k === "without_internet") { P.online = false; ownPageInput(P, "owp:text", t("sup_is_order_wrong")); ownPageAct(L, P, "owp:send"); ownPageAct(L, P, `owp:open:${jean}`); ownPageSay(P, t("sup_is_order_wrong")); }
   else if (k === "two_languages") { P.D.say("ama", jean, W.at(other(), "ohv_article_hint"), at(9, 40), 1, undefined, other()); ownPageAct(L, P, `owp:open:${jean}`); }
   else if (k === "letting_somebody_in" || k === "with_somebody" || k === "asked_to_look") {
     ownPageAct(L, P, `owp:open:${jean}`); ownPageAct(L, P, "owp:mate"); ownPageInput(P, "owp:mate", "mia.k"); ownPageAct(L, P, "owp:letin");

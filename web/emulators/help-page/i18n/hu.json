@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Fordítás",
   "hlp_size": "Képernyőméret",
@@ -32,6 +32,8 @@
   "ohg_hint": "Kapcsolja ki, majd be a kártyaolvasót.\nVilágít a zöld lámpa?",
   "ohg_person": "Beszéljen egy emberrel",
   "ohg_step": "{n}. lépés, összesen {of}",
+  "ohj_held": "Nem ment el: ez a jegy megváltozott, amíg Ön offline volt. Olvassa el, majd küldje el újra.",
+  "ohj_needs": "Ehhez internet kell. Amit ír, itt vár, és magától elmegy.",
   "ohr_closed": "Lezárva",
   "ohv_add": "Hozzáadás",
   "ohv_article_hint": "Hozza vissza 14 napon belül a nyugtával.",

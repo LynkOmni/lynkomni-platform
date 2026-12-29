@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Fassara",
   "hlp_size": "Girman allo",
@@ -32,6 +32,8 @@
   "ohg_hint": "Ku kashe na’urar kati sannan ku sake kunna ta.\nShin koren haske yana kunne?",
   "ohg_person": "Yi magana da mutum",
   "ohg_step": "Mataki {n} cikin {of}",
+  "ohj_held": "Ba a aika ba: wannan tikitin ya canza lokacin da ba ku da intanet. Ku karanta shi, sannan ku sake aikawa.",
+  "ohj_needs": "Wannan yana buƙatar intanet. Abin da kuka rubuta zai jira a nan ya tafi da kansa.",
   "ohr_closed": "A rufe",
   "ohv_add": "Ƙara",
   "ohv_article_hint": "A dawo da shi cikin kwanaki 14 tare da rasit.",

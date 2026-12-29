@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Traduzione",
   "gw_slug": "Indirizzo web",
@@ -124,6 +124,8 @@
   "ohi_bold": "Grassetto",
   "ohi_keys": "Tasti per lavorare in fretta",
   "ohi_see": "Vedere in grande",
+  "ohj_held": "Non inviato: questo ticket è cambiato mentre era offline. Lo legga, poi invii di nuovo.",
+  "ohj_needs": "Per questo serve internet. Quello che scrive aspetta qui e parte da solo.",
   "ohj_translate": "Tradurre la mia risposta",
   "ohl_read": "L'ho letto",
   "ohm_aside": "Metti da parte",

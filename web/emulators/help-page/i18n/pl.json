@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Tłumaczenie",
   "hlp_size": "Rozmiar ekranu",
@@ -32,6 +32,8 @@
   "ohg_hint": "Proszę wyłączyć i włączyć terminal płatniczy.\nCzy świeci się zielona lampka?",
   "ohg_person": "Porozmawiaj z człowiekiem",
   "ohg_step": "Krok {n} z {of}",
+  "ohj_held": "Nie wysłano: to zgłoszenie zmieniło się, gdy byłeś offline. Przeczytaj je i wyślij ponownie.",
+  "ohj_needs": "Do tego potrzebny jest internet. To, co napiszesz, czeka tutaj i wyśle się samo.",
   "ohr_closed": "Zamknięte",
   "ohv_add": "Dodaj",
   "ohv_article_hint": "Proszę zwrócić w ciągu 14 dni z paragonem.",

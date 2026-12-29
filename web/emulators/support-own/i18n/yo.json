@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Ìtumọ̀",
   "gw_slug": "Àdírẹ́sì wẹ́ẹ̀bù",
@@ -124,6 +124,8 @@
   "ohi_bold": "Dúdú kedere",
   "ohi_keys": "Bọ́tìnì fún iṣẹ́ kíákíá",
   "ohi_see": "Wò ó ní títóbi",
+  "ohj_held": "A kò fi ránṣẹ́: tíkẹ́ẹ̀tì yìí yí padà nígbà tí ẹ kò sí lórí ayélujára. Ẹ kà á, lẹ́yìn náà ẹ tún fi ránṣẹ́.",
+  "ohj_needs": "Èyí nílò íńtánẹ́ẹ̀tì. Ohun tí ẹ bá kọ yóò dúró síbí, yóò sì lọ fúnra rẹ̀.",
   "ohj_translate": "Túmọ̀ ìdáhùn mi",
   "ohl_read": "Mo ti kà á",
   "ohm_aside": "Fi sí ẹ̀gbẹ́",

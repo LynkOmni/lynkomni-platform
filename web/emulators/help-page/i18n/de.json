@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Übersetzung",
   "hlp_size": "Bildschirmgröße",
@@ -32,6 +32,8 @@
   "ohg_hint": "Schalten Sie das Kartengerät aus und wieder ein.\nLeuchtet das grüne Licht?",
   "ohg_person": "Mit einem Menschen sprechen",
   "ohg_step": "Schritt {n} von {of}",
+  "ohj_held": "Nicht gesendet: Dieses Ticket hat sich geändert, während Sie offline waren. Lesen Sie es und senden Sie dann erneut.",
+  "ohj_needs": "Dafür wird das Internet gebraucht. Was Sie schreiben, wartet hier und geht von selbst raus.",
   "ohr_closed": "Geschlossen",
   "ohv_add": "Hinzufügen",
   "ohv_article_hint": "Bringen Sie es innerhalb von 14 Tagen mit dem Beleg zurück.",

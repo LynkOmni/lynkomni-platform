@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Traduction",
   "gw_slug": "Adresse web",
@@ -124,6 +124,8 @@
   "ohi_bold": "Gras",
   "ohi_keys": "Touches pour aller vite",
   "ohi_see": "Voir en grand",
+  "ohj_held": "Non envoyé : ce ticket a changé pendant que vous étiez hors ligne. Lisez-le, puis renvoyez.",
+  "ohj_needs": "Il faut Internet pour cela. Ce que vous écrivez attend ici et part tout seul.",
   "ohj_translate": "Traduire ma réponse",
   "ohl_read": "Je l'ai lu",
   "ohm_aside": "Mettre de côté",

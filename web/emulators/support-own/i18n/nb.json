@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Oversettelse",
   "gw_slug": "Nettadresse",
@@ -124,6 +124,8 @@
   "ohi_bold": "Fet",
   "ohi_keys": "Taster for raskt arbeid",
   "ohi_see": "Se stort",
+  "ohj_held": "Ikke sendt: saken ble endret mens du var frakoblet. Les den og send på nytt.",
+  "ohj_needs": "Dette krever internett. Det du skriver, venter her og sendes av seg selv.",
   "ohj_translate": "Oversett svaret mitt",
   "ohl_read": "Jeg har lest den",
   "ohm_aside": "Legg til side",

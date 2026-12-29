@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Tafsiri",
   "hlp_size": "Ukubwa wa skrini",
@@ -32,6 +32,8 @@
   "ohg_hint": "Zima mashine ya kadi kisha uiwashe tena.\nJe, taa ya kijani inawaka?",
   "ohg_person": "Ongea na mtu",
   "ohg_step": "Hatua {n} kati ya {of}",
+  "ohj_held": "Haikutumwa: tiketi hii ilibadilika ulipokuwa nje ya mtandao. Isome, kisha utume tena.",
+  "ohj_needs": "Hii inahitaji intaneti. Unachoandika kinasubiri hapa na kitaenda chenyewe.",
   "ohr_closed": "Imefungwa",
   "ohv_add": "Ongeza",
   "ohv_article_hint": "Irudishe ndani ya siku 14 ukiwa na risiti.",

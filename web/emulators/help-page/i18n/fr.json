@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Traduction",
   "hlp_size": "Taille de l'écran",
@@ -32,6 +32,8 @@
   "ohg_hint": "Éteignez puis rallumez le terminal de paiement.\nLe voyant vert est-il allumé ?",
   "ohg_person": "Parler à une personne",
   "ohg_step": "Étape {n} sur {of}",
+  "ohj_held": "Non envoyé : ce ticket a changé pendant que vous étiez hors ligne. Lisez-le, puis renvoyez.",
+  "ohj_needs": "Il faut Internet pour cela. Ce que vous écrivez attend ici et part tout seul.",
   "ohr_closed": "Fermé",
   "ohv_add": "Ajouter",
   "ohv_article_hint": "Rapportez-le sous 14 jours avec le reçu.",

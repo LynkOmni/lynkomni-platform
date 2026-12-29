@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Vertaling",
   "gw_slug": "Webadres",
@@ -124,6 +124,8 @@
   "ohi_bold": "Vet",
   "ohi_keys": "Toetsen om snel te werken",
   "ohi_see": "Groot bekijken",
+  "ohj_held": "Niet verzonden: dit ticket is veranderd terwijl u offline was. Lees het en verstuur het dan opnieuw.",
+  "ohj_needs": "Hiervoor is internet nodig. Wat u schrijft, wacht hier en gaat vanzelf weg.",
   "ohj_translate": "Mijn antwoord vertalen",
   "ohl_read": "Ik heb het gelezen",
   "ohm_aside": "Opzijzetten",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Ìtumọ̀",
   "hlp_size": "Ìwọ̀n ojú ẹ̀rọ",
@@ -32,6 +32,8 @@
   "ohg_hint": "Ẹ pa ẹ̀rọ káàdì, kí ẹ sì tún tàn án.\nṢé iná aláwọ̀ ewé ń tàn?",
   "ohg_person": "Ẹ bá ènìyàn sọ̀rọ̀",
   "ohg_step": "Ìgbésẹ̀ {n} nínú {of}",
+  "ohj_held": "A kò fi ránṣẹ́: tíkẹ́ẹ̀tì yìí yí padà nígbà tí ẹ kò sí lórí ayélujára. Ẹ kà á, lẹ́yìn náà ẹ tún fi ránṣẹ́.",
+  "ohj_needs": "Èyí nílò íńtánẹ́ẹ̀tì. Ohun tí ẹ bá kọ yóò dúró síbí, yóò sì lọ fúnra rẹ̀.",
   "ohr_closed": "Ó tì",
   "ohv_add": "Fi kún un",
   "ohv_article_hint": "Dá a padà láàrín ọjọ́ 14 pẹ̀lú rìsíìtì.",

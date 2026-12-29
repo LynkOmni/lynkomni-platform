@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Oversettelse",
   "hlp_size": "Skjermstørrelse",
@@ -32,6 +32,8 @@
   "ohg_hint": "Slå kortterminalen av og på.\nLyser det grønne lyset?",
   "ohg_person": "Snakk med et menneske",
   "ohg_step": "Trinn {n} av {of}",
+  "ohj_held": "Ikke sendt: saken ble endret mens du var frakoblet. Les den og send på nytt.",
+  "ohj_needs": "Dette krever internett. Det du skriver, venter her og sendes av seg selv.",
   "ohr_closed": "Stengt",
   "ohv_add": "Legg til",
   "ohv_article_hint": "Lever det tilbake innen 14 dager med kvitteringen.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Traducere",
   "gw_slug": "Adresa web",
@@ -124,6 +124,8 @@
   "ohi_bold": "Aldin",
   "ohi_keys": "Taste pentru lucru rapid",
   "ohi_see": "Vezi mare",
+  "ohj_held": "Netrimis: acest tichet s-a schimbat cât timp ați fost offline. Citiți-l, apoi trimiteți din nou.",
+  "ohj_needs": "Pentru aceasta este nevoie de internet. Ce scrieți așteaptă aici și pleacă singur.",
   "ohj_translate": "Traduceți răspunsul meu",
   "ohl_read": "L-am citit",
   "ohm_aside": "Puneți deoparte",

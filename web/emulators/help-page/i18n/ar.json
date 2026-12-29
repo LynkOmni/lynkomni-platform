@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "الترجمة",
   "hlp_size": "حجم الشاشة",
@@ -32,6 +32,8 @@
   "ohg_hint": "أوقف جهاز البطاقات ثم شغّله من جديد.\nهل الضوء الأخضر مضاء؟",
   "ohg_person": "التحدث إلى شخص",
   "ohg_step": "الخطوة {n} من {of}",
+  "ohj_held": "لم يُرسل: تغيّرت هذه التذكرة أثناء عدم اتصالك. اقرأها ثم أرسل مرة أخرى.",
+  "ohj_needs": "يحتاج هذا إلى الإنترنت. ما تكتبه ينتظر هنا ويُرسل من تلقاء نفسه.",
   "ohr_closed": "مغلق",
   "ohv_add": "إضافة",
   "ohv_article_hint": "أعده خلال 14 يومًا مع الإيصال.",

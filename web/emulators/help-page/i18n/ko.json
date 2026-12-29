@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "번역",
   "hlp_size": "화면 크기",
@@ -32,6 +32,8 @@
   "ohg_hint": "카드 단말기를 껐다가 다시 켜 주세요.\n초록색 불이 켜져 있나요?",
   "ohg_person": "상담원과 대화",
   "ohg_step": "{of}단계 중 {n}단계",
+  "ohj_held": "전송되지 않음: 오프라인인 동안 이 티켓이 바뀌었습니다. 읽어 보고 다시 보내세요.",
+  "ohj_needs": "인터넷이 필요합니다. 작성한 내용은 여기에서 기다렸다가 저절로 전송됩니다.",
   "ohr_closed": "마감",
   "ohv_add": "추가",
   "ohv_article_hint": "영수증과 함께 14일 이내에 가져오세요.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Bản dịch",
   "hlp_size": "Kích thước màn hình",
@@ -32,6 +32,8 @@
   "ohg_hint": "Tắt rồi bật lại máy quẹt thẻ.\nĐèn xanh có sáng không?",
   "ohg_person": "Nói chuyện với một người",
   "ohg_step": "Bước {n} trên {of}",
+  "ohj_held": "Chưa gửi: phiếu này đã thay đổi khi bạn ngoại tuyến. Hãy đọc rồi gửi lại.",
+  "ohj_needs": "Việc này cần có internet. Những gì bạn viết sẽ chờ ở đây và tự gửi đi.",
   "ohr_closed": "Đóng",
   "ohv_add": "Thêm",
   "ohv_article_hint": "Hãy mang trả lại trong vòng 14 ngày kèm hóa đơn.",

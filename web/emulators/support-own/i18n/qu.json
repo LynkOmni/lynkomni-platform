@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Tikray",
   "gw_slug": "Web tiyana",
@@ -124,6 +124,8 @@
   "ohi_bold": "Rakhu",
   "ohi_keys": "Utqay llamkaypaq tekla",
   "ohi_see": "Hatunta qhaway",
+  "ohj_held": "Manam apachisqachu: mana internetniyuq kachkaptiyki kay ticket tikrakurqa. Ñawinchay, chaymanta huktawan apachiy.",
+  "ohj_needs": "Kaypaqqa internetmi necesario. Qillqasqaykiqa kaypim suyan, hinaspa kikillanmanta rin.",
   "ohj_translate": "Kutichiyta tikray",
   "ohl_read": "Ñam leerqani",
   "ohm_aside": "T'aqay",

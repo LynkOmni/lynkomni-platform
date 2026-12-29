@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "翻訳",
   "gw_slug": "ウェブアドレス",
@@ -124,6 +124,8 @@
   "ohi_bold": "太字",
   "ohi_keys": "すばやく作業するキー",
   "ohi_see": "大きく見る",
+  "ohj_held": "送信されませんでした。オフラインの間にこのチケットが変わりました。読んでから、もう一度送ってください。",
+  "ohj_needs": "これにはインターネットが必要です。書いた内容はここで待ち、自動で送られます。",
   "ohj_translate": "自分の回答を翻訳する",
   "ohl_read": "読みました",
   "ohm_aside": "保留にする",

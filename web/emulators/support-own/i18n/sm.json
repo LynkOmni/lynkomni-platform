@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Faʻaliliuga",
   "gw_slug": "Tuatusi o le upega",
@@ -124,6 +124,8 @@
   "ohi_bold": "Mafiafia",
   "ohi_keys": "Ki mo galuega vave",
   "ohi_see": "Vaʻai i le tele",
+  "ohj_held": "E leʻi auina atu: na suia lenei tiketi aʻo e leʻi fesoʻotaʻi i le initaneti. Faitau muamua, ona toe auina atu lea.",
+  "ohj_needs": "E manaʻomia le initaneti mo lenei mea. O le mea e te tusia e faʻatali iinei ma alu lava ia.",
   "ohj_translate": "Faʻaliliu laʻu tali",
   "ohl_read": "Ua ou faitauina",
   "ohm_aside": "Tuu ese",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Ukuhumusha",
   "hlp_size": "Usayizi wesikrini",
@@ -32,6 +32,8 @@
   "ohg_hint": "Cisha umshini wamakhadi bese uwuvula futhi.\nIngabe isibani esiluhlaza siyakhanya?",
   "ohg_person": "Khuluma nomuntu",
   "ohg_step": "Isinyathelo {n} kwezingu-{of}",
+  "ohj_held": "Akuthunyelwanga: leli thikithi lishintshile ngenkathi ungaxhunyiwe. Lifunde, bese uthumela futhi.",
+  "ohj_needs": "Lokhu kudinga i-inthanethi. Okubhalayo kulinda lapha bese kuzihambela.",
   "ohr_closed": "Kuvaliwe",
   "ohv_add": "Engeza",
   "ohv_article_hint": "Ibuyise zingakapheli izinsuku ezingu-14 nerisidi.",

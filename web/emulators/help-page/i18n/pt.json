@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Tradução",
   "hlp_size": "Tamanho do ecrã",
@@ -32,6 +32,8 @@
   "ohg_hint": "Desligue e volte a ligar o terminal de cartões.\nA luz verde está acesa?",
   "ohg_person": "Falar com uma pessoa",
   "ohg_step": "Passo {n} de {of}",
+  "ohj_held": "Não enviado: este ticket mudou enquanto estava offline. Leia-o e envie de novo.",
+  "ohj_needs": "Isto precisa de internet. O que escrever espera aqui e segue sozinho.",
   "ohr_closed": "Fechado",
   "ohv_add": "Adicionar",
   "ohv_article_hint": "Traga-o no prazo de 14 dias com o recibo.",

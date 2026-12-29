@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Salin",
   "hlp_size": "Laki ng screen",
@@ -32,6 +32,8 @@
   "ohg_hint": "Patayin at buksan muli ang card machine.\nBukas po ba ang berdeng ilaw?",
   "ohg_person": "Makipag-usap sa isang tao",
   "ohg_step": "Hakbang {n} ng {of}",
+  "ohj_held": "Hindi naipadala: nagbago ang ticket na ito habang offline ka. Basahin ito, saka ipadala ulit.",
+  "ohj_needs": "Kailangan nito ng internet. Ang isusulat mo ay maghihintay dito at kusang ipapadala.",
   "ohr_closed": "Sarado",
   "ohv_add": "Idagdag",
   "ohv_article_hint": "Ibalik ito sa loob ng 14 na araw kasama ang resibo.",

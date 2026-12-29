@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Ubusobanuro",
   "hlp_size": "Ingano ya ekara",
@@ -32,6 +32,8 @@
   "ohg_hint": "Zimya imashini y’amakarita hanyuma wongere uyatse.\nEse itara ry’icyatsi riraka?",
   "ohg_person": "Muvugane n’umuntu",
   "ohg_step": "Intambwe {n} kuri {of}",
+  "ohj_held": "Ntibyoherejwe: iyi tike yahindutse igihe utari kuri interineti. Yisome, hanyuma wongere wohereze.",
+  "ohj_needs": "Ibi bisaba interineti. Ibyo wanditse bitegereza hano bikigendera ubwabyo.",
   "ohr_closed": "Irafunze",
   "ohv_add": "Ongeraho",
   "ohv_article_hint": "Kigarure mu minsi 14 ufite inyemezabuguzi.",

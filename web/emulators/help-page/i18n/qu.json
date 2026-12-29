@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Tikray",
   "hlp_size": "Pantallapa sayaynin",
@@ -32,6 +32,8 @@
   "ohg_hint": "Tarhita ñawinchaq makinata wañuchiy, hinaspa kaqmanta kanchachiy.\n¿Qumir kanchay kanchachkanchu?",
   "ohg_person": "Huk runawan rimay",
   "ohg_step": "Ruway {n}, llapanpi {of}",
+  "ohj_held": "Manam apachisqachu: mana internetniyuq kachkaptiyki kay ticket tikrakurqa. Ñawinchay, chaymanta huktawan apachiy.",
+  "ohj_needs": "Kaypaqqa internetmi necesario. Qillqasqaykiqa kaypim suyan, hinaspa kikillanmanta rin.",
   "ohr_closed": "Wichq'asqa",
   "ohv_add": "Yapay",
   "ohv_article_hint": "Recibowan kuska 14 punchaw ukupi kutichimuy.",

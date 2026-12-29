@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Traduzione",
   "hlp_size": "Dimensione dello schermo",
@@ -32,6 +32,8 @@
   "ohg_hint": "Spenga e riaccenda il terminale delle carte.\nLa luce verde è accesa?",
   "ohg_person": "Parla con una persona",
   "ohg_step": "Passaggio {n} di {of}",
+  "ohj_held": "Non inviato: questo ticket è cambiato mentre era offline. Lo legga, poi invii di nuovo.",
+  "ohj_needs": "Per questo serve internet. Quello che scrive aspetta qui e parte da solo.",
   "ohr_closed": "Chiuso",
   "ohv_add": "Aggiungi",
   "ohv_article_hint": "Lo riporti entro 14 giorni con lo scontrino.",

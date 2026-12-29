@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Prevod",
   "hlp_size": "Veličina ekrana",
@@ -32,6 +32,8 @@
   "ohg_hint": "Isključite i ponovo uključite uređaj za kartice.\nDa li svetli zeleno svetlo?",
   "ohg_person": "Razgovarajte sa osobom",
   "ohg_step": "Korak {n} od {of}",
+  "ohj_held": "Nije poslato: ovaj zahtev se promenio dok ste bili van mreže. Pročitajte ga, pa pošaljite ponovo.",
+  "ohj_needs": "Za ovo je potreban internet. Ono što napišete čeka ovde i šalje se samo.",
   "ohr_closed": "Zatvoreno",
   "ohv_add": "Dodaj",
   "ohv_article_hint": "Vratite u roku od 14 dana sa računom.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Terjemahan",
   "gw_slug": "Alamat web",
@@ -124,6 +124,8 @@
   "ohi_bold": "Tebal",
   "ohi_keys": "Tombol untuk kerja cepat",
   "ohi_see": "Lihat ukuran besar",
+  "ohj_held": "Tidak terkirim: tiket ini berubah saat Anda luring. Baca dulu, lalu kirim lagi.",
+  "ohj_needs": "Ini memerlukan internet. Yang Anda tulis menunggu di sini dan terkirim sendiri.",
   "ohj_translate": "Terjemahkan jawaban saya",
   "ohl_read": "Saya sudah membacanya",
   "ohm_aside": "Sisihkan",

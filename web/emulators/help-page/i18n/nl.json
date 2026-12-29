@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Vertaling",
   "hlp_size": "Schermgrootte",
@@ -32,6 +32,8 @@
   "ohg_hint": "Zet de betaalautomaat uit en weer aan.\nBrandt het groene lampje?",
   "ohg_person": "Met een mens praten",
   "ohg_step": "Stap {n} van {of}",
+  "ohj_held": "Niet verzonden: dit ticket is veranderd terwijl u offline was. Lees het en verstuur het dan opnieuw.",
+  "ohj_needs": "Hiervoor is internet nodig. Wat u schrijft, wacht hier en gaat vanzelf weg.",
   "ohr_closed": "Gesloten",
   "ohv_add": "Toevoegen",
   "ohv_article_hint": "Breng het binnen 14 dagen terug met de bon.",

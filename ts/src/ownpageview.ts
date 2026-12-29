@@ -3,6 +3,7 @@
  *  ask, follow and answer one's own tickets, and rate. Without an account a customer asks by email (ts/src/supportvisit.ts). It never says
  *  LynkSupport, always says who is behind it, and never shows a note, another customer or another brand's tickets. Words: prefix owp_.
  *  Acts are owp:<what>:<id>. */
+import { OwnWaiting } from "./ownwait.js";
 import { newOrdSet, ordShow, ordTurn } from "./ownread.js";
 import type { OrdSet } from "./ownread.js";
 import { oatHtml, oatSays } from "./ownarticle.js";
@@ -33,8 +34,8 @@ import type { Mode } from "./branding.js";
 
 export interface OwpLook extends OlvLook { reg: ChatRegister; chat: ChatLook; /** A moment in the reader's words. */ when: (at: number) => string; /** Only its day, in words. */ dayAt: (at: number) => string; /** The way this language is written. */ dir: "ltr" | "rtl" }
 export interface OwpState { D: OwnHelpDesk; looks: OwnLooks; brand: string; /** The customer who is signed in, or null. */ me: { id: string; name: string } | null; now: number; mode: Mode; online: boolean; hours: string; /** A mark of the visitor and the page they came from. */ visitor: string; from: string;
-  find: string; text: string; said: Record<string, string>; bad: string[]; open: string; draft: string; warn: string[]; details: string; helped: string[]; /** The logo of each brand, as a small picture kept on the page. */ logos: ReadonlyMap<string, string>; msg: Notice | null; ask: SvState; time: TcState; /** Files chosen before asking: they go with the question. */ files: { name: string; size: number }[]; /** Looking through one's own tickets: words, and only open or solved ones. */ mine: string; /** The article that is open on its own page, and the pictures of the articles by their number. */ article: string; pics: ReadonlyMap<string, string>; which: "" | "open" | "solved"; /** What is written with the stars, and whether they are being changed. */ word: string; again: boolean; /** Letting somebody in on the ticket: the username being typed. */ mate: { open: boolean; who: string; said: "" | "sent" | "full" }; /** Two languages on one ticket. */ two: OrdSet; /** The account behind a username, or nothing; answered by the cloud, and never shown. */ account: (username: string) => string }
-export const newOwpState = (D: OwnHelpDesk, looks: OwnLooks, now: number, brand = "main"): OwpState => ({ D, looks, brand, me: null, now, mode: "light", online: true, hours: "", visitor: "", from: "/help", find: "", text: "", said: {}, bad: [], open: "", draft: "", warn: [], details: "", helped: [], logos: new Map(), msg: null, ask: newSvState(), time: newTcState(), files: [], mine: "", article: "", pics: new Map(), which: "", word: "", again: false, mate: { open: false, who: "", said: "" }, account: () => "", two: newOrdSet() });
+  find: string; text: string; said: Record<string, string>; bad: string[]; open: string; draft: string; warn: string[]; details: string; helped: string[]; /** The logo of each brand, as a small picture kept on the page. */ logos: ReadonlyMap<string, string>; msg: Notice | null; ask: SvState; time: TcState; /** Files chosen before asking: they go with the question. */ files: { name: string; size: number }[]; /** Looking through one's own tickets: words, and only open or solved ones. */ mine: string; /** The article that is open on its own page, and the pictures of the articles by their number. */ article: string; pics: ReadonlyMap<string, string>; which: "" | "open" | "solved"; /** What is written with the stars, and whether they are being changed. */ word: string; again: boolean; /** Letting somebody in on the ticket: the username being typed. */ mate: { open: boolean; who: string; said: "" | "sent" | "full" }; /** Two languages on one ticket. */ two: OrdSet; /** What was written without the internet: more words for a ticket, and whole questions. */ wait: OwnWaiting; asks: { text: string; said: Record<string, string>; files: { name: string; size: number }[] }[]; /** The account behind a username, or nothing; answered by the cloud, and never shown. */ account: (username: string) => string }
+export const newOwpState = (D: OwnHelpDesk, looks: OwnLooks, now: number, brand = "main"): OwpState => ({ D, looks, brand, me: null, now, mode: "light", online: true, hours: "", visitor: "", from: "/help", find: "", text: "", said: {}, bad: [], open: "", draft: "", warn: [], details: "", helped: [], logos: new Map(), msg: null, ask: newSvState(), time: newTcState(), files: [], mine: "", article: "", pics: new Map(), which: "", word: "", again: false, mate: { open: false, who: "", said: "" }, account: () => "", two: newOrdSet(), wait: new OwnWaiting(), asks: [] });
 
 const owpBtn = (L: OwpLook, act: string, key: string, cls = "", more = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${more}>${L.esc(L.t(key))}</button>`;
 /** One's own tickets with this brand, the newest first; blanked ones belong to nobody. */
@@ -94,7 +95,8 @@ const owpStep = (L: OwpLook, t: OhTicket): string => `${L.t(OWP_STEP[t.step])}${
 function owpList(L: OwpLook, st: OwpState): string {
   const { t, esc } = L, all = [...owpMine(st), ...owpAlong(st)], words = st.mine.trim().toLowerCase().split(/\s+/).filter(Boolean), list = all.filter((x) => { const s = `${x.ref} ${x.messages.filter((m) => m.from !== "note").map((m) => m.text).join(" ")}`.toLowerCase(); return (!st.which || (st.which === "solved") === (x.step === "solved" || x.step === "closed")) && words.every((w) => s.includes(w)); }), way = (id: OwpState["which"], key: string): string => `<button type="button" class="ohv-day" data-act="owp:which:${id || "all"}" aria-pressed="${st.which === id}">${esc(t(key))}</button>`;
   const look = all.length < 4 ? "" : `<form class="owp-find" data-owp="mine"><label class="sup-field" for="owpMine"><span>${esc(t("ohb_words"))}</span><input type="search" id="owpMine" data-in="owp:mine" data-recents="own_tickets" value="${esc(st.mine)}" placeholder="${esc(t("sup_is_delivery_late"))}" autocomplete="off"></label>${owpBtn(L, "owp:search", "ohw_search")}</form><div class="ohv-days" role="group" aria-label="${esc(t("ohw_step"))}">${way("", "ohw_all")}${way("open", "ohw_open")}${way("solved", "sup_s_resolved")}</div>`;
-  return `<section class="sup-card"><h2>${esc(t("owp_cases"))}</h2>${look}${list.length ? `<ul class="sup-list" data-order="fixed" data-why="time_size">${list.map((x) => `<li class="sup-row"><button type="button" class="sup-q" data-act="owp:open:${esc(x.id)}"><span class="sup-title" dir="auto">${esc(x.text)}</span><span>${esc(owpStep(L, x))}</span><span class="sup-ref"><bdi>${esc(x.ref)}</bdi></span></button></li>`).join("")}</ul>` : `<p>${esc(t(all.length ? "ohw_none" : "owp_none"))}</p>`}</section>`;
+  const later = st.asks.length ? `<ul class="sup-list" data-order="fixed" data-why="time_size">${st.asks.map((x, i) => `<li class="sup-row sup-k"><span class="sup-title" dir="auto">${esc(x.text)}</span><span>${esc(t("ch_find_offline"))}</span><div class="sup-btns">${owpBtn(L, `owp:later:${i}`, "ohv_change")}</div></li>`).join("")}</ul>` : "";
+  return `<section class="sup-card"><h2>${esc(t("owp_cases"))}</h2>${later}${look}${list.length ? `<ul class="sup-list" data-order="fixed" data-why="time_size">${list.map((x) => `<li class="sup-row"><button type="button" class="sup-q" data-act="owp:open:${esc(x.id)}"><span class="sup-title" dir="auto">${esc(x.text)}</span><span>${esc(owpStep(L, x))}</span><span class="sup-ref"><bdi>${esc(x.ref)}</bdi></span></button></li>`).join("")}</ul>` : `<p>${esc(t(all.length ? "ohw_none" : "owp_none"))}</p>`}</section>`;
 }
 /** Who wrote on the customer's side, when it is not the reader. */
 const owpName = (T: OhTicket, who: string): string => (who === T.customer ? T.name : T.with?.find((w) => w.who === who)?.name ?? "");
@@ -116,7 +118,17 @@ function owpTalk(L: OwpLook, st: OwpState, T: OhTicket, messages: readonly OhMes
     if (m.from === "helper" && m.who !== who) { who = m.who; out.push({ id: `${T.id}-j${i}`, author: "system", out: false, text: "", at: m.at, state: "accepted", line: { kind: "business_joined", values: { name: name(m.who) } } }); }
     out.push({ id: `${T.id}-${i}`, author: m.from === "customer" ? "customer" : m.from === "assistant" ? "assistant" : "business", out: m.from === "customer" && m.who === st.me!.id, ...(m.from === "customer" && m.who !== st.me!.id ? { from: { name: owpName(T, m.who) } } : {}), ...(m.file ? { text: ohSeen(m.file) || m.file.state === "checking" ? m.file.name : L.t(m.file.state === "refused" ? "ohv_f_refused" : "ohv_f_waits") } : m.who === st.me!.id ? { text: m.text } : ordShow(L, st.two, T, m, T.messages.findIndex((x) => x.origin === m.origin), { to: L.lang, mine: false, online: st.online, act: "owp" })), at: m.at, state: "accepted", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: name(m.who), business } } : {}) });
   });
+  st.wait.on(st.me!.id, T.id).filter((x) => !x.why).forEach((x) => out.push({ id: x.key, author: "customer", out: true, text: x.text, at: x.at, state: "queued", times: { written: x.at } }));
   return out;
+}
+/** Without the internet: reading, looking, printing and writing work; the rest says that it needs it. */
+const OWP_HERE = /^owp(out:|:(search|read|close|which|tick|unfile|back|open|send|turn|mate|pickfile|signin|again|later|askfile|file)(:|$))/;
+/** The internet is back: each question and each message goes once, in order. True: something changed. */
+export function ownPageBack(L: OwpLook, st: OwpState): boolean {
+  if (!st.online || !st.me || (!st.asks.length && !st.wait.list.some((x) => !x.why))) return false; const { back } = st.wait.send(st.D, st.now), now = { text: st.text, said: st.said, files: st.files, open: st.open };
+  for (const x of st.asks.splice(0)) { Object.assign(st, x); ownPageAct(L, st, "owp:send"); } Object.assign(st, now); st.D.assign(st.now); st.msg = { level: "success", text: L.t("st_sent") };
+  if (back.length) { for (const x of back) st.wait.drop(x.key); st.text = [st.text, ...back.map((x) => x.text)].filter(Boolean).join("\n"); st.open = ""; st.msg = { level: "warning", text: L.t("ohj_held"), fix: { label: L.t("sow_v_text"), focus: "owpText" } }; }     // the ticket is no longer theirs to write in: the words are never lost
+  return true;
 }
 /** Who is there, round the business's own logo: the ring turns only while somebody is really looked for (chat register, identity.finding). */
 export function owpWho(L: OwpLook, st: OwpState, T: OhTicket): NonNullable<ThreadView["identity"]> {
@@ -138,7 +150,7 @@ export function ownPageHtml(L: OwpLook, st: OwpState): string {
 const owpSaid = (L: OwpLook, kind: string, a: string): string => (kind === "several" ? a.split("\n").join(", ") : kind === "yes" ? L.t(a === "yes" ? "owp_yes" : "owp_no") : a);
 export function ownPageAct(L: OwpLook, st: OwpState, act: string): boolean {
   const out = /^owpout:(print|pdf|docx|xlsx|csv)$/.exec(act); if (out) { const T = [...owpMine(st), ...owpAlong(st)].find((x) => x.id === st.open), n = owpWhole(st).look.name || st.looks.now.get("main")!.look.name; if (T) deliverOutput(ohhDoc({ ...L, business: n }, st.D, T, true, n), out[1] as OutputKind); return false; }
-  const m = /^owp:([a-z]+)(?::(.+))?$/.exec(act); if (!m || m[1] === "signin") return false; const what = m[1], a = m[2] ?? "", { t } = L; st.msg = null; const w = owpWhole(st);
+  const m = /^owp:([a-z]+)(?::(.+))?$/.exec(act); if (!m || m[1] === "signin") return false; if (!st.online && !OWP_HERE.test(act)) { st.msg = { level: "info", text: L.t("ohj_needs") }; return true; } const what = m[1], a = m[2] ?? "", { t } = L; st.msg = null; const w = owpWhole(st);
   if (what === "search") return true;
   if (what === "read") { st.article = a; return true; } if (what === "close") { st.article = ""; return true; }
   if (what === "yes" || what === "no") { if (!st.helped.includes(a)) { st.D.helped(a, what === "yes"); st.helped.push(a); } return true; }
@@ -148,6 +160,7 @@ export function ownPageAct(L: OwpLook, st: OwpState, act: string): boolean {
   if (what === "turn") return ordTurn(st.two, a);
   if (what === "which") { st.which = a === "all" ? "" : a as OwpState["which"]; return true; }
   if (what === "tick") { const [id = "", n = ""] = a.split(":"), q = w.more.questions.find((x) => x.id === id), c = q?.choices[Number(n)]; if (!q || c === undefined) return false; const on = (st.said[id] ?? "").split("\n").filter(Boolean); st.said[id] = q.choices.filter((x) => (x === c ? !on.includes(x) : on.includes(x))).join("\n"); return true; }
+  if (what === "later") { const [x] = st.asks.splice(Number(a), 1); if (x) Object.assign(st, x); return true; }
   if (what === "unfile") { st.files.splice(Number(a), 1); return true; }
   if (what === "solved") { const r = st.D.customerSolved(st.me.id, st.open, st.now); if (!r.ok) st.msg = { level: "info", text: t("sup_s_resolved") }; return true; }
   if (what === "again") { st.again = true; return true; }
@@ -162,7 +175,7 @@ export function ownPageAct(L: OwpLook, st: OwpState, act: string): boolean {
   if (what === "why") { const T = st.D.find(st.open); if (T?.stars) st.D.rate(st.me.id, st.open, T.stars, T.said, T.why === a ? "" : a); return true; }
   if (what === "rate") { const r = st.D.rate(st.me.id, st.open, Number(a), st.D.find(st.open)?.said ?? ""); st.again = false; if (!r.ok) st.msg = { level: "info", text: t("owp_thanks") }; return true; }
   if (what === "send") {
-    const said = olAnswers(w.more, st.said); st.bad = [...said.bad, ...(st.text.trim() ? [] : ["text"])]; if (st.bad.length) return true;
+    const said = olAnswers(w.more, st.said); st.bad = [...said.bad, ...(st.text.trim() ? [] : ["text"])]; if (st.bad.length) return true; if (!st.online) { st.asks.push({ text: st.text, said: { ...st.said }, files: [...st.files] }); st.text = ""; st.said = {}; st.files = []; return true; }
     const greet = olGreet(w.more, L.lang, owpMoment(st)), r = st.D.open({ customer: st.me.id, name: st.me.name, way: "help_page", text: st.text, lang: L.lang, at: st.now, brand: st.brand }), T = st.D.find(r.id ?? ""); if (!T) return true;
     const form = w.more.forms?.find((f) => f.id === st.said["_form"]); if ((form || Object.keys(said.kept).length) && !T.messages.some((x) => x.origin === `page:${T.id}`)) T.messages.push({ from: "note", who: "page", text: [...(form ? [olSay(form.name, L.lang)] : []), ...w.more.questions.filter((q) => said.kept[q.id]).map((q) => `${olSay(q.ask, L.lang)} ${owpSaid(L, q.kind, said.kept[q.id]!)}`)].join("\n"), at: st.now, origin: `page:${T.id}` });
     st.D.assign(st.now); if (greet && st.visitor) st.looks.asked(st.brand, greet, st.visitor); st.text = ""; st.said = {}; st.open = T.id; st.msg = { level: "success", text: t("owp_sent", { day: L.when(T.promise) }) }; return true;
@@ -177,5 +190,6 @@ export function ownPageInput(st: OwpState, box: string, value: string): "typed" 
 }
 /** The customer writes on in their ticket; a solved one opens again, or a new one is tied to it after its time. */
 export function ownPageSay(st: OwpState, text: string): OhRes {
+  if (!st.online) { if (!st.me || !st.D.forCustomer(st.me.id, st.open)) return { ok: false, why: "not_found" }; if (!text.trim()) return { ok: false, why: "empty" }; st.wait.add({ by: st.me.id, ticket: st.open, what: "write", text: text.trim(), at: st.now }); st.draft = ""; st.warn = []; st.msg = null; return { ok: true, id: st.open }; }
   const r = st.D.write(st.me?.id ?? "", st.open, text, st.now); if (r.ok) { st.draft = ""; st.warn = []; st.msg = null; st.open = r.id!; st.D.assign(st.now); } return r;
 }

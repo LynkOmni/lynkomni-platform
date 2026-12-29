@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Traducere",
   "hlp_size": "Dimensiunea ecranului",
@@ -32,6 +32,8 @@
   "ohg_hint": "Opriți și porniți din nou terminalul de carduri.\nEste aprinsă lumina verde?",
   "ohg_person": "Vorbiți cu o persoană",
   "ohg_step": "Pasul {n} din {of}",
+  "ohj_held": "Netrimis: acest tichet s-a schimbat cât timp ați fost offline. Citiți-l, apoi trimiteți din nou.",
+  "ohj_needs": "Pentru aceasta este nevoie de internet. Ce scrieți așteaptă aici și pleacă singur.",
   "ohr_closed": "Închis",
   "ohv_add": "Adăugați",
   "ohv_article_hint": "Aduceți-l înapoi în 14 zile, cu bonul.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "Översättning",
   "hlp_size": "Skärmstorlek",
@@ -32,6 +32,8 @@
   "ohg_hint": "Stäng av kortterminalen och slå på den igen.\nLyser den gröna lampan?",
   "ohg_person": "Prata med en person",
   "ohg_step": "Steg {n} av {of}",
+  "ohj_held": "Inte skickat: ärendet ändrades medan du var offline. Läs det och skicka sedan igen.",
+  "ohj_needs": "Det här kräver internet. Det du skriver väntar här och skickas av sig självt.",
   "ohr_closed": "Stängd",
   "ohv_add": "Lägg till",
   "ohv_article_hint": "Lämna tillbaka den inom 14 dagar med kvittot.",

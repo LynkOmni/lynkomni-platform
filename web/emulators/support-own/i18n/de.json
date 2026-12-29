@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Übersetzung",
   "gw_slug": "Webadresse",
@@ -124,6 +124,8 @@
   "ohi_bold": "Fett",
   "ohi_keys": "Tasten für schnelles Arbeiten",
   "ohi_see": "Groß ansehen",
+  "ohj_held": "Nicht gesendet: Dieses Ticket hat sich geändert, während Sie offline waren. Lesen Sie es und senden Sie dann erneut.",
+  "ohj_needs": "Dafür wird das Internet gebraucht. Was Sie schreiben, wartet hier und geht von selbst raus.",
   "ohj_translate": "Meine Antwort übersetzen",
   "ohl_read": "Ich habe es gelesen",
   "ohm_aside": "Beiseitelegen",

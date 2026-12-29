@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "译文",
   "gw_slug": "网址",
@@ -124,6 +124,8 @@
   "ohi_bold": "粗体",
   "ohi_keys": "快捷操作按键",
   "ohi_see": "查看大图",
+  "ohj_held": "未发送：您离线时此工单有变化。请先阅读，再重新发送。",
+  "ohj_needs": "这需要联网。您写的内容会在这里等待，并自动发出。",
   "ohj_translate": "翻译我的回复",
   "ohl_read": "我已阅读",
   "ohm_aside": "搁置",

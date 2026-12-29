@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Traducción",
   "gw_slug": "Dirección web",
@@ -124,6 +124,8 @@
   "ohi_bold": "Negrita",
   "ohi_keys": "Teclas para trabajar rápido",
   "ohi_see": "Ver en grande",
+  "ohj_held": "No enviado: este ticket cambió mientras usted estaba sin conexión. Léalo y vuelva a enviar.",
+  "ohj_needs": "Para esto hace falta internet. Lo que escriba espera aquí y se envía solo.",
   "ohj_translate": "Traducir mi respuesta",
   "ohl_read": "Lo he leído",
   "ohm_aside": "Apartar",

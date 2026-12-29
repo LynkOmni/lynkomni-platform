@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
+ "source_sha256": "0bf7dc2a25ccae9dd876e225971d6768bfd8b92f0fd9a8aa8ad7336efed2820b",
  "texts": {
   "cw_translation": "翻訳",
   "hlp_size": "画面の大きさ",
@@ -32,6 +32,8 @@
   "ohg_hint": "カード端末の電源を切り、もう一度入れてください。\n緑のランプは点灯していますか？",
   "ohg_person": "担当者と話す",
   "ohg_step": "手順 {n}／{of}",
+  "ohj_held": "送信されませんでした。オフラインの間にこのチケットが変わりました。読んでから、もう一度送ってください。",
+  "ohj_needs": "これにはインターネットが必要です。書いた内容はここで待ち、自動で送られます。",
   "ohr_closed": "終了",
   "ohv_add": "追加",
   "ohv_article_hint": "レシートを添えて14日以内にお持ちください。",

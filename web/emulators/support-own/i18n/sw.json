@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
+ "source_sha256": "8956836a45e8ad892b7e91c8fb8ec74ee0c7197276c836801a287b11fbf9c7cb",
  "texts": {
   "cw_translation": "Tafsiri",
   "gw_slug": "Anwani ya wavuti",
@@ -124,6 +124,8 @@
   "ohi_bold": "Nene",
   "ohi_keys": "Vitufe vya kazi ya haraka",
   "ohi_see": "Ona kwa ukubwa",
+  "ohj_held": "Haikutumwa: tiketi hii ilibadilika ulipokuwa nje ya mtandao. Isome, kisha utume tena.",
+  "ohj_needs": "Hii inahitaji intaneti. Unachoandika kinasubiri hapa na kitaenda chenyewe.",
   "ohj_translate": "Tafsiri jibu langu",
   "ohl_read": "Nimekisoma",
   "ohm_aside": "Weka kando",
