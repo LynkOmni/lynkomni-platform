@@ -205,11 +205,11 @@ class QuerySee:
         """Everything known about one page, when it is asked for alone (catalog "table")."""
         many = lambda sql, *a: s.db.execute(sql, a).fetchall(); me = (owner, site); T = Q.REG["table"]
         w = many("select title, about, own_title, own_about, picture, links, taps from qy_web where owner=? and site=? and address=?", *me, address)
-        words = many("select word, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and page=? and day between ? and ? group by word order by 3 desc, 2 desc, 1 limit ?", *me, address, day(27), day(0), T["words"])
+        words = many("select word, sum(case when day>=? then shows else 0 end) n, sum(case when day>=? then clicks else 0 end) c, sum(case when day<? then clicks else 0 end) b from qy_shown where owner=? and site=? and page=? and day between ? and ? group by word order by max(c, b) desc, n desc, word limit ?", *[day(27)] * 3, *me, address, day(55), day(0), T["words"])
         own = many("select distinct 1 from qy_linklist where owner=? and site=? and of=''", *me); out = many("select address from qy_link where owner=? and site=? and of='' and target=? and last_day=(select day from qy_linklist where owner=? and site=? and of='')", *me, address, *me)
         return {"desc": w[0][1] if w else "", "links": w[0][5] if w else None, "taps": w[0][6] if w else None,
                 "share": {"path": path, "title": w[0][2] or w[0][0], "text": w[0][3] or w[0][1], "own_title": bool(w[0][2]), "own_text": bool(w[0][3]), "picture": w[0][4], "visits": 0, "same": many("select count(*) from qy_web where owner=? and site=? and picture=?", *me, w[0][4])[0][0] if w[0][4] else 0} if w else None,
-                "words": [{"word": a, "shows": b, "clicks": c, "place_x10": s.q.keep._place(owner, site, a)} for a, b, c in words] if shown else None,
+                "words": [{"word": a, "shows": b, "clicks": c, "before": d, "place_x10": s.q.keep._place(owner, site, a)} for a, b, c, d in words] if shown else None,
                 "sources": [list(r) for r in many("select source, sum(visits) from qy_visit where owner=? and site=? and page=? and day between ? and ? group by source having sum(visits)>0 order by 2 desc, 1", *me, path, day(27), day(0))],
                 "acts": [list(r) for r in many("select kind, sum(n) from qy_done where owner=? and site=? and page=? and day between ? and ? group by kind order by 2 desc, 1", *me, path, day(27), day(0))],
                 "found": [f for a, in many("select about from qy_found where owner=? and site=? and page=? and state='open' order by place, id limit ?", *me, address, T["found"]) if "id" in (f := json.loads(a))],
