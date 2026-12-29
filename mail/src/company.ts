@@ -3,7 +3,7 @@
 import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
-import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
+import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import type { MarkRules } from "./secrecy.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
@@ -500,6 +500,8 @@ export class Company {
   caseTicket(id: string, who: string, digest: string, ends: number, hunt: Hunt): void { this.cases.ticket(id, who, digest, ends, hunt); }
   caseTicketOf(id: string, who: string, digest: string, now: number): Hunt | null { return this.cases.ticketOf(id, who, digest, now); }
   heldFor(mailbox: string, now: number): Span[] { return this.cases.heldFor(mailbox, now); }
+  secrecy(): MarkRules { return this.house.secrecy(); }
+  setSecrecy(x: MarkRules): MarkRules { for (const p of x.who ?? []) need(this.person(p)?.state === "on", "person_unknown", p); return this.house.setSecrecy(x); }
   leaks(): LeakRules & { at: number } { return this.house.leaks(); }
   setLeaks(x: LeakRules, now: number): void { for (const p of x.who) need(this.person(p)?.state === "on", "person_unknown", p); this.house.setLeaks(x, now); }
   leaked(what: string[], did: string, now: number): void { this.house.leaked(what, did, now); }

@@ -97,7 +97,7 @@ def do(p, x, size):
     elif x == "fz-lost": p.locator("[data-act=fz_lost]").click(); p.locator("[data-act=fz_else]").wait_for()
     elif x == "fz-bring": p.locator("[data-act=fz_bring]").click(); p.locator("[data-act=fz_take]").click(); p.locator("[role=alert]").first.wait_for()
     elif x == "rz-page": p.locator(".top [data-act=boxes]").click(); p.locator("[data-act=firm]").click(); p.locator("[data-act=to][data-v=leak]").click(); p.locator("[data-act=leak_go]").wait_for()
-    elif x == "rz-try": p.locator("#rz_text").fill("My card is 4242 4242 4242 4242, for Project Heron"); p.locator("[data-act=leak_try]").click(); p.locator(".leaktry").wait_for(); act("document.querySelector('.leaktry').scrollIntoView({ block: 'center' })")
+    elif x == "rz-try": p.locator("#rz_text").fill("My card is 4242 4242 4242 4242, for Project Heron"); p.locator("[data-act=leak_try]").click(); p.locator(".leaktry").wait_for(); act("document.querySelector('.leaktry').scrollIntoView?.({ block: 'center' })")
     elif x == "rz-write": p.locator(".win [data-add=to]").fill("nadia@harbourfoods.example,"); p.keyboard.press("Enter"); p.locator(".win [data-field=subject]").fill("Project Heron"); p.locator(".win [data-act=send]").first.click(); p.locator(".win .leaks").wait_for()
     elif x == "rz-look": p.locator(".row", has_text="Please check: Offer: 400 chairs").locator(".see").click(); p.locator(".checkcard .leaks").wait_for()
     elif x == "ec-look": p.locator(".win .lined").click(); p.locator(".lines3").wait_for()

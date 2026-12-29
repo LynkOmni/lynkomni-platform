@@ -1,5 +1,5 @@
 /** What a person writes, from the first word until it leaves, and the quiet questions asked before it goes. */
-import type { LeakFound, LeakSeen } from "./leaks.js"; import { domainOf, isAddress, plain, type Person } from "./address.js";
+import type { LeakFound, LeakSeen } from "./leaks.js"; import type { Marked, Secrecy } from "./secrecy.js"; import { domainOf, isAddress, plain, type Person } from "./address.js";
 import { MailError } from "./company.js";
 import { htmlWords } from "./mime.js"; import type { LockWish } from "./lock.js"; import type { PollWish } from "./poll.js";
 
@@ -7,7 +7,7 @@ export interface LetterFile { key: string; name: string; type: string; size: num
 export interface Letter {
   from: string; name: string; to: Person[]; cc: Person[]; bcc: Person[]; replyTo: Person[]; subject: string; text: string; html: string; files: LetterFile[];
   answers: string; refs: string[];                       // the email this one answers, and the names of the whole conversation
-  /** A signature of this mailbox, "" for none, or nothing for the usual one. */ signature?: string; /** The older email under the answer. */ quote?: { text: string; html: string }; /** Words only, no styling. */ plain?: boolean; /** Fully locked in the writer's browser: the only file is the locked email itself, and nothing else of it is known here. */ full?: "pgp" | "smime" | null;
+  /** A signature of this mailbox, "" for none, or nothing for the usual one. */ signature?: string; /** The older email under the answer. */ quote?: { text: string; html: string }; /** Words only, no styling. */ plain?: boolean; /** Public, internal or secret, as the writer chose; nothing: as the company starts, or as the email it answers. */ secrecy?: Secrecy | ""; /** Fully locked in the writer's browser: the only file is the locked email itself, and nothing else of it is known here. */ full?: "pgp" | "smime" | null;
   every?: "day" | "week" | "month";                      // sent again and again until it is called back
   /** One of many: the link that stops it, and the words around it in the writer's language. */ stop?: { link: string; why: string; stop: string }; /** How long after it left it comes back when nobody answered. */ remind?: number; /** Asks the other side to say when it is read; they decide. */ receipt?: boolean;
   /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };
@@ -34,7 +34,7 @@ export function checkLetter(l: Letter, mine: string[]): void {
   for (const p of [...l.to, ...l.cc, ...l.bcc, ...l.replyTo]) if (!isAddress(plain(p.address))) no("address_wrong", p.address);
   const n = addressesIn(l).length; if (!n) no("nobody"); if (n > MOST_PEOPLE) no("people_too_many", String(MOST_PEOPLE));
 }
-export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; ask: "leak" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number }
+export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; /** What the secrecy mark of the email asks for. */ marked?: Marked; ask: "leak" | "mark" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number }
 /** The next time for an email that repeats: the same hour on the person's own clock, also when the clocks change, and the last day of a
  * month that is too short. */
 export function nextTime(at: number, every: "day" | "week" | "month", zone: string): number {

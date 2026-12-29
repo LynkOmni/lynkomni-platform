@@ -4,7 +4,7 @@ import { CHECKERS } from "./check.js"; import { TURN_KINDS, type Turn } from "./
 import { asciiDomain, domainOf, isAddress, plain, type Person } from "./address.js";
 import { mustBe as need } from "./deeds.js";
 import { fits, type Condition, type Field } from "./rules.js";
-import { one, shape, type Row, type Sql } from "./store.js"; import { LEAK_START, LEAK_STEP, leakRules, type LeakDay, type LeakRules } from "./leaks.js";
+import { one, shape, type Row, type Sql } from "./store.js"; import { MARK_START, MARK_STEP, markRules, type MarkRules } from "./secrecy.js"; import { LEAK_START, LEAK_STEP, leakRules, type LeakDay, type LeakRules } from "./leaks.js";
 import type { FileNote, Parcel } from "./parcel.js";
 
 const DAY = 86_400_000;
@@ -39,7 +39,7 @@ export interface Report { from: number; to: number; days: { day: number; came: n
 
 export class HouseRules {
   constructor(private s: Sql) {
-    shape(s, "house", [["CREATE TABLE keeping (id TEXT PRIMARY KEY, data TEXT NOT NULL)", "CREATE TABLE flows (id TEXT PRIMARY KEY, sort INTEGER NOT NULL, data TEXT NOT NULL)", "CREATE TABLE figures (mailbox TEXT NOT NULL, day INTEGER NOT NULL, came INTEGER NOT NULL, went INTEGER NOT NULL, spam INTEGER NOT NULL, failed INTEGER NOT NULL, size INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (mailbox, day)) WITHOUT ROWID", "CREATE INDEX figures_day ON figures (day)"], ["CREATE TABLE turns (kind TEXT PRIMARY KEY, mailbox TEXT NOT NULL)"], LEAK_STEP, ["CREATE TABLE lines (domain TEXT PRIMARY KEY, locked INTEGER NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE line_rule (one INTEGER PRIMARY KEY CHECK (one = 1), data TEXT NOT NULL)"]]);
+    shape(s, "house", [["CREATE TABLE keeping (id TEXT PRIMARY KEY, data TEXT NOT NULL)", "CREATE TABLE flows (id TEXT PRIMARY KEY, sort INTEGER NOT NULL, data TEXT NOT NULL)", "CREATE TABLE figures (mailbox TEXT NOT NULL, day INTEGER NOT NULL, came INTEGER NOT NULL, went INTEGER NOT NULL, spam INTEGER NOT NULL, failed INTEGER NOT NULL, size INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (mailbox, day)) WITHOUT ROWID", "CREATE INDEX figures_day ON figures (day)"], ["CREATE TABLE turns (kind TEXT PRIMARY KEY, mailbox TEXT NOT NULL)"], LEAK_STEP, ["CREATE TABLE lines (domain TEXT PRIMARY KEY, locked INTEGER NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE line_rule (one INTEGER PRIMARY KEY CHECK (one = 1), data TEXT NOT NULL)"], MARK_STEP]);
   }
   /** Over which line our emails went to a place the last time: a locked one, or an open one that anybody on the way can read. */
   lines(domains: string[]): Record<string, boolean> { return Object.fromEntries(domains.slice(0, 500).flatMap((d) => { const r = one<{ locked: number }>(this.s, "SELECT locked FROM lines WHERE domain = ?", d); return r ? [[d, r.locked === 1]] : []; })); }
@@ -47,6 +47,8 @@ export class HouseRules {
   openLines(): { domain: string; at: number }[] { return this.s.all<{ domain: string; at: number }>("SELECT domain, at FROM lines WHERE locked = 0 ORDER BY at DESC LIMIT 200").map((r) => ({ ...r })); }
   lineRule(): LineRule { const r = one<{ data: string }>(this.s, "SELECT data FROM line_rule"); return r ? JSON.parse(r.data) as LineRule : { must: "none", to: [] }; }
   setLineRule(x: LineRule): void { need(["none", "some", "all"].includes(x.must), "asked_wrong", "must"); const to = [...new Set(x.to.filter((d) => String(d).trim()).map((d) => asciiDomain(String(d).trim().replace(/^(https?:\/\/)?(www\.)?@?/i, "").split("/")[0]!)))]; need(to.length <= 500, "rules_full"); for (const d of to) need(d && isAddress(`x@${d}`), "address_wrong", d); need(x.must !== "some" || to.length, "line_nobody"); this.s.run("INSERT INTO line_rule (one, data) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET data = excluded.data", JSON.stringify({ must: x.must, to })); }
+  secrecy(): MarkRules { const r = one<{ data: string }>(this.s, "SELECT data FROM secrecy"); return r ? { ...MARK_START, ...JSON.parse(r.data) as MarkRules } : structuredClone(MARK_START); }
+  setSecrecy(x: MarkRules): MarkRules { const r = markRules(x, this.secrecy()); this.s.run("INSERT INTO secrecy (one, data) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET data = excluded.data", JSON.stringify(r)); return r; }
   leaks(): LeakRules & { at: number } { const r = one<{ at: number; data: string }>(this.s, "SELECT at, data FROM leaks"); return r ? { ...LEAK_START, ...JSON.parse(r.data) as LeakRules, at: r.at } : { ...LEAK_START, at: 0 }; }
   setLeaks(x: LeakRules, now: number): void { const old = this.leaks(); this.s.run("INSERT INTO leaks (one, at, data) VALUES (1, ?, ?) ON CONFLICT (one) DO UPDATE SET at = excluded.at, data = excluded.data", Math.max(now, old.at + 1), JSON.stringify(leakRules(x, old))); }
   leaked(what: string[], did: string, now: number): void { const day = Math.floor(now / DAY); this.s.tx(() => { for (const w of new Set(what)) this.s.run("INSERT INTO leaked (day, what, did, n) VALUES (?, ?, ?, 1) ON CONFLICT (day, what, did) DO UPDATE SET n = n + 1", day, w, did); this.s.run("DELETE FROM leaked WHERE day < ?", day - 800); }); }

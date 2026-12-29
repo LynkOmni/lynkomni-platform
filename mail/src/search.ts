@@ -74,7 +74,7 @@ export function compile(q: string, now: number, zone: string, labelId: (name: st
         if (v === "sent") { add("m.mine = 1 AND m.place NOT IN ('trash','drafts','scheduled')", t.not); if (!t.not) place = true; break; }
         if ((PLACES as readonly string[]).includes(v)) { add("m.place = ?", t.not, v); if (!t.not) place = true; } else wrong.push(`in:${t.text}`); break;
       case "is": {
-        const c: Record<string, string> = { unread: "m.read = 0", read: "m.read = 1", starred: "m.star = 1", pinned: "m.pin = 1", snoozed: "m.place = 'snoozed'", muted: "EXISTS (SELECT 1 FROM threads t WHERE t.n = m.thread AND t.muted = 1)", answered: "m.answered = 1" };
+        const c: Record<string, string> = { unread: "m.read = 0", read: "m.read = 1", starred: "m.star = 1", pinned: "m.pin = 1", snoozed: "m.place = 'snoozed'", muted: "EXISTS (SELECT 1 FROM threads t WHERE t.n = m.thread AND t.muted = 1)", answered: "m.answered = 1", internal: "json_extract(m.info, '$.secrecy') = 'internal'", secret: "json_extract(m.info, '$.secrecy') = 'secret'" };
         if (c[v]) add(c[v]!, t.not); else wrong.push(`is:${t.text}`); break;
       }
       case "before": case "older": case "after": case "newer": {
