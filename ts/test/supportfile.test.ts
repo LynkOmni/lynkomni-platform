@@ -12,7 +12,7 @@ function desk(): { H: LiveSupport; id: string } {
 }
 test("a person's file is seen by the helper only after its check, once", () => {
   const { H, id } = desk(); assert.equal(H.find(id)!.helper, "ana"); assert.ok(H.attach("ama", id, { id: "f1", name: "a.jpg", size: 10 }, MON + 1).ok); assert.ok(H.attach("ama", id, { id: "f1", name: "a.jpg", size: 10 }, MON + 1).ok);
-  const m = H.find(id)!.messages.filter((x) => x.file); assert.equal(m.length, 1); assert.equal(sfiLine(T, E, m[0]!, "ana", false).text, "ohv_f_waits"); assert.equal(sfiLine(T, E, m[0]!, "ama", false).text, "a.jpg");
+  const m = H.find(id)!.messages.filter((x) => x.file); assert.equal(m.length, 1); assert.equal(sfiLine(T, E, m[0]!, "ana", false).text, "ohv_f_waits"); const own = sfiLine(T, E, m[0]!, "ama", false); assert.equal(own.text, "ohv_f_waits"); assert.ok(own.noteHtml?.includes("a.jpg"));
   H.fileChecked(id, "f1", "safe", MON + 1); assert.equal(sfiLine(T, E, m[0]!, "ana", false).text, "a.jpg"); assert.equal(H.attach("kofi", id, { id: "f9", name: "x", size: 1 }, MON).ok, false);
 });
 test("a helper's file is an answer only when it can be seen; a held one waits for a lead", () => {
