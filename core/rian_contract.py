@@ -37,59 +37,12 @@ def near(term, text):
     return [s for s in _sentences(text) if _NEAR[term].search(rian._plain_marks(s.lower()))]
 
 
-def _day(y, m, d):
-    try:
-        return datetime.date(y, m, d).isoformat()
-    except ValueError:
-        return None
-
-
-def _nearest(month, day, today):
-    """A day written without its year is the one nearest to today."""
-    here = datetime.date.fromisoformat(today)
-    days = [d for d in (_day(here.year + k, month, day) for k in (1, 0, -1)) if d]
-    return min(days, key=lambda d: abs((datetime.date.fromisoformat(d) - here).days), default=None)
-
-
 def says_days(text):
     """Whether a text speaks of days ("how many days"), in any finished language."""
     return bool(_UNIT["day"].search(rian.digits(text).lower()))
 
 
-def days_in(text, today=None):
-    """Every calendar day written in a text: 1 March 2027, March 1, 2027, 2027-03-01, 1.3.2027 or 2027年3月1日. 03/04/2027 can be two days, so it is none.
-    With today, also days without a year: 3 January is then the one nearest to today."""
-    t = rian.digits(text)
-    low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
-    out = []
-    for m in re.finditer(r"(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])", t):
-        out.append(_day(int(m[1]), int(m[2]), int(m[3])))
-    for m in re.finditer(r"(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])", t):
-        a, b, y = int(m[1]), int(m[3]), int(m[4])
-        out.append(_day(y, b, a) if a > 12 or a == b or m[2] == "." else _day(y, a, b) if b > 12 else None)
-    for m in rian._MONTH.finditer(low):
-        if low[m.start()].isdigit():
-            continue                                                          # 3月 stands in the first form
-        month = rian._MONTHS[m.group()] + 1
-        before, after = re.search(r"(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:[^\W\d_]{1,3}\s+)?$", low[max(0, m.start() - 12):m.start()]), low[m.end():m.end() + 24]
-        first, x = re.search(r"(?<![0-9])([0-9]{4})\s+$", low[max(0, m.start() - 12):m.start()]), re.match(r"\s+([0-9]{1,2})(?![0-9]|[.,][0-9])", after)
-        if first and x:                                                       # "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
-            out.append(_day(int(first[1]), month, int(x[1])))
-            continue
-        y = re.match(r"\w{0,6}[.,\s]*(?:\w{1,3}\s+)?([0-9]{4})(?![0-9])", after)
-        if before and y:
-            out.append(_day(int(y[1]), month, int(before[1])))
-            continue
-        x = re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])", after)
-        if x:
-            out.append(_day(int(x[2]), month, int(x[1])))
-            continue
-        x = today and (before or re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)])", after))
-        if x:
-            out.append(_nearest(month, int(x[1]), today))
-    for m in re.finditer(r"(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]", t) if today else ():
-        out.append(_nearest(int(m[1]), int(m[2]), today))
-    return list(dict.fromkeys(d for d in out if d))
+days_in = rian.days_in
 
 
 def _with_unit(text, unit, decimal):

@@ -27,6 +27,12 @@ MONTHS = ["Combien de loyer paie Marc de février à juillet en tout ?", "From N
 MINUTES = ["The wedding lasts 7 hours and 20 minutes.", "5h20min", "7小时20分钟", "saa 7 na dakika 20", "amasaha 7 n'iminota 20", "7 heures 20 minutes", "۷ ساعت و ۲۰ دقیقه", "7 часов 20 минут", "7 時間 20 分", "first 7 hours; 7 hours and 20 minutes", "7 hours, 20 people", "7 hours 75 minutes", "17.5 hours 20 minutes", ""]
 
 
+GAPS = (("How much must Paul pay on 18 June?",("A loan paid back late costs 2,000 RWF for each day after the due day.","Paul owes 150,000 RWF. The due day is 12 June.")),
+ ("How much must the customer pay in all if they pay on 30 March?",("Invoice of 1 March: 800,000 RWF, due on 15 March.",)),
+ ("What does the car cost?",("Rent from 28 December 2026 to 3 January 2027, 40 EUR a day.",)),("What does the car cost?",("Rent from 27 February to 2 March.",)),("What does it cost?",("Von 3. März bis 12. März, 40 EUR.",)),
+ ("Total?",("3月1日から3月5日まで",)),("Cost?",("Open from 3 to 12 March.",)),("Cost?",("Séjour du 3 au 12 mars, 40 EUR.",)),("Cost?",("vom 3. bis 12. März 2027",)),("Cost?",("March 3-12, 2027",)),("Cost?",("del 3 al 12 de marzo",)),("Cost?",("Bought 5 on 12 March.",)),("Cost?",("room 2 - 12 March, 3 May 2027",)),("Cost?",("3–12 марта",)),("Cost?",("от 3 до 12 марта",)),("When does it end?",("It ends on 30 June 2027. Grace started on 1 February 2026.",)))
+
+
 def _case(question, docs, facts, sides, sums):
     """One question with the figures a model read, what it said changes hands, and its sums one after the other."""
     return (question, [{"name": f"P{i}", "text": t} for i, t in enumerate(docs)], "business_computer", None,
@@ -216,7 +222,7 @@ def files():
     known = {k: R.Fraction(v) for k, v in KNOWN.items()}
     text = lambda v: None if v is None else f"{v.numerator}/{v.denominator}"  # noqa: E731
     cases = {"numbers": [[t, d, text(R.number(t, d))] for t, d in NUMBERS], "texts": [[t, d, [text(v) for v in R.numbers_in(t, d)]] for t in TEXTS for d in (".", ",")],
-             "clock": [[t, [[s, x, y, f"{h.numerator}/{h.denominator}"] for s, x, y, h in R.clock_spans(t)]] for t in CLOCK], "months": [[t, [list(x) for x in R.months_between(t)]] for t in MONTHS], "minutes": [[t, R._minutes_beside(t)] for t in MINUTES], "decimals": [[t, R.own_decimal(t)] for t in DECIMALS], "home": [[*x, R.home_decimal(*x), R.own_decimal(["2.900"], R.home_decimal(*x)), R.own_decimal(["2.900 and 3.75"], R.home_decimal(*x))] for x in HOMES],
+             "day_gaps": [[q, t, R.day_gaps(q, tuple(t))] for q, t in GAPS], "clock": [[t, [[s, x, y, f"{h.numerator}/{h.denominator}"] for s, x, y, h in R.clock_spans(t)]] for t in CLOCK], "months": [[t, [list(x) for x in R.months_between(t)]] for t in MONTHS], "minutes": [[t, R._minutes_beside(t)] for t in MINUTES], "decimals": [[t, R.own_decimal(t)] for t in DECIMALS], "home": [[*x, R.home_decimal(*x), R.own_decimal(["2.900"], R.home_decimal(*x)), R.own_decimal(["2.900 and 3.75"], R.home_decimal(*x))] for x in HOMES],
              "known": KNOWN, "sums": [[s, text(R.work_out(s, known, [R.Fraction(5)]))] for s in SUMS], "shown": [[s, *R.shown(R.Fraction(s))] for s in SHOWN],
              "earns": [[p, R.earns(p)] for p in R.RIAN["selling"]["packs"] + [{"questions": 100, "cents": 1000}]], "jobs": [job(*x) for x in JOBS + SURER + FOUR + STEP + HEAD + PARTS + NIGHT],
              "kept": kept_jobs(), "previews": [[q, place, pack, R.preview(q, DOCS, place, R.new_pack(pack) if pack else None)] for q, place, pack in (("Notice?", "lynkomni_server", "crux_30"), ("Notice?", "lynkomni_server", None), ("Notice?", "business_computer", None), ("", "business_computer", None), ("Notice?", "device", None))]}
