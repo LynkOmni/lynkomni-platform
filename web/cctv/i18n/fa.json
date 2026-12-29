@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "دوربین پوشیده شده است.",
   "cv_a_crowd": "افراد خیلی زیادند.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "کنار صندوق",
   "cv_v_date": "تاریخ روشن نیست.",
   "cv_v_day": "چه روزی؟",
-  "cv_v_door": "تابلوی کنار در",
-  "cv_v_door_how": "هر کس آن را اسکن کند می‌تواند ویدیوی خودش را بخواهد.",
   "cv_v_e_code": "این کد شناخته نشد.",
   "cv_v_e_deleted": "ویدیوی آن روز قبلاً حذف شده است.",
   "cv_v_e_only": "بنویسید چه کسی واضح بماند.",

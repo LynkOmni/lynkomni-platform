@@ -43,6 +43,8 @@ export class LiveGate {
   pays: GtPay[] = [];
   passed: GtPassed[] = [];
   disputes: GtDispute[] = [];
+  /** What the signs of a site say: who is responsible, why, and how to reach them. */
+  notices: Record<string, { who: string; why: string; contact: string }> = {};
   /** Codes to look at. A match is Please check; it stops a vehicle only where the site's owner said so. */
   watch: { code: string; note: string; stop: boolean; by: string }[] = [];
   drawers: { id: string; who: string; site: string; opened: number; float: number; counted: number | null; closed: number | null }[] = [];
@@ -93,6 +95,8 @@ export class LiveGate {
     if (x.at_m !== undefined && !gtOk(x.at_m)) return gtNo("not_whole");
     const id = this.id("gl"); this.lanes.push({ id, site: x.site, name: x.name, dir: x.dir, turns: !!x.turns, types: [...x.types], people: !!x.people, at_m: x.at_m ?? 0, shut: null, urgent: null, turn: null }); return { ok: true, id };
   }
+
+  setNotice(site: string, x: { who: string; why: string; contact: string }, by: string): GtRes { if (!this.may(by, "manage")) return gtNo("not_allowed"); if (!this.site(site)) return gtNo("no_site"); if (!x.who.trim() || !x.contact.trim()) return gtNo("name_missing"); if (!x.why.trim()) return gtNo("reason_missing"); this.notices[site] = { who: x.who.trim(), why: x.why.trim(), contact: x.contact.trim() }; return { ok: true, id: site }; }
 
   // ---- who may come in
   addAccount(x: { name: string; kind: GtAccountKind; site?: string; plates?: readonly string[]; tags?: readonly string[]; low?: number; discount_bp?: number; cls?: string; hours?: GtHours[]; per_day?: number; until?: number; exempt_why?: string }, by: string): GtRes {

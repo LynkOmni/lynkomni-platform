@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "Ikhamera imboziwe.",
   "cv_a_crowd": "Baningi kakhulu abantu.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "ekhawuntareni",
   "cv_v_date": "Usuku alucaci.",
   "cv_v_day": "Yiluphi usuku?",
-  "cv_v_door": "Uphawu olusemnyango",
-  "cv_v_door_how": "Abaluskenayo bangacela ividiyo yabo.",
   "cv_v_e_code": "Le khodi ayaziwa.",
   "cv_v_e_deleted": "Ividiyo yangalolo suku isivele isusiwe.",
   "cv_v_e_only": "Bhala ukuthi ubani osala ecacile.",

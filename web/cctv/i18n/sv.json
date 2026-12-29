@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "Kameran är övertäckt.",
   "cv_a_crowd": "Det är för många människor.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "i kassan",
   "cv_v_date": "Datumet är oklart.",
   "cv_v_day": "Vilken dag?",
-  "cv_v_door": "Skylten vid dörren",
-  "cv_v_door_how": "Den som skannar den kan be om sin egen video.",
   "cv_v_e_code": "Koden är inte känd.",
   "cv_v_e_deleted": "Videon från den dagen är redan raderad.",
   "cv_v_e_only": "Skriv vem som ska vara tydlig.",

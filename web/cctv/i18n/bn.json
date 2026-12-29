@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "ক্যামেরা ঢাকা আছে।",
   "cv_a_crowd": "অনেক বেশি মানুষ আছে।",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "কাউন্টারে",
   "cv_v_date": "তারিখটি স্পষ্ট নয়।",
   "cv_v_day": "কোন দিন?",
-  "cv_v_door": "দরজার চিহ্ন",
-  "cv_v_door_how": "যারা স্ক্যান করে তারা নিজের ভিডিও চাইতে পারে।",
   "cv_v_e_code": "এই কোডটি চেনা যায়নি।",
   "cv_v_e_deleted": "সেই দিনের ভিডিও আগেই মুছে গেছে।",
   "cv_v_e_only": "কে স্পষ্ট থাকবে তা লিখুন।",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "摄像头被遮挡。",
   "cv_a_crowd": "人太多了。",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "在收银台",
   "cv_v_date": "日期不清楚。",
   "cv_v_day": "哪一天？",
-  "cv_v_door": "门口的标牌",
-  "cv_v_door_how": "扫描它的人可以索取自己的视频。",
   "cv_v_e_code": "无法识别此折扣码。",
   "cv_v_e_deleted": "那天的视频已经删除。",
   "cv_v_e_only": "请写明谁保持清晰。",

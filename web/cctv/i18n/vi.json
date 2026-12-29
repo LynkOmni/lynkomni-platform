@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "Camera bị che.",
   "cv_a_crowd": "Có quá nhiều người.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "tại quầy",
   "cv_v_date": "Ngày không rõ.",
   "cv_v_day": "Ngày nào?",
-  "cv_v_door": "Biển báo ở cửa",
-  "cv_v_door_how": "Người quét biển này có thể xin video của chính mình.",
   "cv_v_e_code": "Không nhận ra mã này.",
   "cv_v_e_deleted": "Video của ngày đó đã bị xóa.",
   "cv_v_e_only": "Hãy ghi ai được giữ rõ nét.",

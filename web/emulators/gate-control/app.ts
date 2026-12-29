@@ -31,6 +31,8 @@ import { LiveGateSpots } from "../../../ts/src/gatespotslive.js";
 import { LiveGateWatch, gwWord, type GwAlert } from "../../../ts/src/gatewatchlive.js";
 import { plainDigits } from "../../../ts/src/freetools.js";
 import { gvSign } from "../../../ts/src/gateview.js";
+import { SignDesk, SN_PLATE, snGateLines, snHost, type SnSign } from "../../../ts/src/sitesign.js";
+import { formatMoney } from "../../../ts/src/pos.js";
 
 declare const DATA: Build & { brand: { body: string } };
 const ROOM_TABS = ["now", "spaces", "wrong", "day"] as const, TAB_WORD = { now: "ga_r_now", spaces: "ga_r_spaces", wrong: "ga_d_wrong", day: "ga_p_today" } as const;
@@ -79,6 +81,7 @@ function seed(): void {
   SHIFT = -2 * H; P.arrive(OUT, { plate: "LK 588 C" }); P.openDrawer(SITE, "g1", 5000); P.payHere(OUT, "cash", "g1", 500); const out = P.open(OUT, "g1"); if (out.id) { P.through(out.id, 1); P.dispute(out.id, "driver", t("ga_p_wrong_hint")); }
   B.addRow({ site: SITE, level: "1", row: "A", first: 1, count: 8, kind: "any", walk_m: 20 }, "m1"); B.addRow({ site: SITE, level: "2", row: "C", first: 1, count: 8, kind: "any", walk_m: 60 }, "m1"); B.addRow({ site: SITE, level: "1", row: "E", first: 1, count: 3, kind: "charging", walk_m: 15 }, "m1");
   POWER = new LivePower(now); cut(100, 90, 0, "mains");
+  P.setNotice(SITE, { who: "City Car Park", why: t("sn_why_gate_eg"), contact: t("sn_reach_eg") }, "m1"); SIGNS.reset();
   B.bayRule(SITE, { back_s: 900, block_s: 1800, price: 200, most: 2000, gift_s: 0 }, "m1");
   const spot = (row: string, no: number): string => B.spots.find((s) => s.row === row && s.no === no)!.id;
   SHIFT = -4 * H; B.charger(spot("E", 1), "began", ev); SHIFT = -H; B.charger(spot("E", 1), "done"); SHIFT = -0.5 * H; B.charger(spot("E", 2), "began");
@@ -91,6 +94,13 @@ function cut(percent: number, minutes: number, ago = 0, source: "battery" | "mai
 function refresh(): void { for (const s of B.spots) if (s.kind === "any") B.seen(s.id, (s.row === "A" && s.no <= 5) || (s.row === "C" && s.no === 3), now(), s.row === "C" && s.no === 3 ? "LK 204 A" : undefined); const b = B.spots.find((s) => s.row === "E" && s.no === 3)!; B.seen(b.id, false, now()); }
 const laneName = (id: string): string => { const l = P.lane(id); return l ? t(l.dir === "in" ? "ga_lane_in" : "ga_lane_out", { n: l.name }) : ""; };
 const boss = (): boolean => GATE.role() === "manager" || GATE.role() === "owner";
+
+// ---- the signs an owner prints for the gate (ts/src/sitesign.ts); each says only what this gate does
+const SIGNS = new SignDesk(snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) })), GATE_PAGE = "shop.lynkomni.com/city.car.park/cctv";
+function signs(): SnSign[] {
+  const s = P.site(SITE)!, reads = P.lanes.some((l) => l.site === SITE && l.types.includes("plate")), base = { page: reads ? GATE_PAGE : null, scan: "sn_scan_gate" }, why = P.notices[SITE]?.why ?? "";
+  return [{ ...base, id: "rules", title: "sn_rules", picture: icon("product-gate"), lines: (x) => snGateLines(s, x) }, ...(reads ? [{ ...base, id: "plates", title: "sn_plates", picture: SN_PLATE, lines: (x: Parameters<SnSign["lines"]>[0]) => [x.t("sn_gate_reads"), ...(why ? [x.t("sn_for", { x: why })] : [])] }] : []), { ...base, id: "guarded", title: "sn_guarded", picture: icon("product-gate"), lines: () => [] }];
+}
 
 // ---- the live alerts
 const why = (a: GwAlert): string => (a.kind === "look" ? gnSigns(a.signs, t) : t(a.kind === "forced" ? "ga_r_forced" : a.kind === "help" ? "ga_r_help" : a.kind === "quiet" ? "ga_r_quiet" : a.open ? "ga_r_not_close" : "ga_r_not_open"));
@@ -167,7 +177,7 @@ function dayView(): string {
   if (!m.ok) return `<h2>${esc(t("ga_p_today"))}</h2>${noticeHtml(t, { level: "info", text: t("ga_d_money") })}`;
   const tile = (n: string, w: string): string => `<div class="tile"><strong>${esc(n)}</strong><span>${esc(t(w))}</span></div>`;
   return `<h2>${esc(t("ga_p_today"))}</h2><div class="tiles">${tile(num(m.openings!), "ga_r_openings")}${tile(money(m.charged!), "ga_r_charged_all")}${tile(money(m.taken!), "ga_r_taken_all")}${tile(money(m.given_back!), "ga_d_out")}</div>
-    <section class="card" aria-labelledby="c_u"><h3 id="c_u">${esc(t("ga_r_by_hand"))}</h3>${m.unmatched!.length ? m.unmatched!.map((p) => `<div class="row"><div><strong>${esc(laneName(p.lane))}</strong><span class="sub">${facts(clock(p.t), p.by ? t("ga_by", { name: NAME[p.by] ?? "" }) : "", p.reason)}</span></div></div>`).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section>`;
+    <section class="card" aria-labelledby="c_u"><h3 id="c_u">${esc(t("ga_r_by_hand"))}</h3>${m.unmatched!.length ? m.unmatched!.map((p) => `<div class="row"><div><strong>${esc(laneName(p.lane))}</strong><span class="sub">${facts(clock(p.t), p.by ? t("ga_by", { name: NAME[p.by] ?? "" }) : "", p.reason)}</span></div></div>`).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section>${boss() ? SIGNS.html(signs(), P.notices[SITE] ?? null) : ""}`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
@@ -235,6 +245,7 @@ function act(a: string): void {
   if (GATE.limited) { if (k === "view" && (ROOM_TABS as readonly string[]).includes(v)) S.view = v as View; draw(); return; }
   F.done = ""; F.msg = ""; F.how = ""; F.at = "";
   if (alertAct(a)) { draw(); return; }
+  if (k === "sn") { if (boss()) SIGNS.act(a, signs(), P.notices[SITE] ?? null, (n) => P.setNotice(SITE, n, me()).ok); draw(); return; }
   const lane = S.lane, turned = (r: GtRes): void => { if (!r.ok) no("turn", r); };
   if (k === "view") { clear(); S.view = v as View; S.lane = ""; }
   else if (k === "lane") { clear(); S.view = "lane"; S.lane = v; }
@@ -263,7 +274,7 @@ function lanes(): boolean {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "on_battery", "battery_low", "guard_view", "car_found", "car_not_found", "decide", "emergency_ask", "emergency", "locked_emergency"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "on_battery", "battery_low", "guard_view", "car_found", "car_not_found", "decide", "sign_sheet", "sign_plates", "sign_stickers", "sign_write", "sign_empty", "emergency_ask", "emergency", "locked_emergency"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "locked_emergency") { GATE.lockNow(); clear(); act("urgent:ask"); return; }
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); act(`lane:${OUT}`); draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
@@ -279,6 +290,7 @@ function panel(): void {
       if (k === "service_due") A.lanes.get(IN)!.opens = 100_000;
       if (k === "car_found" || k === "car_not_found") { act("view:spaces"); F.ticket = k === "car_found" ? TICKET.slice(2) : "999"; act("find"); }
       if (k === "decide") { act("view:wrong"); act(`ask:${P.disputes[0]?.id ?? ""}`); act("settle:yes"); }
+      if (k.startsWith("sign_")) { act("view:day"); SIGNS.show(k, act); }
       if (k === "emergency_ask") act("urgent:ask"); if (k === "emergency") act(`urgent:${IN}`);
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
@@ -288,7 +300,9 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"] ?? "", v = plain(el.value).slice(0, 300);
+    if (f.startsWith("sn:")) { SIGNS.input(f, v); return; }
     if (f === "al_text" && OPEN) OPEN.text = v; else if (f === "reason" || f === "note" || f === "ticket") F[f] = v; });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, p = el.dataset?.["pick"] ?? ""; if (p.startsWith("sn:") && SIGNS.input(p, el.value)) draw(); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); P.online = S.online; if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const l = lanes(); if (GATE.tick() || (l && GATE.open && !(document.activeElement instanceof HTMLInputElement && $("#screen").contains(document.activeElement)))) draw(); }, 400);

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "ካሜራው ተሸፍኗል።",
   "cv_a_crowd": "በጣም ብዙ ሰዎች አሉ።",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "በመክፈያው ቦታ",
   "cv_v_date": "ቀኑ ግልጽ አይደለም።",
   "cv_v_day": "በየትኛው ቀን?",
-  "cv_v_door": "በሩ ላይ ያለው ምልክት",
-  "cv_v_door_how": "የሚቃኙት ሰዎች የራሳቸውን ቪዲዮ መጠየቅ ይችላሉ።",
   "cv_v_e_code": "ይህ ኮድ አይታወቅም።",
   "cv_v_e_deleted": "የዚያ ቀን ቪዲዮ አስቀድሞ ጠፍቷል።",
   "cv_v_e_only": "የትኛው ሰው ግልጽ እንደሚሆን ይጻፉ።",

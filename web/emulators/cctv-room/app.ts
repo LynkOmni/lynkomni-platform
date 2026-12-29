@@ -23,7 +23,8 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camDesk, CAM_DESK_VIEWS, CAM_DESK_WORD } from "../../../ts/src/camdesk.js";
 import { CAM_CASE_STATES } from "../../../ts/src/camcasedesk.js";
-import { qrSvg } from "../../../ts/src/qr.js";
+import { snHost } from "../../../ts/src/sitesign.js";
+import { formatMoney } from "../../../ts/src/pos.js";
 import { FleetMap } from "../../../ts/src/fleetmap.js";
 import { cmpShow } from "../../../ts/src/cammap.js";
 import { camSample } from "../../../ts/src/camsample.js";
@@ -51,16 +52,16 @@ const NAME: Record<string, string> = { g1: "Paul", m1: "Eric", o1: "Grace", c1: 
 const H = 3600;
 const now = (): number => Math.floor(Date.now() / 1000);
 const me = (): string => GATE.me()?.person ?? "";
-let W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg")), { cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0;
+let W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg"), { why: t("cv_v_why_eg"), contact: t("cv_v_contact_eg") }), { cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0;
 const PATH = "/cctv/control", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (s: number): string => C.clock(s * 1000);
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
 /** This device's microphone, only to speak live through a camera (ts/src/permissions.ts); nothing is recorded. */
 const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#screen"), t: () => t, device: "shared", where: "android", screen: () => null, icon: (id) => icon(id), deviceOn: () => KIT.access, state: async () => "ask" });
-const D = camDesk({ map: true, qr: (x, l) => qrSvg(x, l, esc), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
+const D = camDesk({ map: true, signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
 /** The business's own sites on LynkMap; its marks are put together again after every move. */
 const MAP: FleetMap = new FleetMap({ t: (k, v) => t(k, v), all: () => t("cv_mp_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }), moved: () => onMap() });
 function onMap(): void { const slot = document.querySelector<HTMLElement>("#screen [data-cammap]"), h = { t: (k: string, v?: Record<string, string | number>) => t(k, v), name: D.camName, num, me }, open = N.open(null); if (!slot) return; const spots = cmpShow(CAMS, open, h, MAP); if (spots && MAP.ready(slot, spots.key, spots.fit)) MAP.show(slot, cmpShow(CAMS, open, h, MAP)!); }
-function seed(): void { W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg")); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
+function seed(): void { W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg"), { why: t("cv_v_why_eg"), contact: t("cv_v_contact_eg") }); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
 const BELL = new AlertBell();
 function alarmRing(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
@@ -123,7 +124,7 @@ let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "alike", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", ...CAM_CASE_STATES, "blurred", "clear_ask", "clear_empty", "clear_now", "clear_read", "blur_off"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "alike", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", ...CAM_CASE_STATES, "blurred", "clear_ask", "clear_empty", "clear_now", "clear_read", "blur_off", "sign_sheet", "sign_plates", "sign_stickers", "sign_write", "sign_empty"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); D.clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); S.view = "cameras"; draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
     GATE.goAfterPin(() => { seed(); QUIET = ""; S.view = "now"; S.camera = ""; const al = A.alarms.find((q) => q.kind === "intrusion")!.id, base = now(), yard = CAM["yard"]!;
@@ -139,6 +140,7 @@ function panel(): void {
       if (k === "plate_empty") { act("view:find"); act("plate"); }
       if (["packed", "share_name", "shared"].includes(k)) { CAMS.lock({ cameras: [yard], start: base - 5 * H - 600, end: base - 4 * H - 1800, days: 90, reason: t("cv_keep_hint") }, "o1"); act("view:proof"); act(`pack:${CAMS.locks[0]!.id}`); const p = CAMS.packs[0]; if (p && k !== "packed") { act(`ask:${p.id}`); if (k === "shared") F.viewer = "Kofi Mensah"; act(`share:${p.id}`); } }
       if (["answer_empty", "answered", "out_ask", "out", "quiet_recorder"].includes(k)) act("view:site"); if (k === "answer_empty" || k === "answered") { act(`ask:${CAMS.requests[0]!.id}`); if (k === "answered") { F.words = t("cv_v_yes_eg"); F.only = t("cv_v_only_eg"); } act("answer:yes"); }
+      if (k.startsWith("sign_")) { act("view:site"); D.signShow(k); }
       if (k === "quiet_recorder") { QUIET = CAMS.recorders[0]!.id; CAMS.recorders[0]!.beat = base - 120; } if (k === "out_ask" || k === "out") act("ask:out"); if (k === "out") act("out");
       if (["blurred", "clear_ask", "clear_empty", "clear_now", "clear_read", "blur_off"].includes(k)) { CAMS.setBlur(yard, true, "", "o1"); if (k === "clear_read") { CAMS.clearly(yard, t("cv_j_title_hint"), me() === "o1" ? "m1" : "o1"); act("view:site"); } else if (k === "blur_off") { act("view:site"); act(`ask:blur:${yard}`); act(`blur:${yard}`); } else { act(`camera:${yard}`); if (k !== "blurred") act("ask:clearly"); if (k === "clear_now") F.clear_why = t("cv_j_title_hint"); if (k === "clear_empty" || k === "clear_now") act("clearly"); } }
       if ((CAM_CASE_STATES as readonly string[]).includes(k)) { act(k.startsWith("own") ? "view:site" : "view:cases"); D.stage(k, F.site); }

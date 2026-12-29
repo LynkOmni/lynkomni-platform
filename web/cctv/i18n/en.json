@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "The camera is covered.",
   "cv_a_crowd": "There are too many people.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "at the counter",
   "cv_v_date": "The date is not clear.",
   "cv_v_day": "Which day?",
-  "cv_v_door": "The sign at the door",
-  "cv_v_door_how": "People who scan it can ask for their own video.",
   "cv_v_e_code": "This code is not known.",
   "cv_v_e_deleted": "The video of that day is already deleted.",
   "cv_v_e_only": "Say which person stays clear.",

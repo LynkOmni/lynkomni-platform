@@ -23,6 +23,7 @@ import type { LiveOwnAlerts } from "./camownlive.js";
 import { caThem, caToday, type CaFact } from "./camassist.js";
 import type { LiveVisitor } from "./camvisitor.js";
 import type { CameraDoor } from "./camdoor.js";
+import { SignDesk, SN_PLATE, type SnHost, type SnNotice, type SnSign } from "./sitesign.js";
 
 export const CAM_DESK_VIEWS = ["now", "cameras", "find", "cases", "proof", "site"] as const;
 export const CAM_DESK_WORD = { now: "ga_r_now", cameras: "cv_cameras", find: "cv_find", cases: "cv_j_title", proof: "cv_proof", site: "cv_site" } as const;
@@ -39,8 +40,8 @@ export interface CamDeskHost {
   lang?: () => string;
   /** The panic button, on a phone somebody carries. */
   panic?: boolean;
-  /** Draws a QR code, for the sign at the door. */
-  qr?: (text: string, label: string) => string;
+  /** The signs an owner prints for this place (ts/src/sitesign.ts). */
+  signs?: SnHost;
   /** Asks for this device's microphone before speaking (ts/src/permissions.ts AccessGate); a control room has its own on the desk. */
   microphone?: () => Promise<boolean>; redraw?: () => void;
   /** This screen shows the sites on LynkMap (ts/src/cammap.ts): the desk leaves a place for it and lets a manager put cameras on it. */
@@ -204,12 +205,21 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
     if (!h.map || !boss()) return ""; const cams = CAMS.cameras.filter((c) => c.site === site), what = cams.some((c) => c.id === F.put) ? F.put : "", pick = (id: string, key: string, word: string, value: string, opts: readonly (readonly [string, string])[]): string => choose(id, key, word, value, opts, 'data-order="fixed" data-why="most_used"');
     return `<section class="card" aria-labelledby="c_mpp"><h3 id="c_mpp">${esc(t("cv_mp_put"))}</h3>${pick("cPut", "put", "cv_cameras", what, [["", siteName(site)], ...cams.map((c) => [c.id, camName(c.id)] as const)])}${error("put", "cPutAt")}${field("cPutAt", "put_at", "cv_mp_nums", "-1.2833, 36.8235", F.put_at)}${what ? pick("cPutDir", "put_dir", "cv_mp_dir", F.put_dir, ["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((d, i) => [String(i * 45), t(`mp_c_${d}`)] as const)) + pick("cPutFar", "put_far", "cv_mp_far", F.put_far, [5, 10, 20, 30, 50, 100].map((m) => [String(m), new Intl.NumberFormat(h.lang?.() ?? "en", { style: "unit", unit: "meter" }).format(m)] as const)) : ""}<div class="acts">${btn("put", "save", true)}</div></section>`;
   }
+  /** The signs of a place. Each says only what is so there: it is filmed, plates are read, and LynkOmni looks after it. */
+  const SIGNS = h.signs ? new SignDesk(h.signs) : null;
+  const noticeOf = (site: string): SnNotice | null => { const v = WORKS.visit?.sign(site); return v?.films ? { who: v.who, why: v.why, contact: v.contact } : null; };
+  function signsOf(site: string): SnSign[] {
+    if (!CAMS.cameras.some((c) => c.site === site)) return []; const n = noticeOf(site), page = VISIT_AT, scan = "sn_scan", lines: SnSign["lines"] = (x) => [...(n?.why ? [x.t("sn_for", { x: n.why })] : []), x.t("cv_keeps", { n: x.num(CAMS.keepDays(site)) })];
+    return [{ id: "filmed", title: "cv_o_sign", picture: icon("product-cctv"), lines, page, scan }, ...(CAMS.has("plates") ? [{ id: "plates", title: "sn_plates", picture: SN_PLATE, lines, page, scan }] : []), { id: "guarded", title: "sn_guarded", picture: icon("product-cctv"), lines: (x) => [x.t("cv_o_sign")], page, scan }];
+  }
+  /** What the owner wrote: who films, why, and how to reach them. People may ask about the whole place until places are named one by one. */
+  const writeSign = (site: string, n: SnNotice): boolean => { const was = WORKS.visit?.signs[site]; return !!WORKS.visit?.setSign(site, { ...n, places: was?.places ?? [{ id: "all", name: siteName(site), cameras: CAMS.cameras.filter((c) => c.site === site).map((c) => c.id) }] }, me()).ok; };
   function siteView(): string {
     const s = CAMS.site(F.site)!, mode = CAMS.mode(s.id), T = now(), looks = CAMS.audit(me(), T - 24 * H, T + 1), V = WORKS.visit, wrote = V?.open(s.id, me()) ?? [], asks = CAMS.requests.filter((r) => r.site === s.id && !V?.dropped(r.id)), tried = A.tried.filter((x) => CAMS.camera(x.camera)?.site === s.id);
     return `<h2>${esc(s.name)}</h2>${sitePick()}<section class="card" aria-labelledby="c_o"><h3 id="c_o">${esc(t("cv_mode"))}</h3><p class="sub">${esc(t("cv_mode_how"))}</p><div class="acts" role="group" data-order="fixed" data-why="most_used">${(["open", "closed", "away"] as const).map((m) => `<button class="secondary" aria-pressed="${mode === m}" data-act="mode:${m}">${esc(t(MODE[m]))}</button>`).join("")}</div></section>
       <section class="card" aria-labelledby="c_d"><h3 id="c_d">${esc(t("cv_recorder"))}</h3>${CAMS.recorders.filter((r) => r.site === s.id).map((r) => { const f = CAMS.forecast(r.id); return `<p>${facts(t(CAMS.quiet(r.id) ? "cv_rec_quiet" : "cv_rec_ok"), t("cv_disk", { n: num(Math.round((r.used * 100) / r.disk)) }), f.days === null ? "" : t("cv_fits", { n: num(f.days) }))}</p>`; }).join("")}${powerWord(s.id) ? `<p>${facts(t("pw_t"), powerWord(s.id))}</p>` : ""}<p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p></section>${signedHtml(s.id)}
       ${tried.length ? `<section class="card" aria-labelledby="c_y"><h3 id="c_y">${esc(t("cv_tried_t"))}</h3><p>${esc(t("cv_tried", { n: num(tried.length) }))}</p></section>` : ""}${asks.length ? `<section class="card" aria-labelledby="c_q"><h3 id="c_q">${esc(t("cv_asks"))}</h3>${asks.map((r) => `<div class="row"><div><strong>${esc(t(r.kind === "see" ? "cv_ask_see" : "cv_ask_remove"))}</strong><span class="sub">${facts(r.cameras.map(camName).join(", "), `${when(r.start)} – ${clock(r.end)}`)}</span>${wrote.filter((x) => x.request === r.id).map((x) => `<span>${esc(t("cv_v_wore", { x: x.wear }))}</span>`).join("")}<span>${esc(r.state === "asked" ? t("cv_answer_by", { date: h.date(r.due * 1000) }) : r.answer)}</span></div>${r.state === "asked" && boss() && F.ask !== r.id ? btn(`ask:${r.id}`, "cv_answer") : ""}</div>${F.ask === r.id ? `${r.kind === "see" && wrote.some((x) => x.request === r.id) ? `<p class="sub">${esc(t("cv_v_make_how"))}</p>${themHtml(r.id)}${error("only", "cOnly")}${field("cOnly", "only", "cv_v_only", t("cv_v_only_eg"), F.only)}` : ""}${error("words", "cWords")}${field("cWords", "words", "cv_answer_words", t("cv_answer_hint"), F.words)}<div class="acts">${btn("answer:yes", "cv_say_yes", true)}${btn("answer:no", "cv_say_no")}${btn("ask:", "cancel")}</div>` : ""}`).join("")}</section>` : ""}
-      ${V?.sign(s.id) && h.qr ? `<section class="card" aria-labelledby="c_vz"><h3 id="c_vz">${esc(t("cv_v_door"))}</h3><p class="sub">${esc(t("cv_v_door_how"))}</p><div class="cv-sign">${h.qr("https://" + VISIT_AT, t("cv_v_door"))}<bdi dir="ltr">${esc(VISIT_AT)}</bdi></div></section>` : ""}
+      ${boss() ? SIGNS?.html(signsOf(s.id), noticeOf(s.id)) ?? "" : ""}
       ${doorHtml()}${looks ? `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("cv_looks"))}</h3>${looks.filter((x) => x.what === "looked" || x.what === "refused").slice(-6).reverse().map((x) => { const id = (x.ref.split(":")[0] === "find" ? "" : x.ref.split(":")[x.ref.startsWith("follow") ? 1 : 0]) ?? ""; return `<div class="row"><div><strong>${esc(NAME[x.by ?? ""] ?? "")}</strong><span class="sub">${facts(clock(x.t), CAMS.camera(id) ? camName(id) : t("cv_find"), x.what === "refused" ? t("cv_refused") : "")}</span></div></div>`; }).join("") || `<p class="sub">${esc(t("ga_none"))}</p>`}</section>` : ""}${K.ownHtml(s.id)}${lyingHtml(s.id)}${blursHtml(s.id)}${putHtml(s.id)}${aiHtml(s.id)}<div class="acts">${outHtml()}</div>`;
   }
 
@@ -232,7 +242,7 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
   /** Opening a camera is a look, and every look is written down, live and earlier alike. */
   function look(id: string, at = 0): void { const r = CAMS.look(me(), id, at ? "recorded" : "live"); clear(); if (r.ok) { S.view = "camera"; S.camera = id; F.at = at; F.site = CAMS.camera(id)!.site; } else no("camera", r); }
   const linkCode = (): string => shaHex(crypto.getRandomValues(new Uint8Array(32)) as Uint8Array).slice(0, 24);
-  function load(w: CamDeskWorks): void { CAMS = w.cams; A = w.alarms; Q = w.watch; N = w.answers; SCENE = w.scene; WORKS = w; K.reset(); clear(); FOUND = null; ASKED = null; F.ask_words = ""; F.at = 0; F.done = ""; F.colour = ""; F.kind = "vehicle"; F.days = "1"; F.site = w.site; }
+  function load(w: CamDeskWorks): void { CAMS = w.cams; A = w.alarms; Q = w.watch; N = w.answers; SCENE = w.scene; WORKS = w; K.reset(); SIGNS?.reset(); clear(); FOUND = null; ASKED = null; F.ask_words = ""; F.at = 0; F.done = ""; F.colour = ""; F.kind = "vehicle"; F.days = "1"; F.site = w.site; }
   /** What the live part of the screen says: a screen draws again only when that changes, so nobody loses a box they are typing in. */
 const live = (): string => JSON.stringify([N.open(null, h.here?.() ?? false).map((a) => { const s = N.state(a.id)!; return [a.id, s.state, s.call, s.again, a.times, Math.floor((now() - a.t) / 60)]; }), CAMS.cameras.map((c) => [c.at.state, CAMS.clearUntil(me(), c.id), ...c.tools.map((k) => !!Q.used(c.id, k))]), Object.keys(A.evacuating).filter((k) => A.evacuating[k]), Math.floor(now() / 60), S.view === "cases" ? K.live() : 0]);
   /** Do what a button says; true when it was one of the desk's. */
@@ -240,6 +250,7 @@ const live = (): string => JSON.stringify([N.open(null, h.here?.() ?? false).map
     const [k = "", v = "", x = ""] = a.split(":");
     F.done = ""; F.msg = ""; F.how = ""; F.where = "";
     if (alertAct(a)) return true;
+    if (k === "sn") return !!SIGNS && boss() && SIGNS.act(a, signsOf(F.site), noticeOf(F.site), (n) => writeSign(F.site, n));
     if (k === "view") { clear(); S.view = v; S.camera = ""; F.at = 0; }
     else if (k === "was" && OPEN) OPEN = { ...OPEN, what: "done", outcome: v as CnOutcome };
     else if (k === "camera") look(v);
@@ -271,7 +282,7 @@ const live = (): string => JSON.stringify([N.open(null, h.here?.() ?? false).map
     else if (k === "pack") { const l = CAMS.locks.find((q) => q.id === v)!, r = CAMS.pack({ cameras: l.cameras, start: l.start, end: l.end, reason: l.reason }, me()); if (r.ok) F.done = t("cv_packed"); else no(`pack:${v}`, r); }
     else if (k === "share") { const c = linkCode(), r = CAMS.share(v, F.viewer, 72, c, me()); if (r.ok) { clear(); F.link = `share.lynkomni.com/cctv#${c}`; } else no("viewer", r); }
     else if (k === "unshare") CAMS.stopShare(v, me());
-    else if (k === "site") { clear(); F.site = v; S.view = "site"; }
+    else if (k === "site") { clear(); SIGNS?.reset(); F.site = v; S.view = "site"; }
     else if (k === "them") { const s = Q.seen.find((y) => y.id === v); if (s && THEM.all.some((y) => y.id === v)) F.only = [clock(s.from), camName(s.camera), s.colour ? t(COLOUR[s.colour as keyof typeof COLOUR]) : ""].filter(Boolean).join(" · "); }
     else if (k === "door") WORKS.door?.choose(v, x, h.role());
     else if (k === "doorshut") WORKS.door?.shut(h.role());
@@ -290,11 +301,12 @@ const live = (): string => JSON.stringify([N.open(null, h.here?.() ?? false).map
   }
   /** A box typed in or a choice made; true when the screen must be drawn again. */
   function input(f: string, v: string): boolean {
+    if (f.startsWith("sn:")) return SIGNS?.input(f, v) ?? false;
     if (f === "at") { F.at = now() - Number(v) < 90 ? 0 : Number(v); return true; }
     if (f === "al_text" && OPEN) OPEN.text = v; else if (f === "reason" || f === "clear_why" || f === "viewer" || f === "words" || f === "only" || f === "ask_words" || f === "plate" || f === "why") F[f] = v;
-    else if (f === "site" || f === "colour" || f === "days") { F[f] = v; return f === "site"; } else if (f === "kind") F.kind = v as CaSeen; else if (/^(case|own)_/.test(f) && f in F) (F as Record<string, string | number>)[f] = v;
+    else if (f === "site" || f === "colour" || f === "days") { F[f] = v; if (f === "site") SIGNS?.reset(); return f === "site"; } else if (f === "kind") F.kind = v as CaSeen; else if (/^(case|own)_/.test(f) && f in F) (F as Record<string, string | number>)[f] = v;
     return false;
   }
   const view = (v: string): string => { const done = F.done ? noticeHtml(t, { level: "success", text: F.done }) : ""; return done + (v === "camera" ? cameraView() : v === "now" ? nowView() : v === "cameras" ? camerasView() : v === "find" ? findView() : v === "cases" ? K.view() : v === "proof" ? proofView() : siteView()); };
-  return { F, load, live, act, input, view, look, clear, stage: K.stage, alertsHtml, outHtml, picture, camName, siteName, boss, btn, field, error, facts, choose, tell, no, forget: (): void => { clear(); FOUND = null; ASKED = null; F.ask_words = ""; F.done = ""; F.at = 0; } };
+  return { F, signShow: (k: string): void => { SIGNS?.show(k, (a) => { act(a); }); }, load, live, act, input, view, look, clear, stage: K.stage, alertsHtml, outHtml, picture, camName, siteName, boss, btn, field, error, facts, choose, tell, no, forget: (): void => { clear(); FOUND = null; ASKED = null; F.ask_words = ""; F.done = ""; F.at = 0; } };
 }

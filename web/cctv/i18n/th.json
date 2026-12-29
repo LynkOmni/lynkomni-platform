@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "กล้องถูกบัง",
   "cv_a_crowd": "มีคนมากเกินไป",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "ที่จุดชำระเงิน",
   "cv_v_date": "วันที่ไม่ชัดเจน",
   "cv_v_day": "วันไหน",
-  "cv_v_door": "ป้ายที่ประตู",
-  "cv_v_door_how": "คนที่สแกนขอวิดีโอของตัวเองได้",
   "cv_v_e_code": "ไม่รู้จักรหัสนี้",
   "cv_v_e_deleted": "วิดีโอของวันนั้นถูกลบไปแล้ว",
   "cv_v_e_only": "เขียนว่าให้ใครเห็นชัด",

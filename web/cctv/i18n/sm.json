@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "Ua ufitia le meapueata.",
   "cv_a_crowd": "Ua toʻatele naʻuā tagata.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "i le fata totogi",
   "cv_v_date": "E lē o manino le aso.",
   "cv_v_day": "O le ā le aso?",
-  "cv_v_door": "Le faʻailoga i le faitotoʻa",
-  "cv_v_door_how": "O i latou e siʻitia e mafai ona talosaga mo a latou lava vitiō.",
   "cv_v_e_code": "E lē iloa lenei tulafono faʻaitiitia.",
   "cv_v_e_deleted": "Ua uma ona tape le vitiō o lena aso.",
   "cv_v_e_only": "Tusi po o ai le tagata e tumau ona manino.",

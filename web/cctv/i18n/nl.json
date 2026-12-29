@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "De camera is bedekt.",
   "cv_a_crowd": "Er zijn te veel mensen.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "bij de kassa",
   "cv_v_date": "De datum is niet duidelijk.",
   "cv_v_day": "Welke dag?",
-  "cv_v_door": "Het bord bij de deur",
-  "cv_v_door_how": "Wie het scant, kan de eigen video opvragen.",
   "cv_v_e_code": "Deze code is niet bekend.",
   "cv_v_e_deleted": "De video van die dag is al verwijderd.",
   "cv_v_e_only": "Schrijf welke persoon scherp blijft.",

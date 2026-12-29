@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "Kameraet er tildekket.",
   "cv_a_crowd": "Det er for mange mennesker.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "i kassen",
   "cv_v_date": "Datoen er uklar.",
   "cv_v_day": "Hvilken dag?",
-  "cv_v_door": "Skiltet ved døren",
-  "cv_v_door_how": "De som skanner det, kan be om sin egen video.",
   "cv_v_e_code": "Koden er ikke kjent.",
   "cv_v_e_deleted": "Videoen fra den dagen er allerede slettet.",
   "cv_v_e_only": "Skriv hvem som skal være tydelig.",

@@ -10,10 +10,11 @@ const CV_V = CCTV_RULES.requests, vNo = (why: string): CmRes => ({ ok: false, wh
 export interface CvAsk { request: string; code: string; wear: string; /** The language they wrote in. */ lang: string; places: string[]; pack: string | null; until: number; opened: number[]; asked: number; over: number | null; gone: boolean }
 export interface CvState { kind: "see" | "remove"; state: "asked" | "done" | "refused" | "taken_back"; due: number; answer: string; left: number; video: boolean; until: number }
 /** What a site tells everybody it films: never a camera, a place of one or a number of them. */
-export interface CvSign { who: string; why: string; contact: string; keep_days: number; answer_days: number; places: { id: string; name: string }[] }
+export interface CvSign { who: string; why: string; contact: string; keep_days: number; answer_days: number; places: { id: string; name: string }[]; /** Number plates are read here. */ plates: boolean; /** False at a gate without cameras of its own: nobody is filmed and there is no video to ask for. */ films: boolean }
 
 export class LiveVisitor {
   asks: CvAsk[] = []; signs: Record<string, { who: string; why: string; contact: string; places: { id: string; name: string; cameras: string[] }[] }> = {};
+  private gates: Record<string, { who: string; why: string; contact: string }> = {};
   constructor(private readonly cams: LiveCameras, private readonly now: () => number, private readonly code: () => string) {}
   private key(c: string): string { return shaHex(sha256(shaUtf8(c.replace(/[\s-]/g, "").toUpperCase()))); }
   private find(c: string): CvAsk | undefined { const k = this.key(c); return this.asks.find((a) => a.code === k && !a.gone); }
@@ -23,7 +24,9 @@ export class LiveVisitor {
     if (!this.cams.site(site)) return vNo("no_site"); if (!this.cams.may(by, "manage")) return vNo("not_allowed"); if (!x.who.trim() || !x.contact.trim()) return vNo("name_missing"); if (!x.why.trim()) return vNo("reason_missing");
     if (!x.places.length || x.places.some((p) => !p.name.trim() || !p.cameras.length || p.cameras.some((c) => this.cams.camera(c)?.site !== site))) return vNo("no_camera"); this.signs[site] = { ...x, places: x.places.map((p) => ({ ...p, cameras: [...p.cameras] })) }; return { ok: true, id: site };
   }
-  sign(site: string): CvSign | null { const s = this.signs[site]; return s ? { who: s.who, why: s.why, contact: s.contact, keep_days: this.cams.keepDays(site), answer_days: this.cams.law.request_days ?? CV_V.days_default, places: s.places.map((p) => ({ id: p.id, name: p.name })) } : null; }
+  /** A gate that reads number plates tells who is responsible and why, on the same page, when no camera of its own films there. */
+  setGate(site: string, x: { who: string; why: string; contact: string }): void { this.gates[site] = { ...x }; }
+  sign(site: string): CvSign | null { const s = this.signs[site], g = this.gates[site]; if (!s && g) return { ...g, keep_days: 0, answer_days: 0, places: [], plates: true, films: false }; return s ? { who: s.who, why: s.why, contact: s.contact, keep_days: this.cams.keepDays(site), answer_days: this.cams.law.request_days ?? CV_V.days_default, places: s.places.map((p) => ({ id: p.id, name: p.name })), plates: this.cams.has("plates"), films: true } : null; }
 
   /** Asking: where, when, and what helps to find them. The code is given once and kept only as its fingerprint. */
   ask(site: string, x: { kind: "see" | "remove"; places: readonly string[]; start: number; end: number; wear: string; lang?: string }): CmRes & { code?: string } {

@@ -236,8 +236,8 @@
   "shop-page": {
    "first_tap": "[data-act=\"mk:basket\"]",
    "root": "#screen",
-   "file_kb": 2590,
-   "file_kb_reason": "Raised from 2455 to 2590 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+   "file_kb": 2610,
+   "file_kb_reason": "Raised from 2590 to 2610 KB on 29 December 2026 (build section 9, lane M5): a line about number plates on the page behind a sign, in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2455 to 2590 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
   },
   "control-center": {
    "first_tap": "[data-act=\"pin:2\"]",
@@ -542,8 +542,8 @@
   "cctv-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2770,
-   "file_kb_reason": "Raised from 2755 to 2770 KB on 29 December 2026 (build section 9, lane M5): the backup power of a site (master blueprint 89.9), its rules and nine texts in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2680 to 2755 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+   "file_kb": 2835,
+   "file_kb_reason": "Raised from 2770 to 2835 KB on 29 December 2026 (build section 9, lane M5): signs an owner prints for a place with cameras or a gate, their layout for every paper size and 34 texts in every language, because a sign can be in several languages at once; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2755 to 2770 KB on 29 December 2026 (build section 9, lane M5): the backup power of a site (master blueprint 89.9), its rules and nine texts in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2680 to 2755 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
   },
   "cctv-recorder": {
    "first_tap": "[data-act=\"pin:1\"]",
@@ -566,14 +566,14 @@
   "cctv-room": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 3685,
-   "file_kb_reason": "Raised from 3670 to 3685 KB on 29 December 2026 (build section 9, lane M5): the backup power of a site (master blueprint 89.9), its rules and nine texts in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 3330 to 3670 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+   "file_kb": 3750,
+   "file_kb_reason": "Raised from 3685 to 3750 KB on 29 December 2026 (build section 9, lane M5): signs an owner prints for a place with cameras or a gate, their layout for every paper size and 34 texts in every language, because a sign can be in several languages at once; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 3670 to 3685 KB on 29 December 2026 (build section 9, lane M5): the backup power of a site (master blueprint 89.9), its rules and nine texts in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 3330 to 3670 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
   },
   "gate-control": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2465,
-   "file_kb_reason": "Raised from 2440 to 2465 KB on 29 December 2026 (build section 9, lane M5): the backup power of a site (master blueprint 89.9), its rules and nine texts in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2425 to 2440 KB on 26 December 2026 (merge train 16): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2090 to 2425 KB on 26 December 2026 (merge train 16): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2075 to 2090 KB on 25 December 2026 (lane M5 joined with train 15): this page carries the shared words and message list of both, LynkCCTV's, LynkGate's and LynkExchange's new messages among them, each piece within its own stated rise; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2060 to 2075 KB on 25 December 2026 (LynkGate's control room): the words of the control room in every language and its page; first-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate control room carries the shared device parts, LIVE ALERTS and four LynkGate engines with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2545,
+   "file_kb_reason": "Raised from 2465 to 2545 KB on 29 December 2026 (build section 9, lane M5): signs an owner prints for a place with cameras or a gate, their layout for every paper size and 34 texts in every language, because a sign can be in several languages at once; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2440 to 2465 KB on 29 December 2026 (build section 9, lane M5): the backup power of a site (master blueprint 89.9), its rules and nine texts in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2425 to 2440 KB on 26 December 2026 (merge train 16): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2090 to 2425 KB on 26 December 2026 (merge train 16): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2075 to 2090 KB on 25 December 2026 (lane M5 joined with train 15): this page carries the shared words and message list of both, LynkCCTV's, LynkGate's and LynkExchange's new messages among them, each piece within its own stated rise; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2060 to 2075 KB on 25 December 2026 (LynkGate's control room): the words of the control room in every language and its page; first-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate control room carries the shared device parts, LIVE ALERTS and four LynkGate engines with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "help-page": {
    "first_tap": "[data-act=\"owp:search\"]",

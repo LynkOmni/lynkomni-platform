@@ -30,8 +30,8 @@ export class VisitPage {
   }
   private signHtml(l: VzLook, s: CvSign, btn: (a: string, w: string, m?: boolean) => string): string {
     const { t } = l, row = (word: string, x: string): string => `<div><dt>${vzEsc(t(word))}</dt><dd>${vzEsc(x)}</dd></div>`;
-    return `<h1>${l.icon("product-cctv")}<span>${vzEsc(t("cv_o_sign"))}</span></h1><dl class="vz-facts">${row("cv_v_who", s.who)}${row("cv_v_why", s.why)}</dl><p>${vzEsc(t("cv_keeps", { n: s.keep_days }))}</p>
-      <div class="vz-acts">${btn("see", "cv_v_ask", true)}${btn("remove", "cv_v_remove")}${btn("type", "cv_v_have")}</div><p class="vz-note">${vzEsc(t("cv_v_contact", { x: s.contact }))}</p>`;
+    return `<h1>${l.icon(s.films ? "product-cctv" : "product-gate")}<span>${vzEsc(t(s.films ? "cv_o_sign" : "sn_plates"))}</span></h1><dl class="vz-facts">${row(s.films ? "cv_v_who" : "sn_who", s.who)}${row("cv_v_why", s.why)}</dl>${s.films ? `<p>${vzEsc(t("cv_keeps", { n: s.keep_days }))}</p>${s.plates ? `<p>${vzEsc(t("sn_plates"))}</p>` : ""}` : `<p>${vzEsc(t("sn_gate_reads"))}</p><p class="vz-note">${vzEsc(t("cv_v_contact", { x: s.contact }))}</p>`}
+      ${s.films ? `<div class="vz-acts">${btn("see", "cv_v_ask", true)}${btn("remove", "cv_v_remove")}${btn("type", "cv_v_have")}</div><p class="vz-note">${vzEsc(t("cv_v_contact", { x: s.contact }))}</p>` : ""}`;
   }
   private askHtml(l: VzLook, s: CvSign, btn: (a: string, w: string, m?: boolean) => string): string {
     const { t } = l, days = Math.min(VZ_DAYS, s.keep_days), pick = (k: string, id: string, word: string, opts: readonly (readonly [string, string])[]): string => { const v = (this.f[k] ??= opts[0]?.[0] ?? ""); return `<label class="vz-field" for="${id}"><span>${vzEsc(t(word))}</span><select id="${id}" data-in="vz:${k}">${opts.map(([a, b]) => `<option value="${a}"${a === v ? " selected" : ""}>${vzEsc(b)}</option>`).join("")}</select></label>`; };

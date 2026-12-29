@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "कैमरा ढका हुआ है।",
   "cv_a_crowd": "बहुत ज़्यादा लोग हैं।",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "काउंटर पर",
   "cv_v_date": "तारीख़ साफ़ नहीं है।",
   "cv_v_day": "किस दिन?",
-  "cv_v_door": "दरवाज़े पर लगा बोर्ड",
-  "cv_v_door_how": "जो इसे स्कैन करें, वे अपना वीडियो माँग सकते हैं।",
   "cv_v_e_code": "यह कोड पहचाना नहीं गया।",
   "cv_v_e_deleted": "उस दिन का वीडियो पहले ही मिटा दिया गया है।",
   "cv_v_e_only": "लिखें कि कौन साफ़ दिखे।",

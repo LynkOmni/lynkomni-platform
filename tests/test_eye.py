@@ -36,7 +36,7 @@ class Rule(unittest.TestCase):
         for rel, src in screens():
             for m in re.finditer(r'<input[^>`]*type="password"[^>`]*', src):
                 box = re.search(r'id="([^"]*)"', m.group(0))
-                if not (rel == "web/emulators/pos-terminal/app.ts" and box and box.group(1) in STAFF_PIN_BOXES):
+                if not (box and ((rel == "web/emulators/pos-terminal/app.ts" and box.group(1) in STAFF_PIN_BOXES) or (rel, box.group(1)) == ("web/emulators/station-unit/app.ts", "kPin"))):   # the fleet card's PIN at a fuel pump: EYE gives card PINs on shared devices no eye
                     bad.append((rel, m.group(0)[:90]))
         self.assertEqual(bad, [], "use eyeFieldHtml of ts/src/eye.ts")
 
@@ -52,7 +52,7 @@ class Rule(unittest.TestCase):
             for k in keys:
                 for m in re.finditer(rf'"{k}"', src):
                     near = src[max(0, m.start() - 420):m.start()]
-                    if "words: {" not in near and "show_details" != k and rel not in ("ts/src/marketcare.ts", "ts/src/rianownview.ts"):     # there the button makes a new one-time code
+                    if "words: {" not in near and "show_details" != k and rel not in ("ts/src/marketcare.ts", "ts/src/rianownview.ts", "web/emulators/qr-stand/app.ts"):     # there the button makes a new one-time code; the payment stand shows the shop's own QR to pay
                         bad.append((rel, k))
             for m in re.finditer(r'<button[^`]{0,400}?(?:fd_eye_show|fd_eye_hide|wy_pw_show|wy_pw_hide)', src):
                 bad.append((rel, m.group(0)[:80]))

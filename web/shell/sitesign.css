@@ -1,0 +1,2 @@
+/* The sign as it will be printed (ts/src/sitesign.ts): the whole sheet in small, always on white paper. */
+.sn .field { margin-block-start: 8px; } .sn > .acts, .sn > div { margin-block-start: 12px; } .sn-look { display: block; inline-size: min(100%, 280px); aspect-ratio: 210 / 297; margin: 16px auto 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); background: var(--device-paper); } .sn-look.sn-one { aspect-ratio: 100 / 72; }

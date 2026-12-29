@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "5c3383cc2f2fc9575164fd71c5815ec83e7c557ecb056d4806e22a740cd60cb0",
+ "source_sha256": "0aafe8da48440bd96fd33c8d2efc161a29abb0eef5e8b138a9a5f08e95f932e8",
  "texts": {
   "cv_a_covered": "Камера је прекривена.",
   "cv_a_crowd": "Има превише људи.",
@@ -436,8 +436,6 @@
   "cv_v_contact_eg": "на каси",
   "cv_v_date": "Датум није јасан.",
   "cv_v_day": "Који дан?",
-  "cv_v_door": "Натпис на вратима",
-  "cv_v_door_how": "Ко га скенира, може затражити свој снимак.",
   "cv_v_e_code": "Овај код није познат.",
   "cv_v_e_deleted": "Снимак тог дана је већ обрисан.",
   "cv_v_e_only": "Напишите ко остаје јасан.",
