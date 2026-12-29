@@ -13,12 +13,14 @@ import type { AcSupplierView } from "./supacclive.js";
 import { SkSupplierPart } from "./supacctpart.js";
 import type { CertKind, LiveSourcing, RegCheck } from "./sourcelive.js";
 import { suSupplierHtml } from "./supplierpage.js";
+import { frSupplierAct, frSupplierHtml } from "./fairpage.js";
+import type { FrView } from "./fairview.js";
 import { SOURCING } from "./sourcing.generated.js";
 import { noticeHtml } from "./errorbox.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface SaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; src: () => LiveSourcing; sampleSourcing: () => void }
+export interface SaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; src: () => LiveSourcing; sampleSourcing: () => void; fair?: () => FrView }
 export const SA_PAGES = ["st_portal", "st_portal_supplier"] as const;
 const saEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The business's own people on these pages (the same team as LynkStock's other pages); a person's name is never translated. */
@@ -110,7 +112,7 @@ export class SaView {
     if (!me) return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}${this.none()}`;
     this.supplier = me.id;
     const v = X.view(me.id, me.reg);
-    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}<div class="of-col">${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.partHtml(me.id, me.reg, me.role)}</div>`;
+    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}<div class="of-col">${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.c.fair ? frSupplierHtml(this.c.fair().fair.forSupplier(me.reg), { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.c.fair().sf) : ""}${this.partHtml(me.id, me.reg, me.role)}</div>`;
   }
 
   private partHtml(person: string, reg: string, role: SuRole): string {
@@ -165,6 +167,10 @@ export class SaView {
       else this.say(X.bid(me.id, me.reg, v, prices, b[`bidnote:${v}`] ?? ""), "su_ok_bid");
     } else if (k === "confirm") this.say(X.confirmRelease(me.id, me.reg, v, (b[`ship:${v}`] ?? "").trim()), "su_ok_confirmed");
     else if (k === "invite") { if (this.say(X.invite(me.id, (b["acct"] ?? "").trim(), me.reg, (b["role"] || "bidder") as SuRole), "sa_ok_invited")) b["acct"] = ""; }
+    else if (k === "fr" && this.c.fair) {
+      const F = this.c.fair(), may = X.allowed(me.id, me.reg, "documents", "evidence", v), r = may.ok ? frSupplierAct(F.fair, me.reg, me.id, p.slice(1), F.sf) : { ...may, word: "" }; if (!r) return false;
+      this.note = r.ok ? { ok: true, text: this.t(r.word) } : { ok: false, text: this.t(r.why ?? "su_why_state") };
+    }
     else { const r = this.part.act(p, this.A, me.id, me.reg, this.cur(me.reg)); if (!r) return false; this.note = r.text ? { ok: r.ok, text: this.t(r.text, r.vars) } : null; }
     return true;
   }
@@ -173,6 +179,7 @@ export class SaView {
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k === "supplier") { this.supplier = value; this.note = null; return true; }
+    if (k.startsWith("s:fr:f:") && this.c.fair) { this.c.fair().sf[k.slice(7)] = value; return k.startsWith("s:fr:f:a:"); }
     if (k.startsWith("s:sk:")) return this.part.input(k.slice(5), value);
     if (k.startsWith("s:f:")) { this.sf[k.slice(4)] = value; return ["s:f:check", "s:f:ckind", "s:f:role"].includes(k); }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return k === "f:reg" || k === "f:role"; }

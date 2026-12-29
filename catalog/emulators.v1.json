@@ -51,7 +51,12 @@
   "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
   "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
   "school-family": "LynkSchool on a guardian's own phone, in their own account.",
-  "booking-page": "LynkBooking, opened by a person on their own phone."
+  "booking-page": "LynkBooking, opened by a person on their own phone.",
+  "health-supply": "The desk of a medicine supplier; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account.",
+  "help-page": "A business's help page, opened by its customers on their own phone, tablet or computer.",
+  "property-homes": "The homes a business has to let, opened by anyone on their own phone.",
+  "query-app": "LynkQuery on a person's own phone, tablet or computer; nothing to connect or count."
  },
  "no_panel_services": [
   "lynkacc",
@@ -294,9 +299,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "order-board",
    "build_section": 13,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -1634,6 +1639,159 @@
    "contract_since": 26
   },
   {
+   "id": "gate.kiosk",
+   "service": "lynkgate",
+   "devices": [
+    "LynkKiosk",
+    "LynkTab"
+   ],
+   "built_in": "gate-kiosk",
+   "build_section": 9,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "scanner",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "gate.sign",
+   "service": "lynkgate",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": "gate-sign",
+   "build_section": 9,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 540,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "gate.operator_desk",
+   "service": "lynkgate",
+   "devices": [
+    "LynkPC",
+    "LynkTab"
+   ],
+   "built_in": "gate-desk",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "external"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "cash_drawer",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "school.staff_phone",
+   "service": "lynkschool",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "school-staff-phone",
+   "build_section": "9B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 27
+  },
+  {
+   "id": "property.care_phone",
+   "service": "lynkproperty",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "property-care-phone",
+   "build_section": "9B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
    "id": "check.desk",
    "service": "lynkcheck",
    "devices": [
@@ -1789,18 +1947,18 @@
    "contract_since": 28
   },
   {
-   "id": "gate.kiosk",
+   "id": "gate.control_room",
    "service": "lynkgate",
    "devices": [
-    "LynkKiosk",
+    "LynkPC",
     "LynkTab"
    ],
-   "built_in": "gate-kiosk",
+   "built_in": "gate-control",
    "build_section": 9,
    "planned": false,
-   "counted": false,
-   "customer_facing": true,
-   "user": "none",
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
    "shared_with": null,
    "checks": {
     "touch": true,
@@ -1810,28 +1968,110 @@
      "internal"
     ]
    },
-   "hardware": [
-    "receipt_printer",
-    "scanner",
-    "card_reader"
-   ],
+   "hardware": [],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
    },
-   "contract_since": 25
+   "contract_since": 29
   },
   {
-   "id": "gate.sign",
-   "service": "lynkgate",
+   "id": "cctv.control_room",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkPC",
+    "LynkTab"
+   ],
+   "built_in": "cctv-room",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "cctv.monitoring_desk",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkPC"
+   ],
+   "built_in": "cctv-monitor",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "cctv.recorder",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkPC",
+    "LynkTab"
+   ],
+   "built_in": "cctv-recorder",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "cctv.wall",
+   "service": "lynkcctv",
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": "gate-sign",
+   "built_in": "cctv-wall",
    "build_section": 9,
    "planned": false,
    "counted": false,
-   "customer_facing": true,
+   "customer_facing": false,
    "user": "none",
    "shared_with": null,
    "checks": {
@@ -1850,49 +2090,18 @@
     "min_short_side_px": 540,
     "outputs": []
    },
-   "contract_since": 25
+   "contract_since": 28
   },
   {
-   "id": "gate.operator_desk",
-   "service": "lynkgate",
+   "id": "cctv.viewer",
+   "service": "lynkcctv",
    "devices": [
-    "LynkPC",
-    "LynkTab"
+    "LynkMobile",
+    "LynkTab",
+    "LynkPC"
    ],
-   "built_in": "gate-desk",
+   "built_in": "cctv-phone",
    "build_section": 9,
-   "planned": false,
-   "counted": true,
-   "customer_facing": false,
-   "user": "needed",
-   "shared_with": null,
-   "checks": {
-    "touch": true,
-    "buttons_only": true,
-    "offline": "works",
-    "sides": [
-     "external"
-    ]
-   },
-   "hardware": [
-    "receipt_printer",
-    "cash_drawer",
-    "card_reader"
-   ],
-   "needs": {
-    "min_short_side_px": 320,
-    "outputs": []
-   },
-   "contract_since": 25
-  },
-  {
-   "id": "school.staff_phone",
-   "service": "lynkschool",
-   "devices": [
-    "LynkMobile"
-   ],
-   "built_in": "school-staff-phone",
-   "build_section": "9B",
    "planned": false,
    "counted": true,
    "customer_facing": false,
@@ -1911,7 +2120,65 @@
     "min_short_side_px": 320,
     "outputs": []
    },
-   "contract_since": 27
+   "contract_since": 28
+  },
+  {
+   "id": "cctv.guard",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkMobile",
+    "LynkPOS"
+   ],
+   "built_in": "cctv-phone",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "cctv.camera",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkMobile",
+    "LynkTab"
+   ],
+   "built_in": "cctv-camera",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
   }
  ],
  "later_services": {

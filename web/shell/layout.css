@@ -6,3 +6,5 @@
 :is(div, section, form, fieldset) > table { grid-column: 1 / -1; flex-basis: 100%; }
 /* How a person shows to others (ts/src/personname.ts): the chosen name, the @username under it, then the mark and the earlier name. */
 .who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; } .who > strong { flex-basis: 100%; } .who-at, .who-was { color: var(--text-secondary); font-size: 13px; } .who-ok { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--status-success-text); } .who-ok .ic, .who-ok svg { inline-size: 14px; block-size: 14px; }
+/* The buttons of one line in a list stand at its end while they fit. */
+.rows li > .acl-acts { flex-basis: auto; }

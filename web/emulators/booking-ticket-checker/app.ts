@@ -22,9 +22,11 @@ import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import type { BhLook } from "../../../ts/src/bookhouse.js";
 import { bkAt, bkDate } from "../../../ts/src/booklive.js";
+import { LiveLine } from "../../../ts/src/linelive.js";
+import type { LnTicket } from "../../../ts/src/linelive.js";
 
 declare const DATA: Build;
-type View = "home" | "scan" | "result";
+type View = "home" | "scan" | "result" | "trip";
 const S: PanelState & { view: View; typed: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "home", typed: "", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -56,7 +58,19 @@ function startHouse(): BookHouse {
 const word = (w: string): string => t(w === "bo_k_event" ? "bo_k_event" : w === "bo_k_tour" ? "bo_k_tour" : w === "bo_k_class" ? "bo_k_class" : w === "bo_k_stay" ? "bo_k_stay" : "bo_k_appointment");
 const clock = (s: number): string => C.clock(s * 1000);
 let H: BookHouse, SAID: BhLook | null = null, SEEN: { at: number; look: BhLook }[] = [];
-function seed(): void { H = startHouse(); SAID = null; SEEN = []; }
+function seed(): void { H = startHouse(); SAID = null; SEEN = []; startTrip(); }
+
+// ---- a trip on a line with stops: a ticket is good only from its own stop to its own stop (ts/src/linelive.ts). The list of the trip is on this phone.
+let L: LiveLine, TRIP = "", STOP = 0, RIDE: { answer: ReturnType<LiveLine["look"]> | "wait"; ticket?: LnTicket } | null = null, RIDERS: { code: string; word: string }[] = [];
+function startTrip(): void {
+  const zone = C.pack().tz, by = "o1", day = bkDate(NOON, zone); L = new LiveLine(PEOPLE, now, { code: ticketCode, digest }); STOP = 0; RIDE = null; RIDERS = [];
+  const stops = [["Central", 0], ["Market", 35], ["Lakeside", 80], ["Hillview", 150]] as const, route = L.addRoute({ name: "Hill Road", company: t("sample_shop"), currency: C.pack().currency, papers: null, stops: stops.map(([name, min]) => ({ name, min, zone })), fares: [{ from: 0, upto: [0, 200, 450, 900] }],
+    rules: { cancel: "flexible", late_bp: 3000, moved_bp: 2500, ages: { child: 5000 }, early: null, seasons: [], weekdays: {}, codes: {}, women: "choice", per_person: null, drive_max_min: 900, bags: { free: 1, free_kg: 23, price: {}, most_kg: {}, lost_most: 0 } } }, by).id!;
+  const bus = (name: string): string => L.addVehicle({ name, owner: name, lift: true, hold_kg: 900, seats: Array.from({ length: 28 }, (_, i) => ({ no: `${Math.floor(i / 4) + 1}${"ABCD"[i % 4]}`, kind: i ? "normal" as const : "wheelchair" as const, add: 0 })) }, by).id!;
+  const go = (vehicle: string, minute: number): string => L.addTrip({ route, vehicle, driver: vehicle, date: day, minute }, by).id!; TRIP = go(bus("GHC 1"), 870); const other = go(bus("GHC 2"), 1080);
+  const sell = (trip: string, from: number, to: number, n: number, chair = false): string[] => { const h = L.hold(trip, from, to, Array.from({ length: n }, (_, i) => ({ who: `${L.id("p")}-${i}`, age: 30, ...(chair ? { chair } : {}) })), { customer: L.id("c"), key: L.id("k"), source: "front_desk" }); return Object.values(L.paid(h.id!, h.total!, `cash:${h.id}`).codes ?? {}); };
+  for (const [trip, a, b, n, chair] of [[TRIP, 0, 3, 3, false], [TRIP, 0, 2, 4, false], [TRIP, 1, 3, 2, false], [TRIP, 0, 3, 1, true], [other, 0, 3, 1, false]] as const) { const codes = sell(trip, a, b, n, chair); RIDERS.push({ code: codes[0]!, word: trip === other ? "bh_tr_other" : `${stops[a]![0]} – ${stops[b]![0]}` }); }
+}
 
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
 const PATH = "/booking";
@@ -87,6 +101,7 @@ function home(): string {
   const x = H.inside(), list = SEEN.slice(0, 5);
   return `<h2>${esc(t("bo_check_ticket"))}</h2>${alone()}${x ? `<section class="mcard" aria-labelledby="c_in"><h3 id="c_in">${esc(`${clock(x.from)} · ${word(x.word)}`)}</h3><p>${esc(t("bh_in", { n: x.in, total: x.of }))}</p><progress max="${Math.max(1, x.of)}" value="${x.in}" aria-labelledby="c_in"></progress></section>` : ""}
     <div class="stack"><button class="primary" data-act="view:scan">${icon("ui-qr")}${esc(t("bh_scan"))}</button></div>
+    <div class="stack"><button class="secondary" data-act="view:trip">${icon("ui-go-straight")}${esc(t("bh_tr_open"))}</button></div>
     ${codeBox()}<div class="stack"><button class="secondary" data-act="check" data-saves>${esc(t("bo_check_ticket"))}</button></div>
     ${list.length ? `<section aria-labelledby="c_l"><h3 id="c_l">${esc(t("bh_last"))}</h3><ul class="points" data-order="fixed" data-why="time_size">${list.map((s) => `<li>${icon(s.look.answer === "ok" ? "ui-check" : "ui-warning")}<div><strong>${esc(short(s.look))}</strong><span class="sub">${esc(clock(s.at))}</span></div></li>`).join("")}</ul></section>` : ""}${appShortFooter(C)}`;
 }
@@ -97,6 +112,21 @@ function scanView(): string {
 function resultView(): string {
   const r = SAID!, b = r.booking ? H.B.get(r.booking) : undefined, s = b ? H.B.service(b.service) : undefined;
   return `${backLink()}<h2>${esc(b && s ? `${word(s.name)} · ${clock(b.from)}` : t("bo_check_ticket"))}</h2>${lookHtml(r)}${alone()}<div class="stack"><button class="primary" data-act="view:scan">${icon("ui-qr")}${esc(t("bh_next"))}</button></div>`;
+}
+/** Tickets on a trip: where the vehicle is now, who still comes in, who gets off, and one ticket after another. */
+function tripView(): string {
+  const r = L.route(L.trips.get(TRIP)!), all = L.aboard(TRIP), on = all.filter((x) => x.state === "boarded" && x.to > STOP).length, off = all.filter((x) => x.state === "boarded" && x.to === STOP).length, wait = all.filter((x) => x.state !== "boarded" && x.from === STOP).length, k = RIDE?.ticket;
+  const text = !RIDE ? "" : RIDE.answer === "ok" && k ? noticeHtml(t, { level: "success", text: k.seat ? t("bh_tr_seat", { seat: k.seat, stop: r.stops[k.to]!.name }) : t("ln_on_lap"), cls: "biglook" })
+    : RIDE.answer === "wait" ? noticeHtml(t, { level: "warning", text: t("bh_wait", { n: Math.max(1, H.waits()) }), how: t("bh_wait_how"), cls: "biglook" }) : noticeHtml(t, { level: "warning", text: RIDE.answer === "used" ? t("bo_d_used") : RIDE.answer === "other_trip" ? t("bh_tr_other") : RIDE.answer === "wrong_stop" ? t("bh_tr_stop") : t("bo_d_not_valid"), how: t("bh_ask_desk"), cls: "biglook" });
+  return `${backLink()}<h2>${esc(`${clock(L.trips.get(TRIP)!.start)} · ${r.name}`)}</h2>${S.online ? "" : noticeHtml(t, { level: "info", text: t("bh_tr_alone") })}
+    <label class="field" for="tkStop"><span>${esc(t("bh_tr_at"))}</span><select id="tkStop" data-field="stop" data-order="fixed" data-why="steps">${r.stops.slice(0, -1).map((s, i) => `<option value="${i}"${i === STOP ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>${text}
+    <ul class="points" data-order="fixed" data-why="most_used"><li>${icon("ui-user")}<strong>${esc(t("bh_tr_wait", { n: wait }))}</strong></li><li>${icon("ui-check")}<strong>${esc(t("bh_tr_on", { n: on }))}</strong></li><li>${icon("ui-arrow-left")}<strong>${esc(t("bh_tr_off", { n: off }))}</strong></li></ul>
+    ${codeBox()}<div class="stack"><button class="primary" data-act="ride" data-saves>${esc(t("bo_check_ticket"))}</button></div>
+    <section class="mcard" aria-labelledby="c_rm"><h3 id="c_rm">${esc(t("bd_sample"))}</h3><div class="stack">${RIDERS.map((s, i) => `<button class="secondary" data-act="rider:${i}">${icon("ui-qr")}${esc(s.word.startsWith("bh_") ? t("bh_other") : s.word)}</button>`).join("")}</div></section>`;
+}
+function rideLook(code: string): void {
+  const d = digest(code.replace(/[\s-]/g, "")), at = now(), a = H.waits() > 0 ? "wait" as const : L.look({ digest: d, trip: TRIP, stop: STOP, by: me(), t: at }); if (a === "not_valid" && H.check("", me(), S.online, "by_hand").answer === "wait") RIDE = { answer: "wait" };
+  else { const ticket = [...L.tickets.values()].find((x) => x.digest === d); RIDE = { answer: a, ...(ticket ? { ticket } : {}) }; if (a === "ok") LOG.emit("BookingCheckedIn", { booking_id: ticket!.order }, S.online ? "server" : "device"); } S.typed = "";
 }
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "booking.ticket_checker", "Door phone", { short_side: 390, touch: true, camera: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
@@ -123,7 +153,7 @@ function drawScreen(): void {
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures);
     if (S.view !== "home" && (GATE.limited || (S.view === "result" && !SAID))) S.view = "home";
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "scan" ? scanView() : S.view === "result" ? resultView() : home()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "scan" ? scanView() : S.view === "result" ? resultView() : S.view === "trip" ? tripView() : home()}</div>${DSH.overlay()}`; }
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function look(code: string, how: "hardware" | "by_hand"): void {
@@ -135,7 +165,9 @@ function act(a: string): void {
   const [k = "", v = ""] = a.split(":");
   if (k === "back") { back(); return; }
   if (GATE.limited) { S.typed = ""; draw(); return; }
-  if (k === "view") { S.view = v === "scan" ? "scan" : "home"; S.typed = ""; }
+  if (k === "view") { S.view = v === "scan" ? "scan" : v === "trip" ? "trip" : "home"; S.typed = ""; RIDE = null; }
+  else if (k === "rider") rideLook(RIDERS[Number(v)]?.code ?? "");
+  else if (k === "ride") { if (S.typed.trim()) rideLook(S.typed); else { document.getElementById("tkCode")?.focus(); return; } }
   else if (k === "read") look(H.samples[Number(v)]?.code ?? "NOTATICKET", "hardware");
   else if (k === "check") { if (S.typed.trim()) look(S.typed, "by_hand"); else { document.getElementById("tkCode")?.focus(); return; } }
   draw();
@@ -143,7 +175,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "scan", "good", "to_pay", "used", "early", "over", "elsewhere", "not_valid", "too_many", "last_checked"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "scan", "good", "to_pay", "used", "early", "over", "elsewhere", "not_valid", "too_many", "last_checked", "on_trip", "trip_ok", "trip_other", "trip_stop"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "home"; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); S.view = "home"; S.typed = "";
       const n = ["good", "to_pay", "stay", "used", "early", "over", "elsewhere"].indexOf(k);
@@ -151,15 +183,17 @@ function panel(): void {
       if (n >= 0) act(`read:${n}`);
       if (k === "not_valid") act("read:x");
       if (k === "too_many") for (let i = 0; i < 6; i++) act("read:x");
+      if (k === "on_trip" || k.startsWith("trip_")) { act("view:trip"); if (k !== "on_trip") act(`rider:${k === "trip_ok" ? 0 : k === "trip_other" ? 4 : 2}`); }
       if (k === "last_checked") { for (const i of [0, 1, 3, 4, 5]) act(`read:${i}`); act("view:home"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
-  document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; if (e.key === "Enter" && (e.target as HTMLElement).id === "tkCode") { e.preventDefault(); act("check"); return; } DEV.key(e); });
+  document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; if (e.key === "Enter" && (e.target as HTMLElement).id === "tkCode") { e.preventDefault(); act(S.view === "trip" ? "ride" : "check"); return; } DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; if (el.dataset["field"] === "typed") S.typed = plain(el.value).slice(0, 40); });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["field"] === "stop") { STOP = Number(el.value) || 0; RIDE = null; draw(); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "country") { seed(); S.view = "home"; } if (S.online) H.back(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick() || (S.view === "result" && SAID?.answer === "wait" && H.waits() > 0 && S.ticks % 3 === 0)) draw(); }, 400);

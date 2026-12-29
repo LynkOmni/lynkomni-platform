@@ -30,7 +30,7 @@ import { mkRegularMost, mkSpreadBack } from "../../../ts/src/market.js";
 import { MC_LINES } from "../../../ts/src/marketcare.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
-import { ownLookVars } from "../../../ts/src/ownlook.js";
+import { ownLookVars } from "../../../ts/src/ownhead.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { wayArrive, wayBackHtml, wayBackTo } from "../../../ts/src/wayback.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
@@ -41,6 +41,7 @@ import type { PayStep } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeOpen } from "../../../ts/src/eye.js";
 import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
 import { BetSelfView, bfSample } from "../../../ts/src/betself.js";
 import { betAdultAge } from "../../../ts/src/betting.js";
@@ -267,7 +268,7 @@ function act(a: string): void {
       if (p?.problem?.step === "open") later(() => { if (p.problem?.step === "open") p.problem = { ...p.problem, step: "offered", offer: { outcome: "refund", amount: Math.floor((p.lines[0]?.price ?? 0) / 2) } }; });
     }
     if (asked === "code" || asked === "cancel") {
-      const o = M.place.at === "order" ? CLOUD.all.get(M.place.order) : undefined; if (o && S.online) { if (asked === "code") CLOUD.showCode(o); else { CLOUD.move(o, "cancelled", "buyer", secs()); if (CLOUD.refund(o)) later(() => CLOUD.refunded(o, !S.fail)); } }
+      const o = M.place.at === "order" ? CLOUD.all.get(M.place.order) : undefined; if (o && S.online) { if (asked === "code") { CLOUD.showCode(o); eyeOpen(`mk-${o.id}`); } else { CLOUD.move(o, "cancelled", "buyer", secs()); if (CLOUD.refund(o)) later(() => CLOUD.refunded(o, !S.fail)); } }
     }
     if (asked === "yes" || asked === "no" || asked === "gotback") {
       const p = M.past.find((x) => M.place.at === "order" && x.order === M.place.order);

@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "お返事がない場合、ご利用は終了し、入力した内容はすべて消去されます。",
+  "ve_end": "利用を終える",
+  "ve_left": "残り秒数",
+  "ve_more": "時間を延ばす",
+  "ve_press": "OK を押して始めてください",
+  "ve_still": "まだご利用中ですか？",
+  "ve_touch": "画面にタッチして始めてください",
+  "ve_welcome": "いらっしゃいませ",
+  "ve_yes": "はい、続けます"
+ }
+}

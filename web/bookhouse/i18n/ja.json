@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "インターネットがありません。この電話が分かるのは自分で確認したチケットだけです。",
   "bh_already": "このチケットは受付済みです。",
@@ -40,6 +40,15 @@
   "bh_room": "お部屋：{name}",
   "bh_scan": "チケットを読み取る",
   "bh_started": "始まりました",
+  "bh_tr_alone": "インターネットがありません。この電話にこの便の一覧があります。",
+  "bh_tr_at": "現在地",
+  "bh_tr_off": "ここで降りる人: {n}",
+  "bh_tr_on": "乗車中: {n}",
+  "bh_tr_open": "便のチケット",
+  "bh_tr_other": "このチケットは別の便のものです。",
+  "bh_tr_seat": "座席 {seat}、{stop} まで",
+  "bh_tr_stop": "このチケットはこの区間のものではありません。",
+  "bh_tr_wait": "ここでまだ乗る人: {n}",
   "bh_wait": "間違ったコードが多すぎます。{n}秒お待ちください。",
   "bh_wait_how": "その後コードを確かめて、もう一度お試しください。"
  }

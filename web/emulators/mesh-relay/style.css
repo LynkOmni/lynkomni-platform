@@ -1,7 +1,7 @@
 /* LynkMesh relay: two original LynkOmni devices and the cloud. Every colour is a design token. */
 .mesh { width: 900px; display: grid; grid-template-columns: 300px 1fr 300px; grid-template-rows: auto auto; gap: 18px; align-items: center; }
 .mdev { padding: 12px; border-radius: 30px; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 35%, var(--device-glass)); position: relative; }
-.mscreen { height: 420px; border-radius: 20px; background: var(--bg-base); color: var(--text-primary); overflow: hidden; display: flex; flex-direction: column; font: 14px var(--font-body); }
+.mscreen { height: 620px; border-radius: 20px; background: var(--bg-base); color: var(--text-primary); overflow: hidden; display: flex; flex-direction: column; font: 14px var(--font-body); }
 .mscreen.dark { color-scheme: dark; }
 .mscreen header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); }
 .mb { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; overflow: auto; }

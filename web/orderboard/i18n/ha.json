@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Sake kira",
+  "ob_cancel": "Soke odar",
+  "ob_collected": "An karɓa",
+  "ob_look": "Lambarka tana kan rasitinka",
+  "ob_mark_ready": "A shirye",
+  "ob_missed": "Da fatan a tambaya a kanta",
+  "ob_new": "Sabuwar oda",
+  "ob_not_ready": "Ba ta shirya ba tukuna",
+  "ob_page": "{n} cikin {total}",
+  "ob_prep_none": "Babu odar da ke jira",
+  "ob_preparing": "Ana shiryawa",
+  "ob_ready": "A shirye don karɓa",
+  "ob_ready_none": "Babu abin da ya shirya tukuna",
+  "ob_say": "Oda {n} ta shirya. Da fatan a zo a karɓa.",
+  "ob_stale": "Ba a sabunta wannan allon ba. Da fatan a tambaya a kanta.",
+  "ob_undo": "Soke",
+  "ob_wait": "Kusan minti {n}"
+ }
+}

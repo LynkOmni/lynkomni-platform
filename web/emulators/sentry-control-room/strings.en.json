@@ -1,5 +1,10 @@
 {
  "title": "LynkSentry control room",
+ "scr_mp_tab": "Map",
+ "scr_mp_rule": "Only your things with an open incident, your places and official warnings. Never a person.",
+ "scr_mp_all": "Show everything",
+ "scr_mp_things": "Things with an incident",
+ "scr_mp_places": "Your places",
  "scr_board": "Incidents",
  "scr_notices": "Notices",
  "scr_k_theft": "Possible theft",

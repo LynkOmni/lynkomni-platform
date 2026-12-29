@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "もう一度呼ぶ",
+  "ob_cancel": "注文を取り消す",
+  "ob_collected": "受け取り済み",
+  "ob_look": "番号はレシートに記載されています",
+  "ob_mark_ready": "準備完了",
+  "ob_missed": "カウンターでお尋ねください",
+  "ob_new": "新しい注文",
+  "ob_not_ready": "まだ準備中",
+  "ob_page": "{n} / {total}",
+  "ob_prep_none": "お待ちの注文はありません",
+  "ob_preparing": "準備中",
+  "ob_ready": "お渡しできます",
+  "ob_ready_none": "まだ準備できた注文はありません",
+  "ob_say": "ご注文 {n} 番ができました。お受け取りください。",
+  "ob_stale": "この画面は最新ではありません。カウンターでお尋ねください。",
+  "ob_undo": "元に戻す",
+  "ob_wait": "約 {n} 分"
+ }
+}

@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { adDetails, adLine, adProblems, adSeen, MyAddresses, type AdAddress, type AdPin } from "../src/myaddresses.js";
+import { adDetails, adLine, maProblems, adSeen, MyAddresses, type AdAddress, type AdPin } from "../src/myaddresses.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/my-data.v1.json", import.meta.url), "utf8")) as Record<string, Record<string, never>[]>;
 test("the same answers as core/my_data.py", () => {
-  for (const c of V["address_full"]!) assert.deepEqual(adProblems(c["label"]!, c["text"]!, c["more"]!, c["held"]!), c["expect"]);
+  for (const c of V["address_full"]!) assert.deepEqual(maProblems(c["label"]!, c["text"]!, c["more"]!, c["held"]!), c["expect"]);
   for (const c of V["address_kept"]!) assert.deepEqual(adDetails(c["more"]!), c["expect"]);
   for (const c of V["address_seen"]!) assert.deepEqual(adSeen(c["who"]!, c["step"]!), c["expect"]);
 });

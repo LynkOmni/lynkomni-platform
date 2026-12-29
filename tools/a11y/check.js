@@ -41,7 +41,9 @@
       const fit = parseFloat(getComputedStyle(el.closest('.fit') || document.documentElement).getPropertyValue('--fit')) || 1;
       const r = { width: Math.round(r0.width / fit * 10) / 10, height: Math.round(r0.height / fit * 10) / 10 };   // to 0.1 px, so dividing by the zoom never turns 24 into 23.99
       const inline = tag === 'a' && el.closest('p, li, td, figcaption, .note, .sugg, .mnote, .chat-lang, .ch-text');
-      if (!inline && Math.min(r.width, r.height) < 44) bad.push(`target under 44 px: ${desc(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);   // blueprint 41 B: 44 px touch targets (stricter than the WCAG 2.2 AA minimum of 24)
+      // a place or a table in a seat picture (ts/src/planpick.ts): a tap on a small picture makes it larger first, and full-size buttons choose the places too
+      const place = !!el.closest('.pp-svg g[role="button"]');
+      if (!inline && !place && Math.min(r.width, r.height) < 44) bad.push(`target under 44 px: ${desc(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);   // blueprint 41 B: 44 px touch targets (stricter than the WCAG 2.2 AA minimum of 24)
     }
     if (tag === 'input' || tag === 'select' || tag === 'textarea') {
       const type = el.getAttribute('type');

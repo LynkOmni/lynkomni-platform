@@ -8,7 +8,7 @@ export interface DocsHost { t: DocT; lang: string; go: (id: string, label: strin
 const dxEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DX_CODE = /^(?:(?:GET|POST|PATCH) \/|[a-z-]+:[a-z_.]+$|[A-Z][A-Za-z]+$|[a-z]+_[a-z_]+$|\d{3}$)/;
 /** The columns that hold something to type exactly; every other one is read as words. */
-const DX_CELLS = new Set(["dc_col_error", "dc_col_status", "dc_col_notice", "dc_col_permission", "dc_col_record", "dc_col_request", "dc_col_field"]);
+const DX_CELLS = new Set(["dc_c_mk_kind", "dc_c_mk_standard", "dc_c_mk_ways", "dc_col_error", "dc_col_status", "dc_col_notice", "dc_col_permission", "dc_col_record", "dc_col_request", "dc_col_field"]);
 
 export class DocsView {
   q = ""; ask = ""; code = DOC_LANGS[0]!; copied = ""; answers: { page: string; title: string; line: string }[] | null = null; voted: Record<string, boolean> = {}; readonly readers = new DocReaders();

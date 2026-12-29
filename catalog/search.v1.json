@@ -2394,6 +2394,33 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/help",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-help",
+   "description_key": "seo_desc_shop-username-help",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/help"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/help/{brand}",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-help-brand",
+   "description_key": "seo_desc_shop-username-help-brand",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/help",
+    "/{username}/help/{brand}"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/map",
    "kind": "site",
    "title_key": "seo_title_shop-username-map",
@@ -2414,6 +2441,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/booking"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/homes",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-homes",
+   "description_key": "seo_desc_shop-username-homes",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/homes"
    ],
    "langs": "all",
    "build_section": 7,

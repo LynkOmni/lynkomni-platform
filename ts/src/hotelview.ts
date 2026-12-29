@@ -29,7 +29,7 @@ export class HotelPages {
   private who(w: string): string { return w === "guest" ? this.t("ho_guest") : w; }
   private li(a: string, b: string, strong = false): string { const s = (x: string): string => (strong ? `<strong>${hoEsc(x)}</strong>` : hoEsc(x)); return `<li><span>${s(a)}</span><span>${s(b)}</span></li>`; }
   /** One line for each thing, so a long house stays short: the name, what is known under it, and the amount or the buttons at the end. */
-  private lines(l: readonly { name: string; note: string; end: string }[]): string { return `<ul class="rows">${l.map((x) => `<li><span><strong>${hoEsc(x.name)}</strong><br><span class="note">${hoEsc(x.note)}</span></span>${x.end.startsWith("<button") ? `<span class="acl-acts">${x.end}</span>` : `<span>${x.end}</span>`}</li>`).join("")}</ul>`; }
+  private lines(l: readonly { name: string; note: string; end: string }[]): string { return `<ul class="rows">${l.map((x) => `<li><span><span><strong>${hoEsc(x.name)}</strong><br><span class="note">${hoEsc(x.note)}</span></span></span>${x.end.startsWith("<button") ? `<span class="acl-acts">${x.end}</span>` : `<span>${x.end}</span>`}</li>`).join("")}</ul>`; }
   draw(page: string): string {
     if (!this.kinds().length) return `${this.v.top(page)}<div class="of-empty"><p>${hoEsc(this.t("sd_none"))}</p><p class="note">${hoEsc(this.t("bo_why_units"))}</p></div>`;
     return `${this.v.top(page)}${page === "bk_bills" ? this.bills() : page === "bk_rooms" ? this.rooms() : page === "bk_groups" ? this.groups() : page === "bk_close" ? this.closing() : this.house()}`;

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25 (build section 13, rows 72.9 and 91.9: arrivals, stop and port boards)",
+ "rule": "The arrivals board shows what is coming to a place or leaving it: the line, the place, the time and the gate. It never shows a driver, a passenger, a number plate, a position or how far away something is. The time comes from the business's own timetable and from what LynkMotion or the staff report; a time worked out from a report counts only while the report is fresh, afterwards the timetable shows again and says so. Nothing is made up: a planned time that has passed without any word says that there is no news. The board works without internet from the timetable on the device. Staff can say that something is here, has left, is late, is cancelled or uses another gate, and take a mistake back. The numbers are placeholders until the owner changes them.",
+ "show_minutes": 120,
+ "minutes_until": 30,
+ "report_fresh_seconds": 180,
+ "late_from_minutes": 2,
+ "no_word_after_minutes": 5,
+ "off_after_minutes": 30,
+ "left_shows_seconds": 60,
+ "cancelled_shows_minutes": 10,
+ "silent_after_seconds": 120,
+ "late_step_minutes": 5,
+ "late_max_minutes": 720,
+ "page": { "upright": 4, "sideways": 8, "seconds": 10 },
+ "limits": { "trips": 300, "line_letters": 12, "place_letters": 40, "bay_letters": 6 },
+ "never": ["driver", "passenger", "plate", "position", "distance"]
+}

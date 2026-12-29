@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { MakerKit, mkMark, mkReadLine, mkSettings, mkSelfTest } from "../src/makerkit.js";
+import type { MkProfile, MkRead } from "../src/makerkit.js";
 import { readFileSync } from "node:fs";
 import { hwAbilities, hwLane, hwMayAllowAgain, hwMayChange, hwMorning, hwOffers, hwPrintAs, hwWarnings, type HwProfile } from "../src/hwrules.js";
 import { LiveHardware, PRACTICE_HARDWARE, PracticeBus, type HwFound } from "../src/hwlive.js";
@@ -10,6 +12,14 @@ const vec = JSON.parse(readFileSync(`${process.cwd()}/../contract/vectors/hardwa
 const DAY = 86400;
 function shop(): { h: LiveHardware; bus: PracticeBus; clock: { t: number } } { const clock = { t: vec.now }, bus = new PracticeBus([...PRACTICE_HARDWARE]); return { h: new LiveHardware(bus, "main", () => clock.t), bus, clock }; }
 
+test("device profiles: the self-test and the weight a scale means are the same here and in the cloud", () => {
+  const v = vec as unknown as { makers: { profile: MkProfile; expect: Record<string, boolean>; taken: { maker: string; model: string }[]; mark: string }[]; reads: { rule: MkRead; line: string; grams: number | null }[] };
+  assert.ok(v.makers.length > 40 && v.reads.length === 120); for (const m of v.makers) { assert.deepEqual(mkSelfTest(m.profile, m.taken), m.expect, JSON.stringify(m.profile)); assert.equal(mkMark(m.profile), m.mark); } for (const r of v.reads) assert.equal(mkReadLine(r.rule, r.line), r.grams, JSON.stringify(r));
+});
+test("a profile is sent only as it passed the self-test; a change starts again", () => {
+  const k = new MakerKit(), p: MkProfile = { maker: "Acme", model: "P", kind: "receipt_printer", ways: ["usb"], standard: "esc_pos", width_mm: 80 }, x = k.save(p)!; assert.ok(!k.send(x.id)); assert.ok(k.test(x.id)); k.save({ ...p, width_mm: 58 }, x.id); assert.ok(!k.send(x.id)); assert.ok(k.test(x.id) && k.send(x.id)); assert.equal(x.state, "sent"); assert.ok(!k.remove(x.id));
+  const y = k.save({ ...p, model: " p " })!; assert.ok(!k.test(y.id)); assert.equal(y.result!.free, false); assert.equal(hwAbilities(mkSettings(p))["width_mm"], 80);
+});
 test("the hardware rules answer as the Python reference does", () => {
   for (const c of vec.warnings) assert.deepEqual(hwWarnings(c.readings, c.last_seen, vec.now), c.expect);
   for (const c of vec.morning) assert.deepEqual(hwMorning(c.devices, vec.now), c.expect);
@@ -57,4 +67,17 @@ test("the speed targets are met on practice hardware, with a crowded site (D41)"
   for (let i = 0; i < 300; i++) h.add(`S-${i}`, "front", "owner");
   assert.ok(ms(() => h.find()) < T["find_first_device"]!); assert.ok(ms(() => h.add("S-300", "stock", "owner")) < T["pair"]!);
   assert.ok(ms(() => h.reading("S-3", { battery_percent: 40 })) < T["scan_to_screen"]!); assert.ok(ms(() => h.test("S-0", "owner")) < T["print_after_confirmed"]!); assert.ok(ms(() => { h.get("S-1")!.restarts = [vec.now, vec.now, vec.now]; h.hung("S-1"); }) < T["stand_in_switch"]!); assert.ok(ms(() => h.morning()) < T["app_ready"]!);
+});
+test("a checked model shows on Works with LynkOmni beside its kind, and nowhere else", async () => {
+  const { worksWithHtml } = await import("../src/site.js"); type P = Parameters<typeof worksWithHtml>;
+  const d = { products: [], hardware: [{ id: "scale", by: ["usb"], std: [], used: [] }, { id: "speaker", by: ["usb"], std: [], used: [] }] }, L = { t: (k: string) => k, lang: "en", icon: () => "", go: "" } as unknown as P[1];
+  const none = worksWithHtml(d as unknown as P[0], L); assert.ok(!none.includes("ws_wo_model<"));
+  const one = worksWithHtml({ ...d, models: [{ kind: "scale", name: "Acme S-2" }] } as unknown as P[0], L); assert.equal(one.split("ws_wo_model<").length, 2); assert.equal(one.split("Acme S-2").length, 2);
+});
+test("Printing under the Hardware page: my own private papers only, a yes from somebody else, and practice that adds up", async () => {
+  const { dqSeen, practicePrinting, printingAct, printingHtml } = await import("../src/printview.js"), now = Math.floor(Date.now() / 1000), A = practicePrinting(() => now, "me");
+  const L = { t: (k: string, v: Record<string, string | number> = {}) => `${k}${Object.values(v).join("/")}`, icon: () => "", when: () => "", role: "owner", primary: "", secondary: "", n: String, me: "me", money: String, team: (x: string) => x };
+  const s = printingHtml(A, L); for (const w of ["dq_w_owner", "dq_w_yes", "dq_w_look", "dq_u_going10/40"]) assert.ok(s.includes(w), w);                                                      // 25 % of 40
+  assert.equal(A.F.report(new Date(now * 1000).toISOString().slice(0, 7)).teams.length > 0, true); assert.equal(dqSeen(A.F, "other", "staff").filter((j) => j.waits === "owner").length, 0); assert.ok(!printingHtml(A, { ...L, me: "other", role: "staff" }).includes("dq_month"));
+  const pay = A.F.jobs.find((j) => j.doc === "payslip")!, over = A.F.jobs.find((j) => j.waits === "yes")!; printingAct(A, `dq:here:${pay.n}`, "other", "staff"); assert.equal(pay.waits, "owner"); printingAct(A, `dq:here:${pay.n}`, "me", "staff"); assert.equal(pay.state, "confirmed"); printingAct(A, `dq:yes:${over.n}`, "me", "staff"); assert.equal(over.waits, "yes"); printingAct(A, `dq:yes:${over.n}`, "me", "owner"); assert.equal(over.state, "confirmed");
 });

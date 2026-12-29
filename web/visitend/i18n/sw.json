@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Usipojibu, ziara hii inaisha na yote uliyoandika yanafutwa.",
+  "ve_end": "Maliza ziara yangu",
+  "ve_left": "Sekunde zilizobaki",
+  "ve_more": "Nipe muda zaidi",
+  "ve_press": "Bonyeza OK ili kuanza",
+  "ve_still": "Bado upo hapo?",
+  "ve_touch": "Gusa skrini ili kuanza",
+  "ve_welcome": "Karibu",
+  "ve_yes": "Ndiyo, endelea"
+ }
+}

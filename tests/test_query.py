@@ -9,6 +9,7 @@ import subprocess
 import sys
 import threading
 import types
+import time
 import unittest
 import zlib
 from pathlib import Path
@@ -84,6 +85,48 @@ class Visits(unittest.TestCase):
         self.assertEqual(Q.fetch("https://x.example/", resolve=PUBLIC, connect=lambda a, t: (_ for _ in ()).throw(ConnectionRefusedError()))["status"], 0)
 
 
+class Hostile(unittest.TestCase):
+    """Websites that send nonsense, or never stop. Every one ends in a plain answer, in time."""
+    def ask(self, *sends, whole=1.0, slow=None):
+        """A raw website: each connection gets the next text, then, when slow, one letter now and then for as long as somebody listens."""
+        srv, sends = socket.create_server(("127.0.0.1", 0)), list(sends)
+        def serve():
+            while sends:
+                try: c, _ = srv.accept()
+                except OSError: return
+                try:
+                    c.recv(4096); c.sendall(sends.pop(0))
+                    while slow: c.sendall(slow); time.sleep(0.05)
+                except OSError: pass
+                finally: c.close()
+        threading.Thread(target=serve, daemon=True).start(); t = time.monotonic()
+        try: return Q.fetch("http://x.example/", resolve=PUBLIC, connect=lambda a, n: socket.create_connection(srv.getsockname(), n), whole=whole), time.monotonic() - t
+        finally: srv.close()
+
+    def test_a_website_that_never_finishes_is_let_go(self):
+        for start, drop in ((b"HTTP/1.1 200 OK\r\nContent-Length: 1000000\r\n\r\n", b"a"), (b"HTTP/1.1 200 OK\r\n\r\n", b"a"), (b"HTTP/1.1 200 OK\r\nX: ", b"a"), (b"HTTP", b"1")):
+            r, took = self.ask(start, slow=drop); self.assertEqual(r["status"], 0, start); self.assertLess(took, 3)
+
+    def test_nonsense_is_a_plain_answer(self):
+        go = lambda to: b"HTTP/1.1 302 Found\r\nLocation: " + to + b"\r\nContent-Length: 0\r\n\r\n"
+        for x in (go(b"http://["), b"\x00\x01\x02", b"HTTP/1.1 999999 X\r\n\r\n", b"HTTP/1.1 200 OK\r\nContent-Length: -5\r\n\r\nhi", b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\nzz\r\n", b"HTTP/1.1 200 OK\r\n" + b"A: b\r\n" * 500 + b"\r\n", b""):
+            r, _ = self.ask(x); self.assertIn(r["status"], (0, 200), x[:40]); self.assertLess(len(r["body"]), 10)
+        for to in (b"http://x.example:99999/", b"http://x.example:abc/", b"http://" + b"a" * 300 + b".example/", b"file:///etc/passwd", b"http://169.254.169.254/latest"):
+            try: r, _ = self.ask(go(to))
+            except PermissionError: continue
+            self.assertEqual(r["status"], 0, to)
+
+    def test_one_bad_website_never_stops_the_others(self):
+        def visit(a):
+            if "bad" in a and not a.endswith("robots.txt"): raise PermissionError("not an address we visit")
+            return answer(200, b"<h1>hi</h1>")
+        q = Q.QueryCloud(platform(), visit=visit)
+        for n in ("bad", "good"): q.add_site("m1", f"https://{n}.example/"); q.ask("m1", [f"https://{n}.example/a"], now=1)
+        real, q.desk.take = q.desk.take, lambda x, text: (_ for _ in ()).throw(RecursionError()) if "good" in x["address"] else real(x, text)
+        for t in range(2, 9): q.check.step(t)
+        self.assertEqual((q.waiting("m1"), q.check.broke), (0, 1)); q.db.execute("insert into qy_mark values('m1','good.example','2026-12-01','still works')")
+
+
 class Cloud(unittest.TestCase):
     def test_one_pace_for_a_website_whoever_asks(self):
         went = []; q = Q.QueryCloud(platform(), visit=site(lambda a: (went.append(a), answer())[1]))
@@ -113,25 +156,50 @@ class Cloud(unittest.TestCase):
         q.db.execute("insert into qy_used values('m','1970-01',499)"); q.ask("m", ["https://a.example/1", "https://a.example/2"], now=0); q.step(now=0); self.assertEqual(len(q.step(now=1)), 1); self.assertEqual(q.step(now=5), []); self.assertEqual((q.left("m", 5), q.waiting("m")), (0, 1))
 
     def test_consent_and_keys(self):
-        mark = "lynkquery-abc123xyz"; page = [b""]; q = Q.QueryCloud(platform(), visit=lambda a: answer(body=page[0])); q.add_site("m", "https://a.example/")
+        mark = Q.QueryCloud.mark("m", "a.example"); page = [b""]; q = Q.QueryCloud(platform(), visit=lambda a: answer(body=page[0])); q.add_site("m", "https://a.example/")
         with self.assertRaises(PermissionError): q.connect_google("m", "a.example", "owner", True, "secret://x")
-        self.assertFalse(q.prove("m", "a.example", mark)); page[0] = f"<meta content='{mark}'>".encode(); self.assertTrue(q.prove("m", "a.example", mark))
+        self.assertFalse(q.prove("m", "a.example")); page[0] = f"<meta content='{mark}'>".encode(); self.assertTrue(q.prove("m", "a.example"))
         for role, yes, ref, e in (("manager", True, "secret://x", PermissionError), ("owner", False, "secret://x", PermissionError), ("owner", True, "ya29.key", ValueError)):
             with self.assertRaises(e): q.connect_google("m", "a.example", role, yes, ref)
         q.connect_google("m", "a.example", "owner", True, "secret://x"); q.end_google("m", "a.example", "owner"); self.assertIsNone(q._site("m", "a.example")["google_ref"])
         with self.assertRaises(LookupError): q._site("other", "a.example")
 
+    def test_counter_keeps_totals_and_nobody(self):
+        v = json.loads(Path(ROOT, "contract", "vectors", "query.v1.json").read_text(encoding="utf-8"))
+        for a, b in v["pages"]: self.assertEqual(Q.clean_page(a), b)
+        for a, b in v["typed"]: self.assertEqual(Q.clean_word(a), b, a)
+        q = Q.QueryCloud(platform(), visit=lambda a: answer(body=Q.QueryCloud.mark("m", "a.example").encode())); q.add_site("m", "https://a.example/")
+        with self.assertRaises(PermissionError): q.switch_on("m", "a.example", "owner")
+        q.prove("m", "a.example")
+        with self.assertRaises(PermissionError): q.switch_on("m", "a.example", "manager")
+        k = q.switch_on("m", "a.example", "owner"); self.assertEqual(k, q.switch_on("m", "a.example", "owner"))
+        ok = {"page": "/rye?x=1", "kind_of_source": "search", "kind_of_device": "phone", "first": True}; T = 1798156800
+        send = lambda b=ok, o="https://www.a.example", ua="Mozilla/5.0", key=k: q.count(key, o, ua, json.dumps(b).encode() if isinstance(b, dict) else b, now=T)
+        send(); send({**ok, "first": False}); before = q.visits("m", "a.example", "2026-12-01", "2026-12-31")
+        self.assertEqual(before, {"/rye": {"visits": 1, "views": 2}}); self.assertEqual(q.visits("m", "a.example", "2026-12-01", "2026-12-31", "source"), {"inside": {"visits": 0, "views": 1}, "search": {"visits": 1, "views": 1}})
+        for bad in (dict(o="https://b.example"), dict(o=None), dict(o="https://a.example.evil.example"), dict(ua="Googlebot/2.1"), dict(key="x"), dict(b={**ok, "email": "x"}), dict(b={**ok, "kind_of_source": "Google"}), dict(b={**ok, "first": 1}), dict(b={**ok, "page": 5}), dict(b=b"[1]"), dict(b=b"{"), dict(b=b"[" * 1500), dict(b=b" " * 3000)): self.assertIsNone(send(**bad))
+        self.assertEqual(q.visits("m", "a.example", "2026-12-01", "2026-12-31"), before)
+        for i in range(5): q.found(k, "https://a.example", "", json.dumps({"word": "Rye Bread", "found": i < 9}).encode(), now=T)
+        q.found(k, "https://a.example", "", json.dumps({"word": "rare", "found": True}).encode(), now=T); q.found(k, "https://a.example", "", json.dumps({"word": "0788 000 000", "found": False}).encode(), now=T)
+        self.assertEqual(q.searches("m", "a.example", "2026-12-01", "2026-12-31", True), [("rye bread", 5)]); self.assertEqual(q.db.execute("select count(*) from qy_find").fetchone()[0], 2)
+        q.db.execute("update qy_minute set n=?", (REG["counter"]["a_minute"],)); send(); self.assertEqual(q.visits("m", "a.example", "2026-12-01", "2026-12-31"), before, "a flood is not counted")
+        cols = {c[1] for t in ("qy_visit", "qy_find") for c in q.db.execute(f"pragma table_info({t})")}; self.assertFalse(cols & set(REG["privacy"]["never_kept"]))
+        self.assertEqual(q.tidy(now=T + 24 * 31 * 86400), 0); self.assertGreater(q.tidy(now=T + 27 * 31 * 86400), 0)
+        q.keep_page("m", "https://a.example/rye", "Rye", "", "Dark", False); q.keep_page("m", "https://a.example/secret", "No", "", "x", True); self.assertEqual([p["address"] for p in q.pages(k)], ["https://a.example/rye"])
+        with self.assertRaises(LookupError): q.keep_page("m", "https://b.example/", "x", "", "", False)
+        q.switch_off("m", "a.example", "owner"); self.assertIsNone(q.pages(k))
+
     def test_watch_and_automations(self):
         now = [answer(503)]; p = platform(); q = Q.QueryCloud(p, visit=site(lambda a: now[0])); q.add_site("m", "https://a.example/"); a = Q.QueryAutomations(p, q)
         self.assertEqual(a.watch("m", {})[0]["kind"], "query_site_down"); self.assertIsNone(a.watch("m", {}), "told once"); now[0] = answer(); self.assertIsNone(a.watch("m", {}))
         now[0] = answer(body=b"<meta name='description' content='noindex is a word'><p>noindex</p>"); self.assertIsNone(a.watch("m", {})); now[0] = answer(body=b"<meta name=robots content='noindex'>"); self.assertEqual(a.watch("m", {})[0]["kind"], "query_site_hidden"); self.assertEqual(len(p.said), 2)
-        self.assertEqual(a.weekly_check("m", {}, 0), {"waiting": 1}); self.assertIsNone(a.crawl("m", {}, 0)); self.assertEqual(a.crawl("m", {}, 1), {"visited": 1}); self.assertIsNone(a.crawl("m", {}, 9))
+        self.assertEqual(a.weekly_check("m", {}, 0), {"waiting": 1}); self.assertIsNone(a.crawl("m", {}, 0)); self.assertEqual(a.crawl("m", {}, 1), {"visited": 1}); [a.crawl("m", {}, 60 * i) for i in range(1, 40)]; self.assertIsNone(a.crawl("m", {}, 3000)); self.assertFalse(q.check.running("m", q.sites("m")[0]))
         a.page_moved("m", {"from": "/a", "to": "/b"}); d = q.drafts("m")[0]; self.assertEqual(d["to"], "/b")
         for who, role in (("LynkAssist", "owner"), ("x", "staff")):
             with self.assertRaises(PermissionError): q.decide("m", d["id"], who, role, True)
         self.assertTrue(q.decide("m", d["id"], "ama", "manager", True)); self.assertEqual(q.drafts("m"), [])
         with self.assertRaises(LookupError): q.decide("m", d["id"], "ama", "manager", True)
-        q.forget("m"); self.assertEqual(q.sites("m"), [])
+        self.assertEqual(q.sites("m"), ["a.example"]); q.forget("m"); self.assertEqual(q.sites("m"), [])
         ids = {x["id"] for x in REG["automations"]}; self.assertTrue(set(a.handlers()) <= ids)
 
 

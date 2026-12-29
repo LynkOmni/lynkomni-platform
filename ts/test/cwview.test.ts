@@ -2,10 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CW_PAGES } from "../src/cwview.js";
-import { CwMore } from "../src/cwmore.js";
+import { CwScreens } from "../src/cwscreens.js";
 import { LiveInbox } from "../src/inboxlive.js";
 
-const make = () => { const I = new LiveInbox(), v = new CwMore({ currency: () => "USD", t: (k, x) => (x ? `${k} ${JSON.stringify(x)}` : k), icon: () => "", money: (m) => (m / 100).toFixed(2), today: "2026-12-14", lang: () => "en", inbox: () => I, now: () => Date.parse("2026-12-14T09:00:00Z") / 60_000, business: () => "Kivu Fresh Market" }); return { I, v, put: (k: string, x: string) => v.input(`of:cw:f:${k}`, x), tap: (a: string) => { assert.ok(v.act(`of:cw:${a}`), a); return v.note; } }; };
+const make = () => { const I = new LiveInbox(), v = new CwScreens({ currency: () => "USD", t: (k, x) => (x ? `${k} ${JSON.stringify(x)}` : k), icon: () => "", money: (m) => (m / 100).toFixed(2), today: "2026-12-14", lang: () => "en", inbox: () => I, now: () => Date.parse("2026-12-14T09:00:00Z") / 60_000, business: () => "Kivu Fresh Market" }); return { I, v, put: (k: string, x: string) => v.input(`of:cw:f:${k}`, x), tap: (a: string) => { assert.ok(v.act(`of:cw:${a}`), a); return v.note; } }; };
 
 test("a code is made, a guest writes, and the message is in the team inbox", () => {
   const { I, v, put, tap } = make(); assert.equal(tap("addlink")!.ok, false); put("name", "Front <b>door</b>"); assert.ok(tap("addlink")!.ok); const h = v.draw("cht_reach"); assert.ok(h.includes("<svg class=\"qr-code\"") && h.includes("Front &lt;b&gt;door") && !h.includes("<b>door")); assert.ok(tap(`guest:${v.reach.links[0]!.id}`)!.ok); assert.equal(I.messages.length, 1); assert.equal(v.use.used, 1);
@@ -19,4 +19,8 @@ test("a shared chat ends only when everyone has paid", () => {
 });
 test("a warning says why, a look is checked, and every page draws", () => {
   const { v, put, tap } = make(); put("msg", "I have paid"); tap("check"); assert.deepEqual(v.verdict!.reasons, ["claims_paid", "no_payment"]); assert.ok(tap("look")!.ok); put("lname", "LynkSupport"); assert.equal(tap("look")!.ok, false); put("lname", "Kivu"); put("colour", "red;}"); assert.equal(tap("look")!.ok, false); assert.ok(!v.draw("cht_look").includes("background:red")); put("colour", "#123456"); assert.equal(tap("look")!.ok, false, "Free has the ready colours"); put("plan", "plus"); assert.ok(tap("look")!.ok); for (const p of CW_PAGES) assert.ok(v.draw(p).startsWith("<h1>"), p);
+});
+test("On every screen: a driver sees no words, an answer by voice is read back first, and a kiosk forgets", () => {
+  const { v } = make(), h = (): string => v.draw("cht_screens"); assert.ok(h().includes("cw_sc_drive")); v.input("of:cw:f:scsay", "On my way"); v.act("of:cw:schear"); assert.ok(h().includes("cw_sc_back") && h().includes("On my way") && !h().includes("cw_sc_sent")); v.act("of:cw:scyes"); assert.ok(h().includes("cw_sc_sent"));
+  v.act("of:cw:schear"); assert.ok(h().includes("cw_sc_unclear")); v.act("of:cw:schear"); assert.ok(h().includes("cw_sc_kept")); v.input("of:cw:f:scat", "tv"); assert.ok(h().includes("cw_sc_shared") && !h().includes("cw_sc_s1")); v.input("of:cw:f:scat", "kiosk"); assert.ok(h().includes("cw_sc_s1")); v.act("of:cw:scend"); assert.ok(h().includes("cw_sc_over") && !h().includes("cw_sc_s1"));
 });

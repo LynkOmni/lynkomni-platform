@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Uma ungaphenduli, lokhu kuvakasha kuyaphela futhi konke okubhalile kuyasulwa.",
+  "ve_end": "Qeda ukuvakasha kwami",
+  "ve_left": "Imizuzwana esele",
+  "ve_more": "Ngiphe isikhathi esengeziwe",
+  "ve_press": "Cindezela u-OK ukuze uqale",
+  "ve_still": "Usekhona lapha?",
+  "ve_touch": "Thinta isikrini ukuze uqale",
+  "ve_welcome": "Siyakwamukela",
+  "ve_yes": "Yebo, qhubeka"
+ }
+}

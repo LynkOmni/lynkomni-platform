@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { USSD_MAX, chHeard as heardNames, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
-import type { ChQCtx, ChQState, ChSState } from "../src/channels.js";
+import { USSD_MAX, chPPage, chPStart, chPStep, chHeard as heardNames, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
+import type { ChPCtx, ChPState, ChQCtx, ChQState, ChSState } from "../src/channels.js";
 import type { ChState } from "../src/channels.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -53,6 +53,14 @@ test("answering a survey by basic phone gives the same pages, ends and answers a
       s = n; assert.deepEqual(chSPage(s, S.ctx), want.page, want.input);
       assert.equal(ends, want.ends); assert.deepEqual(action, want.action);
     }
+  }
+});
+
+test("a medicine plan by phone call gives the same pages, ends and actions as the Python reference (MED-31)", () => {
+  const P = V.plan;
+  for (const run of P.sessions) {
+    const ctx: ChPCtx = { ...P.ctx, ...run.more, year: (t: string) => t === P.year }; let s: ChPState = chPStart(run.kind); assert.deepEqual(chPPage(s, ctx), run.steps[0].page);
+    for (const want of run.steps.slice(1)) { const [n, ends, action] = chPStep(s, want.input, ctx); s = n; assert.deepEqual(chPPage(s, ctx), want.page, want.input); assert.equal(ends, want.ends); assert.deepEqual(action, want.action); }
   }
 });
 
@@ -112,4 +120,20 @@ test("LynkExchange on a basic phone gives the same pages as the Python reference
   const { xqStart, xqPage, xqStep } = await import("../src/exchangephone.js"), E = V.exchange, ctx = { ...E.ctx, rate: (c: string) => E.rates[c] ?? null, number: (x: string) => /^\d+(\.\d*)?$/.test(x) && Number(x) > 0 };
   for (const steps of E.sessions) { let s = xqStart(); assert.deepEqual(xqPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = xqStep(s, w.input, ctx); s = n; assert.deepEqual(xqPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
   assert.deepEqual(xqPage(xqStep(xqStart(), "2", { ...ctx, full: true })[0], ctx), E.full); assert.deepEqual(xqPage({ ...xqStart(), screen: "alerts" }, { ...ctx, alerts: [] }), E.no_alerts);
+});
+
+test("the seats menu (LynkLayout by basic phone) runs the reference's sessions step by step", async () => {
+  const { spStart, spPage, spStep } = await import("../src/seatphone.js"), B = V.seats, ctx = { ...B.ctx, offers: (_: number, n: number) => B.offers[String(n)] ?? [] };
+  for (const steps of B.sessions) { let st = spStart(); assert.deepEqual(spPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = spStep(st, x.input, ctx); st = next; assert.deepEqual([spPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
+});
+
+test("LynkCCTV on a basic phone gives the same pages as the Python reference: a PIN before anything protects less", async () => {
+  const { cbStart, cbPage, cbStep } = await import("../src/cambasic.js"), K = V.cctv, ctx = { ...K.ctx, pinOk: (x: string) => x === V.pin, pinDuress: (x: string) => x === V.duress };
+  for (const steps of K.sessions) { let s = cbStart(); assert.deepEqual(cbPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = cbStep(s, w.input, ctx); s = n; assert.deepEqual(cbPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
+  assert.deepEqual(cbPage({ ...cbStart(), screen: "alarms" }, { ...ctx, alarms: [] }), K.calm);
+});
+
+test("a seller's requests from layouts run the reference's sessions step by step", async () => {
+  const { hpStart, hpPage, hpStep } = await import("../src/hirephone.js"), B = V.hire, ctx = { ...B.ctx, pin_ok: (t: string) => t === B.pin }; assert.deepEqual(hpPage(hpStart(), { requests: [] }), B.empty);
+  for (const steps of B.sessions) { let st = hpStart(); assert.deepEqual(hpPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = hpStep(st, x.input, ctx); st = next; assert.deepEqual([hpPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
 });

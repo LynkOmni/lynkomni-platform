@@ -1,18 +1,16 @@
 /** LynkCRM's customer map (section 7B on the location core; catalog/forecast.v1.json territories; leader gap map_design). Where a
  *  customer is comes only from a person who typed or pasted it, never from a guess; every change is written down without the place
- *  itself. Territories are shaped by choosing squares of the map: the customers in them become named customers of one territory of
+ *  itself. Territories are shaped by choosing customers on the map (drawn by LynkMap's map part, ts/src/fleetmap.ts): they become named customers of one territory of
  *  a model still in planning, so the engine's own rules (simulate, then someone else puts it live) stay as they are. Places are
  *  whole micro-degrees; a customer's place is a business address, never where a person or a vehicle is now. */
 import { fcSubtree } from "./forecastlive.js";
 import type { FcRes, LiveForecast, TerritoryModel } from "./forecastlive.js";
-import { locDistanceM, locLonDiff } from "./location.js";
+import { locDistanceM } from "./location.js";
 import type { LocPlace } from "./location.js";
 
-export const TM_COLS = 6, TM_ROWS = 5;
 export interface TmPlace { at: LocPlace; by: string; day: string }
-export interface TmDot { account: string; territory: string | null; x: number; y: number; cell: number }
-/** What the map shows: a frame to scale, its squares, and each customer in one of them (x and y in hundredths of a percent). */
-export interface TmFrame { cells: { n: number; accounts: string[] }[]; dots: TmDot[]; square_m: number }
+/** One customer on the map: where it is and the territory it belongs to. */
+export interface TmDot { account: string; territory: string | null; at: LocPlace }
 
 /** "-1.9441, 30.0619" as any map app gives it, in any script's digits, as whole micro-degrees; null when it is not two numbers on the earth. */
 export function tmPlace(text: string): LocPlace | null {
@@ -54,23 +52,9 @@ export class LiveTerrMap {
     return !m || !a ? null : m.state === "planning" ? this.X.matchIn(m, a) : this.X.territoryOf(account);
   }
 
-  /** The customers (all of them, or only these) in a frame of squares. A square is as wide as it is high on the ground. */
-  frame(m: TerritoryModel | undefined, only: readonly string[] | null = null): TmFrame {
-    const list = this.X.crm.liveAccounts().map((a) => ({ id: a.id, p: this.placeOf(a.id)?.at })).filter((a): a is { id: string; p: LocPlace } => !!a.p && (!only || only.includes(a.id)));
-    const cells = Array.from({ length: TM_COLS * TM_ROWS }, (_, n) => ({ n, accounts: [] as string[] }));
-    if (!list.length) return { cells, dots: [], square_m: 0 };
-    const ref = list[0]!.p[1], east = list.map((a) => locLonDiff(ref, a.p[1])), north = list.map((a) => a.p[0]);
-    const midE = (Math.min(...east) + Math.max(...east)) / 2, midN = (Math.min(...north) + Math.max(...north)) / 2;
-    // how much narrower a degree east is than a degree north, at the middle of the frame
-    const flat = Math.max(0.05, Math.cos((midN / 1e6) * (Math.PI / 180)));
-    const side = Math.max((Math.max(...north) - Math.min(...north)) / (TM_ROWS - 1), ((Math.max(...east) - Math.min(...east)) * flat) / (TM_COLS - 1), 2_000);
-    const dots = list.map((a, i): TmDot => {
-      const c = TM_COLS / 2 + ((east[i]! - midE) * flat) / side, r = TM_ROWS / 2 - (north[i]! - midN) / side;
-      const cell = Math.min(TM_ROWS - 1, Math.floor(r)) * TM_COLS + Math.min(TM_COLS - 1, Math.floor(c));
-      cells[cell]!.accounts.push(a.id);
-      return { account: a.id, territory: this.territoryIn(m, a.id), x: Math.round((c / TM_COLS) * 10_000), y: Math.round((r / TM_ROWS) * 10_000), cell };
-    });
-    return { cells, dots, square_m: Math.round((side * 111_195) / 1_000_000) };
+  /** Every customer someone placed, in the order of the customer list. */
+  dots(m: TerritoryModel | undefined): TmDot[] {
+    return this.X.crm.liveAccounts().flatMap((a) => { const p = this.placeOf(a.id); return p ? [{ account: a.id, territory: this.territoryIn(m, a.id), at: p.at }] : []; });
   }
 
   /** The chosen customers become named customers of one territory of a model in planning, and leave every other one's own list. */

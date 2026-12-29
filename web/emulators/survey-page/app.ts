@@ -2,7 +2,7 @@
  *  email, with no app and no account. Who is asking, why and how long it takes; agreement before a sensitive question; the code
  *  for "one per phone"; one question a page ("Why?" only after an unhappy answer); thank you, My answers and "Don't ask me again".
  *  The box beside it shows what the organisation sees (never fewer than 5 answers, never who gave an anonymous one). */
-import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownlook.js";
+import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownhead.js";
 import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { markFor } from "../../../ts/src/brand.js";
 import { deviceTrail, wireSystemBack, type ScreenTrail } from "../../../ts/src/history.js";

@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Sui le laʻasaga",
+  "sc_code": "Code a le tagata faʻatau",
+  "sc_count": "{n} ua makaina",
+  "sc_how": "Filifili le laʻasaga faʻatasi, ona sikeni lea o le tasi ma le isi.",
+  "sc_same": "{item} ua uma ona makaina {step}.",
+  "sc_stop": "Ua tele code sese. Fesili i le pule.",
+  "sc_unknown": "O lenei code e lē o se mea e mafai ona e makaina iinei.",
+  "sc_wrong": "E lē saʻo lenei code. Toe taumafai."
+ }
+}

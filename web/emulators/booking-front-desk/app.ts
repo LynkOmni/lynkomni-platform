@@ -190,11 +190,11 @@ function act(a: string): void {
   }
   else if (k === "arrive") { N.look = H.arrive(S.open, who, S.online); openBill(S.open, who); }
   else if (k === "cash") told(cash(S.open, who), t("bo_ok_paid"));
-  else if (k === "room") { const [u = "", x = ""] = v.split(":"), had = ROOMS.rooms.get(u), r = ROOMS.room(u, x as "dirty", who); if (r.ok) told(r, t("acl_ok_saved")); else { N.ok = false; N.note = t(had?.by === who && x === "checked" ? "bo_why_someone_else" : "sd_why_state"); } }
+  else if (k === "room") { const [u = "", x = ""] = v.split(":"), had = ROOMS.rooms.get(u), r = ROOMS.room(u, x as "dirty", who); if (r.ok) told(r, t("acl_ok_kept")); else { N.ok = false; N.note = t(had?.by === who && x === "checked" ? "bo_why_someone_else" : "sd_why_state"); } }
   else if (k === "item") {
     const many = N.many.trim() ? Number(/^\d{1,4}$/.test(N.many.trim()) ? N.many : NaN) : 1, each = htMinor(N.each, decimals()), kind = pick(HT_ADD, N.kind, "food") as HtKind;
     const r = !each || !(many >= 1) ? { ok: false } : ROOMS.add({ key: `desk${++ITEMS}`, booking: S.open, kind, name: N.item.trim() || t(HT_KIND[kind]), n: many, each, by: who });
-    N.ok = r.ok; N.note = r.ok ? t("acl_ok_saved") : t("bo_why_number"); if (r.ok) Object.assign(N, { item: "", many: "", each: "" });
+    N.ok = r.ok; N.note = r.ok ? t("acl_ok_kept") : t("bo_why_number"); if (r.ok) Object.assign(N, { item: "", many: "", each: "" });
   }
   else if (k === "absent") told(H.absent(S.open, who, S.online), t("bo_s_no_show"));
   else if (k === "cancel") { N.sure = v === "ask"; if (v === "yes") told(H.cancel(S.open, who, S.online), t("bo_s_cancelled")); }

@@ -871,6 +871,13 @@
      "name"
     ]
    },
+   "business_joined": {
+    "icon": "ui-user-plus",
+    "words": "ch_line_business_joined",
+    "vars": [
+     "name"
+    ]
+   },
    "supervisor_joined": {
     "icon": "ui-user-plus",
     "words": "ch_line_supervisor",

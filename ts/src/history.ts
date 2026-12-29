@@ -263,6 +263,10 @@ export class BrowserTrail {
     return r;
   }
 
+  /** The place gone back to is no longer there (an offer that ended, an answer already cleared) and the page shows the nearest one: this
+   *  step takes that place's address, so the address always says what is on screen. */
+  settle(address: string): void { this.trail.here.address = address; this.win.history.replaceState(this.mark(), "", address); }
+
   openPopup(name: string): Result {
     const r = this.trail.openPopup(name);
     if (r.did === "push") this.win.history.pushState(this.mark(name), "", this.trail.here.address);
@@ -451,6 +455,8 @@ export class ScreenTrail<T> {
     if (copy === undefined) return;
     this.restoring = true;
     try { this.host.restore(structuredClone(copy), how); this.host.putView?.(state); } finally { this.restoring = false; }
+    const now = this.host.address();
+    if (now && now !== address) { this.copies.set(now, this.host.snapshot()); this.nav.settle(now); address = now; }
     this.lastPopup = this.host.popup?.() ?? null;
     this.guard?.arrived(address);
   }

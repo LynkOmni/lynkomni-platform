@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "agreed": "25 December 2026, lane M5 (section 14's automations of LynkPOS, LynkStock and LynkGrow)",
+ "rule": "Working values. None of these moves money, sells anything, changes a price for good or writes to anyone who did not agree. A promotion's prices end with it and the old prices come back by themselves. A suggestion never goes under what the item cost. A person decides about every draft.",
+ "hold": {"remind_days": [3, 1], "max_days": 180},
+ "till": {"never_blocks_a_sale": true},
+ "count": {"shelves_a_day": 2, "again_after_days": 30},
+ "slow": [{"days": 180, "cut_bp": 3000}, {"days": 90, "cut_bp": 2000}, {"days": 60, "cut_bp": 1000}],
+ "win_back": {"after_days": 90, "again_after_days": 180},
+ "ideas": {"from_days": 14, "to_days": 45, "at_most": 3},
+ "post": {"max_ahead_days": 180},
+ "listing_fields": ["hours", "address", "phone", "name", "website"]
+}

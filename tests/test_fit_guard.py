@@ -564,6 +564,25 @@ class FitGuard(unittest.TestCase):
             b.close()
         self.assertEqual(left, {})
 
+    def test_no_raw_word_name_at_phone_size_either(self):
+        """The same pages at phone size, where some parts are drawn that a computer never shows (the account page's Back arrow was
+        read aloud as "key_back" there, found on 26 December 2026)."""
+        found = {}
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for f in mine(glob.glob(os.path.join(DIST, "*.html"))):
+                pg = b.new_page(viewport={"width": 1280, "height": 1000}, reduced_motion="reduce")
+                pg.goto("file://" + f); pg.wait_for_timeout(200)
+                if pg.locator("#cSize option[value=phone]").count():
+                    pg.evaluate("() => { const s = document.getElementById('cSize'); s.value = 'phone'; s.dispatchEvent(new Event('change', {bubbles: true})); }")
+                    for i in range(pg.locator("#stateButtons button").count()):
+                        st = pg.evaluate("i => { const b = document.querySelectorAll('#stateButtons button')[i]; if (!b) return ''; b.click(); return b.dataset.state || ''; }", i)
+                        pg.wait_for_timeout(15); bad = pg.evaluate(RAW)
+                        if bad: found[f"{os.path.basename(f)} {st}"] = bad
+                pg.close()
+            b.close()
+        self.assertEqual(found, {})
+
     def test_no_raw_word_names_on_any_screen(self):
         """Every screen of every emulator (each state button and each tab, view or choice it offers), in English: no raw word name
         such as "ppl_at_way_whatsapp" is ever shown, in text or in a label read aloud, and no button touches the text beside it

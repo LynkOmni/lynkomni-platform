@@ -40,3 +40,12 @@ test("the kiosk may do nothing else, and what leaves it names nobody", () => {
   const { M, C, known, match } = desk(), p = known("Alma", "1990"); ok(C.withName(match, "Alma", "1990", "v", EN)); assert.deepEqual(ok(M.view("kio", p)).parts, {}, "it sees nothing of the record"); assert.equal(why(M.signs("kio", p, { pulse: 1 })), "role"); assert.equal(why(M.allergy("kio", p, "x")), "role");
   for (const o of M.log.all()) { const e = medEvent(o, () => "T1"); assert.deepEqual(medPrivate(e), []); assert.equal(JSON.stringify(e).includes("Alma"), false); }
 });
+test("midnight never drops somebody who waits", () => { const { c, C } = desk(); c.t = DAY0 + 1430; ok(C.withoutName(EN)); c.t = DAY0 + 1450; assert.equal(C.arrivals().length, 1); c.t = DAY0 + 1430 + 720; assert.equal(C.arrivals().length, 0); });
+
+test("a likely match is a question for the desk: the same person joins two records, another person is never asked about again", () => {
+  const { c, C, known, M } = desk(), alma = known("Alma", "1990-02-03"), n = ok(C.withName(() => [], "Alma", "1990", "v2", EN)).ticket, p = C.arrivals()[0]!.p; c.t++;
+  assert.deepEqual(C.maybe(p), []); M.put("machine", p, "maybe_same", { with: [alma] }); assert.deepEqual(C.maybe(p), [alma]);
+  assert.equal(why(C.same("nia", p, alma)), "role"); assert.equal(why(C.same("rex", p, "k-P99")), "unknown"); assert.equal(why(C.other("nia", p, alma)), "role");
+  ok(M.allergy("nia", alma, "penicillin")); ok(C.same("rex", p, alma)); assert.deepEqual([C.arrivals()[0]!.p, C.arrivals()[0]!.number, M.allergies(p)], [alma, n.number, ["penicillin"]], "the same number, the record that was here first"); assert.deepEqual(C.maybe(alma), []);
+  c.t++; ok(C.withName(() => [], "Alma", "1990", "v3", EN)); const q = C.arrivals().find((x) => x.p !== alma)!.p; M.put("machine", q, "maybe_same", { with: [alma] }); ok(C.other("rex", q, alma)); assert.deepEqual(C.maybe(q), []); assert.equal(why(C.same("rex", q, alma)), "unknown");
+});

@@ -44,10 +44,10 @@ const FW_NEW: Record<FwStepKind, FwStep> = {
   send_message: { kind: "send_message", template: "reminder" }, update_field: { kind: "update_field", field: "title", value: "contacted" }, create_task: { kind: "create_task", title: "call" },
   notify_owner: { kind: "notify_owner", text: "note" }, draft_journal: { kind: "draft_journal", lines: [["6800", 10_000, 0], ["1105", 0, 10_000]] },
   draft_bill: { kind: "draft_bill", supplier: "sample", account: "6100", net: 10_000 }, emit_event: { kind: "emit_event", emit: "ping" },
-  branch: { kind: "branch", paths: [{ name: "large", field: "amount_minor", op: "gte", value: 5_000_000, to: 1 }], otherwise: 1 }, end: { kind: "end" }, call: { kind: "call", flow: "", inputs: {} },
+  branch: { kind: "branch", paths: [{ name: "large", field: "amount_minor", op: "gte", value: 5_000_000, to: 1 }], otherwise: 1 }, end: { kind: "end" }, ask: { kind: "ask", to: ["manager", "owner"], minutes: 30 }, call: { kind: "call", flow: "", inputs: {} },
 };
 const FW_WHY = new Set(["role", "name", "person", "trigger", "steps", "step", "condition", "wait", "for_each", "accounting", "template", "field", "emit", "published", "draft_open", "retired",
-  "simulate", "state", "own", "twice", "reason", "rights", "consent", "missing", "retries", "flow", "fan_out", "branch", "call", "inputs", "schedule", "record", "tests", "expect"]);
+  "simulate", "state", "own", "twice", "reason", "rights", "consent", "missing", "retries", "flow", "fan_out", "branch", "call", "inputs", "schedule", "record", "tests", "expect", "ask"]);
 /** The fields a saved test can set on its event, named in the reader's words. */
 const FW_TEST_FIELDS = ["amount_minor", "days_overdue", "replied", "tier", "title"] as const;
 /** The minutes of the day a schedule may start at, every half hour. */
@@ -120,7 +120,7 @@ export class FwView {
     const set = s.kind === "condition" ? this.t("fw_set_condition", { field: this.t(`fw_field_${s.field}`), op: this.t(`fw_op_${s.op}`), value: typeof s.value === "boolean" ? this.t(s.value ? "fw_yes" : "fw_no") : String(s.value) })
       : s.kind === "wait" ? this.t("fw_set_wait", { n: s.days! }) : s.kind === "for_each" ? this.t(`fw_query_${s.query}`) : s.kind === "send_message" ? this.t(`fw_tpl_${s.template}`)
       : s.kind === "draft_journal" ? this.t("fw_set_journal", { n: s.lines!.length }) : s.kind === "emit_event" ? s.emit! : s.kind === "update_field" ? this.t(`fw_field_${s.field}`)
-      : s.kind === "branch" ? this.t("fw_set_paths", { n: (s.paths?.length ?? 0) + 1 }) : s.kind === "call" ? this.t("fw_set_call", { name: this.X.flow(s.flow ?? "")?.name ?? "—", n: Object.keys(s.inputs ?? {}).length }) : "";
+      : s.kind === "ask" ? this.t("fw_set_ask", { who: (s.to ?? []).map((r) => this.t(`fw_role_${r}`)).join(", "), n: s.minutes! }) : s.kind === "branch" ? this.t("fw_set_paths", { n: (s.paths?.length ?? 0) + 1 }) : s.kind === "call" ? this.t("fw_set_call", { name: this.X.flow(s.flow ?? "")?.name ?? "—", n: Object.keys(s.inputs ?? {}).length }) : "";
     return set ? `${k} · ${set}` : k;
   }
   private time(min: number): string { return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`; }
@@ -246,7 +246,7 @@ export class FwView {
       const last = r.log[r.log.length - 1];
       return [fwEsc(X.flow(r.flow)!.name), String(r.version), fwEsc(this.t(`fw_trigger_${r.event.kind}`)), fwEsc(this.t(`fw_run_${r.state}`)),
         fwEsc([last ? `${this.t(`fw_step_${last.step}`)} · ${this.t(`fw_out_${last.outcome}`)}` : "", this.whyWord(r.why || (last?.why === "condition" ? "" : last?.why ?? ""))].filter(Boolean).join(" · ")),
-        r.state === "held" ? this.btn(`release:${r.id}`, "fw_release", "primary") : ""];
+        r.state === "held" ? this.btn(`release:${r.id}`, "fw_release", "primary") : r.state === "waiting" && r.ask ? `<div class="acl-acts">${this.btn(`answer:yes:${r.id}`, "fw_ask_yes")}${this.btn(`answer:no:${r.id}`, "fw_ask_no")}</div>` : ""];
     });
     const list = crm ? this.section("fw_crm_flows", flowsHere.length ? this.table(["fw_col_flow", "fw_col_trigger", "of_col_state"], flowsHere.map((f) => [fwEsc(f.name), fwEsc(this.t(`fw_trigger_${X.latest(f).trigger}`)), fwEsc(this.t(`fw_state_${X.latest(f).state}`))])) : this.none(), "fw_crm_rule") : "";
     return `${this.top(page)}${list}${crm ? "" : this.section("fw_try", trig, "fw_try_rule")}${this.section("of_page_fw_runs", rows.length ? this.table(["fw_col_flow", "fw_col_version", "fw_col_trigger", "of_col_state", "fw_col_last", "of_col_action"], rows, [1]) : this.none())}`;
@@ -348,6 +348,7 @@ export class FwView {
     else if (k === "runtests") { const fl = this.current(); const r = fl ? X.runTests(this.who, fl.id) : { ok: false, why: "flow" }; if (this.said(r, "fw_ok_tests_run")) this.report = (r as { report?: FwTestReport }).report ?? null; }
     else if (k === "untest") { if (this.said(X.removeTest(this.who, v), "fw_ok_test_removed")) this.report = null; }
     else if (k === "clock") { this.clock += Number(v); const n = X.tick(); this.note = { ok: true, text: this.t("fw_ok_clock", { n }) }; }
+    else if (k === "answer") { const [yn = "", id = ""] = v.split(":"); this.said(X.answer(this.who, id, yn === "yes"), "fw_ok_saved"); }
     else if (k === "release") this.said(X.release(this.who, v), "fw_ok_released");
     else if (k === "retry") this.said(X.retryDead(this.who, v), "fw_ok_retried");
     else if (k === "discard") { if (this.said(X.discardDead(this.who, v, f["why"] ?? ""), "fw_ok_discarded")) f["why"] = ""; }

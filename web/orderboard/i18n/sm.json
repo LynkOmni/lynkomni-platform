@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Toe valaau",
+  "ob_cancel": "Soloia le oka",
+  "ob_collected": "Ua piki",
+  "ob_look": "O lou numera o loʻo i lau lisiti",
+  "ob_mark_ready": "Ua sauni",
+  "ob_missed": "Faʻamolemole fesili i le kata",
+  "ob_new": "Oka fou",
+  "ob_not_ready": "E leʻi sauni",
+  "ob_page": "{n} o le {total}",
+  "ob_prep_none": "E leai ni oka o faʻatali",
+  "ob_preparing": "O loʻo saunia",
+  "ob_ready": "Ua sauni e ave",
+  "ob_ready_none": "E leai se mea ua sauni",
+  "ob_say": "Ua sauni le oka {n}. Faʻamolemole sau e ave.",
+  "ob_stale": "E leʻo faʻafouina lenei lau. Faʻamolemole fesili i le kata.",
+  "ob_undo": "Toe faʻafoʻi",
+  "ob_wait": "Tusa o le {n} minute"
+ }
+}

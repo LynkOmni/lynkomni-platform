@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Do notifications reach this device?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nothing came? Look in the device's settings at notifications, focus mode and battery saving."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Choose your sounds",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "How do I know if a service has a problem?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a layout of seats and tables?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose what it is for, take a ready layout and change what you want."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does a layout cost me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout."
    }
   },
   {

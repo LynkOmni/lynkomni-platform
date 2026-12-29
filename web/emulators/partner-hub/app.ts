@@ -10,6 +10,7 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, pane
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeFieldHtml, eyeWords } from "../../../ts/src/eye.js";
 import type { Notice } from "../../../ts/src/errorbox.js";
 import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
@@ -184,7 +185,7 @@ function connHtml(): string {
   const p = CONNS.provider(c.provider)!, sl = slotOf(c.slot)!, rq = requestMessage(p, sl, c.country), v = CONNS.view(c.id)!;
   const added = new Set(v.keys[S.env] ?? []);
   const box = (f: HubBox): string => f.kind === "secret"
-    ? `<input type="password" id="hubKey-${esc(f.id)}" aria-label="${esc(f.id)}" autocomplete="off" spellcheck="false" data-sensitive data-in="hub:key:${esc(f.id)}" value="">`
+    ? eyeFieldHtml(t, { id: `hubKey-${f.id}`, words: eyeWords(t, f.id), attrs: `aria-label="${esc(f.id)}" autocomplete="off" data-in="hub:key:${esc(f.id)}" value=""` })
     : `<input type="text" id="hubKey-${esc(f.id)}" aria-label="${esc(f.id)}" dir="ltr" autocomplete="off" spellcheck="false" data-in="hub:key:${esc(f.id)}" placeholder="${esc(f.sample ?? "")}" value="${esc(S.typed[f.id] ?? "")}">`;
   const w = wayOf(c), opts = (all: readonly string[], on: string, name: (x: string) => string): string => all.map((x) => `<option value="${esc(x)}"${x === on ? " selected" : ""}>${esc(name(x))}</option>`).join("");
   const chooser = w ? `<label class="field"><span>${esc(t("hub_way"))}</span><select data-in="hub:way">${opts(p.ways, c.way, wayName)}</select></label>${w.auth && !p.auth ? `<label class="field"><span>${esc(partWord("keys"))}</span><select data-in="hub:auth">${opts(Object.keys(HUB_RULES.auth), c.auth, (x) => x.replace(/_/g, " "))}</select></label>` : ""}<p class="hub-meta">${esc(t("hub_way_note"))}</p>` : "";

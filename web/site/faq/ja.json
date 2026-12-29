@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "この端末に通知は届いていますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "何も届きませんか？端末の設定で、通知、集中モード、省電力をご確認ください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "音を選ぶ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni はこの端末の音を使います。グループごとに音を選び、お好みに合わせて変えられます。選んだ音はこの端末に残ります。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "サービスに問題があるかどうかを知るには？",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "始める前に、失ってもよい金額と時間を決め、そこに達したらやめてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "座席とテーブルの配置図はどう作りますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "用途を選び、用意された配置図を取って、変えたいところを変えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "配置図に費用はかかりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "作成も保存も無料です。LynkOmni に支払うのは業者で、配置図を作る人ではありません。"
    }
   },
   {

@@ -1,8 +1,8 @@
 /** A business's own look on the devices its customers stand in front of: its self-service kiosk, the customer's screen at the till, the waiting
  *  room's wall screen and the screens above the counters (PROFILE AND BRAND UPDATE 106.9, build section 9). The rules and colours are those of its
- *  own pages (ts/src/ownlook.ts): text stays readable whatever colour it chose. LynkOmni's own parts of the device (its settings, a lock, a
+ *  own pages (ts/src/ownhead.ts): text stays readable whatever colour it chose. LynkOmni's own parts of the device (its settings, a lock, a
  *  notice) and every payment, PIN and sign-in step never take it: those places are not in catalog/branding.v1.json themed_places. */
-import { ownHeadHtml, ownLookVars, type OwnLook } from "./ownlook.js";
+import { ownHeadHtml, ownLookVars, type OwnLook } from "./ownhead.js";
 import type { Mode } from "./branding.js";
 
 export type DlPlace = "kiosk" | "customer_display" | "queue_screen";

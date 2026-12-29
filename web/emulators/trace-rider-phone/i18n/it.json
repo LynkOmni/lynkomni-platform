@@ -45,6 +45,6 @@
   "trr_today": "Oggi",
   "trr_why_code": "Quel codice non è giusto. Tentativi rimasti: {n}",
   "trr_why_locked": "Cinque codici sbagliati. Invii prima un nuovo codice al destinatario.",
-  "trr_why_seal": "Scrivi il sigillo di ogni collo sigillato. Nessun sigillo si usa due volte."
+  "trr_why_seal": "Scriva il sigillo di ogni collo sigillato. Nessun sigillo si usa due volte."
  }
 }

@@ -10,6 +10,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | property:repairs.read | Reads only |
 | property:repairs.write | Makes changes |
 | property:webhooks | Reads only |
+| property:tracking.read | Reads only |
+| property:tracking.events | Reads only |
 
 ## What you can ask
 

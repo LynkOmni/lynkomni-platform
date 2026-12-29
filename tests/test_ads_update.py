@@ -19,7 +19,7 @@ class Register(unittest.TestCase):
             self.assertIn(p["build_section"], [str(n) for n in ORDER], p["id"])
             self.assertIn(p["owner"], ("merchant", "lynkomni"), p["id"])
             self.assertIn(p["audience"], ("customer", "staff", "public"), p["id"])
-            self.assertEqual(p["share_bps"] > 0, p["owner"] == "merchant", f"{p['id']}: a share only where the merchant owns the place")
+            self.assertEqual(p["share_bps"] > 0, p["owner"] == "merchant" and p["kind"] != "offer", f"{p['id']}: a share only where the merchant owns the place; on a brand's offer it keeps the full sale (93.6)")
             self.assertTrue(0 <= p["share_bps"] < 10000, p["id"])
         for r in REGISTER["revenue"]:
             self.assertIn(r["build_section"], [str(n) for n in ORDER], r["id"])

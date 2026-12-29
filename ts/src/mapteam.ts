@@ -10,6 +10,7 @@ import { mpArrive, mpMarks, mpIn, mpOut, mpPlan, mpTellLate, mpUnusual, mpWasThe
 import type { MpDay, MpFileKind, MpRow, MpStop, MpVan } from "./mapwork.js";
 import { mlNear } from "./mapplace.js";
 import type { MlRoads } from "./mapplace.js";
+import { MT_CELL, MT_LEAST, mtHeat, mtShown } from "./maptools.js";
 import { locDistanceM } from "./location.js";
 import { uploadHtml } from "./placeholder.js";
 import type { LocPlace } from "./location.js";
@@ -18,17 +19,15 @@ export const MT_PAGES = ["team", "areas", "day", "sales", "files", "shop", "chec
 type Page = (typeof MT_PAGES)[number]; type Tx = (k: string, v?: Record<string, string | number>) => string;
 export interface MtHost {
   more?: () => string;
-  t: Tx; esc: (s: string) => string; locale: () => string; now: () => number; money: (at: LocPlace) => string; live: LiveMap; city: () => MlRoads; km: (m: number) => string; long: (s: number) => string; clock: (p: LocPlace, t: number) => string;
+  t: Tx; esc: (s: string) => string; locale: () => string; now: () => number; money: (at: LocPlace) => string; /** The same amount in the reader's own money, with its rate; empty without a rate of today. */ also?: (minor: number, currency: string) => string; live: LiveMap; city: () => MlRoads; km: (m: number) => string; long: (s: number) => string; clock: (p: LocPlace, t: number) => string;
   btn: (act: string, text: string, o?: { main?: boolean; on?: boolean; id?: string }) => string; field: (id: string, label: string, hint: string) => string; select: (id: string, label: string, list: readonly (readonly [string, string])[], value: string) => string; typed: Record<string, string>; warn: () => string; show: (pts: readonly LocPlace[]) => void; offset: (p: LocPlace) => number; view: () => { south: number; west: number; north: number; east: number; w: number; h: number }; read: (text: string) => { m: number | null; s: number | null; numbers: number[]; at: LocPlace | null; name: string };
 }
-const MT_ROLES: readonly MpRole[] = ["manager", "accountant", "staff", "driver", "viewer"], MT_KINDS: readonly MpArea["kind"][] = ["delivery", "sales", "field", "site", "no_go"], MT_MINUTES = [5, 10, 15] as const, MT_CELL = 4_000, SHOP = "Safi Shop";
+const MT_ROLES: readonly MpRole[] = ["manager", "accountant", "staff", "driver", "viewer"], MT_KINDS: readonly MpArea["kind"][] = ["delivery", "sales", "field", "site", "no_go"], MT_MINUTES = [5, 10, 15] as const, SHOP = "Safi Shop";
 
 /** A price a person typed, in whole smallest units of its currency; null when it is not a plain amount. Never a guess. */
 export function mtAmount(text: string, currency: string): number | null {
   if (!/^[A-Z]{3}$/.test(currency)) return null; const d = new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2, m = /^(\d{1,9})(?:[.,](\d+))?$/.exec(text.normalize("NFKC").trim()); if (!m || (m[2]?.length ?? 0) > d) return null; return Number(m[1]) * 10 ** d + Number((m[2] ?? "").padEnd(d, "0") || 0);
 }
-/** Squares with how many of the places are in each. Every place is counted once. */
-export function mtHeat(at: readonly LocPlace[], cell = MT_CELL): { pts: LocPlace[]; n: number }[] { const g = new Map<string, { a: number; b: number; n: number }>(); for (const p of at) { const a = Math.floor(p[0] / cell), b = Math.floor(p[1] / cell), k = `${a},${b}`, x = g.get(k); if (x) x.n++; else g.set(k, { a, b, n: 1 }); } return [...g.values()].map((x) => ({ n: x.n, pts: [[x.a * cell, x.b * cell], [x.a * cell, (x.b + 1) * cell], [(x.a + 1) * cell, (x.b + 1) * cell], [(x.a + 1) * cell, x.b * cell]] })); }
 /** The outline of what can be reached: in each of 24 directions the farthest crossing that was reached. */
 export function mtOutline(from: LocPlace, reached: readonly LocPlace[]): LocPlace[] { const far = new Map<number, { p: LocPlace; m: number }>(); for (const p of reached) { const m = locDistanceM(from, p); if (m < 20) continue; const k = Math.floor(mpBearing(from, p) / 15), x = far.get(k); if (!x || m > x.m) far.set(k, { p, m }); } return [...far.entries()].sort((a, b) => a[0] - b[0]).map((x) => x[1].p); }
 
@@ -58,7 +57,7 @@ export class MapTeam {
   }
   private shopHtml(): string { return `<p class="mp-sub">${this.X("mp_k_shop_s")}</p>${this.h.live.places.map((p) => `<div class="mp-line"><span><b>${this.h.esc(p.name)}</b><small>${this.X(p.public ? "mp_v_shown" : "mp_v_hidden")}</small></span>${this.h.btn(`w-public:${p.id}`, this.h.t(p.public ? "mp_v_hide" : "mp_v_show"))}</div>`).join("")}<div class="mp-row">${this.h.btn("w-page:visit", this.h.t("mp_k_visit"), { main: true })}</div>`; }
   /** The answer at a customer's door. */
-  door_at(p: LocPlace): void { const d = this.h.live.deliverTo(p, this.h.money(p)); this.asked_at = p; this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) : this.h.t(d.why === "no_go" || this.page === "visit" ? "mp_k_kind_no_go" : "mp_k_outside"); }
+  door_at(p: LocPlace): void { const d = this.h.live.deliverTo(p, this.h.money(p)); this.asked_at = p; this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) + (this.h.also?.(d.minor, d.currency) ?? "") : this.h.t(d.why === "no_go" || this.page === "visit" ? "mp_k_kind_no_go" : "mp_k_outside"); }
   private asked_at: LocPlace | null = null;
   html(): string {
     if (this.page === "visit") return this.visitHtml();
@@ -101,7 +100,7 @@ export class MapTeam {
     return `<p class="mp-sub">${this.X("mp_k_day_s")}</p><label>${this.X("mp_k_vans")}</label><div class="mp-row">${[1, 2, 3].map((n) => this.h.btn(`w-vans:${n}`, this.num(n), { on: n === this.vans })).join("")}</div>${P ? `${P.days.map((d) => `<h3>${this.X("mp_k_van", { n: this.num(Number(d.van)) })}</h3><p class="mp-sub">${this.X("mp_k_day_sum", { km: this.h.km(d.m), time: T(d.back) })}</p><ol class="mp-steps" data-order="fixed" data-why="steps">${d.stops.map((s) => { const x = at(s.id); return `<li><span>${this.X("mp_k_stop", { n: this.num(Number(s.id)) })}<small>${this.X("mp_k_promised", { a: T(x.from!), b: T(x.to!) })}</small></span><b>${this.h.esc(T(s.start))}</b></li>`; }).join("")}</ol>`).join("")}${P.left_out.length ? `<h3>${this.X("mp_k_left")}</h3><p>${this.h.esc(new Intl.ListFormat(this.h.locale(), { type: "unit" }).format(P.left_out.map((x) => this.h.t("mp_k_stop", { n: this.num(Number(x)) }))))}</p>` : ""}` : ""}`;
   }
   private reached(): { shape: LocPlace[]; n: number } { const R = this.h.city(), from = mlNear(R, this.from).node, r = R.net.reach(from, "car", this.minutes * 60), at = [...r.keys()].map((n) => R.net.nodes.get(n)!.at), in_time = new Set(at.map((p) => `${p[0]},${p[1]}`)); return { shape: mtOutline(R.net.nodes.get(from)!.at, at), n: this.customers.filter((p) => in_time.has(`${p[0]},${p[1]}`)).length }; }
-  private salesHtml(): string { return `<p class="mp-sub">${this.X("mp_k_heat_s")}</p><div class="mp-row">${MT_MINUTES.map((n) => this.h.btn(`w-min:${n}`, this.h.long(n * 60), { on: n === this.minutes })).join("")}</div><p role="status"><b>${this.X("mp_k_reached", { n: this.num(this.reached().n), all: this.num(this.customers.length), time: this.h.long(this.minutes * 60) })}</b></p><p class="mp-sub">${this.X("mp_k_reach_s")}</p>`; }
+  private salesHtml(): string { return `<p class="mp-sub">${this.X("mp_heat_s", { n: MT_LEAST })}</p><div class="mp-row">${MT_MINUTES.map((n) => this.h.btn(`w-min:${n}`, this.h.long(n * 60), { on: n === this.minutes })).join("")}</div><p role="status"><b>${this.X("mp_k_reached", { n: this.num(this.reached().n), all: this.num(this.customers.length), time: this.h.long(this.minutes * 60) })}</b></p><p class="mp-sub">${this.X("mp_k_reach_s")}</p>`; }
   private filesHtml(): string {
     const R = this.report, n = this.h.live.places.length; return `${n ? `<h3>${this.X("mp_k_out")}</h3><div class="mp-row">${MAP_REG.files.out.map((k) => this.h.btn(`w-out:${k}`, k.toUpperCase())).join("")}</div>` : ""}<h3>${this.X("mp_k_in")}</h3><label class="mp-file"><span>${this.X("mp_k_choose")}</span><input type="file" id="mp-w-file" data-map-file accept=".csv,.kml,.gpx,.geojson,.json"></label>${this.doc ? uploadHtml(this.doc, 100, "queued", (x) => this.h.t(x)) : ""}<label for="mp-w-text">${this.X("mp_k_paste")}</label><textarea id="mp-w-text" class="mp-inp mp-area" data-in="map:w-text" data-draft="map:list" placeholder="name,latitude,longitude">${this.h.esc(this.h.typed["w-text"] ?? "")}</textarea><div class="mp-row">${this.h.btn("w-look", this.h.t("mp_k_look"), { main: !R })}${this.h.btn("w-sample", this.h.t("mp_k_sample"))}</div>${R ? `<p><b>${this.X("mp_k_found", { n: this.num(R.rows.length), bad: this.num(R.bad.length) })}</b></p>${R.bad.slice(0, 10).map((b) => `<p class="mp-sub">${this.X(b.why === "place" ? "mp_k_row_place" : "mp_k_row_name", { n: this.num(b.row) })}</p>`).join("")}${R.rows.length ? `<div class="mp-row">${this.h.btn("w-bring", this.h.t("mp_k_bring"), { main: true })}</div>` : ""}` : ""}`;
   }
@@ -111,7 +110,7 @@ export class MapTeam {
 
   // ---- on the map
   areas(): NonNullable<MpOver["areas"]> {
-    if (this.page === "sales") { const R = this.reached(); return [...mtHeat(this.customers).flatMap((c) => Array.from({ length: Math.min(5, c.n) }, () => ({ pts: c.pts, colour: this.h.warn() }))), ...(R.shape.length > 2 ? [{ pts: R.shape }] : [])]; }
+    if (this.page === "sales") { const R = this.reached(); return [...mtShown(mtHeat(this.customers, MT_CELL * 2)).squares.flatMap((c) => Array.from({ length: c.dark }, () => ({ pts: c.pts, colour: this.h.warn() }))), ...(R.shape.length > 2 ? [{ pts: R.shape }] : [])]; }
     if (this.page === "visit" || this.page === "shop") return this.h.live.areas.filter((a) => a.kind === "delivery").map((a) => ({ pts: a.points })); if (this.page !== "areas") return []; return [...this.h.live.areas.map((a) => ({ pts: a.points, ...(a.kind === "no_go" ? { colour: this.h.warn() } : {}) })), ...(this.drawing && this.drawing.length > 2 ? [{ pts: this.drawing }] : [])];
   }
   lines(): Partial<MpOver> { if (this.page !== "day" || !this.days) return {}; const R = this.h.city(), depot = mlNear(R, this.known[0]!.at).node, line = (d: MpDay | undefined): LocPlace[] => { if (!d) return []; const n = [depot, ...d.stops.map((s) => this.stops.find((x) => x.id === s.id)!.at), depot], out: LocPlace[] = []; for (let i = 1; i < n.length; i++) { const r = R.net.route({ from: n[i - 1]!, to: n[i]!, mode: "truck", at: this.day0 }); if (r.ok) for (const l of r.legs) out.push(...R.net.line(l)); } return out; }, k = `${this.vans}`; if (this.drawn.k !== k) this.drawn = { k, a: line(this.days.days[0]), b: line(this.days.days[1]) }; return { ...(this.drawn.a.length ? { route: this.drawn.a } : {}), ...(this.drawn.b.length ? { trail: this.drawn.b } : {}) }; }

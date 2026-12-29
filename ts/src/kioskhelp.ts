@@ -1,18 +1,17 @@
 /** The help chat of a self-service kiosk (CHAT IDENTITY, blueprint 119; build table 119.10, section 9). LynkAssist answers first: it knows
  *  what this kiosk can do and opens it, with or without internet. A person from LynkSupport is one tap away while the kiosk is online; how
  *  the search stands, who joined, who the chat was passed to and who left all come from the cloud through heard(), never from here.
- *  A kiosk stands in public: nothing is kept for the next person, a card number or a code is hidden before it goes, and a chat nobody
- *  touches asks once, then clears. Drawn only by the shared chat part (ts/src/chatview.ts). */
+ *  A kiosk stands in public: nothing is kept for the next person, a card number or a code is hidden before it goes, and the
+ *  visit's own clock (ts/src/visitend.ts) ends it. Drawn only by the shared chat part (ts/src/chatview.ts). */
 import type { ChatRegister } from "./chat.js";
 import { prepareSend, threadHtml, type ChatLook, type ChatMsg } from "./chatview.js";
-import { noticeHtml } from "./errorbox.js";
 
 /** One thing the kiosk does, in the reader's words: `go` is the press that opens it. */
 export interface KhJob { go: string; title: string; sub: string }
 /** What the cloud says about the search for a person and the conversation (chat register, identity.finding and identity.lines). */
 export type KhNews = { finding: "looking" | "next" | "lost" } | { closed: string } | { joined: string; supervisor?: boolean } | { passed: { from: string; to: string; team: string } } | { said: string } | { left: true };
 export interface KhDoor { /** Asks for a person, with what was said to LynkAssist so nothing is asked twice. */ ask: (said: readonly string[]) => void; say: (text: string) => void; /** The person at the kiosk went away. */ leave: () => void }
-export const KH = { still_s: 60, clear_s: 80, most: 40, letters: 400 } as const;
+export const KH = { most: 40, letters: 400 } as const;
 
 /** The words of a text; writing without spaces (Chinese, Japanese, Thai) is read two letters at a time. */
 const khWords = (s: string): string[] => (s.toLocaleLowerCase().normalize("NFC").match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).filter((w) => w.length > 1)
@@ -28,9 +27,8 @@ export class KioskHelp {
   msgs: ChatMsg[] = []; draft = ""; warning: string[] = [];
   /** Who answers now, and how the search for a person stands. */
   who: "assistant" | "support" = "assistant"; state = ""; name = ""; supervisor = false; when = "";
-  still = false;
-  private n = 0; private touched: number;
-  constructor(private readonly o: { reg: ChatRegister; look: () => ChatLook; jobs: () => readonly KhJob[]; online: () => boolean; now: () => number; door: KhDoor }, readonly prefix = "kh") { this.touched = o.now(); }
+  private n = 0;
+  constructor(private readonly o: { reg: ChatRegister; look: () => ChatLook; jobs: () => readonly KhJob[]; online: () => boolean; now: () => number; door: KhDoor }, readonly prefix = "kh") {}
   private t(k: string, v: Record<string, string | number> = {}): string { return this.o.look().t(k, v); }
   private add(m: Partial<ChatMsg> & Pick<ChatMsg, "author" | "out" | "text">): void { this.msgs.push({ id: `k${++this.n}`, at: this.o.now() * 1000, state: "accepted", ...m }); if (this.msgs.length > KH.most) this.msgs.splice(1, this.msgs.length - KH.most); }
   private line(kind: string, values: Record<string, string>): void { this.add({ author: "system", out: false, text: "", line: { kind, values } }); }
@@ -38,16 +36,9 @@ export class KioskHelp {
   private choices(): NonNullable<ChatMsg["choices"]> { return this.o.jobs().slice(0, this.o.reg.tools.choices.max).map((j) => ({ id: j.go, label: j.title })); }
   private assist(text: string, choices?: ChatMsg["choices"]): void { this.add({ author: "assistant", out: false, text, ...(choices ? { choices } : {}) }); }
   /** A new visit: nothing of the last one stays. */
-  start(): void { this.clear(); this.touched = this.o.now(); this.assist(this.t("kh_hello"), this.choices()); }
+  start(): void { this.clear(); this.assist(this.t("kh_hello"), this.choices()); }
   /** The visit ends: everything typed is gone from the kiosk, and a person who was asked for is told. */
-  clear(): void { if (this.who === "support" && this.state !== "closed") this.o.door.leave(); this.msgs = []; this.draft = ""; this.warning = []; this.who = "assistant"; this.state = this.name = this.when = ""; this.supervisor = this.still = false; }
-  /** Asks once whether somebody is still there, then clears. True when the visit has ended. */
-  tick(): boolean {
-    if (!this.msgs.length) return false; const quiet = this.o.now() - this.touched;
-    if (quiet >= KH.clear_s) { this.clear(); return true; }
-    this.still = quiet >= KH.still_s; return false;
-  }
-  touch(): void { this.touched = this.o.now(); this.still = false; }
+  clear(): void { if (this.who === "support" && this.state !== "closed") this.o.door.leave(); this.msgs = []; this.draft = ""; this.warning = []; this.who = "assistant"; this.state = this.name = this.when = ""; this.supervisor = false; }
   person(): void {
     if (this.who === "support" && this.state !== "closed") return;
     if (!this.o.online()) { this.assist(this.t("kh_offline")); return; }
@@ -72,11 +63,10 @@ export class KioskHelp {
     else if ("passed" in x) { this.line("passed", x.passed); this.name = x.passed.to; this.supervisor = false; this.state = "online"; }
     else if ("said" in x) { if (this.name) this.add({ author: "support", out: false, text: x.said, from: { name: this.name, supervisor: this.supervisor } }); }
     else { if (this.name) this.line("left", { name: this.name }); this.who = "assistant"; this.state = this.name = ""; this.supervisor = false; }
-    this.touch();
   }
   /** A press inside the chat. Returns the press that opens one of the kiosk's own jobs, "home" when the person ended it, or "". */
   act(a: string): string {
-    this.touch(); const [k = "", ...rest] = a.split(":"), v = rest.join(":");
+    const [k = "", ...rest] = a.split(":"), v = rest.join(":");
     if (k === "end") { this.clear(); return "home"; }
     if (k === "send" || k === "sendmasked") this.send(k === "sendmasked");
     if (k === "edit") this.warning = [];
@@ -87,10 +77,10 @@ export class KioskHelp {
   html(): string {
     const L = this.o.look(), on = this.o.online(), support = this.who === "support", finding = support && !on && this.state !== "closed" ? "offline" : this.state;
     const values: Record<string, string> = { ...(this.name ? { name: this.name } : {}), ...(this.when ? { when: this.when } : {}) };
-    const end = `<div class="kh-foot"><p class="kh-public">${L.icon("ui-lock")}<span>${khEsc(this.t("kh_public"))}</span></p>${support && this.state !== "closed" ? "" : `<button type="button" class="ghost" data-act="${this.prefix}:person">${khEsc(this.t("ch_talk_person"))}</button>`}<button type="button" class="ghost" data-act="${this.prefix}:end">${khEsc(this.t("kh_end"))}</button></div>`;
-    return `<div class="kh" data-wait-area data-shape="chat">${this.still ? noticeHtml((k, v) => this.t(k, v), { level: "warning", text: this.t("kh_still"), fix: { label: this.t("kh_here"), act: `${this.prefix}:here` } }) : ""}${threadHtml(this.o.reg, L, { id: "kiosk", kind: "support", title: this.t("kh_title"), side: "internal", msgs: this.msgs, online: on, local: true,
+    const end = `<div class="kh-foot"><p class="kh-public">${L.icon("ui-lock")}<span>${khSafe(this.t("kh_public"))}</span></p>${support && this.state !== "closed" ? "" : `<button type="button" class="ghost" data-act="${this.prefix}:person">${khSafe(this.t("ch_talk_person"))}</button>`}<button type="button" class="ghost" data-act="${this.prefix}:end">${khSafe(this.t("kh_end"))}</button></div>`;
+    return `<div class="kh" data-wait-area data-shape="chat">${threadHtml(this.o.reg, L, { id: "kiosk", kind: "support", title: this.t("kh_title"), side: "internal", msgs: this.msgs, online: on, local: true,
       draft: this.draft, draftHint: this.t("kh_hint"), warning: this.warning, act: this.prefix, identity: support ? { who: "support", state: finding, supervisor: this.supervisor, values, ...(this.name ? { name: this.name } : {}) } : { who: "assistant" }, beforeCompose: end })}</div>`;
   }
 }
 /** Escapes text for this chat's own few words. */
-const khEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const khSafe = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

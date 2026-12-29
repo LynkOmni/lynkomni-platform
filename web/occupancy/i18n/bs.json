@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Vrijeme najveće gužve",
+  "oc_e_how": "Upišite cijeli broj ili ostavite polje prazno.",
+  "oc_e_room": "Ovo nije cijeli broj od 1 do {n}.",
+  "oc_enough": "Najveći broj u 9 od 10 dana",
+  "oc_few": "Još nema dovoljno dana. Ova stranica se sama popunjava iz prijava dolazaka i upisanih posjetilaca.",
+  "oc_hour": "Sat",
+  "oc_l_busy": "Gužva",
+  "oc_l_full": "Puno",
+  "oc_l_nearly": "Skoro puno",
+  "oc_l_over": "Iznad ograničenja",
+  "oc_l_quiet": "Mirno",
+  "oc_now": "Trenutno unutra",
+  "oc_of": "{n} od {most}",
+  "oc_open": "Ko ne prijavi odlazak, računa se najviše {h} sati.",
+  "oc_over_hours": "Sati iznad ograničenja",
+  "oc_room": "Najviše ljudi u isto vrijeme",
+  "oc_room_help": "Ostavite prazno ako nema ograničenja. Vrata nikoga ne zaustavljaju; ovdje samo vidite upozorenje.",
+  "oc_sample": "Primjeri brojki za isprobavanje stranice. Vaši se zapisi pojavljuju ovdje kad počnete koristiti uslugu.",
+  "oc_title": "Koliko je mjesto popunjeno",
+  "oc_top": "Najveći broj do sada",
+  "oc_total": "Ovdje se čuvaju samo zbirovi, nikada ko je bio unutra.",
+  "oc_week": "Uobičajena sedmica",
+  "oc_week_help": "Uobičajen broj ljudi u trenutku najveće gužve svakog sata, u posljednjih {n} sedmica. Sat ostaje prazan dok ne budu {d} takva dana."
+ }
+}

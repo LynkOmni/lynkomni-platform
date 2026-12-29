@@ -1,10 +1,8 @@
 /* LynkOmni Account (account.lynkomni.com) in a browser window and on a phone (build section 2). Every part of the frame comes
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
-import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
-import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
-import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
+import { PAGE_RETRY, PageWait, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
 import type { AddressMap, Entry, Icon, Link, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
@@ -15,9 +13,17 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, openMicrophone, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
+import { SoundHost, soundChoiceHtml } from "../../../ts/src/soundview.js";
+import { NoticeHost, healthCardHtml, muchCardHtml } from "../../../ts/src/noticecards.js";
+import { awayCardHtml, copyCardHtml, diaryCardHtml, mayCardHtml, pauseCardHtml } from "../../../ts/src/noticemore.js";
+import type { CopyState } from "../../../ts/src/noticemore.js";
+import { ComingList } from "../../../ts/src/noticekept.js";
+import { ringFor } from "../../../ts/src/soundplay.js";
+import { noticeSound } from "../../../ts/src/notice.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeValueHtml, eyeWords } from "../../../ts/src/eye.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { elAppsHtml, elClosingHtml, elCodeHtml, elYesHtml } from "../../../ts/src/elsewhereview.js";
@@ -39,7 +45,7 @@ import { applyLayout } from "../../../ts/src/turn.js";
 import type { Choice } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { arrowNav, gestures } from "../../../ts/src/gestures.js";
-import { bell, messagesList, whySheet } from "../../../ts/src/notify.js";
+import { bell, messagesList, noticeTap, whySheet } from "../../../ts/src/notify.js";
 import { newSme, sentMeHtml, smeAct } from "../../../ts/src/sentme.js";
 import type { Line, Sent } from "../../../ts/src/notify.js";
 import { MESSAGES } from "../../../ts/src/parts.generated.js";
@@ -56,6 +62,8 @@ import type { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
 import type { suSupplierHtml } from "../../../ts/src/supplierpage.js";
 import type { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
 import type { AcSupplierView } from "../../../ts/src/supacclive.js";
+import type { frSupplierHtml } from "../../../ts/src/fairpage.js";
+import type { FrSupplierView } from "../../../ts/src/fairlive.js";
 import type { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
 import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
@@ -75,7 +83,9 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { chatDigest, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
+import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import type { RianDemo } from "../../../ts/src/riandemo.js";
+import { chatDigest, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import { chatWords } from "../../../ts/src/chatlinks.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
@@ -86,6 +96,8 @@ import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
 import type { acSample, LearnView } from "../../../ts/src/academylearn.js";
 import type { MyWallet, wlSample } from "../../../ts/src/mywallet.js";
 import type { MyNames } from "../../../ts/src/mynames.js";
+import { ckParseAmount } from "../../../ts/src/checkout.js";
+import type { PeopleView } from "../../../ts/src/peopleview.js";
 import type { MyCards, kdSample } from "../../../ts/src/mycards.js";
 import type { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { WALLET } from "../../../ts/src/wallet.generated.js";
@@ -183,7 +195,7 @@ const S = {
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
   nset: { off: [] as string[], muted: [] as string[], paused: false, dnd: false, summary: false, lock: "neutral" as "neutral" | "full" | "none", deputy: null as null | number, tested: false, health: false, reminders: [] as { id: string; at: number }[] },
-  learn: "", pcThread: "", pcDraft: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
+  learn: "", pcThread: "", ppThread: "", pcDraft: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
   lines: [] as Line[], sent: [] as Sent[], bellFilter: "all", lastOpened: 0, whyNid: "",
   history: [] as { id: string; action: string; ran: boolean; why: string; at: number; undone: boolean; was?: string }[], pendingAssist: null as null | string, assistFresh: false, ask: "",
 };
@@ -378,7 +390,7 @@ function arrived(page: Page): void {
 }
 function crumbs(): string {
   if (!signedIn()) return "";
-  if (S.screen === "messages" && S.pcThread) return "";   // an open chat has its own way back to all chats
+  if (S.screen === "messages" && (S.pcThread || S.ppThread)) return "";   // an open chat has its own way back to all chats
   if (S.size === "phone") { const back = wayBackHtml(wayLook(), wayBackTo(TRAIL)); if (back) return back; }   // no browser bar here: the arrow says where it goes
   let steps: string[] = []; try { steps = trail("account.lynkomni.com", screenPath()); } catch { return ""; }
   const label = (p: string) => (p === "/" ? t("page_overview") : t(`page_${PAGES.find((x) => pagePath(x) === p) ?? "overview"}`));
@@ -407,7 +419,6 @@ function notificationSettings(): string {
   const sw = (act: string, on: boolean, label: string, locked = false) => `<label class="switch"><input type="checkbox" data-act="toggle:${act}"${on ? " checked" : ""}${locked ? ' disabled data-why="shown"' : ""}><span>${esc(label)}</span></label>`;
   const chans: Sent["channel"][] = ["push", "email", "text", "bell"];
   const grid = AREAS.map((a) => { const locked = a === "security" || a === "safety"; return kv(`${esc(t(`ntf_area_${a}`))}${locked ? `<span class="sub">${esc(t("nset_locked"))}</span>` : ""}`, `<span class="wrapline">${chans.map((c) => sw(`grid:${a}:${c}`, locked || !S.nset.off.includes(`${a}:${c}`), t(`msg_ch_${c}`), locked)).join("")}</span>`); });
-  const biz = [["b1", t("shop_name")], ["b2", t("client_pharmacy")]].map(([id, name]) => kv(esc(name ?? ""), sw(`biz:${id}`, !!id && S.nset.muted.includes(id), t("nset_mute"))));
   const lockChoice = (["neutral", "full", "none"] as const).map((m) => `<button type="button" class="chipbtn${S.nset.lock === m ? " on" : ""}" aria-pressed="${S.nset.lock === m}" data-act="nset:lock:${m}">${esc(t(`nset_lock_${m}`))}</button>`).join("");
   const deputy = S.nset.deputy ? `${ok(t("nset_deputy_on", { name: t("role_manager"), when: dateOf(S.nset.deputy) }))}<div class="actions"><button class="secondary" data-act="nset:enddeputy">${esc(t("nset_end"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="nset:deputy">${esc(t("nset_deputy_set"))}</button></div>`;
   const reminders = S.nset.reminders.length ? rows(S.nset.reminders.map((r) => kv(esc(t("remind_sample")), esc(whenOf(r.at)), `<button class="secondary" data-act="nset:snooze:${r.id}">${esc(t("ntf_act_snooze"))}</button><button class="secondary" data-act="nset:done:${r.id}">${esc(t("ntf_act_done"))}</button>`))) : "";
@@ -417,16 +428,28 @@ function notificationSettings(): string {
   pmLoad();
   return `${pageTitle("notifications")}<div class="cards">
     <div class="card wide"><ul class="pm-list" role="list">${accessRowHtml(t, "notifications", PM_STATES["notifications"] ?? "ask")}</ul></div>
+    <div class="card">${awayCardHtml(shownLines(), S.lastOpened, t, { time: (ms) => clock(ms), num: (n) => new Intl.NumberFormat(S.lang).format(n) })}</div>
+    <div class="card">${healthCardHtml(NOTE_HOST, t, { lang: S.lang })}</div>
+    <div class="card">${muchCardHtml(NOTE_HOST, t, S.lines, S.lang)}</div>
     <div class="card wide"><h2>${esc(t("nset_grid"))}</h2>${rows(grid)}<p class="muted">${esc(t("security_always"))}</p></div>
-    <div class="card"><h2>${esc(t("your_businesses"))}</h2>${rows(biz)}</div>
+    <div class="card">${mayCardHtml([["b1", t("shop_name")], ["b2", t("client_pharmacy")]].map(([id, name]) => ({ id: id ?? "", name: name ?? "", offers: !S.nset.muted.includes(id ?? "") })), t, "toggle:biz")}</div>
     <div class="card"><h2>${esc(t("quiet_hours"))}</h2>${rows([sw("pause", S.nset.paused, t("nset_pause")), sw("dnd", S.nset.dnd, t("nset_dnd")), sw("summary", S.nset.summary, t("nset_summary"))])}${S.nset.paused ? `<p class="muted">${esc(t("nset_paused"))}</p>` : ""}<p class="muted">${esc(t("quiet_hours_line", { start: clock(Date.UTC(2026, 0, 1, 22)), end: clock(Date.UTC(2026, 0, 1, 7)) }))}</p></div>
     ${sounds}
+    <div class="card wide">${soundChoiceHtml(SOUND_HOST, t, icon, S.lang)}</div>
     <div class="card"><h2>${esc(t("nset_lock"))}</h2><div class="nfilters" role="group" aria-label="${esc(t("nset_lock"))}">${lockChoice}</div></div>
+    <div class="card">${diaryCardHtml(S.lines.slice().reverse().map((l) => ({ title: t(l.title), group: noticeSound(l.kind), at: l.at })), t, { time: (ms) => clock(ms), group: (g) => t(SOUND_GROUP[g] ?? "sy_g_other") })}</div>
+    <div class="card">${copyCardHtml("Ama", MORE.copy, t)}</div>
+    <div class="card">${pauseCardHtml([{ id: "r1", title: t("remind_sample"), stopped: MORE.stopped.includes("r1") }], t)}</div>
     <div class="card"><h2>${esc(t("nset_deputy"))}</h2><p class="muted">${esc(t("nset_deputy_body"))}</p>${deputy}</div>
-    <div class="card"><h2>${esc(t("nset_test"))}</h2><div class="actions"><button class="secondary" data-act="nset:test">${esc(t("nset_test"))}</button><button class="secondary" data-act="nset:health">${esc(t("nset_health"))}</button></div>${S.nset.tested ? ok(t("nset_test_sent")) : ""}${S.nset.health ? ok(t("nset_health_ok")) : ""}</div>
-    <div class="card"><h2>${esc(t("nset_remind"))}</h2>${reminders}<div class="actions"><button class="secondary" data-act="nset:remind">${icon("ui-plus")}<span>${esc(t("nset_remind_add"))}</span></button></div></div>
+    <div class="card"><h2>${esc(t("nset_remind"))}</h2>${reminders}<div class="actions"><button class="secondary" data-act="nset:remind">${icon("ui-plus")}<span>${esc(t("nset_remind_add"))}</span></button></div>${S.nset.reminders.length ? `<p class="muted">${esc(t("nx_o_kept"))}</p>` : ""}</div>
   </div>`;
 }
+/** LynkAssist's chat (ts/src/rianview.ts) for a person, from the page's later part; its models are a sample here, its ready answers are the real ones. */
+const RO: RianDemo = madeLater<RianDemo>((): RianDemo => new (late<typeof RianDemo>("RianDemo"))({ t, icon, picture: (place) => chatPictureHtml(CHAT, "assistant", place), day: new Date(T_NOW() * 1000).toISOString().slice(0, 10),
+  number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang,
+  country: () => S.country, online: () => S.link !== "offline", redraw: () => roDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledge(), role: "person", plan: "free", trade: () => "person", canRead: ["message"] }));
+function roDraw(): void { const f = document.activeElement as HTMLTextAreaElement | null, id = f?.id ?? "", at = f && "selectionStart" in f ? f.selectionStart : null; draw(); if (!id.startsWith("rn-")) return; const n = document.getElementById(id) as HTMLTextAreaElement | null; n?.focus({ preventScroll: true }); if (n && at !== null) n.setSelectionRange(at, at); }
+const roHtml = (): string => { if (lateReady()) return RO.html(); whenLate(() => { if (S.screen === "assist") draw(); }); return skeletonHtml("list", t("loading")); };
 const ASSIST_DEMO: Record<string, string> = { change_language: "ah_demo_lang", lock_everything: "lock_title" };
 function assistPage(): string {
   const now = Date.now();
@@ -435,7 +458,7 @@ function assistPage(): string {
   const last = S.history[0];
   const rec = last && last.ran && !pend ? receipt({ what: t(ASSIST_DEMO[last.action] ?? last.action), undoable: last.action === "change_language" && !last.undone, secondsLeft: Math.max(0, 30 - Math.round((now - last.at) / 1000)) }, t, icon) : "";
   const list = S.history.length ? rows(S.history.map((h) => kv(esc(t(ASSIST_DEMO[h.action] ?? h.action)), esc(whenOf(h.at / 1000)), h.undone ? off(t("undone")) : h.ran ? ok(t("done")) : off(t(h.why))))) : `<p class="muted">${esc(t("ah_empty"))}</p>`;
-  return `${pageTitle("assist")}<div class="cards"><div class="card wide">${card}${rec}</div><div class="card wide"><h2>${esc(t("ah_title"))}</h2>${list}<p class="suggested">${esc(t("suggested_by_assist"))}</p></div></div>`;
+  return `${pageTitle("assist")}${roHtml()}<div class="cards"><div class="card wide">${card}${rec}</div><div class="card wide"><h2>${esc(t("ah_title"))}</h2>${list}<p class="suggested">${esc(t("suggested_by_assist"))}</p></div></div>`;
 }
 function cardsByGroup(): string {
   if (S.realUser) return `<div class="card">${comingSoon("LynkVCard", t, statePic("coming_soon"), S.notified.has("LynkVCard"))}</div>`;
@@ -556,6 +579,10 @@ const OWN_LOOK: OwnLook = { t, icon: (id) => icon(id), lang: () => (isTest() ? "
 const MPIC: MyPicture = madeLater((): MyPicture => { late<typeof setBrandPlaceholders>("setBrandPlaceholders")({ person: DATA.icons["ui-user"] ?? "", business: "", cover: "", edit: DATA.icons["ui-edit"] ?? "" }); return new (late<typeof MyPicture>("MyPicture"))(OWN_LOOK, () => MNS.display()); });
 const IDH: IdeasHost = madeLater((): IdeasHost => late<typeof ownSample>("ownSample")(new (late<typeof IdeasHost>("IdeasHost"))("me", () => ({ service: "lynkomni", language: isTest() ? "en" : S.lang, country: S.country }), (k) => EN[k] ?? k, T_NOW() * 1000), (k) => EN[k] ?? "", T_NOW()));
 const MIDEAS: MyIdeas = madeLater((): MyIdeas => new (late<typeof MyIdeas>("MyIdeas"))(OWN_LOOK, IDH, late<typeof ownServices>("ownServices"))), LEAVE: Leaving = madeLater((): Leaving => new (late<typeof Leaving>("Leaving"))(OWN_LOOK, IDH));
+// LynkChat for people (CHAT step 2): friends, family and groups on Messages; a practice version until its gates are done
+const PP_NAMES: Readonly<Record<string, string>> = { "aline.m": "Aline", "ben.k": "Ben", "mum.w": "Marie", "sam.o": "Sam" };
+const ppDec = (cur: string): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
+const PPL: PeopleView = madeLater((): PeopleView => new (late<typeof PeopleView>("PeopleView"))({ money: (n, cur) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(n / 10 ** ppDec(cur)); } catch { return `${cur} ${n}`; } }, parse: (x) => ckParseAmount(x, mrDec()), phone: { id: "ppPhone", html: (label) => phoneFieldHtml(wyFieldCtx(), { id: "ppPhone", label, country: S.country, digits: WY_FIELDS["ppPhone"] ?? "" }), value: () => WY_FIELDS["ppPhone"] ?? "" }, currency: () => pack().currency, unit: () => 10 ** mrDec(), names: (x) => { try { return new Intl.ListFormat(locale(), { type: "unit", style: "short" }).format(x); } catch { return x.join(", "); } }, day: (d) => dateOf(Date.parse(`${d}T12:00:00Z`) / 1000), ...pcLook(), t: (k, v) => t(k, v), prefix: "pp:", me: () => S.signUp.username || "grace.k", online: pcOnline, now: () => Math.floor(Date.now() / 60_000), again: () => { S.ppThread = PPL.open; draw(); if (PPL.jump) { PPL.jump = false; document.querySelector(".pp .ch-msgs")?.scrollIntoView({ block: "center" }); } }, name: (u) => PP_NAMES[u] ?? (u === (S.signUp.username || "grace.k") ? t("person_name") : `@${u}`) }));
 const MNS: MyNames = madeLater((): MyNames => new (late<typeof MyNames>("MyNames"))({ t, icon: (id) => icon(id), lang: () => (isTest() ? "en" : S.lang), prefix: "mn:", online: () => S.link !== "offline", now: () => T_NOW(), chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
   later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "names") draw(); }, 1500); } },
   { history: [["Grace U.", T_NOW() - 200 * DAY], ["Grace K.", T_NOW() - 5 * DAY]], latin: "", username: "grace.k", legal: "Grace Uwase Kamana", signedUp: T_NOW() - 200 * DAY, checked: true, mark: false, asked: null, partner: true,
@@ -828,20 +855,20 @@ function page(): string {
     case "checks": return `${pageTitle("checks")}${myChecksHtml(MCK, mcLook())}`;
     case "votes": return `${pageTitle("votes")}${mvPage()}`;
     case "learning": S.learn = LV.place(); return `${pageTitle("learning")}<p class="note">${esc(t("ac_mine"))}</p>${LV.html()}`;
-    case "shopping": if (S.pay.trip && (S.pay.step === "review" || S.pay.step === "failed")) { MW.answered(false); S.pay.trip = ""; } return `${pageTitle("shopping")}${MW.shoppingHtml()}`;   // back from paying: the bag as it was
-    case "cards": return `${pageTitle("cards")}${S.realUser ? `<div class="cards">${cardsByGroup()}</div>` : MCD.html()}`;
-    case "names": MNS.d.partner = !S.realUser; return `${pageTitle("names")}${MNS.html()}`;
     case "documents": return `${pageTitle("documents")}<p class="muted xp-sample">${esc(t("ds_sample"))}</p>${MDS.html()}`;
     case "work": return `${pageTitle("work")}<p class="muted xp-sample">${esc(t("mw_sample"))}</p>${MWK.html()}<div class="actions"><button class="secondary" data-act="go:payslips">${esc(t("page_payslips"))}</button><button class="secondary" data-act="go:expenses">${esc(t("page_expenses"))}</button><button class="secondary" data-act="go:learning">${esc(t("page_learning"))}</button></div>`;
     case "essential": return `${pageTitle("essential")}<p class="muted xp-sample">${esc(t("es_sample"))}</p>${esView().html()}`;
     case "bets": return `${pageTitle("bets")}${bfView().html()}`;
     case "device": return `${pageTitle("device")}<p class="muted xp-sample">${esc(t("dv_sample"))}</p>${MDV.html()}`;
     case "expenses": return `${pageTitle("expenses")}<p class="muted xp-sample">${esc(t("xp_sample_on"))}</p>${XP.html()}`;   // sent to the person's manager; the answers come from their business
-    case "ideas": return `${pageTitle("ideas")}${MIDEAS.html()}`;
     case "passes": return `${pageTitle("passes")}${passWalletHtml(PASSES, psLook())}`;
     case "showpass": return PASSES.ask ? authMark() + passAskHtml(PASSES, psLook()) : "";
     case "authorize": return authMark() + elYesHtml(wyLook(), elAsk(), EL.pick);
     case "code": return `${authMark()}${EL.bad ? noticeHtml(t, { level: "error", text: t(EL.bad), field: "wyElCode", how: t("fd_type_again") }) : ""}${elCodeHtml(wyLook(), { typed: EL.typed, ask: EL.found ? { app: EL_TV.name, screen: EL_TV.screen, purpose: "So your films carry on where you stopped.", numbers: EL_TV.numbers, facts: [{ fact: "name", needed: true, value: t("person_name") }] } : null, sample: { code: EL_TV.code, number: EL_TV.number, screen: EL_TV.screen } })}`;
+    case "shopping": if (S.pay.trip && (S.pay.step === "review" || S.pay.step === "failed")) { MW.answered(false); S.pay.trip = ""; } return `${pageTitle("shopping")}${MW.shoppingHtml()}`;   // back from paying: the bag as it was
+    case "cards": return `${pageTitle("cards")}${S.realUser ? `<div class="cards">${cardsByGroup()}</div>` : MCD.html()}`;
+    case "names": MNS.d.partner = !S.realUser; return `${pageTitle("names")}${MNS.html()}`;
+    case "ideas": return `${pageTitle("ideas")}${MIDEAS.html()}`;
     case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
@@ -901,7 +928,8 @@ function page(): string {
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${elClosingHtml(wyLook(), elApps())}${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>${LEAVE.html()}` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
-    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>${sentMe()}`}`;
+    case "messages": if (S.ppThread && lateReady()) { PPL.open = S.ppThread; return `${pageTitle("messages")}${PPL.html()}`; } if (lateReady()) PPL.open = "";
+      return `${pageTitle("messages")}${pcPage()}${S.pcThread || !lateReady() ? "" : PPL.html()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>${sentMe()}`}`;
     case "assist": return assistPage();
     case "support": {
       const desk = (side: "internal" | "external") => t(side === "external" ? "support_seller" : "support_workspace");
@@ -950,11 +978,11 @@ function page(): string {
         return `${pageTitle("attendance")}<div class="card"><p class="muted">${esc(t("att_intro"))}</p>${rows([kv(esc(t("att_org")), esc(t("att_sample_org"))), kv(esc(t("att_pin")), "••••••")])}${step}</div>`;
       }
       const sample = idcn("NIN 1985 0412 3301") ?? "";
-      const hidden = (what: "pin" | "idcn", value: string): string => S.attShow === what ? `<span class="deeplink" dir="ltr">${esc(value)}</span>` : "••••••";
+      const hidden = (what: "pin" | "idcn", value: string): string => eyeValueHtml({ id: `att-${what}`, value, on: S.attShow === what, act: `att:show:${what}`, words: eyeWords(t, t(`att_${what}`)) });
       const req = S.attRequest ? `${wait(t(S.attRequest.kind === "dispute" ? "att_dispute_sent" : "att_delete_sent", { date: new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: pack().tz }).format((S.attRequest.at + 30 * 86400) * 1000) }))}<p class="muted">${esc(t("att_reminders"))}</p>`
         : `<div class="actions"><button class="secondary" data-act="att:req:delete_my_details">${esc(t("att_delete"))}</button><button class="secondary" data-act="att:req:dispute">${esc(t("att_dispute"))}</button></div>`;
       return `${pageTitle("attendance")}<div class="cards">
-        <div class="card"><h2>${esc(t("att_sample_org"))}</h2>${rows([kv(esc(t("att_set")), esc(t("att_set_face_idcn"))), kv(esc(t("att_pin")), hidden("pin", "482915"), `<button class="secondary" data-act="att:show:pin">${esc(t("att_show"))}</button>`), kv(esc(t("att_idcn")), hidden("idcn", sample), `<button class="secondary" data-act="att:show:idcn">${esc(t("att_show"))}</button>`)])}<p class="muted">${esc(t("att_keep_private"))}</p></div>
+        <div class="card"><h2>${esc(t("att_sample_org"))}</h2>${rows([kv(esc(t("att_set")), esc(t("att_set_face_idcn"))), kv(esc(t("att_pin")), hidden("pin", "482915")), kv(esc(t("att_idcn")), hidden("idcn", sample))])}<p class="muted">${esc(t("att_keep_private"))}</p></div>
         <div class="card"><h2>${esc(t("att_records"))}</h2>${rows([kv(esc(t("att_today")), esc(t("att_in_at", { time: "07:58" }))), kv(esc(t("att_yesterday")), esc(t("att_in_out", { a: "07:55", b: "17:04", h: n(9), m: n(9) })))])}<div class="actions"><button class="secondary" data-act="att:proof">${icon("ui-doc")}<span>${esc(t("att_proof"))}</span></button></div><label class="switch"><input type="checkbox" data-act="toggle:wty"${S.wasThisYou ? " checked" : ""}><span>${esc(t("att_was_this_you"))}</span></label></div>
         <div class="card wide"><h2>${esc(t("att_your_details"))}</h2><p class="muted">${esc(t("att_only_manager_edits"))}</p>${req}</div></div>`;
     }
@@ -981,7 +1009,7 @@ function page(): string {
     case "buyers": { const SU_S = late<typeof SU_SAMPLE>("SU_SAMPLE");   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
-      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${late<typeof suSupplierHtml>("suSupplierHtml")(SU_S.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof skSupplierHtml>("skSupplierHtml")(SU_S.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, SU_S.view.currency, S.suAcct)}</div></div>`;
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${late<typeof suSupplierHtml>("suSupplierHtml")(SU_S.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof frSupplierHtml>("frSupplierHtml")(SU_S.fair as unknown as FrSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof skSupplierHtml>("skSupplierHtml")(SU_S.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, SU_S.view.currency, S.suAcct)}</div></div>`;
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
@@ -1034,6 +1062,11 @@ const WAIT = new PageWait(), FIRST = { on: false };
 const DRAWN = new Map<string, string>();
 const drawnOnce = (id: string, v: string, put: (el: HTMLElement) => void): void => { if (DRAWN.get(id) === v) return; const el = document.getElementById(id); if (!el) return; put(el); DRAWN.set(id, v); };
 const textOnce = (id: string, v: string): void => drawnOnce(id, v, (el) => { el.textContent = v; });
+/** Draws the page while somebody types: the box they are in keeps the focus and the caret. */
+function drawTyping(el: HTMLInputElement): void {
+  const a = el.selectionStart, z = el.selectionEnd; draw(); const again = el.id ? document.getElementById(el.id) as HTMLInputElement | null : null;
+  if (again && again !== el && again.tagName !== "SELECT") { again.focus({ preventScroll: true }); try { again.setSelectionRange(a, z); } catch { /* this kind of box keeps no caret */ } }
+}
 function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   /* nobody asks any more: back to the passes */ const dh = anyDeviceHtml(t); drawnOnce("cDevice", dh, (el) => { el.innerHTML = dh; });   /* how this device is used (owner, 2026-11-26) */
   if (lastOverlay === "bell" && S.overlay !== "bell" && S.overlay !== "why") S.lastOpened = Date.now();   // New becomes Earlier once the bell was seen
   if (S.overlay === "bell") S.lines.forEach((l) => { l.seen = true; });
@@ -1058,7 +1091,8 @@ function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
-  if (drawnAt !== screenPath()) { if (scrolled) { const m = document.getElementById("main"); if (m) m.scrollTop = 0; scrolled = false; } drawnAt = screenPath(); }   // another page starts at its top; Back puts the kept scroll back after this
+  const drawnNow = `${screenPath()}|${S.pcThread}|${S.ppThread}`;
+  if (drawnAt !== drawnNow) { if (scrolled) { const m = document.getElementById("main"); if (m) m.scrollTop = 0; scrolled = false; } drawnAt = drawnNow; }   // another page or chat starts at its top; Back puts the kept scroll back after this
   const dc = `device ${S.size}${turned() ? " side" : ""}`; if ($("#device").className !== dc) $("#device").className = dc;
   if (S.testSize !== "auto") applyLayout(d, layout);
   if ($("#tab").className !== `tab ${S.theme}`) $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
@@ -1083,6 +1117,15 @@ function pmLoad(): void {
 }
 const PM_GATE = new AccessGate({ root: () => document.getElementById("device"),   // the whole device, so the card stays in view however far the page is scrolled
   t: () => t, device: "own", screen: () => null, icon: (id) => DATA.icons[id] ?? "" });
+/** Choose your sounds (NOTICE): the person's own sound for each group, chosen and edited on this device. */
+const SOUND_HOST = new SoundHost({ redraw: () => { if (S.screen === "notifications") draw(); }, mic: async () => ((await PM_GATE.need("microphone")) === "use" ? openMicrophone() : null) });
+/** What is coming is kept on this device and rings here without internet (ts/src/noticekept.ts). */
+const COMING = new ComingList({ due: (d) => { for (const c of [...d.ring, ...d.bell]) tell(c.kind, "remind_sample"); if (d.ring.length) ringFor("reminders", () => undefined, { kind: "personal_reminder" }); if (S.screen === "notifications") draw(); } });
+const MORE = { copy: "" as CopyState, stopped: [] as string[] };
+const SOUND_GROUP: Record<string, string> = { danger: "sy_g_danger", security: "sy_g_security", messages: "sy_g_messages", orders: "sy_g_orders", money: "sy_g_money", work: "sy_g_work", reminders: "sy_g_reminders", other: "sy_g_other" };
+/** NOTICE: whether notifications reach this device, how much may reach the person and when it is quiet (kept on this device). */
+const NOTE_HOST = new NoticeHost({ redraw: () => { if (S.screen === "notifications") draw(); }, mayAsk: async () => (await PM_GATE.need("notifications")) === "use",
+  reg: async () => (typeof navigator !== "undefined" && "serviceWorker" in navigator ? ((await navigator.serviceWorker.getRegistration()) ?? null) as never : null) });
 async function pmAsk(kind: Access): Promise<void> {
   const d = await PM_GATE.need(kind);
   PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
@@ -1103,9 +1146,14 @@ const stepAction = (then: string): string => then.startsWith("lock:start") ? "si
   : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : then.startsWith("kd:") ? "card_rules_loosen" : "close_account";
 const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok", "sheet"); S.overlay = "stepup"; draw(); };
 function act(a: string): void {
+  if (SOUND_HOST.act(plain(a))) return;                          // Choose your sounds
+  if (a === "nm:copy:ask" || a === "nm:copy:end") { MORE.copy = a.endsWith("ask") ? "asked" : ""; record("NotificationChoiceChanged", "server", { copy: MORE.copy || "ended" }); draw(); return; }
+  if (a.startsWith("nm:pause:")) { const id = plain(a.slice(9)); MORE.stopped = MORE.stopped.includes(id) ? MORE.stopped.filter((x) => x !== id) : [...MORE.stopped, id]; record("NotificationChoiceChanged", "server", { records_stopped: MORE.stopped.length }); draw(); return; }
+  if (NOTE_HOST.act(plain(a), t)) return;                         // whether notifications arrive, how much and when
   if (namesAct(plain(a), "nmc", "person")) { draw(); return; }   // the person's own choice of how names show, on every device
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
   const nf = namesFocusOf(plain(a));                              // Names A to Z and "Which one do I need?" from search and help
+  if (a.startsWith("rn:")) { if (lateReady() && RO.act(a)) draw(); return; }   // LynkAssist's chat
   if (nf !== null) { S.namesFocus = nf; S.overlay = "names"; draw(); focusName(document, nf); return; }
   SME.from = WY_FIELDS["smeFrom"] ?? "";
   if (smeAct(SME, plain(a))) { if (a === "sme:again") delete WY_FIELDS["smeFrom"]; draw(); return; }
@@ -1158,7 +1206,7 @@ function act(a: string): void {
     }
     case "way": {   // the Back arrow that names where it goes, and Recent (NAVIGATION UPDATE 102.10)
       if (v === "back") { TRAIL?.back(); return; }
-      const to = PAGES.find((x) => pagePath(x) === v.slice(3)); if (to) { S.screen = to; S.pcThread = ""; S.overlay = null; draw(); } return;
+      const to = PAGES.find((x) => pagePath(x) === v.slice(3)); if (to) { S.screen = to; S.pcThread = ""; S.ppThread = ""; S.overlay = null; draw(); } return;
     }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
     case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
@@ -1186,6 +1234,7 @@ function act(a: string): void {
     case "oi": MIDEAS.act(`oi:${v}`); draw(); return;
     case "ol": LEAVE.act(`ol:${v}`); draw(); return;
     case "fk": IDH.act(`fk:${v}`, T_NOW() * 1000); draw(); return;
+    case "pp": PPL.act(`pp:${v}`); S.ppThread = PPL.open; draw(); return;   // friends and family
     case "mn": MNS.act(`mn:${v}`); draw(); return;   // your names
     case "kd": MCD.act(`kd:${v}`); if (S.overlay !== "stepup") draw(); return;   // my cards
     case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
@@ -1219,7 +1268,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "pc": pcAct(v); return;
-    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
+    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; S.ppThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
     case "place": { const p = v.replace(/^page-/, ""); if (v.startsWith("page-")) S.screen = pick(SCREENS, p, S.screen); S.overlay = null; draw(); return; }
     case "lang": S.lang = pick(Object.keys(PACKS), v, S.lang); $<HTMLSelectElement>("#cLang").value = S.lang; S.overlay = null; draw(); return;
     case "view": S.override = v === "auto" ? null : (VIEWS as readonly string[]).includes(v) ? v : null; S.overlay = null; draw(); record("InterfaceChosen", "device", { interface: S.choice?.interface, rule: S.choice?.rule }); return;
@@ -1343,6 +1392,7 @@ function act(a: string): void {
     }
     case "leave": draw(); return;                                                                    // the last owner cannot leave (note on the page)
     case "ntf": {
+      if (noticeTap(`ntf:${v}`)) { draw(); return; }
       const [what = "", nid = "", extra = ""] = v.split(":");
       const l = S.lines.find((x) => x.nid === nid);
       if (what === "filter") { S.bellFilter = nid; draw(); return; }
@@ -1385,9 +1435,9 @@ function act(a: string): void {
       if (what === "enddeputy") { S.nset.deputy = null; record("DeputyEnded", "server", {}); }
       if (what === "test") { S.nset.tested = true; record("NotificationTestSent", "server", { channels: ["push", "email", "text", "bell"] }); }
       if (what === "health") S.nset.health = true;
-      if (what === "remind") { const id = `r${S.nset.reminders.length + 1}`; S.nset.reminders.push({ id, at: now + DAY }); record("ReminderSet", "device", { reminder: id, due_at: now + DAY }); tell("personal_reminder", "remind_sample"); }
-      if (what === "snooze") { const r = S.nset.reminders.find((y) => y.id === x); if (r) { r.at += 3600; record("ReminderSet", "device", { reminder: x, due_at: r.at, snoozed: true }); } }
-      if (what === "done") { S.nset.reminders = S.nset.reminders.filter((y) => y.id !== x); record("ReminderCleared", "device", { reminder: x }); }
+      if (what === "remind") { const id = `r${S.nset.reminders.length + 1}`; S.nset.reminders.push({ id, at: now + DAY }); COMING.add({ id, kind: "personal_reminder", record: id, at: now + DAY }); record("ReminderSet", "device", { reminder: id, due_at: now + DAY }); tell("personal_reminder", "remind_sample"); }
+      if (what === "snooze") { const r = S.nset.reminders.find((y) => y.id === x); if (r) { r.at += 3600; COMING.add({ id: r.id, kind: "personal_reminder", record: r.id, at: r.at }); record("ReminderSet", "device", { reminder: x, due_at: r.at, snoozed: true }); } }
+      if (what === "done") { S.nset.reminders = S.nset.reminders.filter((y) => y.id !== x); COMING.remove(x); record("ReminderCleared", "device", { reminder: x }); }
       draw(); return;
     }
     case "assistc": {
@@ -1451,12 +1501,15 @@ function init(): void {
     act(el.dataset["act"]!);
   });
   $("#display").addEventListener("input", (e) => {
+    if (SOUND_HOST.input(e.target as HTMLInputElement, false)) return;
     const el = e.target as HTMLInputElement;
     if (el.dataset["filter"] === "regions") { const list = $("#regionList"); if (list) filterRegions(list, el.value); return; }
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
+    if (el.dataset["in"]?.startsWith("rn:")) { if (lateReady() && RO.input(el.dataset["in"], el.value)) roDraw(); return; }
     if (el.dataset["in"] === "el:code") { EL.typed = el.value; return; }
-    if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
+    if (el.dataset["in"] === "chat") { if (S.ppThread) PPL.input("chat", el.value); else S.pcDraft = el.value; return; }
+    if (el.dataset["in"]?.startsWith("pp:")) { if (PPL.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
     if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
@@ -1466,26 +1519,28 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("op:")) { MPIC.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("fk:")) { IDH.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mn:")) { MNS.input(el.dataset["in"], el.value); return; }
-    if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) draw(); return; }
+    if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) drawTyping(el); return; }
     if (el.dataset["in"]?.startsWith("wl:")) { MW.input(el.dataset["in"], el.value); return; }
-    if (el.dataset["in"]?.startsWith("ad:")) { if (MAD.input(el.dataset["in"], el.value)) draw(); return; }
-    if (el.dataset["in"] === "rp:q") { RPV.input("rp:q", el.value); draw(); return; }
+    if (el.dataset["in"]?.startsWith("ad:")) { if (MAD.input(el.dataset["in"], el.value)) drawTyping(el); return; }
+    if (el.dataset["in"] === "rp:q") { RPV.input("rp:q", el.value); drawTyping(el); return; }
     if (el.dataset["in"]?.startsWith("ds:")) { MDS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("xp:")) { XP.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("al:")) { if (!LV.redraws(el.dataset["in"])) LV.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
+    if (el.dataset["in"]?.startsWith("su:fr:f:")) { S.suF[el.dataset["in"].slice(8)] = el.value; if (el.dataset["in"].startsWith("su:fr:f:a:")) draw(); return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("es:")) { if (esView().input(el.dataset["in"], el.value)) { const at = (el as HTMLInputElement).selectionStart; draw(); const n = document.getElementById(el.id) as HTMLInputElement | null; n?.focus(); if (typeof at === "number") n?.setSelectionRange(at, at); } return; }
     if (el.dataset["in"]?.startsWith("bf:")) { bfView().input(el.dataset["in"], el.value, el.checked); return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); } else if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds|sp|es):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (SOUND_HOST.input(el, true) || NOTE_HOST.input(el)) return; if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); } else if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds|sp|es):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
-    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && (e.target as HTMLElement).id === "rn-text") { e.preventDefault(); act("rn:send"); return; }
+    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); if (S.ppThread) { PPL.input("chat", (e.target as HTMLInputElement).value); PPL.act("pp:send"); draw(); return; } S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
     const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".ash-bottom, .ash-rail, .pn-menu, .lgrid, .choices");
     if (group) arrowNav(e, group, $("#display").dir === "rtl");                   // keyboard, remote and switch access move inside a group
@@ -1507,7 +1562,7 @@ function init(): void {
 /** Back and Forward (NAVIGATION UPDATE 102): every page has its address (screenPath), the shared history part watches after
  *  each draw, and the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons work. An open panel
  *  closes on Back first on a phone; a finished sign-in or sign-up leaves history, and signing out clears it. */
-const PLACE_KEYS = ["screen", "pcThread", "learn"] as const;
+const PLACE_KEYS = ["screen", "pcThread", "ppThread", "learn"] as const;
 type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
 let drawnAt = "", scrolled = false;
 document.addEventListener("scroll", (e) => { if ((e.target as HTMLElement).id === "main") scrolled = true; }, { capture: true, passive: true });
@@ -1517,7 +1572,7 @@ const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign
 const GUARD = new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k));
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
+    address: () => (S.screen === "messages" && (S.pcThread || S.ppThread) ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
     restore: (c) => { Object.assign(S, c); if (S.screen === "learning") whenLate(() => { LV.goto(S.learn); draw(); }); S.overlay = null; draw(); },
     view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),

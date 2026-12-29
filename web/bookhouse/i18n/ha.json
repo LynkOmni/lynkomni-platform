@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Babu intanet. Wannan wayar ta san tikitin da ita kanta ta duba ne kawai.",
   "bh_already": "An riga an yi rajistar wannan tikitin.",
@@ -40,6 +40,15 @@
   "bh_room": "Ɗakinka: {name}",
   "bh_scan": "Duba tikiti da kyamara",
   "bh_started": "An fara",
+  "bh_tr_alone": "Babu intanet. Wannan wayar tana da jerin wannan tafiyar.",
+  "bh_tr_at": "Muna a",
+  "bh_tr_off": "Masu sauka a nan: {n}",
+  "bh_tr_on": "A cikin abin hawa: {n}",
+  "bh_tr_open": "Tikitin tafiya",
+  "bh_tr_other": "Wannan tikitin na wata tafiya ne.",
+  "bh_tr_seat": "Kujera {seat}, har zuwa {stop}",
+  "bh_tr_stop": "Wannan tikitin ba na wannan sashen hanyar ba ne.",
+  "bh_tr_wait": "Waɗanda za su hau a nan har yanzu: {n}",
   "bh_wait": "Lambobi marasa daidai sun yi yawa. Jira daƙiƙa {n}.",
   "bh_wait_how": "Sannan duba lambar ka sake gwadawa."
  }

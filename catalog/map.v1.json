@@ -1266,7 +1266,119 @@
    "tax_return",
    "journal"
   ],
-  "rule": "A place is known by its own identifier, never by its name. Names have days on which they start and end, old names are kept for good and still find the place, a paper already issued keeps the name of its day, and what is not sure is said, never shown as true."
+  "rule": "A place is known by its own identifier, never by its name. Names have days on which they start and end, old names are kept for good and still find the place, a paper already issued keeps the name of its day, and what is not sure is said, never shown as true.",
+  "what_happened": [
+   "renamed",
+   "split",
+   "merged",
+   "removed"
+  ],
+  "before_note": "Places that ended before LynkMap began: countries that parted or joined and towns that became one. Only dated, undisputed facts; a place whose end is argued about is left out. They are found by any of their names and point to what they became.",
+  "before": [
+   {
+    "id": "was-cshh",
+    "kind": "country",
+    "names": [
+     "Czechoslovakia",
+     "Československo"
+    ],
+    "day": "1993-01-01",
+    "how": "split",
+    "now": [
+     "CZ",
+     "SK"
+    ]
+   },
+   {
+    "id": "was-rwbi",
+    "kind": "country",
+    "names": [
+     "Ruanda-Urundi"
+    ],
+    "day": "1962-07-01",
+    "how": "split",
+    "now": [
+     "RW",
+     "BI"
+    ]
+   },
+   {
+    "id": "was-scgg",
+    "kind": "country",
+    "names": [
+     "Serbia and Montenegro",
+     "Srbija i Crna Gora"
+    ],
+    "day": "2006-06",
+    "how": "split",
+    "now": [
+     "RS",
+     "ME"
+    ]
+   },
+   {
+    "id": "was-dddd",
+    "kind": "country",
+    "names": [
+     "East Germany",
+     "German Democratic Republic",
+     "DDR"
+    ],
+    "day": "1990-10-03",
+    "how": "merged",
+    "now": [
+     "DE"
+    ]
+   },
+   {
+    "id": "was-ydye",
+    "kind": "country",
+    "names": [
+     "South Yemen"
+    ],
+    "day": "1990-05-22",
+    "how": "merged",
+    "now": [
+     "YE"
+    ]
+   },
+   {
+    "id": "was-tang",
+    "kind": "country",
+    "names": [
+     "Tanganyika"
+    ],
+    "day": "1964-04-26",
+    "how": "merged",
+    "now": [
+     "TZ"
+    ]
+   },
+   {
+    "id": "was-buda",
+    "kind": "town",
+    "names": [
+     "Buda"
+    ],
+    "day": "1873-11-17",
+    "how": "merged",
+    "now": [
+     "Budapest|HU"
+    ]
+   },
+   {
+    "id": "was-pest",
+    "kind": "town",
+    "names": [
+     "Pest"
+    ],
+    "day": "1873-11-17",
+    "how": "merged",
+    "now": [
+     "Budapest|HU"
+    ]
+   }
+  ]
  },
  "trackers_stay": "LynkMotion, LynkTrace, LynkGuard and LynkSentry keep their own jobs and prices and draw on LynkMap."
 }

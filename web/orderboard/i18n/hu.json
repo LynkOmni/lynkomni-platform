@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Újrahívás",
+  "ob_cancel": "Rendelés törlése",
+  "ob_collected": "Átvéve",
+  "ob_look": "A száma a blokkon található",
+  "ob_mark_ready": "Kész",
+  "ob_missed": "Kérjük, érdeklődjön a pultnál",
+  "ob_new": "Új rendelés",
+  "ob_not_ready": "Még nincs kész",
+  "ob_page": "{n} / {total}",
+  "ob_prep_none": "Nincs várakozó rendelés",
+  "ob_preparing": "Készül",
+  "ob_ready": "Átvehető",
+  "ob_ready_none": "Még semmi sincs kész",
+  "ob_say": "A(z) {n} rendelés elkészült. Kérjük, vegye át.",
+  "ob_stale": "Ez a képernyő nem friss. Kérjük, érdeklődjön a pultnál.",
+  "ob_undo": "Visszavonás",
+  "ob_wait": "Kb. {n} perc"
+ }
+}

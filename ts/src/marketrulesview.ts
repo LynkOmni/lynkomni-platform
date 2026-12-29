@@ -2,7 +2,7 @@
  *  and the shop, drawn only here from ts/src/marketrules.ts. The cloud (services/market_rules.py) decides; nothing here gives advice about a
  *  medicine, keeps anything of an ID or says who is allergic. Words: web/market (mk_, mkd_). */
 import { noticeHtml } from "./errorbox.js";
-import { MR, mrKind, mrMostEach } from "./marketrules.js";
+import { MKR, mrKind, mrMostEach } from "./marketrules.js";
 import type { MrFacts, MrNo } from "./marketrules.js";
 
 type T = (k: string, v?: Record<string, string | number>) => string;
@@ -64,10 +64,10 @@ export class MrDesk {
 export class MrForm {
   holds = new Set<string>(); none = false; weight = false; hot = "";
   /** What the listing will say: a dish that says nothing shows Ask the shop. */
-  facts(food: boolean): MrFacts { const n = Number(this.hot); return { ...(food ? { allergens: this.none ? [] : this.holds.size ? MR.food.allergens.filter((x) => this.holds.has(x)) : "ask" as const } : {}), ...(this.weight ? { by_weight: true } : {}), ...(food && Number.isInteger(n) && n >= MR.hot.least && n <= MR.hot.most ? { hot_minutes: n } : {}) }; }
+  facts(food: boolean): MrFacts { const n = Number(this.hot); return { ...(food ? { allergens: this.none ? [] : this.holds.size ? MKR.food.allergens.filter((x) => this.holds.has(x)) : "ask" as const } : {}), ...(this.weight ? { by_weight: true } : {}), ...(food && Number.isInteger(n) && n >= MKR.hot.least && n <= MKR.hot.most ? { hot_minutes: n } : {}) }; }
   html(food: boolean, prefix: string, o: MrLook): string {
     const { t, esc } = o, tick = (act: string, on: boolean, w: string): string => `<label class="mr-tick"><input type="checkbox" data-act="${prefix}${act}"${on ? " checked" : ""}><span>${esc(t(w))}</span></label>`;
-    return `<div class="card" data-item="facts">${food ? `<fieldset class="mr-ticks" data-order="fixed" data-why="law"><legend>${esc(t("mkd_f_holds"))}</legend>${MR.food.allergens.map((x) => tick(`al:${x}`, this.holds.has(x), MR_AL[x]!)).join("")}${tick("al:none", this.none, "mkd_f_none")}</fieldset>${this.none || this.holds.size ? "" : `<p class="sub">${esc(t("mkd_f_unsure"))}</p>`}<label class="ms-field" for="mrHot"><span>${esc(t("mkd_f_hot"))}</span><input class="text" id="mrHot" type="text" inputmode="numeric" autocomplete="off" data-in="${prefix}hot" placeholder="${esc(o.num(45))}" value="${esc(this.hot)}"></label>` : ""}${tick("weight", this.weight, "mkd_f_weight")}</div>`;
+    return `<div class="card" data-item="facts">${food ? `<fieldset class="mr-ticks" data-order="fixed" data-why="law"><legend>${esc(t("mkd_f_holds"))}</legend>${MKR.food.allergens.map((x) => tick(`al:${x}`, this.holds.has(x), MR_AL[x]!)).join("")}${tick("al:none", this.none, "mkd_f_none")}</fieldset>${this.none || this.holds.size ? "" : `<p class="sub">${esc(t("mkd_f_unsure"))}</p>`}<label class="ms-field" for="mrHot"><span>${esc(t("mkd_f_hot"))}</span><input class="text" id="mrHot" type="text" inputmode="numeric" autocomplete="off" data-in="${prefix}hot" placeholder="${esc(o.num(45))}" value="${esc(this.hot)}"></label>` : ""}${tick("weight", this.weight, "mkd_f_weight")}</div>`;
   }
   act(a: string): void { const [k, v = ""] = a.split(":"); if (k === "weight") this.weight = !this.weight; if (k !== "al") return; if (v === "none") { this.none = !this.none; if (this.none) this.holds.clear(); } else { this.none = false; if (!this.holds.delete(v)) this.holds.add(v); } }
   input(k: string, v: string): void { if (k === "hot") this.hot = v.trim().slice(0, 4); }

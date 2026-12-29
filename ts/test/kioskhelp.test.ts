@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { CHAT } from "../src/chat.generated.js";
 import { chatMirrorHtml } from "../src/chatmirror.js";
 import type { ChatLook, ChatMsg } from "../src/chatview.js";
-import { KH, KioskHelp, khFind, type KhJob } from "../src/kioskhelp.js";
+import { KioskHelp, khFind, type KhJob } from "../src/kioskhelp.js";
 
 const JOBS: KhJob[] = [{ go: "go:door", title: "Check in or out", sub: "Attendance" }, { go: "go:tickets", title: "Take a ticket", sub: "Queue" }, { go: "go:provider", title: "Pay a provider", sub: "Everyday payments" }];
 const look: ChatLook = { t: (k, v) => (v && Object.keys(v).length ? `${k}(${Object.values(v).join(",")})` : k), icon: () => "", chip: () => "", clock: () => "10:00", reducedMotion: false };
@@ -49,11 +49,10 @@ test("without internet nobody is promised, and words to a person wait in the box
 test("closed: the time is shown and LynkAssist answers again", () => {
   const { h, o } = kiosk(); h.person(); h.heard({ closed: "Monday 07:00" }); assert.match(h.html(), /ch_find_closed\(Monday 07:00\)/); say(h, "ticket"); assert.equal(h.who, "assistant"); assert.equal(o.said.length, 0); assert.equal(h.msgs.at(-1)!.text, "kh_found(Take a ticket)");
 });
-test("nothing stays for the next person: ending, leaving and a quiet minute all clear it, and late news is dropped", () => {
+test("nothing stays for the next person: ending and leaving clear it, and late news is dropped", () => {
   const { h, o } = kiosk(); say(h, "xyz"); h.person(); h.heard({ joined: "Ama" }); assert.equal(h.act("end"), "home"); assert.equal(o.left, 1); assert.equal(h.msgs.length, 0); assert.equal(h.draft, "");
-  h.heard({ said: "are you there?" }); assert.equal(h.msgs.length, 0); assert.equal(h.tick(), false);
-  h.start(); o.now += KH.still_s; assert.equal(h.tick(), false); assert.match(h.html(), /kh_still/); h.act("here"); assert.doesNotMatch(h.html(), /kh_still/);
-  h.draft = "half"; o.now += KH.clear_s; assert.equal(h.tick(), true); assert.equal(h.draft + h.msgs.length, "0");
+  h.heard({ said: "are you there?" }); assert.equal(h.msgs.length, 0);
+  h.start(); h.draft = "half"; h.clear(); assert.equal(h.draft + h.msgs.length, "0");                                              // the visit's own clock ends it (visitend.ts)
 });
 test("the customer's screen shows who helps, the newest line and answer, and never what was typed", () => {
   const m = (x: Partial<ChatMsg> & Pick<ChatMsg, "id" | "author" | "text">): ChatMsg => ({ out: false, at: 1, state: "accepted", ...x });

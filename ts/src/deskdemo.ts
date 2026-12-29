@@ -5,7 +5,7 @@ import { mkMayMove } from "./market.js";
 import type { MkStep } from "./market.js";
 import { parseAmount } from "./enterprise.js";
 import { MarketDesk } from "./marketdesk.js";
-import { MR, mrWeighed } from "./marketrules.js";
+import { MKR, mrWeighed } from "./marketrules.js";
 import type { MsAsk, MsDesk, MsLook, MsOrder } from "./marketdesk.js";
 
 export interface DdGoods { name: string; price: number }
@@ -57,7 +57,7 @@ export class DeskDemo {
       if (mkMayMove(x.step, to, to === "received" ? "cloud" : "shop")) return;
       x.step = to; x.answerBy = null; if (a.reason) x.why = a.reason; if ((to === "refused" || to === "failed") && !x.cash) x.refund = "due"; return;
     }
-    if (a.what === "made") { d.orders.find((y) => y.id === a.id)!.rules!.hotBy = o.now + MR.hot.minutes * 60; return; }
+    if (a.what === "made") { d.orders.find((y) => y.id === a.id)!.rules!.hotBy = o.now + MKR.hot.minutes * 60; return; }
     if (a.what === "weigh") {                                             // less comes off what the buyer pays; more is the shop's gift
       const x = d.orders.find((y) => y.id === a.id)!, w = x.rules!.weigh!.find((y) => y.id === a.line)!, r = mrWeighed({ price: x.lines.find((l) => l.name === w.name)!.price, qty_milli: w.asked }, a.milli);
       if ("why" in r) this.desk.R.tooLight(a.line); else { w.real = a.milli; x.total -= r.back; } return;

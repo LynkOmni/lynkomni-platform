@@ -14,6 +14,7 @@ import type { TierFeatures } from "../../../ts/src/plans.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
+import { sampleQuote } from "../../../ts/src/samplefx.js";
 import { MS_NAMES, MS_PICTURES, MS_ROADS, MS_STREETS, MS_TOWNS, MS_WORLD } from "../../../ts/src/mapsample.generated.js";
 import { keepValue, keptValue } from "../../../ts/src/storage.js";
 import { loadPrefs } from "../../../ts/src/soundprefs.js";
@@ -35,10 +36,12 @@ const KEPT: Record<string, string | null> = (() => { try { return JSON.parse(kep
 const keepMap = (k: string, v: string | null): void => { KEPT[k] = v; keepValue("lynkomni.map.v1", JSON.stringify(KEPT)); };
 /** The device's own voice in the person's language; false when it has none, and then the screen says so. */
 const sayAloud = (text: string): boolean => { if (!("speechSynthesis" in window)) return false; const lang = W.htmlLang(), v = window.speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase())); if (!v) return false; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.volume = { low: 0.4, medium: 0.7, high: 1 }[loadPrefs().volume]; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); return true; };
+const OPENED = Math.floor(Date.now() / 1000);   // sample rates count as fetched when this page was opened
 const V = new MapView({
   t: (k, v) => t(k, v), esc, locale: () => C.locale(), lang: () => `${S.lang}/${S.country}`, dark: () => S.dark, online: () => S.online, now: () => Math.floor(Date.now() / 1000), pictures: MS_PICTURES, font: "Inter, sans-serif",
   still: () => matchMedia("(prefers-reduced-motion: reduce)").matches, home: () => { const p = C.pack(); return { country: p.sample ? "" : p.code, zone: p.tz }; },
-  facts: (cc) => { const p = DATA.packs[cc]; return p ? { currency: p.currency, tz: p.tz, name: p.name, locale: p.locale } : null; }, keep: keepMap, voice: { on: () => KEPT["voice"] !== "0", set: (on) => { keepMap("voice", on ? "1" : "0"); if (!on && "speechSynthesis" in window) window.speechSynthesis.cancel(); }, say: sayAloud }, kept: (k) => KEPT[k] ?? null, store: (k, v) => keepValue(`lynkomni.map.${k}.v1`, v === "[]" ? null : v), stored: (k) => keptValue(`lynkomni.map.${k}.v1`),
+  facts: (cc) => { const p = DATA.packs[cc]; return p ? { currency: p.currency, tz: p.tz, name: p.name, locale: p.locale } : null; },
+  rate: (from, to) => { const num = sampleQuote(from, to, 1_000_000); return num ? { num, den: 1_000_000, t: OPENED, source: t("mp_x_sample") } : null; }, keep: keepMap, voice: { on: () => KEPT["voice"] !== "0", set: (on) => { keepMap("voice", on ? "1" : "0"); if (!on && "speechSynthesis" in window) window.speechSynthesis.cancel(); }, say: sayAloud }, kept: (k) => KEPT[k] ?? null, store: (k, v) => keepValue(`lynkomni.map.${k}.v1`, v === "[]" ? null : v), stored: (k) => keptValue(`lynkomni.map.${k}.v1`),
   plans: () => ({ currency: DATA.map.currency, best: DATA.map.best, year_months: DATA.map.yearMonths, list: DATA.map.tiers.map((tier, i) => ({ tier, name: t(`ws_tier_${tier}`), cents: DATA.map.cents[i]!, gives: DATA.map.features ? whatYouGetHtml(DATA.map.features, DATA.map.tiers, i, t, C.locale(), icon) : "" })),
     api: [{ name: t("mp_dev_free"), price: t("mp_dev_calls", { n: num(DATA.map.apiFree) }) }, ...DATA.map.api.map(([k, c]) => ({ name: t(k === "tiles" ? "mp_dev_tiles" : k === "find" ? "mp_dev_find" : "mp_dev_route"), price: t("mp_per", { price: usd(c), n: num(1000) }) }))] }),
 }, { world: MS_WORLD, towns: MS_TOWNS, names: MS_NAMES, roads: MS_ROADS, streets: MS_STREETS, made: "2026-12-24" });

@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Uten svar avsluttes besøket, og alt du har skrevet, slettes.",
+  "ve_end": "Avslutt besøket mitt",
+  "ve_left": "Sekunder igjen",
+  "ve_more": "Gi meg mer tid",
+  "ve_press": "Trykk på OK for å begynne",
+  "ve_still": "Er du fortsatt her?",
+  "ve_touch": "Trykk på skjermen for å begynne",
+  "ve_welcome": "Velkommen",
+  "ve_yes": "Ja, fortsett"
+ }
+}

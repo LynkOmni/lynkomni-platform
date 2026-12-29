@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Ubah langkah",
+  "sc_code": "Kode pelanggan",
+  "sc_count": "{n} ditandai",
+  "sc_how": "Pilih langkah sekali, lalu pindai satu per satu.",
+  "sc_same": "{item} sudah ditandai {step}.",
+  "sc_stop": "Terlalu banyak kode salah. Tanyakan kepada manajer.",
+  "sc_unknown": "Kode ini bukan milik apa pun yang dapat Anda tandai di sini.",
+  "sc_wrong": "Kode ini tidak benar. Coba lagi."
+ }
+}

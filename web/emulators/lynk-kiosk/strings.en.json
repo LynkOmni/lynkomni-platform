@@ -21,8 +21,6 @@
  "kh_offline": "There is no internet here right now, so I cannot reach a person. Please ask the staff near you.",
  "kh_public": "Others can see this screen. Never write a password, PIN or card number.",
  "kh_end": "End the chat",
- "kh_still": "Are you still there? This chat will be cleared soon.",
- "kh_here": "I am here",
  "kh_hint": "Where can I pay my water bill?",
  "kh_x_person": "Hello, I am {name}. I can see what you asked. How can I help?",
  "kh_x_answer": "Thank you. I am looking at it now.",

@@ -5,11 +5,14 @@
  "part": {
   "file": "ts/src/mapframe.ts",
   "names": [
-   "MapFrame"
+   "MapFrame",
+   "FleetMap",
+   "PageMap",
+   "PlaceMap"
   ],
-  "built": false,
+  "built": true,
   "session": "E",
-  "what": "One frame round ts/src/mapui.ts, taken out of LynkMap's own screen (ts/src/mapview.ts), with every setting of every_map in it; a service hands in only its marks, ways, areas and its own settings. LynkMap's own screen uses the same frame, so the two can never differ."
+  "what": "One frame round ts/src/mapui.ts with every setting of every_map in it (MapFrame). LynkMap's own screen (ts/src/mapview.ts) and every service's map are this class, so the two can never differ. A device's own page uses FleetMap (ts/src/fleetmap.ts); a page of the office uses PlaceMap (ts/src/placemap.ts, on PageMap) with the shared place book (ts/src/placebook.ts). A service hands in only its marks, ways, areas and its own settings."
  },
  "every_map": {
   "colours": [
@@ -92,7 +95,7 @@
     "measure",
     "offline"
    ],
-   "state": "due",
+   "state": "built",
    "screens": [
     "web/emulators/motion-map/app.ts",
     "web/emulators/motion-dispatch-desk/app.ts"
@@ -110,7 +113,10 @@
     "measure",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/seaairview.ts"
+   ]
   },
   "air-map": {
    "service": "lynkmotion_air",
@@ -124,7 +130,10 @@
     "measure",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/seaairview.ts"
+   ]
   },
   "trace-map": {
    "service": "lynktrace",
@@ -135,7 +144,10 @@
     "units",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/traceview.ts"
+   ]
   },
   "guard-map": {
    "service": "lynkguard",
@@ -147,7 +159,10 @@
     "replay",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/guardview.ts"
+   ]
   },
   "sentry-map": {
    "service": "lynksentry",
@@ -161,7 +176,10 @@
     "measure",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "web/emulators/sentry-control-room/app.ts"
+   ]
   },
   "crm-map": {
    "service": "lynkcrm",
@@ -174,7 +192,8 @@
    ],
    "state": "due",
    "screens": [
-    "ts/src/forecastview.ts"
+    "ts/src/forecastview.ts",
+    "ts/src/serviceview.ts"
    ]
   },
   "stock-map": {
@@ -185,7 +204,10 @@
     "groups",
     "route"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/stockview.ts"
+   ]
   },
   "stat-map": {
    "service": "lynkstat",
@@ -225,7 +247,10 @@
     "groups",
     "heat"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/feedview.ts"
+   ]
   },
   "attend-map": {
    "service": "lynkattend",
@@ -315,7 +340,10 @@
     "units",
     "zones"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/schoolcareview.ts"
+   ]
   },
   "property-map": {
    "service": "lynkproperty",
@@ -327,7 +355,11 @@
     "near_me",
     "layers"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/propertyjoin.ts",
+    "web/emulators/property-homes/app.ts"
+   ]
   },
   "check-map": {
    "service": "lynkcheck",

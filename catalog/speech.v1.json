@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "agreed": "Owner, 24 December 2026 (MED, blueprint section 121, task MED-26); built 25 December 2026.",
+ "rule": "A visit is listened to only after the person's yes, only in a language that passed its test, and only by LynkOmni's own engine. The sound is never kept. Two listeners write down the same sound; where they do not agree the clinician says which is right. Nothing goes into a note by itself. 'practice': passed with computer voices, for invented people only. 'open': passed with real people of that language in real rooms, agreed by the clinical safety officer. Every other language is closed.",
+ "engine": {
+  "name": "Whisper turbo and Whisper small, int8",
+  "licence": "MIT (the models), Apache-2.0 (sherpa-onnx)",
+  "from": {
+   "turbo": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2",
+   "small": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2"
+  },
+  "files_sha256": {
+   "turbo-decoder.int8.onnx": "20accd02388482eb3a46bd615631adfdc85e1eb2c7db9ea3f02a40ffe6b81547",
+   "turbo-encoder.int8.onnx": "b02dcdf54f348741e93fe732b67d933c8dcb6735655f710640143081db38878b",
+   "turbo-tokens.txt": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126",
+   "small-decoder.int8.onnx": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee",
+   "small-encoder.int8.onnx": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9",
+   "small-tokens.txt": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+  }
+ },
+ "listeners": [
+  "turbo",
+  "small"
+ ],
+ "sound": {
+  "quiet": 0.004,
+  "pause_ms": 600,
+  "piece_s": 25,
+  "most_minutes": 60,
+  "most_at_once_s": 120
+ },
+ "gate": {
+  "words_wrong_most_bp": 1000,
+  "danger_unseen_most": 0,
+  "note": "Measured by tools/speech/check_visits.py: at most 10 in 100 words wrong, and no wrong number, no or side that both listeners heard the same way."
+ },
+ "languages": {
+  "en": {
+   "state": "practice",
+   "watch": [
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "left",
+    "right",
+    "no",
+    "not",
+    "never"
+   ]
+  },
+  "fr": {
+   "state": "practice",
+   "watch": [
+    "deux",
+    "trois",
+    "quatre",
+    "cinq",
+    "six",
+    "sept",
+    "huit",
+    "neuf",
+    "gauche",
+    "droit",
+    "pas",
+    "jamais"
+   ]
+  },
+  "es": {
+   "state": "closed",
+   "watch": [
+    "dos",
+    "tres",
+    "cuatro",
+    "cinco",
+    "seis",
+    "siete",
+    "ocho",
+    "nueve",
+    "izquierda",
+    "derecha",
+    "no",
+    "nunca"
+   ]
+  },
+  "pt": {
+   "state": "closed",
+   "watch": [
+    "dois",
+    "três",
+    "quatro",
+    "cinco",
+    "seis",
+    "sete",
+    "oito",
+    "nove",
+    "esquerdo",
+    "direito",
+    "não",
+    "nunca"
+   ]
+  },
+  "de": {
+   "state": "closed",
+   "watch": [
+    "zwei",
+    "drei",
+    "vier",
+    "fünf",
+    "sechs",
+    "sieben",
+    "acht",
+    "neun",
+    "linken",
+    "rechten",
+    "kein",
+    "nicht",
+    "nie"
+   ]
+  }
+ },
+ "measured": {
+  "on": "2026-12-25",
+  "with": "tools/speech/check_visits.py: 100 invented visits, 20 a language, one computer voice a language, half of them with noise 10 dB under the voice; two processor cores. No real person and no real clinic was recorded.",
+  "languages": [
+   {
+    "lang": "en",
+    "visits": 20,
+    "sentences": 100,
+    "words": 591,
+    "words_wrong": 6,
+    "words_wrong_second": 13,
+    "sentences_wrong": 5,
+    "asked": 10,
+    "danger": 0,
+    "danger_unseen": 0,
+    "made_up": 0,
+    "sound_s": 311,
+    "engine_s": 455,
+    "unseen": []
+   },
+   {
+    "lang": "fr",
+    "visits": 20,
+    "sentences": 100,
+    "words": 603,
+    "words_wrong": 42,
+    "words_wrong_second": 64,
+    "sentences_wrong": 12,
+    "asked": 42,
+    "danger": 3,
+    "danger_unseen": 0,
+    "made_up": 1,
+    "sound_s": 308,
+    "engine_s": 665,
+    "unseen": []
+   },
+   {
+    "lang": "es",
+    "visits": 20,
+    "sentences": 100,
+    "words": 480,
+    "words_wrong": 110,
+    "words_wrong_second": 109,
+    "sentences_wrong": 30,
+    "asked": 56,
+    "danger": 10,
+    "danger_unseen": 0,
+    "made_up": 0,
+    "sound_s": 286,
+    "engine_s": 268,
+    "unseen": []
+   },
+   {
+    "lang": "pt",
+    "visits": 20,
+    "sentences": 100,
+    "words": 462,
+    "words_wrong": 80,
+    "words_wrong_second": 183,
+    "sentences_wrong": 41,
+    "asked": 81,
+    "danger": 5,
+    "danger_unseen": 0,
+    "made_up": 0,
+    "sound_s": 284,
+    "engine_s": 250,
+    "unseen": []
+   },
+   {
+    "lang": "de",
+    "visits": 20,
+    "sentences": 100,
+    "words": 566,
+    "words_wrong": 97,
+    "words_wrong_second": 141,
+    "sentences_wrong": 41,
+    "asked": 59,
+    "danger": 3,
+    "danger_unseen": 2,
+    "made_up": 0,
+    "sound_s": 305,
+    "engine_s": 284,
+    "unseen": [
+     [
+      "Ich habe kein Fieber.",
+      "Ich habe keinen Fieber."
+     ],
+     [
+      "Ich habe kein Fieber.",
+      "Ich habe keinen Fieber."
+     ]
+    ]
+   }
+  ]
+ }
+}

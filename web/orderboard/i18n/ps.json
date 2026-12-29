@@ -1,0 +1,27 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ps",
+ "native": "پښتو",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "بیا یې راوبولئ",
+  "ob_cancel": "امر لغوه کړئ",
+  "ob_collected": "واخیستل شو",
+  "ob_look": "ستاسو شمېره ستاسو پر رسید ده",
+  "ob_mark_ready": "چمتو",
+  "ob_missed": "مهرباني وکړئ په کاونټر کې وپوښتئ",
+  "ob_new": "نوی امر",
+  "ob_not_ready": "لا چمتو نه دی",
+  "ob_page": "{n} له {total}",
+  "ob_prep_none": "هیڅ امر په تمه نه دی",
+  "ob_preparing": "چمتو کېږي",
+  "ob_ready": "د اخیستلو لپاره چمتو",
+  "ob_ready_none": "لا څه نه دي چمتو",
+  "ob_say": "امر {n} چمتو دی. مهرباني وکړئ وایې خلئ.",
+  "ob_stale": "دا پرده تازه نه ده. مهرباني وکړئ په کاونټر کې وپوښتئ.",
+  "ob_undo": "بیرته",
+  "ob_wait": "شاوخوا {n} دقیقې"
+ }
+}

@@ -90,6 +90,28 @@ class SandboxListingConnector(ListingConnector):
         return _pending(listing_id=listing_id, sites={s: "pending" for s in sites})
 
 
+class SocialPage:
+    """The business's own pages on social networks, for LynkGrow's planned posts (67.6), through the same connectors as ChatChannel."""
+    def post(self, post_id, page, file_id, sha256):
+        raise NotImplementedError
+
+    def take_down(self, post_id, page):
+        raise NotImplementedError
+
+
+class SandboxSocialPage(SocialPage):
+    """SANDBOX: takes the post by its LynkFiles reference and fingerprint and answers "pending"; nothing is ever shown as posted by it."""
+    def post(self, post_id, page, file_id, sha256):
+        if page.lower() in ChatChannel.NEVER:
+            return _refused("channel_not_used")
+        if not (isinstance(sha256, str) and len(sha256) == 64):
+            raise ValueError("a connector is given the post's sha256 and its file, never its words in an event")
+        return _pending(post_id=post_id, posted=False)
+
+    def take_down(self, post_id, page):
+        return _pending(post_id=post_id, taken_down=False)
+
+
 class OutsideWarehouse:
     """Outside warehouses for LynkStock (67.3): stock held by a third party, reported by it."""
     def stock_report(self, warehouse_id):

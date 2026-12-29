@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Mana internet kanchu. Kay telefonoqa kikin qhawasqan papelkunallatam riqsin.",
   "bh_already": "Kay papelqa ña qillqasqañam.",
@@ -40,6 +40,15 @@
   "bh_room": "Wasi ukhuyki: {name}",
   "bh_scan": "Papelta kamarawan qhaway",
   "bh_started": "Qallarinñam",
+  "bh_tr_alone": "Manam internet kanchu. Kay telefonopi kay puriypa listan kachkan.",
+  "bh_tr_at": "Kaypim kachkanchik",
+  "bh_tr_off": "Kaypi uraykuqkuna: {n}",
+  "bh_tr_on": "Karru ukupi: {n}",
+  "bh_tr_open": "Huk puriypa boletonkuna",
+  "bh_tr_other": "Kay boletoqa huk puriypaqmi.",
+  "bh_tr_seat": "Tiyana {seat}, {stop} nisqakama",
+  "bh_tr_stop": "Kay boletoqa manam kay ñan partipaqchu.",
+  "bh_tr_wait": "Kaypi manaraq siqaqkuna: {n}",
   "bh_wait": "Nisyu pantasqa codigokuna. {n} segundota suyay.",
   "bh_wait_how": "Chaymanta codigota qhawaspa kutipay."
  }

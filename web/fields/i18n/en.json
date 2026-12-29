@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Add an item to the basket first.",
   "fd_ask_manager": "A manager or the owner can help.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Type the full amount the customer gave.",
   "fd_error": "Error",
   "fd_example": "Example: {sample}",
+  "fd_eye_caps": "Caps Lock is on.",
+  "fd_eye_hide": "Hide",
+  "fd_eye_show": "Show",
   "fd_find": "Find",
   "fd_find_none": "Nothing matches. Try fewer letters.",
   "fd_go_online": "Connect to the internet, then try again.",

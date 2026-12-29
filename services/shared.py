@@ -21,7 +21,7 @@ class Shared:
 
     # ---- one role system ----------------------------------------------------------------------------------------------------------
     def set_role(s, m, person, role, by):
-        if role not in SH.SHARED["roles"]["base"]: raise ValueError("a person's role is one of the base roles")
+        if role not in SH.SHARED["roles"]["base"] and role not in s.p.enterprise.own_roles(m): raise ValueError("a person's role is one of the base roles or the organisation's own")
         if by == person and role == "owner": raise PermissionError("nobody makes themselves the owner")
         s.roles.put(f"{m}|{person}", {"role": role, "by": by, "at": s.now()})
         s.p.c.store.append(m, "server", "role.set", {"person": person, "role": role, "by": by})
@@ -32,25 +32,43 @@ class Shared:
         the actor has just passed the step-up card for staff_role_change, it is audit-logged as role.set with who did it, and the
         person is told on their bell (message kind staff_role_changed). Returns the new role, or raises with the reason."""
         from core import permissions as PM
-        actor_role, target_role = s.role(m, actor), s.role(m, target)
-        why = PM.role_change(actor, actor_role, target, target_role, new_role)
+        own = s.p.enterprise.own_roles(m)
+        actor_role, target_role = s.role(m, actor), s.held(m, target)
+        why = PM.role_change(actor, actor_role, target, target_role, new_role, own)
         if why: raise PermissionError(why)
         if not s.p.account.ways.step_up_valid(stepup_token, "staff_role_change", now=now):
             raise PermissionError("step_up")
         s.set_role(m, target, new_role, actor)
-        msgs = getattr(s.p, "messages", None) or getattr(s.p, "notifier", None)
-        if msgs is not None and hasattr(msgs, "notify"):
-            try: msgs.notify("staff_role_changed", target, f"role|{m}|{target}|{int(s.now())}", s.now(), business=m)
-            except Exception: pass   # telling is best-effort; the change and its audit line already stand
+        s.tell_role(m, [target])
         return new_role
 
-    def role(s, m, person):
+    def tell_role(s, m, people):
+        msgs = getattr(s.p, "messages", None) or getattr(s.p, "notifier", None)
+        for person in people if msgs is not None and hasattr(msgs, "notify") else ():
+            try: msgs.notify("staff_role_changed", person, f"role|{m}|{person}|{int(s.now())}", s.now(), business=m)
+            except Exception: pass   # telling is best-effort; the change and its audit line already stand
+
+    def held(s, m, person):
+        """The role a person was given: a base role, or the id of the organisation's own role."""
         r = s.roles.get(f"{m}|{person}")
         return r["role"] if r else None
 
+    def holders(s, m, role):
+        return [k.split("|", 1)[1] for k, r in s.roles.items() if k.startswith(f"{m}|") and r["role"] == role]
+
+    def role(s, m, person):
+        """The person's base role. Whoever holds the organisation's own role counts as staff here, so a check on a base role never opens
+        more than the own role allows; what it does allow is asked with may."""
+        r = s.held(m, person)
+        return r if r is None or r in SH.SHARED["roles"]["base"] else "staff"
+
     def may(s, m, person, area, permission):
-        role = s.role(m, person)
-        return role is not None and SH.may("base", role, area, permission)
+        r = s.held(m, person)
+        if r is None: return False
+        if r in SH.SHARED["roles"]["base"]: return SH.may("base", r, area, permission)
+        from core import permissions as PM
+        own = s.p.enterprise.own_roles(m).get(r)
+        return own is not None and permission in PM.own_role_rights(own, area)
 
     # ---- one calendar --------------------------------------------------------------------------------------------------------------
     def calendar(s, m, start, end):

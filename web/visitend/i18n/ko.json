@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "응답이 없으면 이용이 끝나고 입력하신 내용이 모두 지워집니다.",
+  "ve_end": "이용 끝내기",
+  "ve_left": "남은 초",
+  "ve_more": "시간 더 주기",
+  "ve_press": "OK를 눌러 시작하세요",
+  "ve_still": "아직 계신가요?",
+  "ve_touch": "화면을 터치하여 시작하세요",
+  "ve_welcome": "어서 오세요",
+  "ve_yes": "네, 계속하기"
+ }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Desk on LynkTab</title>
+<meta name="description" content="Interactive emulator of a medicine supplier's own desk: orders from clinics, packing, stock, what arrived and recalls.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Supply Desk <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of a medicine supplier's own desk. Everyone signs in with their own PIN. LynkOmni only carries the order and the answers: the supplier sells, packs and sends. The supplier sees medicines, amounts and a place, never a patient, a prescriber or a reason. A place whose licence has ended is sent nothing, a controlled medicine needs two people, and a recall stays open until every place has answered. Sample places and amounts only. Not reviewed by a designer or a pharmacist yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Supply desk" data-width="760">
+    <div class="fit"><div class="tab"><div class="tscreen light" id="screen"></div><div class="mark" aria-hidden="true" id="mark"></div></div><div class="tpad" id="pad"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

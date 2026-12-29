@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "인터넷이 없습니다. 이 전화는 직접 확인한 티켓만 압니다.",
   "bh_already": "이미 체크인한 티켓입니다.",
@@ -40,6 +40,15 @@
   "bh_room": "객실: {name}",
   "bh_scan": "티켓 스캔",
   "bh_started": "시작했습니다",
+  "bh_tr_alone": "인터넷이 없어요. 이 휴대폰에 이 운행의 목록이 있어요.",
+  "bh_tr_at": "현재 위치",
+  "bh_tr_off": "여기서 내리는 사람: {n}",
+  "bh_tr_on": "탑승 중: {n}",
+  "bh_tr_open": "운행 표",
+  "bh_tr_other": "이 표는 다른 운행의 표예요.",
+  "bh_tr_seat": "좌석 {seat}, {stop}까지",
+  "bh_tr_stop": "이 표는 이 구간의 표가 아니에요.",
+  "bh_tr_wait": "여기서 아직 탈 사람: {n}",
   "bh_wait": "틀린 코드가 너무 많습니다. {n}초 기다리세요.",
   "bh_wait_how": "그다음 코드를 확인하고 다시 시도하세요."
  }

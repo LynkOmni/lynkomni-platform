@@ -14,6 +14,9 @@ class PiiVault:
     def drop(s, ref):
         """One value that is no longer needed."""
         s.db.execute("delete from pii_vault where ref=?", (ref,)); s.db.commit()
+    def replace(s, ref, value):
+        """The same reference, new words (a sealed record that goes on)."""
+        s.db.execute("update pii_vault set value=? where ref=?", (value, ref)); s.db.commit()
     def delete_subject(s, subject):
         c = s.db.execute("delete from pii_vault where subject=?", (subject,)); s.db.commit(); return c.rowcount
     def scrub(s, subject, payload):

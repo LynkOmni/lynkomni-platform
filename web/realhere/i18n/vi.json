@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Kiểm tra thứ khác",
+  "rh_box": "Bạn muốn kiểm tra gì?",
+  "rh_code_mistyped": "Mã này có lỗi. Hãy gõ lại đúng như bản in.",
+  "rh_code_written_right": "Mã được viết đúng. Việc tra cứu sắp mở.",
+  "rh_email_look_alike": "Địa chỉ này giả giống LynkOmni. Đừng trả lời.",
+  "rh_email_ours": "LynkOmni có dùng địa chỉ này, nhưng người gửi có thể bị giả mạo. Hãy tìm từ bí mật của bạn trong email.",
+  "rh_email_outside": "LynkOmni không viết từ địa chỉ này.",
+  "rh_go": "Kiểm tra",
+  "rh_how": "Đưa mã lại gần đầu đọc, hoặc gõ nội dung bạn muốn kiểm tra.",
+  "rh_link_look_alike": "Địa chỉ này giả giống LynkOmni. Đừng mở và đừng nhập gì ở đó.",
+  "rh_link_ours": "Địa chỉ này thuộc về LynkOmni.",
+  "rh_link_outside": "Địa chỉ này không thuộc về LynkOmni. Chỉ mở nếu bạn tin người gửi.",
+  "rh_link_unsafe": "Đây không phải địa chỉ web an toàn. Đừng mở.",
+  "rh_none": "Trong đoạn này không có liên kết, địa chỉ email hay mã.",
+  "rh_none_how": "Hãy kiểm tra và nhập lại, hoặc hỏi nhân viên.",
+  "rh_private": "Những gì bạn kiểm tra ở đây không được lưu lại.",
+  "rh_r_not_passed": "Không đạt",
+  "rh_r_passed": "Đạt",
+  "rh_r_please_check": "Cần xem lại",
+  "rh_r_waiting": "Đang chờ",
+  "rh_sub": "Liên kết, email hoặc mã LynkOmni",
+  "rh_title": "Có thật không?"
+ }
+}
