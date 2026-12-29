@@ -33,7 +33,7 @@ class MapDoor:
         t = int(time.time() if now is None else now); a = a or {}; M = s.m
         def area(): S, W, N, E = a["box"]; return (S, W, N, E)
         ops = {"look": lambda: {"shops": M.businesses(area()), "busy": M.busy_near(*area()), "news": M.news(t)}, "open": lambda: {"door": M.open_link(a["code"], t) or s._none()}, "open_list": lambda: {"list": M.open_list(a["code"], t) or s._none()}, "shown": lambda: {"places": M.shown(a["owner"]), "colour": M.own(a["owner"])["colour"]},
-               "deliver": lambda: {"area": s._price(M.deliver_to(a["owner"], a["at"], a.get("currency")))}, "names": lambda: {"changes": M.changes(int(a.get("after") or 0), limit=200)}, "exact": lambda: {"exact": M.exact(a["country"])}, "told": lambda: {"told": M.told(a["id"])}}
+               "deliver": lambda: {"area": s._price(M.deliver_to(a["owner"], a["at"], a.get("currency")))}, "names": lambda: {"changes": M.changes(int(a.get("after") or 0), limit=200)}, "exact": lambda: {"exact": M.exact(a["country"])}, "told": lambda: {"told": M.told(a["id"], a.get("lang"))}}
         return s._answer(ops[op]) if op in ops else {"ok": False, "why": "none"}
 
     def _answer(s, f):

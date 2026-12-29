@@ -311,6 +311,12 @@ class ListsAndCards(unittest.TestCase):
         self.m.on_the_map("m1", s, ["Bread"])
         self.assertEqual(self.p.map_door.public("told", {"id": s}, self.T), {"ok": True, "told": []})
         self.assertFalse(self.p.map_door.call("eve", "eve", "report_review", {"review": "LOREV-none", "why": "insult"}, self.T)["ok"])
+        from services.translation import TableTranslator
+        self.p.market.reviews_of_shop = lambda m, most=50: [{"id": "a", "stars": 4, "text": "Pazuri", "lang": "sw", "at": 2}, {"id": "b", "stars": 5, "text": "Good", "lang": "en", "at": 1}]
+        told = lambda lang: self.p.map_door.public("told", {"id": s, "lang": lang}, self.T)["told"]
+        self.assertNotIn("read", str(told("en")), "without an engine everyone reads the original")
+        self.p.chat_world.words = TableTranslator({"en": {"Pazuri": "Good place"}})
+        self.assertEqual([x.get("read") for x in told("en")], ["Good place", None])
 
     def test_what_a_business_writes_travels_with_its_place(self):
         c = self.p.map_door.call

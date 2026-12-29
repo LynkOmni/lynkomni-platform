@@ -39,7 +39,7 @@ export interface McdHost {
 export class MapCard {
   private reviews = new Map<string, McdReview>(); private asked = new Map<string, string[]>(); private said: Record<string, string> = {}; private fix_says = ""; private pic: string | null = null; private refused: PfRead | null = null; filter: McdHas | "" = "";
   readonly others: MapReviews;
-  constructor(private h: McdHost) { this.others = new MapReviews({ t: h.t, esc: h.esc, date: (t) => this.date(t), typed: h.typed, btn: h.btn, field: h.field, select: h.select, report: (i, w) => h.report?.(i, w) }); }
+  constructor(private h: McdHost) { this.others = new MapReviews({ t: h.t, esc: h.esc, date: (t) => this.date(t), language: (c) => { try { return new Intl.DisplayNames([h.locale()], { type: "language" }).of(c) ?? c; } catch { return c; } }, typed: h.typed, btn: h.btn, field: h.field, select: h.select, report: (i, w) => h.report?.(i, w) }); }
   private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v));
   private num = (n: number): string => new Intl.NumberFormat(this.h.locale()).format(n);
   private date = (t: number): string => new Intl.DateTimeFormat(this.h.locale(), { dateStyle: "medium" }).format(new Date(t * 1000));
