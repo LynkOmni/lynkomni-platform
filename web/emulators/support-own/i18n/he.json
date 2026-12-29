@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "כתובת אינטרנט",
   "oha_from": "הסתירו את הפנייה הזאת מפני",
@@ -399,6 +399,7 @@
   "olv_icon": "תמונה על כפתור הצ'אט",
   "olv_k_choice": "אחת מרשימה",
   "olv_k_number": "מספר",
+  "olv_k_several": "כמה מתוך רשימה",
   "olv_k_text": "כל טקסט",
   "olv_labels": "גיליון תוויות",
   "olv_large": "גדול",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "וועב־אַדרעס",
   "oha_from": "באַהאַלט דעם בילעט פֿון",
@@ -399,6 +399,7 @@
   "olv_icon": "בילד אויפֿן שמועס־קנעפּל",
   "olv_k_choice": "איינער פֿון אַ רשימה",
   "olv_k_number": "אַ צאָל",
+  "olv_k_several": "עטלעכע פֿון אַ ליסטע",
   "olv_k_text": "וועלכער עס איז טעקסט",
   "olv_labels": "בויגן עטיקעטן",
   "olv_large": "גרויס",

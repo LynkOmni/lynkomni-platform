@@ -63,3 +63,9 @@ test("several forms: the customer chooses one first, sees only its questions, an
   st.text = "It is broken"; press("owp:send"); assert.deepEqual(st.bad, ["_form"]); assert.equal(st.D.tickets.length, 0); assert.equal(page(st).includes("Which day?"), false); ownPageInput(st, "owp:q:_form", "f1"); assert.ok(page(st).includes("Which day?")); press("owp:send"); assert.deepEqual(st.bad, ["q1"]);
   ownPageInput(st, "owp:q:q1", "Monday"); press("owp:send"); const T = st.D.tickets[0]!; assert.equal(T.messages.find((x) => x.from === "note")!.text, "Send it back\nWhich day? Monday"); assert.equal(page(st).includes("Which day? Monday"), false);
 });
+
+test("own questions for a day, yes or no and several from a list", () => {
+  const st = start(), m = st.looks.now.get("main")!.more, press = (a: string): boolean => ownPageAct(L, st, a); m.questions = [{ id: "q1", ask: { en: "Which parts?" }, kind: "several", choices: ["Lid", "Box", "Cable"], must: true }, { id: "q2", ask: { en: "Since when?" }, kind: "day", choices: [], must: true }, { id: "q3", ask: { en: "Is it on?" }, kind: "yes", choices: [], must: false }];
+  st.text = "It is broken"; press("owp:send"); assert.deepEqual(st.bad, ["q1", "q2"]); press("owp:tick:q1:2"); press("owp:tick:q1:0"); press("owp:tick:q1:1"); press("owp:tick:q1:1"); assert.equal(st.said["q1"], "Lid\nCable"); ownPageInput(st, "owp:q:q2", "2027-02-30"); press("owp:send"); assert.deepEqual(st.bad, ["q2"]); ownPageInput(st, "owp:q:q2", "2027-01-03"); ownPageInput(st, "owp:q:q3", "no"); press("owp:send");
+  assert.equal(st.D.tickets[0]!.messages.find((x) => x.from === "note")!.text, "Which parts? Lid, Cable\nSince when? 2027-01-03\nIs it on? owp_no");
+});

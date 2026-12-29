@@ -55,7 +55,7 @@ def random_whole(r, loud):
     if some(): m["code"] = pick(list(O.P["codes"]))
     if some():
         for i in range(pick([1, 2, 4])):
-            q = {"id": f"q{i + 1}", "ask": words(), "kind": pick(["text", "choice", "choice", "number"]), "choices": pick([["Yes", "No"], ["One", " "], []]), "must": r.random() < .5}
+            q = {"id": f"q{i + 1}", "ask": words(), "kind": pick(["text", "choice", "choice", "several", "number", "day", "yes"]), "choices": pick([["Yes", "No"], ["One", " "], []]), "must": r.random() < .5}
             if i and r.random() < .6: q["after"] = {"id": f"q{r.randrange(1, i + 2)}", "is": pick(["Yes", "No", "Maybe"])}
             m["questions"].append(q)
         if r.random() < .4:
@@ -78,7 +78,7 @@ def checks(r):
     for i in range(260):
         w, tier, proven = random_whole(r, r.choice([.05, .2, .6])), TIERS[i % 4], ["Equity Bank"]
         if i % 2: w["more"]["greets"] = two(r, 6)
-        now = {"open": r.random() < .7, "back": r.random() < .5, "page": r.choice(VISITS), "day": r.randrange(1, 8), "visitor": f"v{i}"}; lang = r.choice(["en", "fr", "fr-CA", "ar", "de"]); said = {f"q{j}": r.choice(["Yes", "No", " ", "12", "x" * 501]) for j in range(1, r.choice([1, 5]))}
+        now = {"open": r.random() < .7, "back": r.random() < .5, "page": r.choice(VISITS), "day": r.randrange(1, 8), "visitor": f"v{i}"}; lang = r.choice(["en", "fr", "fr-CA", "ar", "de"]); said = {f"q{j}": r.choice(["Yes", "No", " ", "12", "x" * 501, "Yes\nNo", "Yes\nMaybe", "2027-02-28", "2027-02-30", "yes"]) for j in range(1, r.choice([1, 5]))}; said.update({"_form": r.choice(["f1", "f2", "f9"])} if r.random() < .6 else {})
         out.append({"tier": tier, "whole": w, "proven": proven, "bad": O.check(tier, w["more"]), "look": O.look_bad(tier, w["look"], proven), "lower": print_of(O.lower(tier, w)), "now": now, "lang": lang, "greet": O.greet(w["more"], lang, now), "welcome": O.welcome(w["look"], w["more"], lang, now), "said": said, "answers": O.answers(w["more"], said), "foot": O.foot(w["look"]["name"], w["more"], "9 to 6", now["page"]), "colours": O.colours(w["look"], w["more"], ("light", "dark")[i % 2])})
     return out
 

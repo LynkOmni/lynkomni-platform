@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "இணைய முகவரி",
   "oha_from": "இந்த டிக்கெட்டை இவர்களிடமிருந்து மறைக்கவும்",
@@ -399,6 +399,7 @@
   "olv_icon": "அரட்டை பொத்தானில் உள்ள படம்",
   "olv_k_choice": "பட்டியலிலிருந்து ஒன்று",
   "olv_k_number": "ஓர் எண்",
+  "olv_k_several": "பட்டியலிலிருந்து பல",
   "olv_k_text": "எந்த உரையும்",
   "olv_labels": "லேபிள் தாள்",
   "olv_large": "பெரியது",

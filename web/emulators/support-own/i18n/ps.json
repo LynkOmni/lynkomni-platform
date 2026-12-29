@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "وېب پته",
   "oha_from": "دا ټکټ له دوی لرې وساتئ",
@@ -399,6 +399,7 @@
   "olv_icon": "د خبرو پر تڼۍ انځور",
   "olv_k_choice": "له لېست څخه یو",
   "olv_k_number": "یو عدد",
+  "olv_k_several": "له لېست څخه څو",
   "olv_k_text": "هر متن",
   "olv_labels": "د لېبلونو پاڼه",
   "olv_large": "لوی",

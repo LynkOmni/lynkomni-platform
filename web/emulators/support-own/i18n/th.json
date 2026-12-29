@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "ที่อยู่เว็บ",
   "oha_from": "ซ่อนทิกเก็ตนี้จาก",
@@ -399,6 +399,7 @@
   "olv_icon": "รูปบนปุ่มแชท",
   "olv_k_choice": "หนึ่งรายการจากตัวเลือก",
   "olv_k_number": "ตัวเลข",
+  "olv_k_several": "หลายข้อจากรายการ",
   "olv_k_text": "ข้อความใดก็ได้",
   "olv_labels": "แผ่นป้ายฉลาก",
   "olv_large": "ใหญ่",

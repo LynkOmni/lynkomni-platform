@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "웹 주소",
   "oha_from": "이 티켓을 볼 수 없게 할 사람",
@@ -399,6 +399,7 @@
   "olv_icon": "채팅 버튼의 그림",
   "olv_k_choice": "목록에서 하나",
   "olv_k_number": "숫자",
+  "olv_k_several": "목록에서 여러 개",
   "olv_k_text": "자유로운 글",
   "olv_labels": "라벨 용지",
   "olv_large": "크게",

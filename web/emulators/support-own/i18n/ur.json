@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "ویب پتا",
   "oha_from": "یہ ٹکٹ ان سے چھپائیں",
@@ -399,6 +399,7 @@
   "olv_icon": "چیٹ بٹن پر تصویر",
   "olv_k_choice": "فہرست میں سے ایک",
   "olv_k_number": "ایک عدد",
+  "olv_k_several": "فہرست سے کئی",
   "olv_k_text": "کوئی بھی متن",
   "olv_labels": "لیبلوں کی شیٹ",
   "olv_large": "بڑا",

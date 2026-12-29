@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Adresse web",
   "oha_from": "Cacher ce ticket à",
@@ -399,6 +399,7 @@
   "olv_icon": "Image du bouton de discussion",
   "olv_k_choice": "Un choix dans une liste",
   "olv_k_number": "Un nombre",
+  "olv_k_several": "Plusieurs dans une liste",
   "olv_k_text": "Texte libre",
   "olv_labels": "Planche d'étiquettes",
   "olv_large": "Grand",

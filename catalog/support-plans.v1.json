@@ -56,7 +56,7 @@
    "mail": {"rule": "Emails about tickets go out from an address of the business's own, once its own records name LynkOmni's delivery partner; while one is missing they go out from LynkOmni's address. Counted with the own web addresses of the plan (own_addresses), one for each brand.", "from": "pro", "free_mail": ["gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com", "proton.me", "mail.com"]},
    "icon": {"rule": "A small picture of the business's own on the chat button, checked and scanned like a logo.", "from": "pro"},
    "colours_from": {"second": "pro", "message": "pro", "button": "pro"},
-   "question_kinds": ["text", "choice", "number"],
+   "question_kinds": ["text", "choice", "several", "number", "day", "yes"],
    "question_after_from": "pro", "forms_max": 20,
    "ratings": {"stars": "free", "faces": "plus", "thumbs": "plus", "own": "max"},
    "own_marks": [2, 5],

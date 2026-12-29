@@ -268,9 +268,9 @@ class OwnLooks:
         if a["bad"]: return {"ok": False, "why": "questions", "bad": a["bad"]}
         r = s.desks.ask(business, customer, name, text, lang, "help_page", brand, now=now, **more)
         if not r["ok"]: return r
-        qs = {q["id"]: O.say(q["ask"], lang) for q in L.now[brand]["more"]["questions"]}
+        qs = {q["id"]: O.say(q["ask"], lang) for q in L.now[brand]["more"]["questions"]}; ticks = {q["id"] for q in L.now[brand]["more"]["questions"] if q["kind"] == "yes"}
         form = next((O.say(f["name"], lang) for f in L.now[brand]["more"].get("forms", ()) if f["id"] == (said or {}).get("_form")), "")
-        if a["kept"] or form: s.desks.first_note(business, r["id"], "\n".join([*([form] if form else []), *(f"{qs[k]} {v}" for k, v in a["kept"].items())]), now)
+        if a["kept"] or form: s.desks.first_note(business, r["id"], "\n".join([*([form] if form else []), *(f"{qs[k]} {({'yes': '✓', 'no': '✗'}[v] if k in ticks else ', '.join(v.splitlines()))}" for k, v in a["kept"].items())]), now)
         if greet and visitor and greet.get("version") in ("a", "b") and any(g["id"] == greet.get("id") for g in L.now[brand]["more"]["greets"]): L.asked(brand, {"id": greet["id"], "version": greet["version"]}, visitor); s._keep(business, "", now)
         return r
 

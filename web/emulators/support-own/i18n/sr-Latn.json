@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Veb adresa",
   "oha_from": "Sakrijte ovaj tiket od",
@@ -399,6 +399,7 @@
   "olv_icon": "Slika na dugmetu za ćaskanje",
   "olv_k_choice": "Jedan sa spiska",
   "olv_k_number": "Broj",
+  "olv_k_several": "Više sa spiska",
   "olv_k_text": "Bilo koji tekst",
   "olv_labels": "List sa nalepnicama",
   "olv_large": "Veliko",

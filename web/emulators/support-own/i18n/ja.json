@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "ウェブアドレス",
   "oha_from": "このチケットを見せない相手",
@@ -399,6 +399,7 @@
   "olv_icon": "チャットボタンの画像",
   "olv_k_choice": "一覧から1つ",
   "olv_k_number": "数字",
+  "olv_k_several": "一覧から複数",
   "olv_k_text": "自由な文章",
   "olv_labels": "ラベルシート",
   "olv_large": "大",

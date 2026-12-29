@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Web adresi",
   "oha_from": "Bu talebi şu kişilerden gizleyin",
@@ -399,6 +399,7 @@
   "olv_icon": "Sohbet düğmesindeki resim",
   "olv_k_choice": "Listeden biri",
   "olv_k_number": "Bir sayı",
+  "olv_k_several": "Listeden birkaçı",
   "olv_k_text": "Serbest metin",
   "olv_labels": "Etiket sayfası",
   "olv_large": "Büyük",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Веб-адрес",
   "oha_from": "Скрыть это обращение от",
@@ -399,6 +399,7 @@
   "olv_icon": "Картинка на кнопке чата",
   "olv_k_choice": "Один из списка",
   "olv_k_number": "Число",
+  "olv_k_several": "Несколько из списка",
   "olv_k_text": "Любой текст",
   "olv_labels": "Лист наклеек",
   "olv_large": "Большой",

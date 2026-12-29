@@ -8,7 +8,7 @@ import { parseColour, palette } from "./branding.js";
 import type { Mode } from "./branding.js";
 import { spHas, spLimit } from "./supportplan.js";
 import type { SpLook, SpTier } from "./supportplan.js";
-import { ohMark } from "./ownhelp.js";
+import { ohDate, ohMark } from "./ownhelp.js";
 
 const OP = SUPPORT_PLANS.look.parts;
 const OL_TIERS: readonly SpTier[] = ["free", "plus", "pro", "max"];
@@ -16,7 +16,7 @@ const olFrom = (tier: SpTier, from: string): boolean => OL_TIERS.indexOf(tier) >
 export type OlWords = Record<string, string>;                                         // a text in each language it was written in
 export type OlMoment = "away" | "waiting" | "solved" | "thanks";
 export type OlWhen = keyof typeof OP.welcome_when;
-export type OlKind = "text" | "choice" | "number";
+export type OlKind = "text" | "choice" | "several" | "number" | "day" | "yes";
 export interface OlQuestion { id: string; ask: OlWords; kind: OlKind; choices: string[]; must: boolean; /** Asked only when an earlier question was answered so. */ after?: { id: string; is: string }; /** Only on this form. */ form?: string }
 /** One of several forms: the customer first chooses what it is about, then sees its questions. */
 export interface OlForm { id: string; name: OlWords }
@@ -82,7 +82,7 @@ export function olCheck(tier: SpTier, m: OlMore): OlBad[] {
   if (!olWithin(olMany(tier, "letters"), OP.letters.length, m.letters)) no("letters", "plan", "letters"); if (!olWithin(olMany(tier, "sounds"), OP.sounds.length, m.sounds)) no("sounds", "plan", "sounds"); if (!olWithin(olMany(tier, "layout"), OP.layouts.length, m.layout ?? 0)) no("layout", "plan", "layout");
   const max = spLimit(tier, "questions_before"); if (max !== null && m.questions.length > max) no("questions", "limit", "questions");
   m.questions.forEach((q, i) => {
-    if (!olAny(q.ask)) no("questions", "empty", `ask${i}`); if (q.kind === "choice" && new Set(q.choices.map((c) => c.trim()).filter(Boolean)).size < 2) no("questions", "choices", `choices${i}`);
+    if (!olAny(q.ask)) no("questions", "empty", `ask${i}`); if ((q.kind === "choice" || q.kind === "several") && new Set(q.choices.map((c) => c.trim()).filter(Boolean)).size < 2) no("questions", "choices", `choices${i}`);
     if (q.after) { if (!olFrom(tier, OP.question_after_from)) no("questions", "plan", `after${i}`); else { const b = m.questions.findIndex((x) => x.id === q.after!.id); if (b < 0 || b >= i || m.questions[b]!.kind !== "choice" || !m.questions[b]!.choices.includes(q.after.is)) no("questions", "after", `after${i}`); } }
   });
   m.forms?.forEach((f, i) => { if (!olFrom(tier, OP.question_after_from)) no("questions", "plan", `form${i}`); else if (!olAny(f.name)) no("questions", "empty", `form${i}`); });
@@ -126,7 +126,7 @@ export const olAsk = (m: OlMore, said: Readonly<Record<string, string>>): OlQues
 /** What is still missing or wrong in the answers; an answer to a question that is no longer asked is never kept. */
 export function olAnswers(m: OlMore, said: Readonly<Record<string, string>>): { bad: string[]; kept: Record<string, string> } {
   const bad: string[] = [], kept: Record<string, string> = {}; if (m.forms?.length && !m.forms.some((f) => f.id === said["_form"])) bad.push("_form");
-  for (const q of olAsk(m, said)) { const a = (said[q.id] ?? "").trim(); if (!a) { if (q.must) bad.push(q.id); continue; } if (q.kind === "choice" ? !q.choices.includes(a) : q.kind === "number" ? !/^\d{1,12}$/.test(a) : a.length > 500) { bad.push(q.id); continue; } kept[q.id] = a; }
+  for (const q of olAsk(m, said)) { const a = (said[q.id] ?? "").trim(); if (!a) { if (q.must) bad.push(q.id); continue; } if (q.kind === "choice" ? !q.choices.includes(a) : q.kind === "several" ? a.split("\n").some((x) => !q.choices.includes(x)) : q.kind === "number" ? !/^\d{1,12}$/.test(a) : q.kind === "day" ? !ohDate(a) : q.kind === "yes" ? a !== "yes" && a !== "no" : a.length > 500) { bad.push(q.id); continue; } kept[q.id] = a; }
   return { bad, kept };
 }
 /** The foot of the page in its order; a part with nothing in it is left out. */

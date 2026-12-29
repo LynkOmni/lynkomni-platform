@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Địa chỉ web",
   "oha_from": "Giấu phiếu này với",
@@ -399,6 +399,7 @@
   "olv_icon": "Hình trên nút trò chuyện",
   "olv_k_choice": "Một mục trong danh sách",
   "olv_k_number": "Một con số",
+  "olv_k_several": "Nhiều mục từ danh sách",
   "olv_k_text": "Văn bản bất kỳ",
   "olv_labels": "Tờ nhãn dán",
   "olv_large": "Lớn",

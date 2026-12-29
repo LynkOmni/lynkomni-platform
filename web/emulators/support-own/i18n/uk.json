@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Вебадреса",
   "oha_from": "Приховати це звернення від",
@@ -399,6 +399,7 @@
   "olv_icon": "Зображення на кнопці чату",
   "olv_k_choice": "Одна зі списку",
   "olv_k_number": "Число",
+  "olv_k_several": "Кілька зі списку",
   "olv_k_text": "Будь-який текст",
   "olv_labels": "Аркуш наліпок",
   "olv_large": "Великий",

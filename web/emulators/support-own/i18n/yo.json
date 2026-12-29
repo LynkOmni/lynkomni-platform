@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Àdírẹ́sì wẹ́ẹ̀bù",
   "oha_from": "Fi tíkẹ́ẹ̀tì yìí pamọ́ fún",
@@ -399,6 +399,7 @@
   "olv_icon": "Àwòrán lórí bọ́tìnnì ìfọ̀rọ̀wérọ̀",
   "olv_k_choice": "Ọ̀kan láti inú àkójọ",
   "olv_k_number": "Nọ́ńbà kan",
+  "olv_k_several": "Ọ̀pọ̀ láti inú àtòkọ",
   "olv_k_text": "Ọ̀rọ̀ èyíkéyìí",
   "olv_labels": "Ojú ìwé àwọn lébẹ́ẹ̀lì",
   "olv_large": "Ńlá",

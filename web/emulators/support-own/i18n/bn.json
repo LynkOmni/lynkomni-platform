@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "ওয়েব ঠিকানা",
   "oha_from": "এই টিকিট যাঁদের থেকে দূরে রাখবেন",
@@ -399,6 +399,7 @@
   "olv_icon": "চ্যাট বোতামের ছবি",
   "olv_k_choice": "তালিকা থেকে একটি",
   "olv_k_number": "একটি সংখ্যা",
+  "olv_k_several": "তালিকা থেকে কয়েকটি",
   "olv_k_text": "যেকোনো লেখা",
   "olv_labels": "লেবেলের পাতা",
   "olv_large": "বড়",

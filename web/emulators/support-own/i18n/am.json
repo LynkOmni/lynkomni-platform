@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "የድር አድራሻ",
   "oha_from": "ይህን ትኬት ከእነዚህ ሰዎች ይጠብቁ",
@@ -399,6 +399,7 @@
   "olv_icon": "በውይይት አዝራሩ ላይ ያለ ሥዕል",
   "olv_k_choice": "ከዝርዝር አንዱ",
   "olv_k_number": "ቁጥር",
+  "olv_k_several": "ከዝርዝር ብዙ",
   "olv_k_text": "ማንኛውም ጽሑፍ",
   "olv_labels": "የመለያዎች ሉህ",
   "olv_large": "ትልቅ",

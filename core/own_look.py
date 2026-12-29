@@ -8,7 +8,7 @@ import unicodedata
 
 from core import cart
 from core.branding import palette, parse
-from core.own_help import mark
+from core.own_help import mark, real_day
 from core.support_plan import PLANS, at_least, has, limit
 
 LOOK = PLANS["look"]
@@ -59,7 +59,7 @@ def whole(x):
                 "greets": rows(m["greets"], P["greets"]["max"], lambda g: {"id": text(g["id"], 12), "page": text(g["page"], 300), "who": one(g["who"], ("", "new", "back")), "lang": text(g["lang"], 3), "open": one(g["open"], ("", "open", "closed")), "days": sorted(set(rows(g["days"], 7, lambda d: one(d, (1, 2, 3, 4, 5, 6, 7))))), "words": words(g["words"]), "second": words(g["second"])}),
                 "footer": {"preset": number(f["preset"]), "contact": text(f["contact"]), "links": rows(f["links"], 60, lambda v: text(v, 2000)), "social": rows(f["social"], 60, lambda v: text(v, 2000)), "legal": text(f["legal"]), "columns": one(f.get("columns", 1), (1, 2)), "shows": rows(f.get("shows", []), P["foot_pictures"]["max"], lambda v: text(v, 120))},
                 "chat": {"shape": number(c["shape"]), "side": one(c["side"], ("start", "end")), "words": words(c["words"]), "size": one(c["size"], P["button_sizes"]), "hello": words(c.get("hello", {}))}, "letters": number(m["letters"]), "sounds": number(m["sounds"]), "order": order_of(m.get("order", [])), "layout": number(m.get("layout", 0)),
-                "questions": rows(m["questions"], 100, lambda q: {"id": text(q["id"], 12), "ask": words(q["ask"]), "kind": one(q["kind"], ("text", "choice", "number")), "choices": rows(q["choices"], 100, text), "must": yes(q["must"]), **({"after": {"id": text(q["after"]["id"], 12), "is": text(q["after"]["is"])}} if q.get("after") else {}), **({"form": text(q["form"], 12)} if q.get("form") else {})}),
+                "questions": rows(m["questions"], 100, lambda q: {"id": text(q["id"], 12), "ask": words(q["ask"]), "kind": one(q["kind"], tuple(P["question_kinds"])), "choices": rows(q["choices"], 100, text), "must": yes(q["must"]), **({"after": {"id": text(q["after"]["id"], 12), "is": text(q["after"]["is"])}} if q.get("after") else {}), **({"form": text(q["form"], 12)} if q.get("form") else {})}),
                 **({"forms": rows(m["forms"], P["forms_max"], lambda f: {"id": text(f["id"], 12), "name": words(f["name"])})} if m.get("forms") else {}),
                 "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"]), "marks": words(r.get("marks", {}))}, "tone": one(m.get("tone", "plain"), tuple(P["tones"]["list"])), "code": one(m["code"], tuple(P["codes"])),
                 "dark": {k: text(m.get("dark", {}).get(k, ""), 12) for k in no_dark()}, "feet": rows(m.get("feet", []), P["feet"]["max"], lambda v: {"page": text(v["page"], 300), "preset": number(v["preset"])})}
@@ -197,7 +197,7 @@ def check(tier, m):
     if most is not None and len(qs) > most: no("questions", "limit", "questions")
     for i, q in enumerate(qs):
         if not said(q["ask"]): no("questions", "empty", f"ask{i}")
-        if q["kind"] == "choice" and len({c.strip() for c in q["choices"]} - {""}) < 2: no("questions", "choices", f"choices{i}")
+        if q["kind"] in ("choice", "several") and len({c.strip() for c in q["choices"]} - {""}) < 2: no("questions", "choices", f"choices{i}")
         if "after" in q:
             if not may(P["question_after_from"]): no("questions", "plan", f"after{i}")
             else:
@@ -279,7 +279,7 @@ def answers(m, done):
         a = (done.get(q["id"]) or "").strip()
         if not a:
             if q["must"]: bad.append(q["id"])
-        elif (a not in q["choices"]) if q["kind"] == "choice" else re.fullmatch(r"[0-9]{1,12}", a) is None if q["kind"] == "number" else len(a) > 500: bad.append(q["id"])
+        elif (a not in q["choices"]) if q["kind"] == "choice" else any(x not in q["choices"] for x in a.split("\n")) if q["kind"] == "several" else re.fullmatch(r"[0-9]{1,12}", a) is None if q["kind"] == "number" else not real_day(a) if q["kind"] == "day" else a not in ("yes", "no") if q["kind"] == "yes" else len(a) > 500: bad.append(q["id"])
         else: kept[q["id"]] = a
     return {"bad": bad, "kept": kept}
 

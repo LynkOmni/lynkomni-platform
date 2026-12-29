@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Nettadresse",
   "oha_from": "Hold denne saken unna",
@@ -399,6 +399,7 @@
   "olv_icon": "Bilde på chatknappen",
   "olv_k_choice": "Ett fra en liste",
   "olv_k_number": "Et tall",
+  "olv_k_several": "Flere fra en liste",
   "olv_k_text": "Fri tekst",
   "olv_labels": "Ark med etiketter",
   "olv_large": "Stor",

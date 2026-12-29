@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3b61ce622dfb9339f8bc7a6be79599db9f8ff0dab11256faf468912d7eb281cb",
+ "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
  "texts": {
   "gw_slug": "Ikheli lewebhu",
   "oha_from": "Fihlela laba bantu leli thikithi",
@@ -399,6 +399,7 @@
   "olv_icon": "Isithombe esisenkinobheni yengxoxo",
   "olv_k_choice": "Okukodwa ohlwini",
   "olv_k_number": "Inombolo ethile",
+  "olv_k_several": "Okuningana ohlwini",
   "olv_k_text": "Noma yimaphi amagama",
   "olv_labels": "Ishidi lamalebula",
   "olv_large": "Okukhulu",
