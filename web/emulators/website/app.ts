@@ -102,7 +102,7 @@ const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W
 const EN = (k: string): string => W.english(k);
 let BLOGS: LiveBlog | null = null;       // made when the first blog page opens: checking the sample posts is work the home page never waits for
 const blogs = (): LiveBlog => BLOGS ??= HOSTED ? new LiveBlog(BL_STAFF, blogFactsFrom(DATA.site)) : sampleBlog(blogFactsFrom(DATA.site), EN);
-const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, get blog() { return blogs(); }, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
+const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, get blog() { return blogs(); }, en: EN, original: false, q: "", asked: null, voted: {}, sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
 const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light }) as BlogPage;
 /** LynkFeedback (FEEDBACK UPDATE, catalog/ideas.v1.json): Suggest an improvement and Rate this service on every product page and the
  *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */
@@ -188,7 +188,7 @@ function draw(): void {
  *  its own in-memory history with the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons. */
 let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
-  TOOL.v = {}; TOOL.asked = null; TOOL.copied = ""; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
+  TOOL.v = {}; TOOL.asked = null; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
   S.path = path; S.menu = false; SET.open = false; CB.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
   $("#main")?.focus({ preventScroll: true });
   restoreScroll(scroll);
@@ -220,7 +220,7 @@ function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
-  if (k === "dx") { const keep = $("#screen").scrollTop, r = DOCS.act(docsHost(), docsAt(S.path), a.slice(3)); if (r?.copy !== undefined) void navigator.clipboard?.writeText(r.copy).catch(() => undefined); if (r?.file) late<typeof docsKeepT>("docsKeep")(r.file); draw(); $("#screen").scrollTop = keep; return; }
+  if (k === "dx") { const keep = $("#screen").scrollTop, r = DOCS.act(docsHost(), docsAt(S.path), a.slice(3)); if (r?.file) late<typeof docsKeepT>("docsKeep")(r.file); draw(); $("#screen").scrollTop = keep; return; }
   if (k === "support") { IH.close(); go("/support"); return; }
   if (k === "ad") { if (v === "why") AD.why = !AD.why; else if (v === "report") AD.reported = true; redraw(); return; }   // the sample ad on /ads: nothing is counted or sent
   if (k !== "site") return;
@@ -247,8 +247,7 @@ function act(a: string): void {
     if (x === "check") REAL.asked = REAL.text.trim(); else if (x === "what") REAL.what = a.split(":")[3] ?? "";
     else REAL.state = REAL.what && REAL.where.trim() ? "sent" : "bad";
   }
-  else if (v === "copy") { TOOL.copied = x; void navigator.clipboard?.writeText(document.getElementById(`wsCopy_${x}`)?.textContent ?? "").catch(() => { TOOL.copied = ""; }); }
-  else if (v === "tool") { TOOL.asked = { ...TOOL.v }; TOOL.copied = ""; }
+  else if (v === "tool") { TOOL.asked = { ...TOOL.v }; }
   else if (v === "vote") {
     const redraw = (): void => { if (!S.path.startsWith("/voting/")) return; const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
     if (x === "pick") PRACTICE.pick(Number(a.split(":")[3])); else if (x === "again") PRACTICE.again(); else if (x === "relock") PRACTICE.relock();

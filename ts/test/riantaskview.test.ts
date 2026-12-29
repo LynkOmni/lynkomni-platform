@@ -1,12 +1,13 @@
+import { copyGives } from "../src/copyfield.js";
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RkTask, rkCan } from "../src/riantaskview.js"; import type { RkHost, RkRecords } from "../src/riantaskview.js"; import { RianDemo } from "../src/riandemo.js";
-const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("shell"), ...read("chat"), ...read("rian") };
+const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("fields"), ...read("shell"), ...read("chat"), ...read("rian") };
 const t = (k: string, v: Record<string, string | number> = {}): string => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} ${x}`); return String(v[x]); }); };
 const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-const host = (r: RkRecords, copied: string[] = []): RkHost => ({ t, icon: () => "", day: () => "2026-12-25", dayText: (d) => d, number: (x) => x, copy: (x) => void copied.push(x), tasks: { records: () => r, money: (n, c) => `${n} ${c}`, minor: (x) => (/^\d+$/.test(x) ? Number(x) : null) } });
+const host = (r: RkRecords): RkHost => ({ t, icon: () => "", day: () => "2026-12-25", dayText: (d) => d, number: (x) => x, tasks: { records: () => r, money: (n, c) => `${n} ${c}`, minor: (x) => (/^\d+$/.test(x) ? Number(x) : null) } });
 test("late payers: one row for each customer, a reminder that names the sum and the first due day", () => {
-  const got: string[] = [], k = new RkTask(host({ invoices: [{ id: "INV-1", customer: "Kivu", due: "2026-12-20", left: 50000, currency: "RWF" }, { id: "INV-2", customer: "Kivu", due: "2026-11-30", left: 120000, currency: "RWF" }, { id: "INV-3", customer: "Joe", due: "2026-12-01", left: 5, currency: "RWF", held: "plan" }] }, got), "chase_late");
-  assert.match(text(k.html()), /Kivu 170000 RWF Days late: 25 · INV-2, INV-1/); assert.match(text(k.html()), /not complete\): 1/); k.act("tellthem:0"); assert.match(k.html(), /170000 RWF has been due since 2026-11-30/); k.act("copy"); assert.deepEqual(got, ["Hello Kivu, a friendly reminder: 170000 RWF has been due since 2026-11-30. Thank you for paying soon."]);
+  const k = new RkTask(host({ invoices: [{ id: "INV-1", customer: "Kivu", due: "2026-12-20", left: 50000, currency: "RWF" }, { id: "INV-2", customer: "Kivu", due: "2026-11-30", left: 120000, currency: "RWF" }, { id: "INV-3", customer: "Joe", due: "2026-12-01", left: 5, currency: "RWF", held: "plan" }] }), "chase_late");
+  assert.match(text(k.html()), /Kivu 170000 RWF Days late: 25 · INV-2, INV-1/); assert.match(text(k.html()), /not complete\): 1/); k.act("tellthem:0"); assert.match(k.html(), /170000 RWF has been due since 2026-11-30/); assert.equal(copyGives(k.html()), "Hello Kivu, a friendly reminder: 170000 RWF has been due since 2026-11-30. Thank you for paying soon.");
 });
 test("a price: found by name, never below the cost without saying so, and only a draft", () => {
   const k = new RkTask(host({ prices: [{ id: "a", name: "Rice", currency: "RWF", price: 28000, cost: 24000 }, { id: "b", name: "Oil", currency: "RWF", price: 9, cost: null }] }), "price_change");

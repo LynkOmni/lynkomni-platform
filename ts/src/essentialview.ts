@@ -1,6 +1,7 @@
 /** Pay a provider on screen (blueprint 85; build section 9), drawn only here for the person's account, a counter and LynkKiosk from
  *  ts/src/essentiallive.ts: what is bought, from whom, the real price with its fee, the details checked, then the payment and only what
  *  the provider answers. Words: web/essential (prefix es_). Acts and typing carry the host's prefix. */
+import { copyFieldHtml } from "./copyfield.js";
 import { ESSENTIAL } from "./essential.generated.js";
 import { esService } from "./essential.js";
 import type { EsEvery, EsHealth, EsOffer, EsServiceId, EsSign } from "./essential.js";
@@ -13,7 +14,7 @@ export interface EsLook {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; lang: () => string; prefix: string; online: () => boolean; country: () => string; now: () => number;
   money: (minor: number, currency: string) => string; decimals: (currency: string) => number;
   /** The shared phone field for a number to top up, and the whole number once it is complete. */ phone: (id: string, label: string, country: string) => string; number: (id: string) => string | null;
-  chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; copy: (text: string) => void;
+  chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   /** The licensed partner's payment: the page only asks for it and hears the answer. */ pay: (b: EsPurchase, answer: (ok: boolean) => void) => void;
   /** At a counter or a kiosk: which services this place sells, whether cash is taken by the person serving, and the partner's commission for one purchase. */ till?: { only: () => readonly EsServiceId[]; cash: boolean; /** The device's own bar has Back. */ ownBack?: boolean; commission?: (b: EsPurchase) => number | null };
   /** A page whose style names differ: this part's class names and the page's own. */ classes?: Record<string, string>;
@@ -168,7 +169,7 @@ export class EssentialView {
   }
   private oneHtml(): string {
     const b = this.k.buys.get(this.one)!, s = b.state, r = this.k.reports.get(b.id);
-    const [level, word] = ES_SAY[s]!, note = level === "error" ? "" : noticeHtml(this.t, { level, text: this.t(word) }), token = b.result ? `<div class="es-token"><span>${esEsc(this.t("es_code"))}</span><output dir="ltr">${esEsc(b.result.text)}</output>${(this.c.till ? "" : this.act("copy", "es_copy", { icon: "ui-copy" }))}</div>` : "";
+    const [level, word] = ES_SAY[s]!, note = level === "error" ? "" : noticeHtml(this.t, { level, text: this.t(word) }), token = b.result ? `<div class="es-token"><span>${esEsc(this.t("es_code"))}</span>${this.c.till ? `<output dir="ltr">${esEsc(b.result.text)}</output>` : copyFieldHtml(this.t, { name: this.t("es_code"), value: b.result.text })}</div>` : "";
     const done = s === "delivered", more = this.open === "save" ? `${this.box("esName", "es_name", this.field, "field", this.t("es_name_hint"))}<label class="es-agree"><input type="checkbox" data-act="${esEsc(this.c.prefix)}remind"${this.remind ? " checked" : ""}><span>${esEsc(this.t("es_remind"))}</span></label>${this.act("dosave", "es_save", { cls: "primary" })}`
       : this.open === "regular" ? `<div class="kd-pick" role="group" aria-label="${esEsc(this.t("es_how_often"))}" data-order="fixed" data-why="time_size">${ESSENTIAL.regular.every.map((e) => `<button type="button" class="secondary${this.every === e ? " on" : ""}" aria-pressed="${this.every === e}" data-act="${esEsc(this.c.prefix)}every:${e}"><span>${esEsc(this.t(ES_EVERY[e]))}</span></button>`).join("")}</div>${this.box("esMost", "es_most", this.field, "field", new Intl.NumberFormat(this.c.lang()).format(b.quote.total / 10 ** this.c.decimals(b.quote.currency)), ' inputmode="decimal" dir="ltr"')}<p class="note">${esEsc(this.t("es_regular_rule"))}</p>${this.act("doregular", "es_start", { cls: "primary" })}`
       : this.open === "report" ? `<div class="es-reasons" role="group" aria-label="${esEsc(this.t("es_problem"))}" data-order="fixed" data-why="most_used">${ESSENTIAL.problems.reasons.map((x) => this.act(`doreport:${x}`, ES_REASON[x]!)).join("")}</div>`
@@ -226,7 +227,6 @@ export class EssentialView {
     else if (w === "stopreg") { const r = this.k.regular.find((q) => q.id === x); if (r) r.on = false; }
     else if (w === "stop") this.k.stop(this.one);
     else if (w === "receipt" && b) this.c.receipt?.(b, this.rows(b.quote).map(([k, v]) => [this.t(k), v] as const));
-    else if (w === "copy" && b?.result) { this.c.copy(b.result.text); this.told = { level: "success", text: this.t("copied") }; }
     else if (w === "open") { this.open = this.open === x ? "" : x as typeof this.open; this.field = x === "save" ? b?.for ?? "" : ""; }
     else if (w === "remind") this.remind = !this.remind;
     else if (w === "every") this.every = x as EsEvery;

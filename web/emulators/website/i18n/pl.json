@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "Który plan do mnie pasuje?",
   "ws_cb_plan_text": "Skorzystaj z wyszukiwarki planów na stronie cennika. Zaznacz, czego potrzebujesz, a wskaże pasujące plany.",
   "ws_choose": "Wybierz {tier}",
+  "ws_ck_ad_places": "Miejsca zapisane dla Twoich reklam",
   "ws_ck_app_files": "Przechowuje pliki aplikacji, by szybko się otwierała i działała offline",
   "ws_ck_books": "Księgi Twojej firmy, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma",
   "ws_ck_choices": "Twoje wybory",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "Ustawienia wyczyszczone na tym urządzeniu: {n}.",
   "ws_ck_coming": "Co wkrótce nadejdzie, aby zadzwoniło bez internetu",
   "ws_ck_data_meter": "Twoje dane komórkowe w tym miesiącu i Twój limit",
+  "ws_ck_desk_waiting": "Rezerwacje zrobione przy Twojej ladzie, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma",
   "ws_ck_device_key": "Klucz, który zamyka Twoje oczekujące odpowiedzi, aby nikt inny ich nie przeczytał",
   "ws_ck_device_only": "Tylko na tym urządzeniu",
   "ws_ck_draft": "Przechowuje to, co wpisano i jeszcze nie wysłano",
@@ -338,6 +340,8 @@
   "ws_ck_kind_optional_about": "Wszystko, co nie jest potrzebne ani nie jest Twoim wyborem, pozostaje wyłączone, dopóki się nie zgodzisz.",
   "ws_ck_kind_your_choice": "Twoje własne wybory",
   "ws_ck_kind_your_choice_about": "Pamiętają Twoje wybory, aby nie trzeba ich powtarzać na tym urządzeniu. Wyczyść moje ustawienia je usuwa.",
+  "ws_ck_layout_films": "Że krótkie filmy o układach zostały już obejrzane",
+  "ws_ck_layouts_waiting": "Twoje układy, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma",
   "ws_ck_lead": "LynkOmni nikogo nie śledzi, więc nie ma komunikatu o plikach cookie. Oto wszystko, co LynkOmni przechowuje na Twoim urządzeniu, i dlaczego.",
   "ws_ck_map": "Twoje kolory mapy, odległości i wybór głosu",
   "ws_ck_map_areas": "Obszary mapy narysowane lub zapisane do użycia bez internetu",
@@ -1235,10 +1239,6 @@
   "ws_wo_title": "Sprzęt, który działa z LynkOmni",
   "ws_wo_used": "Używane przez",
   "ws_year": "{price} rocznie",
-  "ws_yearly": "Rocznie",
-  "ws_ck_ad_places": "Miejsca zapisane dla Twoich reklam",
-  "ws_ck_desk_waiting": "Rezerwacje zrobione przy Twojej ladzie, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma",
-  "ws_ck_layout_films": "Że krótkie filmy o układach zostały już obejrzane",
-  "ws_ck_layouts_waiting": "Twoje układy, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma"
+  "ws_yearly": "Rocznie"
  }
 }

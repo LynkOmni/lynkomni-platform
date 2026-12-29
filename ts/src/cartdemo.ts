@@ -23,7 +23,7 @@ export class CartDemo {
   input(k: string, v: string): void { this.desk.input(k, v); }
   /** What to copy, or nothing. */
   act(a: string, look: CpLook): string | null {
-    if (a === "copy") return this.desk.made; if (a === "value") return this.desk.d.domain?.token ?? null;
+    
     const ask = this.desk.act(a, cpLook(look)); if (ask) this.answer(ask); return null;
   }
   /** The sandbox's answer, as the cloud gives it. */
