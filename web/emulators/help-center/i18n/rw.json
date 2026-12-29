@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
+ "source_sha256": "d45caa871d8a526d05c633b72d55b617667d455ad2687f614607a6d1668a0081",
  "texts": {
   "ah_a": "Ubwayo: utuntu duto gusa tutagira icyo twangiza.",
   "ah_b": "Nyuma yo gukanda {confirm}: impinduka mu kazi kawe.",
@@ -284,7 +284,6 @@
   "hp_why": "Ni iki kitari kimeze neza?",
   "hp_yes": "Yego",
   "title": "Urupapuro rw'ubufasha",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Ikarita ikora no mu gihe aho uri hatazwi: kanda aho uhagurukira, hanyuma kuri “Hera hano”.",
   "hp_a_map_here_s": "Kanda kuri “Aho ndi”. Niba utabonetse, LynkMap ikubwira impamvu n'icyo wakora.",
   "hp_a_map_here_t": "LynkMap ntiyerekana aho ndi. Nakora iki?",
@@ -305,14 +304,12 @@
   "hp_a_give_device_t": "Ha undi muntu iki gikoresho",
   "hp_a_set_device_b1": "Ubisanga muri konti yawe.",
   "hp_a_set_device_s": "Intambwe nke ngufi, hanyuma igerageza risona. Ushobora guhagarara igihe cyose.",
-  "hp_a_set_device_t": "Tegura iki gikoresho"
-=======
+  "hp_a_set_device_t": "Tegura iki gikoresho",
   "hp_a_saver_b1": "Ibyo uzigama byiyongera kuri buri gahunda kugeza ku ya gatanu. Urupapuro rwa gahunda rwerekana ibyo uzigama koko mbere y’uko wemera.",
   "hp_a_saver_b2": "Buri gahunda wongeyeho igura nibura kimwe cya kane cy’igiciro cyayo, bityo ushobora kuzigama munsi y’ijanisha ryo hejuru.",
   "hp_a_saver_b3": "Gahunda uhagaritse ibarwa kugeza igihe wishyuye kirangiye. Nyuma izindi gahunda zihenda gato. Ibyamaze kwishyurwa ntibyongera kwishyuzwa na rimwe.",
   "hp_a_saver_b4": "Ushobora guhagarika gahunda, kuyihagarika by’agateganyo cyangwa kuyihindura igihe cyose ku rupapuro rwa gahunda.",
   "hp_a_saver_s": "Uko ugira gahunda nyinshi wishyura, ni ko buri imwe ihenduka. Itangira ubwayo kuri gahunda ya kabiri.",
   "hp_a_saver_t": "LynkSaver ikora ite?"
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

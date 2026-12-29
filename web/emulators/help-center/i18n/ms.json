@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
+ "source_sha256": "d45caa871d8a526d05c633b72d55b617667d455ad2687f614607a6d1668a0081",
  "texts": {
   "ah_a": "Dengan sendirinya: hanya perkara kecil yang tidak memudaratkan.",
   "ah_b": "Selepas anda menekan {confirm}: perubahan pada kerja anda.",
@@ -284,7 +284,6 @@
   "hp_why": "Apa yang tidak kena?",
   "hp_yes": "Ya",
   "title": "Halaman bantuan",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Peta juga berfungsi tanpa kedudukan anda: ketik tempat anda bertolak, kemudian “Mula dari sini”.",
   "hp_a_map_here_s": "Ketik “Kedudukan saya”. Jika anda tidak dapat dikesan, LynkMap memberitahu sebabnya dan apa yang perlu dilakukan.",
   "hp_a_map_here_t": "LynkMap tidak menunjukkan di mana saya berada. Apa yang boleh saya lakukan?",
@@ -305,14 +304,12 @@
   "hp_a_give_device_t": "Beri peranti ini kepada orang lain",
   "hp_a_set_device_b1": "Anda menemuinya dalam akaun anda.",
   "hp_a_set_device_s": "Beberapa langkah ringkas, kemudian ujian yang berbunyi. Anda boleh berhenti pada setiap masa.",
-  "hp_a_set_device_t": "Sediakan peranti ini"
-=======
+  "hp_a_set_device_t": "Sediakan peranti ini",
   "hp_a_saver_b1": "Penjimatan bertambah dengan setiap pelan sehingga yang kelima. Halaman pelan menunjukkan penjimatan sebenar sebelum anda bersetuju.",
   "hp_a_saver_b2": "Setiap pelan yang ditambah berharga sekurang-kurangnya suku harganya sendiri, jadi anda mungkin berjimat kurang daripada peratusan tertinggi.",
   "hp_a_saver_b3": "Pelan yang dihentikan dikira sehingga akhir tempoh yang dibayar. Selepas itu pelan lain mahal sedikit. Apa yang sudah dibayar tidak akan dicaj lagi.",
   "hp_a_saver_b4": "Anda boleh menghentikan, menjeda atau menukar pelan setiap masa di halaman pelan.",
   "hp_a_saver_s": "Semakin banyak pelan berbayar anda, semakin murah setiap satu. Ia bermula sendiri dengan pelan kedua anda.",
   "hp_a_saver_t": "Bagaimanakah LynkSaver berfungsi?"
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

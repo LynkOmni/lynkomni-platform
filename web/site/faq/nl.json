@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Hoe vind ik een plaats en krijg ik een routebeschrijving?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Tik op ‘Mijn positie’. Als u niet gevonden kunt worden, zegt LynkMap waarom en wat u kunt doen."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hoe werkt LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Hoe meer betaalde abonnementen u hebt, hoe minder elk kost. Het begint vanzelf bij uw tweede abonnement."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

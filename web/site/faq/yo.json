@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Báwo ni mo ṣe lè rí ibì kan kí n sì gba ìtọ́sọ́nà?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ẹ fọwọ́ kan “Ibi tí mo wà”. Bí a kò bá rí yín, LynkMap máa sọ ìdí rẹ̀ àti ohun tí ẹ máa ṣe."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Báwo ni LynkSaver ṣe ń ṣiṣẹ́?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Bí ètò tí ẹ ń sanwó fún bá ṣe pọ̀ tó, bẹ́ẹ̀ ni ọ̀kọ̀ọ̀kan ń dínwó. Ó máa bẹ̀rẹ̀ fúnra rẹ̀ pẹ̀lú ètò yín kejì."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

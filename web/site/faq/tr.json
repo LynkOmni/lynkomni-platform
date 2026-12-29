@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Bir yeri nasıl bulur ve yol tarifi alırım?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "“Konumum” düğmesine dokunun. Yeriniz bulunamazsa LynkMap nedenini ve ne yapacağınızı söyler."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "LynkSaver nasıl çalışır?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ücretli planlarınız arttıkça her biri daha az tutar. İkinci planınızla kendiliğinden başlar."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

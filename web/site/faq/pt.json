@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Como encontro um lugar e obtenho indicações?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Toque em «Minha posição». Se não for possível encontrá-lo, o LynkMap diz porquê e o que fazer."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Como funciona o LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Quantos mais planos pagos tiver, menos custa cada um. Começa sozinho com o seu segundo plano."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

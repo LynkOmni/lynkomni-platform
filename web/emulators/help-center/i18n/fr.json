@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
+ "source_sha256": "d45caa871d8a526d05c633b72d55b617667d455ad2687f614607a6d1668a0081",
  "texts": {
   "ah_a": "De lui-même : seulement de petites choses sans danger.",
   "ah_b": "Après votre appui sur {confirm} : des changements dans votre travail.",
@@ -284,7 +284,6 @@
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
   "title": "Page d'aide",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "La carte fonctionne aussi sans votre position : touchez le lieu d'où vous partez, puis « Partir d'ici ».",
   "hp_a_map_here_s": "Touchez « Ma position ». Si votre position est introuvable, LynkMap dit pourquoi et ce qu'il faut faire.",
   "hp_a_map_here_t": "LynkMap n'indique pas où je suis. Que faire ?",
@@ -305,14 +304,12 @@
   "hp_a_give_device_t": "Donner cet appareil à quelqu'un d'autre",
   "hp_a_set_device_b1": "Vous le trouvez dans votre compte.",
   "hp_a_set_device_s": "Quelques étapes courtes, puis un essai qui sonne. Vous pouvez arrêter à tout moment.",
-  "hp_a_set_device_t": "Configurer cet appareil"
-=======
+  "hp_a_set_device_t": "Configurer cet appareil",
   "hp_a_saver_b1": "L’économie augmente avec chaque formule, jusqu’à la cinquième. La page des formules montre ce que vous économisez vraiment avant votre accord.",
   "hp_a_saver_b2": "Chaque formule ajoutée coûte au moins un quart de son propre prix : vous pouvez donc économiser moins que le pourcentage le plus élevé.",
   "hp_a_saver_b3": "Une formule arrêtée compte jusqu’à la fin de la période payée. Ensuite, les autres formules coûtent un peu plus. Ce qui est déjà payé n’est jamais facturé de nouveau.",
   "hp_a_saver_b4": "Vous pouvez arrêter, mettre en pause ou échanger une formule à tout moment sur la page des formules.",
   "hp_a_saver_s": "Plus vous avez de formules payantes, moins chacune coûte. La remise démarre toute seule avec votre deuxième formule.",
   "hp_a_saver_t": "Comment fonctionne LynkSaver ?"
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

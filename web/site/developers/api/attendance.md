@@ -33,13 +33,6 @@ curl "https://api.lynkomni.com/v1/attendance/people" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-## Make a list shorter
-
-| Field | Request |
-|---|---|
-| after | GET /v1/attendance/people?after= |
-| only | GET /v1/attendance/people?only= |
-
 ## attendance:people.read
 
 | Field | Type | Optional |

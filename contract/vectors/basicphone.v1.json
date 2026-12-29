@@ -212,7 +212,6 @@
     "A person found that it broke a rule. We tell you which one and why."
    ],
    [
-<<<<<<< HEAD
     "map_way",
     "How do I find a place and get directions?",
     "Open LynkMap, type a street, town, place code or coordinates and tap “Find”. Then tap “Go here”."
@@ -236,11 +235,11 @@
     "map_here",
     "LynkMap does not show where I am. What can I do?",
     "Tap “My position”. If you cannot be found, LynkMap says why and what to do."
-=======
+   ],
+   [
     "saver",
     "How does LynkSaver work?",
     "The more paid plans you have, the less each one costs. It starts by itself with your second plan."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    ]
   ]
  },

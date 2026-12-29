@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "آئون ڪا جڳهه ڪيئن ڳوليان ۽ رستو ڪيئن وٺان؟",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "”منهنجي جڳهه“ دٻايو. جيڪڏهن توهان جي جڳهه نه ملي، ته LynkMap ٻڌائي ٿو ته ڇو ۽ ڇا ڪجي."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "LynkSaver ڪيئن ڪم ڪري ٿو؟",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "جيترا وڌيڪ ادا ٿيل پلان، اوترو هر هڪ سستو. اهو ٻئي پلان سان پاڻ شروع ٿئي ٿو."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

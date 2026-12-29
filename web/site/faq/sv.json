@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Hur hittar jag en plats och får en vägbeskrivning?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Tryck på ”Min position”. Om du inte kan hittas säger LynkMap varför och vad du ska göra."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hur fungerar LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ju fler betalda abonnemang du har, desto mindre kostar vart och ett. Det börjar av sig självt med ditt andra abonnemang."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

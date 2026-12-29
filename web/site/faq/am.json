@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "ቦታ እንዴት አገኛለሁ፣ አቅጣጫስ እንዴት አገኛለሁ?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "“የእኔ ቦታ” የሚለውን ይንኩ። ሊገኙ ካልቻሉ LynkMap ምክንያቱንና ምን ማድረግ እንዳለብዎት ይነግርዎታል።"
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "LynkSaver እንዴት ይሠራል?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "የሚከፍሉባቸው ዕቅዶች በበዙ ቁጥር የእያንዳንዱ ዋጋ ይቀንሳል። በሁለተኛው ዕቅድዎ በራሱ ይጀምራል።"
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

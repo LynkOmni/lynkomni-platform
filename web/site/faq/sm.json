@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "E faʻapefea ona ou maua se nofoaga ma ona faʻatonuga?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Oomi le “O loʻu tulaga”. Afai e lē maua oe, e taʻu atu e le LynkMap pe aiseā ma le mea e fai."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "E faʻapefea ona galue le LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "O le tele o au fuafuaga totogi, o le taugofie foʻi lea o fuafuaga taʻitasi. E amata lava ia i lau fuafuaga lona lua."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

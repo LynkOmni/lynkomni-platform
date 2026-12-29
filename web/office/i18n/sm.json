@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
-<<<<<<< HEAD
- "source_sha256": "802a54a8b99d09c21f4e9e2ff4edd0390884713162ef11285d4739213b36ce8f",
-=======
- "source_sha256": "782b99c86422b2c218824bf57793532e980cc3495262e82d169c3736ce59ac65",
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
+ "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",

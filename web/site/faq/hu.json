@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Hogyan találok meg egy helyet, és hogyan kapok útvonalat?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Koppintson erre: „Saját helyzetem”. Ha nem található, a LynkMap megmondja, miért, és mit tegyen."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hogyan működik a LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Minél több fizetős csomagja van, annál kevesebbe kerül mindegyik. A második csomaggal magától elindul."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

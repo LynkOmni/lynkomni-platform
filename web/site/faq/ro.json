@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Cum găsesc un loc și primesc indicații?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Atingeți „Poziția mea”. Dacă nu puteți fi găsit, LynkMap spune de ce și ce este de făcut."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Cum funcționează LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Cu cât aveți mai multe planuri plătite, cu atât fiecare costă mai puțin. Pornește singur cu al doilea plan."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Bagaimana cara mencari tempat dan mendapat petunjuk arah?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ketuk “Posisi saya”. Jika Anda tidak dapat ditemukan, LynkMap memberi tahu alasannya dan apa yang harus dilakukan."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimana cara kerja LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Makin banyak paket berbayar Anda, makin murah setiap paketnya. Ini mulai sendiri dengan paket kedua Anda."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

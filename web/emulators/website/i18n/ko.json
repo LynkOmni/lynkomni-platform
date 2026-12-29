@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
-<<<<<<< HEAD
- "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
-=======
- "source_sha256": "481ef3cb11e116ce579ee12bf99395a2eecc8c324302378e044dce0db79733f5",
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
+ "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",

@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Jak znaleźć miejsce i wskazówki dojazdu?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Dotknij „Moja pozycja”. Jeśli nie da się ustalić, gdzie jesteś, LynkMap powie dlaczego i co zrobić."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Jak działa LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Im więcej masz płatnych planów, tym mniej kosztuje każdy z nich. Zaczyna się samo przy drugim planie."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

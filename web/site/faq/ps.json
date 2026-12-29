@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "زه څنګه یو ځای ومومم او لاره ترلاسه کړم؟",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "«زما ځای» کېکاږئ. که ونه موندل شئ، LynkMap وايي چې ولې او څه وکړئ."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "LynkSaver څنګه کار کوي؟",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "څومره چې ستاسو د پیسو پلانونه ډېر وي، د هر یوه بیه کمېږي. له دویم پلان سره پخپله پیلېږي."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

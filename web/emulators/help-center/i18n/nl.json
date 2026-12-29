@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "1455a0d0713caabad02afb45655f4e42b1cc1cfb4400c41c451794556f7dcc5d",
+ "source_sha256": "d45caa871d8a526d05c633b72d55b617667d455ad2687f614607a6d1668a0081",
  "texts": {
   "ah_a": "Uit zichzelf: alleen kleine dingen die niets schaden.",
   "ah_b": "Nadat u op {confirm} drukt: wijzigingen in uw werk.",
@@ -284,7 +284,6 @@
   "hp_why": "Wat was er mis?",
   "hp_yes": "Ja",
   "title": "Hulppagina",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "De kaart werkt ook zonder uw positie: tik op de plaats vanwaar u vertrekt en daarna op ‘Hier vertrekken’.",
   "hp_a_map_here_s": "Tik op ‘Mijn positie’. Als u niet gevonden kunt worden, zegt LynkMap waarom en wat u kunt doen.",
   "hp_a_map_here_t": "LynkMap toont niet waar ik ben. Wat kan ik doen?",
@@ -305,14 +304,12 @@
   "hp_a_give_device_t": "Dit apparaat aan iemand anders geven",
   "hp_a_set_device_b1": "U vindt het in uw account.",
   "hp_a_set_device_s": "Een paar korte stappen, dan een test die belt. U kunt op elk moment stoppen.",
-  "hp_a_set_device_t": "Dit apparaat instellen"
-=======
+  "hp_a_set_device_t": "Dit apparaat instellen",
   "hp_a_saver_b1": "De besparing groeit met elk abonnement, tot en met het vijfde. De pagina met abonnementen toont uw echte besparing voordat u akkoord gaat.",
   "hp_a_saver_b2": "Elk toegevoegd abonnement kost minstens een kwart van de eigen prijs, dus u kunt minder besparen dan het hoogste percentage.",
   "hp_a_saver_b3": "Een gestopt abonnement telt tot het einde van de betaalde periode. Daarna kosten de andere iets meer. Wat al betaald is, wordt nooit opnieuw in rekening gebracht.",
   "hp_a_saver_b4": "U kunt een abonnement op elk moment stoppen, pauzeren of ruilen op de pagina met abonnementen.",
   "hp_a_saver_s": "Hoe meer betaalde abonnementen u hebt, hoe minder elk kost. Het begint vanzelf bij uw tweede abonnement.",
   "hp_a_saver_t": "Hoe werkt LynkSaver?"
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

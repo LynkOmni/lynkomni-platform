@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Comment trouver un lieu et obtenir l'itinéraire ?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Touchez « Ma position ». Si votre position est introuvable, LynkMap dit pourquoi et ce qu'il faut faire."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Comment fonctionne LynkSaver ?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Plus vous avez de formules payantes, moins chacune coûte. La remise démarre toute seule avec votre deuxième formule."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

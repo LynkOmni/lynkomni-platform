@@ -301,7 +301,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "Paano ako maghahanap ng lugar at kukuha ng direksyon?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -338,12 +337,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Pindutin ang “Posisyon ko”. Kung hindi kayo mahanap, sasabihin ng LynkMap kung bakit at ano ang gagawin."
-=======
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Paano gumagana ang LynkSaver?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Kapag mas marami ang bayad mong plan, mas mababa ang halaga ng bawat isa. Kusa itong nagsisimula sa ikalawang plan mo."
->>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]
