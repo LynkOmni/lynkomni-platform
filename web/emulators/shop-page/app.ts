@@ -29,6 +29,8 @@ import type { PlLook } from "../../../ts/src/picturelook.js";
 import { mkRegularMost, mkSpreadBack } from "../../../ts/src/market.js";
 import { MC_LINES } from "../../../ts/src/marketcare.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
+import { mpStart } from "../../../ts/src/marketpayview.js";
+import type { MpShop } from "../../../ts/src/marketpayview.js";
 import { mwSlots, mwStart } from "../../../ts/src/marketwishview.js";
 import type { MwShop } from "../../../ts/src/marketwishview.js";
 import type { MoOffer } from "../../../ts/src/marketoffers.js";
@@ -56,7 +58,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "search_hints", "nothing_found", "category", "offers", "offers_none", "item", "item_offer", "item_steps", "item_questions", "item_ask", "item_reviews", "item_reviews_none", "item_sizes", "item_size_out", "item_size_guide", "out_of_stock", "shop", "shop_away", "links", "compare", "compare_full", "adults", "adults_age", "adults_late", "adults_ok", "medicine", "medicine_many", "basket", "basket_later", "buy_now", "item_goes", "basket_empty", "basket_split", "basket_offer", "receive", "receive_code", "receive_code_wrong", "receive_code_over", "receive_delivery", "receive_no_address", "receive_time", "receive_gift", "receive_away", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_kept", "run_receiver", "run_change", "run_change_less", "run_change_none", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "return_exchange", "return_swapped", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "search_hints", "nothing_found", "category", "offers", "offers_none", "item", "item_offer", "item_steps", "item_questions", "item_ask", "item_reviews", "item_reviews_none", "item_sizes", "item_size_out", "item_size_guide", "out_of_stock", "shop", "shop_away", "links", "compare", "compare_full", "adults", "adults_age", "adults_late", "adults_ok", "medicine", "medicine_many", "basket", "basket_later", "buy_now", "item_goes", "basket_empty", "basket_split", "basket_offer", "receive", "receive_code", "receive_code_wrong", "receive_code_over", "receive_delivery", "receive_no_address", "receive_time", "receive_gift", "receive_away", "receive_cards", "receive_cards_all", "receive_card_wrong", "receive_company", "order_company", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_kept", "run_receiver", "run_change", "run_change_less", "run_change_none", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "return_exchange", "return_swapped", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -116,7 +118,7 @@ function world(): MkWorld {
   const run = (d: Partial<MoOffer> & Pick<MoOffer, "id" | "kind" | "shop">): MoOffer => ({ from: at(3), to: now + 4 * 86_400, ...d });
   const deals: MoOffer[] = P.noDeals ? [] : [run({ id: "d1", shop: "music", kind: "percent", bp: 2000, skus: [ID["headphones"]!] }), run({ id: "d2", shop: "corner", kind: "n_pay", n: 3, pay: 2, skus: [ID["oil"]!] }), run({ id: "d3", shop: "kitchen", kind: "together", skus: [ID["chicken"]!], with: [ID["juice"]!], price: unit(9) }),
     run({ id: "d4", shop: "corner", kind: "spend", least: unit(30), bp: 1000 }), run({ id: "d5", shop: "corner", kind: "amount", off: unit(1), skus: [ID["rice"]!], code: "SPRING10", once: true }), run({ id: "d6", shop: "corner", kind: "percent", bp: 1000, code: "AUTUMN", from: at(40), to: at(10) })];
-  return { currency: cur(), tracker, deals, wish: wishes(), questions: { [ID["rice"]!]: [{ id: "q1", text: t("mk_h_q_hint"), at: at(2), answers: [], may: true }, { id: "q2", text: t("mk_h_q_hint"), at: at(6), answers: [{ id: "a1", by: "shop", text: t("mk_h_sample"), at: at(5) }, { id: "a2", by: "buyer", text: t("hint_answer"), at: at(4) }] }] }, about: { shirt: { chart: { measures: ["chest", "length"], rows: { S: [960, 680], M: [1020, 700], L: [1080, 720] } }, fit: "small" } }, decimals: decimals(), online: S.online, me: { name: "Grace K.", username: "grace.k" }, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS, by: { name: "Amina B.", username: "amina.b", checked: true } }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
+  return { currency: cur(), tracker, deals, wallet: WALLET(), wish: wishes(), questions: { [ID["rice"]!]: [{ id: "q1", text: t("mk_h_q_hint"), at: at(2), answers: [], may: true }, { id: "q2", text: t("mk_h_q_hint"), at: at(6), answers: [{ id: "a1", by: "shop", text: t("mk_h_sample"), at: at(5) }, { id: "a2", by: "buyer", text: t("hint_answer"), at: at(4) }] }] }, about: { shirt: { chart: { measures: ["chest", "length"], rows: { S: [960, 680], M: [1020, 700], L: [1080, 720] } }, fit: "small" } }, decimals: decimals(), online: S.online, me: { name: "Grace K.", username: "grace.k" }, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS, by: { name: "Amina B.", username: "amina.b", checked: true } }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
       ...shirt,
       L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900, facts: { allergens: ["milk", "mustard"], hot_minutes: 45 } }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900, facts: { allergens: [] } }),
@@ -163,14 +165,16 @@ function repeats(cash: boolean): void {
 /** The order service (the sandbox here; the cloud's is services/market.py, and both move an order alike) and each order's one tracker. */
 const TRK = new Tracking({ ...REGISTER, kinds: REGISTER.kinds.filter((k) => k.id === "market_order") }), secs = (): number => Math.floor(Date.now() / 1000);
 const CLOUD = new MarketOrders(randomBelow, (o, state, at) => {
-  TRK.feedState("market_order", o.id, state, at); const p = M.past.find((x) => x.order === o.id); if (p) { p.step = o.step; p.since = o.receivedAt ?? o.placedAt ?? at; }
+  TRK.feedState("market_order", o.id, state, at); const p = M.past.find((x) => x.order === o.id); if (p) { p.step = o.step; p.since = o.receivedAt ?? o.placedAt ?? at; if (o.step === "received" && p.wish?.firm) p.wish = { ...p.wish, firm: { ...p.wish.firm, bill: "INV-1042" } }; }
   LOG.emit("MarketOrderMoved", { order_id: o.id, to: state }, "server");
 });
 const tracker = (id: string): string => { const v = TRK.view("market_order", id, "customer", secs()); return v ? trackerHtml(v, { t, esc, icon: (x) => icon(x), time: (iso) => C.clock(Date.parse(iso)), chip }) : ""; };
 /** Puts a placed order among the person's own and takes it out of the basket. */
+/** Sample: a gift card and store credit this person has at the shop, a reward from LynkRewards, and one printed code that is known. */
+const WALLET = (): Record<string, MpShop> => ({ corner: { cards: [{ id: "g1", held: unit(4), ends: "7K2M" }], rewards: [{ id: "r1", what: t("p_soap") }], look: (code) => (code === "7F3A90BC12DE" ? { id: "g2", held: unit(20), ends: "12DE" } : null) } });
 function keepOrder(run: MoOrder, shop: string, r = mkReceive(M, world(), shop), only = M.place.at === "receive" && !!M.place.only): void {
   if (!r.lines.length) return;
-  M.past = [{ order: run.id, shop, step: run.step, since: run.placedAt ?? run.at, delivery: r.totals?.delivery ?? 0, back: 0, cash: run.cash, rule: RULES[shop] ?? null, problem: null, rets: {}, revs: {}, owed: null, run, when: new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium" }).format(new Date()), wish: { slot: r.slot, gift: M.wish.gift ? { words: M.wish.words.trim(), wrap: M.wish.wrap } : null, note: M.wish.note.trim(), wrap: r.wrap }, ...(r.code && !r.why ? { code: r.code } : {}), offers: Object.keys(r.offers), lines: r.lines.map(({ x, qty, off }) => ({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty, ...(off ? { off } : {}) })) }, ...M.past]; if (!only) delete M.baskets[shop]; delete M.codes[shop]; M.wish = mwStart();
+  M.past = [{ order: run.id, shop, step: run.step, since: run.placedAt ?? run.at, delivery: r.totals?.delivery ?? 0, back: 0, cash: run.cash, rule: RULES[shop] ?? null, problem: null, rets: {}, revs: {}, owed: null, run, when: new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium" }).format(new Date()), wish: { slot: r.slot, gift: M.wish.gift ? { words: M.wish.words.trim(), wrap: M.wish.wrap } : null, note: M.wish.note.trim(), wrap: r.wrap, ...(r.cards.length ? { cards: r.cards.reduce((n, x) => n + x.amount, 0) } : {}), ...(M.pay.reward ? { reward: WALLET()[shop]?.rewards.find((x) => x.id === M.pay.reward)?.what ?? "" } : {}), firm: M.pay.company ? { name: M.pay.name.trim(), number: M.pay.number.trim() } : null }, held: r.cards.map((x) => ({ id: x.id, held: [...(WALLET()[shop]?.cards ?? []), ...M.pay.found].find((y) => y.id === x.id)?.held ?? x.amount })), ...(r.code && !r.why ? { code: r.code } : {}), offers: Object.keys(r.offers), lines: r.lines.map(({ x, qty, off }) => ({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty, ...(off ? { off } : {}) })) }, ...M.past]; if (!only) delete M.baskets[shop]; delete M.codes[shop]; M.wish = mwStart(); M.pay = { ...mpStart(), name: M.pay.name, number: M.pay.number };
 }
 /** The sample shop at work: it accepts, prepares and sends out, one step at a time, and takes the code once the buyer has shown it. */
 function shopWorks(o: MoOrder): void {
@@ -184,7 +188,7 @@ function shopWorks(o: MoOrder): void {
 /** An order placed now. A sample asks for a later step and then stands still; one the person placed goes on by itself. */
 function ordered(cash = false, upto: MkStep | null = null): void {
   const shop = shopId(), r = mkReceive(M, world(), shop); if (!r.lines.length) return;
-  const o = CLOUD.place(publicId("ORD"), r.way, cash, r.totals?.total ?? 0, secs()); P.order = o.id; P.step = null; keepOrder(o, shop); if (!cash) CLOUD.paid(o, true, secs());
+  const o = CLOUD.place(publicId("ORD"), r.way, cash, r.rest, secs()); P.order = o.id; P.step = null; keepOrder(o, shop); if (!cash) CLOUD.paid(o, true, secs());
   if (upto) for (const x of ["accepted", "ready", "on_the_way"] as const) { if (o.step === upto) break; CLOUD.move(o, x, "shop", secs()); }
   if (upto === "received") CLOUD.handOver(o, CLOUD.showCode(o) ?? "", secs());
   M.place = { at: "order", order: o.id }; if (!upto) { M.told = { level: "success", word: "mk_sent" }; shopWorks(o); }
@@ -194,8 +198,8 @@ function seeOrder(): void { P.step = null; if (M.past.some((x) => x.order === P.
 /** Asks the provider (the sandbox here): the order waits, and only the provider's answer makes it paid or failed. */
 function send(): void {
   const r = mkReceive(M, world(), shopId()); if (P.step !== "review" || !S.online || !r.totals) return;
-  P.step = payMove("review", "waiting"); P.id = newId(); const only = M.place.at === "receive" && !!M.place.only, id = P.id, shop = shopId(), o = CLOUD.place(publicId("ORD"), r.way, false, r.totals.total, secs()); P.order = o.id;
-  LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: r.totals.total, currency: cur() }, "server");
+  P.step = payMove("review", "waiting"); P.id = newId(); const only = M.place.at === "receive" && !!M.place.only, id = P.id, shop = shopId(), o = CLOUD.place(publicId("ORD"), r.way, false, r.rest, secs()); P.order = o.id;
+  LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: r.rest, currency: cur() }, "server");
   window.setTimeout(() => {
     CLOUD.paid(o, !S.fail, secs()); if (o.paid) { keepOrder(o, shop, r, only); shopWorks(o); }          // the provider's answer counts wherever the person has gone meanwhile
     if (P.id !== id || P.step !== "waiting") { draw(); return; }
@@ -226,7 +230,7 @@ function body(): string {
   if (P.step) {
     const r = mkReceive(M, w, shopId()), pl = { t, icon, lang: W.htmlLang() }, list = ways();
     if (!ready()) return P.notified ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
-    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: r.shop?.name ?? "", handle: r.shop?.handle ?? "", what: r.lines.map((x) => `${x.x.name} × ${look().num(x.qty)}`).join(", "), amount: C.money(r.totals?.total ?? 0), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) })
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: r.shop?.name ?? "", handle: r.shop?.handle ?? "", what: r.lines.map((x) => `${x.x.name} × ${look().num(x.qty)}`).join(", "), amount: C.money(r.rest), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) })
       + (P.step === "done" ? `<div class="mk-acts"><button type="button" class="primary" data-act="mk:track">${esc(t("mk_track"))}</button></div>` : "");
   }
   return mkHtml(M, w, look());
@@ -297,7 +301,7 @@ function act(a: string): void {
     }
     if (asked === "cash" && mkReceive(M, world(), shopId()).repeat) repeats(true);
     else if (asked === "receiver") { const p = M.past.find((x) => M.place.at === "order" && x.order === M.place.order); if (p) p.wish = { ...p.wish, link: `https://shop.lynkomni.com/track/shared#${newId()}` }; }
-    else if (asked === "cash") ordered(true); }
+    else if (asked === "cash") ordered(true); else if (asked === "pay" && !mkReceive(M, world(), shopId()).rest) ordered(); }
   }
   if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { if (P.step === "done") seeOrder(); else P.step = null; } }
   draw();
@@ -341,7 +345,9 @@ function load(k: Sample): void {
     if (k === "run_receiver") M.past[0]!.wish!.link = `https://shop.lynkomni.com/track/shared#${newId()}`;
     if (k.startsWith("run_change")) { mkAct(M, world(), `change:${id}`); if (k === "run_change_less") mkAct(M, world(), `c_less:${ID["rice"]}`); if (k === "run_change_none") for (const i of ["rice", "rice", "oil"]) mkAct(M, world(), `c_less:${ID[i]}`); } return;
   }
-  if (k.startsWith("receive") || k === "too_far" || k.startsWith("pay_")) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); if (k !== "receive") M.way = "delivery"; if (k === "receive_time") first(3); if (k === "receive_gift") Object.assign(M.wish, { gift: true, wrap: true, words: t("mko_w_words_eg") }); }
+  if (k.startsWith("receive") || k === "too_far" || k.startsWith("pay_")) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); if (k !== "receive") M.way = "delivery"; if (k === "receive_time") first(3); if (k === "receive_gift") Object.assign(M.wish, { gift: true, wrap: true, words: t("mko_w_words_eg") });
+    if (k.startsWith("receive_card")) { mkAct(M, world(), "p_card:g1"); if (k !== "receive_cards") { M.pay.typed = k === "receive_card_wrong" ? "1111-2222-3333" : "7F3A-90BC-12DE"; mkAct(M, world(), "p_use"); } } if (k === "receive_company") Object.assign(M.pay, { company: true, number: "P-", tried: true }); }
+  if (k === "order_company") { put("rice", "oil"); go({ at: "receive", shop: "corner" }); M.way = "delivery"; Object.assign(M.pay, { company: true, name: t("hint_shop"), number: "P051234567X", reward: "r1" }); mkAct(M, world(), "p_card:g1"); ordered(false, "received"); }
   if (k.startsWith("pay_")) { P.step = k.slice(4) as PayStep; if (k === "pay_done") P.at = Date.now(); }
   if (k.startsWith("saved")) {
     if (k === "saved_two") { M.newList = t("mk_g_groceries"); mkAct(M, world(), "newlist"); mkAct(M, world(), `keep:l1~${ID["oil"]}`); }

@@ -12,7 +12,7 @@ export interface MwLook { t: (k: string, v?: Record<string, string | number>) =>
 export interface MwShop { times?: MiTimes | null; away?: MiAway | null; wrap?: number | null; taken?: Record<string, number>; day: number; minute: number }
 export interface MwState { slot: string; gift: boolean; words: string; wrap: boolean; note: string }
 /** What an order keeps of it. */
-export interface MwKept { slot?: MiSlot | null; gift?: { words: string; wrap: boolean } | null; note?: string; wrap?: number; link?: string }
+export interface MwKept { slot?: MiSlot | null; gift?: { words: string; wrap: boolean } | null; note?: string; wrap?: number; link?: string; /** Paid with cards of the shop. */ cards?: number; reward?: string; /** Who the bill is for, and its number once it exists. */ firm?: { name: string; number: string; bill?: string } | null }
 export const mwStart = (): MwState => ({ slot: "", gift: false, words: "", wrap: false, note: "" });
 
 export const mwDay = (day: number, lang: string, long = false): string => new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short", ...(long ? { year: "numeric" } : {}), timeZone: "UTC" }).format(new Date(day * 86_400_000));
@@ -40,7 +40,7 @@ export function mwGiftHtml(x: MwShop | undefined, s: MwState, cur: string, o: Mw
 /** What an order keeps of its wishes, for the buyer. */
 export function mwKeptHtml(k: MwKept | undefined, o: MwLook): string {
   if (!k) return ""; const { t, esc } = o, row = (a: string, b: string): string => (b ? `<div><dt>${esc(a)}</dt><dd dir="auto">${esc(b)}</dd></div>` : "");
-  const rows = `${k.slot ? row(t("mko_w_chosen"), mwSlot(k.slot, o.lang)) : ""}${k.gift ? row(t("mko_w_gift"), k.gift.words || t("mko_w_gift_how")) : ""}${row(t("mko_w_note"), k.note ?? "")}`; return rows ? `<dl class="mk-sums mk-kept">${rows}</dl>` : "";
+  const rows = `${k.slot ? row(t("mko_w_chosen"), mwSlot(k.slot, o.lang)) : ""}${k.gift ? row(t("mko_w_gift"), k.gift.words || t("mko_w_gift_how")) : ""}${row(t("mko_w_note"), k.note ?? "")}${row(t("mko_p_reward"), k.reward ?? "")}${k.firm ? row(t("mko_p_for"), [k.firm.name, k.firm.number].filter(Boolean).join(" · ")) + (k.firm.bill ? row(t("mko_p_bill"), k.firm.bill) : "") : ""}`; return rows ? `<dl class="mk-sums mk-kept">${rows}</dl>` : "";
 }
 /** A link of the receiver's own: when it comes, never what it is or what it cost. */
 export const mwOtherHtml = (k: MwKept | undefined, off: string, o: MwLook): string => `<details class="mk-tools"${k?.link ? " open" : ""}><summary>${o.esc(o.t("mko_w_other"))}</summary><p>${o.esc(o.t("mko_w_other_how"))}</p>${k?.link ? copyFieldHtml(o.t, { name: o.t("mko_w_link"), value: k.link, ltr: true }) : `<button type="button" class="${o.btn.secondary}" data-act="mk:w_link"${off}>${o.esc(o.t("mko_w_link"))}</button>`}</details>`;

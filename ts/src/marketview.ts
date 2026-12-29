@@ -2,6 +2,9 @@
  *  compare, the baskets (one for each shop) and how an order is received, with the full amount before paying. Every rule is
  *  ts/src/market.ts; the payment itself is the shared pay focus frame (ts/src/personframe.ts). Words: web/market (prefix mk_). */
 import { MARKET } from "./market.generated.js";
+import { mpBad, mpHtml, mpInput, mpSplit, mpStart, mpSumsHtml, mpTap } from "./marketpayview.js";
+import type { MpShop, MpState } from "./marketpayview.js";
+import { caSplit } from "./cart.js";
 import { mxGoes } from "./markethelps.js";
 import { mxGoesHtml, mxHintsHtml, mxLaterHtml } from "./markethelpsview.js";
 import type { MxLater } from "./markethelpsview.js";
@@ -45,16 +48,16 @@ export interface MkList { id: string; name: string; items: { id: string; price: 
 export type MkPast = McOrder;
 export interface MkState {
   place: MkPlace; query: string; filters: MkFilters; priceText: string; sort: string; compare: string[]; baskets: Record<string, Record<string, number>>;
-  /** The picture shown large and the unit of the size guide. */ shot: number; unit: ChUnit; /** What is typed as a code, and the code each shop was asked about. */ codeText: string; codes: Record<string, string>; /** Reading reviews and asking about an item. */ talk: MvState; /** Taken out of the basket for later. */ later: MxLater; /** What is added to an order, and how many of each line while one is changed. */ wish: MwState; qty: Record<string, number>;
+  /** The picture shown large and the unit of the size guide. */ shot: number; unit: ChUnit; /** What is typed as a code, and the code each shop was asked about. */ codeText: string; codes: Record<string, string>; /** Reading reviews and asking about an item. */ talk: MvState; /** The shop's cards, a reward and a company for the bill. */ pay: MpState; /** Taken out of the basket for later. */ later: MxLater; /** What is added to an order, and how many of each line while one is changed. */ wish: MwState; qty: Record<string, number>;
   lists: MkList[]; newList: string; alerts: (MkAlert & { item: string })[]; past: MkPast[]; care: McForm; help: MhState; look: MlRead | null; lookBad: boolean; regulars: McRegular[]; often: string; mostPct: number; reported: string[]; /** the saved address the order goes to; "" is the first one */ to: string;
   way: string; choice: string; told: { level: "success" | "info" | "error"; word: string; how?: string; vars?: Record<string, string | number> } | null;
 }
-export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; decimals?: number; tracker?: (order: string) => string; now?: number; said?: Record<string, McSaid[]>; me?: ShownName | null; /** Every shop's offers; one with a code is never shown, only answered. */ deals?: readonly MoOffer[]; /** By shop: its times, its days away and what wrapping costs. */ wish?: Record<string, MwShop>; /** Public questions by item (in sizes: by the item they belong to). */ questions?: Record<string, MtQuestion[]>; /** By item in sizes: its size guide and how buyers said it fits (null under five answers). */ about?: Record<string, { chart: ChChart | null; fit: ChFit | null }>;
+export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; decimals?: number; tracker?: (order: string) => string; now?: number; said?: Record<string, McSaid[]>; me?: ShownName | null; /** Every shop's offers; one with a code is never shown, only answered. */ deals?: readonly MoOffer[]; /** By shop: this person's cards and rewards there. */ wallet?: Record<string, MpShop>; /** By shop: its times, its days away and what wrapping costs. */ wish?: Record<string, MwShop>; /** Public questions by item (in sizes: by the item they belong to). */ questions?: Record<string, MtQuestion[]>; /** By item in sizes: its size guide and how buyers said it fits (null under five answers). */ about?: Record<string, { chart: ChChart | null; fit: ChFit | null }>;
   /** The person's saved addresses (LynkID), the one used first on top, with how far each is from a shop as the cloud worked it out (null: no pin). */ mine?: readonly MkMine[];
   /** The age of the person's own passed age check, or nothing: a yes, never a date of birth. */ adult?: number | null }
 export interface MkMine { id: string; label: string; line: string; away: Record<string, number | null> }
 
-export const mkStart = (): MkState => ({ place: { at: "home" }, query: "", filters: {}, priceText: "", sort: "best", compare: [], baskets: {}, lists: [{ id: "first", name: "", items: [], share: "" }], newList: "", alerts: [], past: [], care: mcForm(), help: mhStart(), look: null, lookBad: false, regulars: [], often: "", mostPct: 10, reported: [], to: "", way: "", choice: "", told: null, shot: 0, unit: "cm", codeText: "", codes: {}, talk: mvStart(), later: {}, wish: mwStart(), qty: {} });
+export const mkStart = (): MkState => ({ place: { at: "home" }, query: "", filters: {}, priceText: "", sort: "best", compare: [], baskets: {}, lists: [{ id: "first", name: "", items: [], share: "" }], newList: "", alerts: [], past: [], care: mcForm(), help: mhStart(), look: null, lookBad: false, regulars: [], often: "", mostPct: 10, reported: [], to: "", way: "", choice: "", told: null, shot: 0, unit: "cm", codeText: "", codes: {}, talk: mvStart(), later: {}, pay: mpStart(), wish: mwStart(), qty: {} });
 const GROUP_ICON: Record<string, string> = { food_and_drink: "ui-cart", groceries: "ui-cart", goods: "ui-grid", services: "ui-user", digital: "ui-doc" };
 const slug = (id: string): string => id.replace(/_/g, "-");
 /** The address of a place (catalog/addresses.v1.json): LynkMarket at /, /explore/(category), /(shop), and one item under its shop. */
@@ -139,7 +142,8 @@ export function mkReceive(s: MkState, w: MkWorld, shopId: string) {
   const way = ways.includes(s.way) ? s.way : ways[0] ?? "", d = shop && way === "delivery" ? mkDeliveryChoices(shop, goodsOf(lines), w.mine ? mkTo(s, w)?.away[shop.id] ?? null : shop.metres, null, repeat ? [] : w.offers, w.shareBps) : { choices: [] as MkChoice[], closed: null };
   const wished = w.wish?.[shopId], wrap = mwWrap(wished, s.wish);
   const choice = d.choices.find((c) => c.id === s.choice) ?? d.choices[0] ?? null;
-  return { repeat, lines, shop, ways, split, way, choices: d.choices, closed: d.closed, choice, wrap, away: mwAway(wished), slot: mwChosen(wished, s.wish), totals: way === "delivery" && w.mine && !mkTo(s, w) ? null : withWrap(mkTotals(lines.map((l) => ({ price: l.x.price, qty_milli: l.qty * 1000, off: l.off ?? 0 })), way, choice), wrap), off: offs.reduce((a, b) => a + b, 0), offers: hits, code, why };
+  const totals = way === "delivery" && w.mine && !mkTo(s, w) ? null : withWrap(mkTotals(lines.map((l) => ({ price: l.x.price, qty_milli: l.qty * 1000, off: l.off ?? 0 })), way, choice), wrap); const own = totals && !repeat ? mpSplit(w.wallet?.[shopId], s.pay, totals.total) : { parts: [], rest: totals?.total ?? 0 };          // a regular order asks the provider each time, so cards are for one order
+  return { repeat, lines, shop, ways, split, way, choices: d.choices, closed: d.closed, choice, wrap, away: mwAway(wished), slot: mwChosen(wished, s.wish), totals, cards: own.parts, rest: own.rest, off: offs.reduce((a, b) => a + b, 0), offers: hits, code, why };
 }
 
 function starsHtml(x: MkListing, o: MkLook): string {
@@ -302,8 +306,8 @@ const mayPay = (s: MkState, w: MkWorld, shop: string): boolean => { const r = mk
 const wrapLine = (wrap: number, cur: string, o: MkLook): string => (wrap ? `<div><dt>${o.esc(o.t("mko_w_wrap"))}</dt><dd>${o.esc(o.money(wrap, cur))}</dd></div>` : "");
 /** The order as it would be after the change: the same shop, with the numbers, the way, the place and the time chosen now. */
 function changed(s: MkState, w: MkWorld, p: McOrder) {
-  const s2: MkState = { ...s, often: "", past: s.past.filter((x) => x !== p), baskets: { [p.shop]: Object.fromEntries(p.lines.map((l) => [l.id, s.qty[l.id] ?? l.qty])) }, wish: { ...s.wish, gift: !!p.wish?.gift, wrap: !!p.wish?.gift?.wrap }, codes: p.code ? { [p.shop]: p.code } : {} };
-  const r = mkReceive(s2, w, p.shop); return { r, s2, answer: r.totals && p.run ? miChange(p.run.step, p.cash ? "cash" : "online", p.run.paid, r.totals.total) : null };
+  const s2: MkState = { ...s, often: "", past: s.past.filter((x) => x !== p), baskets: { [p.shop]: Object.fromEntries(p.lines.map((l) => [l.id, s.qty[l.id] ?? l.qty])) }, wish: { ...s.wish, gift: !!p.wish?.gift, wrap: !!p.wish?.gift?.wrap }, codes: p.code ? { [p.shop]: p.code } : {}, pay: mpStart() };
+  const r = mkReceive(s2, w, p.shop); return { r, s2, answer: r.totals && p.run ? miChange(p.run.step, p.cash ? "cash" : "online", p.run.paid, caSplit(r.totals.total, p.held ?? [])?.rest ?? r.totals.total) : null };
 }
 function changeHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
   const { t, esc } = o, p = s.past.find((x) => x.order === id); if (!p?.run || p.run.step !== "placed") return careHtml(s, w, o, "order", id);
@@ -318,7 +322,7 @@ function changeHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
 /** Keeps the change on the order: what is less goes back, the amount is the one that was on the screen. */
 function saveChange(s: MkState, w: MkWorld, p: McOrder): boolean {
   const { r, answer } = changed(s, w, p); if (!w.online || !r.totals || !answer || !("back" in answer) || !p.run) return false;
-  p.lines = r.lines.map(({ x, qty, off }) => ({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty, ...(off ? { off } : {}) })); p.offers = Object.keys(r.offers); p.delivery = r.totals.delivery; p.run.way = r.way; p.run.total = r.totals.total; if (!p.cash) p.run.paid = r.totals.total;
+  p.lines = r.lines.map(({ x, qty, off }) => ({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty, ...(off ? { off } : {}) })); p.offers = Object.keys(r.offers); p.delivery = r.totals.delivery; p.run.way = r.way; p.run.total = caSplit(r.totals.total, p.held ?? [])?.rest ?? r.totals.total; if (!p.cash) p.run.paid = p.run.total;
   p.wish = { ...p.wish, slot: r.slot }; if (answer.back) p.owed = { amount: answer.back, done: false }; return true;
 }
 /** Buying now: the item itself stands on top, with how many. */
@@ -337,8 +341,8 @@ function receiveHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
     ${c.minutes === null ? "" : `<span class="mk-sub">${esc(t("mk_minutes", { n: o.num(c.minutes) }))}</span>`}${c.stars === null ? "" : `<span class="mk-sub">${esc(t("mk_out_of", { stars: o.num(c.stars / 10, 1) }))}</span>`}${c.seller_pays ? `<span class="mk-sub">${esc(t("mk_shop_pays", { amount: o.money(c.seller_pays, cur) }))}</span>` : ""}</span></label>`).join("")}</fieldset>` : ""}`;
   const sums = r.totals ? `<dl class="mk-sums"><div><dt>${esc(t("products"))}</dt><dd>${esc(o.money(r.totals.goods + r.off, cur))}</dd></div>${mofSavedHtml(r.off, cur, o)}${r.choice ? `<div><dt>${esc(t("mk_fee"))}</dt><dd>${esc(fee(r.totals.delivery))}</dd></div>` : ""}${wrapLine(r.wrap, cur, o)}<div class="mk-total"><dt>${esc(t("mk_full"))}</dt><dd>${esc(o.money(r.totals.total, cur))}</dd></div></dl>` : "";
   const wished = w.wish?.[id], closed = r.away !== null && !r.slot, stop = mrStop(r.lines, r.way, w.adult ?? null), off = w.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`;
-  return `<h1>${esc(t("mk_from_shop", { shop: r.shop.name }))}</h1><section class="mk-box">${onlyHtml(s, r.lines, o)}${mwAwayHtml(wished, o)}${ways}${where}${from}${mwWhenHtml(wished, s.wish, o)}${mcRepeatHtml(r.lines.map((l) => l.x), r.shop.regular_off_bps, r.repeat ? s.often : "", s.mostPct, (p) => mkRegularMost(r.totals?.total ?? 0, p), cur, mkFirstDay(w), o.lang, { ...o, online: w.online })}${mwGiftHtml(wished, s.wish, cur, o)}${mofCodeHtml(id, s.codeText, r.code, r.why, o, w.online)}${sums}${stop ? mrStopHtml(stop, o, o.btn.secondary) : ""}${w.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}
-    <div class="mk-acts"><button type="button" class="${o.btn.primary}" data-act="mk:pay"${r.totals && !stop && !closed ? off : " disabled"}>${esc(t(r.repeat ? "mk_reg_online" : "mk_to_pay"))}</button>${r.totals?.cash ? `<button type="button" class="${o.btn.secondary}" data-act="mk:cash"${stop || closed ? " disabled" : off}>${esc(t("mk_cash"))}</button>` : ""}</div><p class="mk-note">${esc(t("mk_track_note"))}</p></section>`;
+  return `<h1>${esc(t("mk_from_shop", { shop: r.shop.name }))}</h1><section class="mk-box">${onlyHtml(s, r.lines, o)}${mwAwayHtml(wished, o)}${ways}${where}${from}${mwWhenHtml(wished, s.wish, o)}${mcRepeatHtml(r.lines.map((l) => l.x), r.shop.regular_off_bps, r.repeat ? s.often : "", s.mostPct, (p) => mkRegularMost(r.totals?.total ?? 0, p), cur, mkFirstDay(w), o.lang, { ...o, online: w.online })}${mwGiftHtml(wished, s.wish, cur, o)}${mofCodeHtml(id, s.codeText, r.code, r.why, o, w.online)}${r.repeat ? "" : mpHtml(w.wallet?.[id], s.pay, cur, o, w.online)}${sums}${r.totals ? mpSumsHtml(r.totals.total, r.rest, cur, o) : ""}${stop ? mrStopHtml(stop, o, o.btn.secondary) : ""}${w.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}
+    <div class="mk-acts"><button type="button" class="${o.btn.primary}" data-act="mk:pay"${r.totals && !stop && !closed ? off : " disabled"}>${esc(t(r.repeat ? "mk_reg_online" : r.totals && !r.rest ? "mko_p_place" : "mk_to_pay"))}</button>${r.totals?.cash && r.rest ? `<button type="button" class="${o.btn.secondary}" data-act="mk:cash"${stop || closed ? " disabled" : off}>${esc(t("mk_cash"))}</button>` : ""}</div><p class="mk-note">${esc(t("mk_track_note"))}</p></section>`;
 }
 export function mkHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const p = s.place;
@@ -352,7 +356,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
   const i = act.indexOf(":"), what = i < 0 ? act : act.slice(0, i), v = i < 0 ? "" : act.slice(i + 1), item = w.listings.find((x) => x.id === v);
   s.told = null; if (what !== "compare") { s.look = null; s.lookBad = false; }                    // a picture is forgotten as soon as the person goes on
   const add = (n: number): void => { if (!item) return; const b = (s.baskets[item.shop] ??= {}); b[item.id] = Math.min(999, Math.max(0, (b[item.id] ?? 0) + n)); if (!b[item.id]) delete b[item.id]; };
-  if (mwTap(s.wish, what)) return null;
+  if (mwTap(s.wish, what) || (what.startsWith("p_") && s.place.at === "receive" && mpTap(s.pay, what, v, w.wallet?.[s.place.shop], w.online))) return null;
   if (what === "change" || what === "c_less" || what === "c_more" || what === "c_save" || what === "w_link") {
     const at = s.place, id = what === "change" ? v : at.at === "order" || at.at === "change" ? at.order : "", p = s.past.find((x) => x.order === id); if (!p) return null;
     if (what === "w_link") return w.online ? "receiver" : null;
@@ -392,7 +396,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
     case "usecode": if (w.online) s.codes = { ...s.codes, [v]: moCodeOf(s.codeText) }; break;
     case "basket": s.place = { at: "basket" }; break;
     case "now": if (!item?.in_stock) break;          // falls through: buying one item now is the same step, with that item only
-    case "receive": s.place = what === "now" ? { at: "receive", shop: item!.shop, only: { id: v, qty: 1 } } : { at: "receive", shop: v }; s.way = ""; s.choice = ""; s.often = ""; s.mostPct = 10; s.codeText = s.codes[s.place.shop] ?? ""; s.wish = mwStart(); break;
+    case "receive": s.place = what === "now" ? { at: "receive", shop: item!.shop, only: { id: v, qty: 1 } } : { at: "receive", shop: v }; s.way = ""; s.choice = ""; s.often = ""; s.mostPct = 10; s.codeText = s.codes[s.place.shop] ?? ""; s.wish = mwStart(); s.pay = { ...mpStart(), name: s.pay.name, number: s.pay.number }; break;
     case "clear": s.query = ""; s.filters = {}; s.priceText = ""; s.sort = "best"; break;
     case "add": if (item?.in_stock) { add(1); s.told = { level: "success", word: "mk_added" }; } break;
     case "now_less": case "now_more": { const p = s.place; if (p.at === "receive" && p.only) s.place = { ...p, only: { ...p.only, qty: Math.min(999, Math.max(1, p.only.qty + (what === "now_more" ? 1 : -1))) } }; break; }
@@ -445,7 +449,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
     }
     case "way": s.way = v; s.choice = ""; break;
     case "by": s.choice = v; break;
-    case "pay": case "cash": return s.place.at === "receive" && w.online && mayPay(s, w, s.place.shop) ? what : null;
+    case "pay": case "cash": s.pay.tried = true; return s.place.at === "receive" && w.online && !mpBad(s.pay) && mayPay(s, w, s.place.shop) ? what : null;
     case "age": return "age";
   }
   return null;
@@ -453,6 +457,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
 /** What typing or choosing does; true when the page should be drawn again (never while a person types). */
 export function mkInput(s: MkState, field: string, value: string, parse: (text: string) => number | null, w?: MkWorld): boolean {
   if (field.startsWith("w_")) { const at = s.place, shop = at.at === "receive" ? at.shop : at.at === "change" ? s.past.find((x) => x.order === at.order)?.shop ?? "" : "", r = mwInput(s.wish, field, value, w?.wish?.[shop]); if (r !== null) return r; }
+  if (field.startsWith("p_")) { const p = mpInput(s.pay, field, value); if (p !== null) return p; }
   if (mhTyped(s.help, field, value)) return false;
   if (field.startsWith("v_") && s.place.at === "item") { const r = mvInput(s.talk, field, value); if (r !== null) return r; }
   if (field === "caretext") { s.care.text = value; return false; }

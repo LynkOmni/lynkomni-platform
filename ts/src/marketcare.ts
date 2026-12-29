@@ -25,7 +25,7 @@ export interface McOrder {
   order: string; shop: string; when: string; lines: McLine[]; step: MkStep; since: number; delivery: number; back: number; given?: Record<string, number>; cash: boolean; rule: MkReturnRule | null;
   problem: McProblem | null; rets: Record<string, string>; /** What was asked for instead of the money: the new one's name. */ swaps?: Record<string, string>; revs: Record<string, number>; owed: { amount: number; done: boolean } | null;
   said?: Record<string, McSaid>;
-  /** What was added: a time, a gift, a note, the receiver's own link. */ wish?: MwKept; code?: string;
+  /** What was added: a time, a gift, a note, the receiver's own link. */ wish?: MwKept; code?: string; /** The cards it is paid with and what each held, for a change. */ held?: { id: string; held: number }[];
   offers?: readonly string[];                           // the shop's offers it had: one that counts once is not given again
   run?: MoOrder;                                      // where it stands between paying and receiving (ts/src/marketorders.ts)
 }
