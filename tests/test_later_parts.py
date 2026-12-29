@@ -13,7 +13,7 @@ WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the doc
 # Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
 OTHERS = {"booking-page": ("bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, cabOpen, mpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
 CHAT = ("account-site",)      # its later part is LynkAssist's chat (LynkRian), reached through ts/src/later.ts as well
-LATER = ("riandemo", "rianview", "officeview", "workview", "portlive", "deskdemo", "marketdesk")
+LATER = ("riandemo", "rianview", "officeview", "workview", "portlive", "deskdemo", "marketdesk", "adpagesview", "adstudio", "hwlive", "hwview", "printview")
 
 
 def read(*p):
@@ -38,6 +38,8 @@ class LaterParts(unittest.TestCase):
             self.assertIsNotNone(later, f"{app}: no later part")
             self.assertNotIn("class OfficeView", first, f"{app}: the office views are in the first part")
             self.assertIn("class OfficeView", later)
+            for name in ("class AdPages", "class AdStudio", "class LiveDriverFleet"):      # LynkAds and the practice printing: nobody waits for them before the first screen
+                self.assertNotIn(name, first, f"{app}: {name} is in the first part"); self.assertIn(name, later, app)
             self.assertIn("globalThis.__lynkLate = {", later)
             self.assertLess(html.index('id="lynk-langs"'), html.index("globalThis.__lynkLateRun = "), f"{app}: the later part comes after the other languages")
             self.assertLess(len(first), len(html) // 4, f"{app}: the first part should stay small")

@@ -3,8 +3,8 @@
  *  statements, the automation control panel and history at app.lynkomni.com/business/automations ("Why did this happen?" and an
  *  off switch for each), and data sharing with suppliers (one consent each, withdrawable). Selling is not here: the till needs a
  *  registered device, so "New sale" explains that instead of opening a till in the browser. */
-import { sampleAdverts } from "../../../ts/src/adpagesview.js";
-import { studioFile } from "../../../ts/src/adstudio.js";
+import type { sampleAdverts } from "../../../ts/src/adpagesview.js";
+import type { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -21,9 +21,9 @@ import { eyeMoneyHtml } from "../../../ts/src/eye.js";
 import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
-import { practiceShop } from "../../../ts/src/hwlive.js";
-import { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
-import { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
+import type { practiceShop } from "../../../ts/src/hwlive.js";
+import type { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
+import type { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
 import { panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import { buildPack } from "../../../ts/src/assist.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -125,22 +125,24 @@ function sgRoom(svc: string, inner: string): string {
 /** The business's own adverts (build section 12, blueprint 93.6): samples here, services/ad_sales.py in real use. */
 const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => S.online, later: (fn) => { window.setTimeout(() => { fn(); draw(); }, 700); }, home: () => S.country, sample: true, products: () => ([["Rice 1 kg", 1500, 24], ["Bread", 1000, 12], ["Milk 500 ml", 600, 20], ["Soap bar", 500, 15], ["Water 1.5 L", 700, 0]] as const).map(([name, price, left], i) => ({ id: `p${i}`, name, price: C.money(price, C.pack().currency), left, cents: price })), countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { LOG.emit(type, payload, "server"); } };
 let ADP: AdPages | null = null;
-const adp = (): AdPages => (ADP ??= sampleAdverts(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
+const adp = (): AdPages => (ADP ??= late<typeof sampleAdverts>("sampleAdverts")(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
+const adpBody = (): string => { if (lateReady()) return adp().html(adpLook()); whenLate(() => draw()); return skeletonHtml("list", t("loading")); };   // LynkAds is a later part: 740 KB nobody waits for before the first screen
 const adpLook = (): AdpLook => ({ t, esc, icon, lang: S.lang, locale: C.locale(), btn: { primary: "primary", secondary: "secondary" }, money: (c) => usd(c), day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000),
   country: countryNamer(C.locale(), DATA.packs as unknown as Record<string, FieldPack>, t("sample_country")), language: DATA.i18n[S.lang]?.native ?? S.lang });
-function advertsPage(): string { return `<h1>${esc(t("adp_title"))}</h1>${adp().html(adpLook())}`; }
+function advertsPage(): string { return `<h1>${esc(t("adp_title"))}</h1>${adpBody()}`; }
 function sgPage(): string { return `<h1>${esc(t("cx_title"))}</h1>${sgCentreHtml(SG, MINE_ON(), sgLook())}`; }
 function sales(): string {
   const word = (st: string): UserState => (st === "confirmed" ? "confirmed" : st === "failed" ? "failed" : st === "cash_received" ? "accepted" : "sent");
   return `<h1>${esc(t("sales"))}</h1><table><thead><tr><th>${esc(t("receipt"))}</th><th>${esc(t("total"))}</th><th>${esc(t("pay"))}</th></tr></thead><tbody>${SALES.map((s, i) => `<tr><td>TB-${i + 101} · ${esc(C.clock(now - s[0] * H))}</td><td>${esc(C.money(s[1]))}</td><td>${s[2] === "cash_received" ? esc(t("cash")) : chip(word(s[2]))}</td></tr>`).join("")}</tbody></table><p class="note">${esc(t("not_proof"))}</p>`;
 }
 /** All hardware of the business (DRIVER UPDATE D26), on practice hardware here. */
-const HWL = practiceShop(() => Math.floor(Date.now() / 1000)), HWS = dvState(), PRT = practicePrinting(() => Math.floor(Date.now() / 1000), "owner");
+const HWL = madeLater(() => late<typeof practiceShop>("practiceShop")(() => Math.floor(Date.now() / 1000))), HWS = madeLater(() => late<typeof dvState>("dvState")()), PRT = madeLater(() => late<typeof practicePrinting>("practicePrinting")(() => Math.floor(Date.now() / 1000), "owner"));   // made when the Hardware page opens, never before the first screen
+const hwPart = (draw1: () => string): string => { if (lateReady()) return draw1(); whenLate(() => draw()); return skeletonHtml("list", t("loading")); };
 function devices(): string {
   const list = [["device_kind_handheld", true, 1], ["device_kind_tablet", true, 3], ["device_kind_phone", false, 50]] as const;
   return `<h1>${esc(t("devices"))}</h1><p class="note">${esc(t("needs_registered_device"))}</p><ul class="rows">${list.map(([k, active, h]) => `<li><span>${icon("ui-lock")}${esc(t(k))}</span><span>${esc(t("last_seen", { when: C.clock(now - h * H) }))}</span><span>${active ? chip("confirmed") : chip("failed")}</span>${active ? `<button class="secondary" data-act="revoke">${esc(t("revoke"))}</button>` : ""}</li>`).join("")}</ul>
     <p class="note">${esc(t("sell"))}: ${esc(webRule("sell", false) === "registered_device" ? t("needs_registered_device") : "")}</p>
-    <h2 class="dv-top">${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x) })}${printingHtml(PRT, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x), me: "owner", money: (x) => C.money(x), team: (x) => t(`dv_p_${x}`) })}`;
+    <h2 class="dv-top">${esc(t("dv_title"))}</h2>${hwPart(() => late<typeof hardwarePageHtml>("hardwarePageHtml")(HWL, HWS, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x) }) + late<typeof printingHtml>("printingHtml")(PRT, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x), me: "owner", money: (x) => C.money(x), team: (x) => t(`dv_p_${x}`) }))}`;
 }
 // ---- PERMISSIONS UPDATE (section 109): this computer's access and the team's roles ------------------------------------------
 /** The owner's own computer: what this browser lets LynkOmni use, with Ask now through LynkOmni's card first. The team's roles use
@@ -443,11 +445,11 @@ function act(a: string): void {
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
   const [k = "", v = ""] = a.split(":");
   if (a === "adp:support") { DSH.act("dsh:help"); return; }
-  if (S.page === "adverts" && a.startsWith("adp:") && adp().act(a, t, usd, S.lang)) { draw(); return; }
+  if (S.page === "adverts" && a.startsWith("adp:") && lateReady() && adp().act(a, t, usd, S.lang)) { draw(); return; }
   if (menuNoticeAct(a)) { draw(); return; }                          // MENU ORDER: the one-time "Menus are now A to Z" notice
   if (SG.act(a, S.online)) { draw(); return; }                       // a suggestion card's choice, a first-open pick or the owner's switches
   if (trkAct(a) || tlkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
-  if (hardwareAct(HWL, HWS, a, "owner") || printingAct(PRT, a, "owner", "owner")) { draw(); return; }
+  if (/^(dv|dq):/.test(a) && lateReady() && (late<typeof hardwareAct>("hardwareAct")(HWL, HWS, a, "owner") || late<typeof printingAct>("printingAct")(PRT, a, "owner", "owner"))) { draw(); return; }
   if (k === "rail") { const to = RAIL[v]; if (to) { if (to.startsWith("dsh:")) { if (DSH.act(to)) return; } else act(to); } return; }
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; if (lateReady()) OV.reset(); draw(); return; }
@@ -568,7 +570,7 @@ function main(): void {
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("or:")) { OR.input(el.dataset["in"] ?? "", el.value, (el as unknown as HTMLInputElement).checked); if (el.dataset["in"] !== "or:name") draw(); return; }
-    if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as unknown as HTMLInputElement, adp().desk, () => draw()); return; }
+    if ((el.dataset["file"] ?? "").startsWith("adp:")) { late<typeof studioFile>("studioFile")(el as unknown as HTMLInputElement, adp().desk, () => draw()); return; }
     if (el.dataset["act"]?.startsWith("ps:")) { psAct(el.dataset["act"].slice(3)); return; }
     if (el.dataset["in"]?.startsWith("ps:")) { if (PD.input(el.dataset["in"].slice(3), el.value)) draw(); return; }
     if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as unknown as HTMLInputElement).checked)) draw(); return; }

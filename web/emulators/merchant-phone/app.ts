@@ -7,8 +7,8 @@
  *  ts/src/pos.ts, merchant.ts, business.ts and agent.ts; payments and the cloud are sandboxes (test money only).
  *  Draft until a designer reviews it. Built into one offline HTML file by web/build.mjs; colours only from the design tokens. */
 import { copyFieldHtml, copyIconHtml } from "../../../ts/src/copyfield.js";
-import { sampleAdverts } from "../../../ts/src/adpagesview.js";
-import { studioFile } from "../../../ts/src/adstudio.js";
+import type { sampleAdverts } from "../../../ts/src/adpagesview.js";
+import type { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedTitle, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
@@ -61,9 +61,9 @@ import type { BrandPlaces } from "../../../ts/src/brand.js";
 import { DeviceShell, screenArticles } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
 import { Reservations } from "../../../ts/src/reservations.js";
-import { practiceShop } from "../../../ts/src/hwlive.js";
-import { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
-import { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
+import type { practiceShop } from "../../../ts/src/hwlive.js";
+import type { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
+import type { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
 import { driverFallback, driverState, needsInstall } from "../../../ts/src/drivers.js";
 import { DRIVERS } from "../../../ts/src/drivers.generated.js";
 import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
@@ -1404,7 +1404,8 @@ const HOLDS = new Reservations((type, payload) => { emit(type, payload, "server"
 /** LynkDriver on this device (testing control in the panel: up to date, not installed, update due, update overdue). */
 const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_printer", "barcode_scanner", "cash_drawer"] };
 /** All hardware of the business (DRIVER UPDATE D26), on practice hardware here. */
-const HWL = practiceShop(nowS), HWS = dvState(), PRT = practicePrinting(nowS, "me");
+const HWL = madeLater(() => late<typeof practiceShop>("practiceShop")(nowS)), HWS = madeLater(() => late<typeof dvState>("dvState")()), PRT = madeLater(() => late<typeof practicePrinting>("practicePrinting")(nowS, "me"));   // the Hardware page's practice shop and printing: made when that page opens, never before the first screen
+const hwPart = (draw1: () => string): string => { if (lateReady()) return draw1(); whenLate(() => draw()); return skeletonHtml("list", t("loading")); };
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
 const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_public_page: "sfpublic", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand", assistant_chat: "aichat" };
@@ -1783,7 +1784,8 @@ const shvLook = (): SharedLook => ({ t, esc, icon: (id) => icon(id), name: (f) =
 /** The business's own adverts (build section 12, blueprint 93.6): samples here, services/ad_sales.py in real use. */
 const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => online(), later: (fn) => { window.setTimeout(() => { fn(); draw(); }, 700); }, home: () => pack().code, sample: true, products: () => CATALOG.map((p) => ({ id: p.id, name: p.name, price: money(p.price), left: Math.floor((START[p.id] ?? 0) / 1000), cents: p.price })), countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { emit(type, payload, "server"); } };
 let ADP: AdPages | null = null;
-const adp = (): AdPages => (ADP ??= sampleAdverts(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
+const adp = (): AdPages => (ADP ??= late<typeof sampleAdverts>("sampleAdverts")(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
+const adpBody = (): string => { if (lateReady()) return adp().html(adpLook()); whenLate(() => draw()); return skeletonHtml("list", t("loading")); };   // LynkAds is a later part: 740 KB nobody waits for before the first screen
 const adpMoney = (c: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: "USD" }).format(c / 100);
 const adpLook = (): AdpLook => ({ t, esc, icon: (id) => icon(id), lang: S.lang, locale: locale(), btn: { primary: "primary inline", secondary: "ghost inline" }, money: adpMoney, day: (d) => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000),
   country: countryNamer(locale(), DATA.packs as unknown as FieldCtx["packs"], t("sample_country")), language: DATA.i18n[S.lang]?.native ?? S.lang });
@@ -1832,7 +1834,7 @@ function hubBody(id: string): string {
     return `${topBar(t(sharedTitle(id as SharedPage)), SHV_BACK[id as SharedPage])}<div class="body">${webNote()}${sharedPage(id as SharedPage, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}${flash()}</div>`; }
   if (id === "passes") return `${topBar(t("ps_b_title"), "hub:settings")}<div class="body">${webNote()}${passDeskHtml(PD, psLook(), psLeads())}${flash()}</div>`;
   if (id === "work_apps") return `${topBar(t("pm_wa_title"), "hub:settings")}<div class="body">${webNote()}${waPage()}${flash()}</div>`;
-  if (id === "adverts") return `${topBar(t("adp_title"), "hub:growth")}<div class="body">${webNote()}${adp().html(adpLook())}${flash()}</div>`;   // the business's own adverts (build section 12)
+  if (id === "adverts") return `${topBar(t("adp_title"), "hub:growth")}<div class="body">${webNote()}${adpBody()}${flash()}</div>`;   // the business's own adverts (build section 12)
   if (id === "suggestions") return `${topBar(t("cx_title"), "hub:settings")}<div class="body">${webNote()}${sgCentreHtml(SGP, [...SGP.on], sgpLook())}${flash()}</div>`;   // the owner's control centre (suggested connections)
   const page = AT_PAGES[id];
   if (page) return `${topBar(t(page.title), "hub:attendance")}<div class="body">${webNote()}${page.draw()}${flash()}</div>`;
@@ -1858,7 +1860,7 @@ function hubBody(id: string): string {
     case "team": extra = `<label class="switch"><span>${esc(t("staff_profit"))}</span><input type="checkbox" data-in="perm" ${S.perms.staffSeeProfit ? "checked" : ""} ${canChangeSettings(S.role) ? "" : 'disabled data-why="owner_only"'}></label>
       ${canChangeSettings(S.role) ? "" : `<p>${esc(t("owner_only"))}</p>`}<ul class="list card">${S.staff.map((x) => row(x.name, t("role_" + x.role))).join("")}</ul>
       <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>${pmTeam()}`; break;
-    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}${printingHtml(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", money, team: (x) => t(`dv_p_${x}`) })}`; extra += nearBox(); break;
+    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hwPart(() => late<typeof hardwarePageHtml>("hardwarePageHtml")(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) }) + late<typeof printingHtml>("printingHtml")(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", money, team: (x) => t(`dv_p_${x}`) }))}`; extra += nearBox(); break;
     case "plans_billing": extra = shvPlans() + `<ul class="list card">${TIERS.map((k, i) => `<li><button class="rowbtn" data-act="tier:${k}" aria-pressed="${S.tier === k}"><span class="main"><span class="nm">LynkPOS ${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.plans[i] ?? 0) * 100, "USD", locale()) }))}</span></span>${S.tier === k ? icon("ui-check") : ""}</button></li>`).join("")}</ul><p class="sub">${esc(t("prices_usd_note"))}</p>
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
     case "automations": extra = `<ul class="list card">${DATA.automations.map((a) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("auto_" + key(a.id)))}</span><span class="sub">${esc(t("level_" + a.level))}</span></span><label class="switch mini"><span class="sr">${esc(t("it_off_switch"))}</span><input type="checkbox" data-in="auto:${a.id}" ${S.autoOff.has(a.id) ? "" : "checked"}></label></div></li>`).join("")}</ul>
@@ -2385,8 +2387,8 @@ function act(a: string): void {
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
   if (TABLES.act(a)) { if (S.tab === "tables") { const x = TABLES.said(); if (x) { toast(x); return; } } draw(); return; }
   if (PART.act(a)) { if (PART.goesOn()) S.view = "pay"; else if (["main", "basket"].includes(S.view) && !S.cart.lines().length) S.view = "main"; const x = PART.said(); if (x) toast(x); else draw(); return; }   // the shared selling part
-  if (hardwareAct(HWL, HWS, a, S.role) || printingAct(PRT, a, "me", S.role)) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
-  if (a.startsWith("adp:") && a !== "adp:support" && adp().act(a, t, adpMoney, S.lang)) { draw(); return; }
+  if (/^(dv|dq):/.test(a) && lateReady() && (late<typeof hardwareAct>("hardwareAct")(HWL, HWS, a, S.role) || late<typeof printingAct>("printingAct")(PRT, a, "me", S.role))) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
+  if (a.startsWith("adp:") && a !== "adp:support" && lateReady() && adp().act(a, t, adpMoney, S.lang)) { draw(); return; }
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); hubPageInView(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
@@ -2654,7 +2656,7 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
-  if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as HTMLInputElement, adp().desk, () => draw()); return; }
+  if ((el.dataset["file"] ?? "").startsWith("adp:")) { late<typeof studioFile>("studioFile")(el as HTMLInputElement, adp().desk, () => draw()); return; }
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
