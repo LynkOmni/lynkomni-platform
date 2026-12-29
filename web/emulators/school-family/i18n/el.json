@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "Σήμερα σημειώθηκε απουσία: {name}.",
   "fam_absent_how": "Τηλεφωνήστε στο σχολείο αν δεν ισχύει.",
@@ -16,6 +16,7 @@
   "fam_best": "Καλύτερο μάθημα: {subject}",
   "fam_cal_get": "Βάλτε το στο δικό μου ημερολόγιο",
   "fam_check": "Πώς να ελέγξετε την κλήρωση",
+  "fam_choose": "Επιλέξτε",
   "fam_club_ask": "Ζητήστε θέση",
   "fam_club_asked": "Ζητήσατε θέση. Η κλήρωση γίνεται μετά τις {day}.",
   "fam_club_in": "{name}: υπάρχει θέση.",

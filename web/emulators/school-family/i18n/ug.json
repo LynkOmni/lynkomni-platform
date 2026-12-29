@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "بۈگۈن {name} كەلمىدى دەپ يېزىلدى.",
   "fam_absent_how": "بۇ توغرا بولمىسا مەكتەپكە تېلېفون قىلىڭ.",
@@ -16,6 +16,7 @@
   "fam_best": "ئەڭ ياخشى دەرس: {subject}",
   "fam_cal_get": "ئۆز كالېندارىمغا قوشۇش",
   "fam_check": "چەكنى قانداق تەكشۈرۈش",
+  "fam_choose": "تاللاڭ",
   "fam_club_ask": "ئورۇن سوراش",
   "fam_club_asked": "سورىدىڭىز. چەك {day} دىن كېيىن تارتىلىدۇ.",
   "fam_club_in": "{name} نىڭ ئورنى بار.",

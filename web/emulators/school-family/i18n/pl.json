@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "Dziś wpisano nieobecność: {name}.",
   "fam_absent_how": "Zadzwoń do szkoły, jeśli to pomyłka.",
@@ -16,6 +16,7 @@
   "fam_best": "Najlepszy przedmiot: {subject}",
   "fam_cal_get": "Dodaj do mojego kalendarza",
   "fam_check": "Jak sprawdzić losowanie",
+  "fam_choose": "Wybierz",
   "fam_club_ask": "Poproś o miejsce",
   "fam_club_asked": "Zgłoszono. Losowanie będzie po {day}.",
   "fam_club_in": "{name} ma miejsce.",

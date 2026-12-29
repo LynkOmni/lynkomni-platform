@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "आज {name} को अनुपस्थित दर्ज किया गया।",
   "fam_absent_how": "यह सही न हो तो स्कूल को फ़ोन करें।",
@@ -16,6 +16,7 @@
   "fam_best": "सबसे अच्छा विषय: {subject}",
   "fam_cal_get": "मेरे अपने कैलेंडर में डालें",
   "fam_check": "लॉटरी कैसे जाँचें",
+  "fam_choose": "चुनें",
   "fam_club_ask": "जगह माँगें",
   "fam_club_asked": "आपने माँगा है। लॉटरी {day} के बाद है।",
   "fam_club_in": "{name} के पास जगह है।",

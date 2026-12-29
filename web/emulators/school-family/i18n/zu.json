@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "U-{name} ubhalwe njengongekho namuhla.",
   "fam_absent_how": "Shayela isikole uma lokhu kungalungile.",
@@ -16,6 +16,7 @@
   "fam_best": "Isifundo esihle kakhulu: {subject}",
   "fam_cal_get": "Kufake ekhalendeni lami",
   "fam_check": "Indlela yokuhlola inkatho",
+  "fam_choose": "Khetha",
   "fam_club_ask": "Cela isikhala",
   "fam_club_asked": "Ucelile. Inkatho ingemva kuka-{day}.",
   "fam_club_in": "U-{name} unesikhala.",

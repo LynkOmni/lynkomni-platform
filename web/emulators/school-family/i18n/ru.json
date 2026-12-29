@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "Сегодня отмечено отсутствие: {name}.",
   "fam_absent_how": "Позвоните в школу, если это не так.",
@@ -16,6 +16,7 @@
   "fam_best": "Лучший предмет: {subject}",
   "fam_cal_get": "Добавить в мой календарь",
   "fam_check": "Как проверить жеребьёвку",
+  "fam_choose": "Выберите",
   "fam_club_ask": "Попросить место",
   "fam_club_asked": "Вы попросили. Жеребьёвка после {day}.",
   "fam_club_in": "{name}: место есть.",

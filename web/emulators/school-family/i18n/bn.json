@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "{name} আজ অনুপস্থিত হিসেবে লেখা হয়েছে।",
   "fam_absent_how": "এটি ঠিক না হলে স্কুলে ফোন করুন।",
@@ -16,6 +16,7 @@
   "fam_best": "সেরা বিষয়: {subject}",
   "fam_cal_get": "আমার নিজের ক্যালেন্ডারে রাখুন",
   "fam_check": "লটারি কীভাবে যাচাই করবেন",
+  "fam_choose": "বেছে নিন",
   "fam_club_ask": "জায়গা চান",
   "fam_club_asked": "আপনি চেয়েছেন। লটারি {day}-এর পরে।",
   "fam_club_in": "{name}-এর জায়গা আছে।",

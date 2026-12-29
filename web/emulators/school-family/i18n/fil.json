@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "Minarkahang lumiban si {name} ngayon.",
   "fam_absent_how": "Tawagan ang paaralan kung mali ito.",
@@ -16,6 +16,7 @@
   "fam_best": "Pinakamahusay na asignatura: {subject}",
   "fam_cal_get": "Ilagay sa sarili kong kalendaryo",
   "fam_check": "Paano suriin ang bunutan",
+  "fam_choose": "Pumili",
   "fam_club_ask": "Humiling ng puwesto",
   "fam_club_asked": "Humiling ka na. Pagkatapos ng {day} ang bunutan.",
   "fam_club_in": "May puwesto na si {name}.",

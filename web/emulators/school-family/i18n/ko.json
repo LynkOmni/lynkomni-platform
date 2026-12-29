@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "오늘 {name} 학생이 결석으로 기록되었습니다.",
   "fam_absent_how": "맞지 않으면 학교에 전화하세요.",
@@ -16,6 +16,7 @@
   "fam_best": "가장 잘하는 과목: {subject}",
   "fam_cal_get": "내 달력에 넣기",
   "fam_check": "추첨 확인 방법",
+  "fam_choose": "선택",
   "fam_club_ask": "자리 신청",
   "fam_club_asked": "신청했습니다. 추첨은 {day} 이후입니다.",
   "fam_club_in": "{name}의 자리가 있습니다.",

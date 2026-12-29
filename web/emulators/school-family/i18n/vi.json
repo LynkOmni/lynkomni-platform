@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "Hôm nay {name} được ghi là vắng mặt.",
   "fam_absent_how": "Hãy gọi cho trường nếu điều này không đúng.",
@@ -16,6 +16,7 @@
   "fam_best": "Môn tốt nhất: {subject}",
   "fam_cal_get": "Đưa vào lịch của riêng tôi",
   "fam_check": "Cách kiểm tra bốc thăm",
+  "fam_choose": "Chọn",
   "fam_club_ask": "Xin một chỗ",
   "fam_club_asked": "Bạn đã xin. Bốc thăm sau {day}.",
   "fam_club_in": "{name} đã có chỗ.",

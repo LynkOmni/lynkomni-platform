@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "היום נרשמה היעדרות: {name}.",
   "fam_absent_how": "התקשרו לבית הספר אם זה לא נכון.",
@@ -16,6 +16,7 @@
   "fam_best": "המקצוע החזק: {subject}",
   "fam_cal_get": "להוסיף ללוח השנה שלי",
   "fam_check": "איך לבדוק את ההגרלה",
+  "fam_choose": "בחירה",
   "fam_club_ask": "לבקש מקום",
   "fam_club_asked": "ביקשתם. ההגרלה אחרי {day}.",
   "fam_club_in": "ל{name} יש מקום.",

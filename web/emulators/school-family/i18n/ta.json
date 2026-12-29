@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "இன்று {name} வரவில்லை எனக் குறிக்கப்பட்டது.",
   "fam_absent_how": "இது சரியில்லை என்றால் பள்ளியை அழைக்கவும்.",
@@ -16,6 +16,7 @@
   "fam_best": "சிறந்த பாடம்: {subject}",
   "fam_cal_get": "என் சொந்த நாட்காட்டியில் சேர்",
   "fam_check": "குலுக்கலைச் சரிபார்ப்பது எப்படி",
+  "fam_choose": "தேர்ந்தெடுக்கவும்",
   "fam_club_ask": "இடம் கேளுங்கள்",
   "fam_club_asked": "நீங்கள் கேட்டுள்ளீர்கள். குலுக்கல் {day} க்குப் பிறகு.",
   "fam_club_in": "{name} க்கு இடம் உள்ளது.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "Danas je upisan izostanak: {name}.",
   "fam_absent_how": "Pozovite školu ako to nije tačno.",
@@ -16,6 +16,7 @@
   "fam_best": "Najbolji predmet: {subject}",
   "fam_cal_get": "Stavi u moj kalendar",
   "fam_check": "Kako da proverite žreb",
+  "fam_choose": "Izaberite",
   "fam_club_ask": "Traži mesto",
   "fam_club_asked": "Prijavili ste se. Žreb je posle {day}.",
   "fam_club_in": "{name} ima mesto.",

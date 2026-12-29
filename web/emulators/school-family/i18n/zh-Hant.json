@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "{name} 今天被記為缺席。",
   "fam_absent_how": "如果不對，請致電學校。",
@@ -16,6 +16,7 @@
   "fam_best": "最好的科目：{subject}",
   "fam_cal_get": "放進我自己的行事曆",
   "fam_check": "如何核對抽籤",
+  "fam_choose": "請選擇",
   "fam_club_ask": "申請名額",
   "fam_club_asked": "您已申請。抽籤在 {day} 之後進行。",
   "fam_club_in": "{name} 已有名額。",

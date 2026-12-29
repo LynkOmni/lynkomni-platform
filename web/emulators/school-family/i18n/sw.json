@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "{name} amewekwa kuwa hayupo leo.",
   "fam_absent_how": "Piga simu shuleni ikiwa si sahihi.",
@@ -16,6 +16,7 @@
   "fam_best": "Somo bora: {subject}",
   "fam_cal_get": "Weka kwenye kalenda yangu",
   "fam_check": "Jinsi ya kukagua kura",
+  "fam_choose": "Chagua",
   "fam_club_ask": "Omba nafasi",
   "fam_club_asked": "Umeomba. Kura itapigwa baada ya {day}.",
   "fam_club_in": "{name} ana nafasi.",

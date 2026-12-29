@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "{name} ble ført som fraværende i dag.",
   "fam_absent_how": "Ring skolen hvis dette ikke stemmer.",
@@ -16,6 +16,7 @@
   "fam_best": "Beste fag: {subject}",
   "fam_cal_get": "Legg i min egen kalender",
   "fam_check": "Slik kontrollerer du loddtrekningen",
+  "fam_choose": "Velg",
   "fam_club_ask": "Be om en plass",
   "fam_club_asked": "Du har spurt. Loddtrekningen er etter {day}.",
   "fam_club_in": "{name} har en plass.",

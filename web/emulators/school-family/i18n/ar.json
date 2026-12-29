@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "سُجّل غياب {name} اليوم.",
   "fam_absent_how": "اتصل بالمدرسة إن لم يكن هذا صحيحًا.",
@@ -16,6 +16,7 @@
   "fam_best": "أفضل مادة: {subject}",
   "fam_cal_get": "ضعه في تقويمي الخاص",
   "fam_check": "كيف تتحقق من القرعة",
+  "fam_choose": "اختر",
   "fam_club_ask": "اطلب مكانًا",
   "fam_club_asked": "لقد طلبت. تجري القرعة بعد {day}.",
   "fam_club_in": "لدى {name} مكان.",

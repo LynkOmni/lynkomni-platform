@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "7fcb3144dfc810832f04e78bb3a1cbec66cc49affd04517b5c838992c361e519",
+ "source_sha256": "0bcc5b706b3c0676ff0570be94d158cdface11449e71a45ffe1a8487a2689054",
  "texts": {
   "fam_absent": "ዛሬ {name} እንዳልተገኘ ተመዝግቧል።",
   "fam_absent_how": "ይህ ትክክል ካልሆነ ወደ ትምህርት ቤቱ ይደውሉ።",
@@ -16,6 +16,7 @@
   "fam_best": "ምርጥ ትምህርት፦ {subject}",
   "fam_cal_get": "ወደ ራሴ የቀን መቁጠሪያ አስገባ",
   "fam_check": "ዕጣውን እንዴት ማረጋገጥ እንደሚቻል",
+  "fam_choose": "ይምረጡ",
   "fam_club_ask": "ቦታ ይጠይቁ",
   "fam_club_asked": "ጠይቀዋል። ዕጣው ከ{day} በኋላ ነው።",
   "fam_club_in": "{name} ቦታ አግኝቷል።",
