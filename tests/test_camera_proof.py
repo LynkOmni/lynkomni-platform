@@ -129,6 +129,7 @@ class Proof(unittest.TestCase):
         r = P.credentials(out, pem(root[0]))
         self.assertEqual((r["state"], r["known"], r["actions"]), ("right", True, ["c2pa.opened", "c2pa.edited"]))
         self.assertEqual(r["facts"], {"pack": "ce1", "seal": "ab12", "missing": 0, "camera_signature": "right"})      # never a person's name
+        good, who = P.check(out, pem(root[0])), P.check(out); self.assertEqual((good["result"], good["facts"]["pack"], who["result"], P.check(source)["result"]), ("passed", "ce1", "please_check", "please_check"))
         self.assertEqual(P.credentials(out)["known"], False)                                                           # nobody says who the signer is
         with open(out, "rb") as f:
             b = f.read()
@@ -137,7 +138,7 @@ class Proof(unittest.TestCase):
         with open(out, "wb") as f:
             f.write(b[:at] + bytes([b[at] ^ 1]) + b[at + 1:])
         self.assertEqual(P.credentials(out, pem(root[0]))["state"], "changed")
-        self.assertEqual(P.credentials(source)["state"], "none")
+        self.assertEqual((P.check(out, pem(root[0]))["result"], P.check(out, pem(root[0]))["facts"]), ("not_passed", None)); self.assertEqual(P.credentials(source)["state"], "none")
         self.assertEqual(sorted(os.listdir(self.dir)), ["0.mp4", "1.mp4", "copy.mp4"])
 
 

@@ -11,7 +11,7 @@ import secrets
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import exchange as X
+from core import checks as CK, exchange as X
 from services import billing as BL
 from services.flow import REGISTER
 from services.improvements import Table
@@ -167,7 +167,16 @@ class ExchangeCloud:
         o = s.o._order(oid)
         if o["state"] != "checking":
             return o["state"]
-        o["state"] = "paid"; s._emit(o["merchant"], "ExchangeOrderHeld", {"order_id": oid, "state": "paid"}); return "paid"
+        o["state"], o["cleared"] = "paid", True; s._emit(o["merchant"], "ExchangeOrderHeld", {"order_id": oid, "state": "paid"}); return "paid"
+
+    def check_of(s, m, oid):
+        """The licensed partner's own check, as LynkCheck reads it (catalog/checks.v1.json exchange.partner): only what the partner said.
+        None where it said nothing of the kind: an order in practice, or one that ended without arriving, whatever the reason was."""
+        o = s.o._order(oid)
+        if o["merchant"] != m:
+            raise KeyError("no such order")
+        native = None if o["practice"] else "cleared" if o["state"] == "settled" or (o["state"] == "paid" and o.get("cleared")) else {"placed": "sent", "paid": "sent", "checking": "looking"}.get(o["state"])
+        return CK.outcome("exchange.partner", native) if native else None
 
     def partner_not_delivered(s, oid):
         """Paid, and it cannot arrive: the whole amount is owed back, until the partner's refund says it is."""

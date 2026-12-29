@@ -7,6 +7,7 @@ reference in the PII vault. No event carries a picture, a name, a plate, a face 
 accusation, and nothing here calls the police, opens a door or closes an alarm by itself."""
 import time
 
+from core import checks as CK
 from core.cctv import REG
 from services.camera_cloud import CameraCloud
 from services.flow import REGISTER
@@ -139,6 +140,11 @@ class CctvCloud:
         x["state"], x["outcome"] = "done", p["outcome"]
         if x["kind"] != "duress":
             s._count(m, t, f"was_{p['outcome']}")
+
+    def please_check(s, m):
+        """Alarms nobody closed yet, for LynkCheck's one list (catalog/checks.v1.json cctv.alarm). A silent alarm is left out: the people on
+        the site can read this list."""
+        return [{"alarm_id": i, "kind": x["kind"], "check": CK.result("cctv.alarm", "open")} for i, x in s._mine(s.alarms, m) if x["state"] != "done" and x["kind"] != "duress"]
 
     def _call(s, m, aid, x, now):
         """The next person in the owner's order, or None when everybody was called often enough."""

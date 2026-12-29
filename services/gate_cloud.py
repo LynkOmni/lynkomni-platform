@@ -8,6 +8,7 @@ No event carries a plate, a tag, a name, a code or a place, and nothing here eve
 import time
 
 from contract.tools.validate_contract import uuid7
+from core import checks as CK
 from core.gate import REG
 from services.flow import REGISTER
 from services.improvements import Table
@@ -23,7 +24,7 @@ PAID = {"gate_bill": "paid", "gate_topup": "confirmed"}                # only pa
 class GateCloud:
     def __init__(s, flow, platform):
         s.f, s.p, db = flow, platform, platform.c.store.db
-        s.items, s.sites, s.told, s.days, s.pays, s.accounts = (Table(db, f"gate_{n}") for n in ("items", "sites", "told", "days", "pays", "accounts"))
+        s.items, s.sites, s.told, s.days, s.pays, s.accounts, s.looks = (Table(db, f"gate_{n}") for n in ("items", "sites", "told", "days", "pays", "accounts", "looks"))
         platform.c.store.observers.append(s._follow)
         for aid, fn in s.handlers().items():
             flow.handle(aid, fn)
@@ -247,6 +248,37 @@ class GateCloud:
         s._count(m, t, p["direction"]); s._count(m, t, f"by_{p['opened_by']}")
         for f in p.get("flags", []):
             s._count(m, t, f"flag_{f}")
+        if p.get("flags"):
+            s.looks.put(f"{m}|{p['passage_id']}", {"signs": list(p["flags"]), "at": t, "by": None})
+
+    # ---- LynkCheck (catalog/checks.v1.json gate.*) -------------------------------------------------------------------------------------------
+    def check_of(s, m, passage):
+        """What LynkCheck says of one passage; None when there is none. A sign is never an accusation and never acts by itself."""
+        if f"passage|{m}|{passage}" not in s.told:
+            return None
+        x = s.looks.get(f"{m}|{passage}")
+        return CK.outcome("gate.passage", "clean" if x is None else "looked" if x["by"] else "flagged")
+
+    def to_look_at(s, m):
+        """Passages with a sign that nobody looked at yet: the passage and its signs, never a plate, a tag or a person."""
+        return [{"passage_id": i, "signs": x["signs"], "check": s.check_of(m, i)["result"]} for i, x in s._mine_looks(m) if not x["by"]]
+
+    def looked(s, m, passage, by, now=None):
+        """A person from the desk of the business looked at it. Nothing else changes."""
+        x = s.looks.get(f"{m}|{passage}")
+        if x is None or not any(v["m"] == m and by in v["desk"] for _, v in s.sites.items()):
+            raise ValueError("nothing to look at, or not somebody of the desk")
+        if x["by"]:
+            return False
+        x["by"], x["looked"] = by, int(time.time() if now is None else now)
+        return True
+
+    def _mine_looks(s, m): return [(k.split("|", 1)[1], x) for k, x in list(s.looks.items()) if k.startswith(f"{m}|")]
+
+    def check_pass(s, m, record, now=None):
+        """Is this pass good now? For anyone at the business who is shown a pass; it opens nothing and tells nobody who it is for."""
+        now = int(time.time() if now is None else now); x = s.items.get(f"{m}|gate_pass|{record}")
+        return CK.outcome("gate.pass", "not_ours" if x is None else "stopped" if x["state"] == "cancelled" else "over" if x["state"] == "over" or (x.get("until") is not None and now >= x["until"]) else "good")
 
     def _on_TollCharged(s, m, p, t):
         if s._once("charge", m, p["charge_id"]):

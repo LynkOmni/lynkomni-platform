@@ -903,6 +903,102 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "ts/src/propertychecks.ts pkApplicant"
+  },
+  {
+   "id": "gate.passage",
+   "service": "lynkgate",
+   "group": "flags",
+   "what": "A vehicle or person at a lane: clean, or with a sign that something does not fit (a tag seen in two places, a tag and a plate that differ), for a person to look at",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "clean": "passed",
+    "flagged": "please_check",
+    "looked": "passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/gate_cloud.py GateCloud.check_of"
+  },
+  {
+   "id": "gate.pass",
+   "service": "lynkgate",
+   "group": "tickets",
+   "what": "A pass for a gate: good now, over, stopped, or not one of this business",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "good": "passed",
+    "over": "not_passed",
+    "stopped": "not_passed",
+    "not_ours": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/gate_cloud.py GateCloud.check_pass"
+  },
+  {
+   "id": "cctv.alarm",
+   "service": "lynkcctv",
+   "group": "flags",
+   "what": "An alarm of a camera that nobody has closed yet; a silent alarm is never in the list, because the site can read it",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "open": "please_check",
+    "closed": "passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/cctv_cloud.py CctvCloud.please_check"
+  },
+  {
+   "id": "cctv.video",
+   "service": "lynkcctv",
+   "group": "documents",
+   "what": "A saved piece of video: sealed and unchanged by a signer we know, sealed by one we do not know, changed since, or never sealed",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "right": "passed",
+    "unknown_signer": "please_check",
+    "none": "please_check",
+    "changed": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/camera_proof.py check"
+  },
+  {
+   "id": "exchange.partner",
+   "service": "lynkexchange",
+   "group": "people",
+   "what": "The licensed partner's own check of who pays, as the law asks of it; only its answer counts",
+   "how": "partner",
+   "partner": "exchange_currency_partner",
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "sent": "waiting",
+    "looking": "waiting",
+    "cleared": "passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/exchange_cloud.py ExchangeCloud.check_of"
   }
  ],
  "planned": [

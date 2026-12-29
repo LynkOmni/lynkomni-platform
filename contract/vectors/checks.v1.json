@@ -22,6 +22,10 @@
    "booking.ticket",
    "booking.message"
   ],
+  "lynkcctv": [
+   "cctv.alarm",
+   "cctv.video"
+  ],
   "lynkcheck": [
    "device.fit",
    "message.origin",
@@ -31,6 +35,13 @@
    "child.pick_up",
    "thing.inspection",
    "helper.permission"
+  ],
+  "lynkexchange": [
+   "exchange.partner"
+  ],
+  "lynkgate": [
+   "gate.passage",
+   "gate.pass"
   ],
   "lynkmarket": [
    "delivery.rider",
@@ -2368,6 +2379,230 @@
    },
    "kind": "property.applicant",
    "native": "answered"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "gate.passage",
+    "native": "clean",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkgate"
+   },
+   "kind": "gate.passage",
+   "native": "clean"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "gate.passage",
+    "native": "flagged",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkgate"
+   },
+   "kind": "gate.passage",
+   "native": "flagged"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "gate.passage",
+    "native": "looked",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkgate"
+   },
+   "kind": "gate.passage",
+   "native": "looked"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "gate.pass",
+    "native": "good",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkgate"
+   },
+   "kind": "gate.pass",
+   "native": "good"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "gate.pass",
+    "native": "over",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkgate"
+   },
+   "kind": "gate.pass",
+   "native": "over"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "gate.pass",
+    "native": "stopped",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkgate"
+   },
+   "kind": "gate.pass",
+   "native": "stopped"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "gate.pass",
+    "native": "not_ours",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkgate"
+   },
+   "kind": "gate.pass",
+   "native": "not_ours"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "cctv.alarm",
+    "native": "open",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcctv"
+   },
+   "kind": "cctv.alarm",
+   "native": "open"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "cctv.alarm",
+    "native": "closed",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcctv"
+   },
+   "kind": "cctv.alarm",
+   "native": "closed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "cctv.video",
+    "native": "right",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcctv"
+   },
+   "kind": "cctv.video",
+   "native": "right"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "cctv.video",
+    "native": "unknown_signer",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcctv"
+   },
+   "kind": "cctv.video",
+   "native": "unknown_signer"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "cctv.video",
+    "native": "none",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcctv"
+   },
+   "kind": "cctv.video",
+   "native": "none"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "cctv.video",
+    "native": "changed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcctv"
+   },
+   "kind": "cctv.video",
+   "native": "changed"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "exchange.partner",
+    "native": "sent",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkexchange"
+   },
+   "kind": "exchange.partner",
+   "native": "sent"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "exchange.partner",
+    "native": "looking",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkexchange"
+   },
+   "kind": "exchange.partner",
+   "native": "looking"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "exchange.partner",
+    "native": "cleared",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkexchange"
+   },
+   "kind": "exchange.partner",
+   "native": "cleared"
   }
  ],
  "description": "Shared cases for LynkCheck's one check engine (catalog/checks.v1.json): every built kind with each of its own outcomes and the result the Python reference gives. Generated by tools/checks_vectors.py.",

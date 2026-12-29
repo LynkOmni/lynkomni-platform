@@ -7,7 +7,7 @@ function that signs is handed in."""
 import json
 import os
 
-from core import signed_media as S
+from core import checks as CK, signed_media as S
 
 TITLE = "LynkCCTV"
 SEEN = "com.lynkomni.cctv"
@@ -78,3 +78,10 @@ def credentials(file, roots=None):
     had = {a["label"]: a["data"] for a in m.get("assertions", [])}
     acts = next((v for k, v in had.items() if k.startswith("c2pa.actions")), {})
     return {"state": state, "known": known, "facts": had.get(SEEN), "actions": [a["action"] for a in acts.get("actions", [])]}
+
+
+def check(file, roots=None):
+    """The same, as LynkCheck reads it (catalog/checks.v1.json cctv.video), with where and when the seal says it was made. A piece that was
+    never sealed, or whose signer nobody knows, is for a person to look at; it is not called false."""
+    r = credentials(file, roots); native = r["state"] if r["state"] != "right" or r["known"] else "unknown_signer"
+    return {**CK.outcome("cctv.video", native), "facts": r["facts"] if r["state"] == "right" else None}

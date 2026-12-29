@@ -3,6 +3,7 @@ event names anybody (services/gate_cloud.py, catalog/gate.v1.json cloud; GATE UP
 import json, os, time, unittest, uuid
 
 os.environ["LYNK_MODE"] = "sandbox"
+from core.gate import REG
 from contract.tools.validate_contract import uuid7
 from services.gate_cloud import KINDS, ORDER, RULES
 
@@ -132,6 +133,12 @@ class Gate(unittest.TestCase):
         self.g.heard(self.m, self.site, now=T0 + 6000); self.tick("minutely", T0 + 6900); self.assertEqual(len(self.lines("u-desk", "gate_site_quiet")), 2)
         with self.assertRaises(ValueError): self.g.heard(u(), self.site)
 
+    def test_a_pass_is_checked_without_saying_whose_it_is(self):
+        a = self.g.give_pass(self.m, self.site, "visitor", T0 + 3600, who="u-ann", now=T0) if "visitor" in REG["pass_kinds"] else self.g.give_pass(self.m, self.site, REG["pass_kinds"][0], T0 + 3600, who="u-ann", now=T0)
+        said = self.g.check_pass(self.m, a, T0); self.assertEqual(said["result"], "passed"); self.assertNotIn("u-ann", str(said))
+        self.assertEqual(self.g.check_pass(self.m, a, T0 + 3600)["result"], "not_passed"); self.assertEqual(self.g.check_pass("other", a, T0)["result"], "not_passed"); self.assertIsNone(self.g.check_of(self.m, "nothing"))
+        self.g.state(self.m, "gate_pass", a, "cancelled", T0); self.assertEqual(self.g.check_pass(self.m, a, T0)["result"], "not_passed")
+
     def test_the_day_in_numbers_adds_up_and_a_repeat_counts_once(self):
         lane = u()
         def go(pid, d, how, flags=()): self.ev("GatePassageRecorded", T0, passage_id=pid, lane_id=lane, direction=d, opened_by=how, **({"flags": list(flags)} if flags else {}))
@@ -140,6 +147,10 @@ class Gate(unittest.TestCase):
         go(uuid7(), "in", "pass"); go(uuid7(), "out", "paid"); go(uuid7(), "out", "person", ["no_payment"])
         for amount, cur in ((250, "USD"), (400, "USD"), (900, "XAF")): self.ev("TollCharged", T0, charge_id=uuid7(), passage_id=first, amount=amount, currency=cur)
         self.assertEqual(self.alerts("gate_please_check"), [{"signs": ["no_payment"], "way": "out"}])
+        row = next(r for r in self.p.checks.please_check(self.m) if r["service"] == "lynkgate"); self.assertEqual((row["kind"], row["reasons"], row["check"]), ("gate.passage", ["no_payment"], "please_check"))
+        self.g.site(self.m, self.site, ["u-desk"]); self.assertEqual(self.g.check_of(self.m, first)["result"], "passed")
+        with self.assertRaises(ValueError): self.g.looked(self.m, row["record"], "u-stranger", T0)
+        self.assertTrue(self.g.looked(self.m, row["record"], "u-desk", T0)); self.assertFalse(self.g.looked(self.m, row["record"], "u-desk", T0)); self.assertEqual(self.g.to_look_at(self.m), []); self.assertEqual(self.g.check_of(self.m, row["record"])["result"], "passed")
         self.tick("daily", T0 + D); self.tick("daily", T0 + D + 10)
         self.assertEqual(self.alerts("gate_day"), [{"in": 2, "by_ticket": 1, "by_pass": 1, "out": 2, "by_paid": 1, "by_person": 1, "flag_no_payment": 1, "charged_USD": 650, "charged_XAF": 900}])
 

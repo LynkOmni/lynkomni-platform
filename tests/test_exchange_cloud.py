@@ -50,6 +50,11 @@ class Cloud(unittest.TestCase):
         with mock.patch.object(self.o.partner, "place", side_effect=lambda *x: got.append(x)): self.o.place(M, q["quote_id"], {"person": who})
         self.assertEqual(got[0][2], "vault:" + ref); self.assertNotIn("Kareem", json.dumps([e["payload"] for e in self.p.c.store.since(M)])); self.assertEqual([r[1] for r in a.db.execute("select person, use from acct_legal_went")], ["exchange"])
 
+    def test_only_the_partners_own_word_is_a_result(self):
+        oid = self.order(); said = lambda: (self.c.check_of(M, oid) or {}).get("result"); self.assertEqual(said(), "waiting"); self.o.partner_paid(oid, "r1"); self.assertEqual(said(), "waiting"); self.c.partner_checking(oid); self.assertEqual(said(), "waiting")
+        self.c.partner_carries_on(oid); self.assertEqual(said(), "passed"); self.c.partner_not_delivered(oid); self.assertIsNone(said(), "money that could not arrive says nothing about the person")
+        with self.assertRaises(KeyError): self.c.check_of("other", oid)
+
     def test_a_late_order_is_told_once(self):
         a, b = self.order(), self.order(); self.o.partner_paid(a, "a"); self.o.partner_paid(b, "b"); self.o.partner_settled(b, 90000, "b")
         for k in (D - 60, D, D + 60): self.tick(T0 + k)

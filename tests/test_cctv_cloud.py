@@ -56,6 +56,10 @@ class Cctv(unittest.TestCase):
         self.assertEqual([a for a in self.of("AlertSent")], []); self.assertFalse([h for h in self.p.flow.history(self.m) if "cctv" in json.dumps(h, default=str)])
         self.assertFalse(self.c.site(self.m, "site-2", ["u-ama"]))                                            # the owner is told: nobody would hear a silent alarm there
 
+    def test_open_alarms_are_in_lynkchecks_one_list_but_never_a_silent_one(self):
+        self.alarm("a-1"); self.alarm("a-2", kind="duress", level="urgent"); mine = lambda: [r["record"] for r in self.p.checks.please_check(self.m)]
+        self.assertEqual(mine(), ["a-1"]); self.ev("CameraAlarmClosed", T0 + 60, alarm_id="a-1", outcome="false"); self.assertEqual(mine(), [])
+
     def test_a_site_with_nobody_to_call_says_so(self):
         self.ev("CameraAlarmRaised", alarm_id="a-9", site_id="site-9", camera_id=None, kind="panic", level="urgent"); self.assertEqual(self.alerts("cctv_nobody_to_call"), [{"what": "panic"}])
 
