@@ -70,6 +70,7 @@
 .sl-shot:first-child { grid-row: span 2; aspect-ratio: auto; }
 .sl-row { display: grid; gap: 8px; }
 .sl-acts { padding: 0 12px 12px; margin: 0; }
+.sl-acts.sl-acts > button { flex-basis: 96px; }
 .fv-rest > .bc-acts.sl-acts { padding-inline: 0; align-items: center; }
 .sl-score.sl-score dd { inline-size: 140px; text-align: start; font-variant-numeric: tabular-nums; }
 .sl-acts button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-primary); color: var(--brand-ink); }

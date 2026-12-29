@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+onQvuLTuziXKlvgA6On4NGHIYCcIQtFRS/2WtLFurg=' 'sha256-vxmowz9JqEhiRFwqfgXJCvGwtorKeI4oD2BB4+iTJOk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+onQvuLTuziXKlvgA6On4NGHIYCcIQtFRS/2WtLFurg=' 'sha256-x5PnJsCiACxH1XWU8Zv5g/jrMk27ErJAjTGHHW6L2dA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -667,6 +667,8 @@ body { margin: 0; min-height: 100vh; }
 .sl-shot:first-child { grid-row: span 2; aspect-ratio: auto; }
 .sl-row { display: grid; gap: 8px; }
 .sl-acts { padding: 0 12px 12px; margin: 0; }
+.fv-rest > .bc-acts.sl-acts { padding-inline: 0; align-items: center; }
+.sl-score.sl-score dd { inline-size: 140px; text-align: start; font-variant-numeric: tabular-nums; }
 .sl-acts button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-primary); color: var(--brand-ink); }
 .sl-acts .ic { inline-size: 18px; block-size: 18px; display: inline-grid; margin-inline-end: 6px; vertical-align: middle; }
 .sl-room { display: grid; gap: 8px; margin-block: 12px; }
@@ -681,7 +683,7 @@ body { margin: 0; min-height: 100vh; }
 .sl-bar { display: inline-block; inline-size: 90px; block-size: 6px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; vertical-align: middle; margin-inline-end: 8px; }
 .sl-bar i { display: block; block-size: 100%; background: var(--brand-ink); }
 @container (min-width: 700px) { .bc-open.sl-open { grid-template-columns: auto minmax(0, 1fr) auto; } .bc-open.sl-open .bc-price { grid-column: auto; max-inline-size: 170px; padding: 0; border: 0; } .sl-pic { inline-size: 200px; block-size: 150px; } .sl-way { grid-template-columns: minmax(0, 1fr) auto auto; } .sl-way > button, .sl-way > .bc-f { grid-column: auto; } }
-.sl-filt > * + * { margin-block-start: 12px; }
+section.sl-filt > * + * { margin-block-start: 12px; }
 .sl-filt { margin-block: 12px; }
 .sl-onepic { display: block; } .sl-onepic .sl-shot { display: block; max-inline-size: 560px; aspect-ratio: 8 / 5; }
 .fv-yes.sl-covers { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); } .sl-covers .fv-opt { align-items: start; } .sl-covers .fv-opt > span { display: grid; gap: 4px; }
@@ -37721,7 +37723,7 @@ class OfferPart extends ShopPart {
         const top = `${this.head(x.name)}<div class="sl-pics${(x.pics?.length ?? 0) > 1 ? "" : " sl-onepic"}" aria-hidden="true">${(x.pics ?? [x.pic]).slice(0, 3).map((q) => this.thumb(q, "sl-shot")).join("")}</div><p class="bc-sub"><strong data-names="off">${e(x.by)}</strong> · ${e(this.t(`bc_of_k_${x.cat}`))}${x.svc === "ride" ? "" : ` · <span data-names="off">${e(x.area)}</span>`} · ${e(this.score(x.score))}</p>${this.acts(this.heart(x.id))}<p data-names="off" lang="en">${e(x.about)}</p>${this.facts([...x.facts.map((k) => this.fact(x.svc, k)), ...(x.langs.length ? [`${this.t("bc_of_lang")}: ${x.langs.map((l) => this.tongue(l)).join(", ")}`] : []), ...(x.from_age ? [this.t("bc_of_from_age", { n: this.num(x.from_age) })] : [])])}`;
         const wait = p === "full" && w === "session" ? (S.waits === `${x.id}|${a.day}|${a.time}` ? this.info(this.t("bc_of_waits"), "success") : this.acts(this.btn("wait", this.t("bc_of_wait")))) : "";
         const pay = ok && typeof full !== "string" ? `${x.extras.length ? `${this.h2(this.t("bc_of_add"))}${this.sub(this.t("bc_st_add_how"))}${this.addBox(this.addList(x, n), S.extras)}` : ""}${p.total ? `${this.coverBox(p.total)}${this.waysBox(x.there, this.L.due(x, p.free_until))}${this.codeBox()}` : ""}${p.free_until && p.free_until > this.h.now() ? this.sub(this.t("bc_st_c_free", { time: this.when(p.free_until) })) : p.total ? this.sub(this.t(x.free_h === "fixed" ? "bc_st_c_none" : "bc_st_c_part")) : ""}${this.buyBox(full.lines, full.total)}` : typeof p === "string" && p ? `${this.info(this.t(this.whyWord(p)), "warning", { how: this.t("bc_none_how") })}${wait}` : this.sub(this.t("bc_of_pick_time"));
-        return `${top}${this.h2(this.t("bc_of_choose"))}${this.say()}${this.ways(x, a)}<div class="bc-form"><div class="bc-grid">${this.asks(a, x.svc, "a")}${this.who(x, a)}${weeks ? this.pick("a.weeks", this.t("bc_of_again"), String(a.weeks), OFFERS.weeks.map((k) => [String(k), k === 1 ? this.t("bc_of_once") : this.t("bc_of_weeks_n", { n: this.num(k) })])) : ""}</div>${x.svc === "ride" ? this.spotBox() : ""}</div>${this.timeChips(x, a, "time")}${this.hall(x, a)}${pay}
+        return `${top}${this.ways(x, a)}${this.h2(this.t("bc_of_choose"))}${this.say()}<div class="bc-form"><div class="bc-grid">${this.asks(a, x.svc, "a")}${this.who(x, a)}${weeks ? this.pick("a.weeks", this.t("bc_of_again"), String(a.weeks), OFFERS.weeks.map((k) => [String(k), k === 1 ? this.t("bc_of_once") : this.t("bc_of_weeks_n", { n: this.num(k) })])) : ""}</div>${x.svc === "ride" ? this.spotBox() : ""}</div>${this.timeChips(x, a, "time")}${this.hall(x, a)}${pay}
       ${x.inside.length ? `${this.h2(this.t("bc_wh_included"))}${this.plain(x.inside)}` : ""}${x.outside.length ? `${this.h2(this.t("bc_of_outside"))}${this.plain(x.outside, "ui-close")}` : ""}${x.bring.length ? `${this.h2(this.t("bc_wh_bring"))}${this.plain(x.bring)}` : ""}${x.meet ? `${this.h2(this.t(x.svc === "tour" ? "bc_of_meet" : "bc_st_where"))}<p lang="en" data-names="off">${e(x.meet)}</p>` : ""}${x.rules.length ? `${this.h2(this.t("bc_of_rules"))}${this.plain(x.rules)}` : ""}
       ${x.score && x.score.n >= OFFERS.score_min ? `${this.h2(this.t("bc_of_said"))}${this.meters(OFFERS.scores[x.svc].map((k) => [this.t(`bc_of_c_${k}`), x.score.parts[k] ?? x.score.tenths]))}${this.saidBox(x.said)}` : ""}${this.askedList(x.asks)}${this.askBox(x.id)}`;
     }
