@@ -465,7 +465,7 @@ function body(): string {
   }
   if (P.step && P.more) {
     const o = more()?.order(P.more), pl = { t, icon, lang: W.htmlLang() }, list = ways(); if (!o) { P.step = null; P.more = ""; return more()?.html() ?? ""; } if (!ready()) return noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
-    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: o.by.name, handle: o.by.handle, what: `${o.title}, ${C.date(o.at * 1000)}`, amount: C.money(P.due, cur()), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: o.by.name, handle: o.by.handle.replace(/^@/, ""), what: `${o.title}, ${C.date(o.at * 1000)}`, amount: C.money(P.due, cur()), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
   }
   if (P.step && P.buy) {
     const x = P.buy, pl = { t, icon, lang: W.htmlLang() }, list = ways(); if (!ready()) return noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });

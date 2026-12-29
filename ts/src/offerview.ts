@@ -48,6 +48,7 @@ export class OfferPart extends ShopPart<OvState> {
     if (!o) return true;
     if (k === "drop") { C.drop(id); S.open = ""; done(); } else if (k === "again") { const w = C.waits.get(id); if (w) money(w); else void C.pay(id).then(money); } else if (k === "part") { const p = o.parts[0]; if (p && !p.ref) tell({ do: "pay", order: id, amount: p.amount }); }
     else if (k === "share") void C.pay(id, S.people).then((p) => { if (p) { S.links[id] = p.code; S.open = ""; } done(); }); else if (k === "thanks") void C.thanks(id, Number(v)).then(money); else if (k === "lower") void C.look(id, { time: { ...this.L.books.get(id)!.ask } }).then(() => done());
+    else if (k === "see" && v === "time" && ((b) => JSON.stringify([b.day, b.time, this.people(b), b.groups, b.who, b.minutes]) === JSON.stringify([S.to.day, S.to.time, this.people(S.to), S.to.groups, S.to.who, S.to.minutes]))(this.L.books.get(id)!.ask)) S.why = this.whyWord("same");
     else if (k === "see") void C.look(id, v === "time" ? { time: S.to } : { adds: this.wants(o) }).then((ok) => { if (ok) S.open = ""; done(); });
     else if (k === "yes") void C.yes(id, Number(v)).then((p) => { if (p && p !== "done") money(p); else done(p ? "bc_st_n_done" : ""); }); else if (k === "cancel") void C.cancel(id, Number(v)).then((ok) => { S.open = ""; const w = this.O.get(id); if (ok && w?.owed) { this.sync(w); tell({ do: "back", order: id, amount: w.owed }); } else done(); });
     return true;
