@@ -36,7 +36,7 @@ export function ckProblem(v: CkLinkView): string | null {
 /** A link's page: who asks, what for, what is paid and still due, then the amount and Continue to pay. */
 export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
   const { t, esc } = o, K = CHECKOUT.kinds[v.kind];
-  const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t(`ck_k_${v.kind}`))}</h1><p class="ck-what" data-names="off">${esc(v.what)}</p>${o.chip(ckShown(v.state))}</header>`;
+  const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t(`ck_k_${v.kind}`))}</h1><p class="ck-what" data-names="off">${esc(v.what)}</p>${v.kind === "sale" ? "" : o.chip(ckShown(v.state))}</header>`;
   const sums = [v.total !== null ? row(o, t("ck_total"), esc(o.money(v.total)), "ck-total") : "",
     v.paid > 0 && K.payers !== "many" ? row(o, t("ck_paid"), esc(o.money(v.paid))) : "",
     v.due !== null && v.paid > 0 && v.due > 0 && K.payers !== "many" ? row(o, t("ck_due"), esc(o.money(v.due)), "ck-due") : ""].join("");

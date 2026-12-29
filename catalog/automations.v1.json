@@ -4025,6 +4025,10 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/checkout_automations.py pay_receipt on services/checkout.py",
+   "never_doubles_with": [
+    "digital-goods-delivery",
+    "donor-receipt"
+   ],
    "consent": "transactional"
   },
   {

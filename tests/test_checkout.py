@@ -93,8 +93,9 @@ class OnTheDevice(unittest.TestCase):
         import re
         with open(os.path.join(ROOT, "web", "checkout", "strings.en.json"), encoding="utf-8") as f: words = json.load(f)
         with open(os.path.join(ROOT, "ts", "src", "checkoutview.ts"), encoding="utf-8") as f: src = f.read()
-        for name in ("cartview.ts", "cartdesk.ts", "cartlinkdesk.ts", "checkoutlinkview.ts", "shortpayview.ts"):              # LynkCart's basket, the seller's side, and what a printed paper opens
+        for name in ("cartview.ts", "cartdesk.ts", "cartlinkdesk.ts", "cartdemo.ts", "checkoutlinkview.ts", "shortpayview.ts"):              # LynkCart's basket, the seller's side, and what a printed paper opens
             with open(os.path.join(ROOT, "ts", "src", name), encoding="utf-8") as f: src += f.read()
+        with open(os.path.join(ROOT, "web", "emulators", "pay-page", "app.ts"), encoding="utf-8") as f: src += f.read()
         used = set(re.findall(r'"(ckd?_[a-z0-9_]+)"', src)) | {f"ck_c_r_{r}" for r in C.RULES["cart"]["codes"]["refusals"]} | {f"ck_c_every_{e}" for e in C.RULES["cart"]["plan"]["every"]}
         used |= {f"ck_k_{k}" for k in C.RULES["kinds"]} | {f"ck_st_{s}" for s in ("paid", "full", "ended", "stopped")} | {f"ck_l_why_{k}" for k in C.RULES["setup"]["asks"]}
         used |= {f"ck_r_{r}" for r in C.RULES["fix"]["reasons"]} | {f"ck_a_{v['advice']}" for v in C.RULES["fix"]["reasons"].values()}
