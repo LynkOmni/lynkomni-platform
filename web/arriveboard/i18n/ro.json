@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Adăugați",
   "ab_bay": "Peron",
@@ -26,6 +26,9 @@
   "ab_out": "Plecări",
   "ab_plan": "Orar",
   "ab_ramp": "Fără trepte",
+  "ab_runs": "Cum merge acest loc",
+  "ab_runs_few": "Cifrele apar de la {n} sosiri în sus.",
+  "ab_runs_stay": "Staționare medie aici",
   "ab_say": "{line}, {place}: a sosit la peronul {bay}.",
   "ab_stale": "Orele s-ar putea să se fi schimbat. Acest ecran nu este actualizat.",
   "ab_time": "Timp",

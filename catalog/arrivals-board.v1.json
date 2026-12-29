@@ -11,6 +11,7 @@
  "left_shows_seconds": 60,
  "cancelled_shows_minutes": 10,
  "silent_after_seconds": 120,
+ "figures_from": 5,
  "late_step_minutes": 5,
  "late_max_minutes": 720,
  "page": { "upright": 4, "sideways": 8, "seconds": 10 },

@@ -3658,8 +3658,8 @@
     {
      "id": "port_boards",
      "leader": "Port effectiveness and arrivals",
-     "lynkomni": "Not yet: port and ferry boards",
-     "built": false,
+     "lynkomni": "Port and ferry boards on LynkDScreen with arrivals, departures, berths and room on board, run by the staff's phone or LynkMotion; the share on time and the average time at the berth, from 5 arrivals on",
+     "built": true,
      "build_in": "13"
     },
     {
