@@ -1480,7 +1480,7 @@
     {
      "id": "voice_console",
      "leader": "Call console, priority lines, voicemail outside business hours",
-     "lynkomni": "On screen (pages cht_lines and cht_calls): phone lines with their own hours, urgent lines first but never more than three in a row, one fair order that never looks at what a customer spends, the place in line and about how long, a call back or a dropped call that keeps the place, and voicemail by itself when it is closed, full or nobody is there; calls that go on after a break, marks on a picture, a yes from everyone before recording, captions, an interpreter and voice messages in words (CHT-34). Real phones ring once the call partner is signed",
+     "lynkomni": "On screen (pages cht_lines and cht_calls): phone lines with their own hours, urgent lines first but never more than three in a row, one fair order that never looks at what a customer spends, the place in line and about how long, a call back or a dropped call that keeps the place, and a request to write in the chat when it is closed, full or nobody is there (no voicemail: LynkOmni records no voice); calls that go on after a break, marks on a picture, captions and an interpreter; no call is ever recorded (CHT-34). Real phones ring once the call partner is signed",
      "built": true,
      "where": "ts/src/chatlines.ts PhoneLines; ts/src/cwlines.ts; services/chat_world.py phone_come"
     },

@@ -6,7 +6,7 @@ Nothing older changes: one new event, and three lists grow.
   LynkCCTV       three more kinds of alarm (what the owner wrote, a place not opened, a place not closed) and the tracker of a person's request about video
   LynkGate       the control room's emulator
   LynkEssential  the tracker of a purchase from a provider
-  LynkChat       voice messages, paid advice and small apps stopped in a chat: never who, never a word
+  LynkChat       paid advice and small apps stopped in a chat: never who, never a word
 More events join here until this version is on main: LynkMedix and LynkLayout have asked for theirs.
 
 The lists below are frozen (a published version never reads a later register change).
@@ -43,10 +43,6 @@ CHAT = "125 CHAT UPDATE"
 EVENTS = {
     "OwnTicketMoved": ev(SRV, "124 SUPPORT", "A ticket of a business's own help desk moved. Never who, never a word of it.",
         ["ticket", "step"], {"ticket": TICKET, "step": one_of(TICKET_STEPS)}),
-    "VoiceMessageLeft": ev(SRV, CHAT, "A voice message joined a conversation: how long, never its words or who spoke.",
-        ["conversation_id", "message", "seconds", "side_of"], {"conversation_id": U7, "message": KEY, "seconds": {"type": "integer", "minimum": 1, "maximum": 180}, "side_of": one_of(["customer", "business"])}),
-    "VoiceMessageWritten": ev(SRV, CHAT, "The speech partner wrote a voice message out: its language and whether it was clear. Never the words.",
-        ["conversation_id", "message", "language", "clear"], {"conversation_id": U7, "message": KEY, "language": LANGUAGE, "clear": {"type": "boolean"}}),
     "AdviceOffered": ev(SRV, CHAT, "A business offered paid advice, by time or by question, at a price.",
         ["offer", "by", "amount", "currency"], {"offer": KEY, "by": one_of(["time", "question"]), "amount": MONEY, "currency": CURRENCY}),
     "AdviceOfferStopped": ev(SRV, CHAT, "An offer of paid advice is no longer sold.",
@@ -64,7 +60,7 @@ EVENTS = {
     "ChatAppAllowed": ev(SRV, CHAT, "The owner or a manager let a stopped small app back in.",
         ["app"], {"app": KEY}),
     "PhoneCallEnded": ev(SRV, CHAT, "A call on a business's phone line ended: how, and how long somebody waited and talked. Never who called.",
-        ["line", "call", "how", "waited", "talked", "called_back"], {"line": KEY, "call": KEY, "how": one_of(["answered", "left", "voicemail", "not_reached"]), "waited": SECONDS, "talked": SECONDS, "called_back": {"type": "boolean"}}),
+        ["line", "call", "how", "waited", "talked", "called_back"], {"line": KEY, "call": KEY, "how": one_of(["answered", "left", "write", "not_reached"]), "waited": SECONDS, "talked": SECONDS, "called_back": {"type": "boolean"}}),
 }
 
 
@@ -79,7 +75,7 @@ def grow(prop, more): prop["enum"] = prop["enum"] + [x for x in more if x not in
 def build():
     v = copy.deepcopy(load("event-payloads.v28.json"))
     v["$id"] = "lynkomni/event-payloads.v29"
-    v["description"] = ("Contract version 29 (master blueprint sections 85, 89, 124 and 125): version 28, with a business's own help desk, LynkChat's voice messages, paid advice and small apps, three more kinds of camera alarm, "
+    v["description"] = ("Contract version 29 (master blueprint sections 85, 89, 124 and 125): version 28, with a business's own help desk, LynkChat's paid advice and small apps, three more kinds of camera alarm, "
                         "one emulator id and two tracking kinds. Upcaster 28 to 29 only raises the version.")
     for e in v["events"].values():
         e["schema_version"] = VERSION

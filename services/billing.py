@@ -98,16 +98,16 @@ INCLUDES = {("lynkpos", "pro"): {"lynkrewards": "plus"}, ("lynkpos", "max"): {"l
 # known; a change needs the owner's yes. "extra_1000_cents" is the price of 1,000 more conversations (None: move up instead).
 CHAT_LIMITS = {
     "free": dict(staff=1, conversations=500, extra_1000_cents=None, assistant_solved=20, history_months=6, links=1, file_mb=100, saved_replies=10, queues=1, paths=0,
-                 shared_open=3, offer_people=100, side_threads=False, suppliers=False, calls=("voice_note",), ask_requests=5, basket=False, paid_advice=False, brands=1, api=False,
+                 shared_open=3, offer_people=100, side_threads=False, suppliers=False, calls=(), ask_requests=5, basket=False, paid_advice=False, brands=1, api=False,
                  look=dict(colours=1, any_colour=False, ready=3, welcome=1, footers=3, own_footer="contact", powered_by="required", buttons=3, own_addresses=0, before=1)),
     "plus": dict(staff=2, conversations=3000, extra_1000_cents=300, assistant_solved=100, history_months=24, links=5, file_mb=500, saved_replies=None, queues=3, paths=1,
-                 shared_open=20, offer_people=2000, side_threads=False, suppliers=False, calls=("voice_note", "call"), ask_requests=50, basket=True, paid_advice=True, brands=1, api=False,
+                 shared_open=20, offer_people=2000, side_threads=False, suppliers=False, calls=("call",), ask_requests=50, basket=True, paid_advice=True, brands=1, api=False,
                  look=dict(colours=1, any_colour=True, ready=12, welcome=3, footers=10, own_footer="links", powered_by="removable", buttons=10, own_addresses=0, before=3)),
     "pro": dict(staff=5, conversations=15000, extra_1000_cents=200, assistant_solved=300, history_months=60, links=50, file_mb=2048, saved_replies=None, queues=None, paths=20,
-                shared_open=200, offer_people=20000, side_threads=True, suppliers=False, calls=("voice_note", "call", "video"), ask_requests=500, basket=True, paid_advice=True, brands=5, api=False,
+                shared_open=200, offer_people=20000, side_threads=True, suppliers=False, calls=("call", "video"), ask_requests=500, basket=True, paid_advice=True, brands=5, api=False,
                 look=dict(colours=4, any_colour=True, ready=30, welcome=20, footers=25, own_footer="columns", powered_by="removable", buttons=None, own_addresses=1, before=10)),
     "max": dict(staff=None, conversations=100000, extra_1000_cents=100, assistant_solved=1000, history_months=None, links=None, file_mb=5120, saved_replies=None, queues=None, paths=None,
-                shared_open=None, offer_people=200000, side_threads=True, suppliers=True, calls=("voice_note", "call", "video", "call_desk"), ask_requests=None, basket=True, paid_advice=True, brands=None, api=True,
+                shared_open=None, offer_people=200000, side_threads=True, suppliers=True, calls=("call", "video", "call_desk"), ask_requests=None, basket=True, paid_advice=True, brands=None, api=True,
                 look=dict(colours=None, any_colour=True, ready=None, welcome=None, footers=None, own_footer="free", powered_by="removable", buttons=None, own_addresses=None, before=None)),
 }
 

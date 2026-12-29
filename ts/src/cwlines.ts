@@ -1,5 +1,5 @@
 /** LynkChat's page "Phone lines" (catalog/chat-world.v1.json 37): who takes calls, who waits and in which place, a call back that keeps the
- *  place, and voicemail by itself. It adds to ts/src/cwmoney.ts and uses only ts/src/chatlines.ts. No phone rings: real calls come through the
+ *  place, and a request to write in the chat when nobody can answer. It adds to ts/src/cwmoney.ts and uses only ts/src/chatlines.ts. No phone rings: real calls come through the
  *  licensed partner (ledger svc_call_partner), and the page says so. A caller is shown by the name of their chat, never by a number. */
 import { ALWAYS } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
@@ -25,20 +25,20 @@ export class CwLines extends CwMoney {
   private callRow(c: LineCall): string[] {
     const D = this.phones, name = `<bdi>${cwEsc(this.chats().find(([id]) => id === c.who)?.[1] ?? this.t("of_customer"))}</bdi>`, wait = D.about(c.id), note = (s: string): string => `<br><span class="note">${cwEsc(s)}</span>`;
     const state = c.state === "ringing" ? this.t("cw_ln_rings", { name: c.to! }) : c.state === "talking" ? this.t("cw_ln_with", { name: c.to! }) : this.t("cw_ln_place", { n: D.place(c.id) });
-    const acts = c.state === "ringing" ? this.btn(`planswer:${c.id}`, "cw_ln_answer", "primary") : c.state === "talking" ? this.btn(`plend:${c.id}`, "cw_cl_end", "primary") + (c.back ? this.btn(`plnone:${c.id}`, "cw_ln_none") : "") : (c.back ? "" : this.btn(`plback:${c.id}`, "cw_cl_back")) + this.btn(`plmsg:${c.id}`, "cw_cl_vm");
+    const acts = c.state === "ringing" ? this.btn(`planswer:${c.id}`, "cw_ln_answer", "primary") : c.state === "talking" ? this.btn(`plend:${c.id}`, "cw_cl_end", "primary") + (c.back ? this.btn(`plnone:${c.id}`, "cw_ln_none") : "") : (c.back ? "" : this.btn(`plback:${c.id}`, "cw_cl_back")) + this.btn(`plmsg:${c.id}`, "cw_cl_write");
     return [name, cwEsc(D.lines.get(c.line)!.name), `<strong>${cwEsc(state)}</strong>${c.back ? note(this.t("cw_ln_keeps")) : c.state === "waiting" && wait ? note(this.t("cw_ln_about", { n: wait })) : ""}`, `<div class="acl-acts">${acts}</div>`];
   }
   private linesPage(): string {
     const D = this.ready(), team = [...new Set([...D.lines.values()].flatMap((l) => l.people))], live = [...D.calls.filter((c) => c.state === "talking" || c.state === "ringing"), ...D.waiting()], top = `${this.top("cht_lines")}<p class="of-sample">${this.c.icon("ui-info")}<span>${cwEsc(this.t("cw_cl_soon"))}</span></p>`;
     const sample = this.chats().length ? `<div class="acl-acts">${[...D.lines].map(([id, l]) => `<button class="secondary" data-act="of:cw:plin:${cwEsc(id)}">${cwEsc(this.t("cw_ln_in", { line: l.name }))}</button>`).join("")}${this.btn("pllater", "cw_ln_later")}${this.btn("plshop", this.shut ? "cw_ln_open" : "cw_ln_shut")}</div>` : this.none();
-    const day = [...D.lines].map(([id, l]) => { const r = D.report(id, 0, this.at() + 1); return [cwEsc(l.name), ...[r.answered, r.in_time, r.voicemail, r.left, r.not_reached].map(String), `<span dir="ltr">${Math.floor(r.longest_wait / 60)}:${String(r.longest_wait % 60).padStart(2, "0")}</span>`]; });
+    const day = [...D.lines].map(([id, l]) => { const r = D.report(id, 0, this.at() + 1); return [cwEsc(l.name), ...[r.answered, r.in_time, r.write, r.left, r.not_reached].map(String), `<span dir="ltr">${Math.floor(r.longest_wait / 60)}:${String(r.longest_wait % 60).padStart(2, "0")}</span>`]; });
     const add = `<div class="acl-form">${this.field("plname", "crl_f_name", this.t("cw_ln_eg"))}${this.field("plmost", "cw_ln_most", "5", "numeric")}${this.select("plfirst", "cw_ln_first", [["no", this.t("acl_no")], ["yes", this.t("acl_yes")]])}</div><div class="acl-acts">${this.btn("pladd", "cw_ln_add", "primary")}</div>`;
-    return `${top}${this.section("fc_col_now", (live.length ? this.table(["of_customer", "of_col_line", "of_col_state", "of_col_action"], live.map((c) => this.callRow(c))) : this.none()) + sample)}${this.section("cw_ln_who", this.table(["gl_col_person", "of_col_state", "of_col_action"], team.map((w) => this.personRow(w, D.people.get(w)))))}${this.section("bo_today", this.table(["of_col_line", "sc_col_response", "cw_ln_fast", "cw_k_voice", "cw_ln_hung", "cw_ln_not_reached", "cc_col_longest"], day, [1, 2, 3, 4, 5, 6]))}${this.section("cw_ln_add", add)}`;
+    return `${top}${this.section("fc_col_now", (live.length ? this.table(["of_customer", "of_col_line", "of_col_state", "of_col_action"], live.map((c) => this.callRow(c))) : this.none()) + sample)}${this.section("cw_ln_who", this.table(["gl_col_person", "of_col_state", "of_col_action"], team.map((w) => this.personRow(w, D.people.get(w)))))}${this.section("bo_today", this.table(["of_col_line", "sc_col_response", "cw_ln_fast", "cw_ln_asked", "cw_ln_hung", "cw_ln_not_reached", "cc_col_longest"], day, [1, 2, 3, 4, 5, 6]))}${this.section("cw_ln_add", add)}`;
   }
   override act(a: string): boolean {
     const [, , k = "", v = ""] = a.split(":"); if (!a.startsWith("of:cw:") || !PL_ACTS.includes(k)) return super.act(a); this.note = null; const D = this.ready(), now = this.at(), f = this.f;
     const tell = (why: string): boolean => { if (why) this.note = { ok: false, text: this.t(PL_BAD[why] ?? "sd_why_state") }; D.tick(now); return true; };
-    if (k === "plin") { const names = this.chats(); if (!names.length) return true; const r = D.come(v, names[this.nth % names.length]![0], `sample-${++this.nth}`, now); if (r.go === "voicemail") this.note = { ok: true, text: this.t(PL_GO[r.why ?? ""] ?? "cw_ln_nobody") }; D.tick(now); return true; }
+    if (k === "plin") { const names = this.chats(); if (!names.length) return true; const r = D.come(v, names[this.nth % names.length]![0], `sample-${++this.nth}`, now); if (r.go === "write") this.note = { ok: true, text: `${this.t(PL_GO[r.why ?? ""] ?? "cw_ln_nobody")} ${this.t("cw_ln_write")}` }; D.tick(now); return true; }
     if (k === "pllater") { this.skip += CHAT_WORLD.team.lines.ring_s; D.tick(this.at()); return true; }
     if (k === "plshop") { this.shut = !this.shut; for (const l of D.lines.values()) l.cal = this.shut ? PL_SHUT : ALWAYS; return true; }
     if (k === "plon" || k === "plaway") return tell(D.sign(v, k === "plon", now));

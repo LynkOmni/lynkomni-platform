@@ -7,7 +7,7 @@ import type { CwRes } from "./chatreach.js";
 
 const OW = CHAT_WORLD.deal.own;
 export type OwnWord = (typeof OW.quick_words)[number];
-export interface OwnMsg { id: string; conv: string; text: string; at: number; /** photo, voice, bill … as the chat keeps it */ kind: string }
+export interface OwnMsg { id: string; conv: string; text: string; at: number; /** photo, video, bill … as the chat keeps it */ kind: string }
 export interface OwnHit { msg: OwnMsg; share: number }
 
 /** The twelve months as the reader writes them, long and short. */
@@ -25,7 +25,7 @@ export function owAsk(query: string, lang: string, kinds: Readonly<Record<string
   left = left.filter((x) => { const m = months.get(x); if (m && !month) { month = m; return false; } if (/^20\d\d$/.test(x) && !year) { year = Number(x); return false; } return true; });
   return { words: left, kind, month, year };
 }
-/** kinds: the reader's words for each kind of message ("photo", "voice message"). A month, a year and a kind must fit; of the other words, the messages with most of them come first, then the newest. */
+/** kinds: the reader's words for each kind of message ("photo", "video"). A month, a year and a kind must fit; of the other words, the messages with most of them come first, then the newest. */
 export function findInChats(msgs: readonly OwnMsg[], query: string, lang: string, zone: string, kinds: Readonly<Record<string, string>> = {}): OwnHit[] {
   const { words: left, kind, month, year } = owAsk(query, lang, kinds);
   if (!left.length && !kind && !month && !year) return [];

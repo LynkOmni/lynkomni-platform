@@ -220,12 +220,12 @@ test("CHT-33: 700 side threads with 40 suppliers: not one word leaks", () => {
 
 test("CHT-34: a video repair breaks three times, moves to a tablet and changes language", () => {
   const C = new CallDesk("pro"); assert.equal(new CallDesk("plus").call("c", "video", [{ id: "a", device: "1", lang: "en" }, { id: "b", device: "2", lang: "en" }], D).why, "plan");
-  const id = C.call("c", "video", [{ id: "tech", device: "phone", lang: "de" }, { id: "site", device: "phone", lang: "pt" }], D).id!; C.draw(id, "gearbox", "tech", 1, "circle"); C.sayYes(id, "tech", true, D); assert.equal(C.record(id, D + 1).why, "yes"); C.sayYes(id, "site", true, D + 2); assert.ok(C.record(id, D + 2).ok);
-  C.broke(id, "site", D + 10); assert.equal(C.record(id, D + 11).why, "missing"); assert.ok(C.back(id, "site", D + 15).ok); C.draw(id, "gearbox", "tech", 1, "circle"); C.draw(id, "blade", "site", 1, "arrow");
-  C.broke(id, "tech", D + 30); assert.ok(C.back(id, "tech", D + 34, "tablet", "en").ok); C.join(id, { id: "boss", device: "pc", lang: "en" }, D + 40); assert.equal(C.record(id, D + 40).why, "yes"); for (const _ of [1]) C.sayYes(id, "boss", true, D + 41); assert.ok(C.record(id, D + 41).ok); C.sayYes(id, "site", false, D + 45);
+  const id = C.call("c", "video", [{ id: "tech", device: "phone", lang: "de" }, { id: "site", device: "phone", lang: "pt" }], D).id!; C.draw(id, "gearbox", "tech", 1, "circle");
+  C.broke(id, "site", D + 10); assert.ok(C.back(id, "site", D + 15).ok); C.draw(id, "gearbox", "tech", 1, "circle"); C.draw(id, "blade", "site", 1, "arrow");
+  C.broke(id, "tech", D + 30); assert.ok(C.back(id, "tech", D + 34, "tablet", "en").ok); C.join(id, { id: "boss", device: "pc", lang: "en" }, D + 40);
   C.broke(id, "site", D + 50); C.back(id, "site", D + 60); C.end(id, D + 70); const c = C.calls.get(id)!;
-  // talked: 10 + 15 + 16 + 10 = 51 minutes; recorded only from 2 to 10 and from 41 to 45
-  assert.equal(C.minutes(id, D + 99), 51); assert.deepEqual(c.recording.map((r) => [r.from - D, r.to! - D]), [[2, 10], [41, 45]]); assert.deepEqual([c.pictures.get("gearbox")!.length, c.pictures.get("blade")!.length], [1, 1]); assert.deepEqual(c.people.get("tech"), { device: "tablet", lang: "en", here: true });
+  // talked: 10 + 15 + 16 + 10 = 51 minutes; nothing of a call is ever recorded
+  assert.equal(C.minutes(id, D + 99), 51); assert.ok(!JSON.stringify(Object.keys(c)).includes("record")); assert.deepEqual([c.pictures.get("gearbox")!.length, c.pictures.get("blade")!.length], [1, 1]); assert.deepEqual(c.people.get("tech"), { device: "tablet", lang: "en", here: true });
   const two = C.call("c", "video", [{ id: "a", device: "1", lang: "en" }, { id: "b", device: "2", lang: "en" }], D).id!; C.broke(two, "a", D + 5); assert.equal(C.back(two, "a", D + 36).why, "too_long"); assert.equal(C.minutes(two, D + 99), 5);
 });
 

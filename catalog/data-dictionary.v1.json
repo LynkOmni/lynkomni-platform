@@ -9693,44 +9693,6 @@
    ]
   },
   {
-   "type": "VoiceMessageLeft",
-   "written_by": [
-    "server"
-   ],
-   "fields": [
-    "conversation_id",
-    "message",
-    "seconds",
-    "side",
-    "side_of"
-   ],
-   "required": [
-    "conversation_id",
-    "message",
-    "seconds",
-    "side_of"
-   ]
-  },
-  {
-   "type": "VoiceMessageWritten",
-   "written_by": [
-    "server"
-   ],
-   "fields": [
-    "clear",
-    "conversation_id",
-    "language",
-    "message",
-    "side"
-   ],
-   "required": [
-    "clear",
-    "conversation_id",
-    "language",
-    "message"
-   ]
-  },
-  {
    "type": "VoteAnomalyFlagged",
    "written_by": [
     "server"

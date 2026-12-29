@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
+ "source_sha256": "60896fda5b52c0e83521fa970c28d247c2c88fda395f4bc5e5f89ef7dc1d6e2a",
  "texts": {
   "ch_answered": "Respondido",
   "ch_assist_first": "LynkAssist responde primero. Una persona está a un toque.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Supervisor",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Verificado",
+  "ch_line_business_joined": "{name} se unió al chat",
   "ch_line_joined": "{name} de LynkSupport se ha unido al chat",
   "ch_line_left": "{name} ha salido del chat. LynkAssist ha vuelto.",
   "ch_line_passed": "{from} le ha pasado con {to} de {team}. {to} tiene toda la conversación, así que no tendrá que repetir nada.",
@@ -87,7 +88,6 @@
   "ch_reason_same_helper": "La misma persona le ayudó la última vez.",
   "ch_reason_take_turns": "El equipo se turna.",
   "ch_reason_topic": "Esta persona se ocupa de este tema.",
-  "ch_record": "Grabar un mensaje de voz",
   "ch_reply_to": "Respuesta a",
   "ch_resume": "Continuar",
   "ch_sample_agent": "Hola, he leído su conversación. ¿Cómo puedo ayudarle?",
@@ -104,7 +104,6 @@
   "ch_sign_handover": "Le pasamos al equipo de {team}…",
   "ch_sign_joined": "{first_name} de {team} se ha unido.",
   "ch_sign_preparing": "preparando {card}…",
-  "ch_sign_recording": "grabando un mensaje de voz…",
   "ch_sign_sending_file": "enviando un archivo…",
   "ch_sign_sending_photo": "enviando una foto…",
   "ch_sign_staff_replying": "{first_name} está respondiendo",
@@ -123,7 +122,6 @@
   "ch_what_order": "su pedido",
   "ch_who_helps": "¿Quién me ayuda?",
   "ch_why_got_chat": "¿Por qué recibí esta conversación?",
-  "ch_write": "Mensaje",
-  "ch_line_business_joined": "{name} se unió al chat"
+  "ch_write": "Mensaje"
  }
 }

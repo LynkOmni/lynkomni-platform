@@ -779,7 +779,6 @@ function chatAct(rest: string): void {
     case "form": if (m && !m.answered) formSend(th, m); return;
     case "person": if (!th.person) { sendMsg(undefined, true, t("ch_c_person")); toPerson(th); } return;
     case "attach": startUpload(th); return;
-    case "record": threadAct("voice_note"); return;
     case "mute": th.muted = id; S.setting = ""; draw(); return;
     case "unmute": th.muted = null; S.setting = ""; draw(); return;
   }
@@ -1311,9 +1310,8 @@ function threadAct(k: string): void {
   if (k === "saved_replies") { S.setting = S.setting === "replies" ? "" : "replies"; draw(); return; }
   if (k === "mute") { S.setting = S.setting === "mute" ? "" : "mute"; draw(); return; }
   if (k === "photo") { startUpload(th); return; }
-  if (k === "voice_note") { chatSound("record_start"); th.sign = undefined; setTimeout(() => { chatSound("record_stop"); sendMsg({ kind: "voice_note", label: "" }); }, 900); return; }
   if (k === "assign_staff") { th.assigned = th.assigned ? "" : (S.staff[1]?.name ?? "me"); toast(t(th.assigned ? "assigned_to" : "unassigned", { name: th.assigned })); return; }
-  const kind = k === "send_product" ? "product" : k === "send_quote" ? "quote" : k === "send_pay_link" ? "pay_link" : k === "send_receipt" ? "receipt" : k === "photo" ? "photo" : "voice_note";
+  const kind = k === "send_product" ? "product" : k === "send_quote" ? "quote" : k === "send_pay_link" ? "pay_link" : k === "send_receipt" ? "receipt" : "photo";
   const label = kind === "product" ? CATALOG[0]?.name ?? "" : kind === "quote" ? publicId("QUO") : kind === "pay_link" ? money(CATALOG[3]?.price ?? 0) : kind === "receipt" ? S.sales[0]?.sale.receipt_number_local ?? "" : "";
   sendMsg({ kind, label });
 }

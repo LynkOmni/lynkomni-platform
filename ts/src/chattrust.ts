@@ -156,15 +156,15 @@ export const childMay = (what: string): boolean => !(TRU.children_never as reado
 export type TrStrict = keyof typeof TRU.strict;
 /** The stricter chats of clinics, banks, schools and betting shops: who may read and what may never be written. The time chats are kept is the country's law, unknown until its lawyer confirms it. */
 export function strict(kind: TrStrict, who: string, what?: string): CwRes { const r = TRU.strict[kind]; if (!(r.readers as readonly string[]).includes(who)) return { ok: false, why: "reader" }; return what && (r.never as readonly string[]).includes(what) ? { ok: false, why: "never_here" } : { ok: true }; }
-export interface TrMsg { id: string; by: string; kind: "text" | "photo" | "file" | "voice" | "price" | "agreement" | "payment"; text: string; at: number; removed?: boolean }
+export interface TrMsg { id: string; by: string; kind: "text" | "photo" | "file" | "price" | "agreement" | "payment"; text: string; at: number; removed?: boolean }
 /** Taken back for a short time, by its writer only: "message removed" stays in its place for both. */
 export function takeBack(m: TrMsg, who: string, at: number): CwRes { if (m.by !== who) return { ok: false, why: "not_yours" }; if ((TRU.never_taken_back as readonly string[]).includes(m.kind)) return { ok: false, why: "stays" }; if (m.removed) return { ok: true }; if (at - m.at > TRU.take_back_minutes) return { ok: false, why: "too_late" }; m.removed = true; m.text = ""; return { ok: true }; }
 /** A picture from someone the person has never answered stays covered until they choose to see it. */
 export const picture = (o: { answeredBefore: boolean; flagged: boolean; opened: boolean }): "shown" | "covered" => (o.opened || (o.answeredBefore && !o.flagged) ? "shown" : "covered");
 /** Where I am, for a set time and one of three reasons; it ends by itself and can be stopped at once. The place itself is never kept here. */
 export function place(reason: string, minutes: number, at: number): CwRes & { ends?: number } { if (!(TRU.place_reasons as readonly string[]).includes(reason)) return { ok: false, why: "reason" }; return (TRU.place_minutes as readonly number[]).includes(minutes) ? { ok: true, ends: at + minutes } : { ok: false, why: "time" }; }
-/** Old photos, videos and voice notes that can go; orders, bills and agreements always stay. */
-export function tidy<M extends { id: string; kind: string; at: number; kb: number; kept?: boolean }>(msgs: readonly M[], before: number): { ids: string[]; kb: number } { const go = msgs.filter((m) => ["photo", "video", "voice"].includes(m.kind) && m.at < before && !m.kept); return { ids: go.map((m) => m.id), kb: go.reduce((s, m) => s + m.kb, 0) }; }
+/** Old photos and videos that can go; orders, bills and agreements always stay. */
+export function tidy<M extends { id: string; kind: string; at: number; kb: number; kept?: boolean }>(msgs: readonly M[], before: number): { ids: string[]; kb: number } { const go = msgs.filter((m) => ["photo", "video"].includes(m.kind) && m.at < before && !m.kept); return { ids: go.map((m) => m.id), kb: go.reduce((s, m) => s + m.kb, 0) }; }
 
 /** Who is signed in on which device, for people and staff. */
 export class Devices {

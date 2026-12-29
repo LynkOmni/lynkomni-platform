@@ -1504,40 +1504,6 @@
      90
     ]
    ],
-   "chat_record_start": [
-    [
-     440,
-     40
-    ],
-    [
-     0,
-     10
-    ],
-    [
-     660,
-     60
-    ]
-   ],
-   "chat_record_stop": [
-    [
-     660,
-     40
-    ],
-    [
-     0,
-     10
-    ],
-    [
-     440,
-     60
-    ]
-   ],
-   "chat_record_cancel": [
-    [
-     262,
-     90
-    ]
-   ],
    "chat_failed": [
     [
      294,
@@ -1659,17 +1625,6 @@
    ],
    "chat_assist": [
     10
-   ],
-   "chat_record_start": [
-    35
-   ],
-   "chat_record_stop": [
-    22
-   ],
-   "chat_record_cancel": [
-    12,
-    40,
-    12
    ],
    "chat_failed": [
     60,

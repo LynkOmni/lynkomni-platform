@@ -1,5 +1,5 @@
 """LynkChat's phone lines in the cloud (CHAT 37; core/chat_lines.py, services/chat_world.py phone_*): one fair order, a call back that keeps
-its place, voicemail by itself, and a record that never says who called."""
+its place, a request to write in the chat, and a record that never says who called."""
 import json
 import unittest
 

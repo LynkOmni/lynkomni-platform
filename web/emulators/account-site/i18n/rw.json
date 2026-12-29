@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
+ "source_sha256": "f20b0df4e0ec66e8bcbeaf3eae5a023dbac3f7ddd7fa855bd74f133f730fcf5d",
  "texts": {
   "active_sessions": "Ibihe byo kwinjira birimo",
   "ad_add": "Ongeraho aho utuye",
@@ -363,7 +363,6 @@
   "pc_blocked_note": "Ubutumwa bwabwo bwo mu kiganiro ntibuzongera kukugeraho. Ubutumwa bujyanye n'ibyo wamaze gutumiza buzakomeza kukugeraho.",
   "pc_card_photo": "Ifoto",
   "pc_card_product": "Igicuruzwa",
-  "pc_card_voice_note": "Ubutumwa bw'ijwi",
   "pc_card_vote_invitation": "Ubutumire bwo gutora",
   "pc_chats": "Ibiganiro",
   "pc_controls": "Amahitamo yawe",

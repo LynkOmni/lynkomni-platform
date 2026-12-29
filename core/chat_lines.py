@@ -1,5 +1,5 @@
 """LynkChat's phone lines (CHAT 37, the call desk with lines; rules in catalog/chat-world.v1.json team.lines): who may answer which line,
-one fair waiting order, a call back that keeps its place, and voicemail by itself when nobody can answer. The reference for
+one fair waiting order, a call back that keeps its place, and a request to write in the chat when nobody can answer. The reference for
 ts/src/chatlines.ts; the shared cases are contract/vectors/chat-world.v1.json phone_lines.
 
 A caller is only the reference of their conversation, never a number or a name. Nothing here reads how much a customer spends. The desk
@@ -45,15 +45,15 @@ class Lines:
 
     # ---- a call comes in ---------------------------------------------------------------------------------------------------------------
     def come(s, line, who, ref, at):
-        """What the caller hears first: wait, or voicemail with its reason (closed, nobody, full). The partner may tell the same call twice."""
+        """What the caller hears first: wait, or write in the chat, with its reason (closed, nobody, full). The partner may tell the same call twice."""
         x = s.d["lines"].get(line)
         if not x or not who or not ref: return {"go": "missing"}
         old = next((c for c in s.d["calls"] if c["ref"] == ref), None)
-        if old: return {"id": old["id"], "go": "wait" if old["how"] != "voicemail" else "voicemail", "why": old["why"]}
+        if old: return {"id": old["id"], "go": "wait" if old["how"] != "write" else "write", "why": old["why"]}
         mine = [c for c in s.d["calls"] if c["line"] == line and c["who"] == who]
         kept = next((c for c in mine if c["state"] == "waiting"), None)
         shut = "closed" if not open_at(x["cal"], at) else "nobody" if not s._here(line) else ""
-        if kept and shut: return {"id": kept["id"], "go": "voicemail", "why": shut}        # a promised call back stays promised
+        if kept and shut: return {"id": kept["id"], "go": "write", "why": shut}        # a promised call back stays promised
         if kept:                                                                     # they asked for a call back and now call themselves: the same place
             kept.update(ref=ref, back=False, next=0)
             return {"id": kept["id"], "go": "wait", "why": ""}
@@ -61,9 +61,9 @@ class Lines:
         why = shut or ("full" if len(s.waiting(line)) >= x["most"] else "")
         s.d["n"] += 1
         c = {"id": f"pc-{s.d['n']}", "line": line, "who": who, "ref": ref, "came": lost["came"] if lost and not why else at, "at": at, "state": "ended" if why else "waiting",
-             "to": None, "rang": 0, "tried": [], "began": None, "ended": at if why else None, "how": "voicemail" if why else "", "why": why, "back": False, "tries": 0, "next": 0}
+             "to": None, "rang": 0, "tried": [], "began": None, "ended": at if why else None, "how": "write" if why else "", "why": why, "back": False, "tries": 0, "next": 0}
         s.d["calls"].append(c)
-        return {"id": c["id"], "go": "voicemail" if why else "wait", "why": why}
+        return {"id": c["id"], "go": "write" if why else "wait", "why": why}
 
     # ---- the order ---------------------------------------------------------------------------------------------------------------------
     def waiting(s, line=None):
@@ -96,7 +96,7 @@ class Lines:
                 if p["missed"] >= RULE["missed_then_away"]: p.update(on=False, since=at)
                 c.update(state="waiting", to=None)
         for c in s.d["calls"]:
-            if c["state"] == "waiting" and not c["back"] and not s._here(c["line"]): c.update(state="ended", ended=at, how="voicemail", why="nobody")
+            if c["state"] == "waiting" and not c["back"] and not s._here(c["line"]): c.update(state="ended", ended=at, how="write", why="nobody")
         out = []
         free = sorted((p["since"], w) for w, p in s.d["people"].items() if p["on"] and p["call"] is None and p["rest"] <= at)
         for _, w in free:
@@ -155,10 +155,10 @@ class Lines:
         return ""
 
     def message(s, i, at):
-        """A caller who waits chooses to leave a voice message."""
+        """A caller who waits chooses to write in the chat instead."""
         c = s._call(i)
         if not c or c["state"] != "waiting": return "missing"
-        c.update(state="ended", ended=at, how="voicemail", why="chosen")
+        c.update(state="ended", ended=at, how="write", why="chosen")
         return ""
 
     # ---- the figures -------------------------------------------------------------------------------------------------------------------

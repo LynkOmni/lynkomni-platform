@@ -328,7 +328,6 @@
     "send_receipt",
     "saved_replies",
     "photo",
-    "voice_note",
     "assign_staff",
     "translated_note"
    ],

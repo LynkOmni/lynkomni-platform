@@ -1,6 +1,5 @@
 {
  "ch_sign_typing": "typing…",
- "ch_sign_recording": "recording a voice message…",
  "ch_sign_sending_photo": "sending a photo…",
  "ch_sign_sending_file": "sending a file…",
  "ch_sign_preparing": "preparing {card}…",
@@ -25,7 +24,6 @@
  "ch_write": "Message",
  "ch_hint_message": "Is it still available?",
  "ch_send": "Send",
- "ch_record": "Record a voice message",
  "ch_attach": "Add a photo or file",
  "ch_cancel": "Cancel",
  "ch_edited": "edited",

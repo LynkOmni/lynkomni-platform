@@ -714,7 +714,6 @@ function pcAct(rest: string): void {
     case "closedetails": S.pcDetails = ""; draw(); return;
     case "retry": if (m) { m.state = "queued"; pcDeliver(m); draw(); } return;
     case "attach": pcSend({ kind: "photo", label: "" }); return;
-    case "record": pcSend({ kind: "voice_note", label: "" }); return;
     case "mute": PC.muted[th.id] = id; draw(); return;
     case "unmute": PC.muted[th.id] = null; draw(); return;
     case "stop": if (change && pcMay("stop", !!th.support)) { if (!PC.stopped.delete(th.business)) PC.stopped.add(th.business); record("ConsentChanged", "server", { business: th.business, optional: !PC.stopped.has(th.business) }); } draw(); return;

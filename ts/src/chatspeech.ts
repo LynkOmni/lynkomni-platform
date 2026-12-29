@@ -1,8 +1,8 @@
-/** Words on a call and in a voice message (CHAT improvements 22 to 24 and 26; rules in catalog/chat-world.v1.json team.speech). The speech
+/** Words on a live call (CHAT improvement 26; rules in catalog/chat-world.v1.json team.speech). The speech
  *  partner only hears and writes: what it sends is checked here. A finished line never changes, a line that was not clear says so, a
  *  translation counts only when its numbers and dates are the original's, and the original always stands beside it. Card numbers are hidden.
- *  Captions stay only for the time a recording was on, which needs everyone's yes. An interpreter is one more person on the call, so
- *  recording stops until they said yes too. Partners are doors on a test version. Times are whole seconds or minutes as the caller counts. */
+ *  Nothing
+ *  is recorded (owner, 29 December 2026): the lines are gone when the call ends. An interpreter is one more person on the call. Partners are doors on a test version. Times are whole seconds or minutes as the caller counts. */
 import { mask } from "./chat.js";
 import { CHAT } from "./chat.generated.js";
 import { checkMeaning } from "./chatexact.js";
@@ -45,22 +45,8 @@ export class LiveCaptions {
   }
   /** The newest lines for one person, in their language, oldest first; nothing when they did not switch captions on. */
   see(who: string, lang: string, most: number = SP_RULES.captions_shown): SpSeen[] { return this.asked.has(who) && !this.over ? this.all().slice(-most).map((w) => this.show(w, lang)) : []; }
-  /** The call is over: only finished lines said while the recording was on are kept, the rest is gone. */
-  end(recorded: readonly { from: number; to: number | null }[], at: number): SpWord[] { if (this.over) return []; this.over = true; const kept = this.all().filter((w) => w.final && recorded.some((r) => w.at >= r.from && w.at < (r.to ?? at))); this.lines.clear(); this.asked.clear(); return kept; }
-}
-/** A voice message: the voice itself always stays one tap away; its words come once from the partner. */
-export interface SpNote { id: string; conv: string; by: string; seconds: number; voice: string; words: string | null; lang: string | null; sure: number; at: number }
-export class VoiceNotes {
-  all = new Map<string, SpNote>();
-  constructor(private turn: SpTurn) {}
-  leave(n: { id: string; conv: string; by: string; seconds: number; voice: string; at: number }): CwRes { if (!Number.isSafeInteger(n.seconds) || n.seconds < 1 || n.seconds > CHAT_WORLD.team.voicemail_seconds) return { ok: false, why: "length" }; if (!n.voice) return { ok: false, why: "missing" }; if (!this.all.has(n.id)) this.all.set(n.id, { ...n, words: null, lang: null, sure: 0 }); return { ok: true, id: n.id }; }
-  /** The same answer again, or another one later, changes nothing. */
-  wrote(id: string, words: string, lang: string, sure: number): boolean { const n = this.all.get(id); if (!n || n.words !== null || !words.trim() || !lang || !Number.isSafeInteger(sure) || sure < 0 || sure > 10_000) return false; n.words = spHide(words, lang); n.lang = lang; n.sure = sure; return true; }
-  /** What one reader sees and hears: null while the words are not there yet. aloud is what the device reads out, never an unclear message. */
-  see(id: string, lang: string): (SpSeen & { voice: string; aloud: string | null }) | null {
-    const n = this.all.get(id); if (!n || n.words === null) return null; const base = { who: n.by, at: n.at, voice: n.voice, from: n.lang! }; if (n.sure < SP_RULES.sure_from_bp) return { ...base, text: n.words, original: null, lang: n.lang!, note: "unclear", aloud: null };
-    const r = speechRead(n.words, n.lang!, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original", aloud: r.safe ? r.text : null };
-  }
+  /** The call is over: every line is gone. Nothing of a call is ever kept. */
+  end(): void { this.over = true; this.lines.clear(); this.asked.clear(); }
 }
 /** A sign language interpreter from a partner: asked, offered with a price, agreed by who pays, and only then on the call. */
 export interface SpHelper { id: string; call: string; sign: string; state: "asked" | "offered" | "agreed" | "here" | "none"; who: string | null; price: number; currency: string }

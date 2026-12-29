@@ -254,7 +254,7 @@
     },
     {
       "id": "read_aloud",
-      "what": "Read this aloud: help and safety articles, and a customer's voice message in LynkChat, read by the device's own voice",
+      "what": "Read this aloud: help and safety articles, read by the device's own voice",
       "emulators": [
         "help-center",
         "merchant-phone",

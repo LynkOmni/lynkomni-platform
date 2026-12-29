@@ -1,6 +1,6 @@
 /** The team's side of LynkChat (CHAT, locked 25 December 2026; improvements 21 to 23, 36, 37, 39, 41, 43, 46, 47, 56, 58 and 73; rules in
  *  catalog/chat-world.v1.json team). A side thread lives beside the customer's chat, never in it: each supplier sees only its own words.
- *  A call that breaks goes on where it stopped; nothing is recorded without a yes from everyone on it. Chat paths are built without code,
+ *  A call that breaks goes on where it stopped; no call is ever recorded. Chat paths are built without code,
  *  tried on sample customers and switched on by someone else. The assistant's changed answers are practised one by one: a wrong one
  *  stays out, the others go on. Every chat reaches its own branch. Each day the owner sees whom nobody answered. The call and speech
  *  partners are doors on a test version. Times are whole minutes since 1970 (UTC). */
@@ -39,27 +39,22 @@ export class SideThreads {
 }
 
 // ---- 21 to 23 and 37. calls -----------------------------------------------------------------------------------------------------------
-export interface ChatCall { id: string; conv: string; people: Map<string, { device: string; lang: string; here: boolean }>; parts: { from: number; to: number | null }[]; pictures: Map<string, { by: string; n: number; line: string }[]>; yes: Set<string>; recording: { from: number; to: number | null }[]; brokeAt: number | null; ended: number | null }
+export interface ChatCall { id: string; conv: string; people: Map<string, { device: string; lang: string; here: boolean }>; parts: { from: number; to: number | null }[]; pictures: Map<string, { by: string; n: number; line: string }[]>; brokeAt: number | null; ended: number | null }
 export class CallDesk {
-  calls = new Map<string, ChatCall>(); voicemails: { id: string; conv: string; seconds: number; written: string | null; at: number }[] = []; backs: { conv: string; at: number; done: boolean }[] = []; private n = 0;
+  calls = new Map<string, ChatCall>(); backs: { conv: string; at: number; done: boolean }[] = []; private n = 0;
   constructor(public plan: CwPlan) {}
-  call(conv: string, kind: "call" | "video", people: readonly { id: string; device: string; lang: string }[], at: number): CwRes { if (!(CHAT_WORLD.plans[this.plan].calls as readonly string[]).includes(kind)) return { ok: false, why: "plan" }; if (people.length < 2) return { ok: false, why: "people" }; const id = `cl-${++this.n}`; this.calls.set(id, { id, conv, people: new Map(people.map((p) => [p.id, { device: p.device, lang: p.lang, here: true }])), parts: [{ from: at, to: null }], pictures: new Map(), yes: new Set(), recording: [], brokeAt: null, ended: null }); return { ok: true, id }; }
+  call(conv: string, kind: "call" | "video", people: readonly { id: string; device: string; lang: string }[], at: number): CwRes { if (!(CHAT_WORLD.plans[this.plan].calls as readonly string[]).includes(kind)) return { ok: false, why: "plan" }; if (people.length < 2) return { ok: false, why: "people" }; const id = `cl-${++this.n}`; this.calls.set(id, { id, conv, people: new Map(people.map((p) => [p.id, { device: p.device, lang: p.lang, here: true }])), parts: [{ from: at, to: null }], pictures: new Map(), brokeAt: null, ended: null }); return { ok: true, id }; }
   private live(id: string): ChatCall | null { const c = this.calls.get(id); return c && c.ended === null ? c : null; }
-  /** Someone drops off: the call waits, recording stops at once, and the pictures and drawings stay. */
-  broke(id: string, who: string, at: number): void { const c = this.live(id), p = c?.people.get(who); if (!c || !p) return; p.here = false; if (c.brokeAt === null) { c.brokeAt = at; c.parts.at(-1)!.to = at; } this.stopRecording(c, at); }
+  /** Someone drops off: the call waits, and the pictures and drawings stay. */
+  broke(id: string, who: string, at: number): void { const c = this.live(id), p = c?.people.get(who); if (!c || !p) return; p.here = false; if (c.brokeAt === null) { c.brokeAt = at; c.parts.at(-1)!.to = at; } }
   /** Back on any device and in any language: the same call goes on. After a long break it is a new call. */
   back(id: string, who: string, at: number, device?: string, lang?: string): CwRes { const c = this.live(id), p = c?.people.get(who); if (!c || !p) return { ok: false, why: "missing" }; if (c.brokeAt !== null && at - c.brokeAt > TE.call_break_minutes) { c.ended = c.brokeAt; return { ok: false, why: "too_long" }; } p.here = true; if (device) p.device = device; if (lang) p.lang = lang; if (c.brokeAt !== null && [...c.people.values()].every((x) => x.here)) { c.brokeAt = null; c.parts.push({ from: at, to: null }); } return { ok: true }; }
   /** Drawings belong to a picture and are numbered on it, so they never land on another one, and one sent twice counts once. */
   draw(id: string, picture: string, by: string, n: number, line: string): CwRes { const c = this.live(id); if (!c || !c.people.has(by)) return { ok: false, why: "missing" }; const l = c.pictures.get(picture) ?? c.pictures.set(picture, []).get(picture)!; if (!l.some((x) => x.by === by && x.n === n)) l.push({ by, n, line }); return { ok: true }; }
-  sayYes(id: string, who: string, yes: boolean, at: number): void { const c = this.live(id); if (!c || !c.people.has(who)) return; if (yes) c.yes.add(who); else { c.yes.delete(who); this.stopRecording(c, at); } }
-  record(id: string, at: number): CwRes { const c = this.live(id); if (!c || c.brokeAt !== null) return { ok: false, why: "missing" }; if (![...c.people.keys()].every((p) => c.yes.has(p))) return { ok: false, why: "yes" }; if (c.recording.at(-1)?.to !== null || !c.recording.length) c.recording.push({ from: at, to: null }); return { ok: true }; }
-  /** Someone joins: their own yes is needed too, so recording stops until they give it. */
-  join(id: string, p: { id: string; device: string; lang: string }, at: number): CwRes { const c = this.live(id); if (!c) return { ok: false, why: "missing" }; if (!c.people.has(p.id)) { c.people.set(p.id, { device: p.device, lang: p.lang, here: true }); this.stopRecording(c, at); } return { ok: true }; }
-  private stopRecording(c: ChatCall, at: number): void { const r = c.recording.at(-1); if (r && r.to === null) r.to = at; }
-  end(id: string, at: number): void { const c = this.live(id); if (!c) return; this.stopRecording(c, at); if (c.brokeAt === null) c.parts.at(-1)!.to = at; c.ended = c.brokeAt ?? at; }
+  /** Someone joins the same call. */
+  join(id: string, p: { id: string; device: string; lang: string }, at: number): CwRes { const c = this.live(id); if (!c) return { ok: false, why: "missing" }; if (!c.people.has(p.id)) { c.people.set(p.id, { device: p.device, lang: p.lang, here: true }); } return { ok: true }; }
+  end(id: string, at: number): void { const c = this.live(id); if (!c) return; if (c.brokeAt === null) c.parts.at(-1)!.to = at; c.ended = c.brokeAt ?? at; }
   minutes(id: string, now: number): number { return this.calls.get(id)?.parts.reduce((s, p) => s + (p.to ?? now) - p.from, 0) ?? 0; }
-  /** Nobody could answer: the voice note waits in the same chat, with its words once the speech partner wrote them; until then it says so. */
-  voicemail(conv: string, seconds: number, at: number): CwRes { if (seconds <= 0 || seconds > TE.voicemail_seconds) return { ok: false, why: "length" }; const id = `vm-${++this.n}`; this.voicemails.push({ id, conv, seconds, written: null, at }); return { ok: true, id }; }
   callBack(conv: string, when: number, at: number): CwRes { if (when <= at) return { ok: false, why: "time" }; this.backs.push({ conv, at: when, done: false }); return { ok: true }; }
 }
 

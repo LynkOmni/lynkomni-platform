@@ -564,7 +564,6 @@
  },
  "team": {
   "call_break_minutes": 30,
-  "voicemail_seconds": 180,
   "pins_max": 3,
   "later": {
    "days_max": 90,
@@ -603,10 +602,10 @@
    "ends": [
     "answered",
     "left",
-    "voicemail",
+    "write",
     "not_reached"
    ],
-   "rule": "Who called first is helped first; how much a customer spends never counts. Only a line the business marks as urgent goes before the others, and after three urgent calls in a row someone from another line is helped. A caller may hang up and be called back without losing the place, and a dropped call keeps its place for ten minutes. Outside the hours, when nobody is there or when the line is full, the caller leaves a voice message at once and never rings into nothing. The waiting time is always shown as about, and not at all while there is too little to go by. Businesses see who called by name or conversation, never the phone number."
+   "rule": "Who called first is helped first; how much a customer spends never counts. Only a line the business marks as urgent goes before the others, and after three urgent calls in a row someone from another line is helped. A caller may hang up and be called back without losing the place, and a dropped call keeps its place for ten minutes. Outside the hours, when nobody is there or when the line is full, the caller is asked at once to write in the chat, and never rings into nothing; there is no voicemail. The waiting time is always shown as about, and not at all while there is too little to go by. Businesses see who called by name or conversation, never the phone number."
   },
   "path_steps_max": 60,
   "path_kinds": [
@@ -617,13 +616,13 @@
    "end"
   ],
   "practice_min": 100,
-  "calls_never_recorded_without": "a yes from everyone on the call",
+  "calls_recorded": "never, on any plan or device (owner, 29 December 2026); no voice message is kept either",
   "speech": {
    "sure_from_bp": 8000,
    "captions_shown": 6,
    "line_chars": 600,
    "picture_spots": 9,
-   "rule": "The first words of a caption show as they are said and a finished line never changes. A line that was not heard clearly says so and is never guessed. A translation counts only when its numbers, dates and names are the same as in the original, and the original always stands beside it. Card numbers and codes are hidden. Captions are kept only for the time a recording was on, with everyone's yes; the rest is gone when the call ends. An interpreter is someone more on the call: the price is agreed first, and recording stops until they said yes too."
+   "rule": "The first words of a caption show as they are said and a finished line never changes. A line that was not heard clearly says so and is never guessed. A translation counts only when its numbers, dates and names are the same as in the original, and the original always stands beside it. Card numbers and codes are hidden. Nothing is recorded: every line is gone when the call ends. An interpreter is someone more on the call: the price is agreed first."
   },
   "week_top": 10,
   "rating": {
@@ -743,7 +742,8 @@
   "screen": "Works on a LynkChat screen",
   "engine": "The engine works and is tested; its screen is still to come",
   "partner": "Built up to the partner's part, which runs on a test version until a partner is signed",
-  "later": "Not built yet; where says who builds it"
+  "later": "Not built yet; where says who builds it",
+  "out": "Taken out by the owner; where says when and what stands in its place"
  },
  "screens": {
   "rule": "The same chat on every screen, shown only as far as that screen is private and safe to look at. A screen others can see shows no words; a driver reads nothing; money, places and agreements need the person's own phone or computer.",
@@ -907,22 +907,22 @@
    "n": 22,
    "name": "Voicemail in writing",
    "group": "team",
-   "state": "screen",
-   "where": "chatspeech.ts VoiceNotes; services/chat_world.py voice, voice_words, voices; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
+   "state": "out",
+   "where": "Taken out by the owner, 29 December 2026: no voice recording anywhere in LynkOmni. Who cannot be answered is asked to write in the chat (chatlines.ts)"
   },
   {
    "n": 23,
    "name": "Show it live",
    "group": "team",
    "state": "screen",
-   "where": "chatteam.ts draw, record; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
+   "where": "chatteam.ts draw; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 24,
    "name": "Speak your language, hear theirs",
    "group": "team",
-   "state": "screen",
-   "where": "chatspeech.ts VoiceNotes, read aloud by readaloud.ts; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
+   "state": "out",
+   "where": "Taken out by the owner, 29 December 2026: no voice recording anywhere in LynkOmni. A live call keeps its captions in the reader's language (26)"
   },
   {
    "n": 25,

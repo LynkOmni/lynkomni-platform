@@ -99,7 +99,7 @@ export interface ThreadView {
   /** the host's own tools just above the composer (a business's card buttons, saved replies) */
   beforeCompose?: string;
   act?: string;
-  /** LynkAssist answers on the reader's own device and nothing is sent (the website's chat): no states, files, voice or sending note */
+  /** LynkAssist answers on the reader's own device and nothing is sent (the website's chat): no states, files or sending note */
   local?: boolean;
   /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
   identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean;
@@ -239,13 +239,12 @@ export function warningHtml(look: ChatLook, found: readonly string[], act = "ch"
   return noticeHtml(look.t, { level: "warning", cls: "ch-warn", text: look.t("ch_warn_never_ask"), fix: { label: look.t("ch_edit_first"), act: `${act}:edit` }, also: [{ label: look.t("ch_send_masked"), act: `${act}:sendmasked` }] });
 }
 
-/** The composer: a visible label, an example as its hint, Send, a voice message and a photo or file. */
+/** The composer: a visible label, an example as its hint, Send and a photo or file. */
 export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act" | "local">): string {
   const act = v.act ?? "ch";
   return `<div class="ch-compose"${v.local ? ' data-local' : ""}><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
     ${v.local ? "" : `<button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>`}
     <input id="chIn" data-in="chat" data-draft="chat:${chEsc(v.act ?? "thread")}" value="${chEsc(v.draft)}" placeholder="${chEsc(v.draftHint)}" autocomplete="off" enterkeyhint="send">
-    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>`}
     <button class="iconbtn primary" data-act="${act}:send" aria-label="${chEsc(look.t("ch_send"))}">${look.icon("ui-chevron-right", "ic fwd")}</button></div>`;
 }
 

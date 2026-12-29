@@ -11,7 +11,7 @@ import { CwGuard } from "./cwguard.js";
 
 const CW_OWN_ACTS = ["uncover", "tidy", "tidyyes", "tidyno", "share", "unshare", "press", "phonesay", "wrong"], CW_PHONE = "vault:sample-phone", CW_DAY = 1440;
 const CW_WHERE: Record<string, string> = { delivery: "of_sample_item_1", meeting: "dr_meeting", shared_trip: "cw_ab_trip" };
-const CW_KIND: Record<string, string> = { photo: "pt_pk_photo", video: "cw_k_video", voice: "cw_k_voice", bill: "bu_f_bill" };
+const CW_KIND: Record<string, string> = { photo: "pt_pk_photo", video: "cw_k_video", bill: "bu_f_bill" };
 const CW_WRONG = ["not_arrived", "broken", "wrong_item"] as const;
 const CW_WRONG_WORD: Record<(typeof CW_WRONG)[number], string> = { not_arrived: "cw_w_not_arrived", broken: "cw_w_broken", wrong_item: "cw_w_wrong_item" };
 interface CwMedia { id: string; from: string; kind: string; at: number; kb: number; answeredBefore: boolean; flagged: boolean; kept?: boolean }

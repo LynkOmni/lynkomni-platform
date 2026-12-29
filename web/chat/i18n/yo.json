@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
+ "source_sha256": "60896fda5b52c0e83521fa970c28d247c2c88fda395f4bc5e5f89ef7dc1d6e2a",
  "texts": {
   "ch_answered": "A ti dáhùn",
   "ch_assist_first": "LynkAssist ló ń dáhùn kọ́kọ́. Ènìyàn wà ní ìfọwọ́kàn kan.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Alábòójútó",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "A ti fìdí rẹ̀ múlẹ̀",
+  "ch_line_business_joined": "{name} dara pọ̀ mọ́ ìjíròrò náà",
   "ch_line_joined": "{name} láti LynkSupport ti wọ inú ìtàkùrọ̀sọ",
   "ch_line_left": "{name} ti kúrò nínú ìtàkùrọ̀sọ. LynkAssist ti padà.",
   "ch_line_passed": "{from} ti fi yín lé {to} lọ́wọ́ ní {team}. {to} ní gbogbo ìjíròrò náà, nítorí náà ẹ kò ní láti tún ohunkóhun sọ.",
@@ -87,7 +88,6 @@
   "ch_reason_same_helper": "Ẹni kan náà ló ràn yín lọ́wọ́ ní ìgbà tó kọjá.",
   "ch_reason_take_turns": "Ẹgbẹ́ ń ṣe é ní àyípo.",
   "ch_reason_topic": "Ẹni yìí ló ń bójú tó kókó yìí.",
-  "ch_record": "Gba ohùn sílẹ̀",
   "ch_reply_to": "Èsì sí",
   "ch_resume": "Tẹ̀síwájú",
   "ch_sample_agent": "Ẹ ǹlẹ́, mo ti ka ìjíròrò yín. Báwo ni mo ṣe lè ràn yín lọ́wọ́?",
@@ -104,7 +104,6 @@
   "ch_sign_handover": "À ń gbé yín lọ sí ẹgbẹ́ {team}…",
   "ch_sign_joined": "{first_name} láti {team} ti dé.",
   "ch_sign_preparing": "ń pèsè {card}…",
-  "ch_sign_recording": "ń gba ohùn sílẹ̀…",
   "ch_sign_sending_file": "ń fi fáìlì ránṣẹ́…",
   "ch_sign_sending_photo": "ń fi fọ́tò ránṣẹ́…",
   "ch_sign_staff_replying": "{first_name} ń dáhùn",
@@ -123,7 +122,6 @@
   "ch_what_order": "ọjà tí ẹ béèrè",
   "ch_who_helps": "Ta ló ń ràn mí lọ́wọ́?",
   "ch_why_got_chat": "Kí ló dé tí ìjíròrò yìí fi wá sọ́dọ̀ mi?",
-  "ch_write": "Ìfiránṣẹ́",
-  "ch_line_business_joined": "{name} dara pọ̀ mọ́ ìjíròrò náà"
+  "ch_write": "Ìfiránṣẹ́"
  }
 }

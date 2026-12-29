@@ -20,12 +20,12 @@ test("a call rings, is answered and noted, and the next one rings by itself", ()
 
 test("an urgent line goes first, a call back keeps its place, and nobody rings into nothing", () => {
   const { v, tap, h, chats } = make(); chats(); tap("plin:main"); tap("planswer:pc-1"); tap("plin:main"); tap("plin:urgent"); assert.deepEqual(v.phones.waiting().map((c) => c.line), ["urgent", "main"]);
-  tap("plback:pc-2"); assert.ok(h().includes(EN["cw_ln_keeps"]!)); assert.equal(tap("plshop"), ""); assert.equal(tap("plin:main"), EN["cw_ln_closed"]); assert.ok(h().includes(EN["cw_ln_open"]!)); tap("plshop"); tap("plend:pc-1"); tap("plaway:Ama"); assert.equal(v.phones.call("pc-3")!.how, "voicemail", "the last person steps away, so the caller may leave a message");
-  assert.equal(v.phones.call("pc-2")!.state, "waiting", "the promised call back stays"); assert.equal(tap("plin:main"), "Nobody takes calls now. The caller leaves a voice message."); tap("plon:Ben"); assert.ok(h().includes("Ringing: Ben")); tap("planswer:pc-2"); assert.ok(h().includes(EN["cw_ln_none"]!)); tap("plnone:pc-2"); assert.equal(v.phones.call("pc-2")!.tries, 1);
+  tap("plback:pc-2"); assert.ok(h().includes(EN["cw_ln_keeps"]!)); assert.equal(tap("plshop"), ""); assert.equal(tap("plin:main"), `${EN["cw_ln_closed"]} ${EN["cw_ln_write"]}`); assert.ok(h().includes(EN["cw_ln_open"]!)); tap("plshop"); tap("plend:pc-1"); tap("plaway:Ama"); assert.equal(v.phones.call("pc-3")!.how, "write", "the last person steps away, so the caller is asked to write");
+  assert.equal(v.phones.call("pc-2")!.state, "waiting", "the promised call back stays"); assert.equal(tap("plin:main"), "Nobody takes calls now. The caller is asked to write in the chat."); tap("plon:Ben"); assert.ok(h().includes("Ringing: Ben")); tap("planswer:pc-2"); assert.ok(h().includes(EN["cw_ln_none"]!)); tap("plnone:pc-2"); assert.equal(v.phones.call("pc-2")!.tries, 1);
 });
 
 test("a ring nobody takes goes on, and after two of them the person counts as away", () => {
-  const { v, tap, h, chats } = make(); chats(); tap("plon:Ben"); tap("plin:main"); assert.equal(v.phones.call("pc-1")!.to, "Ama"); tap("pllater"); assert.equal(v.phones.call("pc-1")!.to, "Ben"); for (let i = 0; i < 4; i++) tap("pllater"); assert.equal(v.phones.call("pc-1")!.how, "voicemail"); assert.ok(!h().includes(EN["cw_ln_ready"]!));
+  const { v, tap, h, chats } = make(); chats(); tap("plon:Ben"); tap("plin:main"); assert.equal(v.phones.call("pc-1")!.to, "Ama"); tap("pllater"); assert.equal(v.phones.call("pc-1")!.to, "Ben"); for (let i = 0; i < 4; i++) tap("pllater"); assert.equal(v.phones.call("pc-1")!.how, "write"); assert.ok(!h().includes(EN["cw_ln_ready"]!));
 });
 
 test("a new line needs a name and a number that makes sense", () => {

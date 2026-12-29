@@ -193,7 +193,7 @@ export function moveStock(levels: Readonly<Record<string, Record<string, number>
 
 /** Chat inbox filters (41 E) and the thread actions. */
 export const CHAT_FILTERS = ["unread", "assigned", "orders", "all"] as const;
-export const THREAD_ACTIONS = ["send_product", "send_quote", "send_pay_link", "send_receipt", "saved_replies", "photo", "voice_note", "assign_staff"] as const;
+export const THREAD_ACTIONS = ["send_product", "send_quote", "send_pay_link", "send_receipt", "saved_replies", "photo", "assign_staff"] as const;
 
 /** The Business hub (41 E), in the blueprint's order, with the build section where each service's own full pages are built
  *  (41 S). The hub entry itself is built here; "Coming to your country soon." comes from the country pack and the ledger. */

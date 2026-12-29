@@ -28,11 +28,11 @@ class Register(unittest.TestCase):
 
 class Menu(unittest.TestCase):
     def test_a_customer_never_sees_the_businesss_tools(self):
-        self.assertEqual(ids(A.menu("business", "person", built=BUILT, has=("camera", "microphone"))), ["camera", "photos", "files", "voice", "from_lynkfiles"])
+        self.assertEqual(ids(A.menu("business", "person", built=BUILT, has=("camera", "microphone"))), ["camera", "photos", "files", "from_lynkfiles"])
 
     def test_the_owners_old_button_row_is_in_the_menu(self):
         got = ids(A.menu("business", "staff", built=BUILT, has=("camera", "microphone")))
-        for x in ("product", "quote", "pay_link", "receipt", "saved_reply", "photos", "voice"): self.assertIn(x, got)
+        for x in ("product", "quote", "pay_link", "receipt", "saved_reply", "photos"): self.assertIn(x, got)
         self.assertNotIn("booking", got)                       # its service is not built yet
 
     def test_support_tools_show_only_in_support(self):
@@ -65,7 +65,7 @@ class Judge(unittest.TestCase):
         self.assertEqual(j("a.pdf", PDF, 104_857_600, 100), ("safe", None)); self.assertEqual(j("a.pdf", PDF, 104_857_601, 100), ("refused", "too_big"))
         self.assertEqual([A.limit_mb("staff", t) for t in ("free", "plus", "pro", "max")] + [A.limit_mb("person")], [100, 500, 2048, 5120, 100])
 
-    def test_a_voice_note_that_begins_like_a_script_is_still_a_voice_note(self):
+    def test_a_sound_file_that_begins_like_a_script_is_still_a_sound_file(self):
         self.assertEqual(j("voice.amr", AMR, 900, 100), ("safe", None))
         self.assertEqual(j("tidy.py", b"#!/usr/bin/python3", 900, 100), ("warned", "active"))
         self.assertEqual(j("menu.pdf", b"#!/bin/sh", 900, 100), ("refused", "program"))

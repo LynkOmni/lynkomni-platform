@@ -9,7 +9,7 @@ import { CwSale } from "./cwsale.js";
 import { cwEsc } from "./cwview.js";
 
 const CW_QUICK: Record<OwnWord, string> = { thanks: "cw_q_thanks", good: "cw_q_good", yes: "acl_yes", no: "acl_no", sorry: "cw_q_sorry" };
-const CW_KIND_WORD: Record<string, string> = { photo: "pt_pk_photo", video: "cw_k_video", voice: "cw_k_voice", bill: "bu_f_bill" };
+const CW_KIND_WORD: Record<string, string> = { photo: "pt_pk_photo", video: "cw_k_video", bill: "bu_f_bill" };
 
 export class CwKeep extends CwSale {
   mineOf = new OwnChats(); private covers = false;

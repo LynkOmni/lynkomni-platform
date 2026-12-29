@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
+ "source_sha256": "f20b0df4e0ec66e8bcbeaf3eae5a023dbac3f7ddd7fa855bd74f133f730fcf5d",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "ad_add": "Fi àdírẹ́sì kún un",
@@ -363,7 +363,6 @@
   "pc_blocked_note": "Àwọn ìfiránṣẹ́ ìtàkùrọ̀sọ rẹ̀ kò ní dé ọ̀dọ̀ yín mọ́. Àwọn ìfiránṣẹ́ nípa ọjà tí ẹ ti béèrè tẹ́lẹ̀ yóò ṣì máa dé.",
   "pc_card_photo": "Fọ́tò",
   "pc_card_product": "Ọjà",
-  "pc_card_voice_note": "Ọ̀rọ̀ ohùn",
   "pc_card_vote_invitation": "Ìpè láti dìbò",
   "pc_chats": "Ìfọ̀rọ̀wérọ̀",
   "pc_controls": "Àwọn yíyàn yín",
