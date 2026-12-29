@@ -584,15 +584,9 @@
     "voice"
    ],
    "date": "2026-12-26",
-<<<<<<< HEAD
-   "fingerprint": "863e75ac05ea487d289a6a45edc893fc85f67caa3a0c2d304d24101808ca777d",
-   "retranslated": 239,
-   "texts": 239
-=======
    "fingerprint": "5661f24e7fd5e6ba2ece5408a8804e9dc28d89e3582233acee069a7d7d69617f",
    "retranslated": 1,
    "texts": 278
->>>>>>> origin/t17
   },
   "ideas": {
    "checks": [
@@ -673,10 +667,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "f670d4c98c5205836e1c151d885f87079dece5db559391c3a826e4f27797ca99",
-   "retranslated": 612,
-   "texts": 612
+   "date": "2026-12-29",
+   "fingerprint": "61a7c7edf61f30fa8410e83bcc655fa12f6a0006f0227bbf65156bfb92c0b699",
+   "retranslated": 624,
+   "texts": 624
   },
   "map-app": {
    "checks": [

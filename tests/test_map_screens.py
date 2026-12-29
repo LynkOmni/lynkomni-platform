@@ -557,6 +557,43 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_the_inside_of_a_building_shows_the_way_to_a_product_and_never_what_is_hidden(self):
+        """MAP 51: a shop's own LynkLayout on the map: a misspelt product is found at its shelf, with the steps from the door; hidden rooms stay hidden, and closing it takes it off."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            tap = lambda act: (pg.evaluate("a=>document.querySelector(`#screen [data-act^='map:${a}']`).click()", act), pg.wait_for_timeout(500))
+            tap("shops")
+            tap("shop:")
+            pg.click("#mpInside > summary")
+            pg.fill("#mp-in-find", "bred")
+            tap("in-find")
+            tap("in-to")
+            said = pg.inner_text("#mpInside")
+            self.assertRegex(said, r"Bread · 1\d m")
+            self.assertIn("You have arrived: Bread", said)
+            self.assertIn("The map does not know where you stand inside", said)
+            self.assertGreater(pg.locator("#mpInside .in-way").count(), 0)
+            tap("in-floor:1")
+            self.assertNotIn("7", pg.locator("#mpInside .pp-svg").text_content(), "the hidden room")
+            self.assertIn("6", pg.locator("#mpInside .pp-svg").text_content())
+            pg.evaluate("()=>document.querySelector(`#stateButtons [data-state='inside']`).click()")
+            pg.wait_for_timeout(700)
+            pg.fill("#mp-in-goods", "Rice: 3\nGhost: Nowhere")
+            tap("in-on")
+            self.assertIn("Not on the layout: Ghost", pg.inner_text("#screen"))
+            pg.set_input_files("[data-map-inside]", {"name": "x.json", "mimeType": "application/json", "buffer": b"{}"})
+            pg.wait_for_timeout(400)
+            self.assertIn("This file is not a layout.", pg.inner_text("#screen"))
+            tap("in-off")
+            self.assertIn("Hidden", pg.inner_text("#screen"))
+            b.close()
+        self.assertEqual(errs, [])
+
     def test_busy_times_of_local_life_count_once_a_second_person_agrees(self):
         """MAP 45: school hours, prayer times, matches and paydays told by people who know the place; the extra time is never guessed."""
         errs = []

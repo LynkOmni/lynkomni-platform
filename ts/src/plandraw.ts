@@ -12,6 +12,7 @@ export interface PdLook {
   /** Round buttons on the one chosen part; how many of the layout's steps one pixel shows. */ handles?: boolean; unit?: number;
   /** Who chooses sees no removed places; guests at a table; a table that is found; how many are left in an open area. */ see?: boolean; guests?: (table: string) => number | null; found?: string; area?: (p: PpPart) => string;
   /** A photo of the hall to draw on, with its size and clearness in percent. */ under?: { src: string; k: number; size: number; clear: number; /** Where it lies when a draft was read out of it: exactly under what was found. */ at?: { x: number; y: number; w: number } } | null;
+  /** A large building seen small: how much larger the names of things may be, as far as they fit. */ big?: number;
   box?: PdBox; guides?: { x: number | null; y: number | null };
 }
 export const PD_THINGS: readonly PpThing[] = ["stage", "screen", "dance", "field", "bar", "food", "cake", "music", "door", "exit", "toilet", "walkway", "wall", "stairs", "lift"];
@@ -35,7 +36,7 @@ function pdPart(P: PlacePlan, p: PpPart, L: PdLook, tiny: boolean, places: reado
   if (p.kind === "thing") {
     const cls = p.what === "stage" || p.what === "screen" ? "pp-dark" : p.what === "field" ? "pp-grass" : p.what === "dance" || p.what === "walkway" || p.obj === "red_carpet" ? "pp-soft" : p.what === "exit" ? "pp-exit" : p.what === "wall" ? "pp-wall" : "pp-obj", ink = cls === "pp-dark" ? " pp-on-dark" : cls === "pp-exit" || cls === "pp-grass" ? " pp-on-exit" : "";
     h = p.what === "cake" ? `<circle r="${p.w / 2}" class="pp-cake"/><circle r="${Math.max(2, p.w / 2 - 5)}" class="pp-cake-in"/>` : `<rect x="${b.x0}" y="${b.y0}" width="${p.w}" height="${p.h}" rx="${p.what === "wall" ? 2 : p.what === "door" || p.what === "exit" ? 5 : 12}" class="${cls}"/>`;
-    const tall = p.w < name.length * 8 && p.h > p.w, room = (tall ? p.h : p.w) - 10, size = Math.min(p.what === "exit" ? 13 : 15, Math.max(7, (room / Math.max(1, name.length)) * 1.7)); h += p.what === "wall" ? word(0, 18, name) : `<text transform="rotate(${tall ? -90 : up})" font-size="${size.toFixed(1)}" class="pp-b${ink}">${e(name)}</text>`;
+    const tall = p.w < name.length * 8 && p.h > p.w, room = (tall ? p.h : p.w) - 10, size = Math.min((p.what === "exit" ? 13 : 15) * (L.big ?? 1), Math.max(7, (room / Math.max(1, name.length)) * 1.7)); h += p.what === "wall" ? word(0, 18, name) : `<text transform="rotate(${tall ? -90 : up})" font-size="${size.toFixed(1)}" class="pp-b${ink}">${e(name)}</text>`;
   } else if (p.kind === "area") h = `<rect x="${b.x0}" y="${b.y0}" width="${p.w}" height="${p.h}" rx="16" class="pp-area" style="fill:${c};stroke:${c}"/>${word(0, -12, name, 20, "pp-b")}${word(0, 14, L.area?.(p) ?? L.t("pp_n_places", { n: L.num(p.room) }), 15)}`;
   else {
     const seats = p.kind === "rows" ? ppSeats(p).map((q) => ({ k: `${q.r}-${q.no}`, x: q.x, y: q.y, r: q.r, no: q.no })) : ppChairs(p).map(([x, y], i) => ({ k: String(i + 1), x, y, r: 0, no: i + 1 })), chair = p.kind === "table", own = new Map(places.map((x) => [x.id, x])), sat = chair ? L.guests?.(p.id) ?? null : null;

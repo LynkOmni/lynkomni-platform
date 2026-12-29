@@ -470,6 +470,21 @@
   "source": "United States Environmental Protection Agency: 8,887 g of CO2 from a gallon of gasoline and 10,180 g from a gallon of diesel, divided by 3.785411784 litres (read 26 December 2026)",
   "rule": "What leaves the exhaust for the fuel of the trip, worked out from the person's own fuel figure, always said as about. Making the fuel, or the power of an electric vehicle, is not counted, and nothing is called clean or green."
  },
+ "inside": {
+  "$comment": "MAP 51 (with LynkStock, section 9): the inside of a building on LynkMap, from the same LynkLayout the organisation made. ts/src/mapinside.ts. Only a confirmed layout is shown, only an owner or a manager opens it, on the plans whose billing feature map_inside_buildings is on; parts the organisation hides (stores, offices, staff ways) are never drawn, named, found or walked through for others, and nobody's name is ever on it. Goods are told by where they stand, never how many there are. A phone's position is not known inside, so the way always starts at a door or at a place the person chooses. A way without stairs is asked for, never guessed; times are estimates.",
+  "roles": ["owner", "manager"],
+  "cell_cm": 36,
+  "body_cm": 25,
+  "walk_mm_s": 1100,
+  "floor_s": {"stairs": 20, "lift": 45},
+  "join_cm": 400,
+  "reach_cm": 120,
+  "most_cells": 250000,
+  "turn_deg": 35,
+  "least_cm": 200,
+  "goods_most": 5000,
+  "found_most": 12
+ },
  "busy": {
   "kinds": [
    "school",

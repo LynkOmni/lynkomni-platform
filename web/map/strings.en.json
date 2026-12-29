@@ -610,5 +610,17 @@
  "mp_bu_met": "{name}: {what}, {a} to {b}.",
  "mp_bu_met_day": "{name}: {what}, all day.",
  "mp_bu_extra": "The way then usually takes about {time} longer. Trips counted: {n}.",
- "mp_bu_unknown": "How much longer it takes then is not known yet."
+ "mp_bu_unknown": "How much longer it takes then is not known yet.",
+ "mp_k_inside": "Inside my buildings",
+ "mp_in_s": "Show people the way inside from your own confirmed layout. Guests, prices and what you hide are never shown.",
+ "mp_in_hide": "What others never see",
+ "mp_in_goods": "Products and where they stand",
+ "mp_in_goods_s": "One on each line: the product, a colon, then its place.",
+ "mp_in_lost": "Not on the layout: {list}",
+ "mp_in_h": "Inside this building",
+ "mp_in_flat": "Without stairs",
+ "mp_in_no": "This layout shows no way there.",
+ "mp_in_note": "The map does not know where you stand inside. Follow the steps from the start.",
+ "mp_in_bad": "This file is not a layout.",
+ "mp_in_door": "The layout needs an entrance door."
 }
