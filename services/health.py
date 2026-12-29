@@ -809,6 +809,8 @@ class HealthCloud:
         s.db.execute("insert or replace into hc_letters values(?,?,?,?,?,?,?,?)", (kind, lid, sender, receiver, state, s._lock(f"letter/{sender}", text), _h(text), s._next("letter")))
         if kind == "claim":                                   # what counts towards the member's yearly limit, kept beside the letter
             s.db.execute("delete from hc_used where insurer=? and claim=? and place=?", (receiver, lid, sender))
+            for k in ("claim_needs",) if state == "sent" else ("claim_refused", "claim_asked") if state == "appealed" else ():
+                s.p.health_auto.closed(sender, k, lid, x["history"][-1]["d"].get("by"))     # done by the step itself, so nobody does it twice
             if state in ("approved", "part_approved", "paid"):
                 pays = next((h["d"]["pays"] for h in reversed(x["history"]) if "pays" in h["d"]), 0)
                 s.db.execute("insert into hc_used values(?,?,?,?,?,?)", (receiver, s._member(receiver, x["body"]["member"]), lid, sender, x["body"]["day"], pays))
@@ -922,12 +924,70 @@ class HealthCloud:
         m = s._cover(insurer, "member", k)
         s.db.execute("insert into hc_asked values(?,?,?,?,?)", (insurer, k, place, by, t))
         s.db.execute("delete from hc_asked where at<?", (t - H.REG["cover"]["keep_looks_days"] * 86400,))
-        used = 0
-        if m and day >= m["from"]:
-            y = H.cover_year(m["from"], day)
-            used = sum(c for d, c in s.db.execute("select day, cents from hc_used where insurer=? and k=?", (insurer, k)) if d >= m["from"] and H.cover_year(m["from"], d) == y)
+        used = s._used(insurer, k, m, day)
         s.db.commit()
         return H.cover_answer(insurer, m, s._cover(insurer, "plan", m["plan"]) if m else None, code, day, used)
+
+    def _used(s, insurer, k, m, day):
+        """What this member's plan has paid in the cover year of this day."""
+        if not m or day < m["from"]:
+            return 0
+        y = H.cover_year(m["from"], day)
+        return sum(c for d, c in s.db.execute("select day, cents from hc_used where insurer=? and k=?", (insurer, k)) if d >= m["from"] and H.cover_year(m["from"], d) == y)
+
+    def my_cover(s, account, now=None):
+        """The person's own cover, as their places wrote its number down, and the claims made from their own bills, with the insurer's
+        answer and the display name of who gave it. A person cannot type a number here, so nobody can look at somebody else's cover."""
+        t, covers, claims = s._t(now), {}, []
+        for place, p in s._links(account, t):
+            ops = s._record(place, p)
+            link = next((op["d"] for op in reversed(ops) if op["kind"] == "cover_link"), None)
+            if link and s.allows(place, "insurer_link"):
+                insurer, member = str(link.get("insurer")), str(link.get("member"))
+                covers.setdefault((insurer, member.strip().upper()), {"insurer": insurer, "member": member, **s._my_state(insurer, member, t)})
+            for bill in (op["id"] for op in ops if op["kind"] == "bill"):
+                claims += s._my_claims(place, H.claim_of(bill))
+        return {"covers": list(covers.values()), "claims": sorted(claims, key=lambda c: (-c["day"], c["id"]))}
+
+    def _my_state(s, insurer, member, t):
+        """None for everything while the insurer is not connected: then the page says nothing about the cover rather than something old."""
+        try:
+            s._org(insurer, "insurer", t)
+        except PermissionError:
+            return {"state": None, "paid_to": None, "left_cents": None}
+        k, day = s._member(insurer, member), t // DAY
+        m = s._cover(insurer, "member", k)
+        a = H.cover_answer(insurer, m, s._cover(insurer, "plan", m["plan"]) if m else None, "", day, s._used(insurer, k, m, day))
+        return {"state": a["state"], "paid_to": m["paid_to"] if m else None, "left_cents": a["left_cents"]}
+
+    def _my_claims(s, place, lid):
+        out = []
+        for insurer, in s.db.execute("select receiver from hc_letters where kind='claim' and id=? and sender=?", (lid, place)).fetchall():
+            x = s._letter("claim", lid, place, insurer)
+            said = next((h for h in reversed(x["history"]) if h["state"] in ("approved", "part_approved", "refused")), None)
+            d = said["d"] if said else {}
+            out.append({"place": place, "insurer": insurer, "id": lid, "code": x["body"]["code"], "day": x["body"]["day"], "cents": x["body"]["cents"], "state": x["state"],
+                        "pays": d.get("pays"), "why": d.get("why"), "name": s._shown_as(said["by"]) if said else None,
+                        "asked": x["state"] == "refused" and s.p.health_auto.waits(place, "claim_asked", lid)})
+        return out
+
+    def ask_look(s, account, place, claim, now=None):
+        """The person asks for a refused claim to be looked at again. Only their place sends an appeal, so it goes to that place's billing,
+        once while it waits."""
+        t = s._t(now)
+        for a, p in s._links(account, t):
+            if a == place and any(op["kind"] == "bill" and H.claim_of(op["id"]) == claim for op in s._record(a, p)):
+                break
+        else:
+            raise KeyError("unknown")
+        x = next(iter(s._my_claims(place, claim)), None)
+        if not x:
+            raise KeyError("unknown")
+        if x["state"] != "refused":
+            raise ValueError("state")
+        s.p.health_auto.task(place, "claim_asked", "billing", claim, "health-claim-refused", t, p=p, why=x["why"], cents=x["cents"])
+        s.db.commit()
+        return None
 
     def cover_looks(s, insurer, member):
         """Who asked about this member, for the insurer's own answer to the member."""

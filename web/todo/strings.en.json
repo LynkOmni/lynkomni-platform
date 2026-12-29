@@ -40,6 +40,7 @@
  "td_recall_list": "Not seen for a long time: call them",
  "td_claim_refused": "The insurer refused a claim",
  "td_claim_needs": "The insurer needs one more thing",
+ "td_claim_asked": "A patient asks for a refused claim to be looked at again",
  "td_books_line": "The insurer decided: put it in the books",
  "td_payment_differs": "A payment does not match its claims",
  "td_visit_bill": "A visit has no bill yet",

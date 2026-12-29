@@ -339,6 +339,37 @@ class Door(Case):
         self.assertEqual([why()[0], why()[0]], [200, 200])
         self.assertEqual(len(self.tasks("please_check_looks")), 1, "asked twice is one question")
 
+    def test_a_person_sees_their_own_cover_and_asks_for_another_look(self):
+        k, staff, ins, day = self.phone(), self.open(), self.org(), self.now // 86400
+        self.assertEqual(self.ask(k, "my_cover")[1]["ok"], {"covers": [], "claims": []})
+        self.h.link("acc-ann", self.h.person_code(self.place, "rex", self.ann))
+        self.ask(ins, "cover_put", by="sen", plans=[{"was": 0, "x": {"id": "std", "pays_bp": {"C1": 8000}, "needs_yes": [], "wait_days": {}, "limit_cents": 10000}}],
+                 members=[{"was": 0, "x": {"member": "M-1", "plan": "std", "from": day - 40, "paid_to": day + 30, "grace": 5, "ended": None, "employer": None}}])
+        t = self.now // 60
+        for n, p, kind, d in ((901, self.ann, "cover_link", {"insurer": "ins", "member": "m-1"}), (902, self.ann, "bill", {"cents": 5000}), (903, self.ben, "bill", {"cents": 7000}), (904, self.ann, "bill", {"cents": 5000})):
+            self.h._add(self.place, {"id": f"t1:{n}", "at": t, "by": "rex", "p": p, "kind": kind, "d": d})
+        send = lambda lid, cents: self.assertEqual(self.ask(staff, "send", by="rex", kind="claim", to="ins", body={"id": lid, "member": "M-1", "code": "C1", "day": day, "cents": cents})[0], 200)
+        say = lambda lid, to, by="cla", **d: self.assertEqual(self.ask(ins, "answer", by=by, kind="claim", id=lid, other=self.place, to=to, d=d)[0], 200)
+        send("K-T1-902", 5000), send("K-T1-903", 7000), send("K-T1-904", 5000)
+        say("K-T1-902", "refused", why="Not in this plan"), say("K-T1-904", "approved", pays=4000)
+        a = self.ask(k, "my_cover")[1]["ok"]
+        self.assertEqual(a["covers"], [{"insurer": "ins", "member": "m-1", "state": "covered", "paid_to": day + 30, "left_cents": 6000}])
+        self.assertEqual([(c["id"], c["state"], c["why"], c["pays"], c["asked"]) for c in a["claims"]], [("K-T1-902", "refused", "Not in this plan", None, False), ("K-T1-904", "approved", None, 4000, False)],
+                         "a claim with the same member number that is somebody else's bill is never shown")
+        look = lambda c: self.ask(k, "my_look", place=self.place, claim=c)
+        self.assertEqual([look("K-T1-903")[1]["why"], look("K-T1-904")[1]["why"]], ["unknown", "state"])
+        self.assertEqual([look("K-T1-902")[0], look("K-T1-902")[0]], [200, 200])
+        x, = self.tasks("claim_asked")
+        self.assertEqual((x["role"], x["p"], x["why"]), ("billing", self.ann, "Not in this plan"))
+        self.assertTrue(self.ask(k, "my_cover")[1]["ok"]["claims"][0]["asked"])
+        self.assertEqual(self.ask(staff, "answer", by="rex", kind="claim", id="K-T1-902", other="ins", to="appealed", d={"why": "It is in the plan"})[0], 200)
+        self.assertEqual(self.tasks("claim_asked"), [], "the appeal itself ends the task")
+        c = self.ask(k, "my_cover")[1]["ok"]["claims"][0]
+        self.assertEqual((c["state"], c["asked"]), ("appealed", False))
+        self.assertEqual(self.ask(staff, "my_cover")[1]["why"], "device", "only the person's own phone asks this")
+        self.h.db.execute("update hc_orgs set yes='[]' where org='ins'")
+        self.assertEqual(self.ask(k, "my_cover")[1]["ok"]["covers"][0]["state"], None, "an insurer that is not connected: nothing is said")
+
     def test_guessing_a_persons_code_has_an_end(self):
         k = self.phone()
         self.assertEqual([self.ask(k, "my_link", code="A" * 10, guardian=False)[1]["why"] for _ in range(6)], ["unknown"] * 5 + ["wait"])
@@ -410,6 +441,7 @@ class Door(Case):
         self.assertEqual((a["o1"], a["again"], a["recall"]), ("settled", {"id": "O1-R", "lines": [{"item": "para", "qty": 2}]}, [[self.place, 40, 5]]))
         self.assertEqual(a["cover"], ["covered", 8000, 0])
         self.assertEqual(a["waiting"], 0, "nothing is left in anybody's queue")
+        self.assertEqual(a["sure"], 0, "K1 belongs to no bill of this person")
         self.assertEqual(a["read"], [True, [self.ben]])
         self.assertEqual((a["mine"], a["shares"]), ([self.ben], 0))
         self.assertEqual(self.tasks("missed_visit"), [])
@@ -438,7 +470,7 @@ await door.pair("rex", "customer", l.open[0].theirs, ben);
 await door.send("rex", "claim", "ins", { id: "K1", member: "M-1", code: "C1", day: 20000, cents: 5000 });
 const dk = await medDoorKey(), dj = await medDoorJoin(wire, dk, deskCode), desk = new MedDoor(dj.device, dk, wire, () => Date.now()), post = await desk.inbox("cla", 0);
 await desk.answer("cla", "claim", post.letters[0].id, post.letters[0].from, "approved", { pays: 5000 });
-const claim = (await door.inbox("rex", 0)).letters[0].state, phone = new MedMyDoor(() => session, await medDoorKey(), wire, () => Date.now()), L = new LiveMedMine(phone, () => true, () => Date.now() / 1000), read = await L.round(), mine = (await phone.mine()).map((x) => x.p), shares = (await phone.shares()).length;
+const claim = (await door.inbox("rex", 0)).letters[0].state, phone = new MedMyDoor(() => session, await medDoorKey(), wire, () => Date.now()), L = new LiveMedMine(phone, () => true, () => Date.now() / 1000), read = await L.round(), sure = L.cover().claims.length, mine = (await phone.mine()).map((x) => x.p), shares = (await phone.shares()).length;
 const on = () => true, today = () => 20000, team = [{ id: "sen", insurer: "ins", role: "senior" }, { id: "cla", insurer: "ins", role: "claims" }, { id: "pay", insurer: "ins", role: "payments" }], C = new LiveCoverDesk(team, today);
 good(C.plan("sen", { insurer: "ins", id: "std", pays_bp: { C1: 8000 }, needs_yes: [] })); good(C.L.issue("sen", { insurer: "ins", member: "M-2", plan: "std", from: 0, paid_to: 30000, grace: 0 }));
 const Q = new LiveMedPost("ins", desk, (by) => team.find((x) => x.id === by).role, on), cover = new MedCoverPost(C, Q, desk), H = new MedPlacePost(new LiveMedPost(place, door, (by) => by, on));
@@ -452,7 +484,7 @@ H.order("pia", "sup", "O1", [{ item: "para", qty: 40 }]); await all(); good(sup.
 good(H.arrive("pia", "O1", { B7: { counted: 38 } })); await all(); good(sup.answer("ord", "O1/B7/short", "send_again")); await all(); const again = H.toOrderAgain("O1");
 good(sup.recall("sue", "B7", "Wrong label")); await all(); good(H.kept("pia", "B7", 5)); await all();
 const more = { cover: [cov.state, cov.pays_bp, book.waiting().length], k2: [C.L.claims.get("K2").state, C.L.claims.get("K2").pays], run: [C.runs.get(run).state, C.runs.get(run).cents], same, o1: H.P.letter("supply", "O1").state, again, recall: G.notices.map((n) => [n.place, n.sent, n.kept]), waiting: H.P.steps().length + Q.steps().length + Z.steps().length };
-console.log(JSON.stringify({ ...more, read: [read, L.records().map((x) => x.p)], claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
+console.log(JSON.stringify({ ...more, sure, read: [read, L.records().map((x) => x.p)], claim, mine, shares, p: r.p, queue: S.queue().length, names: await door.names(), people: M.patients().length, tasks, left: T.for("nia").length, nurse_asides: aside.why, links: l.open.length, links_left: (await door.overview("rex")).open.length }));
 """
 
 del Case

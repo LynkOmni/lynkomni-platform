@@ -56,7 +56,7 @@ const TD_WORD: Readonly<Record<string, string>> = {
   reach_people: "td_reach_people", order_stock: "td_order_stock", receive_stock: "td_receive_stock", fridge_alarm: "td_fridge_alarm", give_bed: "td_give_bed", going_home: "td_going_home", staff_incomplete: "td_staff_incomplete",
   give_access: "td_give_access", find_cover: "td_find_cover", expires_soon: "td_expires_soon", stopped: "td_stopped", engineer_visit: "td_engineer_visit", book_inspection: "td_book_inspection", open_desk: "td_open_desk",
   safety_incident: "td_safety_incident", site_offline: "td_site_offline", unusual_rise: "td_unusual_rise", ministry_return: "td_ministry_return", month_summary: "td_month_summary", sponsor_report: "td_sponsor_report",
-  please_check_looks: "td_please_check_looks", referral_waits: "td_referral_waits", recall_list: "td_recall_list", claim_refused: "td_claim_refused", claim_needs: "td_claim_needs", books_line: "td_books_line",
+  please_check_looks: "td_please_check_looks", referral_waits: "td_referral_waits", recall_list: "td_recall_list", claim_refused: "td_claim_refused", claim_needs: "td_claim_needs", claim_asked: "td_claim_asked", books_line: "td_books_line",
   payment_differs: "td_payment_differs", visit_bill: "td_visit_bill", network_licence: "td_network_licence", approval_waits: "td_approval_waits", same_treatment: "td_same_treatment", employer_change: "td_employer_change",
 };
 export const MED_TASK_KINDS: readonly string[] = Object.keys(TD_WORD);

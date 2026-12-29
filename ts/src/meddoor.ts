@@ -2,7 +2,7 @@
  *  place of the stand-ins of medcloud.ts, medtodo.ts and medlinks.ts on a real device. The device's own key signs every request over its
  *  address, its time, a number used once and the fingerprint of its body; the private half never leaves the device. A session that ended
  *  is opened again by itself, and a device whose clock is wrong takes the cloud's time for its signatures. */
-import type { MedAnswer } from "./medlink.js";
+import type { MedAnswer, MedCoverState } from "./medlink.js";
 import type { MedOp } from "./medcare.js";
 import type { MedAside, MedCardFacts, MedDeskDoor, MedElsewhere, MedNamesDoor } from "./medcloud.js";
 import type { MedDevice, MedDevicesDoor } from "./meddevices.js";
@@ -109,6 +109,10 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
 }
 
 export interface MedMyRecord { place: string; p: string; entries: MedOp[] }
+/** The person's own cover: state null means that the insurer is not connected now. */
+export interface MedMyCoverOne { insurer: string; member: string; state: MedCoverState | null; paid_to: number | null; left_cents: number | null }
+export interface MedMyClaim { place: string; insurer: string; id: string; code: string; day: number; cents: number; state: string; pays: number | null; why: string | null; name: string | null; asked: boolean }
+export interface MedMyCover { covers: MedMyCoverOne[]; claims: MedMyClaim[] }
 export interface MedMyLook { place: string; by: string; at: number; what: "record" | "elsewhere" | "emergency"; why: string | null; role: string | null; name: string | null; odd: boolean }
 /** A person's own phone: their own record and nobody else's. Signed out in the account is signed out here at the next request. */
 export class MedMyDoor extends MedDoorBase {
@@ -118,6 +122,10 @@ export class MedMyDoor extends MedDoorBase {
   looks() { return this.ask<MedMyLook[]>("my_looks"); }
   /** Why did this person look? It goes to the privacy lead of that place. */
   async askWhy(place: string, by: string, at: number): Promise<void> { await this.ask("my_ask", { place, by, at }); }
+  /** The person's own cover, and the claims made from their own bills. */
+  cover() { return this.ask<MedMyCover>("my_cover"); }
+  /** Please ask the insurer to look again: it goes to the billing of the place that sent the claim. */
+  async askLook(place: string, claim: string): Promise<void> { await this.ask("my_look", { place, claim }); }
   shares() { return this.ask<{ place: string; until: number; topics: string[] }[]>("my_shares"); }
   link(code: string, guardian = false) { return this.ask<string>("my_link", { code, guardian }); }
   async share(to: string, until: number, topics: readonly string[] = []): Promise<void> { await this.ask("my_share", { to, until, topics }); }

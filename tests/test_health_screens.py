@@ -140,7 +140,7 @@ class HealthScreens(unittest.TestCase):
         self.assertNotIn(td["td_missed_visit"], text())
         self.sign(pg, "cleo", "5937")
         self.tap(pg, "view:tasks")
-        self.until(rows, 8)            # nine in the sample, one is done
+        self.until(rows, 9)            # ten in the sample, one is done
         self.sign(pg, "ama", "8642")
         self.tap(pg, "view:tasks")
         pg.wait_for_timeout(900)
@@ -981,8 +981,12 @@ class HealthScreens(unittest.TestCase):
         w, pg = words("health-my"), self.page("health-my")
         self.tap(pg, "view:cover")
         self.assertIn(w["mh_cv_note"], pg.inner_text("#screen"))
-        self.tap(pg, pg.locator('#screen [data-act^="look:"]').first.get_attribute("data-act"))
-        self.assertIn(w["mh_cv_again"], pg.inner_text("#screen"))
+        self.assertIn(w["mh_cv_covered"], pg.inner_text("#screen"))
+        pg.click('#stateButtons [data-state="cover_waits"]')
+        self.assertIn(w["mh_waits"], pg.inner_text("#screen"))
+        self.assertNotIn(w["mh_cv_again"], pg.inner_text("#screen"))                     # offline nobody is told that it was asked
+        pg.locator('#panel [data-ctl="online"]').first.check()
+        pg.wait_for_function("(x) => document.querySelector('#screen').innerText.includes(x)", arg=w["mh_cv_again"], timeout=9000)
         self.assertEqual(pg.locator('#screen [data-act^="look:"]').count(), 0)
         self.tap(pg, "view:sharing"); self.tap(pg, "view:looks")                         # who looked is one tap inside Sharing
         self.assertIn(w["mh_looks"], pg.inner_text("#screen h2"))

@@ -181,7 +181,10 @@ class HealthAutomations:
         s.p.cloud.signal(s._merchant(place), "HealthTaskDone", {"task": task, "kind": x["kind"]}, now=now)
         s.db.commit()
 
-    def _closed(s, place, kind, ref, by):
+    def waits(s, place, kind, ref):
+        return s.db.execute("select 1 from ha_tasks where place=? and kind=? and ref=? and done is null", (place, kind, ref)).fetchone() is not None
+
+    def closed(s, place, kind, ref, by):
         s.db.execute("update ha_tasks set done=?, next=null where place=? and kind=? and ref=? and done is null", (by, place, kind, ref))
 
     # ---- what no record says
@@ -230,7 +233,7 @@ class HealthAutomations:
         elif k == "answered" and d.get("what") == "going":     # somebody is on the way: silence for as long as the shared rule allows
             s.db.execute("update ha_tasks set next=? where place=? and kind='critical_result' and ref=? and done is null", (now + 60 * s._quiet(), place, str(d.get("order"))))
         elif k == "answered" and d.get("what") == "done":
-            s._closed(place, "critical_result", str(d.get("order")), op["by"])
+            s.closed(place, "critical_result", str(d.get("order")), op["by"])
             go("HealthResultReleased", order=d.get("order"))
         elif k == "hold":
             go("HealthBatchHeld")
@@ -498,7 +501,7 @@ class HealthAutomations:
             if have < l["min"]:
                 lines.append({"item": item, "qty": l["up_to"] - have})
         if not lines:
-            s._closed(place, "order_stock", place, "stock")
+            s.closed(place, "order_stock", place, "stock")
             return None
         old = s.db.execute("select 1 from ha_tasks where place=? and kind='order_stock' and done is null", (place,)).fetchone()
         t = s.task(place, "order_stock", "pharmacist", place, "health-stock-low", now, lines=lines)
@@ -530,7 +533,7 @@ class HealthAutomations:
         if lack:
             s.task(p["place"], "staff_incomplete", "owner", p["ref"], "health-staff-new", now, lack=lack)
             return None
-        s._closed(p["place"], "staff_incomplete", p["ref"], "both done")
+        s.closed(p["place"], "staff_incomplete", p["ref"], "both done")
         return {"task": s.task(p["place"], "give_access", "owner", p["ref"], "health-staff-new", now, as_role=f["role"]), "why": "the licence was checked and the training is done; the owner gives access, nobody else"}
 
     def give_access(s, place, by, ref, now):
@@ -539,7 +542,7 @@ class HealthAutomations:
         if not f or f.get("licence_ok") is not True or f.get("training_ok") is not True:
             raise PermissionError("licence and training first")
         s.h.add_staff(place, ref, f["role"], by, now=now)
-        s._closed(place, "give_access", ref, by)
+        s.closed(place, "give_access", ref, by)
 
     def absent(s, m, p, now):
         f = s._fact(p["place"], "StaffAbsent", p["ref"])

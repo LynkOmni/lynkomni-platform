@@ -576,7 +576,7 @@ class Private(Case):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         read = lambda *p: open(os.path.join(root, *p), encoding="utf-8").read()
         src, ts = read("services", "health_automations.py"), read("ts", "src", "medtodo.ts")
-        mine = set(re.findall(r's\.task\([^\n]*?, "([a-z_]+)", "', src)) | set(re.findall(r'"health-[a-z-]+", "([a-z_]+)", "owner"\)', src))
+        mine = set(re.findall(r's\.task\([^\n]*?, "([a-z_]+)", "', src)) | set(re.findall(r'"health-[a-z-]+", "([a-z_]+)", "owner"\)', src)) | set(re.findall(r'health_auto\.task\([^\n]*?, "([a-z_]+)", "', read("services", "health.py")))
         shown = dict(re.findall(r'(\w+): "(td_\w+)"', ts))
         self.assertEqual(mine - {"critical_result"}, set(shown), "a dangerous result has its own card")
         self.assertLessEqual(set(shown.values()), set(json.loads(read("web", "todo", "strings.en.json"))))

@@ -231,7 +231,7 @@ class HealthLinks:
             s.a.fact(place, "StaffAbsent", d["request_id"], at, role=role, day=r[1], last=r[2])
         else:
             s.a._drop(place, "StaffAbsent", d["request_id"])
-            s.a._closed(place, "find_cover", d["request_id"], "leave")
+            s.a.closed(place, "find_cover", d["request_id"], "leave")
 
     def _stock(s, m, type_, d, at):
         by = {}

@@ -28,3 +28,12 @@ test("signed out leaves nothing; a question goes once; a code and a new card nee
   assert.deepEqual(await L.link("AAAA"), { ok: false, why: "unknown" }); assert.deepEqual(await L.link("k7p2-m9qrt4"), { ok: true }); assert.equal(L.records().length, 2); assert.deepEqual(await L.card(), { ok: true, code: "NEWCARDCODE23456" });
   sand.no.set("", "signed_out"); assert.equal(await L.round(), true); assert.deepEqual([L.records().length, L.looks().length, L.at, JSON.stringify(L.keep()).includes("penicillin")], [0, 0, 0, false]);
 });
+test("the cover is the cloud's own; a claim is looked at again once, and never said to be asked before the cloud has it", async () => {
+  const { net, sand, L } = phone(), claim = (id: string, state: string) => ({ place: "north", insurer: "ins", id, code: "C1", day: 20_000, cents: 5_000, state, pays: null, why: "Not in this plan", name: "Ines", asked: false });
+  sand.sure = { covers: [{ insurer: "ins", member: "M-1", state: "covered", paid_to: 21_000, left_cents: 6_000 }], claims: [claim("K-1", "refused"), claim("K-2", "approved"), claim("K-3", "refused"), claim("K-4", "refused")] }; await L.round(); assert.equal(L.cover().covers[0]!.left_cents, 6_000);
+  net.on = false; L.lookAgain("north", "K-1"); L.lookAgain("north", "K-1"); L.lookAgain("north", "K-2"); assert.deepEqual([L.keep().out.length, L.looksAgain("north", "K-1"), L.looksAgain("north", "K-2")], [1, "waits", null], "only a refused one, and once"); L.share("lake", T + DAY); assert.equal(L.keep().out.length, 2);
+  net.on = true; assert.equal(await L.round(), true); assert.equal(L.looksAgain("north", "K-1"), "asked"); L.lookAgain("north", "K-1"); assert.equal(L.keep().out.length, 0);
+  L.lookAgain("north", "K-3"); sand.sure.claims[2]!.state = "appealed"; await L.round(); assert.deepEqual([L.looksAgain("north", "K-3"), L.cover().claims[2]!.state], [null, "appealed"], "the clinic was quicker");
+  L.lookAgain("north", "K-4"); sand.no.set("K-4", "not_connected"); await L.round(); assert.equal(L.looksAgain("north", "K-4"), "no");
+  const { cover: _c, ...old } = L.keep(); assert.deepEqual(new LiveMedMine(sand, () => true, () => T, old as never).cover().claims, [], "a copy from an earlier version");
+});

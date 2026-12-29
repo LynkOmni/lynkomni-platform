@@ -16,6 +16,9 @@ const mlNo = (why: string): { ok: false; why: string } => ({ ok: false, why });
 /** One insurer's answer as a clinic keeps it: with no internet the last answer shows, with its day. */
 export interface MedAnswer { state: MedCoverState; pays_bp: number; needs_yes: boolean; left_cents: number | null; day: number; insurer: string }
 
+/** The number of the claim that belongs to one bill (core/health_cloud.py claim_of). */
+export const medClaimId = (bill: string): string => `K-${bill.replace(":", "-").toUpperCase()}`;
+
 /** The first day of the cover year in which this day lies: the member's own first day and each anniversary of it (29 February becomes
  *  1 March); the same as cover_year in core/health_cloud.py. */
 export function medCoverYear(first: number, day: number): number {
