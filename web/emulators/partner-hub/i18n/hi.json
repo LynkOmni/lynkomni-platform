@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_add_provider": "प्रदाता जोड़ा गया",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "सार्वजनिक रोज़गार सेवाएँ",
   "hub_slot_six_exam_boards": "परीक्षा बोर्ड कनेक्टर",
   "hub_slot_six_job_sites": "नौकरी साइटें और विज्ञापन",
+  "hub_slot_six_work_hold": "फ़्रीलांस काम के लिए रखा पैसा",
   "hub_slot_six_notary": "लाइसेंसशुदा नोटरी",
   "hub_slot_six_pensions": "पेंशन और लाभ प्रदाता",
   "hub_slot_six_property_sites": "प्रॉपर्टी साइट कनेक्टर",

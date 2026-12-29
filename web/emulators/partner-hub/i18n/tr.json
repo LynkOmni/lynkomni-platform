@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "Anahtarlar eklendi",
   "hub_act_add_provider": "Sağlayıcı eklendi",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "Kamu istihdam hizmetleri",
   "hub_slot_six_exam_boards": "Sınav kurulu bağlayıcıları",
   "hub_slot_six_job_sites": "İş siteleri ve ilanlar",
+  "hub_slot_six_work_hold": "Serbest çalışma için tutulan para",
   "hub_slot_six_notary": "Lisanslı noter",
   "hub_slot_six_pensions": "Emeklilik ve yardım kurumları",
   "hub_slot_six_property_sites": "Emlak sitesi bağlayıcıları",

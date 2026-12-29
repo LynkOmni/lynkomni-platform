@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "کلیدها افزوده شد",
   "hub_act_add_provider": "ارائه‌دهنده افزوده شد",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "خدمات عمومی اشتغال",
   "hub_slot_six_exam_boards": "اتصال هیئت‌های آزمون",
   "hub_slot_six_job_sites": "سایت‌های کاریابی و آگهی‌ها",
+  "hub_slot_six_work_hold": "پول نگه‌داشته‌شده برای کار آزاد",
   "hub_slot_six_notary": "دفتردار رسمی دارای مجوز",
   "hub_slot_six_pensions": "ارائه‌دهندگان بازنشستگی و مزایا",
   "hub_slot_six_property_sites": "اتصال سایت‌های املاک",

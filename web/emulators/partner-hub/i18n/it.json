@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "Chiavi aggiunte",
   "hub_act_add_provider": "Fornitore aggiunto",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "Servizi pubblici per l'impiego",
   "hub_slot_six_exam_boards": "Connettori delle commissioni d'esame",
   "hub_slot_six_job_sites": "Siti di lavoro e annunci",
+  "hub_slot_six_work_hold": "Denaro custodito per il lavoro autonomo",
   "hub_slot_six_notary": "Notaio autorizzato",
   "hub_slot_six_pensions": "Enti pensionistici e previdenziali",
   "hub_slot_six_property_sites": "Connettori dei portali immobiliari",

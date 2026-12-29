@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "Kunci ditambah",
   "hub_act_add_provider": "Pembekal ditambah",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "Perkhidmatan pekerjaan awam",
   "hub_slot_six_exam_boards": "Penyambung lembaga peperiksaan",
   "hub_slot_six_job_sites": "Laman kerja dan iklan jawatan",
+  "hub_slot_six_work_hold": "Wang yang dipegang untuk kerja bebas",
   "hub_slot_six_notary": "Notari berlesen",
   "hub_slot_six_pensions": "Penyedia pencen dan faedah",
   "hub_slot_six_property_sites": "Penyambung laman hartanah",

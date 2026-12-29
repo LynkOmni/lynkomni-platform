@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "Naidagdag ang mga key",
   "hub_act_add_provider": "Naidagdag ang tagapagbigay",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "Mga pampublikong serbisyo sa trabaho",
   "hub_slot_six_exam_boards": "Mga konektor ng lupon ng pagsusulit",
   "hub_slot_six_job_sites": "Mga job site at listahan ng trabaho",
+  "hub_slot_six_work_hold": "Perang hawak para sa freelance na trabaho",
   "hub_slot_six_notary": "Lisensyadong notaryo",
   "hub_slot_six_pensions": "Mga tagapagbigay ng pensiyon at benepisyo",
   "hub_slot_six_property_sites": "Mga konektor ng site ng ari-arian",

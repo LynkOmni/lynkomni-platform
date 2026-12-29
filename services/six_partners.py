@@ -163,6 +163,21 @@ class SandboxJobListings(JobListings):
         return _pending(job_id=job_id, sites={s: "pending" for s in sites})
 
 
+class WorkHold:
+    """The licensed partner that holds the money of one part of freelance work for LynkJobs (69.8), never LynkOmni. what: hold (the client pays it
+    in), release (to the worker) or return (to the client). Its own answer comes later and is written by the cloud alone (services/job_work.py)."""
+    def step(self, step_id, what, amount_minor, fee_minor, currency, client_ref, worker_ref):
+        raise NotImplementedError
+
+
+class SandboxWorkHold(WorkHold):
+    """SANDBOX: answers "pending"; no money moves."""
+    def step(self, step_id, what, amount_minor, fee_minor, currency, client_ref, worker_ref):
+        if what not in ("hold", "release", "return") or not isinstance(amount_minor, int) or isinstance(amount_minor, bool) or amount_minor <= 0:
+            return _refused("amount_and_step_must_be_given")
+        return _pending(step_id=step_id, what=what)
+
+
 class EmployerOfRecord:
     """Employer-of-record partners for hiring abroad through LynkHR and LynkJobs (69.3, 69.8)."""
     def onboard(self, request_id, worker_ref, country):

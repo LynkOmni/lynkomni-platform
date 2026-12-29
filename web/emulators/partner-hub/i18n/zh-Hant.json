@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_add_provider": "已新增服務商",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "公共就業服務",
   "hub_slot_six_exam_boards": "考試委員會連接器",
   "hub_slot_six_job_sites": "求職網站與職缺資訊",
+  "hub_slot_six_work_hold": "為自由工作託管的款項",
   "hub_slot_six_notary": "持牌公證人",
   "hub_slot_six_pensions": "退休金與福利機構",
   "hub_slot_six_property_sites": "房產網站連接器",

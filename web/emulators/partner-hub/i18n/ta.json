@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_add_provider": "வழங்குநர் சேர்க்கப்பட்டார்",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "பொது வேலைவாய்ப்புச் சேவைகள்",
   "hub_slot_six_exam_boards": "தேர்வு வாரிய இணைப்பிகள்",
   "hub_slot_six_job_sites": "வேலைத் தளங்களும் விளம்பரங்களும்",
+  "hub_slot_six_work_hold": "சுதந்திரப் பணிக்காக வைத்திருக்கும் பணம்",
   "hub_slot_six_notary": "உரிமம் பெற்ற நோட்டரி",
   "hub_slot_six_pensions": "ஓய்வூதியம் மற்றும் நலன் வழங்குநர்கள்",
   "hub_slot_six_property_sites": "சொத்துத் தள இணைப்பிகள்",

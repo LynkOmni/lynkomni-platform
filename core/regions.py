@@ -9,12 +9,14 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "attendance", "queue", "survey", "people_messages", "survey_voice", "survey_rewards",
             "voting", "vote_identity", "vote_seal", "vote_post", "vote_mirror", "files", "sign_identity", "sign_qualified", "file_scan", "booking", "exchange",
             "hr_checks", "tenant_screening", "exam_boards", "notary", "pensions", "deposit_protection", "rent_insurance", "property_listings",
-            "job_listings", "employer_of_record", "employment_services",
+            "job_listings", "employer_of_record", "employment_services", "work_hold",
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
             "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings", "traffic_data",
             "campaign_email", "campaign_text", "ads_outside", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges", "toll_network", "emission_register"]
+# LYNKJOBS (section 8B): "work_hold" (the licensed partner that holds each part of freelance work until it is accepted; the client pays its fee,
+# shown first) is off until one is signed in the country (services/six_partners.py); agreeing, delivering and shift work go on without it.
 # LYNKADS (owner, 2026-12-25): "ads_outside" (adverts on Facebook, Google, TikTok and the other outside platforms, in the business's own
 # account there) is off until a platform is signed (services/ad_platforms.py); adverts inside LynkOmni keep their own flag "ads".
 # GATE UPDATE (blueprint 90, section 9): "toll_network" (one tag on other operators' toll roads) and "emission_register" (a vehicle's

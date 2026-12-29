@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "چابیاں شامل ہوئیں",
   "hub_act_add_provider": "فراہم کنندہ شامل ہو گیا",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "سرکاری روزگار خدمات",
   "hub_slot_six_exam_boards": "امتحانی بورڈ کنیکٹرز",
   "hub_slot_six_job_sites": "ملازمت کی سائٹیں اور اشتہارات",
+  "hub_slot_six_work_hold": "آزادانہ کام کے لیے رکھی گئی رقم",
   "hub_slot_six_notary": "لائسنس یافتہ نوٹری",
   "hub_slot_six_pensions": "پنشن اور مراعات فراہم کنندگان",
   "hub_slot_six_property_sites": "پراپرٹی سائٹ کنیکٹرز",

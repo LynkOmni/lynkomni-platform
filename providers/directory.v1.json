@@ -3247,11 +3247,40 @@
    "cost": "paid"
   },
   {
+   "id": "escrow_com",
+   "name": "Escrow.com",
+   "slots": [
+    "six_work_hold"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks"
+   ],
+   "auth": "basic",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://www.escrow.com/",
+   "docs": "https://www.escrow.com/api/docs/basics",
+   "ask_for": [
+    "account email and API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
+  },
+  {
    "id": "mangopay",
    "name": "Mangopay",
    "slots": [
     "split_provider",
-    "marketplace_partners"
+    "marketplace_partners",
+    "six_work_hold"
    ],
    "covers": [
     "@EEA",

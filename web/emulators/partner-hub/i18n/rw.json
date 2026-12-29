@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "Imfunguzo zongeweho",
   "hub_act_add_provider": "Utanga serivisi yongewemo",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "Serivisi za Leta z'umurimo",
   "hub_slot_six_exam_boards": "Abahuza n'inama z'ibizamini",
   "hub_slot_six_job_sites": "Imbuga z'akazi n'amatangazo y'akazi",
+  "hub_slot_six_work_hold": "Amafaranga abikiwe umurimo wigenga",
   "hub_slot_six_notary": "Noteri ufite uruhushya",
   "hub_slot_six_pensions": "Abatanga pansiyo n'inyungu",
   "hub_slot_six_property_sites": "Abahuza imbuga z'imitungo",

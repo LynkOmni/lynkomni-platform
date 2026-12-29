@@ -388,6 +388,7 @@
   {
    "id": "lynkjobs",
    "slots": [
+    "six_work_hold",
     "six_job_sites",
     "six_employment_services",
     "six_background_checks",

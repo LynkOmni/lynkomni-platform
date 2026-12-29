@@ -2265,6 +2265,28 @@
    "note": "LynkJobs: somebody applied for a job of the business; told to the hiring team, never who or what they wrote"
   },
   {
+   "id": "work_update",
+   "area": "jobs",
+   "trigger": "WorkStepTaken",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_work"
+   ],
+   "build_section": "8B",
+   "note": "LynkJobs: a step in freelance work or a shift you are part of; the step only, never a name, an amount or what somebody wrote"
+  },
+  {
    "id": "job_alert",
    "area": "jobs",
    "trigger": "JobAlertMatched",

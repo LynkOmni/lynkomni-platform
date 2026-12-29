@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "کیلي ورزیاتې شوې",
   "hub_act_add_provider": "چمتو کوونکی ورزیات شو",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "عامه د دندو خدمتونه",
   "hub_slot_six_exam_boards": "د ازموینې بورډونو نښلوونکي",
   "hub_slot_six_job_sites": "د دندو سایټونه او اعلانونه",
+  "hub_slot_six_work_hold": "د ازاد کار لپاره ساتل شوې پیسې",
   "hub_slot_six_notary": "جواز لرونکی نوټري",
   "hub_slot_six_pensions": "د تقاعد او ګټو برابروونکي",
   "hub_slot_six_property_sites": "د ملکیت سایټونو نښلوونکي",

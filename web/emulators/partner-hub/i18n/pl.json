@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "Dodano klucze",
   "hub_act_add_provider": "Dodano dostawcę",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "Publiczne służby zatrudnienia",
   "hub_slot_six_exam_boards": "Łączniki komisji egzaminacyjnych",
   "hub_slot_six_job_sites": "Portale pracy i ogłoszenia",
+  "hub_slot_six_work_hold": "Pieniądze przechowywane za pracę na zlecenie",
   "hub_slot_six_notary": "Licencjonowany notariusz",
   "hub_slot_six_pensions": "Dostawcy emerytur i świadczeń",
   "hub_slot_six_property_sites": "Łączniki portali nieruchomości",

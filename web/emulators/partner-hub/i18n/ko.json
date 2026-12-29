@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_add_provider": "공급자 추가됨",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "공공 고용 서비스",
   "hub_slot_six_exam_boards": "시험 위원회 연결",
   "hub_slot_six_job_sites": "구직 사이트 및 채용 공고",
+  "hub_slot_six_work_hold": "프리랜서 일을 위해 맡아 두는 돈",
   "hub_slot_six_notary": "허가받은 공증인",
   "hub_slot_six_pensions": "연금 및 급여 기관",
   "hub_slot_six_property_sites": "부동산 사이트 연결",

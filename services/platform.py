@@ -337,7 +337,9 @@ class Platform(_Base):
         register_jobs_8b(s.flow, s)
         from services.job_links import JobLinks
         s.job_links = JobLinks(s)                             # LynkJobs for the person, and its links to LynkHR, LynkCheck, LynkFiles, LynkAds and other job sites (section 8B)
-        s.account.take.join("jobs", lambda person: {"applications": s.jobs.mine(person), **s.job_links.held(person)})
+        from services.job_work import JobWork
+        s.job_work = JobWork(s)                               # LynkJobs' freelance work, shifts and agencies: the partner of "work_hold" holds the money, never LynkOmni (section 8B)
+        s.account.take.join("jobs", lambda person: {"applications": s.jobs.mine(person), **s.job_links.held(person), **s.job_work.mine(person)})
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.school import register as register_school_9b

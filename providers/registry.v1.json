@@ -2508,6 +2508,42 @@
    "who_pays": "user"
   },
   {
+   "id": "six_work_hold",
+   "name": "Money held for freelance work",
+   "kind": "safeguarded_funds",
+   "used_by": [
+    "work_hold"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.six_partners:WorkHold",
+   "sandbox": "services.six_partners:SandboxWorkHold",
+   "needed_from_provider": [
+    "licence to hold customers' money in the country",
+    "hold, release and return of one part by API, each confirmed",
+    "who decides when the client and the worker disagree",
+    "fee schedule"
+   ],
+   "placeholders": [
+    {
+     "file": "services/six_partners.py",
+     "token": "SandboxWorkHold"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "SIX SERVICES UPDATE 69.8: LynkJobs' freelance work. The partner holds each part until it is accepted, never LynkOmni. The client sees the fee first and pays it; the worker gets the whole agreed amount.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "six_employer_of_record",
    "name": "Employer-of-record partners",
    "kind": "employment",

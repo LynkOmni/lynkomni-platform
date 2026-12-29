@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "Кључеви додати",
   "hub_act_add_provider": "Пружалац додат",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "Јавне службе за запошљавање",
   "hub_slot_six_exam_boards": "Конектори испитних одбора",
   "hub_slot_six_job_sites": "Сајтови са пословима и огласи",
+  "hub_slot_six_work_hold": "Новац који се чува за хонорарни рад",
   "hub_slot_six_notary": "Лиценцирани јавни бележник",
   "hub_slot_six_pensions": "Пружаоци пензија и бенефиција",
   "hub_slot_six_property_sites": "Конектори сајтова за некретнине",

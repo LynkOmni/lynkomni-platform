@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "f2d7b25a4dc718ada4bc20b30fd1d999aea8a40e5892c64b4852be37511acaf8",
  "texts": {
   "hub_act_add_keys": "เพิ่มกุญแจแล้ว",
   "hub_act_add_provider": "เพิ่มผู้ให้บริการแล้ว",
@@ -240,6 +240,7 @@
   "hub_slot_six_employment_services": "บริการจัดหางานของรัฐ",
   "hub_slot_six_exam_boards": "ตัวเชื่อมคณะกรรมการสอบ",
   "hub_slot_six_job_sites": "เว็บหางานและประกาศงาน",
+  "hub_slot_six_work_hold": "เงินที่พักไว้สำหรับงานฟรีแลนซ์",
   "hub_slot_six_notary": "ทนายความรับรองเอกสารที่ได้รับอนุญาต",
   "hub_slot_six_pensions": "ผู้ให้บริการบำนาญและสวัสดิการ",
   "hub_slot_six_property_sites": "ตัวเชื่อมเว็บอสังหาริมทรัพย์",
