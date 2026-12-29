@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xeKe0zHSHnm0vRXKuS+ppUJeKt0xCLmWUTeoEkBCduc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XiwzRSQvq3nOVdGXc9RsJki6DE7QCJQ1AyuUKUnhu/0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Arrivals Board</title>
 <meta name="description" content="Interactive emulator of the wall screen of LynkBooking: what starts today, the next first, and whether to come in now, wait, or that it is full or cancelled. Never a name, and with no internet it says from when its list is.">
@@ -9720,7 +9720,20 @@ const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
 const FMT = new Map();
+function bkFormat(locale, o) { const k = `${locale}|${JSON.stringify(o)}`; let f = FMT.get(k); if (!f)
+    FMT.set(k, f = new Intl.DateTimeFormat(locale, o)); return f; }
+const OFFSETS = new Map();
 function bkOffset(t, zone) {
+    const q = `${zone}|${Math.floor(t / 900)}`, had = OFFSETS.get(q);
+    if (had !== undefined)
+        return had;
+    const v = offsetAt(Math.floor(t / 900) * 900, zone);
+    if (OFFSETS.size > 20_000)
+        OFFSETS.clear();
+    OFFSETS.set(q, v);
+    return v;
+}
+function offsetAt(t, zone) {
     let f = FMT.get(zone);
     if (!f)
         FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));

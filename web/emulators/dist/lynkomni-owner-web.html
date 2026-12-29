@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QWybjN6rqj9qENM212aHu9WKs92qUyIyD1Avfto5/Io=' 'sha256-2fyX+92hHioEkWARDtvrUN3wzaOPagoujXe/MMHIS7k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QWybjN6rqj9qENM212aHu9WKs92qUyIyD1Avfto5/Io=' 'sha256-Mk6TVhIoB42mFY59GMqpSiBPMEYuQiNF/hjiBLwMhYg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -61784,7 +61784,20 @@ const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
 const FMT = new Map();
+function bkFormat(locale, o) { const k = `${locale}|${JSON.stringify(o)}`; let f = FMT.get(k); if (!f)
+    FMT.set(k, f = new Intl.DateTimeFormat(locale, o)); return f; }
+const OFFSETS = new Map();
 function bkOffset(t, zone) {
+    const q = `${zone}|${Math.floor(t / 900)}`, had = OFFSETS.get(q);
+    if (had !== undefined)
+        return had;
+    const v = offsetAt(Math.floor(t / 900) * 900, zone);
+    if (OFFSETS.size > 20_000)
+        OFFSETS.clear();
+    OFFSETS.set(q, v);
+    return v;
+}
+function offsetAt(t, zone) {
     let f = FMT.get(zone);
     if (!f)
         FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));

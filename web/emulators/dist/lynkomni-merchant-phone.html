@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wM0gp5aM+dqCQvyNhIRzYmDh+JRDga96bCC3hCAyGK0=' 'sha256-RtBbijnnn5WTLEWhi3uAK4Fq42Xo2X+3sLGBBlqaLpQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wM0gp5aM+dqCQvyNhIRzYmDh+JRDga96bCC3hCAyGK0=' 'sha256-4mkmBhlfKowRTITrTWr8os7D3rT+e3mh2g2bOgxZBhw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -71923,7 +71923,20 @@ const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
 const FMT = new Map();
+function bkFormat(locale, o) { const k = `${locale}|${JSON.stringify(o)}`; let f = FMT.get(k); if (!f)
+    FMT.set(k, f = new Intl.DateTimeFormat(locale, o)); return f; }
+const OFFSETS = new Map();
 function bkOffset(t, zone) {
+    const q = `${zone}|${Math.floor(t / 900)}`, had = OFFSETS.get(q);
+    if (had !== undefined)
+        return had;
+    const v = offsetAt(Math.floor(t / 900) * 900, zone);
+    if (OFFSETS.size > 20_000)
+        OFFSETS.clear();
+    OFFSETS.set(q, v);
+    return v;
+}
+function offsetAt(t, zone) {
     let f = FMT.get(zone);
     if (!f)
         FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
