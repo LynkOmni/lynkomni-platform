@@ -146,6 +146,20 @@ def _plain(question):
     return text, Z.words(text)
 
 
+def owed_asked(question, w):
+    """"How much does everyone owe us together?", "Which invoices are late?": True, or False. Nothing about one customer, and nothing about what the business itself owes."""
+    said = _plain(question)[1]
+    if any(_run(said, Z.words(x)) for x in w["rn_rq_not"].split(", ")):
+        return False
+    of = lambda k: Z.words(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]))  # noqa: E731
+    small = of("small") + of("did")
+    tell = [y for y in of("owes") + of("late") if y not in small]
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    ok = {x for x in said if like(x, small + tell + of("all"))}
+    beside = P._beside(said, ok)
+    return any(like(x, tell) for x in said) and any(like(x, [y for y in of("all") if y not in small]) for x in said) and all(x in ok or x in beside or len(x) < 2 and not Z._number(x) for x in said)
+
+
 def gain_asked(question, w, today):
     """"What profit did we make last week?", "How much did we earn yesterday?": {"from", "to"}, or None. The sales, the costs and what is left then stand side by side, because
     people mean one or the other."""

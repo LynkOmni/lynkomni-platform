@@ -390,5 +390,9 @@
  "rn_rq_top": "most, best, top, popular, bestseller",
  "rn_rq_goods": "which, product, products, item, items, selling, seller, sellers, goods",
  "rn_rq_made": "make, made, earn, earned, making",
- "rn_rq_than": "more than, less than, better than, worse than, compared to, compared with, versus, vs"
+ "rn_rq_than": "more than, less than, better than, worse than, compared to, compared with, versus, vs",
+ "rn_rq_late": "late, overdue, past due",
+ "rn_rq_all": "everyone, everybody, all, customer, customers, clients, total, together, invoice, invoices, money, which, who",
+ "rn_ow_total": "Owed to you",
+ "rn_ow_late": "Late"
 }

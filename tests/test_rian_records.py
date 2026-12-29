@@ -74,6 +74,16 @@ class RianRecords(unittest.TestCase):
                 q = f'{x} {w["rn_rq_last_month"].split(", ")[0]}'
                 self.assertEqual({"from": "2026-11-01", "to": "2026-11-30"}, R.gain_asked(q, w, "2026-12-26"), (lang, q))
 
+    def test_what_everyone_owes(self):
+        got = {q: r for lang, q, r in json.loads(V.files()["contract/vectors/rian-records.v1.json"])["owed"]}
+        self.assertEqual({"How much do we owe in total?", "What does Contoso owe?", "late", "Which orders are late?", "What do all customers owe since May?"}, {q for q, r in got.items() if not r})
+        for lang in PV.langs():
+            w = V.words(lang)
+            for x in w["rn_rq_late"].split(", "):
+                self.assertTrue(R.owed_asked(f'{x} {w["rn_rq_all"].split(", ")[0]}', w), (lang, x))
+            for x in w["rn_rq_not"].split(", "):                             # what the business itself owes is never told as what others owe
+                self.assertFalse(R.owed_asked(f'{x} {w["rn_rq_all"].split(", ")[0]}', w), (lang, x))
+
     def test_best_sellers(self):
         got = {q: bool(r) for lang, q, r in json.loads(V.files()["contract/vectors/rian-records.v1.json"])["top"]}
         no = {"best supplier last week", "What did we sell most?", "How much did we sell last week?", "most expensive sales last week"}
