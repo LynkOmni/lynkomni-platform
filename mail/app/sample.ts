@@ -1,7 +1,7 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
 import { FRENCH } from "./sample-smart.js"; import { SAID } from "./sample-law.js"; import { clean, EVERY, snippet } from "./door.js";
 export { snippet };
-import { samplePour } from "./sample-move.js"; import type { Question } from "../src/letter.js"; import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Msg, News, Quick, Trip, Who, Way } from "./door.js";
+import { samplePour } from "./sample-move.js"; import type { Question } from "../src/letter.js"; import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Knock, Msg, News, Quick, Trip, Who, Way } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
 const who = (name: string, email: string): Who => ({ name, email });
 const P = { ama: who("Ama Mensah", "ama@group.example"), kofi: who("Kofi Boateng", "kofi@group.example"), lena: who("Lena Hoffmann", "lena@group.example"), tunde: who("Tunde Adeyemi", "tunde@group.example"), team: who("Sales", "sales@group.example"), info: who("Info", "info@group.example"),
@@ -131,6 +131,8 @@ export class SampleDoor implements Door {
   private gone = new Set<string>();
   async tongue(conv: string, to: string): Promise<Answer> { const c = this.one(conv); if (c) { if (to) c.tongue = to; else delete c.tongue; } return { v: null }; }
   works(): boolean { return true; }
+  /** Set by the walk and the pictures; nobody asks in the preview by itself. */ knocked: Knock | null = null; knock(): Knock | null { return this.knocked; }
+  async calm(): Promise<Answer> { this.knocked = null; return { v: { stopped: true } }; }
   async unlock(id: string): Promise<Answer> { const m = this.all.flatMap((c) => c.msgs).find((x) => x.id === id); return m?.lock ? { v: { ...m.lock, over: true, called: true } } : { error: "message_unknown" }; }
   async recall(id: string): Promise<Answer> { const m = this.all.flatMap((c) => c.msgs).find((x) => x.id === id); this.gone.add(id); return { v: [...(m?.to ?? []), ...(m?.cc ?? [])].map((w, k) => ({ address: w.email, how: !w.email.endsWith("@group.example") ? "outside" : k % 2 ? "read" : "back" })) }; }
   async unplan(id: string): Promise<Draft | null> { const c = this.all.find((x) => x.id === id), m = c?.msgs[0]; if (!c || !m) return null; this.all = this.all.filter((x) => x !== c); const d: Draft = { id: `d-${id}`, box: c.box, to: m.to.map((w) => w.email), cc: m.cc.map((w) => w.email), bcc: [], subject: c.subject, html: m.html, files: m.files, reply: "", at: Date.now() }; this.save(d); return d; }

@@ -1,7 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
-import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
+import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
 import { linkTo } from "./place.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
@@ -115,6 +115,11 @@ export class PostRoom {
       for (const a of await co.admins()) for (const id of (await co.ownBoxes(a.person)).slice(0, 1)) await this.tell(c, id, `name:${r.domain}:${Math.floor(m.at / 86_400_000)}`, `Somebody sends emails as ${r.domain}`, `${got.tell} emails in the name of ${r.domain} came from senders you have not had before, and they could not prove that they belong to you. Open Company settings, Domains, ${r.domain}, Name protection. There you see who they are, and what to press so that other mail services refuse them.`, m.at);
     }
   }
+  /** A message of the mail itself to one address, wherever it lies. */
+  private async outOrHere(c: string, me: MailboxInfo, to: string, raw: Uint8Array, key: string, now: number): Promise<void> {
+    if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: me.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(me.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return; }
+    await this.w.send(c, { key, mailbox: me.id, from: "", to: [to], raw });
+  }
   /** A few words from the mail itself into somebody's own mailbox. The same key twice arrives once. */
   private async tell(c: string, id: string, key: string, subject: string, text: string, now: number): Promise<void> {
     const me = await this.w.company(c).mailbox(id), host = domainOf(me.address), raw = buildMail({ from: { name: "", address: `postmaster@${host}` }, to: [{ name: me.name, address: me.address }], subject, text, html: `<p>${escapeText(text)}</p>`, date: now, mid: `${key.replace(/[^a-z0-9.-]+/gi, ".")}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }), { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), k = this.w.keeper(c, me.branch), at = k.key(parcel.family);
@@ -169,6 +174,14 @@ export class PostRoom {
         const sig = await this.signature(c, me, box, k, as, "", true, undefined, text), more = follow ? `<p>${escapeText(follow.words).replace(/\n/g, "<br>")}<br><a href="${follow.link}">${follow.link}</a></p>` : "", page = auto && !d["text"] && a.html ? clean(a.html, { keepCid: true }).html + more : follow ? `${auto ? `<div style="white-space:pre-wrap">${escapeText(String(d["text"] ?? "") || a.text)}</div><br>` : ""}${more}` : sig?.html ? `<div style="white-space:pre-wrap">${escapeText(text)}</div>` : "";
         const raw = buildMail({ from: who, to: [to], subject: auto && a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
+      }
+      case "trust": {                                                    // a trusted person asked, or the time ran out: whoever it is for is told, unless it is over by now
+        const id = String(d["trust"]), what = String(d["what"]) as TrustMail, asked = Number(d["asked"]), x = await co.trustAbout(id, what, asked); if (!x) return []; const host = domainOf(me.address);
+        if (what === "soon") {
+          const w = ownerWords({ name: x.name, address: x.address, opens: x.opens, left: Math.max(1, Math.round((x.opens - now) / 86_400_000)) }), also = plain(String(d["also"] ?? "")); await this.tell(c, me.id, j.key, w.subject, w.text, now);
+          if (also) await this.outOrHere(c, me, also, buildMail({ from: { name: me.name, address: me.address }, to: [{ name: "", address: also }], subject: w.subject, text: w.text, date: now, mid: `trust.${randomName(8)}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }), `${j.key}:also`, now); return [];
+        }
+        const n = what === "code" ? await co.trustDigits(id, now) : null; if (what === "code" && !n) return []; const raw = trustMail(what, { from: { name: me.name, address: me.address }, to: { name: x.name, address: x.address }, app: "", link: linkTo(this.w.site ?? "", `trust=${x.link}`), days: x.days, opens: x.opens, ...(n ? { digits: n.digits } : {}) }, `trust.${randomName(8)}@${host}`, now); await this.outOrHere(c, me, x.address, raw, j.key, now); return [];
       }
       case "stops": await this.sameStops(c); return [];
       case "lock_code": {                                               // the code for a locked email: made now, told once, and only to the reader's own address

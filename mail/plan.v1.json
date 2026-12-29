@@ -156,7 +156,7 @@
   {"id": "delivery_doctor", "group": "What makes it one of a kind", "name": "Delivery doctor", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "part"},
   {"id": "quiet_hours", "group": "What makes it one of a kind", "name": "Quiet hours", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "codes_made_easy", "group": "What makes it one of a kind", "name": "Codes made easy", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
-  {"id": "trusted_person", "group": "What makes it one of a kind", "name": "Trusted person", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "to_build"},
+  {"id": "trusted_person", "group": "What makes it one of a kind", "name": "Trusted person", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "simple_mode", "group": "What makes it one of a kind", "name": "Simple mode", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "open_health_page", "group": "What makes it one of a kind", "name": "Open health page", "for": "sold", "step": 1, "tiers": [true, true, true, true], "state": "to_build"},
   {"id": "name_protection", "group": "What makes it one of a kind", "name": "Name protection", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},

@@ -1,6 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
-import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
+import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
@@ -67,8 +67,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private trusts: Trusts;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.trusts = new Trusts(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -291,6 +291,19 @@ export class Company {
   setPhoto(kind: "person" | "mailbox", id: string, picture: string | null): void { need(kind === "person" ? this.person(id) : this.mailbox(id), "person_unknown", id); if (picture === null) this.s.run("DELETE FROM photos WHERE owner = ?", `${kind}:${id}`); else this.s.run("INSERT INTO photos (owner, picture) VALUES (?, ?) ON CONFLICT (owner) DO UPDATE SET picture = excluded.picture", `${kind}:${id}`, picture); }
   photo(kind: "person" | "mailbox", id: string): string | null { return one<{ picture: string }>(this.s, "SELECT picture FROM photos WHERE owner = ?", `${kind}:${id}`)?.picture ?? null; }
   /** Another design for a domain, a group, a country or a language; the first rule that fits counts. */
+  // ---- a trusted person for a mailbox
+  trustOf(mailbox: string): ReturnType<Trusts["of"]> { return this.trusts.of(mailbox); }
+  trustSet(mailbox: string, owner: string, x: { address: string; name: string; days: number }, now: number): ReturnType<Trusts["set"]> { need(!this.addressesOf(mailbox).includes(plain(x.address)), "not_yourself"); return this.trusts.set(mailbox, owner, x, now); }
+  trustDrop(mailbox: string): ReturnType<Trusts["drop"]> { const t = this.trusts.drop(mailbox); if (t?.guest) { this.take(t.guest, mailbox); } return t; }
+  trustLook(id: string, code: string, now: number): ReturnType<Trusts["look"]> { return this.trusts.look(id, code, now); }
+  trustId(mailbox: string): string { return this.trusts.id(mailbox); }
+  trustYes(id: string, code: string): void { this.trusts.yes(id, code); }
+  trustDigits(id: string, now: number): ReturnType<Trusts["digits"]> { return this.trusts.digits(id, now); }
+  trustAsk(id: string, code: string, digits: string, now: number): ReturnType<Trusts["ask"]> { return this.trusts.ask(id, code, digits, now); }
+  trustStop(mailbox: string): string { return this.trusts.stop(mailbox); }
+  trustEnter(id: string, code: string, digits: string, now: number): ReturnType<Trusts["enter"]> { return this.trusts.enter(id, code, digits, now); }
+  trustGuest(id: string, person: string, mailbox: string): void { this.give(person, mailbox, "read"); this.trusts.guest(id, person); }
+  trustAbout(id: string, what: TrustMail, asked: number): ReturnType<Trusts["about"]> { return this.trusts.about(id, what, asked); }
   /** Name protection: the reports of the big services about a domain of ours, and who sends in its name. */
   nameReport(org: string, r: NameReport, now: number): { fresh: boolean; tell: number } { return this.domains().some((d) => d.name === r.domain && d.state === "on") ? this.names.take(org, r, now) : { fresh: false, tell: 0 }; }
   nameSum(domain: string, days: number, now: number): ShieldSum { return this.names.sum(domain, days, now); }

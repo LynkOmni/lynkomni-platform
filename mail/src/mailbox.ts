@@ -39,7 +39,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -208,6 +208,8 @@ export class Mailbox {
   lockMake(letter: string, w: LockWish, from: Person, people: string[], now: number): ReturnType<Locks["make"]> { return this.locks.make(letter, w, from, people, now); }
   lockHolds(id: string, key: string): void { this.locks.holds(id, key); }
   lockOf(family: string, now: number): ReturnType<Locks["of"]> { return this.locks.of(family, now); }
+  /** The messages about a trusted person: each at its time, each once. */
+  trustTell(l: { id: string; what: string; asked: number; at: number; also?: string; n?: number }[]): void { this.s.tx(() => { for (const x of l) this.job("trust", `trust:${x.id}:${x.what}:${x.asked}:${x.n ?? 0}`, { trust: x.id, what: x.what, asked: x.asked, also: x.also ?? "" }, x.at); }); }
   lockLook(id: string, code: string, now: number): ReturnType<Locks["look"]> { return this.locks.look(id, code, now); }
   async lockCode(id: string, code: string, to: string, now: number): Promise<boolean> { const go = await this.locks.wants(id, code, to, now); if (go) this.job("lock_code", `lock:${id}:${plain(to)}:${now}`, { lock: id, to: plain(to) }, now); return go; }
   lockDigits(id: string, to: string, now: number): ReturnType<Locks["digits"]> { return this.locks.digits(id, to, now); }

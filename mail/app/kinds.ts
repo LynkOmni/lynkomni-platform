@@ -1,6 +1,6 @@
 /** The record of actions sorted into a few kinds a person can choose from, and the endings of files that can run something. */
 export const KINDS: Record<string, string[]> = {
-  signin: ["in.password", "in.second", "in.passkey", "in.first", "in.back", "me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.totp.finish", "me.key.finish", "run.person.reopen", "run.device.out"],
+  signin: ["in.password", "in.second", "in.passkey", "in.first", "in.back", "me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.trust.set", "me.trust.stop", "me.trust.drop", "trust.ask", "trust.enter", "me.totp.finish", "me.key.finish", "run.person.reopen", "run.device.out"],
   people: ["run.person.new", "run.person.land", "run.person.add", "run.person.left", "run.details.set", "run.admin", "run.roles.save", "run.roles.drop", "run.roles.give"],
   access: ["run.access.give", "run.access.take", "help.give", "help.take", "cal.share", "copy", "files.link", "files.door", "run.follow", "run.record.file"],
   boxes: ["run.box.new", "run.box.add", "run.box.state", "run.alias.add", "run.alias.drop", "run.team.add", "run.team.members", "run.team.drop", "run.domain.add", "run.shield.say", "run.domain.look", "run.domain.drop", "run.catch_all", "run.step.add", "run.step.drop"],

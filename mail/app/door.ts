@@ -26,8 +26,10 @@ export interface Draft { /** Already put into the reader's language (or left as 
 /** Something the engine tells the screen while it is open. */
 export interface News { kind: "mail" | "failed" | "seen" | "sign_in"; conv: string; who: Who; title: string; at: number }
 export type Act = "archive" | "trash" | "spam" | "inbox" | "read" | "unread" | "star" | "unstar" | "mute" | "unmute" | "delete" | "pin" | "unpin" | "take" | "leave" | { snooze: number } | { label: string; on: boolean };
+export interface Knock { name: string; opens: number; open: boolean }
 export interface Door {
   /** The language the other side of this talk reads and writes; empty ends it. */ tongue?(conv: string, to: string): Promise<Answer>;
+  /** Somebody they trust asked to read this mailbox, or reads it by now. */ knock?(): Knock | null; /** Ends such a request. */ calm?(): Promise<Answer>;
   /** An email can become an order, a bill, a booking, a ticket or a task here. */ works?(): boolean;
   /** Ends the lock of a sent email at once. */ unlock?(msg: string): Promise<Answer>;
   /** Only over a real connection: still on its way, how many lines are wanted, the pictures of one email, and a file for a draft (what comes back is its key). */
