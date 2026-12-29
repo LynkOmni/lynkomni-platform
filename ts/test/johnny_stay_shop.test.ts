@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bkAt, LiveBooking } from "../src/booklive.js";
 import { LiveStays, stFits, stGroups } from "../src/stayshop.js";
+import { LiveStayMore } from "../src/staymore.js";
 import type { StAsk, StHouse, StRoom } from "../src/stayshop.js";
 
 const Z = "Africa/Nairobi", T0 = Date.parse("2027-03-01T09:00:00Z") / 1000, D = "2027-04-05";
@@ -63,4 +64,33 @@ test("STY-110 friends, a lender and a gift card pay the same whole price", () =>
 test("STY-111 a payment that comes too late is owed back in full, and the room is free again", () => {
   const w = world(), id = w.S.start("h", ask(), [{ rate: "h-2", n: 1 }], "me", { how: "now" }).id!, o = w.S.get(id)!; w.to(o.until); assert.deepEqual(w.S.tick(), [id]); w.S.paid(id, 20_800, "late"); assert.deepEqual([o.state, o.owed], ["ended", 20_800]); assert.equal(w.S.left(w.h, "double", ask()), 2); assert.equal(w.S.addWish(id, "quiet").ok, false);
   const v = booked(world(), [{ rate: "h-2", n: 1 }]); assert.ok(v); const z = world(), y = booked(z, [{ rate: "h-2", n: 1 }], ask(), { wants: ["quiet"] }); assert.equal(z.S.get(y)!.wants[0]!.answer, "asked"); z.S.wish(y, "quiet", false); assert.equal(z.S.get(y)!.wants[0]!.answer, "no");
+});
+const inside = (w: ReturnType<typeof world>, id: string): void => { const o = w.S.get(id)!; w.to(bkAt(D, 850, Z)); for (const b of w.S.bookings(o)) assert.equal(w.B.selfIn(b.id, "me").ok, true); };
+test("STY-112 more nights while the guest is there: the same rooms when they are free, otherwise others of the same kind, or none", () => {
+  const w = world(), id = booked(w, [{ rate: "h-2", n: 1 }]), o = w.S.get(id)!; assert.equal(w.S.longerPrice(id, 1), "not_now", "not there yet"); inside(w, id); const p = w.S.longerPrice(id, 2); // 2 x 10,000 + tax 2 x 200 x 2
+  assert.deepEqual(typeof p !== "string" && [p.total, p.same], [20_800, true]); assert.equal(w.S.longer(id, 2, 1).why, "changed"); const r = w.S.longer(id, 2, 20_800); w.S.paid(r.id!, w.S.pay(r.id!).ask!, "more"); const q = w.S.get(r.id!)!; assert.deepEqual([q.state, q.ask.date, w.B.get(q.rooms[0]!.booking)!.units[0]], ["booked", "2027-04-07", w.B.get(o.rooms[0]!.booking)!.units[0]]);
+  assert.equal(w.S.total(o), 20_800, "the first booking is as it was");
+});
+test("STY-113 leaving early: the nights slept, what the house keeps, and the tax of nights not slept goes back", () => {
+  const w = world(), id = booked(w, [{ rate: "h-2", n: 1 }], ask({ nights: 4 })); inside(w, id); assert.deepEqual(w.S.lastDays(id), ["2027-04-06", "2027-04-07", "2027-04-08"]);
+  // paid 4 x 10,000 + 1,600 tax = 41,600; one night slept 10,000 + 400; one more kept 10,000; back 21,200
+  assert.deepEqual(w.S.leaving(id, "2027-04-06"), { slept: 10_400, keeps: 10_000, back: 21_200 }); assert.deepEqual(w.S.leaving(id, "2027-04-06", true), { slept: 10_400, keeps: 0, back: 31_200 }); assert.equal(w.S.leave(id, "2027-04-06", 1).why, "changed"); assert.equal(w.S.leave(id, "2027-04-06", 21_200).ok, true); const o = w.S.get(id)!; assert.deepEqual([o.owed, w.S.total(o), o.ask.nights], [21_200, 20_400, 1]); w.S.refunded(id, 21_200, "b1"); assert.equal(o.owed, 0);
+  assert.equal(w.S.left(w.h, "double", { date: "2027-04-07", nights: 1 }), 2, "the room is free again at once");
+  const v = world(), n = booked(v, [{ rate: "h-1", n: 1 }], ask({ nights: 3 })); inside(v, n); assert.equal(v.S.leaving(n, "2027-04-06")!.back, 800, "a price without cancelling: only the tax of two nights");
+});
+test("STY-114 something is wrong: two hours for the house, then the guest may go and pays only the nights slept", () => {
+  const w = world(), M = new LiveStayMore(w.S), id = booked(w, [{ rate: "h-1", n: 1 }]); assert.equal(M.wrong(id, "loud").why, "not_now"); inside(w, id); const t = bkAt(D, 850, Z); assert.equal(M.wrong(id, "loud").ok, true); assert.equal(M.wrong(id, "broken").why, "same"); assert.equal(M.fixed(id, false).why, "wait"); assert.equal(M.mayGo(id), false); M.answer(id, "On our way"); w.to(t + 7_200); assert.equal(M.mayGo(id), true);
+  assert.equal(w.S.leaving(id, D, true)!.back, 18_800, "gone on the first evening: everything goes back"); M.fixed(id, true); assert.equal(M.mayGo(id), false); M.wrong(id, "unsafe"); assert.equal(M.mayGo(id), true, "feeling unsafe never waits");
+});
+test("STY-115 a group: one price from the house, a first part with the yes, the rest later, and the exact money back", () => {
+  const w = world(), M = new LiveStayMore(w.S), g = { house: "h", date: "2027-06-10", nights: 3, rooms: 12, people: 20, kind: "wedding" as const, meals: true, hall: false }; assert.equal(M.askGroup({ ...g, rooms: 9 }).why, "rooms"); assert.equal(M.askGroup({ ...g, people: 11 }).why, "people"); const id = M.askGroup(g).id!, x = M.group(id)!; assert.equal(M.askGroup(g).why, "same"); assert.equal(M.groupAsk(x), 0); M.offer(id, 8_500);
+  assert.deepEqual([x.total, x.first, x.due], [306_000, 61_200, "2027-05-27"], "12 x 3 x 8,500; a fifth; two weeks before"); assert.equal(M.groupPaid(id, 61_200, "a", "GR1").ok, true); assert.equal(M.groupPaid(id, 61_200, "a", "").ok, true, "the same answer twice"); assert.deepEqual([x.state, x.paid, M.groupAsk(x)], ["first", 61_200, 244_800]); assert.equal(M.groupNames(id, "Ama Mensah\n7").line, 2); assert.equal(M.groupNames(id, "Ama Mensah\n\n Kofi  Boateng ").ok, true); assert.deepEqual(x.names, ["Ama Mensah", "Kofi Boateng"]);
+  assert.equal(M.groupBack(x), 61_200); M.groupPaid(id, 244_800, "b", ""); assert.equal(x.state, "paid"); w.to(Date.parse("2027-05-28T09:00:00Z") / 1000); assert.equal(M.groupBack(x), 244_800, "after the due day the first part stays"); assert.equal(M.groupCancel(id, 1).why, "changed"); M.groupCancel(id, 244_800); M.groupRefunded(id, "c"); assert.deepEqual([x.state, x.owed, x.back], ["cancelled", 0, 244_800]);
+  const late = M.askGroup({ ...g, date: "2027-06-20", nights: 1 }).id!; M.offer(late, 5_000); w.to(Date.parse("2027-06-01T09:00:00Z") / 1000); assert.equal(M.groupPaid(late, 12_000, "d", "").why, "over"); assert.deepEqual([M.group(late)!.state, M.group(late)!.owed], ["ended", 12_000]);
+});
+test("STY-116 the day and the night are one room; a question carries no contact; a followed price is told once", () => {
+  const w = world(), M = new LiveStayMore(w.S), d = M.addDay("h", "family", 6_000, "USD", "desk")!; assert.equal(M.dayFree(d, D, 2), true); assert.equal(M.dayFree(d, D, 5), false, "four fit"); const b = w.B.hold(d.service, { start: M.dayStart(d, D), guests: 2 }, { customer: "x", source: "lynkbooking" }); assert.equal(b.ok, true); assert.equal(M.dayFree(d, D, 2), false); assert.equal(w.S.left(w.h, "family", { date: D, nights: 1 }), 0, "taken until five, the night begins at two"); assert.equal(w.S.left(w.h, "family", { date: "2027-04-04", nights: 1 }), 0, "and the night before ends at eleven");
+  for (const q of ["Call me on 0700 123 456", "a@b.com?", "See www.lake.example", "?"]) assert.equal(M.ask("h", q).ok, false, q); const q = M.ask("h", "Is there a quiet room for 2 people on floor 3?"); assert.equal(q.ok, true); M.reply(q.id!, "Yes"); assert.equal(M.reply(q.id!, "No").ok, false);
+  M.follow("", ask({ nights: 1 }), ["hotel"], 9_000); assert.equal(M.watch("2027-03-01").length, 0, "9,400 now"); w.B.service(w.h.rates[0]!.service)!.price = 8_000; assert.deepEqual(M.watch("2027-03-01").map((f) => f.told), [8_400]); assert.equal(M.watch("2027-03-01").length, 0, "told once"); M.watch(D); assert.equal(M.follows.length, 0, "over");
+  w.h.regular_bp = 500; assert.equal(w.S.regular(w.h, "me", 18_801), null); w.S.regulars.set("h", new Set(["me"])); assert.deepEqual(w.S.regular(w.h, "me", 18_801), { ref: "regular", amount: 940 });
 });

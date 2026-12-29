@@ -59,3 +59,15 @@ test("SLP-13 a lender pays the whole price once it said yes, and small stays are
 test("SLP-10 every page of the review panel draws, and none shows a raw state", () => {
   for (const k of ["house", "house_filters", "house_compare", "house_none", "house_one", "house_rooms", "house_extras", "house_pay", "house_later", "house_there", "house_booked", "house_nights", "house_asked", "house_room", "house_more", "house_cancel", "house_cancelled"]) { const P = part(); P.start("hotel", ""); P.sample(k); assert.ok(P.html().length > 400, k); assert.doesNotMatch(P.html(), /undefined|NaN/, k); }
 });
+test("SLP-14 the list as a map, a price that is followed, and a question to the house", () => {
+  const P = part(); P.start("hotel", first()); assert.equal(P.pins().length, 0); P.act("map"); const l = P.pins(); assert.ok(l.length >= 5); assert.equal(l[0]!.no, "1"); const low = Number(/mp:follow:(\d+)/.exec(P.html())![1]); P.act(`follow:${low}`); assert.match(P.html(), /bc_f_followed/); assert.doesNotMatch(P.html(), /mp:follow:/); P.act("one:lakeview"); P.input("q", "Write to me at a@b.com", false); P.act("askq"); assert.match(P.html(), /bc_st_ask_no/); P.input("q", "Is it quiet?", false); P.act("askq"); assert.match(P.html(), /bc_st_ask_wait/); P.later("askq", ""); assert.doesNotMatch(P.html(), /bc_st_ask_wait/);
+});
+test("SLP-15 a room for the day, paid, with its own code, and given back in full in time", () => {
+  const P = part(); P.start("hotel", first()); P.input("dayonly", "", true); const s = /mp:dayone:([\w-]+)/.exec(P.html())![1]!, r = P.act(`dayone:${s}`); assert.equal(r?.do, "pay"); if (r?.do !== "pay") return; assert.equal(P.paid(r.order, r.amount, "d1"), true); assert.equal(P.orders.get(r.order)!.codes.length, 1); assert.match(P.html(), /bc_ticket/); P.act("open:cancel"); const b = P.act("cancel"); assert.deepEqual(b, { do: "back", order: r.order, amount: r.amount });
+});
+test("SLP-16 a group is asked, offered, paid in two parts and shown", () => {
+  const P = part(); P.start("hotel", first(60)); P.act("groups"); P.input("g.house", "palm", false); P.input("g.people", "24", false); P.act("askgroup"); assert.match(P.html(), /bc_st_n_asked/); P.later("askgroup", ""); const g = P.M.groups[0]!, r = P.act(`gpay:${g.id}`); assert.equal(r?.do === "pay" && r.amount, g.first); P.paid(g.id, g.first, "g1"); assert.match(P.html(), /bc_st_g_rest/); const k = P.act(`gpay:${g.id}`); assert.equal(k?.do === "pay" && k.amount, g.total - g.first);
+});
+test("SLP-17 in the room: more nights, leaving early and what is wrong are one tap away", () => {
+  const P = part(); P.sample("house_wrong_told"); const h = P.html(); assert.match(h, /bc_st_i_still/); P.act("still"); assert.match(P.html(), /bc_st_i_go/); P.act("open:early"); const back = /mp:leave:(\d+)/.exec(P.html())!; assert.ok(Number(back[1]) > 0); const r = P.act(`leave:${back[1]}`); assert.equal(r?.do, "back");
+});
