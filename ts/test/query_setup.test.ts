@@ -1,4 +1,5 @@
 /** A person's own websites, words and files in LynkQuery, and a finding that becomes a LynkProj task. Figures worked by hand. */
+import { qyReadStall } from "../src/querystall.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -428,6 +429,13 @@ test("all files of the pages, heaviest first, by kind, and in the file to take a
 test("AI answers week by week, first sources, and websites behind answers that name rivals", () => {
   const { v } = make(); v.act("go:answers"); const h = v.draw(), sec = (k: string) => v.doc("en", "ltr")!.sections.filter((x) => x.heading === W[k]!).flatMap((x) => x.lines ?? []); for (const k of ["qy_ai_wk", "qy_ai_gap"]) assert.ok(h.includes(`${W[k]!}</h2>`), k); assert.ok(h.includes("first three sources in 9 of 31 answers"));
   assert.equal(sec("qy_ai_wk").length, 4); assert.ok(sec("qy_ai_wk")[3]!.includes("In 8 of 12 answers")); assert.ok(h.includes("inline-size:67%")); assert.ok(sec("qy_ai_gap")[1]!.includes(W["qy_nf_new"]!) && !sec("qy_ai_gap")[0]!.includes(W["qy_nf_new"]!)); assert.ok(sec("qy_ai_cited").some((x) => x.includes("9 of 31") && !x.startsWith(":")), sec("qy_ai_cited").join("|"));
+});
+test("a seller's own figures from Amazon: the file is read, kept by its day, shown and taken away", async () => {
+  const head = "Search Query,Search Query Score,Search Query Volume,Impressions: Total Count,Impressions: Brand Count,Impressions: Brand Share %,Clicks: Total Count,Clicks: Brand Count,Cart Adds: Brand Count,Purchases: Total Count,Purchases: Brand Count,Purchases: Brand Share %,Reporting Date", file = `Brand=["Ama"],Reporting Range=["Weekly"]\n${head}\n"rye, dark",2,"1,200",9000,300,3.3,400,20,6,50,4,8,2026-12-19\nbread box,1,3000,8000,0,0,300,0,0,10,0,0,2026-12-19\nbread box,3,1,1,1,1,1,1,1,1,1,1,2026-12-19\nbad,1,x,1,1,1,1,1,1,1,1,1,2026-12-19\n`;
+  assert.deepEqual(qyReadStall(file), { day: "2026-12-19", rows: [["bread box", 3000, 0, 0, 0, 10], ["rye, dark", 1200, 300, 20, 4, 50]], out: 2 }); assert.equal(qyReadStall("Keyword,Volume\nrye,20"), null); assert.equal(qyReadStall(file.replaceAll("Brand Count", "ASIN Count"))!.rows.length, 2);
+  const { v, w } = make(); v.act("go:words"); let h = v.draw(); assert.ok(h.includes(`${W["qy_az"]!}</h2>`) && h.includes("Searches: 5600. Your goods shown: 1150. Clicked: 61. Bought: 11. Yours among all bought: 5%.")); v.f["azshow"] = w.live.stall(w.site)[1]!.day; assert.ok(v.draw().includes("Searches: 5200."));
+  await v.file(new TextEncoder().encode(file), "stall"); assert.equal(v.note!.ok, true, v.note!.text); h = v.draw(); assert.ok(h.includes("rye, dark") && h.includes("Searches: 1200.")); assert.equal(w.live.stall(w.site).length, 3); await v.file(new TextEncoder().encode("a,b\n1,2"), "stall"); assert.equal(v.note!.text, W["qy_az_none"]); v.act("stallout:2026-12-19"); assert.equal(w.live.stall(w.site).length, 2);
+  assert.equal(LiveQuery.load(w.live.dump("Ama", w.site), w.site, () => 1).stall(w.site).length, 2); assert.ok(h.includes(`${W["qy_cov"]!}</h2>`) && h.replace(/[\u2066-\u2069]/g, "").includes("On your page: 3 of 4 · A month ago: 2/4 · Missing: delivery")); assert.ok(v.doc("en", "ltr")!.sections.some((x) => x.heading === W["qy_cov"]!));
 });
 test("a link to chosen filters opens the same view for a colleague, and nothing else", () => {
   const { v, w } = make(); v.act("go:words"); v.act("sift"); assert.ok(!v.draw().includes(W["qy_kvl"]!)); v.f["fifind"] = "cake"; v.act("find"); const h = v.draw(), link = /https:\/\/app\.lynkomni\.com\/search-research(#[^"<]+)/.exec(h)![1]!.replaceAll("&amp;", "&"); assert.ok(h.includes(W["qy_kvl"]!) && link.includes("fifind=cake"));

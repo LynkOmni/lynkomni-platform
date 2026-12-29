@@ -328,6 +328,21 @@
       "good": true
      }
     ],
+    "stall": [
+     {
+      "day": "2026-12-19",
+      "rows": [
+       [
+        "rye bread",
+        900,
+        80,
+        9,
+        2,
+        30
+       ]
+      ]
+     }
+    ],
     "announcing": true,
     "history": [
      {
@@ -842,6 +857,12 @@
       "at": 1798156800,
       "who": "Ama",
       "what": "rule",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "stall",
       "about": "ama-cafe.example"
      },
      {
@@ -1828,6 +1849,23 @@
       "end": null
      }
     ],
+    "cover": [
+     {
+      "word": "rye bread",
+      "path": "/rye",
+      "parts": [
+       [
+        "prices",
+        false
+       ],
+       [
+        "rye bread",
+        true
+       ]
+      ],
+      "was": null
+     }
+    ],
     "kin": {
      "base": "ama-cafe.example",
      "sites": [
@@ -2712,6 +2750,7 @@
       "good": true
      }
     ],
+    "stall": [],
     "announcing": true,
     "history": [
      {
@@ -3760,6 +3799,23 @@
       "end": null
      }
     ],
+    "cover": [
+     {
+      "word": "rye bread",
+      "path": "/rye",
+      "parts": [
+       [
+        "prices",
+        false
+       ],
+       [
+        "rye bread",
+        true
+       ]
+      ],
+      "was": null
+     }
+    ],
     "kin": null,
     "web": {
      "alike": null,
@@ -4357,6 +4413,7 @@
     "bunches": [],
     "asides": [],
     "tones": [],
+    "stall": [],
     "announcing": false,
     "history": [],
     "tags": {},
@@ -4402,6 +4459,7 @@
     "inside": [],
     "own_changes": [],
     "engine_days": [],
+    "cover": [],
     "kin": null,
     "web": null,
     "chances": {

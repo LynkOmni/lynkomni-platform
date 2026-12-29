@@ -31,6 +31,14 @@ class Desk(unittest.TestCase):
     def go(self, kind, data, role="owner", at=None):
         self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": at or self.t, "kind": kind, "data": {"site": SITE, **data}}], self.t)[0]; return r["why"] or r["state"]
 
+    def test_how_much_of_its_topic_a_page_covers(self):
+        """Three listed pages: Bread and Prices stand on all three, Opening hours on two, Our story on one. The own page says bread and price, so two of three."""
+        run, day, before = self.q.db.execute, "2026-12-20", "2026-11-20"; page = lambda text, st=200: (run("delete from qy_list"), run("insert into qy_list values('m',?,?,'Rye bread','The price',?,0)", (AT + "/rye", SITE, text))); cover = lambda d=day: self.d.cover("m", SITE, d)
+        self.d.outline("m", "staff", SITE, "Bread", list(Web.OTHER), T); self.assertEqual(cover(), [], "not read yet"); self.run_all(); page("Rye costs 3,000."); self.assertEqual(cover(), [], "no own page is found for the word")
+        run("insert into qy_shown values('m',?,?,'bread',?,50,2)", (SITE, AT + "/rye", day)); x = cover()[0]; self.assertEqual((x["word"], x["path"], x["parts"], x["was"]), ("bread", "/rye", [["bread", True], ["prices", True], ["opening hours", False]], None))
+        run("insert into qy_shown values('m',?,?,'bread',?,50,2)", (SITE, AT + "/rye", before)); self.d.cover_keep("m", SITE, before); page("We are open. Opening hours: 7 to 18."); self.assertEqual([(sum(b for _, b in y["parts"]), y["was"]) for y in cover()], [(3, [2, 3])]); self.assertEqual(run("select done, parts from qy_cover").fetchall(), [(2, 3)])
+        page("x" * Q.REG["search_box"]["text_max"]); self.assertEqual(cover(), [], "a text that was cut says nothing"); self.q.forget("m"); self.assertEqual(run("select count(*) from qy_cover").fetchone()[0], 0)
+
     def test_old_answers_that_own_pages_still_show(self):
         """Found at once in the kept texts of the pages, then with each check; gone when the page or the fact is right again."""
         put = lambda path, text: self.q.db.execute("insert or replace into qy_list values('m',?,?,'Bread','',?,0)", (AT + path, SITE, text)); put("/rye", "Rye bread: 3,500 a loaf"); put("/menu", "rye 3 500, bun 900"); put("/x", "13,500 and 3,5001")

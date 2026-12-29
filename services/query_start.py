@@ -85,6 +85,7 @@ class QueryStart:
         create index if not exists qy_open_from on qy_open_link(from_address);
         create table if not exists qy_open_title(word text, site text, title text, address text, primary key(word, site));
         create table if not exists qy_rise(owner text, site text, word text, day text, sources text, primary key(owner, site, word));
+        create table if not exists qy_stall(owner text, site text, day text, rows text, primary key(owner, site, day));
         create table if not exists qy_said_no(owner text, host text, at integer, primary key(owner, host));""")
         cloud.begin = s
 
@@ -99,6 +100,20 @@ class QueryStart:
         s.db.executemany("insert or replace into qy_history values(?,?,?,?,?,?,?,?)", [(owner, site, tool, kind, name(w), c, day, v) for w, c, day, v in rows])
         if s.db.execute("select count(*) from qy_history where owner=? and site=?", (owner, site)).fetchone()[0] > H["rows_max"]: raise Refused("plan_limit")
         return site
+
+    def _stall(s, owner, d, at, now):
+        """What a seller's own file from Amazon says for one week, month or quarter: [word, searches, own goods shown, clicked, bought, all bought]. It stays apart from every other figure."""
+        site, rows, S = s.q.keep._own(owner, d["site"]), d["rows"], Q.REG["stall"]
+        if not _day(d["day"]) or d["day"] > _today(now) or not isinstance(rows, list) or not 0 < len(rows) <= S["rows"] or any(not isinstance(r, list) or len(r) != 6 or not isinstance(r[0], str) or fault(r[0]) or not all(_whole(x) for x in r[1:]) or r[4] > r[5] for r in rows) or len({norm(r[0]) for r in rows}) != len(rows): raise Refused("not_complete")
+        s.db.execute("insert or replace into qy_stall values(?,?,?,?)", (owner, site, d["day"], json.dumps([[norm(r[0]), *r[1:]] for r in rows], ensure_ascii=False)))
+        s.db.execute("delete from qy_stall where owner=? and site=? and day not in (select day from qy_stall where owner=? and site=? order by day desc limit ?)", (owner, site, owner, site, S["kept"])); return site
+
+    def _stall_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_stall where owner=? and site=? and day=?", (owner, site, d["day"])).rowcount: raise Refused("not_found")
+        return site
+
+    def stall(s, owner, site): return [{"day": a, "rows": json.loads(b)} for a, b in s.db.execute("select day, rows from qy_stall where owner=? and site=? order by day desc", (owner, site))]
 
     def _history_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
@@ -250,7 +265,7 @@ class QueryStart:
     def said_no(s, owner): return [h for h, in s.db.execute("select host from qy_said_no where owner=? order by host", (owner,))]
 
     def forget(s, owner):
-        for t in ("qy_history", "qy_rise", "qy_said_no"): s.db.execute(f"delete from {t} where owner=?", (owner,))
+        for t in ("qy_history", "qy_stall", "qy_rise", "qy_said_no"): s.db.execute(f"delete from {t} where owner=?", (owner,))
         s.unwanted()
 
     def unwanted(s):

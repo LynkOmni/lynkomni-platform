@@ -35,6 +35,13 @@ class Start(unittest.TestCase):
             if not self.b.step(T + i): break
         return self.b.report("m", S)
 
+    def test_a_sellers_own_figures_from_amazon(self):
+        row = ["Rye  Bread", 900, 80, 9, 2, 30]; go = lambda day="2026-12-19", rows=(row,), **x: self.go("stall", day=day, rows=[list(r) for r in rows], **x)
+        for bad in (dict(day="2027-01-01"), dict(day="x"), dict(rows=[]), dict(rows=[row[:5]]), dict(rows=[["", 1, 1, 1, 1, 1]]), dict(rows=[["a", 1, 1, 1, 3, 2]]), dict(rows=[["a", 1.5, 1, 1, 1, 1]]), dict(rows=[row, ["rye bread", 1, 1, 1, 1, 1]]), dict(rows=[[f"w {i}", 1, 0, 0, 0, 0] for i in range(1001)])): self.assertEqual(go(**bad), "not_complete", str(bad)[:60])
+        self.assertEqual(go(role="viewer"), "not_allowed"); self.assertEqual([go(), go("2026-12-12")], ["accepted"] * 2); self.assertEqual(self.b.stall("m", S), [{"day": "2026-12-19", "rows": [["rye bread", 900, 80, 9, 2, 30]]}, {"day": "2026-12-12", "rows": [["rye bread", 900, 80, 9, 2, 30]]}])
+        for i in range(1, 14): go(f"2025-01-{i:02d}")
+        self.assertEqual(len(self.b.stall("m", S)), 13); self.assertEqual([self.go("stall_out", day=d) for d in ("2026-12-19", "2026-12-19")], ["accepted", "not_found"]); self.q.forget("m"); self.assertEqual(self.b.stall("m", S), [])
+
     def test_old_figures(self):
         row = ["Rye Bread", "", "2025-03-31", 124]; self.assertEqual(self.go("history", tool="Rank  Book", kind="place", rows=[row]), "accepted"); self.assertEqual(self.go("history", tool="Rank Book", kind="place", rows=[["rye bread", "", "2025-03-31", 90], ["cake", "RW", "2025-04-30", 10]]), "accepted")
         self.assertEqual(self.b.history("m", S), [{"tool": "Rank Book", "kind": "place", "rows": [{"word": "cake", "country": "RW", "day": "2025-04-30", "value": 10}, {"word": "rye bread", "country": "", "day": "2025-03-31", "value": 90}]}])

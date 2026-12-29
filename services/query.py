@@ -723,7 +723,7 @@ class QueryAutomations:
         s.q.tidy_all(now)
         n = 0
         for x in s.q.within(subject):
-            s.q.alike.look(subject, x, now)
+            s.q.alike.look(subject, x, now); s.q.desk.cover_keep(subject, x, time.strftime("%Y-%m-%d", time.gmtime(_now(now))))
             every = s.q.check.scope(subject, x)["every"]
             if every == "ask" or s.q.check.scope(subject, x)["day"] is not None or (every == "month" and s.q.db.execute("select 1 from qy_run where owner=? and site=? and began>?", (subject, x, _now(now) - REG["scope"]["month_days"] * DAY + 3600)).fetchone()): continue
             try: s.q.check.start(subject, "owner", x, now); n += 1

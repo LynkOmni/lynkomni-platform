@@ -56,6 +56,7 @@ def full():
     q.rivals.updates = SandboxSearchUpdates({"id": "s", "name": "Sample core update", "begin": "2026-12-01", "end": None}); q.rivals.engine(T)
     go("home", cards=["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report", "web"]); go("writing", word="rye bread", month="2027-02", page=""); go("bunch", name="Bread", begins=["/rye", "/bread"]); go("view", list="words", name="Cakes", set={"fifind": "cake"})
     go("rule", part="", how="say", words="Order")
+    go("stall", day="2026-12-19", rows=[["rye bread", 900, 80, 9, 2, 30]])
     go("aside", id="share_kind", page="", why="We do not use social media", on=True)
     q.draft("m", "redirects", {"website": S, "redirects": [{"from": F + "old", "to": F + "rye"}], "ask": [F + "fair"]}, T)
     q.write.draft("m", "owner", S, {"word": "rye bread", "lang": "en", "parts": ["Prices"], "words_low": 10, "words_high": 50}, T)

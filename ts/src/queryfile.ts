@@ -30,7 +30,7 @@ export async function qyOpenFile(b: Uint8Array): Promise<string | string[][] | n
 /** The table's lines with their numbers; what stands above the table is skipped. Null when no lines hold columns. */
 export function qyLines(from: string | string[][]): { at: number; cells: string[] }[] | null {
   if (typeof from !== "string") { const wide = Math.max(0, ...from.slice(0, 20).map((r) => r.filter((c) => c.trim()).length)), start = from.findIndex((r) => r.filter((c) => c.trim()).length === wide); return wide > 1 ? from.map((cells, i) => ({ at: i + 1, cells })).slice(start).filter((r) => r.cells.some((c) => c.trim())) : null; }
-  const raw = from.replace(/\r\n?/g, "\n").split("\n").map((text, i) => ({ at: i + 1, text })).filter((l) => l.text.trim()), n = (s: string, c: string): number => s.split(c).length - 1;
+  const raw = from.replace(/\r\n?/g, "\n").split("\n").map((text, i) => ({ at: i + 1, text })).filter((l) => l.text.trim()), n = (s: string, c: string): number => s.replace(/"(?:[^"]|"")*"/g, "").split(c).length - 1;          // "1,200" in quotes is one cell
   const sep = ["\t", ";", ","].map((c) => ({ c, n: raw.filter((l) => n(l.text, c) > 0).length })).sort((a, b) => b.n - a.n)[0]; if (!sep?.n) return null;
   const all = raw.map((l) => n(l.text, sep.c)), top = Math.max(...all.slice(0, 20)), start = all.indexOf(top), kept = raw.slice(start), cells = splitCsv(kept.map((l) => l.text).join("\n"));
   return cells.length === kept.length ? kept.map((l, i) => ({ at: l.at, cells: cells[i]! })) : null;

@@ -63,7 +63,7 @@ def unsaid(word, text):
 
 
 class QueryDesk:
-    TABLES = ("qy_fact", "qy_fact_old", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
+    TABLES = ("qy_fact", "qy_fact_old", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link", "qy_cover")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -73,6 +73,7 @@ class QueryDesk:
         create table if not exists qy_law(owner text, site text, page text, primary key(owner, site, page));
         create table if not exists qy_fact_old(owner text, site text, name text, value text, at integer, primary key(owner, site, name, value));
         create table if not exists qy_where(owner text, site text, page text, said text, primary key(owner, site, page, said));
+        create table if not exists qy_cover(owner text, site text, word text, day text, path text, done integer, parts integer, primary key(owner, site, word, day));
         create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, kinds text, country text default '', primary key(owner, site, word, country, address));
         create table if not exists qy_meaning(owner text, site text, word text, lines text, primary key(owner, site, word));
         create index if not exists qy_outline_at on qy_outline(owner, address, state);
@@ -249,6 +250,29 @@ class QueryDesk:
             elif st == "read": o["results"].append({"address": a, "lang": lang, "headings": json.loads(heads), "words": n, **(k if isinstance(k := json.loads(kinds or "[]"), dict) else {"kinds": k}), **({"band": b["band"]} if (b := s.q.rivals.band(s.q.host_of(a))) else {})})
             else: o["closed"] += 1
         return list(out.values())
+
+    def cover(s, owner, site, today):
+        """How much of its topic each own page covers (catalog "cover"): {"word", "path", "parts": [[heading, said]], "was": how many of how many a month ago}."""
+        C, out = Q.REG["cover"], []; since = (dt.date.fromisoformat(today) - dt.timedelta(days=C["month_days"])).isoformat(); planned = {x["word"]: x["page"] for x in s.q.see.writing(owner, site) if x["page"]}; front = s.q._site(owner, site)["front"].rstrip("/")
+        for o in s.outlines(owner, site):
+            if len(out) == C["words"]: break
+            r = s.db.execute("select page from qy_shown where owner=? and site=? and word=? and day>=? group by page order by sum(shows) desc, page limit 1", (owner, site, norm(o["word"]), since)).fetchone(); a = r[0] if r else planned.get(o["word"]); a = front + a if a and a.startswith("/") else a
+            x = a and s.db.execute("select title, heads, words, json_extract(p.answer, '$.lang') from qy_list l left join qy_page p on p.owner=l.owner and p.address=l.address where l.owner=? and l.address=?", (owner, a)).fetchone()
+            if not x or len(x[2]) >= Q.REG["search_box"]["text_max"]: continue
+            pages = [p for p in o["results"] if not x[3] or not p["lang"] or p["lang"][:2].lower() == x[3][:2].lower()]; on = {}
+            if len(pages) < C["pages"]: continue
+            for p in pages:
+                for h in {norm(h) for h in p["headings"]} - {""}: on[h] = on.get(h, 0) + 1
+            text = " ".join(x[:3]); parts = [[h, len(unsaid(h, text)) * 10 <= len(set(re.findall(r"\w+", h))) * 4] for h, n in sorted(on.items(), key=lambda y: (-y[1], y[0])) if n >= C["on"]][:20]
+            if not parts: continue
+            was = s.db.execute("select done, parts from qy_cover where owner=? and site=? and word=? and path=? and day<=? order by day desc limit 1", (owner, site, o["word"], urllib.parse.urlsplit(a).path or "/", since)).fetchone()
+            out.append({"word": o["word"], "path": urllib.parse.urlsplit(a).path or "/", "parts": parts, "was": list(was) if was else None})
+        return sorted(out, key=lambda y: (sum(b for _, b in y["parts"]) / len(y["parts"]), y["word"]))
+
+    def cover_keep(s, owner, site, today):
+        """Once a week, so a person sees whether a page came to say more or less of its topic."""
+        for x in s.cover(owner, site, today): s.db.execute("insert or replace into qy_cover values(?,?,?,?,?,?,?)", (owner, site, x["word"], today, x["path"], sum(b for _, b in x["parts"]), len(x["parts"])))
+        s.db.commit()
 
     # ---- what a word means in each country: from the headings of the pages search shows there, and the business's own list of meanings
     def _meaning(s, owner, d, at, now):

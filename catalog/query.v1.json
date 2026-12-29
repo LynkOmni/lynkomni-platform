@@ -3785,6 +3785,8 @@
   "beside_a_fall": 5,
   "rule": "Each check of a website is compared with the one before, page by page. A server that fails for a moment is no change, and nothing is new at the first check. Visits after a change stand beside as many whole days before it, from days_least on, and are never called a proof."
  },
+ "stall": {"rows": 1000, "kept": 13, "rule": "A seller's own figures from the file Search Query Performance of Amazon's Brand Analytics, one list for each week, month or quarter, the most searched words first. They serve the business alone, are never joined with other figures and never pooled. Result pages of Amazon are not read."},
+ "cover": {"words": 30, "pages": 3, "on": 2, "month_days": 28, "rule": "A part is a heading that at least two of the pages a person listed for the word have, in the language of the own page. The own page has it when at least six tenths of its words stand in the page's title, headings or text. Which page belongs to the word: the one search showed most in the last 28 days, else the page planned for it. A page whose kept text was cut says nothing. Never a score, and never advice to repeat a word."},
  "keeping": {
   "gone_page_days": 180,
   "changes_a_device": 10000,
