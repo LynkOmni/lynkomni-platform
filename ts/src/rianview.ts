@@ -7,7 +7,7 @@ import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { RIAN_ZAP } from "./rianzap.generated.js";
 import { rcChoose, rcControl, rcCount, rcMeter } from "./rianchoice.js";
 import type { RcKind, RcMeter, RcNow, RcPerson, RcPlan, RcRules } from "./rianchoice.js";
-import { rhAgain, rhAsked, rhChange, rhDelete, rhDoubt, rhFile, rhFinish, rhHistory, rhNew, rhOtherDay, rhOtherName, rhPrompt, rhRemembered, rhRename, rhSay, rhStop, rhToRemember, rhTurnInto, rhWhere, rhWrite, rhWriting } from "./rianchat.js";
+import { rhAgain, rhAsked, rhBeside, rhChange, rhDelete, rhDoubt, rhFile, rhFinish, rhHistory, rhNew, rhOtherDay, rhOtherName, rhPrompt, rhRemembered, rhRename, rhSay, rhStop, rhToRemember, rhTurnInto, rhWhere, rhWrite, rhWriting } from "./rianchat.js";
 import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzTaskSave } from "./rianzap.js";
 import { rsTopic } from "./riansafe.js";
@@ -323,7 +323,7 @@ export class RianView {
     if (z?.kind === "close") out.push(`<p>${esc(t("rn_mean"))}</p><div class="rn-chips" data-order="fixed" data-why="most_used">${z.options.map((o) => `<button type="button" data-act="rn:pick:${esc(o.id)}">${esc(o.q)}</button>`).join("")}${last ? this.b("ai", "rn_ask_ai", { cls: "rn-plain" }) : ""}</div>`);
     if (b.back) out.push(`<p>${esc(t("rn_back_q"))}</p>`);
     if (x.doubt && x.state !== "writing") out.push(this.say(t("rn_no_costs"), "", "ui-info")); else if (x.state === "held") out.push(this.say(t(x.repeats ? "rn_repeats" : "rn_held"), "warn", "ui-warning"));
-    const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "") : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherName(this.chat, i, recs));   // the figure of another day or of someone else is no checked answer
+    const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "") : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs));   // the figure of another day or of someone else is no checked answer
     if (recs) for (const f of [...rhAsked(this.chat, i, recs), ...(day ? [day] : [])]) out.push(this.say(t(f.line === undefined ? "rn_asked_none" : "rn_asked_here", { figure: f.value }) + (f.line === undefined ? "" : ` ${f.line}`), "", "ui-info")); if (x.state === "stopped" && !b.why) out.push(this.say(t("rn_stopped"))); if (b.why) out.push(this.say(t(`rn_why_${b.why}`), "", "ui-info"));
     if (b.why && last) out.push(`<div class="rn-chips">${b.next.includes("keep") ? this.b("keep", "rn_keep") : ""}${b.next.includes("person") ? this.b("person", "rn_person") : ""}</div>`);
     if (x.state !== "writing" && versions[v] && !b.why) {

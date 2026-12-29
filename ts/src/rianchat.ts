@@ -140,6 +140,16 @@ export function rhOtherName(chat: RhChat, i: number, records: readonly RhSource[
   if (!right.length || right.some(holds) || !lines.some(holds)) return null;
   return { value: riShown(right[0]!.big[0]!).text, name: right[0]!.name, line: Array.from(right[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
 }
+/** A checked answer whose one figure stands in a line that shares no telling word with the question or the answer, as when sugar is given the price of rice: that line, or null. */
+export function rhBeside(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
+  const t = chat.turns[i] as RhAnswer; if (t.sums?.length || t.check !== "checked") return null;
+  const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", said: RiFrac[] = [];
+  for (const v of riNumbersIn(t.text.replace(/[A-Z]+-[A-Z0-9-]*[0-9]+/g, " "))) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !said.some((x) => riSame(x, v))) said.push(v);
+  if (said.length !== 1) return null;
+  const lines = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records].flatMap((s) => s.text.split(RH_PART).filter((l) => riNumbersIn(l).some((x) => riSame(x, said[0]!))).map((l) => ({ name: s.name, line: l.trim() })));
+  const told = [...rhAbout(asked), ...rhAbout(t.text)]; if (!lines.length || lines.some((l) => [...rhAbout(l.line)].some((w) => told.some((x) => rzSame(w, x))))) return null;
+  return { value: riShown(said[0]!).text, name: lines[0]!.name, line: Array.from(lines[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
+}
 /** What the person asks to remember ("Remember that our supplier comes on Tuesday"), or null. leads: rn_mem_lead and rn_mem_short in their language; a question is never kept. */
 export function rhToRemember(text: string, leads: readonly string[]): string | null {
   const t = text.normalize("NFC").trim().split(/\s+/).join(" "), link = leads[0]!.replace(/[ .\u2026]+$/, "").split(" ").pop()!.toLowerCase();

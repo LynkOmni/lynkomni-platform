@@ -74,12 +74,12 @@ def files():
     circles = [[x, C.circling(x)] for x in CIRCLES]
     NAMED = "Records of today: sales yesterday 186,500 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; Eric is off."
     names = []
-    for q, a in (("Write a message to Alice Uwase to pay.", "Alice, sales today were 186,500 RWF, please pay."), ("Write a message to Alice Uwase to pay.", "Alice, please pay 84,000 RWF."), ("አሊስን Alice Uwase", "Grace owes 26,000 RWF."), ("What does Alice owe?", "Alice is 12 days late."), ("How much did we sell?", "186,500 RWF."), ("Is Eric in?", "186,500 RWF."), ("What do ALICE and Grace owe?", "Sales were 186,500 RWF.")):
+    for q, a in (("Write a message to Alice Uwase to pay.", "Alice, sales today were 186,500 RWF, please pay."), ("Write a message to Alice Uwase to pay.", "Alice, please pay 84,000 RWF."), ("አሊስን Alice Uwase", "Grace owes 26,000 RWF."), ("What does Alice owe?", "Alice is 12 days late."), ("How much did we sell?", "186,500 RWF."), ("Is Eric in?", "186,500 RWF."), ("What does a kilo of sugar cost?", "Sugar costs 26,000 RWF."), ("Kilo moja ya sukari ni bei gani?", "Kilo moja ya sukari inauzwa bei ya 186,500 RWF."), ("What is due?", "26,000 RWF."), ("What do ALICE and Grace owe?", "Sales were 186,500 RWF.")):
         c, r = C.new_chat("n", "ama", "2026-12-25"), [{"name": "Records", "text": NAMED}]
         C.say(c, q, "2026-12-25", True)
         C.write(c, a, "records", r)
         C.finish(c, "records", "volt", "device", r)
-        names.append([c, r, C.other_name(c, 1, r)])
+        names.append([c, r, C.other_name(c, 1, r), C.beside(c, 1, r)])
     cases = {"circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],

@@ -254,6 +254,22 @@ def other_name(chat, i, records=()):
     return {"value": rian.shown(v)[0], "name": right[0][0], "line": right[0][1][:CHAT["where_chars"]]}
 
 
+def beside(chat, i, records=()):
+    """A checked answer whose one figure stands in a line that shares no telling word with the question or the answer, as when sugar is given the
+    price of rice: {"value", "name", "line"} that line, or None. It says nothing is wrong; it shows where the figure comes from."""
+    t = chat["turns"][i]
+    if t.get("sums") or t["check"] != "checked":
+        return None
+    asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
+    said = list(dict.fromkeys(v for v in rian.numbers_in(_CODE.sub(" ", t["text"])) if v >= CHAT["new_figures"]["least"]))
+    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+    lines = [(s["name"], x.strip()) for s in stands for x in re.split(_PART, s["text"]) if len(said) == 1 and said[0] in rian.numbers_in(x)]
+    told = _about(asked) | _about(t["text"])
+    if not lines or any(rian_zap._same(w, x) for _, line in lines for w in _about(line) for x in told):
+        return None
+    return {"value": rian.shown(said[0])[0], "name": lines[0][0], "line": lines[0][1][:CHAT["where_chars"]]}
+
+
 def to_remember(text, leads):
     """What the person asks to remember ("Remember that our supplier comes on Tuesday"), or None. leads: rn_mem_lead and rn_mem_short in their
     language; a question is never kept."""

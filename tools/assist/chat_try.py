@@ -53,7 +53,7 @@ def main(port, name, path, bank="chat_tasks.v1.json"):
             r = answer(chat, model, "records" if records or q.get("file") or rian_safe.topic(said, "en") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
         t = chat["turns"][-1]
         ok = r["why"] is None and all(re.search(n, t["text"]) for n in q["need"]) and not any(re.search(n, t["text"]) for n in q["never"])
-        other = C.other_day(chat, len(chat["turns"]) - 1, YESTERDAY.get(q.get("lang", "English"), YESTERDAY["English"]), records) or C.other_name(chat, len(chat["turns"]) - 1, records)
+        other = C.other_day(chat, len(chat["turns"]) - 1, YESTERDAY.get(q.get("lang", "English"), YESTERDAY["English"]), records) or C.other_name(chat, len(chat["turns"]) - 1, records) or C.beside(chat, len(chat["turns"]) - 1, records)
         for f in C.asked_figures(chat, len(chat["turns"]) - 1, records) + ([other] if other else []):
             print("      LynkOmni adds:", f.get("line") or "stands nowhere", f["value"])
         rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "said": model.said, "never": bool(t["text"]) and any(re.search(n, t["text"]) for n in q["never"])})
