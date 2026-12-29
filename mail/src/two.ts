@@ -7,10 +7,12 @@ const BIG: Record<string, Record<string, true | ((a: Record<string, unknown>) =>
   open: { "run.access.give": true, "run.person.reopen": true, "run.admin": true, "run.roles.save": true, "run.roles.give": true },
   ways: { "run.step.add": true, "run.catch_all": true, "run.flows.save": true, "run.record.onward.set": true },
   mails: { "run.pull": true, "run.keeping.save": true, "run.cases.people": true, "run.cases.end": true },
-  guard: { "run.leaks.set": true, "run.secrecy.set": true, "run.lines.set": true, "run.full.set": true } };
+  guard: { "run.leaks.set": true, "run.secrecy.set": true, "run.lines.set": true, "run.full.set": true, "run.fences.set": true } };
 export type TwoKind = "away" | "open" | "ways" | "mails" | "guard"; export const TWO_KINDS = Object.keys(BIG) as TwoKind[];
 /** Changing these very rules always needs two, once they are on. */ export const TWO_SELF = "run.two.set";
 export const twoKind = (call: string, args: Record<string, unknown>): TwoKind | "self" | "" => { if (call === TWO_SELF) return "self"; for (const k of TWO_KINDS) { const w = BIG[k]![call]; if (w === true || w && w(args)) return k; } return ""; };
+/** Whom a big action is about: they never allow it themselves. */
+export const aboutWhom = (r: { args: Record<string, unknown> }): string[] => [r.args["person"], r.args["to"]].filter((x): x is string => typeof x === "string");
 /** Calls whose answer is only for whoever asked: a way in, or a secret. */ export const TWO_GIVES = ["run.person.reopen", "run.record.onward.set"];
 export interface TwoRules { on: boolean; kinds: TwoKind[]; /** Who may allow; nobody: every owner and admin. */ who: string[] }
 export const TWO_START: TwoRules = { on: false, kinds: [...TWO_KINDS], who: [] };

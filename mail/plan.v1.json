@@ -123,7 +123,7 @@
   {"id": "record_of_actions", "group": "Law and records", "name": "Record of actions", "for": "both", "step": 2, "tiers": ["30 days", "90 days", "1 year", "10 years"], "state": "engine"},
   {"id": "stop_leaks", "group": "Law and records", "name": "Stop leaks", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "engine"},
   {"id": "secrecy_marks", "group": "Law and records", "name": "Secrecy marks", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "engine"},
-  {"id": "two_people_for_big_actions", "group": "Law and records", "name": "Two people for big actions", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
+  {"id": "two_people_for_big_actions", "group": "Law and records", "name": "Two people for big actions", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "engine"},
   {"id": "where_data_stays", "group": "Law and records", "name": "Where data stays", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
   {"id": "take_your_data", "group": "Law and records", "name": "Take your data", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "move_from_another_service", "group": "Connections and moving in", "name": "Move from another service", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "part"},
