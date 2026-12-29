@@ -64,6 +64,22 @@ def problems(r):
         if phrase not in r["rule"]:
             out.append(f"the rule says: {phrase}")
 
+    R = r["recipes"]
+    if len({x["id"] for x in R["list"]}) != len(R["list"]):
+        out.append("recipes: one id each")
+    for x in R["list"]:
+        t = r["triggers"].get(x["trigger"])
+        if t is None or not x["steps"] or len(x["steps"]) > L["max_steps"] or (x["trigger"] == "schedule") != ("on" in x):
+            out.append(f"recipe {x['id']}: trigger, schedule or steps")
+            continue
+        for st in x["steps"]:
+            if st["kind"] not in r["steps"] or r["steps"][st["kind"]]["money"]:
+                out.append(f"recipe {x['id']}: a known step that is no money step")
+            if st["kind"] == "condition" and st["field"] not in t["fields"]:
+                out.append(f"recipe {x['id']}: {st['field']} is not on {x['trigger']}")
+            if st["kind"] == "create_task" and st["title"] not in R["tasks"] or st["kind"] == "notify_owner" and st["text"] not in R["notes"]:
+                out.append(f"recipe {x['id']}: words of a task or note")
+
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

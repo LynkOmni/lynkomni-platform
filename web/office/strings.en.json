@@ -13847,5 +13847,16 @@
  "vg_blank": "Leave my ballot blank",
  "of_page_ck_badges": "Badges",
  "of_page_ck_rounds": "Confirm everyone on a list",
- "of_page_ck_point": "Confirm in person"
+ "of_page_ck_point": "Confirm in person",
+ "of_page_fw_recipes": "Ready-made automations",
+ "fw_task_call": "Call the customer",
+ "fw_task_review": "Review it",
+ "fw_task_handover": "Hand over the work",
+ "fw_task_check": "Check it",
+ "fw_task_order": "Order more",
+ "fw_task_answer": "Answer the customer",
+ "fw_say_cash": "Cash position",
+ "fw_say_low": "What runs low",
+ "fw_say_deal": "A large deal",
+ "fw_say_debt": "An old debt"
 }

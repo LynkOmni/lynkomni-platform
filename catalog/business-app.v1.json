@@ -891,6 +891,7 @@
    "blueprint": "45, 112 (enterprise step 7, FLW-01)",
    "service_section": 7,
    "items": [
+    "fw_recipes",
     "fw_builder",
     "fw_runs",
     "fw_tests",

@@ -3,7 +3,8 @@
  *  visual builder that draws a version as a chain of step cards (add, move and remove steps on a draft only), runs with every step's
  *  outcome and the clock, dead letters retried or discarded with a reason, and the log. Decisions draw each path and where it
  *  jumps; schedules, sub-automation inputs and record changes show on the trigger card; saved tests (fw_tests) are added several at
- *  once in the shared table, run with nothing written, and show what passed and what they reach. LynkCRM shows the automations that touch its
+ *  once in the shared table, run with nothing written, and show what passed and what they reach. The recipe library (fw_recipes, catalog/flows.v1.json
+ *  recipes) turns a ready-made automation into the business's own draft. LynkCRM shows the automations that touch its
  *  records (crm_flows). Pages are drawn only here, from LynkFlow's engine (ts/src/flowlive.ts), which works on its own. Words live in
  *  web/office (prefix fw_). The host binds data-act (of:fw:...) and data-in (of:fw:...). */
 import { FLOW_BUILDER } from "./flows.generated.js";
@@ -16,7 +17,7 @@ import { asciiDigits } from "./codefield.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface FwCtx { t: Tf; icon: (id: string) => string; today: string; money?: (minor: number) => string }
-export const FW_PAGES = ["fw_flows", "fw_builder", "fw_runs", "fw_tests", "fw_dead", "fw_log", "crm_flows"] as const;
+export const FW_PAGES = ["fw_flows", "fw_builder", "fw_runs", "fw_tests", "fw_dead", "fw_log", "fw_recipes", "crm_flows"] as const;
 const FWV = FLOW_BUILDER;
 const fwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The sample business's people (sample names, never translated). */
@@ -24,6 +25,7 @@ const FW_SEATS: readonly { id: string; role: FwRole; name: string }[] = [
   { id: "grace", role: "owner", name: "Grace" }, { id: "ana", role: "manager", name: "Ana" }, { id: "kofi", role: "accountant", name: "Kofi" }, { id: "johnny", role: "staff", name: "Johnny" },
 ];
 const FW_BUSINESS = "sample";
+interface FwRecipe { id: string; trigger: FwTrigger; steps: FwStep[]; on?: FwOn }
 /** Ready-made starting points for the builder; each becomes the business's own draft. */
 const FW_ROUTING: FwStep[] = [
   { kind: "branch", paths: [{ name: "large", field: "amount_minor", op: "gte", value: 5_000_000, to: 1 }, { name: "medium", field: "amount_minor", op: "gte", value: 1_000_000, to: 3 }], otherwise: 5 },
@@ -86,7 +88,7 @@ export class FwView {
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const who = `<label class="of-field acl-who" for="fwWho"><span>${fwEsc(this.t("acl_working_as"))}</span><select id="fwWho" data-in="of:fw:who">${FW_SEATS.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${fwEsc(`${p.name} · ${this.t(`fw_role_${p.role}`)}`)}</option>`).join("")}</select></label>`;
-    return `<h1>${fwEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${fwEsc(this.t("fw_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div><p class="note">${fwEsc(this.when(this.clock))}</p>${n}<p class="note">${fwEsc(this.t(`fw_rule_${page}`))}</p>`;
+    return `<h1>${fwEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${fwEsc(this.t("fw_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div><p class="note">${fwEsc(this.when(this.clock))}</p>${n}<p class="note">${fwEsc(this.t(page === "fw_recipes" ? "fw_new_rule" : `fw_rule_${page}`))}</p>`;
   }
   private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:fw:${fwEsc(act)}">${fwEsc(this.t(word))}</button>`; }
   private field(id: string, key: string, label: string, hint: string): string {
@@ -120,14 +122,14 @@ export class FwView {
     const set = s.kind === "condition" ? this.t("fw_set_condition", { field: this.t(`fw_field_${s.field}`), op: this.t(`fw_op_${s.op}`), value: typeof s.value === "boolean" ? this.t(s.value ? "fw_yes" : "fw_no") : String(s.value) })
       : s.kind === "wait" ? this.t("fw_set_wait", { n: s.days! }) : s.kind === "for_each" ? this.t(`fw_query_${s.query}`) : s.kind === "send_message" ? this.t(`fw_tpl_${s.template}`)
       : s.kind === "draft_journal" ? this.t("fw_set_journal", { n: s.lines!.length }) : s.kind === "emit_event" ? s.emit! : s.kind === "update_field" ? this.t(`fw_field_${s.field}`)
-      : s.kind === "ask" ? this.t("fw_set_ask", { who: (s.to ?? []).map((r) => this.t(`fw_role_${r}`)).join(", "), n: s.minutes! }) : s.kind === "branch" ? this.t("fw_set_paths", { n: (s.paths?.length ?? 0) + 1 }) : s.kind === "call" ? this.t("fw_set_call", { name: this.X.flow(s.flow ?? "")?.name ?? "—", n: Object.keys(s.inputs ?? {}).length }) : "";
+      : s.kind === "create_task" ? (FWV.recipes.tasks as readonly string[]).includes(s.title ?? "") ? this.t(`fw_task_${s.title}`) : s.title ?? "" : s.kind === "notify_owner" ? (FWV.recipes.notes as readonly string[]).includes(s.text ?? "") ? this.t(`fw_say_${s.text}`) : "" : s.kind === "ask" ? this.t("fw_set_ask", { who: (s.to ?? []).map((r) => this.t(`fw_role_${r}`)).join(", "), n: s.minutes! }) : s.kind === "branch" ? this.t("fw_set_paths", { n: (s.paths?.length ?? 0) + 1 }) : s.kind === "call" ? this.t("fw_set_call", { name: this.X.flow(s.flow ?? "")?.name ?? "—", n: Object.keys(s.inputs ?? {}).length }) : "";
     return set ? `${k} · ${set}` : k;
   }
   private time(min: number): string { return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`; }
   /** A value in a test: yes or no in words, an amount in minor units as money, anything else as it is. */
   private value(v: unknown, field = ""): string { return typeof v === "boolean" ? this.t(v ? "fw_yes" : "fw_no") : typeof v === "number" && field.endsWith("_minor") && this.c.money ? this.c.money(v) : String(v); }
   /** The trigger in words with its settings: the schedule, the inputs a sub-automation asks for, or the record change. */
-  private triggerText(v: FwVersion): string {
+  private triggerText(v: { trigger: string; on?: FwOn | null }): string {
     const k = this.t(`fw_trigger_${v.trigger}`), on = v.on;
     if (!on) return k;
     const set = v.trigger === "schedule" ? (on.every === "day" ? this.t("fw_every_day", { time: this.time(on.at ?? 0) }) : on.every === "week" ? this.t("fw_every_week", { day: this.t(`fw_wd_${on.day}`), time: this.time(on.at ?? 0) }) : this.t("fw_every_month", { day: on.day ?? 1, time: this.time(on.at ?? 0) }))
@@ -156,6 +158,18 @@ export class FwView {
     const make = `${this.field("fwName", "name", "fw_flow_name", "fw_hint_name")}${this.select("fwKit", "kit", "fw_start_from", kits)}<div class="acl-acts">${this.btn("create", "fw_create", "primary")}</div>`;
     const reason = `${this.field("fwWhy", "why", "fw_reason", "fw_hint_reason")}`;
     return `${this.top("fw_flows")}${rows.length ? this.section("of_page_fw_flows", this.table(["fw_col_flow", "fw_col_trigger", "fw_col_latest", "fw_col_live", "fw_col_runs_as", "of_col_action"], rows) + reason) : `<div class="of-empty"><p>${fwEsc(this.t("fw_empty"))}</p><p class="note">${fwEsc(this.t("fw_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}${this.section("fw_new_flow", make, "fw_new_rule")}`;
+  }
+  /** The recipe library: what starts each one and its steps, grouped by what starts them; Create draft makes it the business's own. */
+  private recipesPage(): string {
+    const list = FWV.recipes.list as unknown as readonly FwRecipe[], starts = [...new Set(list.map((r) => r.trigger))];
+    const card = (r: FwRecipe): string => `<li class="of-form fw-card" data-recipe="${r.id}">${r.on ? `<p><strong>${fwEsc(this.triggerText(r))}</strong></p>` : ""}<ol class="fw-paths" data-order="fixed" data-why="steps">${r.steps.map((s) => `<li>${fwEsc(this.stepText(s))}</li>`).join("")}</ol><div class="acl-acts"><button class="secondary" data-act="of:fw:recipe:${r.id}" aria-label="${fwEsc(`${this.t("fw_create")}: ${this.recipeName(r)}`)}">${fwEsc(this.t("fw_create"))}</button></div></li>`;
+    return `${this.top("fw_recipes")}${starts.map((k) => `<section class="of-form"><h2>${fwEsc(this.t(`fw_trigger_${k}`))}</h2><ul class="fw-recipes" data-order="fixed" data-why="most_used">${list.filter((r) => r.trigger === k).map(card).join("")}</ul></section>`).join("")}`;
+  }
+  /** The draft's first name: what starts it and the last thing it does; the person renames it as they like. */
+  private recipeName(r: FwRecipe): string {
+    const first = `${this.triggerText(r)}: ${this.stepText(r.steps[r.steps.length - 1]!)}`, taken = new Set(this.X.flows.map((f) => f.name)); let name = first;
+    for (let n = 2; taken.has(name); n++) name = `${first} (${n})`;
+    return name;
   }
   private nextActs(f: FwFlow, v: FwVersion): string {
     const id = f.id, out: string[] = [];
@@ -307,6 +321,11 @@ export class FwView {
     if (k === "sample") this.loadSample();
     else if (k === "open") { this.open = v; this.note = { ok: true, text: this.t("fw_ok_opened") }; }
     else if (k === "create") { const kit = FW_KITS[f["kit"] || "welcome"]!; const r = X.create(this.who, { name: f["name"] ?? "", trigger: kit.trigger, steps: kit.steps, ...(kit.on ? { on: kit.on } : {}) }); if (this.said(r, "fw_ok_created")) { this.open = r.id!; f["name"] = ""; } }
+    else if (k === "recipe") {
+      const r = (FWV.recipes.list as unknown as readonly FwRecipe[]).find((x) => x.id === v); if (!r) return true;
+      const made = X.create(this.who, { name: this.recipeName(r), trigger: r.trigger, steps: r.steps.map((s) => ({ ...s })), ...(r.on ? { on: { ...r.on } } : {}) });
+      if (this.said(made, "fw_ok_created")) this.open = made.id!;
+    }
     else if (k === "simulate") {
       const r = X.simulate(this.who, v, X.runs.filter((x) => x.business === FW_BUSINESS).map((x) => x.event));
       this.note = r.ok ? { ok: true, text: this.t("fw_ok_simulated", { runs: r.report!.runs, actions: Object.values(r.report!.actions).reduce((x, y) => x + y, 0), refused: Object.values(r.report!.refused).reduce((x, y) => x + y, 0) }) } : { ok: false, text: this.whyWord(r.why ?? "") };
@@ -365,7 +384,7 @@ export class FwView {
     return false;
   }
   draw(page: string): string {
-    if (!this.X.flows.length && page !== "fw_flows") return this.empty(page);
+    if (!this.X.flows.length && page !== "fw_flows" && page !== "fw_recipes") return this.empty(page);
     switch (page) {
       case "fw_flows": return this.flowsPage();
       case "fw_builder": return this.builderPage();
@@ -373,6 +392,7 @@ export class FwView {
       case "fw_tests": return this.testsPage();
       case "fw_dead": return this.deadPage();
       case "fw_log": return this.logPage();
+      case "fw_recipes": return this.recipesPage();
       default: return "";
     }
   }

@@ -55,7 +55,7 @@ class FlowsRegister(unittest.TestCase):
     def test_every_word_exists(self):
         text = open(os.path.join(SRC, "flowview.ts"), encoding="utf-8").read()
         used = set(re.findall(r'"((?:fw|of|acl|sd)_[a-z0-9_]+)"', text))
-        pages = {"fw_flows", "fw_builder", "fw_runs", "fw_tests", "fw_dead", "fw_log"}
+        pages = {"fw_flows", "fw_builder", "fw_runs", "fw_tests", "fw_dead", "fw_log", "fw_recipes"}
         self.assertEqual(sorted(k for k in used if k not in OFFICE and k not in pages), [])
         why = re.search(r"const FW_WHY = new Set\(\[([^\]]*)\]", text).group(1)
         for prefix, values in (("fw_role_", REG["roles"]), ("fw_state_", REG["states"]), ("fw_trigger_", REG["triggers"]), ("fw_step_", REG["steps"]),
@@ -67,7 +67,7 @@ class FlowsRegister(unittest.TestCase):
                 self.assertIn(prefix + v, OFFICE)
         for p in (*sorted(pages), "crm_flows"):
             self.assertIn("of_page_" + p, OFFICE)
-            self.assertIn("fw_rule_" + p, OFFICE)
+            self.assertIn("fw_new_rule" if p == "fw_recipes" else "fw_rule_" + p, OFFICE)   # the library says what a new automation says
 
 
 class FlowsCatchUp(unittest.TestCase):

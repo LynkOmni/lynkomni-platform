@@ -336,5 +336,274 @@
    "owner",
    "accountant"
   ]
+ },
+ "recipes": {
+  "rule": "Ready-made automations (blueprint 71.2, the recipe library). A recipe is only a starting point: choosing one makes the business's own draft, which is then simulated, approved by someone else and published like any other. A recipe never moves money; money steps only write drafts. Its tasks and notes have their words in web/office (fw_task_, fw_say_).",
+  "tasks": [
+   "call",
+   "review",
+   "handover",
+   "check",
+   "order",
+   "answer"
+  ],
+  "notes": [
+   "cash",
+   "low",
+   "deal",
+   "debt"
+  ],
+  "list": [
+   {
+    "id": "welcome",
+    "trigger": "lead_created",
+    "steps": [
+     {
+      "kind": "send_message",
+      "template": "welcome"
+     },
+     {
+      "kind": "wait",
+      "days": 3
+     },
+     {
+      "kind": "condition",
+      "field": "replied",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "kind": "send_message",
+      "template": "follow_up"
+     },
+     {
+      "kind": "create_task",
+      "title": "call"
+     }
+    ]
+   },
+   {
+    "id": "lead_call",
+    "trigger": "lead_created",
+    "steps": [
+     {
+      "kind": "wait",
+      "days": 2
+     },
+     {
+      "kind": "condition",
+      "field": "replied",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "kind": "create_task",
+      "title": "call"
+     }
+    ]
+   },
+   {
+    "id": "deal_handover",
+    "trigger": "deal_won",
+    "steps": [
+     {
+      "kind": "create_task",
+      "title": "handover"
+     },
+     {
+      "kind": "wait",
+      "days": 14
+     },
+     {
+      "kind": "create_task",
+      "title": "check"
+     }
+    ]
+   },
+   {
+    "id": "deal_large",
+    "trigger": "deal_won",
+    "steps": [
+     {
+      "kind": "condition",
+      "field": "amount_minor",
+      "op": "gte",
+      "value": 5000000
+     },
+     {
+      "kind": "notify_owner",
+      "text": "deal"
+     },
+     {
+      "kind": "create_task",
+      "title": "review"
+     }
+    ]
+   },
+   {
+    "id": "reminders",
+    "trigger": "invoice_overdue",
+    "steps": [
+     {
+      "kind": "for_each",
+      "query": "overdue"
+     },
+     {
+      "kind": "send_message",
+      "template": "reminder"
+     }
+    ]
+   },
+   {
+    "id": "overdue_call",
+    "trigger": "invoice_overdue",
+    "steps": [
+     {
+      "kind": "condition",
+      "field": "days_overdue",
+      "op": "gte",
+      "value": 14
+     },
+     {
+      "kind": "create_task",
+      "title": "call"
+     }
+    ]
+   },
+   {
+    "id": "overdue_ask",
+    "trigger": "invoice_overdue",
+    "steps": [
+     {
+      "kind": "condition",
+      "field": "days_overdue",
+      "op": "gte",
+      "value": 60
+     },
+     {
+      "kind": "notify_owner",
+      "text": "debt"
+     },
+     {
+      "kind": "ask",
+      "to": [
+       "manager",
+       "owner"
+      ],
+      "minutes": 240
+     },
+     {
+      "kind": "create_task",
+      "title": "call"
+     }
+    ]
+   },
+   {
+    "id": "stock_tell",
+    "trigger": "stock_low",
+    "steps": [
+     {
+      "kind": "notify_owner",
+      "text": "low"
+     }
+    ]
+   },
+   {
+    "id": "stock_ask",
+    "trigger": "stock_low",
+    "steps": [
+     {
+      "kind": "ask",
+      "to": [
+       "manager",
+       "owner"
+      ],
+      "minutes": 240
+     },
+     {
+      "kind": "create_task",
+      "title": "order"
+     },
+     {
+      "kind": "wait",
+      "days": 3
+     },
+     {
+      "kind": "create_task",
+      "title": "check"
+     }
+    ]
+   },
+   {
+    "id": "case_answer",
+    "trigger": "case_opened",
+    "steps": [
+     {
+      "kind": "create_task",
+      "title": "answer"
+     },
+     {
+      "kind": "wait",
+      "days": 2
+     },
+     {
+      "kind": "create_task",
+      "title": "check"
+     }
+    ]
+   },
+   {
+    "id": "cash_daily",
+    "trigger": "schedule",
+    "on": {
+     "every": "day",
+     "at": 480
+    },
+    "steps": [
+     {
+      "kind": "notify_owner",
+      "text": "cash"
+     }
+    ]
+   },
+   {
+    "id": "overdue_weekly",
+    "trigger": "schedule",
+    "on": {
+     "every": "week",
+     "day": 1,
+     "at": 540
+    },
+    "steps": [
+     {
+      "kind": "for_each",
+      "query": "overdue"
+     },
+     {
+      "kind": "create_task",
+      "title": "call"
+     }
+    ]
+   },
+   {
+    "id": "month_review",
+    "trigger": "schedule",
+    "on": {
+     "every": "month",
+     "day": 1,
+     "at": 540
+    },
+    "steps": [
+     {
+      "kind": "create_task",
+      "title": "review"
+     },
+     {
+      "kind": "notify_owner",
+      "text": "cash"
+     }
+    ]
+   }
+  ]
  }
 }
