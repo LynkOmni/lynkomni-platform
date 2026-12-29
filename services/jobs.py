@@ -147,6 +147,29 @@ class JobsCloud:
         """For the message about an application, inside the cloud only."""
         e = s._engine(m, _now(now)); a = e and e.app(app); return a and a["person"]
 
+    # ---- a basic phone (core/channels.py jobs_page and jobs_step): what the menu shows, and what the person chose there
+    def phone(s, person, name, say, money, day, now=None, country=None):
+        """(ctx for the menu without its pin_ok, refs for phone_did). say(key, **values), money(minor, currency) and day(date or seconds) write in the
+        person's own words. A job that asks for written answers or is in another country cannot be answered with number keys: the menu says where."""
+        t = _now(now); mine = s.mine(person, t); sent = {x["job"] for x in mine if x["end"] != "withdrawn"}; jobs = s.open_jobs(country=country, limit=20, now=t); at = {}
+        def pay(p): return say("ch_j_x_none") if p["per"] == "none" else say(f"ch_j_x_{p['per']}", pay=money(p["min"], p["currency"]) if p["min"] == p["max"] else f"{money(p['min'], p['currency'])} – {money(p['max'], p['currency'])}")
+        def asks(j):
+            m, _, i = j["ref"].partition("/"); e = at.setdefault(m, s._engine(m, t)); return e.job(i)["asks"]
+        out = [{"what": j["title"], "org": j["org"], "pay": pay(j["pay"]), "place": j["town"] or say("ch_j_x_home"), "last": day(j["last"]), "asks": [{k: q[k] for k in ("kind", "text", "choices") if k in q} for q in asks(j)], "web": bool(j["abroad"]) or any(q["kind"] == "text" for q in asks(j)), "sent": j["ref"] in sent} for j in jobs]
+        rows = []
+        for x in mine:
+            meet = next((y for y in x["interviews"] if y["picked"] is None and y["times"]), None); o = next((y for y in x["offers"] if y["state"] == "approved"), None); step = x["end"] or x["stage"]
+            rows.append({"what": x["title"], "step": say(f"ch_j_x_{step}"), "note": say("ch_j_x_by", day=day(x["due"])) if not x["end"] and x["stage"] in ("sent", "seen") else "", "times": [day(y["from"]) for y in meet["times"]] if meet else [], "offer": f"{money(o['amount'], pay_of(s, x, t)['currency'])}, {day(o['start'])}" if o else ""})
+            m = x["ref"].partition("/")[0]; x["_do"] = {"meet": meet and f"{m}/{meet['id']}", "slots": [y["i"] for y in meet["times"]] if meet else [], "offer": o and f"{m}/{o['id']}"}
+        return {"name": name, "jobs": out, "mine": rows}, {"jobs": [j["ref"] for j in jobs], "asks": [[q["id"] for q in asks(j)] for j in jobs], "mine": [x["_do"] for x in mine]}
+
+    def phone_did(s, person, name, refs, did, now=None):
+        if "apply" in did:
+            i, said = did["apply"]; return s.apply(person, refs["jobs"][i], {"name": name, "skills": [], "proved": [], "langs": [], "note": ""}, dict(zip(refs["asks"][i], said)), now=now, way="phone")
+        if "pick" in did:
+            i, k = did["pick"]; r = refs["mine"][i]; return s.mine_do(person, r["meet"], "pick", r["slots"][k], now=now) if r["meet"] else J.no("gone")
+        i, ok = did["answer"]; r = refs["mine"][i]; return s.mine_do(person, r["offer"], "answer_offer", ok, now=now) if r["offer"] else J.no("nothing_waiting")
+
     # ---- plumbing
     def _do(s, m, step, args, now):
         t, told = _now(now), []; e = s._engine(m, t, told)
@@ -171,6 +194,8 @@ class JobsCloud:
         return []
 
 
+def pay_of(s, x, t):
+    m, _, i = x["job"].partition("/"); return s._engine(m, t).job(i)["pay"]
 def _now(n): return time.time() if n is None else n
 def _who(person): return lookup_digest(f"lynkjobs|{person}")
 

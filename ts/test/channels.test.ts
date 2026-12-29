@@ -128,6 +128,10 @@ test("a seller's requests from layouts run the reference's sessions step by step
   for (const steps of B.sessions) { let st = hpStart(); assert.deepEqual(hpPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = hpStep(st, x.input, ctx); st = next; assert.deepEqual([hpPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
 });
 
+test("LynkJobs on a basic phone runs the reference's sessions step by step", async () => {
+  const { jpStart, jpPage, jpStep } = await import("../src/jobsphone.js"), B = V.jobs, ctx = { ...B.ctx, pin_ok: (t: string) => t === B.pin }, none = { name: "A", jobs: [], mine: [] }; (["home", "jobs", "mine"] as const).forEach((screen, i) => assert.deepEqual(jpPage({ ...jpStart(), screen }, none), B.empty[i]));
+  for (const steps of B.sessions) { let st = jpStart(); assert.deepEqual(jpPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = jpStep(st, x.input, ctx); st = next; assert.deepEqual([jpPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
+});
 test("help by number on a basic phone: the same pages as the Python reference, and a problem is heard first", () => {
   const ctx = { ...V.faq_ctx, pinOk: (t: string) => t === V.pin };
   for (const steps of V.faq_sessions) { let s: ChState = start(); assert.deepEqual(page(s, V.faq_ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = step(s, w.input, ctx); s = n; assert.deepEqual(page(s, V.faq_ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }

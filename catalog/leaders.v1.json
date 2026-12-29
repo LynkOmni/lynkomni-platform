@@ -6554,15 +6554,15 @@
      "id": "assistant",
      "leader": "Drafts ads, summarises applications and schedules interviews",
      "lynkomni": "LynkAssist drafts and summarises with its sources; never ranks, refuses or hires",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "ts/src/jobsassist.ts jaDraft"
     },
     {
      "id": "basic_phone",
      "leader": "Mobile apps only",
      "lynkomni": "Job alerts and simple applications by menu, text and voice",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "core/channels.py jobs_page"
     },
     {
      "id": "teams_connect",

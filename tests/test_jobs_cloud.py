@@ -87,6 +87,22 @@ class Cloud(unittest.TestCase):
         self.assertEqual(self.act("rui", "second_look", a, False, "x")["why"], "own_work"); self.assertTrue(self.act("bo", "second_look", a, False, "We read it again")["ok"]); self.assertIsNone(self.j.mine("amina", T0)[0]["end"])
         self.j.removed(self.m, i, "safety-1", T0); self.assertEqual({x["end"] for w in ("amina", "ben") for x in self.j.mine(w, T0)}, {"job_ended"}); self.assertEqual(len(self.told("application_update", "ben")), 1); self.assertTrue(b)
 
+    def test_a_person_with_a_basic_phone_applies_picks_a_time_and_says_yes(self):
+        from core import channels as C
+        i = self.opened(criteria=["Baking test"]); self.opened(asks=[{"id": "why", "kind": "text", "text": "Why?"}]); t = [T0]
+        def call(*keys):
+            ctx, refs = self.j.phone("amina", "Amina K.", lambda k, **v: k + "".join(f" {x}" for x in v.values()), lambda n, c: f"{n} {c}", str, now=t[0]); ctx["pin_ok"] = lambda x: x == "1234"; st, did = C.jobs_start(), None
+            for x in keys:
+                st, _, a = C.jobs_step(st, x, ctx); did = a or did
+            return C.jobs_page(st, ctx), did and self.j.phone_did("amina", "Amina K.", refs, did, now=t[0])
+        jobs = [x["what"] + ("*" if x["web"] else "") for x in self.j.phone("amina", "A", lambda k, **v: k, lambda n, c: "", str, now=T0)[0]["jobs"]]; self.assertEqual(sorted(jobs), ["Baker", "Baker*"]); n = str(jobs.index("Baker") + 1)
+        page, r = call("1", n, "1", "1", "1234"); self.assertEqual(page[0][0], "ch_j_told"); self.assertTrue(r["ok"]); a = self.j.mine("amina", T0)[0]; self.assertEqual((a["answers"], a["stage"]), ({"early": "yes"}, "sent"))
+        self.assertEqual(self.j.figures(self.m, "bo", i, T0)["all"], 1); self.assertEqual(call("1", n)[0][1][0], "ch_j_sent_before"); app = a["ref"].split("/")[1]
+        for s in ("shortlisted", "interview"): self.act("rui", "move", app, s)
+        self.act("rui", "meet", app, ["eve"], [{"from": int(T0 + DAY), "to": int(T0 + DAY + 1800)}, {"from": int(T0 + 2 * DAY), "to": int(T0 + 2 * DAY + 1800)}]); self.assertTrue(call("2", "1", "2")[1]["ok"]); self.assertEqual(self.j.mine("amina", T0)[0]["interviews"][0]["picked"]["from"], int(T0 + 2 * DAY))
+        t[0] = T0 + 3 * DAY; self.act("eve", "mark", app, [5], t=t[0]); self.act("rui", "move", app, "offer", t=t[0]); o = self.act("rui", "offer", app, 42000, "2027-02-10", t=t[0])["id"]; self.act("bo", "approve_offer", o, t=t[0])
+        self.assertEqual(call("2", "1")[0][1], ("ch_j_offer", {"offer": "42000 USD, 2027-02-10"})); self.assertIsNone(call("2", "1", "1", "9999")[1]); self.assertTrue(call("2", "1", "1", "1234")[1]["ok"]); self.assertEqual(self.j.mine("amina", t[0])[0]["stage"], "hired")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -880,6 +880,90 @@ def hire_step(state, text, ctx):
     return s, True, None
 
 
+# ---- LynkJobs on a basic phone (build section 8B): open jobs, a simple application, and what the person already sent. Free, always. Answers are menu
+# numbers; a job that asks for written answers says where to give them. Applying and answering an offer need the PIN, and the cloud writes what happened.
+JOBS_PAGE = 4
+
+
+def jobs_start():
+    return {"screen": "home", "i": -1, "q": 0, "off": 0, "said": [], "yes": False, "from": ""}
+
+
+def _jobs_ends():
+    return [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+
+
+def jobs_page(state, ctx):
+    """ctx, already written for the person: name; jobs [{what, org, pay, place, last, asks [{kind yes_no|choice|number, text, choices}], web, sent}];
+    mine [{what, step, note, times [text], offer}]; pin_ok(text)."""
+    s = state; at, back = s["screen"], _jobs_ends()
+    if at == "home":
+        return [("ch_j_home", {}), ("ch_j_open", {"n": 1, "count": len(ctx["jobs"])}), ("ch_j_mine", {"n": 2, "count": len(ctx["mine"])}), ("ch_end", {"n": 0})]
+    if at in ("jobs", "mine"):
+        l = ctx[at]; shown = l[s["off"]:s["off"] + JOBS_PAGE]
+        if not l:
+            return [("ch_j_none" if at == "jobs" else "ch_j_none_mine", {})] + back
+        return [("ch_j_one", {"n": i + 1, "what": x["what"], "more": x["pay"] if at == "jobs" else x["step"]}) for i, x in enumerate(shown)] + ([("ch_more", {"n": MORE})] if s["off"] + JOBS_PAGE < len(l) else []) + back
+    if at == "job":
+        x = ctx["jobs"][s["i"]]
+        return [("ch_j_job", {k: x[k] for k in ("what", "org", "pay", "place", "last")})] + ([("ch_j_sent_before", {})] if x["sent"] else [("ch_j_web", {})] if x["web"] else [("ch_j_apply", {"n": 1})]) + back
+    if at == "ask":
+        q = ctx["jobs"][s["i"]]["asks"][s["q"]]
+        return [("ch_say", {"text": q["text"]})] + ([("ch_j_yes", {"n": 1}), ("ch_j_no", {"n": 2})] if q["kind"] == "yes_no" else [("ch_s_choice", {"n": i + 1, "name": c}) for i, c in enumerate(q["choices"])] if q["kind"] == "choice" else [("ch_j_number", {})]) + ([] if q["kind"] == "number" else back)
+    if at == "pin":
+        return [("ch_j_goes" if s["from"] == "job" else "ch_j_say_yes" if s["yes"] else "ch_j_say_no", {"name": ctx["name"]}), ("ch_j_pin", {})] + back
+    if at == "one":
+        x = ctx["mine"][s["i"]]
+        return ([("ch_j_step", {"what": x["what"], "step": x["step"]})] + ([("ch_say", {"text": x["note"]})] if x["note"] else [])
+                + ([("ch_j_pick", {})] + [("ch_s_choice", {"n": i + 1, "name": c}) for i, c in enumerate(x["times"][:JOBS_PAGE])] if x["times"] else [])
+                + ([("ch_j_offer", {"offer": x["offer"]}), ("ch_j_yes", {"n": 1}), ("ch_j_no", {"n": 2})] if x["offer"] else []) + back)
+    if at == "told":
+        return [("ch_j_told", {}), ("ch_end", {"n": 0})]
+    return [("ch_bye", {})]
+
+
+def jobs_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None): {"apply": [which job, answers]}, {"pick": [which, which time]} or {"answer": [which, yes]}."""
+    s, t = dict(state, said=list(state["said"])), (text or "").strip(); at = s["screen"]; n = int(t) if t.isdigit() and t.isascii() and len(t) <= 9 else -1
+    def to(screen, **more): s.update(screen=screen, **more); return s, False, None
+    if at in ("told", "bye"):
+        s["screen"] = "bye"; return s, True, None
+    typing = at == "ask" and ctx["jobs"][s["i"]]["asks"][s["q"]]["kind"] == "number"
+    if t == MAIN_MENU and not typing: return jobs_start(), False, None
+    if at == "home":
+        if n == 0: s["screen"] = "bye"; return s, True, None
+        return to("jobs" if n == 1 else "mine", off=0) if n in (1, 2) else (s, False, None)
+    if at in ("jobs", "mine"):
+        l = ctx[at]
+        if n == 0: return to(at, off=s["off"] - JOBS_PAGE) if s["off"] else to("home")
+        if t == MORE and s["off"] + JOBS_PAGE < len(l): return to(at, off=s["off"] + JOBS_PAGE)
+        if 1 <= n <= min(JOBS_PAGE, len(l) - s["off"]): return to("job" if at == "jobs" else "one", i=s["off"] + n - 1)
+        return s, False, None
+    if at == "job":
+        x = ctx["jobs"][s["i"]]
+        if n == 0: return to("jobs")
+        if n == 1 and not x["sent"] and not x["web"]: return to("ask" if x["asks"] else "pin", q=0, said=[], **{"from": "job"})
+        return s, False, None
+    if at == "ask":
+        asks = ctx["jobs"][s["i"]]["asks"]; q = asks[s["q"]]
+        if n == 0 and not typing: return to("ask", q=s["q"] - 1, said=s["said"][:-1]) if s["q"] else to("job")
+        got = {1: "yes", 2: "no"}.get(n) if q["kind"] == "yes_no" else q["choices"][n - 1] if q["kind"] == "choice" and 1 <= n <= len(q["choices"]) else str(n) if q["kind"] == "number" and n >= 0 else None
+        if got is None: return s, False, None
+        s["said"].append(got); return to("ask", q=s["q"] + 1) if s["q"] + 1 < len(asks) else to("pin", **{"from": "job"})
+    if at == "one":
+        x = ctx["mine"][s["i"]]
+        if n == 0: return to("mine")
+        if x["times"]:
+            if 1 <= n <= min(JOBS_PAGE, len(x["times"])): s["screen"] = "told"; return s, False, {"pick": [s["i"], n - 1]}
+            return s, False, None
+        return to("pin", yes=n == 1, **{"from": "one"}) if x["offer"] and n in (1, 2) else (s, False, None)
+    if at == "pin":
+        if n == 0 and t == "0": return to("one") if s["from"] == "one" else to("job")
+        if not ctx["pin_ok"](t): return s, False, None
+        s["screen"] = "told"; return s, False, {"answer": [s["i"], s["yes"]]} if s["from"] == "one" else {"apply": [s["i"], s["said"]]}
+    return s, True, None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

@@ -37,6 +37,8 @@ import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
 import { sampleRate } from "../../../ts/src/samplefx.js";
 import { hpPage, hpStart, hpStep } from "../../../ts/src/hirephone.js";
 import type { HpCtx, HpState } from "../../../ts/src/hirephone.js";
+import { jpPage, jpStart, jpStep } from "../../../ts/src/jobsphone.js";
+import type { JpCtx, JpPhone } from "../../../ts/src/jobsphone.js";
 import { spPage, spStart, spStep } from "../../../ts/src/seatphone.js";
 import type { SpCtx, SpState } from "../../../ts/src/seatphone.js";
 import type { ChPCtx, ChPState, ChQAction, ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../../../ts/src/channels.js";
@@ -67,7 +69,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "jobs" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -139,6 +141,14 @@ const cyCtx = { find: (x: string) => cyTyped(x, Math.floor(Date.now() / 1000), (
 const HP = { st: hpStart() as HpState, done: new Set<number>() };
 const hpCtx = (): HpCtx => { const u = PRODUCTS[0]!.price, day = (n: number): string => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short" }).format(Date.now() + n * 86_400_000), ask = (what: string, n: number, area: string, people: number, k: number, bp: number) => { const p = u * k, s = Math.round((p * bp) / 10000); return { what, day: day(n), area, people, price: C.money(p), share: C.money(s), gets: C.money(p - s) }; };
   return { requests: [ask(t("ch_h_eg_1"), 24, "Lakeside", 200, 40, 600), ask(t("ch_h_eg_2"), 38, "Old Town", 40, 10, 800)].filter((_, i) => !HP.done.has(i)), pin_ok: (x) => x === PIN }; };
+/** LynkJobs by basic phone (core/channels.py jobs menu, services/jobs.py phone): sample jobs. What the person sent joins their list; the cloud writes what happens to it. */
+const JBP = { st: jpStart() as JpPhone, sent: new Set<number>(), offer: true };
+const jbpCtx = (): JpCtx => {
+  const u = PRODUCTS[0]!.price, day = (n: number): string => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short" }).format(Date.now() + n * 86_400_000), pay = (a: number, b: number): string => t("ch_j_x_month", { pay: `${C.money(u * a)} – ${C.money(u * b)}` });
+  const jobs = [["Baker", 60, 80, 21], ["Shop assistant", 45, 55, 14], ["Van driver", 70, 90, 9]] as const, asks = [{ kind: "yes_no" as const, text: "Can you start at four in the morning?" }, { kind: "number" as const, text: "How many years have you baked?" }];
+  return { name: "Amina K.", pin_ok: (x) => x === PIN, jobs: jobs.map(([what, a, b, d], i) => ({ what, org: "Umber Bakery", pay: pay(a, b), place: "Riverside", last: day(d), asks: i === 0 ? asks : [], web: i === 2, sent: JBP.sent.has(i) })),
+    mine: [...(JBP.offer ? [{ what: "Kitchen helper", step: t("ch_j_x_offer"), note: "", times: [], offer: pay(50, 50) }] : []), ...[...JBP.sent].map((i) => ({ what: jobs[i]![0], step: t("ch_j_x_sent"), note: t("ch_j_x_by", { day: day(7) }), times: [], offer: "" }))] };
+};
 /** LynkLayout by basic phone (SEAT; core/channels.py seats menu): a sample concert. The cloud offers free places together from its layout (services/layouts.py offers). */
 const SP = { st: spStart() as SpState }, SP_FREE = ["A1, A2, A3", "A6, A7", "B2, B3, B4, B5"];
 const spCtx = (): SpCtx => { const p = PRODUCTS[0]!.price * 3; return { name: t("ch_b_sample"), sections: [[t("ch_b_sec_1"), C.money(p), 9], [t("ch_b_sec_2"), C.money(p / 3), 0]],
@@ -148,7 +158,7 @@ const AFH = { st: afStart() as AfState, tries: 0, ads: [] as { id: string; name:
 const afCtx = (): AfCtx => ({ names: { new: t("adp_new"), mine: t("adp_title"), stop: t("adp_o_stop") }, items: PRODUCTS.map((x): [string, string] => [x.name, t(x.name)]), ads: AFH.ads.map((x): [string, string] => [x.id, x.name]), money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(cents / 100),
   one: (id) => { const x = AFH.ads.find((y) => y.id === id)!; return { spent: x.spent, most: x.most, state: x.on ? "on" : "off" }; }, left: Math.max(0, 5 - AFH.tries), pin: (typed) => { if (typed === ACCT_PIN) { AFH.tries = 0; return "ok"; } return ++AFH.tries >= 5 ? "locked" : "wrong"; } });
 /** What this phone can do, in one list: eight on a page, and 9 is More (the same key as on every menu of a basic phone). */
-const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"]] as const;
+const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"], ["jobs", "ch_j_dial"]] as const;
 const MODE_PAGE = 8, modePage = (): number => Math.floor(S.sel / MODE_PAGE), modeMore = (): void => { const next = (modePage() + 1) * MODE_PAGE; S.sel = next < MODES.length ? next : 0; };
 /** Pay a provider by basic phone (blueprint 85; core/channels.py provider menu, services/essential_phone.py): sample providers whose names
  *  say so; "*" types the sample number. The payment partner's request comes to the phone, and the code is read under My purchases. */
@@ -231,6 +241,7 @@ function channelBody(): string {
   if (PH.mode === "rates") return `${head}<pre class="bussd" role="status">${esc(chRender(xqPage(XQ.st, xqCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong><bdi dir="ltr">${esc(PH.input)}</bdi></strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "check") return `${head}<pre class="bussd" role="status">${esc(chRender(cyPage(CY.st, cyCtx), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "hire") return `${head}<pre class="bussd" role="status">${esc(chRender(hpPage(HP.st, hpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(HP.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "jobs") return `${head}<pre class="bussd" role="status">${esc(chRender(jpPage(JBP.st, jbpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(JBP.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "seats") return `${head}<pre class="bussd" role="status">${esc(chRender(spPage(SP.st, spCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "ads") return `${head}<pre class="bussd" role="status">${esc(chRender(afPage(AFH.st, afCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(AFH.st.screen === "sure" || AFH.st.screen === "wrong" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "provider") { const hint = VP.st.screen === "detail" ? VP_TRY[VP.st.service ?? ""] : undefined; return `${head}<pre class="bussd" role="status">${esc(chRender(pvPage(VP.st, vpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${hint ? `<p class="bnote">${esc(t("bp_star_hint", { name: hint }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`; }
@@ -257,7 +268,7 @@ function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); JBP.st = jpStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
     if (n && n[1] === "9") modeMore(); else if (n && /^[1-8]$/.test(n[1]!)) pickMode(modePage() * MODE_PAGE + Number(n[1]) - 1);
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
     else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(MODES.length - 1, S.sel + 1);
@@ -360,6 +371,10 @@ function channelAct(a: string): void {
   }
   if (PH.mode === "hire") {
     if (n) PH.input = (PH.input + n[1]).slice(0, 6); else if (a === "call" || a === "soft:left") { const [st, ends, act] = hpStep(HP.st, PH.input, hpCtx()); PH.input = ""; HP.st = st; PH.ended = ends; void act; }
+    draw(); return;
+  }
+  if (PH.mode === "jobs") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 9); else if (a === "call" || a === "soft:left") { const [st, ends, act] = jpStep(JBP.st, PH.input, jbpCtx()); PH.input = ""; JBP.st = st; PH.ended = ends; if (act && "apply" in act) JBP.sent.add(act.apply[0]); else if (act && "answer" in act) JBP.offer = false; }
     draw(); return;
   }
   if (PH.mode === "seats") {
