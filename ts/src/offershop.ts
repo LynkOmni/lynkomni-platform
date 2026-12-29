@@ -43,7 +43,7 @@ export class LiveOffers {
   add(x: OfNew): OfItem {
     const B = this.B, by = this.by, w = OFFERS.ways[x.svc], place = B.addPlace(x.by, x.zone, by).id!, open = x.open ?? [0, 1440], hours = Array.from({ length: 7 }, (_, d) => (!x.days || x.days.includes(d) ? [[...open] as [number, number]] : [])), unitIds: Record<string, string> = {}, service: Record<string, string> = {}; for (const u of x.units ?? []) unitIds[u.name] = B.addUnit({ place, name: u.name, kind: x.svc === "table" ? "table" : x.svc === "appointment" ? "person" : x.svc === "ride" ? "vehicle" : "space", fits: u.fits, hours, by }).id!;
     const base = { place, name: x.name, currency: x.currency, rule: x.free_h, late_bp: 5_000, no_show_bp: 10_000, groups: x.groups ?? {}, long_hold_s: 7_200, cash: x.there, by, seasons: x.quiet ? [{ from: "2020-01-01", to: "2099-12-31", days: null, minutes: [x.quiet.from, x.quiet.to] as [number, number], bp: x.quiet.bp }] : [] }, put = (key: string, more: Partial<Parameters<LiveBooking["addService"]>[0]> & Pick<Parameters<LiveBooking["addService"]>[0], "way" | "kind" | "price">): void => { const s = B.addService({ ...base, ...more }); if (!s.ok) throw new Error(`${x.id}: ${s.why}`); service[key] = s.id!; };
-    if (w === "session") put("", { way: x.row ? "seats" : x.svc === "class" ? "class" : "tickets", kind: x.svc === "class" || x.svc === "event" || x.svc === "cinema" ? x.svc : "tour", price: x.options[0]!.price, minutes: x.options[0]!.minutes });
+    if (w === "session") put("", { way: x.row ? "seats" : x.svc === "class" ? "class" : "tickets", kind: x.svc === "class" || x.svc === "event" || x.svc === "cinema" ? x.svc : "tour", price: this.least(x), minutes: x.options[0]!.minutes });
     else for (const o of x.options) for (const area of ["", ...new Set((x.units ?? []).flatMap((u) => (u.area ? [u.area] : [])))]) put(`${o.id}|${area}`, { way: w === "table" ? "table" : w === "time" ? "time" : "thing", kind: w === "table" ? "table" : w === "time" ? "appointment" : "space", per: w === "table" ? "guest" : w === "hours" ? "hour" : "booking", price: o.price, minutes: o.minutes, step: x.step ?? 30, needs: [(x.units ?? []).filter((u) => (!area || u.area === area) && (w !== "table" || o.most === undefined || u.fits <= o.most)).map((u) => unitIds[u.name]!)] });
     const item: OfItem = { ...x, place, service, unitIds }; this.items.push(item); return item;
   }
@@ -53,12 +53,16 @@ export class LiveOffers {
   option(x: OfItem, a: Pick<OfAsk, "option">): OfOption { return x.options.find((o) => o.id === a.option) ?? x.options[0]!; }
   /** A session is opened when somebody looks at its day; it is the same one for everybody. */
   private session(x: OfItem, day: string, minute: number): string | null { const key = `${x.id}|${day}|${minute}`, had = this.sess.get(key); if (had) return had; if ((x.on && !x.on.includes(day)) || (x.days && !x.days.includes(new Date(`${day}T00:00:00Z`).getUTCDay()))) return null; const s = this.B.addSession({ service: x.service[""]!, from: bkAt(day, minute, x.zone), minutes: Math.max(...x.options.map((o) => o.minutes)), ...(x.row ? { seats: this.hall(x).map((q) => q.seat) } : { room: x.room ?? 10 }), by: this.by }); if (!s.ok) return null; this.sess.set(key, s.id!); return s.id!; }
+  /** Seen by somebody who changes this booking: their own seats count as free. */
+  own<T>(ref: string, f: () => T): T { this.but = ref; try { return f(); } finally { this.but = ""; } }
+  /** What the engine charges for a place; a dearer part of a hall or a dearer option comes on top. */
+  private least(x: OfNew): number { return x.row ? Math.min(...x.options.map((o) => o.price)) : x.options[0]!.price; }
   /** Every seat of a hall by its name, with the part it is in; the names are those of the picture (ts/src/placeplan.ts ppHall). */
   hall(x: OfItem): { seat: string; option: OfOption }[] { let r = 0; return x.row ? x.options.flatMap((o) => Array.from({ length: o.rows ?? 1 }, () => String.fromCharCode(65 + r++)).flatMap((l) => Array.from({ length: x.row! }, (_, i) => ({ seat: `${l}${i + 1}`, option: o })))) : []; }
   /** The booking that is being changed: its own seats count as free. */ private but = "";
-  /** The chosen seats that are still free, filled up with the first places beside each other. */
+  /** The chosen seats that are still free, filled up with places beside each other in the cheapest part, so that nothing dearer is chosen for anybody. */
   seats(x: OfItem, a: OfAsk): string[] {
-    const s = x.row ? this.session(x, a.day, a.time) : null, n = this.people(a); if (!s) return []; const free = this.B.left(s, this.but).seats, set = new Set(free), own = (a.seats ?? []).filter((q) => set.has(q)).slice(0, n); if (own.length === n) return own;
+    const s = x.row ? this.session(x, a.day, a.time) : null, n = this.people(a); if (!s) return []; const cost = new Map(this.hall(x).map((q) => [q.seat, q.option.price])), free = [...this.B.left(s, this.but).seats].sort((p, q) => cost.get(p)! - cost.get(q)!), set = new Set(free), own = (a.seats ?? []).filter((q) => set.has(q)).slice(0, n); if (own.length === n) return own;
     if (!own.length) for (const q of free) { const l = q[0]!, i = Number(q.slice(1)), run = Array.from({ length: n }, (_, k) => `${l}${i + k}`); if (run.every((y) => set.has(y))) return run; } return [...own, ...free.filter((q) => !own.includes(q))].slice(0, n);
   }
   private groups(x: OfItem, a: OfAsk): Partial<Record<BkGroup, number>> { return Object.fromEntries(Object.entries(a.groups).filter(([g, n]) => n && x.groups?.[g as BkGroup] !== undefined)) as Partial<Record<BkGroup, number>>; }
@@ -70,7 +74,7 @@ export class LiveOffers {
   }
   private more(x: OfItem, a: OfAsk): number { return this.way(x) === "session" ? this.option(x, a).price - x.options[0]!.price : 0; }
   private base(x: OfItem, a: OfAsk, q: BkQuote): SoLine[] {
-    if (x.row) { const at = new Map(this.hall(x).map((y) => [y.seat, y.option])), by = new Map<string, number>(); for (const y of this.seats(x, a)) { const o = at.get(y)!; by.set(o.id, (by.get(o.id) ?? 0) + 1); } return [...q.lines.map((l): SoLine => ({ what: "base", tag: l.what === "guest" ? `g:${l.tag}` : l.tag, n: l.n, amount: l.amount })), ...[...by].flatMap(([id, n]): SoLine[] => { const more = x.options.find((o) => o.id === id)!.price - x.options[0]!.price; return more ? [{ what: "base", tag: `opt:${id}`, n, amount: more * n }] : []; })]; }
+    if (x.row) { const at = new Map(this.hall(x).map((y) => [y.seat, y.option])), by = new Map<string, number>(); for (const y of this.seats(x, a)) { const o = at.get(y)!; by.set(o.id, (by.get(o.id) ?? 0) + 1); } return [...q.lines.map((l): SoLine => ({ what: "base", tag: l.what === "guest" ? `g:${l.tag}` : l.tag, n: l.n, amount: l.amount })), ...[...by].flatMap(([id, n]): SoLine[] => { const more = x.options.find((o) => o.id === id)!.price - this.least(x); return more ? [{ what: "base", tag: `opt:${id}`, n, amount: more * n }] : []; })]; }
     const more = this.more(x, a), n = this.people(a); return [...q.lines.map((l): SoLine => ({ what: "base", tag: l.what === "guest" ? `g:${l.tag}` : l.tag, n: l.n, amount: l.amount })), ...(more ? [{ what: "base" as const, tag: `opt:${this.option(x, a).id}`, n, amount: more * n }] : [])];
   }
   /** The price of one time with this option, or why it cannot be had. */
