@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-third-${{ github.ref }}", cancel-in-progress: tru
 jobs:
   third:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {set: [seventeenth-1of2, seventeenth-2of2, sixteenth-1of2, sixteenth-2of2]}}
+    strategy: {fail-fast: false, matrix: {model: [gpt-oss-20b, qwen3.5-9b], set: [seventeenth-1of2, seventeenth-2of2]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env: {MODEL_DIR: /tmp/lynkrian}
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - name: fetch the model (licence checked, version written down)
-        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py gpt-oss-20b "$MODEL_DIR" && break; sleep $((RANDOM % 60 + i * 60)); done; test -f "$MODEL_DIR/model.gguf"
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py ${{ matrix.model }} "$MODEL_DIR" && break; sleep $((RANDOM % 60 + i * 60)); done; test -f "$MODEL_DIR/model.gguf"
       - name: the open source program that runs it (llama.cpp, MIT)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -38,10 +38,10 @@ jobs:
           curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Reply with one JSON object: {\"sum\": \"2 + 3\"}"}],"max_tokens":400,"chat_template_kwargs":{"reasoning_effort":"low"}}' | head -c 1500
           free -g
       - name: the hard questions
-        run: python -c "import sys; sys.path.insert(0, 'tools/assist'); import crux_try; crux_try.main('8080', 'gpt-oss-20b', 'crux-report.json', '${{ matrix.set }}', None, 'low')"
+        run: python -c "import sys; sys.path.insert(0, 'tools/assist'); import crux_try; crux_try.main('8080', '${{ matrix.model }}', 'crux-report.json', '${{ matrix.set }}', None, *(('low', 0) if '${{ matrix.model }}' == 'gpt-oss-20b' else (None, 500)))"
       - if: always()
         run: tail -n 5 /tmp/llama.log || true; free -g
       - name: upload the report
         if: always()
         uses: actions/upload-artifact@v7
-        with: {name: "third-report-${{ matrix.set }}", path: crux-report.json, if-no-files-found: warn}
+        with: {name: "third-report-${{ matrix.model }}-${{ matrix.set }}", path: crux-report.json, if-no-files-found: warn}

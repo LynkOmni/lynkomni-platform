@@ -24,12 +24,13 @@ class Pair:
 class LocalModel:
     retention = "zero"
 
-    def __init__(self, port=8080, max_tokens=1200, timeout=900, think=False, program=None, effort=None):
+    def __init__(self, port=8080, max_tokens=1200, timeout=900, think=False, program=None, brief=0, effort=None):
         if not isinstance(port, int) or not 1024 <= port <= 65535:
             raise ValueError("not a port of this computer")
         self.port, self.program = port, program
         self.max_tokens, self.timeout, self.think = max_tokens, timeout, think     # think: the model's own long thinking, only for a strong server
-        self.effort = effort                                                       # a model that always thinks first ("low"): its thinking is never read, only its answer
+        self.brief = brief                                                         # at most so many tokens of the model's own thinking before it works something out; 0: none
+        self.effort = effort                                                       # for a model that always thinks first ("low", "medium"). Its thinking is never read, only its answer
         self.tokens = {"in": 0, "out": 0}
         self.open = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # never through a proxy
 
@@ -40,7 +41,10 @@ class LocalModel:
                 "chat_template_kwargs": {"enable_thinking": self.think and bool(prompt.get("careful"))}}
         if self.effort:
             body["chat_template_kwargs"], body["max_tokens"] = {"reasoning_effort": self.effort}, body["max_tokens"] * 3
-        elif not prompt.get("careful"):                                         # a careful try writes its notes first, then gives its object
+        elif self.brief and prompt["kind"] not in ("plan", "read"):
+            body["chat_template_kwargs"], body["max_tokens"] = {"enable_thinking": True}, body["max_tokens"] + self.brief
+            body.update(reasoning_budget_tokens=self.brief, reasoning_budget_message="\nThat is enough. I give the answer in the form asked for.\n")
+        elif not prompt.get("careful"):                                       # a careful try writes its notes first, then gives its object
             body["response_format"] = {"type": "json_object"}
         req = request(self, body)
         try:
