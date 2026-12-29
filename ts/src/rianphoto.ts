@@ -78,11 +78,12 @@ export function rpRead(first: readonly RpWord[], second: readonly RpWord[]): RpR
   const a = rpGlue(first), b = rpGlue(second), rows: RpPiece[][] = []; let line: string | null = null;
   for (const w of a) {
     if (w.line !== line) { rows.push([]); line = w.line; }
-    const figure = rpHasDigit(w.text), o = rpTwin(w, b), good = !/^[.,]\p{Nd}/u.test(w.text) && !!o && Math.min(w.sure, o.sure) >= RP.sure[figure ? "figure" : "word"];
+    const figure = rpHasDigit(w.text), o = rpTwin(w, b), bare = w.text.replace(/^[.,]+|[.,]+$/g, ""), odd = /[.,]/.test(w.text) && /^[\p{Nd}.,]+$/u.test(bare) && rpValue(bare) === null, good = !odd && !/^[.,]\p{Nd}/u.test(w.text) && !!o && Math.min(w.sure, o.sure) >= RP.sure[figure ? "figure" : "word"];
     rows[rows.length - 1]!.push({ text: w.text, why: good ? "both" : figure ? "check" : "word" });
   }
   rpProve(rows); const weak = rows.flat().filter((w) => w.why === "word" || w.why === "check").length;
   if (!a.length || weak * 100 > RP.unclear_over_percent * a.length) return { ok: false, why: "unclear" };
+  const figures = rows.flat().filter((w) => rpHasDigit(w.text)); if (figures.filter((w) => w.why === "check").length * 100 > RP.poor.doubt_over_percent * figures.length) for (const w of figures) if (w.why !== "sum") w.why = "check";   // a poor picture: both readings can make the same mistake
   return { ok: true, rows };
 }
 /** The figures the person must look at: [row, place] in reading order. */

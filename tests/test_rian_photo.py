@@ -33,6 +33,18 @@ class RianPhoto(unittest.TestCase):
     def test_a_picture_that_is_mostly_unclear_is_refused(self):
         self.assertEqual({"ok": False, "why": "unclear"}, P.read(V.words([["a", "b"]], 10), V.words([["a", "b"]], 10)))
 
+    def test_a_poor_picture_asks_every_figure_no_sum_proves(self):
+        sheet = [["Rice", "12", "18,500", "222,000"], ["Tax", "39,960"], ["Paid", "5,000"]]
+        good, bad = V.words(sheet), V.words(sheet)
+        self.assertEqual({"39,960": "both", "5,000": "both"}, {k: v for k, v in WHY(P.read(good, good)).items() if k in ("39,960", "5,000")})
+        next(w for w in bad if w["text"] == "5,000")["sure"] = 10
+        r = WHY(P.read(good, bad))
+        self.assertEqual((r["12"], r["18,500"], r["222,000"], r["39,960"], r["5,000"]), ("sum", "sum", "sum", "check", "check"))
+
+    def test_a_figure_written_as_nobody_writes_it_is_asked(self):
+        odd = V.words([["Total", "3.492,800"], ["Rice", "3,492,800"]])
+        self.assertEqual(("check", "3.492,800"), next((w["why"], w["text"]) for row in P.read(odd, odd)["rows"] for w in row if "." in w["text"]))
+
     def test_a_figure_cut_at_its_comma_is_one_figure(self):
         cut = V.words([["Total", "443,", "000"]])
         self.assertIn("443,000", P.text(P.read(cut, cut)["rows"], {}))

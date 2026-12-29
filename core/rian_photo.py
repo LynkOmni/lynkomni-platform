@@ -146,12 +146,18 @@ def read(first, second):
             line = w["line"]
         figure = _FIGURE.search(w["text"]) is not None
         o = _twin(w, b)
-        good = not re.match(r"[.,]\d", w["text"]) and o is not None and min(w["sure"], o["sure"]) >= PHOTO["sure"]["figure" if figure else "word"]
+        odd = re.search(r"[.,]", w["text"]) and re.fullmatch(r"[\d.,]+", w["text"].strip(".,")) and value(w["text"].strip(".,")) is None   # 3.492,800 is written wrong, so it is read wrong
+        good = not odd and not re.match(r"[.,]\d", w["text"]) and o is not None and min(w["sure"], o["sure"]) >= PHOTO["sure"]["figure" if figure else "word"]
         rows[-1].append({"text": w["text"], "why": "both" if good else "check" if figure else "word"})
     _prove(rows)
     weak = sum(w["why"] in ("word", "check") for row in rows for w in row)
     if not a or weak * 100 > PHOTO["unclear_over_percent"] * len(a):
         return {"ok": False, "why": "unclear"}
+    figures = [w for row in rows for w in row if _FIGURE.search(w["text"])]
+    if sum(w["why"] == "check" for w in figures) * 100 > PHOTO["poor"]["doubt_over_percent"] * len(figures):   # a poor picture: both readings can make the same mistake
+        for w in figures:
+            if w["why"] != "sum":
+                w["why"] = "check"
     return {"ok": True, "rows": rows}
 
 

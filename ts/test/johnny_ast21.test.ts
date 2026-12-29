@@ -58,7 +58,7 @@ test("AST-26 a photographed bill becomes LynkAcc's draft: a misread amount waits
   const reader = { read: () => { const r = rpRead(paper, paper); return r.ok ? { ok: true, ...rpBill(r.rows, { RWF: 0 }) as { fields: BiFields; sure: Partial<Record<BiField, number>> } } : { ok: false, reason: r.why }; } };
   const bin = new LiveBillsIn(P, ap, sups, reader, new SandboxEInvoiceInbox(), () => DAY, () => true), id = bin.photo(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1]), "ana").id!, d = bin.draft(id)!;
   assert.deepEqual(d.read, { supplier: "Tailspin Toys", number: "T-88", date: "2026-12-14", currency: "RWF", net: 284000, tax_bp: 1800, total: 335720 });
-  assert.deepEqual(bin.toCheck(id).sort(), ["net", "number", "supplier", "total"], "284,000 + 51,120 = 335,120, one digit from 335,720: any of them may be misread"); assert.ok(bin.problem(d), "284,000 and 18 % are not 335,720"); assert.equal(books.bills.length, 0);
+  assert.deepEqual(bin.toCheck(id).sort(), ["date", "net", "number", "supplier", "tax_bp", "total"], "284,000 + 51,120 = 335,120, one digit from 335,720: any of them may be misread"); assert.ok(bin.problem(d), "284,000 and 18 % are not 335,720"); assert.equal(books.bills.length, 0);
   bin.set(id, "total", 335120, "ana"); assert.equal(d.read.total, 335720, "what was read stays beside what the person typed"); assert.ok(!bin.toCheck(id).includes("total")); assert.equal(books.bills.length, 0);
 });
 test("AST-37 a question about tax says that the country's rule is not confirmed, in the person's language, until it is", async () => {
