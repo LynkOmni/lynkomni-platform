@@ -3314,7 +3314,9 @@
   "tags_most": 50,
   "tag_letters": 40
  },
+ "weigh": {"visits": 50, "links": 30, "near": 20, "taps": 5, "rule": "How important an own page is, from 0 to 100: 50 for its visits and 30 for the own pages that link to it, by the share of the other pages it is ahead of, and 20 for standing near the start page (none from the fifth tap on). It only sets an order; it never changes the health."},
  "news": {
+  "least_most": 100000,
   "limit": 3,
   "limit_most": 50
  },
@@ -3526,6 +3528,7 @@
  "chances": {
   "days": 28,
   "shows_least": 100,
+  "front_most": 2000,
   "part_bp": 2000,
   "steps_x10": [15, 25, 35, 55, 105],
   "others_least": 5,
@@ -3733,7 +3736,7 @@
  },
  "views": {"address": "app.lynkomni.com/search-research#", "most": 40, "name_letters": 40, "value_letters": 120, "told": {"days": 7, "keys": 500, "key_letters": 400, "names": 10, "rule": "Only for a kept filter where a person asked for it: what the list showed is kept once a week, to say what newly fits and what no longer does. A list longer than the limit, or one of which the device holds only a part, is never compared. Switching it off deletes what was kept."}, "lists": {
   "words": ["fifind", "filow", "fihigh", "ficlow", "fichigh", "fihas", "finot", "filevel", "fiwant", "fisize", "ficomp", "finame", "fitag", "filand", "fiorder"],
-  "places": ["plorder", "pltag", "plstep", "plway"], "links": ["lnstate", "lntime", "lnfind", "lnorder", "lnway", "lnform", "one"], "faults": ["fgtheme", "fglevel", "fgfind"], "pages": ["aporder", "apstate", "apfind", "fix"]},
+  "places": ["plorder", "pltag", "plstep", "plway", "plfront"], "links": ["lnstate", "lntime", "lnfind", "lnorder", "lnway", "lnform", "one"], "faults": ["fgtheme", "fglevel", "fgfind", "fgorder"], "pages": ["aporder", "apstate", "apfind", "fix"]},
   "rule": "The filters of one list kept under a name, for everybody of the team. Only what a person chose or typed there is kept, never what the list showed (apart from what 'told' says), so it always opens on the newest figures. A client's person does not see them."},
  "inside_search": {"words": 3, "shows_least": 20, "rule": "Another own page is named for a link when its text holds, word for word, one of the three words of two parts or more that bring this page most visits from search, and it does not link here yet. The business's own names are left out."},
  "page_groups": {

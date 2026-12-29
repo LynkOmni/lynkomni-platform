@@ -1,5 +1,6 @@
 /** LynkQuery's word table: filters, order, totals and the choice of several words. Pure rules; ts/src/queryview.ts draws them.
  *  Nothing is guessed: a word without a figure never passes a filter on that figure, and totals say only what is known. */
+import { QUERY_REG } from "./query.generated.js";
 import { asciiDigits } from "./codefield.js";
 import { qyJoin, qyNorm, qyShows, type QyFigure } from "./querywords.js";
 
@@ -60,12 +61,17 @@ export function qyBeside(lists: { word: string; sites: string[] }[], known: Set<
   return [...at].map(([site, w]) => ({ site, words: [...w].sort() })).filter((x) => x.words.length >= least).sort((a, b) => b.words.length - a.words.length || a.site.localeCompare(b.site));
 }
 
-export interface QySiftPage { path: string; title: string; state: "fine" | "moved" | "broken" | "hidden"; visits: number; fix: number; taps: number | null; links: number }
+export interface QySiftPage { path: string; title: string; state: "fine" | "moved" | "broken" | "hidden"; visits: number; fix: number; taps: number | null; links: number; weight?: number }
 export interface QyPageAsk { find?: string; state?: string; fix?: boolean; order?: string }
-export const QY_PAGE_ORDERS = ["visits", "fix", "taps", "links", "az"] as const;
+export const QY_PAGE_ORDERS = ["visits", "fix", "taps", "links", "weight", "az"] as const;
+/** How important each page is, 0 to 100 (catalog "weigh"): its visits and the own pages that link to it, by the share of the other pages it is ahead of, and how near it stands to the start page. */
+export function qyPageWeights(rows: readonly { path: string; visits: number; links: number; taps: number | null }[]): Map<string, number> {
+  const W = QUERY_REG.weigh, n = rows.length - 1, ahead = (l: number[]): ((x: number) => number) => { const s = [...l].sort((a, b) => a - b); return (x) => { let a = 0, b = s.length; while (a < b) { const m = (a + b) >> 1; if (s[m]! < x) a = m + 1; else b = m; } return a; }; }, v = ahead(rows.map((r) => r.visits)), k = ahead(rows.map((r) => r.links));
+  return new Map(rows.map((r) => [r.path, n < 1 ? 100 : Math.floor((W.visits * v(r.visits) + W.links * k(r.links)) / n) + Math.floor((W.near * Math.max(0, W.taps - (r.taps ?? W.taps))) / W.taps)]));
+}
 /** All own pages as asked: by address or title, by how they answer, and only those with something to fix. A page no other links to stands last by taps, for nothing leads there. */
 export function qySiftPages(rows: QySiftPage[], a: QyPageAsk): QySiftPage[] {
-  const find = qyNorm(a.find ?? ""), by = a.order || "visits", v = (r: QySiftPage): number => (by === "fix" ? r.fix : by === "links" ? r.links : by === "taps" ? r.taps ?? 1_000 : r.visits);
+  const find = qyNorm(a.find ?? ""), by = a.order || "visits", v = (r: QySiftPage): number => (by === "fix" ? r.fix : by === "links" ? r.links : by === "weight" ? r.weight ?? 0 : by === "taps" ? r.taps ?? 1_000 : r.visits);
   return rows.filter((r) => (!find || qyNorm(r.path).includes(find) || qyNorm(r.title).includes(find)) && (!a.state || r.state === a.state) && (!a.fix || r.fix > 0)).sort((x, y) => (by === "az" ? 0 : v(y) - v(x)) || (x.path < y.path ? -1 : x.path > y.path ? 1 : 0));
 }
 /** What differs between two checks: how often each fault was found then and now, the largest change first. */

@@ -226,6 +226,10 @@
      "report",
      "web"
     ],
+    "tell": {
+     "part": "",
+     "least": 0
+    },
     "limit": 5,
     "ad_results": [
      {
@@ -313,7 +317,8 @@
       "before": null,
       "search": 30,
       "faults": 22,
-      "month": 0
+      "month": 0,
+      "health": 81
      }
     ],
     "asides": [
@@ -1944,6 +1949,14 @@
          1
         ]
        ]
+      },
+      "blind": {
+       "all": 3,
+       "rows": [
+        "/",
+        "/cakes",
+        "/rye"
+       ]
       }
      },
      "cookies": {
@@ -2041,7 +2054,8 @@
      "devices": [],
      "unsaid": [],
      "swapped": [],
-     "aim": []
+     "aim": [],
+     "front": []
     },
     "trail": {
      "days": [
@@ -2689,6 +2703,10 @@
     ],
     "said_no": [],
     "home": [],
+    "tell": {
+     "part": "",
+     "least": 0
+    },
     "limit": 5,
     "ad_results": [],
     "sheets": [
@@ -2760,7 +2778,8 @@
       "before": null,
       "search": 30,
       "faults": 22,
-      "month": 0
+      "month": 0,
+      "health": 81
      }
     ],
     "asides": [
@@ -3903,6 +3922,14 @@
          1
         ]
        ]
+      },
+      "blind": {
+       "all": 3,
+       "rows": [
+        "/",
+        "/cakes",
+        "/rye"
+       ]
       }
      },
      "cookies": {
@@ -4000,7 +4027,8 @@
      "devices": [],
      "unsaid": [],
      "swapped": [],
-     "aim": []
+     "aim": [],
+     "front": []
     },
     "trail": {
      "days": [
@@ -4438,6 +4466,10 @@
     "rival_words": [],
     "said_no": [],
     "home": [],
+    "tell": {
+     "part": "",
+     "least": 0
+    },
     "limit": null,
     "ad_results": [],
     "sheets": [],
@@ -4521,7 +4553,8 @@
      "devices": [],
      "unsaid": [],
      "swapped": [],
-     "aim": []
+     "aim": [],
+     "front": []
     },
     "trail": {
      "days": [],

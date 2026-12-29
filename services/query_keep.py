@@ -101,7 +101,7 @@ class QueryKeep:
         create table if not exists qy_known(owner text, site text, what text, day text, value text, primary key(owner, site, what));
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
         create table if not exists qy_home(owner text, person text, cards text, at integer, primary key(owner, person));
-        create table if not exists qy_limit(owner text, site text, places integer, primary key(owner, site));
+        create table if not exists qy_limit(owner text, site text, places integer, part text default '', least integer default 0, primary key(owner, site));
         create table if not exists qy_seat(owner text, site text, word text, place_x10 integer, primary key(owner, site, word));
         create table if not exists qy_client(owner text, id text, name text, send integer, primary key(owner, id));
         create table if not exists qy_goal(owner text, site text, kind text, word text, target integer, by_day text, at integer, state text, gone integer default 0, primary key(owner, site, kind, word));
@@ -269,7 +269,9 @@ class QueryKeep:
     def _limit(s, owner, d, at, now):
         site = s._own(owner, d["site"])
         if not _whole(d["places"], 1, REG["news"]["limit_most"]): raise Refused("not_complete")
-        s.db.execute("insert or replace into qy_limit values(?,?,?)", (owner, site, d["places"])); s.anew(owner, site)
+        part, least = d.get("part", ""), d.get("least", 0)                          # which own pages, and from how many visits more or less
+        if not _whole(least, 0, REG["news"]["least_most"]) or part and (not isinstance(part, str) or not s.db.execute("select 1 from qy_bunch where owner=? and site=? and name=?", (owner, site, part)).fetchone()): raise Refused("not_complete")
+        s.db.execute("insert or replace into qy_limit values(?,?,?,?,?)", (owner, site, d["places"], part, least)); s.anew(owner, site)
         return site
 
     def followed(s, owner, still=False):

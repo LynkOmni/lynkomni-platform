@@ -484,7 +484,9 @@
    "kind": "limit",
    "data": {
     "site": "ama-cafe.example",
-    "places": 5
+    "places": 5,
+    "part": "",
+    "least": 0
    }
   },
   {

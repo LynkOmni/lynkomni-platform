@@ -12,6 +12,7 @@ import secrets
 import urllib.parse
 
 from services import query as Q
+from services.query_check import COSTS
 from services.query_keep import Refused, _day, _today, fault, norm
 
 # a page that answers by itself, as query.py keeps its answer
@@ -142,6 +143,7 @@ class QuerySee:
     def _bunch_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_bunch where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
+        s.db.execute("update qy_limit set part='' where owner=? and site=? and part=?", (owner, site, d["name"]))
         s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='group' and word=?", (at, owner, site, d["name"]))
         for r in s.db.execute("select id from qy_rule where owner=? and site=? and part=?", (owner, site, "group:" + d["name"])).fetchall(): s.db.execute("delete from qy_taken where owner=? and site=? and rule=?", (owner, site, r[0])); s.db.execute("delete from qy_rule where id=?", r); s.db.execute("delete from qy_rulehit where owner=? and site=? and rule=?", (owner, site, r[0]))
         s.q.keep.anew(owner, site); return site
@@ -152,7 +154,7 @@ class QuerySee:
         l = [(n, tuple(json.loads(b))) for n, b in s.db.execute("select name, begins from qy_bunch where owner=? and site=? order by name", (owner, site))]
         if not l: return []
         me, of = (owner, site), lambda a: urllib.parse.urlsplit(a).path or "/"
-        got = {n: {"name": n, "begins": list(b), "pages": 0, "visits": 0, "before": 0, "search": 0, "faults": 0, "month": 0} for n, b in l}
+        got = {n: {"name": n, "begins": list(b), "pages": 0, "visits": 0, "before": 0, "search": 0, "faults": 0, "month": 0, "asked": 0, "lost": 0} for n, b in l}
         def add(path, **f):
             for n, b in l:
                 if path.startswith(b):
@@ -160,6 +162,9 @@ class QuerySee:
         all_pages = s.db.execute("select address from qy_page where owner=? and site=? and json_extract(answer,'$.status')=200", me).fetchall()
         for a, in all_pages: add(of(a), pages=1)
         for p, n in s.db.execute("select page, count(*) from qy_found where owner=? and site=? and state='open' and page like 'http%' group by page", me): add(of(p), faults=n)
+        for p, n in s.db.execute("select path, asked from qy_weight where owner=? and site=?", me): add(p, asked=n)
+        for p, v, a in s.db.execute("select page, level, about from qy_found where owner=? and site=? and state='open' and page like 'http%'", me): add(of(p), lost=COSTS[v] * json.loads(a).get("same", 1))
+        for x in got.values(): n, lost = x.pop("asked"), x.pop("lost"); x["health"] = (n - min(n, lost)) * 100 // n if n else None      # the same sum as the health of the whole website
         count = lambda: s._bunch_visits(owner, site, today, l); big = hour is not None and len(all_pages) > Q.REG["screen"]["pages_shown"]
         for n, v in (s.q.keep.known(owner, site, "bunches", f"{today} {hour}", count) if big else count()).items(): got[n].update(v)
         return list(got.values())

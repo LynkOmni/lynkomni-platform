@@ -91,7 +91,7 @@ class Forms(unittest.TestCase):
 
     def test_which_own_pages_search_robots_read(self):
         """By hand: Googlebot reads /rye once plainly; its second visit has extras, one is false, /old is gone, /cakes is moved; GPTBot is no search robot."""
-        q, S, key = self.cloud(); [q.db.execute("insert into qy_web(owner, site, path) values('m',?,?)", (S, p)) for p in ("/rye", "/", "/cakes")]
+        q, S, key = self.cloud(); [q.db.execute("insert into qy_web(owner, site, address, path) values('m',?,?,?)", (S, "https://" + S + p, p)) for p in ("/rye", "/", "/cakes")]
         q.logs.receive(key, "\n".join(forms()["combined"]).encode(), "", T); self.assertEqual(q.db.execute("select path, week, n from qy_robot_page").fetchall(), [("/rye", "2026-12-28", 1)]); self.assertIsNone(q.logs.pages("m", S, "2026-12-01"), "the log does not reach back that far")
         q.db.execute("insert into qy_robot_day values('m',?,'2026-11-30','Googlebot','/','real',0,1)", (S,)); self.assertEqual(q.logs.pages("m", S, "2026-12-01"), {"/rye"})
         more = forms()["combined"][0].replace("/rye", "/strange"); q.logs.receive(key, more.encode(), "", T); self.assertEqual(q.db.execute("select count(*) from qy_robot_page").fetchone()[0], 1, "an address the check does not know is not kept"); q.logs.tidy(T + 61 * 7 * 86400); self.assertEqual(q.db.execute("select count(*) from qy_robot_page").fetchone()[0], 0)

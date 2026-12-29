@@ -22,6 +22,7 @@ import { qyCut, qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts, qyStep
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
 import { qyFrontCheck, qySlower, qySpeedLevel, qyWithin } from "../src/querysite.js";
 import type { QyPaceRow } from "../src/querysite.js";
+import { qyPageWeights } from "../src/querysift.js";
 import { qyDraftCheck, qyHard, qyWants } from "../src/queryhard.js";
 import { qyOldDay, qyReadHistory, qyTrails } from "../src/queryhist.js";
 import { qyFindTable, qyOpenFile, qyReadTable } from "../src/queryfile.js";
@@ -687,4 +688,16 @@ test("how far pages get in search, a ready report to begin with, and the page wa
   v.page = "home"; v.f["rpready"] = "visitors"; v.act("ready"); assert.deepEqual(v["parts"], QUERY_REG.reports.ready.visitors); assert.ok(Object.values(QUERY_REG.reports.ready).flat().every((p) => (QUERY_REG.reports.parts as readonly string[]).includes(p)));
   v.page = "ranks"; assert.match(bare(), /You want \/cakes, search shows \/order\. Times shown: 640/); v.act("oneword:birthday cake kigali"); let d = bare(); assert.match(d, /The page you want for this word/); assert.match(d, /<option value="\/cakes" selected>/); v.f["ampage"] = "/order"; v.act("aimat"); assert.equal(v.note!.ok, true); assert.equal(q.aims(w.site)["birthday cake kigali"], "/order"); assert.deepEqual(q.changes.at(-1)!.data, { site: w.site, word: "birthday cake kigali", page: "/order" });
   assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).aims(w.site), q.aims(w.site)); assert.equal(q.aimAt("Ama", w.site, "never followed", "/x").ok, false); v.who = "Lina"; assert.doesNotMatch(bare(), /data-qy="aimat/);
+});
+
+test("how important a page is, words for the start page, and for which pages somebody is told", () => {
+  // by hand, against the two others: / visits ahead of 2, links of 1, no tap: (50*2+30*1)/2 = 65, + 20; /a (50+60)/2 = 55, + 16; /b nothing
+  assert.deepEqual([...qyPageWeights([{ path: "/", visits: 100, links: 5, taps: 0 }, { path: "/a", visits: 50, links: 9, taps: 1 }, { path: "/b", visits: 0, links: 0, taps: null }])], [["/", 85], ["/a", 71], ["/b", 0]]); assert.deepEqual([...qyPageWeights([{ path: "/", visits: 0, links: 0, taps: 0 }])], [["/", 100]]);
+  const { v, w } = make(), q = w.live, S = w.site; v.page = "site"; let h = v.draw(); for (const x of ["Pages without your visitor counter", "Importance: ", "Health of this group: 88 of 100", "Something you take from the page changed", "3,200"]) assert.ok(h.replace(/[\u2066-\u2069]/g, "").includes(x), x);
+  v.f["aporder"] = "weight"; const l = v["pageRows"]().map((x) => x.weight ?? 0); assert.deepEqual(l, [...l].sort((a, b) => b - a)); const W = v["weights"](), at = (x: { page: string }): number => W.get(new URL(x.page).pathname) ?? 0; v.f["fgorder"] = "page"; const f = v["findsShown"]().filter((x) => x.page.startsWith("http")).map(at); assert.deepEqual(f, [...f].sort((a, b) => b - a)); assert.equal(v["findsShown"]().length, v["finds"].length);
+  const word = v["placeRows"]()[0]!.word, all = v["placeRows"]().length; w.chances = { ...w.chances!, front: [word] }; v.f["plfront"] = "yes"; assert.deepEqual(v["placeRows"]().map((x) => x.word), [word]); v.f["plfront"] = "no"; assert.equal(v["placeRows"]().length, all - 1); v.f["plfront"] = "";
+  const g = q.bunches(S)[0]!; v.page = "setup"; h = v.draw(); assert.ok(h.includes("Tell me about these pages")); v.f["limit"] = "4"; v.f["lmpart"] = g.name; v.f["lmleast"] = "20"; v.act("limit"); assert.deepEqual([q.limit(S), q.tell(S)], [4, { part: g.name, least: 20 }]); assert.deepEqual(q.changes.at(-1)!.kind, "limit");
+  assert.equal(q.setLimit("Ama", S, 4, "No such group").ok, false); assert.equal(q.setLimit("Ama", S, 4, "", -1).ok, false);
+  const inside = (p: string): boolean => g.begins.some((b) => p.startsWith(b)), acts = v["news"]().map((n) => n.act ?? "").filter((a) => a.startsWith("onepage:")).map((a) => a.slice(8)); assert.ok(acts.every(inside), acts.join()); q.setLimit("Ama", S, 4, "", 90_000); assert.equal(v["news"]().filter((n) => /^one(page|group):/.test(n.act ?? "")).length, 0, "no change was that big");
+  assert.deepEqual(LiveQuery.load(q.dump("Ama", S), S, () => 1).tell(S), { part: "", least: 90_000 }); q.setLimit("Ama", S, 4, g.name, 5); q.dropBunch("Ama", S, g.name); assert.equal(q.tell(S).part, "", "a group that is gone holds nothing back");
 });

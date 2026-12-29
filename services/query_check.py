@@ -72,7 +72,7 @@ def _one_off(a, b):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -98,6 +98,7 @@ class QueryCheck:
         create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_cookie(owner text, site text, address text, name text, days integer, safe integer, shut integer, primary key(owner, site, address, name)) without rowid;
         create table if not exists qy_reach(owner text, site text, address text, said text, primary key(owner, site, address, said)) without rowid;
+        create table if not exists qy_weight(owner text, site text, path text, asked integer, counted integer, primary key(owner, site, path)) without rowid;
         create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, title text, about text, own_title text, own_about text, picture text, primary key(owner, site, address)) without rowid;
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
         create index if not exists qy_own_path on qy_own(owner, site, path, day);
@@ -260,9 +261,15 @@ class QueryCheck:
         seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
         if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
         if got and got[0]: s._own(x, got[0].pop("kept", None), facts, t)
-        page = got[0] if got else None; later = page.pop("later", []) if page else []
+        page = got[0] if got else None
+        if page: k = s.db.execute("select site_key from qy_key where owner=? and site=?", (x["owner"], x["site"])).fetchone(); page["counted"] = None if not k else k[0] in read["html"] or k[0] in (seen or "")
+        later = page.pop("later", []) if page else []
         s.db.execute("delete from qy_rulehit where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])); own = page.pop("rules", None) if page else None
+        before = dict(s.db.execute("select rule, value from qy_taken where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])))
         s.db.execute("delete from qy_taken where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"]))
+        if own and facts.get("known") and before:              # what is taken from a page, such as its price, is another thing now
+            path, day = urllib.parse.urlsplit(x["address"]).path or "/", Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t))
+            s.db.executemany("insert into qy_own(owner, site, address, path, day, what, was, now) values(?,?,?,?,?,'taken',?,?)", [(x["owner"], x["site"], x["address"], path, day, before[i], v) for i, v in own.get("taken", []) if i in before and before[i] != v])
         if own: s.db.executemany("insert into qy_taken values(?,?,?,?,?)", [(x["owner"], x["site"], i, x["address"], v) for i, v in own.get("taken", [])])
         if own: s.db.executemany("insert into qy_rulehit values(?,?,?,?,?)", [(x["owner"], x["site"], i, x["address"], int(i in own["broken"])) for i in own["asked"]])
         own = page.pop("list", None) if page else None
@@ -396,6 +403,7 @@ class QueryCheck:
         if S:
             seen = " and {}exists(select 1 from qy_shown h where h.owner=w.owner and h.site=w.site and h.page=w.address and h.day between ? and ? and h.shows>0{})"; hid = one("select w.path, w.links " + own + free + seen.format("not ", "") + " order by w.links desc, w.path", owner, site, *S)
             way.update(shown=way["open"] - len(hid), came=one("select count(*) " + own + free + seen.format("", " and h.clicks>0"), owner, site, *S)[0][0], never={"all": len(hid), "rows": [list(r) for r in hid[:W["shown"]]]})
+        blind = one("select path from qy_weight where owner=? and site=? and counted=0 order by path", owner, site); way["blind"] = {"all": len(blind), "rows": [p for p, in blind[:W["shown"]]]} if one("select 1 from qy_weight where owner=? and site=? and counted is not null limit 1", owner, site) else None
         near = {}
         for g, p, v in one("select w.own, w.path, coalesce(v.n,0) from qy_twin w left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=w.path where w.owner=? and w.site=?", owner, site, since, owner, site): near.setdefault(g, []).append([p, v])
         near = [sorted(l, key=lambda x: (-x[1], len(x[0]), x[0])) for l in near.values()]; near.sort(key=lambda l: (-sum(x[1] for x in l), -len(l), l[0][0]))      # the group with most visits loses most
@@ -521,6 +529,8 @@ class QueryCheck:
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.db.execute("delete from qy_known where owner=? and site=? and what='web'", (owner, site)); s.db.execute("delete from qy_web where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_web values(?,?,?,?,?,?,?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", n, d, *shown.get(a, ("",) * 5)) for a, n, d in res["web"]])
+        asked = dict(s.db.execute("select address, asked from qy_part_found where run=?", (run,))); s.db.execute("delete from qy_weight where owner=? and site=?", (owner, site))
+        s.db.executemany("insert or ignore into qy_weight values(?,?,?,?,?)", [(owner, site, urllib.parse.urlsplit(p["address"]).path or "/", asked.get(p["address"], 0), p.pop("counted", None)) for p in pages if p["status"] == 200 and not p["hops"]])
         s.db.execute("delete from qy_reach where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_reach values(?,?,?,?)", reach)
         s.db.execute("delete from qy_cookie where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_cookie values(?,?,?,?,?,?,?)", cookies)
         s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])

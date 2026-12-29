@@ -141,7 +141,15 @@ class Check(unittest.TestCase):
         for bad in ("Price:", "Price: … ", "… RWF", "a … b … c"): self.assertEqual(go(words=bad), "not_complete", bad)
         self.assertEqual(go(words="Price: … RWF"), "accepted"); self.run_all(); r = self.c.rules("m", SITE)[0]
         self.assertEqual((r["pages"], r["broken"], r["shown"], r["taken"]), (3, 1, ["/"], [["3,500", 1, "/rye"], ["9,000", 1, "/cakes"]]))
+        self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"3,500", b"3,900") if isinstance(self.w.pages["/rye"], bytes) else self.w.pages["/rye"].replace("3,500", "3,900"); self.t += 8 * 86400; self.run_all()
+        self.assertEqual(self.q.db.execute("select path, was, now from qy_own where what='taken'").fetchall(), [("/rye", "3,500", "3,900")], "told once, with the price before; the first check told nothing"); self.t += 8 * 86400; self.run_all(); self.assertEqual(self.q.db.execute("select count(*) from qy_own where what='taken'").fetchone(), (1,))
         self.assertEqual(go("rule_out", words="Price: … RWF"), "accepted"); self.assertEqual(self.q.db.execute("select count(*) from qy_taken").fetchone(), (0,))
+
+    def test_pages_without_the_visitor_counter(self):
+        """With the counter off nothing is said; with it on, pages whose code does not hold the business's own key are named."""
+        self.run_all(); web = lambda: self.c._web("m", SITE, "2026-01-01")["way"]["blind"]; self.assertIsNone(web())
+        self.q.db.execute("insert into qy_key values('k77','m',?,0)", (SITE,)); self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG + '<script defer src="https://a.example/lynk.js" data-to="https://a.example/k77"></script>'); self.t += 8 * 86400; self.run_all()
+        got = web(); self.assertEqual(got["all"], len(got["rows"])); self.assertIn("/cakes", got["rows"]); self.assertNotIn("/rye", got["rows"])
 
     def test_words_that_may_be_typed_wrong(self):
         """The three pages that open all say collect, morning and order; /rye alone says colect and mornings. Another ending is no slip, a name with a capital neither."""

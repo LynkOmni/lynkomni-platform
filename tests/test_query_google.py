@@ -98,7 +98,8 @@ class Google(unittest.TestCase):
         for i in range(1, 57): self.db("insert or ignore into qy_gday values('m',?,?)", (S, day(i)))
         for p, w, n, c in (("/a", "rye", 600, 3), ("/b", "rye", 200, 0), ("/b", "bun", 900, 0)): self.db("insert into qy_shown values('m',?,?,?,?,?,?)", (S, at(p), w, day(5), n, c))
         self.db("insert or ignore into qy_place values('m',?,'bread','phone',?,10,1,1)", (S, day(56)))
-        self.db("insert into qy_shown values('m',?,?,'rye',?,5,1)", (S, at("/c"), day(50))); self.db("update qy_google set last=?", (day(1),)); K.anew("m", S); full = lambda: self.q.check.web("m", S, first)["way"]; see = lambda: {k: v for k, v in full().items() if k not in ("read", "unread")}; self.assertEqual((full()["read"], full()["unread"]), (None, None), "no server log, so nothing is said")
+        self.db("insert into qy_shown values('m',?,?,'oven',?,300,0)", (S, at("/"), day(5))); K.anew("m", S); self.assertEqual(self.q.desk.chances("m", S, today)["front"], ["oven"]); self.db("delete from qy_shown where word='oven'")
+        self.db("insert into qy_shown values('m',?,?,'rye',?,5,1)", (S, at("/c"), day(50))); self.db("update qy_google set last=?", (day(1),)); K.anew("m", S); full = lambda: self.q.check.web("m", S, first)["way"]; see = lambda: {k: v for k, v in full().items() if k not in ("read", "unread", "blind")}; self.assertEqual((full()["read"], full()["unread"]), (None, None), "no server log, so nothing is said")
         self.db("insert into qy_robot_day values('m',?,?,'Googlebot','/','real',0,1)", (S, "2026-01-01")); [self.db("insert into qy_robot_page values('m',?,?,?,2)", (S, p, first)) for p in ("/a", "/c", "/hid")]; self.q.logs.pages = lambda *x: {"/a", "/c", "/hid"}; K.anew("m", S); self.assertEqual((full()["read"], full()["unread"]), (2, {"all": 3, "rows": [["/d", 7], ["/b", 2], ["/", 1]]}))
         self.assertEqual(see(), {"all": 6, "open": 5, "shown": 2, "came": 1, "never": {"all": 3, "rows": [["/d", 7], ["/c", 3], ["/", 1]]}})
         self.db("delete from qy_gday where day=?", (day(9),)); K.anew("m", S); x = see(); self.assertEqual((x["open"], x["shown"], x["came"], x["never"]), (5, None, None, None)); self.db("insert into qy_gday values('m',?,?)", (S, day(9)))
@@ -107,7 +108,7 @@ class Google(unittest.TestCase):
         self.assertEqual(aim(word="rye", page="/b"), "not_found", "only a followed word")
         for w in ("rye", "bun"): self.db("insert or ignore into qy_word values('m',?,?,?)", (S, w, T))
         self.assertEqual([aim(word="rye", page="b"), aim(word="rye", page=5), aim("viewer", word="rye", page="/b"), aim(word="rye", page="/b"), aim(word="bun", page="/b")], ["not_complete", "not_complete", "not_allowed", "accepted", "accepted"])
-        self.assertEqual(self.q.desk.chances("m", S, today)["aim"], [{"word": "rye", "want": "/b", "path": "/a", "shows": 800}], "bun already leads where it should"); self.assertEqual(self.q.see.aims("m", S), {"bun": "/b", "rye": "/b"})
+        self.assertEqual(self.q.desk.chances("m", S, today)["aim"], [{"word": "rye", "want": "/b", "path": "/a", "shows": 800}], "bun already leads where it should"); self.assertEqual(self.q.desk.chances("m", S, today)["front"], []); self.assertEqual(self.q.see.aims("m", S), {"bun": "/b", "rye": "/b"})
         self.assertEqual(aim(word="rye", page=""), "accepted"); self.assertEqual(self.q.desk.chances("m", S, today)["aim"], []); K.apply("m", "Ama", "owner", "phone", [{"seq": 990, "at": T + 990, "kind": "unfollow", "data": {"site": S, "word": "bun"}}], T + 990); self.assertEqual(self.q.see.aims("m", S), {})
 
     def test_what_each_page_brings_and_which_really_win_or_lose(self):

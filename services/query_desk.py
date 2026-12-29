@@ -328,7 +328,7 @@ class QueryDesk:
 
     def _chances(s, owner, site, today):
         from services.query_ask import names_in
-        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": [], "devices": [], "unsaid": [], "swapped": [], "aim": []}
+        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": [], "devices": [], "unsaid": [], "swapped": [], "aim": [], "front": []}
         if end is None: return out
         back = lambda n: (dt.date.fromisoformat(end) - dt.timedelta(days=n)).isoformat(); span = (owner, site, back(R["days"]), back(1)); own = [n["name"] for n in s.q.asks.names(owner, site) if n["mine"]]; path = lambda a: urllib.parse.urlsplit(a).path or "/"
         most = {}                                            # one pass over the figures: {word: [(page, shows, clicks)]}, only for words shown often enough
@@ -360,6 +360,7 @@ class QueryDesk:
             if shows * 10_000 < n * R["part_bp"] or names_in(w, own) or not x or len(x[2]) >= Q.REG["search_box"]["text_max"]: continue          # a text that was cut says nothing about what is missing
             gone = unsaid(w, " ".join(x))
             if gone: out["unsaid"].append({"word": w, "path": path(a), "shows": shows, "missing": gone})
+        out["front"] = sorted(w for w, (l, n) in most.items() if path(l[0][0]) == "/" and l[0][1] * 10_000 >= n * R["part_bp"])[:R["front_most"]]      # words for which search mostly shows the front page
         for w, want in s.q.see.aims(owner, site).items():       # the page a person wants for a word, where search shows another one most
             if w in most and path(most[w][0][0][0]) != want: out["aim"].append({"word": w, "want": want, "path": path(most[w][0][0][0]), "shows": most[w][1]})
         out["aim"] = sorted(out["aim"], key=lambda r: (-r["shows"], r["word"]))[:R["shown"]]
