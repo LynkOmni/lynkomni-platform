@@ -290,7 +290,7 @@ export function ppHall(front: PpThing, rows: readonly { n: number; price: number
 /** The room of a restaurant whose tables are already known: each table is taken as one, the tables of one area stand together. */
 export function ppDining(tables: readonly { name: string; fits: number; area?: string }[]): PlacePlan {
   const P = new PlacePlan(); let y = 0; for (const [n, area] of [...new Set(tables.map((x) => x.area ?? ""))].entries()) {
-    let id = P.sections[0]!.id; if (n) id = P.section(area, 0); else P.set_section(id, { price: 0, name: area }); let x = 0, low = 0; for (const t of tables.filter((q) => (q.area ?? "") === area)) { const at = P.add("table", 0, 0, { name: t.name, chairs: t.fits, shape: t.fits > 6 ? "long" : "round", whole: true, section: id }), p = P.b.parts.find((q) => q.id === at)!, b = ppAround(p); if (x && x + b.w > 560) { x = 0; y += low + 30; low = 0; } p.x += x - b.x0; p.y += y - b.y0; x += b.w + 30; low = Math.max(low, b.h); } y += low + 60;
+    let id = P.sections[0]!.id; if (n) id = P.section(area, 0); else P.set_section(id, { price: 0, name: area }); let x = 0, low = 0; for (const t of tables.filter((q) => (q.area ?? "") === area)) { const at = P.add("table", 0, 0, { name: t.name, chairs: t.fits, shape: t.fits > 6 ? "long" : "round", whole: true, section: id }), p = P.b.parts.find((q) => q.id === at)!, b = ppAround(p); if (x && x + b.w > 560) { x = 0; y += low + 30; low = 0; } p.x += x - b.x0; p.y += y - b.y0; x += b.w + 30; low = Math.max(low, b.h); } y += low + 24;
   } return P;
 }
 /** Only what everybody may see of a layout that goes to somebody's family: no guest, no need, no wish. */
