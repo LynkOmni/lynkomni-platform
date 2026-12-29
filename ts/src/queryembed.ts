@@ -1,6 +1,6 @@
 /** The one small script a customer puts on their own website (LynkQuery, improvements 14, 24, 39, 42 and 69): a visitor counter without cookies,
  *  how fast a page felt, approved words put on the page (data-fix), the search box <lynk-search> and the free check <lynk-check>. It keeps nothing on the visitor's device and sends no address, name, exact referrer or typed contact:
- *  only the page, the page before it on the same website, the kind of place the visitor came from and the kind of device. A browser that asks not to be followed is not counted.
+ *  only the page, the page before it on the same website, the kind of place the visitor came from, the kind of device, its time zone (for the country) and its language, and the kind of what was tapped. A browser that asks not to be followed is not counted.
  *  It never slows or breaks the page it is on: it starts after the page, and any fault stays silent.
  *
  *  <script defer src=".../lynk.js" data-to="https://..." data-count></script>   <lynk-search></lynk-search> */
@@ -41,7 +41,8 @@ export function qeStart(w: Window & typeof globalThis): void {
   const n = w.navigator as Navigator & { globalPrivacyControl?: boolean }, quiet = n.globalPrivacyControl === true || n.doNotTrack === "1" || n.webdriver === true;
   const send = (kind: string, b: Record<string, string | boolean | number>): void => { if (quiet) return; try { n.sendBeacon(`${to}/${kind}`, JSON.stringify(b)); } catch { /* the page matters more than a figure */ } };
   if ("count" in me.dataset) {
-    const name = qeName(w.location.search, QUERY_EMBED.counter.name_max); let last = ""; const one = (): void => { const page = qePage(w.location.pathname); if (page === last) return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}), ...(s !== "inside" && name ? { name } : {}) }); };
+    const o: Record<string, string> = {}; try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone, l = /^[a-z]{2,3}/i.exec(n.language)?.[0]; if (z) o["zone"] = z; if (l) o["language"] = l.toLowerCase(); } catch { /* not told */ }
+    const name = qeName(w.location.search, QUERY_EMBED.counter.name_max); let last = ""; const one = (): void => { const page = qePage(w.location.pathname); if (page === last) return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}), ...(s !== "inside" ? { ...(name ? { name } : {}), ...o } : {}) }); };
     const start = (): void => { one(); w.addEventListener("popstate", one); w.addEventListener("pageshow", (e) => { if ((e as PageTransitionEvent).persisted) { last = ""; one(); } }); };
     if ((d as Document & { prerendering?: boolean }).prerendering) d.addEventListener("prerenderingchange", start, { once: true }); else start();
   }

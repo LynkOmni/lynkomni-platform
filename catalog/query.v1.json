@@ -151,7 +151,11 @@
    "page",
    "kind_of_source",
    "kind_of_device",
-   "before"
+   "before",
+   "kind_of_act",
+   "link",
+   "time_zone",
+   "language"
   ],
   "never_kept": [
    "name",
@@ -3309,7 +3313,8 @@
    "web",
    "share",
    "acts",
-   "camps"
+   "camps",
+   "lands"
   ],
   "first": [
    "health",
@@ -3497,7 +3502,7 @@
  },
  "home": {
   "usual": ["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report"],
-  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors"},
+  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors"},
   "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
  },
  "web": {

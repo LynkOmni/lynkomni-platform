@@ -372,7 +372,7 @@ test("what a website check reads: left out addresses, most pages, how often; an 
 });
 test("shared links and what visitors did: the rows, a link made here, and a wrong name said beside its button", () => {
   const { v } = make(); v.page = "visitors"; const h = v.draw(); for (const x of [W["qy_ac_call"]!, "/order (38)", "christmas market", "In the same number of days before: 28"]) assert.ok(h.includes(x) || h.replace(/[\u2066\u2069]/g, "").includes(x), x);
-  v.f["snname"] = "Ama 0788 000 000"; v.act("sharelink"); assert.equal(v.note?.ok, false); v.f["snname"] = "School letter"; v.f["snpage"] = "/cakes"; v.act("sharelink"); assert.equal(v.note, null); assert.ok(v.draw().includes("/cakes?utm_campaign=school-letter")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ac_form"]!));
+  v.f["snname"] = "Ama 0788 000 000"; v.act("sharelink"); assert.equal(v.note?.ok, false); v.f["snname"] = "School letter"; v.f["snpage"] = "/cakes"; v.act("sharelink"); assert.equal(v.note, null); assert.ok(v.draw().includes("/cakes?utm_campaign=school-letter")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ac_form"]!)); assert.ok(h.includes(W["qy_wl_no"]!) && h.includes("<span>RW</span><b>1020</b>")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(`rw: 371 · ${W["qy_wl_no"]}`));
   v.page = "home"; v.f["ask"] = "Did anyone send me a form?"; v.act("ask"); assert.ok(v.draw().replace(/[\u2066\u2069]/g, "").includes(`${W["qy_ac_call"]}: 64 · /order (38) · / (26)`)); v.act("ask:camps"); assert.ok(v.draw().includes("christmas market"));
 });
 test("visits over a time a person picks: worked out by hand, and nothing compared where counting had not begun or stood still", () => {

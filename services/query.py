@@ -29,6 +29,7 @@ ROBOT = REG["robot"]
 LISTS = frozenset(REG["logs"]["lists"].values())      # the robots' owners publish these files for everyone
 AGENT = f"Mozilla/5.0 (compatible; {ROBOT['name']}/1.0; +https://lynkomni.com/robot)"
 COUNTER = REG["counter"]
+with open(os.path.join(ROOT, "contract", "time-zone-countries.v1.json"), encoding="utf-8") as _f: ZONES = {z: c for c, l in json.load(_f)["countries"].items() for z in l}
 HOPS = 5
 DAY = 86400
 
@@ -204,6 +205,7 @@ class QueryCloud:
         create table if not exists qy_used(owner text, month text, pages integer, primary key(owner, month));
         create table if not exists qy_visit(owner text, site text, day text, page text, source text, device text, views integer, visits integer, primary key(owner, site, day, page, source, device));
         create table if not exists qy_camp(owner text, site text, day text, link text, n integer, primary key(owner, site, day, link));
+        create table if not exists qy_land(owner text, site text, day text, kind text, value text, n integer, primary key(owner, site, day, kind, value));
         create table if not exists qy_done(owner text, site text, day text, page text, kind text, n integer, primary key(owner, site, day, page, kind));
         create table if not exists qy_find(owner text, site text, day text, word text, found integer, n integer, primary key(owner, site, day, word, found));
         create table if not exists qy_minute(site_key text primary key, minute integer, n integer);
@@ -455,7 +457,7 @@ class QueryCloud:
         t = _now(now)
         who = s._from(key, origin, agent, t)
         b = _small(body)
-        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first", "before", "name"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
+        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first", "before", "name", "zone", "language"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
             owner, site = who
             day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
             if not s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, page)).fetchone() and s.db.execute("select count(distinct page) from qy_visit where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] >= COUNTER["pages_a_day"]:
@@ -463,6 +465,9 @@ class QueryCloud:
             s.db.execute("insert into qy_visit values(?,?,?,?,?,?,1,?) on conflict do update set views=views+1, visits=visits+excluded.visits", (owner, site, day, page, b["kind_of_source"] if b["first"] else "inside", b["kind_of_device"], int(b["first"])))
             if b["first"] and (name := clean_name(b.get("name"))) and (s.db.execute("select 1 from qy_camp where owner=? and site=? and day=? and link=?", (owner, site, day, name)).fetchone() or s.db.execute("select count(*) from qy_camp where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] < COUNTER["names_a_day"]):
                 s.db.execute("insert into qy_camp values(?,?,?,?,1) on conflict do update set n=n+1", (owner, site, day, name))
+            if b["first"]:
+                for kind, v in (("country", ZONES.get(b.get("zone")) if isinstance(b.get("zone"), str) else None), ("language", b["language"] if isinstance(b.get("language"), str) and re.fullmatch("[a-z]{2,3}", b["language"]) else None)):
+                    if v: s.db.execute("insert into qy_land values(?,?,?,?,?,1) on conflict do update set n=n+1", (owner, site, day, kind, v))      # each by itself: never together, never with the page
             came = b.get("before")
             if not b["first"] and isinstance(came, str) and came.startswith("/") and page != "/*" and (came := clean_page(came)) != page and s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, came)).fetchone() and (s.db.execute("select 1 from qy_way where owner=? and site=? and day=? and came=? and page=?", (owner, site, day, came, page)).fetchone() or s.db.execute("select count(*) from qy_way where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] < COUNTER["ways_a_day"]):
                 s.db.execute("insert into qy_way values(?,?,?,?,?,1) on conflict do update set n=n+1", (owner, site, day, came, page))      # one step, only between pages counted that day
@@ -485,13 +490,19 @@ class QueryCloud:
         started = lambda table: (s.db.execute(f"select min(day) from {table} where owner=? and site=?", (owner, site)).fetchone()[0] or today) <= at(55)
         camps, acts = started("qy_camp") and whole, started("qy_done") and whole
         month = today[:8] + "01"; some = s.db.execute("select 1 from qy_done where owner=? and site=? limit 1", (owner, site)).fetchone(); seen = dict(s.db.execute("select kind, sum(n) from qy_done where owner=? and site=? and day between ? and ? group by kind", (owner, site, month, today)))
-        return {"month": {k: seen.get(k, 0) for k in REG["shared_links"]["acts"]} if some else {}, "camps": [[w, n, b if camps and b >= least else None] for w, n, b in two("qy_camp", "link") if n >= least][:50],
+        return {**s._lands(owner, site, at(27), today), "month": {k: seen.get(k, 0) for k in REG["shared_links"]["acts"]} if some else {}, "camps": [[w, n, b if camps and b >= least else None] for w, n, b in two("qy_camp", "link") if n >= least][:50],
                 "acts": [[k, n, b if acts else None, [list(r) for r in s.db.execute("select page, sum(n) from qy_done where owner=? and site=? and kind=? and day between ? and ? group by page having sum(n)>=? order by sum(n) desc, page limit 5", (owner, site, k, at(27), today, least))]] for k, n, b in two("qy_done", "kind")]}
+
+    def _lands(s, owner, site, a, b):
+        """Countries (from the clock setting of the devices, so a guess) and languages of the visits, from the smallest group up; for a language, whether a page of the website is in it (null while no page was read)."""
+        q = lambda kind: s.db.execute("select value, sum(n) from qy_land where owner=? and site=? and kind=? and day between ? and ? group by value having sum(n)>=? order by 2 desc, 1 limit 20", (owner, site, kind, a, b, REG["privacy"]["min_group"])).fetchall()
+        have = {re.split("[-_]", l.strip().lower())[0] for l, in s.db.execute("select distinct lang from qy_face where owner=? and site=? and lang<>''", (owner, site))}
+        return {"lands": [list(r) for r in q("country")], "tongues": [[v, n, v in have if have else None] for v, n in q("language")]}
 
     def did_month(s, owner, site, month):
         """The same for one month as it ended, for its report."""
         least = REG["privacy"]["min_group"]; q = lambda sql, *a: s.db.execute(sql, (owner, site, month, *a)).fetchall(); of = "where owner=? and site=? and substr(day,1,7)=?"
-        return {"month": {}, "camps": [[w, n, None] for w, n in q(f"select link, sum(n) from qy_camp {of} group by link having sum(n)>=? order by 2 desc, 1 limit 50", least)],
+        return {**s._lands(owner, site, month + "-01", month + "-31"), "month": {}, "camps": [[w, n, None] for w, n in q(f"select link, sum(n) from qy_camp {of} group by link having sum(n)>=? order by 2 desc, 1 limit 50", least)],
                 "acts": [[k, n, None, [list(r) for r in q(f"select page, sum(n) from qy_done {of} and kind=? group by page having sum(n)>=? order by 2 desc, 1 limit 5", k, least)]] for k, n in q(f"select kind, sum(n) from qy_done {of} group by kind order by 2 desc, 1")]}
 
     def found(s, key, origin, agent, body, now=None):
@@ -533,7 +544,7 @@ class QueryCloud:
         y, m = (int(x) for x in time.strftime("%Y %m", time.gmtime(_now(now))).split())
         n = y * 12 + m - 1 - COUNTER["keep_months"]
         day = f"{n // 12:04d}-{n % 12 + 1:02d}-01"
-        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find", "qy_way", "qy_camp", "qy_done")); s.db.commit()
+        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find", "qy_way", "qy_camp", "qy_done", "qy_land")); s.db.commit()
         return gone
 
     def once(s, owner, site, kind, about, t):

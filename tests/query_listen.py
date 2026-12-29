@@ -89,7 +89,7 @@ class Listen(unittest.TestCase):
         ctx.route("**/*", lambda r: r.fulfill(body=script, content_type="text/javascript") if r.request.url.endswith("lynk.js") else r.fulfill(body=shop, content_type="text/html"))
         pg.goto("https://shop.example/order?utm_campaign=Spring_Market&x=1"); pg.wait_for_function("window.sent.length>0")
         for x in "ttfoiqcc": pg.click("#" + x)
-        got = pg.evaluate("window.sent"); self.assertEqual(faults, []); self.assertEqual(ctx.cookies(), []); self.assertEqual((got[0][0], got[0][1]["page"], got[0][1]["name"]), ("count", "/order", "spring market"))
+        got = pg.evaluate("window.sent"); self.assertEqual(faults, []); self.assertEqual(ctx.cookies(), []); self.assertEqual((got[0][0], got[0][1]["page"], got[0][1]["name"]), ("count", "/order", "spring market")); self.assertIn("zone", got[0][1]); self.assertEqual(got[0][1]["language"], "en")
         self.assertEqual([x for x in got[1:] if x[0] != "speed"], [["done", {"page": "/order", "kind": k}] for k in ("call", "file", "away", "form")])
 
 

@@ -1814,6 +1814,8 @@
      }
     },
     "did": {
+     "lands": [],
+     "tongues": [],
      "month": {},
      "camps": [],
      "acts": []
@@ -3321,6 +3323,8 @@
      }
     },
     "did": {
+     "lands": [],
+     "tongues": [],
      "month": {},
      "camps": [],
      "acts": []
@@ -3554,6 +3558,8 @@
     },
     "label_visits": {},
     "did": {
+     "lands": [],
+     "tongues": [],
      "month": {},
      "camps": [],
      "acts": []

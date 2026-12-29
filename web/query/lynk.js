@@ -152,10 +152,19 @@ n.sendBeacon(`${to}/${kind}`, JSON.stringify(b));
 }
 catch { /* the page matters more than a figure */ } };
 if ("count" in me.dataset) {
+const o = {};
+try {
+const z = Intl.DateTimeFormat().resolvedOptions().timeZone, l = /^[a-z]{2,3}/i.exec(n.language)?.[0];
+if (z)
+o["zone"] = z;
+if (l)
+o["language"] = l.toLowerCase();
+}
+catch { /* not told */ }
 const name = qeName(w.location.search, QUERY_EMBED.counter.name_max);
 let last = "";
 const one = () => { const page = qePage(w.location.pathname); if (page === last)
-return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}), ...(s !== "inside" && name ? { name } : {}) }); };
+return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}), ...(s !== "inside" ? { ...(name ? { name } : {}), ...o } : {}) }); };
 const start = () => { one(); w.addEventListener("popstate", one); w.addEventListener("pageshow", (e) => { if (e.persisted) {
 last = "";
 one();
