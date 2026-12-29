@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ckBasketTotal, ckDownloadState, ckEqualShares, ckFixAdvice, ckFixOpen, ckLinkDays, ckMayAsk, ckOwnShares, ckReceiptKind, ckReminderDue, ckShown, ckState } from "../src/checkout.js";
-import { clAnswerProblems, clButton, clChangeProblems, clCopyProblem, clMayRestart, clOrderTotal, clReceiveProblems, clRemindDue, clFirst, clFull, clKept, clPoliciesProblems, clRange, clSaleTotal, clSetupProblems, clShareFree } from "../src/checkoutlink.js";
+import { clAnswerProblems, clAsked, clButton, clChangeProblems, clCopyProblem, clMayRestart, clOrderTotal, clReceiveProblems, clRemindDue, clFirst, clFull, clKept, clPoliciesProblems, clRange, clSaleTotal, clSetupProblems, clShareFree } from "../src/checkoutlink.js";
 import { CHECKOUT } from "../src/checkout.generated.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -30,6 +30,6 @@ test("a link shows only the five states", () => {
   for (const s of CHECKOUT.states) assert.ok(["queued", "sent", "accepted", "confirmed", "failed"].includes(ckShown(s)), s);
 });
 test("what a seller sets on a link and what a buyer tells the shop agree", () => {
-  const run: Record<string, (...a: any[]) => unknown> = { setup: clSetupProblems, answers: clAnswerProblems, kept: clKept, sale: clSaleTotal, first: clFirst, range: clRange, full: clFull, share: clShareFree, policies: clPoliciesProblems, button: clButton, receive: clReceiveProblems, order: clOrderTotal, change: clChangeProblems, restart: clMayRestart, copy: clCopyProblem, remind: clRemindDue };
+  const run: Record<string, (...a: any[]) => unknown> = { setup: clSetupProblems, asked: clAsked, answers: clAnswerProblems, kept: clKept, sale: clSaleTotal, first: clFirst, range: clRange, full: clFull, share: clShareFree, policies: clPoliciesProblems, button: clButton, receive: clReceiveProblems, order: clOrderTotal, change: clChangeProblems, restart: clMayRestart, copy: clCopyProblem, remind: clRemindDue };
   for (const [name, fn] of Object.entries(run)) for (const c of V[`link_${name}`]) same(fn(...c.in), c);
 });

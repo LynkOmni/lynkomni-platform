@@ -3,7 +3,7 @@
  *  ts/src/checkoutlink.ts; the host keeps what is typed and the cloud works everything out again. Words: web/checkout (prefix ck_l_). Acts
  *  ck:l:…; inputs data-in="ck:l:…". */
 import type { CaPromo } from "./cart.js";
-import { clAnswerProblems, clOrderTotal, clRange } from "./checkoutlink.js";
+import { clAnswerProblems, clAsked, clOrderTotal, clRange } from "./checkoutlink.js";
 import type { ClAnswers, ClButton, ClGood, ClOrder, ClPolicies, ClProblem, ClSetup } from "./checkoutlink.js";
 import type { CkLook } from "./checkoutview.js";
 import { emailFieldHtml } from "./emailfield.js";
@@ -23,7 +23,7 @@ export const clSum = (v: ClView): ClOrder | null => clOrderTotal(v.setup.goods ?
 export const CL_BUTTON: Record<ClButton, string> = { pay: "ck_continue", book: "ck_l_book", order: "ck_l_order", donate: "ck_l_donate" };
 export const clHasTerms = (v: ClView): boolean => !!v.policies.terms && !!v.setup.agree;
 /** What the buyer still has to fill in or put right before going on. */
-export const clOpen = (v: ClView): ClProblem[] => [...(v.setup.goods && !clSum(v) ? [["goods", "number"] as ClProblem] : []), ...(v.setup.receive?.length && !v.setup.receive.some((r) => r.name === v.receive) ? [["receive", "missing"] as ClProblem] : []), ...clAnswerProblems(v.setup, v.answers, clHasTerms(v), (v.setup.asks?.["address"] ?? "off") === "off" ? null : v.countries.map((c) => c.code))];
+export const clOpen = (v: ClView): ClProblem[] => [...(v.setup.goods && !clSum(v) ? [["goods", "number"] as ClProblem] : []), ...(v.setup.receive?.length && !v.setup.receive.some((r) => r.name === v.receive) ? [["receive", "missing"] as ClProblem] : []), ...clAnswerProblems(clAsked(v.setup, v.receive ?? ""), v.answers, clHasTerms(v), (v.setup.asks?.["address"] ?? "off") === "off" ? null : v.countries.map((c) => c.code))];
 
 /** The goods of a link: one less and one more of each, never past what the seller set. */
 export function clGoodsHtml(v: ClView, o: CkLook, online: boolean): string {
@@ -48,7 +48,7 @@ export const clRangeWhy = (s: ClSetup, amount: number | null): "too_little" | "t
 
 /** The details and questions, each with its reason; a signed-in buyer's phone fills them from its own saved details (autocomplete). */
 export function clAsksHtml(v: ClView, o: CkLook, shop: string): string {
-  const { t, esc } = o, asks = v.setup.asks ?? {}, a = v.answers, bad = new Map(v.tried ? clOpen(v) : []), on = (k: string): boolean => (asks[k] ?? "off") !== "off";
+  const { t, esc } = o, asks = clAsked(v.setup, v.receive ?? "").asks ?? {}, a = v.answers, bad = new Map(v.tried ? clOpen(v) : []), on = (k: string): boolean => (asks[k] ?? "off") !== "off";
   const label = (word: string, must: boolean): string => `${esc(word)}${must ? "" : ` <span class="ck-opt">${esc(t("ck_l_optional"))}</span>`}`;
   const say = (k: string, id: string): string => {
     const w = bad.get(k); if (!w) return ""; const kind = w === "private" ? ["ck_l_private", "fd_type_again"] : w === "long" ? ["ck_l_long", "ck_l_long_how"] : w === "number" ? ["ckd_e_whole", "fd_type_again"] : w === "choice" ? ["fd_must_choose", "ck_l_needed"] : ["fd_must_type", "ck_l_needed"];

@@ -69,6 +69,7 @@ def main():
              **link("sale", N.sale_total, [([g("a", 1999), g("b", 250, 1, 3)], p) for p in ({"a": 2, "b": 1}, {"b": 1}, {"a": 1}, {"a": 6, "b": 1}, {"a": 1, "b": 1, "c": 1}, {"b": 3, "a": 0})] + [([g("a")], {}), ([g("a")], {"a": 0})]),
              **link("receive", N.receive_problems, [("sale", []), ("pay_link", [w("A")]), ("sale", [w("Post", fee=500, first=2, last=5), w("Shop", kind="pickup")]), ("sale", [w("A"), w("A")]), ("sale", [w(" ")]), ("sale", [w("A", fee=-1), w("B", first=3, last=2), w("C", last=61), w("D", kind="drone")]), ("sale", [w(str(i)) for i in range(6)])]),
              **link("order", N.order_total, [([g("a", 1999)], {"a": 2}, p, r) for p in (None, {"off_bp": 1000}, {"off": 99999}) for r in (None, {"fee": 350})] + [([g("a")], {}, None, None)]),
+             **link("asked", N.asked, [({"asks": {"address": "must", "name": "may"}, "receive": [w("Post"), w("Shop", kind="pickup")]}, r) for r in ("Post", "Shop", "")]),
              **link("change", N.change_problems, [("sale", a, b, paid, u, t) for a, b in ((None, None), (100, 100), (100, 200)) for paid in (False, True) for u, t in ((0, None), (3, 2), (3, 3))]),
              **link("restart", N.may_restart, [(x,) for x in C.RULES["states"]]),
              **link("copy", N.copy_problem, [("Flyer", []), (" ", []), ("x" * 41, []), ("flyer ", ["Flyer"]), ("New", [str(i) for i in range(20)])]),

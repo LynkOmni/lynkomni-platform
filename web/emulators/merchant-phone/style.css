@@ -407,3 +407,5 @@ button, input, select { font: inherit; color: inherit; }
 .ms-field textarea { inline-size: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: 400 15px/1.4 var(--font-body); resize: vertical; }
 .ms .ck-more, .ms [data-item="cart_open"] > .ghost { inline-size: fit-content; max-inline-size: 100%; } .ms .ck-ends { display: flex; flex-wrap: wrap; gap: 8px; }
 .ck-pays .ck-told { margin: 0; padding: 0 16px 12px; } .ck-pays li > .ghost { inline-size: fit-content; margin: 0 16px 12px; }
+
+.ck-hist { display: block; margin: 2px 0 0; }

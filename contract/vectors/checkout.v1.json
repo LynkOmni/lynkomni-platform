@@ -26646,6 +26646,155 @@ null
 "out": null
 }
 ],
+"link_asked": [
+{
+"in": [
+{
+"asks": {
+"address": "must",
+"name": "may"
+},
+"receive": [
+{
+"name": "Post",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "Shop",
+"kind": "pickup",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+},
+"Post"
+],
+"out": {
+"asks": {
+"address": "must",
+"name": "may"
+},
+"receive": [
+{
+"name": "Post",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "Shop",
+"kind": "pickup",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+}
+},
+{
+"in": [
+{
+"asks": {
+"address": "must",
+"name": "may"
+},
+"receive": [
+{
+"name": "Post",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "Shop",
+"kind": "pickup",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+},
+"Shop"
+],
+"out": {
+"asks": {
+"address": "off",
+"name": "may"
+},
+"receive": [
+{
+"name": "Post",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "Shop",
+"kind": "pickup",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+}
+},
+{
+"in": [
+{
+"asks": {
+"address": "must",
+"name": "may"
+},
+"receive": [
+{
+"name": "Post",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "Shop",
+"kind": "pickup",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+},
+""
+],
+"out": {
+"asks": {
+"address": "must",
+"name": "may"
+},
+"receive": [
+{
+"name": "Post",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "Shop",
+"kind": "pickup",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+}
+}
+],
 "link_change": [
 {
 "in": [

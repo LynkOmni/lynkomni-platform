@@ -152,6 +152,12 @@ def range_problem(amount, least, most):
     return "too_much" if most is not None and amount > most else None
 
 
+def asked(x, receive):
+    """What this buyer is asked: whoever picks the order up is never asked for a delivery address."""
+    how = next((r for r in x.get("receive") or [] if r["name"] == receive), None)
+    return {**x, "asks": {**(x.get("asks") or {}), "address": "off"}} if how and how["kind"] == "pickup" else x
+
+
 def answer_problems(x, a, terms=False, countries=None):
     """[[where, why]] for what a buyer typed. a: {email, name, company, tax, phone, phone_ok, address, country, answers: [..], agreed}.
     `phone_ok` is the phone field's own check for the country (core/phone.py). terms: the shop has terms this link asks a yes for."""

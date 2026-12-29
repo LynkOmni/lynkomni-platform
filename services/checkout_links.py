@@ -159,7 +159,7 @@ class CheckoutLinks:
         x, m, a, kind = link["setup"], link["merchant"], dict(answers or {}), link["kind"]; st, rule, member, lines = s.co.state(link["id"], t), s.policies(m), None, []
         if st in ("paid", "full", "ended", "stopped"): return {"refused": [["link", st]]}
         if not regions.enabled(s.co._biz(m)["country"], "paylinks"): return {"refused": [["link", "coming_soon"]]}
-        bad = N.answer_problems(x, a, bool(rule["terms"]), s._countries(m))
+        x = N.asked(x, receive); bad = N.answer_problems(x, a, bool(rule["terms"]), s._countries(m))
         if way is not None and way not in (x.get("ways") or s._ways(m)): bad.append(["way", "not_offered"])
         if x["agree"] and rule["terms"] and a.get("agreed") is True and a.get("version") != rule["version"]: bad.append(["agree", "changed"])
         if kind == "sale":

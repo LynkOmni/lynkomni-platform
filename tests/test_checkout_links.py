@@ -107,6 +107,12 @@ class InTheCloud(unittest.TestCase):
         with self.assertRaises(ValueError): self.l.again(str(uuid.uuid4()), "owner", made["link"], T0)
 
     # ---- piece 2: running a link
+    def test_who_picks_it_up_is_not_asked_for_an_address(self):
+        ways = [{"name": "Post", "kind": "delivery", "fee": 0, "first": 1, "last": 2}, {"name": "Shop", "kind": "pickup", "fee": 0, "first": 0, "last": 0}]
+        code = self.make(setup={"receive": ways, "asks": {"address": "must"}})["code"]
+        self.assertEqual(self.l.order(code, {}, {"candle": 1}, receive="Post", now=T0)["refused"], [["address", "missing"]])
+        self.assertIn("payment", self.l.order(code, {}, {"candle": 1}, receive="Shop", now=T0))
+
     def test_a_code_and_a_way_to_receive_it_make_one_sum(self):
         self.p.cart.set_code(self.m, "SAVE10", now=T0, off_bp=1000, each_once=True); post = {"name": "Post", "kind": "delivery", "fee": 350, "first": 2, "last": 5}
         self.assertEqual(self.make(setup={"code": "NOPE1"})["refused"], [["code", "unknown"]])

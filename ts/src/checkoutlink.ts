@@ -86,6 +86,8 @@ export function clSaleTotal(goods: readonly ClGood[], picked: Readonly<Record<st
 /** The least of each, and one when there is only one kind of item: never more than the buyer must take. */
 export const clFirst = (goods: readonly ClGood[]): Record<string, number> => Object.fromEntries(goods.map((g) => [g.ref, Math.max(g.least, goods.length === 1 ? 1 : 0)]));
 export const clRange = (amount: number, least?: number | null, most?: number | null): "too_little" | "too_much" | null => (least !== null && least !== undefined && amount < least ? "too_little" : most !== null && most !== undefined && amount > most ? "too_much" : null);
+/** What this buyer is asked: whoever picks the order up is never asked for a delivery address. */
+export const clAsked = (x: ClSetup, receive: string): ClSetup => ((x.receive ?? []).find((r) => r.name === receive)?.kind === "pickup" ? { ...x, asks: { ...(x.asks ?? {}), address: "off" } } : x);
 export function clAnswerProblems(x: ClSetup, a: ClAnswers, terms = false, countries: readonly string[] | null = null): ClProblem[] {
   const out: ClProblem[] = [], asks = x.asks ?? {}, len = (v: string): number => [...v].length;
   for (const k of CL.asks) {

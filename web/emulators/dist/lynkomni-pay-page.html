@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NPGz9ePse2fb6sGg+1uMQrP3VFeSYRLv5J0Iwr1ViNs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9KqMcsz7AZp8G8D6BEmH2sWVCkCJt1S23lHcjtuq8Cs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Pay Page</title>
 <meta name="description" content="Interactive emulator of the page a person opens from a pay link, with no account (pay.lynkomni.com/link): a payment request paid in parts, a basket, a group collection, a donation page and digital goods, then the Fix my payment page and the download page. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -11118,6 +11118,7 @@ function clSaleTotal(goods, picked) {
 }
 const clFirst = (goods) => Object.fromEntries(goods.map((g) => [g.ref, Math.max(g.least, goods.length === 1 ? 1 : 0)]));
 const clRange = (amount, least, most) => (least !== null && least !== undefined && amount < least ? "too_little" : most !== null && most !== undefined && amount > most ? "too_much" : null);
+const clAsked = (x, receive) => ((x.receive ?? []).find((r) => r.name === receive)?.kind === "pickup" ? { ...x, asks: { ...(x.asks ?? {}), address: "off" } } : x);
 function clAnswerProblems(x, a, terms = false, countries = null) {
     const out = [], asks = x.asks ?? {}, len = (v) => [...v].length;
     for (const k of CL.asks) {
@@ -11190,7 +11191,7 @@ const clShareFree = (members, paid, waiting) => members.find((m) => !paid.includ
 const clSum = (v) => clOrderTotal(v.setup.goods ?? [], v.picked, v.code?.promo ?? null, (v.setup.receive ?? []).find((r) => r.name === v.receive) ?? null);
 const CL_BUTTON = { pay: "ck_continue", book: "ck_l_book", order: "ck_l_order", donate: "ck_l_donate" };
 const clHasTerms = (v) => !!v.policies.terms && !!v.setup.agree;
-const clOpen = (v) => [...(v.setup.goods && !clSum(v) ? [["goods", "number"]] : []), ...(v.setup.receive?.length && !v.setup.receive.some((r) => r.name === v.receive) ? [["receive", "missing"]] : []), ...clAnswerProblems(v.setup, v.answers, clHasTerms(v), (v.setup.asks?.["address"] ?? "off") === "off" ? null : v.countries.map((c) => c.code))];
+const clOpen = (v) => [...(v.setup.goods && !clSum(v) ? [["goods", "number"]] : []), ...(v.setup.receive?.length && !v.setup.receive.some((r) => r.name === v.receive) ? [["receive", "missing"]] : []), ...clAnswerProblems(clAsked(v.setup, v.receive ?? ""), v.answers, clHasTerms(v), (v.setup.asks?.["address"] ?? "off") === "off" ? null : v.countries.map((c) => c.code))];
 function clGoodsHtml(v, o, online) {
     const { t, esc } = o, goods = v.setup.goods ?? [];
     if (!goods.length)
@@ -11216,7 +11217,7 @@ function clRemindHtml(v, o, online) {
 const clRangeHtml = (s, o) => { const { t, money } = o, a = s.least ?? null, b = s.most ?? null, text = a !== null && b !== null ? t("ck_l_between", { least: money(a), most: money(b) }) : a !== null ? t("ck_l_least", { amount: money(a) }) : b !== null ? t("ck_e_most", { amount: money(b) }) : ""; return text ? `<p class="ck-note">${o.esc(text)}</p>` : ""; };
 const clRangeWhy = (s, amount) => (amount === null ? null : clRange(amount, s.least, s.most));
 function clAsksHtml(v, o, shop) {
-    const { t, esc } = o, asks = v.setup.asks ?? {}, a = v.answers, bad = new Map(v.tried ? clOpen(v) : []), on = (k) => (asks[k] ?? "off") !== "off";
+    const { t, esc } = o, asks = clAsked(v.setup, v.receive ?? "").asks ?? {}, a = v.answers, bad = new Map(v.tried ? clOpen(v) : []), on = (k) => (asks[k] ?? "off") !== "off";
     const label = (word, must) => `${esc(word)}${must ? "" : ` <span class="ck-opt">${esc(t("ck_l_optional"))}</span>`}`;
     const say = (k, id) => {
         const w = bad.get(k);
