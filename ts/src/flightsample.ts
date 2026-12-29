@@ -2,6 +2,7 @@
  *  A real page gets its offers from the signed supplier. No page shows them as real. */
 import { bkAt } from "./booklive.js";
 import type { TvOther } from "./flightcare.js";
+import type { TdStatus } from "./flightday.js";
 import type { FvWish } from "./flightview.js";
 import type { TvAirport, TvCabin, TvLeg, TvOffer, TvOrder, TvSeats, TvSlice, TvTerms } from "./flightlive.js";
 import { locDistanceM } from "./location.js";
@@ -50,3 +51,5 @@ export function fsMany(parts: readonly { from: string; to: string; out: string }
 }
 /** Airports close enough to reach by road or a short trip. */
 export const fsNear = (code: string): { code: string; km: number }[] => { const a = fsPlace(code); return FS_AIRPORTS.filter((b) => b.code !== code).map((b) => ({ code: b.code, km: Math.round(km(a, b)) })).filter((x) => x.km <= 450).sort((x, y) => x.km - y.km).slice(0, 2); };
+/** How a sample flight is doing: mostly on time, sometimes late, always the same for the same flight. */
+export function fsStatus(l: TvLeg, now: number): TdStatus { const h = Number(l.number.replace(/\D/g, "")) + Math.floor(l.dep / 86_400), late = h % 4 === 1 ? 35 * 60 : 0, dep = l.dep + late, arr = l.arr + late; return { state: now > arr ? "landed" : late ? "late" : "on_time", dep, arr, terminal: String((h % 3) + 1), gate: `${"ABC"[h % 3]}${(h % 18) + 1}`, belt: now > arr ? String((h % 9) + 1) : "" }; }

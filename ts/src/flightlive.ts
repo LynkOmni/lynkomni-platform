@@ -36,6 +36,8 @@ export interface TvSeats { across: number; walks: readonly number[]; rows: reado
 export interface TvPick { kind: TvAddKind; who: number; slice: number; leg: number; label?: string }
 export interface TvAdd extends TvPick { amount: number }
 export interface TvSafe { kind: TvCoverKind; amount: number; insurer: string }
+/** Value kept with one airline instead of money back. */
+export interface TvCredit { id: string; airline: string; left: number; currency: string; until: number }
 /** A change the traveller asked for on a ticket: other seats and extras, or another date. */
 export interface TvLater { kind: "adds" | "date"; adds: TvAdd[]; offer: TvOffer | null; ask: number; fare: number; fee: number; state: (typeof TV.later.states)[number]; ref: string }
 export interface TvPerson { ref: string; born: string; /** The country of the passport. */ passport?: string; /** For a child who flies alone: who brings and who meets them. */ brings?: string; meets?: string }
@@ -257,6 +259,19 @@ export class LiveFlights {
   }
   /** The provider gave the payment of a refused change back. */
   laterBack(id: string, amount: number): TvRes { const l = this.get(id)?.later; if (l?.state !== "owed" || amount !== l.ask) return tvNo("not_now"); l.state = "back"; return { ok: true, id }; }
+  // ---- credit with an airline instead of money back
+  credits: TvCredit[] = [];
+  private airline(o: TvOffer): string | null { const l = new Set(tvOf(o).map((x) => x.airline)); return l.size === 1 ? [...l][0]! : null; }
+  /** What could be kept with the airline: the unused trip less its change fee. Null when it is not more than the money back. */
+  creditOf(id: string): { airline: string; amount: number; until: number } | null {
+    const o = this.get(id), c = this.cancelling(id), a = o && this.airline(o.offer); if (!o || !c || !a || c.free || o.flown.length || o.offer.terms.change === "no" || (o.later && !["done", "back"].includes(o.later.state))) return null;
+    const amount = tvPrice(o.offer, o.ages, o.bags, 0).fare - (o.offer.terms.change === "fee" ? o.offer.terms.change_fee * o.people.length : 0); return amount > c.back ? { airline: a, amount, until: this.d.now() + TV.credit.days * 86_400 } : null;
+  }
+  /** The person's yes to exactly this credit. */
+  keepCredit(id: string, amount: number): TvRes { const o = this.get(id), c = this.creditOf(id); if (!o || !c) return tvNo("not_now"); if (c.amount !== amount) return tvNo("changed"); this.set(o, "cancelled", "credit"); this.credits.push({ id: `cr${id}`, airline: c.airline, left: amount, currency: o.price.currency, until: c.until }); return { ok: true, id }; }
+  creditFor(o: TvOffer): TvCredit[] { const a = this.airline(o), t = this.d.now(); return this.credits.filter((c) => c.airline === a && c.currency === o.currency && c.left > 0 && c.until > t); }
+  /** Credit pays first, the oldest first; the rest is paid as always. */
+  useCredit(id: string): TvRes { const o = this.get(id); if (!o || !["held", "ready"].includes(o.state) || o.parts.length) return tvNo("not_now"); for (const c of this.creditFor(o.offer).sort((x, y) => x.until - y.until)) { const n = Math.min(c.left, o.price.total - this.paidIn(o)); if (n <= 0) break; c.left -= n; this.paid(id, n, `${c.id}:${id}`, { how: "credit" }); } return { ok: true, id }; }
   private owe(o: TvOrder, why: string): void {
     const had = (h: "card" | "credit"): number => o.paid.filter((p) => p.how === h).reduce((n, p) => n + p.amount, 0) - o.back.filter((p) => p.how === h).reduce((n, p) => n + p.amount, 0);
     this.due(o, { card: had("card"), credit: had("credit") }, why); if (o.state !== "refund_due") { o.state = "refund_due"; o.log.push({ t: this.d.now(), what: `refund_due:${why}` }); }
@@ -307,7 +322,7 @@ export class LiveFlights {
   /** The provider confirmed that money went back. Never more than is owed. */
   refunded(id: string, amount: number, ref: string, how: "card" | "credit" = "card"): TvRes {
     const o = this.get(id); if (!o?.owed || o.state !== "refund_due") return tvNo("not_now"); if (o.back.some((b) => b.ref === ref)) return { ok: true, id }; if (!tvWhole(amount) || !amount || !ref || amount > o.owed[how]) return tvNo("more_than_owed");
-    o.back.push({ amount, ref, how, t: this.d.now() }); o.owed = { ...o.owed, [how]: o.owed[how] - amount }; if (!o.owed.card && !o.owed.credit) this.set(o, "refunded"); return { ok: true, id };
+    o.back.push({ amount, ref, how, t: this.d.now() }); o.owed = { ...o.owed, [how]: o.owed[how] - amount }; if (how === "credit") { const c = this.credits.find((x) => o.paid.some((p) => p.ref.startsWith(`${x.id}:`))); if (c) c.left += amount; } if (!o.owed.card && !o.owed.credit) this.set(o, "refunded"); return { ok: true, id };
   }
   /** Refunds that are late, so a person at LynkSupport takes them up. */
   late(): TvOrder[] { const t = this.d.now(); return this.orders.filter((o) => o.state === "refund_due" && o.owed && o.owed.by < t); }
