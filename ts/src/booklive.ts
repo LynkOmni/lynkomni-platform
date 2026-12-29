@@ -93,6 +93,8 @@ export class LiveBooking {
 
   private may(who: string, what: keyof typeof R.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (R.roles[what] as readonly string[]).includes(r); }
   private id(p: string): string { return `${p}${++this.n}`; }
+  /** Several practice clouds on one page never give the same id. */
+  startAt(n: number): void { this.n = Math.max(this.n, n); }
   place(id: string): BkPlace | undefined { return this.places.find((x) => x.id === id); }
   unit(id: string): BkUnit | undefined { return this.unitAt.get(id); }
   service(id: string): BkService | undefined { return this.services.find((x) => x.id === id); }

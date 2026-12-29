@@ -11,7 +11,7 @@ import type { MpHost } from "./bookmore.js";
 import type { LiveOffers, OfNew, OfSvc } from "./offershop.js";
 import { OfferPart } from "./offerview.js";
 
-export interface OpHost { me: string; now: () => number; online: () => boolean; fails: () => boolean; code: () => string; digest: (x: string) => string; keep: (booking: string, code: string) => void; codeOf: (booking: string) => string | undefined; after: () => void; refused: (why: string) => void; /** How long an answer takes. */ wait?: number; /** The friends have paid their parts: the page asks the cloud what is booked. */ friend?: (order: string) => void }
+export interface OpHost { me: string; now: () => number; online: () => boolean; fails: () => boolean; code: () => string; digest: (x: string) => string; keep: (booking: string, code: string) => void; codeOf: (booking: string) => string | undefined; after: () => void; refused: (why: string) => void; /** Where its ids begin. */ from?: number; /** What a business answers to a message. */ hello?: () => string; /** How long an answer takes. */ wait?: number; /** The friends have paid their parts: the page asks the cloud what is booked. */ friend?: (order: string) => void }
 export interface OpWant { kind: "order" | "add" | "move" | "tip"; m: string; order: string; amount: number; asks: BkOther[]; parts: number[]; in: number; /** The bookings a change is about. */ refs?: string[] }
 const OP_WAYS = { session: "tickets", table: "table", time: "time", hours: "thing" } as const;
 /** What a sample business is to the practice cloud: its services by business, and the rows found on LynkBooking. */
@@ -19,8 +19,11 @@ export interface OpRow { m: string; service: string; name: string; handle: strin
 /** The orders of a practice cloud: held, paid, changed and cancelled by the calls of services/booking_orders.py. */
 export abstract class OrderPractice {
   protected E: LiveBooking;
-  protected rows: OpRow[] = []; protected orders = new Map<string, { m: string; refs: string[]; gone?: string[] }>(); private wants = new Map<string, OpWant>(); private asks: { id: string; m: string; service: string; q: string; a: string | null }[] = []; private kept = new Map<string, string>(); protected n = 0;
-  constructor(protected h: OpHost) { this.E = new LiveBooking([{ id: "owner", role: "owner" }], h.now, { code: () => h.code(), digest: h.digest }); }
+  protected rows: OpRow[] = []; protected orders = new Map<string, { m: string; refs: string[]; gone?: string[] }>(); private wants = new Map<string, OpWant>(); private asks: { id: string; m: string; service: string; q: string; a: string | null }[] = []; private keep_list = new Map<string, string>(); protected n = 0;
+  constructor(protected h: OpHost) { this.E = new LiveBooking([{ id: "owner", role: "owner" }], h.now, { code: () => h.code(), digest: h.digest }); this.E.startAt(h.from ?? 0); }
+  private talks = new Map<string, { key: string; from: "guest" | "desk"; t: number; words: string }[]>(); private read = new Map<string, number>();
+  /** What a page reads of the person's own booking beside the booking itself. */
+  protected about(_b: Bk): object { return {}; }
   protected cloud(book: LiveBooking): BookCloud { const h = this.h; return new BookCloud(async (m, op, a) => { await new Promise((r) => setTimeout(r, h.wait ?? (op === "look" || op === "mine" ? 60 : 350))); if (!h.online()) throw new Error("offline"); return structuredClone(this.answer(m, op, a)); }, { me: h.me, after: h.after, refused: h.refused, code: h.keep }, book); }
   /** What a page reads of a business beside its services. */
   protected more(_m: string): object { return {}; }
@@ -38,16 +41,19 @@ export abstract class OrderPractice {
     switch (op) {
       case "shelf": return { ok: true, more: false, rows: this.rows.map((r) => ({ listing: `${r.m}/${r.service}`, business: r.m, service: r.service, svc: r.svc, needs: [], name: r.name, handle: r.handle, what: E.service(r.service)!.name, stars: r.stars, at: r.at, ...(r.page ? { page: r.page } : {}) })) };
       case "look": { const theirs = E.bookings.filter((b) => svc.has(b.service) && b.customer !== me && live(b)), used = new Set(E.services.filter((s) => svc.has(s.id)).flatMap((s) => s.needs.flat())); return { ok: true, places: E.places.filter((p) => E.services.some((s) => svc.has(s.id) && s.place === p.id)), units: E.units.filter((u) => used.has(u.id)), services: E.services.filter((s) => svc.has(s.id)).map((s) => ({ ...s, codes: {} })), sessions: E.sessions.filter((x) => svc.has(x.service) && x.from > t).map((x) => { const on = theirs.filter((b) => b.session === x.id); return { ...x, taken: on.reduce((n, b) => n + b.guests, 0), gone: [] }; }), busy: theirs.flatMap((b) => b.units.map((unit) => ({ unit, from: b.from, to: b.to }))), more: { rules: {}, last: {}, forms: {}, passes: [], deposits: {}, ...this.more(m) } }; }
-      case "mine": return { ok: true, asks: [], passes: [], bookings: E.bookings.filter((b) => svc.has(b.service) && b.customer === me && (b.state !== "released" || b.owed_back)).map(({ customer: _c, digest: _d, ...b }) => ({ ...b, shared: [] })), orders: [...this.orders].filter(([, o]) => o.m === m).map(([id, o]) => { const w = [...this.wants.values()].find((x) => x.order === id && x.kind === "order" && x.parts.length > 1); return { id, refs: o.refs, gone: o.gone ?? [], parts: w ? w.parts.map((amount, i) => ({ who: String(i + 1), amount, paid: i < w.in })) : [] }; }) };
+      case "mine": return { ok: true, asks: [], passes: [], bookings: E.bookings.filter((b) => svc.has(b.service) && b.customer === me && (b.state !== "released" || b.owed_back)).map(({ customer: _c, digest: _d, ...b }) => ({ ...b, shared: [], talk: { list: this.talks.get(b.id) ?? [], new: (this.talks.get(b.id) ?? []).filter((x) => x.from === "desk").length - (this.read.get(b.id) ?? 0), open: true }, ...this.about(E.get(b.id)!) })), orders: [...this.orders].filter(([, o]) => o.m === m).map(([id, o]) => { const w = [...this.wants.values()].find((x) => x.order === id && x.kind === "order" && x.parts.length > 1); return { id, refs: o.refs, gone: o.gone ?? [], parts: w ? w.parts.map((amount, i) => ({ who: String(i + 1), amount, paid: i < w.in })) : [] }; }) };
       case "price": { const q = E.quote(service, a["ask"] as BkAsk); return typeof q === "string" ? no(q) : { ok: true, quote: q }; }
       case "order": { const key = `${me}-${String(a["key"])}`; if (!this.orders.has(key)) { const refs: string[] = []; for (const x of a["list"] as { service: string; ask: BkAsk }[]) { const r = E.hold(x.service, x.ask, { customer: me, source: "lynkbooking" }); if (!r.ok) { for (const i of refs) E.cancel(i, "customer", me); return no(r.why!, { at: refs.length }); } refs.push(r.id!); } this.orders.set(key, { m, refs }); } return { ok: true, order: key }; }
-      case "saved": return { ok: true, saved: [...this.kept].map(([id, kind]) => ({ id, kind })) };
-      case "save": { if (a["on"] === false) this.kept.delete(String(a["id"])); else this.kept.set(String(a["id"]), String(a["kind"])); return { ok: true }; }
+      case "saved": return { ok: true, saved: [...this.keep_list].map(([id, kind]) => ({ id, kind })) };
+      case "save": { if (a["on"] === false) this.keep_list.delete(String(a["id"])); else this.keep_list.set(String(a["id"]), String(a["kind"])); return { ok: true }; }
       case "ask_first": { const id = `q${++this.n}`; this.asks.push({ id, m, service, q: String(a["words"]), a: null }); if (this.h.friend) setTimeout(() => void this.says("Yes. We are happy to help."), 5000); return { ok: true, id }; }
       case "answers_first": return { ok: true, asks: [...(this.rows.find((r) => r.service === service)?.asks ?? []).map((q, i) => ({ id: `s${i}`, ...q })), ...this.asks.filter((q) => q.service === service).map((q) => ({ id: q.id, q: q.q, a: q.a, mine: true }))] };
       case "wait": { const r = E.wait(service, a["ask"] as BkAsk, me); return r.ok ? { ok: true, id: r.id! } : no(r.why!); }
       case "said": return { ok: true, said: (this.rows.find((r) => r.service === service)?.said ?? []).map((s, i) => ({ key: `s${i}`, stars: Math.max(1, Math.round(s.score / 2)), words: s.good, reply: s.reply || null, t: s.t })) };
       case "ticket": { const b = E.get(String(a["booking"])); if (!b || b.customer !== me || b.state !== "confirmed") return no("state"); const r = E.change(b.id, {}, "owner"); return { ok: true, id: b.id, code: r.code! }; }
+      case "talk": { const b = E.get(String(a["booking"])), key = String(a["key"]); if (!b || b.customer !== me) return no("none"); const l = this.talks.get(b.id) ?? []; if (!l.some((x) => x.key === key)) { l.push({ key, from: "guest", t, words: String(a["words"]) }); this.talks.set(b.id, l); if (this.h.hello) setTimeout(() => { l.push({ key: `h${key}`, from: "desk", t: E.now(), words: this.h.hello!() }); void this.fresh([...this.orders].find(([, o]) => o.refs.includes(b.id))?.[0] ?? "").then(this.h.after); }, 4000); } return { ok: true }; }
+      case "talk_read": { const i = String(a["booking"]); this.read.set(i, (this.talks.get(i) ?? []).filter((x) => x.from === "desk").length); return { ok: true }; }
+      case "self_in": { const b = E.get(String(a["booking"])); return !b || b.customer !== me ? no("none") : { ...E.selfIn(b.id, me) }; }
       case "tip": { const i = String(a["booking"]), r = E.tip(i, a["amount"] as number, me), o = [...this.orders].find(([, x]) => x.refs[0] === i); return r.ok && o ? this.want({ kind: "tip", m, order: o[0], amount: a["amount"] as number, asks: [], parts: [], in: 0 }) : no(r.why ?? "none"); }
     }
     const mine = this.own_step(m, op, a); if (mine) return mine; const one = String(a["booking"] ?? ""), id = String(a["order"] ?? "") || [...this.orders].find(([, o]) => o.refs.includes(one))?.[0] || "", l = one ? this.own(id).filter((b) => b.id === one) : this.own(id);
@@ -81,7 +87,7 @@ export class OfferPractice extends OrderPractice {
   readonly C: BookCloud; readonly O: OfferCloud;
   constructor(h: OpHost, offers: readonly OfNew[], L: LiveOffers) {
     super(h); for (const x of offers) this.open(x); this.C = this.cloud(L.B);
-    this.O = new OfferCloud(this.C, L, { me: h.me, code: h.codeOf, key: () => `k${++this.n}`, metres: (at) => offers.find((x) => at && x.at[0] === at[0] && x.at[1] === at[1])?.metres ?? 1000, pic: (svc, cat) => offers.find((x) => x.svc === svc && x.cat === cat)?.pic ?? `${svc}-${cat.replace("_", "-")}` });
+    this.O = new OfferCloud(this.C, L, { me: h.me, code: h.codeOf, key: () => `k${h.from ?? 0}-${++this.n}`, metres: (at) => offers.find((x) => at && x.at[0] === at[0] && x.at[1] === at[1])?.metres ?? 1000, pic: (svc, cat) => offers.find((x) => x.svc === svc && x.cat === cat)?.pic ?? `${svc}-${cat.replace("_", "-")}` });
   }
   protected fresh(order: string): Promise<unknown> { return this.O.paid(order); }
   protected async reread(service: string): Promise<void> { for (const x of this.O.offers()) if (Object.values(x.service).some((i) => i.endsWith(`.${service}`))) await this.O.read(x); }
@@ -100,8 +106,8 @@ export class OfferPractice extends OrderPractice {
 export interface OpOpen { parts: OfferPart[]; /** The practice cloud of an order; undefined: the order is not one of these. */ of: (order: string) => { V: OfferPractice; P: OfferPart } | undefined; seek: () => Promise<void> }
 /** Opened once the later part has arrived: the pages of these services, each asking its practice cloud. Friends pay and a business answers a little later. */
 export function opOpen(h: Omit<OpHost, "refused" | "keep" | "codeOf" | "friend">, page: MpHost, offers: readonly OfNew[], sets: readonly (readonly OfSvc[])[], codeOf: (booking: string) => string | undefined): OpOpen {
-  const l = sets.map((svcs) => {
-    const x = {} as { V: OfferPractice; P: OfferPart }, { ticket: _own, ...rest } = page; x.P = new OfferPart({ ...rest, offers: (L) => (x.V = new OfferPractice({ ...h, keep: (b, c) => page.keep?.(b, c), codeOf, refused: (w) => { x.P.refusedBy(w); h.after(); }, friend: (o) => void x.P.answered(o).then(h.after) }, offers.filter((y) => svcs.includes(y.svc)), L)).O }, svcs); x.P.waits = []; return x;
+  const l = sets.map((svcs, i) => {
+    const x = {} as { V: OfferPractice; P: OfferPart }, { ticket: _own, ...rest } = page; x.P = new OfferPart({ ...rest, offers: (L) => (x.V = new OfferPractice({ ...h, from: (h.from ?? 0) + (i + 1) * 10_000, keep: (b, c) => page.keep?.(b, c), codeOf, refused: (w) => { x.P.refusedBy(w); h.after(); }, friend: (o) => void x.P.answered(o).then(h.after) }, offers.filter((y) => svcs.includes(y.svc)), L)).O }, svcs); x.P.waits = []; return x;
   });
   return { parts: l.map((x) => x.P), of: (o) => l.find((x) => x.P.orders.has(o)), seek: async () => { await Promise.all(l.map(async (x) => { x.P.ready(); await x.V.seek(); })); h.after(); } };
 }

@@ -37,6 +37,7 @@ export interface BdRoom { name: string; way: string; id?: string; key?: "" | "so
 export class BookCloud {
   /** The houses and rooms to sleep in, by place. */ readonly houses = new Map<string, BdHouse>(); /** What each business wrote about an offer, by the offer's service. */ readonly pages = new Map<string, { page: BdPage; by: string }>(); /** The person's orders of several bookings, by business. */ readonly orders = new Map<string, BdOrder[]>();
   /** A step of the full pages (ts/src/offercloud.ts): `own` takes the business off an id of this page. */
+  knows(booking: string): boolean { return this.at.has(booking); }
   own_id(id: string): string { return id.slice(id.indexOf(".") + 1); }
   business(id: string): string { return this.of(id); }
   asked(service: string, a: BkAsk): Partial<BkAsk> { return this.bare(this.of(service), a); }
