@@ -1,6 +1,6 @@
 /** The differences of two documents in plain words (improvement 29), the port of core/rian_explain.py: the model says each change once as it was
  *  and once as it is now; a sentence is shown only when its figures are right for its own side. The exact change always stays above it. */
-import { riJson, riNumbersIn, riOrdersIn, riOwnDecimal, riSame, riSpaces } from "./rian.js";
+import { riJson, riNumbersIn, riOrdersIn, riOwnDecimal, riSame, riSpaces, riStrange } from "./rian.js";
 import type { RqRow } from "./riancompare.js";
 import { rgOtherLanguage, rgStrangeDay } from "./riandigest.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
@@ -22,7 +22,7 @@ export function rxeAsk(job: RxeJob): { system: string; user: string } | null {
 function rxeSide(job: RxeJob, said: unknown, own: string, other: string, dec: string, otherDec: string): string | null {
   if (!own) return ""; const s = typeof said === "string" ? riSpaces(said) : ""; if (!s || Array.from(s).length > RXE.side_chars || rgOtherLanguage(s, job.code) || riOrdersIn(s)) return null;
   const there = riNumbersIn(own, dec), told = riNumbersIn(s, dec), across = riNumbersIn(other, otherDec), has = (l: typeof there, v: (typeof there)[number]): boolean => l.some((x) => riSame(x, v));
-  return told.some((v) => !has(there, v)) || there.some((v) => !has(across, v) && !has(told, v)) || rgStrangeDay(own, s) ? null : s;
+  return told.some((v) => !has(there, v)) || there.some((v) => !has(across, v) && !has(told, v)) || riStrange(s, own, dec) || rgStrangeDay(own, s) ? null : s;
 }
 export function rxeTake(job: RxeJob, reply: string): RxeJob {
   if (job.state !== "asking") return job; const got = riJson(reply).changes; job.tried++; if (!Array.isArray(got) && job.tried < RXE.tries) return job;

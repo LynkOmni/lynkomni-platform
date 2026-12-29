@@ -74,6 +74,8 @@ export function riOwnDecimal(texts: readonly string[], base = "."): string {
 }
 /** 90.000 is 90 thousand to some and 90 to others: never guessed. */
 export const riUnclear = (text: string, decimal = "."): boolean => (decimal === "," ? /^[-\u2212]?\s*[1-9][0-9]{0,2},000$/ : /^[-\u2212]?\s*[1-9][0-9]{0,2}\.000$/).test(riDigits(text).trim());
+/** Whether a text holds a figure nobody can read for sure (90.000) that does not stand in the other text written the same way. */
+export const riStrange = (text: string, stands: string, decimal = "."): boolean => { const there = riWrittenIn(stands); return riWrittenIn(text).some((x) => riUnclear(x, decimal) && !there.includes(x)); };
 /** A number that can only be read with the other decimal sign (300,00 or 1.250,00 in a text of full stops) is read so. */
 export const riNumber = (text: string, decimal = "."): RiFrac | null => (riUnclear(text, decimal) ? null : riRead(text, decimal) ?? riRead(text, decimal === "," ? "." : ","));
 /** Every written number of a text as it stands there. */

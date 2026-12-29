@@ -132,6 +132,12 @@ def unclear(text, decimal="."):
     return re.fullmatch(r"[-−]?\s*[1-9][0-9]{0,2}" + re.escape(decimal) + "000", digits(text).strip()) is not None
 
 
+def strange(text, stands, decimal="."):
+    """Whether a text holds a figure nobody can read for sure (90.000) that does not stand in the other text written the same way."""
+    there = {m.group() for m in _NUM.finditer(digits(stands))}
+    return any(unclear(m.group(), decimal) and m.group() not in there for m in _NUM.finditer(digits(text)))
+
+
 def number(text, decimal="."):
     """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign; a number that can only
     be read with the other one (300,00 or 1.250,00 in a text of full stops) is read so."""
