@@ -1,5 +1,6 @@
 /** What the engine carries around once an email has been read: small, plain data that can travel between servers. The email itself
  * stays whole in the store, and `raw` says where (filled in by the post room). */
+import { TURN, turnOf, type Turn } from "./turn.js";
 import { asksSeen, calledIn, smallIn, type Small } from "./small.js"; import { cardsIn, type CardKind } from "./card.js";
 import { latin, sha256Hex, utf8, join } from "./bytes.js";
 import { headerOf, headersOf, htmlWords, readMail, type Mail, type Problem } from "./mime.js";
@@ -17,7 +18,7 @@ export type Machine = "" | "bounce" | "auto" | "list" | "bulk";
 export interface FileNote { name: string; type: string; size: number; inline: boolean; cid: string; path: string; risk: Risk }
 export interface Parcel {
   family: string; raw: string; size: number; mid: string; refs: string[]; date: number; at: number;
-  /** An order, a bill or a parcel stands in it, from a proven sender. */ buys?: boolean; /** A reaction, or the word that it was read. */ small?: Small; /** Who asks to be told when it is read. */ asks?: string; /** The people called in by name. */ calls?: string[]; from: Person; replyTo: Person[]; to: Person[]; cc: Person[]; people: number;
+  /** An alert of another service of the business, and what it is about. */ turn?: Turn; /** An order, a bill or a parcel stands in it, from a proven sender. */ buys?: boolean; /** A reaction, or the word that it was read. */ small?: Small; /** Who asks to be told when it is read. */ asks?: string; /** The people called in by name. */ calls?: string[]; from: Person; replyTo: Person[]; to: Person[]; cc: Person[]; people: number;
   subject: string; preview: string; words: string; files: FileNote[];
   machine: Machine; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: Problem[]; bounce: string; /** What looks wrong in how it is made. */ signs: Sign[]; /** People talk to each other on this list: whoever is on it may write to it. */ forum: boolean;
 }
@@ -53,7 +54,7 @@ export async function toParcel(raw: Uint8Array, returnPath: string, proof: Proof
     family, raw: "", size: raw.length, mid: mail.mid || family + "@none", refs: mail.refs, date, at, from, replyTo: mail.replyTo, to: mail.to, cc: mail.cc, people: mail.people,
     subject: mail.subject, preview: previewOf(body), words: body.slice(0, MAX_WORDS), files: mail.files.map(({ bytes, ...f }) => ({ ...f, risk: riskOf(f, bytes) })),
     machine: machineOf(mail, returnPath), list, unsubscribe: headerOf(h, "list-unsubscribe").slice(0, 2000), quiet: /oneclick/i.test(headerOf(h, "list-unsubscribe-post").replace(/[-\s]/g, "")),
-    proof, problems: mail.problems, bounce: returnPath.replace(/^<|>$/g, "").slice(0, 320), forum: !!headerOf(h, "list-id") && /mailto:/i.test(headerOf(h, "list-post")), ...(proof.dmarc === "pass" && cardsIn(mail.html).some((c) => BOUGHT.includes(c.kind)) ? { buys: true } : {}), ...(small ? { small } : {}), ...(asksSeen(mail, from) ? { asks: asksSeen(mail, from) } : {}), ...(calls.length ? { calls } : {}), signs: signsOf({ html: mail.html, words: body, subject: mail.subject, from, replyTo: mail.replyTo }) } };
+    proof, problems: mail.problems, bounce: returnPath.replace(/^<|>$/g, "").slice(0, 320), forum: !!headerOf(h, "list-id") && /mailto:/i.test(headerOf(h, "list-post")), ...(proof.dmarc === "pass" && cardsIn(mail.html).some((c) => BOUGHT.includes(c.kind)) ? { buys: true } : {}), ...(turnOf(headerOf(h, TURN)) ? { turn: turnOf(headerOf(h, TURN)) as Turn } : {}), ...(small ? { small } : {}), ...(asksSeen(mail, from) ? { asks: asksSeen(mail, from) } : {}), ...(calls.length ? { calls } : {}), signs: signsOf({ html: mail.html, words: body, subject: mail.subject, from, replyTo: mail.replyTo }) } };
 }
 /** The first words of an email for the list: what the person wrote, without the quoted older email under it. */
 export function previewOf(text: string): string {

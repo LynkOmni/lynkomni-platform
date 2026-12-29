@@ -147,6 +147,8 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     if back:
         m["Reply-To"] = back
     m["Auto-Submitted"] = "auto-generated"
+    if k["audience"] in REG["to_the_business"]["audiences"] and k["area"] not in REG["to_the_business"]["never"]:
+        m["X-Business-Alert"] = k["area"]                # the business's own mail can send it on to whoever takes care of it
     if stop_url:
         m["List-Unsubscribe"] = f"<{stop_url}>"
         m["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"

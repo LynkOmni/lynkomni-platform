@@ -1,6 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
+import { turned } from "./turn.js";
 import { linkTo } from "./place.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
 import { readIcs, type IcsFile } from "./ics.js";
@@ -32,6 +33,8 @@ export interface World {
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** The list of the business outside its mail, of everybody who stopped its offers. Null when there is none beside this mail. */
   stops?(company: string): Promise<StopHouse | null>;
+  /** The domains of the business's other services, whose alerts may be sent on by their kind. None: every alert arrives where it was written to. */
+  alertsFrom?: string[];
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
   /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>;
@@ -83,6 +86,8 @@ export class PostRoom {
       for (const [c, h] of homes) {
         const co = this.w.company(c), mine = (await co.domains()).map((d) => d.name); let says = judge(parcel, mine); const bill = looksLikeBill(parcel);
         if (parcel.proof.dmarc === "error" && says.why === "fake_ours") return no(451, "busy", "We can't check this sender just now. Please try again in a few minutes.");
+        const kind = says.place === "inbox" ? turned(parcel, this.w.alertsFrom ?? []) : "", at = kind && (!this.w.has || await this.w.has(c, "alerts_to_the_right_mailbox")) ? (await co.turns())[kind] : undefined;
+        if (at) { const b = await co.mailbox(at); h.boxes.clear(); h.outside.clear(); h.boxes.set(b.id, { box: b, wroteTo: b.address }); }
         const flows = await co.flows(), then = flows.length ? doingsOf(flowFor(flows, "in", { ...parcel, machine: parcel.machine }, mine, [])) : [], stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse");
         if (stop && homes.size === 1) return no(550, "rule", stop.text);                                    // when other companies are waiting for the same email, it is put away here instead, and nobody else loses it
         if (says.place === "inbox" && (stop || then.some((d) => d.do === "spam"))) says = { place: "spam", why: "company_rule" };
@@ -90,7 +95,7 @@ export class PostRoom {
         const desk = [...h.boxes.values()].find((b) => b.box.kind === "desk")?.box.id;              // a help desk gives the one answer itself
         if (desk) await co.claim(`answer:${parcel.family}`, desk, m.at);
         for (const { box, wroteTo, copy } of h.boxes.values()) {
-          const got = await this.keep(c, box, m.raw, parcel, { ...says, wroteTo, steps: await co.stepsFrom(box.id), path: passed, up: "", answered: desk !== undefined || copy === true, bill, mine: await co.addressesOf(box.id), now: m.at });
+          const got = await this.keep(c, box, m.raw, parcel, { ...says, wroteTo, steps: await co.stepsFrom(box.id), path: passed, up: "", answered: desk !== undefined || copy === true, ...(at === box.id && kind ? { turn: kind } : {}), bill, mine: await co.addressesOf(box.id), now: m.at });
           copies++; if (got) await this.w.wake(c, box.id);
         }
         for (const [o] of h.outside) if (says.place === "inbox") await this.w.send(c, { key: `team:${parcel.family}:${o}`, mailbox: "", from: "", to: [o], raw: addTop(m.raw, [`${PASSED}: ${[...passed, ...h.boxes.keys()].join(" ")}`]) });

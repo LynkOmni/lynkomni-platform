@@ -1,0 +1,23 @@
+import { test } from "node:test"; import assert from "node:assert/strict";
+import { TURN, turnOf } from "../src/turn.js"; import { mail, PASS, who } from "./help.js"; import { company, home, says, v } from "./home.js";
+const NO: typeof PASS = { ...PASS, spf: "fail", dkim: "none", dmarc: "fail" };
+const FROM = "no-reply@alerts.example";
+
+test("An alert of another service goes to the mailbox the company chose for its kind, everything else where it was written to", async () => {
+  assert.deepEqual(["Money ", "office", "selling", "security", "account", ""].map(turnOf), ["money", "money", "orders", "", "", ""]);
+  const x = home("sold", 2, undefined, ["alerts.example"]), a = await company(x, "c1", "shop.example"), co = x.h.companyHere("c1"), run = async <T>(n: string, args = {}): Promise<T> => v<T>(await x.ask(n, a.token, args)); co.addMailbox("bills", "billing@shop.example", "Bills", { kind: "shared" }); co.addMailbox("orders", "orders@shop.example", "Orders", { kind: "shared" }); co.give("ama", "bills", "manage"); co.give("ama", "orders", "manage");
+  const comes = async (subject: string, area: string, more: { from?: string; proof?: typeof PASS; to?: string } = {}): Promise<void> => { const to = more.to ?? a.login, from = more.from ?? FROM, r = await x.h.post.receive({ from, to: [to], raw: mail({ from: who(from, "Shop system"), to: [who(to)], subject, more: [["Auto-Submitted", "auto-generated"], ...(area ? [[TURN, area] as [string, string]] : [])] }), proof: more.proof ?? PASS, at: x.clock.now }); assert.equal(r.ok, true); await x.h.run(x.clock.now); };
+  const at = async (box: string): Promise<string[]> => (await run<{ rows: { subject: string }[] }>("mail.list", { box, place: "inbox" })).rows.map((r) => r.subject).sort(); const rows = await run<{ kind: string; mailbox: string }[]>("run.turns"); assert.equal(rows.length, 7); assert.ok(rows.every((r) => r.mailbox === "")); assert.equal((await run<{ has: { turns: boolean } }>("run")).has.turns, true);
+  await comes("Payout failed 1", "money"); assert.ok((await at("ama")).includes("Payout failed 1")); await run("run.turns.set", { kind: "money", mailbox: "bills" }); await run("run.turns.set", { kind: "orders", mailbox: "orders" });
+  await comes("Payout failed 2", "money"); await comes("Invoice overdue", "office"); await comes("New order", "orders"); await comes("New booking", "bookings"); await comes("New sign-in", "security"); await comes("Hello", "");
+  // a stranger who writes the same line, and a fake without proof, change nothing
+  await comes("A trick", "money", { from: "someone@far.example" }); await comes("Another trick", "money", { proof: NO }); for (const s of ["bills", "orders"]) assert.ok(!(await at(s)).some((t) => /trick/.test(t))); assert.deepEqual(await at("bills"), ["Invoice overdue", "Payout failed 2"]); assert.deepEqual(await at("orders"), ["New order"]);
+  const mine = await at("ama"); for (const s of ["Hello", "New booking", "New sign-in", "Payout failed 1"]) assert.ok(mine.includes(s), s); const thread = (await run<{ rows: { thread: number }[] }>("mail.list", { box: "orders", place: "inbox" })).rows[0]!.thread, id = (await run<{ id: string }[]>("mail.thread", { box: "orders", thread }))[0]!.id; assert.equal((await run<{ info: { turn: string } }>("mail.open", { box: "orders", id })).info.turn, "orders");
+  // written to the chosen mailbox itself it comes once, and one that closed takes nothing
+  await comes("Payout failed 3", "money", { to: "billing@shop.example" }); assert.equal((await at("bills")).filter((s) => s === "Payout failed 3").length, 1); co.setState("bills", "closed"); await comes("Payout failed 4", "money"); assert.ok((await at("ama")).includes("Payout failed 4")); assert.equal((await run<{ kind: string; mailbox: string }[]>("run.turns")).find((r) => r.kind === "money")!.mailbox, "");
+  await run("run.turns.set", { kind: "orders", mailbox: "" }); await comes("New order 2", "orders"); assert.ok((await at("ama")).includes("New order 2")); says(await x.ask("run.turns.set", a.token, { kind: "security", mailbox: "orders" }), "asked_wrong"); says(await x.ask("run.turns.set", a.token, { kind: "money", mailbox: "nowhere" }), "mailbox_unknown"); assert.deepEqual(x.broke, []);
+});
+test("Without another service, or in the smallest plan, there is nothing to choose", async () => {
+  const x = home("sold", 2), a = await company(x, "c1", "shop.example"); assert.equal(v<{ has: { turns: boolean } }>(await x.ask("run", a.token)).has.turns, false);
+  const y = home("sold", 0, undefined, ["alerts.example"]), b = await company(y, "c1", "shop.example"); says(await y.ask("run.turns", b.token), "not_in_plan");
+});

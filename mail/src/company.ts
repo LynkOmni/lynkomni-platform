@@ -1,5 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
+import type { Turn } from "./turn.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
 import { marks, one, pieces, shape, type Sql } from "./store.js";
@@ -367,6 +368,9 @@ export class Company {
   mustLate(id: string, by: number): { person: string; mailbox: string; family: string }[] { return this.must.late(id, by); }
   mustAsked(id: string, people: string[]): void { this.s.tx(() => this.must.asked(id, people)); }
   mustOver(id: string): void { this.must.over(id); }
+  /** Where the alerts of the other services go. A mailbox that is gone takes none, so they arrive where they were written to. */
+  turns(): ReturnType<HouseRules["turns"]> { const l = this.house.turns(); for (const [k, id] of Object.entries(l)) if (this.mailbox(id).state === "closed") delete l[k as Turn]; return l; }
+  setTurn(kind: Turn, mailbox: string): void { if (mailbox) need(this.mailbox(mailbox).state !== "closed", "mailbox_unknown", mailbox); this.house.setTurn(kind, mailbox); }
   keeping(): Keep[] { return this.house.keeping(); }
   keepFor(mailbox: string): Keep[] { return this.house.keepFor(mailbox); }
   saveKeep(k: Keep): void { for (const b of k.boxes) this.mailbox(b); this.house.saveKeep(k); }

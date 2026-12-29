@@ -1,5 +1,6 @@
 /** The house rules of one company: how long each kind of mail stays, what happens to mail on its way in and out, and the figures of
  * every mailbox. The company keeps them; each mailbox and the post room ask for them. */
+import { TURN_KINDS, type Turn } from "./turn.js";
 import { asciiDomain, domainOf, isAddress, plain, type Person } from "./address.js";
 import { mustBe as need } from "./deeds.js";
 import { fits, type Condition, type Field } from "./rules.js";
@@ -34,8 +35,11 @@ export interface Report { from: number; to: number; days: { day: number; came: n
 
 export class HouseRules {
   constructor(private s: Sql) {
-    shape(s, "house", [["CREATE TABLE keeping (id TEXT PRIMARY KEY, data TEXT NOT NULL)", "CREATE TABLE flows (id TEXT PRIMARY KEY, sort INTEGER NOT NULL, data TEXT NOT NULL)", "CREATE TABLE figures (mailbox TEXT NOT NULL, day INTEGER NOT NULL, came INTEGER NOT NULL, went INTEGER NOT NULL, spam INTEGER NOT NULL, failed INTEGER NOT NULL, size INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (mailbox, day)) WITHOUT ROWID", "CREATE INDEX figures_day ON figures (day)"]]);
+    shape(s, "house", [["CREATE TABLE keeping (id TEXT PRIMARY KEY, data TEXT NOT NULL)", "CREATE TABLE flows (id TEXT PRIMARY KEY, sort INTEGER NOT NULL, data TEXT NOT NULL)", "CREATE TABLE figures (mailbox TEXT NOT NULL, day INTEGER NOT NULL, came INTEGER NOT NULL, went INTEGER NOT NULL, spam INTEGER NOT NULL, failed INTEGER NOT NULL, size INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (mailbox, day)) WITHOUT ROWID", "CREATE INDEX figures_day ON figures (day)"], ["CREATE TABLE turns (kind TEXT PRIMARY KEY, mailbox TEXT NOT NULL)"]]);
   }
+  /** Which mailbox takes which kind of alert. */
+  turns(): Partial<Record<Turn, string>> { return Object.fromEntries(this.s.all<{ kind: Turn; mailbox: string }>("SELECT kind, mailbox FROM turns ORDER BY kind").map((r) => [r.kind, r.mailbox])); }
+  setTurn(kind: Turn, mailbox: string): void { need(TURN_KINDS.includes(kind), "asked_wrong", "kind"); if (mailbox) this.s.run("INSERT INTO turns (kind, mailbox) VALUES (?, ?) ON CONFLICT (kind) DO UPDATE SET mailbox = excluded.mailbox", kind, mailbox); else this.s.run("DELETE FROM turns WHERE kind = ?", kind); }
   keeping(): Keep[] { return this.s.all<{ data: string }>("SELECT data FROM keeping ORDER BY id").map((r) => JSON.parse(r.data) as Keep); }
   saveKeep(k: Keep): void {
     need(/^[a-z0-9]{4,40}$/.test(k.id), "id_wrong", k.id); need(KEPT.includes(k.what), "asked_wrong", "what"); need(Number.isSafeInteger(k.days) && k.days >= 1 && k.days <= 36_500, "days_wrong"); const v = k.what === "from" ? (k.value.trim().startsWith("@") ? `@${asciiDomain(k.value.trim().slice(1))}` : plain(k.value)) : ""; need(k.what !== "from" || v.length > 3 && (v.startsWith("@") || isAddress(v)), "address_wrong", k.value);
