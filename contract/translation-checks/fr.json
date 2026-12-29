@@ -331,10 +331,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "90dc8e72f2694490807ee20c2264069df3bd6d30727138d71d63fe89878035cc",
-   "retranslated": 3,
-   "texts": 48
+   "date": "2026-12-29",
+   "fingerprint": "2d2c5f80c0c348016e7d94cfec89b7cb1d3c97277eb96503df4bb2e0eda74eac",
+   "retranslated": 56,
+   "texts": 56
   },
   "files-signing": {
    "checks": [
