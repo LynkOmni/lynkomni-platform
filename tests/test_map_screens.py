@@ -569,7 +569,7 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.wait_for_timeout(2000)
             tap = lambda act: (pg.evaluate("a=>document.querySelector(`#screen [data-act^='map:${a}']`).click()", act), pg.wait_for_timeout(500))
             tap("shops")
-            tap("shop:")
+            tap("shop:s1")   # the shop with a layout, whatever is open at this hour
             pg.click("#mpInside > summary")
             pg.fill("#mp-in-find", "bred")
             tap("in-find")
