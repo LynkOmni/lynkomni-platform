@@ -46,10 +46,10 @@ export const mkShown = (x: MkListing): boolean => x.live && mkWhole(x.price) && 
 /** The words of a text, for matching: small letters, no accents, split at anything that is not a letter, a mark or a digit. */
 export const mkWords = (text: string): string[] => text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 /** Scripts written without spaces: a match may start inside a run. */
-const joined = (w: string): boolean => /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(w);
+export const mkJoined = (w: string): boolean => /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(w);
 function score(x: MkListing, asked: readonly string[], label: string): number {
   const name = mkWords(x.name), other = [...mkWords(x.text ?? ""), ...mkWords(label), ...mkWords(x.shop)];
-  const starts = (list: readonly string[], q: string): boolean => list.some((w) => w.startsWith(q) || (joined(q) && w.includes(q)));
+  const starts = (list: readonly string[], q: string): boolean => list.some((w) => w.startsWith(q) || (mkJoined(q) && w.includes(q)));
   let total = 0;
   for (const q of asked) {
     if (name.includes(q)) total += F.score.name_whole; else if (starts(name, q)) total += F.score.name_start; else if (starts(other, q)) total += F.score.other_start; else return 0;
@@ -282,7 +282,7 @@ const HELP = MARKET.helper, SIZES = new Set(HELP.sizes.map((x) => mkWords(x).joi
 /** Whether what follows a number is a size, and what is left of it: in a script without spaces a size may start a longer run. */
 function afterNumber(run: string): [boolean, string] {
   if (SIZES.has(run)) return [true, ""];
-  if (joined(run)) for (let n = run.length - 1; n > 0; n--) if (SIZES.has(run.slice(0, n))) return [true, run.slice(n)];
+  if (mkJoined(run)) for (let n = run.length - 1; n > 0; n--) if (SIZES.has(run.slice(0, n))) return [true, run.slice(n)];
   return [false, run];
 }
 const mkDigits = (s: string): string => [...s].filter((c) => /\p{Nd}/u.test(c)).map((c) => { let z = c.codePointAt(0)!; const at = z; while (at - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String(at - z); }).join("");
@@ -290,12 +290,12 @@ const mkChars = (s: string): number => [...s].length;
 /** The listing's own word when a typed word means it: the same start, or the same word with a short ending; null otherwise. */
 const HANGUL = /[\u1100-\u11ff]/;                                       // a Korean syllable is up to three letters here
 function mkLike(asked: string, word: string): string | null {
-  if (asked === word || (joined(asked) && (asked.includes(word) || word.includes(asked)))) return mkChars(word) > 1 || asked === word || /[\u3400-\u9fff]/.test(word) ? word : null;
+  if (asked === word || (mkJoined(asked) && (asked.includes(word) || word.includes(asked)))) return mkChars(word) > 1 || asked === word || /[\u3400-\u9fff]/.test(word) ? word : null;
   if (mkChars(asked) >= HELP.word_from && word.startsWith(asked)) return asked;
   return mkChars(word) >= HELP.word_from && asked.startsWith(word) && mkChars(asked) - mkChars(word) <= HELP.ending * (HANGUL.test(word) ? 3 : 1) ? word : null;
 }
 /** The words that name a thing: a short word between others (for, and, de, la) names nothing; numbers and sizes neither. */
-const mkNaming = (name: string): string[] => mkWords(name).filter((x, i, w) => !/^\p{Nd}+$/u.test(x) && !(/^\p{Nd}/u.test(x) && SIZES.has(x.replace(/^\p{Nd}+/u, ""))) && !(i > 0 && /^\p{Nd}+$/u.test(w[i - 1]!) && SIZES.has(x))).filter((x, i, w) => i === 0 || i === w.length - 1 || mkChars(x) > HELP.word_from || joined(x) || HANGUL.test(x));
+const mkNaming = (name: string): string[] => mkWords(name).filter((x, i, w) => !/^\p{Nd}+$/u.test(x) && !(/^\p{Nd}/u.test(x) && SIZES.has(x.replace(/^\p{Nd}+/u, ""))) && !(i > 0 && /^\p{Nd}+$/u.test(w[i - 1]!) && SIZES.has(x))).filter((x, i, w) => i === 0 || i === w.length - 1 || mkChars(x) > HELP.word_from || mkJoined(x) || HANGUL.test(x));
 const inOrder = (a: string, b: string): number => { const x = [...a], y = [...b]; for (let i = 0; i < Math.min(x.length, y.length); i++) { const d = x[i]!.codePointAt(0)! - y[i]!.codePointAt(0)!; if (d) return d; } return x.length - y.length; };
 /** What a person asks for in their own words. A number is the most to pay unless a size follows it; a word counts only when a shop uses it. */
 export function mkHelpRead(typed: string, listings: readonly MkListing[], labels: Record<string, string>, wayLabels: Record<string, string>, decimals: number): MkRead {
@@ -330,7 +330,7 @@ export function mkHelpSuggest(listings: readonly MkListing[], read: MkRead, curr
 }
 /** The sentences of the shop's own text that hold a word of the question; none when the shop does not say. */
 export function mkHelpSay(question: string, text: string): string[] {
-  const asked = mkWords(question).filter((w) => mkChars(w) >= HELP.word_from || joined(w));
+  const asked = mkWords(question).filter((w) => mkChars(w) >= HELP.word_from || mkJoined(w));
   return text.split(/(?<=[.!?\u3002\uff01\uff1f\u061f\u0964\u1362])\s*|\n+/).map((p) => (p ?? "").trim()).filter((p) => p && asked.some((a) => mkWords(p).some((w) => mkLike(a, w)))).slice(0, HELP.say);
 }
 /** For its size, how many of the similar items cost more; null when nothing can truly be compared. */
@@ -341,8 +341,8 @@ export function mkHelpValue(x: MkListing, listings: readonly MkListing[]): { che
 }
 /** The problem and the items a person's own words name. A kind only when one fits best; nothing is guessed. */
 export function mkHelpReport(text: string, lines: readonly { listing: string; name: string }[], kinds: readonly string[], kindLabels: Record<string, string>): { kind: string | null; items: string[] } {
-  const said = mkWords(text).filter((w) => mkChars(w) >= HELP.word_from || joined(w));
+  const said = mkWords(text).filter((w) => mkChars(w) >= HELP.word_from || mkJoined(w));
   const fits = (named: readonly string[]): number => [...new Set(named)].filter((w) => said.some((a) => mkLike(a, w))).length;
-  const n = kinds.map((k) => fits(mkWords(kindLabels[k] ?? "").filter((w) => mkChars(w) > HELP.word_from || joined(w)))), top = Math.max(0, ...n), best = top ? kinds.filter((_, i) => n[i] === top) : [];
+  const n = kinds.map((k) => fits(mkWords(kindLabels[k] ?? "").filter((w) => mkChars(w) > HELP.word_from || mkJoined(w)))), top = Math.max(0, ...n), best = top ? kinds.filter((_, i) => n[i] === top) : [];
   return { kind: best.length === 1 ? best[0]! : null, items: lines.filter((l) => fits(mkNaming(l.name))).map((l) => l.listing) };
 }

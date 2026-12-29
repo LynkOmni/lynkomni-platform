@@ -32,7 +32,9 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
     returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: g(10).name, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],
     reviews: [{ id: "v1", item: g(0).name, stars: 5, text: "", answer: null, pictures: 1 }, { id: "v2", item: g(5).name, stars: 2, text: said, answer: null, pictures: 0 }],
     owed: [], items: [item(0, 180, 20, 27, 8, 14, 46, null, { pictures: 1 }), item(3, 64, -20, 8, 0, 6, 42, g(3).price + Math.round(g(3).price / 10), { problems: { damaged: 3 }, ways: ["pickup"] }), item(9, null, null, 1, null, 0, null, null, { in_stock: false, pictures: 0, text: "" })],
-    words: [{ word: g(0).name.toLowerCase(), visits: 41 }, { word: g(3).name.toLowerCase(), visits: 17 }], addWords: ["XL"] };
+    words: [{ word: g(0).name.toLowerCase(), visits: 41 }, { word: g(3).name.toLowerCase(), visits: 17 }], addWords: ["XL"],
+    brands: { questions: [{ id: "bq1", name: `K1vora ${g(1).name}`, brand: "Kivora", reason: "look_alike", text: "", step: "asked", hidden: true, answerBy: now + 60 * hour, againBy: null }, { id: "bq2", name: g(3).name, brand: "Ndoma Peak", reason: "copied_picture", text: "", step: "removed", hidden: true, answerBy: null, againBy: now + 9 * day }],
+      notes: [{ item: `Zelt ${g(4).name}`, brand: "Zelt", do: "keep_proof" }], brands: [{ id: "bb1", name: "Oku", kind: "trademark", until: "2031-05-31", state: "confirmed" }], reports: [{ id: "bp1", name: "0ku", reason: "name_misused", step: "asked" }], pausedUntil: null } };
 }
 
 export class DeskDemo {
@@ -41,13 +43,18 @@ export class DeskDemo {
   get waiting(): number { return MarketDesk.waiting(this.desk.d, this.now); }
   /** What waits is counted by the page's own clock. */
   html(o: DdLook): string { const l = ddLook(o); this.now = l.now; return this.desk.html(l); }
-  input(field: string, value: string): void { this.desk.input(field, value); }
+  input(field: string, value: string): boolean { return this.desk.input(field, value); }
+  file(id: string, name: string): void { this.desk.B.take(id, name); }
   act(act: string, look: DdLook): void { const o = ddLook(look), a = this.desk.act(act, o); if (a) this.answer(a, o); }
   /** Money owed back for part of an order: cash goes by hand, anything else through the payment partner. */
   private owe(order: string, amount: number, currency: string, cash: boolean): void { if (amount > 0) this.desk.d.owed.push({ id: `b${++this.n}`, order, amount, currency, byHand: cash, state: "due" }); }
   /** The sandbox's answer, as the cloud gives it (services/market.py). */
   answer(a: MsAsk, o: MsLook): void {
-    const d = this.desk.d;
+    const d = this.desk.d, b = d.brands, B = this.desk.B;
+    if (a.what === "brand_answer" || a.what === "brand_again") { b.questions.find((q) => q.id === a.id)!.step = a.what === "brand_again" ? "again" : "answered"; return; }
+    if (a.what === "brand_withdraw") { b.reports.find((r) => r.id === a.id)!.step = "withdrawn"; return; }
+    if (a.what === "brand_add") { b.brands.push({ id: `br${++this.n}`, name: a.record.name.trim(), kind: a.record.kind, until: a.record.day, state: "waiting" }); B.told = { level: "success", text: o.t("mkb_checking") }; return; }
+    if (a.what === "brand_report") { b.reports.unshift({ id: `rp${++this.n}`, name: a.address.split("/").pop()!.replace(/-LOLST-.*/i, "").replace(/-/g, " "), reason: a.reason, step: "asked" }); B.told = { level: "success", text: o.t("mkb_after", { n: o.num(72) }) }; return; }
     if (a.what === "order") {
       const x = d.orders.find((y) => y.id === a.id)!;
       if (a.to === "hand_over") {

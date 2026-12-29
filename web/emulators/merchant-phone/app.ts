@@ -1445,7 +1445,8 @@ function otSell(o: OtOrder, total: number): void {
 const otLineOf = (l: OtOrder["lines"][number]): number => lineTotal(l.qtyMilli, l.price, 0);
 const mdDecimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mdLook = (): DdLook => ({ t, esc, icon: (id) => icon(id, "ic fwd"), lang: locale(), dir: $("#display").dir === "rtl" ? "rtl" : "ltr", money: (n, c) => formatMoney(n, c, locale()), online: online(), now: nowS(), decimals: mdDecimals(),
-  num: (n, d = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), clock: (s) => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(s * 1000) });
+  num: (n, d = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), clock: (s) => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(s * 1000),
+  country: S.country, get countries() { const name = countryNamer(locale(), DATA.packs as unknown as FieldCtx["packs"], t("sample_country")); return DATA.packOrder.map((code) => ({ code, name: name(code) })); } });
 /** LynkAssist's chat (ts/src/rianview.ts) with the whole screen to itself, from the page's later part; its models are a sample here. */
 function assistantChat(): string {
   const bar = topBar(t("it_assistant_chat"), "hub:assistant");
@@ -1454,7 +1455,7 @@ function assistantChat(): string {
 }
 function storefrontOrders(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
-  return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${mdDesk().html(mdLook())}<p class="sub">${esc(t("code_hint"))}</p>${mdDesk().desk.tab === "orders" && !mdDesk().desk.open ? `<div class="ms">${otDesk().html({ ...mdLook(), currency: pack().currency })}</div>` : ""}</div>`;
+  return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${mdDesk().html(mdLook())}${mdDesk().desk.tab === "orders" ? `<p class="sub">${esc(t("code_hint"))}</p>` : ""}${mdDesk().desk.tab === "orders" && !mdDesk().desk.open ? `<div class="ms">${otDesk().html({ ...mdLook(), currency: pack().currency })}</div>` : ""}</div>`;
 }
 /** LynkCart for the seller (ts/src/cartdesk.ts), from the page's later part; the answers here are the sandbox's. */
 let CARTD: { key: string; desk: CartDemo } | null = null;
@@ -2619,7 +2620,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("rn:")) { if (lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }   // LynkAssist's chat: typing never redraws the box
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("mr:")) { mrForm()?.input(k.slice(3), el.value); return; }
-  if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
+  if (k.startsWith("ms:")) { if (lateReady() && mdDesk().input(k.slice(3), el.value)) draw(); return; }   // typed and kept, never redrawn
   if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
@@ -2667,6 +2668,7 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
   if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as HTMLInputElement, adp().desk, () => draw()); return; }
+  if ((el.dataset["file"] ?? "").startsWith("ms:")) { const f = (el as HTMLInputElement).files?.[0]; if (f && lateReady()) { mdDesk().file(el.dataset["file"]!.slice(3), f.name); draw(); } return; }   // a proof for a question about a brand
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go

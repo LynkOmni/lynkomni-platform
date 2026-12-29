@@ -86,6 +86,8 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if not str(name).strip() or not M.whole(price): raise ValueError("a listing has a name and a whole price")
         old = s.listings.get(listing) if listing else None
         if listing and (not old or old["merchant"] != m): raise ValueError("unknown listing")
+        why = s.p.brand_care.stop(m, name, listing, now)
+        if why: raise ValueError("this item was removed for a brand: ask for another look" if why == "removed" else "items of this brand were removed from this shop before: ask LynkSupport")
         id_ = listing or s.p.ids.assign("LST", uuid7())
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True, **({"open": True} if X.kind_of(category) else {}),
              "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0, "facts": s.p.market_rules.facts(category, facts if facts is not None else (old or {}).get("facts") if old and old["category"] == category else None)}
@@ -93,7 +95,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
             x["prices"] = old.get("prices", []) if old["price"] == price else (old.get("prices", []) + [[_now(now), old["price"]]])[-M.FIGURES["price_changes"]:]
         if not M.ways_of(x): raise ValueError("say how this item is received")
-        s.listings[id_] = x
+        s.listings[id_] = x; s.p.brand_care.listed(id_, now)
         return id_
 
     def address(s, listing):
@@ -126,7 +128,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
     def take_down(s, m, listing):
         x = s.listings.get(listing)
         if not x or x["merchant"] != m: raise ValueError("unknown listing")
-        x["live"] = False
+        x["live"], x["down"] = False, True
 
     def _free(s, x, t):
         return None if x["on_hand_milli"] is None else s._holds(x["merchant"]).free(x["id"], x["on_hand_milli"], t)
@@ -419,7 +421,8 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
     def report(s, buyer, oid, kind, picked, want, text="", now=None):
         """The buyer says what went wrong. One open problem for each order; the words stay with the problem and are never in an event."""
         t, o = _now(now), s._own(buyer, oid); s._at = t
-        if kind not in M.problem_kinds(o["step"], o["received_at"] or o["placed_at"] or t, t): raise ValueError("not_now")
+        late = kind == "not_as_described" and picked and all((o.get("late") or {}).get(i, 0) > t for i in picked)        # an item removed for a brand (services/brand_care.py)
+        if kind not in M.problem_kinds(o["step"], o["received_at"] or o["placed_at"] or t, t) and not late: raise ValueError("not_now")
         if want not in M.PROBLEMS["wants"] or len(text) > M.PROBLEMS["longest_text"]: raise ValueError("say what you would like, in fewer words")
         if any(p["order"] == oid and p["step"] != "settled" for p in s.problems.values()): raise ValueError("this order already has an open problem")
         ids = {l["listing"] for l in o["lines"]} if kind == "not_arrived" else s._lines(o, picked)

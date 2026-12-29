@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "agreed": "owner rules on LynkMarket (blueprint 104, section 112: beat the leader), built 29 December 2026",
+ "description": "Brand protection on LynkMarket: who holds a brand, the check when an item is listed, a report by the holder, the shop's answer, the decision by people and asking again.",
+ "rule": "A question about an item is never an accusation. Selling real goods second-hand or bought from another shop is allowed. A shop always hears what was said and can answer before anything is decided, except an item whose name is written to look like a brand, or a fake proven by a test purchase, which waits out of sight meanwhile. Two different people at LynkOmni decide, never LynkAssist and never the asker. A decision can be asked again once and is then taken by people who had no part in it. Nobody can pay for a decision. No event carries a name, a document or anyone's words.",
+ "kinds": ["trademark", "design", "copyright"],
+ "people": 2,
+ "most_people": 3,
+ "check": {"shortest": 4, "near_from": 6, "on": {"named": "keep_proof", "near": "ask", "look_alike": "wait"}},
+ "reasons": {"fake": "trademark", "name_misused": "trademark", "copied_design": "design", "copied_picture": "copyright"},
+ "steps": {"asked": ["answered", "removed", "kept", "withdrawn"], "answered": ["removed", "kept", "withdrawn"], "removed": ["again"], "again": ["removed_for_good", "kept"], "kept": [], "removed_for_good": [], "withdrawn": []},
+ "answer_hours": 72,
+ "decide_hours": 48,
+ "again_days": 14,
+ "longest_text": 1000,
+ "shop": {"days": 180, "brand_stop": 2, "person_looks": 4},
+ "holder": {"days": 180, "refused": 5, "pause_days": 30},
+ "buyers": {"told_days": 90, "money_back_days": 30}
+}

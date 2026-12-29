@@ -3567,6 +3567,66 @@
    "note": "LynkMarket: a regular order was not placed, and why (104)"
   },
   {
+   "id": "brand_question",
+   "area": "orders",
+   "trigger": "BrandQuestionAsked",
+   "audience": "merchant_owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: somebody who holds a brand asks about one of the shop's items; the shop can answer (112)"
+  },
+  {
+   "id": "brand_decided",
+   "area": "orders",
+   "trigger": "BrandQuestionDecided",
+   "audience": "merchant_owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: people at LynkOmni decided a question about a brand, with the way to ask once more (112)"
+  },
+  {
+   "id": "bought_item_removed",
+   "area": "orders",
+   "trigger": "BrandQuestionDecided",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: an item you bought was removed for a brand; you can ask for your money back (112)"
+  },
+  {
    "id": "support_request_received",
    "area": "support",
    "speaker": "support",

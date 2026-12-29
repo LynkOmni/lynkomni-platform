@@ -3,6 +3,8 @@ catalog/automations.v1.json, run by LynkFlow on services/market.py and sent only
 ask for that item; each is told once for an item coming back and once for each lower price, by LynkOmni's own free ways (never a
 text), and the business is never told who asked. No event carries a person."""
 
+from core.brand_care import CARE
+
 
 def register(flow, platform):
     k = platform.market
@@ -32,6 +34,27 @@ def register(flow, platform):
         return {"soon": sum(d["what"] == "soon" for d in done), "placed": sum(d["what"] == "placed" for d in done), "held": sum(d["what"] == "held" for d in done), "why": "the buyers asked for these orders to repeat; each is told before and after"} if done else None
 
     flow.handle("regular-orders", regular)
+
+    c = platform.brand_care
+
+    def staff(m, kind, ref, now, facts, record):
+        return platform.notifier.notify(kind, m, ref, now, facts=facts, record=record, business=m)
+
+    def brand_asked(f, m, p, now):
+        x = c.cases[p["case_id"]]; staff(m, "brand_question", x["id"], now, {"answer_by": x["at"] + CARE["answer_hours"] * 3600}, x["listing"])
+        return {"why": "a brand's holder or the check at listing asks about one item; the shop can answer before people decide"}
+
+    def brand_decided(f, m, p, now):
+        x = c.cases[p["case_id"]]; staff(m, "brand_decided", f"{x['id']}:{p['state']}", now, {"state": p["state"]}, x["listing"])
+        return {"why": "people at LynkOmni decided a question about a brand"}
+
+    def brand_buyers(f, m, p, now):
+        """A buyer hears it once, only after the shop's own time to ask again is over."""
+        due = c.buyers_to_tell(now, m)
+        for d in due: platform.notifier.notify("bought_item_removed", d["buyer"], f"{d['case']}:{d['order']}", now, facts={"item": d["name"]}, record=d["order"])
+        return {"told": len(due), "why": "an item these people bought was removed for a brand; they can ask for their money back"} if due else None
+
+    flow.handle("brand-question-told", brand_asked); flow.handle("brand-decision-told", brand_decided); flow.handle("removed-item-buyers", brand_buyers)
 
     def clock(kind, subjects, now):
         """LynkMarket's own clock: holds that ran out, orders and problems nobody answered in time, and the day's visit marks deleted."""

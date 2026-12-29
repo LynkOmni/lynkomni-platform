@@ -1694,6 +1694,33 @@
     "please_check"
    ],
    "note": "A person checked in or out with their own phone, inside the area of their place of work (catalog/phone-clock.v1.json). Never a position, a distance or a name."
+  },
+  "BrandRecordAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "brand_id",
+    "state"
+   ],
+   "note": "People at LynkOmni looked at a brand's record; never the brand's name."
+  },
+  "BrandQuestionAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "case_id",
+    "listing",
+    "reason",
+    "hidden"
+   ],
+   "note": "A shop is asked about one item and a brand; never an accusation, and never anyone's words."
+  },
+  "BrandQuestionDecided": {
+   "written_by": "cloud",
+   "payload": [
+    "case_id",
+    "listing",
+    "state"
+   ],
+   "note": "Two people decided a question about a brand: kept, removed or removed for good."
   }
  }
 }

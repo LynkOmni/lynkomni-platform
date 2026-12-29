@@ -8922,9 +8922,10 @@
     {
      "id": "fake_goods",
      "leader": "A brand protection programme",
-     "lynkomni": "Not yet: listing checks, a report button on every listing and a review by two people",
-     "built": false,
-     "build_in": "12"
+     "lynkomni": "A holder registers its brand, design or work; every listed name is checked, a disguised one waits for people; the holder reports an item, the shop always answers first, two people decide, and other people look once more when asked; buyers of a removed fake are told and can ask their money back",
+     "built": true,
+     "build_in": "12",
+     "where": "core/brand_care.py, services/brand_care.py, ts/src/brandcare.ts and brandcareview.ts (the Brands tab of the shop's online orders), tests/test_brand_care.py"
     },
     {
      "id": "special_categories",
