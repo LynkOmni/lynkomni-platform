@@ -11,6 +11,8 @@ export interface Deed extends Doneness { n: number; at: number; name: string; se
 export interface DeedAsk { who?: string; what?: string[]; from?: number; to?: number; q?: string; /** Only lines before this one: the next page. */ before?: number; limit?: number }
 /** Where the lines are handed on to: the company's own security system. */
 export interface Onward { url: string; on: boolean; sent: number; waiting: number; last: number; wrong: string }
+export interface SealAt { n: number; seal: string }
+export interface Whole { count: number; first: number; last: number; wrong: number; all: number[]; again: [number, number] | null; seal: string }
 const DAY = 86_400_000;
 /** What an action may leave behind in the record. Everything else that was sent with it stays out. */
 const FACTS = ["allowed", "found", "mark", "must", "person", "mailbox", "box", "address", "login", "domain", "name", "state", "kind", "id", "to", "from", "may", "cal", "when", "role", "until", "days", "what", "other", "url", "on", "call", "count", "code", "only", "areas", "members", "find", "why", "number", "people"];
@@ -42,11 +44,17 @@ export class Deeds {
   }
   /** The seals another record of this mailbox left here, by their number: whoever changes that one has to change this one too. */
   sealsOf(mailbox: string): { n: number; seal: string }[] { return this.s.all<{ about: string }>("SELECT about FROM deeds WHERE what = 'proof.sealed' AND json_extract(about, '$.mailbox') = ? ORDER BY n", mailbox).map((r) => { const a = JSON.parse(r.about) as { number: string; code: string }; return { n: Number(a.number), seal: a.code }; }); }
-  /** Goes through every line and its seal. `wrong` is the first line that doesn't fit, 0 when all of them do. */
-  whole(): { count: number; first: number; last: number; wrong: number; seal: string } {
-    const e = this.end(); let count = 0, first = 0, last = 0, seal: string | null = null, at = 0, wrong = 0;
-    for (let from = 0; !wrong;) { const l = this.s.all<Line>("SELECT * FROM deeds WHERE n > ? ORDER BY n LIMIT 1000", from); if (!l.length) break; for (const r of l) { if (!first) first = r.at; if (seal !== null && (r.before !== seal || r.n !== at + 1) || sealOf(r.before, r) !== r.seal) { wrong = r.n; break; } seal = r.seal; at = r.n; last = r.at; count++; } from = l.at(-1)!.n; }
-    if (!wrong && count && (at !== e.n || seal !== e.seal)) wrong = e.n; return { count, first, last, wrong, seal: e.seal };
+  /** The end of the record tonight, for the place that keeps it apart from the record itself. */
+  last(): SealAt { return this.end(); }
+  /** Goes through every line and its seal. `wrong` is the first number that doesn't fit, 0 when all of them do; `all` are the numbers of every line that was changed, put in or taken out, a hundred at most.
+   *  `known` are the seals another place kept on earlier days: whoever writes the whole record again, seal by seal, can't change those. `again` is the stretch that was written again. */
+  whole(known: SealAt[] = []): Whole {
+    const e = this.end(), all: number[] = [], out = (n: number): void => { if (all.length < 100 && all.at(-1) !== n) all.push(n); }, at0 = new Map(known.map((k) => [k.n, k.seal])); let count = 0, first = 0, last = 0, begun = 0, seal: string | null = null, at = 0, good = 0, again: [number, number] | null = null;
+    for (;;) { const l = this.s.all<Line>("SELECT * FROM deeds WHERE n > ? ORDER BY n LIMIT 1000", at); if (!l.length) break; for (const r of l) {
+      if (!first) { first = r.at; begun = r.n; } else if (r.n !== at + 1) for (let n = at + 1; n < r.n && all.length < 100; n++) out(n); else if (r.before !== seal) out(at);
+      if (sealOf(r.before, r) !== r.seal) out(r.n); const k = at0.get(r.n); if (k !== undefined) { if (k === r.seal) good = r.n; else again = [again?.[0] ?? Math.max(begun, good + 1), r.n]; } seal = r.seal; at = r.n; last = r.at; count++; } }
+    if (count) { const end = Math.max(e.n, ...known.map((k) => k.n)); for (let n = at + 1; n <= end && all.length < 100; n++) out(n); if (at === e.n && seal !== e.seal) out(at); }
+    const wrong = Math.min(all[0] ?? Infinity, again?.[0] ?? Infinity); return { count, first, last, wrong: wrong === Infinity ? 0 : wrong, all: [...new Set(all)].sort((a, b) => a - b), again, seal: e.seal };
   }
   /** Lines older than the plan keeps go, the oldest first; the seals of the rest still hold. */
   tidy(days: number | null, now: number): number { return days === null ? 0 : this.s.run("DELETE FROM deeds WHERE at < ? AND n < (SELECT n FROM deeds_end)", now - days * DAY); }
@@ -64,3 +72,13 @@ export class Deeds {
 /** The seal of what is handed on: the other side works it out the same way and knows that it came from here, unchanged. */
 export async function signedWith(secret: string, body: string): Promise<string> { const k = await crypto.subtle.importKey("raw", utf8(secret) as Uint8Array<ArrayBuffer>, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return hex(new Uint8Array(await crypto.subtle.sign("HMAC", k, utf8(body) as Uint8Array<ArrayBuffer>))); }
 export const mustBe = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
+/** The seals of every company's record, kept apart from the records: one for each of the last eight nights, and the first of each month for two years. */
+export class SealsApart {
+  constructor(private s: Sql) { shape(s, "seals_apart", [["CREATE TABLE seals_apart (company TEXT NOT NULL, day INTEGER NOT NULL, month TEXT NOT NULL, n INTEGER NOT NULL, seal TEXT NOT NULL, PRIMARY KEY (company, day)) WITHOUT ROWID"]]); }
+  /** What was kept once is never written over, also when the same night comes twice. */
+  keep(company: string, e: SealAt, now: number): void {
+    if (!e.n) return; const day = Math.floor(now / DAY), first = "SELECT min(day) FROM seals_apart WHERE company = ? GROUP BY month"; this.s.run("INSERT INTO seals_apart (company, day, month, n, seal) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING", company, day, new Date(now).toISOString().slice(0, 7), e.n, e.seal);
+    this.s.run(`DELETE FROM seals_apart WHERE company = ? AND (day < ? OR day < ? AND day NOT IN (${first}))`, company, day - 731, day - 8, company);
+  }
+  of(company: string): SealAt[] { return this.s.all<{ n: number; seal: string }>("SELECT n, seal FROM seals_apart WHERE company = ? ORDER BY day", company); }
+}

@@ -43,11 +43,20 @@ export class FolderBlobs implements Blobs {
   }
 }
 /** Everything in memory, for tests and for trying things out. */
+/** The names, also filed by the folder they lie in, so that looking into one folder never walks through all of them. */
+class Names extends Map<string, Uint8Array> {
+  private in: Map<string, Set<string>> | undefined;
+  private folders(k: string): string[] { const out: string[] = []; for (let i = k.indexOf("/"); i >= 0; i = k.indexOf("/", i + 1)) out.push(k.slice(0, i + 1)); return out; }
+  override set(k: string, b: Uint8Array): this { if (!this.has(k)) { const all = this.in ??= new Map<string, Set<string>>(); for (const f of this.folders(k)) { const l = all.get(f); if (l) l.add(k); else all.set(f, new Set([k])); } } return super.set(k, b); }
+  override delete(k: string): boolean { if (this.has(k)) for (const f of this.folders(k)) { const l = this.in!.get(f)!; l.delete(k); if (!l.size) this.in!.delete(f); } return super.delete(k); }
+  override clear(): void { this.in = undefined; super.clear(); }
+  under(prefix: string): Iterable<string> { const at = prefix.lastIndexOf("/") + 1; return at ? this.in?.get(prefix.slice(0, at)) ?? [] : this.keys(); }
+}
 export class MemoryBlobs implements Blobs {
-  kept = new Map<string, Uint8Array>();
+  kept = new Names();
   async put(k: string, b: Uint8Array): Promise<void> { this.kept.set(k, b.slice()); }
   async putNew(k: string, b: Uint8Array): Promise<void> { if (!this.kept.has(k)) await this.put(k, b); }
   async get(k: string): Promise<Uint8Array | null> { return this.kept.get(k) ?? null; }
   async del(k: string): Promise<void> { this.kept.delete(k); }
-  async list(prefix: string, limit = 100_000): Promise<string[]> { const out: string[] = []; for (const k of this.kept.keys()) if (k.startsWith(prefix)) { out.push(k); if (out.length >= limit) break; } return out.sort(); }
+  async list(prefix: string, limit = 100_000): Promise<string[]> { const out: string[] = []; for (const k of this.kept.under(prefix)) if (k.startsWith(prefix)) { out.push(k); if (out.length >= limit) break; } return out.sort(); }
 }

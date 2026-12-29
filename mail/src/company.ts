@@ -9,7 +9,7 @@ import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
 import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
-import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward } from "./deeds.js";
+import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward, type SealAt, SealsApart, type Whole } from "./deeds.js";
 import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
 import { Smarts, type SmartState } from "./smart.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report, type LineRule } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
@@ -378,7 +378,8 @@ export class Company {
   private nameOf = (person: string): string => this.person(person)?.name ?? person;
   note(d: Doneness, now: number): number { return this.deeds.note(d, now); }
   record(o: DeedAsk): { rows: Deed[]; next: number } { return this.deeds.list(o, this.nameOf); }
-  recordWhole(): ReturnType<Deeds["whole"]> { return this.deeds.whole(); }
+  recordWhole(known: SealAt[] = []): Whole { return this.deeds.whole(known); }
+  recordEnd(): SealAt { return this.deeds.last(); }
   sealsOf(mailbox: string): { n: number; seal: string }[] { return this.deeds.sealsOf(mailbox); }
   setOnward(url: string, secret: string): void { this.deeds.setOnward(url, secret); }
   onward(): Onward { return this.deeds.onward(); }
@@ -649,7 +650,8 @@ export class Company {
 
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
 export class Registry {
-  private regions: RegionBook; private parts: CheckBook; private names: Brands; private rings: RingBook; private figures: FigureBook; constructor(private s: Sql) {
+  private regions: RegionBook; private parts: CheckBook; private names: Brands; private rings: RingBook; private figures: FigureBook; private seals: SealsApart; constructor(private s: Sql) {
+    this.seals = new SealsApart(s);
     this.parts = new CheckBook(s); this.names = new Brands(s); this.rings = new RingBook(s); this.figures = new FigureBook(s); shape(s, "houses", [["CREATE TABLE houses (sub TEXT PRIMARY KEY, company TEXT NOT NULL, address TEXT NOT NULL)", "CREATE TABLE shared_bare (bare TEXT PRIMARY KEY)"]]);
     this.regions = new RegionBook(s); shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"]]);
   }
@@ -676,6 +678,9 @@ export class Registry {
   shared(domain: string): boolean { let d = ""; try { d = asciiDomain(domain.trim()); } catch { return false; } return !!one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", d); }
   takeAddress(address: string, company: string): void { const a = plain(address); need(one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a)), "domain_unknown", domainOf(a)); need(this.s.run("INSERT OR IGNORE INTO shared_addresses (address, company) VALUES (?, ?)", a, company) === 1, "address_taken", a); }
   figurePut(company: string, f: Figure, now: number): void { this.figures.put(company, f, now); }
+  /** The end of a company's record, kept here so that nobody who gets at the record alone can write it again. */
+  sealKeep(company: string, e: SealAt, now: number): void { this.seals.keep(company, e, now); }
+  sealsKept(company: string): SealAt[] { return this.seals.of(company); }
   figureSums(now: number): DaySums { return this.figures.sums(now); }
   // ---- one person with many free accounts
   ringSalt(): string { return this.rings.salt(); }
