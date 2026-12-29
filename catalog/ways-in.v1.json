@@ -389,7 +389,8 @@
       "elsewhere_sign_in",
       "work_apps",
       "card_rules_loosen",
-      "exchange_money"
+      "exchange_money",
+      "chat_open"
     ]
   },
   "offline_sign_in": {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "보안 활동",
   "wy_add_contact": "사람 추가",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "LynkAssist에게 맡기기",
   "wy_su_act_card_details": "카드 정보를 확인",
   "wy_su_act_card_rules_loosen": "카드에 더 많이 허용",
+  "wy_su_act_chat_open": "잠긴 채팅을 열기",
   "wy_su_act_close_account": "계정을 해지",
   "wy_su_act_contact_change": "이메일 또는 전화번호를 변경",
   "wy_su_act_country_lock_change": "국가 잠금을 변경",

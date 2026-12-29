@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Aktywność zabezpieczeń",
   "wy_add_contact": "Dodaj osobę",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "pozwolić LynkAssist to zrobić",
   "wy_su_act_card_details": "zobaczyć dane swojej karty",
   "wy_su_act_card_rules_loosen": "pozwolić swojej karcie na więcej",
+  "wy_su_act_chat_open": "otworzyć zablokowany czat",
   "wy_su_act_close_account": "zamknąć konto",
   "wy_su_act_contact_change": "zmienić e-mail lub numer telefonu",
   "wy_su_act_country_lock_change": "zmienić blokadę krajów",

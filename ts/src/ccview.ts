@@ -8,8 +8,8 @@
 import { CHAT_WORLD } from "./chatworld.generated.js";
 import { CC_METRICS, IN_ASSISTANT, LiveInbox } from "./inboxlive.js";
 import { cfFits, findInInbox } from "./chatfind.js";
-import { CA_PAIRS } from "./chatplain.js";
-import { caMatch, caTokens } from "./chatassist.js";
+import { CA_PAIRS, caTokens } from "./chatplain.js";
+import { caMatch } from "./chatassist.js";
 import { owAsk } from "./chatown.js";
 import { LaterDesk } from "./chatlater.js";
 import { KNOWN, KnownDesk } from "./chatknown.js";

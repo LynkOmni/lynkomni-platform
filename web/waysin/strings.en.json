@@ -432,5 +432,6 @@
  "wy_pw_typing": "Keep typing…",
  "wy_pw_differ": "These are not the same yet. Tap an eye to check.",
  "wy_pw_add": "Add {n} more characters, for example another word.",
- "wy_pw_add_one": "Add 1 more character, for example a symbol."
+ "wy_pw_add_one": "Add 1 more character, for example a symbol.",
+ "wy_su_act_chat_open": "open a locked chat"
 }

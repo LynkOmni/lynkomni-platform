@@ -1514,8 +1514,15 @@
      "where": "ts/src/chatdesk.ts, core/chat_desk.py, inboxlive.ts giveTo, correct, takeBack; ts/src/ccview.ts; services/contact_centre.py desk; services/chat_world.py change"
     },
     {
+     "id": "own_chats",
+     "leader": "The customer's own chats: search, photos and files, small pictures, answer to one message, quick signs, marks, archive, delete, lock, end, rate, a copy (WhatsApp Business, Zendesk)",
+     "lynkomni": "The same on the account page, private to the person; where a photo was taken is removed before it is sent; a locked chat is left out of search and opens only after password, passkey or 2FA",
+     "built": true,
+     "where": "ts/src/ownchatview.ts, ts/src/chatown.ts"
+    },
+    {
      "id": "files_and_order",
-     "leader": "Photos and files in an answer, small pictures, answer to one message, join two chats, own lists, save one chat, remove a sensitive part; for the customer search, marks, archive, lock, end, copy and rating",
+     "leader": "For the team: photos and files in an answer, small pictures, answer to one message, join two chats, own lists, save one chat, remove a sensitive part; for the customer: own language, paying, sharing a place, a guest's details",
      "lynkomni": "Still to build, piece 3 of claude/lynkomni-options-lynkchat.md",
      "built": false,
      "build_in": "14",

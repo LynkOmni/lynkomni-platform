@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Δραστηριότητα ασφάλειας",
   "wy_add_contact": "Προσθήκη ατόμου",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "αφήσετε το LynkAssist να το κάνει",
   "wy_su_act_card_details": "δείτε τα στοιχεία της κάρτας σας",
   "wy_su_act_card_rules_loosen": "επιτρέψετε περισσότερα στην κάρτα σας",
+  "wy_su_act_chat_open": "ανοίξετε κλειδωμένη συνομιλία",
   "wy_su_act_close_account": "κλείσετε τον λογαριασμό σας",
   "wy_su_act_contact_change": "αλλάξετε το email ή τον αριθμό τηλεφώνου σας",
   "wy_su_act_country_lock_change": "αλλάξετε το κλείδωμα χώρας",

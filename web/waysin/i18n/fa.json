@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "فعالیت امنیتی",
   "wy_add_contact": "افزودن یک نفر",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "بگذارید LynkAssist این کار را بکند",
   "wy_su_act_card_details": "جزئیات کارت خود را ببینید",
   "wy_su_act_card_rules_loosen": "به کارت خود اجازهٔ بیشتری بدهید",
+  "wy_su_act_chat_open": "یک گفتگوی قفل‌شده را باز کنید",
   "wy_su_act_close_account": "حساب خود را ببندید",
   "wy_su_act_contact_change": "ایمیل یا شماره تلفن خود را تغییر دهید",
   "wy_su_act_country_lock_change": "قفل کشور خود را تغییر دهید",

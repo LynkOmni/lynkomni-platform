@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Ìṣẹ̀lẹ̀ ààbò",
   "wy_add_contact": "Fi ènìyàn kún un",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "jẹ́ kí LynkAssist ṣe èyí",
   "wy_su_act_card_details": "ẹ wo àlàyé káàdì yín",
   "wy_su_act_card_rules_loosen": "ẹ gba káàdì yín láàyè sí i",
+  "wy_su_act_chat_open": "ẹ ṣí ìjíròrò tí a tì",
   "wy_su_act_close_account": "ẹ pa àkọọ́lẹ̀ yín",
   "wy_su_act_contact_change": "ẹ yí ímeèlì tàbí nọ́mbà fóònù yín padà",
   "wy_su_act_country_lock_change": "ẹ yí títìpa orílẹ̀-èdè yín padà",

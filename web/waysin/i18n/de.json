@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Sicherheitsaktivität",
   "wy_add_contact": "Person hinzufügen",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "LynkAssist das tun zu lassen",
   "wy_su_act_card_details": "Ihre Kartendaten zu sehen",
   "wy_su_act_card_rules_loosen": "Ihrer Karte mehr zu erlauben",
+  "wy_su_act_chat_open": "einen gesperrten Chat zu öffnen",
   "wy_su_act_close_account": "Ihr Konto zu schließen",
   "wy_su_act_contact_change": "Ihre E-Mail oder Telefonnummer zu ändern",
   "wy_su_act_country_lock_change": "Ihre Ländersperre zu ändern",

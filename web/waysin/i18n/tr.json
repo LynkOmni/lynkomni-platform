@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Güvenlik etkinliği",
   "wy_add_contact": "Kişi ekle",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "LynkAssist'in bunu yapmasına izin vermek",
   "wy_su_act_card_details": "kart bilgilerinizi görmek",
   "wy_su_act_card_rules_loosen": "kartınıza daha fazla izin vermek",
+  "wy_su_act_chat_open": "kilitli bir sohbeti açmak",
   "wy_su_act_close_account": "hesabınızı kapatmak",
   "wy_su_act_contact_change": "e-postanızı veya telefon numaranızı değiştirmek",
   "wy_su_act_country_lock_change": "ülke kilidinizi değiştirmek",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "פעילות אבטחה",
   "wy_add_contact": "הוספת אדם",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "לתת ל־LynkAssist לעשות זאת",
   "wy_su_act_card_details": "לראות את פרטי הכרטיס שלכם",
   "wy_su_act_card_rules_loosen": "להתיר יותר לכרטיס שלכם",
+  "wy_su_act_chat_open": "לפתוח צ'אט נעול",
   "wy_su_act_close_account": "לסגור את החשבון",
   "wy_su_act_contact_change": "לשנות את הדוא״ל או מספר הטלפון",
   "wy_su_act_country_lock_change": "לשנות את נעילת המדינה",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "安全动态",
   "wy_add_contact": "添加联系人",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "让 LynkAssist 来做这件事",
   "wy_su_act_card_details": "查看你的卡片详情",
   "wy_su_act_card_rules_loosen": "放宽你的卡片限制",
+  "wy_su_act_chat_open": "打开已锁定的聊天",
   "wy_su_act_close_account": "关闭你的账户",
   "wy_su_act_contact_change": "更改你的邮箱或电话号码",
   "wy_su_act_country_lock_change": "更改你的国家锁定",

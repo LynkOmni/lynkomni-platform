@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "چالاکیی پاراستن",
   "wy_add_contact": "کەسێک زیاد بکە",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "ڕێگە بدەیت LynkAssist ئەمە بکات",
   "wy_su_act_card_details": "وردەکاریی کارتەکەت ببینیت",
   "wy_su_act_card_rules_loosen": "ڕێگە بە زیاتر بدەیت بۆ کارتەکەت",
+  "wy_su_act_chat_open": "چاتێکی قفڵکراو بکەیتەوە",
   "wy_su_act_close_account": "هەژمارەکەت دابخەیت",
   "wy_su_act_contact_change": "ئیمەیڵ یان ژمارەی تەلەفۆنەکەت بگۆڕیت",
   "wy_su_act_country_lock_change": "قوفڵی وڵاتەکەت بگۆڕیت",

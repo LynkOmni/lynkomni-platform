@@ -76,6 +76,8 @@ export interface ChatMsg {
   agentOnly?: boolean;
 }
 export interface ThreadView {
+  /** What else the reader may do with one message (answer, mark, a quick word), shown with its details. */ moreFor?: (m: ChatMsg) => string;
+  /** A search opened the chat at this message. */ here?: string;
   id: string; kind: string; title: string; side: "internal" | "external";
   msgs: readonly ChatMsg[];
   /** a live sign from the other side, while both sides are online */
@@ -227,10 +229,10 @@ export function chatHeaderHtml(reg: ChatRegister, look: ChatLook, id: NonNullabl
 }
 
 /** Message details: when it was written, sent, reached them, seen and edited. */
-export function detailsHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, act = "ch"): string {
+export function detailsHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, act = "ch", more = ""): string {
   const rows = (["written", "sent", "accepted", "confirmed", "edited"] as const).filter((k) => m.times?.[k] !== undefined);
   return `<div class="ch-details" role="dialog" aria-label="${chEsc(look.t("ch_details"))}"><h3>${chEsc(look.t("ch_details"))}</h3><dl>${rows.map((k) => `<dt>${chEsc(look.t(`ch_d_${k}`))}</dt><dd>${chEsc(look.clock(m.times![k]!))}</dd>`).join("")}</dl>
-    ${m.mine?.fix ? `<button data-act="${act}:fix:${chEsc(m.id)}">${chEsc(look.t("ch_fix"))}</button> ` : ""}${m.mine?.back ? `<button data-act="${act}:back1:${chEsc(m.id)}">${chEsc(look.t("ch_take_back"))}</button> ` : ""}<button data-act="${act}:closedetails">${chEsc(look.t("ch_close"))}</button></div>`;
+    ${more}${m.mine?.fix ? `<button data-act="${act}:fix:${chEsc(m.id)}">${chEsc(look.t("ch_fix"))}</button> ` : ""}${m.mine?.back ? `<button data-act="${act}:back1:${chEsc(m.id)}">${chEsc(look.t("ch_take_back"))}</button> ` : ""}<button data-act="${act}:closedetails">${chEsc(look.t("ch_close"))}</button></div>`;
 }
 
 /** The warning before a card number or code is sent: it will be hidden; LynkOmni and its staff never ask for it. */
@@ -263,9 +265,9 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
   const conn = ownConnection(reg, v.online, !!v.wasOffline, v.queued ?? 0);
   const details = v.details ? byId.get(v.details) : undefined;
   return `<div class="ch-thread" data-kind="${chEsc(v.kind)}">${top}
-    <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined)}`).join("")}</div>
+    <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${((x) => (x && m.id === v.here ? `<div class="ch-here" data-ch-here>${x}</div>` : x))(messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined))}`).join("")}</div>
     ${signHtml(reg, look, v)}${conn ? `<p class="ch-conn" role="status">${look.icon(v.online ? "ui-sync" : "ui-offline")}<span>${chEsc(look.t(conn.words, { n: conn.n }))}</span></p>` : ""}
-    ${details ? detailsHtml(reg, look, details, act) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${composerHtml(look, v)}
+    ${details ? detailsHtml(reg, look, details, act, v.moreFor?.(details)) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${composerHtml(look, v)}
     ${v.local ? "" : `<p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p>`}</div>`;
 }
 

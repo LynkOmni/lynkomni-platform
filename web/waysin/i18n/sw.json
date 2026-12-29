@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Shughuli za usalama",
   "wy_add_contact": "Ongeza mtu",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "kuruhusu LynkAssist ifanye hili",
   "wy_su_act_card_details": "kuona maelezo ya kadi yako",
   "wy_su_act_card_rules_loosen": "kuruhusu kadi yako zaidi",
+  "wy_su_act_chat_open": "kufungua gumzo lililofungwa",
   "wy_su_act_close_account": "kufunga akaunti yako",
   "wy_su_act_contact_change": "kubadilisha barua pepe au namba yako ya simu",
   "wy_su_act_country_lock_change": "kubadilisha kufuli yako ya nchi",

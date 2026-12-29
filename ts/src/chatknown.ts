@@ -1,7 +1,7 @@
 /** One answer for a problem many customers write about (core/chat_known.py is the reference; rules in catalog/chat-world.v1.json team.known).
  *  The texts are the business's own. Each customer gets it once, a person stays one message away, and everybody is told when it is fixed. */
-import { caMatch, caTokens } from "./chatassist.js";
-import { caPlain } from "./chatplain.js";
+import { caMatch } from "./chatassist.js";
+import { caPlain, caTokens } from "./chatplain.js";
 import { cvKind, mnCry } from "./chatcover.js";
 import { CHAT_WORLD } from "./chatworld.generated.js";
 import { SERVICE } from "./service.generated.js";

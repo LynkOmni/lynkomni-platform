@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Beveiligingsactiviteit",
   "wy_add_contact": "Persoon toevoegen",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "LynkAssist dit te laten doen",
   "wy_su_act_card_details": "uw kaartgegevens te zien",
   "wy_su_act_card_rules_loosen": "uw kaart meer toe te staan",
+  "wy_su_act_chat_open": "een vergrendelde chat te openen",
   "wy_su_act_close_account": "uw account te sluiten",
   "wy_su_act_contact_change": "uw e-mail of telefoonnummer te wijzigen",
   "wy_su_act_country_lock_change": "uw landvergrendeling te wijzigen",

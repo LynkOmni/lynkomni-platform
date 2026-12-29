@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Hoạt động bảo mật",
   "wy_add_contact": "Thêm người",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "để LynkAssist làm việc này",
   "wy_su_act_card_details": "xem thông tin thẻ của bạn",
   "wy_su_act_card_rules_loosen": "cho phép thẻ của bạn nhiều hơn",
+  "wy_su_act_chat_open": "mở cuộc trò chuyện đã khóa",
   "wy_su_act_close_account": "đóng tài khoản",
   "wy_su_act_contact_change": "đổi email hoặc số điện thoại",
   "wy_su_act_country_lock_change": "đổi khóa theo quốc gia",

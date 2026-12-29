@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
+ "source_sha256": "7a92219a5ff467737e4a08aa067c0f9a6f516b6b4e1bd692204eb3912590baa5",
  "texts": {
   "wy_activity_title": "Sikkerhetsaktivitet",
   "wy_add_contact": "Legg til en person",
@@ -362,6 +362,7 @@
   "wy_su_act_assist_sensitive_action": "la LynkAssist gjøre dette",
   "wy_su_act_card_details": "se kortdetaljene dine",
   "wy_su_act_card_rules_loosen": "tillate mer på kortet ditt",
+  "wy_su_act_chat_open": "åpne en låst chat",
   "wy_su_act_close_account": "avslutte kontoen din",
   "wy_su_act_contact_change": "endre e-postadressen eller telefonnummeret ditt",
   "wy_su_act_country_lock_change": "endre landlåsen din",

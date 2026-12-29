@@ -6,7 +6,7 @@
  *  log line holds a customer's words. Times are whole minutes since 1970 (UTC). */
 import { SERVICE } from "./service.generated.js";
 import { AGENTS } from "./agents.generated.js";
-import { CA_PAIRS, caPlain } from "./chatplain.js";
+import { caPlain, caTokens } from "./chatplain.js";
 import { IN_ASSISTANT } from "./inboxlive.js";
 import type { Conversation, LiveInbox } from "./inboxlive.js";
 import { bizAdd } from "./bizcal.js";
@@ -45,10 +45,6 @@ export const caArticles = (desk: LiveService, base: string): CaArticles => ({ cu
   return tr && tr.from === p.n ? { n: p.n, title: a.title, text: tr.text } : null;
 } });
 
-export function caTokens(s: string, lang: string): Set<string> {
-  const p = caPlain(s); if (!CA_PAIRS.test(lang)) return new Set(p.split(" ").filter(Boolean));
-  const c = [...p.replace(/ /g, "")]; return new Set(c.length < 2 ? c : c.slice(1).map((x, i) => c[i]! + x));
-}
 /** How much of a phrase is in the question, in basis points. */
 export function caMatch(phrase: string, asked: Set<string>, lang: string): number {
   const p = caTokens(phrase, lang); let n = 0; for (const x of p) if (asked.has(x)) n++; return p.size ? Math.floor(n * 10000 / p.size) : 0;

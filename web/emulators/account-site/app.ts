@@ -101,6 +101,7 @@ import type { MyWallet, wlSample } from "../../../ts/src/mywallet.js";
 import type { MyNames } from "../../../ts/src/mynames.js";
 import { ckParseAmount } from "../../../ts/src/checkout.js";
 import type { PeopleView } from "../../../ts/src/peopleview.js";
+import type { OwnChatView, OcMsg } from "../../../ts/src/ownchatview.js";
 import type { MyCards, kdSample } from "../../../ts/src/mycards.js";
 import type { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { WALLET } from "../../../ts/src/wallet.generated.js";
@@ -661,7 +662,7 @@ const statePic = (kind: StateKind): Pic | null => {
 };
 // ---- Chats (CHAT UPDATE 74; section 7 row 74.9): a person's one inbox with businesses and LynkSupport, on the shared chat part ----
 /** A sample conversation. Its business words are the business's own; a text that is a word name is translated when drawn. */
-interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; /** The helper who is in this chat now. */ helper?: string; startedBy: "me" | "business"; orders: number; unread: number; msgs: ChatMsg[] }
+interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; /** The helper who is in this chat now. */ helper?: string; startedBy: "me" | "business"; orders: number; unread: number; msgs: ChatMsg[]; /** LynkSupport: someone is looked for, or here. */ person?: "asked" | "here"; sign?: { sign: string; author: string; vars?: Record<string, string | number> } }
 const PC_AGO = (minutes: number): number => Date.now() - minutes * 60_000;
 const pcSample = (id: string, out: boolean, author: string, text: string, minutes: number): ChatMsg => { const at = PC_AGO(minutes);
   return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
@@ -693,8 +694,33 @@ function pcChange(th: PcThread, m: ChatMsg | undefined, text: string | null): vo
 const pcOnline = (): boolean => S.link !== "offline";
 const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const pcLook = (): PcLook => ({ words: (x) => chatWords(x, t("ol_new_tab")), t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
-  card: (kind, label) => kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon("ui-doc")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
+  card: (kind, label) => (kind === "photo" || kind === "file") && lateReady() && OCV.files.has(label) ? OCV.fileHtml(OCV.files.get(label)!) : kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon("ui-doc")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
   reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
+/** What the person can do in their own chats beside writing (ts/src/ownchatview.ts): find, mark, answer one, send a photo or a file, archive, delete, lock, end, rate, keep a copy. */
+const pcName = (m: ChatMsg, conv: string): string => m.out ? t("oc_you") : m.author === "assistant" ? "LynkAssist" : PC.threads.find((x) => x.id === conv)?.name ?? "";
+const pcBytes = (n: number): string => { const k = n < 1048576 ? "kilobyte" : "megabyte", v = n / (k === "kilobyte" ? 1024 : 1048576); return new Intl.NumberFormat(locale(), { style: "unit", unit: k, maximumFractionDigits: v < 10 ? 1 : 0 }).format(v); };
+const OCV: OwnChatView = madeLater((): OwnChatView => new (late<typeof OwnChatView>("OwnChatView"))({ t, icon: (id, cls) => icon(id, cls), esc, lang: () => (isTest() ? "en" : S.lang), clock: (at) => whenOf(at / 1000), bytes: pcBytes, now: () => Date.now(), draw: () => draw(), online: pcOnline,
+  emit: (type, origin, payload) => record(type, origin, payload), words: (m) => pcText(m.text), by: pcName, check: (conv) => act(`oc:opened:${conv}`), save: deliverOutput, dir: () => (document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr") }));
+const pcLeft = (x: PcThread): ChatMsg[] => (lateReady() ? OCV.own.left(x.id, x.msgs, 60_000) : x.msgs);
+/** The marks, archives and photos of the person's own chats: what the part asks of the page is done here. */
+function ocAct(rest: string): void {
+  if (!lateReady()) return; const [k = "", id = ""] = rest.split(/:(.*)/s);
+  if (k === "opened") { if (fresh(`oc:opened:${id}`)) { OCV.opened(id); draw(); } return; }                 // PIN or passkey first
+  const th = pcOpen(), g = OCV.act(rest, th?.id ?? "");
+  if (g.go) { S.pcThread = ""; pcAct(`open:${g.go.conv}`); OCV.here = g.go.msg; draw(); return; }
+  if (g.put) { S.pcDraft = `${S.pcDraft}${S.pcDraft && !/\s$/.test(S.pcDraft) ? " " : ""}${g.put}`; draw(); document.getElementById("chIn")?.focus(); return; }
+  if (g.save && th) deliverOutput(OCV.doc(th.id, th.name, pcLeft(th)), g.save);
+  if (g.back) { S.pcThread = ""; S.pcDetails = ""; }
+  if (k === "reply" || k === "mark" || k === "word") S.pcDetails = "";
+  draw(); if (k === "reply") document.getElementById("chIn")?.focus();
+}
+/** Asking LynkSupport for a person: someone is looked for, joins, and is seen writing. */
+function pcPerson(th: PcThread): void {
+  if (th.person || !pcOnline()) return; th.person = "asked"; const name = "Daniel", again = (): void => { if (S.screen === "messages") draw(); };
+  record("ConversationRouted", "server", { conversation_id: th.id, to: "person", reason: "assistant_first" }); again();
+  setTimeout(() => { th.person = "here"; th.msgs.push({ id: `p${++PC.seq}`, author: "support", out: false, text: "", at: Date.now(), state: "accepted", line: { kind: "joined", values: { name } } }); th.sign = { sign: "typing", author: "support" }; again(); }, 2500);
+  setTimeout(() => { th.sign = undefined; const at = Date.now(); th.msgs.push({ id: `p${++PC.seq}`, author: "support", out: false, text: "ch_sample_agent", at, state: "accepted", from: { name }, times: { written: at, accepted: at } }); again(); }, 5000);
+}
 const pcOpen = (): PcThread | undefined => PC.threads.find((x) => x.id === S.pcThread);
 /** Online, a queued message leaves the device (sent); the cloud alone then says it reached the other side (accepted). */
 function pcDeliver(m: ChatMsg): void {
@@ -707,16 +733,17 @@ function pcDeliver(m: ChatMsg): void {
 function pcSend(card?: { kind: string; label: string }, confirmed = false): void {
   const th = pcOpen(); if (!th || (!th.support && PC.blocked.has(th.business))) return;
   let text = "", found: string[] = [];
-  if (!card) { const r = prepareSend(CHAT, t, S.pcDraft); text = r.text; found = r.found; if (!text) return; if (found.length && !confirmed) { S.pcWarn = found; draw(); return; } }
-  const now = Date.now(), m: ChatMsg = { id: `p${++PC.seq}`, author: "customer", out: true, text, at: now, state: "queued", card, times: { written: now } };
-  th.msgs.push(m); if (!card) S.pcDraft = ""; S.pcWarn = [];
-  record("MessagePosted", "device", { message_id: m.id, conversation_id: th.id, author: "customer", body: card ? card.kind : "text", masked: found.length > 0, content_sha256: chatDigest(text || `${card?.kind ?? ""}:${m.id}`) });
+  if (!card) { const r = prepareSend(CHAT, t, S.pcDraft); text = r.text; found = r.found; if (!text && !(lateReady() && OCV.file)) return; if (found.length && !confirmed) { S.pcWarn = found; draw(); return; } }
+  const got = card || !lateReady() ? { file: null, replyTo: "" } : OCV.takeOut(), f = got.file; if (f) card = { kind: f.kind, label: f.id };
+  const now = Date.now(), m: ChatMsg = { id: `p${++PC.seq}`, author: "customer", out: true, text, at: now, state: "queued", card, ...(got.replyTo ? { replyTo: got.replyTo } : {}), times: { written: now } };
+  th.msgs.push(m); if (!card || f) S.pcDraft = ""; if (lateReady()) OCV.own.came(th.id, !!PC.muted[th.id]); S.pcWarn = [];
+  record("MessagePosted", "device", { message_id: m.id, conversation_id: th.id, author: "customer", body: card ? card.kind : "text", ...(m.replyTo ? { reply_to: m.replyTo } : {}), masked: found.length > 0, content_sha256: f?.print ?? chatDigest(text || `${card?.kind ?? ""}:${m.id}`) });
   pcDeliver(m); draw();
 }
 function pcAct(rest: string): void {
   const [k = "", id = ""] = rest.split(/:(.*)/s), th = pcOpen(); S.pcNo = "";
-  if (k === "open") { const x = PC.threads.find((y) => y.id === id); if (x) { S.pcThread = x.id; x.unread = 0; S.pcDraft = ""; S.pcFix = ""; S.pcWarn = []; S.pcDetails = ""; S.pcReport = false; } draw(); return; }
-  if (k === "back") { S.pcThread = ""; draw(); return; }
+  if (k === "open") { const x = PC.threads.find((y) => y.id === id); if (x) { S.pcThread = x.id; if (lateReady()) { OCV.leave(); OCV.q = ""; if (OCV.may(x.id)) x.unread = 0; } else x.unread = 0; S.pcDraft = ""; S.pcFix = ""; S.pcWarn = []; S.pcDetails = ""; S.pcReport = false; } draw(); return; }
+  if (k === "back") { S.pcThread = ""; if (lateReady()) OCV.leave(); draw(); return; }
   if (k === "unblock") { if (pcOnline() && PC.blocked.delete(id)) record("BusinessUnblocked", "server", { business: id }); draw(); return; }
   if (!th) return;
   const m = th.msgs.find((x) => x.id === id), change = pcOnline();   // stop, block and report are asked of the cloud: online only
@@ -730,7 +757,8 @@ function pcAct(rest: string): void {
     case "details": S.pcDetails = id; draw(); return;
     case "closedetails": S.pcDetails = ""; draw(); return;
     case "retry": if (m) { m.state = "queued"; pcDeliver(m); draw(); } return;
-    case "attach": pcSend({ kind: "photo", label: "" }); return;
+    case "attach": ocAct("add"); return;
+    case "person": pcPerson(th); return;
     case "mute": PC.muted[th.id] = id; draw(); return;
     case "unmute": PC.muted[th.id] = null; draw(); return;
     case "stop": if (change && pcMay("stop", !!th.support)) { if (!PC.stopped.delete(th.business)) PC.stopped.add(th.business); record("ConsentChanged", "server", { business: th.business, optional: !PC.stopped.has(th.business) }); } draw(); return;
@@ -749,20 +777,22 @@ function pcWho(th: PcThread): { state?: string; values?: Record<string, string> 
 function pcPage(): string {
   const look = pcLook(), th = pcOpen();
   if (!th) {
-    const rows = PC.threads.map((x) => { const last = x.msgs[x.msgs.length - 1]; return { id: x.id, business: x.business, name: x.name, support: x.support, verified: x.verified, last: last ? last.card ? t(`pc_card_${last.card.kind}`) : pcText(last.text) : "", at: last?.at ?? null, unread: x.unread, muted: !!PC.muted[x.id] }; });
-    return `<section class="card pc" aria-labelledby="pc-h"><h2 id="pc-h">${esc(t("pc_chats"))}</h2>${pcInboxHtml(CHAT, rows, [...PC.blocked], { ...look, clock: pcShort }, t("pc_pinned"))}</section>`;
+    const rest = lateReady(), rows = PC.threads.map((x) => { const got = pcLeft(x).filter((m) => !m.line), last = got[got.length - 1]; return { id: x.id, business: x.business, name: x.name, support: x.support, verified: x.verified, last: ((w: string): string => (rest ? OCV.last(x.id, w) : w))(last ? last.removed ? t("ch_removed") : last.card ? t(`pc_card_${last.card.kind}`) : pcText(last.text) : ""), at: last?.at ?? null, unread: x.unread, muted: !!PC.muted[x.id] }; });
+    return `<section class="card pc" aria-labelledby="pc-h"><h2 id="pc-h">${esc(t("pc_chats"))}</h2>${rest ? OCV.topHtml(PC.threads.flatMap((x): OcMsg[] => pcLeft(x).filter((m) => !m.line).map((m) => ({ ...m, conv: x.id })))) : ""}${rest && OCV.q.trim() ? "" : pcInboxHtml(CHAT, rest ? OCV.shown(rows) : rows, rest && OCV.list !== "all" ? [] : [...PC.blocked], { ...look, clock: pcShort }, t("pc_pinned"))}</section>`;
   }
   for (const m of th.msgs) if (m.out && m.state === "queued") pcDeliver(m);
+  const more = lateReady(), allBack = `<button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>`, seen = pcLeft(th);
+  if (more && !OCV.may(th.id)) return `<section class="card pc pc-thread" aria-label="${esc(th.name)}">${allBack}<h2 dir="auto">${esc(th.name)}</h2>${OCV.lockedHtml(th.id)}</section>`;
   const known = PC.threads.filter((x) => x.verified).map((x) => ({ username: x.business, name: x.name, verified: true }));
   const me = { username: th.business, name: th.name, verified: th.verified }, like = th.support ? null : pcLookAlike(me, known);
   const blocked = !th.support && PC.blocked.has(th.business);
   const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, whoHtml: th.support ? "" : chatHeaderHtml(CHAT, look, { who: "business", business: th.name, ...pcWho(th) }), firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
-  const fixing = blocked ? "" : `${S.pcNo ? noticeHtml(t, { level: "warning", text: S.pcNo }) : ""}${S.pcFix ? `<p class="pc-fix" role="status"><strong>${esc(t("ch_fix"))}</strong> <button type="button" class="secondary" data-act="pc:fixoff">${esc(t("ch_cancel"))}</button></p>` : ""}`;
-  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: m.removed ? t("ch_removed") : pcText(m.text), mine: pcMine(th, m) })),
+  const fixing = blocked ? "" : `${S.pcNo ? noticeHtml(t, { level: "warning", text: S.pcNo }) : ""}${S.pcFix ? `<p class="pc-fix" role="status"><strong>${esc(t("ch_fix"))}</strong> <button type="button" class="secondary" data-act="pc:fixoff">${esc(t("ch_cancel"))}</button></p>` : more ? OCV.beforeHtml(th.id, seen) : ""}`;
+  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: seen.map((m) => ({ ...m, text: m.removed ? t("ch_removed") : pcText(m.text), mine: pcMine(th, m), ...(more ? { noteHtml: OCV.noteOf(m) } : {}) })), ...(more ? { moreFor: (m: ChatMsg) => OCV.moreFor(m), here: OCV.here } : {}), sign: th.sign, assistFirst: !!th.support && !th.person,
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
-    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", beforeCompose: fixing, ...(th.support ? { identity: { who: "assistant" as const } } : {}) });
+    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", beforeCompose: fixing, ...(th.support ? { identity: th.person === "here" ? { who: "support" as const, name: "Daniel" } : th.person ? { who: "support" as const, state: "looking" } : { who: "assistant" as const } } : {}) });
   const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
-  return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
+  return `<section class="card pc pc-thread" aria-label="${esc(th.name)}">${allBack}${head}${talk}</section><div class="card pc">${more ? OCV.chatHtml(th.id, th.name, !!th.support) : ""}${controls}</div>`;
 }
 const pageTitle = (page: Page): string => `<div class="pagetitle"><h1>${esc(t(`page_${page}`))}</h1>${connectionChip(sync(), t, icon)}</div>`;
 const rows = (items: string[]): string => `<ul class="rows">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
@@ -1175,7 +1205,7 @@ const pick = <V extends string>(allowed: readonly V[], value: string, fallback: 
 /** Which crucial action (catalog/ways-in.v1.json step_up.actions) a step on this page is. */
 const stepAction = (then: string): string => then.startsWith("lock:start") ? "sign_out_everywhere" : then.startsWith("lock:") ? "unlock_everything" : then.startsWith("adv:") ? "advanced_protection_change"
   : then.startsWith("contact:") ? "contact_change" : then.startsWith("assistc:") ? "assist_sensitive_action" : then.startsWith("passkey:") ? "remove_passkey" : then === "close" ? "close_account"
-  : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : then.startsWith("kd:") ? "card_rules_loosen" : "close_account";
+  : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : then.startsWith("kd:") ? "card_rules_loosen" : then.startsWith("oc:") ? "chat_open" : "close_account";
 const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok", "sheet"); S.overlay = "stepup"; draw(); };
 function act(a: string): void {
   if (SOUND_HOST.act(plain(a))) return;                          // Choose your sounds
@@ -1300,6 +1330,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "pc": pcAct(v); return;
+    case "oc": ocAct(v); return;
     case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; S.ppThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
     case "place": { const p = v.replace(/^page-/, ""); if (v.startsWith("page-")) S.screen = pick(SCREENS, p, S.screen); S.overlay = null; draw(); return; }
     case "lang": S.lang = pick(Object.keys(PACKS), v, S.lang); $<HTMLSelectElement>("#cLang").value = S.lang; S.overlay = null; draw(); return;
@@ -1402,7 +1433,7 @@ function act(a: string): void {
     case "consent": { const i = Number(v.replace(/^withdraw:/, "")); const c = S.consents[i]; if (c) { c.withdrawn = now; secEvent("ConsentWithdrawn"); } draw(); return; }
     case "stepup": {
       if (v === "ok") { const then = S.stepup?.then ?? ""; S.stepup = { ok: true, then }; S.overlay = null;
-        if (/^(lock|adv|contact|merge|assistc|td):/.test(then)) { act(then); return; } if (then.startsWith("passkey:")) act(then); else if (then === "close") { S.closing = closesAt(now); record("AccountCloseRequested", "server", { closes_at: S.closing }); } else if (then === "recovery:newcode") { S.recoveryCode = "2B8N-4KQ7-M1XZ-9RCD"; record("RecoveryCodeRotated", "server", {}); } S.stepup = null; draw(); return; }
+        if (/^(lock|adv|contact|merge|assistc|td|oc):/.test(then)) { act(then); return; } if (then.startsWith("passkey:")) act(then); else if (then === "close") { S.closing = closesAt(now); record("AccountCloseRequested", "server", { closes_at: S.closing }); } else if (then === "recovery:newcode") { S.recoveryCode = "2B8N-4KQ7-M1XZ-9RCD"; record("RecoveryCodeRotated", "server", {}); } S.stepup = null; draw(); return; }
       stepUp(v); return;
     }
     case "ws": if (v === "person" || v === "company" || v === "organisation") { S.workspaces.push({ entity: v }); record("BusinessCreated", "server", { entity: v, kind: v === "person" ? "household" : v === "company" ? "business" : "nonprofit", type: v === "company" ? "shop" : "no_till" }); } draw(); return;
@@ -1540,6 +1571,7 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"]?.startsWith("rn:")) { if (lateReady() && RO.input(el.dataset["in"], el.value)) roDraw(); return; }
     if (el.dataset["in"] === "el:code") { EL.typed = el.value; return; }
+    if (el.dataset["in"] === "oc:q") { OCV.q = el.value; drawTyping(el); return; }
     if (el.dataset["in"] === "chat") { if (S.ppThread) PPL.input("chat", el.value); else S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pp:")) { if (PPL.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
@@ -1547,6 +1579,7 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:sk:skc:")) { S.suAcct.grid.input(el.dataset["in"].slice(6), el.value); return; }
     if (el.dataset["file"] === "xp:file") { const f = el.files?.[0]; if (f) XP.take(f); el.value = ""; return; }
+    if (el.dataset["file"] === "oc:file") { const f = el.files?.[0]; if (f) void OCV.take(f); el.value = ""; return; }
     if (el.dataset["file"] === "op:pic") { const f = el.files?.[0]; if (f) MPIC.file(f); el.value = ""; return; }
     if (el.dataset["in"]?.startsWith("op:")) { MPIC.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("fk:")) { IDH.input(el.dataset["in"], el.value); return; }

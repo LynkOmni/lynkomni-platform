@@ -45,7 +45,7 @@ class ChatWorld(unittest.TestCase):
         self.assertEqual([x["seats"] for x in billing.FEATURES["lynkchat"]], [x["staff"] for x in t], "one number of staff for each plan")
 
     def test_lynkchat_works_alone(self):
-        own = {"chatworld.generated", "inboxlive", "bizcal", "sha256", "usernames", "branding", "chatassist", "chatdeal", "chatreach"}
+        own = {"chatworld.generated", "inboxlive", "bizcal", "sha256", "usernames", "branding", "chatassist", "chatplain", "chatdeal", "chatreach"}
         for e in ENGINES:
             self.assertEqual(set(re.findall(r'^import .* from "\./([\w.]+)\.js";', read(e + ".ts"), re.M)) - own, set(), e)
         self.assertEqual([x for x in re.findall(r"^import (type )?", read("chatdoors.ts"), re.M) if not x], [], "the doors bring in types only")

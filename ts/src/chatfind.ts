@@ -1,7 +1,6 @@
 /** The team's search over all of a business's chats (core/chat_find.py is the reference; rules in catalog/chat-world.v1.json team.find). Someone who
  *  no longer works there finds nothing, and what was searched is kept nowhere. */
-import { CA_PAIRS } from "./chatplain.js";
-import { caTokens } from "./chatassist.js";
+import { CA_PAIRS, caTokens } from "./chatplain.js";
 import { CHAT_WORLD } from "./chatworld.generated.js";
 import type { LiveInbox } from "./inboxlive.js";
 
