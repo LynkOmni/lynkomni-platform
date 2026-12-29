@@ -16,7 +16,7 @@ export type DcState = "queued" | "sent" | "accepted" | "confirmed" | "failed";
 export type DcNet = "wifi" | "mobile" | "none";
 export interface DcCamera { id: string; unit: string; side: DcSide; since: number; off: number | null; beats: { t: number; covered: boolean }[] }
 export interface DcClip { id: string; camera: string; unit: string; driver: string; side: DcSide; from: number; to: number; why: DcReason; event: string | null; by: string; t: number; state: DcState; fail: string; bytes: number; mobile: boolean; sent: number | null; sha: string; hold: { by: string; t: number; reason: string } | null; gone: number | null }
-export interface DcLook { t: number; who: string; clip: string; what: "looked" | "refused" | "shared" | "opened" | "held" | "let_go" | "deleted" }
+export interface DcLook { t: number; who: string; clip: string; what: "looked" | "refused" | "saved" | "shared" | "opened" | "held" | "let_go" | "deleted" }
 export interface DcShare { id: string; clips: string[]; to: DcReceiver; reason: string; by: string; t: number; clear: boolean; ok: { by: string; t: number } | null; code: string; ends: number; wrong: number; stopped: boolean }
 /** Doors. Without a store a clip stays on the phone or gateway that fetched it; without a blur nothing goes out blurred, so nothing goes out. */
 export interface DcDoors { store?: (clip: DcClip, data: Uint8Array) => boolean; drop?: (clip: string) => void; blur?: (clip: string) => boolean; code?: () => string; tell?: (who: string, what: "crash_clip" | "clip_ready", clip: string) => void }
@@ -143,6 +143,9 @@ export class LiveDash {
   /** The camera could not send it; it is tried again while the camera still holds it. */
   lost(id: string): void { const c = this.clip(id); if (c?.state === "sent") { if (c.from < this.now() - DSC.ring_h * 3600) this.fail(c, "written_over"); else { c.state = "queued"; c.sent = null; c.mobile = false; } } }
 
+  /** A wrong file was given by hand: the clip waits for the right one, while the camera still holds it. */
+  again(id: string): void { const c = this.clip(id); if (c?.state === "failed" && ["sound", "length", "not_a_video"].includes(c.fail)) { c.state = "queued"; c.fail = ""; c.sent = null; c.mobile = false; } }
+
   // ---- who sees one
   private driverLooked(c: DcClip): boolean { return this.looks.some((l) => l.clip === c.id && l.who === c.driver && l.what === "looked"); }
   /** May this person see this clip now? The driver always; an owner or manager after the driver or three days, after a crash at once. */
@@ -153,6 +156,8 @@ export class LiveDash {
     return c.why === "crash" || this.driverLooked(c) || this.now() >= c.t + DSC.first_look_s ? "yes" : "driver_first";
   }
   look(id: string, who: string): MoRes { const m = this.may(id, who); this.log(who, id, m === "yes" ? "looked" : "refused"); return m === "yes" ? { ok: true, id } : dcNo(m === "no" ? "not_allowed" : "driver_first"); }
+  /** Somebody who may see it takes the file onto their own device: written down like a look. */
+  saved(id: string, who: string): MoRes { const m = this.may(id, who); this.log(who, id, m === "yes" ? "saved" : "refused"); return m === "yes" ? { ok: true, id } : dcNo(m === "no" ? "not_allowed" : "driver_first"); }
   /** The clips a person sees in the list: their own, or a manager all, with what is still the driver's to see first. */
   list(who: string): DcClip[] { return this.clips.filter((c) => c.gone === null && (c.driver === who || this.boss(who))).sort((a, b) => b.from - a.from); }
 

@@ -1,3 +1,4 @@
+import { mp4 } from "./dashfile.js";
 import { CD_PAGES } from "../src/cdpview.js";
 import { MyPapers, MyRewards, rwPapers, rwSample } from "../src/myrewards.js";
 import { RW_PAGES } from "../src/rewardsview.js";
@@ -1114,6 +1115,16 @@ test("LynkMotion Sea and Air pages: every voyage and flight in one place, who ne
   { const g = (v.air as unknown as { grid(): { rows: Record<string, string>[] } }).grid(); g.rows = [{ name: "D-1", kind: "drone", wind: "15", vis: "", cloud: "" }]; air("many"); const d = A.crafts.at(-1)!; assert.equal(d.kind, "drone"); assert.equal(d.limits?.wind_mms, 7717); }   // 15 knots
   for (const p of AIR_PAGES) assert.ok(clean("lynkmotion_air", p).includes(EN["vf_sample_on"]!), `${p} is labelled Sample`);
   h = clean("lynkmotion_air", "vf_planes"); assert.ok(h.includes("SAMPLE1") && h.includes(t("vf_height", { n: 3658 }))); v.input("of:vf:ai:who", "Paul"); assert.ok(!clean("lynkmotion_air", "vf_flights").includes(EN["vf_add_craft"]!));
+});
+
+test("LynkMotion: the dashcams page, the driver first, a yes for the camera inside, a file by hand and a clip kept", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkmotion_land", "dv_video"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:dv:dw:${a}`), put = (k: string, x: string) => v.input(`of:dv:dw:f:${k}`, x), who = (x: string) => v.input("of:dv:who", x), note = (): string | undefined => v.dv.note?.text;
+  assert.ok(clean().includes(EN["so_load_sample"]!)); v.act("of:dv:sample"); const D = v.dv.dash.D; let h = clean(); assert.ok(h.includes(EN["dv_v_covered"]!) && h.includes(EN["dv_v_works"]!)); assert.equal(D.cameras.length, 3);
+  act("add"); assert.equal(note(), EN["dv_v_w_there"]); const own = D.clips.find((c) => c.driver === "Paul" && c.state === "confirmed")!, other = D.clips.find((c) => c.driver === "Chantal")!; assert.equal(D.may(other.id, "grace"), "driver_first"); assert.ok(h.includes(EN["dv_v_first"]!));
+  act(`look:${own.id}`); h = clean(); assert.ok(h.includes(EN["dv_v_sample"]!) && h.includes(EN["dv_v_l_looked"]!)); act(`hold:${own.id}`); assert.ok(D.clip(own.id)!.hold === null, "a reason first"); put("why", "Claim 12"); act(`hold:${own.id}`); assert.equal(D.clip(own.id)!.hold?.by, "grace"); assert.ok(!clean().includes(EN["dv_v_let"]!), "somebody else ends it"); who("eric"); assert.ok(clean().includes(EN["dv_v_let"]!)); act(`let:${own.id}`); assert.equal(D.clip(own.id)!.hold, null);
+  who("Paul"); h = clean(); assert.ok(h.includes(EN["dv_v_inside_rule"]!) && !h.includes(EN["dv_v_add"]!) && !h.includes("<bdi>Chantal</bdi>"), "a driver sees only their own"); act("yes"); assert.ok(clean().includes(EN["dv_v_no"]!)); act("no"); assert.equal(D.yes[0]!.to !== null, true);
+  put("atime", "03:00"); act("ask"); assert.equal(note(), EN["dv_v_w_time"]); put("atime", "x"); act("ask"); assert.equal(note(), EN["dv_v_w_time"]);
+  const wait = D.clips.find((c) => c.state === "queued" && c.driver === "Paul")!; v.dv.dash.file(wait.id, mp4(120_000, true)); assert.equal(note(), EN["dv_v_w_sound"]); assert.equal(wait.state, "queued", "it waits for the right file"); v.dv.dash.file(wait.id, mp4(120_000)); assert.equal(wait.state, "confirmed"); act(`look:${wait.id}`); assert.ok(clean().includes(EN["dv_v_save"]!)); act(`save:${wait.id}`); assert.equal(D.looks.at(-1)!.what, "saved");
 });
 
 test("LynkTrace: the loading doors, a truck called, booked, moved and one passed by with a reason", () => {

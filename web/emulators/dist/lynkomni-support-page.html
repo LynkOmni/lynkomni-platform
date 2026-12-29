@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2WO8APyhoJwXdmuU87shP0wuU8TzOPXVUoqfmPz7EXQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K0jtmzytkj6MU2dZsu5IrtcvYK6TA23ZoM7Lk1Bs+Bs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Page</title>
 <meta name="description" content="Interactive emulator of the support page: LynkAssist first and a person one tap away, promises shown before writing, and a yes before a helper sees anything.">
@@ -11388,7 +11388,13 @@ function deliverOutput(d, kind) {
         printPage(toPrintHtml(d));
         return;
     }
-    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });
+    const file = outputFile(d, kind);
+    saveFile(file.name, file.type, file.data);
+}
+function saveFile(name, type, data) {
+    if (typeof document === "undefined")
+        return;
+    const file = { name }, blob = new Blob([data], { type });
     const plain = () => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);

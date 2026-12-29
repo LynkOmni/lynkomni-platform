@@ -27,7 +27,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   // LynkTrace (section 7B): shipments, delivery times, details to check, carriers and their offers, and what is shown outside
   lynktrace: [{ id: "tc_shipments", slot: "overview" }, { id: "tc_windows", slot: "list" }, { id: "tc_checks", slot: "list" }, { id: "tc_packing", slot: "list" }, { id: "tc_claims", slot: "list" }, { id: "tc_yard", slot: "list" }, { id: "tc_offers", slot: "settings" }, { id: "tc_shared", slot: "settings" }],
   // LynkMotion (section 7B): safe driving, seen by the driver first, and driving hours
-  lynkmotion_land: [{ id: "dv_fleet", slot: "overview" }, { id: "dv_costs", slot: "list" }, { id: "dv_drive", slot: "list" }, { id: "dv_hours", slot: "list" }, { id: "dv_ask", slot: "reports" }],
+  lynkmotion_land: [{ id: "dv_fleet", slot: "overview" }, { id: "dv_costs", slot: "list" }, { id: "dv_video", slot: "list" }, { id: "dv_drive", slot: "list" }, { id: "dv_hours", slot: "list" }, { id: "dv_ask", slot: "reports" }],
   // LynkMotion Sea and Air: every voyage and flight in one place, and who is nearby
   lynkmotion_sea: [{ id: "vf_voyages", slot: "overview" }, { id: "vf_ships", slot: "list" }],
   lynkmotion_air: [{ id: "vf_flights", slot: "overview" }, { id: "vf_planes", slot: "list" }],

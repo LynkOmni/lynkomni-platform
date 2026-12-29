@@ -5179,6 +5179,32 @@
    "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "MOT-21",
+   "title": "Forty vans for five days: every clip once, nothing private, the driver first, all gone after thirty days",
+   "does": "Forty vans for five days: every clip once, nothing private, the driver first, all gone after thirty days",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_dash.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-22",
+   "title": "Another car's driver says our van ran the light: the driver's own clip, a second yes, and proof it was not changed",
+   "does": "Another car's driver says our van ran the light: the driver's own clip, a second yes, and proof it was not changed",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_dash.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "SEA-01",
    "title": "A voyage from the check before leaving to the voyage report",
    "does": "A voyage is checked before it leaves, and a warning needs a reason; The planned line, the arrival time and the off-line alarm; A silent vessel is told ashore from its deadline, each step once; Anchor watch sounds on board, climbs, and never goes quiet while the boat is still outside; Man overboard is never refused, shows the way back, and only who commands ends it; The logbook is sealed and corrected only by a new line; Rest against the organisation's own rule, and certificates; Fuel, the noon report and the voyage report; The weather is over the limits, within them or unknown, never safe; Areas and catches ask for a look, never accuse",

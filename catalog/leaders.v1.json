@@ -3513,9 +3513,9 @@
     {
      "id": "dashcam_video",
      "leader": "Video telematics",
-     "lynkomni": "Not yet: dashcams through LynkCCTV",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Short clips of hard braking, sharp turns and crashes on business trips only, never with sound; the driver sees them first, the camera inside works only with the driver's yes, and clips go after thirty days",
+     "built": true,
+     "where": "ts/src/dashlive.ts, ts/src/dashview.ts (ts/test/dashlive.test.ts; MOT-21 and MOT-22)"
     },
     {
      "id": "routing_restrictions",
@@ -3573,7 +3573,9 @@
     "MOT-17",
     "MOT-18",
     "MOT-19",
-    "MOT-20"
+    "MOT-20",
+    "MOT-21",
+    "MOT-22"
    ],
    "status": "building",
    "compared": "2026-12-22"

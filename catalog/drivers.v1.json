@@ -871,6 +871,7 @@
   ],
   "lynkmotion_land": [
    "vehicle_tracker",
+   "camera",
    "obd_plug",
    "tag",
    "satellite_tracker"

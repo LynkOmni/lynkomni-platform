@@ -147,7 +147,13 @@ export function deliverOutput(d: OutDoc, kind: OutputKind): void {
     printPage(toPrintHtml(d));
     return;
   }
-  const file = outputFile(d, kind), blob = new Blob([file.data as BlobPart], { type: file.type });
+  const file = outputFile(d, kind);
+  saveFile(file.name, file.type, file.data);
+}
+/** Hands one file to the person's own device. */
+export function saveFile(name: string, type: string, data: Uint8Array | string): void {
+  if (typeof document === "undefined") return;
+  const file = { name }, blob = new Blob([data as BlobPart], { type });
   const plain = (): void => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();

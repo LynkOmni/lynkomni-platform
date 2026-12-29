@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-N3fVZy/E7iYlvh6Yu6WR5gSVav+jHUoAoKCJuD6FMiE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-r4EleqQoRHRo/uo1l1JSII7VU7zSm7uYeU6M+v+qPzQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Flight Operations on LynkPC</title>
 <meta name="description" content="Interactive emulator of the flight operations computer with LynkMotion Air: sign in with your own PIN and see every flight, the ones that need you first. A flight that is late, silent or may not leave comes to the top with what to do next. Keep who you called, set a new time with a reason, plan flights, check pilots and read or print the flight logs. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -905,6 +905,8 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .kp-ways { border: 0; margin: 0; padding: 0; }
 .kp-ways label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin: 0; }
 .kp-ways input { margin: 0; }
+.dw-one > div { display: grid; gap: 10px; flex: 1 1 100%; min-inline-size: 0; }
+.dw-one > div > * { margin: 0; }
 
 /* The code to LynkOmni's suggestion form on shared screens (ts/src/ideasqr.ts): always dark on white, so every camera reads it; never on somebody's own phone. */
 .fk-qr { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); text-align: start; } .fk-qr svg { flex: none; inline-size: 88px; block-size: 88px; display: block; color: black; background: white; border-radius: var(--radius-small); } .fk-qr path { fill: currentColor; } .fk-qr p { margin: 0; flex: 1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--text-primary); }
@@ -11789,7 +11791,13 @@ function deliverOutput(d, kind) {
         printPage(toPrintHtml(d));
         return;
     }
-    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });
+    const file = outputFile(d, kind);
+    saveFile(file.name, file.type, file.data);
+}
+function saveFile(name, type, data) {
+    if (typeof document === "undefined")
+        return;
+    const file = { name }, blob = new Blob([data], { type });
     const plain = () => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
