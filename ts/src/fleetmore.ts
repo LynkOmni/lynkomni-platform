@@ -28,6 +28,7 @@ export function fmoCode(code: string): { code: string; part: string } | null {
 export class LiveFleetMore {
   zones: FmoZone[] = []; groups: FmoGroup[] = []; rules: FmoRule[] = []; work: FmoWork[] = []; warned: FmoWarn[] = []; faults: { unit: string; code: string; t: number }[] = []; private n = 0;
   constructor(readonly M: LiveMotion, private offset_s: () => number = () => 0) {}
+  static part(code: string): string | null { return fmoCode(code)?.part ?? null; }
   private role(who: string): string { return this.M.people.find((p) => p.id === who)?.role ?? ""; }
   private boss(who: string): boolean { return (MOTION.roles.manage as readonly string[]).includes(this.role(who)); }
   private id(p: string): string { return `${p}${++this.n}`; }
@@ -102,6 +103,8 @@ export class LiveFleetMore {
   tryRule(by: string, d: Omit<FmoRule, "id" | "on" | "by">, kept: Record<string, readonly LocKept[]> = {}): MoRes & { times?: FmoWarn[] } { if (!this.boss(by)) return fmoNo("not_allowed"); const why = this.ruleOk(d); if (why) return fmoNo(why); return { ok: true, times: this.find({ ...d, id: "", on: true, by }, this.M.now() - FMO.rules.try_days * 86_400, kept) }; }
   addRule(by: string, d: Omit<FmoRule, "id" | "on" | "by">): MoRes { if (!this.boss(by)) return fmoNo("not_allowed"); const why = this.ruleOk(d); if (why) return fmoNo(why); if (this.rules.length >= FMO.rules.most) return fmoNo("too_many"); const id = this.id("r"); this.rules.push({ ...d, name: d.name.trim(), id, on: true, by }); this.from.set(id, this.M.now()); return { ok: true, id }; }
   private from = new Map<string, number>();
+  /** The labelled sample starts a rule earlier, so it has something to show. */
+  since(id: string, t: number): void { this.from.set(id, t); }
   setRule(by: string, id: string, on: boolean): MoRes { const r = this.rules.find((x) => x.id === id); if (!this.boss(by)) return fmoNo("not_allowed"); if (!r) return fmoNo("state"); if (on && !r.on) this.from.set(id, this.M.now()); r.on = on; return { ok: true }; }
   /** New warnings since the rule was switched on; each is told once. */
   watch(kept: Record<string, readonly LocKept[]> = {}): FmoWarn[] { const out: FmoWarn[] = []; for (const r of this.rules) if (r.on) for (const w of this.find(r, this.from.get(r.id) ?? this.M.now(), kept)) if (!this.warned.some((x) => x.rule === w.rule && x.unit === w.unit && x.t === w.t)) { this.warned.push(w); out.push(w); } return out; }
