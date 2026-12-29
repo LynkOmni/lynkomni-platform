@@ -178,6 +178,18 @@ def busy_problem(kind, name, weekdays, date, month_day, start, end):
     return None if whole(start, 0, 1439) and whole(end, 1, 1440) and 0 < end - start <= B["most_min"] else "times"
 
 
+# ---- what a litre costs at a filling station, told by people who were there
+def fuel_price(told, fuel, currency, now):
+    """What a litre costs at one station: told is a list of {"fuel", "minor", "currency", "t", "by"}. None while too few people say so. The same rule as ts/src/mapfuel.ts."""
+    F, last = MAP["fuel_price"], {}
+    for x in sorted(told, key=lambda x: (x["t"], x["minor"])):
+        if x["fuel"] == fuel and x["currency"] == currency and now - F["keep_s"] < x["t"] <= now and type(x["minor"]) is int and 0 < x["minor"] <= F["most_minor"]: last[x["by"]] = x
+    mid = lambda k: sorted(x["minor"] for x in k)[(len(k) - 1) // 2]
+    if len(last) < F["people"]: return None
+    m = mid(list(last.values())); near = [x for x in last.values() if abs(x["minor"] - m) * 10_000 <= m * F["far_bp"]]
+    return None if len(near) < F["people"] else {"minor": mid(near), "people": len(near), "t": max(x["t"] for x in near)}
+
+
 # ---- the organisation's map on its own website: the same rule as ts/src/mapown.ts
 def site_host(text):
     """'https://www.Safi.co.ke/shop' -> 'www.safi.co.ke', or None when it is not a public site's name."""

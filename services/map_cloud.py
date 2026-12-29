@@ -39,6 +39,7 @@ class MapCloud:
         create table if not exists map_shop(place_id text primary key, owner text, offers text, hours text);
         create table if not exists map_card(place_id text primary key, owner text, card text);
         create table if not exists map_pass(road text, by_digest text, t integer, mms integer);
+        create table if not exists map_fuel(at text, fuel text, minor integer, currency text, t integer, by_digest text, primary key(at, fuel, by_digest));
         create table if not exists map_trip(country text, by_digest text, day integer, planned_s integer, took_s integer);
         create table if not exists map_helps(who text primary key);
         create table if not exists map_route(owner text, route_id text, roads text, primary key(owner, route_id));
@@ -441,6 +442,24 @@ class MapCloud:
         if not r: raise LookupError("no such busy time")
         if not r[1] and r[0] == lookup_digest(by): raise PermissionError("someone else agrees")
         s.db.execute("update map_busy set sure=1 where busy_id=?", (busy_id,)); s.db.commit()
+
+    # ---- what a litre costs at a filling station: from people who were there, each counted once, gone after seven days
+    def fuel_tell(s, who, at, fuel, minor, currency, now=None):
+        F = R.MAP["fuel_price"]
+        if not R.place_ok(at): raise ValueError("place")
+        if fuel not in R.MAP["exhaust"]["g_per_l"]: raise ValueError("kind")
+        if type(minor) is not int or not 0 < minor <= F["most_minor"] or not re.fullmatch(r"[A-Z]{3}", currency or ""): raise ValueError("amount")
+        t = _now(now); s.db.execute("delete from map_fuel where t <= ?", (t - F["keep_s"],))
+        s.db.execute("insert or replace into map_fuel values(?,?,?,?,?,?)", (",".join(map(str, at)), fuel, minor, currency, t, lookup_digest(who))); s.db.commit()
+
+    def fuel_prices(s, places, fuel, currency, now=None):
+        """For each station the middle price, how many people said it and how new it is; None while too few did."""
+        out = []
+        for at in list(places)[:R.MAP["fuel_price"]["places_most"]]:
+            if not R.place_ok(at): raise ValueError("place")
+            told = [dict(zip(("fuel", "minor", "currency", "t", "by"), r)) for r in s.db.execute("select fuel, minor, currency, t, by_digest from map_fuel where at=?", (",".join(map(str, at)),))]
+            out.append(R.fuel_price(told, fuel, currency, _now(now)))
+        return out
 
     def busy_near(s, south, west, north, east):
         """The agreed busy times of an area, for a device to work out what a way meets."""

@@ -491,6 +491,14 @@
   "source": "United States Environmental Protection Agency: 8,887 g of CO2 from a gallon of gasoline and 10,180 g from a gallon of diesel, divided by 3.785411784 litres (read 26 December 2026)",
   "rule": "What leaves the exhaust for the fuel of the trip, worked out from the person's own fuel figure, always said as about. Making the fuel, or the power of an electric vehicle, is not counted, and nothing is called clean or green."
  },
+ "fuel_price": {
+  "people": 3,
+  "keep_s": 604800,
+  "far_bp": 3000,
+  "most_minor": 100000000,
+  "places_most": 20,
+  "rule": "What a litre costs at a filling station comes only from the last seven days and from at least three different people, each counted once with the newest price they saw. The middle one is shown with how many people and how old; a price far from the middle is left out. Never a promise, never sold, and nobody sees who told it."
+ },
  "own": {
   "$comment": "An organisation's own colour for its pins and areas, and its map on its own website (the Pro plan's map_pin_colour and map_on_website). ts/src/mapown.ts, core/map_rules.py, services/map_cloud.py. The colour is never for the map itself and never for a closed area; on each of the five styles it is moved towards black or white until it can be seen (3 to 1 against land, water and parks). The map in a page shows what shop.lynkomni.com/{username}/map shows and nothing more, only on the sites the organisation names, keeps nothing on the visitor's device and is told nothing about the page it stands in.",
   "who": ["owner", "manager"],

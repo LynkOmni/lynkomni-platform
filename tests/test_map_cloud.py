@@ -351,6 +351,17 @@ class ListsAndCards(unittest.TestCase):
         self.assertIsNone(see("bob", self.T + 901))
         door = self.m.link("ama", self.a, None, self.T); self.assertEqual(self.p.map_door.public("open_any", {"code": door["url"].split("#")[1]}, self.T)["thing"]["kind"], "place")
 
+    def test_what_a_litre_costs(self):
+        tell = lambda who, minor, t=0, at=AT: self.p.map_door.call(who, who, "fuel_tell", {"at": at, "fuel": "petrol", "minor": minor, "currency": "KES"}, self.T + t)["ok"]
+        ask = lambda t=0, fuel="petrol": self.p.map_door.public("fuel_prices", {"at": [AT], "fuel": fuel, "currency": "KES"}, self.T + t)["prices"]
+        self.assertTrue(tell("a", 1600) and tell("b", 1610)); self.assertEqual(ask(), [None], "two people are too few")
+        self.assertTrue(tell("b", 1620, 5)); self.assertEqual(ask(5), [None], "one person counts once")
+        self.assertTrue(tell("c", 1700, 9)); self.assertEqual(ask(10), [{"minor": 1620, "people": 3, "t": self.T + 9}])
+        self.assertTrue(tell("d", 99, 9)); self.assertEqual(ask(10)[0]["people"], 3, "a slip is left out")
+        self.assertEqual(ask(10, "diesel"), [None]); self.assertEqual(ask(8 * 86_400), [None], "gone after seven days")
+        for bad in (0, -5, 1.5, 10**12): self.assertFalse(tell("e", bad))
+        self.assertNotIn("'a'", str(self.p.c.store.db.execute("select * from map_fuel").fetchall()))
+
     def test_what_a_business_writes_travels_with_its_place(self):
         c = self.p.map_door.call
         self.p.shared.set_role("m1", "ada", "owner", "x")

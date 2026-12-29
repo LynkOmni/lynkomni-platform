@@ -1,0 +1,4689 @@
+{
+"rule": "core/map_rules.py fuel_price",
+"now": 1798000000,
+"cases": [
+{
+"told": [],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797394273,
+"by": "p1"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797833008,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797370266,
+"by": "p1"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797992887,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797888845,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797571914,
+"by": "p2"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797344778,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797466022,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797723857,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797994399,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797416188,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797904337,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797896232,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797579268,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797729571,
+"by": "p0"
+}
+],
+"price": {
+"minor": 1650,
+"people": 3,
+"t": 1797904337
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797619095,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797483885,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797514191,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797765290,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797761784,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797804819,
+"by": "p0"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797437225,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797754854,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797770716,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797941249,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797677744,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797975536,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797623449,
+"by": "p1"
+}
+],
+"price": {
+"minor": 1605,
+"people": 5,
+"t": 1797975536
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797373876,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797683814,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797553414,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797283457,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "USD",
+"t": 1797759553,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797250848,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797319077,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797583505,
+"by": "p4"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797834629,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797982347,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797419433,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797904439,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797619347,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797793277,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797868233,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797786145,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797372333,
+"by": "p1"
+}
+],
+"price": {
+"minor": 1610,
+"people": 3,
+"t": 1797868233
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797494281,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797851686,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797420095,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797362348,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797284313,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797256685,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797281456,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797788411,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "USD",
+"t": 1797347129,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797919305,
+"by": "p2"
+}
+],
+"price": {
+"minor": 1650,
+"people": 3,
+"t": 1797851686
+}
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797727245,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797824544,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797378436,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797513121,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797477978,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "USD",
+"t": 1797606205,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797946873,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797673779,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797588224,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797477662,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797498388,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797713360,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797620344,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797288094,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797854209,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797987006,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797945101,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797906887,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797682659,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797288172,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797520278,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797512817,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797359654,
+"by": "p6"
+}
+],
+"price": {
+"minor": 1610,
+"people": 4,
+"t": 1797987006
+}
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797346074,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797458283,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797492118,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797499546,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797716439,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "USD",
+"t": 1797576164,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797599328,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797773720,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797330036,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797732035,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797696772,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797414587,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797319326,
+"by": "p5"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797826274,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797372322,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797583535,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797841614,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797950771,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797724726,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797433943,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797249057,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797976154,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797273012,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797313346,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797466597,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797374493,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797937324,
+"by": "p6"
+}
+],
+"price": {
+"minor": 1700,
+"people": 3,
+"t": 1797950771
+}
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797792826,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "USD",
+"t": 1797960003,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797999745,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "USD",
+"t": 1797330156,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "USD",
+"t": 1797550370,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797629652,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797802559,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797531242,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "USD",
+"t": 1797705174,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797963122,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797775882,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797687177,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797301057,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797975860,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797923209,
+"by": "p6"
+}
+],
+"price": {
+"minor": 1605,
+"people": 3,
+"t": 1797999745
+}
+},
+{
+"told": [],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797305595,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797228533,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797237232,
+"by": "p2"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797670836,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797853086,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797950644,
+"by": "p7"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797740611,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797821397,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797421386,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797741712,
+"by": "p1"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797888573,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797890179,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797392382,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797373635,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "USD",
+"t": 1797905452,
+"by": "p4"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "USD",
+"t": 1797988495,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797252631,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797448894,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797841517,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797249976,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797297205,
+"by": "p4"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797688236,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797636975,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797617235,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797382003,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797766600,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "USD",
+"t": 1797229265,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797984631,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "USD",
+"t": 1797490223,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797587157,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797762164,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797707992,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797933503,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797694238,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797998002,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797364512,
+"by": "p4"
+}
+],
+"price": {
+"minor": 1605,
+"people": 4,
+"t": 1797998002
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797353071,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797314460,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797529477,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "USD",
+"t": 1797562984,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797383520,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797248422,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797316753,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797490012,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797781633,
+"by": "p6"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797430620,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797328363,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797847158,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797735222,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797817290,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797690336,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797868657,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797591711,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797880395,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797330682,
+"by": "p5"
+}
+],
+"price": {
+"minor": 1650,
+"people": 3,
+"t": 1797868657
+}
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "USD",
+"t": 1797780688,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797834269,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797839365,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797360247,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797725971,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797595757,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "USD",
+"t": 1797255040,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797235360,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797837223,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797555550,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "USD",
+"t": 1797915906,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797906847,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797493912,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "USD",
+"t": 1797974153,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797697684,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797249054,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797412528,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797290987,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797533819,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797925933,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797384531,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797625255,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797684669,
+"by": "p5"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797459682,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797257576,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797702433,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797541750,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797569164,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797802412,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797405318,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797266064,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797427469,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797460699,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797570211,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797652689,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797343133,
+"by": "p1"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797685807,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797363691,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797548414,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797346832,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797464324,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797569938,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797746224,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797928469,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797572417,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797294768,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797285312,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797323430,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797977235,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797223966,
+"by": "p7"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797237064,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797745389,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797984885,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797725544,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797629095,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797563058,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797321715,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797463365,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797539136,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797466401,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797887840,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797851225,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797588263,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797372181,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797306214,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797284953,
+"by": "p2"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797815992,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797569904,
+"by": "p6"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797764289,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797845430,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797261969,
+"by": "p1"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797269291,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797799616,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797728738,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797764009,
+"by": "p4"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797950772,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797280532,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797675622,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "USD",
+"t": 1797310915,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797787403,
+"by": "p4"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797987059,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797435351,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797898343,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797808539,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797948912,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797271332,
+"by": "p7"
+}
+],
+"price": {
+"minor": 1650,
+"people": 3,
+"t": 1797987059
+}
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "USD",
+"t": 1797739822,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797800890,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797692038,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797479168,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797862462,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797824864,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797935533,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797853395,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797449690,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797785296,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797830487,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797460666,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797268200,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797615703,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797988093,
+"by": "p4"
+}
+],
+"price": {
+"minor": 1610,
+"people": 3,
+"t": 1797830487
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797378891,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797625686,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797322548,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797487260,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797639532,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797524667,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797801233,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797482631,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797639816,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797891426,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797797818,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797379598,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797240113,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797296632,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797597296,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797425549,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797251672,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797399535,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797738735,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797654904,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797238927,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797557420,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797389302,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797667317,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "USD",
+"t": 1797245134,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797523872,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797655903,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797763384,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797999184,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797903922,
+"by": "p6"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797738609,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797477650,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797590988,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797887518,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797411080,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797348154,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797856357,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797848424,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797754506,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797455146,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797400714,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797330587,
+"by": "p4"
+}
+],
+"price": {
+"minor": 1700,
+"people": 3,
+"t": 1797754506
+}
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797605819,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797873266,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797808345,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797364953,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797577610,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797581547,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797982002,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797268056,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797294457,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797729323,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797304339,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797343388,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797251137,
+"by": "p4"
+}
+],
+"price": {
+"minor": 1610,
+"people": 3,
+"t": 1797982002
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797802187,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797827315,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797943325,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797594037,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797729767,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797792724,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797560144,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797857573,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797279198,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797445208,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797857394,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797390403,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797514760,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797983211,
+"by": "p0"
+}
+],
+"price": {
+"minor": 1610,
+"people": 4,
+"t": 1797943325
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797571159,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797326314,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797224908,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797481374,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797629898,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797706485,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797667462,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797916239,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797803682,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797806628,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797332968,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797305118,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797561130,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797863076,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797472637,
+"by": "p6"
+}
+],
+"price": null
+},
+{
+"told": [],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797802198,
+"by": "p5"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "USD",
+"t": 1797902025,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797852297,
+"by": "p5"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797913952,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797286936,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797984815,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797253136,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797938658,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797254378,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797574076,
+"by": "p0"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797889131,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797797154,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797535007,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797618796,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797658619,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797414985,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797472907,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797781807,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "USD",
+"t": 1797400765,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797503106,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "USD",
+"t": 1797615661,
+"by": "p0"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797394437,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797762767,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797438391,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797659494,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "USD",
+"t": 1797751615,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797874149,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797739205,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797742236,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797266285,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797723419,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797827108,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797890714,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797441218,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797685460,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "USD",
+"t": 1797953916,
+"by": "p7"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797672448,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797486631,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797449979,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797292188,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797996288,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797584857,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797464469,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797305449,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797927282,
+"by": "p7"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797249425,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797458525,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797402612,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797798345,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797819915,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797347827,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797350266,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797697566,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797330488,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797363661,
+"by": "p0"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797381753,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797618278,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797814572,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797912130,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797422991,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797480578,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797470490,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797789545,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797693356,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797870440,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797427226,
+"by": "p5"
+}
+],
+"price": {
+"minor": 1605,
+"people": 4,
+"t": 1797814572
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797277006,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797843162,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797528275,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797692266,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797440519,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797680996,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797525073,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797332090,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797908398,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797384165,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797652558,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797384836,
+"by": "p3"
+}
+],
+"price": {
+"minor": 1610,
+"people": 3,
+"t": 1797908398
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797325326,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797848997,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797455465,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797451133,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797409977,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797272036,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797726762,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797650130,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797628321,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797315027,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797764137,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797826502,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797684124,
+"by": "p1"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797654940,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797631914,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797450134,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797956717,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797849531,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797784933,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797468021,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "USD",
+"t": 1797443577,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797674572,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797916590,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797644336,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797248932,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797826864,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797479961,
+"by": "p2"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797324288,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797567022,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797888222,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797870386,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797471435,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797532828,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797902349,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797926333,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "USD",
+"t": 1797881783,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797909247,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797284684,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797804302,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797644492,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797263581,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797982943,
+"by": "p1"
+}
+],
+"price": {
+"minor": 1605,
+"people": 3,
+"t": 1797982943
+}
+},
+{
+"told": [],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797845000,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797363334,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797483495,
+"by": "p6"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797912825,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797412250,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797955403,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797792371,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797470228,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797492377,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797248835,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797287289,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797933220,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797377595,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797240209,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "USD",
+"t": 1797573665,
+"by": "p1"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797499224,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797268513,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "USD",
+"t": 1797841145,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797822565,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "USD",
+"t": 1797576765,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797621782,
+"by": "p2"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797942103,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797777063,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797585997,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797824930,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797527508,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797686777,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797227901,
+"by": "p3"
+}
+],
+"price": {
+"minor": 1700,
+"people": 3,
+"t": 1797777063
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797815051,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797551727,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797547834,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797833412,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797680098,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "USD",
+"t": 1797617841,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797443885,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797239752,
+"by": "p4"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "KES",
+"t": 1797747860,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797436565,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797837191,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797739612,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797643240,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "KES",
+"t": 1797414285,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797930717,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797795891,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797483250,
+"by": "p2"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797670229,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797265485,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797910238,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "USD",
+"t": 1797859845,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797237711,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797281589,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797768197,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797524174,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797787301,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797422762,
+"by": "p3"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797911082,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797252612,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797788028,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "USD",
+"t": 1797683826,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797865523,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797704103,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797832410,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797476566,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797662308,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797767131,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797883719,
+"by": "p2"
+}
+],
+"price": {
+"minor": 1600,
+"people": 4,
+"t": 1797911082
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797793272,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797535333,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797342063,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797688689,
+"by": "p3"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797255412,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797581168,
+"by": "p1"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797495327,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797571261,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797838845,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797894301,
+"by": "p7"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797610637,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797822745,
+"by": "p1"
+}
+],
+"price": {
+"minor": 1650,
+"people": 3,
+"t": 1797838845
+}
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "KES",
+"t": 1797342281,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "USD",
+"t": 1797325766,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797587937,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797500474,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797761345,
+"by": "p3"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797959466,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 16,
+"currency": "KES",
+"t": 1797598682,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797806784,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797762729,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "KES",
+"t": 1797501167,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797336592,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797880454,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "KES",
+"t": 1797234790,
+"by": "p5"
+}
+],
+"price": null
+},
+{
+"told": [
+{
+"fuel": "diesel",
+"minor": 0,
+"currency": "USD",
+"t": 1797341425,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1610,
+"currency": "USD",
+"t": 1797923831,
+"by": "p0"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797554172,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "USD",
+"t": 1797416940,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "KES",
+"t": 1797915995,
+"by": "p4"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "USD",
+"t": 1797984111,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797878293,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "USD",
+"t": 1797618760,
+"by": "p4"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797478818,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1700,
+"currency": "USD",
+"t": 1797686381,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797642221,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797472934,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797624584,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 1700,
+"currency": "USD",
+"t": 1797245408,
+"by": "p6"
+}
+],
+"price": {
+"minor": 1610,
+"people": 3,
+"t": 1797878293
+}
+},
+{
+"told": [
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "KES",
+"t": 1797490353,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797574315,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 16,
+"currency": "USD",
+"t": 1797363960,
+"by": "p5"
+},
+{
+"fuel": "diesel",
+"minor": 1650,
+"currency": "KES",
+"t": 1797989031,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1605,
+"currency": "KES",
+"t": 1797695063,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1605,
+"currency": "KES",
+"t": 1797547863,
+"by": "p0"
+},
+{
+"fuel": "petrol",
+"minor": 0,
+"currency": "USD",
+"t": 1797691269,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797929400,
+"by": "p5"
+},
+{
+"fuel": "petrol",
+"minor": 1600,
+"currency": "KES",
+"t": 1797508883,
+"by": "p1"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797763109,
+"by": "p2"
+},
+{
+"fuel": "diesel",
+"minor": 1600,
+"currency": "KES",
+"t": 1797264839,
+"by": "p6"
+},
+{
+"fuel": "diesel",
+"minor": 160000,
+"currency": "USD",
+"t": 1797471450,
+"by": "p6"
+},
+{
+"fuel": "petrol",
+"minor": 1650,
+"currency": "KES",
+"t": 1797484885,
+"by": "p7"
+},
+{
+"fuel": "petrol",
+"minor": 1610,
+"currency": "KES",
+"t": 1797717145,
+"by": "p2"
+},
+{
+"fuel": "petrol",
+"minor": 160000,
+"currency": "KES",
+"t": 1797471055,
+"by": "p2"
+}
+],
+"price": {
+"minor": 1600,
+"people": 3,
+"t": 1797929400
+}
+}
+]
+}

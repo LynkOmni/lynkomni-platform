@@ -7,6 +7,7 @@ import { mpAreaM2 } from "./mapgeo.js";
 import type { LocPlace } from "./location.js";
 import type { MoAsk, MoThing } from "./mapopened.js";
 import type { MpPerson } from "./mappeople.js";
+import type { MfPrice } from "./mapfuel.js";
 import { keepValue, keptValue } from "./storage.js";
 
 export type McAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
@@ -72,6 +73,11 @@ export class MapCloudSide {
   }
   private keyOf(id: string): string { return [...this.gone].find(([, i]) => i === id)?.[0] ?? id; }
 }
+/** What a litre costs at filling stations, and telling it. */
+export const mcFuel = (call: McCall): { ask: (at: readonly LocPlace[], fuel: string, currency: string) => Promise<readonly (MfPrice | null)[]>; tell: (at: LocPlace, fuel: string, minor: number, currency: string) => Promise<boolean> } => ({
+  ask: async (at, fuel, currency) => ((await call("fuel_prices", { at, fuel, currency }))["prices"] as (MfPrice | null)[] | undefined) ?? [],
+  tell: async (at, fuel, minor, currency) => (await call("fuel_tell", { at, fuel, minor, currency })).ok,
+});
 /** What somebody shared with this person, and who shows them where they are: asked when they look, never kept here. The name beside a note or a place is the account's own; the cloud writes it. */
 export const mcShared = (call: McCall): { open: (code: string) => Promise<MoThing | null>; ask: (code: string, a: MoAsk) => Promise<MoThing | null>; people: () => Promise<readonly MpPerson[]> } => {
   const open = async (code: string): Promise<MoThing | null> => ((await call("open_any", { code }))["thing"] as MoThing | null | undefined) ?? null;

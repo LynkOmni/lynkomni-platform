@@ -2,6 +2,7 @@
 switched off (MAP, owner 24 December 2026). ts/test/johnny_map.test.ts proves the engine with figures worked by hand; this proves that
 each task can be done and is answered on the page. The town, the vehicles and the shops are samples. CI layout job."""
 from tests.waits import until
+import re
 import math, os, re, sys, time, unittest
 
 try:
@@ -1352,6 +1353,27 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.assertEqual(self.pg.evaluate("()=>document.querySelector('#screen [data-act=\"map:sign:car\"]').getAttribute('aria-pressed')"), "true")
         self.assertTrue(self.pg.evaluate("()=>document.querySelector('#screen .mp-puck path').getAttribute('d').startsWith('M18 8')"))
         self.shot("sign")
+
+    def test_the_price_of_a_litre_on_the_way(self):
+        self.state("route")
+        self.open_part("#mpAlong")
+        self.act("map:along:fuel", 900)
+        got = self.text("#mpAlong")
+        self.assertRegex(got, r"for one litre \(Petrol\)[\s\S]*Told by 4 people, the newest 2 h")
+        price = lambda: [float(x) for x in re.findall(r"KES\s?([\d.]+) for one litre", self.text("#mpAlong"))]
+        self.act("map:fp-cheap", 500)
+        self.assertEqual(price(), sorted(price()))
+        self.assertGreater(len(price()), 1)
+        self.shot("fuel")
+        first = self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:fp-open:a\"]').dataset.act")
+        self.act(first, 300)
+        self.act(self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:fp-send:\"]').dataset.act"), 300)
+        self.assertIn("Type the price of one litre.", self.text("#mpAlong"))
+        self.pg.fill("#mp-fuel-told", "161")
+        self.act(self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:fp-send:\"]').dataset.act"), 600)
+        self.assertRegex(self.text("#mpAlong"), r"Thank you[\s\S]*|Told by 5 people")
+        self.act(self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:fp-use:\"]').dataset.act"), 900)
+        self.assertRegex(self.text("#mpVehicle"), r"Fuel for this trip: .* about KES")
 
     def test_who_shares_with_me_my_choices_and_a_place_on_my_phone(self):
         self.state("explore")

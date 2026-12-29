@@ -3623,6 +3623,13 @@
      "lynkomni": "One list with how old each position is and when it ends; taking somebody off my map says nothing to them; usual choices are kept only when pressed and on the device; a place goes to the phone by a code to scan, without an account",
      "built": true,
      "where": "ts/src/mappeople.ts; ts/src/mapview.ts usual, voiceHtml; services/map_cloud.py shows_me"
+    },
+    {
+     "id": "fuel_prices",
+     "leader": "What fuel costs at the filling stations, and the cheapest on the way",
+     "lynkomni": "The middle price of at least three people of the last seven days, with how many and how old; beside it how much longer the station makes the trip; one press takes the price into the cost of the trip",
+     "built": true,
+     "where": "ts/src/mapfuel.ts; core/map_rules.py fuel_price; services/map_cloud.py fuel_tell"
     }
    ],
    "tasks_target": 20,
