@@ -1,0 +1,8 @@
+{
+  "name": "@lynkomni/cruxmail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CruxMail: the group's own private mail, made from the mail engine in mail/. Only what belongs to CruxMail stands here.",
+  "scripts": { "build": "node build.mjs", "test": "tsc -p . && node --test \"dist/cruxmail/test/*.test.js\"" }
+}
