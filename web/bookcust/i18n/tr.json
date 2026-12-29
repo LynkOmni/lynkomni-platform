@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Bir şey ekle",
   "bc_a_alone": "Bir bölümü iptal ederseniz diğerleri kalır.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Bir durakta rampa veya yardım edecek kimse yok. Lütfen önce şirkete sorun.",
   "bc_l_help_ok": "Yardım iki durakta da ayrıldı.",
   "bc_l_left": "Bugün daha küçük bir araç çalışıyor ve sizin için yer yok. Size hangisi uyar?",
+  "bc_l_less": "Yolculukla birlikte ayırttığınız yatak veya akşam yemeği yok. Ücreti size iade edilir. Biletiniz ayrılmış olarak kalır.",
   "bc_l_metres": "Uzunluk (metre)",
   "bc_l_moved": "İlk seferiniz yapılmıyor. Ek ücret olmadan bu seferde yeriniz var.",
   "bc_l_next": "{time} seferini seç",

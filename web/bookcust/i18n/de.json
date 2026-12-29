@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "An einem Halt fehlt eine Rampe oder eine helfende Person. Bitte fragen Sie zuerst das Unternehmen.",
   "bc_l_help_ok": "Hilfe ist an beiden Halten gebucht.",
   "bc_l_left": "Heute fährt ein kleineres Fahrzeug ohne Platz für Sie. Was passt Ihnen?",
+  "bc_l_less": "Das Bett oder das Abendessen, das Sie mit der Fahrt gebucht haben, gibt es nicht. Sie bekommen den Preis dafür zurück. Ihr Ticket bleibt gebucht.",
   "bc_l_metres": "Länge in Metern",
   "bc_l_moved": "Ihre erste Fahrt findet nicht statt. Sie haben hier einen Platz, ohne Mehrkosten.",
   "bc_l_next": "Die Fahrt am {time} nehmen",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Engeza okuthile",
   "bc_a_alone": "Uma ukhansela ingxenye eyodwa, ezinye ziyasala.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Esiteshini esisodwa alikho irempu noma umuntu wokusiza. Sicela ubuze inkampani kuqala.",
   "bc_l_help_ok": "Usizo lubhukhiwe kuzo zombili iziteshi.",
   "bc_l_left": "Namuhla kuhamba imoto encane futhi ayinasihlalo sakho. Yini ekufanelayo?",
+  "bc_l_less": "Umbhede noma isidlo sakusihlwa osibhukhe nohambo asitholakali. Imali yakho ibuyiselwa kuwe. Ithikithi lakho lisabhukiwe.",
   "bc_l_metres": "Ubude ngamamitha",
   "bc_l_moved": "Uhambo lwakho lokuqala aluhambi. Unesihlalo kulolu, ngaphandle kwezindleko ezengeziwe.",
   "bc_l_next": "Thatha uhambo luka-{time}",

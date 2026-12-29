@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "E leai se ala faʻasifo po o se tagata fesoasoani i se tasi nofoaga. Faʻamolemole fesili muamua i le kamupani.",
   "bc_l_help_ok": "Ua faʻapolopolo le fesoasoani i nofoaga uma e lua.",
   "bc_l_left": "O loʻo alu se taʻavale laʻititi i le asō ma e leai sou nofoa ai. O le ā e fetaui mo oe?",
+  "bc_l_less": "O le moega po o le taumafataga na e taofia ma lau malaga ua leai. E toe faʻafoʻi atu ia te ʻoe lona tau. O loʻo taofia pea lau pepa malaga.",
   "bc_l_metres": "Umi i mita",
   "bc_l_moved": "E lē alu lau malaga muamua. E iai lou nofoa i lenei malaga, e leai se totogi faʻaopoopo.",
   "bc_l_next": "Ave le malaga i le {time}",

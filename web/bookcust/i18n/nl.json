@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Iets toevoegen",
   "bc_a_alone": "Als u een deel annuleert, blijven de andere.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Bij één halte is geen oprijplaat of niemand om te helpen. Vraag het eerst aan het bedrijf.",
   "bc_l_help_ok": "Hulp is bij beide haltes geboekt.",
   "bc_l_left": "Vandaag rijdt een kleiner voertuig zonder plaats voor u. Wat past u?",
+  "bc_l_less": "Het bed of avondeten dat u bij uw reis boekte, is er niet. U krijgt de prijs ervan terug. Uw ticket blijft geboekt.",
   "bc_l_metres": "Lengte in meters",
   "bc_l_moved": "Uw eerste rit gaat niet door. U hebt een plaats in deze rit, zonder extra kosten.",
   "bc_l_next": "De rit van {time} nemen",

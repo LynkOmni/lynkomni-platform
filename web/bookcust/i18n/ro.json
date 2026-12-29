@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Într-o stație nu există rampă sau cine să ajute. Întreabă mai întâi compania.",
   "bc_l_help_ok": "Ajutorul este rezervat în ambele stații.",
   "bc_l_left": "Astăzi circulă un vehicul mai mic și nu are loc pentru dumneavoastră. Ce vă convine?",
+  "bc_l_less": "Patul sau cina rezervată cu călătoria nu este disponibilă. Prețul vi se returnează. Biletul dumneavoastră rămâne rezervat.",
   "bc_l_metres": "Lungime în metri",
   "bc_l_moved": "Prima dumneavoastră cursă nu are loc. Aveți un loc în aceasta, fără cost în plus.",
   "bc_l_next": "Iau cursa din {time}",

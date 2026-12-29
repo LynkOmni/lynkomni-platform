@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Tambah sesuatu",
   "bc_a_alone": "Jika satu bahagian dibatalkan, yang lain kekal.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Di satu hentian tiada tanjakan atau petugas. Sila tanya syarikat dahulu.",
   "bc_l_help_ok": "Bantuan telah ditempah di kedua-dua hentian.",
   "bc_l_left": "Hari ini kenderaan yang lebih kecil berjalan dan tiada tempat duduk untuk anda. Yang mana sesuai untuk anda?",
+  "bc_l_less": "Katil atau makan malam yang anda tempah bersama perjalanan tidak tersedia. Harganya dikembalikan kepada anda. Tiket anda kekal ditempah.",
   "bc_l_metres": "Panjang dalam meter",
   "bc_l_moved": "Perjalanan pertama anda tidak berjalan. Anda ada tempat duduk dalam perjalanan ini, tanpa kos tambahan.",
   "bc_l_next": "Ambil perjalanan {time}",

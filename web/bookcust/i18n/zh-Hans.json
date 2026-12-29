@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "添加其他",
   "bc_a_alone": "取消其中一项，其他的仍然保留。",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "有一端没有坡道或人员协助。请先询问公司。",
   "bc_l_help_ok": "两端车站都已预约协助。",
   "bc_l_left": "今天开的是较小的车，没有您的座位。您想怎么安排？",
+  "bc_l_less": "您随行程预订的床位或晚餐现在没有了。费用会退还给您。您的车票仍然保留。",
   "bc_l_metres": "长度（米）",
   "bc_l_moved": "您的第一个班次不开。您在这一班有座位，无需加钱。",
   "bc_l_next": "乘坐 {time} 的班次",

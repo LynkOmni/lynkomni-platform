@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Añadir algo",
   "bc_a_alone": "Si cancela una parte, las demás se quedan.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "En una parada no hay rampa o nadie que ayude. Pregunte primero a la empresa.",
   "bc_l_help_ok": "La ayuda está reservada en ambas paradas.",
   "bc_l_left": "Hoy circula un vehículo más pequeño y no hay asiento para usted. ¿Qué le conviene?",
+  "bc_l_less": "La cama o la cena que reservó con su viaje no está disponible. Se le devuelve su precio. Su billete sigue reservado.",
   "bc_l_metres": "Longitud en metros",
   "bc_l_moved": "Su primer viaje no sale. Tiene un asiento en este, sin coste adicional.",
   "bc_l_next": "Tomar el viaje del {time}",

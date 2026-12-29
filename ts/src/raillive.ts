@@ -2,7 +2,8 @@
  *  companies on one trip, connections, sleepers, passes, platforms, delay money, help at both ends, bicycles, a new timetable, replacement buses, groups,
  *  a supplier that answers late or wrong, and moving in. On ts/src/linelive.ts. Money is whole minor units; people are only references. */
 import { bkDate, bkDay, bkMinute, bkShare } from "./booklive.js";
-import type { LiveLine, LnPerson, LnRes, LnTicket } from "./linelive.js";
+import { LiveLine } from "./linelive.js";
+import type { LnPerson, LnRes, LnTicket } from "./linelive.js";
 import { LINES } from "./lines.generated.js";
 
 const RLX = LINES.rail, rlNo = (why: string): LnRes => ({ ok: false, why }), rlWhole = (n: number, least = 0): boolean => Number.isSafeInteger(n) && n >= least;
@@ -65,7 +66,7 @@ export class LiveRail {
   // ---- a sleeper
   /** Families have a cabin of their own, women who ask for it only women beside them, a party is never split, and the fewest cabins are used. */
   static cabins(parties: readonly RlSleeper[], cabins: number, beds: number = RLX.cabin_beds): { ok: boolean; cabins: { kind: RlSleeper["kind"]; who: string[]; n: number }[]; without: string[]; empty: number } {
-    const out: { kind: RlSleeper["kind"]; who: string[]; n: number }[] = [], without: string[] = []; for (const kind of ["family", "women", "any"] as const) for (const p of parties.filter((x) => x.kind === kind).sort((a, b) => b.n - a.n)) { if (p.n > beds) { without.push(p.ref); continue; } const c = kind === "family" ? undefined : out.filter((x) => x.kind === kind && x.n + p.n <= beds).sort((a, b) => b.n - a.n)[0]; if (c) { c.who.push(p.ref); c.n += p.n; } else if (out.length < cabins) out.push({ kind, who: [p.ref], n: p.n }); else without.push(p.ref); } return { ok: !without.length, cabins: out, without, empty: out.reduce((n, c) => n + beds - c.n, 0) };
+    return LiveLine.cabins(parties, cabins, beds);
   }
 
   // ---- passes, cards and people who travel every day

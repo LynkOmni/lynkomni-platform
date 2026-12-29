@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Một điểm dừng không có đường dốc hoặc người giúp. Vui lòng hỏi hãng trước.",
   "bc_l_help_ok": "Hỗ trợ đã được đặt ở cả hai điểm dừng.",
   "bc_l_left": "Hôm nay chạy phương tiện nhỏ hơn và không còn ghế cho bạn. Cách nào hợp với bạn?",
+  "bc_l_less": "Giường hoặc bữa tối đặt cùng chuyến đi hiện không có. Bạn được hoàn lại khoản tiền đó. Vé của bạn vẫn được giữ.",
   "bc_l_metres": "Chiều dài tính bằng mét",
   "bc_l_moved": "Chuyến đầu của bạn không chạy. Bạn có chỗ trên chuyến này, không tốn thêm tiền.",
   "bc_l_next": "Chọn chuyến {time}",

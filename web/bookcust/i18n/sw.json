@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Ongeza kitu",
   "bc_a_alone": "Ukighairi sehemu moja, nyingine zinabaki.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Kituo kimoja hakina njia ya mteremko au mtu wa kusaidia. Tafadhali uliza kampuni kwanza.",
   "bc_l_help_ok": "Msaada umewekwa kwenye vituo vyote viwili.",
   "bc_l_left": "Leo linasafiri gari dogo zaidi na halina kiti chako. Nini kinakufaa?",
+  "bc_l_less": "Kitanda au chakula cha jioni ulichohifadhi pamoja na safari hakipatikani. Utarudishiwa bei yake. Tiketi yako bado imehifadhiwa.",
   "bc_l_metres": "Urefu kwa mita",
   "bc_l_moved": "Safari yako ya kwanza haiendi. Una kiti katika hii, bila gharama ya ziada.",
   "bc_l_next": "Chagua safari ya {time}",

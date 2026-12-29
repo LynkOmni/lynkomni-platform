@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Dodaj nešto",
   "bc_a_alone": "Ako otkažete jedan dio, ostali ostaju.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Na jednoj stanici nema rampe ili nikoga za pomoć. Prvo pitajte tvrtku.",
   "bc_l_help_ok": "Pomoć je rezervirana na obje stanice.",
   "bc_l_left": "Danas vozi manje vozilo i nema mjesta za vas. Što vam odgovara?",
+  "bc_l_less": "Kreveta ili večere koje ste rezervirali uz vožnju nema. Cijena vam se vraća. Vaša karta ostaje rezervirana.",
   "bc_l_metres": "Duljina u metrima",
   "bc_l_moved": "Vaša prva vožnja se ne održava. Imate mjesto na ovoj, bez dodatnog troška.",
   "bc_l_next": "Uzmite vožnju u {time}",

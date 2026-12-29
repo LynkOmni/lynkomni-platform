@@ -27,6 +27,7 @@ def day(seed, zone, rules):
     act("add_route", {"name": "x", "company": "Volta", "currency": "RWF", "stops": stops(names[:1]), "rules": rules, "fares": [], "papers": None}, "o"); act("add_route", {"name": "x", "company": "Volta", "currency": "RWF", "stops": stops(names), "rules": rules, "fares": [{"from": 0, "upto": [0, 9, 8, 10]}], "papers": None}, "o")
     v = [act("add_vehicle", {"name": n, "owner": "Ada", "seats": [seat(i) for i in range(k) if lift or i], "lift": lift, "hold_kg": 90}, "m")["id"] for n, k, lift in (("Big", 9, True), ("Small", 6, True), ("NoLift", 8, False))]
     act("set_deck", v[0], 2000, 40000, "m"); act("set_deck", v[1], 900, 9000, "m"); act("set_deck", v[2], 1500, 35000, "c"); act("set_deck", v[2], 700, 35000, "m"); [act("set_cars", y, {"car": 150}, "m") for y in r[2:]]; act("set_cars", r[0], {"car": 200, "truck": 350, "motorbike": 700}, "m"); act("set_cars", r[1], {"car": 150}, "m"); act("set_cars", r[1], {"bus": 150}, "m")
+    act("set_cabins", v[0], 2, "m"); act("set_cabins", v[1], 1, "m"); act("set_cabins", v[2], 2, "d"); [act("set_night", y, 900, 400, "m") for y in r[:2]]
     trips = [x["id"] for x in (act("add_trip", {"route": rnd.choice(r), "vehicle": v[i % 3], "driver": rnd.choice(["Eric", "Jean"]), "date": "2026-12-08", "minute": 11 * 60 + i * 37}, "o") for i in range(18)) if x["ok"]]
     orders, tickets, bags, passes, keys, codes = [], [], [], [], 0, {}
     def seen(x):
@@ -39,8 +40,8 @@ def day(seed, zone, rules):
         got = []
         for i, (tr, cm) in enumerate([(nx["id"], 480), (nx["id"], 500), (n2["id"], 600)]):
             h = act("hold", tr, 0, 1, [{"who": f"z{i}", "age": 40, "nation": "RW"}], f"z{i}", f"z{i}", "front_desk", None, "")
-            if h["ok"]: k = e.order(h["id"])["tickets"][0]; act("put_car", k, "car", cm, "d"); seen(act("agree", h["id"], "d")); got.append(k)
-        act("measure", got[0], 610, "c"); act("measure", got[0], 480, "c"); act("refit", v[1], [seat(i) for i in range(6)], True, "Same", "m"); act("swap", nx["id"], v[2], "d", 0)
+            if h["ok"]: k = e.order(h["id"])["tickets"][0]; act("put_car", k, "car", cm, "d"); act("put_bed", h["id"], "family", "d"); act("put_meal", h["id"], "d"); seen(act("agree", h["id"], "d")); got.append(k)
+        act("measure", got[0], 610, "c"); act("measure", got[0], 480, "c"); act("refit", v[1], [seat(i) for i in range(6)], True, "Same", "m"); act("swap", nx["id"], v[2], "d", 0) if seed % 2 else None
         off = act("cancel_trip", nx["id"], "m")
         if off["ok"]: act("rescue", off["people"], [], w["t"] + 40 * H, "d")
     for n in range(220):
@@ -58,6 +59,8 @@ def day(seed, zone, rules):
             keys += 1; h = act("hold", trip, a, z, people, f"cu{rnd.randrange(40)}", f"k{keys if rnd.random() < .95 else 1}", rnd.choice(["lynkbooking", "front_desk"]), None, rnd.choice(["", "", "TEN"]))
             if h["ok"]:
                 orders.append(h["id"])
+                if rnd.random() < .5: act("put_bed", h["id"], rnd.choice(["family", "women", "any", "any"]), rnd.choice(["c", "c", "c", "x"]))
+                if rnd.random() < .2: act("put_meal", h["id"], "c")
                 if rnd.random() < .8: kind = rnd.choice(["car", "car", "car", "truck", "motorbike"]); act("put_car", e.order(h["id"])["tickets"][0], kind, 100 if kind == "motorbike" else rnd.choice([430, 480, 700, 700, 50]), rnd.choice(["c", "c", "c", "c", "x"]))
                 if rnd.random() < .8: seen(act("paid", h["id"], rnd.choice([h["total"], h["total"], max(1, h["total"] - 100)]) or 1, f"r{n}"))
                 elif rnd.random() < .5: seen(act("agree", h["id"], rnd.choice(["d", "c"])))
@@ -81,6 +84,7 @@ def day(seed, zone, rules):
         elif k < .86: x = act("sell_pass", f"cu{n}", 2, 3000, "d"); passes.append(x["id"])
         elif k < .91 and passes: act(rnd.choice(["use_pass", "use_pass", "use_pass", "pass_back"]), rnd.choice(passes), rnd.choice(trips), rnd.choice(["a", "b"]))
         elif k < .911 and rnd.random() < .05: act("set_deck", rnd.choice(v), rnd.choice([0, 600, 3000]), 60000, "m")
+        elif k < .913: act(*rnd.choice([("no_meal", trip, "d"), ("set_cabins", rnd.choice(v), rnd.choice([0, 1, 3]), "m"), ("put_meal", rnd.choice(orders) if orders else "or0", "c")]))
         elif k < .915: act("platform", trip, rnd.randrange(last), rnd.choice(["1", "2", "3a"]), "c")
         elif k < .92: act("set_help", rnd.choice(names), "2026-12-08", rnd.choice([0, 1, 3]), rnd.random() < .8, "c"); act("help_for", tk)
         elif k < .925: act("delay", trip, rnd.choice([30, 60, 130]), "d")
@@ -94,7 +98,7 @@ def day(seed, zone, rules):
         elif k < .99: act("set_fares", r[0], w["t"] + 60, [0, 1100, 2600, 6100], "m"); act("refit", rnd.choice(v), [seat(i) for i in range(rnd.choice([5, 9]))], True, "New seats", "m")
         else:
             keys += 1; act("join_sales", [{"key": f"off{keys}-{j}", "trip": trip, "from": 0, "to": last, "people": [{"who": f"q{j}", "age": 30, "seat": "6", "nation": "RW"}], "customer": f"q{j}", "t": w["t"] - 60 + j, "amount": 6000} for j in range(2)])
-    end = lambda: json.loads(json.dumps({"tickets": [[t["id"], t["trip"], t["from"], t["to"], t["seat"], t["price"], t["state"], t["moved"], t["fee"], (t.get("car") or {}).get("cm")] for t in e.s["tickets"].values()], "orders": [[o["id"], o["state"], o["total"], o["owed_back"], o["extra"]] for o in e.s["orders"].values()], "bags": [[b["id"], b["ticket"], b["price"], len(b["steps"])] for b in e.s["bags"].values()]}))
+    end = lambda: json.loads(json.dumps({"tickets": [[t["id"], t["trip"], t["from"], t["to"], t["seat"], t["price"], t["state"], t["moved"], t["fee"], (t.get("car") or {}).get("cm"), (t.get("bed") or {}).get("kind"), bool(t.get("meal"))] for t in e.s["tickets"].values()], "orders": [[o["id"], o["state"], o["total"], o["owed_back"], o["extra"]] for o in e.s["orders"].values()], "bags": [[b["id"], b["ticket"], b["price"], len(b["steps"])] for b in e.s["bags"].values()]}))
     was = end(); again = Lines(PEOPLE, lambda: w["t"], code, lambda c: "#" + c, json.loads(json.dumps(e.s))); assert {k: {x: [y["id"] for y in l] for x, l in v.items() if l} for k, v in again.on.items() if any(v.values())} == {k: {x: sorted((y["id"] for y in l), key=lambda i: int(i[2:])) for x, l in v.items() if l} for k, v in e.on.items() if any(v.values())}, "a restart seats everybody as they were"
     return {"zone": zone, "steps": steps, "end": was}
 

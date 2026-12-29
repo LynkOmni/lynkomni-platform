@@ -146,6 +146,27 @@ class OnDeck(Base):
         self.paid_car(); self.assertEqual(self.raw("max", "set_deck", [self.big, 400, 20000])["why"], "lose"); self.assertEqual(self.raw("dee", "set_cars", [self.route, {"car": 1}])["why"], "not_allowed")
 
 
+class NightTrain(Base):
+    """One cabin with 4 beds. A bed costs 4,000 and a dinner 1,500 for each person; the seat is 5,000."""
+    def setUp(self): super().setUp(); self.act("max", "add_vehicle", [{"name": "Train", "owner": "Ada", "seats": [{"no": str(i + 1), "kind": "normal", "add": 0} for i in range(12)], "lift": False, "hold_kg": 99}]); self.big = list(self.e().s["vehicles"])[-1]; self.act("max", "set_cabins", [self.big, 1]); self.act("max", "set_night", [self.route, 4000, 1500]); self.n1, self.n2 = self.trip(20 * 60), self.trip(23 * 60)
+    def bed(self, who="cu1", kind="any", n=1, **x): return self.hold(who, trip=x.pop("trip", self.n1), n=n, bed=kind, **x)
+    def slept(self, who="cu1", **x): h = self.bed(who, **x); self.assertTrue(h["ok"], h); self.s.paid(h["order"], h["total"], f"pb_{h['order'][-6:]}", self.t); return h["order"]
+
+    def test_a_party_is_never_split_and_women_have_women_beside_them(self):
+        self.assertEqual(self.bed(n=3)["total"], 27000, "three seats and three beds"); self.assertEqual(self.bed("cu2", n=2)["why"], "beds"); self.assertEqual(self.bed("cu2", kind="women")["why"], "beds", "the only cabin is with anyone"); self.assertEqual(self.mine("cu2"), []); self.assertTrue(self.bed("cu2")["ok"], "the fourth bed")
+        l = self.ok("cu3", "look")["beds"][self.n1]; self.assertEqual(sorted(x["n"] for x in l), [1, 3]); self.assertNotIn("or", json.dumps(l)); self.assertEqual(self.bed("cu4", kind="sofa")["why"], "not_taken")
+
+    def test_dinner_later_and_a_train_without_a_kitchen(self):
+        o = self.slept(n=2); self.assertEqual(self.ok("cu1", "meal", order=o)["price"], 3000); self.assertEqual(self.do("cu1", "meal", order=o)["why"], "state"); self.assertEqual(self.do("cu2", "meal", order=o)["why"], "none"); self.s.paid(o, 3000, "pm_1", self.t); self.sent.clear()
+        self.act("dee", "no_meal", [self.n1]); x = self.mine()[0]; self.assertEqual(x["owed_back"], 3000); self.assertEqual({d["kind"] for d in x["told"].values()}, {"less"}); self.assertEqual(self.sent, [("booking_trip_changed", "cu1")], "told once, not once for each person"); self.assertEqual(self.do("cu1", "say", order=o, yes=True)["why"], "full", "nothing to choose")
+
+    def test_another_train_without_cabins_gives_the_beds_back(self):
+        o = self.slept(n=2); self.act("max", "add_vehicle", [{"name": "Day", "owner": "Ada", "seats": [{"no": str(i + 1), "kind": "normal", "add": 0} for i in range(12)], "lift": False, "hold_kg": 99}]); self.act("max", "swap", [self.n1, list(self.e().s["vehicles"])[-1], 0]); x = self.mine()[0]; self.assertEqual((x["owed_back"], [t["state"] for t in x["tickets"]]), (8000, ["live", "live"])); self.assertEqual(self.raw("max", "set_cabins", [self.big, 0])["ok"], True)
+
+    def test_a_bed_goes_along_to_another_night(self):
+        o = self.slept(); self.act("max", "cancel_trip", [self.n1]); k = self.mine()[0]["tickets"][0]["id"]; self.act("max", "rescue", [[k], [], self.t + D]); x = next(t for t in self.mine()[0]["tickets"] if t["state"] == "live"); self.assertEqual((x["trip"], x["bed"]["kind"]), (self.n2, "any")); self.assertEqual(self.mine()[0]["owed_back"], 0); self.assertEqual(self.raw("max", "set_cabins", [self.big, 0])["why"], "lose")
+
+
 class Passes(Base):
     """10 trips for the price of 8: Kigali to Huye is 5,000, so a pass is 40,000 and one trip on it is worth 4,000."""
     def setUp(self): super().setUp(); self.act("max", "set_pass", [self.route, 10, 8])

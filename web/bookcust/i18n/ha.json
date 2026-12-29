@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Ƙara wani abu",
   "bc_a_alone": "Idan ka soke ɓangare ɗaya, sauran suna nan.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "A tasha ɗaya babu gangare ko mai taimako. Da fatan ka fara tambayar kamfanin.",
   "bc_l_help_ok": "An ajiye taimako a tashoshin biyu.",
   "bc_l_left": "Yau ƙaramin abin hawa ne yake tafiya, kuma babu kujerarka a ciki. Me ya fi dace maka?",
+  "bc_l_less": "Gado ko abincin dare da ka yi ajiya tare da tafiyarka babu shi. Za a mayar maka da kuɗinsa. Tikitinka yana nan a ajiye.",
   "bc_l_metres": "Tsawo da mita",
   "bc_l_moved": "Tafiyarka ta farko ba za ta yiwu ba. Kana da kujera a wannan, ba tare da ƙarin kuɗi ba.",
   "bc_l_next": "Ɗauki tafiyar {time}",

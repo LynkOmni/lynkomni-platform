@@ -11831,5 +11831,15 @@
  "ln_add_car": "Add a vehicle",
  "ln_deck_used": "Deck used: {n} of {most} m. Weight: {k} of {w} t.",
  "ln_why_lose": "Somebody on a coming trip would lose their place.",
- "ln_car_behind": "No room on this ship for the vehicles of: {list}. Their price goes back."
+ "ln_car_behind": "No room on this ship for the vehicles of: {list}. Their price goes back.",
+ "ln_night": "Beds and dinner",
+ "ln_cabins": "Cabins",
+ "ln_night_rule": "A cabin has {n} beds. The prices are for each person. With 0 there are none.",
+ "ln_cabins_used": "Cabins used: {n} of {most}. Dinners: {k}",
+ "ln_no_dinner": "There is no dinner today",
+ "ln_bed_behind": "No beds on this train for: {list}. Their price goes back.",
+ "ln_bed": "Bed in a cabin",
+ "ln_bed_any": "With anyone",
+ "ln_bed_family": "A cabin for the family",
+ "ln_bed_women": "With women only"
 }

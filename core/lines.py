@@ -10,6 +10,7 @@ from core.bookings import SAFE, at, date_of, no, share, weekday
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = json.load(open(os.path.join(ROOT, "catalog", "lines.v1.json"), encoding="utf-8"))
 RULES = json.load(open(os.path.join(ROOT, "catalog", "bookings.v1.json"), encoding="utf-8"))
+ADDS = ("car", "bed", "meal")                                                      # what comes with a ticket, goes along with it and is paid back with it
 KINDS = ("routes", "vehicles", "trips", "tickets", "orders", "passes", "bags", "contracts", "costs", "asked")
 
 RAIL = ("platforms", "staff", "ramps", "helps", "claims")                       # small notes of a company, kept together
@@ -269,7 +270,7 @@ class Lines:
         if not t or t["state"] != "live" or o["state"] != "confirmed": return no("state")
         if (not s.may(who, "desk")) if by == "operator" else who not in (o["customer"], t["who"]): return no("not_allowed")
         if by == "customer" and s.now() >= s.at(t["trip"], t["from"], True): return no("past")
-        free = by == "operator" or (o["free_until"] is not None and s.now() <= o["free_until"]); t["fee"] = 0 if free else share(t["price"], o["late_bp"]) + (share(t["car"]["price"], o["late_bp"]) if t.get("car") else 0); s._car_off(t); s._rise(t); t["state"] = "cancelled"; s._stop(t)
+        free = by == "operator" or (o["free_until"] is not None and s.now() <= o["free_until"]); t["fee"] = 0 if free else share(t["price"], o["late_bp"]) + sum(share(t[k]["price"], o["late_bp"]) for k in ADDS if t.get(k)); [s._off(t, k) for k in ADDS]; s._rise(t); t["state"] = "cancelled"; s._stop(t)
         if free and o.get("pass"): s.pass_back(o["pass"], t["trip"], t["who"])                       # the trip is on the pass again
         for b in [b for b in s.s["bags"].values() if b["ticket"] == ticket and not b["steps"]]: del s.s["bags"][b["id"]]; o["extra"] -= b["price"]; s._t("bags", b["id"])
         return {"ok": True, "fee": t["fee"], "owed_back": s.settle(o)}
@@ -296,7 +297,7 @@ class Lines:
         if (k := s.order(t["order"]).get("pass")):
             for u in s.s["passes"][k]["uses"]:
                 if u["trip"] == t["trip"] and u["who"] == t["who"]: u["trip"] = to["trip"]; s._t("passes", k)
-        s._add(n); s.order(t["order"])["tickets"].append(i); s._t("orders", t["order"]); off = s._no_room(n); return {"ok": True, "id": i, "code": s.new_code(n), **({"car_off": True} if off else {})}
+        s._add(n); s.order(t["order"])["tickets"].append(i); s._t("orders", t["order"]); off = s._no_room(n); return {"ok": True, "id": i, "code": s.new_code(n), **off}
     def on_top(s, ticket): t = s.ticket(ticket); return share(t.get("worth") or t["price"], s.route(s.trip(t["trip"]))["rules"]["moved_bp"])
 
     # ---- another vehicle
@@ -328,7 +329,17 @@ class Lines:
         for x in cars: x["car"] = None                                            # onto the other ship one by one: who booked first keeps the place
         for x in sorted(cars, key=lambda x: (s.order(x["order"])["made"], _num(x["id"]))):
             x["car"] = had[x["id"]]; s._t("tickets", x["id"])
-            if s._no_room(x): off.append(x["id"])
+            if s.car_why(trip, x["from"], x["to"], x["car"]["kind"], x["car"]["cm"], x["id"]): s._off(x, "car"); off.append(x["id"])
+        slept, less = {}, []
+        for x in every:
+            if x.get("bed") and x["id"] in kept: slept.setdefault(x["order"], []).append(x)
+        had = {i: l[0]["bed"] for i, l in slept.items()}
+        for l in slept.values():
+            for x in l: x["bed"] = None
+        for i in sorted(slept, key=lambda i: (s.order(i)["made"], _num(i))):          # a party keeps its cabin together, or everybody gets the price back
+            for x in slept[i]: x["bed"] = dict(had[i]); s._t("tickets", x["id"])
+            if not s.beds_fit(trip):
+                for x in slept[i]: s._off(x, "bed"); less.append(x["id"])
         waits = {}
         for x in s.by_trip.get(trip, []):
             if x["to"] > start and s.order(x["order"])["state"] == "held": waits.setdefault(x["order"], []).append(x)
@@ -339,8 +350,8 @@ class Lines:
                 a = max(start, x["from"]); same = next((y for y in v["seats"] if y["no"] == x["seat"] and s.seat_no(t, y, x) is None and s.seat_free(trip, y["no"], a, x["to"])), None); seat = same or next(iter(s.free(trip, a, x["to"], x)), None)
                 if not seat: fits = False; break
                 x["seat"] = seat["no"]; s._sit(x); s._t("tickets", x["id"])
-            if not fits or any(x.get("car") and s.car_why(trip, x["from"], x["to"], x["car"]["kind"], x["car"]["cm"], x["id"]) for x in l): s.let_go(i)
-        return {"ok": True, **({"cars": off} if off else {}), "kept": kept, "left": [{"ticket": x["id"], "next": next((n["trip"] for n in s.next(x, s.due_at(x), True, sum(1 for y in out if y["order"] == x["order"]))), None), "on_top": s.on_top(x["id"])} for x in out]}
+            if not fits or any(x.get("car") and s.car_why(trip, x["from"], x["to"], x["car"]["kind"], x["car"]["cm"], x["id"]) for x in l) or (any(x.get("bed") for x in l) and not s.beds_fit(trip)): s.let_go(i)
+        return {"ok": True, **({"cars": off} if off else {}), **({"less": less} if less else {}), "kept": kept, "left": [{"ticket": x["id"], "next": next((n["trip"] for n in s.next(x, s.due_at(x), True, sum(1 for y in out if y["order"] == x["order"]))), None), "on_top": s.on_top(x["id"])} for x in out]}
     def left_out(s, ticket, how, by):
         t = s.ticket(ticket)
         if not t or any(x is t for x in s._seated(t["trip"], t["seat"] or "")): return no("state")
@@ -375,7 +386,7 @@ class Lines:
             if not seat: s._sit(t); return no("full")
         t["seat"], t["from"], t["to"] = seat, a, z
         if now < was: t["price"] = t["price"] * now // was
-        s._sit(t); off = s._no_room(t); return {"ok": True, "id": ticket, "owed_back": s.settle(o), **({"car_off": True} if off else {})}
+        s._sit(t); off = s._no_room(t); return {"ok": True, "id": ticket, "owed_back": s.settle(o), **off}
     def cancel_trip(s, trip, by):
         t = s.trip(trip)
         if not s.may(by, "decide"): return no("not_allowed")
@@ -388,7 +399,7 @@ class Lines:
         for l in sorted(by_order.values(), key=lambda l: (0 if any(y["id"] in must for y in l) else 1, s.order(l[0]["order"])["made"])):
             n = next((x for x in s.next(l[0], s.due_at(l[0]), True, sum(1 for x in l if x["seat"])) if x["at"] <= until), None)
             if not n: waiting += [x["id"] for x in l]; continue
-            for x in l: r = s.move_to(x["id"], n, by); placed.append({"ticket": x["id"], "to": n["trip"], "code": r["code"], **({"car_off": True} if r.get("car_off") else {})})
+            for x in l: r = s.move_to(x["id"], n, by); placed.append({"ticket": x["id"], "to": n["trip"], "code": r["code"], **{k: True for k in ("car_off", "less") if r.get(k)}})
         return {"ok": True, "placed": placed, "waiting": waiting}
 
     # ---- connections
@@ -460,7 +471,8 @@ class Lines:
         if not r: return no("no_route")
         if set(prices) - set(L["boat"]["deck"]) or not all(whole(n, 1) for n in prices.values()): return no("not_whole")
         r["rules"] = {**r["rules"], "cars": dict(prices) or None}; s._t("routes", route); return {"ok": True}
-    def _on_deck(s, t): return bool(t.get("car")) and s._live(t) and (not t["seat"] or any(x is t for x in s._seated(t["trip"], t["seat"])))
+    def _on_deck(s, t): return bool(t.get("car")) and s._live(t) and s._here(t)
+    def _here(s, t): return not t["seat"] or any(x is t for x in s._seated(t["trip"], t["seat"]))
     def deck(s, trip, a, z, but=None):
         """The most deck and weight that vehicles take on any part of the way between two stops."""
         l = [t for t in s.by_trip.get(trip, []) if t["id"] != but and s._on_deck(t) and s.order(t["order"])["state"] != "released"]; at_ = lambda k: max([0] + [sum(t["car"][k] for t in l if t["from"] <= i < t["to"]) for i in range(a, z)])
@@ -491,14 +503,82 @@ class Lines:
         why = s.car_why(t["trip"], t["from"], t["to"], t["car"]["kind"], cm, ticket)
         if why: return no(why)
         o, c = s.order(t["order"]), t["car"]; price = s.car_price(s.trip(t["trip"])["route"], c["kind"], cm); more = price - c["price"]; o["extra"] += more; t["car"] = {**c, "cm": cm, "price": price}; s._t("tickets", ticket); s.settle(o); return {"ok": True, "price": price, "more": more}
-    def _car_off(s, t):
-        if t.get("car"): o = s.order(t["order"]); o["extra"] -= t["car"]["price"]; t["car"] = None; s._t("tickets", t["id"]); s.settle(o)
+    def _off(s, t, k):
+        """What came with the ticket and is not there any more costs nothing."""
+        if t.get(k): o = s.order(t["order"]); o["extra"] -= t[k]["price"]; t[k] = None; s._t("tickets", t["id"]); s.settle(o)
     def _no_room(s, t):
-        """The ticket has another place now: a vehicle that does not fit there stays behind and its price is owed back."""
-        if not t.get("car"): return False
-        c = t["car"]; why = s.car_why(t["trip"], t["from"], t["to"], c["kind"], c["cm"], t["id"])
-        if why: s._car_off(t)
-        return bool(why)
+        """The ticket has another place now: a vehicle, a bed or a dinner that is not there stays behind and its price is owed back."""
+        out, c, R = {}, t.get("car"), s.route(s.trip(t["trip"]))["rules"]
+        if c and s.car_why(t["trip"], t["from"], t["to"], c["kind"], c["cm"], t["id"]): s._off(t, "car"); out["car_off"] = True
+        if t.get("bed") and (not R.get("bed") or not s.beds_fit(t["trip"])): s._off(t, "bed"); out["less"] = True
+        if t.get("meal") and not R.get("meal"): s._off(t, "meal"); out["less"] = True
+        return out
+
+    # ---- a night on a train: beds in cabins, and dinner
+    @staticmethod
+    def cabins(parties, cabins, beds):
+        """ts/src/raillive.ts cabins: families have a cabin of their own, women who ask for it only women beside them, a party is never split."""
+        out, without = [], []
+        for kind in ("family", "women", "any"):
+            for p in sorted((x for x in parties if x["kind"] == kind), key=lambda x: -x["n"]):
+                if p["n"] > beds: without.append(p); continue
+                c = None if kind == "family" else next(iter(sorted((x for x in out if x["kind"] == kind and x["n"] + p["n"] <= beds), key=lambda x: -x["n"])), None)
+                if c: c["n"] += p["n"]; c["who"].append(p["ref"])
+                elif len(out) < cabins: out.append({"kind": kind, "n": p["n"], "who": [p["ref"]]})
+                else: without.append(p)
+        return out, without
+    def parties(s, trip):
+        """Who sleeps on this train, by booking."""
+        out = {}
+        for t in s.by_trip.get(trip, []):
+            if t.get("bed") and s._live(t) and s._here(t) and s.order(t["order"])["state"] != "released": p = out.setdefault(t["order"], {"ref": t["order"], "kind": t["bed"]["kind"], "n": 0}); p["n"] += 1
+        return list(out.values())
+    def beds_fit(s, trip, more=()): return not s.cabins([*s.parties(trip), *more], s.s["vehicles"][s.trip(trip)["vehicle"]].get("cabins") or 0, L["rail"]["cabin_beds"])[1]
+    def set_cabins(s, vehicle, n, by):
+        """How many cabins a train has; never fewer than what is sold on a coming trip needs."""
+        v = s.s["vehicles"].get(vehicle)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not v: return no("no_route")
+        if not whole(n) or n > 200: return no("not_whole")
+        for t in s.s["trips"].values():
+            if t["vehicle"] == vehicle and t["state"] == "planned" and s.end(t) > s.now() and s.cabins(s.parties(t["id"]), n, L["rail"]["cabin_beds"])[1]: return no("lose", who=t["id"])
+        v["cabins"] = n; s._t("vehicles", vehicle); return {"ok": True}
+    def set_night(s, route, bed, meal, by):
+        """What a bed and a dinner cost for each person on this line; 0: there is none."""
+        r = s.s["routes"].get(route)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not r: return no("no_route")
+        if not whole(bed) or not whole(meal): return no("not_whole")
+        r["rules"] = {**r["rules"], "bed": bed or None, "meal": meal or None}; s._t("routes", route); return {"ok": True}
+    def bed_why(s, trip, kind, n):
+        """Why this party has no cabin here, or None."""
+        if kind not in ("family", "women", "any") or not s.route(s.trip(trip))["rules"].get("bed"): return "not_taken"
+        return None if s.beds_fit(trip, ({"ref": "", "kind": kind, "n": n},)) else "beds"
+    def put_bed(s, order, kind, by):
+        """A bed for everybody of a booking who has a seat; a baby on a lap sleeps beside them."""
+        o = s.order(order); l = [t for t in map(s.ticket, o["tickets"]) if s._live(t) and t["seat"]] if o else []
+        if not l or o["state"] == "released" or any(t.get("bed") for t in l): return no("state")
+        if not s.may(by, "crew") and by != o["customer"]: return no("not_allowed")
+        why = s.bed_why(l[0]["trip"], kind, len(l))
+        if why: return no(why)
+        price = s.route(s.trip(l[0]["trip"]))["rules"]["bed"]; return s._add_on(o, l, "bed", {"kind": kind, "price": price})
+    def put_meal(s, order, by):
+        """Dinner for everybody of a booking who has none yet, until the train leaves."""
+        o = s.order(order); l = [t for t in map(s.ticket, o["tickets"]) if t["state"] == "live" and t["seat"] and not t.get("meal")] if o else []
+        if not l or o["state"] == "released" or s.now() >= s.at(l[0]["trip"], l[0]["from"], True): return no("state")
+        if not s.may(by, "crew") and by != o["customer"]: return no("not_allowed")
+        price = s.route(s.trip(l[0]["trip"]))["rules"].get("meal"); return s._add_on(o, l, "meal", {"price": price}) if price else no("not_taken")
+    def _add_on(s, o, l, k, x):
+        for t in l: t[k] = dict(x); s._t("tickets", t["id"])
+        n = x["price"] * len(l); o["extra"] += n
+        if o["state"] == "held": o["total"] += n
+        s.settle(o); return {"ok": True, "price": n}
+    def no_meal(s, trip, by):
+        """There is no dinner on this train after all: everybody gets its price back."""
+        if not s.may(by, "desk"): return no("not_allowed")
+        l = [t for t in s.by_trip.get(trip, []) if t.get("meal") and s._live(t)]
+        for t in l: s._off(t, "meal")
+        return {"ok": True, "back": [t["id"] for t in l]}
 
     # ---- the day's costs (ts/src/lineops.ts)
     def set_costs(s, trip, c, by):

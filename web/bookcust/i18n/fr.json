@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Ajouter quelque chose",
   "bc_a_alone": "Si vous annulez une partie, les autres restent.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "Il manque une rampe ou une personne à un arrêt. Demandez d’abord à la compagnie.",
   "bc_l_help_ok": "L’aide est réservée aux deux arrêts.",
   "bc_l_left": "Un véhicule plus petit roule aujourd’hui et n’a pas de place pour vous. Que préférez-vous ?",
+  "bc_l_less": "Le lit ou le dîner réservé avec votre trajet n’est pas disponible. Son prix vous est rendu. Votre billet reste réservé.",
   "bc_l_metres": "Longueur en mètres",
   "bc_l_moved": "Votre premier trajet n’a pas lieu. Vous avez une place dans celui-ci, sans frais en plus.",
   "bc_l_next": "Prendre le trajet du {time}",

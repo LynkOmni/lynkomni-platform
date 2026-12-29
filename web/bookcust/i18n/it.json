@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
+ "source_sha256": "022d825b8b9c31a2d001d43eb0369e3940728b05ff2d57d56d2090283fc950e1",
  "texts": {
   "bc_a_add": "Aggiungi qualcosa",
   "bc_a_alone": "Se annulla una parte, le altre restano.",
@@ -349,6 +349,7 @@
   "bc_l_help_no": "A una fermata manca una rampa o chi aiuti. Chiedi prima alla compagnia.",
   "bc_l_help_ok": "L’assistenza è prenotata a entrambe le fermate.",
   "bc_l_left": "Oggi viaggia un veicolo più piccolo e non c’è posto per lei. Che cosa preferisce?",
+  "bc_l_less": "Il letto o la cena prenotati con il viaggio non sono disponibili. Il loro prezzo ti viene restituito. Il tuo biglietto resta prenotato.",
   "bc_l_metres": "Lunghezza in metri",
   "bc_l_moved": "La sua prima corsa non si fa. Ha un posto su questa, senza costi in più.",
   "bc_l_next": "Prendere la corsa di {time}",
