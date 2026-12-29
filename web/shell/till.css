@@ -70,3 +70,12 @@ button.tp-ln { display: block; margin-block-end: 6px; inline-size: 100%; grid-co
 .tp-dots.tp-ring { box-shadow: 0 0 0 3px var(--status-warning-text); }
 .tp-step > .tp-field, .tp-step > .tp-label + .tp-field { margin-block: 8px; }
 .tp-step > .tp-row { align-items: center; }
+.tp-row { flex-wrap: wrap; }
+.tp-step .tp-row > button { flex: 0 1 auto; inline-size: auto; min-inline-size: min(100%, 96px); overflow-wrap: normal; word-break: normal; }
+.tp-step .tp-row > button.primary:last-child:first-child { inline-size: auto; }
+.tp-list li > span > strong { overflow-wrap: normal; }
+.tp-list li:has(> .tb-acts) { flex-wrap: wrap; }
+.tp-list li > .tb-acts { margin-inline-start: auto; }
+/* On a narrow screen the room shows its tables only: the bar, the door and the rest would be too small to read. */
+.tb-wide { container-type: inline-size; }
+@container (max-width: 420px) { .tb-plan .pp-part:has(.pp-obj) { display: none; } }
