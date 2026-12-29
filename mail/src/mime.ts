@@ -160,6 +160,8 @@ function boundaries(b: Uint8Array, from: number, to: number, boundary: string): 
 }
 function same(b: Uint8Array, at: number, m: Uint8Array): boolean { for (let i = 0; i < m.length; i++) if (b[at + i] !== m[i]) return false; return true; }
 
+/** Only the lines at the top. */
+export const readHead = (raw: Uint8Array): [string, string][] => readHeaders(raw, 0, headerEnd(raw, 0, raw.length).end, new Set());
 export function readMail(raw: Uint8Array): Mail {
   const problems = new Set<Problem>(), e = headerEnd(raw, 0, raw.length), headers = readHeaders(raw, 0, e.end, problems);
   const w: Walk = { b: raw, texts: [], htmls: [], files: [], problems, parts: 0, textSize: 0 };

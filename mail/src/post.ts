@@ -1,7 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
-import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
+import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
 import { readIcs, type IcsFile } from "./ics.js";
 import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
@@ -30,7 +30,7 @@ export interface World {
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
-  /** The web address of this app, for the links in emails. */ site?: string;
+  /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
   /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>;
   /** Tells the host that this mailbox has work to do now. */
   wake(company: string, mailbox: string): Promise<void>;
@@ -133,6 +133,8 @@ export class PostRoom {
         if (here.length) { const r = await this.receive({ from, to: here, raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(as)], locked: true }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }
         if (far.length) await this.w.send(c, { key: j.key, mailbox: me.id, from, to: far, raw }); return [];
       }
+      case "bring": await bringRound(this.w, c, me, String(d["move"]), now); return [];
+      case "unbring": await box.moveOut(String(d["move"]), now); return [];
       case "drop": if (k.mine(String(d["raw"]))) await k.letGo(String(d["raw"]), me.id, now); return [];
       case "answer": {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];

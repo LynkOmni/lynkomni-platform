@@ -47,7 +47,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"]];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"]];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -292,9 +292,13 @@ export class Company {
   }
 
   /** The first to ask gets it, everyone else hears no (and the first hears yes again after a broken line). This is how a sender gets one automatic answer from a whole ladder. */
+  /** The key of something that lies locked in a mailbox. */
+  keepKey(name: string, key: string, now: number): void { this.s.run("INSERT OR REPLACE INTO keys (name, key, at) VALUES (?, ?, ?)", name, key, now); }
+  keyOf(name: string): string { return one<{ key: string }>(this.s, "SELECT key FROM keys WHERE name = ?", name)?.key ?? ""; }
+  dropKey(name: string): void { this.s.run("DELETE FROM keys WHERE name = ?", name); }
   claim(name: string, mailbox: string, now: number): boolean { this.s.run("INSERT OR IGNORE INTO claims (name, mailbox, at) VALUES (?, ?, ?)", name, mailbox, now); return one<{ mailbox: string }>(this.s, "SELECT mailbox FROM claims WHERE name = ?", name)!.mailbox === mailbox; }
   /** Once a day: what is over goes. `days` is how long the plan keeps the record of actions; null: always. */
-  tidy(now: number, days: number | null = null): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); this.over(now); this.s.run("DELETE FROM hands WHERE coalesce(until, at) < ?", now - 60 * 86_400_000); this.deeds.tidy(days, now); }
+  tidy(now: number, days: number | null = null): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); this.over(now); this.s.run("DELETE FROM hands WHERE coalesce(until, at) < ?", now - 60 * 86_400_000); this.s.run("DELETE FROM keys WHERE at < ?", now - 20 * 86_400_000); this.deeds.tidy(days, now); }
 
   // ---- who did what -------------------------------------------------------------------------------------------------------------------
   private nameOf = (person: string): string => this.person(person)?.name ?? person;

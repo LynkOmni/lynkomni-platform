@@ -1,7 +1,7 @@
 /** The one door between a mail screen and the engine. Every question a screen may ask is a line in CALLS, with the function of the plan it belongs to and who may ask it.
  * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
-import { askToStop, mayAsk, pictureFrom, type Fetcher, type Poster } from "./outside.js";
+import { BRING_MOST, unpacked } from "./bring.js"; import { bringOne, lookOld } from "./move.js"; import type { Dial } from "./old.js"; import { askToStop, mayAsk, pictureFrom, type Fetcher, type Poster } from "./outside.js";
 import { hidePays } from "./money.js";
 import { factsOf, signedWith, type Doneness } from "./deeds.js"; import { AREAS, RUNS, touchOf } from "./roles.js"; import { KEPT, RISKY, type Flow } from "./house.js"; import { takeBack, wayOut } from "./post.js"; import type { PullAsk } from "./mailbox.js";
 import { emptyFor, fill, holesIn, MASS_MOST, readersIn, sift, stoppedIn, type Reader } from "./merge.js";
@@ -33,7 +33,7 @@ export type AppKind = "own" | "sold";
 /** Free 0, Plus 1, Pro 2, Max 3; null is the group's own app, which has no tiers. */
 export type Tier = 0 | 1 | 2 | 3 | null;
 export interface ApiWorld {
-  site: string; registry(): Far<Registry>; blob(key: string): Promise<Uint8Array | null>;
+  /** A locked line to an old mail service. */ dial?: Dial; site: string; registry(): Far<Registry>; blob(key: string): Promise<Uint8Array | null>;
   /** Asks an address on the internet for a picture. */
   fetcher: Fetcher; /** Hands a short text to an address on the internet, to stop a newsletter. */ poster: Poster;
   /** The internet's address book, and where the mail of a domain of ours has to arrive. */
@@ -271,6 +271,13 @@ export const CALLS: Record<string, Call> = {
   "templates.save": { fn: "templates", may: "answer", run: async (k, a) => { const t = { subject: a.so("subject"), text: a.so("text", 500_000), html: clean(a.so("html", 500_000), { pictures: "show" }).html }, all = a.has("all") && a.b("all"); if (!all) return k.box.saveTemplate(a.so("id"), a.s("name", 200), t, k.most("templates")); need(await k.co.admin(k.who.person), "not_yours"); const id = a.so("id", 60) || randomName(12); await k.co.saveReady(id, a.s("name", 200), t); return id; } },
   "templates.drop": { fn: "templates", may: "answer", run: async (k, a) => { if (!a.has("all") || !a.b("all")) return k.box.dropTemplate(a.s("id")); need(await k.co.admin(k.who.person), "not_yours"); return k.co.dropReady(a.s("id")); } },
   "track": { fn: "follow_my_request", may: "read", run: (k) => k.box.track() },
+  "move": { fn: "move_from_another_service", may: "manage", run: async (k) => ({ moves: await k.box.moveList(), sign_in: !!k.w.dial }) },
+  "move.look": { fn: "move_from_another_service", may: "manage", run: async (k, a) => { const address = a.s("address", 320).trim(), host = a.so("host", 255).trim().toLowerCase(); need(isAddress(plain(address)), "address_wrong", address); need(!host || /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) && !/^[\d.]+$/.test(host), "old_host_wrong"); const password = a.s("password", 500); need(password, "old_login"); return lookOld({ w: k.w, company: k.who.company, me: k.info, dial: k.w.dial, dns: k.w.dns, now: k.now }, address, password, host); } },
+  "move.go": { fn: "move_from_another_service", may: "manage", run: async (k, a) => { const r = await k.box.moveGo(a.s("id", 60), k.now, a.has("parts") ? a.o<number[]>("parts").filter((n) => Number.isSafeInteger(n)) : undefined); await k.w.wake(k.who.company, k.info.id); return r; } },
+  "move.stop": { fn: "move_from_another_service", may: "manage", run: async (k, a) => { const id = a.s("id", 60); need((await k.box.moveOne(id)).state === "going", "move_over"); await k.box.moveSet(id, "stopped", k.now); return k.box.moveOne(id); } },
+  "move.undo": { fn: "move_from_another_service", may: "manage", run: async (k, a) => { const id = a.s("id", 60); await k.box.moveBack(id, k.now); await k.co.dropKey(id); await k.w.wake(k.who.company, k.info.id); return k.box.moveOne(id); } },
+  "move.file": { fn: "move_from_another_service", may: "manage", run: (k, a) => k.box.moveStart("file", a.s("name", 200), k.now, a.has("all") ? a.n("all", 0, 1e9) : 0) },
+  "move.file.end": { fn: "move_from_another_service", may: "manage", run: async (k, a) => { const id = a.s("id", 60), m = await k.box.moveOne(id); need(m.kind === "file" && m.state === "going", "move_over"); const bad = a.n("bad", 0, 1e9); if (bad) await k.box.moveCount(id, "bad", bad); await k.box.moveSet(id, "done", k.now); await k.w.wake(k.who.company, k.info.id); return k.box.moveOne(id); } },
   "track.save": { fn: "follow_my_request", may: "manage", run: (k, a) => { need(!a.b("on") || k.info.kind !== "machine", "mailbox_of_a_machine"); return k.box.setTrack({ on: a.b("on"), text: a.so("text", 2000) }); } },
   "auto_reply": { fn: "auto_reply", may: "read", run: (k) => k.box.autoReply() },
   "auto_reply.set": { fn: "auto_reply", may: "manage", run: (k, a) => k.box.setAutoReply({ on: a.b("on"), from: a.has("from") ? a.n("from") : null, until: a.has("until") ? a.n("until") : null, subject: a.so("subject"), text: a.so("text", 50_000), html: clean(a.so("html", 200_000), { pictures: "show" }).html, known_only: a.has("known_only") && a.b("known_only"), inside: a.so("inside", 50_000) }) },
@@ -528,6 +535,7 @@ export class Api {
     }
     if (r.method !== "POST" || !u.pathname.startsWith("/api/")) return wrong(405, "not_there"); if (r.headers.get("origin") !== new URL(o.site).origin) return wrong(403, "not_from_here"); const name = u.pathname.slice(5);
     if (name === "link.piece") { const most = PIECE; if (Number(r.headers.get("content-length") ?? 0) > most) return wrong(413, "too_large"); const p = u.searchParams; return say(await this.visitor(p.get("link") ?? "", async (s, now) => { const b = new Uint8Array(await r.arrayBuffer()); need(b.length && b.length <= most, "too_large"); return s.bringPiece(p.get("pass") ?? "", p.get("file") ?? "", Number(p.get("n") ?? -1), b, now); })); }
+    if (name === "bring") return this.bring(token, where, u.searchParams, r, say);
     if (name === "upload" || name === "piece") return this.take(name, token, where, u.searchParams, r, say);
     if (!(r.headers.get("content-type") ?? "").startsWith("application/json")) return wrong(415, "asked_wrong"); if (Number(r.headers.get("content-length") ?? 0) > MOST_ASKED) return wrong(413, "too_large"); const text = await r.text(); if (text.length > MOST_ASKED) return wrong(413, "too_large"); let args: unknown; try { args = JSON.parse(text || "{}"); } catch { return wrong(400, "asked_wrong"); } if (!args || typeof args !== "object" || Array.isArray(args)) return wrong(400, "asked_wrong"); return say(await this.ask({ name, args: args as Args, token, where }));
   }
@@ -571,6 +579,12 @@ export class Api {
       got = { name: `${k.info.address} ${day(k.now)}${all > 1 ? ` part ${part} of ${all}` : ""}.zip`, entries: [text("Read me.txt", `This is the full copy of ${k.info.address}, made on ${day(k.now)}${all > 1 ? `, part ${part} of ${all}` : ""}.\r\n\r\nEmails: every email as it came, in its folder. A mail program such as Apple Mail, Outlook or Thunderbird opens them.\r\nEmails.csv: a list of them for a spreadsheet.\r\nContacts.vcf: your address book for any phone or mail service.\r\nSettings.json: labels, rules, ready answers and signatures.\r\nFiles larger than an email are not in it: save them from the page with your large files.\r\n`), text(all > 1 ? `Emails part ${part}.csv` : "Emails.csv", csv([["Date", "Folder", "From", "To", "Subject", "Labels", "Read", "Star"], ...l.map((m) => [new Date(m.date).toISOString(), COPY_PLACES[m.place] ?? "Archive", m.from, m.to, m.subject, m.labels, m.read ? "yes" : "no", m.star ? "yes" : "no"])])), ...side, ...mails] }; } };
     const g = await this.ask({ name: "copy.part", token, where, args: { box: p.get("box") ?? "", part: Number(p.get("part") ?? 0), ticket: p.get("ticket") ?? "" } }, call); if (g.status !== 200 || !got) return g; const f = got as { name: string; entries: Entry[] }, z = zip(f.entries, (names) => utf8(`These emails could not be read just now. Please make the copy again.\r\n\r\n${names.join("\r\n")}\r\n`));
     return new Response(new ReadableStream<Uint8Array>({ async pull(c) { const n = await z.next(); if (n.done) c.close(); else c.enqueue(n.value); }, async cancel() { await z.return(undefined); } }), { headers: { "content-type": "application/zip", "content-disposition": saveAs(f.name), "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, no-store", "referrer-policy": "no-referrer" } });
+  }
+  /** Emails out of a saved file, a few at a time, as the person's own device cut them. */
+  private async bring(token: string, where: Where, p: URLSearchParams, r: Request, say: (g: Given) => Response): Promise<Response> {
+    const most = BRING_MOST + 1_000_000; if (Number(r.headers.get("content-length") ?? 0) > most) return say({ status: 413, body: { error: "too_large", detail: "" } });
+    const call: Call = { fn: "move_from_another_service", may: "manage", run: async (k, a) => { const id = a.s("id", 60), m = await k.box.moveOne(id); need(m.kind === "file" && m.state === "going", "move_over"); const b = new Uint8Array(await r.arrayBuffer()); need(b.length <= most, "too_large"); const l = unpacked(b); need(l, "asked_wrong", "emails"); const mine = [k.info.address, ...await k.co.addressesOf(k.info.id)]; let bad = 0; for (const x of l!) if (await bringOne(k.w, k.who.company, k.info, id, x.raw, x.marks, mine, k.now) === "bad") bad++; if (bad) await k.box.moveCount(id, "bad", bad); return k.box.moveOne(id); } };
+    return say(await this.ask({ name: "file", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "" } }, call));
   }
   private async take(name: "upload" | "piece", token: string, where: Where, p: URLSearchParams, r: Request, say: (g: Given) => Response): Promise<Response> {
     const most = name === "piece" ? 8 * 1024 * 1024 : MOST_FILE; if (Number(r.headers.get("content-length") ?? 0) > most) return say({ status: 413, body: { error: "too_large", detail: "" } });

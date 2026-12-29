@@ -1,7 +1,7 @@
 /** One mailbox: one database, on Cloudflare or on a server. Every change happens whole or not at all, and everything that must happen
  * next (a copy up the ladder, an automatic answer, an alert) is written down in the same moment as the email itself, as a job. So a
  * machine that stops half way loses nothing and does nothing twice. */
-import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
+import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
@@ -38,7 +38,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "unopened";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "unopened" | "bring" | "unbring";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -55,7 +55,7 @@ export interface MessageRow { code: string; ticket: string; /** The file the wor
   id: string; thread: number; at: number; date: number; place: Place; mine: boolean; read: boolean; star: boolean; pin: boolean; answered: boolean; closed: boolean; wake: number | null;
   size: number; from: Person; subject: string; preview: string; raw: string; wrote_to: string[]; labels: number[]; info: MessageInfo;
 }
-export interface MessageInfo { mid: string; refs: string[]; to: Person[]; cc: Person[]; replyTo: Person[]; people: number; files: FileNote[]; machine: string; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: string[]; path: string[]; up: string; why: string; bill: boolean; rules: number[]; /** What looked wrong about it. */ signs?: Sign[]; /** The address it could be mistaken for, or the usual one of the person whose name it uses. */ near?: { address: string; by: "name" | "look" }; /** Where it asks to be paid, and whether that is what this sender always used. */ money?: Money; /** The domain whose server handed it over. */ by?: string; /** An order, a bill or a parcel stands in it. */ buys?: boolean; /** Who asks to be told when it is read, and what the reader said to that. */ asks?: string; asked?: "yes" | "no"; /** Somebody called this mailbox in by name. */ called?: boolean; /** The company asks everybody to confirm that they have read it. */ must?: string }
+export interface MessageInfo { mid: string; refs: string[]; to: Person[]; cc: Person[]; replyTo: Person[]; people: number; files: FileNote[]; machine: string; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: string[]; path: string[]; up: string; why: string; bill: boolean; rules: number[]; /** What looked wrong about it. */ signs?: Sign[]; /** The address it could be mistaken for, or the usual one of the person whose name it uses. */ near?: { address: string; by: "name" | "look" }; /** Where it asks to be paid, and whether that is what this sender always used. */ money?: Money; /** The domain whose server handed it over. */ by?: string; /** An order, a bill or a parcel stands in it. */ buys?: boolean; /** Who asks to be told when it is read, and what the reader said to that. */ asks?: string; asked?: "yes" | "no"; /** Somebody called this mailbox in by name. */ called?: boolean; /** Brought from another mail service, by this move. */ move?: string; /** The company asks everybody to confirm that they have read it. */ must?: string }
 export interface ThreadRow { /** The sign-in code in it, while it may still work. */ code: string; /** The number the help desk gave this conversation. */ ticket: string; thread: number; at: number; count: number; unread: number; star: boolean; /** Where it lies: the inbox when a part of it is there, otherwise where the newest email from somebody else is. */ lies: string; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[]; /** Who takes care of it. */ given: Given | null; notes: number; /** Asked to come back when nobody answers: when, and whether that moment has come. */ waits: { since: number; due: number; late: boolean } | null }
 export interface Pick { ids?: string[]; threads?: number[]; search?: string; /** The search also looked inside files. */ inside?: boolean }
 export type Action = "read" | "unread" | "star" | "unstar" | "pin" | "unpin" | "archive" | "inbox" | "trash" | "spam" | "not_spam" | "snooze" | "label" | "unlabel" | "mute" | "unmute" | "delete";
@@ -119,8 +119,8 @@ export const subjectKey = (s: string): string => { let t = s.trim(); for (let i 
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  private asks: Asks; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.vow = new Vows(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private moves: Moves; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.vow = new Vows(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -307,7 +307,40 @@ export class Mailbox {
       this.settle([thread, ...met.slice(0, 20).flatMap((a) => this.inboxOf(a))]); return p.family;
     });
   }
-  private insert(n: number, p: Parcel, info: MessageInfo, x: { thread: number; place: Place; mine: number; read: number; star: number; pin: number; gone: number | null; wroteTo: string; at: number; tab?: string }): void { this.daily(x.at);
+  // ---- brought from another mail service ----------------------------------------------------------------------------------------------
+  /** An email from the old mailbox. It keeps its date and its place, and nothing else happens: no rule, no answer, no alert. The same email twice is one, with the labels of both. */
+  bring(p: Parcel, o: Marks & { mine: boolean; move: string; now: number }): "got" | "same" {
+    return this.s.tx(() => {
+      const before = one<{ n: number; thread: number }>(this.s, "SELECT n, thread FROM messages WHERE id = ?", p.family), tag = (n: number): boolean => { let any = false; for (const way of o.labels) any = this.s.run("INSERT OR IGNORE INTO message_labels (label, message) VALUES (?, ?)", this.labelWay(way), n) > 0 || any; return any; };
+      if (before) { if (tag(before.n)) this.settle([before.thread]); this.moves.count(o.move, "same"); return "same"; }
+      const at = Math.min(Math.max(p.date, 0), o.now), thread = this.findThread(p), n = this.nextNumber(at), from = plain(p.from.address), trash = o.place === "trash" || o.place === "spam", place: Place = trash ? o.place as Place : o.mine || o.place === "sent" ? "archive" : o.place === "inbox" ? "inbox" : "archive", mine = o.mine && !trash;
+      const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: p.machine, list: p.list, unsubscribe: p.unsubscribe, quiet: p.quiet, proof: p.proof, problems: p.problems, path: [this.id], up: "", why: "", bill: false, rules: [], move: o.move };
+      this.insert(n, p, info, { thread, place, mine: mine ? 1 : 0, read: o.read || mine ? 1 : 0, star: o.star ? 1 : 0, pin: 0, gone: trash ? o.now : null, wroteTo: "", at, day: o.now, tab: mine ? "main" : one<{ tab: string }>(this.s, "SELECT tab FROM known WHERE address = ? AND tab != ''", from)?.tab ?? tabOf(p) }); tag(n); this.moves.mark(o.move, n); this.moves.count(o.move, "got");
+      if (!trash) {
+        const met = (a: string, name: string, went: number): void => { if (a.includes("@")) this.s.run("INSERT INTO known (address, name, came, went, last) VALUES (?, ?, ?, ?, ?) ON CONFLICT (address) DO UPDATE SET came = came + excluded.came, went = went + excluded.went, last = max(last, excluded.last), name = CASE WHEN name = '' THEN excluded.name ELSE name END", a, name, went ? 0 : 1, went, at); };
+        if (mine) for (const x of [...p.to, ...p.cc].slice(0, 50)) met(plain(x.address), x.name, 1); else met(from, p.from.name, 0); if (!mine && at > o.now - 90 * DAY) this.papers.came(p, at); this.toRead(p.family, o.now);
+      }
+      this.settle([thread]); return "got";
+    });
+  }
+  /** A label by its way through the folders; what is missing is made. */
+  private labelWay(way: string): number { const all = this.labels(); let up: number | null = null; for (const name of way.split("/")) { const n = name.normalize("NFC").trim(), had = all.find((l) => l.parent === up && l.name.toLocaleLowerCase() === n.toLocaleLowerCase()); up = had ? had.id : this.addLabel(n, { parent: up }); } return up!; }
+  moveLook(now: number): void { this.moves.look(now); }
+  moveStart(kind: Move["kind"], name: string, now: number, all = 0, old: OldHome | null = null): string { return this.moves.start(kind, name, now, all, old); }
+  moveList(): Move[] { return this.moves.list(); }
+  moveOne(id: string): Move { return this.moves.one(id); }
+  moveOld(id: string): OldHome | null { return this.moves.old(id); }
+  moveNote(id: string, why: string): void { this.moves.note(id, why); }
+  moveCount(id: string, how: "same" | "bad", n: number): void { this.moves.count(id, how, n); }
+  moveSet(id: string, state: MoveState, now: number, why = ""): void { this.moves.set(id, state, now, why); }
+  /** Starts, or goes on where it stopped. `parts`: only these folders. */
+  moveGo(id: string, now: number, parts?: number[]): Move { const m = this.moves.one(id), old = this.moves.old(id); need(m.state === "ready" || m.state === "stopped", "move_over"); if (m.kind === "sign-in") { need(old, "move_over"); if (parts) { old!.parts = old!.parts.filter((_p, n) => parts.includes(n)); need(old!.parts.length, "choose_folder"); this.moves.setOld(id, old!); this.moves.all(id, old!.parts.reduce((n, p) => n + p.count, 0)); } this.moves.set(id, "going", now); this.job("bring", `bring:${id}:${this.moves.round(id)}`, { move: id }, now); } else this.moves.set(id, "going", now); return this.moves.one(id); }
+  /** After one round: how far each folder is, and the next round when something is left. */
+  moveOn(id: string, old: OldHome, now: number): void { this.s.tx(() => { if (this.moves.one(id).state !== "going") { if (this.moves.old(id)) this.moves.setOld(id, old); return; } this.moves.note(id, ""); if (old.parts.every((p) => p.over)) { this.moves.set(id, "done", now); return; } this.moves.setOld(id, old); this.job("bring", `bring:${id}:${this.moves.round(id)}`, { move: id }, now + 1000); }); }
+  /** Takes out again what came with this move. It lies in the trash for 30 days, so also this can be taken back. */
+  moveBack(id: string, now: number): void { const m = this.moves.one(id); need(m.state !== "ready" && m.state !== "undone", "move_over"); this.s.tx(() => { this.moves.set(id, "undone", now); this.job("unbring", `unbring:${id}:${this.moves.round(id)}`, { move: id }, now); }); }
+  moveOut(id: string, now: number): void { this.s.tx(() => { const l = this.moves.brought(id), t = new Set<number>(); for (const n of l) { const m = one<{ thread: number; place: Place }>(this.s, "SELECT thread, place FROM messages WHERE n = ?", n); if (m && m.place !== "trash") { this.s.run("UPDATE messages SET place = 'trash', gone_at = ?, wake = NULL WHERE n = ?", now, n); t.add(m.thread); } } this.settle(t); this.moves.unmark(id, l); if (l.length >= 1000) this.job("unbring", `unbring:${id}:${this.moves.round(id)}`, { move: id }, now); }); }
+  private insert(n: number, p: Parcel, info: MessageInfo, x: { thread: number; place: Place; mine: number; read: number; star: number; pin: number; gone: number | null; wroteTo: string; at: number; day?: number; tab?: string }): void { this.daily(x.day ?? x.at);
     const files = p.files.filter((f) => !f.inline || !f.type.startsWith("image/"));
     this.s.run("INSERT INTO messages (n, id, thread, at, date, place, mine, read, star, pin, gone_at, size, files, from_name, from_address, subject, preview, raw, wrote_to, info, tab) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
       n, p.family, x.thread, x.at, p.date, x.place, x.mine, x.read, x.star, x.pin, x.gone, p.size, files.length, p.from.name, p.from.address, p.subject, p.preview, p.raw, JSON.stringify(x.wroteTo ? [x.wroteTo] : []), JSON.stringify(info), x.tab ?? "main");
@@ -973,7 +1006,7 @@ export class Mailbox {
       const over = this.s.all<{ n: number }>("SELECT n FROM codes WHERE due <= ? LIMIT 5000", now), used: { n: number; thread: number }[] = [], clear = this.clearsCodes(); for (const { n } of over) { const m = clear ? one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE n = ? AND mine = 0 AND star = 0 AND pin = 0 AND place IN ('inbox', 'archive') AND NOT EXISTS (SELECT 1 FROM message_labels WHERE message = ?)", n, n) : undefined; if (m) { this.s.run("UPDATE messages SET place = 'trash', gone_at = ? WHERE n = ?", now, n); used.push({ n, thread: m.thread }); } this.s.run("DELETE FROM codes WHERE n = ?", n); }
       const quiet = this.s.all<{ thread: number; family: string }>("SELECT thread, family FROM waits WHERE late = 0 AND due <= ? LIMIT 5000", now); for (const q of quiet) { const m = one<{ n: number }>(this.s, "SELECT n FROM messages WHERE thread = ? AND place IN ('inbox', 'archive', 'snoozed') ORDER BY n DESC LIMIT 1", q.thread); if (!m) { this.s.run("DELETE FROM waits WHERE thread = ?", q.thread); continue; } this.s.run("UPDATE waits SET late = 1 WHERE thread = ?", q.thread); this.s.run("UPDATE messages SET place = 'inbox', wake = NULL, read = 0 WHERE n = ?", m.n); this.job("alert", `alert:quiet:${q.thread}:${now}`, { family: q.family, vip: false }, now); }
       for (const r of this.dates.rings(now)) this.job("ring", `ring:${r.id}:${r.start}:${r.minutes}`, { id: r.id, at: r.at, start: r.start }, now);
-      this.set("clock_now", now); this.clockTurns(now); this.morning(now); for (const r of this.vow.rings(now)) this.job("ring", `vow:${r.id}:${now}`, { mail: r.family }, now); this.vow.tidy(now);
+      this.set("clock_now", now); this.clockTurns(now); this.morning(now); for (const r of this.vow.rings(now)) this.job("ring", `vow:${r.id}:${now}`, { mail: r.family }, now); this.vow.tidy(now); this.moves.tidy(now);
       for (const r of this.todo.rings(now)) this.job("ring", `task:${r.id}:${r.due}`, { task: r.id }, now);
       this.settle([...wake, ...old, ...used, ...quiet].map((x) => x.thread));
       this.s.run("DELETE FROM taken WHERE at < ?", now - 60 * DAY); this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);

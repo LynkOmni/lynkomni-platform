@@ -19,6 +19,7 @@ import { Office, type Carrier } from "../../src/office.js";
 import { Outbox, type Answer, type Load } from "../../src/outbox.js";
 import { domainOf } from "../../src/address.js";
 import { PushKey, ring, type PushAsk } from "../../src/push.js";
+import type { Dial } from "../../src/old.js";
 import { DeskLine } from "../../src/ticket.js";
 
 // The few parts of Cloudflare the engine uses, written down here so it type-checks with no download.
@@ -86,7 +87,7 @@ const cloudPush: PushAsk = async (url, headers, body) => { const r = await fetch
 function world(env: Env, me?: { name: string; box: Mailbox }): World {
   const blobs = new CloudBlobs(env.MAIL);
   return {
-    site: env.SITE ? new URL(env.SITE).origin : "", registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
+    dial: cloudDial, site: env.SITE ? new URL(env.SITE).origin : "", registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
     desk: async (c) => { const d = env.DESKS ? (JSON.parse(env.DESKS) as Record<string, { url: string; key: string } | undefined>)[c] : undefined; return d ? new DeskLine({ ...d, now: Date.now, post: async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers, body, redirect: "manual", signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: new TextDecoder().decode(await readUpTo(r.body as ReadableStream<Uint8Array> | null, 10_000)) }; } }) : null; },
@@ -150,6 +151,8 @@ export function cloudProof(raw: Uint8Array): Proof {
 }
 /** Pictures from outside. The cloud itself lets a worker reach only the open internet; the address is checked by us as well before it comes here. */
 export const cloudFetcher: Fetcher = async (url, most) => { const r = await fetch(url, { redirect: "manual", headers: { accept: "image/*", "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10_000) }); return { status: r.status, to: r.headers.get("location") ?? "", bytes: r.status === 200 ? await readUpTo(r.body, most) : new Uint8Array() }; };
+/** A locked line to an old mail service. The cloud itself lets a worker call only machines out in the world. */
+export const cloudDial: Dial = async (host) => { const { connect } = await import("cloudflare:sockets"), s = connect({ hostname: host, port: 993 }, { secureTransport: "on" }), r = s.readable.getReader(), w = s.writable.getWriter(), quiet = <T>(p: Promise<T>): Promise<T> => Promise.race([p, new Promise<T>((_ok, bad) => { setTimeout(() => { bad(new Error("too_quiet")); }, 30_000); })]); return { write: (b) => quiet(w.write(b)), read: async () => { const x = await quiet(r.read()); return x.done ? null : x.value; }, end: () => { void s.close().catch(() => undefined); } }; };
 export const cloudPoster: Poster = async (url, type, body, more = {}) => { const r = await fetch(url, { method: "POST", redirect: "manual", headers: { ...more, "content-type": type, "user-agent": "Mozilla/5.0" }, body, signal: AbortSignal.timeout(15_000) }); await r.body?.cancel(); return r.status; };
 let front: { env: Env; made: Promise<Front> } | null = null;
 function frontOf(env: Env): Promise<Front> {
