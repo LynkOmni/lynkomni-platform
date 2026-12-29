@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4oNUdMIeDb5O6QejOIoh/wDOwPZuvFzUcMikkX2fHfY=' 'sha256-BnaP8QoJ+o5lUx/rni4HM+lb3peF+pfbjdFQN+W7fKw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4oNUdMIeDb5O6QejOIoh/wDOwPZuvFzUcMikkX2fHfY=' 'sha256-hgr/LlDTy9gwSlMWE9pmeYnnEaHWQzJ19m8FtcRkeJw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -24843,11 +24843,11 @@ class LiveOffers {
 // ---- ts/src/rewardstand.js
 
 const RS_READ_AT = `account.lynkomni.com${RW.stand.phone_path}`;
-const RS = RW.stand, RS_LETTERS = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
-function rsClean(text) { const x = text.toUpperCase().replace(/[ -]/g, ""); return x.length === RS.card_letters && [...x].every((c) => RS_LETTERS.includes(c)) ? x : null; }
-const rsShown = (code) => code.match(/.{1,4}/g).join("-");
-const rsCodeOpen = (made, used, now) => !used && made <= now && now < made + RS.code_seconds;
-const rsLocked = (wrong, now) => wrong.filter((t) => t > now - RS.wrong_minutes * 60).length >= RS.wrong_most;
+const RW_STD = RW.stand, RS_LETTERS = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
+function rsClean(text) { const x = text.toUpperCase().replace(/[ -]/g, ""); return x.length === RW_STD.card_letters && [...x].every((c) => RS_LETTERS.includes(c)) ? x : null; }
+const rsPrinted = (code) => code.match(/.{1,4}/g).join("-");
+const rsCodeOpen = (made, used, now) => !used && made <= now && now < made + RW_STD.code_seconds;
+const rsLocked = (wrong, now) => wrong.filter((t) => t > now - RW_STD.wrong_minutes * 60).length >= RW_STD.wrong_most;
 function rsJoinCard(to, card, p, day) {
     const lots = [...to.lots, ...card.lots].map((x) => ({ ...x })), stamps = { ...to.stamps }, full = [];
     for (const c of p.stamps ?? []) {
@@ -24897,9 +24897,9 @@ class LiveRewardStand {
         }
         return r;
     }
-    newCard() { if (this.cards >= RS.cards_a_day)
-        return { ok: false, why: "cards" }; const code = this.rand(RS.card_letters), r = this.R.join(`card:${code}`, "", true, this.day()); if (!r.ok)
-        return r; this.cards += 1; this.who = { person: `card:${code}`, last: this.now() }; return { ...r, code: rsShown(code) }; }
+    newCard() { if (this.cards >= RW_STD.cards_a_day)
+        return { ok: false, why: "cards" }; const code = this.rand(RW_STD.card_letters), r = this.R.join(`card:${code}`, "", true, this.day()); if (!r.ok)
+        return r; this.cards += 1; this.who = { person: `card:${code}`, last: this.now() }; return { ...r, code: rsPrinted(code) }; }
     readCard(text) {
         const t = this.now();
         if (rsLocked(this.wrong, t))
@@ -24940,11 +24940,11 @@ class LiveRewardStand {
         return { ok: true };
     }
     get visit() { const w = this.who; if (!w)
-        return null; const m = this.R.of(w.person); if (!m || this.now() >= w.last + RS.idle_seconds) {
+        return null; const m = this.R.of(w.person); if (!m || this.now() >= w.last + RW_STD.idle_seconds) {
         this.who = null;
         return null;
     } return { m, card: w.person.startsWith("card:") }; }
-    get left() { return this.visit ? Math.max(0, this.who.last + RS.idle_seconds - this.now()) : 0; }
+    get left() { return this.visit ? Math.max(0, this.who.last + RW_STD.idle_seconds - this.now()) : 0; }
     stay() { if (this.visit)
         this.who.last = this.now(); }
     take(reward) { const v = this.visit; if (!v)

@@ -6,12 +6,12 @@ import type { LiveRewards, RwLot, RwMember, RwProgramme, RwRes } from "./rewards
 
 /** Where the phone reads the stand's code: the code travels after the #, which no server ever sees. */
 export const RS_READ_AT = `account.lynkomni.com${RW.stand.phone_path}`;
-const RS = RW.stand, RS_LETTERS = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
+const RW_STD = RW.stand, RS_LETTERS = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
 /** A card's code as typed or read, or null when it cannot be one. */
-export function rsClean(text: string): string | null { const x = text.toUpperCase().replace(/[ -]/g, ""); return x.length === RS.card_letters && [...x].every((c) => RS_LETTERS.includes(c)) ? x : null; }
-export const rsShown = (code: string): string => code.match(/.{1,4}/g)!.join("-");
-export const rsCodeOpen = (made: number, used: boolean, now: number): boolean => !used && made <= now && now < made + RS.code_seconds;
-export const rsLocked = (wrong: readonly number[], now: number): boolean => wrong.filter((t) => t > now - RS.wrong_minutes * 60).length >= RS.wrong_most;
+export function rsClean(text: string): string | null { const x = text.toUpperCase().replace(/[ -]/g, ""); return x.length === RW_STD.card_letters && [...x].every((c) => RS_LETTERS.includes(c)) ? x : null; }
+export const rsPrinted = (code: string): string => code.match(/.{1,4}/g)!.join("-");
+export const rsCodeOpen = (made: number, used: boolean, now: number): boolean => !used && made <= now && now < made + RW_STD.code_seconds;
+export const rsLocked = (wrong: readonly number[], now: number): boolean => wrong.filter((t) => t > now - RW_STD.wrong_minutes * 60).length >= RW_STD.wrong_most;
 type RsHas = Pick<RwMember, "lots" | "stamps" | "debt">;
 /** What a member has after a paper card is put into their own account. */
 export function rsJoinCard(to: RsHas, card: RsHas, p: RwProgramme, day: string): RsHas & { full: string[] } {
@@ -31,7 +31,7 @@ export class LiveRewardStand {
     const r = this.R.join(person, name, true, this.day()); if (r.ok) { v.used = true; this.who = { person, last: this.now() }; } return r;
   }
   /** A card for a person with no phone: its code is printed once. Works offline. */
-  newCard(): RwRes & { code?: string } { if (this.cards >= RS.cards_a_day) return { ok: false, why: "cards" }; const code = this.rand(RS.card_letters), r = this.R.join(`card:${code}`, "", true, this.day()); if (!r.ok) return r; this.cards += 1; this.who = { person: `card:${code}`, last: this.now() }; return { ...r, code: rsShown(code) }; }
+  newCard(): RwRes & { code?: string } { if (this.cards >= RW_STD.cards_a_day) return { ok: false, why: "cards" }; const code = this.rand(RW_STD.card_letters), r = this.R.join(`card:${code}`, "", true, this.day()); if (!r.ok) return r; this.cards += 1; this.who = { person: `card:${code}`, last: this.now() }; return { ...r, code: rsPrinted(code) }; }
   readCard(text: string): RwRes {
     const t = this.now(); if (rsLocked(this.wrong, t)) return { ok: false, why: "locked" }; const c = rsClean(text), who = `card:${c}`; if (!c || !this.R.of(who)) { this.wrong.push(t); return { ok: false, why: "card" }; } this.who = { person: who, last: t }; return { ok: true };
   }
@@ -43,9 +43,9 @@ export class LiveRewardStand {
     for (const what of j.full) this.R.voucher(x, what, "stamps", rwAddDays(d, RW.stamps.reward_days)); this.R.leave(card.person); if (this.who?.person === card.person) this.who = null; return { ok: true };
   }
   /** Whose visit it is, for the rules only; the screen never shows it. */
-  get visit(): { m: RwMember; card: boolean } | null { const w = this.who; if (!w) return null; const m = this.R.of(w.person); if (!m || this.now() >= w.last + RS.idle_seconds) { this.who = null; return null; } return { m, card: w.person.startsWith("card:") }; }
+  get visit(): { m: RwMember; card: boolean } | null { const w = this.who; if (!w) return null; const m = this.R.of(w.person); if (!m || this.now() >= w.last + RW_STD.idle_seconds) { this.who = null; return null; } return { m, card: w.person.startsWith("card:") }; }
   /** Seconds until the visit ends by itself. */
-  get left(): number { return this.visit ? Math.max(0, this.who!.last + RS.idle_seconds - this.now()) : 0; }
+  get left(): number { return this.visit ? Math.max(0, this.who!.last + RW_STD.idle_seconds - this.now()) : 0; }
   stay(): void { if (this.visit) this.who!.last = this.now(); }
   /** A reward costs points only when the cloud can say they are still there. */
   take(reward: string): RwRes { const v = this.visit; if (!v) return { ok: false, why: "code" }; if (!this.online()) return { ok: false, why: "offline" }; this.stay(); return this.redeem(v.m.person, reward, this.day()); }

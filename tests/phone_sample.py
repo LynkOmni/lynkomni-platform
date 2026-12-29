@@ -49,6 +49,7 @@ def seller_desk(pg, check):
     """Every view of the seller's desk (LynkMarket orders in the Business app's Storefront, ts/src/marketdesk.ts)."""
     tap = lambda act: pg.click(f'[data-act="ms:{act}"]')
     choose = lambda act: pg.click(f'[data-act="toggle:ms:{act}"]')
+    down = lambda: (pg.wait_for_timeout(300), pg.evaluate("""() => document.querySelector('#display .lkb [data-kbx="done"]')?.click()"""), pg.wait_for_selector("#display .lkb-k", state="hidden"))      # what is missing got the cursor, so the keyboard came up: the person puts it away
     pg.evaluate("__go('storefront_orders')"); pg.wait_for_selector(".ms")
     tap("open:o1"); check("seller desk, an order"); tap("ask"); tap("do:refused"); check("seller desk, a reason is needed")
     choose("why:closed"); tap("do:refused"); check("seller desk, refused"); tap("tab:orders")
@@ -56,7 +57,9 @@ def seller_desk(pg, check):
     tap("tab:orders"); tap("open:o5"); check("seller desk, money to give back"); tap("refund:o5"); check("seller desk, waiting for the partner")
     tap("tab:problems"); tap("take:p1"); tap("answer:p1"); choose("out:part"); tap("answer:p1"); check("seller desk, answering a problem")
     tap("tab:returns"); check("seller desk, items coming back"); tap("retask:r1"); check("seller desk, why not take it back")
-    tap("tab:reviews"); tap("take:v2"); tap("say:v2"); check("seller desk, answering a review"); tap("tab:figures"); check("seller desk, figures")
+    tap("tab:reviews"); tap("take:v2"); tap("say:v2"); down(); check("seller desk, answering a review"); tap("tab:figures"); check("seller desk, figures")
+    tap("tab:brands"); check("seller desk, brands"); tap("b:take:bq1"); tap("b:answer:bq1"); down(); check("seller desk, a question about a brand"); tap("b:never")
+    tap("b:open:new"); tap("b:add:1"); down(); check("seller desk, a new brand"); tap("b:never"); tap("b:open:report"); tap("b:report:1"); down(); check("seller desk, reporting an item")
 
 
 def cart_desk(pg, check):

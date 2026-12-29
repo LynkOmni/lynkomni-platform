@@ -1368,7 +1368,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/essential_automations.py bill_due on services/essential.py"
   },
   {
    "id": "auto-top-up",
@@ -1387,7 +1388,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": true,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/essential_automations.py top_up on services/essential.py"
   },
   {
    "id": "rate-alert",
@@ -4089,7 +4091,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/essential_automations.py low on services/essential.py"
   },
   {
    "id": "split-bill-request",
@@ -4106,7 +4109,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/essential_automations.py split on services/essential.py"
   },
   {
    "id": "best-value-suggest",
@@ -4122,7 +4126,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/essential_automations.py best on services/essential.py"
   },
   {
    "id": "bet-owner-alerts",
@@ -4138,7 +4143,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/betting_automations.py alert on services/betting.py"
   },
   {
    "id": "bet-settlement-to-books",
@@ -4156,7 +4162,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/betting_automations.py books on services/betting.py"
   },
   {
    "id": "bet-slip-refund",
@@ -4172,7 +4179,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/betting_automations.py refund on services/betting.py"
   },
   {
    "id": "bet-result-message",
@@ -4189,7 +4197,8 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/betting_automations.py referral and results on services/betting.py"
   },
   {
    "id": "tracking-exception-raise",
