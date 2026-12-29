@@ -38,7 +38,7 @@ void test("a hall hired out: the organiser changes only what its owner allows, a
   P.price(table, 500); assert.equal(L.hired("space", "h", P, T).why, "only"); assert.equal(L.hired("space", "h", P, new Set(["tables", "price"] as const)).ok, true); P.remove([door]); assert.equal(L.hired("space", "h", P, new Set(["tables", "price", "things", "rows"] as const)).why, "only"); assert.equal(L.hire("space", "x"), null);
 });
 void test("two sections with an A1: each place has a name of its own", () => {
-  const P = new PlacePlan(), a = P.add("rows", 0, 0, { seats: [2] }), b = P.add("rows", 0, 300, { seats: [3] }); P.rename(a, "Stalls"); P.rename(b, "Balcony"); assert.deepEqual([...P.names().values()], ["Stalls A1", "Stalls A2", "Balcony A1", "Balcony A2", "A3"]);
+  const P = new PlacePlan(), a = P.add("rows", 0, 0, { seats: [2] }), b = P.add("rows", 0, 300, { seats: [3] }); P.rename(a, "Stalls"); P.rename(b, "Balcony"); assert.deepEqual([...P.names().values()], ["Stalls A1", "Stalls A2", "Balcony A1", "Balcony A2", "Balcony A3"]);
 });
 void test("what everybody sees of a private party's layout holds no guest", () => {
   const P = made("wedding", { n: 40 }); P.invite([{ name: "Ada Eze", group: "Family", need: "" }]); P.place_all(); const Q = llPublic(P); assert.equal(Q.guests.length, 0); assert.ok(!Q.book.includes("Ada")); assert.equal(Q.totals().places, 40); assert.equal(P.guests.length, 1);

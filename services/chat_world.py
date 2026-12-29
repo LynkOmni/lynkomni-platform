@@ -48,6 +48,7 @@ class ChatWorld:
         create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
         create table if not exists cw_write(guest text, at int);
         create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, unique(business, ref));
+        create table if not exists cw_voice(business text, ref text, conv text, customer int, file text, seconds int, at int, words text, lang text, sure int, primary key(business, ref));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
         create table if not exists cw_agree(id text primary key, state text, a text, words text, business text, conv text);
@@ -72,6 +73,8 @@ class ChatWorld:
         create table if not exists cw_moved(business text, ref text, name text, primary key(business, ref));
         create table if not exists cw_closed(business text primary key, at int);
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
+        create table if not exists cw_app_stop(business text, app text, why text, at int, primary key(business, app));
+        create table if not exists cw_time(sale text primary key, business text, adviser text, start int, until int);
         create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
 
@@ -162,6 +165,19 @@ class ChatWorld:
             s.db.execute("delete from cw_held where business=? and ref=?", (business, ref))
         return {"ok": True, "answered": len(answers)}
 
+    def from_mesh(s, business, _device, text):
+        """What a device wrote without internet, brought by another device nearby (services/mesh.py MeshCloud hands it over once its seal and
+        its writer's signature are checked; ts/src/chatmesh.ts made it). True when it is in, False when the answer is held for its writer.
+        A packet stands alone and may come twice. The customer's own messages count only in a conversation this business already has."""
+        try: p = json.loads(text)
+        except ValueError: return False
+        good = lambda x, *keys: isinstance(x, dict) and all(isinstance(x.get(k), str) and 0 < len(x[k]) <= 4000 for k in ("ref", "conv", "text", *keys)) and type(x.get("at")) is int
+        if not isinstance(p, dict) or p.get("v") != 1 or not isinstance(p.get("heard"), list) or not all(good(h) for h in p["heard"]) or not isinstance(p.get("answers"), list) or not all(good(a, "person") for a in p["answers"]): return False
+        for h in sorted(p["heard"], key=lambda h: h["at"]):
+            if s._thread(business, h["conv"]) and not s._one("select 1 from cw_msg where business=? and ref=?", business, h["ref"]): s._keep(business, h["conv"], h["ref"], h["conv"], True, h["text"], h["at"])
+        done = [s.answer(business, a["conv"], a["ref"], a["person"], a["text"], a["at"], a.get("seen"))["ok"] for a in p["answers"]]   # in the order they were written; the last is the one this packet is for
+        return done[-1] if done else True
+
     def release(s, business, ref, person, send, at):
         """The writer sends the held answer anyway, or throws it away; nobody else can."""
         h = s._one("select conv, words from cw_held where business=? and ref=? and by_whom=?", business, ref, person)
@@ -204,12 +220,49 @@ class ChatWorld:
                 rows[i].update(text=text, translated=True)
         return rows
 
+    # ---- voice messages in words (22 and 24) ------------------------------------------------------------------------------------------
+    def voice(s, business, conv, ref, customer, file, seconds, at, door=None):
+        """A voice message joins the conversation at once; its words follow when the speech partner sends them (door, services_partners.py
+        SpeechPartner; None until one is signed in the country). The voice itself is only its LynkFiles reference."""
+        if type(seconds) is not int or not 0 < seconds <= W.RULES["team"]["voicemail_seconds"]: return {"ok": False, "why": "length"}
+        if not file or not s._thread(business, conv): return {"ok": False, "why": "missing"}
+        with s.db: s.db.execute("insert or ignore into cw_voice(business, ref, conv, customer, file, seconds, at) values(?,?,?,?,?,?,?)", (business, ref, conv, int(customer), file, seconds, at))
+        return {"ok": True, "written": s.voice_words(business, ref, door.write(ref, file)) if door else False}
+
+    def voice_words(s, business, ref, got):
+        """The partner's own answer, written by the cloud alone, once. Card numbers and codes are hidden before anything is kept."""
+        row = s._one("select conv, words from cw_voice where business=? and ref=?", business, ref)
+        if not row or row[1] or not isinstance(got, dict): return False
+        words, lang, sure = got.get("words"), got.get("lang"), got.get("sure")
+        if not isinstance(words, str) or not words.strip() or not isinstance(lang, str) or not lang or type(sure) is not int or not 0 <= sure <= 10000: return False
+        kept = s.p.vault.put(row[0], "chat_words", mask(words, [*WORDS.get(lang.split("-")[0], []), *WORDS["en"]])["text"])
+        with s.db: s.db.execute("update cw_voice set words=?, lang=?, sure=? where business=? and ref=?", (kept, lang, sure, business, ref))
+        return True
+
+    def voices(s, business, conv, lang):
+        """Each voice message for one reader: its words in their language with the original beside them, or the state in a word: waiting (no
+        words yet), unclear (not heard well, never translated) or original (no safe translation). The voice is always there."""
+        from services import translation
+        out = []
+        for ref, cust, file, sec, at, words, source, sure in s.db.execute("select ref, customer, file, seconds, at, words, lang, sure from cw_voice where business=? and conv=? order by at, ref", (business, conv)).fetchall():
+            text = s.p.vault.get(words) if words else None
+            m = {"ref": ref, "customer": bool(cust), "voice": file, "seconds": sec, "at": at, "text": text, "original": None, "lang": source, "state": None}
+            if text is None: m["state"] = "waiting"
+            elif sure < W.RULES["team"]["speech"]["sure_from_bp"]: m["state"] = "unclear"
+            elif source.split("-")[0] != lang.split("-")[0]:
+                try: got = translation.run(s.words, [text], source, lang)[0][0] if s.words else None
+                except Exception: got = None
+                if got: m.update(text=got, original=text, lang=lang)
+                else: m["state"] = "original"
+            out.append(m)
+        return out
+
     def forget(s, business, conv):
-        """A person asked for the chat to be deleted: the words go for good, the counts stay."""
+        """A person asked for the chat to be deleted: the words go for good, the counts stay. voices are the LynkFiles recordings to delete."""
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
-        n = s.p.vault.delete_subject(conv)
-        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
-        return {"ok": True, "words": n}
+        n, voices = s.p.vault.delete_subject(conv), [f for f, in s.db.execute("select file from cw_voice where business=? and conv=?", (business, conv))]
+        with s.db: s.db.execute("delete from cw_voice where business=? and conv=?", (business, conv)); s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        return {"ok": True, "words": n, "voices": voices}
 
     # ---- the month's conversations ---------------------------------------------------------------------------------------------------
     @staticmethod
@@ -407,7 +460,7 @@ class ChatWorld:
     # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------
     # Each is one record, sealed whole in the vault; the table holds only its kind, its business and whether it is still open.
     def _new(s, kind, business, about, state):
-        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-"}[kind] + secrets.token_hex(8)
+        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-", "advice": "av-", "sale": "as-"}[kind] + secrets.token_hex(8)
         with s.db: s.db.execute("insert into cw_job(id, kind, business, about, sealed) values(?,?,?,?,?)", (i, kind, business, about, s.p.vault.put(i, "chat_job", json.dumps(state))))
         return i
 
@@ -525,6 +578,81 @@ class ChatWorld:
 
     def request_compare(s, i, who):
         d = s._job(i, "request")[1]; return J.Request(d).compare(who) if d else None
+
+    # ---- small apps inside the chat (improvement 10) -----------------------------------------------------------------------------------
+    def app_screen(s, business, app, screen, lang, at):
+        """What an app's own server sent, checked before anyone sees it. An app that asks for a secret, carries a link or takes LynkOmni's name is
+        stopped in this business until its owner or a manager lets it back in. Nothing the app sent is kept."""
+        if s._one("select 1 from cw_app_stop where business=? and app=?", business, app): return {"ok": False, "why": "stopped"}
+        why = J.small_screen(screen, lang)
+        if why in ("secret", "link", "name"):
+            with s.db: s.db.execute("insert or ignore into cw_app_stop values(?,?,?,?)", (business, app, why, at))
+        return {"ok": not why, **({"why": why} if why else {})}
+
+    def apps_stopped(s, business): return [{"app": a, "why": w, "at": t} for a, w, t in s.db.execute("select app, why, at from cw_app_stop where business=? order by at, app", (business,))]
+
+    def app_allow(s, business, role, app):
+        if role not in ("owner", "manager"): return {"ok": False, "why": "not_allowed"}
+        with s.db: return {"ok": s.db.execute("delete from cw_app_stop where business=? and app=?", (business, app)).rowcount == 1}
+
+    @staticmethod
+    def app_ref(business, app, person, secret):
+        """The only number an app knows a person by: another one in every business and every app, and nothing can be read from it."""
+        return hashlib.sha256(json.dumps([secret, business, app, person]).encode()).hexdigest()[:32]
+
+    # ---- paid advice (improvement 61) --------------------------------------------------------------------------------------------------
+    def advice_offer(s, business, offer, may=lambda kind, adviser: False):
+        """may: is this licensed kind open in the country, and was the adviser's licence checked by LynkCheck? Asked again at every sale."""
+        o = {k: offer.get(k) for k in ("adviser", "what", "by", "price", "currency", "minutes", "hours", "licensed")}
+        why = J.advice_offer(o, CHAT_LIMITS[s._plan(business)]["paid_advice"], may)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("advice", business, "", o)}
+
+    def advice_stop(s, business, offer):
+        with s.db: return {"ok": s.db.execute("update cw_job set open=0 where id=? and kind='advice' and business=?", (offer, business)).rowcount == 1}
+
+    def advice_buy(s, offer, customer, yes, at, start=None, question="", child=False, may=lambda kind, adviser: False):
+        row, o = s._one("select business from cw_job where id=? and kind='advice' and open=1", offer), s._job(offer, "advice")[1]
+        if not row or o is None: return {"ok": False, "why": "missing"}
+        if o["licensed"] and not may(o["licensed"], o["adviser"]): return {"ok": False, "why": "licence"}
+        x, why = J.Advice.buy(o, customer, yes, at, start, question, child)
+        if why: return {"ok": False, "why": why}
+        if x.d["start"] is not None and s._one("select 1 from cw_time where business=? and adviser=? and start<? and until>?", row[0], o["adviser"], x.d["start"] + x.d["minutes"], x.d["start"]): return {"ok": False, "why": "taken"}
+        i = s._new("sale", row[0], offer, x.d)
+        if x.d["start"] is not None:
+            with s.db: s.db.execute("insert into cw_time values(?,?,?,?,?)", (i, row[0], o["adviser"], x.d["start"], x.d["start"] + x.d["minutes"]))
+        return {"ok": True, "id": i, "price": x.d["price"], "currency": x.d["currency"]}
+
+    def _sale(s, i, act):
+        r = s._do(i, "sale", J.Advice, act); d = s._job(i, "sale")[1]
+        if d and d["state"] in ("done", "stopped"):
+            with s.db:
+                s.db.execute("update cw_job set open=? where id=?", (2 if d["owed"] > d["back"] else 0, i))      # 2: over, with money still to give back
+                if d["state"] == "stopped" and d["why"] != "customer_absent": s.db.execute("delete from cw_time where sale=?", (i,))
+        elif d:
+            with s.db: s.db.execute("update cw_job set open=1 where id=?", (i,))
+        return r
+
+    def advice_paid(s, i, ref, paid, amount, at):
+        """The payment partner's own answer, written by the cloud alone."""
+        return s._sale(i, lambda x: x.partner(ref, paid, amount, at, bool(s._one("select 1 from cw_time where sale=?", i))))
+
+    def advice_returned(s, i, ref, amount): return s._sale(i, lambda x: x.returned(ref, amount))
+
+    def advice(s, i, step, *a):
+        """One step of a sale by one of its two people: arrive, away, finish, answer, clear_up or cancel."""
+        if step not in ("arrive", "away", "finish", "answer", "clear_up", "cancel"): raise ValueError(step)
+        return s._sale(i, lambda x: getattr(x, step)(*a))
+
+    def advice_view(s, i, who):
+        d = s._job(i, "sale")[1]; return J.Advice(d).view(who) if d else None
+
+    def advice_tick(s, at):
+        """The clock, for every sale still open. Returns the sales with money to give back, for the payment partner."""
+        for i, in s.db.execute("select id from cw_job where kind='sale' and open=1").fetchall(): s._sale(i, lambda x: x.tick(at))
+        owed = []
+        for i, in s.db.execute("select id from cw_job where kind='sale' and open=2").fetchall():
+            d = s._job(i, "sale")[1]; owed.append({"id": i, "amount": d["owed"] - d["back"], "currency": d["currency"]})
+        return owed
 
     # ---- refunds, as the payment partner tells them ------------------------------------------------------------------------------------
     def refund_ask(s, business, order, amount, currency, at):

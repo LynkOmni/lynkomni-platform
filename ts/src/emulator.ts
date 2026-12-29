@@ -64,6 +64,10 @@ export class Words {
     const en = this.en[k] ?? k, raw = this.isTest() ? pseudo(en) : this.packs[this.lang()]?.texts[k] ?? en;
     return raw.replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m));
   };
+  /** A word in another language the page carries (a letter in two languages); English where that language has not arrived yet. */
+  at = (lang: string, k: string, vars: Record<string, string | number> = {}): string => (this.packs[lang]?.texts[k] ?? this.en[k] ?? k).replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m));
+  /** Every language the page carries: its code, its own name and its direction. */
+  all = (): { code: string; name: string; dir: "ltr" | "rtl" }[] => Object.entries(this.packs).map(([code, p]) => ({ code, name: p.native, dir: p.dir }));
   /** <option>s for the language select: every pack in its own name, then the two test languages. */
   options(testLong: string, testRtl: string): string {
     return Object.entries(this.packs).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join("") + `<option value="xx">${esc(testLong)}</option><option value="xx-rtl">${esc(testRtl)}</option>`;

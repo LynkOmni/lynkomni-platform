@@ -598,7 +598,8 @@
    "order-board": "LynkDScreen",
    "help-page": "LynkMobile",
    "property-homes": "LynkMobile",
-   "query-app": "LynkMobile"
+   "query-app": "LynkMobile",
+   "school-page": "LynkMobile"
   }
  },
  "shapes": {

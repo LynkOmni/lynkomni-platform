@@ -69,7 +69,7 @@ import { VG_PAGES, VoteOrgView } from "./voteorgview.js";
 import { BX_PAGES, BxView } from "./betview.js";
 import { RC_PAGES, RecoveryView } from "./recoveryview.js";
 import { MQ_PAGES, MoneyView } from "./moneyview.js";
-import { CwScreens } from "./cwscreens.js";
+import { CwMoney } from "./cwmoney.js";
 import { cdRoad } from "./chatdoors.js";
 import { FB_PAGES, FbView } from "./feedview.js";
 import { AG_PAGES, AgView } from "./agentview.js";
@@ -91,7 +91,10 @@ import { apMajorText } from "./aplive.js";
 import { PlaceBook } from "./placebook.js";
 import { mwCountry, mwTown } from "./mapworld.js";
 import { TC_PAGES, TraceView } from "./traceview.js";
+import type { LcCall } from "./layoutcloud.js";
 import { BO_PAGES, BookView } from "./bookview.js";
+import type { BoDesk } from "./bookview.js";
+import type { PvSale } from "./planview.js";
 import { DriveView, DV_PAGES } from "./coachview.js";
 import { AIR_PAGES, AirView, SEA_PAGES, SeaView } from "./seaairview.js";
 import { GW_PAGES, GwView } from "./growthview.js";
@@ -125,13 +128,15 @@ export interface OfficeCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   /** LynkAssist's and LynkSupport's pictures (brand.identity), for a page whose first part has no chat; the business's name beside its people's */ pictures?: IdentityPictures; business?: () => string;
   /** The host's own act that opens another service, or "" where this device has no such place (spaces). */ openAct?: (service: string) => string;
-  nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; online?: () => boolean;
+  nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; layouts?: { call: LcCall; who: string }; /** The live bookings of a real business (ts/src/deskcloud.ts). */ desk?: BoDesk; /** Food brought to a place, for the till of this device to write as a sale. */ sold?: (sale: PvSale) => void; redraw?: () => void; online?: () => boolean;
   /** The page's own country code (examples in country fields). */
   country?: () => string;
   /** Draws an address outside LynkOmni: outLinkHtml in the person's own browser, outAddressHtml on a device (EXTERNAL LINKS). */
   out?: (href: string, label: string) => string;
   /** The reader's language, a redraw once a later answer is in, and the host's own question before the camera opens (LynkCheck's scanner, ts/src/scanview.ts). */
-  lang?: () => string; redraw?: () => void; gate?: () => AccessGate;
+  /** Every language the page carries, and a word in one of them (a school's letter or report card in two languages). */
+  langs?: () => { code: string; name: string; dir: "ltr" | "rtl" }[]; say?: (lang: string, k: string, v?: Record<string, string | number>) => string;
+  lang?: () => string; gate?: () => AccessGate;
   /** The business's plan (LynkCheck shows how many flows it has); the cloud checks it again. */
   tier?: () => string;
   /** Is the page in the dark theme? (a business's own look picks its dark palette; presentation only) */
@@ -151,6 +156,8 @@ export interface OfficeCtx {
 }
 const OF_B = BOOKS as unknown as BooksRegister, OF_I = INVOICES as unknown as InvoicesRegister, OF_C = CRM as unknown as CrmRegister, OF_E = ENTERPRISE as unknown as EnterpriseRegister;
 /** Minutes between UTC and the business's own time on that day, from its country (glcore.ts); 0 when the country is not known. */
+/** The language for dates and numbers: the two test languages (never shown to people) are no real ones, so they borrow one. */
+const ofLocale = (l = "en"): string => (l === "xx-rtl" ? "ar" : l === "xx" ? "en" : l);
 const ofOffset = (country: string, day: string): number => {
   const tz = glCountryDefaults(country)?.time_zone, at = Date.parse(`${day}T12:00:00Z`);
   if (!tz || Number.isNaN(at)) return 0;
@@ -241,7 +248,7 @@ export class OfficeView {
   /** LynkBet's office pages (ts/src/betview.ts). */
   readonly bx: BxView; readonly vg: VoteOrgView; readonly rcv: RecoveryView; readonly mq: MoneyView;
   /** LynkChat's CHAT pages (ts/src/cwview.ts): links and codes, what was agreed, shared chats, safe chats and the look. */
-  cw: CwScreens;
+  cw: CwMoney;
   /** LynkSurvey's global feedback programme (ts/src/feedview.ts on LynkSurvey's engine): results by place and language, surveys in many languages and closing the loop. */
   fb: FbView;
   /** LynkAssist's agents (ts/src/agentview.ts on LynkAssist's engine): scoped agents, runs, the evaluation, the kill switch and the log. */
@@ -264,7 +271,10 @@ export class OfficeView {
   /** LynkTrace (ts/src/traceview.ts on LynkTrace's engines): shipments, delivery times, details to check, carriers and shared views. */
   tc: TraceView;
   /** LynkBooking (ts/src/bookview.ts on LynkBooking's engines): the front desk, calendar, waiting list, prices, passes, reviews and setup. */
-  bo: BookView;
+  /** LynkBooking is made when it is first opened, so that no other page waits for it. */
+  private madeBo?: BookView;
+  private makeBo: () => BookView;
+  get bo(): BookView { return (this.madeBo ??= this.makeBo()); }
   /** LynkMotion's safe driving and driving hours (ts/src/coachview.ts on LynkMotion's engines). */
   dv: DriveView;
   /** LynkPOS: the day at the tills, prices, offers, rules and a till to practise on (ts/src/tillview.ts). */
@@ -327,24 +337,23 @@ export class OfficeView {
     this.sd = new SdView({ places: this.places, t: c.t, icon: c.icon, today: c.today });
     this.gv = new GvView({ t: c.t, icon: c.icon, today: c.today, own: () => ({ books: this.acc.books, crm: this.crm.crm, leads: this.pipe.leads, deals: this.pipe.deals, stock: this.sales.stock, service: this.sd.X }), ...(c.country ? { country: c.country } : {}) });
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
-    const ofLocale = (): string => { const l = c.lang?.() ?? "en"; return l === "xx-rtl" ? "ar" : l.startsWith("xx") ? "en" : l; };   // the two test languages are no real language: numbers and days take a real one
-    if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: ofLocale, redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
+    if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => ofLocale(c.lang?.()), redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
     this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.business ? { business: c.business } : {}) });
-    this.cw = new CwScreens({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
-    this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale, online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
-    this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale, money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
+    this.cw = new CwMoney({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
+    this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
+    this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.fb = new FbView({ places: this.places, t: c.t, icon: c.icon, today: c.today });
     this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today }); this.ro = c.chat ? new RianDemo({ t: c.t, icon: c.icon, day: c.today, picture: (place) => chatPictureHtml(CHAT, "assistant", place), records: () => this.chatRecords(), ...c.chat }) : null;
     this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}) });
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
-    this.hf = new HfView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale, ...(c.tier ? { tier: c.tier } : {}) });
-    this.mq = new MoneyView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2 });
-    this.rcv = new RecoveryView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), currency: () => this.acc.books.gl.entity.currency, unit: () => 10 ** (glDecimals(this.acc.books.gl.entity.currency) ?? 2) * ((glDecimals(this.acc.books.gl.entity.currency) ?? 2) ? 1 : 100) });
-    this.vg = new VoteOrgView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale });
-    this.bx = new BxView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), role: () => "owner" });
-    this.eb = new EbView({ t: c.t, icon: c.icon, today: c.today, lang: ofLocale, currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), me: () => ({ id: "me", role: "owner" }) });
+    this.hf = new HfView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), ...(c.tier ? { tier: c.tier } : {}) });
+    this.mq = new MoneyView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2 });
+    this.rcv = new RecoveryView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), currency: () => this.acc.books.gl.entity.currency, unit: () => 10 ** (glDecimals(this.acc.books.gl.entity.currency) ?? 2) * ((glDecimals(this.acc.books.gl.entity.currency) ?? 2) ? 1 : 100) });
+    this.vg = new VoteOrgView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()) });
+    this.bx = new BxView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), role: () => "owner" });
+    this.eb = new EbView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), me: () => ({ id: "me", role: "owner" }) });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
-    this.sch = new SchoolView({ places: this.places, invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
+    this.sch = new SchoolView({ ...(c.langs && c.say ? { langs: c.langs, say: c.say } : {}), places: this.places, invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.prp = new PropertyView({ invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, country: () => c.country?.() ?? "", time: (t) => new Date((t + ofOffset(c.country?.() ?? "", c.today)) * 1000).toISOString().slice(0, 16).replace("T", " "), offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), health: (name) => { const M = this.dv.motion, q = M.units.filter((u) => u.name.trim().toLowerCase() === name.trim().toLowerCase()), h = q.length === 1 ? M.statusFor(q[0]!.id) : null; return h ? { service: h.service, unsafe: h.unsafe } : null; } });
     this.kp = new CardView({ t: c.t, icon: c.icon, today: c.today, money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency });
@@ -352,7 +361,7 @@ export class OfficeView {
     this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.tc = new TraceView({ places: this.places, t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
-    this.bo = new BookView({ ...(c.online ? { online: c.online } : {}), locale: () => { const l = c.lang?.() ?? "en"; return l === "xx-rtl" ? "ar" : l; }, t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
+    this.makeBo = () => new BookView({ chip: (s) => c.chip(s), ...(c.desk ? { desk: c.desk } : {}), ...(c.sold ? { sold: c.sold } : {}), ...(c.online ? { online: c.online } : {}), ...(c.layouts ? { layouts: c.layouts, ...(c.redraw ? { redraw: c.redraw } : {}) } : {}), locale: () => { const l = c.lang?.() ?? "en"; return l === "xx-rtl" ? "ar" : l; }, t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,
       mustKeep: (id) => ((this.crm.crm.contact(id)?.accounts ?? []).some((a) => this.sales.sales.statusFor(this.crm.crm.account(a.account)?.name ?? "").invoices.length) ? ["invoices"] : []) });
@@ -368,7 +377,7 @@ export class OfficeView {
     this.sa = new SaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, src: () => this.sc.engine, sampleSourcing: () => { this.sc.act("of:sc:sample"); }, fair: () => this.fr, business: () => this.acc.books.gl.entity.name });
     this.fr = new FrView({ t: c.t, icon: c.icon, today: c.today, src: () => this.sc.engine, sample: () => this.sa.sample(), sampleOn: () => this.sa.sampleOn });   // the questions about people and planet
     this.sk = new SkView({ t: c.t, money: c.money, icon: c.icon, today: c.today, src: () => this.sc.engine, acct: () => this.sa.A, now: () => this.sa.now(), sample: () => this.sa.sample(), sampleOn: () => this.sa.sampleOn, later: (n) => { this.sa.shift += n; } });
-    this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, dark: () => c.dark?.() ?? false, lang: ofLocale, rtl: () => typeof document !== "undefined" && getComputedStyle(document.documentElement).direction === "rtl", inv: () => this.inv.L, sales: () => this.sales.sales });
+    this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, dark: () => c.dark?.() ?? false, lang: () => ofLocale(c.lang?.()), rtl: () => typeof document !== "undefined" && getComputedStyle(document.documentElement).direction === "rtl", inv: () => this.inv.L, sales: () => this.sales.sales });
     this.fa = new FixView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.acc.ap = () => (this.buy.sups.suppliers.length ? this.buy.ap : null);   // the supplier list switches on the supplier checks and payment runs
   }
@@ -406,7 +415,9 @@ export class OfficeView {
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
   private empty(word: string, next: string, act: string): string { return `<div class="of-empty"><p>${ofEsc(this.t(word))}</p><button class="secondary" data-act="${ofEsc(act)}">${ofEsc(this.t(next))}</button></div>`; }
-  pages(s: OfficeService): readonly { id: string; slot: string }[] { return OFFICE_PAGES[s]; }
+  pages(s: OfficeService): readonly { id: string; slot: string }[] { return s === "lynkschool" ? OFFICE_PAGES[s].filter((p) => this.sch.brief.N.shows(p.id)) : OFFICE_PAGES[s]; }
+  /** The pages of a menu: those the service shows, and always the one that is open. */
+  menuPages(s: OfficeService, open: string): readonly { id: string; slot: string }[] { const l = this.pages(s); return l.some((p) => p.id === open) ? l : OFFICE_PAGES[s].filter((p) => p.id === open || l.includes(p)); }
   title(page: string): string { return this.t(`of_page_${page}`); }
   /** The line under the address bar: the office services work fully in any signed-in browser. */
   browserNote(): string { return `<p class="note" role="note">${this.c.icon("ui-info")} ${ofEsc(this.t("of_works_in_browser"))}</p>`; }
@@ -525,7 +536,7 @@ export class OfficeView {
     const bp = this.c.taxBp();
     const line = taxLine(100000, [{ kind: "sales", rate_bp: bp }, { kind: "withholding", rate_bp: 300 }]);
     const rows = line.taxes.map((x) => [ofEsc(this.t(`of_tax_${x.kind}`)), ofEsc(`${(x.rate_bp / 100).toFixed(2)}%`), this.m(x.amount)]);
-    return `${this.head("acc_tax")}${this.rows([[ofEsc(this.t("of_net")), "", this.m(line.net)], ...rows, [ofEsc(this.t("of_customer_pays")), "", this.m(line.to_pay)]], ["of_col_line", "of_col_rate", "of_col_amount"])}<p class="note">${ofEsc(this.t("of_tax_rule"))}</p>`;
+    return `${this.head("acc_tax")}${this.rows([[ofEsc(this.t("of_net")), "", this.m(line.net)], ...rows, [ofEsc(this.t("of_customer_pays")), "", this.m(line.to_pay)]], ["of_col_line", "acl_col_rate", "of_col_amount"])}<p class="note">${ofEsc(this.t("of_tax_rule"))}</p>`;
   }
   private accCurrency(): string {
     const r = revalue([{ id: "LOINV-2001", foreign_minor: 10000, booked_minor: 1300000, side: "owed_to_us" }], 135, 1);
@@ -679,7 +690,7 @@ export class OfficeView {
       if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
       return true;
     }
-    if (this.eb.act(a) || this.vg.act(a) || this.bx.act(a) || this.rcv.act(a) || this.mq.act(a) || this.tl.act(a) || this.kp.act(a) || this.hf.act(a) || this.fr.act(a) || this.ow.act(a) || this.outv.act(a) || this.gd.act(a) || this.prp.act(a) || this.sch.act(a) || this.tc.act(a) || this.bo.act(a) || this.dv.act(a) || (a.startsWith("of:vf:se:") && this.sea.act(a.slice(9).split(":"))) || (a.startsWith("of:vf:ai:") && this.air.act(a.slice(9).split(":"))) || this.rd.act(a) || this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.gp.act(a) || this.mk.act(a) || this.sn.act(a) || this.gc.act(a) || this.bf.act(a) || this.cd.act(a) || this.cu.act(a) || this.gv.act(a) || this.kd.act(a) || this.ac.act(a) || this.rw.act(a) || this.vr.act(a) || this.dr.act(a) || this.ei.act(a) || this.bn.act(a) || this.wh.act(a) || this.sc.act(a) || this.sa.act(a) || this.sk.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.cw.act(a) || this.fb.act(a) || this.ag.act(a) || this.fw.act(a) || this.gr.act(a) || this.gw.act(a) || this.dp.act(a) || this.xd.act(a) || this.pa.act(a) || this.fa.act(a) || this.co.act(a) || this.fc.act(a) || this.pt.act(a) || this.bd.act(a) || this.cf.act(a) || this.ts.act(a)) return true;
+    if (this.eb.act(a) || this.vg.act(a) || this.bx.act(a) || this.rcv.act(a) || this.mq.act(a) || this.tl.act(a) || this.kp.act(a) || this.hf.act(a) || this.fr.act(a) || this.ow.act(a) || this.outv.act(a) || this.gd.act(a) || this.prp.act(a) || this.sch.act(a) || this.tc.act(a) || (a.startsWith("of:bo:") && this.bo.act(a)) || this.dv.act(a) || (a.startsWith("of:vf:se:") && this.sea.act(a.slice(9).split(":"))) || (a.startsWith("of:vf:ai:") && this.air.act(a.slice(9).split(":"))) || this.rd.act(a) || this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.gp.act(a) || this.mk.act(a) || this.sn.act(a) || this.gc.act(a) || this.bf.act(a) || this.cd.act(a) || this.cu.act(a) || this.gv.act(a) || this.kd.act(a) || this.ac.act(a) || this.rw.act(a) || this.vr.act(a) || this.dr.act(a) || this.ei.act(a) || this.bn.act(a) || this.wh.act(a) || this.sc.act(a) || this.sa.act(a) || this.sk.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.cw.act(a) || this.fb.act(a) || this.ag.act(a) || this.fw.act(a) || this.gr.act(a) || this.gw.act(a) || this.dp.act(a) || this.xd.act(a) || this.pa.act(a) || this.fa.act(a) || this.co.act(a) || this.fc.act(a) || this.pt.act(a) || this.bd.act(a) || this.cf.act(a) || this.ts.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "tab") this.tab = v === "more" ? "details" : v;
     else if (k === "addfig" && (STATS.measures.figures as readonly string[]).includes(v)) this.measure = `${this.measure.trimEnd()} ${v}`.trim();   // a figure's code goes into the formula
@@ -689,7 +700,7 @@ export class OfficeView {
   input(key: string, value: string): boolean {
     if (key.startsWith("rn:")) return this.ro?.input(key, value) ?? false;
     if (!key.startsWith("of:")) return false;
-    if (this.eb.input(key, value) || this.vg.input(key, value) || this.bx.input(key, value) || this.rcv.input(key, value) || this.mq.input(key, value) || this.tl.input(key, value) || this.kp.input(key, value) || this.fr.input(key, value) || this.ow.input(key, value) || this.outv.input(key, value) || this.gd.input(key, value) || this.prp.input(key, value) || this.sch.input(key, value) || this.tc.input(key, value) || this.bo.input(key, value) || this.dv.input(key, value) || (key.startsWith("of:vf:se:") && this.sea.input(key.slice(9), value)) || (key.startsWith("of:vf:ai:") && this.air.input(key.slice(9), value)) || this.rd.input(key, value) || this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.gp.input(key, value) || this.mk.input(key, value) || this.sn.input(key, value) || this.gc.input(key, value) || this.bf.input(key, value) || this.cd.input(key, value) || this.cu.input(key, value) || this.gv.input(key, value) || this.kd.input(key, value) || this.ac.input(key, value) || this.rw.input(key, value) || this.vr.input(key, value) || this.dr.input(key, value) || this.ei.input(key, value) || this.bn.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.sk.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.cs.input(key, value) || this.sd.input(key, value) || this.cc.input(key, value) || this.cw.input(key, value) || this.fb.input(key, value) || this.ag.input(key, value) || this.fw.input(key, value) || this.gr.input(key, value) || this.gw.input(key, value) || this.dp.input(key, value) || this.xd.input(key, value) || this.pa.input(key, value) || this.sa.input(key, value) || this.fa.input(key, value) || this.co.input(key, value) || this.fc.input(key, value) || this.pt.input(key, value) || this.bd.input(key, value) || this.cf.input(key, value) || this.ts.input(key, value)) return true;
+    if (this.eb.input(key, value) || this.vg.input(key, value) || this.bx.input(key, value) || this.rcv.input(key, value) || this.mq.input(key, value) || this.tl.input(key, value) || this.kp.input(key, value) || this.fr.input(key, value) || this.ow.input(key, value) || this.outv.input(key, value) || this.gd.input(key, value) || this.prp.input(key, value) || this.sch.input(key, value) || this.tc.input(key, value) || (key.startsWith("of:bo:") && this.bo.input(key, value)) || this.dv.input(key, value) || (key.startsWith("of:vf:se:") && this.sea.input(key.slice(9), value)) || (key.startsWith("of:vf:ai:") && this.air.input(key.slice(9), value)) || this.rd.input(key, value) || this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.gp.input(key, value) || this.mk.input(key, value) || this.sn.input(key, value) || this.gc.input(key, value) || this.bf.input(key, value) || this.cd.input(key, value) || this.cu.input(key, value) || this.gv.input(key, value) || this.kd.input(key, value) || this.ac.input(key, value) || this.rw.input(key, value) || this.vr.input(key, value) || this.dr.input(key, value) || this.ei.input(key, value) || this.bn.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.sk.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.cs.input(key, value) || this.sd.input(key, value) || this.cc.input(key, value) || this.cw.input(key, value) || this.fb.input(key, value) || this.ag.input(key, value) || this.fw.input(key, value) || this.gr.input(key, value) || this.gw.input(key, value) || this.dp.input(key, value) || this.xd.input(key, value) || this.pa.input(key, value) || this.sa.input(key, value) || this.fa.input(key, value) || this.co.input(key, value) || this.fc.input(key, value) || this.pt.input(key, value) || this.bd.input(key, value) || this.cf.input(key, value) || this.ts.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
     if (k === "measure") this.measure = value;
@@ -697,5 +708,5 @@ export class OfficeView {
     return true;
   }
   search(q: string): void { this.query = q; this.crm.query = q; }
-  reset(): void { this.tl.reset(); this.kp.reset(); this.fr.reset(); this.record = ""; this.tab = "details"; this.query = ""; this.crm.query = ""; this.crm.open = ""; this.ct.open = 0; this.sd.reset(); this.cu.reset(); this.gv.reset(); this.kd.reset(); this.ac.reset(); this.rw.reset(); this.rcv.reset(); this.mq.reset(); this.cc.reset(); this.cw.reset(); this.gd.reset(); this.prp.reset(); this.sch.reset(); this.tc.reset(); this.bo.reset(); this.dv.reset(); this.sea.reset(); this.air.reset(); this.pa.reset(); this.sa.reset(); this.sk.reset(); this.ag.reset(); this.fw.reset(); this.ow.reset(); this.gr.reset(); this.gw.reset(); this.dp.reset(); this.xd.reset(); this.co.reset(); this.fc.reset(); this.pt.reset(); this.bd.reset(); this.cf.reset(); this.ts.reset(); }
+  reset(): void { this.tl.reset(); this.kp.reset(); this.fr.reset(); this.record = ""; this.tab = "details"; this.query = ""; this.crm.query = ""; this.crm.open = ""; this.ct.open = 0; this.sd.reset(); this.cu.reset(); this.gv.reset(); this.kd.reset(); this.ac.reset(); this.rw.reset(); this.rcv.reset(); this.mq.reset(); this.cc.reset(); this.cw.reset(); this.gd.reset(); this.prp.reset(); this.sch.reset(); this.tc.reset(); this.madeBo?.reset(); this.dv.reset(); this.sea.reset(); this.air.reset(); this.pa.reset(); this.sa.reset(); this.sk.reset(); this.ag.reset(); this.fw.reset(); this.ow.reset(); this.gr.reset(); this.gw.reset(); this.dp.reset(); this.xd.reset(); this.co.reset(); this.fc.reset(); this.pt.reset(); this.bd.reset(); this.cf.reset(); this.ts.reset(); }
 }

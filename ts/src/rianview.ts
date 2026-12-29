@@ -2,6 +2,7 @@
  *  hard questions, for every host. All rules come from the engines (rianzap, rianchoice, rianchat, rian); this file only draws and passes on
  *  taps. No DOM: html() returns a string, the host binds data-act (prefix rn:) and data-in (rn:) and redraws on change(). Words: web/rian (rn_).
  *  A model is a function that gives pieces of text; the host hands in the ones that answer now. */
+import { copyIconHtml } from "./copyfield.js";
 import { RIAN_CHAT } from "./rianchat.generated.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { RIAN_ZAP } from "./rianzap.generated.js";
@@ -40,7 +41,7 @@ export interface RnHost {
   now: () => { online: boolean; off: readonly string[]; flex: readonly string[]; volt: readonly string[]; own: Readonly<Record<string, readonly string[]>>; server: readonly string[]; ceiling: { limit: number | null; used: number } };
   models: { flex?: RnModel; volt?: RnModel; crux?: (p: RiPrompt) => Promise<string> };
   records: (question: string) => readonly RhSource[]; offer: (kind: RzFormKind, said: string) => Readonly<Record<string, unknown>>; onDraft: (d: { kind: RzFormKind; fields: Record<string, string> }) => void;
-  flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, file: RfResult) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
+  flags: (text: string) => readonly string[]; pickFile: (got: (name: string, file: RfResult) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
   /** The business's own records for the one-tap tasks; without them a task is asked like any question. */
   tasks?: RkHost["tasks"];
   /** The voice that reads aloud; the device's own when not given. */
@@ -151,7 +152,6 @@ export class RianView {
     else if (k === "pick") { const o = this.side().zap?.options.find((o) => o.id === x), all = [...rzOwnEntries(h.own), ...h.business(), ...h.pack], e = o && all.find((e) => e.id === x); if (o && e) { const l = this.last(); l.text = e.a ?? ""; this.side().zap = { kind: e.a === null ? "sign_in" : "sure", from: o.from, id: e.id, q: o.q, a: e.a, source: e.source, options: [], next: this.side().next }; } }
     else if (k === "keep") { const q = this.question(); if (q && !this.later.includes(q)) this.later.push(q); this.note = t("rn_kept_later"); }
     else if (k === "person") h.person(); else if (k === "help") h.help();
-    else if (k === "copy") { const l = this.chat.turns[Number(x)]; if (l) { h.copy(l.text); this.note = t("rn_copied"); } }
     else if (k === "change") { const l = this.chat.turns[Number(x)]; if (l?.who === "person" && !rhWriting(this.chat)) { this.changing = Number(x); this.text = l.text; } }
     else if (k === "nochange") { this.changing = null; this.text = ""; }
     else if (k === "version") { const [n, v] = x.split(".").map(Number); this.showing[n!] = v!; }
@@ -291,7 +291,7 @@ export class RianView {
       out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? `<span class="rn-ok">${this.ic("ui-check")}${esc(t("rn_checked"))}</span>` : !old && fig && x.check === "not_checked" ? `<span>${this.ic("ui-warning")}${esc(t("rn_not_checked"))}</span>` : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
     }
     if (x.state !== "writing" && !z && versions[v] && !this.h.ruleKnown?.() && rsTopic(this.chat.turns[i - 1]?.text ?? "", this.h.lang)) out.push(this.say(t("at_unconfirmed"), "warn", "ui-warning"));
-    if (x.state !== "writing" && last && (versions[v] || x.state === "held" || x.state === "stopped")) out.push(`<div class="rn-acts">${versions.length > 1 && v > 0 ? this.iconB(`version:${i}.${v - 1}`, "ui-arrow-left", "rn_back") : ""}${old ? this.iconB(`version:${i}.${v + 1}`, "ui-chevron-right", "rn_try_again") : ""}${this.iconB(`copy:${i}`, "ui-copy", "rn_copy")}${versions[v] ? this.b("ask:read", "rn_reading", { cls: "rn-plain", pressed: this.ask === "read" }) : ""}${z ? "" : this.iconB("again", "ui-sync", "rn_try_again")}${x.model === "flex" ? this.b("bigger", "rn_try_bigger", { icon: "ui-bolt", cls: "rn-plain" }) : ""}${this.alone ? "" : this.b("ask:into", "rn_turn_into", { icon: "ui-doc", cls: "rn-plain" }) + this.b("ask:wrong", "rn_wrong", { icon: "ui-edit", cls: "rn-plain" })}</div>`);
+    if (x.state !== "writing" && last && (versions[v] || x.state === "held" || x.state === "stopped")) out.push(`<div class="rn-acts">${versions.length > 1 && v > 0 ? this.iconB(`version:${i}.${v - 1}`, "ui-arrow-left", "rn_back") : ""}${old ? this.iconB(`version:${i}.${v + 1}`, "ui-chevron-right", "rn_try_again") : ""}${copyIconHtml(this.h.t, { name: "LynkAssist", value: x.text })}${versions[v] ? this.b("ask:read", "rn_reading", { cls: "rn-plain", pressed: this.ask === "read" }) : ""}${z ? "" : this.iconB("again", "ui-sync", "rn_try_again")}${x.model === "flex" ? this.b("bigger", "rn_try_bigger", { icon: "ui-bolt", cls: "rn-plain" }) : ""}${this.alone ? "" : this.b("ask:into", "rn_turn_into", { icon: "ui-doc", cls: "rn-plain" }) + this.b("ask:wrong", "rn_wrong", { icon: "ui-edit", cls: "rn-plain" })}</div>`);
     if (last && x.state !== "writing" && versions[v] && (this.ask === "read" || reading)) out.push(`<div class="rn-chips">${this.b(`read:${key}`, reading ? "ra_stop" : "ra_read", { pressed: reading }) + this.b("easy", "ra_easy", { pressed: easyReading() }) + (old ? "" : this.b("simpler", "rn_simpler"))}</div>`);
     if (last && this.ask === "into") out.push(`<div class="rn-chips" data-order="alpha">${["booking", "invoice", "order", "task"].map((k) => this.b(`into:${k}`, `rn_into_${k}`)).join("")}</div>`);
     if (last && this.ask === "wrong") out.push(`<div class="rn-card">${this.field("typed", t("rn_wrong_what"), t("rn_wrong_hint"), this.typed, { area: 2 })}<div class="rn-row">${this.b("wrong", "rn_wrong_send", { cls: "rn-go" })}${this.b("ask:wrong", "rn_back", { cls: "rn-plain" })}</div></div>`);

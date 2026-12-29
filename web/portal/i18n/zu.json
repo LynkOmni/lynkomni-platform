@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0df7d1e9c5d02e296106b9fb75e0d6229e211b1eb234774d93e5d92af6446c7a",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "Impendulo",
   "fr_ask": "Buza",
@@ -505,7 +505,7 @@
   "su_why_row_price": "Thayipha intengo engaphezu kukaziro.",
   "su_why_row_twice": "Le nto isohlwini kabili.",
   "su_why_row_unit": "Iyunithi akuyona esesivumelwaneni.",
-  "su_why_rows": "Engeza okungenani umugqa owodwa, ungeqi ku-20,000.",
+  "su_why_rows": "Engeza okungenani umugqa owodwa, ungeqi ku-20000.",
   "su_why_ship_more": "Lokho kungaphezu kwalokho oku-odiwe.",
   "su_why_staff": "Umnikazi noma umphathi kuphela owamukela okuthunyelwa ngabahlinzeki.",
   "su_why_state": "Lokhu angeke kwenziwe manje.",

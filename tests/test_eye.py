@@ -52,7 +52,7 @@ class Rule(unittest.TestCase):
             for k in keys:
                 for m in re.finditer(rf'"{k}"', src):
                     near = src[max(0, m.start() - 420):m.start()]
-                    if "words: {" not in near and "show_details" != k and rel not in ("ts/src/marketcare.ts", "ts/src/rianownview.ts"):     # there the button makes a new one-time code
+                    if "words: {" not in near and "show_details" != k and rel not in ("ts/src/marketcare.ts", "ts/src/rianownview.ts", "ts/src/adcodesview.ts"):     # there the button makes a new one-time code; an ad's code is the public QR picture to print
                         bad.append((rel, k))
             for m in re.finditer(r'<button[^`]{0,400}?(?:fd_eye_show|fd_eye_hide|wy_pw_show|wy_pw_hide)', src):
                 bad.append((rel, m.group(0)[:80]))
@@ -123,7 +123,7 @@ class Working(unittest.TestCase):
             self.assertIn("14 of 15 characters", pg.inner_text("#wyPwch-live")); self.assertIn("Keep typing", pg.inner_text("#wyPwch2-live"))
             pg.click('[data-act="wy:pw:chset"]')
             self.assertEqual(pg.get_attribute("#wyPwch", "type"), "password", "going on hides it")
-            self.assertIn("Add 1 more character", pg.inner_text("#wyPwch-live"))
+            pg.wait_for_function("document.getElementById('wyPwch-live')?.innerText.includes('Add 1 more character')")     # a slow machine shows the waiting picture first
             pg.fill("#wyPwch", "harbour lights 27"); pg.fill("#wyPwch2", "harbour lights 27"); self.assertIn("Both passwords match", pg.inner_text("#wyPwch2-live"))
 
     def test_it_hides_after_thirty_seconds_on_leaving_and_says_caps_lock(self):

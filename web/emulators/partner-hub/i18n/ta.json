@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_add_provider": "வழங்குநர் சேர்க்கப்பட்டார்",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "தொலைபேசியால் தட்டிச் செலுத்துதல்",
   "hub_slot_tax_filing": "வரி அறிக்கைகளைத் தாக்கல் செய்தல்",
   "hub_slot_toll_network": "சுங்கச் சாலை வலையமைப்புகள்",
+  "hub_slot_traffic_data": "நேரடிப் போக்குவரத்து",
   "hub_slot_transport_data": "கப்பல் இருப்பிடம் மற்றும் விமான நிலைத் தரவு",
   "hub_slot_travel_activities_supplier": "செயல்பாடுகள் விநியோகஸ்தர்",
   "hub_slot_travel_cover_partner": "பயணக் காப்பீட்டுக் கூட்டாளர்",

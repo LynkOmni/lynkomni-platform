@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_add_provider": "प्रदाता जोड़ा गया",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "फ़ोन से टैप करके भुगतान",
   "hub_slot_tax_filing": "कर विवरणी दाखिल करना",
   "hub_slot_toll_network": "टोल नेटवर्क",
+  "hub_slot_traffic_data": "लाइव यातायात",
   "hub_slot_transport_data": "जहाज़ों की स्थिति और उड़ानों का डेटा",
   "hub_slot_travel_activities_supplier": "गतिविधि आपूर्तिकर्ता",
   "hub_slot_travel_cover_partner": "यात्रा बीमा साझेदार",

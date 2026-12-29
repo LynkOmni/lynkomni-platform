@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "0df7d1e9c5d02e296106b9fb75e0d6229e211b1eb234774d93e5d92af6446c7a",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "Jawapan",
   "fr_ask": "Tanya",
@@ -505,7 +505,7 @@
   "su_why_row_price": "Taip harga melebihi sifar.",
   "su_why_row_twice": "Barang ini ada dua kali dalam senarai.",
   "su_why_row_unit": "Unit ini bukan yang dalam perjanjian.",
-  "su_why_rows": "Tambah sekurang-kurangnya satu baris, dan tidak lebih daripada 20,000.",
+  "su_why_rows": "Tambah sekurang-kurangnya satu baris, dan tidak lebih daripada 20000.",
   "su_why_ship_more": "Itu lebih daripada yang dipesan.",
   "su_why_staff": "Hanya pemilik atau pengurus menerima kiriman pembekal.",
   "su_why_state": "Ini tidak boleh dilakukan sekarang.",

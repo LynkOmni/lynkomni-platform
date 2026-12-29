@@ -24,7 +24,7 @@ test("an own address must be one a business can own; the record shows until it i
   const d = new PublicDemo("mamas.kitchen", ["Tea", "Milk"], 0, "owner", true), p = d.page;
   p.input("host", "shop.lynkomni.com"); d.act("domain", true); assert.equal(p.d.domain, null); assert.ok(p.html(o).includes("ckd_e_host"));
   p.input("host", "www.mamas.example"); d.act("domain", true); assert.ok(p.html(o).includes("_lynkomni-shop.www.mamas.example")); d.act("check", true); assert.ok(p.html(o).includes("ckd_d_not"));
-  d.act("feed", true); d.act("check", true); assert.equal(p.d.address, "https://www.mamas.example"); assert.equal(d.act("copy:feed", true).copy, "https://www.mamas.example/feed.xml");
+  d.act("feed", true); d.act("check", true); assert.equal(p.d.address, "https://www.mamas.example"); assert.equal(p.d.feed, "https://www.mamas.example/feed.xml");
 });
 test("no handle, nothing public; names cannot break out; a deleted Storefront says so and does nothing", () => {
   assert.ok(new PublicPage(data({ address: "" })).html(o).includes("hub:online_shop")); assert.ok(new PublicPage(data()).html(o).includes("Tea &lt;1 kg>"));

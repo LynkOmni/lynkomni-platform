@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "全ページを一つのファイルに (AI ツール用)",
   "dc_answer": "回答",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "今日の呼び出しを使い切りました。UTC の午前 0 時に再開します。",
   "dc_x_key_ended": "キーは終了しました。新しく作ってください。",
   "dc_x_key_stopped": "キーは停止されました。新しく作ってください。",
+  "dc_x_maintenance": "ただいま作業中です。保存した内容は失われません。",
   "dc_x_never_changes": "この種類の記録は、一度作ると変わりません。訂正する新しい記録を作ってください。",
   "dc_x_never_here": "これは API では決して行いません。ご本人が LynkOmni の中で行います。",
   "dc_x_no_consent": "お店が許可していません。「連携アプリ」で同意してもらってください。",

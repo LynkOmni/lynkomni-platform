@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_add_provider": "공급자 추가됨",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "휴대폰 터치 결제",
   "hub_slot_tax_filing": "세금 신고서 제출",
   "hub_slot_toll_network": "통행료 네트워크",
+  "hub_slot_traffic_data": "실시간 교통",
   "hub_slot_transport_data": "선박 위치 및 항공편 상태 데이터",
   "hub_slot_travel_activities_supplier": "액티비티 공급업체",
   "hub_slot_travel_cover_partner": "여행 보험 파트너",

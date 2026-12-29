@@ -37,7 +37,7 @@ class QueryHarm:
     def day(s, owner, now=None):
         """Once a day: reads what is new where too much is new, and writes or renews the draft. [{website, since}] of drafts that are new."""
         t, out = Q._now(now), []; since = _today(t - L["look_days"] * Q.DAY)
-        for site in s.q.sites(owner):
+        for site in s.q.within(owner):
             s._from_copy(owner, site)
             if s.db.execute("select count(*) from qy_arrived where owner=? and site=? and day>=?", (owner, site, since)).fetchone()[0] < L["attack_min"]: continue
             most = min(L["read_a_day"], s.q.left(owner, t) // 5)                 # never more than a fifth of what the month still holds

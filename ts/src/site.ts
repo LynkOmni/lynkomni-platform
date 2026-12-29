@@ -11,6 +11,7 @@
  * a tablet and a computer (labelled Sample); every product page plays a short walkthrough and then lets the visitor try it; movement
  * is rich but calm and stops under reduced motion and in Lite mode (ts/src/sitemotion.ts). Pages are plain strings (no DOM).
  */
+import { copyFieldHtml } from "./copyfield.js";
 import { slotHtml, whyHtml } from "./ads.js";
 import { MESSAGES } from "./parts.generated.js";
 import { featureKeys, featureLabel, featureRowHtml, firstTier, planCompareHtml, resolveTiers, valueHtml, whatYouGetHtml, type TierFeatures } from "./plans.js";
@@ -832,7 +833,7 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
     if (x.id === "buy" && a && !offer) bad.set("offer", t("ws_tl_offer_how"));
     if ([...words].length > BUTTON_WORDS_MAX) bad.set("words", t("ws_tl_words_how", { max: num(BUTTON_WORDS_MAX, L.locale) }));
     if (a && !bad.size) {
-      const href = h ? `${shop}/${h.username}/chat` : offer!, part = (id: string, head: string, text: string, how = ""): string => `<h2 class="ws-wkh">${esc(t(head))}</h2>${how ? `<p>${esc(t(how))}</p>` : ""}<pre class="ws-code" dir="ltr" translate="no" tabindex="0" id="wsCopy_${id}">${esc(text)}</pre><p class="ws-ctas"><button type="button" class="ws-ghost" data-act="site:copy:${id}">${esc(t(st.copied === id ? "copied" : "ws_tl_copy"))}</button></p>`;
+      const href = h ? `${shop}/${h.username}/chat` : offer!, part = (id: string, head: string, text: string, how = ""): string => `<h2 class="ws-wkh">${esc(t(head))}</h2>${how ? `<p>${esc(t(how))}</p>` : ""}${copyFieldHtml(t, { name: t(head), value: text, long: true, id: `wsCopy_${id}`, cls: "ws-code" })}`;
       out = `<div role="status"><h2 class="ws-wkh">${esc(t("ws_tl_preview"))}</h2><p><span class="ws-ownbtn">${esc(words)}</span></p></div>${part("code", "ws_tl_code", buttonCode(href, words), "ws_tl_code_how")}<p>${esc(t("ws_tl_code_safe"))}</p>${part("address", "ws_tl_share", href)}`;
     }
     fields = [...(x.id === "buy" ? [["offer", `${shop}/amani/products/${format("LST", "123456789015")}`] as [string, string]] : []), ["words", t(x.id === "chat" ? "ws_tl_chat_say" : "ws_tl_buy_say")]];

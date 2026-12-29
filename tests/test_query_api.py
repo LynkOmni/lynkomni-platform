@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import types
 import unittest
 from urllib.parse import quote
 from unittest import mock
@@ -91,6 +92,16 @@ class Answers(QueryBase):
         self.assertEqual([one("moves")[0][k] for k in ("old", "state", "looked_on")], [F + "old", None, None]); self.assertEqual([one("listings")[0][k] for k in ("address", "missing")], ["https://map.example/b", []])
         self.assertEqual([one("rivals")[0][k] for k in ("rival", "among_most_visited", "visits_low")], ["good.example", None, None]); self.assertEqual([one("reports")[0][k] for k in ("name", "parts", "monthly")], ["Hill", ["visits"], True]); self.assertEqual([one("fixes")[0][k] for k in ("kind", "page", "becomes")], ["title", F, "Bread in Kigali"])
 
+    def test_branches_in_the_map(self):
+        site, q = self.add(), self.p.query; l = [("m1", {"place_id": f"b{i}", "kind": "branch", "name": "Ama's Bread", "at": [-1_950_000 + i * 50_000, 30_060_000], "landmark": ""}) for i in range(60)]; q.near.places = types.SimpleNamespace(own=lambda o: [p for _, p in l], everyone=lambda: l)
+        self.assertEqual(self.ok("query:branches.read")["records"], []); q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 1, "at": T, "kind": "near", "data": {"site": site, "word": "bread", "on": True}}], T)
+        got, tail = [], ""
+        while True:
+            r = self.ok("query:branches.read", tail=tail); got += r["records"]
+            if not r.get("next"): break
+            tail = "?after=" + quote(r['next'])
+        self.assertEqual((len(got), len({x["id"] for x in got})), (60, 60)); self.assertEqual((got[0]["branch"], got[0]["word"], got[0]["first_three"], len(got[0]["spots"])), ("Ama's Bread", "bread", 49, 49))
+
     def test_a_fix_is_shown_and_never_approved_by_an_app(self):
         self.add(); i = self.p.query.draft("m1", "redirect", {"from": "/old", "to": "/rye"}, T)
         self.assertEqual(self.ok("query:fixes.read")["records"], [{"id": str(i), "kind": "redirect", "state": "draft", "made_at": T, "page": None, "was": "/old", "becomes": "/rye"}])
@@ -152,7 +163,8 @@ class Fields(QueryBase):
         q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 1, "at": T, "kind": "goal", "data": {"site": site, "kind": "visits", "target": 9, "by_day": "2099-01-01"}}], T)
         q.db.execute("insert into qy_found values('m1',?,?,'title_missing',?,'high',?,?,'open',0,0)", (site, f"https://{site}/", json.dumps({"count": 1}), T, T))
         q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY))
-        for i, (k, d) in enumerate((("moved", {"pairs": [[f"https://{site}/a", f"https://{site}/b"]]}), ("listing", {"address": "https://map.example/b"}), ("rival", {"address": "https://good.example/"}), ("sheet", {"name": "Hill", "note": "", "parts": ["visits"], "monthly": True}))): self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 2 + i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted")
+        l = [("m1", {"place_id": "b1", "kind": "branch", "name": "Ama's Bread", "at": [-1_950_000, 30_060_000], "landmark": ""})]; q.near.places = types.SimpleNamespace(own=lambda o: [p for _, p in l], everyone=lambda: l)
+        for i, (k, d) in enumerate((("moved", {"pairs": [[f"https://{site}/a", f"https://{site}/b"]]}), ("listing", {"address": "https://map.example/b"}), ("rival", {"address": "https://good.example/"}), ("sheet", {"name": "Hill", "note": "", "parts": ["visits"], "monthly": True}), ("near", {"word": "bread", "on": True}))): self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 2 + i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted")
         for scope, want in QA.MINE["fields"]["gives"].items():
             r = self.ok(scope)["records"] if not D.is_write(scope) else [q.keep.words("m1")[0]]
             self.assertTrue(r, scope); self.assertEqual(set(r[0]), set(want), scope)

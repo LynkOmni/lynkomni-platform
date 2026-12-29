@@ -114,7 +114,7 @@ function pvView(): EssentialView {
   const cur = C.pack().currency, dec = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2, now = (): number => Math.floor(Date.now() / 1000), country = C.pack().code;
   const k = new LiveEssential(esSample(country, cur, 10 ** dec * (dec ? 1 : 100), Math.floor(now() / 86400)), "visitor", now, () => null, { ready: () => !S.realUser });
   return (PV = new EssentialView(k, { t, icon: (id) => icon(id), lang: () => (W.isTest() ? "en" : S.lang), prefix: "es:", online: () => S.online, country: () => country, now, money: (n, c) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: c }).format(n / 10 ** dec), decimals: () => dec,
-    phone: (id, label, land) => phoneFieldHtml(pvFields(), { id, label, country: land, digits: PV_DIGITS }), number: () => PV_FULL || null, chip, copy: () => { /* the kiosk prints the code */ }, classes: { secondary: "ghost", note: "es-note", field: "es-field" }, till: { only: () => PV_SOLD, cash: false },
+    phone: (id, label, land) => phoneFieldHtml(pvFields(), { id, label, country: land, digits: PV_DIGITS }), number: () => PV_FULL || null, chip, classes: { secondary: "ghost", note: "es-note", field: "es-field" }, till: { only: () => PV_SOLD, cash: false },
     pay: (_b, answer) => { window.setTimeout(() => answer(S.online && !S.fail), 1500); }, stepUp: (then) => then(), draw: () => draw() }));
 }
 const pvReset = (): void => { PV?.quiet(); PV = null; PV_DIGITS = ""; PV_FULL = ""; };

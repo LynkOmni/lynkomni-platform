@@ -144,7 +144,7 @@ function sowPlanHtml(L: SowView, st: SowState): string {
       ${move ? `<dl class="sow-rows">${SOW_LIMITS.map((id) => `<div class="sow-row"><dt>${esc(t(`sow_l_${id}`))}</dt><dd>${esc(mx(st.other as SpTier, id))}</dd></div>`).join("")}</dl>${move.over.length ? noticeHtml(t, { level: "warning", text: `${t("sow_move_over")} ${move.over.map((o) => t(`sow_l_${o.id}`)).join(", ")}`, how: t("sow_move_rule") }) : noticeHtml(t, { level: "success", text: t("sow_move_ok") })}` : ""}</section>`;
 }
 /** The preview shows the welcome that was made last, as the customer it is for would meet it. */
-const sowMoment = (V: OlvState): OlNow => { const g = V.part === "greets" ? V.more.greets.at(-1) : undefined; return !g ? { open: true, back: false } : { open: g.open !== "closed", back: g.who === "back", page: g.page.replace("*", ""), ...(g.days[0] ? { day: g.days[0] } : {}) }; };
+const sowMoment = (V: OlvState): OlNow => { const g = V.part === "greets" ? V.more.greets.at(-1) : undefined; return !g ? { open: true, back: false } : { open: g.open !== "closed", back: g.who === "back", page: g.page.replaceAll("*", ""), ...(g.days[0] ? { day: g.days[0] } : {}) }; };
 /** The business's own help page as a customer meets it, with or without an account. */
 function sowPageHtml(L: SowView, st: SowState): string {
   const x = sowSeen(st); return `${olvPreviewHtml(L, x.look, x.more, st.mode, st.business, st.hours, undefined, st.logos.get(st.now.brand)?.src, sowIcon(st), sowIcon(st, "assistant"), sowShows(st, x.more))}${st.warn ? noticeHtml(L.t, { level: "info", text: L.t("ohx_warn_text") }) : ""}${visitorHtml(L, st.ask)}`;

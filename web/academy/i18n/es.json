@@ -47,7 +47,7 @@
   "ac_cards": "Tarjetas para recordar",
   "ac_cards_due": "Tarjetas para repasar hoy: {n}",
   "ac_cards_rule": "Las tarjetas que usted sabe vuelven más tarde. Las demás vuelven mañana.",
-  "ac_cert_code": "Comprobar código",
+  "ac_cert_code": "Código de comprobación",
   "ac_cert_expired": "Terminado",
   "ac_cert_expiring": "Termina pronto",
   "ac_cert_rule": "Cualquiera puede comprobar un certificado con su código. Nunca muestra sus notas.",

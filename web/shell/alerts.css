@@ -25,6 +25,8 @@
 /* a page with no button style of its own still gets a proper button (no weight, so a page's own style wins) */
 :where(.al-act) { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
 :where(.al-act.primary) { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.td-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.td-list > li { margin: 0; }
 .al-field { margin-block-start: 10px; }
 .al-stack { display: flex; flex-direction: column; gap: 10px; }
 .al-stack .al-count { margin: 0; font-weight: 700; }

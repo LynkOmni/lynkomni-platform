@@ -113,7 +113,8 @@ button, input, select { font: inherit; color: inherit; }
 .tile:hover { border-color: var(--brand-primary); }
 .tile .pr { color: var(--text-secondary); font-size: 12px; font-feature-settings: var(--font-feature-tabular); }
 .qty { position: absolute; top: 6px; inset-inline-end: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: 700 12px/22px var(--font-body); text-align: center; }
-.foot { flex: none; padding: 8px 10px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; gap: 8px; align-items: center; }
+.foot { flex: none; padding: 8px 10px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.foot > .primary { flex: 1 1 max-content; min-inline-size: 0; }
 .foot.two > * { flex: 1; }
 .sum { flex: none; display: flex; flex-direction: column; font-size: 11px; color: var(--text-secondary); max-width: 120px; }
 .sum strong { font-size: 17px; color: var(--text-primary); font-feature-settings: var(--font-feature-tabular); }

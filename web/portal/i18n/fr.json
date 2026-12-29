@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0df7d1e9c5d02e296106b9fb75e0d6229e211b1eb234774d93e5d92af6446c7a",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "Réponse",
   "fr_ask": "Demander",
@@ -505,7 +505,7 @@
   "su_why_row_price": "Saisissez un prix au-dessus de zéro.",
   "su_why_row_twice": "Cet article est deux fois dans la liste.",
   "su_why_row_unit": "L'unité n'est pas celle de l'accord.",
-  "su_why_rows": "Ajoutez au moins une ligne, et au plus 20,000.",
+  "su_why_rows": "Ajoutez au moins une ligne, et au plus 20000.",
   "su_why_ship_more": "C'est plus que ce qui a été commandé.",
   "su_why_staff": "Seul un propriétaire ou un responsable accepte ce que les fournisseurs envoient.",
   "su_why_state": "Impossible pour le moment.",

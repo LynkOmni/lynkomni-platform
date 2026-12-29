@@ -575,6 +575,13 @@
   ],
   "practice_min": 100,
   "calls_never_recorded_without": "a yes from everyone on the call",
+  "speech": {
+   "sure_from_bp": 8000,
+   "captions_shown": 6,
+   "line_chars": 600,
+   "picture_spots": 9,
+   "rule": "The first words of a caption show as they are said and a finished line never changes. A line that was not heard clearly says so and is never guessed. A translation counts only when its numbers, dates and names are the same as in the original, and the original always stands beside it. Card numbers and codes are hidden. Captions are kept only for the time a recording was on, with everyone's yes; the rest is gone when the call ends. An interpreter is someone more on the call: the price is agreed first, and recording stops until they said yes too."
+  },
   "week_top": 10,
   "rating": {
    "scale": 5,
@@ -582,6 +589,53 @@
    "rest_days": 30,
    "min_answers": 5
   }
+ },
+ "apps": {
+  "parts": [
+   "text",
+   "choice",
+   "number",
+   "date",
+   "write",
+   "share",
+   "pay",
+   "done"
+  ],
+  "parts_max": 12,
+  "choices_max": 8,
+  "text_max": 500,
+  "label_max": 60,
+  "steps_max": 40,
+  "ends_after_minutes": 30,
+  "share": [
+   "name",
+   "phone",
+   "email",
+   "place"
+  ],
+  "rule": "A small app in a chat is made of LynkOmni's own parts: the app sends what to ask as plain data, never code, pictures or links, and LynkChat draws it, so it looks and works the same on every screen. Only an app listed on LynkHub that the business switched on opens. The app learns only what the person answers, under a number that is different in every business. A name, phone number, email or place goes to it only after a yes to that one thing. It never sees a card: a payment is the chat's own step with its own yes, and the app is told only paid or not. An app that asks for a password, PIN or card, puts in a link or takes LynkOmni's name is stopped at once. Children's accounts open none."
+ },
+ "advice": {
+  "by": [
+   "time",
+   "question"
+  ],
+  "minutes": [
+   10,
+   240
+  ],
+  "answer_hours_max": 72,
+  "absent_minutes": 10,
+  "warn_minutes": 5,
+  "question_chars": 2000,
+  "clearing_up": 1,
+  "licensed": [
+   "law",
+   "health",
+   "money",
+   "tax"
+  ],
+  "rule": "A person gives the advice, never the assistant. The whole price and the time come first and need the customer's yes; nothing starts before the payment partner confirmed the payment. The clock counts only while both are there, stops when the line drops, and ends by itself: more time is a new yes and a new payment. An adviser who does not come, or a question not answered in time, is owed back in full; an adviser who leaves early owes back the minutes left. Money counts as given back only when the payment partner says so. Advice in law, health, money or tax opens only where the country's lawyer said yes and the adviser's licence was checked."
  },
  "look": {
   "text_contrast_x100": 450,
@@ -677,8 +731,8 @@
    "n": 3,
    "name": "Basic phones",
    "group": "reach",
-   "state": "partner",
-   "where": "chatreach.ts phone (text and voice partner on a test version)"
+   "state": "screen",
+   "where": "chatreach.ts phone; page cht_own; real texts and calls wait for the text and call partners"
   },
   {
    "n": 4,
@@ -691,15 +745,15 @@
    "n": 5,
    "name": "No internet",
    "group": "reach",
-   "state": "engine",
-   "where": "chatreach.ts OfflineDesk; nearby relay waits for LynkMesh (14)"
+   "state": "screen",
+   "where": "chatreach.ts OfflineDesk and chatmesh.ts through LynkMesh, services/chat_world.py from_mesh; page cht_offline. The radios come with the phone apps (14)"
   },
   {
    "n": 6,
    "name": "The phone's own messages",
    "group": "reach",
-   "state": "partner",
-   "where": "chatreach.ts wayTo (rich text partner on a test version)"
+   "state": "screen",
+   "where": "chatreach.ts wayTo; page cht_outside; sending waits for the text partner"
   },
   {
    "n": 7,
@@ -719,15 +773,15 @@
    "n": 9,
    "name": "Say it and it is done",
    "group": "deal",
-   "state": "partner",
-   "where": "chatdeal.ts Plan (the assistant model's partner writes the plan; until then a plan is given)"
+   "state": "screen",
+   "where": "chatdeal.ts Plans; page cht_doing; reading a sentence into a plan waits for the assistant model's partner"
   },
   {
    "n": 10,
    "name": "Small apps inside the chat",
    "group": "deal",
-   "state": "later",
-   "where": "LynkHub (11, M1)"
+   "state": "screen",
+   "where": "chatapps.ts SmallApps, smallScreen; page cht_apps; LynkHub through chatdoors.ts cdHub; the cloud in services/chat_world.py app_screen"
   },
   {
    "n": 11,
@@ -768,8 +822,8 @@
    "n": 16,
    "name": "Pay, share the bill, get money back",
    "group": "deal",
-   "state": "partner",
-   "where": "chatdeal.ts splitBill, RefundMirror (payment partner on a test version)"
+   "state": "screen",
+   "where": "chatdeal.ts splitBill, RefundMirror; page cht_bills; money moves only through the payment partner"
   },
   {
    "n": 17,
@@ -803,29 +857,29 @@
    "n": 21,
    "name": "Call from the chat",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts call (call partner on a test version); practice page cht_calls"
+   "state": "screen",
+   "where": "chatteam.ts call; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 22,
    "name": "Voicemail in writing",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts voicemail (speech partner on a test version); practice page cht_calls"
+   "state": "screen",
+   "where": "chatspeech.ts VoiceNotes; services/chat_world.py voice, voice_words, voices; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 23,
    "name": "Show it live",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts draw, record"
+   "state": "screen",
+   "where": "chatteam.ts draw, record; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 24,
    "name": "Speak your language, hear theirs",
    "group": "team",
-   "state": "partner",
-   "where": "speech partner"
+   "state": "screen",
+   "where": "chatspeech.ts VoiceNotes, read aloud by readaloud.ts; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 25,
@@ -838,8 +892,8 @@
    "n": 26,
    "name": "Live captions",
    "group": "team",
-   "state": "partner",
-   "where": "speech partner"
+   "state": "screen",
+   "where": "chatspeech.ts LiveCaptions, Interpreters; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 27,
@@ -915,8 +969,8 @@
    "n": 37,
    "name": "The call desk",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts call, voicemail; practice page cht_calls"
+   "state": "screen",
+   "where": "chatteam.ts call, voicemail; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 38,
@@ -1083,8 +1137,8 @@
    "n": 61,
    "name": "Paid advice",
    "group": "deal",
-   "state": "later",
-   "where": "LynkBooking (8, M4)"
+   "state": "screen",
+   "where": "chatadvice.ts PaidAdvice, OwnTimes; page cht_advice; LynkBooking's calendar through chatdoors.ts cdAdvice; the cloud in services/chat_world.py advice_*"
   },
   {
    "n": 62,
@@ -1182,7 +1236,7 @@
    "name": "The leaders are checked every quarter",
    "group": "team",
    "state": "engine",
-   "where": "catalog/leaders.v1.json next_check"
+   "where": "services/leaders_watch.py, for LynkOmni's own team only, because leaders' names stay inside; no screen for businesses"
   }
  ]
 }

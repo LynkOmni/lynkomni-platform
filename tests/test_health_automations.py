@@ -3,6 +3,7 @@ figures only. TST-001: every expected figure is worked by hand beside it."""
 import datetime
 import json
 import os
+import re
 import unittest
 import zoneinfo
 
@@ -173,6 +174,44 @@ class People(Case):
         self.assertEqual([(x["what"], x["record"]) for x in t], [("message_waiting", self.ref(self.ann))])
         self.assertGreater(t[0]["held_until"], self.now)
 
+    def sent(self):
+        return [(c, p, k, l) for c, p, k, l in self.p.notifier.sender.sent if k.startswith("health_")]
+
+    def test_every_neutral_word_is_a_real_message_in_every_language(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        kinds = {k["id"] for k in json.load(open(os.path.join(root, "catalog", "messages.v1.json"), encoding="utf-8"))["kinds"]}
+        folder = os.path.join(root, "web", "email", "i18n")
+        for what in R.RULES["says"]:
+            self.assertIn(f"health_{what}", kinds)
+        for f in os.listdir(folder):
+            words = json.load(open(os.path.join(folder, f), encoding="utf-8"))["texts"]
+            for what in R.RULES["says"]:
+                self.assertTrue(words.get(f"em_health_{what}"), f"{f} {what}")
+
+    def test_a_message_goes_only_by_the_way_the_person_chose_and_waits_for_the_morning(self):
+        self.a.hears(self.ref(self.ben), "email", "fr")
+        self.fact("OrderReady", "o1", who=self.ref(self.ann), way="collect")
+        self.fact("OrderReady", "o2", who=self.ref(self.ben), way="collect")
+        self.assertEqual(self.sent(), [("text", self.ref(self.ann), "health_order_ready", "rw"), ("email", self.ref(self.ben), "health_order_ready", "fr")])
+        self.now = at(9, 23)
+        self.fact("OrderReady", "o3", who=self.ref(self.ann), way="collect")
+        self.fact("HomeVisitOnWay", "h1", who=self.ref(self.ann), early=self.now + 600, late=self.now + 1800)
+        self.clock("minutely", self.now + 60)
+        self.assertEqual(len(self.sent()), 2, "nobody is woken")
+        held = self.told("order_ready")[-1]["held_until"]
+        self.clock("minutely", held - 1)
+        self.assertEqual(len(self.sent()), 2)
+        for x in (held, held + 60):
+            self.clock("minutely", x)
+        self.assertEqual([k for _, _, k, _ in self.sent()][2:], ["health_order_ready"], "once, and the visit of last night is not told in the morning")
+
+    def test_an_erased_person_hears_nothing_more(self):
+        self.now = at(9, 23)
+        self.fact("OrderReady", "o1", who=self.ref(self.ann), way="collect")
+        self.h.erase(self.place, self.ann, "own", "cleo", now=self.now)
+        self.clock("minutely", at(10, 12))
+        self.assertEqual(self.sent(), [])
+
     def test_a_survey_only_with_a_yes_and_never_after_a_sensitive_visit_or_a_death(self):
         self.f.set_on("m-clinic", "health-visit-survey")
         cat, dan, eve = self.person(), self.person(), self.person()
@@ -222,7 +261,7 @@ class Safety(Case):
         self.add("nia", "signs", {"colour": "green"}, self.ben)
         self.assertEqual(self.tasks("danger_sign", "nia"), [])
         self.add("nia", "signs", {"colour": "red"}, self.ann)
-        self.assertEqual([t["record"] for t in self.tasks("danger_sign", "nia")], [self.ref(self.ann)])
+        self.assertEqual([(t["record"], t["p"]) for t in self.tasks("danger_sign", "nia")], [(self.ref(self.ann), self.ann)])
 
     def critical(self):
         o = self.add("ama", "order", {"test": "potassium", "urgent": True}, self.ann)
@@ -238,6 +277,8 @@ class Safety(Case):
             self.clock("minutely", T0 + m * 60)
         self.assertEqual(self.calls(), [(1, "doctor"), (2, "doctor"), (3, "clinical_lead"), (4, "clinical_lead")])   # now, 5, 10 and 15 minutes
         self.assertEqual(self.told(), [], "the person hears it from a person")
+        with self.assertRaisesRegex(PermissionError, "answer"):
+            self.a.finish(self.place, "ama", self.tasks("critical_result", "ama")[0]["id"], "Seen", self.now)
         self.add("ama", "answered", {"order": o, "what": "going"}, self.ann)
         q = self.a._quiet()
         self.clock("minutely", T0 + 15 * 60 + (q - 1) * 60)
@@ -423,6 +464,10 @@ class Inside(Case):
         self.assertEqual([(t["this_week"], t["usual"]) for t in self.tasks("unusual_rise", "cleo")], [(6, 0)])
         self.assertEqual([(t["by"], t["records"]) for t in self.tasks("please_check_looks", "pri")], [("nia", 3)])
         self.assertEqual(self.tasks("please_check_looks", "nia"), [], "never shown to the person it is about")
+        for i in range(3):
+            self.add("cleo", "look", {}, (self.ann, self.ben, self.person())[i], when=T0 + D)
+        self.clock("daily", T0 + 2 * D)
+        self.assertEqual(([t["by"] for t in self.tasks("please_check_looks", "cleo")], sorted(t["by"] for t in self.tasks("please_check_looks", "pri"))), (["nia"], ["cleo", "nia"]))
 
     def test_referrals_and_who_has_not_come(self):
         a = self.add("ama", "referral", {"to": "HP-x", "why": "x"}, self.ann)
@@ -526,6 +571,15 @@ class Private(Case):
             self.now += 60
             self.fact("OrderReady", f"o{i}", who=self.ref(self.ann), way="collect")
         self.assertEqual(len(self.ran("health-order-ready")), 40, "a busy first day is not unusual")
+
+    def test_every_task_has_its_words_on_the_screens(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        read = lambda *p: open(os.path.join(root, *p), encoding="utf-8").read()
+        src, ts = read("services", "health_automations.py"), read("ts", "src", "medtodo.ts")
+        mine = set(re.findall(r's\.task\([^\n]*?, "([a-z_]+)", "', src)) | set(re.findall(r'"health-[a-z-]+", "([a-z_]+)", "owner"\)', src))
+        shown = dict(re.findall(r'(\w+): "(td_\w+)"', ts))
+        self.assertEqual(mine - {"critical_result"}, set(shown), "a dangerous result has its own card")
+        self.assertLessEqual(set(shown.values()), set(json.loads(read("web", "todo", "strings.en.json"))))
 
     def test_no_event_says_who_or_what(self):
         o = self.add("ama", "order", {"test": "potassium", "urgent": True}, self.ann)

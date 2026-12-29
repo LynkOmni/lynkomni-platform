@@ -67,7 +67,8 @@ def _luhn(digits):
 
 def has_word(text, word):
     """A code word is in the text: in scripts with upper and lower case (Latin, Cyrillic, Greek...) only as a whole word, so
-    'pin' is not found in 'spinach'; in scripts without spaces between words (Chinese, Japanese, Thai...) anywhere."""
+    'pin' is not found in 'spinach'; in scripts without spaces between words (Chinese, Japanese, Thai...) anywhere,
+    and a letter of such a script ends a word too: 'PIN' is found in 'PINは' and 'PIN을'."""
     low, w = text.lower(), (word or "").lower()
     if not w:
         return False
@@ -76,7 +77,7 @@ def has_word(text, word):
     while i >= 0:
         before = low[i - 1] if i > 0 else ""
         after = low[i + len(w)] if i + len(w) < len(low) else ""
-        if not (cased(w[0]) and before.isalpha()) and not (cased(w[-1]) and after.isalpha()):
+        if not (cased(w[0]) and cased(before)) and not (cased(w[-1]) and cased(after)):
             return True
         i = low.find(w, i + 1)
     return False

@@ -62,6 +62,29 @@ class OnThePlatform(unittest.TestCase):
         for bad in (("", AT), ("x", [91_000_000, 0]), ("x", [1.5, 2])):
             with self.assertRaises(ValueError): self.c.put("ama", "home", *bad, now=T0)
 
+    def test_a_business_puts_itself_on_the_map_and_takes_itself_off(self):
+        box, c = [-90_000_000, -180_000_000, 90_000_000, 180_000_000], self.c; a = c.put(self.m, "shop", "Safi", AT, "Market", public=True, now=T0)["place_id"]; b = c.put(self.m, "warehouse", "Depot", AT, now=T0)["place_id"]
+        self.assertEqual(c.businesses(box), []); self.assertTrue(c.on_the_map(self.m, a, ["bread", " cakes "], [{"day": 1, "open": 480, "close": 1020}]))
+        self.assertEqual(c.businesses(box, lambda m: (6, 27) if m == self.m else (0, 0)), [{"id": a, "name": "Safi", "at": AT, "offers": ["bread", "cakes"], "hours": [{"day": 1, "open": 480, "close": 1020}], "reviews": 6, "stars_sum": 27}])
+        self.assertEqual(c.businesses([80_000_000, 0, 81_000_000, 1]), [])
+        for bad in ((b, ["x"], None), (a, [], None), (a, ["y" * 41], None), (a, ["x"], [{"day": 7, "open": 0, "close": 1}]), (a, ["x"], [{"day": 1, "open": 9, "close": 9}])):
+            with self.assertRaises(ValueError): c.on_the_map(self.m, *bad)
+        self.assertFalse(c.on_the_map(self.m, a, None)); self.assertEqual(c.businesses(box), []); c.on_the_map(self.m, a, ["bread"]); c.put(self.m, "shop", "Safi", AT, "Market", public=False, place_id=a, now=T0); self.assertEqual(c.businesses(box), [], "no longer shown is no longer on the map")
+
+    def test_a_photo_of_the_gate_goes_with_the_link_and_with_the_place(self):
+        from services.images import PictureRefused
+        from tools import picture_samples as S
+        good = S.png_bytes(S.product(800))
+        a = self.c.put("ama", "home", "Home", AT, "Blue gate", now=T0)["place_id"]; code = self.c.link("ama", a, 2, now=T0)["url"].split("#")[1]; self.assertNotIn("photo", self.c.open_link(code, now=T0))
+        one = self.c.photo("ama", a, good); self.assertEqual(self.c.open_link(code, now=T0)["photo"], one["picture_id"]); two = self.c.photo("ama", a, good); self.assertEqual(self.c.open_link(code, now=T0)["photo"], two["picture_id"])
+        with self.assertRaises(LookupError): self.c.photo("eve", a, good)
+        with self.assertRaises(PictureRefused): self.c.photo("ama", a, b"not a picture")
+        numbered = S.png_bytes(S.with_text(S.scene(800, 800), "SALE 50% OFF", (100, 336), 80))
+        with self.assertRaises(PictureRefused): self.c.photo("ama", a, numbered)
+        held = self.c.photo("ama", a, numbered, ask=True); self.assertEqual(held["state"], "accepted"); self.assertNotIn("photo", self.c.open_link(code, now=T0))
+        self.p.images.decide(held["picture_id"], True, "staff1"); self.assertEqual(self.c.open_link(code, now=T0)["photo"], held["picture_id"])
+        self.c.remove("ama", a); self.assertEqual(self.p.images.shown("ama", "gate_photo", a), [])
+
     def test_a_link_ends_by_itself_and_its_code_is_never_kept(self):
         a = self.c.put("ama", "home", "Home", AT, "Blue gate", now=T0); l = self.c.link("ama", a["place_id"], 2, now=T0); code = l["url"].split("#")[1]
         self.assertEqual(l["ends"], T0 + 172_800); self.assertEqual(self.c.open_link(code, now=T0 + 172_799), {"name": "Home", "at": AT, "landmark": "Blue gate"}); self.assertIsNone(self.c.open_link(code, now=T0 + 172_800))
@@ -75,6 +98,51 @@ class OnThePlatform(unittest.TestCase):
         y = self.c.share_me("ama", ["kofi"], 900, now=T0)["share_id"]; self.c.i_am("ama", y, AT, now=T0); self.assertTrue(self.c.stop_me("ama", y)); self.assertIsNone(self.c.where_is("kofi", y, now=T0 + 1))
         for bad in ((["ama"], 900), (["kofi"], 30), (["kofi"], 86_401)):
             with self.assertRaises(ValueError): self.c.share_me("ama", *bad, now=T0)
+
+    def test_traffic_needs_five_who_said_yes_keeps_nobody_and_is_gone_in_minutes(self):
+        self.assertFalse(self.c.passed("ama", "e1", True, "car", 5_000, now=T0)); box = [-1_300_000, 36_800_000, -1_200_000, 36_900_000]
+        for i in range(5): self.c.share_speed(f"p{i}")
+        for i in range(4): self.assertTrue(self.c.passed(f"p{i}", "e1", True, "car", 5_000 + i * 100, now=T0 + i))
+        self.c.passed("p0", "e1", True, "car", 5_050, now=T0 + 9); self.assertEqual(self.c.traffic("KE", box, ["e1"], now=T0 + 10), {})      # one person twice is still one
+        self.c.passed("p4", "e1", True, "bus", 9_000, now=T0 + 10); self.assertEqual(self.c.traffic("KE", box, ["e1"], now=T0 + 20), {"e1>big": {"mms": 5_200, "vehicles": 5, "age_s": 10, "source": "LynkOmni"}})
+        self.assertEqual(self.c.traffic("KE", box, ["e"], now=T0 + 20), {}); self.assertNotIn("p0", str(self.c.db.execute("select * from map_pass").fetchall()))
+        for bad in ((0, "car"), (60_001, "car"), (5_000, "walk"), (5.5, "car")): self.assertFalse(self.c.passed("p0", "e1", True, bad[1], bad[0], now=T0 + 20))
+        self.c.share_speed("p4", False); self.assertEqual(self.c.traffic("KE", box, ["e1"], now=T0 + 20), {}); self.c.passed("p1", "e2", False, "car", 5_000, now=T0 + 2_000)
+        self.assertEqual(self.c.db.execute("select count(*) from map_pass").fetchone()[0], 1)
+
+    def test_a_traffic_partner_fills_only_what_nobody_drove_and_only_once_signed(self):
+        from unittest import mock
+        from services import map_cloud as M
+        from services.movement_partners import SandboxTraffic
+        box, P = [-1_300_000, 36_800_000, -1_200_000, 36_900_000], SandboxTraffic(); self.assertEqual(self.c.traffic("KE", box, ["e1"], P, now=T0), {})
+        for i in range(5): self.c.share_speed(f"p{i}"); self.c.passed(f"p{i}", "e1", True, "car", 6_000, now=T0)
+        with mock.patch.object(M, "enabled", lambda c, x: x == "traffic_data"): got = self.c.traffic("KE", box, ["e1", "e2"], P, now=T0 + 5)
+        self.assertEqual({k: (v["mms"], v["source"]) for k, v in got.items()}, {"e1>big": (6_000, "LynkOmni"), "e2>big": (4_000, "Sample")}); self.assertFalse(P.speeds(5, 0, 1, 1, ["e1"], T0)["ok"])
+
+    def test_the_rain_on_a_way_comes_only_from_the_signed_weather_partner(self):
+        from unittest import mock
+        from services import map_cloud as M
+        from services.movement_partners import SandboxWeather
+        P, line = SandboxWeather(), [[-1_284_300, 36_821_500], [-1_290_000, 36_800_000], [-1_300_000, 36_780_000]]
+        self.assertIsNone(self.c.rain("KE", line, 1_200, P, now=T0)); self.assertIsNone(self.c.rain("KE", line, 1_200, now=T0))      # nobody signed, nobody asked
+        with mock.patch.object(M, "enabled", lambda c, x: x == "weather_data"):
+            got = self.c.rain("KE", line, 1_200, P, now=T0); self.assertEqual((got["source"], got["made"]), ("Sample", T0))
+            self.assertEqual([c["at"] for c in got["cells"]], [[-1_300_000, 36_800_000]], "rounded places, each once: the exact way never leaves")
+            self.assertEqual([h["um"] for h in got["cells"][0]["hours"]][:3], [2_000, 2_000, 0]); self.assertTrue(all(type(h["um"]) is int for h in got["cells"][0]["hours"]))
+            for bad in ({"ok": False}, {"ok": True, "source": "", "made": T0, "cells": []}, {"ok": True, "source": "x", "made": T0 - 21_601, "cells": []}, {"ok": True, "source": "x", "made": T0, "cells": [{"at": [0, 0], "hours": [{"t": T0, "um": 1.5}]}]}):
+                with mock.patch.object(P, "rain", lambda *a, bad=bad: bad): self.assertIsNone(self.c.rain("KE", line, 1_200, P, now=T0))
+            self.assertIsNone(self.c.rain("KE", line[:1], 1_200, P, now=T0))
+        self.assertFalse(P.rain([], T0, T0 + 1)["ok"]); self.assertFalse(P.rain([(99_000_000, 0)], T0, T0 + 1)["ok"])
+
+    def test_how_exact_a_country_is_is_said_only_from_enough_trips_of_enough_people(self):
+        self.assertFalse(self.c.finished("p0", "KE", 1_000, 1_050, now=T0))
+        for i in range(5): self.c.share_speed(f"p{i}")
+        for i in range(29): self.assertTrue(self.c.finished(f"p{i % 5}", "KE", 1_000, 1_100 if i < 20 else 1_101, now=T0))
+        self.assertIsNone(self.c.exact("KE")); self.assertTrue(self.c.finished("p0", "KE", 1_000, 900, now=T0)); self.assertEqual(self.c.exact("KE"), {"within": 21, "trips": 30}); self.assertIsNone(self.c.exact("CM"))
+        for bad in ((0, 5), (1_000, 9_000), (1_000, 100), (1.5, 2)): self.assertFalse(self.c.finished("p0", "KE", *bad, now=T0))
+        for i in range(30): self.c.finished("p1", "RW", 1_000, 1_000, now=T0)
+        self.assertIsNone(self.c.exact("RW"), "one busy person is not a country"); self.c.share_speed("p0", False); self.assertIsNone(self.c.exact("KE"))
+        self.c.finished("p1", "KE", 1_000, 1_000, now=T0 + 91 * 86_400); self.assertEqual(self.c.db.execute("select count(*) from map_trip").fetchone()[0], 1)
 
     def test_a_closed_road_finds_the_planned_routes_that_use_it_and_fades(self):
         self.c.plan(self.m, "van-1", ["r1", "r2"]); self.c.plan(self.m, "van-2", ["r3"])
@@ -100,6 +168,24 @@ class OnThePlatform(unittest.TestCase):
         for bad in ("http://x.y", "Call 0788123456", ""):
             with self.assertRaises(ValueError): self.c.say_name("street-1", "en", bad, "person", "z", now=T0)
         with self.assertRaises(ValueError): self.c.say_name("street-1", "en", "Independence Avenue", "person", "a", now=T0 + 50)
+
+    def test_the_sources_of_names_are_read_every_day(self):
+        class Feed:
+            def __init__(s, *days): s.days, s.asked = list(days), []
+            def changes(s, after):
+                s.asked.append(after); n = int(after or 0); x = s.days[n] if n < len(s.days) else []
+                if x == "down": s.days[n] = []; raise OSError("no answer")
+                return x, n + 1
+        c, row = self.c, lambda p, n, d=None: {"place": p, "lang": "en", "name": n, "from_day": d}
+        for p, k in (("s1", "street"), ("s2", "street"), ("s3", "street"), ("XX", "country")): c.know(p, k, now=T0)
+        c.feeds = {"open_map": Feed([row("s1", "Joke Road"), row("s2", "Peace Road"), row("XX", "Jokeland")], [row("s1", "First Road")], [], [], []), "councils": Feed("down", [row("s3", "Market Street"), row("s3", "Unity Street", "2027-01-01"), row("nowhere", "X")]), "countries_official": Feed([row("XX", "New Land")])}
+        a = c.read_names(T0); self.assertEqual((a["said"], a["left_out"], a["failed"]), (3, 1, ["councils"])); self.assertIsNone(c.name("s1"))      # the open map may not name a country
+        self.assertEqual(c.name("XX"), None)                                                          # two people look at a country first
+        b = c.read_names(T0 + DAY); self.assertEqual((b["dropped"], c.name("s1"), c.name("s3")), (1, None, None)); self.assertEqual(c.feeds["councils"].asked, [None, None])      # read again from the same point
+        c.read_names(T0 + 2 * DAY); self.assertEqual(c.name("s3"), "Market Street"); c._walk(T0 + 3 * DAY + 1); self.assertEqual((c.name("s2"), c.name("s1")), ("Peace Road", None))      # three quiet days
+        self.p.flow.tick("daily", ["lynkmap"], now=T0 + 9 * DAY); self.assertEqual((c.name("s1"), c.name("s3")), ("First Road", "Unity Street")); self.assertEqual(c.feeds["open_map"].asked[-1], "3")
+        self.assertEqual(c.quiet_feeds(T0 + 9 * DAY), []); self.assertEqual(len(c.quiet_feeds(T0 + 13 * DAY)), 3)
+        self.assertNotIn("feed:", json.dumps(c.changes()))
 
     def test_a_country_needs_an_official_source_and_two_people(self):
         self.c.know("XX", "country", now=T0)

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qsWorld } from "../src/querysample.js";
 
@@ -40,4 +41,15 @@ test("every page's results can be taken away: the same figures as on the screen,
   }
   v.page = "site"; assert.match(v.doc("en", "ltr")!.sections[0]!.heading, new RegExp(String(v.doc("en", "ltr")!.sections[0]!.table!.rows.length)));   // the number in the heading is the number of rows
   assert.equal(v.out("go:home", "en", "ltr"), false); assert.equal(v.out("out:csv", "en", "ltr"), true);
+});
+test("the branches in LynkMap: the weakest with its reason, a word asked, taken away, and none shown", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, page = (): string => { v.act("go:ranks"); return v.draw(); };
+  assert.match(page(), /Station Road/); const b = w.near!.words[0]!; assert.equal(b.all, 3); assert.ok(b.branches.every((x) => x.spots.length === 49));
+  v.f["nearword"] = " Cakes "; v.act("near"); assert.deepEqual(w.near!.words.map((x) => x.word), ["cakes", "bread"]); assert.equal(w.live.changes.at(-1)!.kind, "near"); v.act("nearout:1"); assert.deepEqual(w.near!.words.map((x) => x.word), ["cakes"]);
+  w.near = { branches: 0, words: [] }; assert.match(page(), /LynkMap shows none/); w.near = null; assert.doesNotMatch(page(), /Your branches in LynkMap/);
+  assert.deepEqual(qyBranchSpots(Array.from({ length: 49 }, (_, i) => (i < 21 ? 0 : 2))).weak_areas, ["north_east", "north_west"]);
+});
+test("reviews of the own shop come into the box, and what is out of stock is named beside the forecast", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w; v.act("go:words"); assert.match(v.draw(), /LynkMarket: 6/); v.act("takereviews"); v.act("themes"); assert.match(v.draw(), /fresh bread/); assert.ok(v.f["reviews"]!.includes("Rye bread still warm"));
+  w.shop = { reviews: 0, out: ["Rye bread, small", "Tea"] }; v.f["ppword"] = "rye bread"; const h = v.draw(); assert.match(h, /Out of stock in your shop now: Rye bread, small</); assert.doesNotMatch(h, /LynkMarket: /); w.shop = null; assert.doesNotMatch(v.draw(), /Out of stock/);
 });

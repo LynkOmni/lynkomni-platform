@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
+ "source_sha256": "1d0df2dbc0188349e216f28bfb85b827eedaf7a495752f84cb207cd0d24e0a88",
  "texts": {
   "fam_absent": "A kọ ọ́ lónìí pé {name} kò wá.",
   "fam_absent_how": "Pe ilé-ìwé tí èyí kò bá tọ́.",
@@ -29,6 +29,26 @@
   "fam_stop": "Gba á padà",
   "fam_title": "Àwọn ọmọ mi ní ilé-ìwé",
   "fam_up": "{subject} gòkè ní {share}",
-  "fam_yes": "Mo gbà"
+  "fam_yes": "Mo gbà",
+  "fam_away": "{name} kò ní wá",
+  "fam_away_say": "Sọ fún ilé-ìwé",
+  "fam_give": "Fi ètò yìí sílẹ̀",
+  "fam_lead": "A dábàá {name} títí {day}: {role}",
+  "fam_lead_how": "Ó máa bẹ̀rẹ̀ kìkì bí ẹ bá gbà.",
+  "fam_mark": "Béèrè nípa máàkì",
+  "fam_mark_ask": "Béèrè lọ́wọ́ ilé-ìwé",
+  "fam_mark_wait": "Ẹ ti béèrè. Ẹni tí kì í kọ́ ẹ̀kọ́ náà yóò wò ó.",
+  "fam_mark_what": "Ohun tó yẹ kí a tún wò",
+  "fam_offer": "Wọ́n fún wa ní àyè",
+  "fam_purse_add": "Iye tí a fẹ́ san sílẹ̀",
+  "fam_purse_back": "A dá a padà fún ọ",
+  "fam_purse_day": "A lè ná lóòjọ́: {amount}",
+  "fam_purse_in": "San owó sílẹ̀",
+  "fam_purse_limit": "Iye tó pọ̀ jù lóòjọ́",
+  "fam_refused": "Wọn kò ní àyè",
+  "fam_sent": "A ti fi ránṣẹ́",
+  "fam_sponsor": "{sponsor} fẹ́ ran {name} lọ́wọ́.",
+  "fam_sponsor_how": "Wọ́n máa gbọ́ nípa {name} kìkì bí ẹ bá gbà. Wọn kì í rí máàkì láé.",
+  "fam_take": "Gba àyè náà"
  }
 }

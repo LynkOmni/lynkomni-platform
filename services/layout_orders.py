@@ -149,7 +149,7 @@ class LayoutOrders:
 
     def pay(s, ref, who, seen, now=None, buyer=None, parts=None, notice_seen=False):
         """The host pays the total that stood on the screen, by the plans that stood there too. Returns what goes to the partner now; parts paid in person are booked now."""
-        t = int(time.time() if now is None else now); r = s._host(ref, who); plans = s.plans(ref, buyer, parts, t) if buyer else {}
+        t = int(time.time() if now is None else now); r = s._host(ref, who); plans = s.plans(ref, buyer or None, parts, t) if buyer is not None else {}
         if not notice_seen and any(x["in_parts"] and x["setting"]["parts"]["notice"] for x in plans.values()): raise Refused("notice")
         o = {**r["order"], "parts": [{**p, "now": plans[p["id"]]["takes"][0]["amount"] if p["id"] in plans else p["now"]} for p in r["order"]["parts"]]}; o = s._do(LO.pay, o, seen)
         for i, x in plans.items(): k = f"{ref}|{i}"; s.p.layout_ways.drop(k); s.p.layout_ways.agree(k, who, x, s.p.layout_money._sale(k)["share"], True, t)

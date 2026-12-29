@@ -81,7 +81,7 @@ test("tools: a move in one step, a change proven or not, and the best months, wo
   v.f["ssin"] = "2026-12; 500"; v.act("ss"); assert.ok(v.draw().includes(W["qy_ss_no_data"]!)); assert.equal(v.doc("en", "ltr")!.sections.length, 6);
 });
 test("a result goes in a chat only to one of the business's clients", () => {
-  const { v, w } = make(); v.f["sendway"] = "chat"; v.act("sendopen"); v.f["sendto"] = "a@b.example"; v.act("send"); assert.equal(v.sends.items[0]!.way, "email");   // no client yet, so only email
+  const { v, w } = make(); w.live.clients.clear(); v.f["sendway"] = "chat"; v.act("sendopen"); v.f["sendto"] = "a@b.example"; v.act("send"); assert.equal(v.sends.items[0]!.way, "email");   // no client yet, so only email
   v.f["client"] = "Hill Bread"; v.act("client"); v.act("send"); assert.deepEqual([v.sends.items[0]!.way, v.sends.items[0]!.to, v.sends.items[0]!.card, v.sends.items[0]!.state], ["chat", "Hill Bread", "report", "sent"]); assert.equal(w.live.clients.size, 1);
 });
 test("a word has one form and one fault, the same here and in the cloud (contract/vectors/query-words.v1.json)", () => {
@@ -131,7 +131,7 @@ test("the desk, the page plan and old pages on the screen", () => {
   v.act("go:words"); v.f["ppword"] = "bread kigali"; v.f["ppfrom"] = "x.example/a\ny.example/b"; v.act("plan"); assert.equal(v.note!.text, W["qy_why_pages"]); v.f["ppfrom"] += "\nz.example/c"; v.act("plan"); h = v.draw(); assert.ok(h.includes("prices · on 3 pages") && !h.includes("our story") && h.includes("Length: 420 to 600 words") && h.includes("Price of rye bread: 3,500") && h.includes(W["qy_pp_left"]!));
   v.act("go:tools"); h = v.draw(); assert.ok(h.includes("\u2066/easter-2020\u2069: Remove") && h.includes("\u2066/rye-2021\u2069: Join with \u2066/rye\u2069") && h.includes("\u2066/terms\u2069: Keep")); v.act("law:https://amas-bread.example/easter-2020"); assert.ok(v.draw().includes("\u2066/easter-2020\u2069: Keep")); assert.equal(w.live.law(w.site).size, 2);
 });
-test("the shop's plain view shows the same figures", () => { const { v } = make(); v.page = "shop"; const h = v.draw(); assert.ok(h.includes(W["qy_sf"]!) && h.includes("Visits in one month: 1260") && h.includes("opening hours") && !/\bqy_|undefined/.test(h)); });
+test("the shop's plain view shows the same figures", () => { const { v } = make(); v.page = "shop"; const h = v.draw(); assert.ok(h.includes(W["qy_sf"]!) && h.includes("In the last 28 days: 1260") && h.includes("opening hours") && !/\bqy_|undefined/.test(h)); });
 test("links lists from Google Search Console and other tools: every row used or left out", () => {
   const S = "me.example"; assert.deepEqual(qyReadLinks("Site,Linking pages\na.example,12\nb.example,3\na.example,12", S), { links: [{ from: "https://a.example/", to: null }, { from: "https://b.example/", to: null }], out: 1, rows: 3 });
   assert.deepEqual(qyReadLinks('"Referring page URL"\t"Target URL"\n"https://a.example/p,1"\t"https://www.me.example/rye"\n"https://me.example/x"\t"https://me.example/y"\nnothing\t', S), { links: [{ from: "https://a.example/p,1", to: "https://www.me.example/rye" }], out: 2, rows: 3 });

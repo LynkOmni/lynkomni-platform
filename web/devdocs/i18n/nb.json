@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Alle sidene i én fil, for KI-verktøy",
   "dc_answer": "Svar",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Dagens kall er brukt opp. De starter igjen ved midnatt UTC.",
   "dc_x_key_ended": "Nøkkelen er utløpt. Lag en ny.",
   "dc_x_key_stopped": "Nøkkelen ble stoppet. Lag en ny.",
+  "dc_x_maintenance": "Vi arbeider med det. Ingenting du har lagret, går tapt.",
   "dc_x_never_changes": "Denne typen post endres aldri når den først er laget. Lag en ny som retter den.",
   "dc_x_never_here": "Dette gjøres aldri gjennom et API. Personen gjør det selv i LynkOmni.",
   "dc_x_no_consent": "Bedriften har ikke tillatt dette. Be den si ja under Tilkoblede apper.",

@@ -15,6 +15,7 @@ export const ROOT = new URL("../../../", import.meta.url), read = (p: string): u
 const cloud = spawn("python3", ["-W", "ignore", fileURLToPath(new URL("tests/query_door_lines.py", ROOT))], { stdio: ["pipe", "pipe", "inherit"] }), lines = createInterface({ input: cloud.stdout })[Symbol.asyncIterator]();
 after(() => cloud.kill());
 let T = 1798156800; export const clock = (): number => T; export const say = async (x: unknown): Promise<unknown> => { cloud.stdin.write(`${JSON.stringify(x)}\n`); return JSON.parse((await lines.next()).value as string); };
+export const later = async (days: number, ...clock: string[]): Promise<string[]> => { const r = (await say({ days, clock })) as { now: number; ran: string[] }; T = r.now; return r.ran; };
 export const tick = async (n: number): Promise<void> => { T = ((await say({ tick: n })) as { now: number }).now; };
 export const store = (): { v: string | null; read(): string | null; write(v: string | null): void } => ({ v: null, read() { return this.v; }, write(v) { this.v = v; } });
 let n = 0; export const random = (): string => `visit${String(++n).padStart(15, "0")}`;

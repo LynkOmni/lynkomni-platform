@@ -5,6 +5,9 @@ catalog/school.v1.json (record.attendance.tell, record.report_card.comment); the
 - school-absence-to-guardian (automatic): each class's register says once, for a session, who is away without a reason. Every
   guardian the school and a court allow is told by the way they chose. A guardian held back by a limit is never told, and nobody
   learns that a limit exists.
+- school-note-to-families (automatic): an approved newsletter or notice goes once to each person, held in quiet hours; an urgent
+  message goes at once, by the bell and the way they chose. school-urgent-unread tells the office once whom to call.
+- school-form-reminder (automatic): whoever may answer a question and has not is reminded once, two days before its day.
 - school-report-comment-drafts (a draft): the class teacher asks; the parts of a comment come back for the teacher to change.
 
 No event carries a name, a contact, a reason, a health note or money."""
@@ -17,6 +20,7 @@ from merchant.cloud import SIGNALS
 from services.improvements import Table
 
 TELL = R.SCHOOL["record"]["attendance"]["tell"]
+NOTES, FORMS = R.SCHOOL["families"]["notices"], R.SCHOOL["families"]["forms"]
 LIMITS = R.SCHOOL["record"]["guardians"]["limits"]
 DAY = 86400
 # the school's links and exactly what each event may hold; the invoice's own id is given here
@@ -26,7 +30,7 @@ LINKED = {"FeeInvoiced": {"amount", "currency"}, "ClassSynced": {"class", "learn
 class SchoolCloud:
     def __init__(s, platform):
         s.p, db = platform, platform.c.store.db
-        s.guardians, s.told, s.registers = (Table(db, f"sch_{n}") for n in ("guardians", "told", "registers"))
+        s.guardians, s.told, s.registers, s.notes, s.forms = (Table(db, f"sch_{n}") for n in ("guardians", "told", "registers", "notes", "forms"))
 
     # ---- what LynkSchool tells the cloud
     def guardian(s, m, learner, person, limit="none", way=None, lang="en"):
@@ -98,6 +102,85 @@ class SchoolCloud:
                 s._say(s.p.flow, m, "put_right", t, now)
             s.told.put(k, {**dict(t), "taken_back": True})
 
+    # ---- what the school writes to families, and questions that wait for an answer
+    def note_out(s, m, note, kind, learners, now=None):
+        """LynkSchool approved a message (ts/src/schoolfamilies.ts): its own reference, its kind and the learners it is about, never the
+        words. The same message again changes nothing."""
+        now = int(time.time() if now is None else now)
+        if kind not in NOTES["kinds"]:
+            raise ValueError("a kind of this school's register")
+        k = f"{m}|{note}"
+        if k in s.notes:
+            return None
+        s.notes.put(k, {"m": m, "note": note, "kind": kind, "at": now, "people": {}, "called": False})
+        return s.p.cloud.signal(m, "SchoolNoteOut", {"note": note, "kind": kind, "learners": sorted(set(learners))}, now=now)
+
+    def _send(s, f, m, what, ref, kind, learner, g, channels, urgent, automation, now):
+        held = None if urgent else s.p.tracking.quiet_until(now, s._tz(m))
+        for ch in channels:
+            f.emit(m, "SchoolNoteTold", {"what": what, "note": ref, "kind": kind, "learner": learner, "channel": ch, "lang": g["lang"], "held_until": held}, automation, now)
+
+    def note(s, f, m, p, now):
+        x, urgent = dict(s.notes[f"{m}|{p['note']}"]), p["kind"] == "urgent"
+        people = dict(x["people"])
+        for learner in p["learners"]:
+            for g in s.reach(m, learner):
+                if g["person"] in people:
+                    continue                                     # one word for each person, however many children they have
+                people[g["person"]] = None
+                ways = ["bell", *([g["way"]] if g["way"] and g["way"] != "bell" else [])] if urgent else [g["way"] or "bell"]
+                s._send(f, m, "note", p["note"], p["kind"], learner, g, ways, urgent, "school-note-to-families", now)
+        s.notes.put(f"{m}|{p['note']}", {**x, "people": people})
+        return {"told": len(people), "why": "the school approved this message: everybody it may reach is told once"} if people else None
+
+    def read(s, m, note, person, now=None):
+        k = f"{m}|{note}"
+        x = dict(s.notes[k]) if k in s.notes else None
+        if not x or person not in x["people"]:
+            return False
+        if x["people"][person] is None:
+            s.notes.put(k, {**x, "people": {**x["people"], person: int(time.time() if now is None else now)}})
+        return True
+
+    def unread(s, f, m, p, now):
+        due = [(k, dict(x)) for k, x in s.notes.items() if x["m"] == m and x["kind"] == "urgent" and not x["called"] and now - x["at"] >= NOTES["unread_s"]]
+        n = 0
+        for k, x in due:
+            left = sorted(q for q, t in x["people"].items() if t is None)
+            s.notes.put(k, {**x, "called": True})
+            if left:
+                n += len(left)
+                f.emit(m, "AlertSent", {"kind": "school_urgent_unread", "ref": x["note"], "detail": {"people": left}}, "school-urgent-unread", now)
+        return {"to_call": n, "why": "an urgent message was not read in time: the office is told whom to call"} if n else None
+
+    def form(s, m, form, due, learners):
+        """A question the school asks for these learners, with the day its answer is needed."""
+        k = f"{m}|{form}"
+        had = s.forms.get(k) or {}
+        s.forms.put(k, {"m": m, "form": form, "due": due, "learners": sorted(set(learners)), "answers": had.get("answers", []), "reminded": had.get("reminded", [])})
+
+    def answered(s, m, form, learner, person):
+        k = f"{m}|{form}"
+        x = dict(s.forms[k])
+        s.forms.put(k, {**x, "answers": sorted({*x["answers"], f"{learner}|{person}"})})
+
+    def remind(s, f, m, p, now):
+        from services.tracking import epoch
+        n = 0
+        for k, x in [(k, dict(x)) for k, x in s.forms.items() if x["m"] == m]:
+            left = epoch(f"{x['due']}T23:59:59Z") - now
+            if not 0 <= left < (FORMS["remind_days"] + 1) * DAY:
+                continue
+            done = set(x["reminded"])
+            for learner in x["learners"]:
+                for g in s.reach(m, learner):
+                    if g["limit"] != "none" or f"{learner}|{g['person']}" in x["answers"] or g["person"] in done:
+                        continue                                 # only who may answer, and once however many children wait
+                    done.add(g["person"]); n += 1
+                    s._send(f, m, "question", x["form"], "form", learner, g, [g["way"] or "bell"], False, "school-form-reminder", now)
+            s.forms.put(k, {**x, "reminded": sorted(done)})
+        return {"reminded": n, "why": "a question from the school has no answer yet and its day is near"} if n else None
+
     # ---- draft comments
     def comments(s, f, m, p, now):
         rows = [{"learner": x["learner"], **R.comment_parts(x["subjects"], x["sessions"], x["here_bp"])} for x in p["cards"]]
@@ -128,5 +211,8 @@ class SchoolCloud:
 def register(flow, platform):
     sc = platform.school = SchoolCloud(platform)
     flow.handle("school-absence-to-guardian", sc.absence)
+    flow.handle("school-note-to-families", sc.note)
+    flow.handle("school-urgent-unread", sc.unread)
+    flow.handle("school-form-reminder", sc.remind)
     flow.handle("school-report-comment-drafts", sc.comments)
     return sc

@@ -122,7 +122,7 @@
  "rw_fix": "Change it and try again.",
  "rw_why_state": "This cannot be done now.",
  "rw_why_role": "Only the owner or a manager can do this.",
- "rw_why_points": "Points need an amount above zero and 1 to 1,000 points for it.",
+ "rw_why_points": "Points need an amount above zero and 1 to 1000 points for it.",
  "rw_why_points_first": "Levels and rewards need points. Fill in the points first.",
  "rw_why_levels": "Each level needs more points than the one before it and at least the same extra points.",
  "rw_why_cashback": "Store credit back is from 0 to 20%.",

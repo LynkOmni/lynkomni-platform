@@ -43,7 +43,9 @@
       const inline = tag === 'a' && el.closest('p, li, td, figcaption, .note, .sugg, .mnote, .chat-lang, .ch-text');
       // a place or a table in a seat picture (ts/src/planpick.ts): a tap on a small picture makes it larger first, and full-size buttons choose the places too
       const place = !!el.closest('.pp-svg g[role="button"]');
-      if (!inline && !place && Math.min(r.width, r.height) < 44) bad.push(`target under 44 px: ${desc(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);   // blueprint 41 B: 44 px touch targets (stricter than the WCAG 2.2 AA minimum of 24)
+      // A place on a layout's picture (LynkLayout): 24 px, the WCAG 2.2 AA size; while the picture is too small for that, a press only makes it larger (ts/src/planpick.ts), and Bigger stands beside it at full size.
+      const map = el.closest('[data-enlarges]'), room = map && map.closest('.pp-pick')?.querySelector('button[data-act$=":zoom:1"]');
+      if (!inline && !room && !place && Math.min(r.width, r.height) < 44) bad.push(`target under 44 px: ${desc(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);   // blueprint 41 B: 44 px touch targets (stricter than the WCAG 2.2 AA minimum of 24)
     }
     if (tag === 'input' || tag === 'select' || tag === 'textarea') {
       const type = el.getAttribute('type');

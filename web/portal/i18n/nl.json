@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "0df7d1e9c5d02e296106b9fb75e0d6229e211b1eb234774d93e5d92af6446c7a",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "Antwoord",
   "fr_ask": "Vragen",
@@ -505,7 +505,7 @@
   "su_why_row_price": "Typ een prijs boven nul.",
   "su_why_row_twice": "Dit artikel staat twee keer in de lijst.",
   "su_why_row_unit": "De eenheid is niet die uit de overeenkomst.",
-  "su_why_rows": "Voeg minstens één rij toe, en hoogstens 20,000.",
+  "su_why_rows": "Voeg minstens één rij toe, en hoogstens 20000.",
   "su_why_ship_more": "Dat is meer dan er besteld is.",
   "su_why_staff": "Alleen een eigenaar of een manager accepteert wat leveranciers sturen.",
   "su_why_state": "Dit kan nu niet.",

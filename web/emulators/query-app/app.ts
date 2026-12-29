@@ -31,7 +31,7 @@ const BODY = {
 const STAGES: readonly [string, Body, QyPageId, string][] = [...QY_PAGES.map((p): [string, Body, QyPageId, string] => [p, "phone", p, "Ama"]),
   ["approve_manager", "phone", "approve", "Joel"], ["approve_staff", "phone", "approve", "Keza"],
   ["tablet_home", "tablet", "home", "Ama"], ["tablet_words", "tablet", "words", "Ama"], ["tablet_approve", "tablet", "approve", "Ama"], ["tablet_setup", "tablet", "setup", "Ama"], ["computer_tools", "computer", "tools", "Ama"],
-  ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"], ["computer_answers", "computer", "answers", "Ama"], ["report", "phone", "report", "Ama"], ["computer_report", "computer", "report", "Ama"], ["shop", "phone", "shop", "Ama"], ["computer_shop", "computer", "shop", "Ama"], ["new_home", "phone", "home", "Ama"], ["new_ranks", "phone", "ranks", "Ama"], ["computer_new", "computer", "home", "Ama"]];
+  ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"], ["computer_answers", "computer", "answers", "Ama"], ["report", "phone", "report", "Ama"], ["invited", "phone", "invited", "Ama"], ["computer_report", "computer", "report", "Ama"], ["shop", "phone", "shop", "Ama"], ["computer_shop", "computer", "shop", "Ama"], ["new_home", "phone", "home", "Ama"], ["new_ranks", "phone", "ranks", "Ama"], ["computer_new", "computer", "home", "Ama"]];
 const S: PanelState & { body: Body; ticks: number } = { online: true, fail: false, type: "shop", tier: "pro", country: "", realUser: false, practice: false, dark: false, lang: "en", body: "phone", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -41,7 +41,7 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
-  open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
+  accept: () => { V.page = "home"; }, open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
   money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100),   // the sample bakery's figures are in dollars
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, W2);

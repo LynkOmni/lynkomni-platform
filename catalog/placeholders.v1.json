@@ -173,7 +173,8 @@
    "of:vf:${this.hand}:f:heard": "What a receiver heard about other people's ships and aircraft: it is shown live and never kept, so no draft is kept either.",
    "class=\"dg-long\"": "A cell of an editable table: rows move and are filled by a paste or by LynkAssist, so a draft kept for a cell could come back in the wrong row. Like every other cell, its typing stays while the table is open and Leave without saving? asks before it is lost.",
    "id=\"fvline${i}\"": "The line at the foot of a passport is checked against the ticket name on the device and kept nowhere, not even as a draft (catalog/travel.v1.json).",
-   "data-in=\"bc:msg\"": "A message a person pastes to check is read on their device and kept nowhere, not even as a draft (catalog/booking-find.v1.json message)."
+   "data-in=\"bc:msg\"": "A message a person pastes to check is read on their device and kept nowhere, not even as a draft (catalog/booking-find.v1.json message).",
+   "id=\"pv_say\"": "What a customer wrote about their party is read on the device to draft a layout and kept nowhere, not even as a draft: it can hold names and telephone numbers (ts/src/planorder.ts)."
   }
  }
 }

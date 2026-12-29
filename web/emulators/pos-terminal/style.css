@@ -79,7 +79,7 @@ button { font: inherit; color: inherit; }
 .nm { font-weight: 600; font-size: 13px; line-height: 1.25; display: block; }
 .pr { color: var(--text-secondary); font-size: 12px; font-feature-settings: var(--font-feature-tabular); }
 .qty { position: absolute; top: 6px; inset-inline-end: 6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: 700 11px/20px var(--font-body); text-align: center; }
-.foot { flex: none; margin-top: auto; padding: 8px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; gap: 8px; align-items: center; }
+.foot { flex: none; margin-top: auto; padding: 8px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .foot > .primary { flex: 1 1 9em; }
 .foot:has(> .sum) { flex-wrap: wrap; }
 .foot.two > * { flex: 1; min-inline-size: 0; }

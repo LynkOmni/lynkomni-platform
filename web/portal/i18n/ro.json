@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0df7d1e9c5d02e296106b9fb75e0d6229e211b1eb234774d93e5d92af6446c7a",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "Răspuns",
   "fr_ask": "Întrebați",
@@ -505,7 +505,7 @@
   "su_why_row_price": "Scrieți un preț peste zero.",
   "su_why_row_twice": "Acest articol apare de două ori în listă.",
   "su_why_row_unit": "Unitatea nu este cea din acord.",
-  "su_why_rows": "Adăugați cel puțin un rând și cel mult 20,000.",
+  "su_why_rows": "Adăugați cel puțin un rând și cel mult 20000.",
   "su_why_ship_more": "Este mai mult decât s-a comandat.",
   "su_why_staff": "Doar un proprietar sau un manager acceptă ce trimit furnizorii.",
   "su_why_state": "Acum nu se poate.",

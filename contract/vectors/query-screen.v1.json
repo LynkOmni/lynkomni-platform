@@ -9,7 +9,7 @@
     "plan": "pro",
     "used": {
      "pages": 12,
-     "reports": 1
+     "reports": 2
     },
     "team": [
      {
@@ -29,7 +29,8 @@
      {
       "id": "c2qnga019jv3t",
       "name": "Hill Bread",
-      "send": true
+      "send": true,
+      "people": []
      }
     ],
     "sites": [
@@ -39,10 +40,14 @@
       "proven": true,
       "client": "c2qnga019jv3t",
       "google": true,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
       "goes": null,
       "proof": "proven",
       "counter": true,
       "key": "sampleKey0000001",
+      "logs": false,
       "mark": null
      },
      {
@@ -51,10 +56,14 @@
       "proven": false,
       "client": "c2qnga019jv3t",
       "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
       "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": "lynkquery-149fe4657436cddde4a0354b"
      },
      {
@@ -63,10 +72,14 @@
       "proven": false,
       "client": null,
       "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
       "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": "lynkquery-9ebefa403a7d9c9822fd76bc"
      }
     ],
@@ -676,6 +689,12 @@
       "at": 1798156800,
       "who": "Ama",
       "what": "prove",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "near",
       "about": "ama-cafe.example"
      },
      {
@@ -1676,7 +1695,7 @@
      {
       "site": "ama-cafe.example",
       "health": 81,
-      "visits": 14,
+      "visits": 21,
       "before": 18,
       "up": 1,
       "down": 0
@@ -1709,6 +1728,26 @@
       "word": "rye bread",
       "text": "rye bread\n\nPrices\nPrice: 3,500.",
       "out": []
+     }
+    ],
+    "drafts": [
+     {
+      "id": 1,
+      "kind": "redirects",
+      "site": "ama-cafe.example",
+      "name": "",
+      "month": null,
+      "rows": [
+       [
+        "https://ama-cafe.example/old",
+        "https://ama-cafe.example/rye"
+       ],
+       [
+        "https://ama-cafe.example/fair",
+        null
+       ]
+      ],
+      "all": 2
      }
     ],
     "speeds": [
@@ -1764,6 +1803,8 @@
     ],
     "lands": [],
     "proofs": [],
+    "shop": null,
+    "near": null,
     "harm": null,
     "checked": 0
    }
@@ -1775,7 +1816,7 @@
     "plan": "pro",
     "used": {
      "pages": 12,
-     "reports": 1
+     "reports": 2
     },
     "team": [],
     "clients": [
@@ -1792,10 +1833,14 @@
       "proven": true,
       "client": "c2qnga019jv3t",
       "google": true,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
       "goes": null,
       "proof": "proven",
       "counter": true,
       "key": null,
+      "logs": false,
       "mark": null
      },
      {
@@ -1804,10 +1849,14 @@
       "proven": false,
       "client": "c2qnga019jv3t",
       "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
       "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": null
      }
     ],
@@ -2959,7 +3008,7 @@
      {
       "site": "ama-cafe.example",
       "health": 81,
-      "visits": 14,
+      "visits": 21,
       "before": 18,
       "up": 1,
       "down": 0
@@ -2980,6 +3029,7 @@
     },
     "server_log": [],
     "drafted": [],
+    "drafts": [],
     "speeds": [
      {
       "page": "",
@@ -3033,6 +3083,8 @@
     ],
     "lands": [],
     "proofs": [],
+    "shop": null,
+    "near": null,
     "harm": null,
     "checked": 0
    }
@@ -3060,10 +3112,14 @@
       "proven": false,
       "client": null,
       "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
       "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": "lynkquery-3b1c4d07e4075137cdcab1fe"
      }
     ],
@@ -3160,11 +3216,14 @@
     },
     "server_log": [],
     "drafted": [],
+    "drafts": [],
     "speeds": [],
     "moves": [],
     "listed": [],
     "lands": [],
     "proofs": [],
+    "shop": null,
+    "near": null,
     "harm": null,
     "checked": 0
    }

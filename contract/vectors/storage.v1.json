@@ -1,8 +1,10 @@
 {
  "clearable": [
+  "ad_places",
   "data_meter",
   "easy_reading",
   "eye_money",
+  "layout_films",
   "map",
   "map_areas",
   "map_mine",

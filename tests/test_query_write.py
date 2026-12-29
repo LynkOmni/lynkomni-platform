@@ -40,13 +40,13 @@ class Write(Base):
         for role, plan, e in (("viewer", PLAN, PermissionError), ("owner", {**PLAN, "parts": []}, ValueError), ("owner", {**PLAN, "word": " "}, ValueError)):
             with self.assertRaises(e): w.draft("m", role, S, plan, T)
         with self.assertRaises(LookupError): self.q.write.draft("other", "owner", S, PLAN, T)
-        self.q.db.executemany("insert into qy_text(owner, site, word, at, text, out) values('m',?,'x',?,'','[]')", [(S, T)] * (Q.REG["plans"]["pro"]["reports"] - 1))
+        self.assertEqual(self.q.reported("m", T), 1); self.q.db.execute("update qy_reported set n=?", (Q.REG["plans"]["pro"]["reports"],))
         with self.assertRaises(ValueError): w.draft("m", "owner", S, PLAN, T)
         w.draft("m", "owner", S, PLAN, T + 8 * Q.DAY)                                                  # a new month
 
     def test_reports_each_month_once_for_a_person(self):
         self.assertEqual([self.go("sheet", name=n, note="", parts=p, monthly=m) for n, p, m in (("Hill", ["visits", "news"], True), ("Mine", ["goals"], False), ("x", ["sites"], True), ("x", [], True), ("x", ["news", "news"], True), (" ", ["news"], True))], ["accepted"] * 2 + ["not_complete"] * 4)
-        a = Q.QueryAutomations(self.p, self.q); self.assertEqual(len(a.own_reports("m", {}, T)["drafts"]), 1); self.assertIsNone(a.own_reports("m", {}, T + 60)); d = self.q.drafts("m")[0]; self.assertEqual((d["kind"], d["name"], d["month"], d["parts"]), ("own_report", "Hill", "2026-12", ["visits", "news"])); self.assertTrue(a.own_reports("m", {}, T + 8 * Q.DAY))
+        a = Q.QueryAutomations(self.p, self.q); self.assertEqual(len(a.own_reports("m", {}, T)["drafts"]), 1); self.assertIsNone(a.own_reports("m", {}, T + 60)); d = self.q.drafts("m")[0]; self.assertEqual((d["kind"], d["name"], d["month"], d["parts"]), ("own_report", "Hill", "2026-11", ["visits", "news"])); self.assertTrue(a.own_reports("m", {}, T + 8 * Q.DAY))
         self.assertEqual([self.go("sheet_out", name=n) for n in ("Hill", "Hill")], ["accepted", "not_found"])
 
 
@@ -74,6 +74,18 @@ class Logs(Base):
 
     def test_behind_another_server_nothing_is_called_false(self):
         self.l.receive(self.key, "\n".join([self.line("9.9.9.9", "Googlebot/2.1", "/", 404)] * 3).encode(), now=T); self.assertEqual(self.l.result("m", S, T), [{"name": "Googlebot", "real": 0, "fake": 0, "unchecked": 3, "wasted": 3}])
+
+    def test_a_monthly_report_holds_the_month_that_ended_and_never_changes(self):
+        """December 2026, by hand: search 7 + 4, social 5 = 16 visits; /rye 11, / 5; one visit on 30 November and nine on 1 January are not in it."""
+        run = self.q.db.execute; run("delete from qy_visit"); run("delete from qy_word"); run("delete from qy_place"); run("delete from qy_run")
+        for day, page, src, n in (("2026-11-30", "/", "search", 1), ("2026-12-01", "/rye", "search", 7), ("2026-12-31", "/rye", "search", 4), ("2026-12-31", "/", "social", 5), ("2026-12-31", "/", "inside", 0), ("2027-01-01", "/", "search", 9)): run("insert into qy_visit values('m',?,?,?,?,'phone',?,?)", (S, day, page, src, n + 1, n))
+        for w, day, x, shows in (("rye", "2026-12-20", 50, 10), ("rye", "2026-12-31", 31, 10), ("rye", "2027-01-01", 10, 10), ("roll", "2026-11-02", 80, 99), ("bun", "2027-01-01", 20, 5)): run("insert or ignore into qy_word values('m',?,?,1)", (S, w)); run("insert into qy_place values('m',?,?,'phone',?,?,?,1)", (S, w, day, x, shows))
+        jan = 1798761600                                                                                       # 1 January 2027, 00:00 in UTC
+        for ended, health in ((jan - 9 * Q.DAY, 61), (jan - 1, 74), (jan, 90)): run("insert into qy_run(owner, site, began, ended, most, health) values('m',?,1,?,9,?)", (S, ended, health))
+        want = {"visits": 16, "sources": [["search", 11], ["social", 5]], "pages": [["/rye", 11], ["/", 5]], "places": [["rye", 31], ["bun", None], ["roll", 80]], "health": 74}
+        self.go("sheet", name="Hill", note="", parts=["visits"], monthly=True); a = Q.QueryAutomations(self.p, self.q); a.own_reports("m", {}, jan + 7200); d = next(x for x in self.q.draft_cards("m", 9) if x["month"] == "2026-12" and x["kind"] == "own_report"); self.assertEqual(d["figs"], {S: want})
+        run("update qy_visit set visits=99"); self.assertEqual(next(x for x in self.q.draft_cards("m", 9) if x["id"] == d["id"])["figs"], {S: want}, "what comes later changes no old report")
+        run("delete from qy_visit"); self.assertIsNone(self.q.keep.month_figures("m", S, "2026-12")["visits"], "nothing counted is no data, not zero")
 
 
 if __name__ == "__main__":
