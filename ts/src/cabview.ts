@@ -34,6 +34,7 @@ export class CabPages {
   private say(r: CbRes, word = "acl_ok_kept"): boolean { if (r.ok) return this.v.said({ ok: true }, word); if (r.why === "not_allowed") return this.v.said({ ok: false, why: "not_allowed" }); this.v.note = { ok: false, text: this.t(CB_WHY[r.why ?? ""] ?? "sd_why_state") }; return false; }
   private lines(l: readonly { name: string; note: string; end?: string }[]): string { return `<ul class="rows">${l.map((x) => `<li><span><span><strong>${cbEsc(x.name)}</strong><br><span class="note">${cbEsc(x.note)}</span></span></span>${x.end ? (x.end.startsWith("<button") ? `<span class="acl-acts">${x.end}</span>` : `<span>${x.end}</span>`) : ""}</li>`).join("")}</ul>`; }
 
+  /** What LynkMap said, beside the button that asked it. */ private roadNote: string[] = [];
   // ---- places and the ways between them: the business's own table, joined where two known ways meet
   /** The second list starts with another place than the first. */
   private turned(p: readonly string[]): string[] { return [...p.slice(1), ...p.slice(0, 1)]; }
@@ -94,7 +95,7 @@ export class CabPages {
   private driversPage(): string {
     const v = this.v, l = [...this.C.drivers.values()], list = l.length ? this.lines(l.map((d) => ({ name: `${d.name} · ${d.plate}`, note: `${this.t(CB_KIND[d.kind])} · ${d.at}`, end: cbEsc(this.state(d)) }))) : v.none(), check = l.length ? (() => { const d = this.mine(); return v.section(this.t("of_page_bk_drivers"), `<div class="acl-form">${v.select("dd", "gd_driver", l.map((x) => [x.id, x.name]))}</div><ul class="rows">${CABS.papers.map((p) => `<li><span>${cbEsc(this.t(CB_PAPER[p]!))}</span><span>${cbEsc(this.t(d.papers.get(p) === "ok" ? "cb_real" : (d.papers.get(p) as string) === "seen" ? "cb_looked" : d.papers.get(p) === "no" ? "cb_not_real" : "cb_not_asked"))}</span></li>`).join("")}<li><span>${cbEsc(this.t("cb_looked"))}</span><span>${cbEsc(this.t(d.seen_by ? "acl_yes" : "acl_no"))}</span></li><li><span>${cbEsc(this.t("cb_face"))}</span><span>${cbEsc(this.t(d.face?.same ? "acl_yes" : "acl_no"))}</span></li></ul>${this.register(d)}${v.acts(...(v.cabDesk ? [] : [v.btn("cbask", "cb_ask_register")]), v.btn("cbface", "cb_face_do"), v.btn("cblook", "cb_look_ok", "primary"), v.btn("cbstop", "cb_look_no"))}`) + this.dayBox(d); })() : "";
     const w = [...this.direct].map(([k, x]) => ({ name: k.split("|").join(" – "), note: `${this.t("cb_n_km", { n: Math.round(x.m / 100) / 10 })} · ${this.t("gv_minutes", { n: Math.round(x.s / 60) })}` }));
-    return `${this.tell()}${list}${v.section(this.t("cb_add_driver"), `<div class="acl-form">${v.select("dk", "acl_col_journal_kind", (Object.keys(CB_KIND) as CbKind[]).map((k) => [k, this.t(CB_KIND[k])]))}</div>${this.gridHtml("drivers", "acl_save")}${v.sampleOn || l.length ? "" : v.acts(v.btn("sample", "so_load_sample"))}`)}${check}${v.section(this.t("cb_ways"), `${w.length ? this.lines(w) : v.none()}${v.manages() && v.cabRoads ? v.acts(v.btn("cbroads", "cb_ways_map")) : ""}${this.gridHtml("ways", "acl_save")}`)}${v.manages() ? this.setUp() : ""}`;
+    return `${this.tell()}${list}${v.section(this.t("cb_add_driver"), `<div class="acl-form">${v.select("dk", "acl_col_journal_kind", (Object.keys(CB_KIND) as CbKind[]).map((k) => [k, this.t(CB_KIND[k])]))}</div>${this.gridHtml("drivers", "acl_save")}${v.sampleOn || l.length ? "" : v.acts(v.btn("sample", "so_load_sample"))}`)}${check}${v.section(this.t("cb_ways"), `${w.length ? this.lines(w) : v.none()}${v.manages() && v.cabRoads ? v.acts(v.btn("cbroads", "cb_ways_map")) : ""}${this.roadNote.length ? noticeHtml(this.t, { level: "info", text: this.roadNote.join(" ") }) : ""}${this.gridHtml("ways", "acl_save")}`)}${v.manages() ? this.setUp() : ""}`;
   }
   /** Tips and tolls are the driver's in full; cash is already in the pocket. */
   private dayBox(d: CbDriver): string {
@@ -152,7 +153,7 @@ export class CabPages {
   }
   act(k: string, x: string[]): boolean {
     const v = this.v, C = this.C, f = v.f, bad = (why: string): true => { this.say({ ok: false, why }); return true; }, clear = (...l: string[]): void => { for (const y of l) delete f[y]; }; if (!k.startsWith("cb")) return false;
-    if (k === "cbgrid") { this.grid(x[0] as CbGrids).act(x.slice(1).join(":")); return true; } if (k === "cbin") { const s = x.join(":"); if (this.seen.has(s)) this.seen.delete(s); else this.seen.add(s); v.note = null; return true; } this.told = []; if (k === "cbadd") { this.add(x[0] as CbGrids); return true; }
+    if (k === "cbgrid") { this.grid(x[0] as CbGrids).act(x.slice(1).join(":")); return true; } if (k === "cbin") { const s = x.join(":"); if (this.seen.has(s)) this.seen.delete(s); else this.seen.add(s); v.note = null; return true; } this.told = []; if (k !== "cbroads") this.roadNote = []; if (k === "cbadd") { this.add(x[0] as CbGrids); return true; }
     const name = (id: string): string => C.drivers.get(id)!.name, mins = (s: number): number => Math.max(0, Math.ceil(s / 60));
     if (k === "cbmatch") { const l = C.match(); v.note = null; this.told = l.map((m) => this.t("cb_sent", { who: C.rides.get(m.ride)!.customer, driver: name(m.driver), n: mins(C.rides.get(m.ride)!.arrives! - v.now) })); if (!l.length) return bad("nobody"); return true; }
     if (k === "cbprice" || k === "cbbook") {
@@ -164,7 +165,7 @@ export class CabPages {
     if (k === "cbroads") {
       const R = v.cabRoads; if (!R || !v.manages()) return bad("not_allowed"); const r = coWays(R, (a, b) => this.direct.has([a, b].sort().join("|")));
       if (r.ways.length) { this.grid("ways").rows = r.ways.map((x) => ({ a: x.a, b: x.b, km: String(Math.max(1, Math.round(x.m / 100)) / 10), min: String(Math.max(1, Math.ceil(x.s / 60))) })); this.why.delete("ways"); }
-      this.told = [this.t(r.ways.length ? "cb_ways_look" : "cb_ways_all"), ...(r.none.length ? [this.t("cb_ways_none", { places: r.none.join(", ") })] : [])]; if (!r.ways.length && r.none.length) this.told.shift(); v.note = null; return true;
+      this.roadNote = [this.t(r.ways.length ? "cb_ways_look" : "cb_ways_all"), ...(r.none.length ? [this.t("cb_ways_none", { places: r.none.join(", ") })] : [])]; if (!r.ways.length && r.none.length) this.roadNote.shift(); v.note = null; return true;
     }
     if (k === "cbreg") { void v.cabDesk?.askRegister(x[0]!).then((r) => { if (!r.ok) this.say(r); }); return true; }
     if (["cbask", "cbface", "cblook", "cbstop"].includes(k)) { const d = this.mine(); if (k === "cbask") { for (const p of CABS.papers) C.paper(d.id, p, p === "cover" && d.id === "eric" ? "no" : "ok"); this.say({ ok: true }); } else if (k === "cbface") { if (d.stopped) return bad(d.stopped); this.say(C.face(d.id, true, v.zone())); } else if (k === "cblook" && (v.cabDesk ? [...d.papers.values()].includes("no") : CABS.papers.some((p) => d.papers.get(p) !== "ok"))) return bad("papers"); else { if (k === "cblook" && d.stopped) C.backOn(d.id, v.who); this.say(C.looked(d.id, v.who, k === "cblook")); } return true; }

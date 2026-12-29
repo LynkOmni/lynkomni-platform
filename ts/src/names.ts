@@ -128,6 +128,8 @@ const NM_RUNNING = "p,li,dd,dt,td,th,label,figcaption,blockquote,h1,h2,h3,h4,h5,
 const NM_CONTROL = "button,a,[role=button],[role=tab],[role=option],[role=menuitem],summary,.chip";
 const NM_SCREEN = "[data-screen],.screen,#display,#screen,main,body";
 
+/** Words and a marked name side by side in a button or another flex box would lose the space between them: they stay one run of text. */
+const nmRun = (doc: Document, frag: DocumentFragment): Element => { const r = doc.createElement("span"); r.className = "lname-run"; r.append(frag); return r; };
 /** Mark every registered name inside root. Safe to run again: a marked name is never marked twice. */
 export function explainNames(root: Element, say?: Say, mode: NamesMode = namesMode()): number {
   const doc = root.ownerDocument; if (!doc) return 0;
@@ -135,7 +137,7 @@ export function explainNames(root: Element, say?: Say, mode: NamesMode = namesMo
   // Read everything first, then change the page: a computed style read between two changes makes the browser work out every
   // style again, once for each name (a launcher full of names took over 120 ms on a slow phone). The result is the same.
   type Hit = { name: string; start: number; end: number; block: Element | null; control: Element | null; screen: Element; nearby: string; oneLine: boolean; shownBefore: boolean };
-  type Job = { t: Text; el: Element; row: boolean; hits: Hit[] };
+  type Job = { t: Text; el: Element; row: boolean; flex: boolean; hits: Hit[] };
   const walker = doc.createTreeWalker(root, 4 /* text */);
   const jobs: Job[] = [];
   // Each lookup is made once per element and remembered for this pass (a launcher repeats the same screen, blocks and styles
@@ -160,12 +162,12 @@ export function explainNames(root: Element, say?: Say, mode: NamesMode = namesMo
     const oneLine = !!bcs && (bcs.whiteSpace.startsWith("nowrap") || bcs.whiteSpace === "pre" || bcs.textOverflow === "ellipsis");   // no room to add words
     const hits = row ? found.map((f) => ({ ...f, block: null, control: null, screen: doc.body, nearby: "", oneLine: true, shownBefore: false }))
       : found.map((f) => ({ ...f, block, control, screen, nearby: text(control ?? block ?? el), oneLine, shownBefore: shown(screen).has(f.name) }));
-    jobs.push({ t, el, row, hits });
+    jobs.push({ t, el, row, flex: !!cs && /flex|grid/.test(cs.display), hits });
   }
   const shownNow = new Map<Element, Set<string>>();       // first mentions shown in this pass, per screen
   const addedNow = new Map<Element, string[]>();          // plain words this pass added to a block or control
   let marked = 0;
-  for (const { t, el, row, hits } of jobs) {
+  for (const { t, el, row, flex, hits } of jobs) {
     if (row) {
       const words = hits.map((f) => `${f.name}: ${plainOf(f.name, say)}`).join("; ");
       el.setAttribute("data-lname", hits.map((f) => f.name).join(" "));
@@ -186,7 +188,7 @@ export function explainNames(root: Element, say?: Say, mode: NamesMode = namesMo
       at = h.end; marked += 1;
     }
     if (at < t.data.length) frag.append(t.data.slice(at));
-    t.replaceWith(frag);
+    t.replaceWith(flex ? nmRun(doc, frag) : frag);
   }
   return marked;
 }
@@ -307,7 +309,7 @@ function nmMarkEarly(root: Element, say: Say | undefined, mode: NamesMode): void
       at = h.end;
     }
     if (at < t.data.length) frag.append(t.data.slice(at));
-    t.replaceWith(frag);
+    t.replaceWith(t.parentElement?.tagName === "BUTTON" ? nmRun(doc, frag) : frag);
   }
 }
 /** Takes the early marks inside root back to plain text, so the full pass decides each mark as if it were new. */

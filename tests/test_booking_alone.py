@@ -79,15 +79,14 @@ class Alone(unittest.TestCase):
         for who in ("Ada Obi", "Ben Kay"): self.put(f__nc=who, f__ng="2", f__nn="2"); self.tap("of:bo:new"); self.shows("Booked", "Ticket code")
         self.put(f__nc="One too many", f__ng="2", f__nn="1"); self.tap("of:bo:new"); t = self.shows("Ada Obi", "Ben Kay"); self.assertNotIn("One too many · ", t, "two rooms are two rooms")
         self.tap("of:bo:open:"); self.shows("$80.00"); self.tap("of:bo:cash:"); t = self.shows("Paid"); self.assertRegex(t, r"Paid\s+\$80\.00\s+To pay\s+\$0\.00", "two nights at 40.00, in cash")
-        # the same phone on a sample day: a guest arrives, eats, pays, the room is cleaned and the day is closed
-        g.reload(); self.assertEqual(self.bad, [])
+        self.assertEqual(self.bad, [])
 
     def test_the_day_of_a_guest_house_on_the_same_phone(self):
         self.open("merchant-phone", viewport={"width": 360, "height": 640}, has_touch=True); self.c.set_offline(True); self.bookings(); self.tap("page:bk_setup"); self.tap("of:bo:sample"); self.tap("page:bk_rooms"); self.shows("Room 5 · Clean")
         room = self.g.evaluate("()=>[...document.querySelectorAll('#app [data-act^=\"of:bo:room:\"][data-act$=\":clean\"]')][0].dataset.act"); self.tap(room); self.tap(room.replace(":clean", ":dirty")); self.tap(room)
         self.tap("page:bk_bills"); before = self.owed(); self.put(f__ik="food", f__ia="Breakfast", f__in="2", f__ip="5"); self.tap("of:bo:item:"); self.assertEqual(self.owed(), before + 1000, "two breakfasts at 5.00")
         self.put(f__py="cash", f__pm=f"{(before + 1000) / 100:.2f}"); self.tap("of:bo:paybill:"); self.assertEqual(self.owed(), 0, "all of it in cash")
-        self.tap("page:bk_close"); self.put(f__ts="100", f__tc="100"); self.tap("of:bo:endday"); self.shows("Breakfast" if False else "2026-11-20"); self.assertEqual(self.bad, [])
+        self.tap("page:bk_close"); self.put(f__ts="100", f__tc="100"); self.tap("of:bo:endday"); self.shows("The cash agrees"); self.assertEqual(self.bad, [])
 
     def owed(self):
         """What the open guest still owes, in cents, as the page says it."""
