@@ -96,6 +96,7 @@ function panel(): void {
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
+  document.addEventListener("keydown", (e) => { DEV.key(e); });
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   $("#panel").addEventListener("change", (e) => { const ck = e.target as HTMLInputElement; if (ck.dataset["kctl"] === "ads") { ADV.on = ck.checked; SIGN.stop(); if (ADV.on) SIGN.show(); draw(); return; } if (DEV.change(e.target as HTMLElement)) return; if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); if (ADV.on && S.step === "welcome") { const had = Boolean(document.querySelector("#screen .sa")); if (had !== Boolean(signHtml())) draw(); } }, 400);
