@@ -89,7 +89,7 @@ class Answers(QueryBase):
     def test_speed_moves_listings_rivals_and_reports(self):
         site = self.add(); q = self.p.query; F = f"https://{site}/"; go = lambda i, k, **d: self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted", k)
         go(1, "moved", pairs=[[F + "old", F + "rye"]]); go(2, "listing", address="https://map.example/b"); go(3, "rival", address="https://good.example/"); go(4, "sheet", name="Hill", note="", parts=["visits"], monthly=True); go(5, "fix", page=F, check="title", before="", after="Bread in Kigali")
-        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY)); one = lambda s: self.ok(f"query:{s}.read")["records"]
+        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY)); q.db.execute("insert into qy_done values('m1',?,?,'/','call',2)", (site, LAST)); one = lambda s: self.ok(f"query:{s}.read")["records"]
         self.assertEqual([(r["page"], r["visits"], r["shown_within_ms"], r["answered_within_ms"]) for r in one("speed")], [("", 20, 2500, None), ("/", 20, 2500, None)])
         self.assertEqual([one("moves")[0][k] for k in ("old", "state", "looked_on")], [F + "old", None, None]); self.assertEqual([one("listings")[0][k] for k in ("address", "missing")], ["https://map.example/b", []])
         self.assertEqual([one("rivals")[0][k] for k in ("rival", "among_most_visited", "visits_low")], ["good.example", None, None]); self.assertEqual([one("reports")[0][k] for k in ("name", "parts", "monthly")], ["Hill", ["visits"], True]); self.assertEqual([one("fixes")[0][k] for k in ("kind", "page", "becomes")], ["title", F, "Bread in Kigali"])
@@ -117,6 +117,7 @@ class Answers(QueryBase):
         site, q = self.add(), self.p.query; self.assertEqual((self.ok("query:chances.read")["records"], self.ok("query:checks.read")["records"]), ([], [])); q.keep.anew("m1", site)
         q.desk._shown("m1", site, [(f"https://{site}/", "bread", LAST, 300, 9), (f"https://{site}/order", "bread", LAST, 200, 4)]); q.db.execute("insert into qy_rule(owner, site, part, how, words, at) values('m1',?,'','say','Kigali',0)", (site,)); q.db.commit()
         got = self.ok("query:chances.read")["records"]; self.assertEqual([(r["kind"], r["word"], r["page"], r["shown"], r["clicked"]) for r in got], [("pages_compete", "bread", "/", 300, 9), ("pages_compete", "bread", "/order", 200, 4)])
+        self.assertEqual(self.ok("query:actions.read")["records"], []); day = LAST; q.db.execute("insert into qy_done values('m1',?,?,'/','call',4)", (site, day)); q.db.execute("insert into qy_camp values('m1',?,?,'market',5)", (site, day)); self.assertEqual([(r["kind"], r["name"], r["count"], r["count_before"]) for r in self.ok("query:actions.read")["records"]], [("shared_link", "market", 5, None), ("done", "call", 4, None)])
         self.assertEqual({k: v for k, v in self.ok("query:checks.read")["records"][0].items() if k != "id"}, {"website": site, "must": "say", "words": "Kigali", "addresses_from": "/", "pages": None, "broken": None})
 
     def test_a_fix_is_shown_and_never_approved_by_an_app(self):
@@ -180,7 +181,7 @@ class Fields(QueryBase):
         q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 1, "at": T, "kind": "goal", "data": {"site": site, "kind": "visits", "target": 9, "by_day": "2099-01-01"}}], T)
         q.db.execute("insert into qy_found values('m1',?,?,'title_missing',?,'high',?,?,'open',0,0)", (site, f"https://{site}/", json.dumps({"count": 1}), T, T))
         q.db.execute("insert into qy_own(owner, site, address, path, day, what, was, now) values('m1',?,?,'/',?,'title_changed','A','B')", (site, f"https://{site}/", DAY))
-        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY))
+        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY)); q.db.execute("insert into qy_done values('m1',?,?,'/','call',2)", (site, LAST))
         q.desk._shown("m1", site, [(f"https://{site}/", "bread", LAST, 300, 9), (f"https://{site}/order", "bread", LAST, 200, 4)]); q.db.execute("insert into qy_rule(owner, site, part, how, words, at) values('m1',?,'','say','Kigali',0)", (site,))
         l = [("m1", {"place_id": "b1", "kind": "branch", "name": "Ama's Bread", "at": [-1_950_000, 30_060_000], "landmark": ""})]; q.near.places = types.SimpleNamespace(own=lambda o: [p for _, p in l], everyone=lambda: l)
         for i, (k, d) in enumerate((("moved", {"pairs": [[f"https://{site}/a", f"https://{site}/b"]]}), ("listing", {"address": "https://map.example/b"}), ("rival", {"address": "https://good.example/"}), ("sheet", {"name": "Hill", "note": "", "parts": ["visits"], "monthly": True}), ("near", {"word": "bread", "on": True}))): self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 2 + i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted")

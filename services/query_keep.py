@@ -275,16 +275,19 @@ class QueryKeep:
 
     def _goal(s, owner, d, at, now):
         site, kind, word = s._own(owner, d["site"]), d["kind"], ""
-        if kind not in ("visits", "place") or not _whole(d["target"], 1, 100 if kind == "place" else MOST_VALUE) or not _day(d["by_day"]) or d["by_day"] <= _today(at): raise Refused("not_complete")
+        if kind not in ("visits", "place", "done") or not _whole(d["target"], 1, 100 if kind == "place" else MOST_VALUE) or not _day(d["by_day"]) or d["by_day"] <= _today(at): raise Refused("not_complete")
         if kind == "place":
             word = norm(d["word"])
             if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, word)).fetchone(): raise Refused("not_found")
+        elif kind == "done":
+            word = d["word"]
+            if word not in Q.REG["shared_links"]["acts"]: raise Refused("not_found")
         s._later(owner, site, kind, word, at)
         s.db.execute("insert or replace into qy_goal values(?,?,?,?,?,?,?,'',0)", (owner, site, kind, word, d["target"], d["by_day"], at))
         return site
 
     def _goal_out(s, owner, d, at, now):
-        site, word = s._own(owner, d["site"]), norm(d["word"]) if d["kind"] == "place" else ""
+        site, word = s._own(owner, d["site"]), norm(d["word"]) if d["kind"] == "place" else d["word"] or "" if d["kind"] == "done" else ""
         s._later(owner, site, d["kind"], word, at)
         if not s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind=? and word=? and gone=0", (at, owner, site, d["kind"], word)).rowcount: raise Refused("not_found")
         return site
@@ -345,12 +348,13 @@ class QueryKeep:
     def goals(s, owner, now=None):
         today, out = _today(Q._now(now)), []
         for site, kind, word, target, by in s.db.execute("select site, kind, word, target, by_day from qy_goal where owner=? and gone=0 order by site, kind, word", (owner,)).fetchall():
-            if kind == "visits":
+            if kind == "done": here = test = s.q.did(owner, site, today)["month"].get(word)
+            elif kind == "visits":
                 r = s.db.execute("select sum(visits) from qy_visit where owner=? and site=? and day between ? and ?", (owner, site, today[:8] + "01", today)).fetchone()[0]
                 here, test = r, r
             else:
                 x = s._place(owner, site, word); here, test = x, None if x is None else x / 10
-            out.append({"id": " ".join(x for x in (site, kind, word) if x), "website": site, "kind": kind, "word": word or None, "target": target, "now_x10": None if here is None else here * (10 if kind == "visits" else 1), "by_day": by, "state": goal_state(kind, target, by, test, today)})
+            out.append({"id": " ".join(x for x in (site, kind, word) if x), "website": site, "kind": kind, "word": word or None, "target": target, "now_x10": None if here is None else here * (1 if kind == "place" else 10), "by_day": by, "state": goal_state(kind, target, by, test, today)})
         return out
 
     def history(s, owner, most=100): return [dict(zip(("at", "who", "what", "about"), r)) for r in s.db.execute("select at, who, what, about from qy_log where owner=? order by id desc limit ?", (owner, most))]
@@ -388,7 +392,7 @@ class QueryKeep:
         shown = dict(q("select word, sum(shows) from qy_place where owner=? and site=? and substr(day,1,7)=? group by word", month)); words = sorted((w for x, w in s.followed(owner) if x == site), key=lambda w: (-(shown.get(w) or 0), w))[:10]
         return {"visits": n[0] if n[1] else None, "sources": q(f"select source, sum(visits) {of} group by source having sum(visits)>0 order by 2 desc, 1", month), "pages": q(f"select page, sum(visits) {of} group by page having sum(visits)>0 order by 2 desc, 1 limit 5", month),
                 "places": [[w, s._place(owner, site, w, end)] for w in words], "health": run[0] if run else None,
-                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site)}}          # as they stand when the report is prepared, on the first of the next month
+                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month)}}          # as they stand when the report is prepared, on the first of the next month
 
     def client_reports(s, owner, now=None):
         """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""

@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import time
 import unicodedata
 import unittest
 
@@ -78,6 +79,12 @@ class Keep(unittest.TestCase):
         self.assertEqual(self.go("follow", {"site": SITE, "words": [f"word {i}" for i in range(130)]}), "accepted"); self.assertEqual(len(self.k.words("m")), 100)
         self.assertEqual(self.go("follow", {"site": SITE, "words": ["one more"]}), "plan_limit"); self.assertEqual(self.go("follow", {"site": SITE, "words": ["word 5"]}), "accepted", "already followed asks for no room")
         self.assertEqual(self.go("unfollow", {"site": SITE, "word": "Word 5"}), "accepted"); self.assertEqual(self.go("follow", {"site": SITE, "words": ["one more"]}), "accepted")
+
+    def test_a_goal_for_what_visitors_do(self):
+        g = {"site": SITE, "kind": "done", "word": "call", "target": 3, "by_day": "2027-03-31"}; day = time.strftime("%Y-%m-%d", time.gmtime(T)); run = self.k.db.execute
+        self.assertEqual(self.go("goal", {**g, "word": "bought"}), "not_found"); self.assertEqual(self.go("goal", g), "accepted"); see = lambda: [(x["word"], x["now_x10"], x["state"]) for x in self.k.goals("m", T)]; self.assertEqual(see(), [("call", None, "no_data")])
+        run("insert into qy_done values('m',?,?,'/','form',1)", (SITE, day)); self.assertEqual(see(), [("call", 0, "going")]); run("insert into qy_done values('m',?,?,'/','call',3)", (SITE, day)); run("insert into qy_done values('m',?,'2026-01-01','/','call',90)", (SITE,)); self.assertEqual(see(), [("call", 30, "reached")])
+        self.assertEqual(self.go("goal_out", {"site": SITE, "kind": "done", "word": "call"}), "accepted"); self.assertEqual(self.k.goals("m", T), [])
 
     def test_two_devices_one_goal_the_later_change_stays(self):
         g = lambda n: {"site": SITE, "kind": "visits", "target": n, "by_day": "2027-03-31"}

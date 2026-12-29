@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -60,6 +60,8 @@
   "qy_an_who": "AI assistant",
   "qy_an_y": "Oo",
   "qy_ask": "Magtanong sa {me}",
+  "qy_ask_camps": "May nadala ba ang mga link na ibinahagi ko?",
+  "qy_ask_did": "May tumawag, sumulat, o nagpadala ba ng form?",
   "qy_ask_do": "Magtanong",
   "qy_ask_far": "Alin sa mga pahina ko ang mahirap marating?",
   "qy_ask_fell": "Bakit bumaba ang mga pagbisita ko?",

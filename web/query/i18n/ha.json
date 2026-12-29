@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -60,6 +60,8 @@
   "qy_an_who": "Mataimakin AI",
   "qy_an_y": "E",
   "qy_ask": "Tambayi {me}",
+  "qy_ask_camps": "Shin mahaɗan da na raba sun kawo wani?",
+  "qy_ask_did": "Shin mutane sun kira, sun rubuta ko sun aika fom?",
   "qy_ask_do": "Yi tambaya",
   "qy_ask_far": "Waɗanne shafuka ne ke da wuyar isa?",
   "qy_ask_fell": "Me ya sa ziyarata ta ragu?",

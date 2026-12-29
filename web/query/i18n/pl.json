@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Co zrobili odwiedzający",
   "qy_ac_away": "Przeszli na inną witrynę",
@@ -60,6 +60,8 @@
   "qy_an_who": "Asystent AI",
   "qy_an_y": "Tak",
   "qy_ask": "Zapytaj {me}",
+  "qy_ask_camps": "Czy udostępnione linki kogoś przyprowadziły?",
+  "qy_ask_did": "Czy ktoś dzwonił, pisał lub wysłał formularz?",
   "qy_ask_do": "Zapytaj",
   "qy_ask_far": "Do których moich stron trudno dotrzeć?",
   "qy_ask_fell": "Dlaczego moje wizyty spadły?",

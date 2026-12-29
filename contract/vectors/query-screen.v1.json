@@ -1814,6 +1814,7 @@
      }
     },
     "did": {
+     "month": {},
      "camps": [],
      "acts": []
     },
@@ -3320,6 +3321,7 @@
      }
     },
     "did": {
+     "month": {},
      "camps": [],
      "acts": []
     },
@@ -3552,6 +3554,7 @@
     },
     "label_visits": {},
     "did": {
+     "month": {},
      "camps": [],
      "acts": []
     },

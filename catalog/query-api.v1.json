@@ -24,6 +24,7 @@
    "moves.read",
    "listings.read",
    "rivals.read",
+   "actions.read",
    "branches.read",
    "changes.read",
    "chances.read",
@@ -168,6 +169,14 @@
     "clicked": "whole",
     "place_x10": "whole?",
     "usual_clicks_of_10000": "whole?"
+   },
+   "query:actions.read": {
+    "id": "text",
+    "website": "text",
+    "kind": "text",
+    "name": "text",
+    "count": "whole",
+    "count_before": "whole?"
    },
    "query:checks.read": {
     "id": "text",

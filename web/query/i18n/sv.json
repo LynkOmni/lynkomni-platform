@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Vad besökarna gjorde",
   "qy_ac_away": "Gick till en annan webbplats",
@@ -60,6 +60,8 @@
   "qy_an_who": "AI-assistent",
   "qy_an_y": "Ja",
   "qy_ask": "Fråga {me}",
+  "qy_ask_camps": "Har länkarna jag delade fört hit någon?",
+  "qy_ask_did": "Har någon ringt, skrivit eller skickat ett formulär?",
   "qy_ask_do": "Fråga",
   "qy_ask_far": "Vilka av mina sidor är svåra att nå?",
   "qy_ask_fell": "Varför minskade mina besök?",

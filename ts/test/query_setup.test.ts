@@ -69,9 +69,10 @@ test("goals: this month's 1,260 visits against 1,500, place 2.1 against 3, and f
   const { v, w } = make(), say = (act: string): string => { v.act(act); return v.note!.text; }; let h = v.draw();
   assert.ok(h.includes("Now: 1260. Goal: 1500. Until 2027-03-31.")); assert.ok(h.includes("Now: 2.1. Goal: 3. Until 2027-03-31.")); assert.ok(h.includes(W["qy_goal_reached"]!) && h.includes(W["qy_goal_going"]!));   // 620+210+160+140+90+40 = 1,260
   v.act("go:setup"); for (const bad of ["", "0", "ten", "-5"]) { v.f["target"] = bad; assert.equal(say("goal"), W["qy_why_goal"], bad); }
-  v.f["target"] = "1,200"; assert.equal(say("goal"), W["qy_said_goal"]); assert.equal(w.live.goals.size, 2); assert.ok(v.draw().includes("Goal: 1200. Until 2027-01-31."));   // the day shown first is the day that is kept
+  v.f["target"] = "1,200"; assert.equal(say("goal"), W["qy_said_goal"]); assert.equal(w.live.goals.size, 3); assert.ok(v.draw().includes("Goal: 1200. Until 2027-01-31."));   // the day shown first is the day that is kept
   v.f["goal"] = "place:birthday cake kigali"; v.f["target"] = "101"; assert.equal(say("goal"), W["qy_why_goal"]);
-  v.act("who:Lina"); v.f["target"] = "5"; assert.equal(say("goal"), W["qy_why_not_allowed"]); assert.ok(!v.draw().includes('data-qy="goal"')); v.act("who:Ama"); assert.equal(say(`goalout:${[...w.live.goals.keys()][0]}`), W["qy_said_goal_out"]); assert.equal(w.live.goals.size, 1);
+  v.act("who:Lina"); v.f["target"] = "5"; assert.equal(say("goal"), W["qy_why_not_allowed"]); assert.ok(!v.draw().includes('data-qy="goal"')); v.act("who:Ama"); assert.equal(say(`goalout:${[...w.live.goals.keys()][0]}`), W["qy_said_goal_out"]); assert.equal(w.live.goals.size, 2);
+  assert.ok(h.includes("Now: 66. Goal: 80. Until 2027-03-31.")); v.f["goal"] = "done:form"; v.f["target"] = "30"; assert.equal(say("goal"), W["qy_said_goal"]); assert.ok(v.draw().includes("Now: 32. Goal: 30.")); assert.equal(w.live.setGoal("Ama", { site: w.site, kind: "done", word: "bought", target: 3, by_day: "2027-05-01" }).ok, false);
   const g = { id: "g", site: "s", kind: "place" as const, word: "x", target: 3, by_day: "2026-12-31" }; assert.deepEqual([[3, "2027-01-01"], [3.1, "2026-12-31"], [3.1, "2027-01-01"], [null, "2026-12-01"]].map(([n, d]) => qyGoalState(g, n as number | null, d as string)), ["reached", "going", "missed", "no_data"]);
 });
 test("tools: a move in one step, a change proven or not, and the best months, worked by hand", () => {
@@ -372,6 +373,7 @@ test("what a website check reads: left out addresses, most pages, how often; an 
 test("shared links and what visitors did: the rows, a link made here, and a wrong name said beside its button", () => {
   const { v } = make(); v.page = "visitors"; const h = v.draw(); for (const x of [W["qy_ac_call"]!, "/order (38)", "christmas market", "In the same number of days before: 28"]) assert.ok(h.includes(x) || h.replace(/[\u2066\u2069]/g, "").includes(x), x);
   v.f["snname"] = "Ama 0788 000 000"; v.act("sharelink"); assert.equal(v.note?.ok, false); v.f["snname"] = "School letter"; v.f["snpage"] = "/cakes"; v.act("sharelink"); assert.equal(v.note, null); assert.ok(v.draw().includes("/cakes?utm_campaign=school-letter")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ac_form"]!));
+  v.page = "home"; v.f["ask"] = "Did anyone send me a form?"; v.act("ask"); assert.ok(v.draw().replace(/[\u2066\u2069]/g, "").includes(`${W["qy_ac_call"]}: 64 · /order (38) · / (26)`)); v.act("ask:camps"); assert.ok(v.draw().includes("christmas market"));
 });
 test("visits over a time a person picks: worked out by hand, and nothing compared where counting had not begun or stood still", () => {
   const day = (n: number): string => new Date(Date.UTC(2026, 11, 25) - n * 86_400_000).toISOString().slice(0, 10), days = Array.from({ length: 392 }, (_, i): [string, number] => [day(391 - i), 391 - i < 28 ? 3 : 391 - i < 56 ? 2 : 1]);

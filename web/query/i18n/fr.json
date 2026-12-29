@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Ce que les visiteurs ont fait",
   "qy_ac_away": "Sont allés sur un autre site",
@@ -60,6 +60,8 @@
   "qy_an_who": "Assistant IA",
   "qy_an_y": "Oui",
   "qy_ask": "Demander à {me}",
+  "qy_ask_camps": "Les liens que j’ai partagés ont-ils amené quelqu’un ?",
+  "qy_ask_did": "A-t-on appelé, écrit ou envoyé un formulaire ?",
   "qy_ask_do": "Demander",
   "qy_ask_far": "Quelles pages sont difficiles à atteindre ?",
   "qy_ask_fell": "Pourquoi mes visites ont-elles baissé ?",

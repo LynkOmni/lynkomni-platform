@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -60,6 +60,8 @@
   "qy_an_who": "AI 助手",
   "qy_an_y": "是",
   "qy_ask": "询问 {me}",
+  "qy_ask_camps": "我分享的链接带来人了吗？",
+  "qy_ask_did": "有人打电话、写信或发送表单吗？",
   "qy_ask_do": "询问",
   "qy_ask_far": "我的哪些页面很难到达？",
   "qy_ask_fell": "我的访问量为什么下降？",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -60,6 +60,8 @@
   "qy_an_who": "KI-Assistent",
   "qy_an_y": "Ja",
   "qy_ask": "{me} fragen",
+  "qy_ask_camps": "Haben die geteilten Links jemanden gebracht?",
+  "qy_ask_did": "Haben Leute angerufen, geschrieben oder ein Formular gesendet?",
   "qy_ask_do": "Fragen",
   "qy_ask_far": "Welche meiner Seiten sind schwer zu erreichen?",
   "qy_ask_fell": "Warum sind meine Besuche gefallen?",

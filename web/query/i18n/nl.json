@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -60,6 +60,8 @@
   "qy_an_who": "AI-assistent",
   "qy_an_y": "Ja",
   "qy_ask": "Vraag het {me}",
+  "qy_ask_camps": "Hebben de gedeelde links iemand gebracht?",
+  "qy_ask_did": "Heeft iemand gebeld, geschreven of een formulier gestuurd?",
   "qy_ask_do": "Vraag",
   "qy_ask_far": "Welke van mijn pagina’s zijn moeilijk te bereiken?",
   "qy_ask_fell": "Waarom zijn mijn bezoeken gedaald?",

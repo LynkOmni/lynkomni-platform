@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Ce au făcut vizitatorii",
   "qy_ac_away": "Au mers pe alt site",
@@ -60,6 +60,8 @@
   "qy_an_who": "Asistent AI",
   "qy_an_y": "Da",
   "qy_ask": "Întrebați {me}",
+  "qy_ask_camps": "Linkurile distribuite au adus pe cineva?",
+  "qy_ask_did": "A sunat, a scris sau a trimis cineva un formular?",
   "qy_ask_do": "Întreabă",
   "qy_ask_far": "La care dintre paginile mele se ajunge greu?",
   "qy_ask_fell": "De ce au scăzut vizitele mele?",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "ما فعله الزوار",
   "qy_ac_away": "ذهبوا إلى موقع آخر",
@@ -60,6 +60,8 @@
   "qy_an_who": "مساعد ذكاء اصطناعي",
   "qy_an_y": "نعم",
   "qy_ask": "اسأل {me}",
+  "qy_ask_camps": "هل جلبت الروابط التي شاركتها أحدًا؟",
+  "qy_ask_did": "هل اتصل الناس أو كتبوا أو أرسلوا نموذجًا؟",
   "qy_ask_do": "اسأل",
   "qy_ask_far": "أي صفحاتي يصعب الوصول إليها؟",
   "qy_ask_fell": "لماذا انخفضت زياراتي؟",

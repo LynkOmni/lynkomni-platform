@@ -471,7 +471,7 @@ class QueryCloud:
     def done(s, key, origin, agent, body, now=None):
         """What a visitor did on a page (called, wrote, opened a file, left, sent a form), as a total: never the number, the address or what was typed."""
         t = _now(now); who, b = s._from(key, origin, agent, t), _small(body)
-        if who and b and set(b) == {"page", "kind"} and b["kind"] in COUNTER["acts"] and isinstance(b["page"], str) and b["page"].startswith("/"):
+        if who and b and set(b) == {"page", "kind"} and b["kind"] in REG["shared_links"]["acts"] and isinstance(b["page"], str) and b["page"].startswith("/"):
             day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
             if s.db.execute("select 1 from qy_visit where owner=? and site=? and day>=? and page=? limit 1", (*who, time.strftime("%Y-%m-%d", time.gmtime(t - DAY)), page)).fetchone():       # only a page that was counted
                 s.db.execute("insert into qy_done values(?,?,?,?,?,1) on conflict do update set n=n+1", (*who, day, page, b["kind"]))
@@ -484,8 +484,15 @@ class QueryCloud:
         def two(table, col): return s.db.execute(f"select {col}, sum(case when day>=? then n else 0 end) a, sum(case when day<? then n else 0 end) from {table} where owner=? and site=? and day between ? and ? group by {col} having a>0 order by a desc, {col}", (at(27), at(27), owner, site, at(55), today)).fetchall()
         started = lambda table: (s.db.execute(f"select min(day) from {table} where owner=? and site=?", (owner, site)).fetchone()[0] or today) <= at(55)
         camps, acts = started("qy_camp") and whole, started("qy_done") and whole
-        return {"camps": [[w, n, b if camps and b >= least else None] for w, n, b in two("qy_camp", "link") if n >= least][:50],
+        month = today[:8] + "01"; some = s.db.execute("select 1 from qy_done where owner=? and site=? limit 1", (owner, site)).fetchone(); seen = dict(s.db.execute("select kind, sum(n) from qy_done where owner=? and site=? and day between ? and ? group by kind", (owner, site, month, today)))
+        return {"month": {k: seen.get(k, 0) for k in REG["shared_links"]["acts"]} if some else {}, "camps": [[w, n, b if camps and b >= least else None] for w, n, b in two("qy_camp", "link") if n >= least][:50],
                 "acts": [[k, n, b if acts else None, [list(r) for r in s.db.execute("select page, sum(n) from qy_done where owner=? and site=? and kind=? and day between ? and ? group by page having sum(n)>=? order by sum(n) desc, page limit 5", (owner, site, k, at(27), today, least))]] for k, n, b in two("qy_done", "kind")]}
+
+    def did_month(s, owner, site, month):
+        """The same for one month as it ended, for its report."""
+        least = REG["privacy"]["min_group"]; q = lambda sql, *a: s.db.execute(sql, (owner, site, month, *a)).fetchall(); of = "where owner=? and site=? and substr(day,1,7)=?"
+        return {"month": {}, "camps": [[w, n, None] for w, n in q(f"select link, sum(n) from qy_camp {of} group by link having sum(n)>=? order by 2 desc, 1 limit 50", least)],
+                "acts": [[k, n, None, [list(r) for r in q(f"select page, sum(n) from qy_done {of} and kind=? group by page having sum(n)>=? order by 2 desc, 1 limit 5", k, least)]] for k, n in q(f"select kind, sum(n) from qy_done {of} group by kind order by 2 desc, 1")]}
 
     def found(s, key, origin, agent, body, now=None):
         """One search in the website's box, as a total. What looks like a person's contact is thrown away, also when a browser sends it."""

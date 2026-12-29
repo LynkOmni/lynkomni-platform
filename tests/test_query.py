@@ -189,7 +189,7 @@ class Cloud(unittest.TestCase):
         for i in range(6): send({**ok, "name": "Spring_Market 2026"}); q.done(k, "https://a.example", "", json.dumps({"page": "/rye?x=1", "kind": "call"}).encode(), now=T)
         send({**ok, "name": "+250 788 000 000"}); send({**ok, "first": False, "name": "inside"}); send({**ok, "name": "once"})
         for b in ({"page": "/never-opened", "kind": "call"}, {"page": "/rye", "kind": "bought"}, {"page": "/rye", "kind": "call", "to": "+250"}, {"page": 1, "kind": "call"}): q.done(k, "https://a.example", "", json.dumps(b).encode(), now=T)
-        day = lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T + n * 86400)); self.assertEqual(q.did("m", "a.example", day(0)), {"camps": [["spring market 2026", 6, None]], "acts": [["call", 6, None, [["/rye", 6]]]]}, "one visit alone names nobody, and nothing is compared before counting began")
+        day = lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T + n * 86400)); self.assertEqual(q.did("m", "a.example", day(0)), {"month": {"call": 6, "write": 0, "file": 0, "away": 0, "form": 0}, "camps": [["spring market 2026", 6, None]], "acts": [["call", 6, None, [["/rye", 6]]]]}, "one visit alone names nobody, and nothing is compared before counting began")
         for i in range(4): q.done(k, "https://a.example", "", json.dumps({"page": "/rye", "kind": "file"}).encode(), now=T)
         for i in range(7): q.count(k, "https://a.example", "", json.dumps({**ok, "name": "spring market 2026"}).encode(), now=T + 30 * 86400)
         self.assertEqual(q.did("m", "a.example", day(0))["acts"][1], ["file", 4, None, []]); self.assertEqual(q.did("m", "a.example", day(30))["camps"], [["spring market 2026", 7, None]])

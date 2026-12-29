@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "46c64363bf45c454cd6c03269bb598910f289bb43399792b2b82bad3f851f28a",
+ "source_sha256": "34a3af3ae7df2ed8e93975b7f08edf8de277fea54e1a66acaf268a5160cc18eb",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -60,6 +60,8 @@
   "qy_an_who": "Fesoasoani AI",
   "qy_an_y": "Ioe",
   "qy_ask": "Fesili ia {me}",
+  "qy_ask_camps": "Na aumaia se tasi e fesoʻotaʻiga na ou faasoa atu?",
+  "qy_ask_did": "Na telefoni, tusi mai pe lafo se pepa faʻatumu e ni tagata?",
   "qy_ask_do": "Fesili",
   "qy_ask_far": "O fea o aʻu itulau e faigata ona oo i ai?",
   "qy_ask_fell": "Aiseā na paʻū ai aʻu asiasiga?",
