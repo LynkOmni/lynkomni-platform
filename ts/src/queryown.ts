@@ -10,8 +10,34 @@ import { qyNorm } from "./querywords.js";
 import { splitCsv } from "./statements.js";
 
 /** words: what the link says on the other website, when the list has a column for it ("" is a picture, or nothing). */
-export interface QyLink { from: string; to: string | null; words?: string }
-export interface QyLinkList { day: string; links: QyLink[]; before: QyLink[] | null }
+/** `way`: followed or not, as the list says; `pic`: the link is a picture; `since`: the day it was first seen. What a list does not say is left out. */
+export type QyLinkWay = "follow" | "nofollow" | "sponsored" | "ugc";
+export interface QyLink { from: string; to: string | null; words?: string; way?: QyLinkWay; pic?: boolean; since?: string }
+/** `lost`: links that are in the list no more, each with the last day it was. */
+export interface QyLinkList { day: string; links: QyLink[]; before: QyLink[] | null; lost?: (QyLink & { last: string })[] }
+/** A new list takes the place of the old one: what stays keeps its first day, what is new gets today's, what is missing goes to the lost ones. */
+export function qyNextLinks(old: QyLinkList | undefined, links: QyLink[], day: string): QyLinkList {
+  if (!old) return { day, links, before: null }; const key = (x: QyLink): string => `${x.from}\n${x.to}`, same = old.day === day, had = new Map((same ? [...old.links, ...(old.before ?? [])] : old.links).map((x) => [key(x), x])), late = !same || old.before !== null;
+  const now = links.map((x) => (x.since ? x : had.has(key(x)) ? (had.get(key(x))!.since ? { ...x, since: had.get(key(x))!.since! } : x) : late ? { ...x, since: day } : x)), here = new Set(now.map(key));
+  return { day, links: now, before: same ? old.before : old.links, lost: [...(same ? [] : old.links.map((x) => ({ ...x, last: old.day }))), ...(old.lost ?? [])].filter((x) => !here.has(key(x))).slice(0, QUERY_REG.links.lost_shown) };
+}
+export interface QyLinkAsk { state?: string; since?: string; find?: string; way?: string; form?: string; one?: boolean; order?: string }
+/** Single links by what a person asks: those of the list, those new since a day, or those lost since a day. A link whose day or kind is not known never passes a filter on it. */
+export function qyPickLinks(l: QyLinkList, a: QyLinkAsk): (QyLink & { last?: string })[] {
+  const find = qyNorm(a.find ?? ""), base: (QyLink & { last?: string })[] = a.state === "lost" ? (l.lost ?? []).filter((x) => !a.since || x.last >= a.since) : a.state === "new" ? l.links.filter((x) => x.since !== undefined && (!a.since || x.since >= a.since)) : l.links;
+  const day = (x: QyLink & { last?: string }): string => x.last ?? x.since ?? "", seen = new Set<string>();
+  return base.filter((x) => (!find || [x.from, x.to ?? "", x.words ?? ""].some((y) => qyNorm(y).includes(find))) && (!a.way || x.way === a.way) && (!a.form || (x.pic !== undefined && x.pic === (a.form === "pic")))).sort((x, y) => (a.order === "az" ? 0 : day(x) < day(y) ? 1 : day(x) > day(y) ? -1 : 0) || (x.from < y.from ? -1 : x.from > y.from ? 1 : 0)).filter((x) => { if (!a.one) return true; const s = qySite(x.from); return !seen.has(s) && !!seen.add(s); });
+}
+/** Own pages by how many websites link to them; links whose page the list does not name are left out. */
+export function qyLinkedPages(l: readonly QyLink[]): { page: string; sites: number; links: number }[] {
+  const by = new Map<string, { on: Set<string>; n: number }>(); for (const x of l) if (x.to) { const g = by.get(x.to) ?? by.set(x.to, { on: new Set(), n: 0 }).get(x.to)!; g.on.add(qySite(x.from)); g.n++; }
+  return [...by].map(([page, g]) => ({ page, sites: g.on.size, links: g.n })).sort((a, b) => b.sites - a.sites || b.links - a.links || (a.page < b.page ? -1 : 1));
+}
+/** The endings of the linking websites' addresses, each website once; `country` only for an ending that belongs to one country and is not used by everybody. */
+export function qyEndings(sites: readonly string[]): { ending: string; country: string | null; sites: number }[] {
+  const by = new Map<string, number>(); for (const s of new Set(sites)) { const e = s.split(".").pop() ?? ""; if (e) by.set(e, (by.get(e) ?? 0) + 1); }
+  return [...by].map(([ending, n]) => ({ ending, country: /^[a-z]{2}$/.test(ending) && ending !== "eu" && !(QUERY_REG.links.general_endings as readonly string[]).includes(ending) ? (ending === "uk" ? "GB" : ending.toUpperCase()) : null, sites: n })).sort((a, b) => b.sites - a.sites || (a.ending < b.ending ? -1 : 1));
+}
 const qoAddress = (s: string): string | null => { const x = s.trim(); if (!x || /\s|@/.test(x) || !/^(https?:\/\/)?[^/.]+\.[^/]+/i.test(x)) return null; const a = qyAddress(/^https?:/i.test(x) ? x : ["https", x].join("://")); return a && /\.[^.\d][^.]*$/.test(qyHost(a)) ? a : null; };
 
 /** The rows of a list, as a file or as pasted text. */
@@ -24,11 +50,14 @@ export function qyWordColumns(from: string | string[][]): { at: number; name: st
 /** The rows of a links list. `own` is the website the links go to when it is the business's own list, null for a rival's; `column`: the one with the words, when a person chose it. */
 export function qyReadLinks(from: string | string[][], own: string | null, column = -1): { links: QyLink[]; out: number; rows: number } {
   const rows = qyLinkRows(from);
-  const seen = new Set<string>(), links: QyLink[] = []; let out = 0, n = 0, begun = false, at = column;
+  const seen = new Set<string>(), links: QyLink[] = [], H = QUERY_REG.links.way_heads, col: Partial<Record<keyof typeof H, number>> = {}; let out = 0, n = 0, begun = false, at = column;
+  const yes = (r: string[], k: keyof typeof H): boolean | undefined => { if (col[k] === undefined) return undefined; const v = qyNorm(r[col[k]!] ?? ""); return ["true", "yes", "1"].includes(v) ? true : ["false", "no", "0", ""].includes(v) ? false : undefined; };
+  const more = (r: string[]): Pick<QyLink, "way" | "pic" | "since"> => { const no = yes(r, "nofollow"), form = col.form === undefined ? "" : qyNorm(r[col.form] ?? ""), day = col.first === undefined ? null : /^(\d{4}-\d{2}-\d{2})(?!\d)/.exec((r[col.first] ?? "").trim())?.[1] ?? null, pic = yes(r, "image") ?? (form === "image" ? true : form === "text" ? false : undefined), way = yes(r, "ugc") ? "ugc" as const : yes(r, "sponsored") ? "sponsored" as const : no === undefined ? undefined : no ? "nofollow" as const : "follow" as const;
+    return { ...(way ? { way } : {}), ...(pic === undefined ? {} : { pic }), ...(day && !Number.isNaN(Date.parse(day)) ? { since: day } : {}) }; };
   for (const r of rows) {
     const a = r.map(qoAddress).filter((x): x is string => x !== null), src = own === null ? a[0] : a.find((x) => qySite(x) !== own), to = own === null ? null : a.find((x) => qySite(x) === own) ?? null;
-    if (!a.length && !begun) { const i = r.findIndex((x) => (QUERY_REG.links.words_heads as readonly string[]).includes(qyNorm(x))); if (i >= 0 && column < 0) at = i; continue; }   // titles above the table
-    begun = true; n++; const k = `${src}\n${to}`; if (!src || seen.has(k) || links.length >= QUERY_REG.links.list_max) { out++; continue; } seen.add(k); const words = at < 0 ? null : qyLinkText(r[at] ?? ""); links.push({ from: src, to, ...(words === null ? {} : { words }) });
+    if (!a.length && !begun) { const i = r.findIndex((x) => (QUERY_REG.links.words_heads as readonly string[]).includes(qyNorm(x))); if (i >= 0 && column < 0) at = i; for (const [k, names] of Object.entries(H)) { const j = r.findIndex((x) => (names as readonly string[]).includes(qyNorm(x))); if (j >= 0) col[k as keyof typeof H] = j; } continue; }   // titles above the table
+    begun = true; n++; const k = `${src}\n${to}`; if (!src || seen.has(k) || links.length >= QUERY_REG.links.list_max) { out++; continue; } seen.add(k); const words = at < 0 ? null : qyLinkText(r[at] ?? ""); links.push({ from: src, to, ...(words === null ? {} : { words }), ...more(r) });
   }
   return { links, out, rows: n };
 }

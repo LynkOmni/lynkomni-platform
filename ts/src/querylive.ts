@@ -2,6 +2,7 @@
  *  consent to connect Google, fixes that go from draft to approved to live and back, an agency's clients kept apart, the visitor counter
  *  and search box that keep nobody, LynkOmni's own searches and the Fair Compare club as totals only, outside sources that may stop, work
  *  that waits while offline, and the doors to other services. It works alone; every other service is only a door handed in. */
+import { qyNextLinks } from "./queryown.js";
 import type { QyLink, QyLinkList } from "./queryown.js";
 import { qyOpenHist, qyPackHist } from "./queryhist.js";
 import type { QyHist, QyHistKind, QyHistRow, QyHistSmall } from "./queryhist.js";
@@ -211,7 +212,7 @@ export class LiveQuery {
   /** Lists of links: "" is the business's own, every other name a rival's. A new list keeps the one before, so what was lost shows. */
   private linkLists = new Map<string, Map<string, QyLinkList>>();
   links(site: string): ReadonlyMap<string, QyLinkList> { return this.linkLists.get(site) ?? new Map(); }
-  setLinks(by: string, site: string, of: string, links: QyLink[]): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const name = qlLine(of); if (!links.length) return qyNo("fields"); const l = new Map(this.links(site)), old = l.get(name); if (name && !old && [...l.keys()].filter(Boolean).length >= QUERY_REG.links.rivals_max) return qyNo("plan_limit"); const day = this.day(); l.set(name, { day, links, before: old ? (old.day === day ? old.before : old.links) : null }); this.linkLists.set(site, l); this.note(by, "links", name || site); this.change("links", { site, of: name, day, rows: links.map((x) => (x.words === undefined ? [x.from, x.to] : [x.from, x.to, x.words])) }); return { ok: true }; }
+  setLinks(by: string, site: string, of: string, links: QyLink[]): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const name = qlLine(of); if (!links.length) return qyNo("fields"); const l = new Map(this.links(site)), old = l.get(name); if (name && !old && [...l.keys()].filter(Boolean).length >= QUERY_REG.links.rivals_max) return qyNo("plan_limit"); const day = this.day(); const next = qyNextLinks(old, links, day); if (name) delete next.lost; l.set(name, next); this.linkLists.set(site, l); this.note(by, "links", name || site); this.change("links", { site, of: name, day, rows: links.map((x) => (x.way || x.pic !== undefined || x.since ? [x.from, x.to, x.words ?? null, x.way ?? null, x.pic === undefined ? null : Number(x.pic), x.since ?? null] : x.words === undefined ? [x.from, x.to] : [x.from, x.to, x.words])) }); return { ok: true }; }
   dropLinks(by: string, site: string, of: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const l = new Map(this.links(site)); if (!l.delete(of)) return qyNo("not_found"); this.linkLists.set(site, l); this.note(by, "links_removed", of || site); this.change("links_out", { site, of }); return { ok: true }; }
   // ---- questions LynkQuery asks AI assistants by itself, and the names it looks for in the answers
   private questionList = new Map<string, { question: string; fact: string | null }[]>(); private nameList = new Map<string, { name: string; mine: boolean }[]>();

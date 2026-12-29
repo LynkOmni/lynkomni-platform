@@ -87,11 +87,19 @@ class Desk(unittest.TestCase):
         self.assertEqual(self.go("links", {"of": "", "day": "2026-12-20", "rows": rows}), "accepted"); l = self.d.links("m", SITE)[""]["links"]
         self.assertEqual([x.get("words", "-") for x in l], ["Ama\u2019s bread", "", "-", "-", "-", "x" * 120]); self.assertEqual(self.go("links", {"of": "", "day": "2026-12-20", "rows": [["https://a.example/1", None, "x", "y"]]}), "fields")
 
+    def test_single_links_keep_their_kind_and_their_first_day(self):
+        f = lambda day, rows: self.go("links", {"of": "", "day": day, "rows": rows}); got = lambda: {x["from"][8:9]: (x.get("way"), x.get("pic"), x.get("since")) for x in self.d.links("m", SITE)[""]["links"]}; L = lambda k, *more: [f"https://{k}.example/", AT + "/", *more]
+        self.assertEqual(f("2026-11-01", [L("a"), L("b", None, "nofollow", 1, "2026-05-01")]), "accepted"); self.assertEqual(got(), {"a": (None, None, None), "b": ("nofollow", True, "2026-05-01")}, "the first list says nothing about when")
+        self.assertEqual(f("2026-12-01", [L("a", "x", "follow", 0, None), L("c")]), "accepted"); self.assertEqual(got(), {"a": ("follow", False, None), "c": (None, None, "2026-12-01")})
+        self.assertEqual(f("2026-12-01", [L("a"), L("b"), L("d")]), "accepted"); self.assertEqual(got(), {"a": (None, None, None), "b": (None, None, "2026-05-01"), "d": (None, None, "2026-12-01")}, "a second list on one day takes the first one's place"); self.assertEqual(self.d.links("m", SITE)[""]["gone"], [])
+        for bad in (["x", "loud", 0, None], ["x", None, 2, None], ["x", None, None, "yesterday"], [3], ["x", None, None, None, None]): self.assertEqual(f("2026-12-20", [L("a", *bad)]), "fields", bad)
+
     def test_link_lists_keep_what_was_lost(self):
         self.q.check.start("m", "staff", SITE, self.t); self.run_all(); f = lambda of, day, rows, **k: self.go("links", {"of": of, "day": day, "rows": rows}, **k)
         self.assertEqual(f("", "2026-11-01", [["https://a.example/1", AT + "/rye"], ["https://b.example/1", AT + "/"]]), "accepted"); self.assertEqual(f("", "2026-12-01", [["https://a.example/1", AT + "/rye"], ["https://a.example/2", AT + "/rye"]]), "accepted"); x = self.d.links("m", SITE)[""]
         self.assertEqual((len(x["links"]), [g["from"] for g in x["gone"]]), (2, ["https://b.example/1"])); r = {p["address"][len(AT):]: p["linking"] for p in self.d.old_pages("m", SITE, self.t)}; self.assertEqual((r["/rye"], r["/cakes"]), (1, 0))
         self.assertEqual(f("", "2026-12-20", [["https://a.example/1", AT + "/rye"]]), "accepted"); self.assertEqual([g["from"] for g in self.d.links("m", SITE)[""]["gone"]], ["https://a.example/2"], "only the list before is kept")
+        self.assertEqual([(x["from"][8:9] + x["from"][-1], x["last"]) for x in self.d.links("m", SITE)[""]["lost"]], [("a2", "2026-12-01"), ("b1", "2026-11-01")], "every lost link keeps its last day")
         self.assertEqual(f("Rival", "2026-12-01", [["https://a.example/1", None]]), "accepted"); self.assertEqual(f("Rival", "2026-12-01", [["https://a.example/1", AT]]), "fields"); self.assertEqual(f("", "2026-12-02", [["https://a.example/1", "https://other.example/"]]), "fields"); self.assertEqual(f("", "2026-12-24", [["https://a.example/1", None]], role="viewer"), "not_allowed")
         self.assertEqual(self.go("links_out", {"of": ""}), "accepted"); self.assertEqual(self.go("links_out", {"of": ""}), "not_found"); self.assertEqual(list(self.d.links("m", SITE)), ["Rival"])
 

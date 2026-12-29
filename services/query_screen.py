@@ -75,7 +75,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         if w == site: words.setdefault(w, []).append(x)
     elsewhere = db.execute("select count(*) from qy_word where owner=? and site<>?", (owner, site)).fetchone()[0]
     rv, desk, see, st = c.rivals.report(owner, site, t), c.desk, c.see, c.site
-    lists = {k: {"day": x["day"], "links": x["links"], "before": x["links"] + x["gone"] if x["gone"] else None} for k, x in desk.links(owner, site).items()}
+    lists = {k: {"day": x["day"], "links": x["links"], "before": x["links"] + x["gone"] if x["gone"] else None, **({"lost": x["lost"]} if x.get("lost") else {})} for k, x in desk.links(owner, site).items()}
     since = day(S["days"])
     top = [p for p, in db.execute("select page from qy_visit where owner=? and site=? and day>=? group by page order by sum(visits) desc, page limit ?", (owner, site, since, S["pages"]))]
     many = "page" if len(top) < S["pages"] else "case when page in (%s) then page else '/*' end" % ",".join("?" * len(top))

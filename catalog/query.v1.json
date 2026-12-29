@@ -208,7 +208,15 @@
   "rivals_max": 10,
   "words_heads": ["anchor", "anchor text", "anchortext", "anchor and target url", "link text", "linking text"],
   "words_max": 120,
-  "words_shown": 15
+  "words_shown": 15,
+  "way_heads": {"nofollow": ["nofollow", "no follow", "is nofollow"], "sponsored": ["sponsored"], "ugc": ["ugc", "user generated"], "form": ["type", "link type"], "image": ["image"], "first": ["first seen", "first_seen", "first found", "discovered"]},
+  "ways": ["follow", "nofollow", "sponsored", "ugc"],
+  "keep_lost_days": 400,
+  "lost_shown": 1000,
+  "times": [7, 28, 84, 364],
+  "pages_shown": 10,
+  "general_endings": ["ai", "cc", "co", "fm", "gg", "io", "ly", "me", "sh", "to", "tv", "ws"],
+  "single": "A link is new from the day the list names, or else from the day of the first later list that holds it; links of the first list have no day, and that is said, never guessed. A link that is in the list no more keeps its last day for 400 days."
  },
  "proof": {
   "min_pages": 10,
