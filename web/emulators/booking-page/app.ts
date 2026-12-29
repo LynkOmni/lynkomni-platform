@@ -275,7 +275,7 @@ let LIVE = document.documentElement.hasAttribute("data-live"), LV: PracticeCloud
 const live = (): PracticeCloud | null => {
   if (!LIVE) return null; if (LV && LV_OF === F.book) return LV; const E = LV_OF = F.book;
   LV = new PracticeCloud(E, { me: WHO, now, online: () => S.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), plus: PLUS, listings: F.listings, rooms: (b) => sampleRooms(b.id), keep: (s) => (s === KEYS["lakeview"] ? unit(50) : 0), heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server"),
-    page: { me: WHO, after: () => { if (!(document.activeElement instanceof HTMLInputElement)) draw(); }, refused: (why) => { B.told = { level: "warning", text: t(why === "offline" ? "bc_offline" : "bo_nothing_free") }; draw(); }, code: (id, code) => void CODES.set(id, code) } });
+    page: { me: WHO, after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { B.told = { level: "warning", text: t(why === "offline" ? "bc_offline" : "bo_nothing_free") }; draw(); }, code: (id, code) => void CODES.set(id, code) } });
   void LV.C.seek("", LV.F.listings); return LV;
 };
 /** What the page asks for after a step of the live bookings. */

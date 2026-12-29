@@ -14,7 +14,7 @@ function town() {
   return { E, V, why, codes, heard, go: (x: number) => { t = x; }, net: (x: boolean) => { on = x; }, fail: (x: boolean) => { no = x; } };
 }
 test("found, held, paid, a deposit set aside, checked in with the way to the room: each only as the cloud said", async () => {
-  const w = town(), { C, F } = w.V; await C.seek("", F.listings); assert.deepEqual(F.listings.map((l) => l.id), ["town.h"], "only what is direct"); const s = F.listings[0]!.service; assert.equal(C.keepFor(s), 5000);
+  const w = town(), { C, F } = w.V; await C.seek("", F.listings); assert.deepEqual(F.listings.map((l) => l.id), ["h.h"], "only what is direct"); const s = F.listings[0]!.service; assert.equal(C.keepFor(s), 5000);
   const ask = { date: "2026-12-29", nights: 2, guests: 2 }, id = (await C.hold(s, ask))!; assert.equal(F.book.get(id)!.state, "held"); assert.equal(F.book.get(id)!.quote.total, 13000, "two nights at 65.00"); const p = await C.pay(id); assert.ok(p?.code); assert.equal(F.book.get(id)!.state, "held", "a payment page is not a payment");
   await w.V.paid(id, 13000, "prov_1"); assert.equal(F.book.get(id)!.state, "confirmed"); assert.ok(w.codes.get(id)); const d = (await C.deposit(id))!; assert.equal(d.amount, 5000); assert.equal(C.keepOf(id)!.now!.state, "asked"); await w.V.kept(d.code); assert.equal(C.keepOf(id)!.now!.state, "held");
   assert.deepEqual(C.roomsOf(id), []); w.go(F.book.get(id)!.from); await C.own_step("self_in", id); assert.deepEqual(C.roomsOf(id), [{ name: "201", way: "third door" }]); assert.ok(w.heard.includes("hold:true"));
