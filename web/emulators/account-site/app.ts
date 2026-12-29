@@ -113,6 +113,7 @@ import type { BetSelfView, bfSample } from "../../../ts/src/betself.js";
 import type { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
 import { sampleQuote } from "../../../ts/src/samplefx.js";
 import type { EssentialView } from "../../../ts/src/essentialview.js";
+import type { MySuggest } from "../../../ts/src/mysuggest.js";
 import type { MyReceipts, rpDoc, rpSample, RpRow } from "../../../ts/src/myreceipts.js";
 import type { MyExpenses, xpSample } from "../../../ts/src/myexpenses.js";
 import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
@@ -142,7 +143,7 @@ interface BuildData {
   storefront: { tiers: string[]; prices_usd: Record<string, number>; share_bps: Record<string, number>; min_age: number };
   i18n: Record<string, { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }>;
 }
-declare const DATA: BuildData;
+declare const DATA: BuildData & { sgFamilies: Record<string, { name: string; from_cents: number }> };
 interface Ev { n: number; type: string; origin: "device" | "server"; payload: unknown; sync: UserState; at: number }
 
 const PACKS = DATA.i18n;
@@ -549,13 +550,17 @@ function bfView(): BetSelfView {
 // Pay a provider (PAY A PROVIDER UPDATE 85): sample providers whose names say so; in use the offers are the providers' own and the cloud writes every answer
 /** Ads stay off until the country's legal sign-off; the box in the panel shows the one card of LynkEssential Free (79.10). */
 let ESSENTIAL_AD = false;
+/** Suggested connections (113.4): one card after the person's own finished work; the box in the panel shows it before three real purchases. */
+let SG_SAMPLE = 0;
+const MSG: MySuggest = madeLater((): MySuggest => new (late<typeof MySuggest>("MySuggest"))(Math.floor(T_NOW() / DAY), ["lynkessential"], () => ({ t: (k, x) => t(k, x), icon, online: S.link !== "offline", sample: true, name: (f) => DATA.sgFamilies[f]?.name ?? f,
+  price: (f) => { const c = DATA.sgFamilies[f]?.from_cents; return c ? t("cx_from", { price: new Intl.NumberFormat(locale(), { style: "currency", currency: "USD" }).format(c / 100) }) : null; } })));
 let ES_MADE: { country: string; view: EssentialView } | null = null;
 function esView(): EssentialView {
   if (ES_MADE?.country === S.country) return ES_MADE.view;
   const cur = pack().currency, places = (c: string): number => new Intl.NumberFormat("en", { style: "currency", currency: c }).resolvedOptions().maximumFractionDigits ?? 2, unit = 10 ** places(cur) * (places(cur) ? 1 : 100);
   const k = new (late<typeof LiveEssential>("LiveEssential"))(late<typeof esSample>("esSample")(S.country, cur, unit, Math.floor(T_NOW() / DAY), () => "delivered", DATA.packOrder.filter((c) => c !== S.country && !(DATA.packs[c] as CountryPack).sample)), "me", T_NOW, (from, to, at) => { const num = sampleQuote(from, to, 1_000_000); return num ? { num, den: 1_000_000, source: "sample", at } : null; }, { ready: () => !S.realUser });
   k.save("Home", { service: "power_token", provider: "sp", country: S.country, detail: "79927398713" }); k.save("Home bill", { service: "power_bill", provider: "sp", country: S.country, detail: "20260101" }, true);
-  const view = new (late<typeof EssentialView>("EssentialView"))(k, { ...OWN_LOOK, prefix: "es:", ads: () => ({ country_on: ESSENTIAL_AD, ad_free: false, lite: false }), country: () => S.country, now: T_NOW, money: (n, c) => new Intl.NumberFormat(locale(), { style: "currency", currency: c }).format(n / 10 ** places(c)), decimals: places,
+  const view = new (late<typeof EssentialView>("EssentialView"))(k, { ...OWN_LOOK, prefix: "es:", ads: () => ({ country_on: ESSENTIAL_AD, ad_free: false, lite: false }), after: (n) => MSG.end("lynkessential", { "essential-acc": n + SG_SAMPLE }), country: () => S.country, now: T_NOW, money: (n, c) => new Intl.NumberFormat(locale(), { style: "currency", currency: c }).format(n / 10 ** places(c)), decimals: places,
     phone: (id, label, country) => phoneFieldHtml(wyFieldCtx(), { id, label, country, digits: WY_FIELDS[id] ?? "" }), number: (id) => WY_FULL[id] || null, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`, copy: (x) => { void navigator.clipboard?.writeText(x).catch(() => { /* the code stays on screen */ }); },
     receipt: (b, rows) => deliverOutput({ title: t(`es_s_${b.quote.ask.service}`), about: [new Intl.DateTimeFormat(locale(), { dateStyle: "long", timeStyle: "short" }).format(b.delivered_at! * 1000), t("es_not_tax")], sections: [{ heading: t("es_receipt"), lines: rows.map((r) => `${r[0]}: ${r[1]}`) }], lang: isTest() ? "en" : S.lang, dir: document.documentElement.dir === "rtl" ? "rtl" : "ltr", file: `${t("es_receipt")} ${b.id}` }, "pdf"),
     pay: (_b, answer) => { setTimeout(() => answer(!S.payRefused), 1200); }, stepUp: (then) => then(), abroad: { countries: () => DATA.packOrder.map((c) => [c, wyFieldCtx().countryName(c)] as const).sort((a, b) => a[1].localeCompare(b[1], locale())), mine: () => pack().currency } });
@@ -1243,6 +1248,7 @@ function act(a: string): void {
     case "ds": MDS.act(`ds:${v}`); draw(); return;   // Documents: signing needs the internet and the version they opened
     case "mw": MWK.act(`mw:${v}`); draw(); return;   // My work: each ask is a request the manager answers
     case "bf": bfView().doAct(`bf:${v}`); draw(); return;   // My bets
+    case "sg": MSG.act(`sg:${v}`); draw(); return;   // a suggestion card's choice
     case "es": esView().doAct(`es:${v}`); draw(); return;   // Pay a provider
     case "dv": MDV.act(`dv:${v}`); draw(); return;   // This device
     case "ad": if (!(S.screen === "essential" && lateReady() && esView().adAct(`ad:${v}`))) MAD.act(`ad:${v}`); draw(); return;   // saved addresses and delivery wishes
@@ -1487,7 +1493,7 @@ function init(): void {
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
   $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("");
-  $("#stateButtons").insertAdjacentHTML("afterend", `<label class="ctl"><input type="checkbox" id="cAds"> <span>LynkEssential Free: ${esc(t("ad_sponsored"))}</span></label>`); $("#cAds").addEventListener("change", (e) => { ESSENTIAL_AD = (e.target as HTMLInputElement).checked; S.screen = "essential"; S.overlay = null; draw(); });
+  $("#stateButtons").insertAdjacentHTML("afterend", `<label class="ctl"><input type="checkbox" id="cAds"> <span>LynkEssential Free: ${esc(t("ad_sponsored"))}</span></label><label class="ctl"><input type="checkbox" id="cSuggest"> <span>LynkEssential: ${esc(t("cx_title"))}</span></label>`); $("#cSuggest").addEventListener("change", (e) => { SG_SAMPLE = (e.target as HTMLInputElement).checked ? 4 : 0; draw(); }); $("#cAds").addEventListener("change", (e) => { ESSENTIAL_AD = (e.target as HTMLInputElement).checked; S.screen = "essential"; S.overlay = null; draw(); });
   $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
      if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0, trip: "", amount: 1850 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)

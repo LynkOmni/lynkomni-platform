@@ -21,6 +21,7 @@ export interface EsLook {
   /** Saves or prints the receipt of a delivered purchase. */ receipt?: (b: EsPurchase, rows: readonly (readonly [string, string])[]) => void;
   /** Another country can be chosen: the countries by name, and the person's own currency. */ abroad?: { countries: () => readonly (readonly [string, string])[]; mine: () => string };
   /** The one offer card on LynkEssential Free (ADS 79.10): whether ads are on in this country, and whether this person's plan has none. Only on the first page. */ ads?: () => { country_on: boolean; ad_free: boolean; lite: boolean };
+  /** What the page puts after everything on the first page (suggested connections), given how many of the person's own purchases arrived. */ after?: (arrived: number) => string;
   /** The step-up card (password, passkey or 2FA) before money leaves for another person. */ stepUp: (then: () => void) => void; draw: () => void;
 }
 /** A new step starts at its top, inside whatever scrolls it (a page, a phone or a device's screen). */
@@ -98,7 +99,7 @@ export class EssentialView {
     }).join("");
     return `<div class="es-top">${this.landHtml()}<label class="field es-find" for="esFind"><span>${esEsc(this.t("es_find"))}</span><input id="esFind" type="search" autocomplete="off" data-in="${esEsc(this.c.prefix)}find" data-recents value="${esEsc(this.find)}" placeholder="${esEsc(this.t("es_find_hint"))}"></label></div>
       <div class="rw-cards">${f ? "" : `${asks ? this.card(this.t("es_home_asks"), this.list(asks, "time_size")) : ""}${waits ? this.card(this.t("es_waits"), this.list(waits, "time_size")) : ""}${due ? this.card(this.t("es_bills"), this.list(due, "time_size")) : ""}${saved ? this.card(this.t("es_saved"), this.list(saved, "alpha")) : ""}${reg ? this.card(this.t("es_regular"), this.list(reg, "time_size")) : ""}${habit ? this.card(this.t("es_suggest"), this.list(habit, "time_size")) : ""}`}${groups || `<section class="card rw-card"><p>${esEsc(this.t("es_none"))}</p>${this.act("clearfind", "es_show_all")}</section>`}${f ? "" : this.homeCard()}</div>
-      <div class="actions">${this.act("mine", "es_mine", { icon: "ui-receipt" })}</div>${f ? "" : this.adHtml()}`;
+      <div class="actions">${this.act("mine", "es_mine", { icon: "ui-receipt" })}</div>${f ? "" : this.adHtml() + (this.c.after?.(this.k.mine().filter((b) => b.state === "delivered").length) ?? "")}`;
   }
   private adWhy = false; private adSaid = false;
   /** A labelled card under everything the person came for; never while searching, buying or paying, and nothing in its place when there is none. */
