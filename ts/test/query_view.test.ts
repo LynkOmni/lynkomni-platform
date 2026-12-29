@@ -14,7 +14,7 @@ test("every page draws, and typed text stays text", () => {
   const evil = `"><script>alert(1)</script>`; v.f["html"] = v.f["words"] = v.f["budget"] = evil; v.act("read"); v.act("clean"); for (const p of ["site", "words"]) { v.act(`go:${p}`); assert.ok(!v.draw().includes("<script>")); }
 });
 test("the forecast counts dollars and cents exactly", () => {
-  const v = make(); v.act("go:words"); for (const [typed, ok] of [["320", true], ["320.5", true], ["0.29", true], ["1e5", false], ["-4", false], ["", false], ["3.999", false]] as const) { v.f["budget"] = typed; assert.equal(v.draw().includes("qv-dl"), ok, typed); }
+  const v = make(); v.act("go:words"); v.f["sales"] = "3"; for (const [typed, ok] of [["320", true], ["320.5", true], ["0.29", true], ["1e5", false], ["-4", false], ["", false], ["3.999", false]] as const) { v.f["budget"] = typed; assert.equal(v.draw().includes("qv-dl"), ok, typed); }
 });
 test("a fix: staff may not, a reason is needed, offline waits, live and undone", () => {
   const v = make(), said = (act: string): string => { v.act(act); return v.note!.text; }, id = /yes:(f\d+)/.exec((v.act("go:approve"), v.draw()))![1]!;

@@ -31,7 +31,7 @@ const BODY = {
 const STAGES: readonly [string, Body, QyPageId, string][] = [...QY_PAGES.map((p): [string, Body, QyPageId, string] => [p, "phone", p, "Ama"]),
   ["approve_manager", "phone", "approve", "Joel"], ["approve_staff", "phone", "approve", "Keza"],
   ["tablet_home", "tablet", "home", "Ama"], ["tablet_words", "tablet", "words", "Ama"], ["tablet_approve", "tablet", "approve", "Ama"], ["tablet_setup", "tablet", "setup", "Ama"], ["computer_tools", "computer", "tools", "Ama"],
-  ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"], ["computer_answers", "computer", "answers", "Ama"], ["report", "phone", "report", "Ama"], ["invited", "phone", "invited", "Ama"], ["computer_report", "computer", "report", "Ama"], ["shop", "phone", "shop", "Ama"], ["computer_shop", "computer", "shop", "Ama"], ["new_home", "phone", "home", "Ama"], ["new_ranks", "phone", "ranks", "Ama"], ["computer_new", "computer", "home", "Ama"]];
+  ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"], ["computer_answers", "computer", "answers", "Ama"], ["report", "phone", "report", "Ama"], ["invited", "phone", "invited", "Ama"], ["computer_report", "computer", "report", "Ama"], ["shop", "phone", "shop", "Ama"], ["computer_shop", "computer", "shop", "Ama"], ["new_home", "phone", "home", "Ama"], ["new_ranks", "phone", "ranks", "Ama"], ["computer_new", "computer", "home", "Ama"], ["words_open", "phone", "words", "Ama"], ["tools_open", "phone", "tools", "Ama"], ["ranks_open", "phone", "ranks", "Ama"], ["answers_open", "phone", "answers", "Ama"], ["computer_words_open", "computer", "words", "Ama"], ["new_words_open", "phone", "words", "Ama"]];
 const S: PanelState & { body: Body; ticks: number } = { online: true, fail: false, type: "shop", tier: "pro", country: "", realUser: false, practice: false, dark: false, lang: "en", body: "phone", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -41,7 +41,7 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
-  accept: () => { V.page = "home"; }, open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
+  country: () => S.country, accept: () => { V.page = "home"; }, open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
   money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100),   // the sample bakery's figures are in dollars
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, W2);
@@ -57,6 +57,8 @@ const place = (): { id: string; path: string; step?: string } => ({ id: V.page, 
 const seen = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; TRAIL?.seen(); };
 /** Draws the page again and keeps the menu, the reading place and the button in use where they were. */
 const PUT = new QyPut(() => document.getElementById("said"));
+/** What the sample owner typed earlier; a new business has typed nothing. */
+const typedBefore = (): void => { for (const [k, n] of [["budget", 320], ["sales", 3]] as const) V.f[k] = FRESH ? "" : new Intl.NumberFormat(C.locale()).format(n); };
 function draw(): void {
   const el = $("#screen"), turned = S.turn ?? "upright", b = BODY[S.body]; V.line(S.online);
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -71,10 +73,10 @@ function refit(): void { $("#rig").dataset["width"] = String(width()); fitToWidt
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), STAGES.map((x) => x[0]), (k) => { const x = STAGES.find((y) => y[0] === k)!; S.body = x[1]; const fresh = k.includes("new"); if (fresh !== FRESH) { FRESH = fresh; V.load(fresh ? qsNew(Math.floor(Date.now() / 1000)) : W2); } V.act(`go:${x[2]}`); V.act(`who:${x[3]}`); draw(); refit(); });
+  stateButtons($("#stateButtons"), STAGES.map((x) => x[0]), (k) => { const x = STAGES.find((y) => y[0] === k)!; S.body = x[1]; V.allOpen = k.endsWith("_open"); const fresh = k.includes("new"); if (fresh !== FRESH) { FRESH = fresh; V.load(fresh ? qsNew(Math.floor(Date.now() / 1000)) : W2); typedBefore(); } V.act(`go:${x[2]}`); V.act(`who:${x[3]}`); draw(); refit(); });
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; typedBefore(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("#screen [data-qy]"); if (!b || b.hasAttribute("disabled")) return;
     KEYS.hide(); if (V.out(b.dataset["qy"] ?? "", W.htmlLang(), el().getAttribute("dir") === "rtl" ? "rtl" : "ltr")) return; V.act(b.dataset["qy"] ?? ""); draw(); if (V.note) $("#screen").querySelector(".qv-note")?.scrollIntoView({ block: "nearest" }); });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, n = i.dataset?.["qin"]; if (n) V.f[n] = i.value; });

@@ -39,6 +39,7 @@ class Listen(unittest.TestCase):
     def test_what_happens_is_said_and_the_keys_stay_in_place(self):
         self.open("approve"); first = self.pg.locator('#screen [data-qy^="yes:"]').first; first.focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertTrue(self.said(), "a fix was approved, and nobody heard it"); self.assertNotEqual(self.pg.evaluate("document.activeElement.tagName"), "BODY")
         self.pg.locator('#screen .qv-nav [data-qy="go:words"]').focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertEqual(self.focus(), "go:words"); self.assertEqual(self.said(), self.pg.inner_text('#screen .qv-nav [aria-current]').strip())
+        fold = self.pg.locator('#screen details:has([data-qy="clean"]) > summary'); fold.focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertTrue(self.pg.is_visible('#screen [data-qy="clean"]'), "a closed card opens with the keys, and stays open when the page is drawn again")
         self.pg.locator('#screen [data-qy="follow"], #screen [data-qy="clean"]').first.focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertIn(self.focus(), ("follow", "clean"))
 
     def test_nothing_is_cut_when_letters_are_spread_out(self):
@@ -48,8 +49,8 @@ class Listen(unittest.TestCase):
             for s in self.pg.eval_on_selector_all("[data-state]", "e=>e.map(x=>x.dataset.state)"): self.open(s); self.assertEqual([] if s.endswith("shop") else self.pg.evaluate(CUT), [], f"{s} {lang}")
 
     def test_every_control_is_reached_with_the_tab_key_and_left_again(self):
-        for s in ("home", "site", "words", "setup", "approve", "tools", "report"):
-            self.open(s); want = self.pg.evaluate("[...document.querySelectorAll('#screen .qv button,#screen .qv input,#screen .qv textarea,#screen .qv select,#screen .qv a[href]')].filter(e=>e.getBoundingClientRect().width&&!e.disabled&&e.tabIndex>=0&&getComputedStyle(e).visibility!=='hidden').length")
+        for s in ("home", "site", "words", "setup", "approve", "tools", "report", "words_open", "tools_open"):
+            self.open(s); want = self.pg.evaluate("[...document.querySelectorAll('#screen .qv button,#screen .qv input,#screen .qv textarea,#screen .qv select,#screen .qv a[href]')].filter(e=>e.checkVisibility()&&e.getBoundingClientRect().width&&!e.disabled&&e.tabIndex>=0&&getComputedStyle(e).visibility!=='hidden').length")
             self.pg.evaluate("document.querySelector('#screen .qv button').focus()"); seen, plain = set(), []
             for i in range(want + 40):
                 r = self.pg.evaluate("()=>{const e=document.activeElement;if(!e.closest('#screen .qv'))return null;e.dataset.met??=String(Math.random());const x=e.type==='file'?e.nextElementSibling||e:e,c=getComputedStyle(x);return [e.dataset.met,e.matches('button,input,textarea,select,a[href]'),(c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>=2)||c.boxShadow!=='none',e.dataset.qy||e.id]}")

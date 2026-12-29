@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OPzDYu6dPwz88HPnpTxlL7E0v2HWV0wMHybZwAiVqkY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CDoZPfO3v7zkz+dlgDw8eBy0BLVV8IY41yuGwWEUKgw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -660,6 +660,9 @@ body { margin: 0; min-height: 100vh; }
 .qv-how p { margin: 0 0 12px; max-inline-size: 70ch; }
 .qv-how[open] summary { font-weight: 700; }
 .qv-how summary::before { content: "+" / ""; inline-size: 20px; } .qv-how[open] summary::before { content: "−" / ""; }
+.qv-fold > summary, .qv-idle > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: var(--touch-target); cursor: pointer; list-style: none; } .qv-fold > summary::-webkit-details-marker, .qv-idle > summary::-webkit-details-marker { display: none; }
+.qv-fold > summary::after, .qv-idle > summary::after { content: "+" / ""; flex: none; color: var(--brand-ink); font-weight: 700; font-size: 20px; } .qv-fold[open] > summary::after, .qv-idle[open] > summary::after { content: "−" / ""; }
+.qv-fold > summary h2 { margin: 0; } .qv-fold:not([open]) { gap: 0; } .qv-idle > summary { color: var(--text-secondary); font-weight: 600; }
 /* 49 spots around a branch, north at the top in every language: numbers, not a map */
 .qv-spots { border-collapse: separate; border-spacing: 4px; margin-block-end: 8px; }
 .qv-spots td { min-inline-size: 28px; block-size: 28px; padding: 0 4px; text-align: center; border-radius: var(--radius-small); background: var(--bg-subtle); color: var(--text-primary); font-variant-numeric: tabular-nums; }
@@ -13112,7 +13115,7 @@ class QueryView {
     w;
     page = "home";
     who = "Ama";
-    f = { ufword: "", budget: "320", sales: "3", words: "", html: "", site: "", follow: "", rows: "", client: "", of: "", goal: "visits", target: "", until: "", mvold: "", mvnew: "", pva: "", pvb: "", ssin: "", sendway: "email", sendclient: "", ask: "", anwho: "", anq: "", annamed: "yes", anfact: "", ansaid: "", fcname: "", fcval: "", fcsrc: "", ppword: "", ppfrom: "", lkof: "", lkname: "", lkrows: "", cpa: "", cpb: "", aiwho: "", aimost: "", aiq: "", aifact: "", ainame: "", aimine: "rival", rival: "", watch: "", wwword: "", hpword: "", hpwho: "", hpplace: "", idseed: "", wordsof: "", hstool: "", hskind: "place", hsrows: "", hsorder: "", htword: "", htkind: "place", fifind: "", fishow: "", fiorder: "most", fitag: "", filand: "", land: "", tgword: "", tglabel: "", mytext: "", limit: "", rpfor: "", ltto: "", lttext: "", sendto: "", sendfile: "pdf" };
+    f = { ufword: "", budget: "", sales: "", words: "", html: "", site: "", follow: "", rows: "", client: "", of: "", goal: "visits", target: "", until: "", mvold: "", mvnew: "", pva: "", pvb: "", ssin: "", sendway: "email", sendclient: "", ask: "", anwho: "", anq: "", annamed: "yes", anfact: "", ansaid: "", fcname: "", fcval: "", fcsrc: "", ppword: "", ppfrom: "", lkof: "", lkname: "", lkrows: "", cpa: "", cpb: "", aiwho: "", aimost: "", aiq: "", aifact: "", ainame: "", aimine: "rival", rival: "", watch: "", wwword: "", hpword: "", hpwho: "", hpplace: "", idseed: "", wordsof: "", hstool: "", hskind: "place", hsrows: "", hsorder: "", htword: "", htkind: "place", fifind: "", fishow: "", fiorder: "most", fitag: "", filand: "", land: "", tgword: "", tglabel: "", mytext: "", limit: "", rpfor: "", ltto: "", lttext: "", sendto: "", sendfile: "pdf" };
     sends = new SendOut();
     sending = false;
     asked = null;
@@ -13165,14 +13168,12 @@ class QueryView {
     }
     meaningsCard() {
         const t = this.c.t, l = this.meaningRows();
-        return this.card(t("qy_mc"), `${l.length ? this.listOf(l) : ""}${this.input("mcword", t("qy_h_word"), "roll")}${this.area("mckinds", t("qy_mc_kinds"), t("qy_mc_hint"), false)}${this.btn("mckeep", t("qy_keep_it"))}${this.choose("mcland", t("qy_fi_land"), QUERY_REG.countries.split(" ").map((x) => [x, this.land(x)]).sort((a, b) => a[1].localeCompare(b[1]))).replace("<select ", `<select data-own-from="country" `)}${this.area("mcfrom", t("qy_pp_from"), "another-bakery.example/roll")}${this.btn("mcread", t("qy_pp_do"), "main")}`, t("qy_mc_sub"));
+        return this.card(t("qy_mc"), `${l.length ? this.listOf(l) : ""}${this.input("mcword", t("qy_h_word"), "roll")}${this.area("mckinds", t("qy_mc_kinds"), t("qy_mc_hint"), false)}${this.btn("mckeep", t("qy_keep_it"))}${this.choose("mcland", t("qy_fi_land"), this.lands()).replace("<select ", `<select data-own-from="country" `)}${this.area("mcfrom", t("qy_pp_from"), "another-bakery.example/roll")}${this.btn("mcread", t("qy_pp_do"), "main")}`, t("qy_mc_sub"));
     }
     told(why) { this.note = { ok: false, text: this.c.t(QY_WHYS.has(why ?? "") ? `qy_why_${why}` : "qy_why_again") }; }
     load(w) { this.w = w; this.note = null; this.all = false; this.own = null; this.moved = null; }
     constructor(c, w) {
         this.w = w;
-        this.f["budget"] = c.num(320);
-        this.f["sales"] = c.num(3);
         const own = (s) => s.replace(/(?<![\w<.,])\d{1,3}(?:,\d{3})+(?!\w)|(?<![\w<.,])\d+(?!\w)/g, (x) => c.num(Number(x.replace(/,/g, ""))));
         this.c = { ...c, money: (n) => qvApart(c.money(n)), t: (k, given) => {
                 const v = { ...QV_NAMES, ...given };
@@ -13294,7 +13295,9 @@ class QueryView {
         const t = this.c.t, l = this.sends.items.filter((i) => i.page === this.page), names = [...this.w.live.clients.values()].map((c) => c.name), chat = this.f["sendway"] === "chat" && names.length > 0;
         return `<div class="qv-send">${this.btn("sendopen", t("of_send_open"), "soft", ` aria-expanded="${this.sending}"`)}${this.sending ? `<div class="qv-card" role="group" aria-label="${qvEsc(t("of_send_open"))}">${names.length ? this.choose("sendway", t("of_send_how"), [["email", t("of_send_way_email")], ["chat", t("of_send_way_chat")]]) : ""}${chat ? this.choose("sendclient", t("of_send_to"), names.map((n) => [n, n])) : emailFieldHtml({ t }, { id: "qin-sendto", label: t("of_send_to"), text: this.f["sendto"] ?? "", dataIn: "qin-sendto" })}${this.choose("sendfile", t("of_send_file"), SEND_FILES.map((k) => [k, t(`of_out_${k}`)]))}${chat ? "" : `<p class="qv-sub">${qvEsc(t("of_send_email_note"))}</p>`}${this.btn("send", t("of_send_now"), "main")}</div>` : ""}${l.length ? `<ul class="qv-list">${l.map((i) => `<li class="qv-row">${this.c.chip?.(i.state) ?? ""}<span>${qvEsc(t(i.way === "chat" ? "of_send_line_chat" : "of_send_line_email", { to: qvApart(i.to), file: t(`of_out_${i.file}`) }))}</span></li>`).join("")}</ul>` : ""}</div>`;
     }
-    choose(id, label, l) { return `<label class="qv-field"><span>${qvEsc(label)}</span><select id="qin-${id}" data-qpick="${id}" aria-label="${qvEsc(label)}">${l.map(([v, w]) => `<option value="${qvEsc(v)}"${v === this.f[id] ? " selected" : ""}>${qvEsc(w)}</option>`).join("")}</select></label>`; }
+    lands() { const own = this.c.country?.() ?? ""; return QUERY_REG.countries.split(" ").map((x) => [x, this.land(x)]).sort((a, b) => Number(b[0] === own) - Number(a[0] === own) || a[1].localeCompare(b[1])); }
+    choose(id, label, l) { if (!l.length)
+        return `<p>${qvEsc(this.c.t("qy_sh_words"))}</p>${this.can("research") ? this.btn("go:setup", this.c.t("qy_p_setup")) : ""}`; return `<label class="qv-field"><span>${qvEsc(label)}</span><select id="qin-${id}" data-qpick="${id}" aria-label="${qvEsc(label)}">${l.map(([v, w]) => `<option value="${qvEsc(v)}"${v === this.f[id] ? " selected" : ""}>${qvEsc(w)}</option>`).join("")}</select></label>`; }
     line(on) { if (this.w.live.online !== on)
         this.act("line"); }
     act(a) {
@@ -13406,7 +13409,7 @@ class QueryView {
         else if (k === "mckeep")
             said(q.setMeanings(this.who, this.w.site, this.f["mcword"] ?? "", this.f["mckinds"] ?? ""), "qy_said_kept");
         else if (k === "mcread") {
-            const word = qyNorm(this.f["mcword"] ?? ""), land = this.f["mcland"] || QUERY_REG.countries.split(" ").map((c) => [c, this.land(c)]).sort((x1, y1) => x1[1].localeCompare(y1[1]))[0][0], r = q.outline(this.who, this.w.site, word, (this.f["mcfrom"] ?? "").split("\n"), land);
+            const word = qyNorm(this.f["mcword"] ?? ""), land = this.f["mcland"] || this.lands()[0][0], r = q.outline(this.who, this.w.site, word, (this.f["mcfrom"] ?? "").split("\n"), land);
             if (!r.ok)
                 this.note = { ok: false, text: t(r.why === "too_few" ? "qy_why_pages" : `qy_why_${r.why}`) };
             else {
@@ -14064,7 +14067,28 @@ class QueryView {
         const t = this.c.t, q = this.w.live, wait = [...q.fixes.values()].filter((x) => x.state === "draft").length + this.w.drafts.length;
         return `<div class="qv"><header class="qv-head"><div><p class="qv-name" role="heading" aria-level="1">LynkQuery</p><p class="qv-sub">${qvEsc(t("qy_plain"))}</p>${q.mySites(this.who).length > 1 && this.mine() ? `<p class="qv-at">${qvEsc(qvApart(this.w.site))}</p>` : ""}</div>${this.c.host ? "" : this.btn("line", t(q.online ? "qy_go_offline" : "qy_go_online"))}</header>
 <nav class="qv-nav tabs" aria-label="${qvEsc(t("qy_menu"))}" data-order="fixed" data-why="most_used">${this.pages().map((p) => `<button type="button" data-qy="go:${p}"${p === this.page ? ` aria-current="page"` : ""}>${qvEsc(t(`qy_p_${p}`))}${p === "approve" && wait ? ` <span class="qv-n">${this.c.num(wait)}</span>` : ""}</button>`).join("")}</nav>
-${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${this.how()}${!q.sites.size && this.can("site") ? this.gate(this.firstSite()) : this.mine() ? this.gate(this[this.page]()) : this.card("LynkQuery", `<p>${qvEsc(t("qy_not_shared"))}</p>`)}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + (this.can("send") ? this.sendHtml() : "") : ""}</main></div>`;
+${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${this.how()}${!q.sites.size && this.can("site") ? this.gate(this.firstSite()) : this.mine() ? this.tidy(this.gate(this[this.page]())) : this.card("LynkQuery", `<p>${qvEsc(t("qy_not_shared"))}</p>`)}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + (this.can("send") ? this.sendHtml() : "") : ""}</main></div>`;
+    }
+    allOpen = false;
+    tidy(html) {
+        const t = this.c.t, bare = new Set([t("qy_no_data"), t("qy_nothing")].map(qvEsc)), none = new Set([...bare, ...["qy_lk_none", "qy_ow_none", "qy_wr_none", "qy_ht_none"].map((k) => t(k)), t("qy_sp_none", { n: this.c.num(QUERY_REG.speed.least) })].map(qvEsc)), idle = [];
+        let n = 0;
+        if (this.page === "setup" || this.page === "report")
+            return html;
+        const out = html.replace(/<section class="qv-card">(<h2>[\s\S]*?<\/h2>)(<p class="qv-sub">[\s\S]*?<\/p>)?([\s\S]*?)<\/section>/g, (m, h, sub, body) => {
+            if (!/<(button|input|select|textarea)/.test(body) && none.has(qvText(body).trim())) {
+                const why = qvText(body).trim();
+                idle.push(`<li class="qv-row"><span class="qv-main"><b>${h.slice(4, -5)}</b>${sub ? `<span>${sub.slice(18, -4)}</span>` : ""}${bare.has(why) ? "" : `<span>${why}</span>`}</span></li>`);
+                return "";
+            }
+            n++;
+            if (n <= 1 || !/<(input|textarea)/.test(body) || /<(ul|ol|dl|table)|role="status"|class="qv-big"/.test(body))
+                return m;
+            return `<details class="qv-card qv-fold"${this.allOpen ? " open" : ""}><summary>${h}</summary>${sub ?? ""}${body}</details>`;
+        });
+        if (!n || !idle.length)
+            return n ? out : html;
+        return `${out}<details class="qv-idle"${this.allOpen ? " open" : ""}><summary>${qvEsc(t("qy_nothing"))} (${this.c.num(idle.length)})</summary><ul class="qv-list">${idle.join("")}</ul></details>`;
     }
     how() { const t = this.c.t, k = this.page; return !this.mine() || !/^(home|site|words|ranks|links|answers|visitors|approve|tools|setup)$/.test(k) ? "" : `<details class="qv-how"><summary>${qvEsc(t("qy_he"))}</summary><p>${qvEsc(t(`qy_he_${k}`))}</p></details>`; }
     waiting() {
@@ -14248,10 +14272,12 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
         const done = steps.filter((x) => x[0]).length;
         return done === steps.length ? "" : this.card(t("qy_sh"), `<ul class="qv-list">${steps.map(([ok, title, body]) => `<li class="qv-fix"><b>${qvEsc(title)}</b>${ok ? `<p class="qv-sub">${qvEsc(t("qy_sh_done"))}</p>` : body}</li>`).join("")}</ul>`, t("qy_sh_sub", { a: done, b: steps.length }));
     }
-    home() {
+    begun() { const w = this.w; return w.health !== null || w.report.last !== null || this.lastVisits() !== null || w.live.followed(w.site).length > 0 || w.live.sites.size > 1 || !this.startCard(); }
+    home() { const h = this.homeAll(), at = h.indexOf("\u0000"); return at < 0 ? h : `${h.slice(0, at)}</div>`; }
+    homeAll() {
         const t = this.c.t, w = this.w, q = w.live, l = this.three();
         const goes = q.sites.get(w.site)?.goes, ill = [...q.sites.values()].filter((s) => s.ill).map((s) => `<p class="qv-note bad" role="status">${qvEsc(`${t(s.ill === "down" ? "qy_c_page_broken" : "qy_c_hidden")}: ${qvApart(s.address)}`)}</p>`).join("");
-        return `${ill}${goes ? `<p class="qv-note bad" role="status">${qvEsc(t("qy_lv_on", { d: this.c.day(goes) }))}</p>` : ""}<div class="qv-cols">${this.startCard()}${this.askCard()}${this.sitesCard()}${this.card(t("qy_three"), `<ol class="qv-three">${l.map((x) => `<li><b>${qvEsc(x.what)}</b><span>${qvEsc(x.more)}</span>${this.btn(`go:${x.go}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub"))}
+        return `${ill}${goes ? `<p class="qv-note bad" role="status">${qvEsc(t("qy_lv_on", { d: this.c.day(goes) }))}</p>` : ""}<div class="qv-cols">${this.startCard()}${this.begun() ? "" : "\u0000"}${this.askCard()}${this.sitesCard()}${this.card(t("qy_three"), `<ol class="qv-three">${l.map((x) => `<li><b>${qvEsc(x.what)}</b><span>${qvEsc(x.more)}</span>${this.btn(`go:${x.go}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub"))}
 ${this.card(t("qy_health"), `${w.health === null ? `<p>${qvEsc(t("qy_no_data"))}</p>` : `<p class="qv-big">${this.c.num(w.health)}<small>/${this.c.num(100)}</small></p>`}${w.health === null ? "" : `<p class="qv-sub">${qvEsc(t("qy_health_sub", { n: this.c.num(this.many("findings")), all: qyChecksTotal() }))}</p>`}${this.btn("go:site", t(w.health === null ? "qy_open" : "qy_see_all"))}`)}${q.goals.size ? this.card(t("qy_goals"), `${this.goalList(false)}${this.btn("go:setup", t("qy_open"))}`, t("qy_goals_sub")) : ""}${this.newsCard()}${this.notesCard()}${this.fell()}${this.reportCard()}</div>`;
     }
     fellBars() { return qyDrop(this.w.drop).causes.map((c) => ({ name: this.c.t(`qy_c_${c.cause}`), bp: c.share_bp, text: `${this.pct(c.share_bp)} · ${this.c.num(c.lost)}` })); }
@@ -14284,7 +14310,7 @@ ${this.card(t("qy_try"), `<label class="qv-field"><span>${qvEsc(t("qy_try_label"
     }
     filters() {
         const t = this.c.t, w = this.w, tags = w.live.allTags(w.site), lands = [...new Set(w.words.flatMap((x) => x.figs.map((f) => f.country ?? "")))].filter(Boolean).map((c) => [c, this.land(c)]).sort((a, b) => a[1].localeCompare(b[1]));
-        return `<div class="qv-two">${this.input("fifind", t("qy_fi_find"), "bread")}${this.choose("fiorder", t("qy_fi_order"), [["most", t("qy_fi_most")], ["easy", t("qy_fi_easy")], ["az", t("qy_fi_az")]])}${tags.length ? this.choose("fitag", t("qy_tg_label"), [["", t("qy_fi_all")], ...tags.map((x) => [x, x])]) : ""}${lands.length ? this.choose("filand", t("qy_fi_land"), [["", t("qy_fi_world")], ...lands]) : ""}</div>${this.btn("find", t("qy_fi_show"))}`;
+        return `<div class="qv-two">${this.input("fifind", t("qy_fi_find"), t("qy_clean_hint"))}${this.choose("fiorder", t("qy_fi_order"), [["most", t("qy_fi_most")], ["easy", t("qy_fi_easy")], ["az", t("qy_fi_az")]])}${tags.length ? this.choose("fitag", t("qy_tg_label"), [["", t("qy_fi_all")], ...tags.map((x) => [x, x])]) : ""}${lands.length ? this.choose("filand", t("qy_fi_land"), [["", t("qy_fi_world")], ...lands]) : ""}</div>${this.btn("find", t("qy_fi_show"))}`;
     }
     tagCard() {
         const t = this.c.t, w = this.w, l = w.live.followed(w.site), word = l.includes(this.f["tgword"]) ? this.f["tgword"] : l[0] ?? "";
@@ -14708,12 +14734,12 @@ class QyPut {
         }
     }
     put(el, v) {
-        const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, fresh = this.shown !== v.page, down = fresh ? 0 : el.querySelector(".qscroll")?.scrollTop ?? 0, w = this.where(el), told = !fresh && !!el.querySelector(".qv-how")?.open, first = !this.shown;
+        const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, fresh = this.shown !== v.page, down = fresh ? 0 : el.querySelector(".qscroll")?.scrollTop ?? 0, w = this.where(el), told = fresh ? [] : [...el.querySelectorAll("details")].filter((x) => x.open).map((x) => x.querySelector("summary")?.textContent), first = !this.shown;
         el.innerHTML = `<div class="qscroll" data-wait-area data-shape="list">${v.draw()}</div>`;
         this.shown = v.page;
-        const how = el.querySelector(".qv-how");
-        if (how && told)
-            how.open = true;
+        for (const x of el.querySelectorAll("details"))
+            if (told.includes(x.querySelector("summary")?.textContent))
+                x.open = true;
         const nav = el.querySelector(".qv-nav"), now = nav?.querySelector("[aria-current]"), box = el.querySelector(".qscroll");
         if (nav && now) {
             nav.scrollLeft = menu;
@@ -14757,7 +14783,7 @@ const BODY = {
 const STAGES = [...QY_PAGES.map((p) => [p, "phone", p, "Ama"]),
     ["approve_manager", "phone", "approve", "Joel"], ["approve_staff", "phone", "approve", "Keza"],
     ["tablet_home", "tablet", "home", "Ama"], ["tablet_words", "tablet", "words", "Ama"], ["tablet_approve", "tablet", "approve", "Ama"], ["tablet_setup", "tablet", "setup", "Ama"], ["computer_tools", "computer", "tools", "Ama"],
-    ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"], ["computer_answers", "computer", "answers", "Ama"], ["report", "phone", "report", "Ama"], ["invited", "phone", "invited", "Ama"], ["computer_report", "computer", "report", "Ama"], ["shop", "phone", "shop", "Ama"], ["computer_shop", "computer", "shop", "Ama"], ["new_home", "phone", "home", "Ama"], ["new_ranks", "phone", "ranks", "Ama"], ["computer_new", "computer", "home", "Ama"]];
+    ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"], ["computer_answers", "computer", "answers", "Ama"], ["report", "phone", "report", "Ama"], ["invited", "phone", "invited", "Ama"], ["computer_report", "computer", "report", "Ama"], ["shop", "phone", "shop", "Ama"], ["computer_shop", "computer", "shop", "Ama"], ["new_home", "phone", "home", "Ama"], ["new_ranks", "phone", "ranks", "Ama"], ["computer_new", "computer", "home", "Ama"], ["words_open", "phone", "words", "Ama"], ["tools_open", "phone", "tools", "Ama"], ["ranks_open", "phone", "ranks", "Ama"], ["answers_open", "phone", "answers", "Ama"], ["computer_words_open", "computer", "words", "Ama"], ["new_words_open", "phone", "words", "Ama"]];
 const S = { online: true, fail: false, type: "shop", tier: "pro", country: "", realUser: false, practice: false, dark: false, lang: "en", body: "phone", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang);
 const t = W.t;
@@ -14769,7 +14795,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
     el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
-    accept: () => { V.page = "home"; }, open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try {
+    country: () => S.country, accept: () => { V.page = "home"; }, open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try {
         return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x;
     }
     catch {
@@ -14788,6 +14814,8 @@ const place = () => ({ id: V.page, path: PATH, ...(V.page === "home" ? {} : { st
 const seen = () => { const a = document.getElementById("address"), p = place(); if (a)
     a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; TRAIL?.seen(); };
 const PUT = new QyPut(() => document.getElementById("said"));
+const typedBefore = () => { for (const [k, n] of [["budget", 320], ["sales", 3]])
+    V.f[k] = FRESH ? "" : new Intl.NumberFormat(C.locale()).format(n); };
 function draw() {
     const el = $("#screen"), turned = S.turn ?? "upright", b = BODY[S.body];
     V.line(S.online);
@@ -14808,13 +14836,15 @@ function refit() { $("#rig").dataset["width"] = String(width()); fitToWidth($("#
 function panel() {
     $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), STAGES.map((x) => x[0]), (k) => { const x = STAGES.find((y) => y[0] === k); S.body = x[1]; const fresh = k.includes("new"); if (fresh !== FRESH) {
+    stateButtons($("#stateButtons"), STAGES.map((x) => x[0]), (k) => { const x = STAGES.find((y) => y[0] === k); S.body = x[1]; V.allOpen = k.endsWith("_open"); const fresh = k.includes("new"); if (fresh !== FRESH) {
         FRESH = fresh;
         V.load(fresh ? qsNew(Math.floor(Date.now() / 1000)) : W2);
+        typedBefore();
     } V.act(`go:${x[2]}`); V.act(`who:${x[3]}`); draw(); refit(); });
 }
 function main() {
     S.country = DATA.packOrder[0] ?? "";
+    typedBefore();
     panel();
     draw();
     document.addEventListener("click", (e) => {

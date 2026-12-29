@@ -21,7 +21,14 @@ test("the used business sees its own figures", () => {
 });
 test("a client's person works on the own website only, and a new business is told there is no data", () => {
   const { v, w } = make("client"); assert.deepEqual(w.live.mySites("Cora"), ["ama-cafe.example", "hill.example"]); assert.equal(w.live.follow("Cora", w.site, ["x"]).ok, false); v.page = "words"; assert.ok(v.draw().includes("rye bread"));
-  const n = make("new"); for (const p of ["home", "site", "words", "ranks", "answers", "visitors"] as const) { n.v.page = p; assert.ok(n.v.draw().includes(W["qy_no_data"]!), p); } assert.equal(n.w.live.follow("Ben", n.w.site, ["bread"]).ok, true);
+  const n = make("new"); for (const p of ["site", "words", "ranks", "answers", "visitors"] as const) { n.v.page = p; { const h = n.v.draw(); assert.ok(h.includes(W["qy_no_data"]!) || h.includes(W["qy_nothing"]!), p); }; } assert.equal(n.w.live.follow("Ben", n.w.site, ["bread"]).ok, true);
+});
+test("the first day is calm: the first steps alone, empty cards in one closed line, forms closed, and no figure nobody typed", () => {
+  const { v } = make("new"); v.page = "home"; let h = v.draw(); assert.equal((h.match(/class="qv-card/g) ?? []).length, 1); assert.ok(h.includes(W["qy_sh"]!)); assert.ok(!h.includes(W["qy_health"]!));
+  v.page = "words"; h = v.draw(); assert.ok(h.includes('<details class="qv-idle">')); assert.ok(h.includes('<details class="qv-card qv-fold">')); assert.ok(!/id="qin-(budget|sales)"[^>]* value="[^"]/.test(h)); assert.ok(!/<select id="qin-[a-z]+"[^>]*><\/select>/.test(h));
+  const opens = (x: string): number => (x.match(/<div\b/g) ?? []).length - (x.match(/<\/div>/g) ?? []).length; for (const p of ["home", "site", "words", "ranks", "links", "answers", "visitors", "tools", "setup"] as const) { v.page = p; assert.equal(opens(v.draw()), 0, p); }
+  (v as unknown as { c: { country: () => string } }).c.country = () => "RW"; v.page = "words"; assert.match(v.draw(), /id="qin-mcland"[^>]*><option value="RW"/);
+  const full = make("owner").v; full.page = "home"; assert.ok(full.draw().includes(W["qy_health"]!));
 });
 test("a business that begins today is led step by step, and the line and the code come only from the cloud", () => {
   const { v, w } = make("new"), q = w.live; v.page = "home"; let h = v.draw(); const s = q.sites.get(w.site)!;
