@@ -1,6 +1,6 @@
 /** More of what LynkTrace's office does with a shipment (build section 7B; catalog/shipping.v1.json plus): telling people outside who said
  *  yes, its papers, its emissions, what waiting costs, and figures by carrier, road and month. On ts/src/tracelive.ts. Whole numbers only. */
-import { dwkType } from "./dispatchweek.js";
+import { dwkType } from "./paperkind.js";
 import { SHIPPING } from "./shipping.generated.js";
 import type { LiveTrace, TrLeg, TrRes, TrShipment } from "./tracelive.js";
 

@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LiveDispatch } from "../src/dispatchlive.js";
 import { LiveDispatchDay } from "../src/dispatchmore.js";
-import { LiveDispatchWeek, dwkType } from "../src/dispatchweek.js";
+import { LiveDispatchWeek } from "../src/dispatchweek.js";
 import type { LocPlace } from "../src/location.js";
+import { dwkType } from "../src/paperkind.js";
 
 const T = Date.parse("2026-11-02T06:00:00Z") / 1000, D = 86_400, P: LocPlace = [1_000_000, 2_000_000];   // a Monday
 const make = () => { const c = { t: T }, d = new LiveDispatch([{ id: "eva", role: "manager" }, { id: "dan", role: "driver" }, { id: "ada", role: "driver" }], () => c.t), w = new LiveDispatchWeek(new LiveDispatchDay(d)); return { c, d, w }; };

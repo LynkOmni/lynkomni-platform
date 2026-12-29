@@ -5,6 +5,7 @@ import { dmoContact } from "./dispatchmore.js";
 import type { LiveDispatchDay } from "./dispatchmore.js";
 import type { LocPlace } from "./location.js";
 import { MOTION } from "./motion.generated.js";
+import { dwkType } from "./paperkind.js";
 
 const DWK = MOTION.week, dwkNo = (why: string): DsRes => ({ ok: false, why });
 export type DwkPaper = (typeof DWK.paper_kinds)[number];
@@ -14,11 +15,6 @@ export interface DwkPlan { id: string; name: string; days: number[]; driver: str
 export interface DwkList { id: string; name: string; items: { text: string; must: boolean }[] }
 export interface DwkTask { text: string; must: boolean; done: { by: string; t: number } | null }
 export interface DwkSent { id: string; job: string; kind: DwkPaper; name: string; type: string; bytes: number; sha: string; by: string; t: number }
-
-/** What a file is, from its first bytes: a picture or a PDF, and nothing else. */
-export function dwkType(b: Uint8Array): string | null {
-  const at = (o: number, ...x: number[]): boolean => x.every((v, i) => b[o + i] === v); if (at(0, 0xff, 0xd8, 0xff)) return "image/jpeg"; if (at(0, 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return "image/png"; if (at(0, 0x52, 0x49, 0x46, 0x46) && at(8, 0x57, 0x45, 0x42, 0x50)) return "image/webp"; return at(0, 0x25, 0x50, 0x44, 0x46, 0x2d) ? "application/pdf" : null;
-}
 
 export class LiveDispatchWeek {
   plans: DwkPlan[] = []; lists: DwkList[] = []; tasks: Record<string, { list: string; items: DwkTask[] }> = {}; papers: DwkSent[] = []; private n = 0;

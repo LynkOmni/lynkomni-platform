@@ -30,7 +30,7 @@ export class TracePlusPages {
     const who = people.length ? h.table(["crl_f_name", "tc_x_about", "of_col_state", "of_col_action"], people.map((p) => [`<strong dir="auto">${h.esc(p.name)}</strong>`, h.esc(p.about.map((a) => this.t(TX_ABOUT[a])).join(", ")), h.esc(this.t(p.yes === null ? "tc_x_asked" : "tc_x_yes")), `${p.yes === null && h.sample() ? h.btn(`x:yes:${p.id}`, "tc_x_sample_yes", "link") : ""}${h.btn(`x:drop:${p.id}`, "ex_remove", "link")}`])) : h.none();
     const boxes = (Object.keys(TX_ABOUT) as TxAbout[]).map((a) => `<label class="of-check"><input type="checkbox" data-in="of:tc:f:xa-${a}"${this.on(a) ? " checked" : ""}><span>${h.esc(this.t(TX_ABOUT[a]))}</span></label>`).join("");
     this.X.tell(); const news = this.X.news.filter((n) => n.shipment === s.id).slice(-20).reverse(), told = news.length ? h.section(this.t("tc_x_sent"), h.table(["crl_f_name", "of_col_what", "of_col_date"], news.map((n) => [`<span dir="auto">${h.esc(this.X.people.find((p) => p.id === n.person)?.name ?? "")}</span>`, h.esc(this.t(TX_ABOUT[n.about])), `<bdi class="sch-day">${h.esc(h.when(n.t))}</bdi>`]))) : "";
-    return `${top}${this.chooser()}${h.section(this.t("tc_x_papers"), files)}${h.section(this.t("tc_x_people"), `${who}<div class="acl-form">${h.field("txN", "xn", "tc_x_contact", this.t("tc_x_name_eg"))}</div><fieldset class="rm-many"><legend>${h.esc(this.t("tc_x_about"))}</legend>${boxes}</fieldset><div class="acl-acts">${h.btn("x:invite", "tc_x_invite", "primary")}</div>`)}${told}`;
+    return `${top}${this.chooser()}${h.section(this.t("tc_x_papers"), files)}${h.section(this.t("tc_x_people"), `${who}<div class="acl-form">${h.field("txN", "xn", "tc_x_contact", this.t("tc_x_name_eg"))}</div><p class="note" id="txAb">${h.esc(this.t("tc_x_about"))}</p><div class="rm-many" role="group" aria-labelledby="txAb">${boxes}</div><div class="acl-acts">${h.btn("x:invite", "tc_x_invite", "primary")}</div>`)}${told}`;
   }
   private on(a: string): boolean { return ["true", "on"].includes(this.h.f[`xa-${a}`] ?? ""); }
   costsPage(): string {
@@ -56,7 +56,7 @@ export class TracePlusPages {
   }
   /** The labelled sample: one shipment with a paper and two people outside, figures for the road, and a carrier that charges for waiting. */
   sample(a: string, b: string): void {
-    const X = this.X, by = "grace", came = this.L.shipments.flatMap((s) => s.legs).find((l) => l.came !== null), jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]); this.h.f["xs"] = a;
+    const X = this.X, by = "grace", came = this.L.shipments.map((s) => s.legs.at(-1)!).find((l) => l.came !== null), jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]); this.h.f["xs"] = a;
     X.file(by, a, { kind: "waybill", name: "waybill-1040.jpg", data: jpg, sha: "sample" }); const p = X.invite(by, a, { name: this.t("tc_x_name_eg"), contact: "sample", about: ["problem", "late"] }).id; if (p) X.answer(p, ["problem", "late"]); X.invite(by, a, { name: this.t("tc_eg_who"), contact: "sample", about: ["delivered"] });
     X.setFactor(by, "road", 62_500, this.t("tc_x_source_eg")); X.setKm(by, a, 0, 480); void b; if (came) X.setRate(by, { carrier: came.carrier, free_s: 0, steps: [{ after_s: 0, day: this.h.minor("75.00", this.h.cur()) ?? 0 }, { after_s: 4 * 86_400, day: this.h.minor("120.00", this.h.cur()) ?? 0 }], currency: this.h.cur() });
   }
