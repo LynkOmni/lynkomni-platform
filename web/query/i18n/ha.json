@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -150,6 +150,9 @@
   "qy_dd": "Abin da ya faru, kowace rana",
   "qy_dd_sub": "Sauyi na iya zama dalilin ƙaruwa ko raguwar ziyara, amma ba hujja ba ne.",
   "qy_devices": "Abin da suke amfani da shi",
+  "qy_dn": "Abin da aka yi",
+  "qy_dn_gone": "An gyara",
+  "qy_dn_page": "An rubuta shafin",
   "qy_down": "Ƙasa da {a} na watan da ya gabata",
   "qy_dr": "Daftari dominka",
   "qy_dr_do": "Nemi daftarin farko daga LynkAssist",

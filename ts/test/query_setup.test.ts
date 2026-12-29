@@ -329,6 +329,12 @@ test("everything to do now stands in one list: what stops visits first, each kin
   v.act("worktask:twins"); assert.equal(v.note!.text, W["qy_said_task"]); assert.ok(!v.draw().includes('data-qy="worktask:twins"') && v.draw().includes('data-qy="worktask:fading"')); assert.ok(flat(JSON.stringify(v.doc("en", "ltr"))).includes(`${W["qy_wo"]}: ${W["qy_tw"]}`));
   v.who = "Lina"; assert.ok(!v.draw().includes("worktask:")); v.who = "Ama"; for (const x of [w.web!.twins!, w.fading!]) x.rows = []; assert.equal(at("qy_tw"), -1); assert.equal(at("qy_fa"), -1);
 });
+test("what was done stands on the page, on Home when picked, in the file and in a report, and not when nothing was done", () => {
+  const { v, w } = make(), flat = (h: string): string => h.replace(/[\u2066-\u2069]|<[^>]*>/g, " ").replace(/ +/g, " "), file = (): string => flat(JSON.stringify(v.doc("en", "ltr"))); v.page = "site"; const h = flat(v.draw());
+  for (const x of ["79/100 · A month ago: 61", "Fixed · Pages: 6", "Page title: /bread", "Page written · /rye"]) { assert.ok(h.includes(x), x); assert.ok(file().includes(x), x); }
+  v.act("go:home"); v.f["hoadd"] = "made"; v.act("homeadd"); assert.ok(flat(v.draw()).includes("Page written · /rye")); v.f["rpadd"] = "made"; v.act("partadd"); v.act("go:report"); assert.ok(file().includes("Page written · /rye"));
+  w.made!.health = [79, 79]; v.page = "site"; assert.ok(!flat(v.draw()).includes("A month ago: 61")); w.made = { gone: { all: 9, rows: w.made!.gone.rows }, live: { all: 0, rows: [] }, pages: { all: 0, rows: [] }, health: [null, 79] }; assert.ok(flat(v.draw()).includes("Shown: 3 of 9")); w.made.gone.rows = []; assert.ok(!flat(v.draw()).includes("What was done"));
+});
 test("how the own pages hang together is shown with its figures, in the export too, and not before a first check", () => {
   const { v, w } = make(); v.page = "site"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); assert.ok(h.includes(W["qy_wb"]!)); assert.ok(h.includes(W["qy_wb_no"]!)); assert.ok(h.includes("/recipes/rye/old-oven")); for (const x of ["/easter", W["qy_wb_far"]!]) assert.ok(out.includes(x), x);
   for (const x of [W["qy_sz"]!, "bread-basket.jpg", W["qy_sz_nopic"]!]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.ok(!/<img|src=/.test(h), "no picture of a website is loaded");

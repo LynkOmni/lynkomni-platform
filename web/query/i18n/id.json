@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -150,6 +150,9 @@
   "qy_dd": "Apa yang terjadi, hari demi hari",
   "qy_dd_sub": "Perubahan bisa menjadi alasan kunjungan naik atau turun, tetapi bukan bukti.",
   "qy_devices": "Yang mereka pakai",
+  "qy_dn": "Yang sudah dikerjakan",
+  "qy_dn_gone": "Diperbaiki",
+  "qy_dn_page": "Halaman sudah ditulis",
   "qy_down": "Lebih rendah dari {a} bulan lalu",
   "qy_dr": "Draf untuk Anda",
   "qy_dr_do": "Minta draf pertama dari LynkAssist",

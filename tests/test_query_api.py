@@ -44,7 +44,7 @@ class Answers(QueryBase):
     def test_a_long_list_goes_on_where_it_stopped_and_never_shows_another_business(self):
         a, b = self.add(), self.add("https://other.example/"); q, n = self.p.query, D.REG["practice"]["page"]
         q.db.executemany("insert into qy_word values(?,?,?,?)", [("m1", a, f"word {i:03}", 1) for i in range(n + 5)] + [("m1", b, "word 001", 1), ("m2", "x.example", "secret", 1)])
-        q.db.executemany("insert into qy_found values('m1',?,?,?,'{\"count\": 1}','low',1,1,'open',0,?)", [(a, f"https://{a}/{i:03}", c, i) for i in range(n) for c in ("title_missing", "h1_none")])
+        q.db.executemany("insert into qy_found values('m1',?,?,?,'{\"count\": 1}','low',1,1,'open',0,?,null)", [(a, f"https://{a}/{i:03}", c, i) for i in range(n) for c in ("title_missing", "h1_none")])
         for scope, whole in (("query:words.read", n + 6), ("query:findings.read", 2 * n)):
             seen, after = [], None
             while True:
@@ -119,7 +119,7 @@ class Answers(QueryBase):
         self.assertEqual(self.ok("query:trends.read")["records"], []); K = q.keep; K.arrivals = lambda *a: {"new": {"all": 1, "rows": [["bun", 40, 3]]}, "lost": {"all": 1, "rows": [["roll", 9, 1]]}}; K.page_search = lambda *a: {"up": {"all": 0, "rows": []}, "down": {"all": 1, "rows": [["/rye", 5, 40, 90, 2, "rye"]]}, "top": {"all": 1, "rows": [["/", 9, 9, 9, 1, "x"]]}}
         self.assertEqual([[r[k] for k in ("kind", "word", "page", "visits", "visits_before", "shown")] for r in self.ok("query:trends.read")["records"]], [["word_new", "bun", None, 3, 0, 40], ["word_gone", "roll", None, 0, 1, 0], ["page_loses", "rye", "/rye", 5, 40, 90]]); del K.arrivals, K.page_search
         got = self.ok("query:chances.read")["records"]; self.assertEqual([(r["kind"], r["word"], r["page"], r["shown"], r["clicked"]) for r in got], [("pages_compete", "bread", "/", 300, 9), ("pages_compete", "bread", "/order", 200, 4)])
-        q.see.db.executemany("insert into qy_writing values('m1',?,?,?,?,'Ama')", [(site, "rye", "2030-01", ""), (site, "bun", "2029-12", "/bun")]); r = self.ok("query:writing.read")["records"]
+        q.see.db.executemany("insert into qy_writing values('m1',?,?,?,?,'Ama',null)", [(site, "rye", "2030-01", ""), (site, "bun", "2029-12", "/bun")]); r = self.ok("query:writing.read")["records"]
         self.assertEqual([(x["word"], x["month"], x["page"], x["visits"]) for x in r], [("bun", "2029-12", "/bun", None), ("rye", "2030-01", None, None)]); self.assertFalse(any("Ama" in str(x) for x in r), "never who planned it")
         self.assertEqual(self.ok("query:actions.read")["records"], []); day = LAST; q.db.execute("insert into qy_done values('m1',?,?,'/','call',4)", (site, day)); q.db.execute("insert into qy_camp values('m1',?,?,'market',5)", (site, day)); self.assertEqual([(r["kind"], r["name"], r["count"], r["count_before"]) for r in self.ok("query:actions.read")["records"]], [("shared_link", "market", 5, None), ("done", "call", 4, None)])
         q.see.db.execute("insert into qy_bunch values('m1',?,'Bread','[\"/rye\"]')", (site,)); g = self.ok("query:groups.read")["records"]; self.assertEqual([(r["name"], r["begins"], r["website"]) for r in g], [("Bread", ["/rye"], site)])
@@ -184,9 +184,9 @@ class Fields(QueryBase):
         q.db.execute("insert into qy_visit values('m1',?,?,'/','search','phone',3,1)", (site, DAY)); q.db.execute("insert into qy_find values('m1',?,?,'rye',1,5)", (site, DAY))
         self.assertEqual(self.ask("query:words.write", "POST", body={"website": site, "word": "Rye Bread"})[0], 200)
         q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 1, "at": T, "kind": "goal", "data": {"site": site, "kind": "visits", "target": 9, "by_day": "2099-01-01"}}], T)
-        q.db.execute("insert into qy_found values('m1',?,?,'title_missing',?,'high',?,?,'open',0,0)", (site, f"https://{site}/", json.dumps({"count": 1}), T, T))
+        q.db.execute("insert into qy_found values('m1',?,?,'title_missing',?,'high',?,?,'open',0,0,null)", (site, f"https://{site}/", json.dumps({"count": 1}), T, T))
         q.db.execute("insert into qy_own(owner, site, address, path, day, what, was, now) values('m1',?,?,'/',?,'title_changed','A','B')", (site, f"https://{site}/", DAY))
-        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY)); q.db.execute("insert into qy_done values('m1',?,?,'/','call',2)", (site, LAST)); q.see.db.execute("insert into qy_writing values('m1',?,'bun','2029-12','','Ama')", (site,)); q.see.db.execute("insert into qy_bunch values('m1',?,'Bread','[\"/rye\"]')", (site,))
+        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY)); q.db.execute("insert into qy_done values('m1',?,?,'/','call',2)", (site, LAST)); q.see.db.execute("insert into qy_writing values('m1',?,'bun','2029-12','','Ama',null)", (site,)); q.see.db.execute("insert into qy_bunch values('m1',?,'Bread','[\"/rye\"]')", (site,))
         q.desk._shown("m1", site, [(f"https://{site}/", "bread", LAST, 300, 9), (f"https://{site}/order", "bread", LAST, 200, 4)]); q.db.execute("insert into qy_rule(owner, site, part, how, words, at) values('m1',?,'','say','Kigali',0)", (site,))
         l = [("m1", {"place_id": "b1", "kind": "branch", "name": "Ama's Bread", "at": [-1_950_000, 30_060_000], "landmark": ""})]; q.near.places = types.SimpleNamespace(own=lambda o: [p for _, p in l], everyone=lambda: l)
         for i, (k, d) in enumerate((("moved", {"pairs": [[f"https://{site}/a", f"https://{site}/b"]]}), ("listing", {"address": "https://map.example/b"}), ("rival", {"address": "https://good.example/"}), ("sheet", {"name": "Hill", "note": "", "parts": ["visits"], "monthly": True}), ("near", {"word": "bread", "on": True}))): self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 2 + i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted")

@@ -5,7 +5,7 @@ nothing waits or the plan's pages are used. Every page is boiled down when it ar
 the one before: what is new, what is fixed, and what came back. A page that was not read this time is never called fixed.
 
 Pages from the web are read by a separate program (services/workers/query_check.mjs) without keys or network, with a time and memory limit."""
-import codecs
+import calendar, codecs
 import datetime as dt
 import itertools
 import json
@@ -56,7 +56,7 @@ class QueryCheck:
         create table if not exists qy_part(run integer, owner text, address text, page text, primary key(run, address));
         create table if not exists qy_listed(run integer, owner text, address text, changed text, primary key(run, address)) without rowid;
         create table if not exists qy_part_found(run integer, owner text, address text, asked integer, lost integer, findings text, primary key(run, address));
-        create table if not exists qy_found(owner text, site text, page text, id text, about text, level text, first_seen integer, last_seen integer, state text, times_back integer default 0, place integer, primary key(owner, site, page, id));
+        create table if not exists qy_found(owner text, site text, page text, id text, about text, level text, first_seen integer, last_seen integer, state text, times_back integer default 0, place integer, fixed_at integer, primary key(owner, site, page, id));
         create table if not exists qy_title(owner text, site text, address text, title text, primary key(owner, site, address));
         create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
         create table if not exists qy_print(owner text, site text, address text, kept text, primary key(owner, site, address)) without rowid;
@@ -298,6 +298,15 @@ class QueryCheck:
         return {"reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
 
+    def made(s, owner, site, first, last):
+        """What was done from one day to another, both included: faults that went away (one line for each kind, the worst first), health before and after, approved texts
+        that are live, and planned pages that were written. A fault that came back is not among them."""
+        one, a, b = lambda sql, *x: s.db.execute(sql, x).fetchall(), calendar.timegm(Q.time.strptime(first, "%Y-%m-%d")), calendar.timegm(Q.time.strptime(last, "%Y-%m-%d")) + Q.DAY; few = Q.REG["web"]["shown"]
+        gone = one("select min(about), count(distinct page) n from qy_found where owner=? and site=? and state='fixed' and fixed_at>=? and fixed_at<? group by id order by case min(level) when 'high' then 0 when 'medium' then 1 else 2 end, n desc, id", owner, site, a, b)
+        live = one("select page, part from qy_fix where owner=? and site=? and state='live' and live_at>=? and live_at<? order by live_at desc, id desc", owner, site, a, b); new = one("select word, page from qy_writing where owner=? and site=? and done between ? and ? order by done desc, word", owner, site, first, last)
+        at = lambda t: (one("select health from qy_run where owner=? and site=? and health is not null and ended<? order by ended desc, id desc limit 1", owner, site, t) or [[None]])[0][0]
+        return {"gone": {"all": len(gone), "rows": [[json.loads(x), n] for x, n in gone[:few]]}, "live": {"all": len(live), "rows": [[urllib.parse.urlsplit(p).path or "/", k] for p, k in live[:few]]}, "pages": {"all": len(new), "rows": [list(r) for r in new[:few]]}, "health": [at(a), at(b)]}
+
     def own_rows(s, owner, site=None, one=None, after=None, most=-1):
         """For a business's own app, page by page: every change, the oldest first."""
         n = lambda x: int(x.rsplit(" ", 1)[-1]) if x and x.rsplit(" ", 1)[-1].isdecimal() else -1
@@ -357,9 +366,9 @@ class QueryCheck:
             elif state == "aside": pass
             elif was is None: n["new"] += 1
             elif was == "fixed": n["back"] += 1
-            s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,?,0,?) on conflict do update set about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state=excluded.state, place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, state, place))
+            s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,?,0,?,null) on conflict do update set fixed_at=null, about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state=excluded.state, place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, state, place))
         for (p, i), st in old.items():
-            if st != "fixed" and (p, i) not in here and p in read: n["fixed"] += st == "open"; s.db.execute("update qy_found set state='fixed' where owner=? and site=? and page=? and id=?", (owner, site, p, i))
+            if st != "fixed" and (p, i) not in here and p in read: n["fixed"] += st == "open"; s.db.execute("update qy_found set state='fixed', fixed_at=? where owner=? and site=? and page=? and id=?", (t, owner, site, p, i))
         s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts=? where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], json.dumps({"lost": lost}), run)); s._left_out(owner, site); s._health(owner, site)
         s._clear(owner, site)
 

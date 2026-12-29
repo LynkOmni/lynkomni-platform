@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Mit tettek a látogatók",
   "qy_ac_away": "Másik webhelyre mentek",
@@ -150,6 +150,9 @@
   "qy_dd": "Mi történt, napról napra",
   "qy_dd_sub": "Egy változás lehet a több vagy kevesebb látogatás oka, de nem bizonyíték.",
   "qy_devices": "Mit használnak",
+  "qy_dn": "Ami elkészült",
+  "qy_dn_gone": "Javítva",
+  "qy_dn_page": "Az oldal megírva",
   "qy_down": "Rosszabb, mint a múlt havi {a}",
   "qy_dr": "Piszkozatok Önnek",
   "qy_dr_do": "Első piszkozat kérése a LynkAssisttől",

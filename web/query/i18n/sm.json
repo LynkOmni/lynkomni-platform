@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -150,6 +150,9 @@
   "qy_dd": "O mea na tutupu, i aso taʻitasi",
   "qy_dd_sub": "O se suiga e mafai ona avea ma mafuaʻaga e faateleina pe faaitiitia ai asiasiga, ae e lē o se faamaoniga.",
   "qy_devices": "O le a le mea latou te faʻaaogāina",
+  "qy_dn": "Mea ua fai",
+  "qy_dn_gone": "Ua faʻaleleia",
+  "qy_dn_page": "Ua tusia le itulau",
   "qy_down": "E maualalo ifo i le {a} o le masina talu ai",
   "qy_dr": "Tusitusiga muamua mo oe",
   "qy_dr_do": "Talosaga ia LynkAssist mo se tusitusiga muamua",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Hva besøkende gjorde",
   "qy_ac_away": "Gikk til et annet nettsted",
@@ -150,6 +150,9 @@
   "qy_dd": "Hva som skjedde, dag for dag",
   "qy_dd_sub": "En endring kan være en grunn til flere eller færre besøk, men er ikke et bevis.",
   "qy_devices": "Hva de bruker",
+  "qy_dn": "Hva som er gjort",
+  "qy_dn_gone": "Rettet",
+  "qy_dn_page": "Siden er skrevet",
   "qy_down": "Lavere enn {a} forrige måned",
   "qy_dr": "Utkast til deg",
   "qy_dr_do": "Be LynkAssist om et første utkast",

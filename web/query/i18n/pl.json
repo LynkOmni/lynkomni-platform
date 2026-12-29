@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Co zrobili odwiedzający",
   "qy_ac_away": "Przeszli na inną witrynę",
@@ -150,6 +150,9 @@
   "qy_dd": "Co się wydarzyło, dzień po dniu",
   "qy_dd_sub": "Zmiana może być przyczyną większej lub mniejszej liczby wizyt, ale nie jest dowodem.",
   "qy_devices": "Czego używają",
+  "qy_dn": "Co zostało zrobione",
+  "qy_dn_gone": "Poprawione",
+  "qy_dn_page": "Strona napisana",
   "qy_down": "Niżej niż {a} w zeszłym miesiącu",
   "qy_dr": "Szkice dla Ciebie",
   "qy_dr_do": "Poproś LynkAssist o pierwszy szkic",

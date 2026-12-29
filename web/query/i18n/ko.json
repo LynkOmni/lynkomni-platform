@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -150,6 +150,9 @@
   "qy_dd": "날짜별로 있었던 일",
   "qy_dd_sub": "변경은 방문이 늘거나 준 이유일 수 있지만 증거는 아닙니다.",
   "qy_devices": "사용하는 기기",
+  "qy_dn": "완료한 일",
+  "qy_dn_gone": "고침",
+  "qy_dn_page": "페이지 작성함",
   "qy_down": "지난달 {a}보다 낮음",
   "qy_dr": "확인할 초안",
   "qy_dr_do": "LynkAssist에게 첫 초안 부탁하기",

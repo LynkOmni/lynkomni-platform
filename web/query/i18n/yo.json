@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -150,6 +150,9 @@
   "qy_dd": "Ohun tó ṣẹlẹ̀, lójoojúmọ́",
   "qy_dd_sub": "Ìyípadà lè jẹ́ ìdí tí ìbẹ̀wò fi pọ̀ sí i tàbí dínkù, àmọ́ kì í ṣe ẹ̀rí.",
   "qy_devices": "Ohun tí wọ́n ń lò",
+  "qy_dn": "Ohun tí a ti ṣe",
+  "qy_dn_gone": "A ti tún un ṣe",
+  "qy_dn_page": "A ti kọ ojú ìwé náà",
   "qy_down": "Ó rẹlẹ̀ ju {a} ti oṣù tó kọjá",
   "qy_dr": "Àwọn àkọsílẹ̀ àkọ́kọ́ fún yín",
   "qy_dr_do": "Ẹ béèrè àkọsílẹ̀ àkọ́kọ́ lọ́wọ́ LynkAssist",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -150,6 +150,9 @@
   "qy_dd": "Mga nangyari bawat araw",
   "qy_dd_sub": "Maaaring dahilan ang pagbabago ng pagdami o pagbaba ng pagbisita, pero hindi ito patunay.",
   "qy_devices": "Ano ang gamit nila",
+  "qy_dn": "Mga natapos",
+  "qy_dn_gone": "Naayos",
+  "qy_dn_page": "Naisulat ang pahina",
   "qy_down": "Mas mababa kaysa {a} noong nakaraang buwan",
   "qy_dr": "Mga draft para sa iyo",
   "qy_dr_do": "Humingi ng unang draft sa LynkAssist",

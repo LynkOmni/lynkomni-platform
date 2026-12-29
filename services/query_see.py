@@ -27,7 +27,7 @@ class QuerySee:
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
-        create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, primary key(owner, site, word));
+        create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, done text, primary key(owner, site, word));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
         create table if not exists qy_ad_result(id integer primary key, owner text, site text, day text, clicks integer, cost integer, orders integer, expected integer);
         create table if not exists qy_way(owner text, site text, day text, came text, page text, n integer, primary key(owner, site, day, came, page));
@@ -56,7 +56,7 @@ class QuerySee:
         n = lambda m: int(m[:4]) * 12 + int(m[5:7]); today = _today(now)
         if not word or not isinstance(month, str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month) or (not (old and old[0] == month) and not 0 <= n(month) - n(today) <= W["months"]) or not isinstance(page, str) or (page and not page.startswith("/")) or len(page) > Q.COUNTER["page_max"]: raise Refused("not_complete")
         if not old and s.db.execute("select count(*) from qy_writing where owner=? and site=?", (owner, site)).fetchone()[0] >= W["most"]: raise Refused("plan_limit")
-        s.db.execute("insert into qy_writing values(?,?,?,?,?,?) on conflict do update set month=excluded.month, page=excluded.page", (owner, site, word, month, page, s.q.keep.by)); return site
+        s.db.execute("insert into qy_writing values(?,?,?,?,?,?,?) on conflict do update set month=excluded.month, done=case when excluded.page='' then null when page=excluded.page then done else excluded.done end, page=excluded.page", (owner, site, word, month, page, s.q.keep.by, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(at)) if page else None)); return site
 
     def _writing_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])

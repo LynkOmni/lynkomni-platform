@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Šta su posetioci uradili",
   "qy_ac_away": "Otišli na drugi sajt",
@@ -150,6 +150,9 @@
   "qy_dd": "Šta se dogodilo, dan za danom",
   "qy_dd_sub": "Promena može biti razlog za više ili manje poseta, ali nije dokaz.",
   "qy_devices": "Šta koriste",
+  "qy_dn": "Šta je urađeno",
+  "qy_dn_gone": "Ispravljeno",
+  "qy_dn_page": "Stranica je napisana",
   "qy_down": "Niže nego {a} prošlog meseca",
   "qy_dr": "Nacrti za vas",
   "qy_dr_do": "Zatraži prvi nacrt od LynkAssist",

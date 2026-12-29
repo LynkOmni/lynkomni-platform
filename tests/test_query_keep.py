@@ -31,7 +31,7 @@ class Keep(unittest.TestCase):
         from services.query_keep import ONE
         F, n = f"https://{SITE}/", [0]
         def go(kind, at, who="Ama", **d): n[0] += 1; r = self.k.apply("m", who, "owner", who, [{"seq": n[0], "at": at, "kind": kind, "data": {"site": SITE, **d}}], T)[0]; return r["why"] or r["state"]
-        go("follow", T - 900, words=["rye"]); self.q.db.execute("update qy_site set proven=1"); self.q.db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'open',0,0)", (SITE, F)); pairs = {
+        go("follow", T - 900, words=["rye"]); self.q.db.execute("update qy_site set proven=1"); self.q.db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'open',0,0,null)", (SITE, F)); pairs = {
             "meaning": dict(word="rye", lines=[["bread", ["flour"]]]), "sheet": dict(name="Hill", note="", parts=["visits"], monthly=False), "tone": dict(word="fresh", good=True), "announce": dict(on=True), "limit": dict(places=4), "tag": dict(word="rye", tag="new", on=True), "club": dict(on=True), "name": dict(name="Ama's", mine=True),
             "question": dict(question="Who bakes rye?", fact=None), "law": dict(page=F + "a", on=True), "aside": dict(id="title_missing", page="", why="Online only", on=True), "scope": dict(leave=["/tag"], most=None, every="week"), "rule": dict(part="/shop", how="say", words="Free"), "bunch": dict(name="Shop", begins=["/shop"]), "mark": dict(day="2026-12-01", text="New oven"), "listing": dict(address="https://map.example/a"), "site_out": dict(on=True), "counter": dict(on=True)}
         for kind, d in pairs.items():

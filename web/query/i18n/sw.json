@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Walichofanya wageni",
   "qy_ac_away": "Walienda tovuti nyingine",
@@ -150,6 +150,9 @@
   "qy_dd": "Yaliyotokea, kila siku",
   "qy_dd_sub": "Badiliko linaweza kuwa sababu ya ziara kuongezeka au kupungua, lakini si uthibitisho.",
   "qy_devices": "Wanachotumia",
+  "qy_dn": "Yaliyofanyika",
+  "qy_dn_gone": "Imerekebishwa",
+  "qy_dn_page": "Ukurasa umeandikwa",
   "qy_down": "Chini kuliko {a} mwezi uliopita",
   "qy_dr": "Rasimu kwa ajili yako",
   "qy_dr_do": "Omba LynkAssist rasimu ya kwanza",

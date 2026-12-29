@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "訪問者がしたこと",
   "qy_ac_away": "別のサイトへ移動した",
@@ -150,6 +150,9 @@
   "qy_dd": "日ごとの出来事",
   "qy_dd_sub": "変更は訪問の増減の理由になりえますが、証明ではありません。",
   "qy_devices": "使っている端末",
+  "qy_dn": "済んだこと",
+  "qy_dn_gone": "修正済み",
+  "qy_dn_page": "ページ作成済み",
   "qy_down": "先月の {a} より下",
   "qy_dr": "あなたへの下書き",
   "qy_dr_do": "LynkAssist に最初の下書きを頼む",

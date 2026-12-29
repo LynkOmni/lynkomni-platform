@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "What visitors did",
   "qy_ac_away": "Went to another website",
@@ -150,6 +150,9 @@
   "qy_dd": "What happened, day by day",
   "qy_dd_sub": "A change can be a reason for more or fewer visits, but it is not a proof.",
   "qy_devices": "What they use",
+  "qy_dn": "What was done",
+  "qy_dn_gone": "Fixed",
+  "qy_dn_page": "Page written",
   "qy_down": "Lower than {a} last month",
   "qy_dr": "Drafts for you",
   "qy_dr_do": "Ask LynkAssist for a first draft",

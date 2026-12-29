@@ -60,7 +60,7 @@ class Big(unittest.TestCase):
         s.go(("site", {"address": "https://other.example", "client": None}), site="other.example"); s.go(("follow", {"words": ["one", "two"]}), site="other.example"); s.go(("follow", {"words": ["a", "b", "c", "d"]}))
         ok, gone = json.dumps({"status": 200, "hops": 0}), json.dumps({"status": 404, "hops": 0})
         db.executemany("insert into qy_page(owner, site, address, answer) values('m',?,?,?)", [(A, f"https://{A}/{'shop' if i < 6 else 'news'}/{i}", gone if i == 9 else ok) for i in range(10)])
-        db.executemany("insert into qy_found values('m',?,?,'title_missing',?,'low',1,1,'open',0,?)", [(A, f"https://{A}/shop/{i}", json.dumps({"id": "title_missing", "group": "words", "level": "low", "page": f"https://{A}/shop/{i}", "count": 1}), i) for i in range(5)])
+        db.executemany("insert into qy_found values('m',?,?,'title_missing',?,'low',1,1,'open',0,?,null)", [(A, f"https://{A}/shop/{i}", json.dumps({"id": "title_missing", "group": "words", "level": "low", "page": f"https://{A}/shop/{i}", "count": 1}), i) for i in range(5)])
         s.q.keep.places("m", A, [(w, "phone", "2026-12-20", 10, n, c) for w, n, c in (("a", 40, 4), ("b", 30, 3), ("c", 20, 2), ("d", 10, 1))]); db.executemany("insert into qy_fig values('m',?,'planner_file','2026-12-01',?,'')", [("a", 100), ("b", 50), ("c", 30), ("d", 20)]); s.go(("tag", {"word": "d", "tag": "new", "on": True}))
         r = s.go(asks=[("page_list", {})]); w, k = r["world"], r["kept"]
         self.assertEqual({x: w["many"][x] for x in ("pages", "findings", "words", "old", "list")}, {"pages": 10, "findings": 5, "words": 4, "old": 9, "list": 9}); self.assertEqual((len(w["pages"]), len(w["findings"]), len(w["old"])), (3, 2, 2))

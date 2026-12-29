@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -150,6 +150,9 @@
   "qy_dd": "每天發生了什麼",
   "qy_dd_sub": "變化可能是造訪增加或減少的原因，但不是證明。",
   "qy_devices": "他們使用什麼",
+  "qy_dn": "已完成的工作",
+  "qy_dn_gone": "已修正",
+  "qy_dn_page": "頁面已寫好",
   "qy_down": "比上個月的 {a} 更低",
   "qy_dr": "給您的草稿",
   "qy_dr_do": "請 LynkAssist 寫第一稿",

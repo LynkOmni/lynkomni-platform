@@ -1888,6 +1888,24 @@
     "arrivals": null,
     "page_search": null,
     "fading": null,
+    "made": {
+     "gone": {
+      "all": 0,
+      "rows": []
+     },
+     "live": {
+      "all": 0,
+      "rows": []
+     },
+     "pages": {
+      "all": 0,
+      "rows": []
+     },
+     "health": [
+      null,
+      81
+     ]
+    },
     "label_visits": {
      "Breakfast": {
       "now": 0,
@@ -3505,6 +3523,24 @@
     "arrivals": null,
     "page_search": null,
     "fading": null,
+    "made": {
+     "gone": {
+      "all": 0,
+      "rows": []
+     },
+     "live": {
+      "all": 0,
+      "rows": []
+     },
+     "pages": {
+      "all": 0,
+      "rows": []
+     },
+     "health": [
+      null,
+      81
+     ]
+    },
     "label_visits": {
      "Breakfast": {
       "now": 0,
@@ -3790,6 +3826,24 @@
     "arrivals": null,
     "page_search": null,
     "fading": null,
+    "made": {
+     "gone": {
+      "all": 0,
+      "rows": []
+     },
+     "live": {
+      "all": 0,
+      "rows": []
+     },
+     "pages": {
+      "all": 0,
+      "rows": []
+     },
+     "health": [
+      null,
+      null
+     ]
+    },
     "label_visits": {},
     "pace": {
      "months": [],

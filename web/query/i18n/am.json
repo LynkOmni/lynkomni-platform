@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "ጎብኚዎች ያደረጉት",
   "qy_ac_away": "ወደ ሌላ ድር ጣቢያ ሄዱ",
@@ -150,6 +150,9 @@
   "qy_dd": "ምን እንደተከሰተ፣ ቀን በቀን",
   "qy_dd_sub": "ለውጥ ጉብኝቶች የጨመሩበት ወይም የቀነሱበት ምክንያት ሊሆን ይችላል፣ ግን ማረጋገጫ አይደለም።",
   "qy_devices": "የሚጠቀሙት",
+  "qy_dn": "የተሠሩ ሥራዎች",
+  "qy_dn_gone": "ተስተካክሏል",
+  "qy_dn_page": "ገጹ ተጽፏል",
   "qy_down": "ካለፈው ወር {a} ዝቅ ያለ",
   "qy_dr": "ለእርስዎ የተዘጋጁ ረቂቆች",
   "qy_dr_do": "LynkAssist የመጀመሪያ ረቂቅ እንዲጽፍ ይጠይቁ",

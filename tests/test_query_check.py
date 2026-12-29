@@ -65,7 +65,12 @@ class Check(unittest.TestCase):
         self.run_all(); before = self.ids("/rye"); self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG).replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all()
         came = self.ids("/rye") - before; self.assertEqual(len(came), self.c.report("m", SITE)["last"]["new"]); self.assertTrue(came); one = sorted(came)[0]
         self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG); self.run_all(); self.assertEqual((self.ids("/rye"), self.c.report("m", SITE)["last"]["fixed"]), (before, len(came)))
-        self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all(); self.assertEqual(self.c.report("m", SITE)["last"]["back"], len(came)); self.assertEqual(len(self.c.report("m", SITE)["history"]), 4)
+        # what was done: the faults that went away, on the day they did; health before and after; a live text; a page that was written
+        day = lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(self.t + n * 86400)); made = lambda a=0, b=0: self.c.made("m", SITE, day(a), day(b)); m = made(); h = [x["health"] for x in self.c.report("m", SITE)["history"]]
+        self.assertEqual((m["gone"]["all"], {(f["id"], n) for f, n in m["gone"]["rows"]} <= {(i, 1) for i in came}, m["health"], m["live"]["all"], m["pages"]["all"]), (len(came), True, [None, h[-1]], 0, 0)); self.assertEqual((made(1, 5)["gone"]["all"], made(-5, -1)["gone"]["all"], made(1, 5)["health"]), (0, 0, [h[-1]] * 2))
+        x = self.q.db.execute; x("insert into qy_fix(owner, site, page, part, state, live_at) values('m',?,?,'title','live',?)", (SITE, AT + "/rye", self.t)); x("insert into qy_fix(owner, site, page, part, state, live_at) values('m',?,?,'title','undone',?)", (SITE, AT + "/", self.t))
+        x("insert into qy_writing values('m',?,'rye bread','2026-12','/rye','Ama',?)", (SITE, day(0))); m = made(); self.assertEqual((m["live"], m["pages"]), ({"all": 1, "rows": [["/rye", "title"]]}, {"all": 1, "rows": [["rye bread", "/rye"]]}))
+        self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all(); self.assertEqual(self.c.report("m", SITE)["last"]["back"], len(came)); self.assertEqual(made()["gone"]["all"], 0, "what came back was not done"); self.assertEqual(len(self.c.report("m", SITE)["history"]), 4)
         row = next(r for r in self.c.rows("m") if r["id"] == f"{one} {AT}/rye"); self.assertEqual((row["state"], row["came_back"]), ("open", 1)); self.assertGreater(row["first_seen"], T)
 
     def test_a_finding_set_aside_no_longer_counts(self):

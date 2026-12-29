@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Ce au făcut vizitatorii",
   "qy_ac_away": "Au mers pe alt site",
@@ -150,6 +150,9 @@
   "qy_dd": "Ce s-a întâmplat, zi de zi",
   "qy_dd_sub": "O schimbare poate fi un motiv pentru mai multe sau mai puține vizite, dar nu este o dovadă.",
   "qy_devices": "Ce folosesc",
+  "qy_dn": "Ce s-a făcut",
+  "qy_dn_gone": "Corectat",
+  "qy_dn_page": "Pagina a fost scrisă",
   "qy_down": "Mai jos decât {a} luna trecută",
   "qy_dr": "Ciorne pentru dumneavoastră",
   "qy_dr_do": "Cere-i lui LynkAssist o primă ciornă",

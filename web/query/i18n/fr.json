@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Ce que les visiteurs ont fait",
   "qy_ac_away": "Sont allés sur un autre site",
@@ -150,6 +150,9 @@
   "qy_dd": "Ce qui s’est passé, jour après jour",
   "qy_dd_sub": "Un changement peut expliquer une hausse ou une baisse des visites, mais ce n’est pas une preuve.",
   "qy_devices": "Ce qu’ils utilisent",
+  "qy_dn": "Ce qui a été fait",
+  "qy_dn_gone": "Corrigé",
+  "qy_dn_page": "Page écrite",
   "qy_down": "Plus bas que {a} le mois dernier",
   "qy_dr": "Brouillons pour vous",
   "qy_dr_do": "Demander un premier brouillon à LynkAssist",

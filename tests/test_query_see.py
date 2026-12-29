@@ -43,7 +43,7 @@ class See(unittest.TestCase):
         for path, status in (("", 200), ("cakes", 200), ("cakes/rye", 200), ("easter", 200), ("cakes/old", 404)): db.execute("insert into qy_page(owner, site, address, answer) values('m',?,?,?)", (S, F + path, json.dumps({"status": status})))
         put = lambda page, n, d: db.execute("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,?,'search','phone',?)", (S, day(d), page, n))
         put("/cakes", 7, 0); put("/cakes/rye", 5, 27); put("/easter", 3, 28); put("/", 50, 1)
-        db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'open',0,0)", (S, F + "cakes/rye")); db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'fixed',0,0)", (S, F + "easter"))
+        db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'open',0,0,null)", (S, F + "cakes/rye")); db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'fixed',0,0,null)", (S, F + "easter"))
         want = [{"name": "Cakes", "begins": ["/cakes", "/easter", "/cakes/rye"], "pages": 3, "visits": 12, "before": None, "search": None, "faults": 1, "month": 7}, {"name": "Rye", "begins": ["/cakes/rye"], "pages": 1, "visits": 5, "before": None, "search": None, "faults": 1, "month": 0}]
         self.assertEqual(self.s.bunches("m", S, day(0)), want, "counting began 28 days ago, so nothing is said of the days before"); put("/", 1, 56); self.assertEqual([x["before"] for x in self.s.bunches("m", S, day(0))], [3, 0])
         def goal(**d): self.n += 1; r = self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": self.n, "at": T, "kind": "goal", "data": {"site": S, "by_day": "2027-01-31", "kind": "group", **d}}], T)[0]; return r["why"] or r["state"]
@@ -79,6 +79,7 @@ class See(unittest.TestCase):
         d = {"site": S, "word": "Rye  Bread", "month": "2027-02", "page": ""}; get = lambda: [tuple(x.values()) for x in self.s.writing("m", S)]
         for bad in ({"month": "2027-13"}, {"month": "2026-11"}, {"month": "2029-01"}, {"month": 5}, {"word": "a@b.example"}, {"word": ""}, {"page": "rye"}, {"page": "/" + "x" * 300}, {"page": None}): self.assertEqual(self.go("writing", **{**d, **bad}), "not_complete", bad)
         self.assertEqual(self.go("writing", **d), "accepted"); self.assertEqual(self.go("writing", **{**d, "month": "2027-01", "page": "/rye", "who": "Somebody else"}), "accepted"); self.assertEqual([x[:3] for x in get()], [("rye bread", "2027-01", "/rye")]); self.assertNotEqual(get()[0][3], "Somebody else", "who it is comes from the session")
+        done = lambda: self.q.db.execute("select done from qy_writing").fetchone()[0]; d1 = done(); self.assertRegex(d1, r"^\d{4}-\d\d-\d\d$"); self.go("writing", **{**d, "month": "2027-03", "page": "/rye"}); self.assertEqual(done(), d1); self.go("writing", **{**d, "month": "2027-03", "page": ""}); self.assertIsNone(done())
         self.assertEqual([self.go("writing_out", site=S, word="rye bread"), self.go("writing_out", site=S, word="rye bread")], ["accepted", "not_found"]); self.assertEqual(get(), [])
 
     def test_every_website_in_one_row_without_guessing(self):
@@ -133,7 +134,7 @@ class See(unittest.TestCase):
         db, day = self.q.db.execute, lambda n: (dt.date(2026, 12, 25) - dt.timedelta(days=n)).isoformat(); see = self.q.see; ask = lambda *l, role="staff": see.table("m", role, S, list(l), T)
         blank = ask("/rye")[0]; self.assertEqual((blank["status"], blank["visits"], blank["fix"], blank["clicks"]), (None, None, None, None), "nothing is known yet, and nothing is called zero")
         for p, st in (("rye", 200), ("gone", 404)): db("insert or replace into qy_page(owner, site, address, answer, seen_at) values('m',?,?,?,?)", (S, F + p, json.dumps({"status": st}), T))
-        db("insert into qy_face values('m',?,?,'Rye bread','','','en')", (S, F + "rye")); db("insert into qy_found values('m',?,?,'title_short','{}','low',0,0,'open',0,0)", (S, F + "rye")); db("insert into qy_found values('m',?,?,'hidden_from_search','{}','high',0,0,'aside',0,0)", (S, F + "rye"))
+        db("insert into qy_face values('m',?,?,'Rye bread','','','en')", (S, F + "rye")); db("insert into qy_found values('m',?,?,'title_short','{}','low',0,0,'open',0,0,null)", (S, F + "rye")); db("insert into qy_found values('m',?,?,'hidden_from_search','{}','high',0,0,'aside',0,0,null)", (S, F + "rye"))
         for n, v in ((1, 5), (30, 7), (60, 100)): db("insert into qy_visit values('m',?,?,'/rye','search','phone',?,?)", (S, day(n), v, v))
         db("insert into qy_shown(owner, site, day, word, page, shows, clicks) values('m',?,?,'rye bread',?,40,3)", (S, day(1), F + "rye"))
         for n, x10 in ((1, 31), (40, 52)): db("insert into qy_place values('m',?,'rye bread','phone',?,?,40,3)", (S, day(n), x10))

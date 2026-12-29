@@ -3329,7 +3329,8 @@
    "page_groups",
    "day_by_day",
    "fading",
-   "work"
+   "work",
+   "made"
   ],
   "first": [
    "health",
@@ -3632,7 +3633,8 @@
  "home": {
   "usual": ["sites", "three",
    "work", "health", "goals", "fell", "news", "ask", "notes", "report"],
-  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks", "arrivals": "ranks", "page_search": "ranks", "page_groups": "site", "day_by_day": "visitors", "fading": "visitors"},
+  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks", "arrivals": "ranks", "page_search": "ranks", "page_groups": "site", "day_by_day": "visitors", "fading": "visitors",
+   "made": "site"},
   "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
  },
  "web": {

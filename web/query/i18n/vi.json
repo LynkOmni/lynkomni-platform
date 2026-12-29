@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Khách ghé thăm đã làm gì",
   "qy_ac_away": "Sang trang web khác",
@@ -150,6 +150,9 @@
   "qy_dd": "Chuyện đã xảy ra, từng ngày",
   "qy_dd_sub": "Một thay đổi có thể là lý do lượt truy cập tăng hoặc giảm, nhưng không phải là bằng chứng.",
   "qy_devices": "Họ dùng gì",
+  "qy_dn": "Những việc đã làm",
+  "qy_dn_gone": "Đã sửa",
+  "qy_dn_page": "Đã viết trang",
   "qy_down": "Thấp hơn {a} của tháng trước",
   "qy_dr": "Bản nháp cho bạn",
   "qy_dr_do": "Nhờ LynkAssist viết bản nháp đầu",

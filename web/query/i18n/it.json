@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "0d0e924b04464d7081250bcfb549e49fc33ec358e1161f5c039914fc91379430",
+ "source_sha256": "a354be5cfcdab121c47aea45dd688a05e1bc486c69c85bd934a1a5bf97dd3858",
  "texts": {
   "qy_ac": "Che cosa hanno fatto i visitatori",
   "qy_ac_away": "Sono andati su un altro sito",
@@ -150,6 +150,9 @@
   "qy_dd": "Che cosa è successo, giorno per giorno",
   "qy_dd_sub": "Un cambiamento può essere un motivo di più o meno visite, ma non è una prova.",
   "qy_devices": "Che cosa usano",
+  "qy_dn": "Che cosa è stato fatto",
+  "qy_dn_gone": "Corretto",
+  "qy_dn_page": "Pagina scritta",
   "qy_down": "Più in basso di {a} del mese scorso",
   "qy_dr": "Bozze per Lei",
   "qy_dr_do": "Chiedi una prima bozza a LynkAssist",
