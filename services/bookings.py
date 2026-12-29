@@ -22,6 +22,7 @@ from core.bookings_plus import Plus
 from core.regions import countries_list
 from merchant.cloud import REGISTRY
 from services.booking_automations import FIND
+from services.booking_houses import BookingHouses
 from services.booking_orders import KINDS, BookingOrders
 from services.improvements import Table
 
@@ -65,7 +66,7 @@ class LiveBookings:
         s.plus = {"deposit_rule": s._deposit_rule, "room_way": s._room_way, "room_lock": s._room_lock, "key_stop": s._key_stop, "rules": s._rules, "last": s._last, "form": s._form, "pass_sell": s._pass_sell, "pass_cash": s._pass_cash, "gift_sell": s._gift_sell, "gift_cash": s._gift_cash, "pass_kind": s._pass_kind, "reply": s._reply,                      # the business
                   "use_pass": s._use_pass, "use_gift": s._use_gift, "gift_back": s._gift_back, "answers": s._answers, "review": s._review, "pass_buy": s._pass_buy, "gift_buy": s._gift_buy, "repeat": s._repeat, "calendar": s._calendar}                                                              # the customer
         s.ops |= {**s.plus, "said": s._said, "answer_ask": s._answer_ask, "deposit_ask": s._deposit_ask, "open_room": s._open_room, "talk": s._talk, "talk_read": s._talk_read, "said_bad": s._said_bad, "passes": s._passes, "reviews": s._reviews, "prices": s._prices}
-        s.orders = BookingOrders(s); s.ops |= s.orders.ops
+        s.orders, s.houses = BookingOrders(s), BookingHouses(s); s.ops |= s.orders.ops | s.houses.ops
         s.does = {"add_place": s._a_place, "add_unit": lambda e, m, by, a: e.add_unit(a["place"], a["name"], a["kind"], by, a.get("fits", 1), a.get("hours")), "add_service": lambda e, m, by, a: e.add_service(by, **a), "add_session": lambda e, m, by, a: e.add_session(by, a["service"], a["from"], a.get("minutes"), a.get("room", 0), a.get("seats")),
                   "block": lambda e, m, by, a: e.block(by, a["unit"], a["from"], a["to"], a.get("why") or "", a.get("outside")), "sell": s._a_sell, "book": lambda e, m, by, a: e.book(a["id"]), "cash": lambda e, m, by, a: e.paid(a["id"], a["amount"], CASH + a["ref"]), "cash_back": lambda e, m, by, a: e.refunded(a["id"], a["amount"], CASH + a["ref"]),
                   "answer": s._a_answer, "price_kept": lambda e, m, by, a: e.price_kept(a["id"], a["quote"], by), "cancel": lambda e, m, by, a: e.cancel(a["id"], "business", by), "call_off": lambda e, m, by, a: e.call_off(a["session"], by), "change": lambda e, m, by, a: e.change(a["id"], a["ask"], by), "no_show": lambda e, m, by, a: e.no_show(a["id"], by), "settle": lambda e, m, by, a: e.settle(a["id"], a["keep"], by), "clash": lambda e, m, by, a: e.settle_clash(a["id"], a["how"], by),
@@ -73,7 +74,7 @@ class LiveBookings:
                   "in": lambda e, m, by, a: e.self_in(a["id"], e.get(a["id"])["customer"]), "door": s._a_door, "pass_kind": s._pass_kind, "pass_sell": lambda e, m, by, a: s._pass_sell(e, m, by, a), "pass_cash": s._pass_cash, "use_pass": lambda e, m, by, a: e.plus.use_pass(a["id"], a["pass"], s._shown(e.get(a["id"])["customer"]) == s._shown(e.s["plus"]["passes"][a["pass"]]["customer"])),
                   "gift_sell": lambda e, m, by, a: e.plus.gift(a["amount"], a["currency"], a["days"], GIVEN + str(a["code"])), "gift_cash": s._gift_cash, "use_gift": lambda e, m, by, a: e.plus.use_gift(a["id"], GIVEN + str(a["code"]), GIVEN + str(a["rest"]) if a.get("rest") else None), "gift_back": lambda e, m, by, a: e.plus.gift_back(a["id"], GIVEN + str(a["code"])),
                   "talk": lambda e, m, by, a: s.p.booking_talk.write(m, e.get(a["id"]), "desk", a["words"], a["key"], s.t, a.get("lang") or "en"), "talk_read": lambda e, m, by, a: s.p.booking_talk.read(m, e.get(a["id"])["told"]["id"], "desk", s.t),
-                  "adds": lambda e, m, by, a: e.set_adds(a["service"], a["adds"], by), "page": s.orders._page, "answer_first": s.orders._answer, "deposit_rule": s._deposit_rule, "room_way": s._room_way, "room_lock": s._room_lock, "key_stop": lambda e, m, by, a: s.p.room_keys.stop(m, e.get(a["id"])["told"]["id"], a["on"] is True), "rules": s._rules, "last": s._last, "calendar": s._calendar, "form": s._form, "answer_for": lambda e, m, by, a: e.plus.answer(a["id"], a["n"], s._keep(m, "booking_answer", str(a["words"])), by), "reply": lambda e, m, by, a: e.plus.reply(a["id"], s._keep(m, "booking_reply", str(a["words"])), by), "offer": lambda e, m, by, a: s._offer(e, m, by, a)}
+                  "house": lambda e, m, by, a: s.houses._set(e, m, by, a), "adds": lambda e, m, by, a: e.set_adds(a["service"], a["adds"], by), "page": s.orders._page, "answer_first": s.orders._answer, "deposit_rule": s._deposit_rule, "room_way": s._room_way, "room_lock": s._room_lock, "key_stop": lambda e, m, by, a: s.p.room_keys.stop(m, e.get(a["id"])["told"]["id"], a["on"] is True), "rules": s._rules, "last": s._last, "calendar": s._calendar, "form": s._form, "answer_for": lambda e, m, by, a: e.plus.answer(a["id"], a["n"], s._keep(m, "booking_answer", str(a["words"])), by), "reply": lambda e, m, by, a: e.plus.reply(a["id"], s._keep(m, "booking_reply", str(a["words"])), by), "offer": lambda e, m, by, a: s._offer(e, m, by, a)}
 
     # ---- kept and written
     def engine(s, m):
@@ -84,7 +85,7 @@ class LiveBookings:
             state["bookings"] = {r["id"]: r for r in sorted((dict(r) for k, r in s.rows.items() if k.startswith(m + "|")), key=key)}
             state["waits"] = {r["id"]: r for r in sorted((dict(r) for k, r in s.waits.items() if k.startswith(m + "|")), key=key)}
             e = s.live[m] = B.Bookings(People(s.p, m), lambda: s.t, s.code, lambda c: c[1:] if c.startswith(GIVEN) else hashlib.sha256(f"{m}|{c}".encode()).hexdigest(), state); e.plus = Plus(e)
-            StayRules(e, lambda app, c: s.p.desk_records.all(m, app, c))                  # a hotel's taxes and agents' rooms, a home's closed days and long stays
+            StayRules(e, lambda app, c: s.p.desk_records.all(m, app, c)); s.houses.hook(m, e)                  # a hotel's taxes and agents' rooms, a home's closed days and long stays
         return e
 
     def _done(s, m, e, news=()):
@@ -225,7 +226,7 @@ class LiveBookings:
     def _stay_rules(s, m, e):
         """The taxes of each place and the price of a week or a month, so that a page's first price is already the whole one. Nothing for a business without places to sleep."""
         if not any(v["way"] == "nights" for v in e.s["services"].values()): return {}
-        get = s.p.desk_records.all; return {"taxes": {p: l for p, l in get(m, "hotel", "taxes").items() if p in e.s["places"]}, "long": {v: l for v, l in get(m, "homes", "long").items() if v in e.s["services"]}, "nights": {k: HOMES["long"][k] for k in ("week_nights", "month_nights")}}
+        get = s.p.desk_records.all; return {"taxes": {p: l for p, l in get(m, "hotel", "taxes").items() if p in e.s["places"]}, "long": {v: l for v, l in get(m, "homes", "long").items() if v in e.s["services"]}, "nights": {k: HOMES["long"][k] for k in ("week_nights", "month_nights")}, "houses": {p: h for p in e.s["places"] if (h := s.houses.of(m, p))}}
 
     # ---- the customer
     @staticmethod

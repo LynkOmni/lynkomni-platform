@@ -1,0 +1,66 @@
+"""What a place to sleep is, for the full page of LynkBooking (section 8; blueprint 64.12.12; catalog/stays.v1.json): its kind, what it has, its rules, its rooms, and which service sells
+which room in which way. Prices, taxes, units and what is free are the engine's own and never written here (core/bookings.py, core/stay_rules.py). A meal that is part of a way to
+sell a room is priced by the engine like a tax: grown-ups in full, children under twelve half, the smallest nothing (ts/src/stayshop.ts gives the same sum).
+
+Kept for a place of a business, by its owner or a manager. Everybody may read it."""
+import json
+import os
+
+from core import bookings as B
+from services.improvements import Table
+
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "stays.v1.json"), encoding="utf-8") as f:
+    S = json.load(f)
+WORDS = {"area": 80, "city": 80, "about": 2000}
+ROOMS_MOST, NEAR_MOST, HALF_UNDER = 60, 12, 12
+
+
+def _bool(x): return x is True or x is False
+def _listed(l, all_): return isinstance(l, list) and len(set(l)) == len(l) and set(l) <= set(all_)
+
+
+def meal_halves(guests, young):
+    """Meals of one night in half portions."""
+    return (guests - len(young)) * 2 + sum(2 if y >= HALF_UNDER else 1 if y >= S["party"]["bed_from"] else 0 for y in young)
+
+
+class BookingHouses:
+    def __init__(s, live):
+        s.b, s.t = live, Table(live.p.c.store.db, "bh_houses"); s.ops = {"house": s._set}
+
+    def of(s, m, place):
+        r = s.t.get(f"{m}|{place}"); return None if r is None else dict(r)
+
+    def hook(s, m, e):
+        """The meal of a way to sell a room, worked out with every quote."""
+        def lines(v, a, _start, net):
+            h = s.of(m, v["place"]) if v["way"] == "nights" and net else None; r = next((r for r in (h or {}).get("rates", []) if r["service"] == v["id"]), None); n = meal_halves(a["guests"], a.get("young") or []) if r and r["meal"] else 0
+            each = (r["meal"] * n + 1) // 2 if n else 0; return [{"tag": f"meal:{r['board']}", "n": len(net), "each": each, "amount": each * len(net)}] if each else []
+        e.taxes_on.append(lines)
+
+    def _set(s, e, m, who, a):
+        x, place = a["house"], a["place"]
+        if not e.may(who, "set_up") or place not in e.s["places"]: return B.no("not_allowed")
+        why = s.why_not(e, place, x)
+        if why: return B.no(why)
+        s.t.put(f"{m}|{place}", x); return {"ok": True}
+
+    def why_not(s, e, place, x):
+        if set(x) != {"kind", "stars", "city", "area", "about", "has", "rules", "near", "rooms", "rates"}: return "page"
+        r = x["rules"]
+        if x["kind"] not in S["kinds"] or not B.whole(x["stars"]) or x["stars"] > 5 or not _listed(x["has"], S["has"]) or any(not isinstance(x[k], str) or len(x[k]) > n for k, n in WORDS.items()): return "page"
+        if set(r) != {"children", "pets", "smoking", "parties", "quiet", "cards"} or not all(_bool(r[k]) for k in ("children", "pets", "smoking", "parties", "cards")) or not (r["quiet"] is None or (len(r["quiet"]) == 2 and all(B.whole(q) and q < 1440 for q in r["quiet"]))): return "page"
+        if len(x["near"]) > NEAR_MOST or any(set(n) != {"name", "m"} or not str(n["name"]).strip() or len(n["name"]) > 80 or not B.whole(n["m"]) for n in x["near"]): return "page"
+        if not 1 <= len(x["rooms"]) <= ROOMS_MOST or len({q["id"] for q in x["rooms"]}) != len(x["rooms"]): return "rooms"
+        for q in x["rooms"]:
+            if set(q) != {"id", "name", "beds", "m2", "fits", "young", "view", "has"} or not str(q["name"]).strip() or len(q["name"]) > 80 or not B.whole(q["m2"]) or not B.whole(q["fits"]) or not 1 <= q["fits"] <= 30 or not B.whole(q["young"]) or q["young"] > 6 or q["view"] not in ("", *S["views"]) or not _listed(q["has"], S["room_has"]): return "rooms"
+            if not q["beds"] or any(set(b) != {"kind", "n"} or b["kind"] not in S["beds"] or not B.whole(b["n"]) or not 1 <= b["n"] <= 20 for b in q["beds"]): return "rooms"
+        rooms, seen, on = {q["id"]: q for q in x["rooms"]}, set(), {}
+        for t in x["rates"]:
+            v = e.service(t.get("service"))
+            if set(t) != {"room", "service", "board", "meal"} or t["room"] not in rooms or t["service"] in seen or t["board"] not in S["boards"] or not B.whole(t["meal"]) or (t["board"] == "none" and t["meal"]): return "rates"
+            if v is None or v["place"] != place or v["way"] != "nights" or len(v["needs"]) != 1: return "rates"
+            if set(on.setdefault(t["room"], v["needs"][0])) != set(v["needs"][0]): return "units"       # one room is one set of units, however it is sold: so it is never sold twice
+            seen.add(t["service"])
+        if set(on) != set(rooms): return "rates"
+        used = [u for l in on.values() for u in l]; return "units" if len(used) != len(set(used)) else None
