@@ -1180,6 +1180,7 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.act("map:ca-filter:parking")
         self.act("map:shop:s1", 900)
         self.assertRegex(self.text("#mpCard"), r"Message.*Order now")
+        self.assertTrue(self.pg.evaluate("()=>!!document.querySelector('#screen #mpCard .ph-pic img')"), "the picture of the shop is shown")
         self.shot("card")
         self.act("map:ca-open:order:s1")
         self.assertIn("This opens LynkMarket", self.text("#mpCard"))
