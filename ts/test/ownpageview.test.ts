@@ -93,3 +93,8 @@ test("a known problem at the top of the page: one press makes one ticket of the 
   assert.ok(page(st).includes("No water &lt;today")); assert.equal(page(st).includes("<today>"), false); press(`owp:too:${D.known[0]!.id}`); assert.equal(D.find(st.open)!.main, m); press("owp:back"); assert.equal(page(st).includes("owp:too"), false); assert.ok(page(st).includes("owp:open")); assert.equal(D.tickets.length, 2);
   st.me = null; assert.ok(page(st).includes("sv:text")); D.setBasic("ama", "signed_in", true, AT); assert.equal(page(st).includes("sv:text"), false); assert.ok(page(st).includes("owp:signin"));
 });
+test("another business: the customer reads which one and which words, a no keeps everything here, a yes sends only the first words", () => {
+  const st = start(), press = (a: string): boolean => ownPageAct(L, st, a), D = st.D, gone: unknown[] = []; st.went = (g) => gone.push(g); ownPageInput(st, "owp:q:q1", "Other"); ownPageInput(st, "owp:text", "My <pump>"); press("owp:send"); const T = D.find(st.open)!; D.say("ama", T.id, "Wait", AT, 9);
+  assert.ok(D.offer("ama", T.id, "goma", "Goma Repairs", AT).ok); assert.ok(page(st).includes("ohz_ask Goma Repairs") && page(st).includes("My &lt;pump")); press("owp:gono"); assert.equal(page(st).includes("ohz_ask"), false); assert.equal(gone.length, 0); assert.ok(D.offer("ama", T.id, "goma", "Goma Repairs", AT).ok);
+  press("owp:goyes"); assert.deepEqual(gone, [{ to: "goma", text: "My <pump>", lang: "en" }]); assert.equal(T.step, "solved"); assert.ok(page(st).includes("ohz_sent Goma Repairs"));
+});

@@ -716,5 +716,19 @@
  "ohu_forget": "Delete what names a customer",
  "ohu_forget_rule": "Only when the customer asks for it. Their name, words and files go; your figures stay. This cannot be undone.",
  "ohu_e_open": "This customer has an open ticket. Solve it first.",
- "ohu_only_kinds": "Only for these kinds of question"
+ "ohu_only_kinds": "Only for these kinds of question",
+ "ohz_records": "Your own records",
+ "ohz_rule": "Machines, rooms or cars a question can be about. They hold no customer.",
+ "ohz_sort": "Kind of record",
+ "ohz_about": "What is it about?",
+ "ohz_same": "Other tickets about it",
+ "ohz_hand": "Hand to another business",
+ "ohz_hand_rule": "The customer is asked first. Only what they first asked goes there.",
+ "ohz_handle": "The handle of that business",
+ "ohz_wait": "Waiting for the customer's yes",
+ "ohz_ask": "{business} can help you with this. May we send them your question?",
+ "ohz_only": "Only these words go:",
+ "ohz_yes": "Yes, send it",
+ "ohz_sent": "Your question is now with {business}.",
+ "ohz_e_none": "No help desk has this handle."
 }
