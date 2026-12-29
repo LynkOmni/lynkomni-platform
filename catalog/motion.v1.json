@@ -215,6 +215,16 @@
   "week_s": 604800,
   "rule": "LynkOmni never invents a legal limit. The organisation writes its own rule with its source and someone else approves it; a country's rule counts only once it is confirmed, and then the stricter of the two applies to each limit. The hours come from the trips and what the driver adds; a gap counts as a break or a rest only by the rule's own length. Going over is shown to the driver first and is a fact, never an accusation, and nothing here stops a vehicle. A day the driver confirmed never changes: a correction is a new line with its reason. This is the organisation's own record, not a certified logbook; that comes only from a certified partner."
  },
+ "desk": {
+  "zones_most": 200,
+  "groups_most": 100,
+  "fault_letters": {"P": "engine", "C": "chassis", "B": "body", "U": "wiring"},
+  "engine_parts": {"1": "air_fuel", "2": "air_fuel", "3": "ignition", "4": "exhaust", "5": "speed_idle", "6": "computer", "7": "gearbox", "8": "gearbox", "9": "gearbox"},
+  "rules": {"kinds": ["speed", "idle", "hours", "zone_enter", "zone_leave", "zone_stay"], "try_days": 30, "most": 50},
+  "work": {"kinds": ["part", "hours", "other"], "lines_most": 100},
+  "cards_most": 2000,
+  "rule": "Visits, standing time and warnings are worked only from trips and positions that are not private. A warning names the vehicle, never judges the driver, is told once for each trip or visit, and a new rule is first tried on the last 30 days. A fault code says which part it is about, never how bad it is. A vehicle sold or put away keeps its history and is no longer given out or reminded of. A work order's cost goes into the vehicle's costs once, when it is finished. A fuel card file joins only when no row has a mistake, and each row joins once."
+ },
  "fleet": {
   "questions": [
    "cost_most",

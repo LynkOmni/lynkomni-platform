@@ -16,7 +16,7 @@ export type MoCostKind = (typeof MOT.costs.kinds)[number];
 export type MoEnergy = keyof typeof MOT.fuel.energies;
 export interface MoRes { ok: boolean; why?: string; id?: string }
 export interface MoPerson { id: string; role: string }
-export interface MoUnit { id: string; name: string; kind: LocKind; energy: MoEnergy; tank: number; reading_m: number; reading_t: number; by: string; size?: MoSize }
+export interface MoUnit { id: string; name: string; kind: LocKind; energy: MoEnergy; tank: number; reading_m: number; reading_t: number; by: string; size?: MoSize; /** Sold or put away from this day on; its history stays. */ away?: { day: string; why: string; by: string } }
 /** Outside measures with the load on: centimetres and kilograms, for places and roads with a limit. */
 export interface MoSize { h_cm?: number; w_cm?: number; l_cm?: number; kg?: number }
 export interface MoTrip extends LocTrip { id: string; unit: string; driver: string | null; purpose: MoPurpose | null; claimed: string | null; differs_m: number }
@@ -111,6 +111,7 @@ export class LiveMotion {
   give(unit: string, driver: string, by: string, reason = ""): MoRes & { blocks?: ReturnType<LiveMotion["blocks"]> } {
     if (!this.may(by, "manage")) return moNo("not_allowed");
     if (!this.unit(unit)) return moNo("no_unit");
+    if (this.unit(unit)!.away) return moNo("put_away");
     if (!this.people.some((p) => p.id === driver)) return moNo("no_person");
     if (this.driverAt(unit, this.now())) return moNo("already_given");
     const blocks = this.blocks(unit, driver);
@@ -216,7 +217,7 @@ export class LiveMotion {
   due(unit?: string): MoDue[] {
     const S = MOT.service, today = moDayNo(moDay(this.now()));
     const rank = { due: 0, soon: 1, ok: 2 };
-    return this.plans.filter((p) => !unit || p.unit === unit).map((p): MoDue => {
+    return this.plans.filter((p) => (!unit || p.unit === unit) && !this.unit(p.unit)?.away).map((p): MoDue => {
       const left_m = p.metres === null ? null : p.last_m + p.metres - this.odometer(p.unit);
       const left_s = p.engine_seconds === null ? null : p.last_s + p.engine_seconds - this.engineSeconds(p.unit);
       const left_days = p.days === null ? null : moDayNo(p.last_day) + p.days - today;
@@ -250,6 +251,7 @@ export class LiveMotion {
   remind(): { doc: string; of: string; kind: MoDocKind; left_days: number }[] {
     const today = moDayNo(moDay(this.now())), out: { doc: string; of: string; kind: MoDocKind; left_days: number }[] = [];
     for (const d of this.docs) {
+      if (this.unit(d.of)?.away) continue;
       if (this.docs.some((n) => n !== d && n.of === d.of && n.kind === d.kind && n.ends > d.ends)) continue;
       const left = moDayNo(d.ends) - today, reached = MOT.documents.remind_days.filter((r) => left <= r);
       if (left < 0 || !reached.length || reached.every((r) => d.told.includes(r))) continue;
@@ -290,13 +292,14 @@ export class LiveMotion {
 
   // ---- fuel, charging and costs
   /** A fill or a charge. An odd one is kept and marked Please check, with why; it is never refused and never an accusation. */
-  addFill(x: { unit: string; amount: number; cost: number; currency: string; full: boolean; by: string; ref?: string; place?: LocPlace; unit_place?: LocPlace }): MoRes & { check?: MoFill["check"]; per_100km?: number | null } {
+  addFill(x: { unit: string; amount: number; cost: number; currency: string; full: boolean; by: string; ref?: string; place?: LocPlace; unit_place?: LocPlace; /** When it was taken, for a file read in later; now when left out. */ t?: number }): MoRes & { check?: MoFill["check"]; per_100km?: number | null } {
     const u = this.unit(x.unit), F = MOT.fuel;
     if (!u) return moNo("no_unit");
     if (!this.may(x.by, "record")) return moNo("not_allowed");
     if (!wholeUp(x.amount) || x.amount === 0 || !wholeUp(x.cost)) return moNo("not_whole");
     if (!/^[A-Z]{3}$/.test(x.currency)) return moNo("currency");
-    const t = this.now(), odometer_m = this.odometer(x.unit), before = this.fills.filter((f) => f.unit === x.unit);
+    const t = x.t ?? this.now(); if (!wholeUp(t) || t > this.now()) return moNo("day");
+    const odometer_m = this.odometer(x.unit, t), before = this.fills.filter((f) => f.unit === x.unit && f.t <= t).sort((a, b) => a.t - b.t);
     const check: MoFill["check"] = [];
     if (u.tank && x.amount > u.tank) check.push("over_tank");
     if (x.place && x.unit_place && locDistanceM(x.place, x.unit_place) > F.far_m) check.push("far_from_unit");
