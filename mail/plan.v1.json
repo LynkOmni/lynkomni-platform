@@ -167,7 +167,7 @@
   {"id": "must_read_notice", "group": "What makes it one of a kind", "name": "Must-read notice", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "reply_all_guard", "group": "What makes it one of a kind", "name": "Reply-all guard", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "practice_scams", "group": "What makes it one of a kind", "name": "Practice scams", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
-  {"id": "paper_letters_in", "group": "What makes it one of a kind", "name": "Paper letters in", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "to_build"},
+  {"id": "paper_letters_in", "group": "What makes it one of a kind", "name": "Paper letters in", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "answers_that_learn", "group": "What makes it one of a kind", "name": "Answers that learn", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"}
  ]
 }

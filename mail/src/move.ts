@@ -3,17 +3,17 @@ import type { MailboxInfo } from "./company.js"; import { MailError } from "./co
 import type { Far, World } from "./post.js"; import type { Mailbox } from "./mailbox.js";
 import { NO_PROOF, toParcel } from "./parcel.js";
 import { plain } from "./address.js";
-import type { Marks } from "./bring.js";
+import type { Marks } from "./bring.js"; import type { OnPaper } from "./paper.js";
 import { OldBox, OldError, oldHosts, type Dial, type OldFolder } from "./old.js";
 import { lockWords, openWords, type OldHome } from "./moves.js";
 import type { Dns } from "./dns.js";
 
 const NOBODY = "nobody@unknown.invalid"; type Rooms = Pick<World, "company" | "keeper"> & { mailbox(company: string, id: string): Far<Mailbox> };
 /** The marker first, then the email, then the mailbox, as with every email: at each point in between, trying again puts it right. */
-export async function bringOne(w: Rooms, company: string, me: MailboxInfo, move: string, raw: Uint8Array, marks: Marks, mine: string[], now: number): Promise<"got" | "same" | "bad"> {
+export async function bringOne(w: Rooms, company: string, me: MailboxInfo, move: string, raw: Uint8Array, marks: Marks, mine: string[], now: number, paper?: OnPaper): Promise<"got" | "same" | "bad"> {
   let p; try { p = (await toParcel(raw, NOBODY, NO_PROOF, now)).parcel; } catch { return "bad"; } if ((p.from.address === NOBODY || !p.from.address.includes("@")) && !p.subject && !p.words.trim() && !p.files.length) return "bad";
   if (p.from.address === NOBODY) p.from = { ...p.from, address: "" }; const k = w.keeper(company, me.branch), key = k.key(p.family); await k.hold(key, me.id, now); await k.save(key, raw);
-  return w.mailbox(company, me.id).bring({ ...p, raw: key, bounce: "" }, { ...marks, mine: marks.place === "sent" || mine.includes(plain(p.from.address)), move, now });
+  return w.mailbox(company, me.id).bring({ ...p, raw: key, bounce: "" }, { ...marks, mine: marks.place === "sent" || mine.includes(plain(p.from.address)), move, now, ...(paper ? { paper } : {}) });
 }
 
 export interface OldSeen { id: string; host: string; parts: { n: number; way: string[]; use: string; count: number }[] }

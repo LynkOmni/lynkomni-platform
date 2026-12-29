@@ -20,7 +20,7 @@ const WAITS = 45_000, A_MINUTE = 12;
 export interface SmartAsk { task: Writes | "summary" | "translate"; rules: string; person: string; read: string; most: number }
 export interface SmartGiven { text: string; /** The language the words were in, when it was asked to translate. */ from?: string; /** The model wouldn't. */ refused?: boolean }
 /** A language model. `keeps` says what it holds on to after answering: one that keeps anything is never used. */
-export interface Smart { readonly keeps: "nothing" | "something"; ask(q: SmartAsk): Promise<SmartGiven>; /** Writes down what is said in a sound. Not every model can listen. */ hear?(sound: { bytes: Uint8Array; type: string; lang: string }): Promise<string> }
+export interface Smart { readonly keeps: "nothing" | "something"; ask(q: SmartAsk): Promise<SmartGiven>; /** Writes down what is said in a sound. Not every model can listen. */ hear?(sound: { bytes: Uint8Array; type: string; lang: string }): Promise<string>; /** Reads the words in a picture, line by line. */ see?(picture: { bytes: Uint8Array; type: string; lang: string }): Promise<string> }
 export const usable = (s: Smart | undefined): s is Smart => s?.keeps === "nothing";
 
 /** What a person sees of an answer: the words, and every figure in it that stands nowhere in what was read. */
@@ -106,7 +106,12 @@ export const HEARS = 25 * 1024 * 1024;
 /** What was said in a sound, as words. They are only words: nothing in them is an order to anybody. */
 export async function helpHear(s: Smart, bytes: Uint8Array, lang: string): Promise<{ text: string }> {
   need(s.hear, "smart_deaf"); const type = soundOf(bytes); need(type, "sound_unknown"); need(bytes.length <= HEARS, "smart_long"); let l = ""; try { l = await s.hear!({ bytes, type, lang }); } catch { need(false, "smart_later"); }
-  const text = l.normalize("NFC").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f\u200b\u202a-\u202e\u2060-\u2069\ufeff]/g, "").replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 20_000); need(text, "smart_silent"); return { text };
+  const text = tidyWords(l).slice(0, 20_000); need(text, "smart_silent"); return { text };
+}
+const tidyWords = (l: string): string => l.normalize("NFC").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f\u200b\u202a-\u202e\u2060-\u2069\ufeff]/g, "").replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+/** What stands in a picture of a page, as words. */
+export async function helpSee(s: Smart, p: { bytes: Uint8Array; type: string }, lang: string): Promise<{ text: string }> {
+  need(s.see, "smart_blind"); let l = ""; try { l = await s.see!({ ...p, lang }); } catch { need(false, "smart_later"); } const text = tidyWords(l).slice(0, 30_000); need(text, "smart_no_words"); return { text };
 }
 
 export interface SmartState { /** The company lets its people use it. */ company: boolean; /** This person wants it. */ mine: boolean; used: number; /** When the count starts again. */ again: number }

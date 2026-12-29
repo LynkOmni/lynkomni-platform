@@ -8,7 +8,7 @@ import { plainOf } from "./net.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { LANGS } from "../src/smart.js";
 import type { Word } from "./words.js";
-interface State { voice?: boolean; hears?: boolean; talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
+interface State { paper?: boolean; sees?: boolean; voice?: boolean; hears?: boolean; talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
 interface Short { points: string[]; check: string[]; cut: boolean; count: number }
 interface Words { subject: string; text: string; from: string; check: string[] }
 export interface AssistHost { t: (w: Word, x?: Record<string, string | number>) => string; i: (n: string) => string; ask: Ask | undefined; door: Door; real(box: string): string; pop(html: string | null, from?: HTMLElement | null): void; toast(text: string, undo?: () => void): void; trouble(a: Answer): void; root(): HTMLElement; /** Whether real answers come; in the preview they are prepared ones, and it says so. */ live: boolean; reading(): void; prefs(): void
@@ -29,6 +29,7 @@ export class Assist {
   private name(lang: string): string { try { const n = new Intl.DisplayNames([this.ui(), "en"], { type: "language" }).of(lang) ?? lang; return n; } catch { return lang; } }
   /** Asks once what is there; a screen that is open already shows it then. */
   async look(again = false): Promise<void> { if (!this.h.ask || this.asked && !again) return; this.asked = true; const a = await this.h.ask("smart"); if (a.error) { this.asked = false; return; } const was = this.on; this.st = a.v as State; if (this.on !== was) this.h.reading(); }
+  /** Letters on paper are in the plan; a model may read a picture. */ paper(): { on: boolean; sees: boolean } { return { on: this.st?.paper === true, sees: this.on && this.st?.sees === true }; }
   /** Voice messages are in the plan; a model may write down what is said. */ voice(): { voice: boolean; hears: boolean } { return { voice: this.st?.voice === true, hears: this.on && this.st?.hears === true }; }
   get on(): boolean { return !!this.st && this.st.ready && this.st.company && this.st.mine; }
   private sample(): string { return this.h.live ? "" : ` ${this.h.t("ht_sample")}`; }

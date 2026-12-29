@@ -19,14 +19,14 @@ import type { Second, Session, SignIn, StepAction, Told, Where } from "./signin.
 import { PIECE, type BigFile, type Shares } from "./share.js";
 import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
-import { asciiDomain, domainOf, isAddress, plain } from "./address.js";
+import { asciiDomain, domainOf, isAddress, NOWHERE, plain } from "./address.js";
 import { clean, escapeText } from "./clean.js";
-import { fileOf, htmlWords, readMail } from "./mime.js"; import { codeIn } from "./code.js"; import { freshWords } from "./promise.js"; import { helpHear, helpShort, helpSpeak, helpWords, helpWrite, LANGS, TONES, usable, WRITES, type Smart } from "./smart.js";
+import { fileOf, htmlWords, readMail } from "./mime.js"; import { codeIn } from "./code.js"; import { freshWords } from "./promise.js"; import { helpHear, helpSee, helpShort, helpSpeak, helpWords, helpWrite, LANGS, TONES, usable, WRITES, type Smart } from "./smart.js";
 import { newcomers } from "./many.js";
 import { seeInto } from "./see.js";
 import type { PushTo } from "./push.js";
 import { cardsIn } from "./card.js"; import { MOST_EVENTS, readIcs, writeIcs, type Method } from "./ics.js"; import { inviteIn } from "./post.js"; import type { CalHow } from "./mailbox.js"; import type { TaskIn } from "./todo.js"; import type { Clock } from "./rota.js"; import type { Plan, Scope, Show } from "./diary.js"; import type { CalMay } from "./company.js";
-import { readPicture, PHOTO_MOST } from "./picture.js";
+import { readPicture, PHOTO_MOST, type Picture } from "./picture.js"; import { letterSays, PAGE_MOST, PAGES, paperMail } from "./paper.js";
 import { addressesIn, whyOf, type Letter, type LetterRow, type SendLimits } from "./letter.js"; import { lockShown, lockWish } from "./lock.js";
 import type { Condition, Doing } from "./rules.js";
 import type { Dns } from "./dns.js"; import { dmarcLine, lookAt, type Home } from "./domain.js"; import { liveOf, nextStep } from "./shield.js"; import { TRUST_DAYS } from "./trust.js";
@@ -146,7 +146,7 @@ export const CALLS: Record<string, Call> = {
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
 
   // ---- smart help: a model reads and writes, a person decides
-  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), voice: has("voice_email", k.tier), hears: usable(k.w.smart) && !!k.w.smart.hear, talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
+  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), voice: has("voice_email", k.tier), hears: usable(k.w.smart) && !!k.w.smart.hear, paper: has("paper_letters_in", k.tier), sees: usable(k.w.smart) && !!k.w.smart.see, talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
   "smart.set": { fn: "off_switch", may: "me", run: (k, a) => k.co.setSmart(k.who.person, a.b("on")) },
   "smart.write": { fn: "write_and_reply", may: "answer", run: async (k, a) => {
     const how = a.one("how", WRITES), id = a.so("id"), l = how === "reply" ? await talkOf(k, (await message(k, id)).thread, id) : [];
@@ -159,6 +159,12 @@ export const CALLS: Record<string, Call> = {
   "smart.words": { fn: "translate", may: "read", run: async (k, a) => {
     const m = await message(k, a.s("id")), to = a.one("to", LANGS), what = `words/${to}`, st = await k.co.smartState(k.who.person, k.now); need(m.place !== "held", "smart_unsafe"); if (st.company && st.mine) { const had = await k.box.aid(m.id, what); if (had) return had; }
     const mail = readMail(await rawOf(k, m)), v = await smartly(k, (s) => helpWords(s, { subject: m.subject, words: mail.text.trim() ? mail.text : htmlWords(mail.html) }, to)); await k.box.keepAid(m.id, what, null, v, k.now); return v;
+  } },
+  "paper.read": { fn: "paper_letters_in", may: "answer", run: async (k, a) => { const b = await k.keep.readFile(a.s("key", 300)); need(b, "file_unknown"); need(b!.length <= PAGE_MOST, "smart_long"); const p = readPicture(b!, PAGE_MOST), v = await smartly(k, (s) => helpSee(s, { bytes: p.bytes, type: p.type }, a.so("lang", 20))); return { ...v, ...letterSays(v.text) }; } },
+  "paper.add": { fn: "paper_letters_in", may: "answer", run: async (k, a) => {
+    const keys = a.l("pages", PAGES + 1); need(keys.length <= PAGES, "paper_pages", String(PAGES)); const day = a.s("day", 10), date = /^\d{4}-\d\d-\d\d$/.test(day) ? Date.parse(`${day}T12:00:00Z`) : NaN; need(Number.isFinite(date) && date <= k.now + 36 * 3_600_000 && date > -2_208_988_800_000, "paper_day"); const pages: Picture[] = []; for (const x of keys) { const b = await k.keep.readFile(x); need(b, "file_unknown"); pages.push(readPicture(b!, PAGE_MOST)); }
+    const say = a.o<{ page?: string; words?: string }>("say"), id = randomName(12), me = await k.co.person(k.who.person), raw = await paperMail({ pages, from: a.s("from", 200), subject: a.s("subject", 600), date: Math.min(date, k.now), words: a.so("words", 100_000), mid: `paper.${id}@${NOWHERE}`, to: { name: k.info.name, address: k.info.address }, say: { page: String(say.page ?? "{n}"), words: String(say.words ?? "") } });
+    need(await bringOne(k.w, k.who.company, k.info, "", raw, { place: "inbox", read: true, star: false, labels: a.has("label") && a.s("label", 200) ? [a.s("label", 200)] : [] }, [], k.now, { by: me?.name ?? "", at: k.now }) === "got", "asked_wrong", "pages"); const m = await k.box.byMid(`paper.${id}@${NOWHERE}`); return { id: m?.id ?? "", thread: m?.thread ?? 0 };
   } },
   "voice.words": { fn: "voice_email", may: "read", run: async (k, a) => {
     const lang = a.so("lang", 20); if (a.has("key")) { const b = await k.keep.readFile(a.s("key", 300)); need(b, "file_unknown"); return smartly(k, (s) => helpHear(s, b!, lang)); }

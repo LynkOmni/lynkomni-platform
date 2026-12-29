@@ -66,3 +66,5 @@ export function readPeople(line: string): { people: Person[]; total: number } {
   return { people, total };
 }
 export const show = (p: Person): string => p.name ? `${p.name} <${p.address}>` : p.address;
+/** Where letters on paper come from: a place that can never get an email. */
+export const NOWHERE = "paper.invalid", onPaper = (address: string): boolean => plain(address).endsWith(`@${NOWHERE}`);
