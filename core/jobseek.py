@@ -14,11 +14,11 @@ FAR = math.inf
 
 class Seek:
     """H: core.jobs.Jobs. told(person, what, about) hands a line to the person's own way of hearing."""
-    KEPT = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "rated", "keys")
+    KEPT = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "refs", "rated", "keys")
 
     def __init__(s, H, told=lambda *a: None):
         s.H, s.told = H, told
-        s.profiles, s.saved, s.hidden, s.alerts, s.lines, s.shares, s.notes, s.rated, s.keys = [], [], [], [], [], [], [], [], {}
+        s.profiles, s.saved, s.hidden, s.alerts, s.lines, s.shares, s.notes, s.refs, s.rated, s.keys = [], [], [], [], [], [], [], [], [], {}
 
     # ---- the profile
     def keep(s, p):
@@ -30,6 +30,7 @@ class Seek:
         if contact(p["note"]): return no("contact")
         past = past_bad(p.get("past") or [])
         if past: return no(past)
+        if any(l not in p["langs"] or v not in SEEK["levels"] for l, v in (p.get("speak") or {}).items()): return no("language")
         s.profiles = [x for x in s.profiles if x["person"] != p["person"]] + [copy.deepcopy(p)]; return yes()
 
     def profile(s, person): return next((p for p in s.profiles if p["person"] == person), None)
@@ -38,12 +39,44 @@ class Seek:
         """Everything about the person goes. Running applications are taken back first."""
         for a in s.H.apps:
             if a["person"] == person and not a["end"] and a["stage"] != "hired": s.H.withdraw(person, a["id"])
-        for k in ("profiles", "saved", "hidden", "alerts", "shares", "notes", "lines"): setattr(s, k, [x for x in getattr(s, k) if x["person"] != person])
+        for k in ("profiles", "saved", "hidden", "alerts", "shares", "notes", "lines", "refs"): setattr(s, k, [x for x in getattr(s, k) if x["person"] != person])
+        s.refs = [x for x in s.refs if x["to"] != person]
 
     def gives(s, person):
         """What goes with an application: the saved profile, with the skills that somebody proved."""
-        p = s.profile(person)
-        return p and {"name": p["name"], **({"school": p["school"]} if p["school"] else {}), "skills": list(p["skills"]), "proved": s._proved(person), "langs": list(p["langs"]), "note": p["note"], **({"past": copy.deepcopy(p["past"])} if p.get("past") else {})}
+        p = s.profile(person); refs = [{k: x[k] for k in ("name", "how", "words")} for x in s.refs if x["person"] == person and x["state"] == "yes"]
+        return p and {"name": p["name"], **({"school": p["school"]} if p["school"] else {}), "skills": list(p["skills"]), "proved": s._proved(person), "langs": list(p["langs"]), "note": p["note"], **({"past": copy.deepcopy(p["past"])} if p.get("past") else {}), **({"speak": dict(p["speak"])} if p.get("speak") else {}), **({"refs": refs} if refs else {})}
+
+    # ---- references: only with the yes and the own words of the person named
+    def ask_ref(s, person, to, name, how):
+        """to: the account of the person named; name: as that account shows itself."""
+        if not s.profile(person): return no("no_profile")
+        if to == person or not to: return no("own_work")
+        if not how.strip() or not name.strip(): return no("words")
+        if contact(how) is not None: return no("contact")
+        mine = [x for x in s.refs if x["person"] == person and x["state"] in ("asked", "yes")]
+        if any(x["to"] == to for x in mine): return no("twice")
+        if len(mine) >= SEEK["refs_most"]: return no("too_many")
+        i = s.H.next("r"); s.refs = [x for x in s.refs if not (x["person"] == person and x["to"] == to)] + [{"id": i, "person": person, "to": to, "name": name.strip(), "how": how.strip(), "state": "asked", "words": "", "day": s.H.today()}]
+        s.told(to, "reference", i); return yes(id=i)
+
+    def say_ref(s, to, i, ok, words=""):
+        """The person named says yes in their own words, or no."""
+        x = next((y for y in s.refs if y["id"] == i and y["to"] == to), None)
+        if not x: return no("not_yours")
+        if x["state"] != "asked": return no("ended")
+        if ok and not words.strip(): return no("words")
+        if len(words) > APPLY["letter_most"]: return no("long")
+        if contact(words) is not None: return no("contact")
+        x.update(state="yes" if ok else "no", words=words.strip() if ok else "", day=s.H.today()); return yes(id=i)
+
+    def end_ref(s, who, i):
+        """Either side ends it: it goes with no later application."""
+        x = next((y for y in s.refs if y["id"] == i and who in (y["to"], y["person"])), None)
+        if not x: return no("not_yours")
+        if x["person"] == who: s.refs = [y for y in s.refs if y is not x]
+        else: x.update(state="back", words="")
+        return yes()
 
     def _proved(s, person):
         wrong = {l["fixes"] for l in s.lines if l["fixes"]}
@@ -70,7 +103,7 @@ class Seek:
         the one most of the jobs found have); the others follow, newest first."""
         g, t, out = look.get, s.H.today(), []; words = key(g("words") or "").split(" ")
         for j in s.H.jobs:
-            if not s.open(j, person) or s._away(j, person) or (g("checked") and not s.H.org(j["org"])["checked"]) or (g("org") and j["org"] != g("org")): continue
+            if not s.open(j, person) or s._away(j, person) or (g("checked") and not s.H.org(j["org"])["checked"]) or (g("org") and j["org"] != g("org")) or (g("easy") and j["must"]): continue
             if (g("where") and j["where"] not in g("where")) or (g("fresh") and days(j["opened"], t) >= g("fresh")): continue
             text, far = key(" ".join([j["title"], j["words"], j["town"], s.H.org(j["org"])["name"], *j["must"], *j["nice"]])), s._far(j, g("near"))
             if any(w and w not in text for w in words) or (g("country") and j["country"] != g("country") and not (g("remote") and j["where"] == "remote")) or (g("kinds") and j["kind"] not in g("kinds")) or (g("remote") and j["where"] != "remote"): continue

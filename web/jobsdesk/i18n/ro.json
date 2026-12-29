@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "Angajări",
   "jd_tab_jobs": "Locuri de muncă",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "Oferta rămâne așa cum este. Persoana a fost anunțată.",
   "jd_do_times": "{who} cere alte ore",
   "jd_do_ask": "{who} cere schimbarea ofertei",
-  "jd_cv": "Fișierul CV"
+  "jd_cv": "Fișierul CV",
+  "jd_refs": "Referințe"
  }
 }

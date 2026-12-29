@@ -29,7 +29,7 @@ def walk(seed, steps):
     for o in ("una", "duo", "solo"): do("H.add_org", {"id": o, "name": o.title(), "country": "RW"}); do("H.set_checked", o, o != "solo", [])
     def look():
         p = spot(); x = {"words": r.choice(["", "bak", "BÄCK", "una bread"]), "kinds": r.choice([[], ["full_time"]]), "remote": r.random() < .2}
-        for k, v in (("country", "RW"), ("by", "2027-02-01"), ("hours", 30), ("pay", {"least": 4000, "currency": "USD", "per": "month"}), ("permit", True), ("access", ["ramp"]), ("today", True), ("where", ["on_site", "hybrid"]), ("fresh", 7), ("checked", True), ("org", "una")):
+        for k, v in (("country", "RW"), ("by", "2027-02-01"), ("hours", 30), ("pay", {"least": 4000, "currency": "USD", "per": "month"}), ("permit", True), ("access", ["ramp"]), ("today", True), ("where", ["on_site", "hybrid"]), ("fresh", 7), ("checked", True), ("org", "una"), ("easy", True)):
             if r.random() < .1: x[k] = v
         if r.random() < .4: x["sort"] = r.choice(["best", "near", "new", "pay"])
         if p: x["near"] = p; x["within"] = r.choice([5_000, 12_000])
@@ -40,7 +40,7 @@ def walk(seed, steps):
             start = r.choice([None, "2027-01-20", "2026-12-29"]); x = do("H.write", f"{org}-recruiter" if org != "solo" else "solo", org, draft(r, free=True, spot=spot(), start=start, hours=r.choice([20, 40, None]), permit=r.random() < .5, access=r.choice([[], ["ramp"]]), featuredTo=r.choice([None, None, "2027-01-15"]), langs=r.choice([[], ["en"], ["fr"]])))
             if x["ok"]: do("H.open", f"{org}-owner" if org != "solo" else "solo", x["id"])
         elif k < .22:
-            do("keep", {"person": who, "name": r.choice(["Ama", "Bo", " "]) if r.random() < .3 else "Ama", "school": r.choice(["", "Town"]), "skills": r.sample(SKILLS, r.randint(0, 3)), "langs": r.choice([["en"], ["en", "fr"]]), "note": r.choice(["Hello", r.choice(CONTACT)]), **({"past": [{"kind": r.choice(["work", "school"]), "what": "Baker", "where": "Town", "from": "2020-01-01", "to": r.choice([None, "2022-01-01", "2019-01-01"]), "words": ""}]} if r.random() < .3 else {}), "country": r.choice(["RW", "KE", "rw"]), "spot": spot(), "far": r.choice([None, 9_000]),
+            do("keep", {"person": who, "name": r.choice(["Ama", "Bo", " "]) if r.random() < .3 else "Ama", "school": r.choice(["", "Town"]), "skills": r.sample(SKILLS, r.randint(0, 3)), "langs": r.choice([["en"], ["en", "fr"]]), "note": r.choice(["Hello", r.choice(CONTACT)]), **({"past": [{"kind": r.choice(["work", "school"]), "what": "Baker", "where": "Town", "from": "2020-01-01", "to": r.choice([None, "2022-01-01", "2019-01-01"]), "words": ""}]} if r.random() < .3 else {}), **({"speak": {r.choice(["en", "fr"]): r.choice(["good", "first", "best"])}} if r.random() < .3 else {}), "country": r.choice(["RW", "KE", "rw"]), "spot": spot(), "far": r.choice([None, 9_000]),
                         "kinds": r.choice([[], ["full_time", "part_time"]]), "remote": r.random() < .5, "pay": r.choice([None, {"least": 3000, "currency": "USD", "per": "month"}]), "from": r.choice([None, "2027-01-10", "soon"]), "hours": r.choice([None, 30]), "permits": ["RW"], "access": r.choice([[], ["ramp"]]), "open": r.choice(J.JOBS["seeker"]["open_to"]), "hide": r.choice([[], ["una"]]), "worksAt": r.choice([None, "una"])})
         elif k < .3: do("find", look(), r.choice([None, who]))
         elif k < .38: do("fit", who, r.choice(H.jobs)["id"] if H.jobs else "zz"); do("for_me", who)
@@ -49,7 +49,10 @@ def walk(seed, steps):
         elif k < .49: do("alert", who, look(), r.choice(["day", "day", "week", "hour"]))
         elif k < .495 and S.alerts: a = r.choice(S.alerts); do("often", r.choice([a["person"], who]), a["id"], r.choice(["day", "week"]))
         elif k < .5 and S.alerts: a = r.choice(S.alerts); do("stop", r.choice([a["person"], who]), a["id"])
-        elif k < .55: do("ring")
+        elif k < .53: do("ring")
+        elif k < .55:
+            to = r.choice(people); x = do("ask_ref", who, to, r.choice(["Bo L.", ""]) if r.random() < .2 else "Bo L.", r.choice(["My first manager", "Call 0788 123 456"]))
+            if x["ok"]: do("say_ref", r.choice([to, who]), x["id"], r.random() < .8, r.choice(["Always on time.", ""])); do("say_ref", to, x["id"], True, "Always on time."); do("gives", who); do("end_ref", r.choice([to, who, "zz"]), x["id"]) if r.random() < .3 else None
         elif k < .6: do("people", boss, org, {"skills": r.sample(SKILLS, r.randint(0, 1)), **({"country": "RW"} if r.random() < .3 else {})})
         elif k < .68: do("write", boss, org, r.choice(list(S.keys.values()) or ["zz"]), r.choice(["Come and bake with us", "Come and bake with us", " ", "Call 0788 123 456"]))
         elif k < .73 and S.notes: n = r.choice(S.notes); do("say", r.choice([n["person"], who]), n["id"], r.random() < .6); do("answered", boss, org)

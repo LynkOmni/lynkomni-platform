@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "নিয়োগ",
   "jd_tab_jobs": "চাকরি",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "প্রস্তাব যেমন আছে তেমনই থাকছে। ব্যক্তিকে জানানো হয়েছে।",
   "jd_do_times": "{who} অন্য সময় চাইছেন",
   "jd_do_ask": "{who} প্রস্তাবে বদল চাইছেন",
-  "jd_cv": "সিভি ফাইল"
+  "jd_cv": "সিভি ফাইল",
+  "jd_refs": "সুপারিশ"
  }
 }

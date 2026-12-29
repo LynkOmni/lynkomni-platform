@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "ቅጥር",
   "jd_tab_jobs": "ሥራዎች",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "ግብዣው እንዳለ ይቆያል። ለሰውየው ተነግሯል።",
   "jd_do_times": "{who} ሌላ ሰዓት ይጠይቃል",
   "jd_do_ask": "{who} ግብዣው እንዲቀየር ይጠይቃል",
-  "jd_cv": "የሲቪ ፋይል"
+  "jd_cv": "የሲቪ ፋይል",
+  "jd_refs": "ምስክሮች"
  }
 }

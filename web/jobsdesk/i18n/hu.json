@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "Felvétel",
   "jd_tab_jobs": "Állások",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "Az ajánlat változatlan marad. A jelentkezőt értesítettük.",
   "jd_do_times": "{who} más időpontokat kér",
   "jd_do_ask": "{who} az ajánlat módosítását kéri",
-  "jd_cv": "Önéletrajz fájl"
+  "jd_cv": "Önéletrajz fájl",
+  "jd_refs": "Ajánlások"
  }
 }

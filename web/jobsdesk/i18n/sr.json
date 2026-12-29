@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "Запошљавање",
   "jd_tab_jobs": "Послови",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "Понуда остаје каква јесте. Особа је обавештена.",
   "jd_do_times": "{who} тражи друге термине",
   "jd_do_ask": "{who} тражи измену понуде",
-  "jd_cv": "Фајл биографије"
+  "jd_cv": "Фајл биографије",
+  "jd_refs": "Препоруке"
  }
 }

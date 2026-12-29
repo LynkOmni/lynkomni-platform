@@ -6618,8 +6618,8 @@
      "id": "going_further",
      "leader": "Groups of jobs, following a business, courses, interview practice, skill tests",
      "lynkomni": "No count of views and no pressure; courses and tests come from LynkAcademy",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "ts/src/jobsmore.ts (ts/test/jobsme.test.ts)"
     },
     {
      "id": "freelance_more",

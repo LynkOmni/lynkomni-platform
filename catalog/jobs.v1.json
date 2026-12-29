@@ -133,7 +133,7 @@
   "letter_most": 1500,
   "ask_most": 300,
   "past_most": 20,
-  "past_kinds": ["work", "school"],
+  "past_kinds": ["work", "school", "licence"],
   "cv": {"types": ["pdf", "docx", "odt", "jpg", "jpeg", "png"], "mb": 10, "starts": {"pdf": "25504446", "docx": "504b0304", "odt": "504b0304", "jpg": "ffd8ff", "jpeg": "ffd8ff", "png": "89504e47"}},
   "rate_from": 10,
   "blind_hides": [
@@ -191,6 +191,10 @@
    25,
    50
   ],
+  "groups": {"easy": {"easy": true}, "home": {"where": ["remote"]}, "near": {"within": 5000}, "part": {"kinds": ["part_time"]}, "permit": {"permit": true}, "today": {"today": true}},
+  "levels": ["basic", "good", "very_good", "first"],
+  "refs_most": 5,
+  "learn_most": 3,
   "fresh_days": [
    2,
    7,

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "Ukuqasha",
   "jd_tab_jobs": "Imisebenzi",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "Isiphakamiso sihlala sinjalo. Umuntu utsheliwe.",
   "jd_do_times": "U-{who} ucela ezinye izikhathi",
   "jd_do_ask": "U-{who} ucela ukushintsha isiphakamiso",
-  "jd_cv": "Ifayela le-CV"
+  "jd_cv": "Ifayela le-CV",
+  "jd_refs": "Ofakazi"
  }
 }

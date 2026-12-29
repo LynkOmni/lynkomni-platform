@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "招聘",
   "jd_tab_jobs": "职位",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "录用条件保持不变，已通知本人。",
   "jd_do_times": "{who} 要求其他时间",
   "jd_do_ask": "{who} 要求更改录用条件",
-  "jd_cv": "简历文件"
+  "jd_cv": "简历文件",
+  "jd_refs": "推荐人"
  }
 }

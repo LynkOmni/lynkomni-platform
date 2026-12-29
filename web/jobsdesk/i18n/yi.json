@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "אָנשטעלונג",
   "jd_tab_jobs": "שטעלעס",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "דער אָנבאָט בלײַבט ווי ער איז. מען האָט דעם מענטשן געמאָלדן.",
   "jd_do_times": "{who} בעט אַנדערע צײַטן",
   "jd_do_ask": "{who} בעט צו ענדערן דעם אָנבאָט",
-  "jd_cv": "CV־טעקע"
+  "jd_cv": "CV־טעקע",
+  "jd_refs": "רעקאָמענדאַציעס"
  }
 }

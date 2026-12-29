@@ -398,5 +398,6 @@
  "jd_kept_offer": "The offer stays as it is. The person was told.",
  "jd_do_times": "{who} asks for other times",
  "jd_do_ask": "{who} asks to change the offer",
- "jd_cv": "CV file"
+ "jd_cv": "CV file",
+ "jd_refs": "References"
 }

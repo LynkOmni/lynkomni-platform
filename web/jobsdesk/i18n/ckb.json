@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "دامەزراندن",
   "jd_tab_jobs": "کارەکان",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "پێشنیارەکە وەک خۆی دەمێنێتەوە. کەسەکە ئاگادار کرایەوە.",
   "jd_do_times": "{who} داوای کاتی تر دەکات",
   "jd_do_ask": "{who} داوای گۆڕینی پێشنیارەکە دەکات",
-  "jd_cv": "فایلی سیڤی"
+  "jd_cv": "فایلی سیڤی",
+  "jd_refs": "ڕاسپاردەکان"
  }
 }

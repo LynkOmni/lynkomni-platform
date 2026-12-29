@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "Llamkaqkunata chaskiy",
   "jd_tab_jobs": "Llamk'aykuna",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "Munachiyqa kaqllam qhipan. Runaman willasqañam.",
   "jd_do_times": "{who} huk horakunata mañan",
   "jd_do_ask": "{who} munachiyta hukmanyachinapaq mañan",
-  "jd_cv": "CV archivo"
+  "jd_cv": "CV archivo",
+  "jd_refs": "Riqsichiqkuna"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "بھرتی",
   "jd_tab_jobs": "نوکریاں",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "پیشکش ویسی ہی رہتی ہے۔ اس شخص کو بتا دیا گیا۔",
   "jd_do_times": "{who} کی طرف سے دوسرے اوقات کی درخواست",
   "jd_do_ask": "{who} کی طرف سے پیشکش میں تبدیلی کی درخواست",
-  "jd_cv": "سی وی فائل"
+  "jd_cv": "سی وی فائل",
+  "jd_refs": "حوالے"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "ګومارنه",
   "jd_tab_jobs": "دندې",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "وړاندیز همداسې پاتې کېږي. کس ته خبر ورکړل شو.",
   "jd_do_times": "{who} نور وختونه غواړي",
   "jd_do_ask": "{who} د وړاندیز بدلون غواړي",
-  "jd_cv": "د سي وي فایل"
+  "jd_cv": "د سي وي فایل",
+  "jd_refs": "سپارښتنې"
  }
 }

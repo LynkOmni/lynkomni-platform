@@ -249,7 +249,7 @@ class Jobs:
         return yes(id=x)
 
     def view(s, by, i):
-        """What the employer sees. With blind hiring the name, the picture, the school and a CV file wait; the person's id is never given."""
+        """What the employer sees. With blind hiring the name, the picture, the school, a CV file and references wait; the person's id is never given."""
         a = s.app(i); j = a and s.job(a["job"])
         if not a or not s.may(by, j["org"], JOBS["roles"]): return None
         if s._of(s.staff, by)["role"] == "interviewer" and not any(m["app"] == i and not m["off"] and by in m["panel"] for m in s.meets): return None
@@ -257,7 +257,7 @@ class Jobs:
         for l in r["log"]:
             if l["by"] == person: l["by"] = ""
         if not a["shown"]:
-            for k in ("name", "photo", "school", "file"): r["gave"].pop(k, None)
+            for k in ("name", "photo", "school", "file", "refs"): r["gave"].pop(k, None)
             for x in r["gave"].get("past") or []:
                 if x["kind"] == "school": x["where"] = ""
         r["before"] = sum(x["person"] == person and x["id"] != i and not x["gone"] and x["day"] <= a["day"] and s.job(x["job"])["org"] == j["org"] for x in s.apps)

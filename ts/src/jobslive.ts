@@ -29,7 +29,8 @@ export interface JbJob extends JbDraft { id: string; org: string; by: string; ok
 export interface JbPast { kind: (typeof JR.apply.past_kinds)[number]; what: string; where: string; from: string; to: string | null; words: string }
 /** A CV file: its bytes are kept and looked at by LynkFiles, here only what it is called. */
 export interface JbFile { name: string; size: number; ref: string }
-export interface JbShares { name: string; photo?: boolean; school?: string; skills: string[]; proved: string[]; langs: string[]; note: string; /** For this job only. */ letter?: string; file?: JbFile; past?: JbPast[] }
+export type JbLevel = (typeof JR.seeker.levels)[number];
+export interface JbShares { name: string; photo?: boolean; school?: string; skills: string[]; proved: string[]; langs: string[]; note: string; /** For this job only. */ letter?: string; file?: JbFile; past?: JbPast[]; /** How well each language is spoken, where the person said it. */ speak?: Record<string, JbLevel>; /** What people the person named wrote about them, with their yes. */ refs?: { name: string; how: string; words: string }[] }
 export interface JbLog { at: string; by: string; stage: JbStage | JbEnd; reason?: JbReason; words?: string }
 export interface JbApp {
   id: string; job: string; person: string; day: string; way: (typeof JR.apply.ways)[number]; agency: string | null; gave: JbShares; answers: Record<string, string>; stage: JbStage; end: JbEnd | null; reason: JbReason | null; words: string;
@@ -154,10 +155,10 @@ export class LiveJobs {
     this.apps.push({ id: x, job: id, person, day: t, way: d.way ?? "web", agency: d.agency ?? null, gave: structuredClone(gave), answers: Object.fromEntries(j.asks.map((q) => [q.id, answers[q.id]!.trim()])), stage: "sent", end: null, reason: null, words: "", log: [{ at: t, by: person, stage: "sent" }], due: jbAdd(t, o.answerDays), answered: null, second: null, pool: null, gone: false, shown: !j.blind });
     return { ok: true, id: x };
   }
-  /** What the employer sees. With blind hiring the name, the picture, the school and a CV file wait for a named person's shortlist; the person's id is never given. */
+  /** What the employer sees. With blind hiring the name, the picture, the school, a CV file and references wait for a named person's shortlist; the person's id is never given. */
   view(by: string, id: string): (Omit<JbApp, "person" | "gave"> & { gave: Partial<JbShares>; before: number }) | null {
     const a = this.app(id), j = a && this.job(a.job); if (!a || !j || !this.may(by, j.org, JR.roles)) return null; if (this.staff.find((s) => s.id === by)!.role === "interviewer" && !this.meets.some((m) => m.app === id && !m.off && m.panel.includes(by))) return null;
-    const { person, gave, ...rest } = structuredClone(a), g: Partial<JbShares> = gave; for (const l of rest.log) if (l.by === person) l.by = ""; if (!a.shown) { delete g.name; delete g.photo; delete g.school; delete g.file; for (const x of g.past ?? []) if (x.kind === "school") x.where = ""; }
+    const { person, gave, ...rest } = structuredClone(a), g: Partial<JbShares> = gave; for (const l of rest.log) if (l.by === person) l.by = ""; if (!a.shown) { delete g.name; delete g.photo; delete g.school; delete g.file; delete g.refs; for (const x of g.past ?? []) if (x.kind === "school") x.where = ""; }
     return { ...rest, gave: g, before: this.apps.filter((x) => x.person === person && x.id !== id && !x.gone && x.day <= a.day && this.job(x.job)?.org === j.org).length };
   }
   /** Which must-haves and which asked answers do not fit, for the person who decides. It never moves anybody. */

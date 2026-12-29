@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "Rekrytering",
   "jd_tab_jobs": "Jobb",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "Erbjudandet står kvar. Personen har fått veta det.",
   "jd_do_times": "{who} ber om andra tider",
   "jd_do_ask": "{who} ber om att ändra erbjudandet",
-  "jd_cv": "Cv-fil"
+  "jd_cv": "Cv-fil",
+  "jd_refs": "Referenser"
  }
 }

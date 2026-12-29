@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "9fd91f9e67734a61e95936e47467c49974da65f3c0dea841516ee91b4e25e9ed",
+ "source_sha256": "2a3a701fba0d5bd2285625083b39fecb19eb52a892436b357bf2039afd6da92b",
  "texts": {
   "jd_title": "การจ้างงาน",
   "jd_tab_jobs": "งาน",
@@ -405,6 +405,7 @@
   "jd_kept_offer": "ข้อเสนอคงเดิม แจ้งบุคคลนั้นแล้ว",
   "jd_do_times": "{who} ขอเวลาอื่น",
   "jd_do_ask": "{who} ขอเปลี่ยนข้อเสนอ",
-  "jd_cv": "ไฟล์ประวัติย่อ"
+  "jd_cv": "ไฟล์ประวัติย่อ",
+  "jd_refs": "ผู้รับรอง"
  }
 }

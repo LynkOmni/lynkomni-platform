@@ -19,12 +19,13 @@ import { jobSample, jobSampleMore, jobSampleOffer, JB_ME } from "../../../ts/src
 import type { JbSample } from "../../../ts/src/jobsample.js";
 import { jobsMeAct, jobsMeHtml, jobsMeInput, jobsMeOnline, newJmState } from "../../../ts/src/jobsme.js";
 import type { JmLook } from "../../../ts/src/jobsme.js";
-import { mwCountry, mwLand } from "../../../ts/src/mapworld.js";
+import { mwCountry, mwLand, mwTown } from "../../../ts/src/mapworld.js";
 import { JobMap } from "../../../ts/src/jobsmap.js";
 import { jobCalendar, jobCalendarKeep, jobWay } from "../../../ts/src/jobsway.js";
 import type { JyTime } from "../../../ts/src/jobsway.js";
 import type { JbJob } from "../../../ts/src/jobslive.js";
 import { jfLook } from "../../../ts/src/jobsfind.js";
+import type { JqLearn } from "../../../ts/src/jobsmore.js";
 import { jcChoose } from "../../../ts/src/jobscv.js";
 import { deliverOutput } from "../../../ts/src/outputs.js";
 import { ckParseAmount } from "../../../ts/src/checkout.js";
@@ -33,7 +34,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ReportHost } from "../../../ts/src/reportform.js";
 
 declare const DATA: Build & { jobsShareBp: number };
-const STAGES = ["find", "find_choices", "jobs_map", "job_open", "apply_more", "business", "apply_missing", "work_abroad", "applications", "interview_time", "ask_times", "interview_set", "offer", "ask_offer", "offer_letter", "not_chosen", "work", "passport", "profile", "work_school", "profile_help", "no_profile", "waits_offline"] as const;
+const STAGES = ["find", "find_choices", "jobs_map", "job_open", "apply_more", "practice", "business", "apply_missing", "work_abroad", "applications", "interview_time", "ask_times", "interview_set", "offer", "ask_offer", "offer_letter", "not_chosen", "work", "passport", "profile", "work_school", "reference", "profile_help", "no_profile", "waits_offline"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "find", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -60,12 +61,15 @@ const WAYS = new Map<string, JyTime[]>();
 const ways = (j: JbJob): JyTime[] => { const me = X.S.profile(JB_ME)?.spot; if (!me || !j.spot || j.where === "remote") return []; const k = `${j.id}/${me.lat}/${me.lon}`, had = WAYS.get(k); if (had) return had; const l = jobWay(mwLand().city().net, me, j.spot, NOW()); WAYS.set(k, l); return l; };
 const MAP = new JobMap({ t: (k, v) => t(k, v), look: () => look(), H: () => X.H, S: () => X.S, person: JB_ME, ways, now: () => ({ find: jfLook(look(), X, ST), only: ST.only, open: ST.open, way: ST.way }) });
 function sample(): void { const a = amounts(); X = jobSample({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, spot: HOME }); jobSampleMore(X, a); CUR = a.currency; }
+/** LynkAcademy's sample courses and tests for a skill, and accounts a person can name; made up like the rest of this page. */
+const LEARN: Record<string, JqLearn[]> = { "Food safety": [{ id: "fs1", kind: "course", title: "Food safety, level 2", by: "Riverside School", price: null, hours: 6 }, { id: "fs2", kind: "test", title: "Food safety test", by: "Riverside School", price: null, hours: 1 }], Till: [{ id: "ti1", kind: "test", title: "Working the till", by: "Town College", price: null, hours: 1 }], Typing: [{ id: "ty1", kind: "course", title: "Typing with ten fingers", by: "Town College", price: null, hours: 8 }] };
+const PEOPLE: Record<string, string> = { "bo.lind": "Bo Lind", "lina.m": "Lina M." };
 const names = (type: "region" | "language", c: string): string => { try { return new Intl.DisplayNames([W.htmlLang()], { type }).of(c) ?? c; } catch { return c; } };
 const ahead = (): number => { const d = new Date(), at = (z: string): number => Date.parse(`${d.toLocaleString("sv", { timeZone: z }).replace(" ", "T")}Z`); return Math.round((at(C.pack().tz) - at("UTC")) / 1000); };
 const REPORT = new ReportHost({ look: () => ({ t, esc, lang: W.htmlLang(), when: (m) => C.date(m * 60_000) }), account: () => JB_ME, online: () => S.online, mint: () => Math.random().toString(36).slice(2, 10).toUpperCase(), redraw: () => draw(), sent: () => undefined });
 const look = (): JmLook => ({ t, esc, lang: W.htmlLang(), online: S.online, money: (m, cur) => C.money(m, cur), date: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)),
   when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(n),
-  chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, dir: $("#screen").getAttribute("dir") === "rtl" ? "rtl" : "ltr", out: (d, kind) => deliverOutput(d, kind), langs: [...new Set(["en", ...Object.keys(DATA.i18n)])].filter((x) => x !== "sr-Latn"),
+  chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, dir: $("#screen").getAttribute("dir") === "rtl" ? "rtl" : "ltr", out: (d, kind) => deliverOutput(d, kind), countries: DATA.packOrder.filter((c) => !DATA.packs[c]?.sample), place: (town) => { const at = mwTown(town); return at ? { lat: at[0], lon: at[1] } : null; }, learn: (s) => LEARN[s] ?? [], who: (h) => (PEOPLE[h] ? { id: h === "bo.lind" ? "bo" : "lina", name: PEOPLE[h]! } : null), langs: [...new Set(["en", ...Object.keys(DATA.i18n)])].filter((x) => x !== "sr-Latn"),
   currency: CUR, amount: (s, cur) => ckParseAmount(s, digits(cur)), whole: (s) => ckParseAmount(s, 0), typed: (m, cur) => { const d = digits(cur), s = String(m).padStart(d + 1, "0"); return d ? `${s.slice(0, -d)}${/^0+$/.test(s.slice(-d)) ? "" : `.${s.slice(-d)}`}` : s; },
   way: ways, map: { any: () => MAP.any(), list: () => MAP.list.html(), way: () => MAP.one.html() },
   calendar: (i) => { const m = X.H.meets.find((y) => y.id === i), j = m && X.H.job(X.H.app(m.app)!.job); if (m && j && m.picked !== null) jobCalendarKeep(jobCalendar({ ref: `interview-${i}`, title: `${j.title}, ${X.H.org(j.org)!.name}`, ...m.times[m.picked]! }, NOW())); },
@@ -105,7 +109,7 @@ function stage(k: Stage): void {
   if (k === "offer" || k === "offer_letter" || k === "ask_offer") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); } if (k === "ask_offer") { ST.tab = "apps"; jobsMeAct(L, X, ST, `jo:askform:offer:${X.H.offers.at(-1)?.id ?? ""}`); } if (k === "offer_letter") jobsMeAct(L, X, ST, `jo:letter:${X.H.offers.at(-1)?.id ?? ""}`);
   if (k === "apply_more") { ST.open = job("Baker"); ST.answers = { "~letter": "I live ten minutes away and like early mornings." }; ST.cv = { name: "Amina K CV.pdf", size: 84_000, ref: "sample" }; }
   if (k === "ask_times") { ST.tab = "apps"; ST.open = job("Shop"); jobsMeAct(L, X, ST, `jo:askform:times:${X.H.meets.find((y) => !y.off && X.H.app(y.app)!.person === JB_ME)?.id ?? ""}`); }
-  if (k === "work_school") { ST.tab = "me"; ST.more = "past"; } if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
+  if (k === "practice") { ST.open = job("Baker"); ST.more = "practice"; } if (k === "reference") { ST.tab = "me"; ST.more = "ref"; } if (k === "work_school") { ST.tab = "me"; ST.more = "past"; } if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
   if (k === "waits_offline") { ST.open = job("Baker"); ST.answers = { early: "yes", years: "3" }; jobsMeAct(L, X, ST, "jo:apply"); }
   panel(); draw();
 }

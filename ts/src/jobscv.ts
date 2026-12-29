@@ -7,7 +7,7 @@ import { jbCvOk } from "./jobslive.js";
 import type { JmEngines, JmLook, JmState } from "./jobsme.js";
 import { juBtn, juCard, juP, juRow } from "./jobsui.js";
 import type { JuLook } from "./jobsui.js";
-import { jcLine } from "./jobsgave.js";
+import { jcLang, jcLine } from "./jobsgave.js";
 import { uploadHtml } from "./placeholder.js";
 import type { OutDoc } from "./outputs.js";
 
@@ -31,7 +31,7 @@ export function jcDoc(L: JmLook, E: JmEngines, st: JmState): OutDoc | null {
   const p = E.S.profile(st.person); if (!p) return null; const g = E.S.gives(st.person)!, sec = (heading: string, lines: string[]): OutDoc["sections"] => (lines.length ? [{ heading, lines }] : []), own = (k: JbPast["kind"]): string[] => (p.past ?? []).filter((x) => x.kind === k).sort((a, b) => (a.from < b.from ? 1 : -1)).map((x) => jcLine(L, x));
   const sure = E.S.passport(st.person).filter((x) => !x.replaced && x.kind !== "skill").map((x) => [x.what, L.t(`jo_p_${x.kind}`), x.to ? `${L.date(x.from)} – ${L.date(x.to)}` : L.date(x.from), L.t("jo_pass_by", { who: (x.org && E.H.org(x.org)?.name) || x.by })].join(" · "));
   return { title: p.name, about: [L.country(p.country), (st.answers["past:reach"] ?? "").trim()].filter(Boolean), lang: L.lang, dir: L.dir, file: `${p.name} CV`,
-    sections: [...sec(L.t("jo_me_note"), p.note ? [p.note] : []), ...sec(L.t("jc_confirmed"), sure), ...sec(L.t("jc_work"), own("work")), ...sec(L.t("jc_school"), [...own("school"), ...(p.school ? [p.school] : [])]), ...sec(L.t("jo_me_skills"), g.skills.map((x) => (g.proved.includes(x) ? `${x} · ${L.t("jo_proved")}` : x))), ...sec(L.t("jf_langs"), [g.langs.map((x) => L.language(x)).join(", ")].filter(Boolean))] };
+    sections: [...sec(L.t("jo_me_note"), p.note ? [p.note] : []), ...sec(L.t("jc_confirmed"), sure), ...sec(L.t("jc_work"), own("work")), ...sec(L.t("jc_school"), [...own("school"), ...(p.school ? [p.school] : [])]), ...sec(L.t("jc_licence"), own("licence")), ...sec(L.t("jo_me_skills"), g.skills.map((x) => (g.proved.includes(x) ? `${x} · ${L.t("jo_proved")}` : x))), ...sec(L.t("jf_langs"), [g.langs.map((x) => jcLang(L, x, g)).join(", ")].filter(Boolean)), ...sec(L.t("jf_refs"), (g.refs ?? []).map((x) => `${x.name}, ${x.how}: ${x.words}`))] };
 }
 
 // ---- for one job ----

@@ -8,6 +8,7 @@ import type { JsAlert, JsLook, JsProfile } from "./jobseek.js";
 import type { JwWork } from "./jobwork.js";
 import type { JmEngines, JmLook, JmState } from "./jobsme.js";
 import { juBtn, juCard, juP, juPay, juPlace, juRow } from "./jobsui.js";
+import { jqDone, jqFollow, jqHome, jqKept, jqPermits, jqSpeak } from "./jobsmore.js";
 import { menuOrder } from "./navigation.js";
 
 const JFS = JOBS.seeker, jfPers = JOBS.job.pay_per.filter((p) => p !== "none") as JbPer[];
@@ -21,13 +22,13 @@ const jfAz = <K extends string>(L: JmLook, l: readonly K[], key: string): [K, st
 export function jfLook(L: JmLook, E: JmEngines, st: JmState): JsLook {
   const p = E.S.profile(st.person), n = (k: string): number | null => (jfV(st, k) ? L.whole(jfV(st, k)) : null), least = jfV(st, "least") ? L.amount(jfV(st, "least"), L.currency) : null, hours = n("hours"), within = Number(jfV(st, "within"));
   return { words: st.q, ...(st.kind ? { kinds: [st.kind as JbKind] } : {}), remote: st.remote, near: p?.spot ?? null, ...(within && p?.spot ? { within: within * 1000 } : {}), ...(st.f["where"] ? { where: [st.f["where"] as JbJob["where"]] } : {}), ...(least ? { pay: { least, currency: L.currency, per: (st.f["per"] || "month") as JbPer } } : {}),
-    ...(jfV(st, "fresh") ? { fresh: Number(jfV(st, "fresh")) } : {}), ...(hours ? { hours } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(jfV(st, "by")) ? { by: jfV(st, "by") } : {}), ...(st.f["today"] ? { today: true } : {}), ...(st.f["permit"] ? { permit: true } : {}), ...(st.f["checked"] ? { checked: true } : {}), ...(st.f["org"] ? { org: st.f["org"] } : {}), ...(st.f["sort"] ? { sort: st.f["sort"] as NonNullable<JsLook["sort"]> } : {}) };
+    ...(jfV(st, "fresh") ? { fresh: Number(jfV(st, "fresh")) } : {}), ...(hours ? { hours } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(jfV(st, "by")) ? { by: jfV(st, "by") } : {}), ...(st.f["today"] ? { today: true } : {}), ...(st.f["permit"] ? { permit: true } : {}), ...(st.f["easy"] ? { easy: true } : {}), ...(st.f["checked"] ? { checked: true } : {}), ...(st.f["org"] ? { org: st.f["org"] } : {}), ...(st.f["sort"] ? { sort: st.f["sort"] as NonNullable<JsLook["sort"]> } : {}) };
 }
 /** A search in words, each part with the box it came from. */
 function jfSays(L: JmLook, E: JmEngines, x: JsLook): [string, string][] {
   const out: [string, string][] = []; if (x.words) out.push(["q", x.words]); if (x.kinds?.[0]) out.push(["kind", L.t(`jo_k_${x.kinds[0]}`)]); if (x.remote) out.push(["remote", L.t("jo_w_remote")]); if (x.where?.[0]) out.push(["where", L.t(jfWhere(x.where[0]))]); if (x.within) out.push(["within", L.t("jf_within_n", { km: L.km(x.within) })]);
   if (x.pay) out.push(["least", `${L.t("jf_least")}: ${L.t(`jo_per_${x.pay.per}`, { pay: L.money(x.pay.least, x.pay.currency) })}`]); if (x.fresh) out.push(["fresh", `${L.t("jf_fresh")}: ${L.t("jf_days", { n: L.num(x.fresh) })}`]); if (x.hours !== undefined) out.push(["hours", `${L.t("jf_hours")}: ${L.num(x.hours)}`]); if (x.by) out.push(["by", `${L.t("jf_start")}: ${L.date(x.by)}`]);
-  if (x.today) out.push(["today", L.t("jf_today")]); if (x.permit) out.push(["permit", L.t("jf_permit")]); if (x.checked) out.push(["checked", L.t("jo_o_checked_employers")]); if (x.org) out.push(["org", E.H.org(x.org)?.name ?? ""]); return out;
+  if (x.today) out.push(["today", L.t("jf_today")]); if (x.easy) out.push(["easy", L.t("jf_g_easy")]); if (x.permit) out.push(["permit", L.t("jf_permit")]); if (x.checked) out.push(["checked", L.t("jo_o_checked_employers")]); if (x.org) out.push(["org", E.H.org(x.org)?.name ?? ""]); return out;
 }
 const jfWhere = (w: string): string => (w === "remote" ? "jo_w_remote" : w === "hybrid" ? "jo_w_hybrid" : "jf_on_site");
 
@@ -36,7 +37,7 @@ export function jfChoices(L: JmLook, E: JmEngines, st: JmState): string {
   const f = (k: string): string => st.f[k] ?? "", orgs = menuOrder([...new Set(E.H.jobs.filter((j) => E.S.open(j, st.person)).map((j) => j.org))].map((id) => ({ id, label: E.H.org(id)!.name })), L.lang).map((o): [string, string] => [o.id, o.label]), any = L.t("jo_any"), home = !!E.S.profile(st.person)?.spot, chosen = jfSays(L, E, jfLook(L, E, st));
   const more = `<div class="jo-two">${jfPick(L, "jfWhere", L.t("jf_where"), "f:where", f("where"), JOBS.job.where.map((w) => [w, L.t(jfWhere(w))] as const), any)}${home ? jfPick(L, "jfWithin", L.t("jf_within"), "f:within", f("within"), JFS.within_km.map((k) => [String(k), L.t("jf_within_n", { km: L.km(k * 1000) })] as const), any) : ""}
       ${jfBox(L, "jfLeast", L.t("jf_least"), "f:least", f("least"), "1500", "decimal")}${jfPick(L, "jfPer", L.t("jf_per"), "f:per", f("per") || "month", jfPers.map((p) => [p, L.t(`jf_per_${p}`)] as const))}${jfPick(L, "jfFresh", L.t("jf_fresh"), "f:fresh", f("fresh"), JFS.fresh_days.map((n) => [String(n), L.t("jf_days", { n: L.num(n) })] as const), any)}${jfBox(L, "jfHours", L.t("jf_hours"), "f:hours", f("hours"), "30")}
-      ${jfBox(L, "jfBy", L.t("jf_start"), "f:by", f("by"), "", "date")}${jfPick(L, "jfOrg", L.t("jf_org"), "f:org", f("org"), orgs, any)}</div>${jfTick(L, L.t("jo_o_checked_employers"), "f:checked", !!f("checked"))}${jfTick(L, L.t("jf_permit"), "f:permit", !!f("permit"))}${jfTick(L, L.t("jf_today"), "f:today", !!f("today"))}${juRow([juBtn(L, "jo:show", "jf_show", "jo-main")])}`;
+      ${jfBox(L, "jfBy", L.t("jf_start"), "f:by", f("by"), "", "date")}${jfPick(L, "jfOrg", L.t("jf_org"), "f:org", f("org"), orgs, any)}</div>${jfTick(L, L.t("jo_o_checked_employers"), "f:checked", !!f("checked"))}${jfTick(L, L.t("jf_g_easy"), "f:easy", !!f("easy"))}${jfTick(L, L.t("jf_permit"), "f:permit", !!f("permit"))}${jfTick(L, L.t("jf_today"), "f:today", !!f("today"))}${juRow([juBtn(L, "jo:show", "jf_show", "jo-main")])}`;
   return `${juRow([`<button type="button" data-act="jo:choices" aria-expanded="${!!f("open")}">${L.esc(L.t("jf_more"))}</button>`])}${f("open") ? juCard(more) : ""}${jfPick(L, "jfSort", L.t("jf_sort"), "f:sort", f("sort") || (home ? "near" : "new"), jfAz(L, JFS.sorts.filter((k) => (k === "near" ? home : k !== "best" || !!E.S.profile(st.person))), "jf_sort_"))}${juP(L, L.t("jf_sort_rule"))}
     ${chosen.length ? `<div class="jo-btns" role="group" aria-label="${L.esc(L.t("jf_off"))}">${chosen.map(([k, w]) => `<button type="button" class="jo-chosen" data-act="jo:off:${k}" aria-label="${L.esc(`${L.t("jf_off")}: ${w}`)}"><bdi>${L.esc(w)}</bdi><span aria-hidden="true"> ×</span></button>`).join("")}${chosen.length > 1 ? juBtn(L, "jo:clear", "jo_clear") : ""}</div>` : ""}`;
 }
@@ -67,6 +68,7 @@ export function jfBusiness(L: JmLook, E: JmEngines, st: JmState, cards: (id: str
   return `${juRow([juBtn(L, "jo:back", "jo_back")])}${juCard(`<h2><bdi data-names="off">${L.esc(o.name)}</bdi></h2>${o.checked ? juP(L, L.t("jo_checked"), "jo-tag") : ""}${juP(L, L.country(o.country), "")}${rate !== null ? juP(L, L.t("jo_answers_rate", { n: L.num(rate) }), "") : ""}${r ? juP(L, L.t("jo_stars", { n: L.num(r.all / 100), of: L.num(r.from) }), "") : ""}`)}
     ${r?.words.length ? juCard(`<h2>${L.esc(L.t("jf_stars"))}</h2><ul class="jo-parts">${r.words.map((w) => `<li><span data-names="off" dir="auto">${L.esc(w.words)}</span>${w.answer ? `<span class="jo-note" dir="auto">${L.esc(L.t("jf_they_said", { words: w.answer }))}</span>` : ""}</li>`).join("")}</ul>`) : ""}${form}
     <h2>${L.esc(L.t("jf_biz_jobs", { n: L.num(jobs.length) }))}</h2>${jobs.map((j) => cards(j.id)).join("")}
+    ${off ? "" : juCard(jqFollow(L, E, st, o.id, o.name))}
     ${juCard(`${juP(L, L.t("jf_never_why"), "")}${juRow([juBtn(L, `jo:never:${o.id}:${off ? 0 : 1}`, off ? "jf_back" : "jf_never", "", o.name)])}`)}`;
 }
 /** Stars said in numbers with their words, and what others should know. */
@@ -76,26 +78,26 @@ export function jfRateForm(L: JmLook, st: JmState, act: string): string {
 }
 
 // ---- what the person looks for ----
-const JF_WISH = ["far", "pay", "per", "hours", "from", "kinds", "langs", "may", "remote"] as const;
+const JF_WISH = ["far", "pay", "per", "hours", "from", "kinds", "langs", "remote"] as const;
 export function jfWishes(L: JmLook, E: JmEngines, st: JmState): string {
   const p = E.S.profile(st.person); if (!p) return ""; const v = (k: string, d: string): string => st.answers[`me:${k}`] ?? d, now = (k: "kinds" | "langs"): string[] => v(k, p[k].join()).split(",").filter(Boolean), kinds = now("kinds") as JbKind[], langs = now("langs"), lost = p.hide.flatMap((id) => { const o = E.H.org(id); return o ? [o] : []; });
   const chips = (l: readonly string[], act: string, say: (x: string) => string): string => (l.length ? `<div class="jo-btns" role="group" aria-label="${L.esc(L.t("jf_off"))}">${l.map((x) => `<button type="button" class="jo-chosen" data-act="jo:${act}:${L.esc(x)}" aria-label="${L.esc(`${L.t("jf_off")}: ${say(x)}`)}"><bdi>${L.esc(say(x))}</bdi><span aria-hidden="true"> ×</span></button>`).join("")}</div>` : "");
-  return juCard(`<h2>${L.esc(L.t("jf_wish"))}</h2>${juP(L, L.t("jf_wish_why"))}
+  return juCard(`<h2>${L.esc(L.t("jf_wish"))}</h2>${juP(L, L.t("jf_wish_why"))}${jqHome(L, st, p)}
     ${jfPick(L, "jfKind", L.t("jo_kind"), `wish:kinds:${kinds.join()}`, "", jfAz(L, JOBS.job.kinds.filter((k) => !kinds.includes(k)), "jo_k_"), L.t("jo_choose"))}${chips(kinds, "unkind", (k) => L.t(`jo_k_${k}`))}
-    ${jfPick(L, "jfLang", L.t("jf_langs"), `wish:langs:${langs.join()}`, "", menuOrder(L.langs.filter((x) => !langs.includes(x)).map((x) => ({ id: x, label: L.language(x) })), L.lang).map((x) => [x.id, x.label] as const), L.t("jo_choose"))}${chips(langs, "unlang", (x) => L.language(x))}
+    ${jfPick(L, "jfLang", L.t("jf_langs"), `wish:langs:${langs.join()}`, "", menuOrder(L.langs.filter((x) => !langs.includes(x)).map((x) => ({ id: x, label: L.language(x) })), L.lang).map((x) => [x.id, x.label] as const), L.t("jo_choose"))}${chips(langs, "unlang", (x) => L.language(x))}${jqSpeak(L, st, p)}
     <div class="jo-two">${p.spot ? jfBox(L, "jfFar", L.t("jf_wish_km"), "me:far", v("far", p.far === null ? "" : String(Math.round(p.far / 1000))), "10") : ""}${jfBox(L, "jfHoursMe", L.t("jf_hours"), "me:hours", v("hours", p.hours === null ? "" : String(p.hours)), "30")}${jfBox(L, "jfPayMe", L.t("jf_least"), "me:pay", v("pay", p.pay ? L.typed(p.pay.least, p.pay.currency) : ""), "1500", "decimal")}${jfPick(L, "jfPerMe", L.t("jf_per"), "me:per", v("per", p.pay?.per ?? "month"), jfPers.map((x) => [x, L.t(`jf_per_${x}`)] as const))}${jfBox(L, "jfFromMe", L.t("jf_from"), "me:from", v("from", p.from ?? ""), "", "date")}</div>
-    ${jfTick(L, L.t("jo_w_remote"), "me:remote", v("remote", p.remote ? "1" : "") === "1")}${jfTick(L, L.t("jf_wish_may", { country: L.country(p.country) }), "me:may", v("may", p.permits.includes(p.country) ? "1" : "") === "1")}${juRow([juBtn(L, "jo:keepwish", "jf_save", "jo-main")])}
+    ${jfTick(L, L.t("jo_w_remote"), "me:remote", v("remote", p.remote ? "1" : "") === "1")}${jqPermits(L, st, p)}${juRow([juBtn(L, "jo:keepwish", "jf_save", "jo-main")])}
     ${lost.length ? `<h3>${L.esc(L.t("jf_never"))}</h3>${lost.map((o) => `<div class="jo-btns"><bdi data-names="off">${L.esc(o.name)}</bdi>${juBtn(L, `jo:never:${o.id}:0`, "jf_back", "", o.name)}</div>`).join("")}` : ""}`);
 }
 /** The profile with the wishes on screen; null when a number cannot be read. */
 export function jfWished(L: JmLook, st: JmState, p: JsProfile): JsProfile | null {
   const v = (k: string): string | undefined => st.answers[`me:${k}`]?.trim(), num = (k: string, was: number | null): number | null | undefined => { const x = v(k); return x === undefined ? was : x === "" ? null : L.whole(x) ?? undefined; };
   const km = num("far", p.far === null ? null : Math.round(p.far / 1000)), hours = num("hours", p.hours), per = (v("per") ?? p.pay?.per ?? "month") as JbPer, typed = v("pay"), least = typed === undefined ? (p.pay?.least ?? null) : typed === "" ? null : L.amount(typed, p.pay?.currency ?? L.currency); if (km === undefined || hours === undefined || (typed && least === null)) return null;
-  const from = v("from"), remote = v("remote"), may = v("may"), permits = p.permits.filter((c) => c !== p.country);
+  const from = v("from"), remote = v("remote");
   const many = (k: "kinds" | "langs"): string[] => (v(k) === undefined ? p[k] : v(k)!.split(",").filter(Boolean));
-  return { ...p, kinds: many("kinds") as JbKind[], langs: many("langs"), far: v("far") === undefined ? p.far : km === null ? null : km * 1000, hours, pay: least === null ? null : { least, currency: p.pay?.currency ?? L.currency, per }, from: from === undefined ? p.from : from || null, remote: remote === undefined ? p.remote : remote === "1", permits: may === undefined ? p.permits : may === "1" ? [...permits, p.country] : permits };
+  return { ...jqKept(L, st, p), kinds: many("kinds") as JbKind[], langs: many("langs"), far: v("far") === undefined ? p.far : km === null ? null : km * 1000, hours, pay: least === null ? null : { least, currency: p.pay?.currency ?? L.currency, per }, from: from === undefined ? p.from : from || null, remote: remote === undefined ? p.remote : remote === "1" };
 }
-export const jfWishDone = (st: JmState): void => { for (const k of JF_WISH) delete st.answers[`me:${k}`]; };
+export const jfWishDone = (st: JmState): void => { for (const k of JF_WISH) delete st.answers[`me:${k}`]; jqDone(st); };
 
 // ---- freelance work that clients ask for, and rating it afterwards ----
 export function jfAsked(L: JmLook, E: JmEngines, st: JmState): string {

@@ -83,6 +83,14 @@ class Links(unittest.TestCase):
         self.setUp(); self.offered(yes=False); self.assertEqual(self.l.confirm(self.m, "rui", self.a, "job", "Baker", "2027-02-10", now=t)["why"], "not_allowed"); self.assertEqual(self.l.rate("amina", self.m, 5, now=t)["why"], "not_worked")
         self.assertTrue(self.l.confirm(self.m, "eve", self.a, "job", "Baker", "2027-02-10", now=t)["ok"]); self.assertEqual(self.l.passport("amina", t)[0]["what"], "Baker"); self.assertTrue(self.l.rate("amina", self.m, 5, "Fair hours", t)["ok"]); self.assertEqual(self.l.rate("amina", self.m, 5, "", t)["why"], "twice"); self.assertIsNone(self.l.rating(self.m, t))      # below five nothing shows
 
+    def test_a_reference_is_written_by_the_person_named_and_ends_when_they_say(self):
+        for who, name in (("acc-bo", "bo.lind"),): self.p.account.db.execute("insert or replace into acct_people(person, username, lang, status) values(?,?,?,?)", (who, name, "en", "active"))
+        self.l.keep("amina", P, now=T0); self.assertEqual(self.l.ask_ref("amina", "@nobody.here", "My first manager", now=T0)["why"], "nobody"); r = self.l.ask_ref("amina", "@Bo.Lind", "My first manager", now=T0); self.assertTrue(r["ok"])
+        x = self.l.asked_of("acc-bo", T0); self.assertEqual([(y["name"], y["how"]) for y in x], [("Amina Keza", "My first manager")]); self.assertEqual(self.l.asked_of("eve", T0), []); self.assertEqual(self.l.say_ref("eve", r["id"], True, "Hello", now=T0)["why"], "not_yours")
+        self.assertTrue(self.l.say_ref("acc-bo", r["id"], True, "Always on time.", now=T0)["ok"]); i = self.opened(spot=P["spot"]); a = self.l.apply("amina", f"{self.m}/{i}", {"early": "yes"}, now=T0)["id"]; self.assertNotIn("refs", self.j.look(self.m, "rui", a, T0)["gave"])          # names are hidden at first
+        self.act("rui", "move", a, "shortlisted"); self.assertEqual(self.j.look(self.m, "rui", a, T0)["gave"]["refs"], [{"name": "@bo.lind", "how": "My first manager", "words": "Always on time."}])
+        self.assertNotIn("Always on time", self.raw()); self.l.forget("acc-bo", T0); self.assertEqual(self.l.asked_of("acc-bo", T0), []); e = self.l._seek(T0, "amina")[0]; self.assertNotIn("refs", e.gives("amina"))
+
     def test_other_sites_wait_for_a_signed_partner_and_end_with_the_job(self):
         i = self.opened()
         with mock.patch("services.job_links.regions.enabled", lambda c, x: False): self.assertEqual(self.l.publish(self.m, "eve", i, ["site_a"], T0)["why"], "coming_soon")

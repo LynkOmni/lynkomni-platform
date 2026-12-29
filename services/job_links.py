@@ -18,7 +18,7 @@ from services import six_partners
 from services.jobs import _now, _who
 
 LINKS = J.JOBS["links"]
-MINE = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes")
+MINE = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "refs")
 
 
 class Board:
@@ -97,7 +97,30 @@ class JobLinks:
         """With the saved profile and the skills somebody proved; what goes is exactly what the person's page showed."""
         gave = s._seek(_now(now), person)[0].gives(person); return s.jobs.apply(person, ref, {**gave, **({"letter": letter.strip()} if letter.strip() else {})}, answers, now=now, **more) if gave else J.no("name")
 
+    # ---- references: the person named writes them, or says no
+    def ask_ref(s, person, handle, how, now=None):
+        """handle: the @username of the person named. An unknown one is said to be so; nothing is ever sent to somebody without an account."""
+        t = _now(now); r = s.p.account.db.execute("select person from acct_people where username=? and status='active'", (handle.lstrip("@").lower(),)).fetchone()
+        if not r: return J.no("nobody")
+        x = s._mine(person, "ask_ref", person, r[0], s.p.account.shown_as(r[0], t)["name"], how, now=t)
+        if x["ok"]: s._put("ref", _who(r[0]), x["id"], {"person": person})
+        return x
+
+    def asked_of(s, person, now=None):
+        """Who asks this person for a reference: their name and what they wrote, and nothing else of their profile."""
+        t, out = _now(now), []
+        for _, i, b in s._all("ref", _who(person)):
+            e, _ = s._seek(t, b["person"]); x = next((y for y in e.refs if y["id"] == i and y["to"] == person), None)
+            if x and x["state"] in ("asked", "yes"): out.append({"id": i, "name": (e.profile(b["person"]) or {"name": ""})["name"], "how": x["how"], "state": x["state"], "words": x["words"]})
+        return out
+
+    def say_ref(s, person, i, ok, words="", now=None):
+        b = s._get("ref", _who(person), i); return s._mine(b["person"], "say_ref", person, i, ok, words, now=now) if b else J.no("not_yours")
+    def end_ref(s, person, i, now=None):
+        b = s._get("ref", _who(person), i); return s._mine(b["person"] if b else person, "end_ref", person, i, now=now)
+
     def forget(s, person, now=None):
+        for _, i, b in s._all("ref", _who(person)): s._mine(b["person"], "end_ref", person, i, now=now)
         e, _ = s._seek(_now(now), person); e.forget(person); e.keys.pop(person, None); s._keep(e, person)
 
     def held(s, person, now=None):
