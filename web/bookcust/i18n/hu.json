@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "A peron megváltozott. Korábban: {was}.",
   "bc_l_closed": "{stop} zárva van. Melyik felel meg Önnek?",
   "bc_l_delay": "Ez az út késett. {amount} jár vissza Önnek.",
+  "bc_l_divides": "Ez a vonat kettéválik: {stop}. Abba a részbe üljön, amely ide megy: {end}.",
   "bc_l_fee": "Ha lemondja, a vállalkozás megtart {fee} összeget.",
   "bc_l_first": "Első osztály",
   "bc_l_help": "Segítség a fel- és leszálláshoz",

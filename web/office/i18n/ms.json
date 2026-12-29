@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Pindah ke {stop}",
   "ln_tolls": "Tol jalan",
   "ln_tonnes": "Berat dalam tan",
+  "ln_train_no": "Nombor kereta api",
+  "ln_train_rule": "Dua perjalanan dengan nombor dan masa yang sama ialah dua bahagian satu kereta api.",
   "ln_trip": "Perjalanan",
   "ln_trip_off": "Perjalanan dibatalkan. {moved} orang dipindahkan ke perjalanan lain, {back} mendapat wang mereka kembali.",
   "ln_trips": "Perjalanan",

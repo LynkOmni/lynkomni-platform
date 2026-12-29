@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Sân ga đã đổi. Trước đó là {was}.",
   "bc_l_closed": "{stop} đã đóng. Bạn muốn chọn cách nào?",
   "bc_l_delay": "Chuyến này bị chậm. Bạn được hoàn {amount}.",
+  "bc_l_divides": "Tàu này tách ra tại {stop}. Hãy ngồi ở phần đi {end}.",
   "bc_l_fee": "Nếu bạn hủy, doanh nghiệp giữ {fee}.",
   "bc_l_first": "Hạng nhất",
   "bc_l_help": "Hỗ trợ lên và xuống",

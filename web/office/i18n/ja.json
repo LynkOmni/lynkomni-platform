@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "{stop} に変更する",
   "ln_tolls": "通行料",
   "ln_tonnes": "重さ（トン）",
+  "ln_train_no": "列車番号",
+  "ln_train_rule": "番号と時刻が同じ二つの便は、一つの列車の二つの部分です。",
   "ln_trip": "走行",
   "ln_trip_off": "便を取り消しました。{moved} 人が別の便に移り、{back} 人に返金されます。",
   "ln_trips": "便",

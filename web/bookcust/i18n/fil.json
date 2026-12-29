@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Nagbago ang plataporma. Dati itong {was}.",
   "bc_l_closed": "Sarado ang {stop}. Ano ang gusto ninyo?",
   "bc_l_delay": "Naantala ang biyaheng ito. May {amount} na babalik sa iyo.",
+  "bc_l_divides": "Naghihiwalay ang tren na ito sa {stop}. Umupo sa bahaging papuntang {end}.",
   "bc_l_fee": "Kung magkakansela kayo, itatago ng negosyo ang {fee}.",
   "bc_l_first": "Unang klase",
   "bc_l_help": "Tulong sa pagsakay at pagbaba",

@@ -26,7 +26,7 @@ export interface LnParty { ref: string; kind: LnBed; n: number }
 export type LnCarKind = keyof typeof LINES.boat.deck;
 export interface LnCar { kind: LnCarKind; cm: number; kg: number; price: number }
 export interface LnVehicle { id: string; name: string; owner: string; seats: LnSeat[]; lift: boolean; hold_kg: number; /** Cabins for the night. */ cabins?: number; /** Room for vehicles on a ferry. */ deck?: LnDeck | null }
-export interface LnTrip { id: string; route: string; vehicle: string; driver: string; start: number; state: "planned" | "cancelled" | "joined"; closed: Set<number>; /** How late it runs now, in seconds. */ late_s: number; left: Map<number, number> }
+export interface LnTrip { id: string; route: string; vehicle: string; driver: string; start: number; state: "planned" | "cancelled" | "joined"; closed: Set<number>; /** How late it runs now, in seconds. */ late_s: number; left: Map<number, number>; /** Trips of a company with one number and one time are the parts of one train. */ number?: string }
 export interface LnPerson { who: string; age: number; lap?: boolean; woman?: boolean; chair?: boolean; seat?: string; nation?: string; papers?: readonly string[] }
 export interface LnTicket { /** A bed in a cabin, and a dinner. */ bed?: { kind: LnBed; price: number } | null; meal?: { price: number } | null; /** The vehicle this person brings on a ferry. */ car?: LnCar | null; /** What a trip on a pass is worth; its own price is 0. */ worth?: number;
   id: string; order: string; trip: string; from: number; to: number; seat: string | null; who: string; age: LnAge; woman: boolean; chair: boolean; nation: string; price: number; state: (typeof LINES.states.ticket)[number]; digest: string; seen: number | null; seen_by: string | null; pass: string | null; moved: string | null; fee: number; /** Without a seat since the vehicle changed: this person still chooses. */ off?: boolean;
@@ -75,17 +75,19 @@ export class LiveLine {
     const by_no = new Map(seats.map((s) => [s.no, s])), who = [...this.trips.values()].filter((t) => t.vehicle === id && t.state === "planned" && this.end(t) > this.now()).flatMap((t) => (this.by_trip.get(t.id) ?? []).filter((x) => x.seat && x.state !== "cancelled" && x.state !== "moved" && this.orders.get(x.order)!.state !== "released").filter((x) => { const s = by_no.get(x.seat!); return !s || this.seatNo(t, s, x) !== null; }).map((x) => x.id)); if (who.length) return lnNo("lose", { who: who.join(",") });
     v.seats = [...seats]; v.lift = lift; this.note("refit", id, by); return { ok: true, id };
   }
-  addTrip(x: { route: string; vehicle: string; driver: string; date: string; minute: number }, by: string): LnRes {
-    const r = this.routes.get(x.route); if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!r || !this.vehicles.has(x.vehicle)) return lnNo("no_route"); const start = bkAt(x.date, x.minute, r.stops[0]!.zone), id = this.id("tr"), t: LnTrip = { id, route: r.id, vehicle: x.vehicle, driver: x.driver, start, state: "planned", closed: new Set(), late_s: 0, left: new Map() };
+  addTrip(x: { route: string; vehicle: string; driver: string; date: string; minute: number; number?: string }, by: string): LnRes {
+    const r = this.routes.get(x.route); if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!r || !this.vehicles.has(x.vehicle)) return lnNo("no_route"); const start = bkAt(x.date, x.minute, r.stops[0]!.zone), id = this.id("tr"), t: LnTrip = { id, route: r.id, vehicle: x.vehicle, driver: x.driver, start, state: "planned", closed: new Set(), late_s: 0, left: new Map(), ...(x.number?.trim() ? { number: x.number.trim().slice(0, 8) } : {}) };
     const end = start + r.stops.at(-1)!.min * 60; for (const o of this.trips.values()) if (o.vehicle === x.vehicle && o.state === "planned" && o.start < end && this.end(o) > start) return lnNo("vehicle_busy"); if (this.wheel(x.driver, x.date, t) > r.rules.drive_max_min) return lnNo("driver_hours");
     this.trips.set(id, t); this.on.set(id, new Map()); return { ok: true, id };
   }
+  /** The other parts of a train that divides, with the last stop they share. */
+  parts(trip: string): { trip: string; stop: number }[] { const t = this.trips.get(trip)!, mine = this.route(t), out: { trip: string; stop: number }[] = []; if (t.number) for (const o of this.trips.values()) { const r = this.route(o); if (o.id === trip || o.number !== t.number || o.start !== t.start || o.state !== "planned" || r.company !== mine.company) continue; let n = 0; while (r.stops[n] && r.stops[n]!.name === mine.stops[n]?.name) n++; if (n) out.push({ trip: o.id, stop: n - 1 }); } return out; }
   route(trip: LnTrip): LnRoute { return this.routes.get(trip.route)!; }
   end(t: LnTrip): number { return t.start + this.route(t).stops.at(-1)!.min * 60; }
   /** When it leaves a stop, as planned; `true` with how late it runs now. */
   at(trip: string, stop: number, real = false): number { const t = this.trips.get(trip)!; return t.start + this.route(t).stops[stop]!.min * 60 + (real ? t.late_s : 0); }
   /** Minutes at the wheel for a driver on one day, with one more trip. */
-  wheel(driver: string, date: string, more?: LnTrip, but = ""): number { let m = 0; for (const t of [...this.trips.values(), ...(more ? [more] : [])]) if (t.driver === driver && t.id !== but && t.state === "planned" && bkDate(t.start, this.route(t).stops[0]!.zone) === date) m += this.route(t).stops.at(-1)!.min; return m; }
+  wheel(driver: string, date: string, more?: LnTrip, but = ""): number { const seen = new Map<string, number>(); /* the parts of one train are driven once */ for (const t of [...this.trips.values(), ...(more ? [more] : [])]) if (t.driver === driver && t.id !== but && t.state === "planned" && bkDate(t.start, this.route(t).stops[0]!.zone) === date) { const k = t.number ? `${t.number}|${t.start}` : t.id; seen.set(k, Math.max(seen.get(k) ?? 0, this.route(t).stops.at(-1)!.min)); } return [...seen.values()].reduce((n, x) => n + x, 0); }
 
   // ---- seats by the stretch
   private live(t: LnTicket): boolean { return t.state === "live" || t.state === "boarded"; }
@@ -208,7 +210,7 @@ export class LiveLine {
   }
 
   /** How late a trip runs now. */
-  late(trip: string, seconds: number, by: string): LnRes { const t = this.trips.get(trip); if (!this.may(by, "crew")) return lnNo("not_allowed"); if (!t || t.state !== "planned" || !lnWhole(seconds)) return lnNo("no_trip"); t.late_s = seconds; this.note("late", trip, by); return { ok: true }; }
+  late(trip: string, seconds: number, by: string): LnRes { const t = this.trips.get(trip); if (!this.may(by, "crew")) return lnNo("not_allowed"); if (!t || t.state !== "planned" || !lnWhole(seconds)) return lnNo("no_trip"); for (const p of this.parts(trip)) if (this.now() < this.at(trip, p.stop)) this.trips.get(p.trip)!.late_s = seconds; t.late_s = seconds; this.note("late", trip, by); return { ok: true }; }
   /** A whole copy from the cloud (ts/src/linecloud.ts) takes the place of what is here. */
   whole(x: LnWhole): void {
     const map = <T extends { id: string }>(l: readonly T[]): Map<string, T> => new Map(l.map((y) => [y.id, y])); this.routes = map(x.routes); this.vehicles = map(x.vehicles); this.trips = map(x.trips.map((t) => ({ ...t, closed: new Set(t.closed), left: new Map(Object.entries(t.left ?? {}).map(([k, v]) => [Number(k), v])) }))); this.tickets.clear(); this.orders = map(x.orders); this.passes = map(x.passes ?? []); this.decks = new Map(Object.entries(x.decks ?? {})); this.sleep = new Map(Object.entries(x.beds ?? {}));

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "新增其他",
   "bc_a_alone": "取消其中一項，其他的仍然保留。",
@@ -343,6 +343,7 @@
   "bc_l_changed": "月台已更改。原來是{was}。",
   "bc_l_closed": "{stop} 已關閉。您想怎麼安排？",
   "bc_l_delay": "這趟行程誤點了。您會收到退款{amount}。",
+  "bc_l_divides": "這班列車在{stop}分開。請坐在開往{end}的車廂。",
   "bc_l_fee": "如果您取消，商家會保留 {fee}。",
   "bc_l_first": "頭等",
   "bc_l_help": "上下車協助",

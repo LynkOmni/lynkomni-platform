@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Thuthela ku-{stop}",
   "ln_tolls": "Izimali zomgwaqo",
   "ln_tonnes": "Isisindo ngamathani",
+  "ln_train_no": "Inombolo yesitimela",
+  "ln_train_rule": "Uhambo olubili olunenombolo nesikhathi esifanayo luyizingxenye ezimbili zesitimela esisodwa.",
   "ln_trip": "Uhambo",
   "ln_trip_off": "Uhambo lukhanseliwe. Abantu abangu-{moved} bathuthelwe kolunye uhambo, abangu-{back} babuyiselwa imali yabo.",
   "ln_trips": "Uhambo",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Mayar zuwa {stop}",
   "ln_tolls": "Kuɗin hanya",
   "ln_tonnes": "Nauyi a tan",
+  "ln_train_no": "Lambar jirgi",
+  "ln_train_rule": "Tafiyoyi biyu masu lamba da lokaci iri ɗaya ɓangarori biyu ne na jirgi ɗaya.",
   "ln_trip": "Tafiya",
   "ln_trip_off": "An soke tafiyar. Mutane {moved} sun koma wata tafiya, {back} za su karɓi kuɗinsu.",
   "ln_trips": "Tafiyoyi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Przenieś na {stop}",
   "ln_tolls": "Opłaty drogowe",
   "ln_tonnes": "Waga w tonach",
+  "ln_train_no": "Numer pociągu",
+  "ln_train_rule": "Dwa przejazdy z tym samym numerem i godziną to dwie części jednego pociągu.",
   "ln_trip": "Przejazd",
   "ln_trip_off": "Kurs odwołany. Przeniesieni na inny kurs: {moved}, zwrot pieniędzy dostaną: {back}.",
   "ln_trips": "Kursy",

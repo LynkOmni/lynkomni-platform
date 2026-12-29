@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Der Bahnsteig wurde geändert. Vorher war es {was}.",
   "bc_l_closed": "{stop} ist geschlossen. Was passt Ihnen?",
   "bc_l_delay": "Diese Fahrt war verspätet. Sie bekommen {amount} zurück.",
+  "bc_l_divides": "Dieser Zug wird in {stop} geteilt. Setzen Sie sich in den Teil nach {end}.",
   "bc_l_fee": "Wenn Sie stornieren, behält das Unternehmen {fee}.",
   "bc_l_first": "Erste Klasse",
   "bc_l_help": "Hilfe beim Ein- und Aussteigen",

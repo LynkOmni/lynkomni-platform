@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "改到 {stop}",
   "ln_tolls": "過路費",
   "ln_tonnes": "重量（公噸）",
+  "ln_train_no": "車次",
+  "ln_train_rule": "車次和時間相同的兩個行程是同一列車的兩部分。",
   "ln_trip": "行程",
   "ln_trip_off": "班次已取消。{moved} 人改到其他班次，{back} 人將收到退款。",
   "ln_trips": "班次",

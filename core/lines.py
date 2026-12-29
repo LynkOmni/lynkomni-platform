@@ -107,16 +107,31 @@ class Lines:
         r = s.s["routes"].get(x["route"])
         if not s.may(by, "set_up"): return no("not_allowed")
         if not r or x["vehicle"] not in s.s["vehicles"]: return no("no_route")
-        start = at(x["date"], x["minute"], r["stops"][0]["zone"]); i = s._id("tr"); t = {"id": i, "route": r["id"], "vehicle": x["vehicle"], "driver": x["driver"], "start": start, "state": "planned", "closed": [], "late_s": 0, "left": {}}; end = start + r["stops"][-1]["min"] * 60
+        start = at(x["date"], x["minute"], r["stops"][0]["zone"]); i = s._id("tr"); t = {"id": i, "route": r["id"], "vehicle": x["vehicle"], "driver": x["driver"], "start": start, "state": "planned", "closed": [], "late_s": 0, "left": {}, **({"number": x["number"].strip()[:8]} if isinstance(x.get("number"), str) and x["number"].strip() else {})}; end = start + r["stops"][-1]["min"] * 60
         if any(o["vehicle"] == x["vehicle"] and o["state"] == "planned" and o["start"] < end and s.end(o) > start for o in s.s["trips"].values()): return no("vehicle_busy")
         if s.wheel(x["driver"], x["date"], t) > r["rules"]["drive_max_min"]: return no("driver_hours")
         s.s["trips"][i] = t; s._t("trips", i); return {"ok": True, "id": i}
     def wheel(s, driver, date, more=None):
-        return sum(s.route(t)["stops"][-1]["min"] for t in [*s.s["trips"].values(), *([more] if more else [])] if t["driver"] == driver and t["state"] == "planned" and date_of(t["start"], s.route(t)["stops"][0]["zone"]) == date)
+        seen = {}                                                               # the parts of one train are driven once
+        for t in [*s.s["trips"].values(), *([more] if more else [])]:
+            if t["driver"] == driver and t["state"] == "planned" and date_of(t["start"], s.route(t)["stops"][0]["zone"]) == date: k = (t["number"], t["start"]) if t.get("number") else t["id"]; seen[k] = max(seen.get(k, 0), s.route(t)["stops"][-1]["min"])
+        return sum(seen.values())
+    def parts(s, trip):
+        """The other parts of a train that divides, with the last stop they share."""
+        t = s.trip(trip); mine = s.route(t); out = []
+        for o in s.s["trips"].values() if t.get("number") else ():
+            r = s.route(o)
+            if o["id"] == trip or o.get("number") != t["number"] or o["start"] != t["start"] or o["state"] != "planned" or r["company"] != mine["company"]: continue
+            n = 0
+            while n < min(len(r["stops"]), len(mine["stops"])) and r["stops"][n]["name"] == mine["stops"][n]["name"]: n += 1
+            if n: out.append({"trip": o["id"], "stop": n - 1})
+        return out
     def late(s, trip, seconds, by):
         t = s.trip(trip)
         if not s.may(by, "crew"): return no("not_allowed")
         if not t or t["state"] != "planned" or not whole(seconds): return no("no_trip")
+        for p in s.parts(trip):
+            if s.now() < s.at(trip, p["stop"]): s.trip(p["trip"])["late_s"] = seconds; s._t("trips", p["trip"])        # until they part, the parts are late together
         t["late_s"] = seconds; s._t("trips", trip); return {"ok": True}
 
     # ---- seats by the stretch

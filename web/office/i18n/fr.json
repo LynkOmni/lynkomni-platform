@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Passer à {stop}",
   "ln_tolls": "Péages",
   "ln_tonnes": "Poids en tonnes",
+  "ln_train_no": "Numéro du train",
+  "ln_train_rule": "Deux trajets avec le même numéro et la même heure sont deux parties d’un seul train.",
   "ln_trip": "Trajet",
   "ln_trip_off": "Trajet annulé. {moved} personnes ont un autre trajet, {back} sont remboursées.",
   "ln_trips": "Trajets",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Aggiungi qualcosa",
   "bc_a_alone": "Se annulla una parte, le altre restano.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Il binario è cambiato. Era il {was}.",
   "bc_l_closed": "{stop} è chiusa. Che cosa preferisce?",
   "bc_l_delay": "Questo viaggio era in ritardo. Ricevi indietro {amount}.",
+  "bc_l_divides": "Questo treno si divide a {stop}. Siediti nella parte che va a {end}.",
   "bc_l_fee": "Se annulla, l’attività trattiene {fee}.",
   "bc_l_first": "Prima classe",
   "bc_l_help": "Aiuto per salire e scendere",

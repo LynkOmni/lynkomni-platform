@@ -167,6 +167,13 @@ class NightTrain(Base):
         o = self.slept(); self.act("max", "cancel_trip", [self.n1]); k = self.mine()[0]["tickets"][0]["id"]; self.act("max", "rescue", [[k], [], self.t + D]); x = next(t for t in self.mine()[0]["tickets"] if t["state"] == "live"); self.assertEqual((x["trip"], x["bed"]["kind"]), (self.n2, "any")); self.assertEqual(self.mine()[0]["owed_back"], 0); self.assertEqual(self.raw("max", "set_cabins", [self.big, 0])["why"], "lose")
 
 
+class OneTrainTwoParts(Base):
+    def test_both_parts_are_late_together_until_they_part(self):
+        stops = [{"name": n, "min": i * 60, "zone": "Africa/Kigali"} for i, n in enumerate(("Kigali", "Muhanga", "Kibuye"))]; self.act("max", "add_route", [{"svc": "train", "name": "West", "company": "Volta", "currency": "RWF", "stops": stops, "rules": RULES, "fares": [{"from": 0, "upto": [0, 2000, 4000]}], "papers": None}]); west = list(self.e().s["routes"])[-1]
+        a, b = (self.act("max", "add_trip", [{"route": r, "vehicle": v, "driver": "Joy", "date": "2026-12-09", "minute": 600, "number": "12"}]) and list(self.e().s["trips"])[-1] for r, v in ((self.route, self.big), (west, self.tiny))); self.booked(trip=a); self.booked("cu2", trip=b); self.sent.clear(); self.act("dee", "late", [a, 1200]); self.assertEqual([self.e().trip(x)["late_s"] for x in (a, b)], [1200, 1200]); self.assertEqual({w for _, w in self.sent}, {"cu1", "cu2"})
+        self.t = self.e().at(a, 1, True) + 60; self.act("dee", "late", [a, 2400]); self.assertEqual([self.e().trip(x)["late_s"] for x in (a, b)], [2400, 1200], "they parted in Muhanga"); self.assertEqual({t.get("number") for t in self.ok("cu1", "look")["trips"] if t["id"] == a}, {"12"})
+
+
 class TwoCompanies(Base):
     """Volta drives from Kigali to Huye (5,000; 14:00 to 16:00), Akagera sails from Huye to Rusizi (3,000; 16:30 and 19:00, one hour). One journey, two companies, each paid for its own part."""
     def setUp(self):
@@ -195,7 +202,7 @@ class TwoCompanies(Base):
         self.bact("set_joined", [self.r2, False]); self.assertEqual(self.way(second=self.b2)["why"], "no_trip"); self.bact("set_joined", [self.r2, True]); self.assertEqual(self.s.call("cu1", "", "way_hold", {"legs": [{"business": self.b, "trip": self.b1, "from": 0, "to": 1}, {"business": self.m, "trip": self.t2, "from": 0, "to": 2}], "people": [{"age": 30}], "key": "z"}, self.t)["why"], "change", "that boat does not stop there")
 
     def test_the_first_company_is_late_and_the_second_gives_a_seat_on_its_next_trip(self):
-        self.gone(); self.sent.clear(); self.act("dee", "late", [self.t1, 15 * 60]); self.assertIsNone(self.ways()[0]["wrong"], "16:15 is still in time for 16:30"); self.assertEqual(self.over("way_next")["why"], "state"); self.act("dee", "late", [self.t1, 25 * 60]); x = self.ways()[0]["wrong"]; self.assertEqual((x["kind"], x["leg"], x["next"]), ("late", 0, self.b2)); self.assertEqual([k for k, _ in self.sent].count("booking_trip_changed"), 3, "late, later, and once that the boat is missed")
+        self.gone(); self.sent.clear(); self.act("dee", "late", [self.t1, 15 * 60]); self.assertIsNone(self.ways()[0]["wrong"], "16:15 is still in time for 16:30"); self.assertEqual(self.over("way_next")["why"], "state"); self.act("dee", "late", [self.t1, 25 * 60]); x = self.ways()[0]["wrong"]; self.assertEqual((x["kind"], x["leg"], x["next"]), ("late", 0, self.b2)); self.assertEqual([k for k, _ in self.sent].count("booking_trip_changed"), 2, "15 minutes late, and then that the boat is missed: one message each")
         self.assertEqual(self.s.call("cu2", "", "way_next", {"way": self.ways()[0]["id"]}, self.t)["why"], "none"); self.assertTrue(self.over("way_next")["ok"]); self.assertEqual([t["trip"] for t in self.at(self.b)["tickets"] if t["state"] == "live"], [self.b2]); self.assertIsNone(self.ways()[0]["wrong"]); self.assertEqual(self.at(self.b)["owed_back"], 0)
 
     def test_the_money_back_when_the_journey_makes_no_sense_any_more(self):

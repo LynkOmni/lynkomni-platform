@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Ongeza kitu",
   "bc_a_alone": "Ukighairi sehemu moja, nyingine zinabaki.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Jukwaa limebadilika. Lilikuwa {was}.",
   "bc_l_closed": "{stop} kimefungwa. Nini kinakufaa?",
   "bc_l_delay": "Safari hii ilichelewa. Unarudishiwa {amount}.",
+  "bc_l_divides": "Treni hii hugawanyika {stop}. Keti kwenye sehemu inayoenda {end}.",
   "bc_l_fee": "Ukighairi, biashara inabaki na {fee}.",
   "bc_l_first": "Daraja la kwanza",
   "bc_l_help": "Msaada wa kupanda na kushuka",

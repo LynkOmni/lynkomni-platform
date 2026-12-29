@@ -187,7 +187,7 @@ class LiveLines:
         trips = [t for t in e.s["trips"].values() if t["id"] in been or (t["state"] == "planned" and s.t < e.end(t) + t["late_s"] and t["start"] < s.t + SHOWN_DAYS * DAY)]
         rules = lambda r: {**r, "codes": {k: v for k, v in r["codes"].items() if k in CARDS}}
         return {"ok": True, "now": s.t, "platforms": {k: v for k, v in e.s["platforms"].items() if k.split("|")[0] in {t["id"] for t in trips}}, "routes": [{**{k: v for k, v in r.items() if k != "public"}, "rules": rules(r["rules"])} for r in e.s["routes"].values()], "vehicles": [{k: v[k] for k in ("id", "name", "seats", "lift", "hold_kg", "deck", "cabins") if k in v} for v in e.s["vehicles"].values()],
-                "trips": [{k: t[k] for k in ("id", "route", "vehicle", "start", "state", "closed", "late_s")} for t in trips],
+                "trips": [{k: t[k] for k in ("id", "route", "vehicle", "start", "state", "closed", "late_s", "number") if k in t} for t in trips],
                 "beds": {t["id"]: l for t in trips if (l := [{"ref": "", "kind": x["kind"], "n": x["n"]} for x in e.parties(t["id"]) if x["ref"] not in mine])},
                 "decks": {t["id"]: l for t in trips if (l := [{"from": x["from"], "to": x["to"], "cm": x["car"]["cm"], "kg": x["car"]["kg"]} for x in e.by_trip.get(t["id"], []) if e._on_deck(x) and e.order(x["order"])["state"] != "released" and x["order"] not in mine])},
                 "taken": {t["id"]: {seat: [[x["from"], x["to"]] for x in l if x["order"] not in mine] for seat, l in e.on.get(t["id"], {}).items() if any(x["order"] not in mine for x in l)} for t in trips}}
@@ -370,11 +370,12 @@ class LiveLines:
         for y in w["legs"]: e, o = s._part(y); done.append(s._cancel(e, y["m"], who, {"order": y["order"]})["ok"] if o["state"] == "confirmed" else e.let_go(o["id"])["ok"]); s._done(y["m"], e)
         if w["state"] == "held": s._way_look(w)
         return {"ok": True} if any(done) else no("state")
-    def _way_watch(s, wid):
+    def _way_watch(s, wid, known=False):
         """Tells the traveller once when a journey does not fit together any more."""
         w = s.ways.get(wid); x = w and s._way_wrong(w)
         if not x or x["leg"] in w["told"]: return
-        w["told"] = [*w["told"], x["leg"]]; s.ways.put(wid, w); y = w["legs"][x["leg"]]; s.p.notifier.notify("booking_trip_changed", w["who"], f"way:{wid}:{x['leg']}:{s.t}", s.t, business=y["m"], record=y["order"], facts={"parts": 1})
+        w["told"] = [*w["told"], x["leg"]]; s.ways.put(wid, w); y = w["legs"][x["leg"]]
+        if not known: s.p.notifier.notify("booking_trip_changed", w["who"], f"way:{wid}:{x['leg']}:{s.t}", s.t, business=y["m"], record=y["order"], facts={"parts": 1})
 
     # ---- passes for many trips
     @staticmethod
@@ -520,16 +521,21 @@ class LiveLines:
             if op == "left_out": o = e.order(e.ticket(a[0])["order"]); s._done(m, e); o["told"]["top"] += r.get("on_top", 0); e.touched.add(("orders", o["id"]))
         if op == "cancel": hit[a[0]] = {"kind": "off"}
         if op == "platform" and e.s["platforms"][f"{a[0]}|{a[1]}"]["was"] and -900 < e.at(a[0], a[1], True) - s.t < 3 * 3600: hit = {t["id"]: {} for t in e.aboard(a[0]) if t["state"] == "live" and t["from"] == a[1]}      # who may be on the way to the wrong one
-        if op == "late" and a[1] >= 900: late = a[1] // 60; hit = {t["id"]: {} for t in e.aboard(a[0]) if t["state"] == "live"}
-        people = {}
+        together = [a[0], *(p["trip"] for p in e.parts(a[0]) if s.t < e.at(a[0], p["stop"]))] if op == "late" else []          # the parts of one train are late together until they part
+        if op == "late" and a[1] >= 900: late = a[1] // 60; hit = {t["id"]: {} for i in together for t in e.aboard(i) if t["state"] == "live"}
+        people, known = {}, set()
         for k in hit: o = e.order(e.ticket(k)["order"]); people.setdefault((o["customer"], o["id"]), 0); people[(o["customer"], o["id"])] += 1
         s._done(m, e)
         for (who, i), n in people.items():
             if not s._person(who): continue
             pub = e.order(i)["told"]["id"]
-            if late: s.p.booking_auto.late(who, m, pub, min(late, 2880), s.t)
+            if late:                                                               # what else of theirs it breaks is told in one message; when it breaks nothing, only that it is late
+                had = sum(1 for _ in s.p.booking_auto.trips.items()); s.p.booking_auto.late(who, m, pub, min(late, 2880), s.t)
+                if sum(1 for _ in s.p.booking_auto.trips.items()) > had: known.add(e.order(i).get("way")); continue
+                if (w := e.order(i).get("way")) and s._way_wrong(s.ways.get(w)): continue                     # told below, with the choice
+                s.p.notifier.notify("booking_trip_changed", who, f"late:{pub}:{late}", s.t, business=m, record=pub, facts={"parts": n})
             else: s.p.notifier.notify("booking_trip_changed", who, f"line:{pub}:{op}:{s.t}", s.t, business=m, record=pub, facts={"parts": n})
-        for wid in sorted({w for k in {*hit, *([t["id"] for t in e.aboard(a[0])] if op in ("late", "left_out") and e.trip(a[0]) else [])} if (w := e.order(e.ticket(k)["order"]).get("way"))}): s._way_watch(wid)
+        for wid in sorted({w for k in {*hit, *(t["id"] for i in together for t in e.aboard(i))} if (w := e.order(e.ticket(k)["order"]).get("way"))}): s._way_watch(wid, wid in known)
 
 
 def _words(x):

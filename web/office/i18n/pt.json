@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Mudar para {stop}",
   "ln_tolls": "Portagens",
   "ln_tonnes": "Peso em toneladas",
+  "ln_train_no": "Número do comboio",
+  "ln_train_rule": "Duas viagens com o mesmo número e hora são duas partes de um só comboio.",
   "ln_trip": "Viagem",
   "ln_trip_off": "Viagem cancelada. {moved} pessoas passam para outra viagem e {back} recebem o dinheiro de volta.",
   "ln_trips": "Viagens",

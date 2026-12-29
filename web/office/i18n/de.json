@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Zu {stop} wechseln",
   "ln_tolls": "Straßenmaut",
   "ln_tonnes": "Gewicht in Tonnen",
+  "ln_train_no": "Zugnummer",
+  "ln_train_rule": "Zwei Fahrten mit derselben Nummer und Zeit sind zwei Teile eines Zuges.",
   "ln_trip": "Fahrt",
   "ln_trip_off": "Fahrt abgesagt. {moved} Personen haben eine andere Fahrt, {back} bekommen ihr Geld zurück.",
   "ln_trips": "Fahrten",

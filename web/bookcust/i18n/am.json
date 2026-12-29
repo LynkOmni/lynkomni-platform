@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "ሌላ ነገር ያክሉ",
   "bc_a_alone": "አንዱን ክፍል ከሰረዙ ሌሎቹ ይቀራሉ።",
@@ -343,6 +343,7 @@
   "bc_l_changed": "መድረኩ ተቀይሯል። ቀድሞ {was} ነበር።",
   "bc_l_closed": "{stop} ዝግ ነው። የትኛው ይስማማዎታል?",
   "bc_l_delay": "ይህ ጉዞ ዘግይቷል። {amount} ይመለስልዎታል።",
+  "bc_l_divides": "ይህ ባቡር በ{stop} ይከፈላል። ወደ {end} በሚሄደው ክፍል ይቀመጡ።",
   "bc_l_fee": "ከሰረዙ ንግዱ {fee} ያስቀራል።",
   "bc_l_first": "አንደኛ ማዕረግ",
   "bc_l_help": "ለመሳፈር እና ለመውረድ እርዳታ",

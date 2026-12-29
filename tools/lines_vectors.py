@@ -29,6 +29,11 @@ def day(seed, zone, rules):
     act("set_deck", v[0], 2000, 40000, "m"); act("set_deck", v[1], 900, 9000, "m"); act("set_deck", v[2], 1500, 35000, "c"); act("set_deck", v[2], 700, 35000, "m"); [act("set_cars", y, {"car": 150}, "m") for y in r[2:]]; act("set_cars", r[0], {"car": 200, "truck": 350, "motorbike": 700}, "m"); act("set_cars", r[1], {"car": 150}, "m"); act("set_cars", r[1], {"bus": 150}, "m")
     act("set_cabins", v[0], 2, "m"); act("set_cabins", v[1], 1, "m"); act("set_cabins", v[2], 2, "d"); [act("set_night", y, 900, 400, "m") for y in r[:2]]
     trips = [x["id"] for x in (act("add_trip", {"route": rnd.choice(r), "vehicle": v[i % 3], "driver": rnd.choice(["Eric", "Jean"]), "date": "2026-12-08", "minute": 11 * 60 + i * 37}, "o") for i in range(18)) if x["ok"]]
+    # one train in two parts: driven once, and late together until they part
+    ia, ib = (act("add_route", {"name": n, "company": "Rail", "currency": "RWF", "stops": stops(l), "rules": rules, "fares": [{"from": 0, "upto": [0, 10, 20, 30]}], "papers": None}, "o")["id"] for n, l in (("I1", ["Kigali", "Muhanga", "Huye", "Kabale"]), ("I2", ["Kigali", "Muhanga", "Goma", "Bukavu"])))
+    for i, y in enumerate((ia, ib)): act("add_trip", {"route": y, "vehicle": v[i], "driver": "Kim", "date": "2026-12-10", "minute": 500 + seed % 2 * i, "number": " IC 7 "}, "o")
+    pa = [t["id"] for t in e.s["trips"].values() if t.get("number")]
+    if pa: act("late", pa[0], 600, "c"); act("late", pa[-1], 900, "c")
     orders, tickets, bags, passes, keys, codes = [], [], [], [], 0, {}
     def seen(x):
         for k, c in (x.get("codes") or {}).items(): codes[k] = "#" + c; tickets.append(k)
@@ -98,7 +103,7 @@ def day(seed, zone, rules):
         elif k < .99: act("set_fares", r[0], w["t"] + 60, [0, 1100, 2600, 6100], "m"); act("refit", rnd.choice(v), [seat(i) for i in range(rnd.choice([5, 9]))], True, "New seats", "m")
         else:
             keys += 1; act("join_sales", [{"key": f"off{keys}-{j}", "trip": trip, "from": 0, "to": last, "people": [{"who": f"q{j}", "age": 30, "seat": "6", "nation": "RW"}], "customer": f"q{j}", "t": w["t"] - 60 + j, "amount": 6000} for j in range(2)])
-    end = lambda: json.loads(json.dumps({"tickets": [[t["id"], t["trip"], t["from"], t["to"], t["seat"], t["price"], t["state"], t["moved"], t["fee"], (t.get("car") or {}).get("cm"), (t.get("bed") or {}).get("kind"), bool(t.get("meal"))] for t in e.s["tickets"].values()], "orders": [[o["id"], o["state"], o["total"], o["owed_back"], o["extra"]] for o in e.s["orders"].values()], "bags": [[b["id"], b["ticket"], b["price"], len(b["steps"])] for b in e.s["bags"].values()]}))
+    end = lambda: json.loads(json.dumps({"tickets": [[t["id"], t["trip"], t["from"], t["to"], t["seat"], t["price"], t["state"], t["moved"], t["fee"], (t.get("car") or {}).get("cm"), (t.get("bed") or {}).get("kind"), bool(t.get("meal"))] for t in e.s["tickets"].values()], "trips": [[t["id"], t["late_s"], t.get("number")] for t in e.s["trips"].values()], "orders": [[o["id"], o["state"], o["total"], o["owed_back"], o["extra"]] for o in e.s["orders"].values()], "bags": [[b["id"], b["ticket"], b["price"], len(b["steps"])] for b in e.s["bags"].values()]}))
     was = end(); again = Lines(PEOPLE, lambda: w["t"], code, lambda c: "#" + c, json.loads(json.dumps(e.s))); assert {k: {x: [y["id"] for y in l] for x, l in v.items() if l} for k, v in again.on.items() if any(v.values())} == {k: {x: sorted((y["id"] for y in l), key=lambda i: int(i[2:])) for x, l in v.items() if l} for k, v in e.on.items() if any(v.values())}, "a restart seats everybody as they were"
     return {"zone": zone, "steps": steps, "end": was}
 

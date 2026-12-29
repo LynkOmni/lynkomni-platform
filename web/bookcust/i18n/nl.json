@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Iets toevoegen",
   "bc_a_alone": "Als u een deel annuleert, blijven de andere.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Het perron is gewijzigd. Het was {was}.",
   "bc_l_closed": "{stop} is gesloten. Wat past u?",
   "bc_l_delay": "Deze reis was te laat. U krijgt {amount} terug.",
+  "bc_l_divides": "Deze trein wordt gesplitst in {stop}. Ga zitten in het deel naar {end}.",
   "bc_l_fee": "Als u annuleert, houdt het bedrijf {fee}.",
   "bc_l_first": "Eerste klas",
   "bc_l_help": "Hulp bij in- en uitstappen",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Passare a {stop}",
   "ln_tolls": "Pedaggi",
   "ln_tonnes": "Peso in tonnellate",
+  "ln_train_no": "Numero del treno",
+  "ln_train_rule": "Due viaggi con lo stesso numero e la stessa ora sono due parti di un solo treno.",
   "ln_trip": "Tragitto",
   "ln_trip_off": "Corsa annullata. {moved} persone passano a un’altra corsa, {back} ricevono il rimborso.",
   "ln_trips": "Corse",

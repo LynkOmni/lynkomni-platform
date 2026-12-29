@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Flytt til {stop}",
   "ln_tolls": "Bompenger",
   "ln_tonnes": "Vekt i tonn",
+  "ln_train_no": "Tognummer",
+  "ln_train_rule": "To turer med samme nummer og tid er to deler av ett tog.",
   "ln_trip": "Tur",
   "ln_trip_off": "Turen er avlyst. {moved} personer er flyttet til en annen tur, {back} får pengene tilbake.",
   "ln_trips": "Turer",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Ongeraho ikindi",
   "bc_a_alone": "Nuhagarika igice kimwe, ibindi bigumaho.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Aho bategera hahindutse. Hari {was}.",
   "bc_l_closed": "{stop} harafunze. Ni iki kikunogeye?",
   "bc_l_delay": "Uru rugendo rwakererewe. Urasubizwa {amount}.",
+  "bc_l_divides": "Iyi gari ya moshi itandukanira kuri {stop}. Icara mu gice kijya kuri {end}.",
   "bc_l_fee": "Nuhagarika, ubucuruzi busigarana {fee}.",
   "bc_l_first": "Icyiciro cya mbere",
   "bc_l_help": "Ubufasha bwo kurira no kururuka",

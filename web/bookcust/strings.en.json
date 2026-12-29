@@ -926,5 +926,6 @@
  "bc_w_failed": "One part of your journey does not run",
  "bc_w_drop": "Money back for the rest",
  "bc_w_off": "Not every part was paid in time. What you paid goes back to you.",
- "bc_w_each": "Each part follows the rule of its own company."
+ "bc_w_each": "Each part follows the rule of its own company.",
+ "bc_l_divides": "This train divides at {stop}. Sit in the part to {end}."
 }

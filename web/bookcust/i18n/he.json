@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "להוסיף משהו",
   "bc_a_alone": "אם מבטלים חלק אחד, האחרים נשארים.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "הרציף השתנה. הוא היה {was}.",
   "bc_l_closed": "{stop} סגורה. מה מתאים לך?",
   "bc_l_delay": "הנסיעה הזאת איחרה. מוחזר לך {amount}.",
+  "bc_l_divides": "הרכבת הזאת מתפצלת ב{stop}. יש לשבת בחלק שנוסע אל {end}.",
   "bc_l_fee": "אם תבטלו, העסק ישאיר אצלו {fee}.",
   "bc_l_first": "מחלקה ראשונה",
   "bc_l_help": "עזרה בעלייה ובירידה",

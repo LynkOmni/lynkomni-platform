@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Añadir algo",
   "bc_a_alone": "Si cancela una parte, las demás se quedan.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "El andén ha cambiado. Era el {was}.",
   "bc_l_closed": "{stop} está cerrada. ¿Qué le conviene?",
   "bc_l_delay": "Este viaje llegó tarde. Recupera {amount}.",
+  "bc_l_divides": "Este tren se divide en {stop}. Siéntese en la parte que va a {end}.",
   "bc_l_fee": "Si cancela, el negocio se queda con {fee}.",
   "bc_l_first": "Primera clase",
   "bc_l_help": "Ayuda para subir y bajar",

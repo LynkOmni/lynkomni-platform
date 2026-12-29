@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Flytta till {stop}",
   "ln_tolls": "Vägtullar",
   "ln_tonnes": "Vikt i ton",
+  "ln_train_no": "Tågnummer",
+  "ln_train_rule": "Två turer med samma nummer och tid är två delar av ett tåg.",
   "ln_trip": "Resa",
   "ln_trip_off": "Turen är inställd. {moved} personer har flyttats till en annan tur, {back} får pengarna tillbaka.",
   "ln_trips": "Turer",

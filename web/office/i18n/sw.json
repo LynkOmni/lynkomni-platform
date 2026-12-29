@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Hamishia {stop}",
   "ln_tolls": "Ada za barabara",
   "ln_tonnes": "Uzito kwa tani",
+  "ln_train_no": "Nambari ya treni",
+  "ln_train_rule": "Safari mbili zenye nambari na saa sawa ni sehemu mbili za treni moja.",
   "ln_trip": "Safari",
   "ln_trip_off": "Safari imeghairiwa. Watu {moved} wamehamishiwa safari nyingine, {back} wanarudishiwa pesa zao.",
   "ln_trips": "Safari",

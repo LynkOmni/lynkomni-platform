@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Premestite na {stop}",
   "ln_tolls": "Putarine",
   "ln_tonnes": "Težina u tonama",
+  "ln_train_no": "Broj voza",
+  "ln_train_rule": "Dve vožnje sa istim brojem i vremenom su dva dela jednog voza.",
   "ln_trip": "Vožnja",
   "ln_trip_off": "Vožnja je otkazana. {moved} ljudi prelazi na drugu vožnju, {back} dobija novac nazad.",
   "ln_trips": "Vožnje",

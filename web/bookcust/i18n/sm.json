@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "Ua suia le tulaga. O le {was} muamua.",
   "bc_l_closed": "Ua tapunia {stop}. O le ā e fetaui mo oe?",
   "bc_l_delay": "Na tuai lenei malaga. E toe foʻi atu ia te oe le {amount}.",
+  "bc_l_divides": "E vaelua lenei nofoaafi i {stop}. Nofo i le vaega e alu i {end}.",
   "bc_l_fee": "Afai e te soloia, e taofia e le pisinisi le {fee}.",
   "bc_l_first": "Vasega muamua",
   "bc_l_help": "Fesoasoani i le alu i luga ma le alu ifo",

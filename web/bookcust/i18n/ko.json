@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3913c5945a2ec7b158236dcb1e48408ff70ce9ca9b75d6c70814fe5d28168990",
+ "source_sha256": "0e25ffabd57359d14650d9bb609f78115a3c9e6bf6c18c20812a3b2ea10b1b02",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -343,6 +343,7 @@
   "bc_l_changed": "승강장이 바뀌었습니다. 이전은 {was}입니다.",
   "bc_l_closed": "{stop}은(는) 닫혀 있어요. 어떤 것이 좋으세요?",
   "bc_l_delay": "이 여행은 늦었습니다. {amount}을(를) 돌려받습니다.",
+  "bc_l_divides": "이 열차는 {stop}에서 나뉩니다. {end}행 칸에 앉으세요.",
   "bc_l_fee": "취소하면 업체가 {fee}을(를) 가져가요.",
   "bc_l_first": "일등석",
   "bc_l_help": "타고 내릴 때 도움",

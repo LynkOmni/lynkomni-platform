@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
+ "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7200,6 +7200,8 @@
   "ln_to_stop": "Chuyển sang {stop}",
   "ln_tolls": "Phí đường bộ",
   "ln_tonnes": "Trọng lượng, tính bằng tấn",
+  "ln_train_no": "Số tàu",
+  "ln_train_rule": "Hai chuyến cùng số và cùng giờ là hai phần của một đoàn tàu.",
   "ln_trip": "Chuyến đi",
   "ln_trip_off": "Chuyến đã hủy. {moved} người chuyển sang chuyến khác, {back} người được nhận lại tiền.",
   "ln_trips": "Các chuyến",
