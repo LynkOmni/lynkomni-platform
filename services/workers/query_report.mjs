@@ -10702,8 +10702,8 @@ ${this.factsPageCard()}${this.listingCard()}${this.reviewAsk()}${this.card(t("qy
         return one("qc_link_out_broken", this.goneRows(), W?.gone?.all ?? 0) + one("qc_picture_heavy", this.heavyRows(), W?.heavy?.all ?? 0);
     }
     fileRows() {
-        const t = this.c.t, say = { pic: "qy_ln_pic", js: "qy_af_js", css: "qy_af_css" }, k = this.f["afkind"];
-        return (this.w.web?.files?.rows ?? []).filter((x) => !k || x[0] === k).sort((a, b) => (b[3] ?? 0) * b[4] - (a[3] ?? 0) * a[4] || b[4] - a[4]).map(([kind, a, opens, kb, n]) => ({ name: qvApart(qvFile(a)), text: [t(say[kind]), t(opens === null ? "qy_site_new" : opens ? "qy_tb_fine" : "qy_c_page_broken"), kb ? t("qy_hv_kb", { n: this.c.num(kb) }) : "", t("qy_oc_n", { n: this.c.num(n) })].filter(Boolean).join(" · ") }));
+        const t = this.c.t, say = { pic: "qy_ln_pic", js: "qy_af_js", css: "qy_af_css" }, bad = { pic: "qc_picture_broken_s", js: "qc_script_broken_s", css: "qc_style_broken_s" }, k = this.f["afkind"];
+        return (this.w.web?.files?.rows ?? []).filter((x) => !k || x[0] === k).sort((a, b) => (b[3] ?? 0) * b[4] - (a[3] ?? 0) * a[4] || b[4] - a[4]).map(([kind, a, opens, kb, n]) => ({ name: qvApart(qvFile(a)), text: [t(opens === 0 ? bad[kind] : say[kind]), opens === null ? t("qy_site_new") : "", kb ? t("qy_hv_kb", { n: this.c.num(kb) }) : "", t("qy_oc_n", { n: this.c.num(n) })].filter(Boolean).join(" · ") }));
     }
     allFilesCard() {
         const t = this.c.t, W = this.w.web?.files;

@@ -422,7 +422,7 @@ test("competing pages and words seldom clicked stand on Rankings with their figu
   w.chances = { clash: [], seldom: [], devices: [] }; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_kb"]!));
 });
 test("all files of the pages, heaviest first, by kind, and in the file to take away", () => {
-  const { v } = make(); v.page = "site"; let h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.indexOf("bread-basket.jpg") < h.indexOf("shop.js") && h.indexOf("shop.js") < h.indexOf("old-oven.png"), "weight times pages"); assert.match(h, /Style sheet · [^<]*does not open/i);
+  const { v } = make(); v.page = "site"; let h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.indexOf("bread-basket.jpg") < h.indexOf("shop.js") && h.indexOf("shop.js") < h.indexOf("old-oven.png"), "weight times pages"); assert.match(h, /old-style.css[\s\S]*Pages: 2/); assert.ok(h.includes(W["qc_style_broken_s"] ?? "qc_style_broken_s"));
   assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("shop.js")); v.f["afkind"] = "js"; h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.includes("shop.js") && !h.includes("bread-basket.jpg"));
 });
 test("filters are kept under a name, open again on the newest list, and only who may changes them", () => {
