@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5D3CCHdwJgzIMMs//odOhOD5+DnLJW70zOItF+7LFhU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4wOspqlGFjsG1VZJLRznvVlvxqGT3xymM4ZqsDLTfq8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Safety Page</title>
 <meta name="description" content="Interactive emulator of the safety page: one report form for everything, danger first, and decisions explained with a way to ask for another look.">
@@ -5783,7 +5783,7 @@ function messagesList(items, t, icon, when) {
 }
 
 // ---- ts/src/rianfind.generated.js
-const RIAN_FIND = { "sure": 6200, "sure_missing": 8500, "close": 3600, "close_read": 4500, "close_read_syllables": 3400, "answer_share": 50, "close_with_ai": 5300, "lead": 700, "options_max": 3, "word_counts": 3, "common_rows": 4, "same_word_min": 4, "same_word_ending": 2, "question_chars": 400 };
+const RIAN_FIND = { "sure": 6200, "sure_missing": 8500, "close": 3600, "close_read": 4500, "close_read_syllables": 3400, "answer_share": 50, "brand_words": 4, "close_with_ai": 5300, "lead": 700, "options_max": 3, "word_counts": 3, "common_rows": 4, "same_word_min": 4, "same_word_ending": 2, "meaning": 5000, "question_chars": 400 };
 
 // ---- ts/src/rianfind.js
 
@@ -5874,7 +5874,7 @@ function rzMatch(ix, question, plain = null) {
     let whole = 0;
     for (const [k, c] of asked)
         whole += weight(k, c);
-    const names = rzNames(question), usual = rzCommon(ix), best = new Map();
+    const names = rzNames(question), usual = rzCommon(ix), brand = !!ix.told && !rzWords(question).some((w) => w.startsWith("lynk")), best = new Map();
     for (const r of ix.rows) {
         let both = 0, its = 0;
         for (const [k, c] of asked)
@@ -5885,6 +5885,8 @@ function rzMatch(ix, question, plain = null) {
         let score = Math.floor((2 * Math.floor(10000 * both / whole) + Math.floor(10000 * both / its)) / 3);
         if (r.names.size !== names.size || [...r.names].some((x) => !names.has(x)) || score >= RZ.sure && !rzTelling(question, r.ready, plain) || score >= RZ.sure && score < RZ.sure_missing && rzMissing(question, r.ready, usual))
             score = Math.min(score, RZ.sure - 1);
+        if (brand && score < RZ.sure && rzWords(r.ready).includes("lynkomni") && new Set(rzWords(r.ready)).size <= RZ.brand_words && rzMissing(question, r.ready, usual))
+            continue; // "Tell me a joke" is no "Tell me about LynkOmni"
         if (score > (best.get(r.n) ?? 0))
             best.set(r.n, score);
     }
