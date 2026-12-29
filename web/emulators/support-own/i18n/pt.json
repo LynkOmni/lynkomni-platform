@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "Endereço web",
   "oha_from": "Esconder este ticket de",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "O cliente não responde",
   "ohe_w_rated": "O cliente dá estrelas",
   "ohe_w_written": "O cliente escreve de novo",
+  "ohf_asked": "Pedido",
   "ohf_breaks": "Pausas",
   "ohf_eg_break": "Almoço",
   "ohf_hide": "Tirar palavras",

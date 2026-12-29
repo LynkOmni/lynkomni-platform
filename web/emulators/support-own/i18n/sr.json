@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "Веб адреса",
   "oha_from": "Сакријте овај тикет од",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Купац не одговара",
   "ohe_w_rated": "Купац даје звездице",
   "ohe_w_written": "Купац поново пише",
+  "ohf_asked": "Питано",
   "ohf_breaks": "Паузе",
   "ohf_eg_break": "Ручак",
   "ohf_hide": "Уклони речи",

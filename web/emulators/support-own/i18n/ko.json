@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "웹 주소",
   "oha_from": "이 티켓을 볼 수 없게 할 사람",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "고객이 답하지 않을 때",
   "ohe_w_rated": "고객이 별점을 줄 때",
   "ohe_w_written": "고객이 다시 쓸 때",
+  "ohf_asked": "요청됨",
   "ohf_breaks": "휴식",
   "ohf_eg_break": "점심 식사",
   "ohf_hide": "단어 지우기",

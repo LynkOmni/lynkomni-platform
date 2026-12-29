@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "網址",
   "oha_from": "不讓這些人看到此工單",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "客戶沒有回覆",
   "ohe_w_rated": "客戶給出星級",
   "ohe_w_written": "客戶再次來信",
+  "ohf_asked": "已申請",
   "ohf_breaks": "休息",
   "ohf_eg_break": "午餐",
   "ohf_hide": "去掉詞語",

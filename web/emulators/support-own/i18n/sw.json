@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "Anwani ya wavuti",
   "oha_from": "Wafiche tikiti hii",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Mteja hajibu",
   "ohe_w_rated": "Mteja anatoa nyota",
   "ohe_w_written": "Mteja anaandika tena",
+  "ohf_asked": "Imeombwa",
   "ohf_breaks": "Mapumziko",
   "ohf_eg_break": "Chakula cha mchana",
   "ohf_hide": "Ondoa maneno",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "Nettadresse",
   "oha_from": "Hold denne saken unna",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Kunden svarer ikke",
   "ohe_w_rated": "Kunden gir stjerner",
   "ohe_w_written": "Kunden skriver igjen",
+  "ohf_asked": "Spurt",
   "ohf_breaks": "Pauser",
   "ohf_eg_break": "Lunsj",
   "ohf_hide": "Fjern ord",

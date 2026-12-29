@@ -43,3 +43,6 @@ test("a break, a colleague told, words taken out, the order of the list and the 
   assert.deepEqual(D.matches("ama", { sort: "new" }, AT + 9).map((x) => D.find(x)!.name), ["Kofi", "Jean"]); assert.deepEqual(D.matches("ama", { sort: "name" }, AT + 9).map((x) => D.find(x)!.name), ["Jean", "Kofi"]);
   D.setWhy("ama", "", "Too slow", AT); const w = D.whys[0]!.id; D.say("ama", id, "Done", AT + 9, D.find(id)!.messages.length); D.solve("ama", id, AT + 10); D.rate("jean", id, 5, "", w); assert.equal(D.find(id)!.why, undefined); D.rate("jean", id, 1, "", w); assert.equal(D.find(id)!.why, w); const r = D.report("ama", AT - 60, AT + 60); assert.ok("whys" in r && r.whys[0]!.n === 1);
 });
+test("the search form opens on every plan and offers every part a row can show", () => {
+  for (const tier of ["free", "plus", "pro", "max"] as const) { const D = new OwnHelpDesk(tier, { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: 0 }), st = newOhvState(D, "ama", AT); D.open({ customer: "jean", name: "Jean", way: "chat", text: "Late", lang: "en", at: AT, country: "RW" }); ownDeskAct(L, st, "ohv:view:find"); const h = ownDeskHtml(L, st, "work"); assert.ok(h.includes("ohf_sort")); assert.equal(h.includes("ohf_asked"), tier === "pro" || tier === "max"); }
+});

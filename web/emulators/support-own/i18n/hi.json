@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "वेब पता",
   "oha_from": "यह टिकट इनसे छिपाएँ",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "ग्राहक जवाब न दे",
   "ohe_w_rated": "ग्राहक सितारे दे",
   "ohe_w_written": "ग्राहक फिर से लिखे",
+  "ohf_asked": "माँगा गया",
   "ohf_breaks": "विराम",
   "ohf_eg_break": "दोपहर का भोजन",
   "ohf_hide": "शब्द हटाएँ",

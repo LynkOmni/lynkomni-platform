@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "Địa chỉ web",
   "oha_from": "Giấu phiếu này với",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Khách hàng không trả lời",
   "ohe_w_rated": "Khách hàng cho sao",
   "ohe_w_written": "Khách hàng viết lại",
+  "ohf_asked": "Đã yêu cầu",
   "ohf_breaks": "Giờ nghỉ",
   "ohf_eg_break": "Bữa trưa",
   "ohf_hide": "Bỏ từ",

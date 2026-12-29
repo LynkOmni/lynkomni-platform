@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "824334fd02fa09fbff75e01c4601f67c2f03d968d9cf820b3f74c7917f13ecf0",
  "texts": {
   "gw_slug": "Веб-адрес",
   "oha_from": "Скрыть это обращение от",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Клиент не отвечает",
   "ohe_w_rated": "Клиент ставит звёзды",
   "ohe_w_written": "Клиент пишет снова",
+  "ohf_asked": "Запрошено",
   "ohf_breaks": "Перерывы",
   "ohf_eg_break": "Обед",
   "ohf_hide": "Убрать слова",
