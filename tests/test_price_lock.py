@@ -357,7 +357,6 @@ class MedLock(unittest.TestCase):
             self.assertEqual(tuple(t[key] for t in billing.FEATURES["lynkmedix_" + fam]), want)
             r = reg["cover"]["claims"] if key == "claims_per_month" else reg[fam]
             self.assertEqual(tuple(r[t] for t in billing.MT), want)
-            self.assertNotIn("lynkmedix_" + fam, billing.SUITE_MEMBERS)
         C, V = billing.FEATURES["lynkmedix_care"], billing.FEATURES["lynkmedix_cover"]
         self.assertEqual((C[1]["extra_1000_visits_cents"], C[1]["extra_10_beds_cents"], C[1]["extra_1000_listening_minutes_cents"], V[1]["extra_1000_members_cents"], V[1]["extra_claim_cents"]), (300, 500, 500, 1000, 5))
 

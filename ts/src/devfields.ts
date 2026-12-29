@@ -208,6 +208,7 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
     if (!id && ((body["amount_minor"] as number) <= 0 || d < 1 || d > RFX.exchange.days || !/^[A-Z]{3}$/.test(body["currency"] as string))) return no(422, "a request is for a whole amount above nothing, in one currency, for 1 to 90 days");
   }
   if (scope === "rewards:points.write" && !id && body["member"] !== "practice-member") return no(404, "there is no such member");
+  if (scope === "jobs:offers.write" && !id && body["application"] !== "sample-7") return no(404, "there is no such record");
   if (scope === "devices:connections.write" && !id && !find("devices.devices", body["device"])) return no(404, "there is no such record");
   if (scope === "chat:statuses.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : (body["custom"] ?? null) !== null ? no(422, RFX.chat.says["custom"]!) : null;
   if (scope === "chat:notices.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : String(body["about"] ?? "").trim() ? null : no(422, RFX.chat.says["empty"]!);

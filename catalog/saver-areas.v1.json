@@ -414,6 +414,24 @@
     "why": "Its users buy nothing in it; it counts as a plan"
    }
   },
+  "lynkmedix_care": {
+   "care": {
+    "several": true,
+    "never": "Nobody should have more care to save; patients pay LynkOmni nothing"
+   }
+  },
+  "lynkmedix_cover": {
+   "claims": {
+    "several": true,
+    "never": "Members pay nothing here, and a price for health cover follows the law"
+   }
+  },
+  "lynkmedix_supply": {
+   "medicines": {
+    "several": true,
+    "never": "Nobody should take more medicine to save"
+   }
+  },
   "lynkmotion_air": {
    "flights": {
     "several": true,

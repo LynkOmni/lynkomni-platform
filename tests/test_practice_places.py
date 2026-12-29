@@ -114,6 +114,8 @@ class Places(unittest.TestCase):
         from tests.test_api_routes import Base
         M = "0197a000-0000-7000-8000-000000000001"; real = Base("setUp"); real.biz = M; real.setUp(); real.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (M,)); real.p.business.take_username(M, "cornershop", now=T); d = real.d; place = d.places.make(real.app, "dev", "Same", "shop", now=T); key = d.new_key(real.app, "dev", "test", now=T, place=place)["key"]; n = 0; compared = 0
         real.p.billing.set_plan(M, "lynksupport", "max"); real.p.shared.set_role(M, "ama", "owner", "boss"); real.p.own_help.start(M, "ama", "Ama", ["en"], "Help", "Shop", 0, T)
+        from tests.test_api_routes import Full; applied = Full.hiring(real)[2]               # a practice shop has a job with somebody who applied; the real one gets its own
+        its = lambda scope, b: {**b, "application": applied} if scope == "jobs:offers.write" and isinstance(b, dict) and b.get("application") == "sample-7" else b
         real.p.queue.add_manager(M, "boss"); line = real.p.queue.add_place(M, "boss", country="RW", tz="UTC", now=T); real.p.queue.set_hours(M, line, "GEN", "boss", 0, 1440, 0, now=T)
         from services.translation import SandboxTranslator; real.p.translator = SandboxTranslator(); d.set_cap("dev", 100_000); [real.p.billing.set_plan(M, x, "max") for x in ("lynkassist", "lynksurvey")]; real.p.survey.ask_after = lambda m, service, contact_ref=None: {"survey_id": "s", "code": "c"}
         rice = "01a00000-0000-7000-8000-000000000001"; [real.p.c.store.append(M, "till", t_, x) for t_, x in (("ProductCreated", {"product_id": rice, "name": "Rice", "unit": "kg", "price": 900, "track_stock": True, "currency": "RWF"}), ("StockReceived", {"stock_receipt_id": "r", "lines": [{"product_id": rice, "quantity_milli": 40_000}]}))]
@@ -127,11 +129,11 @@ class Places(unittest.TestCase):
         for scope in [x for x in F.F["takes"] if x != "check:helpers.ask"]:          # a helper's proof is signed on the person's phone: practice has its own sample proofs (tests/test_helper_proof.py)
             good = F.F["samples"][scope]; first = next(iter(good)); tries = [good, None, {}, [], {first: good[first]}, {**good, "nobody": 1}, {**good, first: 7.5}, {**good, first: ""}, {k: v for k, v in good.items() if k != first}, {**good, first: "\u00e9" if isinstance(good[first], str) else []}]
             for b in tries:
-                n += 1; a = real.d.call(real.key, scope, M, "POST", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", swap(b), f"r{n}", now=T + n); p = d.call(key, scope, "", "POST", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", b, f"p{n}", now=T + n); compared += 1
+                n += 1; a = real.d.call(real.key, scope, M, "POST", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", swap(its(scope, b)), f"r{n}", now=T + n); p = d.call(key, scope, "", "POST", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", b, f"p{n}", now=T + n); compared += 1
                 self.assertEqual(a["status"], p["status"], (scope, b, a["body"], p["body"]))
                 if a["status"] == 200: self.assertEqual(kind(a["body"]), kind(p["body"]), scope)
                 else: self.assertEqual((a["body"]["error"]["code"], a["body"]["error"].get("fields")), (p["body"]["error"]["code"], p["body"]["error"].get("fields")), (scope, b))
-        self.assertEqual(compared, 450)                                                # 45 scopes, ten requests each
+        self.assertEqual(compared, 470)                                                # 47 scopes, ten requests each
         for at, scope in enumerate(F.F["gives"]):
             r = d.call(key, scope, "", "GET", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", now=T + 500 + at)["body"]["records"] if scope.split(":")[1] in real.d._app(real.app)["scopes"] or scope in real.scopes else []
             for x in r: self.assertEqual(set(x), set(F.F["gives"][scope]), scope)

@@ -245,6 +245,7 @@ def refused(place, scope, body, id_=None):
         except KeyError as e: return 404, e.args[0]
         except ValueError as e: return 422, e.args[0]
     if scope == "rewards:points.write" and id_ is None and body["member"] != F["samples"]["rewards:points.write"]["member"]: return 404, "there is no such member"
+    if scope == "jobs:offers.write" and id_ is None and body["application"] != F["samples"]["jobs:offers.write"]["application"]: return 404, "there is no such record"
     if scope == "devices:connections.write" and id_ is None and not r("devices.devices", body["device"]): return 404, "there is no such record"
     if scope == "chat:statuses.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else (422, CHAT["says"]["custom"]) if body.get("custom") is not None else None
     if scope == "chat:notices.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else None if body["about"].strip() else (422, CHAT["says"]["empty"])
