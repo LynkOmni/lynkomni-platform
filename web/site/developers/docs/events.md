@@ -31,6 +31,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | OutsideOrderMoved | pos:orders.read | order_id |
 | OutsideOrderPlaced | pos:orders.read | order_id |
 | OwnRecordChanged | ops:records.read | record_id |
+| OwnTicketMoved | support:tickets.read | ticket |
 | PaymentStatusChanged | payments:payments.read | payment_id |
 | PayoutConfirmed | payments:payments.read | payout_id |
 | PayoutFailed | payments:payments.read | payout_id |

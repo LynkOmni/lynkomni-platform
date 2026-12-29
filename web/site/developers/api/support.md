@@ -86,4 +86,10 @@ curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
 | text | object | No |
 | live | yesno | Yes |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| OwnTicketMoved | ticket |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

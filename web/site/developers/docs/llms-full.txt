@@ -459,6 +459,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | OutsideOrderMoved | pos:orders.read | order_id |
 | OutsideOrderPlaced | pos:orders.read | order_id |
 | OwnRecordChanged | ops:records.read | record_id |
+| OwnTicketMoved | support:tickets.read | ticket |
 | PaymentStatusChanged | payments:payments.read | payment_id |
 | PayoutConfirmed | payments:payments.read | payout_id |
 | PayoutFailed | payments:payments.read | payout_id |
@@ -1752,7 +1753,13 @@ curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
 | text | object | No |
 | live | yesno | Yes |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| OwnTicketMoved | ticket |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
