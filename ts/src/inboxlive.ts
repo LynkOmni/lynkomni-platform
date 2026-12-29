@@ -13,7 +13,7 @@ import { ALWAYS, bizAdd, bizMinutes } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
 import { CHAT } from "./chat.generated.js";
 import { mask } from "./chat.js";
-import { dkBackWhy, dkFixWhy, dkLabel, dkLabelWhy } from "./chatdesk.js";
+import { dkBackWhy, dkFixWhy, dkHide, dkJoinWhy, dkLabel, dkLabelWhy } from "./chatdesk.js";
 import type { DkMsg } from "./chatdesk.js";
 
 const IN = SERVICE.inbox;
@@ -30,12 +30,15 @@ export type CcRole = (typeof CC.agent_roles)[number];
 export type CcMode = (typeof CC.assignment)[number];
 export const CC_METRICS = Object.keys(CC.metrics) as CcMetric[];
 export interface InRes { ok: boolean; why?: string; id?: string; held?: boolean; answered?: number; /** This answer came before: nothing was added. */ again?: boolean; /** Customer messages that came after the writer looked and still wait. */ newer?: number; /** Card numbers or codes that were hidden. */ masked?: string[]; /** The customer waits for an answer again. */ waits?: boolean; /** The conversation the message joined, when the old one was closed. */ conv?: string }
-export interface InMessage { id: string; conv: string; kind: InKind; author: string; fromCustomer: boolean; text: string; at: number; channel: InChannel; answers: string[]; answeredBy: string | null; /** The channel's own number for the message: a second delivery is the same message. */ ref?: string; /** When its writer corrected it, or took it back. */ edited?: number; removed?: number }
+export interface InMessage { id: string; conv: string; kind: InKind; author: string; fromCustomer: boolean; text: string; at: number; channel: InChannel; answers: string[]; answeredBy: string | null; /** The channel's own number for the message: a second delivery is the same message. */ ref?: string; /** When its writer corrected it, or took it back. */ edited?: number; removed?: number; /** When a lead hid a part of it for good. */ hidden?: number; replyTo?: string; files?: InFile[] }
+/** A photo or a file with an answer: what it is called and how big it is; the file itself stays with the page or the cloud. */
+export interface InFile { id: string; kind: "photo" | "file"; name: string; size: number }
+export interface InList { id: string; owner: string; name: string; ask: { words: string; channel: string; state: string } }
 export interface Conversation {
   id: string; seq: number; channel: InChannel; customer: string; org: string; lang: string; assignee: string | null; subject: string; opened: number; last: number;
   state: CcState; priority: CcPriority; tags: string[]; group: string | null; calendar: string; offered: { to: string; at: number } | null; declined: string[];
   waitingSince: number; log: { state: CcState; at: number }[]; solvedAt: number | null; history: { at: number; what: string; by: string }[];
-  /** The group it was handed to; it wins over every queue's conditions. */ handed?: string | null; /** The closed conversation this one continues. */ follows?: string | null;
+  /** The group it was handed to; it wins over every queue's conditions. */ handed?: string | null; /** The closed conversation this one continues. */ follows?: string | null; /** The chat this one went into. */ joined?: string;
 }
 export interface SavedReply { id: string; title: string; text: string; variants: Record<string, string>; owner: string | null; state: CcState | null; tags: string[]; uses: number }
 export interface CcAgent { id: string; name: string; role: CcRole; groups: string[]; skills: string[]; langs: string[]; status: CcStatus; custom: string | null; capacity: Record<InChannel, number>; lastAssigned: Partial<Record<InChannel, number>>; lastActive: number; /** Left the organisation: never routed to again. */ gone?: boolean }
@@ -109,6 +112,7 @@ export class LiveInbox {
    *  solved longer ago than reopen_days, stays closed and the message opens a new one that names it: no customer's words are lost. */
   fromCustomer(conv: string, text: string, at: number, channel?: InChannel, ref?: string): InRes {
     const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
+    if (c.joined) return this.fromCustomer(c.joined, text, at, channel, ref);     // the chat went into another one
     if (!text.trim()) return { ok: false, why: "empty" };
     const key = ref ? `${channel ?? c.channel}|${ref}` : "", had = key ? this.refs.get(key) : undefined;
     if (had) return { ok: true, id: had.id, conv: had.conv };
@@ -145,13 +149,16 @@ export class LiveInbox {
    *  is assigned to someone else, or when another person's answer arrived after `seenId` (the last message the writer saw). Each public
    *  answer answers only the customer messages nobody has answered yet: no two people ever answer the same message. A customer message
    *  that came after `seenId` was not read by the writer: it stays to be answered and its clock runs on. */
-  write(conv: string, person: string, kind: InKind, text: string, at: number, confirm = false, seenId?: string, ref?: string): InRes {
+  write(conv: string, person: string, kind: InKind, text: string, at: number, confirm = false, seenId?: string, ref?: string, more: { files?: InFile[]; replyTo?: string } = {}): InRes {
     const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
     const own = ref ? `answer|${ref}` : "", had = own ? this.refs.get(own) : undefined; if (had) return { ok: true, id: had.id, again: true };   // the same answer came before: once is enough
     if (!(IN.message_kinds as readonly string[]).includes(kind)) return { ok: false, why: "kind" };
-    if (!text.trim()) return { ok: false, why: "empty" };
+    const files = more.files ?? [], q = more.replyTo ? this.byMsg.get(more.replyTo) : undefined;
+    if (!text.trim() && !files.length) return { ok: false, why: "empty" };
     if (/\{\w+\}/.test(text)) return { ok: false, why: "placeholder" };
     if (c.state === "closed") return { ok: false, why: "closed" };
+    if (files.length > IN_DESK.files_max) return { ok: false, why: "files" };
+    if (more.replyTo && (!q || q.conv !== conv || q.removed)) return { ok: false, why: "reply" };
     if (kind === "public" && this.agent(person)?.role === "observer") return { ok: false, why: "observer" };
     if (kind === "public" && !confirm) {
       if (this.answering(conv, person, at)) return { ok: false, why: "someone_else", held: true };
@@ -163,7 +170,7 @@ export class LiveInbox {
     const read = upTo < 0 ? open : open.filter((m) => all.indexOf(m) <= upTo), answers = read.map((m) => m.id), newer = open.length - read.length;
     for (const m of read) m.answeredBy = id;
     const safe = this.hide(c, text);
-    const m: InMessage = { id, conv, kind, author: person, fromCustomer: false, text: safe.text, at, channel: c.channel, answers, answeredBy: null };
+    const m: InMessage = { id, conv, kind, author: person, fromCustomer: false, text: safe.text, at, channel: c.channel, answers, answeredBy: null, ...(files.length ? { files } : {}), ...(more.replyTo ? { replyTo: more.replyTo } : {}) };
     this.keep(m); if (own) this.refs.set(own, m);
     c.last = Math.max(c.last, at);
     if (kind === "public" && c.state === "new") this.move(c, "open", at, person);
@@ -213,7 +220,7 @@ export class LiveInbox {
     return all.some((m, j) => j > i && !m.fromCustomer && m.kind === "public" && m.author !== person);
   }
   /** A person asks for their words to go (CHAT 51): every text, subject and name of theirs in these conversations is emptied, on both sides; that a conversation took place stays as a number. */
-  forget(convs: readonly string[]): number { let n = 0; for (const id of convs) { const c = this.conv(id); if (!c || !c.customer) continue; for (const m of this.of(id)) { m.text = ""; if (m.fromCustomer) m.author = ""; } if (c.state !== "solved" && c.state !== "closed") c.state = "closed"; for (const m of this.of(id)) if (m.fromCustomer && !m.answeredBy) m.answeredBy = m.id; for (const h of c.history) if (h.by === c.customer) h.by = ""; c.customer = ""; c.subject = ""; n++; } return n; }
+  forget(convs: readonly string[]): number { let n = 0; for (const id of new Set(convs.map((x) => this.conv(x)?.joined ?? x))) { const c = this.conv(id); if (!c || !c.customer) continue; for (const m of this.of(id)) { m.text = ""; delete m.files; if (m.fromCustomer) m.author = ""; } if (c.state !== "solved" && c.state !== "closed") c.state = "closed"; for (const m of this.of(id)) if (m.fromCustomer && !m.answeredBy) m.answeredBy = m.id; for (const h of c.history) if (h.by === c.customer) h.by = ""; c.customer = ""; c.subject = ""; n++; } return n; }
   /** What the organisation's people see: every message, notes marked. */
   staffView(conv: string): InMessage[] { return [...this.of(conv)]; }
   /** Messages the team keeps at the top of a chat, a note included: seen by the team only, a few at most, by anyone who answers there. */
@@ -282,13 +289,48 @@ export class LiveInbox {
     if (!m || m.conv !== conv) return { ok: false, why: "conversation" };
     const bad = dkBackWhy(this.said(m, person), at, IN_DESK); if (bad) return { ok: false, why: bad };
     const ms = this.of(conv), next = ms.slice(ms.indexOf(m) + 1).find((x) => x.kind === "public" && !x.fromCustomer && x.author !== IN_ASSISTANT && !x.removed);
-    m.text = ""; m.removed = at; delete m.edited;
+    m.text = ""; m.removed = at; delete m.edited; delete m.files;
     for (const i of m.answers) this.byMsg.get(i)!.answeredBy = next?.id ?? null;
     if (next) next.answers = [...m.answers, ...next.answers];
     const waits = m.answers.length > 0 && !next, c = this.conv(conv)!; m.answers = [];
     if (waits && (c.state === "pending" || c.state === "solved")) this.move(c, "open", at, person);
     return { ok: true, id: msg, ...(waits ? { waits: true } : {}) };
   }
+  /** Two chats of one customer become one: the messages stand in the order they came, and the other chat closes and points here. */
+  join(conv: string, other: string, by: string, at: number): InRes {
+    const why = this.step(conv, by) ?? this.step(other, by, false); if (why) return why;
+    const c = this.conv(conv)!, o = this.conv(other)!, bad = dkJoinWhy(c, o); if (bad) return { ok: false, why: bad };
+    const theirs = this.byConv.get(other) ?? []; for (const m of theirs) m.conv = conv;
+    this.byConv.set(conv, [...this.of(conv), ...theirs].sort((a, b) => a.at - b.at)); this.byConv.set(other, []);
+    c.opened = c.log[0]!.at = Math.min(c.opened, o.opened); c.last = Math.max(c.last, o.last); c.waitingSince = Math.min(c.waitingSince, o.waitingSince);
+    if (CC_RANK[o.priority] > CC_RANK[c.priority]) c.priority = o.priority;
+    for (const t of o.tags) if (c.tags.length < IN_DESK.labels_max && !c.tags.some((x) => x.toLowerCase() === t.toLowerCase())) c.tags.push(t);
+    if (c.state === "pending" && this.unanswered(conv).length) this.move(c, "open", at, by);
+    const pins = [...(this.pins.get(conv) ?? []), ...(this.pins.get(other) ?? [])]; this.pins.delete(other); if (pins.length) this.pins.set(conv, pins.slice(0, 3));
+    this.give(o, null); this.move(o, "closed", at, by); o.solvedAt = at; o.joined = conv; c.history.push({ at, what: "joined", by }); return { ok: true, id: conv };
+  }
+  /** A lead hides a sensitive part of a message for good, on both sides. What it was is kept nowhere, only that it happened and why. */
+  hidePart(conv: string, msg: string, part: string, reason: string, by: string, at: number): InRes {
+    const c = this.conv(conv), m = this.byMsg.get(msg); if (!c || !m || m.conv !== conv) return { ok: false, why: "conversation" };
+    if (!this.lead(by)) return { ok: false, why: "role" };
+    if (m.removed) return { ok: false, why: "gone" };
+    const h = dkHide(m.text, part, reason, IN_DESK.hide_reasons); if (h.why) return { ok: false, why: h.why };
+    m.text = h.text; m.hidden = at; c.history.push({ at, what: `hidden_${reason}`, by }); return { ok: true, id: msg };
+  }
+  // ---- lists of one's own ---------------------------------------------------------------------------------------------------------
+  lists: InList[] = [];
+  /** A search kept under a name, only because its owner asks for it; the same name again replaces it. */
+  addList(person: string, name: string, ask: Partial<InList["ask"]>): InRes {
+    const n = dkLabel(name), len = [...n].length, a = this.agent(person), mine = this.listsFor(person), kept = { words: ask.words ?? "", channel: ask.channel ?? "", state: ask.state ?? "" };
+    if (!a || a.gone) return { ok: false, why: "agent" };
+    if (len < 1 || len > IN_DESK.list_chars) return { ok: false, why: "name" };
+    if (!kept.words.trim() && !kept.channel && !kept.state) return { ok: false, why: "empty" };
+    const had = mine.find((x) => x.name.toLowerCase() === n.toLowerCase()); if (had) { had.name = n; had.ask = kept; return { ok: true, id: had.id }; }
+    if (mine.length >= IN_DESK.lists_max) return { ok: false, why: "full" };
+    const id = this.id("ls"); this.lists.push({ id, owner: person, name: n, ask: kept }); return { ok: true, id };
+  }
+  dropList(person: string, id: string): InRes { const n = this.lists.length; this.lists = this.lists.filter((x) => !(x.id === id && x.owner === person)); return this.lists.length < n ? { ok: true } : { ok: false, why: "list" }; }
+  listsFor(person: string): InList[] { return this.lists.filter((x) => x.owner === person); }
   tag(conv: string, tags: string[]): InRes { const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" }; for (const t of tags) if (!c.tags.includes(t)) c.tags.push(t); return { ok: true }; }
 
   // ---- saved replies ------------------------------------------------------------------------------------------------------------
@@ -338,7 +380,7 @@ export class LiveInbox {
   leave(agent: string, by: string, at: number): InRes & { returned?: number } {
     const a = this.agent(agent); if (!a || a.gone) return { ok: false, why: "agent" };
     if (!this.lead(by) || agent === by) return { ok: false, why: "role" };
-    a.status = "offline"; a.custom = null; a.gone = true; let n = 0;
+    a.status = "offline"; a.custom = null; a.gone = true; this.lists = this.lists.filter((x) => x.owner !== agent); let n = 0;
     for (const c of [...(this.held.get(agent) ?? [])]) {
       const open = c.state !== "solved" && c.state !== "closed", mine = c.offered?.to === agent; if (!mine && c.assignee !== agent) continue;
       this.give(c, null); if (open) { if (!mine) c.waitingSince = this.unanswered(c.id)[0]?.at ?? at; n++; } c.history.push({ at, what: "returned", by });
@@ -490,6 +532,7 @@ export class LiveInbox {
   }
   /** Every time the metric's clock ran, from start to end (null while still running). */
   spans(c: Conversation, metric: CcMetric): { start: number; end: number | null }[] {
+    if (c.joined) return [];                                   // its clocks run on in the chat it went into
     const ms = this.of(c.id).filter((m) => m.kind === "public" && m.author !== IN_ASSISTANT && !m.removed);
     const answers = ms.filter((m) => !m.fromCustomer);
     const first = answers[0];

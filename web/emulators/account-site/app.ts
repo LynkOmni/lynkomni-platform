@@ -101,6 +101,7 @@ import type { MyWallet, wlSample } from "../../../ts/src/mywallet.js";
 import type { MyNames } from "../../../ts/src/mynames.js";
 import { ckParseAmount } from "../../../ts/src/checkout.js";
 import type { PeopleView } from "../../../ts/src/peopleview.js";
+import type { chatBytes } from "../../../ts/src/chatfiles.js";
 import type { OwnChatView, OcMsg } from "../../../ts/src/ownchatview.js";
 import type { MyCards, kdSample } from "../../../ts/src/mycards.js";
 import type { rwAddDays } from "../../../ts/src/rewardslive.js";
@@ -703,7 +704,7 @@ const pcLook = (): PcLook => ({ words: (x) => chatWords(x, t("ol_new_tab")), t, 
   reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
 /** What the person can do in their own chats beside writing (ts/src/ownchatview.ts): find, mark, answer one, send a photo or a file, archive, delete, lock, end, rate, keep a copy. */
 const pcName = (m: ChatMsg, conv: string): string => m.out ? t("oc_you") : m.author === "assistant" ? "LynkAssist" : PC.threads.find((x) => x.id === conv)?.name ?? "";
-const pcBytes = (n: number): string => { const k = n < 1048576 ? "kilobyte" : "megabyte", v = n / (k === "kilobyte" ? 1024 : 1048576); return new Intl.NumberFormat(locale(), { style: "unit", unit: k, maximumFractionDigits: v < 10 ? 1 : 0 }).format(v); };
+const pcBytes = (n: number): string => late<typeof chatBytes>("chatBytes")(n, locale());
 const OCV: OwnChatView = madeLater((): OwnChatView => new (late<typeof OwnChatView>("OwnChatView"))({ t, icon: (id, cls) => icon(id, cls), esc, lang: () => (isTest() ? "en" : S.lang), clock: (at) => whenOf(at / 1000), bytes: pcBytes, now: () => Date.now(), draw: () => draw(), online: pcOnline,
   emit: (type, origin, payload) => record(type, origin, payload), words: (m) => pcRead(m).text, here: async () => { const x = await hereNow(); return "why" in x ? `${t("pm_k_location")}: ${t(`pm_st_${await accessState("location")}`)}` : ""; }, reads: (text) => { const k = PC_FROM.get(text); return k ? t(k) : undefined; }, by: pcName, check: (conv) => act(`oc:opened:${conv}`), save: deliverOutput, dir: () => (document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr") }));
 const pcLeft = (x: PcThread): ChatMsg[] => (lateReady() ? OCV.own.left(x.id, x.msgs, 60_000) : x.msgs);

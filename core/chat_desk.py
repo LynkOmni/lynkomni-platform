@@ -29,6 +29,16 @@ def order(cs, how):
            "urgent": lambda c: (-RANK[c["priority"]], c["due"] is None, c["due"] or 0, c["seq"])}[how]
     return [c["id"] for c in sorted(cs, key=key)]
 
+def join_why(a, b):
+    """May the chat b go into the chat a? Only two chats of the same customer, while the first is still open."""
+    return "same" if a["id"] == b["id"] else "customer" if not a["customer"] or a["customer"] != b["customer"] else "joined" if b.get("joined") or b["state"] == "closed" else ""
+
+HIDDEN = "\u2022\u2022\u2022"
+def hide(text, part, reason):
+    """(the text without the part, why not). Every place it stands is hidden; the part itself is kept nowhere."""
+    p = part.strip()
+    return (text, "reason") if reason not in RULE["hide_reasons"] else (text, "part") if not p or p in HIDDEN or p not in text else (text.replace(p, HIDDEN), "")
+
 def label(text): return " ".join(text.split())
 def label_why(text, has):
     t = label(text)

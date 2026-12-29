@@ -14,7 +14,7 @@ def picture(b, now):
     """Everything both engines must agree on after a step."""
     return {"convs": [[c["id"], c["state"], c["assignee"], (c["offered"] or {}).get("to"), c["waiting_since"], c["priority"], len(c["history"])] for c in b.convs.values()],
             "waiting": [c["id"] for c in b.waiting(now)], "nobody": b.nobody(now), "board": b.board(now), "report": b.report(now),
-            "words": [[m["id"], m["text"], m["answered_by"], m.get("edited"), m.get("removed")] for m in b.by_msg.values()][-40:],
+            "words": [[m["id"], m["text"], m["answered_by"], m.get("edited"), m.get("removed"), m["conv"], m.get("hidden"), m.get("reply_to"), len(m.get("files") or [])] for m in b.by_msg.values()][-40:],
             "sla": [[c, m, t["elapsed"], t["state"], t["due"]] for c in b.convs for m in METRICS for t in b.sla_all(c, m, now)]}
 
 
@@ -57,6 +57,13 @@ def story(seed, steps):
             elif j < .55: do("drop_label", c, "Late parcel", p)
             elif m and j < .78: do("correct", c, m, own, r.choice(["It leaves today.", "Card 4111 1111 1111 1111", " ", "Dear {name}"]), now)
             elif m: do("take_back", c, m, own, now)
+        if seed % 2 and r.random() < .12 and len(b.convs) > 1:   # files, an answer to one message, joining, hiding, lists of one's own
+            j = r.random(); m = r.choice(b.of(c))["id"] if c and b.of(c) else None; o = r.choice([x["id"] for x in b.convs.values() if x["customer"] == b.convs[c]["customer"]] + [r.choice(list(b.convs))]) if c else None
+            if j < .35: do("write", c, p, "public", r.choice(["", "Here it is"]), now, True, None, {"files": [{"id": "f1", "kind": "photo", "name": "loaf.jpg", "size": 2048}] * r.choice([1, 2, 11]), "reply_to": r.choice([None, m, "m-0"])})
+            elif j < .6 and c: do("join", c, o, p, now)
+            elif j < .75 and m: do("hide_part", c, m, r.choice(["order", "Hello", " ", "nothing"]), r.choice(["card", "health", "none"]), r.choice(["lea", "lea", p]), now)
+            elif j < .92: do("add_list", p, r.choice(["Late", "late", "Parcels", "", "x" * 31]), r.choice([{"words": "parcel"}, {"channel": "chat", "state": "open"}, {}]))
+            elif b.lists: do("drop_list", r.choice([p, b.lists[0]["owner"]]), b.lists[0]["id"])
         if _ % 10 == 9: out.append(["picture", [now], picture(b, now)])
     out.append(["picture", [now], picture(b, now)]); return out
 

@@ -32,7 +32,7 @@ class Inbox:
     def __init__(s, targets=None):
         s.convs, s.saved, s.agents, s.queues, s.calendars, s.custom = {}, [], {}, [], [bizcal.ALWAYS], []
         s.targets = json.loads(json.dumps(targets or CC["targets"]))
-        s.msgs, s.by_msg, s.refs, s.seen, s.n = {}, {}, {}, {}, 0
+        s.msgs, s.by_msg, s.refs, s.seen, s.lists, s.n = {}, {}, {}, {}, [], 0
     def _id(s, p): s.n += 1; return f"{p}-{s.n}"
     def _hide(s, c, text): r = mask(text, [*(WORDS.get(c["lang"]) or WORDS.get(base(c["lang"])) or []), *WORDS["en"]]); return r["text"], r["found"]
     def _keep(s, m): s.by_msg[m["id"]] = m; s.msgs.setdefault(m["conv"], []).append(m)
@@ -63,6 +63,7 @@ class Inbox:
         """The customer writes. The channel's own number (ref) delivered twice changes nothing; a closed conversation opens a new one that names it."""
         c = s.convs.get(conv)
         if not c: return no("conversation")
+        if c.get("joined"): return s.from_customer(c["joined"], text, at, channel, ref)     # the chat went into another one
         if not text.strip(): return no("empty")
         key = (channel or c["channel"], ref) if ref else None; had = s.refs.get(key) if key else None
         if had: return {"ok": True, "id": had["id"], "conv": had["conv"]}
@@ -84,15 +85,18 @@ class Inbox:
     def others(s, conv, person, at): return [p for p, t in s.seen.get(conv, []) if p != person and (at - t) * 60 < IN["collision_seconds"]]
     def _answering(s, conv, person, at): return any((s.agents.get(p) or {}).get("role") != "observer" for p in s.others(conv, person, at))
     def unanswered(s, conv): return [m for m in s.of(conv) if m["from_customer"] and not m["answered_by"]]
-    def write(s, conv, person, kind, text, at, confirm=False, seen_id=None):
+    def write(s, conv, person, kind, text, at, confirm=False, seen_id=None, more=None):
         """An answer or a note. An answer is held until its writer confirms when someone else is on the conversation, when it is somebody else's, or when
         another answer came since the writer looked; it answers only what nobody has answered, and only what the writer had read."""
         c = s.convs.get(conv)
         if not c: return no("conversation")
         if kind not in IN["message_kinds"]: return no("kind")
-        if not text.strip(): return no("empty")
+        files, to = (more or {}).get("files") or [], (more or {}).get("reply_to")
+        if not text.strip() and not files: return no("empty")
         if LEFT.search(text): return no("placeholder")
         if c["state"] == "closed": return no("closed")
+        if len(files) > D.RULE["files_max"]: return no("files")
+        if to and ((q := s.by_msg.get(to)) is None or q["conv"] != conv or q.get("removed")): return no("reply")
         if kind == "public" and (s.agents.get(person) or {}).get("role") == "observer": return no("observer")
         ids = [m["id"] for m in s.of(conv)]; at_seen = ids.index(seen_id) if seen_id in ids else -1
         if kind == "public" and not confirm:
@@ -103,7 +107,7 @@ class Inbox:
         read = waits if at_seen < 0 else [m for m in waits if ids.index(m["id"]) <= at_seen]
         for m in read: m["answered_by"] = i
         safe, found = s._hide(c, text)
-        s._keep({"id": i, "conv": conv, "kind": kind, "author": person, "from_customer": False, "text": safe, "at": at, "channel": c["channel"], "answers": [m["id"] for m in read], "answered_by": None})
+        s._keep({"id": i, "conv": conv, "kind": kind, "author": person, "from_customer": False, "text": safe, "at": at, "channel": c["channel"], "answers": [m["id"] for m in read], "answered_by": None, **({"files": files} if files else {}), **({"reply_to": to} if to else {})})
         c["last"] = max(c["last"], at); newer = len(waits) - len(read)
         if kind == "public" and c["state"] == "new": s._move(c, "open", at, person)
         return {"ok": True, "id": i, "answered": len(read), **({"newer": newer} if newer else {}), **({"masked": found} if found else {})}
@@ -201,13 +205,50 @@ class Inbox:
         if not m or m["conv"] != conv: return no("conversation")
         bad = D.back_why(s._said(m, person), at)
         if bad: return no(bad)
-        ms = s.of(conv); m["text"] = ""; m["removed"] = at; m.pop("edited", None)
+        ms = s.of(conv); m["text"] = ""; m["removed"] = at; m.pop("edited", None); m.pop("files", None)
         nxt = next((x for x in ms[ms.index(m) + 1:] if x["kind"] == "public" and not x["from_customer"] and x["author"] != ASSISTANT and not x.get("removed")), None)
         for i in m["answers"]: s.by_msg[i]["answered_by"] = nxt["id"] if nxt else None
         if nxt: nxt["answers"] = [*m["answers"], *nxt["answers"]]
         waits = bool(m["answers"]) and not nxt; m["answers"] = []; c = s.convs[conv]
         if waits and c["state"] in ("pending", "solved"): s._move(c, "open", at, person)
         return {"ok": True, "id": msg, **({"waits": True} if waits else {})}
+    def join(s, conv, other, by, at):
+        """Two chats of one customer become one: the messages stand in the order they came, and the other chat closes and points here."""
+        why = s._step(conv, by) or s._step(other, by, False)
+        if why: return why
+        c, o = s.convs[conv], s.convs[other]; bad = D.join_why(c, o)
+        if bad: return no(bad)
+        for m in s.of(other): m["conv"] = conv
+        s.msgs[conv] = sorted([*s.of(conv), *s.of(other)], key=lambda m: m["at"]); s.msgs[other] = []
+        c["opened"] = c["log"][0]["at"] = min(c["opened"], o["opened"]); c["last"] = max(c["last"], o["last"]); c["waiting_since"] = min(c["waiting_since"], o["waiting_since"])
+        if D.RANK[o["priority"]] > D.RANK[c["priority"]]: c["priority"] = o["priority"]
+        for t in o["tags"]:
+            if len(c["tags"]) < D.RULE["labels_max"] and t.casefold() not in [x.casefold() for x in c["tags"]]: c["tags"].append(t)
+        if c["state"] == "pending" and s.unanswered(conv): s._move(c, "open", at, by)
+        s._give(o, None); s._move(o, "closed", at, by); o["solved_at"] = at; o["joined"] = conv; s._mark(c, at, "joined", by); return {"ok": True, "id": conv}
+    def hide_part(s, conv, msg, part, reason, by, at):
+        """A lead hides a sensitive part of a message for good, on both sides. What it was is kept nowhere, only that it happened and why."""
+        c = s.convs.get(conv); m = s.by_msg.get(msg)
+        if not c or not m or m["conv"] != conv: return no("conversation")
+        if not s._lead(by): return no("role")
+        if m.get("removed"): return no("gone")
+        text, bad = D.hide(m["text"], part, reason)
+        if bad: return no(bad)
+        m["text"] = text; m["hidden"] = at; s._mark(c, at, f"hidden_{reason}", by); return {"ok": True, "id": msg}
+    # ---- lists of one's own
+    def add_list(s, person, name, ask):
+        """A search kept under a name, only because its owner asks for it; the same name again replaces it."""
+        n = D.label(name); a = s.agents.get(person); mine = [x for x in s.lists if x["owner"] == person]
+        if not a or a["gone"]: return no("agent")
+        if not 1 <= len(n) <= D.RULE["list_chars"]: return no("name")
+        if not any((ask.get(k) or "").strip() for k in ("words", "channel", "state")): return no("empty")
+        had = next((x for x in mine if x["name"].casefold() == n.casefold()), None); kept = {k: ask.get(k) or "" for k in ("words", "channel", "state")}
+        if had: had.update(name=n, ask=kept); return {"ok": True, "id": had["id"]}
+        if len(mine) >= D.RULE["lists_max"]: return no("full")
+        i = s._id("ls"); s.lists.append({"id": i, "owner": person, "name": n, "ask": kept}); return {"ok": True, "id": i}
+    def drop_list(s, person, id_):
+        n = len(s.lists); s.lists = [x for x in s.lists if not (x["id"] == id_ and x["owner"] == person)]; return {"ok": True} if len(s.lists) < n else no("list")
+    def lists_for(s, person): return [x for x in s.lists if x["owner"] == person]
     def tag(s, conv, tags):
         c = s.convs.get(conv)
         if not c: return no("conversation")
@@ -260,7 +301,7 @@ class Inbox:
         a = s.agents.get(agent)
         if not a or a["gone"]: return no("agent")
         if not s._lead(by) or agent == by: return no("role")
-        a.update(status="offline", custom=None, gone=True); n = 0
+        a.update(status="offline", custom=None, gone=True); s.lists = [x for x in s.lists if x["owner"] != agent]; n = 0
         for c in s._held(agent):
             mine = (c["offered"] or {}).get("to") == agent; s._give(c, None)
             if c["state"] not in ("solved", "closed"):
@@ -382,6 +423,7 @@ class Inbox:
         ends = [x["at"] for x in c["log"][1:]] + [FAR]
         return sum(bizcal.minutes(s.cal(c["calendar"]), max(a, x["at"]), min(b, e)) for x, e in zip(c["log"], ends) if x["state"] in CC["metrics"][metric])
     def spans(s, c, metric):
+        if c.get("joined"): return []                            # its clocks run on in the chat it went into
         ms = [m for m in s.of(c["id"]) if m["kind"] == "public" and m["author"] != ASSISTANT and not m.get("removed")]; answers = [m for m in ms if not m["from_customer"]]; first = answers[0] if answers else None
         done = c["solved_at"] if c["state"] in ("solved", "closed") else None
         if metric == "first_reply": return [] if not first and done is not None else [(c["opened"], first["at"] if first else None)]

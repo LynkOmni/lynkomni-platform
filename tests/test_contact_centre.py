@@ -51,6 +51,15 @@ class Centre(unittest.TestCase):
         self.assertTrue(d("correct", "It leaves tomorrow", msg=a, now=T + 180)["ok"]); self.assertEqual(len(self.events("MessageEdited")), 1); self.assertNotIn("tomorrow", str(self.events("MessageEdited")))
         self.assertTrue(d("take_back", msg=a, now=T + 240)["waits"]); self.assertEqual(self.b.by_msg[a]["text"], ""); self.assertEqual(len(self.b.unanswered(c)), 1); self.assertEqual(self.k.desk("m1", c, "stranger", "give", "ama")["why"], "agent")
 
+    def test_two_chats_of_one_customer_become_one_and_a_lead_hides_a_part_for_good(self):
+        a = self.k.receive("m1", "chat", "LOCST-9", "Where is my parcel?", now=T)["conv"]; b = self.k.receive("m1", "email", "LOCST-9", "My passport is X123", now=T + 60)["conv"]; other = self.k.receive("m1", "chat", "LOCST-8", "Hello", now=T)["conv"]
+        d = lambda c, *x, by="ama", **k: self.k.desk("m1", c, by, *x, **k); self.assertEqual(d(a, "join", other, now=T + 120)["why"], "customer"); self.assertTrue(d(a, "join", b, now=T + 120)["ok"]); self.assertEqual(len(self.b.of(a)), 2); self.assertEqual(self.b.convs[b]["state"], "closed")
+        self.assertEqual(self.k.receive("m1", "email", "LOCST-9", "Hello again", conv=b, now=T + 180)["conv"], a, "what is written to the old one lands in the joined one")
+        m = self.b.of(a)[1]["id"]; self.assertEqual(d(a, "hide", "X123", msg=m, why="identity", now=T + 240)["why"], "role"); lead = next(x["id"] for x in self.b.agents.values() if x["role"] in ("lead", "admin"))
+        self.assertTrue(d(a, "hide", "X123", by=lead, msg=m, why="identity", now=T + 240)["ok"]); self.assertNotIn("X123", json.dumps([self.b.msgs, self.b.convs], default=str)); self.assertNotIn("X123", str(self.events("MessageEdited")))
+        self.assertTrue(self.k.answer("m1", a, "ama", "", confirm=True, now=T + 300, files=[{"id": "f", "kind": "photo", "name": "a.jpg", "size": 9}], reply_to=m)["ok"]); self.assertEqual(self.b.of(a)[-1]["reply_to"], m)
+        self.assertTrue(d(a, "list", {"name": "Parcels", "ask": {"words": "parcel"}})["ok"]); self.assertEqual((len(self.b.lists_for("ama")), len(self.b.lists_for(lead))), (1, 0))
+
     def test_an_app_never_speaks_over_a_person(self):
         c = self.ask(); self.assertEqual(self.k.answer("m1", c, C.APP, "It leaves today", now=T + 60)["answered"], 1); self.assertEqual(self.k.answer("m1", c, C.APP, "At noon", now=T + 120)["answered"], 0)
         self.k.answer("m1", c, "ama", "I am here now", confirm=True, now=T + 1200)

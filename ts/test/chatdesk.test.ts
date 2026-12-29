@@ -39,3 +39,17 @@ test("lists and their order", () => {
   assert.equal(ids(dkOrder(l, "due")), "bade"); assert.equal(ids(dkOrder(l, "new")), "edba"); assert.equal(ids(dkOrder(l, "old")), "abde"); assert.equal(ids(dkOrder(l, "urgent")), "bade");
   assert.equal(ids(l.filter((x) => dkInList("mine", x, "ama"))), "a"); assert.equal(ids(l.filter((x) => dkInList("nobody", x, "ama"))), "bd"); assert.equal(ids(l.filter((x) => dkInList("ours", x, "ama"))), "ab"); assert.equal(ids(l.filter((x) => dkInList("late", x, "ama"))), "b");
 });
+
+test("two chats of one customer become one, in order, and the old one points there", () => {
+  const X = new LiveInbox(); X.addAgent({ id: "ana", name: "ana" }); X.addAgent({ id: "max", name: "max", role: "lead" });
+  const a = X.open("chat", "c-1", "o", "en", "", 100).id!, b = X.open("email", "c-1", "o", "en", "", 90).id!, z = X.open("chat", "c-2", "o", "en", "", 95).id!; X.fromCustomer(a, "First", 100); X.fromCustomer(b, "Earlier 4821x", 90); X.fromCustomer(z, "Other", 95);
+  assert.equal(X.join(a, z, "ana", 110).why, "customer"); assert.equal(X.join(a, a, "ana", 110).why, "same"); X.pin(b, X.of(b)[0]!.id, "ana", 105, 3); assert.ok(X.join(a, b, "ana", 110).ok); assert.deepEqual(X.of(a).map((m) => m.at), [90, 100]); assert.equal(X.of(b).length, 0); assert.equal(X.conv(a)!.opened, 90); assert.equal(X.pins.get(a)!.length, 1);
+  assert.equal(X.fromCustomer(b, "Again", 120).conv, a); assert.equal(X.join(a, b, "ana", 121).why, "joined"); assert.deepEqual(X.slaAll(b, "resolution", 130), []);
+  const m = X.of(a)[0]!; assert.equal(X.hidePart(a, m.id, "4821x", "card", "ana", 130).why, "role"); assert.equal(X.hidePart(a, m.id, "nope", "card", "max", 130).why, "part"); assert.equal(X.hidePart(a, m.id, "4821x", "because", "max", 130).why, "reason"); assert.ok(X.hidePart(a, m.id, "4821x", "card", "max", 130).ok); assert.ok(!JSON.stringify([X.messages, X.convs]).includes("4821x"));
+  assert.equal(X.forget([b]), 1, "a customer's words go from the chat they went into"); assert.ok(X.of(a).every((x) => !x.text));
+});
+test("own lists are their owner's alone and go when they leave", () => {
+  const X = new LiveInbox(); X.addAgent({ id: "ana", name: "ana" }); X.addAgent({ id: "max", name: "max", role: "lead" });
+  assert.equal(X.addList("ana", "Late", {}).why, "empty"); assert.ok(X.addList("ana", "Late", { words: "late" }).ok); assert.ok(X.addList("ana", "late", { words: "later" }).ok); assert.equal(X.listsFor("ana").length, 1); assert.equal(X.listsFor("ana")[0]!.ask.words, "later"); assert.equal(X.listsFor("max").length, 0); assert.equal(X.dropList("max", X.listsFor("ana")[0]!.id).why, "list");
+  for (let i = 0; i < 9; i++) X.addList("ana", `L${i}`, { state: "open" }); assert.equal(X.addList("ana", "One more", { state: "open" }).why, "full"); X.leave("ana", "max", 10); assert.equal(X.lists.length, 0);
+});

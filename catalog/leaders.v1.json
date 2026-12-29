@@ -1523,10 +1523,9 @@
     {
      "id": "files_and_order",
      "leader": "For the team: photos and files in an answer, small pictures, answer to one message, join two chats, own lists, save one chat, remove a sensitive part",
-     "lynkomni": "Still to build, piece 3 of claude/lynkomni-options-lynkchat.md",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "The same on the team inbox; where a photo was taken is removed before it is sent; what a customer writes to the old chat lands in the joined one; a hidden part is kept nowhere; own lists are seen by their owner alone",
+     "built": true,
+     "where": "ts/src/chatfiles.ts, ts/src/chatdesk.ts, core/chat_desk.py, ts/src/inboxlive.ts and core/inbox.py join, hidePart, addList; ts/src/ccview.ts; services/contact_centre.py desk"
     },
     {
      "id": "writing_and_rules",

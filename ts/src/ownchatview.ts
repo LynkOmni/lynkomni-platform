@@ -2,9 +2,8 @@
  *  one, answer one, give it a quick word, send a photo or a file, put in a small picture, archive, delete, lock, end a chat, say how good the
  *  help was and keep a copy. The rules are ts/src/chatown.ts and ts/src/attachments.ts; the bubbles stay with ts/src/chatview.ts and the list
  *  with ts/src/personchats.ts. All of it is the person's own: no business hears of a mark, a quick word, an archive or a lock. */
-import { ATTACHMENTS } from "./attachments.generated.js";
-import { attachLimitMb, fileTile, judgeFile } from "./attachments.js";
-import { sniffPicture } from "./brandview.js";
+import { chatFileHtml, chatSign, chatSignsHtml, pictureAgain, readChatFile } from "./chatfiles.js";
+import type { ChatFile, ChatFileIn, PictureAgain } from "./chatfiles.js";
 import type { ChatMsg } from "./chatview.js";
 import { OwnChats } from "./chatown.js";
 import { crLang, crRead } from "./chatread.js";
@@ -15,10 +14,8 @@ import type { OwnWord } from "./chatown.js";
 import { noticeHtml } from "./errorbox.js";
 import { OUTPUT_KINDS } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
-import { pictureHtml, uploadHtml } from "./placeholder.js";
+import { uploadHtml } from "./placeholder.js";
 
-/** A photo or a file on its way; src is a picture's own data, already without where and with what it was taken. */
-export interface OcFile { id: string; kind: "photo" | "file"; name: string; size: number; src: string; ratio: string; print: string }
 export interface OcMsg extends ChatMsg { conv: string }
 export interface OcPort {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string, cls?: string) => string; esc: (s: string) => string; lang: () => string; clock: (at: number) => string; bytes: (n: number) => string;
@@ -33,10 +30,8 @@ export interface OcPort {
 }
 export const OC_LISTS = ["all", "unread", "marked", "archived"] as const;
 export type OcList = (typeof OC_LISTS)[number];
-/** Small pictures for a message, each with its name in the reader's language (oc_e_<name>). */
-export const OC_SIGNS = [["thumb", "👍"], ["heart", "❤️"], ["smile", "😊"], ["laugh", "😂"], ["please", "🙏"], ["clap", "👏"], ["party", "🎉"], ["sad", "😢"], ["wow", "😮"], ["think", "🤔"], ["fire", "🔥"], ["done", "✅"]] as const;
 const OC_WORD: Record<OwnWord, string> = { thanks: "oc_q_thanks", good: "oc_q_good", yes: "yes", no: "no", sorry: "oc_q_sorry" };
-const OC_SIDE = 1280, OC_MIN = 60_000;
+const OC_MIN = 60_000;
 
 /** A bill the business sent into the chat; only the payment provider's answer makes it paid. */
 export interface OcBill { amount: string; what: string; paid: boolean }
@@ -44,8 +39,8 @@ const OC_WHERE = CHAT_WORLD.trust.place_reasons, OC_TIMES = CHAT_WORLD.trust.pla
 
 export class OwnChatView {
   readonly originals = new Set<string>(); readonly places = new Map<string, { conv: string; ends: number; name: string }>(); private why: string = OC_WHERE[0];
-  readonly own = new OwnChats(); readonly files = new Map<string, OcFile>();
-  q = ""; list: OcList = "all"; answerTo = ""; here = ""; file: OcFile | null = null; menu: "" | "add" | "signs" | "here" = ""; asking = false; copying = false; private bad = ""; private n = 0;
+  readonly own = new OwnChats(); readonly files = new Map<string, ChatFile>();
+  q = ""; list: OcList = "all"; answerTo = ""; here = ""; file: ChatFile | null = null; menu: "" | "add" | "signs" | "here" = ""; asking = false; copying = false; private bad = ""; private n = 0;
   constructor(private p: OcPort) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.p.t(k, v);
   private at = (): number => Math.floor(this.p.now() / OC_MIN);
@@ -119,7 +114,7 @@ export class OwnChatView {
     if (this.own.isOver(conv)) return this.rateHtml(conv);
     const pick = (word: string, accept: string, cam = ""): string => `<label class="secondary oc-pick"><span>${e(this.t(word))}</span><input type="file"${accept ? ` accept="${accept}"` : ""}${cam} data-file="oc:file"></label>`;
     const add = this.menu !== "add" ? "" : `<div class="oc-box" role="group" aria-label="${e(this.t("ch_attach"))}"><div class="pc-picks" data-order="fixed" data-why="most_used">${pick("oc_take", "image/*", ' capture="environment"')}${pick("oc_photo", "image/png,image/jpeg,image/webp")}${pick("oc_file", "")}${this.btn("signs", this.t("oc_signs"))}${this.p.online() ? this.btn("here", this.t("oc_here")) : ""}</div><p class="pc-sub">${e(this.t("oc_place_off"))}</p></div>`;
-    const signs = this.menu !== "signs" ? "" : `<div class="oc-box oc-signs" role="group" aria-label="${e(this.t("oc_signs"))}">${OC_SIGNS.map(([id, x]) => `<button type="button" class="oc-sign" data-act="oc:sign:${id}" aria-label="${e(this.t(`oc_e_${id}`))}">${x}</button>`).join("")}</div>`;
+    const signs = this.menu !== "signs" ? "" : chatSignsHtml(this.p.t, e, "oc_", "oc:sign");
     const chosen = f ? `<div class="oc-box oc-chosen">${f.kind === "photo" ? this.fileHtml(f) : uploadHtml(f.name, 0, "queued", this.p.t)}${this.btn("drop", this.t("oc_drop"))}</div>` : "";
     return `${this.bad ? noticeHtml(this.p.t, { level: "error", text: this.bad, how: this.t(this.menu === "here" ? "oc_here_else" : "oc_other") }) : ""}${q ? `<p class="pc-fix" role="status"><span><strong>${e(this.t("ch_reply_to"))}</strong> <span dir="auto">${e([...(this.p.words(q) || this.t("pc_card_photo"))].slice(0, 80).join(""))}</span></span> ${this.btn("noreply", this.t("ch_cancel"))}</p>` : ""}${chosen}${add}${signs}${this.menu === "here" ? this.hereHtml() : ""}`;
   }
@@ -128,10 +123,7 @@ export class OwnChatView {
     return `<div class="oc-box" role="status"><p><strong>${e(this.t("oc_ended"))}</strong> ${e(this.t("oc_reopen"))}</p><p id="oc-rate-h">${e(this.t("oc_rate"))}</p><div class="pc-picks" role="group" aria-labelledby="oc-rate-h" data-order="fixed" data-why="numbered">${[1, 2, 3, 4, 5].map((x) => this.btn(`rate:${conv}:${x}`, this.t(`oc_rate_${x}`), "secondary", ` aria-pressed="${n === x}"`)).join("")}</div>${n ? `<p class="pc-sub">${e(this.t("oc_rated"))}</p>` : ""}</div>`;
   }
   /** A photo or a file inside a message. */
-  fileHtml(f: OcFile): string {
-    const e = this.p.esc; if (f.kind === "photo" && f.src) return `<span class="pc-card oc-photo">${pictureHtml(f.src, this.t("pc_card_photo"), f.ratio)}</span>`;
-    const x = fileTile(ATTACHMENTS, f.name); return `<span class="pc-card oc-file"><span class="oc-tile" aria-hidden="true">${e(x.short)}</span><span><span class="oc-name" dir="auto">${e(f.name)}</span><span class="pc-sub">${e(this.p.bytes(f.size))}</span></span></span>`;
-  }
+  fileHtml(f: ChatFile): string { return chatFileHtml(f, { photo: this.t("pc_card_photo"), bytes: this.p.bytes, esc: this.p.esc }); }
   /** The person's choices for the whole chat, beside mute, block and report. */
   chatHtml(conv: string, name: string, support: boolean): string {
     const e = this.p.esc, locked = this.own.isLocked(conv);
@@ -145,17 +137,13 @@ export class OwnChatView {
   }
 
   // ---- a photo or a file ---------------------------------------------------------------------------------------------------------
-  /** Looks at a chosen file by its bytes, on the device. A photo is drawn again, which leaves out where and with what it was taken. */
-  async take(f: { name: string; size: number; type: string; arrayBuffer: () => Promise<ArrayBuffer> }, redraw: (f: Blob) => Promise<{ src: string; ratio: string }> = ocRedraw): Promise<void> {
-    this.bad = ""; this.file = null; const max = attachLimitMb(ATTACHMENTS, "person"), big = f.size > max * 1024 * 1024;
-    const bytes = big ? new Uint8Array() : new Uint8Array(await f.arrayBuffer()), pic = !big && !("refused" in sniffPicture(bytes.slice(0, 16))), j = big ? { result: "refused", why: "too_big" } : judgeFile(ATTACHMENTS, f.name, bytes.slice(0, 4096), f.size, max);
-    if (!pic && j.result !== "safe" && j.result !== "warned") { this.bad = j.why === "too_big" ? this.t("oc_big", { n: max }) : this.t("oc_refused"); this.p.draw(); return; }
-    const print = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((x) => x.toString(16).padStart(2, "0")).join("");
-    let look = { src: "", ratio: "" }; if (pic) { try { look = await redraw(f as unknown as Blob); } catch { this.bad = this.t("oc_refused"); this.p.draw(); return; } }
-    this.file = { id: `oc-f${++this.n}`, kind: pic ? "photo" : "file", name: f.name, size: f.size, ...look, print }; this.menu = ""; this.p.draw();
+  async take(f: ChatFileIn, again: PictureAgain = pictureAgain): Promise<void> {
+    this.bad = ""; this.file = null; const r = await readChatFile(`oc-f${++this.n}`, f, "person", again);
+    if ("file" in r) { this.file = r.file; this.menu = ""; } else this.bad = r.why === "too_big" ? this.t("oc_big", { n: r.most }) : this.t("oc_refused");
+    this.p.draw();
   }
   /** What goes with the next message; the host sends it and nothing stays chosen. */
-  takeOut(): { file: OcFile | null; replyTo: string } { const x = { file: this.file, replyTo: this.answerTo }; if (this.file) this.files.set(this.file.id, this.file); this.file = null; this.answerTo = ""; this.menu = ""; this.here = ""; return x; }
+  takeOut(): { file: ChatFile | null; replyTo: string } { const x = { file: this.file, replyTo: this.answerTo }; if (this.file) this.files.set(this.file.id, this.file); this.file = null; this.answerTo = ""; this.menu = ""; this.here = ""; return x; }
 
   /** True when the page must be drawn again; what the host does itself comes back as words. */
   act(a: string, conv: string): { go?: { conv: string; msg: string }; put?: string; back?: true; save?: OutputKind } {
@@ -169,7 +157,7 @@ export class OwnChatView {
       case "add": this.menu = this.menu === "add" ? "" : "add"; break; case "signs": this.menu = "signs"; break;
       case "here": this.menu = "here"; break; case "why": this.why = OC_WHERE.find((w) => w === x) ?? this.why; break; case "unshare": this.stopHere(conv, x); break;
       case "orig": if (!this.originals.delete(x)) this.originals.add(x); break;
-      case "sign": return { put: OC_SIGNS.find(([id]) => id === x)?.[1] ?? "" };
+      case "sign": return { put: chatSign(x) };
       case "drop": this.file = null; break;
       case "copy": this.copying = !this.copying; break; case "save": this.copying = false; return { save: OUTPUT_KINDS.find((o) => o === y) };
       case "away": this.own.archive(conv); break;
@@ -182,9 +170,4 @@ export class OwnChatView {
     }
     return {};
   }
-}
-/** The picture drawn again at a size for reading: a new file with the picture alone, nothing of where, when or with what. */
-export async function ocRedraw(f: Blob): Promise<{ src: string; ratio: string }> {
-  const b = await createImageBitmap(f), k = Math.min(1, OC_SIDE / Math.max(b.width, b.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
-  c.getContext("2d")!.drawImage(b, 0, 0, c.width, c.height); b.close(); return { src: c.toDataURL("image/webp", 0.82), ratio: `${c.width} / ${c.height}` };
 }

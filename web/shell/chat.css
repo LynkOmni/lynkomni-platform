@@ -137,3 +137,23 @@
 :is(#screen, #display, #app) button[aria-pressed="true"][data-act^="of:cc:pick:"] { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
 .pc .lf-msg + .lf-msg { margin-block-start: 8px; }
 .ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */
+/* Photos, files and small pictures in a chat, for a customer and for the team (ts/src/chatfiles.ts) */
+.oc-box { display: grid; gap: 8px; margin: 0 12px 8px; }
+.oc-box p { margin: 0; }
+.oc-pick { position: relative; display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); font-weight: 600; cursor: pointer; }
+.oc-pick input[type="file"] { position: absolute; inline-size: 1px; block-size: 1px; min-block-size: 0; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.oc-pick:focus-within { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
+.oc-signs { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); justify-items: center; }
+.oc-sign { inline-size: 44px; block-size: 44px; border: 0; border-radius: var(--radius-control); background: none; font-size: 24px; line-height: 1; cursor: pointer; }
+.oc-sign:hover { background: var(--bg-subtle); }
+.oc-chosen { justify-items: start; }
+.oc-photo { display: block; inline-size: min(240px, 100%); }
+.oc-chosen .oc-photo { inline-size: 160px; }
+.oc-photo .ph-pic { inline-size: 100%; border-radius: var(--radius-control); overflow: hidden; }
+.oc-file { display: flex; align-items: center; gap: 10px; min-inline-size: 0; }
+.oc-tile { flex: none; min-inline-size: 40px; padding: 8px 6px; border: 1px solid currentColor; border-radius: var(--radius-small); font: 700 11px/1.2 var(--font-body); text-align: center; }
+.oc-name { display: block; overflow-wrap: anywhere; }
+.oc-size { display: block; color: var(--text-secondary); font-size: var(--text-12); }
+.ch-msg .oc-size { color: inherit; }
+.cc-files { display: grid; gap: 8px; justify-items: start; margin-block-start: 6px; }
+.cc-files .oc-photo { inline-size: min(240px, 100%); }

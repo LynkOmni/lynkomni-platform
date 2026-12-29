@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { OC_SIGNS, OwnChatView } from "../src/ownchatview.js";
+import { OwnChatView } from "../src/ownchatview.js";
+import { CHAT_SIGNS } from "../src/chatfiles.js";
 import type { OcMsg } from "../src/ownchatview.js";
 import type { ChatMsg } from "../src/chatview.js";
 
@@ -38,7 +39,7 @@ test("ending, rating, deleting and a copy", () => {
   v.act("delete", "a"); assert.ok(v.chatHtml("a", "Shop", false).includes("oc_delete_ask(Shop)")); assert.deepEqual(v.act("gone:a", "a"), { back: true }); assert.ok(v.own.isGone("a"));
   const rows = v.doc("b", "Shop", [msg("1", "b", "Hi"), { ...msg("2", "b", "", true), removed: true }, { ...msg("3", "b", ""), line: { kind: "joined" } } as ChatMsg]).sections[0]!.table!.rows; assert.deepEqual(rows, [["today", "shop", "Hi"], ["today", "you", "ch_removed"]]); assert.equal(v.act("save:b:pdf", "b").save, "pdf"); assert.equal(v.act("save:b:exe", "b").save, undefined);
 });
-test("every small picture has its name on the page", () => { const w = JSON.parse(readFileSync("../web/emulators/account-site/strings.en.json", "utf8")) as Record<string, unknown>, s = (w["texts"] ?? w) as Record<string, unknown>; for (const [id] of OC_SIGNS) assert.ok(s[`oc_e_${id}`], id); });
+test("every small picture has its name on the page", () => { const w = JSON.parse(readFileSync("../web/emulators/account-site/strings.en.json", "utf8")) as Record<string, unknown>, s = (w["texts"] ?? w) as Record<string, unknown>; for (const [id] of CHAT_SIGNS) assert.ok(s[`oc_e_${id}`], id); });
 test("a message in another language is read in one's own; a changed number is never shown", () => {
   const v = view(); door = () => "We open at 8."; const r = v.read("m", "Nous ouvrons à 8 h.", "fr"); assert.equal(r.text, "We open at 8."); assert.ok(r.note.includes("oc:orig:m")); v.act("orig:m", "a"); assert.equal(v.read("m", "Nous ouvrons à 8 h.", "fr").text, "Nous ouvrons à 8 h.");
   door = () => "We open at 9."; const bad = v.read("n", "Nous ouvrons à 8 h.", "fr"); assert.equal(bad.text, "Nous ouvrons à 8 h."); assert.ok(bad.note.includes("could_not_translate")); assert.deepEqual(v.read("k", "Hello", undefined), { text: "Hello", note: "" }); assert.equal(v.read("k", "Hello", "en").note, ""); door = null;

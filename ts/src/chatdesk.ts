@@ -16,5 +16,12 @@ export function dkOrder<C extends DkConv>(cs: readonly C[], how: DkOrder): C[] {
   const rank = (p: string): number => ["low", "normal", "high", "urgent"].indexOf(p), due = (a: C, b: C): number => Number(a.due === null) - Number(b.due === null) || (a.due ?? 0) - (b.due ?? 0);
   return [...cs].sort((a, b) => (how === "due" ? due(a, b) : how === "new" ? b.last - a.last : how === "old" ? a.last - b.last : rank(b.priority) - rank(a.priority) || due(a, b)) || a.seq - b.seq);
 }
+/** May the chat b go into the chat a? Only two chats of the same customer, while the first is still open. */
+export const dkJoinWhy = (a: { id: string; customer: string }, b: { id: string; customer: string; state: string; joined?: string }): string => (a.id === b.id ? "same" : !a.customer || a.customer !== b.customer ? "customer" : b.joined || b.state === "closed" ? "joined" : "");
+export const DK_HIDDEN = "\u2022\u2022\u2022";
+/** The text without a sensitive part, hidden in every place it stands; the part itself is kept nowhere. */
+export function dkHide(text: string, part: string, reason: string, reasons: readonly string[]): { text: string; why: string } {
+  const p = part.trim(); return !reasons.includes(reason) ? { text, why: "reason" } : !p || DK_HIDDEN.includes(p) || !text.includes(p) ? { text, why: "part" } : { text: text.split(p).join(DK_HIDDEN), why: "" };
+}
 export const dkLabel = (text: string): string => text.split(/\s+/).filter(Boolean).join(" ");
 export const dkLabelWhy = (text: string, has: readonly string[], r: DkRule): string => { const t = dkLabel(text), n = [...t].length; return n < 1 || n > r.label_chars || (has.length >= r.labels_max && !has.some((x) => x.toLowerCase() === t.toLowerCase())) ? "label" : ""; };
