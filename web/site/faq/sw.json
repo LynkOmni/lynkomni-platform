@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "Ninawezaje kupata mahali na maelekezo ya njia?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Gusa “Mahali pangu”. Usipopatikana, LynkMap husema kwa nini na la kufanya."
+=======
+   "name": "LynkSaver inafanyaje kazi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kadiri ulivyo na mipango mingi ya kulipia, ndivyo kila mmoja unavyogharimu kidogo. Huanza yenyewe na mpango wako wa pili."
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

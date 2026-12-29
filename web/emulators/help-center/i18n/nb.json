@@ -284,6 +284,7 @@
   "hp_why": "Hva var galt?",
   "hp_yes": "Ja",
   "title": "Hjelpeside",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Kartet virker også uten posisjonen din: Trykk på stedet du drar fra, og så på «Start her».",
   "hp_a_map_here_s": "Trykk på «Min posisjon». Hvis du ikke blir funnet, sier LynkMap hvorfor og hva du kan gjøre.",
   "hp_a_map_here_t": "LynkMap viser ikke hvor jeg er. Hva kan jeg gjøre?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Du finner det i kontoen din.",
   "hp_a_set_device_s": "Noen korte trinn, så en test som ringer. Du kan stoppe når som helst.",
   "hp_a_set_device_t": "Sett opp denne enheten"
+=======
+  "hp_a_saver_b1": "Besparelsen vokser med hvert abonnement til og med det femte. Siden for abonnementer viser hva du virkelig sparer før du sier ja.",
+  "hp_a_saver_b2": "Hvert abonnement du legger til, koster minst en fjerdedel av sin egen pris, så du kan spare mindre enn den høyeste prosenten.",
+  "hp_a_saver_b3": "Et abonnement du stopper, teller til slutten av det du har betalt for. Deretter koster de andre litt mer. Det som er betalt, belastes aldri på nytt.",
+  "hp_a_saver_b4": "Du kan stoppe, sette på pause eller bytte et abonnement når som helst på siden for abonnementer.",
+  "hp_a_saver_s": "Jo flere betalte abonnementer du har, desto mindre koster hvert av dem. Det starter av seg selv med det andre abonnementet.",
+  "hp_a_saver_t": "Hvordan virker LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

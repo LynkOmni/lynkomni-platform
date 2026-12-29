@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Vasega ma aʻoaʻoga",
   "nm_acc": "Tausitusi",
@@ -58,7 +58,6 @@
   "nm_motion": "Mataʻituina i aso uma",
   "nm_mpay": "Totogi",
   "nm_now_called": "O {old} ua taʻua nei o {name}.",
-  "nm_ops": "Afifi mo le ofisa",
   "nm_part_of": "Vaega o le {name}",
   "nm_pc": "Komepiuta",
   "nm_pos": "Nofoaga e faʻatau ai",
@@ -85,7 +84,6 @@
   "nm_stat": "Iloiloga",
   "nm_status": "Tulaga o auaunaga",
   "nm_stock": "Oloa o loʻo teu",
-  "nm_suite": "Mea uma i le tasi",
   "nm_support": "Fesoasoani",
   "nm_survey": "Suʻesuʻega o manatu",
   "nm_tab": "Tapeleti",
@@ -93,6 +91,7 @@
   "nm_vcard": "Kata faʻafoliga",
   "nm_vote": "Palota",
   "nm_welcome_start": "Amata iinei",
-  "nm_welcome_title": "Afio mai i le {name}"
+  "nm_welcome_title": "Afio mai i le {name}",
+  "nm_saver": "Faʻapaʻū mo fuafuaga e tele"
  }
 }

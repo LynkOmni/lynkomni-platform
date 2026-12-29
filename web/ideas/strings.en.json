@@ -82,6 +82,7 @@
  "fk_s2": "Repeat an invoice every month by itself",
  "fk_s3": "Find old chats faster",
  "fk_s4": "Show cash flow for the next 13 weeks",
+ "fk_qr": "An idea to make this better? Scan with your phone.",
  "fk_my_none": "You have not sent an idea yet.",
  "fk_my_ratings": "My ratings",
  "fk_my_unrated": "You have not rated a service yet.",
@@ -99,6 +100,5 @@
  "fk_leave_not_needed": "I no longer need it",
  "fk_leave_something_else": "I use something else",
  "fk_leave_other": "Another reason",
- "fk_leave_thanks": "Thank you. LynkOmni staff see only a total, never who answered.",
- "fk_qr": "An idea to make this better? Scan with your phone."
+ "fk_leave_thanks": "Thank you. LynkOmni staff see only a total, never who answered."
 }

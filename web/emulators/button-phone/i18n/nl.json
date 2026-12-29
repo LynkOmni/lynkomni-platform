@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. Ik ga akkoord",
   "bp_alert": "Er wacht een veiligheidsmelding. Open Berichten om die te lezen.",
@@ -118,6 +118,11 @@
   "ch_text": "Een sms sturen",
   "ch_voice": "Het spraakmenu bellen",
   "ch_working": "Een moment, we zijn ermee bezig.",
-  "title": "LynkPOS op een toetsentelefoon"
+  "title": "LynkPOS op een toetsentelefoon",
+  "bp_pl_next": "Volgende betaling op {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: u bespaart {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: nog één om te besparen",
+  "bp_pl_zero": "LynkSaver: bespaar tot {pct}",
+  "bp_plans": "{n}. Uw abonnementen"
  }
 }

@@ -84,3 +84,4 @@
 .kc-board { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 16px 28px; }
 .kc-words { flex: 0 1 300px; min-inline-size: 0; display: grid; gap: 10px; overflow-wrap: anywhere; } .kc-words h2, .kc-words p { margin: 0; }
 .kc-qr { flex: none; inline-size: 210px; max-inline-size: 100%; color: var(--device-glass); } .kc-qr svg { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-small); } .kc-qr .qr-bg { fill: var(--device-paper); }
+.hh-does { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .hh-does p { flex-basis: 100%; margin: 0; } .hh-does button { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; } .hh-does .on { border-color: var(--focus-ring); font-weight: 700; } .hh-does .ic { inline-size: 16px; block-size: 16px; flex: none; }

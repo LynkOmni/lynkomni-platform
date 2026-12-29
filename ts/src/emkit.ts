@@ -324,7 +324,7 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       if (a === "emk:sheet:sounds") k.soundHost(o.redraw);
       if (a.startsWith("emk:")) { e.stopImmediatePropagation(); k.act(a, look()); o.redraw(); return; }
       const dev = o.device?.() ?? document.getElementById("rig");
-      if (dev && dev.contains(b) && !b.closest(".panel, aside")) k.press(soundFor(b, dev, k.now().pin_tones));
+      if (dev && dev.contains(b) && !b.closest(".panel, aside:not(.ad-slot)")) k.press(soundFor(b, dev, k.now().pin_tones));
     }, true);
     wireBusy(document, o.t);
     document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el?.dataset?.["sy"] && el.closest(".emk-sheet")) { e.stopImmediatePropagation(); k.soundHost(o.redraw).input(el, false); } }, true);

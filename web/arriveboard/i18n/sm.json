@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Faʻaopoopo",
   "ab_bay": "Faitotoʻa",
@@ -26,6 +26,9 @@
   "ab_out": "O ese atu",
   "ab_plan": "Faʻatulagaga o taimi",
   "ab_ramp": "Leai ni faʻasitepu",
+  "ab_runs": "Le faʻagasologa o lenei nofoaga",
+  "ab_runs_few": "E faʻaalia fuainumera pe a oʻo i le {n} taunuuga.",
+  "ab_runs_stay": "Averesi o le taimi e tu ai iinei",
   "ab_say": "{line}, {place}: ua taunuʻu i le faitotoʻa {bay}.",
   "ab_stale": "Atonu ua sui taimi. E leʻi faʻafouina lenei lau.",
   "ab_time": "Taimi",

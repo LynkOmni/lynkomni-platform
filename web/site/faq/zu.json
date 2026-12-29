@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "Ngiyithola kanjani indawo nemikhombandlela?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Thepha “Lapho ngikhona”. Uma ungatholakali, i-LynkMap isho isizathu nokufanele ukwenze."
+=======
+   "name": "Isebenza kanjani i-LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uma unezinhlelo eziningi ozikhokhelayo, luyehla intengo yohlelo ngalunye. Iziqalela yona ngohlelo lwakho lwesibili."
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

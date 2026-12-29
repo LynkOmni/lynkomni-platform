@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Inaonyesha nini, kwa wasioweza kuona",
   "adp_files": "Picha au video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Watu watatu walisema iliwadanganya",
   "si_x_why": "Ili oda zako ziwe tayari unapofika",
   "si_yes": "Ndiyo, kila mtu anaweza kuitumia",
-  "title": "Kituo cha udhibiti"
+  "title": "Kituo cha udhibiti",
+  "aq_s_office": "Ofisi",
+  "cp_sv_apart": "Hakuna kiwango cha dola: {list}",
+  "cp_sv_currency": "Sarafu",
+  "cp_sv_customers": "Wateja",
+  "cp_sv_day": "Siku",
+  "cp_sv_given": "Punguzo kila mwezi",
+  "cp_sv_month": "Mwezi",
+  "cp_sv_note": "Mauzo yetu wenyewe tayari yamehesabiwa kwenye mipango, kwa hiyo hayaongezwi tena kamwe.",
+  "cp_sv_own": "Mipango yetu iliyouzwa kwa LynkSaver",
+  "cp_sv_pay": "Wanalipa kila mwezi",
+  "cp_sv_period": "Kipindi",
+  "cp_sv_plans": "Mipango",
+  "cp_sv_received": "Imepokelewa",
+  "cp_sv_share": "Sehemu ya LynkOmni",
+  "cp_sv_step": "Mipango {n}",
+  "cp_sv_step_one": "Mpango 1",
+  "cp_sv_step_top": "Mipango {n} au zaidi",
+  "cp_sv_steps": "Wateja kwa idadi ya mipango",
+  "cp_sv_week": "Wiki",
+  "cp_sv_year": "Mwaka"
  }
 }

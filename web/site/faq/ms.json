@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "Bagaimana saya mencari tempat dan mendapat arah?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ketik “Kedudukan saya”. Jika anda tidak dapat dikesan, LynkMap memberitahu sebabnya dan apa yang perlu dilakukan."
+=======
+   "name": "Bagaimanakah LynkSaver berfungsi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Semakin banyak pelan berbayar anda, semakin murah setiap satu. Ia bermula sendiri dengan pelan kedua anda."
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

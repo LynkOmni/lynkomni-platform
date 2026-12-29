@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Prihvati",
   "mk_add": "Dodaj u korpu",
@@ -362,6 +362,11 @@
   "mkd_up": "{n}% više nego prije",
   "mkd_visits": "Posjete: {n}",
   "mkd_wants": "Kupac želi: {what}",
-  "mkd_words_few": "Riječ se prikazuje tek kad ima barem {n} posjeta."
+  "mkd_words_few": "Riječ se prikazuje tek kad ima barem {n} posjeta.",
+  "mk_all": "Sve prodavnice odjednom",
+  "mk_all_go": "Naruči iz svih prodavnica",
+  "mk_all_note": "Svaka prodavnica dobija svoju narudžbu i svoje plaćanje i vidi samo ono što kupujete od nje.",
+  "mk_all_save": "Kupovinom zajedno štedite {amount} ({pct}).",
+  "mk_all_sent": "Vaše narudžbe su kod prodavnica."
  }
 }

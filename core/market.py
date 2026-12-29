@@ -229,12 +229,12 @@ def delivery_choices(shop, goods, metres=None, area=None, offers=(), share_bps=0
 
 
 def totals(lines, way, choice=None):
-    """{goods, delivery, total, cash}: the full amount before paying, or None when a line or the way is not whole and clear. A
-    delivery needs its choice; nothing else ever carries a fee."""
+    """{goods, delivery, total, cash}: the full amount before paying, or None when a line or the way is not whole and clear. A line may
+    carry `off`, what LynkSaver takes off it. A delivery needs its choice; nothing else ever carries a fee."""
     w = MARKET["ways"].get(way)
-    if not w or not lines or bool(choice) != w["fee"] or any(not whole(x["price"]) or not whole(x["qty_milli"]) or not x["qty_milli"] for x in lines):
+    if not w or not lines or bool(choice) != w["fee"] or any(not whole(x["price"]) or not whole(x["qty_milli"]) or not x["qty_milli"] or not whole(x.get("off", 0)) or line_value(x) < 0 for x in lines):
         return None
-    goods = sum(half_up(x["price"] * x["qty_milli"], 1000) for x in lines)
+    goods = sum(line_value(x) for x in lines)
     fee = choice["buyer_pays"] if choice else 0
     return {"goods": goods, "delivery": fee, "total": goods + fee, "cash": w["cash"]}
 
@@ -296,7 +296,8 @@ _CONTACT = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+|https?://|www\.|(?:\d[\s().-]*)
 
 
 def line_value(line):
-    return half_up(line["price"] * line["qty_milli"], 1000)
+    """What the buyer pays for one line: its price, less what LynkSaver took off it."""
+    return half_up(line["price"] * line["qty_milli"], 1000) - line.get("off", 0)
 
 
 def problem_kinds(step, since, now):

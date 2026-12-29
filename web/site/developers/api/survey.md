@@ -37,6 +37,13 @@ curl -X POST "https://api.lynkomni.com/v1/survey/surveys" \
   -d '{"contact":"person@example.com"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/survey/surveys?after= |
+| only | GET /v1/survey/surveys?only= |
+
 ## survey:surveys.read
 
 | Field | Type | Optional |

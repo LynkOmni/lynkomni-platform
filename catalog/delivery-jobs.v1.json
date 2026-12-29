@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "agreed": "2026-12-01 (MARKETPLACE UPDATE, master blueprint 104.6, 104.7 and 104.8; section 11, Lynk Build M1)",
+ "rule": "A delivery company takes LynkMarket deliveries through LynkAPI, for its own business only. It gets a job only while LynkOmni's own checks say it may deliver, and only a rider who is checked may carry it. A job moves only here and in the shop's order, never in a second tracking system, and the tracking code is LynkOmni's alone. A delivery counts only on the buyer's own hand-over code. The API never says who the buyer is or where they live: the rider sees the address in LynkOmni's own rider page, only while carrying the order. A job nobody takes, or that is turned down, goes back to the shop, which is told.",
+ "steps": {
+  "offered": ["taken", "turned_down", "ended"],
+  "taken": ["on_the_way", "turned_down", "ended"],
+  "on_the_way": ["delivered", "failed", "ended"],
+  "turned_down": [], "delivered": [], "failed": [], "ended": []
+ },
+ "asks": ["taken", "turned_down", "on_the_way", "delivered", "failed"],
+ "turn_down_reasons": ["too_far", "no_rider", "closed", "other"],
+ "fail_reasons": ["not_found", "damaged", "buyer_away", "other"],
+ "says": {
+  "step": "the delivery cannot go to that step now",
+  "reason": "choose one of the reasons",
+  "not_ready": "the shop has not made the order ready yet",
+  "rider": "this rider is not checked for this company, or a check has ended",
+  "checks": "a check of the company has ended: no order goes out until it is renewed",
+  "eta": "say when the order should arrive, later than now and at most 30 days ahead",
+  "code": "delivered needs the buyer's hand-over code",
+  "no_code": "the buyer has not asked for a hand-over code yet",
+  "wrong": "that is not the buyer's code",
+  "locked": "too many wrong codes: the buyer asks for a new one"
+ },
+ "longest_eta_days": 30,
+ "keep_days": 90
+}

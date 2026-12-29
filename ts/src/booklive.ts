@@ -3,6 +3,8 @@
  *  bookings made without a network, on catalog/bookings.v1.json. It brings in no other service. Times are whole seconds (UTC) and a
  *  place keeps its own time zone, so a day with a clock change is worked out right. Money is whole minor units. Customers are only
  *  references, and a ticket's code is kept only as a digest. */
+import { sdAdded } from "./saverdoor.js";
+import type { SaverDoor } from "./saverdoor.js";
 import { BOOKINGS } from "./bookings.generated.js";
 
 const R = BOOKINGS, BK_DAY_S = 86400;
@@ -30,7 +32,9 @@ export interface BkService {
 }
 export interface BkSession { id: string; service: string; from: number; to: number; room: number; seats: readonly string[] | null; stopped: boolean }
 export interface BkAsk { start?: number; date?: string; nights?: number; minutes?: number; session?: string; seats?: readonly string[]; guests: number; groups?: Partial<Record<BkGroup, number>>; prefer?: string; code?: string; /** The ages of the children among the guests, for taxes that leave them out. */ young?: readonly number[]; /** The agent who holds rooms here. */ agent?: string }
-export interface BkQuote { lines: { what: "price" | "night" | "guest" | "code" | "offer" | "tax"; n: number; each: number; amount: number; tag: string }[]; total: number; currency: string; deposit: number; late_fee: number; no_show_fee: number; rule: BkRule; free_until: number | null; start: number }
+export interface BkQuote { lines: { what: "price" | "night" | "guest" | "code" | "offer" | "saver" | "tax"; n: number; each: number; amount: number; tag: string }[]; total: number; currency: string; deposit: number; late_fee: number; no_show_fee: number; rule: BkRule; free_until: number | null; start: number;
+  /** The price before any offer, and the seller's LynkSaver rule of that day, when it lowered this price. */
+  list?: number; saver?: { rule: unknown; count: number } }
 export interface Bk {
   id: string; service: string; units: string[]; session: string | null; seats: string[]; from: number; to: number; guests: number; customer: string; source: BkSource; quote: BkQuote; state: BkState;
   until: number | null; made: number; digest: string | null; paid: { amount: number; ref: string; t: number }[]; back: { amount: number; ref: string; t: number }[]; owed_back: number; cash: boolean;
@@ -83,7 +87,22 @@ export class LiveBooking {
   offersOn: ((s: BkService, a: BkAsk, start: number) => { tag: string; bp: number } | null)[] = [];
   /** Taxes and set fees that belong in the first price shown, each with its own line (ts/src/hotellive.ts). `net` is the price of each night. */
   taxesOn: ((s: BkService, a: BkAsk, start: number, net: readonly { date: string; amount: number }[]) => { tag: string; n: number; each: number; amount: number }[])[] = [];
+  /** The seller's own LynkSaver rule on the parts of one visit, as a door (ts/src/saverdoor.ts, area lynkbooking.visit). */
+  saver: SaverDoor | null = null;
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, private doors: BkDoors) {}
+  /** What this customer already has of the same visit: at the same place, on the same days, or for classes in the same month. */
+  private visit(s: BkService, customer: string, from: number, to: number, currency: string, but = ""): Bk[] {
+    const z = this.zone(s), d = (t: number): string => bkDate(t, z), same = (b: Bk, o: BkService): boolean => (s.way === "class" && o.way === "class" && d(b.from).slice(0, 7) === d(from).slice(0, 7)) || (d(b.from) <= d(to) && d(from) <= d(b.to));
+    return !customer ? [] : this.bookings.filter((b) => { const o = this.service(b.service); return b.id !== but && b.customer === customer && !!o && o.place === s.place && b.quote.currency === currency && !b.pass && ["confirmed", "checked_in", "asked"].includes(b.state) && b.quote.list !== undefined && same(b, o); });
+  }
+  private parts(of: readonly Bk[]): { id: string; price: number }[] { return of.map((b) => ({ id: b.id, price: b.quote.list! })); }
+  /** What giving one part back changes for the parts that stay: they cost more without it. Counted by the rule of the day they were booked. */
+  private gap(b: Bk): number {
+    const s = this.service(b.service)!, rest = this.visit(s, b.customer, b.from, b.to, b.quote.currency, b.id), rule = [b, ...rest].reverse().find((x) => x.quote.saver)?.quote.saver?.rule; if (!this.saver || !rule || b.quote.list === undefined) return 0;
+    const own = b.quote.lines.filter((l) => l.what !== "tax").reduce((n, l) => n + l.amount, 0); return own - (this.saver.under(rule, this.parts([...rest, b])) - this.saver.under(rule, this.parts(rest)));
+  }
+  /** What stays with the business when a customer gives a booking back now: the fee shown at booking, and what the parts that stay cost more. */
+  keptNow(b: Bk): number { const fee = Math.min(this.feeNow(b), b.quote.total); return fee >= b.quote.total ? fee : Math.min(b.quote.total, fee + this.gap(b)); }
 
   private may(who: string, what: keyof typeof R.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (R.roles[what] as readonly string[]).includes(r); }
   private id(p: string): string { return `${p}${++this.n}`; }
@@ -233,7 +252,8 @@ export class LiveBooking {
     if (!a.start || !bkWhole(a.start) || !bkWhole(len) || len < 5 || (a.minutes !== undefined && s.per !== "hour" && a.minutes !== s.minutes)) return "time";
     return [a.start, a.start + len * 60];
   }
-  quote(service: string, a: BkAsk): BkQuote | string {
+  /** `customer`: with whom the other parts of the visit are counted. */
+  quote(service: string, a: BkAsk, customer = "", but = ""): BkQuote | string {
     const s = this.service(service);
     if (!s) return "no_service";
     if (!bkWhole(a.guests) || a.guests < 1) return "guests";
@@ -250,9 +270,13 @@ export class LiveBooking {
       else if (s.per === "hour") { const m = a.minutes ?? s.minutes; lines.push({ what: "price", n: m, each: r, amount: Math.floor((r * m + 30) / 60), tag: "" }); }
       else add("price", 1, r, "");
     }
-    let total = lines.reduce((n, l) => n + l.amount, 0);
+    let total = lines.reduce((n, l) => n + l.amount, 0); const list = total, plain = lines.length; let saver: BkQuote["saver"];
     for (const f of this.offersOn) { const o = f(s, a, w[0]), off = o ? bkShare(total, o.bp) : 0; if (o && off) { lines.push({ what: "offer", n: 1, each: -off, amount: -off, tag: o.tag }); total -= off; } }
     if (a.code) { const bp = s.codes[a.code]; if (bp === undefined) return "code"; const off = bkShare(total, bp); lines.push({ what: "code", n: 1, each: -off, amount: -off, tag: a.code }); total -= off; }
+    if (this.saver && list) {                                                    // the bigger discount counts, never both
+      const x = sdAdded(this.saver, date, this.parts(this.visit(s, customer, w[0], w[1], s.currency, but)), list, s.place);
+      if (x && x.price < total) { lines.length = plain; lines.push({ what: "saver", n: x.count, each: 0, amount: -x.off, tag: "LynkSaver" }); total = x.price; saver = { rule: x.rule, count: x.count }; }
+    }
     if (this.taxesOn.length) {
       const nights = lines.filter((l) => l.what === "night"), cut = total, all = nights.reduce((n, l) => n + l.amount, 0); let left = cut;      // what is taken off is shared over the nights, the last takes what is over
       const net = nights.map((l, i) => { const amount = i === nights.length - 1 ? left : Math.floor((l.amount * cut) / Math.max(1, all)); left -= amount; return { date: l.tag, amount }; });
@@ -260,7 +284,7 @@ export class LiveBooking {
     }
     if (!Number.isSafeInteger(total)) return "not_whole";
     const until = R.cancel[s.rule].free_until_s;
-    return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0] };
+    return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0], ...(this.saver ? { list } : {}), ...(saver ? { saver } : {}) };
   }
 
   // ---- booking
@@ -291,7 +315,7 @@ export class LiveBooking {
     if (!x.customer.trim()) return bkRefuse("customer");
     const secs = x.for_s ?? R.hold.pay_s;
     if (!bkWhole(secs) || secs < 1 || secs > Math.max(R.hold.pay_s, s.long_hold_s)) return bkRefuse("hold_too_long");
-    const q = this.quote(service, a);
+    const q = this.quote(service, a, x.customer);
     if (typeof q === "string") return bkRefuse(q);
     const f = this.fit(s, a, x.customer);
     if (typeof f === "string") return bkRefuse(f);
@@ -334,6 +358,16 @@ export class LiveBooking {
   /** Only the provider's own answer, written by the cloud, counts as paid; the same answer twice changes nothing. A payment that comes
    *  after the hold ended keeps the place if it is still free, otherwise all of it is owed back. */
   paid(id: string, amount: number, ref: string): BkRes & { code?: string; owed_back?: number } {
+    const b = this.get(id), whole = !!b && this.isPaid(b), r = this.payIn(id, amount, ref); if (b && !whole && r.ok && this.isPaid(b)) this.tellSaver("paid", b, b.quote.total, b.paid.every((p) => p.ref.startsWith("cash")));
+    return r;
+  }
+  /** Paid in full and still standing: only then a part counts for LynkOmni's share. */
+  private isPaid(b: Bk): boolean { return ["confirmed", "checked_in", "asked"].includes(b.state) && !b.pass && this.paidIn(b) >= b.quote.total; }
+  private tellSaver(what: "paid" | "back", b: Bk, pays: number, cash = false): void {
+    const s = this.service(b.service)!; if (!this.saver?.tell || !b.quote.list) return;
+    this.saver.tell({ what, ref: b.id, rest: this.visit(s, b.customer, b.from, b.to, b.quote.currency, b.id).filter((x) => this.isPaid(x)).map((x) => x.id), things: what === "paid" ? [{ id: b.id, price: b.quote.list }] : [], pays, saver: !!b.quote.saver, day: bkDate(this.now(), this.zone(s)), cash });
+  }
+  private payIn(id: string, amount: number, ref: string): BkRes & { code?: string; owed_back?: number } {
     const b = this.get(id);
     if (!b) return bkRefuse("no_booking");
     if (b.paid.some((p) => p.ref === ref)) return { ok: true, id };
@@ -372,7 +406,7 @@ export class LiveBooking {
     if (!this.may(by, "desk")) return bkRefuse("not_allowed");
     if (!b || b.state !== "asked") return bkRefuse("no_booking");
     if (yes) { this.set(b, "confirmed", by); return { ok: true, id, code: this.ticket(b) }; }
-    this.set(b, "cancelled", by); this.owe(b, this.paidIn(b)); this.freed(); return { ok: true, id };
+    const told = this.isPaid(b); this.set(b, "cancelled", by); this.owe(b, this.paidIn(b)); if (told) this.tellSaver("back", b, b.owed_back); this.freed(); return { ok: true, id };
   }
 
   // ---- changing and cancelling
@@ -385,9 +419,9 @@ export class LiveBooking {
     if (b.state === "held") { this.set(b, "released", who); this.freed(); return { ok: true, fee: 0, owed_back: b.owed_back }; }
     if (b.state !== "confirmed" && b.state !== "asked") return bkRefuse("state");
     if (by === "customer" && b.from <= this.now()) return bkRefuse("past");
-    const fee = by === "business" || b.state === "asked" ? 0 : this.feeNow(b);
+    const told = this.isPaid(b), free = by === "business" || b.state === "asked", kept = free ? 0 : this.keptNow(b), fee = free ? 0 : this.feeNow(b);
     this.set(b, "cancelled", who); b.fee = Math.min(fee, b.quote.total);
-    this.owe(b, this.paidIn(b) - this.givenBack(b) - b.fee);
+    this.owe(b, this.paidIn(b) - this.givenBack(b) - kept); if (told && b.owed_back) this.tellSaver("back", b, b.owed_back);
     this.freed();
     return { ok: true, fee: b.fee, owed_back: b.owed_back };
   }
@@ -398,7 +432,7 @@ export class LiveBooking {
     const desk = this.may(who, "desk");
     if (!desk && who !== b.customer) return bkRefuse("not_allowed");
     if (!desk && this.feeNow(b) > 0) return bkRefuse("too_late");
-    const ask = { ...b.ask, ...a }, s = this.service(b.service)!, q = this.quote(b.service, ask);
+    const ask = { ...b.ask, ...a }, s = this.service(b.service)!, q = this.quote(b.service, ask, b.customer, b.id);
     if (typeof q === "string") return bkRefuse(q);
     const f = this.fit(s, ask, b.customer, b.id);
     if (typeof f === "string") return bkRefuse(f);

@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "Wie finde ich einen Ort und den Weg dorthin?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Tippen Sie auf „Meine Position“. Wenn Sie nicht gefunden werden, sagt LynkMap, warum und was zu tun ist."
+=======
+   "name": "Wie funktioniert LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Je mehr bezahlte Tarife Sie haben, desto weniger kostet jeder. Es beginnt von selbst mit Ihrem zweiten Tarif."
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

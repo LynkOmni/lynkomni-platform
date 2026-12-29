@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "צוטריט פֿאַר דעם חשבון־פֿירער",
   "pf_active_cards": "אַקטיווע קאַרטלעך",
@@ -108,7 +108,6 @@
   "pf_consent_records": "הסכּמה־רעקאָרדן",
   "pf_consented_messages": "מעלדונגען צו קונים וואָס האָבן מסכּים געווען",
   "pf_consolidation": "קאָנסאָלידאַציע",
-  "pf_contains": "יעדער ביוראָ־דינסט אויף דער מדרגה",
   "pf_contractors_volunteers": "קאָנטראַקטאָרן און וואָלונטירן",
   "pf_control_room": "קאָנטראָל־צימער",
   "pf_control_room_wall": "עקראַן־וואַנט אין קאָנטראָל־צימער",

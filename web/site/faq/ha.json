@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "Ta yaya zan nemo wuri kuma in sami hanya?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ku taɓa “Inda nake”. Idan ba a iya gano ku ba, LynkMap yana faɗin dalili da abin da za ku yi."
+=======
+   "name": "Yaya LynkSaver yake aiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yayin da kuke da ƙarin tsarukan da kuke biya, kowanne yana ƙara araha. Yana farawa da kansa da tsari na biyu."
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

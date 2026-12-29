@@ -284,6 +284,7 @@
   "hp_why": "¿Imataq mana allinchu karqan?",
   "hp_yes": "Arí",
   "title": "Yanapay p'anqa",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Mapaqa mana maypi kasqaykiwanpas llamk'an: maymanta lluqsinki chayta ñit'iy, chaymanta “Kaymanta qallariy” nisqata.",
   "hp_a_map_here_s": "“Maypi kasqay” nisqata ñit'iy. Mana tarikuptiykiqa LynkMap imaraykuchus, ima ruwanatapas willan.",
   "hp_a_map_here_t": "LynkMap mana maypi kasqayta rikuchinchu. ¿Imatataq ruwayman?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Cuentaykipi tarinki.",
   "hp_a_set_device_s": "Iskay kimsa huch'uy puriykuna, chaymanta waqaq malliy. Mayk'aqpas sayayta atinki.",
   "hp_a_set_device_t": "Kay dispositivota wakichiy"
+=======
+  "hp_a_saver_b1": "Waqaychayqa sapa planwan wiñan pichqa kaqkama. Plankunapa pankanqa manaraq uyakuptiyki chiqap waqaychasqaykita qawachin.",
+  "hp_a_saver_b2": "Sapa yapasqayki planqa tawa rakimanta hukllatapas chaninmanta qun, chayrayku aswan hatun porcentajemanta pisillata waqaychankiman.",
+  "hp_a_saver_b3": "Sayachisqayki planqa pagasqayki tiempopa tukuyninkama yupasqa. Chaymanta huk plankuna aslla aswan chaninniyuq kanku. Ña pagasqaykiqa manam haykapipas yapamanta mañasqachu.",
+  "hp_a_saver_b4": "Plankunapa pankanpi ima pachapas planta sayachiyta, samachiyta utaq tikrayta atinki.",
+  "hp_a_saver_s": "Aswan achka pagasqa planniyki kaptinqa, sapa huk aswan pisillam chanin. Iskay kaq planniykiwan kikinmanta qallarin.",
+  "hp_a_saver_t": "¿Imaynatam LynkSaver llamkan?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "0f351118ad02742e8d7d76231350bcb2d535515be5a3805d20e1b573e93cf190",
+ "source_sha256": "1b338843d8a1d84b760d748cecd09fb551a5a7092f55e9b741a2f2ba81754a20",
  "texts": {
   "ck_a_add_money_or_other_way": "Töltsön fel pénzt, vagy válasszon másik fizetési módot.",
   "ck_a_ask_bank_or_other_way": "Kérdezze meg a bankját vagy a szolgáltatóját, vagy válasszon másik fizetési módot.",
@@ -187,6 +187,9 @@
   "ckd_t_start": "Próba indítása",
   "ckd_t_title": "Két elrendezés kipróbálása",
   "ckd_t_win": "A(z) {x} elrendezés jobban működik.",
-  "ckd_uses": "Felhasználva: {n}"
+  "ckd_uses": "Felhasználva: {n}",
+  "ck_c_sv_code": "A LynkSaver többet enged, mint ez a kód. Ezért a kódot nem használjuk fel.",
+  "ck_c_sv_next": "A következő lépcsőhöz hozzáadandó dolgok: {n}. Legfeljebb {pct} kedvezményt ad.",
+  "ck_c_sv_on": "LynkSaver {n}: megtakarítása: {amount} ({pct})"
  }
 }

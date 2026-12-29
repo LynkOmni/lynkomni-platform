@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "څه ښيي، د هغو لپاره چې نه ویني",
   "adp_files": "انځور یا ویډیو",
@@ -528,6 +528,26 @@
   "si_x_stop": "درې کسانو وویل چې تېر یې ایستل",
   "si_x_why": "څو ستاسو فرمایشونه د رسېدو پر مهال چمتو وي",
   "si_yes": "هو، ټول یې کارولی شي",
-  "title": "د کنټرول مرکز"
+  "title": "د کنټرول مرکز",
+  "aq_s_office": "دفتر",
+  "cp_sv_apart": "د ډالر نرخ نشته: {list}",
+  "cp_sv_currency": "اسعار",
+  "cp_sv_customers": "پېرودونکي",
+  "cp_sv_day": "ورځ",
+  "cp_sv_given": "میاشتنی تخفیف",
+  "cp_sv_month": "میاشت",
+  "cp_sv_note": "زموږ خپل پلور لا دمخه په پلانونو کې شمېرل شوی، نو هېڅکله بیا نه ورزیاتېږي.",
+  "cp_sv_own": "زموږ خپل پلانونه چې له LynkSaver سره وپلورل شول",
+  "cp_sv_pay": "په میاشت کې ورکوي",
+  "cp_sv_period": "دوره",
+  "cp_sv_plans": "پلانونه",
+  "cp_sv_received": "ترلاسه شو",
+  "cp_sv_share": "د LynkOmni ونډه",
+  "cp_sv_step": "{n} پلانونه",
+  "cp_sv_step_one": "1 پلان",
+  "cp_sv_step_top": "{n} پلانونه یا ډېر",
+  "cp_sv_steps": "پېرودونکي د پلانونو د شمېر له مخې",
+  "cp_sv_week": "اونۍ",
+  "cp_sv_year": "کال"
  }
 }

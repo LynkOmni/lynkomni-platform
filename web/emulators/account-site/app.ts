@@ -126,7 +126,7 @@ import type { McLook } from "../../../ts/src/mychecks.js";
 import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
 import { clearKept, clearMySettings, forgetVisit, keepValue, keptBytes, keptValue } from "../../../ts/src/storage.js";
 import { TakeData, takeDataHtml, tdFile, tdPartWord, tdSettings } from "../../../ts/src/takedata.js";
-import { YesAnswer } from "../../../ts/src/yesno.js";
+import { YesAnswer, ynFromLink } from "../../../ts/src/yesno.js";
 import { deliverOutput, OUTPUT_KINDS } from "../../../ts/src/outputs.js";
 import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
 import type { BlSaved } from "../../../ts/src/bloglive.js";
@@ -511,6 +511,7 @@ const MCK = new MyChecks([
   { detail: "address", who: [{ id: "u1", name: "City Pharmacy" }, { id: "u2", name: "Hillside Homes" }], on: [] },
   [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }],
   new YesAnswer((code) => { const q = { ADUT: { question: "adult", can: true }, WXRK: { question: "work", can: true }, QUAL: { question: "qualified", can: false } }[code.slice(0, 4)]; return q ? { name: "Corner Shop", handle: "corner.shop", country: S.country === "sample" ? "" : S.country, ...q } : null; }, () => true, ["ADUT-2345-6789", "WXRK-2345-6789", "QUAL-2345-6789"]));   // sample codes ADUT, WXRK and QUAL; in use the cloud reads the code (services/check_yes.py)
+MCK.yes.typed = ynFromLink(location.hash);   // a business's Check button brings the code along; the person still sees who asks and says yes
 const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, lang: isTest() ? "en" : S.lang, day: (iso) => dateOf(Date.parse(iso) / 1000) });
 // My votes (LynkVote, VOTE UPDATE 68.14): sample votes of this person; in use the cloud sends them (services/vote_voter.py mine)
 const MV = new MyVotes([

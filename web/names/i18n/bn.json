@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "কোর্স ও প্রশিক্ষণ",
   "nm_acc": "হিসাব",
@@ -58,7 +58,6 @@
   "nm_motion": "প্রতিদিনের ট্র্যাকিং",
   "nm_mpay": "পেমেন্ট",
   "nm_now_called": "{old} এখন {name}।",
-  "nm_ops": "অফিস প্যাক",
   "nm_part_of": "{name}-এর অংশ",
   "nm_pc": "কম্পিউটার",
   "nm_pos": "বিক্রয় কাউন্টার",
@@ -85,7 +84,6 @@
   "nm_stat": "বিশ্লেষণ",
   "nm_status": "সেবার অবস্থা",
   "nm_stock": "স্টক",
-  "nm_suite": "সব এক জায়গায়",
   "nm_support": "সাহায্য",
   "nm_survey": "জরিপ",
   "nm_tab": "ট্যাবলেট",
@@ -93,6 +91,7 @@
   "nm_vcard": "ভার্চুয়াল কার্ড",
   "nm_vote": "ভোটদান",
   "nm_welcome_start": "এখান থেকে শুরু করুন",
-  "nm_welcome_title": "{name}-এ স্বাগতম"
+  "nm_welcome_title": "{name}-এ স্বাগতম",
+  "nm_saver": "একাধিক প্ল্যানে ছাড়"
  }
 }

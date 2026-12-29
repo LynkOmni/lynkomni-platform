@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "হিসাবরক্ষকের প্রবেশাধিকার",
   "pf_active_cards": "সক্রিয় কার্ড",
@@ -108,7 +108,6 @@
   "pf_consent_records": "সম্মতির রেকর্ড",
   "pf_consented_messages": "সম্মত গ্রাহকদের বার্তা",
   "pf_consolidation": "একীভূত হিসাব",
-  "pf_contains": "প্রতিটি অফিস সেবার স্তর",
   "pf_contractors_volunteers": "ঠিকাদার ও স্বেচ্ছাসেবী",
   "pf_control_room": "নিয়ন্ত্রণ কক্ষ",
   "pf_control_room_wall": "নিয়ন্ত্রণ কক্ষের স্ক্রিন দেয়াল",

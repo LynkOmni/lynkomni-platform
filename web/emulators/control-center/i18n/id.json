@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Apa yang tampak, untuk orang yang tidak bisa melihat",
   "adp_files": "Foto atau video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Tiga orang berkata aplikasi ini menipu mereka",
   "si_x_why": "Agar pesanan Anda siap saat Anda tiba",
   "si_yes": "Ya, semua orang boleh memakainya",
-  "title": "Pusat kendali"
+  "title": "Pusat kendali",
+  "aq_s_office": "Kantor",
+  "cp_sv_apart": "Tidak ada kurs dolar: {list}",
+  "cp_sv_currency": "Mata uang",
+  "cp_sv_customers": "Pelanggan",
+  "cp_sv_day": "Hari",
+  "cp_sv_given": "Diskon per bulan",
+  "cp_sv_month": "Bulan",
+  "cp_sv_note": "Penjualan kami sendiri sudah dihitung di paket, jadi tidak pernah ditambahkan lagi.",
+  "cp_sv_own": "Paket kami yang terjual dengan LynkSaver",
+  "cp_sv_pay": "Mereka bayar per bulan",
+  "cp_sv_period": "Periode",
+  "cp_sv_plans": "Paket",
+  "cp_sv_received": "Diterima",
+  "cp_sv_share": "Bagian LynkOmni",
+  "cp_sv_step": "{n} paket",
+  "cp_sv_step_one": "1 paket",
+  "cp_sv_step_top": "{n} paket atau lebih",
+  "cp_sv_steps": "Pelanggan menurut jumlah paket",
+  "cp_sv_week": "Minggu",
+  "cp_sv_year": "Tahun"
  }
 }

@@ -284,6 +284,7 @@
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
   "title": "Súgóoldal",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "A térkép az Ön helyzete nélkül is működik: koppintson arra a helyre, ahonnan indul, majd erre: „Indulás innen”.",
   "hp_a_map_here_s": "Koppintson erre: „Saját helyzetem”. Ha nem található, a LynkMap megmondja, miért, és mit tegyen.",
   "hp_a_map_here_t": "A LynkMap nem mutatja, hol vagyok. Mit tehetek?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "A fiókjában találja.",
   "hp_a_set_device_s": "Néhány rövid lépés, aztán egy próba, amely csörög. Bármikor abbahagyhatja.",
   "hp_a_set_device_t": "Állítsa be ezt az eszközt"
+=======
+  "hp_a_saver_b1": "A megtakarítás minden csomaggal nő, egészen az ötödikig. A csomagok oldala a jóváhagyás előtt megmutatja a valódi megtakarítást.",
+  "hp_a_saver_b2": "Minden hozzáadott csomag legalább a saját ára negyedébe kerül, ezért a legmagasabb százaléknál kevesebbet is megtakaríthat.",
+  "hp_a_saver_b3": "A leállított csomag a kifizetett időszak végéig számít. Utána a többi csomag kissé drágább. A már kifizetett összeget soha nem számítjuk fel újra.",
+  "hp_a_saver_b4": "A csomagok oldalán bármikor leállíthat, szüneteltethet vagy kicserélhet egy csomagot.",
+  "hp_a_saver_s": "Minél több fizetős csomagja van, annál kevesebbe kerül mindegyik. A második csomaggal magától elindul.",
+  "hp_a_saver_t": "Hogyan működik a LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

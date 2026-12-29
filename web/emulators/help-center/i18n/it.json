@@ -284,6 +284,7 @@
   "hp_why": "Che cosa non andava?",
   "hp_yes": "Sì",
   "title": "Pagina di aiuto",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "La mappa funziona anche senza la sua posizione: tocchi il luogo da cui parte, poi «Parta da qui».",
   "hp_a_map_here_s": "Tocchi «La mia posizione». Se non è possibile trovarla, LynkMap dice perché e che cosa fare.",
   "hp_a_map_here_t": "LynkMap non mostra dove sono. Che cosa posso fare?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Lo trova nel Suo account.",
   "hp_a_set_device_s": "Pochi passi brevi, poi una prova che suona. Può fermarsi in qualsiasi momento.",
   "hp_a_set_device_t": "Configura questo dispositivo"
+=======
+  "hp_a_saver_b1": "Il risparmio cresce con ogni piano, fino al quinto. La pagina dei piani mostra quanto risparmia davvero prima del Suo consenso.",
+  "hp_a_saver_b2": "Ogni piano aggiunto costa almeno un quarto del proprio prezzo, quindi può risparmiare meno della percentuale più alta.",
+  "hp_a_saver_b3": "Un piano interrotto conta fino alla fine del periodo pagato. Poi gli altri piani costano un po’ di più. Quanto già pagato non viene mai addebitato di nuovo.",
+  "hp_a_saver_b4": "Può interrompere, mettere in pausa o cambiare un piano in qualsiasi momento nella pagina dei piani.",
+  "hp_a_saver_s": "Più piani a pagamento ha, meno costa ciascuno. Parte da solo con il Suo secondo piano.",
+  "hp_a_saver_t": "Come funziona LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

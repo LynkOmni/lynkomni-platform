@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "場所を探して道順を調べるには？",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "「現在地」をタップします。見つからない場合は、LynkMap が理由と対処を伝えます。"
+=======
+   "name": "LynkSaverのしくみは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "有料プランが多いほど、1つあたりの料金が下がります。2つ目のプランから自動で始まります。"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

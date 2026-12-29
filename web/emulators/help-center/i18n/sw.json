@@ -284,6 +284,7 @@
   "hp_why": "Nini hakikuwa sawa?",
   "hp_yes": "Ndiyo",
   "title": "Ukurasa wa msaada",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Ramani hufanya kazi hata bila mahali ulipo: gusa mahali unapoanzia, kisha “Anzia hapa”.",
   "hp_a_map_here_s": "Gusa “Mahali pangu”. Usipopatikana, LynkMap husema kwa nini na la kufanya.",
   "hp_a_map_here_t": "LynkMap haionyeshi nilipo. Nifanye nini?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Unaipata kwenye akaunti yako.",
   "hp_a_set_device_s": "Hatua chache fupi, kisha jaribio linalolia. Unaweza kusimama wakati wowote.",
   "hp_a_set_device_t": "Andaa kifaa hiki"
+=======
+  "hp_a_saver_b1": "Akiba hukua kwa kila mpango hadi wa tano. Ukurasa wa mipango huonyesha akiba halisi kabla hujakubali.",
+  "hp_a_saver_b2": "Kila mpango unaoongeza hugharimu angalau robo ya bei yake, hivyo unaweza kuokoa chini ya asilimia ya juu zaidi.",
+  "hp_a_saver_b3": "Mpango unaousimamisha huhesabiwa hadi mwisho wa muda uliolipiwa. Kisha mipango mingine hugharimu zaidi kidogo. Kilicholipwa hakitozwi tena kamwe.",
+  "hp_a_saver_b4": "Unaweza kuacha, kusitisha kwa muda au kubadilisha mpango wakati wowote kwenye ukurasa wa mipango.",
+  "hp_a_saver_s": "Kadiri ulivyo na mipango mingi ya kulipia, ndivyo kila mmoja unavyogharimu kidogo. Huanza yenyewe na mpango wako wa pili.",
+  "hp_a_saver_t": "LynkSaver inafanyaje kazi?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

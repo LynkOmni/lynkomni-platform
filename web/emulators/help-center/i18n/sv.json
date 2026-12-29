@@ -284,6 +284,7 @@
   "hp_why": "Vad var fel?",
   "hp_yes": "Ja",
   "title": "Hjälpsida",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Kartan fungerar även utan din position: tryck på platsen du åker från och sedan på ”Starta här”.",
   "hp_a_map_here_s": "Tryck på ”Min position”. Om du inte kan hittas säger LynkMap varför och vad du ska göra.",
   "hp_a_map_here_t": "LynkMap visar inte var jag är. Vad kan jag göra?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Du hittar det i ditt konto.",
   "hp_a_set_device_s": "Några korta steg och sedan ett test som ringer. Du kan sluta när som helst.",
   "hp_a_set_device_t": "Ställ in den här enheten"
+=======
+  "hp_a_saver_b1": "Besparingen växer med varje abonnemang till och med det femte. Sidan för abonnemang visar vad du verkligen sparar innan du säger ja.",
+  "hp_a_saver_b2": "Varje abonnemang du lägger till kostar minst en fjärdedel av sitt eget pris, så du kan spara mindre än den högsta procentsatsen.",
+  "hp_a_saver_b3": "Ett abonnemang du avslutar räknas till slutet av den betalda tiden. Sedan kostar de andra lite mer. Det som redan är betalt debiteras aldrig igen.",
+  "hp_a_saver_b4": "Du kan avsluta, pausa eller byta ett abonnemang när som helst på sidan för abonnemang.",
+  "hp_a_saver_s": "Ju fler betalda abonnemang du har, desto mindre kostar vart och ett. Det börjar av sig självt med ditt andra abonnemang.",
+  "hp_a_saver_t": "Hur fungerar LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

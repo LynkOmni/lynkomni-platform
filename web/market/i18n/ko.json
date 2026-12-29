@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "수락",
   "mk_add": "바구니에 담기",
@@ -362,6 +362,11 @@
   "mkd_up": "이전보다 {n}% 많음",
   "mkd_visits": "방문: {n}",
   "mkd_wants": "구매자가 원하는 것: {what}",
-  "mkd_words_few": "단어는 방문 {n}회 이후에만 표시됩니다."
+  "mkd_words_few": "단어는 방문 {n}회 이후에만 표시됩니다.",
+  "mk_all": "모든 가게를 한 번에",
+  "mk_all_go": "모든 가게에 주문하기",
+  "mk_all_note": "가게마다 주문과 결제가 따로 이루어지며, 각 가게는 자기 가게에서 산 것만 봅니다.",
+  "mk_all_save": "함께 사면 {amount}({pct})를 아낍니다.",
+  "mk_all_sent": "주문이 가게들에 전달되었습니다."
  }
 }

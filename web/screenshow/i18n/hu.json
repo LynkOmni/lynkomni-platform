@@ -15,7 +15,11 @@
   "ss_e_full": "A képernyőkön {n} üzenet fér el. Előbb töröljön egyet.",
   "ss_e_text": "Rövidítse a szöveget {n} karakterre.",
   "ss_e_title": "Írjon legfeljebb {n} karakteres címet.",
+<<<<<<< HEAD
   "ss_ended": "Véget ért",
+=======
+  "ss_ended": "Lejárt",
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
   "ss_event": "Esemény",
   "ss_f_from": "Első nap",
   "ss_f_text": "Szöveg",

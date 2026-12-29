@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "اکاؤنٹنٹ کی رسائی",
   "pf_active_cards": "فعال کارڈ",
@@ -108,7 +108,6 @@
   "pf_consent_records": "رضامندی کے ریکارڈ",
   "pf_consented_messages": "رضامند گاہکوں کو پیغامات",
   "pf_consolidation": "یکجائی",
-  "pf_contains": "ہر دفتری سروس اس سطح پر",
   "pf_contractors_volunteers": "ٹھیکیدار اور رضاکار",
   "pf_control_room": "کنٹرول روم",
   "pf_control_room_wall": "کنٹرول روم کی اسکرین دیوار",

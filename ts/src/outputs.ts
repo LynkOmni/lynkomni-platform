@@ -167,8 +167,11 @@ export function deliverOutput(d: OutDoc, kind: OutputKind): void {
 /** The outputs row for a page whose finished results are its tables: added only when the page shows a table (an editable grid
  *  is typing, not a result). The act is "<act>:<kind>"; the host turns it into a file with screenDoc. */
 export function withOutputs(html: string, t: (k: string) => string, esc: (s: string) => string, act: string): string {
-  return /<table class="of-table(?! dg)/.test(html) ? `${html}${outputsHtml(t, esc, act)}` : html;
+  return /<table class="of-table(?! dg)|<ul[^>]* data-out-head=/.test(html) ? `${html}${outputsHtml(t, esc, act)}` : html;
 }
+
+/** What a page shows as a result: a table, or a short list whose heads are in data-out-head and whose cells carry data-out. */
+const OUT_SHOWN = "table.of-table:not(.dg), ul[data-out-head]";
 
 /** One OutDoc from the very figures on screen: every result table of the page the pressed button belongs to, each under the
  *  heading above it, cells as shown (buttons and typing boxes left out). Amounts stay the text the page shows, never floats. */
@@ -176,13 +179,16 @@ export function screenDoc(act: string, title: string, about: readonly string[]):
   if (typeof document === "undefined") return null;
   const btn = document.querySelector(`[data-act^="${act}:"]`);
   let root: Element | null = btn?.parentElement ?? null;
-  while (root && !root.querySelector("table.of-table:not(.dg)")) root = root.parentElement;
+  while (root && !root.querySelector(OUT_SHOWN)) root = root.parentElement;
   if (!root) return null;
   const text = (el: Element): string => { const c = el.cloneNode(true) as Element; c.querySelectorAll("button, input, select, textarea, .sr-only, .acl-acts").forEach((x) => x.remove()); return (c.textContent ?? "").replace(/\s+/g, " ").trim(); };
   const sections: DocSection[] = [];
-  root.querySelectorAll("table.of-table:not(.dg)").forEach((tb) => {
+  root.querySelectorAll(OUT_SHOWN).forEach((tb) => {
+    if (tb.parentElement?.closest("ul[data-out-head]")) return;
     let h: Element | null = tb.closest(".dg-wrap") ?? tb, heading = "";
     while (h && !heading) { let p = h.previousElementSibling; while (p && !/^H[1-3]$/.test(p.tagName)) p = p.previousElementSibling; if (p) heading = text(p); h = h.parentElement; if (h === root.parentElement) break; }
+    const list = tb.getAttribute("data-out-head");
+    if (list !== null) { sections.push({ heading: heading || title, table: { head: list.split("|"), rows: [...tb.children].map((li) => [...li.querySelectorAll("[data-out]")].map(text)) } }); return; }
     const head = [...tb.querySelectorAll("thead th")].map(text), keep = head.map((x) => x !== "");
     const rows = [...tb.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map(text).filter((_, i) => keep[i] ?? true));
     sections.push({ heading: heading || title, table: { head: head.filter((x) => x !== ""), rows } });

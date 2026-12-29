@@ -162,7 +162,10 @@ type CardsAPI struct {
 	Limits     Records
 	Statements Records
 }
-type DeveloperAPI struct{ Apps Records }
+type DeveloperAPI struct {
+	Apps  Records
+	Plans Records
+}
 type BookingsAPI struct {
 	Availability Records
 	Bookings     Records
@@ -221,11 +224,12 @@ type OpsAPI struct {
 	Records Records
 }
 type StorefrontAPI struct {
-	Listings Records
-	Orders   Records
-	Reviews  Records
-	Returns  Records
-	Problems Records
+	Listings   Records
+	Orders     Records
+	Reviews    Records
+	Returns    Records
+	Problems   Records
+	Deliveries Records
 }
 type TranslationAPI struct{ Texts Records }
 type IdentityAPI struct{ Identity Records }
@@ -254,6 +258,7 @@ type SurveyAPI struct {
 type ExchangeAPI struct {
 	Rates      Records
 	Quotes     Records
+	Requests   Records
 	Transfers  Records
 	Recipients Records
 }
@@ -272,8 +277,9 @@ type VotingAPI struct {
 	Proofs  Records
 }
 type CheckAPI struct {
-	Checks Records
-	Codes  Records
+	Checks  Records
+	Codes   Records
+	Helpers Records
 }
 type HrAPI struct {
 	Staff Records
@@ -318,8 +324,8 @@ func apis(c *Client) Apis {
 		Pos:         PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "lgmc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
 		Accounting:  AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
 		Invoicing:   InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
-		Crm:         CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
-		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
+		Crm:         CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "lgm")},
+		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "lgm"), Reorders: r("stock", "reorders", "m")},
 		Rewards:     RewardsAPI{Points: r("rewards", "points", "lgmc")},
 		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
 		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
@@ -330,20 +336,20 @@ func apis(c *Client) Apis {
 		Checkout:    CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
 		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "m"), Drafts: r("assistant", "drafts", "m")},
 		Cards:       CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
-		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
+		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc"), Plans: r("developer", "plans", "lg")},
 		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc"), Layouts: r("bookings", "layouts", "lg")},
 		Essentials:  EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
 		MotionLand:  MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
 		MotionSea:   MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
 		MotionAir:   MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
 		Map:         MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
-		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
+		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgm"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
 		Guard:       GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
 		Sentry:      SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
-		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
+		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgm")},
 		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
-		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
+		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg"), Deliveries: r("storefront", "deliveries", "lgmc")},
 		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
 		Identity:    IdentityAPI{Identity: r("identity", "identity", "lgmc")},
 		Usernames:   UsernamesAPI{Shops: r("usernames", "shops", "lg")},
@@ -351,20 +357,44 @@ func apis(c *Client) Apis {
 		Attendance:  AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
 		Queue:       QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgm"), Waits: r("queue", "waits", "lg")},
 		Survey:      SurveyAPI{Surveys: r("survey", "surveys", "lgm"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
-		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
+		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "m"), Requests: r("exchange", "requests", "lgmc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
 		Bet:         BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
 		Voting:      VotingAPI{Votes: r("voting", "votes", "lgm"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
-		Check:       CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
+		Check:       CheckAPI{Checks: r("check", "checks", "lgm"), Codes: r("check", "codes", "lgmc"), Helpers: r("check", "helpers", "m")},
 		Hr:          HrAPI{Staff: r("hr", "staff", "lgm"), Leave: r("hr", "leave", "lgm")},
 		Projects:    ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
 		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
-		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
-		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
+		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgm"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
+		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgm")},
 		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
 		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 	}
 }
 
+type StockTransfersLinesNew struct {
+	Item                string `json:"item"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+}
+type StockReordersLinesNew struct {
+	Product           string `json:"product"`
+	OnHandThousandths int64  `json:"on_hand_thousandths"`
+	OrderThousandths  int64  `json:"order_thousandths"`
+}
+type TraceShipmentsLegsNew struct {
+	Mode       string `json:"mode"`
+	Carrier    string `json:"carrier"`
+	LeavesFrom string `json:"leaves_from"`
+	GoesTo     string `json:"goes_to"`
+	Leave      int64  `json:"leave"`
+	Arrive     int64  `json:"arrive"`
+	CostMinor  int64  `json:"cost_minor"`
+	Currency   string `json:"currency"`
+}
+type AcademyCoursesLessonsNew struct {
+	Title   string `json:"title"`
+	Text    string `json:"text"`
+	Minutes *int64 `json:"minutes,omitempty"`
+}
 type InvoicingInvoicesTaxesNew struct {
 	Kind   string `json:"kind"`
 	RateBp int64  `json:"rate_bp"`
@@ -445,6 +475,305 @@ type SurveyAnswersAnswers struct {
 	Number   *int64  `json:"number,omitempty"`
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
+}
+type StorefrontDeliveries struct {
+	Id         string  `json:"id"`
+	State      string  `json:"state"`
+	Ready      bool    `json:"ready"`
+	Shop       string  `json:"shop"`
+	Items      int64   `json:"items"`
+	FeeMinor   int64   `json:"fee_minor"`
+	ShareMinor int64   `json:"share_minor"`
+	CashMinor  int64   `json:"cash_minor"`
+	Currency   string  `json:"currency"`
+	Rider      *string `json:"rider,omitempty"`
+	ArrivesAt  *int64  `json:"arrives_at,omitempty"`
+	Reason     *string `json:"reason,omitempty"`
+	MadeAt     int64   `json:"made_at"`
+	ChangedAt  int64   `json:"changed_at"`
+}
+type MotionLandUnits struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Kind     string `json:"kind"`
+	GivenOut bool   `json:"given_out"`
+	Service  string `json:"service"`
+	Unsafe   bool   `json:"unsafe"`
+}
+type MotionLandTrips struct {
+	Id        string `json:"id"`
+	Unit      string `json:"unit"`
+	Start     int64  `json:"start"`
+	End       int64  `json:"end"`
+	DistanceM int64  `json:"distance_m"`
+	DurationS int64  `json:"duration_s"`
+	Stops     int64  `json:"stops"`
+	Gaps      int64  `json:"gaps"`
+}
+type MotionSeaUnits struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Capacity *int64 `json:"capacity,omitempty"`
+}
+type MotionSeaVoyages struct {
+	Id       string `json:"id"`
+	Vessel   string `json:"vessel"`
+	Ref      string `json:"ref"`
+	State    string `json:"state"`
+	Leave    int64  `json:"leave"`
+	Deadline int64  `json:"deadline"`
+	Left     *int64 `json:"left,omitempty"`
+	Ended    *int64 `json:"ended,omitempty"`
+	Calls    []any  `json:"calls"`
+	Late     bool   `json:"late"`
+}
+type MotionAirUnits struct {
+	Id        string `json:"id"`
+	Name      string `json:"name"`
+	Kind      string `json:"kind"`
+	AirframeS int64  `json:"airframe_s"`
+	Landings  int64  `json:"landings"`
+}
+type MotionAirFlights struct {
+	Id         string `json:"id"`
+	Aircraft   string `json:"aircraft"`
+	Ref        string `json:"ref"`
+	LeavesFrom string `json:"leaves_from"`
+	GoesTo     string `json:"goes_to"`
+	State      string `json:"state"`
+	Leave      int64  `json:"leave"`
+	Deadline   int64  `json:"deadline"`
+	TookOff    *int64 `json:"took_off,omitempty"`
+	Landed     *int64 `json:"landed,omitempty"`
+	Late       bool   `json:"late"`
+}
+type TraceShipments struct {
+	Id           string  `json:"id"`
+	Ref          string  `json:"ref"`
+	Pieces       int64   `json:"pieces"`
+	Delivered    int64   `json:"delivered"`
+	Step         string  `json:"step"`
+	Arrive       *int64  `json:"arrive,omitempty"`
+	Early        *int64  `json:"early,omitempty"`
+	Late         *int64  `json:"late,omitempty"`
+	ProblemsOpen []any   `json:"problems_open"`
+	Asked        *string `json:"asked,omitempty"`
+	Why          *string `json:"why,omitempty"`
+}
+type TraceProof struct {
+	Id        string `json:"id"`
+	HandOvers []any  `json:"hand_overs"`
+	Gaps      int64  `json:"gaps"`
+	Sealed    bool   `json:"sealed"`
+}
+type GuardAssets struct {
+	Id          string `json:"id"`
+	Name        string `json:"name"`
+	Kind        string `json:"kind"`
+	Watched     bool   `json:"watched"`
+	Stolen      bool   `json:"stolen"`
+	StolenSince *int64 `json:"stolen_since,omitempty"`
+}
+type GuardRules struct {
+	Id         string `json:"id"`
+	MovedM     *int64 `json:"moved_m,omitempty"`
+	FromMinute *int64 `json:"from_minute,omitempty"`
+	ToMinute   *int64 `json:"to_minute,omitempty"`
+	HasZone    bool   `json:"has_zone"`
+}
+type SentryAlerts struct {
+	Id    string `json:"id"`
+	Alert string `json:"alert"`
+	Level string `json:"level"`
+	At    int64  `json:"at"`
+}
+type SentryIncidents struct {
+	Id      string  `json:"id"`
+	Kind    string  `json:"kind"`
+	Level   string  `json:"level"`
+	Opened  int64   `json:"opened"`
+	Taken   bool    `json:"taken"`
+	Closed  *int64  `json:"closed,omitempty"`
+	Outcome *string `json:"outcome,omitempty"`
+	Alerts  int64   `json:"alerts"`
+}
+type GateLanes struct {
+	Id     string `json:"id"`
+	Site   string `json:"site"`
+	Name   string `json:"name"`
+	Way    string `json:"way"`
+	Turns  bool   `json:"turns"`
+	OnFoot bool   `json:"on_foot"`
+	Shut   bool   `json:"shut"`
+	Urgent bool   `json:"urgent"`
+}
+type GatePassages struct {
+	Id         string `json:"id"`
+	Lane       string `json:"lane"`
+	Site       string `json:"site"`
+	Way        string `json:"way"`
+	At         int64  `json:"at"`
+	How        string `json:"how"`
+	Kind       string `json:"kind"`
+	Flags      []any  `json:"flags"`
+	PriceMinor int64  `json:"price_minor"`
+	PaidMinor  int64  `json:"paid_minor"`
+	Currency   string `json:"currency"`
+}
+type GatePasses struct {
+	Id      string  `json:"id"`
+	Kind    string  `json:"kind"`
+	Site    string  `json:"site"`
+	Starts  int64   `json:"starts"`
+	Until   int64   `json:"until"`
+	Entries *int64  `json:"entries,omitempty"`
+	Used    int64   `json:"used"`
+	State   string  `json:"state"`
+	Asked   *string `json:"asked,omitempty"`
+	Why     *string `json:"why,omitempty"`
+}
+type CctvCameras struct {
+	Id    string `json:"id"`
+	Site  string `json:"site"`
+	Name  string `json:"name"`
+	Place string `json:"place"`
+	State string `json:"state"`
+	Since int64  `json:"since"`
+	Off   bool   `json:"off"`
+}
+type CctvAlarms struct {
+	Id      string  `json:"id"`
+	Site    string  `json:"site"`
+	Camera  *string `json:"camera,omitempty"`
+	Kind    string  `json:"kind"`
+	Level   string  `json:"level"`
+	At      int64   `json:"at"`
+	Times   int64   `json:"times"`
+	Seen    bool    `json:"seen"`
+	Done    bool    `json:"done"`
+	Outcome *string `json:"outcome,omitempty"`
+}
+type CctvClips struct {
+	Id     string `json:"id"`
+	Camera string `json:"camera"`
+	Start  int64  `json:"start"`
+	End    int64  `json:"end"`
+	Size   int64  `json:"size"`
+	Sha256 string `json:"sha256"`
+}
+type SchoolClasses struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Learners *int64 `json:"learners,omitempty"`
+	Subjects []any  `json:"subjects"`
+}
+type SchoolTimetable struct {
+	Id      string `json:"id"`
+	Group   string `json:"group"`
+	Subject string `json:"subject"`
+	Room    string `json:"room"`
+	Weekday int64  `json:"weekday"`
+	Period  int64  `json:"period"`
+}
+type SchoolAttendance struct {
+	Id    string `json:"id"`
+	Group string `json:"group"`
+	Day   string `json:"day"`
+	Part  int64  `json:"part"`
+	Here  *int64 `json:"here,omitempty"`
+	Away  *int64 `json:"away,omitempty"`
+}
+type SchoolMarks struct {
+	Id      string `json:"id"`
+	Group   string `json:"group"`
+	Subject string `json:"subject"`
+	Term    string `json:"term"`
+	Title   string `json:"title"`
+	Most    int64  `json:"most"`
+	Marked  *int64 `json:"marked,omitempty"`
+	MeanBp  *int64 `json:"mean_bp,omitempty"`
+}
+type SchoolFees struct {
+	Id         string  `json:"id"`
+	Term       string  `json:"term"`
+	TotalMinor int64   `json:"total_minor"`
+	OwedMinor  int64   `json:"owed_minor"`
+	Currency   string  `json:"currency"`
+	NextDue    *string `json:"next_due,omitempty"`
+}
+type PropertyProperties struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	Kind     string `json:"kind"`
+	Country  string `json:"country"`
+	Currency string `json:"currency"`
+	Units    int64  `json:"units"`
+}
+type PropertyUnits struct {
+	Id       string `json:"id"`
+	Property string `json:"property"`
+	Name     string `json:"name"`
+	Kind     string `json:"kind"`
+	Area     int64  `json:"area"`
+	Closed   bool   `json:"closed"`
+	LetNow   bool   `json:"let_now"`
+}
+type PropertyLeases struct {
+	Id        string  `json:"id"`
+	Unit      string  `json:"unit"`
+	Kind      string  `json:"kind"`
+	FirstDay  string  `json:"first_day"`
+	LastDay   *string `json:"last_day,omitempty"`
+	RentMinor int64   `json:"rent_minor"`
+	Every     string  `json:"every"`
+	State     string  `json:"state"`
+	OwedMinor int64   `json:"owed_minor"`
+	Currency  string  `json:"currency"`
+}
+type GrowthCampaigns struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	State    string `json:"state"`
+	Audience string `json:"audience"`
+	Sent     *int64 `json:"sent,omitempty"`
+	Reached  *int64 `json:"reached,omitempty"`
+	Launched *int64 `json:"launched,omitempty"`
+	Closed   *int64 `json:"closed,omitempty"`
+}
+type GrowthAudiences struct {
+	Id     string `json:"id"`
+	Name   string `json:"name"`
+	Kind   string `json:"kind"`
+	People *int64 `json:"people,omitempty"`
+}
+type AcademyCourses struct {
+	Id      string `json:"id"`
+	Title   string `json:"title"`
+	State   string `json:"state"`
+	Version int64  `json:"version"`
+	Langs   []any  `json:"langs"`
+	Lessons int64  `json:"lessons"`
+}
+type AcademyLearners struct {
+	Id          string  `json:"id"`
+	Course      string  `json:"course"`
+	Learner     string  `json:"learner"`
+	Started     string  `json:"started"`
+	Done        *string `json:"done,omitempty"`
+	LessonsDone int64   `json:"lessons_done"`
+	LessonsAll  int64   `json:"lessons_all"`
+}
+type AcademyResults struct {
+	Id          string  `json:"id"`
+	Course      string  `json:"course"`
+	Learner     string  `json:"learner"`
+	Kind        string  `json:"kind"`
+	Lesson      *string `json:"lesson,omitempty"`
+	MarkBp      *int64  `json:"mark_bp,omitempty"`
+	Passed      bool    `json:"passed"`
+	Day         string  `json:"day"`
+	Until       *string `json:"until,omitempty"`
+	Certificate *string `json:"certificate,omitempty"`
 }
 type BookingsLayouts struct {
 	Id      string         `json:"id"`
@@ -807,6 +1136,21 @@ type DocumentsDocuments struct {
 	Signers  *int64  `json:"signers,omitempty"`
 	Signed   *int64  `json:"signed,omitempty"`
 }
+type ExchangeRates struct {
+	Id           string `json:"id"`
+	FromCurrency string `json:"from_currency"`
+	ToCurrency   string `json:"to_currency"`
+	RateTop      int64  `json:"rate_top"`
+	RateBottom   int64  `json:"rate_bottom"`
+	At           int64  `json:"at"`
+}
+type ExchangeRequests struct {
+	Id          string `json:"id"`
+	State       string `json:"state"`
+	AmountMinor int64  `json:"amount_minor"`
+	Currency    string `json:"currency"`
+	Until       int64  `json:"until"`
+}
 type ExchangeTransfers struct {
 	Id            string `json:"id"`
 	Kind          string `json:"kind"`
@@ -898,12 +1242,178 @@ type CheckChecks struct {
 	Result  string `json:"result"`
 	Reasons []any  `json:"reasons"`
 }
+type DeveloperPlans struct {
+	Id          string `json:"id"`
+	Tier        string `json:"tier"`
+	Every       string `json:"every"`
+	NormalMinor int64  `json:"normal_minor"`
+	PayMinor    int64  `json:"pay_minor"`
+	Currency    string `json:"currency"`
+}
 type DeveloperApps struct {
 	Id          string `json:"id"`
 	Name        string `json:"name"`
 	On          bool   `json:"on"`
 	Permissions []any  `json:"permissions"`
 	MadeAt      int64  `json:"made_at"`
+}
+type RewardsPoints struct {
+	Id       string `json:"id"`
+	Points   int64  `json:"points"`
+	Level    *int64 `json:"level,omitempty"`
+	Since    string `json:"since"`
+	Vouchers int64  `json:"vouchers"`
+}
+type EssentialsPurchases struct {
+	Id             string `json:"id"`
+	Service        string `json:"service"`
+	Country        string `json:"country"`
+	State          string `json:"state"`
+	AmountMinor    int64  `json:"amount_minor"`
+	AmountCurrency string `json:"amount_currency"`
+	TotalMinor     int64  `json:"total_minor"`
+	Currency       string `json:"currency"`
+	MadeAt         int64  `json:"made_at"`
+	DeliveredAt    *int64 `json:"delivered_at,omitempty"`
+}
+type BetShops struct {
+	Id        string `json:"id"`
+	State     string `json:"state"`
+	MostMinor int64  `json:"most_minor"`
+	Currency  string `json:"currency"`
+}
+type BetBets struct {
+	Id               string  `json:"id"`
+	Operator         string  `json:"operator"`
+	Kind             string  `json:"kind"`
+	Selections       int64   `json:"selections"`
+	StakeMinor       int64   `json:"stake_minor"`
+	Currency         string  `json:"currency"`
+	State            string  `json:"state"`
+	Reason           *string `json:"reason,omitempty"`
+	TicketEnd        *string `json:"ticket_end,omitempty"`
+	PossibleWinMinor *int64  `json:"possible_win_minor,omitempty"`
+	PaidMinor        *int64  `json:"paid_minor,omitempty"`
+	Offline          bool    `json:"offline"`
+	MadeAt           int64   `json:"made_at"`
+}
+type BetTickets struct {
+	Id        string `json:"id"`
+	TicketEnd string `json:"ticket_end"`
+	Answer    string `json:"answer"`
+	Day       string `json:"day"`
+}
+type BetPayouts struct {
+	Id        string `json:"id"`
+	TicketEnd string `json:"ticket_end"`
+	PaidMinor int64  `json:"paid_minor"`
+	Currency  string `json:"currency"`
+	PaidFrom  string `json:"paid_from"`
+	Day       string `json:"day"`
+}
+type BetReferrals struct {
+	Id           string `json:"id"`
+	Operator     string `json:"operator"`
+	TicketEnd    string `json:"ticket_end"`
+	Way          string `json:"way"`
+	State        string `json:"state"`
+	PayableMinor int64  `json:"payable_minor"`
+	Currency     string `json:"currency"`
+}
+type BetSettlements struct {
+	Id              string `json:"id"`
+	Operator        string `json:"operator"`
+	LastDay         string `json:"last_day"`
+	StakesMinor     int64  `json:"stakes_minor"`
+	PayoutsMinor    int64  `json:"payouts_minor"`
+	CommissionMinor int64  `json:"commission_minor"`
+	NetMinor        int64  `json:"net_minor"`
+	Currency        string `json:"currency"`
+	Agrees          bool   `json:"agrees"`
+}
+type RecoveryRetries struct {
+	Id          string `json:"id"`
+	Ref         string `json:"ref"`
+	Kind        string `json:"kind"`
+	AmountMinor int64  `json:"amount_minor"`
+	Currency    string `json:"currency"`
+	State       string `json:"state"`
+	Reason      string `json:"reason"`
+	Tries       int64  `json:"tries"`
+	NextAt      *int64 `json:"next_at,omitempty"`
+	OpenedAt    int64  `json:"opened_at"`
+}
+type StockTransfers struct {
+	Id         string  `json:"id"`
+	LeavesFrom string  `json:"leaves_from"`
+	GoesTo     string  `json:"goes_to"`
+	Day        *string `json:"day,omitempty"`
+	Items      int64   `json:"items"`
+	State      string  `json:"state"`
+	Asked      *string `json:"asked,omitempty"`
+	Why        *string `json:"why,omitempty"`
+}
+type CrmTasks struct {
+	Id    string  `json:"id"`
+	Deal  string  `json:"deal"`
+	Due   string  `json:"due"`
+	State string  `json:"state"`
+	Asked *string `json:"asked,omitempty"`
+	Why   *string `json:"why,omitempty"`
+}
+type PropertyRepairs struct {
+	Id    string  `json:"id"`
+	Place string  `json:"place"`
+	State string  `json:"state"`
+	Asked *string `json:"asked,omitempty"`
+	Why   *string `json:"why,omitempty"`
+}
+type BookingsAvailability struct {
+	Id         string `json:"id"`
+	Name       string `json:"name"`
+	Kind       string `json:"kind"`
+	Way        string `json:"way"`
+	Minutes    *int64 `json:"minutes,omitempty"`
+	PriceMinor int64  `json:"price_minor"`
+	Currency   string `json:"currency"`
+	Place      string `json:"place"`
+	Times      []any  `json:"times,omitempty"`
+}
+type GatePassesNew struct {
+	Kind    string `json:"kind"`
+	Site    string `json:"site"`
+	Label   string `json:"label"`
+	Starts  int64  `json:"starts"`
+	Until   int64  `json:"until"`
+	Entries *int64 `json:"entries,omitempty"`
+}
+type TraceShipmentsNew struct {
+	Ref      string                  `json:"ref"`
+	WeightsG []any                   `json:"weights_g"`
+	Legs     []TraceShipmentsLegsNew `json:"legs"`
+	Promised *int64                  `json:"promised,omitempty"`
+}
+type StockTransfersNew struct {
+	LeavesFrom string                   `json:"leaves_from"`
+	GoesTo     string                   `json:"goes_to"`
+	Lines      []StockTransfersLinesNew `json:"lines"`
+}
+type CrmTasksNew struct {
+	Deal  string `json:"deal"`
+	Owner string `json:"owner"`
+	Due   string `json:"due"`
+	Text  string `json:"text"`
+}
+type PropertyRepairsNew struct {
+	Place string  `json:"place"`
+	Unit  *string `json:"unit,omitempty"`
+	Kind  string  `json:"kind"`
+	What  string  `json:"what"`
+}
+type AcademyCoursesNew struct {
+	Title   string                     `json:"title"`
+	Lang    string                     `json:"lang"`
+	Lessons []AcademyCoursesLessonsNew `json:"lessons"`
 }
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
@@ -1099,6 +1609,59 @@ type VotingVotesNew struct {
 	Method  string `json:"method"`
 	Choices []any  `json:"choices"`
 }
+type RewardsPointsNew struct {
+	Member     string `json:"member"`
+	Sale       string `json:"sale"`
+	TotalMinor int64  `json:"total_minor"`
+}
+type CheckChecksNew struct {
+	Country  string  `json:"country"`
+	Flow     *string `json:"flow,omitempty"`
+	Person   *string `json:"person,omitempty"`
+	Purpose  *string `json:"purpose,omitempty"`
+	Question *string `json:"question,omitempty"`
+}
+type ExchangeQuotesNew struct {
+	FromCurrency string `json:"from_currency"`
+	ToCurrency   string `json:"to_currency"`
+	AmountMinor  int64  `json:"amount_minor"`
+}
+type ExchangeRequestsNew struct {
+	AmountMinor int64  `json:"amount_minor"`
+	Currency    string `json:"currency"`
+	Days        int64  `json:"days"`
+}
+type BookingsBookingsNew struct {
+	Service  string `json:"service"`
+	Start    int64  `json:"start"`
+	Guests   int64  `json:"guests"`
+	Customer string `json:"customer"`
+}
+type StockReordersNew struct {
+	AtOrBelowThousandths int64 `json:"at_or_below_thousandths"`
+	UpToThousandths      int64 `json:"up_to_thousandths"`
+}
+type CheckHelpersNew struct {
+	Shown    string  `json:"shown"`
+	Nonce    string  `json:"nonce"`
+	To       string  `json:"to"`
+	Act      string  `json:"act"`
+	Minor    *int64  `json:"minor,omitempty"`
+	Currency *string `json:"currency,omitempty"`
+}
+type BookingsBookingsChange struct {
+	State string `json:"state"`
+}
+type ExchangeRequestsChange struct {
+	State string `json:"state"`
+}
+type StorefrontDeliveriesChange struct {
+	To        string  `json:"to"`
+	Rider     *string `json:"rider,omitempty"`
+	ArrivesAt *int64  `json:"arrives_at,omitempty"`
+	Reason    *string `json:"reason,omitempty"`
+	Code      *string `json:"code,omitempty"`
+}
 type DevicesConnectionsChange struct {
 	State string `json:"state"`
 }
@@ -1190,6 +1753,11 @@ type StockHoldsChange struct {
 }
 type DocumentsDocumentsChange struct {
 	State string `json:"state"`
+}
+type RewardsPointsChange struct {
+	Sale          string  `json:"sale"`
+	Voucher       *string `json:"voucher,omitempty"`
+	ReturnedMinor *int64  `json:"returned_minor,omitempty"`
 }
 
 // </register>

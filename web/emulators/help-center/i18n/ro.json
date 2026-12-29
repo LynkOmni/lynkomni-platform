@@ -284,6 +284,7 @@
   "hp_why": "Ce nu a fost în regulă?",
   "hp_yes": "Da",
   "title": "Pagina de ajutor",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Harta funcționează și fără poziția dumneavoastră: atingeți locul de unde plecați, apoi „Porniți de aici”.",
   "hp_a_map_here_s": "Atingeți „Poziția mea”. Dacă nu puteți fi găsit, LynkMap spune de ce și ce este de făcut.",
   "hp_a_map_here_t": "LynkMap nu arată unde sunt. Ce pot face?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Îl găsiți în contul dvs.",
   "hp_a_set_device_s": "Câțiva pași scurți, apoi un test care sună. Puteți opri oricând.",
   "hp_a_set_device_t": "Configurați acest dispozitiv"
+=======
+  "hp_a_saver_b1": "Economia crește cu fiecare plan, până la al cincilea. Pagina planurilor arată economia reală înainte să fiți de acord.",
+  "hp_a_saver_b2": "Fiecare plan adăugat costă cel puțin un sfert din propriul preț, deci puteți economisi mai puțin decât procentul cel mai mare.",
+  "hp_a_saver_b3": "Un plan oprit contează până la sfârșitul perioadei plătite. Apoi celelalte planuri costă puțin mai mult. Ce s-a plătit deja nu se mai percepe niciodată.",
+  "hp_a_saver_b4": "Puteți opri, întrerupe sau schimba un plan oricând pe pagina planurilor.",
+  "hp_a_saver_s": "Cu cât aveți mai multe planuri plătite, cu atât fiecare costă mai puțin. Pornește singur cu al doilea plan.",
+  "hp_a_saver_t": "Cum funcționează LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

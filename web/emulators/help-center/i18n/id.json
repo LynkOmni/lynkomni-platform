@@ -284,6 +284,7 @@
   "hp_why": "Apa yang salah?",
   "hp_yes": "Ya",
   "title": "Halaman bantuan",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Peta juga berfungsi tanpa posisi Anda: ketuk tempat Anda berangkat, lalu “Mulai dari sini”.",
   "hp_a_map_here_s": "Ketuk “Posisi saya”. Jika Anda tidak dapat ditemukan, LynkMap memberi tahu alasannya dan apa yang harus dilakukan.",
   "hp_a_map_here_t": "LynkMap tidak menampilkan di mana saya berada. Apa yang bisa saya lakukan?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Anda menemukannya di akun Anda.",
   "hp_a_set_device_s": "Beberapa langkah singkat, lalu uji coba yang berbunyi. Anda dapat berhenti kapan saja.",
   "hp_a_set_device_t": "Siapkan perangkat ini"
+=======
+  "hp_a_saver_b1": "Penghematan bertambah dengan setiap paket, sampai yang kelima. Halaman paket menunjukkan penghematan sebenarnya sebelum Anda setuju.",
+  "hp_a_saver_b2": "Setiap paket yang ditambahkan berharga paling sedikit seperempat harganya sendiri, jadi Anda bisa hemat kurang dari persentase tertinggi.",
+  "hp_a_saver_b3": "Paket yang dihentikan dihitung sampai akhir masa yang sudah dibayar. Setelah itu paket lain sedikit lebih mahal. Yang sudah dibayar tidak pernah ditagih lagi.",
+  "hp_a_saver_b4": "Anda dapat menghentikan, menjeda, atau menukar paket kapan saja di halaman paket.",
+  "hp_a_saver_s": "Makin banyak paket berbayar Anda, makin murah setiap paketnya. Ini mulai sendiri dengan paket kedua Anda.",
+  "hp_a_saver_t": "Bagaimana cara kerja LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "هي ڇا ڏيکاري ٿو، انهن لاءِ جيڪي ڏسي نٿا سگهن",
   "adp_files": "تصوير يا وڊيو",
@@ -528,6 +528,26 @@
   "si_x_stop": "ٽن ماڻهن چيو ته هن کين ٺڳيو",
   "si_x_why": "ته جيئن توهان جي پهچڻ تي آرڊر تيار هجن",
   "si_yes": "ها، سڀ استعمال ڪري سگهن ٿا",
-  "title": "ڪنٽرول سينٽر"
+  "title": "ڪنٽرول سينٽر",
+  "aq_s_office": "آفيس",
+  "cp_sv_apart": "ڊالر جو اگهه موجود ناهي: {list}",
+  "cp_sv_currency": "ڪرنسي",
+  "cp_sv_customers": "گراهڪ",
+  "cp_sv_day": "ڏينهن",
+  "cp_sv_given": "هر مهيني رعايت",
+  "cp_sv_month": "مهينو",
+  "cp_sv_note": "اسان جو پنهنجو وڪرو اڳ ئي پلانن ۾ ڳڻيل آهي، تنهنڪري اهو ٻيهر ڪڏهن شامل نٿو ڪجي.",
+  "cp_sv_own": "LynkSaver سان وڪيل اسان جا پنهنجا پلان",
+  "cp_sv_pay": "هر مهيني ادا ڪن ٿا",
+  "cp_sv_period": "مدت",
+  "cp_sv_plans": "پلان",
+  "cp_sv_received": "ملي",
+  "cp_sv_share": "LynkOmni جو حصو",
+  "cp_sv_step": "{n} پلان",
+  "cp_sv_step_one": "1 پلان",
+  "cp_sv_step_top": "{n} يا وڌيڪ پلان",
+  "cp_sv_steps": "پلانن جي تعداد موجب گراهڪ",
+  "cp_sv_week": "هفتو",
+  "cp_sv_year": "سال"
  }
 }

@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "كيف أجد مكانًا وأحصل على الاتجاهات؟",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "اضغط «موقعي». إذا تعذّر تحديد موقعك، يخبرك LynkMap بالسبب وبما يمكنك فعله."
+=======
+   "name": "كيف يعمل LynkSaver؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "كلما زادت خططك المدفوعة قلّت تكلفة كل واحدة. يبدأ وحده مع خطتك الثانية."
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

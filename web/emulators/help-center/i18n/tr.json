@@ -284,6 +284,7 @@
   "hp_why": "Sorun neydi?",
   "hp_yes": "Evet",
   "title": "Yardım sayfası",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Harita konumunuz olmadan da çalışır: yola çıkacağınız yere, ardından “Buradan başla” düğmesine dokunun.",
   "hp_a_map_here_s": "“Konumum” düğmesine dokunun. Yeriniz bulunamazsa LynkMap nedenini ve ne yapacağınızı söyler.",
   "hp_a_map_here_t": "LynkMap nerede olduğumu göstermiyor. Ne yapabilirim?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Bunu hesabınızda bulursunuz.",
   "hp_a_set_device_s": "Birkaç kısa adım, sonra çalan bir deneme. İstediğiniz an durabilirsiniz.",
   "hp_a_set_device_t": "Bu cihazı kurun"
+=======
+  "hp_a_saver_b1": "Tasarruf beşinci plana kadar her planla büyür. Planlar sayfası, siz onaylamadan önce gerçek tasarrufunuzu gösterir.",
+  "hp_a_saver_b2": "Eklediğiniz her plan en az kendi fiyatının dörtte biri kadar tutar; bu yüzden en yüksek yüzdeden daha az tasarruf edebilirsiniz.",
+  "hp_a_saver_b3": "Bıraktığınız plan, ödediğiniz sürenin sonuna kadar sayılır. Sonra diğer planlar biraz pahalanır. Ödenmiş olan hiçbir zaman yeniden alınmaz.",
+  "hp_a_saver_b4": "Planlar sayfasında bir planı istediğiniz zaman bırakabilir, duraklatabilir veya değiştirebilirsiniz.",
+  "hp_a_saver_s": "Ücretli planlarınız arttıkça her biri daha az tutar. İkinci planınızla kendiliğinden başlar.",
+  "hp_a_saver_t": "LynkSaver nasıl çalışır?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

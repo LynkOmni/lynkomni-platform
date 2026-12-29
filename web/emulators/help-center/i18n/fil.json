@@ -284,6 +284,7 @@
   "hp_why": "Ano ang mali?",
   "hp_yes": "Oo",
   "title": "Pahina ng tulong",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Gumagana rin ang mapa kahit wala ang posisyon ninyo: pindutin ang pagsisimulan ninyo, at saka ang “Magsimula rito”.",
   "hp_a_map_here_s": "Pindutin ang “Posisyon ko”. Kung hindi kayo mahanap, sasabihin ng LynkMap kung bakit at ano ang gagawin.",
   "hp_a_map_here_t": "Hindi ipinapakita ng LynkMap kung nasaan ako. Ano ang magagawa ko?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Makikita ninyo ito sa inyong account.",
   "hp_a_set_device_s": "Ilang maiikling hakbang, tapos isang pagsubok na tutunog. Puwede kayong tumigil anumang oras.",
   "hp_a_set_device_t": "I-set up ang device na ito"
+=======
+  "hp_a_saver_b1": "Lumalaki ang natitipid sa bawat plan hanggang sa ikalima. Ipinapakita ng pahina ng mga plan ang totoong matitipid mo bago ka pumayag.",
+  "hp_a_saver_b2": "Ang bawat plan na idaragdag mo ay hindi bababa sa sangkapat ng sarili nitong presyo, kaya puwedeng mas mababa sa pinakamataas na porsiyento ang matipid mo.",
+  "hp_a_saver_b3": "Binibilang ang itinigil na plan hanggang matapos ang binayaran mo. Pagkatapos, bahagyang tataas ang ibang plan. Hindi na muling sisingilin ang nabayaran na.",
+  "hp_a_saver_b4": "Puwede mong itigil, i-pause o palitan ang isang plan anumang oras sa pahina ng mga plan.",
+  "hp_a_saver_s": "Kapag mas marami ang bayad mong plan, mas mababa ang halaga ng bawat isa. Kusa itong nagsisimula sa ikalawang plan mo.",
+  "hp_a_saver_t": "Paano gumagana ang LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

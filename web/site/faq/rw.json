@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "Nabona nte ahantu n'inzira ijyayo?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Kanda kuri “Aho ndi”. Niba utabonetse, LynkMap ikubwira impamvu n'icyo wakora."
+=======
+   "name": "LynkSaver ikora ite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uko ugira gahunda nyinshi wishyura, ni ko buri imwe ihenduka. Itangira ubwayo kuri gahunda ya kabiri."
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

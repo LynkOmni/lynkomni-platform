@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Yachachiykuna yachaypas",
   "nm_acc": "Contabilidad",
@@ -58,7 +58,6 @@
   "nm_motion": "Sapa p'unchaw qatipay",
   "nm_mpay": "Qullqi qaykuna",
   "nm_now_called": "{old} kunanqa {name} sutiyuq.",
-  "nm_ops": "Oficinapaq huñu",
   "nm_part_of": "{name} nisqapa parten",
   "nm_pc": "Computadora",
   "nm_pos": "Rantikuna kiti",
@@ -85,7 +84,6 @@
   "nm_stat": "Analisis",
   "nm_status": "Yanapakuykunapa kaynin",
   "nm_stock": "Waqaychasqa imakuna",
-  "nm_suite": "Llapan hukllapi",
   "nm_support": "Yanapay",
   "nm_survey": "Tapukuykuna qillqa",
   "nm_tab": "Tableta",
@@ -93,6 +91,7 @@
   "nm_vcard": "Virtual tarjetakuna",
   "nm_vote": "Akllanakuy",
   "nm_welcome_start": "Kaymanta qallariy",
-  "nm_welcome_title": "{name} nisqaman allinlla chayamuy"
+  "nm_welcome_title": "{name} nisqaman allinlla chayamuy",
+  "nm_saver": "Achka plankunapaq pisiyachiy"
  }
 }

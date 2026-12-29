@@ -301,6 +301,7 @@
   },
   {
    "@type": "Question",
+<<<<<<< HEAD
    "name": "如何查找地点并获取路线？",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -337,6 +338,12 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "点按“我的位置”。如果无法找到您，LynkMap 会说明原因和处理办法。"
+=======
+   "name": "LynkSaver 如何运作？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的付费套餐越多，每个的费用就越低。从第二个套餐起自动开始。"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
    }
   }
  ]

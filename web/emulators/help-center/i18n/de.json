@@ -284,6 +284,7 @@
   "hp_why": "Was war nicht in Ordnung?",
   "hp_yes": "Ja",
   "title": "Hilfeseite",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Die Karte funktioniert auch ohne Ihre Position: Tippen Sie auf den Ort, an dem Sie losfahren, dann auf „Hier starten“.",
   "hp_a_map_here_s": "Tippen Sie auf „Meine Position“. Wenn Sie nicht gefunden werden, sagt LynkMap, warum und was zu tun ist.",
   "hp_a_map_here_t": "LynkMap zeigt nicht, wo ich bin. Was kann ich tun?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Sie finden es in Ihrem Konto.",
   "hp_a_set_device_s": "Ein paar kurze Schritte, dann ein Test, der klingelt. Sie können jederzeit aufhören.",
   "hp_a_set_device_t": "Dieses Gerät einrichten"
+=======
+  "hp_a_saver_b1": "Die Ersparnis wächst mit jedem Tarif bis zum fünften. Die Tarifseite zeigt Ihre echte Ersparnis, bevor Sie zustimmen.",
+  "hp_a_saver_b2": "Jeder zusätzliche Tarif kostet mindestens ein Viertel seines eigenen Preises, deshalb können Sie weniger sparen als den höchsten Prozentsatz.",
+  "hp_a_saver_b3": "Ein gekündigter Tarif zählt bis zum Ende der bezahlten Zeit. Danach kosten die anderen Tarife etwas mehr. Bereits Bezahltes wird nie noch einmal berechnet.",
+  "hp_a_saver_b4": "Auf der Tarifseite können Sie einen Tarif jederzeit beenden, pausieren oder tauschen.",
+  "hp_a_saver_s": "Je mehr bezahlte Tarife Sie haben, desto weniger kostet jeder. Es beginnt von selbst mit Ihrem zweiten Tarif.",
+  "hp_a_saver_t": "Wie funktioniert LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

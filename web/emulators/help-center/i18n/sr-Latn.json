@@ -284,6 +284,7 @@
   "hp_why": "Šta nije bilo u redu?",
   "hp_yes": "Da",
   "title": "Stranica pomoći",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Mapa radi i bez vašeg položaja: dodirnite mesto odakle krećete, zatim „Kreni odavde“.",
   "hp_a_map_here_s": "Dodirnite „Moj položaj“. Ako vas nije moguće pronaći, LynkMap kaže zašto i šta da uradite.",
   "hp_a_map_here_t": "LynkMap ne prikazuje gde sam. Šta mogu da uradim?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Naći ćete to u svom nalogu.",
   "hp_a_set_device_s": "Nekoliko kratkih koraka, pa proba koja zvoni. Možete stati u svakom trenutku.",
   "hp_a_set_device_t": "Podesite ovaj uređaj"
+=======
+  "hp_a_saver_b1": "Ušteda raste sa svakim planom do petog. Stranica sa planovima pokazuje stvarnu uštedu pre vašeg pristanka.",
+  "hp_a_saver_b2": "Svaki dodati plan košta najmanje četvrtinu svoje cene, pa možete da uštedite manje od najvišeg procenta.",
+  "hp_a_saver_b3": "Plan koji zaustavite broji se do kraja plaćenog perioda. Zatim ostali planovi koštaju malo više. Već plaćeno se nikad ne naplaćuje ponovo.",
+  "hp_a_saver_b4": "Plan možete da zaustavite, pauzirate ili zamenite u bilo koje vreme na stranici sa planovima.",
+  "hp_a_saver_s": "Što više plaćenih planova imate, to svaki manje košta. Počinje sam sa vašim drugim planom.",
+  "hp_a_saver_t": "Kako radi LynkSaver?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "承諾する",
   "mk_add": "かごに入れる",
@@ -362,6 +362,11 @@
   "mkd_up": "以前より{n}%増",
   "mkd_visits": "訪問：{n}",
   "mkd_wants": "購入者の希望：{what}",
-  "mkd_words_few": "言葉は{n}回の訪問後に表示されます。"
+  "mkd_words_few": "言葉は{n}回の訪問後に表示されます。",
+  "mk_all": "すべての店をまとめて",
+  "mk_all_go": "すべての店に注文",
+  "mk_all_note": "お店ごとに注文と支払いが分かれ、各店に見えるのはその店で買うものだけです。",
+  "mk_all_save": "まとめて買うと{amount}（{pct}）お得です。",
+  "mk_all_sent": "ご注文が各店に届きました。"
  }
 }

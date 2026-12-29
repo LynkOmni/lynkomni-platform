@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "கணக்காளர் அணுகல்",
   "pf_active_cards": "செயலில் உள்ள அட்டைகள்",
@@ -108,7 +108,6 @@
   "pf_consent_records": "ஒப்புதல் பதிவுகள்",
   "pf_consented_messages": "ஒப்புக்கொண்ட வாடிக்கையாளர்களுக்குச் செய்திகள்",
   "pf_consolidation": "ஒன்றிணைத்தல்",
-  "pf_contains": "ஒவ்வொரு அலுவலகச் சேவையும் இந்த நிலையில்",
   "pf_contractors_volunteers": "ஒப்பந்தக்காரர்களும் தன்னார்வலர்களும்",
   "pf_control_room": "கட்டுப்பாட்டு அறை",
   "pf_control_room_wall": "கட்டுப்பாட்டு அறைத் திரைச் சுவர்",

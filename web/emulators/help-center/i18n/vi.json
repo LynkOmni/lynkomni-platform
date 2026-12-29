@@ -284,6 +284,7 @@
   "hp_why": "Điều gì chưa ổn?",
   "hp_yes": "Có",
   "title": "Trang trợ giúp",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Bản đồ vẫn hoạt động khi không có vị trí của bạn: chạm vào nơi bạn xuất phát, rồi chạm “Bắt đầu từ đây”.",
   "hp_a_map_here_s": "Chạm “Vị trí của tôi”. Nếu không tìm được bạn, LynkMap cho biết lý do và việc cần làm.",
   "hp_a_map_here_t": "LynkMap không cho thấy tôi đang ở đâu. Tôi có thể làm gì?",
@@ -305,5 +306,13 @@
   "hp_a_set_device_b1": "Bạn tìm thấy mục này trong tài khoản của mình.",
   "hp_a_set_device_s": "Vài bước ngắn, rồi một lần thử có chuông. Bạn có thể dừng bất cứ lúc nào.",
   "hp_a_set_device_t": "Thiết lập thiết bị này"
+=======
+  "hp_a_saver_b1": "Khoản tiết kiệm tăng theo từng gói, đến gói thứ năm. Trang gói cho thấy số tiền bạn thật sự tiết kiệm trước khi bạn đồng ý.",
+  "hp_a_saver_b2": "Mỗi gói thêm vào tốn ít nhất một phần tư giá của chính nó, nên bạn có thể tiết kiệm ít hơn tỷ lệ cao nhất.",
+  "hp_a_saver_b3": "Gói bạn dừng vẫn được tính đến hết thời gian đã trả. Sau đó các gói khác đắt hơn một chút. Khoản đã trả không bao giờ bị thu lại lần nữa.",
+  "hp_a_saver_b4": "Bạn có thể dừng, tạm dừng hoặc đổi gói bất cứ lúc nào ở trang gói.",
+  "hp_a_saver_s": "Bạn càng có nhiều gói trả phí thì mỗi gói càng rẻ. Việc này tự bắt đầu từ gói thứ hai.",
+  "hp_a_saver_t": "LynkSaver hoạt động như thế nào?"
+>>>>>>> 2b8b8c01201a787f81d576a587d6957aaf1fb0e0
  }
 }

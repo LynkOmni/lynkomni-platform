@@ -40,6 +40,13 @@ curl -X POST "https://api.lynkomni.com/v1/documents/files" \
   -d '{"record_kind":"invoice","record":"sample-7","kind":"receipt","data":"U2FtcGxlIHJlY2VpcHQ="}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/documents/files?after= |
+| only | GET /v1/documents/files?only= |
+
 ## documents:files.read
 
 | Field | Type | Optional |

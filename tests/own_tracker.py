@@ -5,6 +5,7 @@ import base64, hashlib, json, os, re, subprocess, sys, time, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.join(ROOT, "web", "site", "developers", "tracker"); sys.path.insert(0, ROOT)
 try: from playwright.sync_api import sync_playwright
 except ImportError: sync_playwright = None
+from tests.own_rates import Files as RateFiles, InABrowser as RatesInABrowser  # noqa: E402,F401  (LynkExchange's rates on a shop's own page run in the same CI part)
 
 
 def read(n):

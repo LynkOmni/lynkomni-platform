@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Što prikazuje, za ljude koji ne vide",
   "adp_files": "Fotografija ili videozapis",
@@ -528,6 +528,26 @@
   "si_x_stop": "Tri osobe kažu da ih je prevarila",
   "si_x_why": "Da vaše narudžbe budu spremne kad stignete",
   "si_yes": "Da, svi je mogu koristiti",
-  "title": "Kontrolni centar"
+  "title": "Kontrolni centar",
+  "aq_s_office": "Ured",
+  "cp_sv_apart": "Nema tečaja dolara: {list}",
+  "cp_sv_currency": "Valuta",
+  "cp_sv_customers": "Klijenti",
+  "cp_sv_day": "Dan",
+  "cp_sv_given": "Popust mjesečno",
+  "cp_sv_month": "Mjesec",
+  "cp_sv_note": "Naša prodaja već je uračunata u planove, zato se nikada ne dodaje ponovno.",
+  "cp_sv_own": "Naši planovi prodani uz LynkSaver",
+  "cp_sv_pay": "Plaćaju mjesečno",
+  "cp_sv_period": "Razdoblje",
+  "cp_sv_plans": "Planovi",
+  "cp_sv_received": "Primljeno",
+  "cp_sv_share": "Udio LynkOmni",
+  "cp_sv_step": "Planova: {n}",
+  "cp_sv_step_one": "1 plan",
+  "cp_sv_step_top": "Planova: {n} ili više",
+  "cp_sv_steps": "Klijenti prema broju planova",
+  "cp_sv_week": "Tjedan",
+  "cp_sv_year": "Godina"
  }
 }

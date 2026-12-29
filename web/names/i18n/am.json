@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "ኮርሶች እና ስልጠና",
   "nm_acc": "ሂሳብ አያያዝ",
@@ -58,7 +58,6 @@
   "nm_motion": "የዕለት ተዕለት ክትትል",
   "nm_mpay": "ክፍያዎች",
   "nm_now_called": "{old} አሁን {name} ነው።",
-  "nm_ops": "የቢሮ ጥቅል",
   "nm_part_of": "የ{name} ክፍል",
   "nm_pc": "ኮምፒውተር",
   "nm_pos": "የሽያጭ ቦታ",
@@ -85,7 +84,6 @@
   "nm_stat": "ትንታኔ",
   "nm_status": "የአገልግሎት ሁኔታ",
   "nm_stock": "ክምችት",
-  "nm_suite": "ሁሉም በአንድ",
   "nm_support": "እገዛ",
   "nm_survey": "የዳሰሳ ጥናቶች",
   "nm_tab": "ታብሌት",
@@ -93,6 +91,7 @@
   "nm_vcard": "ምናባዊ ካርዶች",
   "nm_vote": "ድምጽ መስጠት",
   "nm_welcome_start": "ከዚህ ይጀምሩ",
-  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ"
+  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ",
+  "nm_saver": "ለብዙ ዕቅዶች ቅናሽ"
  }
 }
