@@ -35,3 +35,11 @@ test("companies of the same proven owner: the price of counting together is seen
   p.act("pl:co:b", L); p.act("pl:coyes:b", L); assert.deepEqual([...p.inside], ["a"]);   // no proof, no counting
   p.act("pl:co:a", L); assert.match(p.page(L), /sb_co_leave_says/); p.act("pl:coyes:a", L); assert.equal(p.clock.look("2026-11-25").price, 5500); assert.equal(p.clock.look("2026-11-25").count, 1);
 });
+test("the bill by branch adds up, a second person's yes comes before the payment, and a code opens the bill for an accountant only", () => {
+  const p = new PlansPage(P, "2026-11-25", [["2026-11-25", "lynkqueue", "plus"], ["2026-11-25", "lynkinv", "plus"]], () => true, [], { branches: ["North", "South", "East"], clients: [{ name: "Lake Bakery", count: 2, price: 1620, saved: 180, next: "2026-12-03" }] });
+  const total = p.clock.look("2026-11-25").price; assert.equal(total, 5675);   // 55.00 + 7.00 at 10% off are 55.80; LynkInv adds a quarter of its price at least: 55.00 + 1.75
+  p.input("pl:pays:lynkinv", "South"); assert.equal(p.byBranch().reduce((a, b) => a + b.pay, 0), total); p.input("pl:pays:lynkqueue", "South"); assert.deepEqual(p.byBranch().map((x) => x.pay), [0, total, 0]);
+  p.input("pl:second", "50"); p.act("pl:see:lynkpos:max", L); assert.equal(p.act("pl:yes", L), "wait"); assert.equal(p.ask!.state, "second"); assert.match(p.page(L), /sb_second_wait/); assert.equal(p.act("pl:yes", L), "draw"); p.answer(true); assert.ok(p.clock.plans["lynkpos"]);
+  p.act("pl:code", L); assert.match(p.code!.text, /^([A-Z2-9]{4}-){3}[A-Z2-9]{4}$/); const eye = { ...L, may: false }; assert.doesNotMatch(p.page(eye), /sb_month/); p.input("pl:typed", "WRONG"); p.act("pl:check", eye); assert.match(p.page(eye), /sb_code_no/);
+  p.input("pl:typed", p.code!.text); p.act("pl:check", eye); assert.match(p.page(eye), /sb_month/); assert.doesNotMatch(p.page(eye), /pl:stop|pl:yes/);
+});

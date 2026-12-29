@@ -21,7 +21,7 @@ const SX_WRONG: Readonly<Record<string, string>> = { no_steps: "sx_p_steps", ste
 function sxCeiling(cur: string): number | null { const c = SAVER_REGISTER.cut.ceiling_usd_cents; if (cur === "USD") return c; const q = sampleRate("USD", cur, (x) => glDecimals(x) ?? 2); return q ? Number((BigInt(c) * BigInt(q[0])) / BigInt(q[1])) : null; }
 
 export class SaverTool {
-  E: LiveSaver; edit: SxDraft | null = null; effect: { id: string; x: StEffect } | null = null; basket: string[] = []; saved = false;
+  E: LiveSaver; edit: SxDraft | null = null; effect: { id: string; x: StEffect } | null = null; basket: string[] = []; saved = false; /** Shops asked to one offer: asked, or yes once that shop itself said so. */ joint: Record<string, "asked" | "yes"> = {}; shops: readonly { id: string; name: string }[] = [];
   constructor(readonly things: readonly SxThing[], readonly areas: readonly string[], readonly tier: SvTier, private samples: readonly (readonly string[])[], readonly currency: string, country = "") { this.E = new LiveSaver({ country, tier, practice: true, role: () => "owner", ceiling: sxCeiling(currency) }); this.basket = things.slice(0, 3).map((x) => x.id); }
   private lines(ids: readonly string[]): StLine[] { return ids.map((id) => this.things.find((x) => x.id === id)).filter((x): x is SxThing => !!x).map((x) => ({ id: x.id, price: x.price, cost: x.cost })); }
   private pct(L: SxLook, bps: number): string { return new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(bps / 10_000); }
@@ -48,6 +48,7 @@ export class SaverTool {
     else if (what === "cancel") { this.edit = null; this.effect = null; }
     else if (what === "save" && this.edit) { const rule = this.rule(this.edit, L.per); this.edit.bad = rule.steps.some(([x, y]) => !Number.isSafeInteger(x) || !Number.isSafeInteger(y)) || !Number.isSafeInteger(rule.least) ? ["not_whole"] : E.keep(L.today, who, rule); if (!this.edit.bad.length) { this.edit = null; this.saved = true; } }
     else if (what === "effect" && r) { const x = E.effect(L.today, who, id, this.samples.map((s) => this.lines(s))); this.effect = x ? { id, x } : null; }
+    else if (what === "ask" && this.shops.some((x) => x.id === id)) this.joint[id] = "asked"; else if (what === "apart") delete this.joint[id];
     else if (what === "yes" && r) { if (!E.switchOn(L.today, who, id, E.fullRate(r.area))) this.effect = null; }
     else if (what === "off") E.switchOff(L.today, who, id); else if (what === "remove") { E.remove(L.today, who, id); if (this.effect?.id === id) this.effect = null; }
     return true;
@@ -85,10 +86,16 @@ export class SaverTool {
     return `<h2>${e(t("sx_try"))}</h2><p>${e(t("sx_try_lead"))}</p><div class="sx-things" role="group" aria-label="${e(t("sx_try"))}">${this.things.map((x) => `<button type="button" data-act="sx:thing:${e(x.id)}" aria-pressed="${this.basket.includes(x.id)}"><b>${e(x.name)}</b><small>${e(L.money(x.price))}</small></button>`).join("")}</div>
       <dl class="pl-sum" aria-live="polite">${row("sb_normal", q.normal)}${row("sx_they_save", q.saved)}${row("sx_pays", q.pay, true)}${row("sx_cut", q.cut)}${row("sx_you_get", q.pay - q.cut)}</dl>${q.next && this.basket.length ? `<p class="pl-small">${e(t("sx_next", { n: new Intl.NumberFormat(L.locale).format(q.next.more), pct: this.pct(L, q.next.up_to_bps) }))}</p>` : ""}`;
   }
+  /** Offers with other shops (services/saver_joint.py): each says its own yes and gives the discount on its own part only. */
+  private jointHtml(L: SxLook): string {
+    const t = L.t, e = L.esc; if (!L.may || !this.shops.length) return ""; const able = SAVER_REGISTER.tool.tiers[this.tier].joint;
+    const row = (s: { id: string; name: string }): string => { const at = this.joint[s.id]; return `<li class="pl-row" data-item="joint-${e(s.id)}"><div class="sx-top"><span class="pl-name"><strong dir="auto">${e(s.name)}</strong></span>${at ? `<span class="sx-state${at === "yes" ? " on" : ""}">${e(t(at === "yes" ? "sx_joint_on" : "sx_joint_wait"))}</span>` : ""}</div><p class="pl-acts">${at ? this.b(L, `apart:${s.id}`, "sx_joint_leave") : this.b(L, `ask:${s.id}`, "sx_joint_ask")}</p></li>`; };
+    return `<h2>${e(t("sx_joint"))}</h2><p class="pl-small">${e(t("sx_joint_lead"))}</p>${able ? `<ul class="pl-list" data-order="fixed" data-why="most_used">${this.shops.map(row).join("")}</ul>` : `<p class="pl-small">${e(t("sx_joint_plan"))}</p>`}`;
+  }
   page(L: SxLook): string {
     const t = L.t, e = L.esc, list = this.E.rules, fresh = this.edit && !list.some((r) => r.id === this.edit!.id);
     return `<section class="ob-plans sx-page">${noticeHtml(t, { level: "info", text: t("sx_soon") })}<p>${e(t("sx_lead"))}</p>${this.saved ? noticeHtml(t, { level: "success", text: t("sx_saved") }) : ""}${L.may ? "" : noticeHtml(t, { level: "info", text: t("sx_owner") })}
-      <div class="pl-two"><div class="pl-main"><h2>${e(t("sx_yours"))}</h2>${list.length ? `<ul class="pl-list" data-order="fixed" data-why="steps">${list.map((r) => this.ruleHtml(L, r)).join("")}</ul>` : fresh ? "" : `<p>${e(t("sx_none"))}</p>`}${fresh ? this.form(L) : L.may && !this.edit ? `<p class="pl-acts">${this.b(L, "new", "sx_new", !list.length)}</p>` : ""}</div><div class="pl-side">${this.tryHtml(L)}</div></div></section>`;
+      <div class="pl-two"><div class="pl-main"><h2>${e(t("sx_yours"))}</h2>${list.length ? `<ul class="pl-list" data-order="fixed" data-why="steps">${list.map((r) => this.ruleHtml(L, r)).join("")}</ul>` : fresh ? "" : `<p>${e(t("sx_none"))}</p>`}${fresh ? this.form(L) : L.may && !this.edit ? `<p class="pl-acts">${this.b(L, "new", "sx_new", !list.length)}</p>` : ""}${this.jointHtml(L)}</div><div class="pl-side">${this.tryHtml(L)}</div></div></section>`;
   }
   /** One discount of the sample business, switched on, so the page shows its real use at once. */
   sample(day: string, name: string): this { const id = this.E.newId(); this.E.keep(day, "me", { ...stStart(this.areas[0]!, id, name), steps: SAVER_AREAS[this.areas[0]!]!.steps }); this.E.effect(day, "me", id, []); this.E.switchOn(day, "me", id, this.E.fullRate(this.areas[0]!)); return this; }

@@ -1737,7 +1737,7 @@ const shvBuilt = (section: string): boolean => section === "4" || ["1", "2", "3"
 /** LynkSaver (SAVER 9c and 10.6): the same Plans page as in the browser, made from the later part. */
 let PLP_MADE: PlansPage | null = null, plpTier = "";
 function plp(): PlansPage {
-  if (!PLP_MADE || plpTier !== S.tier) { plpTier = S.tier; PLP_MADE = new (late<typeof PlansPage>("PlansPage"))(DATA.saverPlans, "2026-11-25", [...(S.tier === "free" ? [] : [["2026-08-03", "lynkpos", S.tier] as const]), ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"]], () => S.toggles.has("lite_mode"), [{ id: "lake", name: "Lake Bakery", held: [["2026-11-03", "lynkpos", "plus"], ["2026-11-03", "lynkstock", "plus"]], proven: true }, { id: "hill", name: "Hill Tailors", held: [["2026-11-12", "lynkinv", "plus"]], proven: false }]); }
+  if (!PLP_MADE || plpTier !== S.tier) { plpTier = S.tier; PLP_MADE = new (late<typeof PlansPage>("PlansPage"))(DATA.saverPlans, "2026-11-25", [...(S.tier === "free" ? [] : [["2026-08-03", "lynkpos", S.tier] as const]), ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"]], () => S.toggles.has("lite_mode"), [{ id: "lake", name: "Lake Bakery", held: [["2026-11-03", "lynkpos", "plus"], ["2026-11-03", "lynkstock", "plus"]], proven: true }, { id: "hill", name: "Hill Tailors", held: [["2026-11-12", "lynkinv", "plus"]], proven: false }], { branches: ["Kimironko", "Nyamirambo", "Huye"] }); }
   return PLP_MADE;
 }
 /** LynkSaver for the business's own customers (SAVER everywhere, part 4): sample goods, sample sales and one discount that is on. */
@@ -1748,6 +1748,7 @@ function sxt(): SaverTool {
   SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
   OV.inv.L.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkinv.contracts");
   OV.sales.sales.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkstock.orders");          // the same rules price a client's subscriptions in LynkInv
+  SX_MADE.shops = [{ id: "lake", name: "Lake Bakery" }, { id: "hill", name: "Hill Tailors" }];
   return SX_MADE;
 }
 const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money, locale: locale(), today: "2026-11-25", may: S.role === "owner" || S.role === "manager", label: (f) => forFamily(f) ?? nameById(f) ?? f, esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary inline", ghost: "ghost inline" });
@@ -2575,6 +2576,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("pb:")) { if (lateReady()) pbDesk().page.input(k.slice(3), el.value); return; }
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
+  if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
   if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
@@ -2625,6 +2627,7 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
+  if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
   if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
   if (k.startsWith("of:")) { if (el.tagName === "SELECT" && lateReady() && OV.input(k, el.value)) draw(); return; }

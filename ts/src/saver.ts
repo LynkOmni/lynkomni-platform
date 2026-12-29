@@ -115,6 +115,12 @@ export function svPlans(asked: readonly SvPlan[], steps: SvSteps, least: number 
   return { ...r, saved, saved_bps: r.normal ? Math.floor((saved * SV_U) / r.normal) : 0, by_saver: Math.max(0, r.without_saver - r.pay), without_saver: Math.max(r.without_saver, r.pay), lines: asked.map((x) => r.lines[at(x.id)]!), prices: asked.map((x) => items[at(x.id)]!.price) };
 }
 
+/** An amount shared by whole weights (branches, departments, projects): rounded once along the running total, so the parts always add up. */
+export function svSplit(amount: number, weights: readonly number[], coin = 1): number[] {
+  const whole = weights.reduce((a, b) => a + b, 0); if (!whole || amount % coin || weights.some((w) => !Number.isInteger(w) || w < 0)) throw new Error("give whole shares, at least one above nothing");
+  let run = 0, done = 0; return weights.map((w) => { run += w; const now = Number((2n * BigInt(amount / coin) * BigInt(run) + BigInt(whole)) / (2n * BigInt(whole))) * coin, out = now - done; done = now; return out; });
+}
+
 /** Extra units of one kind: each unit from a line on gets that line's discount, the units below keep theirs. */
 export function svUnits(n: number, each: number, steps: SvSteps, coin = 1): { count: number; normal: number; pay: number; saved: number } {
   if (!Number.isInteger(n) || !Number.isInteger(each) || n < 0 || each < 0 || n * each > SV_MOST) throw new Error("too large to work out exactly");
