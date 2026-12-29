@@ -8223,14 +8223,14 @@
     {
      "id": "articles_fields_live",
      "leader": "Articles in sections with pictures and pages of their own, labels, own fields and live figures (Zendesk, Intercom)",
-     "lynkomni": "The 16 rows of piece B in claude/lynkomni-options-lynksupport.md",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Articles in sections, with pictures checked before anyone sees them, a page of their own, approval, a planned day and earlier versions; labels, own fields, automatic work with conditions, several forms, what happens now and the days as bars",
+     "built": true,
+     "where": "core/own_help.py, ts/src/ownhelp.ts, ts/src/ownarticle.ts, ts/src/ownlive.ts"
     },
     {
      "id": "faster_helpers",
      "leader": "Copies to others, company tickets, keyboard ways and quicker work for helpers (Zendesk, Intercom)",
-     "lynkomni": "The 14 rows of piece C",
+     "lynkomni": "The open rows of piece C in claude/lynkomni-options-lynksupport.md; sorting, naming a colleague, taking words out, breaks, more kinds of question and reasons after a low rating are built",
      "built": false,
      "build_in": "6"
     },
