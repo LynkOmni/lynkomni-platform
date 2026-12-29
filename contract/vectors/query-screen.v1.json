@@ -2148,6 +2148,14 @@
         "high_bp": null
        }
       ],
+      "each": [
+       {
+        "assistant": "Sample assistant A",
+        "asked": 2,
+        "mine": 0,
+        "names": []
+       }
+      ],
       "rivals": [],
       "cited": [
        {
@@ -3923,6 +3931,14 @@
         "high_bp": null
        }
       ],
+      "each": [
+       {
+        "assistant": "Sample assistant A",
+        "asked": 2,
+        "mine": 0,
+        "names": []
+       }
+      ],
       "rivals": [],
       "cited": [
        {
@@ -4195,6 +4211,7 @@
       "tone": null,
       "asked": 0,
       "assistants": [],
+      "each": [],
       "rivals": [],
       "cited": [],
       "look": []

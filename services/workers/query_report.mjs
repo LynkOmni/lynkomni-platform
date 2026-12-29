@@ -1711,10 +1711,10 @@ function qyFindTable(from) {
     count = named[0] ?? numbers[0] ?? -1;
     if (word < 0 || count < 0)
         return null;
-    return { head: first.cells.map((c, i) => (headed && c ? c : String(i + 1))), rows, word, count, price, low: low === price ? -1 : low, comp };
+    return { head: first.cells.map((c, i) => (headed && c ? c : String(i + 1))), rows, word, count, price, low: low === price ? -1 : low, comp, place: headed ? first.cells.findIndex((h, i) => /^(current )?(position|rank|place)\b/i.test(h.trim()) && col(i).some((x) => /^\d{1,4}([.,]\d+)?$/.test(x))) : -1, page: headed ? first.cells.findIndex((h, i) => /\b(url|page|address)\b/i.test(h) && col(i).some((x) => /^https?:\/\//.test(x))) : -1 };
 }
 function qyReadTable(t) {
-    const good = new Map(), prices = new Map(), bids = new Map(), out = [];
+    const good = new Map(), prices = new Map(), bids = new Map(), found = new Map(), out = [];
     for (const r of t.rows) {
         const raw = r.cells[t.word] ?? "", f = qyFault(raw), n = qfNumber(r.cells[t.count] ?? "");
         if (f) {
@@ -1728,6 +1728,9 @@ function qyReadTable(t) {
         const k = qyNorm(raw), old = good.get(k);
         if (old === undefined) {
             good.set(k, n);
+            const at = (t.place ?? -1) < 0 ? NaN : Math.round(Number((r.cells[t.place] ?? "").trim().replace(",", "."))), page = (t.page ?? -1) < 0 ? "" : (r.cells[t.page] ?? "").trim();
+            if (at > 0 || page)
+                found.set(k, { place: at > 0 && at <= 1000 ? at : null, page: /^https?:\/\//.test(page) ? page : null });
             const c = t.price < 0 ? null : qfPrice(r.cells[t.price] ?? "");
             if (c)
                 prices.set(k, c);
@@ -1738,7 +1741,7 @@ function qyReadTable(t) {
         else
             out.push({ at: r.at, why: old === n ? "repeat" : "two" });
     }
-    return { rows: t.rows.length, good, prices, bids, out };
+    return { rows: t.rows.length, good, prices, bids, found, out };
 }
 /** Saves one ready file on the person's device. A page shown inside a host that saves files for it hands the file to the host, where the
  *  person still confirms; anywhere else it is the browser's own download. */
@@ -3084,7 +3087,7 @@ class LiveQuery {
         q.handList = l(k.hand);
         const rw = new Map();
         for (const r of k.rival_words)
-            (rw.get(r.rival) ?? rw.set(r.rival, []).get(r.rival)).push([r.word, r.value]);
+            (rw.get(r.rival) ?? rw.set(r.rival, []).get(r.rival)).push([r.word, r.value, r.place ?? null, r.page ?? ""]);
         q.rivalWordList = l(rw);
         for (const h of k.said_no)
             q.saidNo.add(h);
@@ -3123,7 +3126,7 @@ class LiveQuery {
         return { who, role, plan: this.plan, used: { ...u }, team: role === "client" ? [] : this.team, clients: [...this.clients.values()].map(({ id, name, send, people }) => ({ id, name, send, ...(role === "client" ? {} : { people: [...people].sort() }) })),
             sites: [...this.sites.values()].map((s) => ({ id: s.id, address: s.address, proven: s.proven, client: s.client, google: !!s.google, proof: s.proof ?? (s.proven ? "proven" : "not_asked"), mark: s.mark ?? null, counter: !!s.counter, key: s.key ?? null, goes: s.goes ?? null, ill: s.ill ?? null, logs: !!s.logs, gstate: s.gstate ?? "soon", over: !!s.over })), words: Object.fromEntries([...this.words].filter(([, w]) => w.size).map(([s, w]) => [s, [...w]])),
             goals: [...this.goals.values()].map(({ site: s, kind, word, target, by_day }) => ({ site: s, kind, word, target, by_day })), facts: l(this.factList, []), meanings: l(this.meaningList, []), noted: l(this.notes, []), law: [...l(this.lawful, new Set())], links: Object.fromEntries(l(this.linkLists, new Map())),
-            questions: l(this.questionList, []), names: l(this.nameList, []), rivals: l(this.rivalList, []), club: this.clubs.has(site), hand: l(this.handList, []), rival_words: [...l(this.rivalWordList, new Map())].flatMap(([rival, x]) => x.map(([word, value]) => ({ rival, word, value }))), said_no: [...this.saidNo], home: this.home(who), limit: this.limitList.get(site) ?? null,
+            questions: l(this.questionList, []), names: l(this.nameList, []), rivals: l(this.rivalList, []), club: this.clubs.has(site), hand: l(this.handList, []), rival_words: [...l(this.rivalWordList, new Map())].flatMap(([rival, x]) => x.map(([word, value, place, page]) => ({ rival, word, value, ...(place ? { place } : {}), ...(page ? { page } : {}) }))), said_no: [...this.saidNo], home: this.home(who), limit: this.limitList.get(site) ?? null,
             ad_results: l(this.resultList, []), sheets: l(this.sheetList, []), writing: this.writing(site), marks: l(this.markList, []), asides: l(this.asideList, []), rules: l(this.ruleList, []), bunches: l(this.bunchList, []), apart: l(this.apartList, []), scope: this.scope(site), tones: l(this.toneList, []), announcing: this.announces.has(site), history: l(this.oldList, []).map(qyPackHist), elsewhere: this.elsewhere, tags: Object.fromEntries([...l(this.tagList, new Map())].filter(([, x]) => x.size).map(([w, x]) => [w, [...x]])), listings: this.listings(site),
             fixes: [...this.fixes.values()].filter((f) => f.site === site).map(({ id: _id, ...f }) => f), log: this.log.slice(-QUERY_REG.screen.log),
             visits: cut(this.visits).map(([k, n]) => [k[1], k[2], k[3], k[4], n]), finds: cut(this.finds).map(([k, n]) => [k.slice(2).join("\n"), k[1] === "found", n]), ways: this.ways(site) };
@@ -4877,7 +4880,7 @@ function qsNew(now) {
     return { live, site, today: new Date(now * 1000).toISOString().slice(0, 10), speeds: [], moves: [], listed: [], checked: 0, lands: [], proofs: [], near: null, shop: null, drafts: [], harm: null, linkFacts: [], drafted: [], serverLog: [], all: [{ site, health: null, visits: null, before: null, up: 0, down: 0 }], robots: {}, tell: { key: "6b".repeat(16), state: "" }, pages: [], health: null, findings: [], asked: 0, things: [], words: [], drop: [], told: [], texts: [], old: [], ai: { assistants: [], accounts: [], result: { asked: 0, assistants: [], rivals: [], cited: [], tone: null, look: [] } }, rivals: [], rising: [], inside: [], own_changes: [], engine_days: [], web: null, chances: { clash: [], seldom: [], devices: [] }, steps: null, arrivals: null, page_search: null, trail: { days: [], doubt: [] }, pace: { months: [], devices: [] }, did: { lands: [], tongues: [], month: {}, camps: [], acts: [] }, label_visits: {}, open: null, band: null, gone: [], voice: [], outlines: [], report: { running: false, last: null, history: [] } };
 }
 function qsWorld(now) {
-    const ai = { assistants: [{ id: "sample-a", name: "Assistant A" }, { id: "sample-b", name: "Assistant B" }, { id: "sample-c", name: "Assistant C" }], accounts: [{ assistant: "sample-a", name: "Assistant A", most: 200, used: 48, state: "on" }], result: { asked: 48, assistants: [{ assistant: "Assistant A", asked: 48, low_bp: 3_333, high_bp: 5_833 }], rivals: [{ name: "Good Oven", n: 21 }, { name: "Sun Bakery", n: 9 }], cited: [{ name: "city-news.example", n: 17 }, { name: "amas-bread.example", n: 12 }, { name: "food-map.example", n: 8 }], tone: { good: 13, bad: 3, both: 1, none: 5 }, look: [{ id: 1, assistant: "Assistant A", question: "How much is rye bread in Kigali?", fact: "Price of rye bread", text: "Rye bread in Kigali costs between 3,000 and 4,000 francs, depending on the bakery." }] } };
+    const ai = { assistants: [{ id: "sample-a", name: "Assistant A" }, { id: "sample-b", name: "Assistant B" }, { id: "sample-c", name: "Assistant C" }], accounts: [{ assistant: "sample-a", name: "Assistant A", most: 200, used: 48, state: "on" }], result: { asked: 48, each: [{ assistant: "Assistant A", asked: 48, mine: 22, names: [{ name: "Good Oven", n: 21 }, { name: "Sun Bakery", n: 9 }] }], assistants: [{ assistant: "Assistant A", asked: 48, low_bp: 3_333, high_bp: 5_833 }], rivals: [{ name: "Good Oven", n: 21 }, { name: "Sun Bakery", n: 9 }], cited: [{ name: "city-news.example", n: 17 }, { name: "amas-bread.example", n: 12 }, { name: "food-map.example", n: 8 }], tone: { good: 13, bad: 3, both: 1, none: 5 }, look: [{ id: 1, assistant: "Assistant A", question: "How much is rye bread in Kigali?", fact: "Price of rye bread", text: "Rye bread in Kigali costs between 3,000 and 4,000 francs, depending on the bakery." }] } };
     const RP = (address, title, heads, words) => ({ address: ["https", address].join("://"), read: new Date((now - 3 * 86_400) * 1000).toISOString().slice(0, 10), title, heads, words, status: 200 }), rday = (n) => new Date((now - n * 86_400) * 1000).toISOString().slice(0, 10);
     const rivals = [{ rival: "good-oven.example", band: { month: "2026-11", band: 100_000, before: 500_000 }, visits: { low: 9_000, high: 40_000, owners: 14 }, pages: [RP("good-oven.example/", "Good Oven: fresh bread in Kigali every day", ["Fresh bread every morning", "Birthday cake and party orders"], 640), RP("good-oven.example/rye", "Rye bread from 3,200", ["Our rye bread", "Fresh bread every morning"], 410)], changes: [{ address: "https://good-oven.example/rye", day: rday(3), what: "title_changed", was: "Rye bread", now: "Rye bread from 3,200" }, { address: "https://good-oven.example/fair", day: rday(10), what: "gone", was: "Summer fair", now: "" }] }, { rival: "sun-bakery.example", band: { month: "2026-11", band: null, before: null }, visits: null, pages: [RP("sun-bakery.example/", "Sun Bakery", ["Birthday cake in Kigali", "Fresh bread every morning"], 220)], changes: [] }];
     const drafted = [], outlines = [], report = { running: false, last: { ended: now - 2 * 86_400, new: 3, fixed: 5, back: 1 }, history: [61, 68, 74, 79].map((health, i) => ({ at: now - (30 - i * 7) * 86_400, health, pages: 31, counts: [{ title_empty: 9, picture_no_words: 14, link_broken: 4, description_missing: 11 }, { title_empty: 6, picture_no_words: 14, link_broken: 2, description_missing: 11 }, { title_empty: 3, picture_no_words: 9, link_broken: 2, description_missing: 8 }, { title_empty: 1, picture_no_words: 9, description_missing: 7, slow_start: 2 }][i] })) }, told = [];
@@ -4956,7 +4959,7 @@ function qsWorld(now) {
     live.addRival("Ama", site, "sun-bakery.example");
     live.notePlace("Ama", site, "bread kigali", "", 2);
     live.notePlace("Ama", site, "bread kigali", "good-oven.example", 1);
-    live.bringRivalWords("Ama", site, "good-oven.example", [["rye bread", 900], ["sandwich platter", 1_400], ["bread delivery kigali", 2_100]]);
+    live.bringRivalWords("Ama", site, "good-oven.example", [["rye bread", 900, 1, "/rye"], ["sandwich platter", 1_400, 4, "/platters"], ["bread delivery kigali", 2_100, 2, "/delivery"]]);
     const L = (list) => list.split(" ").map((x) => { const [from, to] = x.split(">"); return { from: ["https", from].join("://"), to: to ? QS_SITE + to : null }; });
     ago = 20;
     live.setLinks("Ama", site, "", L("city-news.example/a>/ old-blog.example/x>/rye food.example/1>/old/rye"));
@@ -5327,6 +5330,96 @@ function screenDoc(act, title, about) {
     return { title, about, sections, lang: root2.lang || "en", dir: root2.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${about[0] ?? ""}`.trim() };
 }
 return { OUTPUT_KINDS, fileName, toCsv, toPrintHtml, crc32, zip, toDocx, toXlsx, outputFile, outputsHtml, printPage, deliverOutput, withOutputs, screenDoc };
+})();
+
+// ---- querysift.js
+PART["querysift.js"] = (() => {
+/** LynkQuery's word table: filters, order, totals and the choice of several words. Pure rules; ts/src/queryview.ts draws them.
+ *  Nothing is guessed: a word without a figure never passes a filter on that figure, and totals say only what is known. */
+const { asciiDigits } = PART["codefield.js"];
+const { qyJoin, qyNorm, qyShows } = PART["querywords.js"];
+const QY_ORDERS = ["most", "least", "easy", "tough", "dear", "cheap", "az"];
+/** Words typed with a comma or a new line between them, in any script. */
+const qyCommas = (s) => [...new Set(s.split(/[,،、，;؛\n]/).map(qyNorm).filter(Boolean))];
+/** A whole number as people type it; null when the box is empty, undefined when it is no whole number. */
+function qyCount(s) { const v = asciiDigits(s).replace(/[\s,.\u00a0\u202f\u066c]/g, ""); return !v ? null : /^\d{1,12}$/.test(v) ? Number(v) : undefined; }
+function qySift(rows, a) {
+    const find = qyNorm(a.find ?? ""), low = a.low ?? null, high = a.high ?? null, from = a.from ?? null, to = a.to ?? null;
+    return rows.filter((r) => {
+        const w = qyNorm(r.word);
+        return (!find || w.includes(find)) && (!a.tag || r.tags.includes(a.tag))
+            && (low === null || (r.high !== null && r.high >= low)) && (high === null || (r.low !== null && r.low <= high)) && (!a.level || r.hard?.level === a.level) && (!a.want || r.want === a.want)
+            && (from === null || (r.price > 0 && r.price >= from)) && (to === null || (r.price > 0 && r.price <= to))
+            && (!a.has?.length || a.has.some((x) => qyShows(w, x))) && !(a.not ?? []).some((x) => qyShows(w, x)) && (!a.size || w.split(" ").length >= a.size);
+    });
+}
+/** What is not known stands last, whichever way the list is turned. */
+function qyOrder(rows, by) {
+    const of = (r) => (by === "easy" || by === "tough" ? r.hard?.score ?? null : by === "dear" || by === "cheap" ? r.price || null : by === "az" ? null : r.high), up = by === "easy" || by === "cheap" || by === "least";
+    return [...rows].sort((a, b) => { const x = of(a), y = of(b); return (x === null || y === null ? Number(x === null) - Number(y === null) : up ? x - y : y - x) || a.word.localeCompare(b.word); });
+}
+/** The whole list in figures: words, their searches together as a range, and how hard they are on average. */
+function qySums(rows) {
+    const k = rows.filter((r) => r.low !== null), h = rows.filter((r) => r.hard);
+    return { words: rows.length, known: k.length, low: k.reduce((n, r) => n + r.low, 0), high: k.reduce((n, r) => n + r.high, 0), hard: h.length ? Math.round(h.reduce((n, r) => n + r.hard.score, 0) / h.length) : null };
+}
+/** One word in all countries that have a figure of their own. Figures that name no country are left out, so nothing is counted twice. */
+function qyAllLands(figs) {
+    const lands = [...new Set(figs.map((f) => f.country ?? ""))].filter(Boolean).flatMap((country) => { const j = qyJoin(figs.filter((f) => f.country === country)); return j.state === "no_data" ? [] : [{ country, low: j.low, high: j.high }]; }).sort((a, b) => b.high - a.high || a.country.localeCompare(b.country));
+    return lands.length ? { low: lands.reduce((n, x) => n + x.low, 0), high: lands.reduce((n, x) => n + x.high, 0), lands } : null;
+}
+const QY_PLACE_ORDERS = ["best", "rise", "fall", "az"];
+/** The words of the list day by day: their average place, in how many words it was measured, and how many stand in the first 3, 10 and 20. */
+function qyWeeks(p, words, firsts) {
+    return p.days.map((day, i) => { const l = words.map((w) => p.rows[w]?.[i] ?? 0).filter((x) => x > 0); return { day, average: l.length ? Math.round(l.reduce((a, x) => a + x, 0) / l.length) : null, seen: l.length, firsts: firsts.map((n) => l.filter((x) => Math.floor((x + 5) / 10) <= n).length) }; });
+}
+/** Up, down or the same between two days; a word without a place on one of them has no way. A word that came or left stands beside the largest moves. */
+const qyWay = (r) => (!r.now && !r.before ? null : r.now && (!r.before || r.now < r.before) ? "rose" : r.before && (!r.now || r.now > r.before) ? "fell" : "same");
+/** Which step of a search result a place stands on, from the steps' last places; the last one is "no place". */
+const qyStepOf = (x10, to) => { if (!x10)
+    return to.length + 1; const n = Math.floor((x10 + 5) / 10), i = to.findIndex((x) => n <= x); return i < 0 ? to.length : i; };
+function qyPlaceList(rows, by) {
+    const gain = (r) => (r.before || 1_010) - (r.now || 1_010), last = (r) => r.now || 100_000;
+    return [...rows].sort((a, b) => (by === "az" ? 0 : by === "rise" ? gain(b) - gain(a) : by === "fall" ? gain(a) - gain(b) : last(a) - last(b)) || a.word.localeCompare(b.word));
+}
+/** Websites that stand on the pages listed for several of the business's words, without its own and the rivals it already named. */
+function qyBeside(lists, known, least) {
+    const at = new Map();
+    for (const l of lists)
+        for (const s of l.sites)
+            if (!known.has(s))
+                (at.get(s) ?? at.set(s, new Set()).get(s)).add(l.word);
+    return [...at].map(([site, w]) => ({ site, words: [...w].sort() })).filter((x) => x.words.length >= least).sort((a, b) => b.words.length - a.words.length || a.site.localeCompare(b.site));
+}
+const QY_PAGE_ORDERS = ["visits", "fix", "taps", "links", "az"];
+/** All own pages as asked: by address or title, by how they answer, and only those with something to fix. A page no other links to stands last by taps, for nothing leads there. */
+function qySiftPages(rows, a) {
+    const find = qyNorm(a.find ?? ""), by = a.order || "visits", v = (r) => (by === "fix" ? r.fix : by === "links" ? r.links : by === "taps" ? r.taps ?? 1_000 : r.visits);
+    return rows.filter((r) => (!find || qyNorm(r.path).includes(find) || qyNorm(r.title).includes(find)) && (!a.state || r.state === a.state) && (!a.fix || r.fix > 0)).sort((x, y) => (by === "az" ? 0 : v(y) - v(x)) || (x.path < y.path ? -1 : x.path > y.path ? 1 : 0));
+}
+/** What differs between two checks: how often each fault was found then and now, the largest change first. */
+function qyCheckDiff(before, now) {
+    return [...new Set([...Object.keys(before), ...Object.keys(now)])].map((id) => ({ id, before: before[id] ?? 0, now: now[id] ?? 0 })).filter((x) => x.before !== x.now).sort((a, b) => Math.abs(b.now - b.before) - Math.abs(a.now - a.before) || a.id.localeCompare(b.id));
+}
+/** What a word's visits come to for each website whose place is known: its searches at the lowest and highest share of clicks that the business's own words
+ *  really get on such places. Nothing for a stretch of places on which fewer than two own words stand. */
+function qyWordShares(places, searches, own, steps) {
+    const clicked = own.filter((x) => x.click_bp > 0 && x.place_x10 >= 10), of = (p) => { const same = clicked.filter((x) => Math.round(x.place_x10 / 10) === p).map((x) => x.click_bp); if (same.length > 1)
+        return same; const i = steps.findIndex((s) => p <= s); return i < 0 ? [] : clicked.filter((x) => x.place_x10 <= steps[i] * 10 && x.place_x10 > (steps[i - 1] ?? 0) * 10).map((x) => x.click_bp); };
+    const l = [...places].sort((a, b) => a.place - b.place || (a.who < b.who ? -1 : 1)).map((x) => { const r = of(x.place), ok = r.length > 1 && searches !== null; return { ...x, low: ok ? Math.floor((searches.low * Math.min(...r)) / 10_000) : null, high: ok ? Math.ceil((searches.high * Math.max(...r)) / 10_000) : null }; }), all = l.reduce((a, x) => a + (x.low === null ? 0 : x.low + x.high), 0);
+    // no share where two different places could not be told apart: an even split would say something nobody knows
+    const blur = l.some((x, i) => i > 0 && x.place !== l[i - 1].place && x.low === l[i - 1].low && x.high === l[i - 1].high);
+    return l.map((x) => ({ ...x, share_bp: x.low === null || !all || blur || l.some((y) => y.low === null) ? null : Math.round(((x.low + x.high) * 10_000) / all) }));
+}
+/** The pages of a rival that a brought-in list names, the ones with most searches first. */
+function qyBestPages(words) {
+    const by = new Map();
+    for (const [w, n, , p] of words)
+        if (p)
+            (by.get(p) ?? by.set(p, []).get(p)).push([w, n]);
+    return [...by].map(([page, l]) => ({ page, words: l.length, searches: l.reduce((a, x) => a + x[1], 0), best: l.reduce((a, x) => (x[1] > a[1] ? x : a))[0] })).sort((a, b) => b.searches - a.searches || b.words - a.words || (a.page < b.page ? -1 : 1));
+}
+return { QY_ORDERS, qyCommas, qyCount, qySift, qyOrder, qySums, qyAllLands, QY_PLACE_ORDERS, qyWeeks, qyWay, qyStepOf, qyPlaceList, qyBeside, QY_PAGE_ORDERS, qySiftPages, qyCheckDiff, qyWordShares, qyBestPages };
 })();
 
 // ---- queryidea.js
@@ -7019,78 +7112,6 @@ function uploadHtml(name, percent, state, t) {
 return { SHAPES, TIMING, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, FIRST_OPEN_WORD, PageWait, RECENT_MAX, counterText, showPictures, enhanceFields, rememberSearch, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, uploadHtml };
 })();
 
-// ---- querysift.js
-PART["querysift.js"] = (() => {
-/** LynkQuery's word table: filters, order, totals and the choice of several words. Pure rules; ts/src/queryview.ts draws them.
- *  Nothing is guessed: a word without a figure never passes a filter on that figure, and totals say only what is known. */
-const { asciiDigits } = PART["codefield.js"];
-const { qyJoin, qyNorm, qyShows } = PART["querywords.js"];
-const QY_ORDERS = ["most", "least", "easy", "tough", "dear", "cheap", "az"];
-/** Words typed with a comma or a new line between them, in any script. */
-const qyCommas = (s) => [...new Set(s.split(/[,،、，;؛\n]/).map(qyNorm).filter(Boolean))];
-/** A whole number as people type it; null when the box is empty, undefined when it is no whole number. */
-function qyCount(s) { const v = asciiDigits(s).replace(/[\s,.\u00a0\u202f\u066c]/g, ""); return !v ? null : /^\d{1,12}$/.test(v) ? Number(v) : undefined; }
-function qySift(rows, a) {
-    const find = qyNorm(a.find ?? ""), low = a.low ?? null, high = a.high ?? null, from = a.from ?? null, to = a.to ?? null;
-    return rows.filter((r) => {
-        const w = qyNorm(r.word);
-        return (!find || w.includes(find)) && (!a.tag || r.tags.includes(a.tag))
-            && (low === null || (r.high !== null && r.high >= low)) && (high === null || (r.low !== null && r.low <= high)) && (!a.level || r.hard?.level === a.level) && (!a.want || r.want === a.want)
-            && (from === null || (r.price > 0 && r.price >= from)) && (to === null || (r.price > 0 && r.price <= to))
-            && (!a.has?.length || a.has.some((x) => qyShows(w, x))) && !(a.not ?? []).some((x) => qyShows(w, x)) && (!a.size || w.split(" ").length >= a.size);
-    });
-}
-/** What is not known stands last, whichever way the list is turned. */
-function qyOrder(rows, by) {
-    const of = (r) => (by === "easy" || by === "tough" ? r.hard?.score ?? null : by === "dear" || by === "cheap" ? r.price || null : by === "az" ? null : r.high), up = by === "easy" || by === "cheap" || by === "least";
-    return [...rows].sort((a, b) => { const x = of(a), y = of(b); return (x === null || y === null ? Number(x === null) - Number(y === null) : up ? x - y : y - x) || a.word.localeCompare(b.word); });
-}
-/** The whole list in figures: words, their searches together as a range, and how hard they are on average. */
-function qySums(rows) {
-    const k = rows.filter((r) => r.low !== null), h = rows.filter((r) => r.hard);
-    return { words: rows.length, known: k.length, low: k.reduce((n, r) => n + r.low, 0), high: k.reduce((n, r) => n + r.high, 0), hard: h.length ? Math.round(h.reduce((n, r) => n + r.hard.score, 0) / h.length) : null };
-}
-/** One word in all countries that have a figure of their own. Figures that name no country are left out, so nothing is counted twice. */
-function qyAllLands(figs) {
-    const lands = [...new Set(figs.map((f) => f.country ?? ""))].filter(Boolean).flatMap((country) => { const j = qyJoin(figs.filter((f) => f.country === country)); return j.state === "no_data" ? [] : [{ country, low: j.low, high: j.high }]; }).sort((a, b) => b.high - a.high || a.country.localeCompare(b.country));
-    return lands.length ? { low: lands.reduce((n, x) => n + x.low, 0), high: lands.reduce((n, x) => n + x.high, 0), lands } : null;
-}
-const QY_PLACE_ORDERS = ["best", "rise", "fall", "az"];
-/** The words of the list day by day: their average place, in how many words it was measured, and how many stand in the first 3, 10 and 20. */
-function qyWeeks(p, words, firsts) {
-    return p.days.map((day, i) => { const l = words.map((w) => p.rows[w]?.[i] ?? 0).filter((x) => x > 0); return { day, average: l.length ? Math.round(l.reduce((a, x) => a + x, 0) / l.length) : null, seen: l.length, firsts: firsts.map((n) => l.filter((x) => Math.floor((x + 5) / 10) <= n).length) }; });
-}
-/** Up, down or the same between two days; a word without a place on one of them has no way. A word that came or left stands beside the largest moves. */
-const qyWay = (r) => (!r.now && !r.before ? null : r.now && (!r.before || r.now < r.before) ? "rose" : r.before && (!r.now || r.now > r.before) ? "fell" : "same");
-/** Which step of a search result a place stands on, from the steps' last places; the last one is "no place". */
-const qyStepOf = (x10, to) => { if (!x10)
-    return to.length + 1; const n = Math.floor((x10 + 5) / 10), i = to.findIndex((x) => n <= x); return i < 0 ? to.length : i; };
-function qyPlaceList(rows, by) {
-    const gain = (r) => (r.before || 1_010) - (r.now || 1_010), last = (r) => r.now || 100_000;
-    return [...rows].sort((a, b) => (by === "az" ? 0 : by === "rise" ? gain(b) - gain(a) : by === "fall" ? gain(a) - gain(b) : last(a) - last(b)) || a.word.localeCompare(b.word));
-}
-/** Websites that stand on the pages listed for several of the business's words, without its own and the rivals it already named. */
-function qyBeside(lists, known, least) {
-    const at = new Map();
-    for (const l of lists)
-        for (const s of l.sites)
-            if (!known.has(s))
-                (at.get(s) ?? at.set(s, new Set()).get(s)).add(l.word);
-    return [...at].map(([site, w]) => ({ site, words: [...w].sort() })).filter((x) => x.words.length >= least).sort((a, b) => b.words.length - a.words.length || a.site.localeCompare(b.site));
-}
-const QY_PAGE_ORDERS = ["visits", "fix", "taps", "links", "az"];
-/** All own pages as asked: by address or title, by how they answer, and only those with something to fix. A page no other links to stands last by taps, for nothing leads there. */
-function qySiftPages(rows, a) {
-    const find = qyNorm(a.find ?? ""), by = a.order || "visits", v = (r) => (by === "fix" ? r.fix : by === "links" ? r.links : by === "taps" ? r.taps ?? 1_000 : r.visits);
-    return rows.filter((r) => (!find || qyNorm(r.path).includes(find) || qyNorm(r.title).includes(find)) && (!a.state || r.state === a.state) && (!a.fix || r.fix > 0)).sort((x, y) => (by === "az" ? 0 : v(y) - v(x)) || (x.path < y.path ? -1 : x.path > y.path ? 1 : 0));
-}
-/** What differs between two checks: how often each fault was found then and now, the largest change first. */
-function qyCheckDiff(before, now) {
-    return [...new Set([...Object.keys(before), ...Object.keys(now)])].map((id) => ({ id, before: before[id] ?? 0, now: now[id] ?? 0 })).filter((x) => x.before !== x.now).sort((a, b) => Math.abs(b.now - b.before) - Math.abs(a.now - a.before) || a.id.localeCompare(b.id));
-}
-return { QY_ORDERS, qyCommas, qyCount, qySift, qyOrder, qySums, qyAllLands, QY_PLACE_ORDERS, qyWeeks, qyWay, qyStepOf, qyPlaceList, qyBeside, QY_PAGE_ORDERS, qySiftPages, qyCheckDiff };
-})();
-
 // ---- sendout.js
 PART["sendout.js"] = (() => {
 const SEND_FILES = ["pdf", "docx", "xlsx", "csv"];
@@ -7270,6 +7291,7 @@ const { QY_ASKS, qyAsk } = PART["queryask.js"];
 const { LiveQuery, qyGoalState } = PART["querylive.js"];
 const { QS_REVIEWS, qsNear, qsPair, qsTable } = PART["querysample.js"];
 const { deliverOutput, outputsHtml } = PART["outputs.js"];
+const { qyBestPages, qyWordShares } = PART["querysift.js"];
 const { qyGroupsBy, qyHostName, qyIdeasBy, qyNameIn, qyPageIdeas, qyTopThree } = PART["queryidea.js"];
 const { palette } = PART["branding.js"];
 const { pictureHtml } = PART["placeholder.js"];
@@ -7569,8 +7591,16 @@ class QueryView {
         if (this.page === "ranks" && this.w.near)
             for (const x of this.w.near.words)
                 shares(`${t("qy_nb")}: ${x.word}`, this.nearRows().filter((r) => r.word === x.word).map((r) => ({ name: r.name, text: [r.got, ...r.more].join(". ") })));
-        if (this.page === "ranks")
+        if (this.page === "ranks") {
             shares(t("qy_lo"), this.labelRows());
+            for (const x of new Set(this.w.live.handPlaces(this.w.site).filter((y) => y.who).map((y) => y.word)))
+                shares(`${t("qy_vw")}: ${x}`, this.shareRowsOf(x).map((y) => ({ name: y.who || t("qy_lk_mine"), text: this.shareText(y) })));
+        }
+        if (this.page === "answers")
+            for (const x of this.brandRows())
+                shares(`${t("qy_ab")}: ${plain(x.name)}`, x.rows);
+        if (this.page === "words" && this.aboutRows().length)
+            shares(`${t("qy_at")}: ${this.f["atword"]}`, this.aboutRows());
         if (this.page === "links") {
             const names = [...this.linkFigures().rivals.keys()], l = this.netRows();
             if (l.length > 2)
@@ -8794,7 +8824,14 @@ class QueryView {
         else if (k === "rows")
             this.found(this.f["rows"] ?? "");
         else if (k === "bring" && this.table && this.f["wordsof"] && q.rivals(this.w.site).includes(this.f["wordsof"])) {
-            const g = qyReadTable(this.table).good, r = q.bringRivalWords(this.who, this.w.site, this.f["wordsof"], [...g]);
+            const { good: g, found } = qyReadTable(this.table), host = this.f["wordsof"], r = q.bringRivalWords(this.who, this.w.site, host, [...g].map(([a, n]) => { const x = found.get(a); let page = ""; try {
+                const u = x?.page ? new URL(x.page) : null;
+                if (u && u.hostname.replace(/^www\./, "") === host.replace(/^www\./, "") && !/[\s@]/.test(u.pathname))
+                    page = u.pathname.slice(0, 300);
+            }
+            catch {
+                page = "";
+            } return x?.place || page ? [a, n, x?.place ?? null, ...(page ? [page] : [])] : [a, n]; }));
             if (!r.ok) {
                 said(r, "");
                 return;
@@ -8804,7 +8841,7 @@ class QueryView {
             this.note = { ok: true, text: t("qy_said_file", { n: g.size }) };
         }
         else if (k === "bring" && this.table) {
-            const { good: g, prices, bids } = qyReadTable(this.table), months = qyReadHistory([this.table.head, ...this.table.rows.map((x) => x.cells)], "searches"), land = `${this.f["land"] ?? ""}${this.f["land"] && (this.f["city"] ?? "").trim() ? `:${(this.f["city"] ?? "").trim().replace(/[:\n@<>]/g, " ").replace(/\s+/g, " ").slice(0, 40).trim()}` : ""}`, r = q.bring(this.who, [...g], this.w.today, land, prices, bids);
+            const { good: g, prices, bids } = qyReadTable(this.table), months = qyReadHistory([this.table.head, ...this.table.rows.map((x) => x.cells)], "searches"), land = this.placeOf(this.f["land"] ?? "", this.f["city"]), r = q.bring(this.who, [...g], this.w.today, land, prices, bids);
             if (!r.ok) {
                 said(r, "");
                 return;
@@ -9092,6 +9129,19 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
         const t = this.c.t, w = this.w, names = w.live.rivals(w.site), mine = { name: t("qy_lk_mine"), pages: w.pages.filter((p) => p.status === 200).map((p) => ({ title: p.title, heads: [p.h1], words: p.words.length })) };
         return qyTopicMap(w.live.followed(w.site).slice(0, 12), [mine, ...w.rivals.filter((r) => names.includes(r.rival) && (!only || r.rival === only)).map((r) => ({ name: r.rival, pages: r.pages.filter((p) => p.read).map((p) => ({ title: p.title ?? "", heads: p.heads ?? [], words: p.words ?? 0 })) }))]).filter((x) => !only || ["well", "thin"].includes(x.cover[1]?.how ?? "")).map((x) => ({ name: x.word, text: x.cover.map((c, i) => `${i ? qvApart(c.name) : c.name}: ${t(c.how === "no_data" ? "qy_no_data" : `qy_tm_${c.how}`)}`).join(" · ") }));
     }
+    /** Pages about a topic among all that were read, the most linked first; the links only from lists the business brought in. */
+    aboutRows() {
+        const t = this.c.t, w = this.w, want = qyNorm(this.f["atword"] ?? "").split(" ").filter(Boolean);
+        if (!want.length)
+            return [];
+        const links = new Map(), key = (a) => a.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+        for (const l of w.live.links(w.site).values())
+            for (const x of qyLinkedPages(l.links))
+                links.set(key(x.page), Math.max(links.get(key(x.page)) ?? 0, x.sites));
+        const own = w.live.visitsOf(w.site, "page");
+        return this.readPages().filter((x) => { const text = [x.page.title, ...x.page.heads].join(" . "); return want.every((y) => qyKeptOut(text, [y])); }).map((x) => ({ x, n: links.get(key(x.page.address)) ?? 0, v: x.from === w.site ? own[new URL(x.page.address).pathname] ?? 0 : 0 })).sort((a, b) => b.n - a.n || b.v - a.v || (a.x.page.address < b.x.page.address ? -1 : 1)).map(({ x, n, v }) => ({ name: x.page.title || x.page.heads[0] || "", text: [qvApart(key(x.page.address)), ...(n ? [`${t("qy_lk")}: ${this.c.num(n)}`] : []), ...(v ? [`${t("qy_tb_v")}: ${this.c.num(v)}`] : [])].join(" · ") }));
+    }
+    aboutCard() { const t = this.c.t, l = this.aboutRows(); return this.card(t("qy_at"), `${this.input("atword", t("qy_h_word"), t("qy_clean_hint"))}${this.btn("sum", t("qy_fi_show"), "main")}${(this.f["atword"] ?? "").trim() ? (l.length ? this.long("qy_at", l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.name)}</b><span>${qvEsc(x.text)}</span></span></li>`)) : `<p role="status">${qvEsc(t("qy_ww_none"))}</p>`) : ""}`, t("qy_at_sub")); }
     topicCard() { const t = this.c.t, l = this.topicRows(); return l.length && this.w.live.rivals(this.w.site).length ? this.card(t("qy_tm"), this.listOf(l), t("qy_tm_sub")) : ""; }
     worthRows() { const t = this.c.t; return this.w.linkFacts.map((x) => ({ name: x.site, text: [t(`qy_lq_${qyLinkWords(x)}`), ...(x.counts ? [...(x.popular ? [t("qy_ww_band")] : []), ...(x.topic ? [t("qy_lq_topic")] : [])] : [t("qy_lq_marked")])].join(" · ") })); }
     /** Many harmful links in a few days: every website with its reasons, any of them left out by a person; the file is saved, never sent. */
@@ -9450,6 +9500,9 @@ ${this.scopeCard()}${this.card(t("qy_try"), `<label class="qv-field"><span>${qvE
     }
     /** A word's figures for one country, or those that name no country; figures of two countries are never added or compared. */
     figsOf(x, given = "") { const land = given === "*" ? "" : given; return x.figs.filter((f) => (f.country ?? "") === land); }
+    /** A country, or a city or region in it, as the figures keep it: "RW:Kigali". */
+    placeOf(land, city = "") { const c = city.replace(/[:\n@<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim(); return land && c ? `${land}:${c}` : land; }
+    landBox(id) { const t = this.c.t; return this.choose(id, t("qy_file_land"), [["", t("qy_fi_world")], ...QUERY_REG.countries.split(" ").map((x) => [x, this.land(x)]).sort((a, b) => a[1].localeCompare(b[1]))]).replace("<select ", `<select data-own-from="country" `); }
     land(code) { const [c = "", ...city] = code.split(":"), name = c ? this.c.land?.(c) ?? c : ""; return city.length ? `${city.join(":")}, ${name}` : name; }
     hardOf(word) {
         const w = this.w, o = w.outlines.find((x) => x.word === qyNorm(word));
@@ -9561,7 +9614,7 @@ ${this.scopeCard()}${this.card(t("qy_try"), `<label class="qv-field"><span>${qvE
 ${this.card(t("qy_forecast"), `<div class="qv-two"><label class="qv-field"><span>${qvEsc(t("qy_budget"))}</span><input inputmode="decimal" id="qin-budget" data-in="qin-budget" data-qin="budget" aria-label="${qvEsc(t("qy_budget"))}" value="${qvEsc(this.f["budget"])}" placeholder="${this.c.num(320)}"></label><label class="qv-field"><span>${qvEsc(t("qy_sales"))}</span><input inputmode="numeric" id="qin-sales" data-in="qin-sales" data-qin="sales" aria-label="${qvEsc(t("qy_sales"))}" value="${qvEsc(this.f["sales"])}" placeholder="${this.c.num(3)}"></label><label class="qv-field"><span>${qvEsc(t("qy_ctr"))}</span><input inputmode="numeric" id="qin-ctr" data-in="qin-ctr" data-qin="ctr" aria-label="${qvEsc(t("qy_ctr"))}" value="${qvEsc(this.f["ctr"] ?? "")}" placeholder="${this.c.num(4)}"></label></div>${this.btn("sum", t("qy_work_out"), "main")}${this.outOf(plan.map((p) => p.word))}${!plan.length ? `<p>${qvEsc(t("qy_ad_need"))}</p>` : fc ? `<dl class="qv-dl"><div><dt>${qvEsc(t("qy_clicks"))}</dt><dd>${this.c.num(fc.clicks)}</dd></div><div><dt>${qvEsc(t("qy_cost"))}</dt><dd>${this.c.money(fc.cost)}</dd></div><div><dt>${qvEsc(t("qy_orders"))}</dt><dd>${this.c.num(fc.orders)}</dd></div><div><dt>${qvEsc(t("qy_each"))}</dt><dd>${fc.per_order === null ? qvEsc(t("qy_no_data")) : this.c.money(fc.per_order)}</dd></div></dl><p class="qv-sub">${qvEsc(t("qy_estimate", { a: this.c.num(fc.low_clicks), b: this.c.num(fc.high_clicks) }))}</p>${this.adMore(plan, s * 100, b, fc.clicks)}${this.btn("advert", t("qy_ad_do"))}` : `<p class="qv-note bad">${qvEsc(t("qy_whole"))}</p>`}`, t("qy_forecast_sub"))}
 ${this.groupsCard(w.words.filter((x) => (!picked.length || picked.includes(x.word)) && this.figsOf(x, land).length && this.priceOf(x) > 0).map((x) => x.word))}${this.aheadCard()}
 ${this.card(t("qy_groups"), this.long("qy_groups", g.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.head)}</b><span>${x.words.length > 1 ? qvEsc(t("qy_with", { w: x.words.slice(1).join(", ") })) : qvEsc(t("qy_alone"))}</span></span></li>`)), t("qy_groups_sub"))}
-${this.meaningsCard()}${this.freeCard()}${this.learnCard()}${this.risingCard()}${this.writeCard()}${this.calCard()}${this.topicCard()}${this.reviewCard()}
+${this.meaningsCard()}${this.freeCard()}${this.learnCard()}${this.risingCard()}${this.writeCard()}${this.calCard()}${this.topicCard()}${this.aboutCard()}${this.reviewCard()}
 ${this.wordCards()}
 ${this.plannedCard()}
 ${this.textCard()}
@@ -9570,7 +9623,7 @@ ${this.card(t("qy_clean"), `<label class="qv-field"><span>${qvEsc(t("qy_clean_la
     }
     ranks() {
         const t = this.c.t, v = this.w.voice.length ? qyVoice(this.w.voice) : null, p = (x) => (x ? this.c.num(x / 10) : t("qy_no_data"));
-        return `<div class="qv-cols">${this.placesCard()}${this.weeksCard()}${this.card(t("qy_voice"), v === null ? `<p>${qvEsc(t("qy_no_data"))}</p>` : `<p class="qv-big">${this.pct(v.bp)}</p><p class="qv-sub">${qvEsc(v.working.replace(/\d+/g, (n) => this.c.num(Number(n))))}</p>`, this.days("qy_voice_sub"))}${this.stepsCard()}${this.arrivalsCard()}${this.pageSearchCard()}${this.fell()}${this.chanceCards()}${this.historyCard()}${this.labelsCard()}${this.nearCard()}${this.winCards()}${this.besideCard()}</div>`;
+        return `<div class="qv-cols">${this.placesCard()}${this.weeksCard()}${this.card(t("qy_voice"), v === null ? `<p>${qvEsc(t("qy_no_data"))}</p>` : `<p class="qv-big">${this.pct(v.bp)}</p><p class="qv-sub">${qvEsc(v.working.replace(/\d+/g, (n) => this.c.num(Number(n))))}</p>`, this.days("qy_voice_sub"))}${this.stepsCard()}${this.arrivalsCard()}${this.pageSearchCard()}${this.fell()}${this.chanceCards()}${this.historyCard()}${this.labelsCard()}${this.nearCard()}${this.wordSharesCard()}${this.winCards()}${this.besideCard()}</div>`;
     }
     get path() { return this.w.path ?? { days: [], rows: {} }; }
     /** The two days compared: the newest and 28 days before, or those a person chose; without a path only the two places kept with each word. */
@@ -9992,7 +10045,9 @@ ${this.factsPageCard()}${this.listingCard()}${this.card(t("qy_fc"), `<ul class="
             this.note = { ok: false, text: t("qy_r_day") };
             return;
         }
-        const r = qyReadHistory(x, kind, (this.f["hsorder"] || null), day);
+        const r = qyReadHistory(x, kind, (this.f["hsorder"] || null), day), land = this.f["hsland"] ? this.placeOf(this.f["hsland"], this.f["hscity"]) : "";
+        if (r && land)
+            r.rows = r.rows.map((y) => ({ ...y, country: y.country || land }));
         if (r?.ask) {
             this.f["hsorder"] = "dmy";
             this.note = { ok: false, text: t("qy_hs_order") };
@@ -10017,7 +10072,7 @@ ${this.factsPageCard()}${this.listingCard()}${this.card(t("qy_fc"), `<ul class="
     }
     historyIn() {
         const t = this.c.t, q = this.w.live, l = q.history(this.w.site), name = (k) => t(k === "place" ? "qy_places" : "qy_searches");
-        return this.card(t("qy_hs"), `${l.length ? `<ul class="qv-list">${l.map((h, i) => { const A = qyHistAll(h), a = this.c.day(A.first), b = this.c.day(A.last); return `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(h.tool ? qvApart(h.tool) : t("qy_own_google"))}: ${qvEsc(name(h.kind))}</b><span>${qvEsc(t("qy_hs_row", { a: this.c.num(A.rows), b: a, c: b }))}</span></span>${!h.tool ? "" : this.btn(`historyout:${i}`, t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${h.tool}, ${name(h.kind)}`)}"`)}</li>`; }).join("")}</ul>` : ""}${this.input("hstool", t("qy_hs_tool"), "Rank Book")}${this.choose("hskind", t("qy_hs_kind"), [["place", t("qy_places")], ["searches", t("qy_searches")]])}${this.input("hsday", t("qy_hs_day"), this.w.today, true)}<p class="qv-sub">${qvEsc(t("qy_hs_bing"))}</p><div class="qv-pick"><input type="file" id="qin-hsfile" data-qfile="history" aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-hsfile">${qvEsc(t("qy_file_pick"))}</label></div>${this.area("hsrows", t("qy_file_rows"), "bread kigali; 2025-03-31; 12")}${this.f["hsorder"] ? this.choose("hsorder", t("qy_hs_first"), [["dmy", t("qy_hs_dmy")], ["mdy", t("qy_hs_mdy")]]) : ""}${this.btn("history", t("qy_file_do"), "main")}${this.oldOut.length ? `<ul class="qv-list">${this.oldOut.slice(0, 20).map((o) => `<li class="qv-row"><span class="qv-lvl low">${qvEsc(t("qy_row", { n: o.at }))}</span><span>${qvEsc(o.why === "no_room" ? t("qy_why_plan_limit") : t(`qy_r_${o.why}`))}</span></li>`).join("")}</ul>` : ""}`, t("qy_hs_sub"));
+        return this.card(t("qy_hs"), `${l.length ? `<ul class="qv-list">${l.map((h, i) => { const A = qyHistAll(h), a = this.c.day(A.first), b = this.c.day(A.last); return `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(h.tool ? qvApart(h.tool) : t("qy_own_google"))}: ${qvEsc(name(h.kind))}</b><span>${qvEsc(t("qy_hs_row", { a: this.c.num(A.rows), b: a, c: b }))}</span></span>${!h.tool ? "" : this.btn(`historyout:${i}`, t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${h.tool}, ${name(h.kind)}`)}"`)}</li>`; }).join("")}</ul>` : ""}${this.input("hstool", t("qy_hs_tool"), "Rank Book")}${this.choose("hskind", t("qy_hs_kind"), [["place", t("qy_places")], ["searches", t("qy_searches")]])}${this.input("hsday", t("qy_hs_day"), this.w.today, true)}${this.landBox("hsland")}${this.f["hsland"] ? this.input("hscity", t("qy_city"), QV_CITY) : ""}<p class="qv-sub">${qvEsc(t("qy_hs_bing"))}</p><div class="qv-pick"><input type="file" id="qin-hsfile" data-qfile="history" aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-hsfile">${qvEsc(t("qy_file_pick"))}</label></div>${this.area("hsrows", t("qy_file_rows"), "bread kigali; 2025-03-31; 12")}${this.f["hsorder"] ? this.choose("hsorder", t("qy_hs_first"), [["dmy", t("qy_hs_dmy")], ["mdy", t("qy_hs_mdy")]]) : ""}${this.btn("history", t("qy_file_do"), "main")}${this.oldOut.length ? `<ul class="qv-list">${this.oldOut.slice(0, 20).map((o) => `<li class="qv-row"><span class="qv-lvl low">${qvEsc(t("qy_row", { n: o.at }))}</span><span>${qvEsc(o.why === "no_room" ? t("qy_why_plan_limit") : t(`qy_r_${o.why}`))}</span></li>`).join("")}</ul>` : ""}`, t("qy_hs_sub"));
     }
     /** The chosen word's old figures: one line for each tool, never mixed. */
     historyRows() {
@@ -10048,7 +10103,7 @@ ${this.factsPageCard()}${this.listingCard()}${this.card(t("qy_fc"), `<ul class="
     /** Everything known about one rival: how popular it is, the pages read, what it changed, its words beside the own ones, places a person looked up, and who links to it and not here. Nothing new is read for it. */
     rivalAll() {
         const t = this.c.t, w = this.w, r = this.f["onerival"] ?? "", x = w.rivals.find((y) => y.rival === r), n = (v) => this.c.num(v), line = (name, text = "") => ({ name, text }), near = (a) => qvApart(a.replace(/^https?:\/\//, ""));
-        const mine = new Set([...w.words.map((y) => qyNorm(y.word)), ...w.live.followed(w.site)]), W = [...(w.live.rivalWords(w.site).get(r) ?? [])].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), words = (l) => l.slice(0, 20).map(([a, v]) => line(qvApart(a), n(v)));
+        const mine = new Set([...w.words.map((y) => qyNorm(y.word)), ...w.live.followed(w.site)]), W = [...(w.live.rivalWords(w.site).get(r) ?? [])].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), words = (l) => l.slice(0, 20).map(([a, v, p]) => line(qvApart(a), p ? `${n(v)} · ${t("qy_hp_place")}: ${n(p)}` : n(v)));
         const L = w.live.links(w.site), own = L.get(""), theirs = [...L].find(([k]) => k && qySameRival(k, r))?.[1], here = new Set([...(own?.links ?? []).map((y) => qySite(y.from)), ...(w.open?.sites ?? []).map((y) => y.site)]), to = new Map();
         if (own)
             for (const y of theirs?.links ?? []) {
@@ -10061,6 +10116,7 @@ ${this.factsPageCard()}${this.listingCard()}${this.card(t("qy_fc"), `<ul class="
         return [{ name: "", rows: [...(x?.band ? [line(this.bandText(x.band.band), move ? t(`qy_mk_${move}`) : "")] : []), x ? line(x.visits ? t("qy_rv_visits", { a: x.visits.low, b: x.visits.high }) : `${t("qy_goal_visits")}: ${t("qy_no_data")}`) : line(t("qy_site_new")), ...(sites === undefined || sites === null ? [] : [line(t("qy_ow"), `${n(sites)} · ${this.c.day(w.open.day)}`)]), ...(said ? [line(t("qy_ai_rivals"), n(said.n))] : [])] },
             { name: t("qy_rv_changed"), rows: [...(x?.changes ?? [])].sort((a, b) => (a.day < b.day ? 1 : -1)).slice(0, 10).map((y) => line(`${t(`qy_rc_${y.what}`)}: ${near(y.address)}`, `${this.c.day(y.day)}${y.what === "title_changed" ? ` · ${qvApart(`${y.was} → ${y.now}`)}` : ""}`)) },
             { name: t("qy_ro_pages"), rows: (x?.pages ?? []).filter((y) => y.read).slice(0, 20).map((y) => line(near(y.address), [y.title ? qvApart(y.title) : "", ...(y.words === undefined ? [] : [`${t("qy_pr_words")}: ${n(y.words)}`]), this.c.day(y.read)].filter(Boolean).join(" · "))) },
+            { name: t("qy_bp"), rows: qyBestPages(W).slice(0, 20).map((y) => line(qvApart(y.page), `${t("qy_bp_row", { a: y.words, b: y.searches })} ${qvApart(y.best)}`)) }, { name: t("qy_bp_links"), rows: qyLinkedPages(theirs?.links ?? []).slice(0, 10).map((y) => line(near(y.page), n(y.sites))) },
             { name: t("qy_tm"), rows: this.topicRows(r) }, { name: t("qy_gp"), rows: words(W.filter(([a]) => !mine.has(qyNorm(a)))) }, { name: t("qy_ro_both"), rows: words(W.filter(([a]) => mine.has(qyNorm(a)))) },
             { name: t("qy_hp"), rows: P.filter((y) => y.who === r).slice(0, 10).map((y) => { const m = P.find((z) => !z.who && z.word === y.word); return line(y.word, `${qvApart(r)}: ${at(y)}${m ? ` · ${t("qy_lk_mine")}: ${at(m)}` : ""}`); }) },
             { name: t("qy_gap"), rows: [...G.slice(0, 20).map(([a, v]) => line(qvApart(a), n(v))), ...web.slice(0, 20).map((y) => line(qvApart(y.site), t("qy_ow")))] }].filter((y) => y.rows.length);
@@ -10095,6 +10151,25 @@ ${this.card(t("qy_rv_club"), `${["owner", "manager"].includes(q.role(this.who) ?
         const fresh = cloud ? [...waits].filter(([w, on]) => on && !N.words.some((x) => x.word === w)) : [];
         return this.card(t("qy_nb"), `${N.words.map(word).join("")}${this.listOf(fresh.map(([name]) => ({ name, text: t("qy_moment") })))}${may ? `${this.input("nearword", t("qy_nb_word"), t("qy_nb_hint"))}${this.btn("near", t("qy_nb_do"), "main")}` : ""}`, t("qy_nb_sub", { n: QUERY_REG.grid.points }));
     }
+    /** Who gets the visits of a word, from places somebody looked up. */
+    shareRowsOf(word) {
+        const w = this.w, newest = new Map();
+        for (const x of w.live.handPlaces(w.site))
+            if (x.word === qyNorm(word) && (newest.get(x.who)?.day ?? "") <= x.day)
+                newest.set(x.who, x);
+        const x = w.words.find((y) => qyNorm(y.word) === qyNorm(word));
+        if (!newest.has("") && x?.now)
+            newest.set("", { place: Math.max(1, Math.round(x.now / 10)), day: w.today });
+        const j = x ? qyJoin(this.figsOf(x)) : { state: "no_data" };
+        return newest.size < 2 ? [] : qyWordShares([...newest].map(([who, y]) => ({ who, place: y.place })), j.state === "no_data" ? null : j, w.words.map((y) => ({ place_x10: y.now, click_bp: y.click_bp })), QUERY_REG.steps.to);
+    }
+    shareText(x) { const t = this.c.t; return [`${t("qy_hp_place")}: ${this.c.num(x.place)}`, `${t("qy_goal_visits")}: ${this.between(x.low, x.high)}`, ...(x.share_bp === null ? [] : [this.pct(x.share_bp)])].join(" · "); }
+    wordSharesCard() {
+        const t = this.c.t, words = [...new Set(this.w.live.handPlaces(this.w.site).filter((x) => x.who).map((x) => x.word))].sort(), word = words.includes(this.f["svword"]) ? this.f["svword"] : words[0] ?? "";
+        if (!word)
+            return this.card(t("qy_vw"), `<p>${qvEsc(t("qy_vw_need"))}</p>`, t("qy_vw_sub"));
+        return this.card(t("qy_vw"), `${this.choose("svword", t("qy_h_word"), words.map((x) => [x, x]))}${this.listOf(this.shareRowsOf(word).map((x) => ({ name: x.who ? qvApart(x.who) : t("qy_lk_mine"), text: this.shareText(x) })))}`, t("qy_vw_sub"));
+    }
     winCards() {
         const t = this.c.t, w = this.w, l = this.winRows(), P = w.live.handPlaces(w.site), names = w.live.rivals(w.site), words = w.words.slice(0, 200).map((x) => [x.word, x.word]);
         return `${this.card(t("qy_ww"), `${this.choose("wwword", t("qy_h_word"), words)}${l.length ? `<ol class="qv-list">${l.slice(0, 10).map((x, i) => `<li class="qv-row"><span class="qv-main"><b>${this.c.num(i + 1)}. ${qvEsc(qvApart(x.name))}</b>${x.text ? `<span>${qvEsc(x.text)}</span>` : ""}</span></li>`).join("")}</ol>` : `<p>${qvEsc(t("qy_ww_none"))}</p>`}`, t("qy_ww_sub"))}
@@ -10120,6 +10195,13 @@ ${this.card(t("qy_hp"), `${P.length ? `<ul class="qv-list">${P.slice(0, 20).map(
         return `${this.pageIdeasCard()}${this.card(t("qy_id"), `${this.input("idseed", t("qy_id_label"), "bread")}${this.choose("idhow", t("qy_im"), [["", t("qy_im_exact")], ["all", t("qy_im_all")], ["near", t("qy_im_near")]])}${this.btn("ideas", t("qy_id_do"), "main")}${this.f["idseed"] && this.ideas ? (ideas.length ? `<ul class="qv-list">${ideas.map((x) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(x.word)}</b><span>${qvEsc(t("qy_id_on", { n: x.sites }))}</span></span>${q.followed(w.site).includes(x.word) ? "" : this.btn(`take:${x.word}`, t("qy_id_follow"), "soft", ` aria-label="${qvEsc(`${t("qy_id_follow")}: ${x.word}`)}"`)}</li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_id_none"))}</p>`) : ""}`, t("qy_id_sub"))}
 ${this.card(t("qy_gp"), gap.length ? `<ul class="qv-list">${gap.slice(0, 50).map((x) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(x.word)}</b><span>${qvEsc(x.rivals.map(qvApart).join(", "))} · ${this.c.num(x.value)}</span></span>${this.btn(`take:${x.word}`, t("qy_id_follow"), "soft", ` aria-label="${qvEsc(`${t("qy_id_follow")}: ${x.word}`)}"`)}</li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_nothing"))}</p>`, t("qy_gp_sub"))}`;
     }
+    /** Every name on the list, the own ones and any other brand, in the answers of each assistant. */
+    brandRows() {
+        const t = this.c.t, E = this.w.ai.result.each ?? [], ns = this.w.live.names(this.w.site).filter((x) => !x.mine).map((x) => x.name), row = (a, n, all) => ({ name: qvApart(a), text: t("qy_ab_row", { a: n, b: all }) });
+        if (!E.length)
+            return [];
+        return [{ name: t("qy_ai_mine"), n: E.reduce((a, x) => a + x.mine, 0), rows: E.map((x) => row(x.assistant, x.mine, x.asked)) }, ...ns.map((n) => { const of = E.map((x) => ({ x, n: x.names.find((y) => y.name === n)?.n ?? 0 })); return { name: qvApart(n), n: of.reduce((a, y) => a + y.n, 0), rows: of.map((y) => row(y.x.assistant, y.n, y.x.asked)) }; }).sort((a, b) => b.n - a.n)].map(({ name, rows }) => ({ name, rows }));
+    }
     /** Accounts, questions and names: what LynkQuery asks AI assistants by itself, and what the answers gave. */
     aiCards() {
         const t = this.c.t, w = this.w, q = w.live, A = w.ai, owner = q.role(this.who) === "owner", R = A.result, free = A.assistants.filter((a) => !A.accounts.some((x) => x.assistant === a.id && x.state === "on")), qs = q.questions(w.site), ns = q.names(w.site), facts = q.facts(w.site);
@@ -10128,7 +10210,7 @@ ${this.card(t("qy_gp"), gap.length ? `<ul class="qv-list">${gap.slice(0, 50).map
         return `${this.card(t("qy_ai"), !A.assistants.length ? `<p>${qvEsc(t("qy_soon"))}</p>` : `${A.accounts.length ? `<ul class="qv-list">${A.accounts.map((x) => li(qvApart(x.name), x.state === "on" ? t("qy_ai_row", { a: x.used, b: x.most }) : t(`qy_ai_${x.state}`), owner ? this.btn(`aiend:${x.assistant}`, t("qy_ai_end"), "soft", ` aria-label="${qvEsc(`${t("qy_ai_end")}: ${x.name}`)}"`) : "")).join("")}</ul>` : ""}${connect}`, t("qy_ai_sub"))}
 ${R.look.length ? this.card(t("qy_ai_look"), `<ul class="qv-list">${R.look.slice(0, 5).map((x) => `<li class="qv-fix"><b>${qvEsc(qvApart(x.assistant))}: ${qvEsc(qvApart(x.question))}</b><p dir="auto">${qvEsc(qvApart(x.text))}</p>${this.input(`look_${x.id}`, `${t("qy_ai_look_q")} ${x.fact}`, this.c.num(3_000))}<div class="qv-acts">${this.btn(`look:${x.id}`, t("qy_keep_it"), "main")}${this.btn(`looknone:${x.id}`, t("qy_ai_look_none"))}</div></li>`).join("")}</ul>`) : ""}
 ${this.toneCard()}
-${R.rivals.length ? this.card(t("qy_ai_rivals"), many(R.rivals)) : ""}${R.cited.length ? this.card(t("qy_ai_cited"), many(R.cited)) : ""}
+${this.brandRows().length ? this.card(t("qy_ab"), this.brandRows().map((x) => `<h3>${qvEsc(x.name)}</h3>${this.listOf(x.rows)}`).join(""), t("qy_ab_sub")) : ""}${R.rivals.length ? this.card(t("qy_ai_rivals"), many(R.rivals)) : ""}${R.cited.length ? this.card(t("qy_ai_cited"), many(R.cited)) : ""}
 ${this.card(t("qy_ai_q"), `<ul class="qv-list">${qs.slice(0, 50).map((x, i) => li(qvApart(x.question), x.fact ?? "", out(`qout:${i}`, x.question))).join("")}</ul>${this.area("aiq", t("qy_ai_q_label"), t("qy_an_q_h"), false)}${facts.length ? this.choose("aifact", t("qy_ai_about"), [["", t("qy_an_none")], ...facts.map((x) => [x.name, x.name])]) : ""}${this.btn("qadd", t("qy_ai_q_add"), "main")}`)}
 ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name, t(x.mine ? "qy_ai_mine" : "qy_ai_rival"), out(`nout:${i}`, x.name))).join("")}</ul>${this.input("ainame", t("qy_ai_name"), "Good Oven")}${this.choose("aimine", t("qy_ai_whose"), [["rival", t("qy_ai_rival")], ["mine", t("qy_ai_mine")]])}${this.btn("nadd", t("qy_keep_it"), "main")}`)}`;
     }
@@ -10255,7 +10337,7 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
 ${this.card(t("qy_follow"), `<p class="qv-sub">${n.length ? qvEsc(n.slice(0, 12).join(", ")) + (n.length > 12 ? " …" : "") : qvEsc(t("qy_no_data"))}</p>${field("follow", t("qy_clean_label"), t("qy_clean_hint"), 4)}${this.btn("follow", t("qy_follow_do"), "main")}${n.length && this.can("unfollow") ? `${this.choose("ufword", t("qy_tn_word"), n.slice(0, 500).map((x) => [x, x]))}${this.btn("unfollow", t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${t("qy_h_word")}`)}"`)}` : ""}`, t("qy_follow_sub"))}
 ${this.limitCard()}
 ${this.historyIn()}
-${this.card(t("qy_file"), `<div class="qv-pick"><input type="file" id="qin-file" data-qfile aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-file">${qvEsc(t("qy_file_pick"))}</label></div>${q.rivals(w.site).length ? this.choose("wordsof", t("qy_gp_of"), [["", t("qy_lk_mine")], ...q.rivals(w.site).map((x) => [x, x])]) : ""}${this.choose("land", t("qy_file_land"), [["", t("qy_fi_world")], ...QUERY_REG.countries.split(" ").map((x) => [x, this.land(x)]).sort((a, b) => a[1].localeCompare(b[1]))]).replace("<select ", `<select data-own-from="country" `)}${field("rows", t("qy_file_rows"), t("qy_file_hint"), 4)}${this.btn("rows", t("qy_file_check"), T ? "soft" : "main")}${T && r ? `<div class="qv-two">${pick("word", t("qy_col_word"))}${pick("count", t("qy_col_count"))}</div>${this.f["wordsof"] ? "" : pick("price", t("qy_col_price"))}<p class="qv-sub">${qvEsc(t("qy_file_got", { a: r.rows, b: r.good.size, c: r.out.length }))}</p>${r.out.length ? `<ul class="qv-list">${r.out.slice(0, 20).map((o) => `<li class="qv-row"><span class="qv-lvl low">${qvEsc(t("qy_row", { n: o.at }))}</span><span>${qvEsc(t(`qy_r_${o.why}`))}</span></li>`).join("")}</ul>` : ""}${r.good.size ? this.btn("bring", t("qy_file_do"), "main") : ""}` : ""}`, t("qy_file_sub"))}
+${this.card(t("qy_file"), `<div class="qv-pick"><input type="file" id="qin-file" data-qfile aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-file">${qvEsc(t("qy_file_pick"))}</label></div>${q.rivals(w.site).length ? this.choose("wordsof", t("qy_gp_of"), [["", t("qy_lk_mine")], ...q.rivals(w.site).map((x) => [x, x])]) : ""}${this.landBox("land")}${field("rows", t("qy_file_rows"), t("qy_file_hint"), 4)}${this.btn("rows", t("qy_file_check"), T ? "soft" : "main")}${T && r ? `<div class="qv-two">${pick("word", t("qy_col_word"))}${pick("count", t("qy_col_count"))}</div>${this.f["wordsof"] ? "" : pick("price", t("qy_col_price"))}<p class="qv-sub">${qvEsc(t("qy_file_got", { a: r.rows, b: r.good.size, c: r.out.length }))}</p>${r.out.length ? `<ul class="qv-list">${r.out.slice(0, 20).map((o) => `<li class="qv-row"><span class="qv-lvl low">${qvEsc(t("qy_row", { n: o.at }))}</span><span>${qvEsc(t(`qy_r_${o.why}`))}</span></li>`).join("")}</ul>` : ""}${r.good.size ? this.btn("bring", t("qy_file_do"), "main") : ""}` : ""}`, t("qy_file_sub"))}
 ${this.card(t("qy_goals"), `${this.goalList(q.role(this.who) !== "viewer")}${q.role(this.who) === "viewer" ? "" : `${this.choose("goal", t("qy_goal"), [["visits", t("qy_goal_visits")], ...QUERY_REG.shared_links.acts.map((x) => [`done:${x}`, t(`qy_ac_${x}`)]), ...q.bunches(w.site).map((x) => [`group:${x.name}`, `${t("qy_goal_visits")}: ${x.name}`]), ...n.slice(0, 200).map((x) => [`place:${x}`, `${t("qy_goal_place")}: ${x}`])])}<div class="qv-two">${text("target", t("qy_goal_to"), this.c.num(500), "numeric")}${this.choose("until", t("qy_goal_by"), this.until().map((d) => [d, this.c.day(d)]))}</div>${this.btn("goal", t("qy_goal_add"), "main")}`}`, t("qy_goals_sub"))}
 ${this.card(t("qy_people"), `<ul class="qv-list">${q.team.map((p) => `<li class="qv-row"><b>${qvEsc(p.who)}</b><span>${qvEsc(t(`qy_role_${p.role}`))}</span></li>`).join("")}</ul>`, t("qy_people_sub"))}
 ${this.card(t("qy_clients"), `${clients.length ? `<ul class="qv-list">${clients.map((c) => this.clientRow(c, may)).join("")}</ul>` : ""}${may ? `${text("client", t("qy_client"), QV_CLIENT)}${this.btn("client", t("qy_client_add"), "main")}` : ""}`, t("qy_clients_sub"))}

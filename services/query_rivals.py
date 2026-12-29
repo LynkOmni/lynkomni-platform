@@ -4,7 +4,7 @@ changed on pages a person asked to watch, and places a person checked by hand.
 Popularity comes from a free public list of the most visited websites, as wide steps (among the 10,000 most visited). A range of visits
 comes only from businesses that joined Fair Compare, needs enough of them, and is widened to round numbers, so nobody's own figure can
 be read out of it. Rivals' pages are read by the same crawler, by their own robots files, and only their title, headings and length are kept."""
-import json
+import re, json
 
 from services import query as Q
 from services.query_keep import Refused, _day, _today, _whole, norm
@@ -30,7 +30,7 @@ class QueryRivals:
         create table if not exists qy_moved(id integer primary key, owner text, address text, day text, what text, was text, now text);
         create table if not exists qy_club(owner text, site text, since text, primary key(owner, site));
         create table if not exists qy_hand(owner text, site text, word text, who text, place integer, day text, primary key(owner, site, word, who, day));
-        create table if not exists qy_rivalword(owner text, site text, rival text, word text, value integer, primary key(owner, site, rival, word));
+        create table if not exists qy_rivalword(owner text, site text, rival text, word text, value integer, place integer, page text, primary key(owner, site, rival, word));
         create table if not exists qy_engine(id text primary key, name text, begin text, until text);
         create table if not exists qy_band(host text, month text, band integer, primary key(host, month));""")
         cloud.rivals = s
@@ -75,9 +75,9 @@ class QueryRivals:
 
     def _rival_words(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"]); s._have(owner, site, d["rival"]); rows = d["rows"]
-        if not isinstance(rows, list) or not 0 < len(rows) <= R["words"] or any(not norm(w) or not _whole(n) for w, n in rows): raise Refused("not_complete")
+        if not isinstance(rows, list) or not 0 < len(rows) <= R["words"] or any(not isinstance(r, list) or not 2 <= len(r) <= 4 or not norm(r[0]) or not _whole(r[1]) or (len(r) > 2 and r[2] is not None and not _whole(r[2], 1, 1000)) or (len(r) > 3 and not re.fullmatch(r"/[^\s@]{0,300}", str(r[3]))) for r in rows): raise Refused("not_complete")
         s.db.execute("delete from qy_rivalword where owner=? and site=? and rival=?", (owner, site, d["rival"]))
-        s.db.executemany("insert or replace into qy_rivalword values(?,?,?,?,?)", [(owner, site, d["rival"], norm(w), n) for w, n in rows])
+        s.db.executemany("insert or replace into qy_rivalword values(?,?,?,?,?,?,?)", [(owner, site, d["rival"], norm(r[0]), r[1], *(*r[2:], None, None)[:2]) for r in rows])
         return site
 
     # ---- by itself
@@ -148,7 +148,7 @@ class QueryRivals:
             pages = [{"address": a, "read": d, **json.loads(p)} if p else {"address": a, "read": None} for a, d, p in s.db.execute("select w.address, x.day, x.page from qy_watch w left join qy_seen x on x.owner=w.owner and x.address=w.address where w.owner=? and w.site=? and w.rival=? order by w.address", (owner, site, h))]
             moved = [dict(zip(("address", "day", "what", "was", "now"), r)) for r in s.db.execute("select m.address, m.day, m.what, m.was, m.now from qy_moved m join qy_watch w on w.owner=m.owner and w.address=m.address where m.owner=? and w.site=? and w.rival=? and m.what<>'new' order by m.day desc, m.id desc limit 20", (owner, site, h))]
             out.append({"rival": h, "band": s.band(h), "visits": s.visits(h, now), "pages": pages, "changes": moved})
-        return {"rivals": out, "mine": s.band(site), "club": bool(s.db.execute("select 1 from qy_club where owner=? and site=?", (owner, site)).fetchone()), "places": [dict(zip(("word", "who", "place", "day"), r)) for r in s.db.execute("select word, who, place, day from qy_hand where owner=? and site=? order by day desc, word, place limit 500", (owner, site))], "words": [dict(zip(("rival", "word", "value"), r)) for r in s.db.execute("select rival, word, value from qy_rivalword where owner=? and site=? order by value desc, word", (owner, site))]}
+        return {"rivals": out, "mine": s.band(site), "club": bool(s.db.execute("select 1 from qy_club where owner=? and site=?", (owner, site)).fetchone()), "places": [dict(zip(("word", "who", "place", "day"), r)) for r in s.db.execute("select word, who, place, day from qy_hand where owner=? and site=? order by day desc, word, place limit 500", (owner, site))], "words": [{k: v for k, v in zip(("rival", "word", "value", "place", "page"), r) if v is not None} for r in s.db.execute("select rival, word, value, place, page from qy_rivalword where owner=? and site=? order by value desc, word", (owner, site))]}
 
     def forget(s, owner):
         for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

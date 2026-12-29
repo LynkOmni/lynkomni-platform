@@ -42,6 +42,7 @@ class Ask(unittest.TestCase):
         self.go("name", name="Ama's Bread", mine=True); self.go("name", name="Good Oven", mine=False); self.go("question", question="A", fact=None); self.go("question", question="B", fact=None); self.on()
         self.s.say = {"A": "Try AMA'S BREAD or Good Oven.", "B": "Good Ovens are hot."}; self.a.step("m", T); self.assertIsNone(self.a.result("m", S, T)["assistants"][0]["low_bp"]); self.s.say["B"] = f"See {S} today"; self.a.step("m", T + 7 * Q.DAY); self.s.say = {}; self.a.step("m", T + 14 * Q.DAY); r = self.a.result("m", S, T + 14 * Q.DAY)
         self.assertEqual((r["asked"], r["assistants"], r["rivals"], r["cited"]), (6, [{"assistant": "Sample assistant A", "asked": 6, "low_bp": 0, "high_bp": 10_000}], [{"name": "Good Oven", "n": 2}], [{"name": "city-news.example", "n": 6}]))
+        self.assertEqual(r["each"], [{"assistant": "Sample assistant A", "asked": 6, "mine": r["each"][0]["mine"], "names": [{"name": "Good Oven", "n": 2}]}]); self.assertLessEqual(r["each"][0]["mine"], 6)
 
     def test_what_an_answer_says_about_a_fact(self):
         self.assertEqual([A.states(t, v) for t, v in (("It costs 3 500 francs.", "3,500"), ("It costs 3,000 francs.", "3,500"), ("From 3,000 to 4,000.", "3,500"), ("I do not know.", "3,500"), ("Open 08:00–18:00 at 12 Hill Road.", "07:00 – 19:00"), ("Owned by Bo.", "Ama"), ("Owned by Ama.", "Ama"), ("It costs 13,500.", "3,500"))], [("right", "3,500"), ("other", "3,000"), ("unsure", None), ("unsure", None), ("other", "08:00–18:00"), ("unsure", None), ("right", "Ama"), ("other", "13,500")])

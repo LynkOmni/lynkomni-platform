@@ -74,6 +74,9 @@ class Rivals(unittest.TestCase):
     def test_hand_places_and_a_rivals_words(self):
         self.go("rival", address="https://oven.example"); self.assertEqual([self.go("hand", word="Bread", who=w, place=p, day=d) for w, p, d in (("oven.example", 2, "2026-12-20"), ("", 5, "2026-12-20"), ("x.example", 1, "2026-12-20"), ("", 0, "2026-12-20"), ("", 1, "2027-01-20"))], ["accepted", "accepted", "not_found", "fields", "fields"])
         self.assertEqual(self.go("rival_words", rival="oven.example", rows=[["Rye Bread", 900], ["cake", 100]]), "accepted"); r = self.r.report("m", S, T); self.assertEqual([(p["who"], p["place"]) for p in r["places"]], [("oven.example", 2), ("", 5)]); self.assertEqual([w["word"] for w in r["words"]], ["rye bread", "cake"])
+        self.assertEqual(self.go("rival_words", rival="oven.example", rows=[["Rye Bread", 900, 3, "/rye"], ["cake", 100, 7], ["tart", 40]]), "accepted"); w = {x["word"]: x for x in self.r.report("m", S, T)["words"]}
+        self.assertEqual((w["rye bread"]["place"], w["rye bread"]["page"], w["cake"]["place"], "page" in w["cake"], "place" in w["tart"]), (3, "/rye", 7, False, False))
+        for bad in (["a", 1, 0], ["a", 1, 2, "https://other.example/x"], ["a", 1, 2, "/x", 5], ["a", 1, 2, "/a b"], ["a", 1, "2"], ["a", 1, 2, 9]): self.assertNotEqual(self.go("rival_words", rival="oven.example", rows=[bad]), "accepted", bad)
         self.assertEqual(self.go("club", "staff", on=True), "not_allowed"); self.go("club", on=True); self.assertTrue(self.r.report("m", S, T)["club"]); self.q.forget("m"); self.assertFalse([t for t in R.QueryRivals.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
 
 

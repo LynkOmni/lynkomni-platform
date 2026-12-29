@@ -68,3 +68,16 @@ export function qySiftPages(rows: QySiftPage[], a: QyPageAsk): QySiftPage[] {
 export function qyCheckDiff(before: Record<string, number>, now: Record<string, number>): { id: string; before: number; now: number }[] {
   return [...new Set([...Object.keys(before), ...Object.keys(now)])].map((id) => ({ id, before: before[id] ?? 0, now: now[id] ?? 0 })).filter((x) => x.before !== x.now).sort((a, b) => Math.abs(b.now - b.before) - Math.abs(a.now - a.before) || a.id.localeCompare(b.id));
 }
+/** What a word's visits come to for each website whose place is known: its searches at the lowest and highest share of clicks that the business's own words
+ *  really get on such places. Nothing for a stretch of places on which fewer than two own words stand. */
+export function qyWordShares(places: readonly { who: string; place: number }[], searches: { low: number; high: number } | null, own: readonly { place_x10: number; click_bp: number }[], steps: readonly number[]): { who: string; place: number; low: number | null; high: number | null; share_bp: number | null }[] {
+  const clicked = own.filter((x) => x.click_bp > 0 && x.place_x10 >= 10), of = (p: number): number[] => { const same = clicked.filter((x) => Math.round(x.place_x10 / 10) === p).map((x) => x.click_bp); if (same.length > 1) return same; const i = steps.findIndex((s) => p <= s); return i < 0 ? [] : clicked.filter((x) => x.place_x10 <= steps[i]! * 10 && x.place_x10 > (steps[i - 1] ?? 0) * 10).map((x) => x.click_bp); };
+  const l = [...places].sort((a, b) => a.place - b.place || (a.who < b.who ? -1 : 1)).map((x) => { const r = of(x.place), ok = r.length > 1 && searches !== null; return { ...x, low: ok ? Math.floor((searches.low * Math.min(...r)) / 10_000) : null, high: ok ? Math.ceil((searches.high * Math.max(...r)) / 10_000) : null }; }), all = l.reduce((a, x) => a + (x.low === null ? 0 : x.low + x.high!), 0);
+  // no share where two different places could not be told apart: an even split would say something nobody knows
+  const blur = l.some((x, i) => i > 0 && x.place !== l[i - 1]!.place && x.low === l[i - 1]!.low && x.high === l[i - 1]!.high);
+  return l.map((x) => ({ ...x, share_bp: x.low === null || !all || blur || l.some((y) => y.low === null) ? null : Math.round(((x.low + x.high!) * 10_000) / all) }));
+}
+/** The pages of a rival that a brought-in list names, the ones with most searches first. */
+export function qyBestPages(words: readonly (readonly [string, number, (number | null)?, string?])[]): { page: string; words: number; searches: number; best: string }[] {
+  const by = new Map<string, [string, number][]>(); for (const [w, n, , p] of words) if (p) (by.get(p) ?? by.set(p, []).get(p)!).push([w, n]); return [...by].map(([page, l]) => ({ page, words: l.length, searches: l.reduce((a, x) => a + x[1], 0), best: l.reduce((a, x) => (x[1] > a[1] ? x : a))[0] })).sort((a, b) => b.searches - a.searches || b.words - a.words || (a.page < b.page ? -1 : 1));
+}
