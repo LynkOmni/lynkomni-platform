@@ -188,6 +188,14 @@
      "built": true,
      "build_in": "14",
      "where": "ts/src/tillclub.ts, ts/src/tillorders.ts, ts/src/tablepart.ts and ts/src/roomplan.ts through ts/src/tillpart.ts on the counter till, the terminal and the phone; rules in ts/src/tilllive.ts and ts/src/tilltables.ts; ts/test/tillcart.test.ts"
+    },
+    {
+     "id": "till_extras",
+     "leader": "Another price with a reason, cancelling a sale that is done, empties taken back, who sold it, cash in another currency, a gift receipt, an invoice for a company, a time and a car for collection, dishes ordered from the table, shared dishes, bills under a name and service on the bill",
+     "lynkomni": "Lowered prices count from the shop's own price of the day, so limits cannot be passed in steps; rates only from the one known table",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tillshop.ts, ts/src/tillorders.ts and ts/src/tablepart.ts through ts/src/tillpart.ts on the counter till, the terminal and the phone; rules in ts/src/tilllive.ts and ts/src/tilltables.ts; ts/test/tillcart.test.ts"
     }
    ],
    "tasks_target": 20,
