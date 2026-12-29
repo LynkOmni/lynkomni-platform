@@ -65,6 +65,7 @@ export const ohSeen = (f: OhFile): boolean => f.state === "safe" || f.state === 
 export interface OhPartner { id: string; name: string; /** The company they come from. */ firm: string }
 export interface OhOutside { ask: string; number: string; kind: string; lang: string; text: string; words: { from: "customer" | "business"; text: string }[] }
 export interface OhTicket {
+  /** It came by email and is answered by email; sure: the sender was proven (services/own_help_mail.py). */ mail?: { sure: boolean };
   id: string; ref: string; customer: string; name: string; way: OhWay; brand: string; lang: string; text: string; kind: string; team: string; urgent: boolean; step: OhStep; helper: string | null; kept: boolean; passed: number;
   messages: OhMessage[]; asked: number; answered: number | null; /** The time told to the customer; it only ever moves earlier. */ promise: number; solved: number | null; paused: number | null; pausedFor: number; stars: number | null; said: string;
   /** Its step-by-step help: what the customer did, and why it ended ("" while it goes on). */ guide?: { id: string; name: string; did: string[]; of: number; last: number; why: string; at: string };

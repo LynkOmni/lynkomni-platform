@@ -27,6 +27,8 @@ class OwnHelpDesks:
     def __init__(s, p, code_words=()):
         s.p, s.db, s.words, s.signed, s.desks, s.last, s.about, s.told = p, p.c.store.db, tuple(code_words), (), {}, {}, {}, {}
         s.clock = time.time
+        from services.own_help_mail import OwnHelpMail
+        s.mail = OwnHelpMail(s)
         s.db.execute("create table if not exists own_help(business text primary key, ref text)"); s.db.execute("create table if not exists own_help_trial(business text primary key, until real)")
         s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_in(business text, person text, until real, primary key(business, person))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
 
@@ -204,6 +206,7 @@ class OwnHelpDesks:
     # ---- telling the customer, in the business's own name (message kinds own_help_received, own_help_answered, own_help_solved)
     def _tell(s, business, t, what, now, once=None):
         """Once for each step, by the person's own ways; an answer only until they write again, so ten lines from a helper are one message. Never with a word of the ticket."""
+        if t["customer"].startswith("mail-"): return s.mail.post(business, now)                                                  # someone who wrote by email is answered by email (services/own_help_mail.py)
         if t["way"] == "api" or not t["customer"] or ":" in t["customer"]: return None                        # an app tells its own customers; a forgotten person hears nothing
         kind, n = f"own_help_{what}", sum(m["from"] == "customer" for m in t["messages"]); s.about[(t["customer"], kind)] = (business, t["id"])
         return s.p.notifier.notify(kind, t["customer"], f"{kind}:{t['ref']}:{n if once is None else once}", time.time() if now is None else now, record=t["ref"], lang=t["lang"], country=t.get("country"), business=business)
@@ -215,7 +218,12 @@ class OwnHelpDesks:
         if not t or t["customer"] != person: return {}
         look, L = s.p.own_look.letter(at[0], t["brand"]), s.p.own_look.of(at[0]); words = L.now[t["brand"]]["more"]["words"] if look else {}
         says = OL.say(words.get({"own_help_received": "waiting", "own_help_solved": "solved"}.get(kind)), lang); link = s.p.own_look._ours(at[0], t["brand"]) if look else None
-        return {"record": t["ref"], "lines": [says] if says else [], **({"business": look["name"], "look": look} if look else {}), **({"link": link} if link else {})}
+        return {"record": t["ref"], "reply_to": s.p.message_desk.reply_address(at[0], t["ref"], s.clock()), "lines": [says] if says else [], **({"business": look["name"], "look": look} if look else {}), **({"link": link} if link else {})}
+
+    def by_mail(s, ref, business, text, event):
+        """An answer to a ticket's reply address: a help desk's ticket takes it; a case of LynkOmni's own support goes where it went before."""
+        if s.of_ticket(ref): return s.mail.reply(ref, business, text, event)
+        D = s.p.message_desk; D.land("case", ref, business, text) if D.land else D.threads.setdefault((business, ref), []).append({"from": "email", "at": s.clock(), "text": text}); return True
 
     # ---- files on a ticket, sent and checked by the one attachment engine (services/attachments.py); the conversation is the ticket's number
     def of_ticket(s, ref):
@@ -228,6 +236,7 @@ class OwnHelpDesks:
         """The customer or the ticket's helper sends a file: it joins the ticket at once and is seen by the other side after its check."""
         d, at = s._desk(business), minute(time.time() if now is None else now); t = d.find(ticket)
         if not t: return no("not_found")
+        if t.get("mail") and who != t["customer"]: return no("email")                                             # an email carries words; a file of the business would never arrive
         r = d.attach(who, ticket, {"id": file, "name": str(name), "size": size}, at)
         if not r["ok"]: return r
         s._keep(business, "file_sent", t["ref"], now); return {**r, **s.p.attachments.start(t["ref"], {"id": who, "side": "person" if t["customer"] == who else "staff"}, file, name, size, sha256)}
@@ -340,6 +349,7 @@ class OwnHelpDesks:
             times = [y for y in d.times if y["what"] == "customer" and y["who"] == customer]
             for y in times: d.times.remove(y)
             if had or times: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
+            s.mail.tidy(business)
         return n
 
     # ---- every minute
@@ -354,6 +364,8 @@ class OwnHelpDesks:
         for id_ in late:
             t = d.find(id_); to = [t["helper"]] if t["helper"] else []
             s.p.c.store.append(business, "server", "AlertSent", {"kind": "own_help_late", "ref": t["ref"], "detail": {"to": to + [p["id"] for p in d.people if d.may(p["id"], "review") and p["id"] not in to and p["id"] not in t.get("notFor", ())]}, "by_automation": "own-help-late"})
+        s.mail.post(business, now)
+        if cleared: s.mail.tidy(business)
         if gone or given or closed or late or cleared: s._keep(business, "minute", "", now, bool(closed or cleared))
         return [s._number(d, x) for x in late]
     def send_reports(s, business, now):

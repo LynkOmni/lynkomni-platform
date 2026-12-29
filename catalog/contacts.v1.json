@@ -274,6 +274,13 @@
    "reply": "none; the owner is told in the app"
   },
   {
+   "id": "email_in_help",
+   "address": "{username}+help@in.lynkomni.com",
+   "shown_on": "a business's own help desk (Set up, Email); its own support address is forwarded here, and each other brand has +help-(brand)",
+   "lands_in": "a ticket of the business's own help desk, or the ticket it answers",
+   "reply": "the business's answer, by email in its own look"
+  },
+  {
    "id": "email_in_cvs",
    "address": "{username}+cvs@in.lynkomni.com",
    "shown_on": "LynkJobs (built in 8B)",

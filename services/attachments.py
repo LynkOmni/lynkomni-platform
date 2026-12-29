@@ -454,12 +454,19 @@ class Attachments:
             fresh = aid not in s.files
             got = s.start(conv, who, aid, name, len(data), _sha(data), _link=True)
             if fresh and got["state"] == "uploading":
-                size = A.REG["upload"]["piece_kb"] * A.KB
-                for n in range(A.pieces(len(data))): got = s.piece(aid, who, n, data[n * size:(n + 1) * size])
-                if got["state"] == "asking":                                 # nobody is there to answer: a person decides
-                    f = s._file(aid); f.update(state="held", why="card_number"); s._state(aid, f); got = s.where(aid)
+                got = s._put_all(aid, who, data)
             out.append({"id": aid, "state": got["state"], "why": got["why"]})
         return out
+
+    def _put_all(s, aid, who, data):
+        size = A.REG["upload"]["piece_kb"] * A.KB; got = None
+        for n in range(A.pieces(len(data))): got = s.piece(aid, who, n, data[n * size:(n + 1) * size])
+        if got["state"] == "asking":                                         # nobody is there to answer: a person decides
+            f = s._file(aid); f.update(state="held", why="card_number"); s._state(aid, f); got = s.where(aid)
+        return got
+    def put_all(s, aid, who, data):
+        """A whole file that is here already, such as one that came by email. Returns its state after the check."""
+        return s._put_all(aid, who, data)["state"]
 
     # ---- what a person adds for LynkSupport ------------------------------------------------------------------------------------------
     def add_context(s, conv, who, kind, facts, consent=False):

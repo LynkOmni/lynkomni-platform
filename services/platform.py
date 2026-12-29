@@ -189,6 +189,7 @@ class Platform(_Base):
         from services.own_help import OwnHelpDesks, register as register_own_help
         s.own_help = OwnHelpDesks(s)                          # LynkSupport as a business's own help desk (SUPPORT; core/own_help.py)
         register_own_help(s.flow, s)
+        s.message_desk.places["LOCASE"] = ("case", s.own_help.by_mail)   # an answer by email to a ticket of a business's own help desk joins it (SUPPORT)
         register_support(s.flow, s)
         from services.own_look import OwnLooks, register as register_own_look
         s.own_look = OwnLooks(s)                              # Your look: the page of a business's own help desk (core/own_look.py)

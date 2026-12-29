@@ -57,7 +57,7 @@ class OwnLookTest(unittest.TestCase):
         r = self.k.ask_mail("kivu", "ama", "main", "Help@Kivu.example", MON); self.assertEqual((r["ok"], r["on"], len(r["records"])), (True, False, 3)); self.assertFalse(self.k.check_mail("kivu", "ama", now=MON))
         self.h.ask("kivu", "jean", "Jean", "Hello", "en", now=MON); last = lambda: str(door.sent[-1][1]["From"]); self.assertIn("via LynkOmni", last())
         door.found["kivu.example"] = {"spf": True, "dkim_bits": 2048, "dmarc": "reject"}; self.assertTrue(self.k.check_mail("kivu", "ama", now=MON))
-        desk.send("jean", "own_help_received", "en"); self.assertIn("<help@kivu.example>", last()); self.assertNotIn("via", last()); self.assertEqual(door.sent[-1][1]["Reply-To"], "help@kivu.example")
+        desk.send("jean", "own_help_received", "en"); self.assertIn("<help@kivu.example>", last()); self.assertNotIn("via", last()); self.assertTrue(door.sent[-1][1]["Reply-To"].startswith("reply+"))   # a reply joins the ticket whether or not the business forwards its own address (services/own_help_mail.py)
         door.found["kivu.example"]["spf"] = False; desk.send("jean", "own_help_received", "en"); self.assertIn("via LynkOmni", last())                      # a record is gone: the email still goes
         door.found["kivu.example"]["spf"] = True; self.plan("plus"); desk.send("jean", "own_help_received", "en"); self.assertIn("via LynkOmni", last())
     def test_another_person_reads_new_words_before_customers_do(self):

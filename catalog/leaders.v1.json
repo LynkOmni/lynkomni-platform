@@ -8196,15 +8196,15 @@
      "id": "case_plan",
      "leader": "A plan to solve the case, updated during the conversation (Salesforce)",
      "lynkomni": "Each ticket has a short plan the person sees too, in plain words",
-     "built": false,
-     "build_in": "12"
+     "built": true,
+     "where": "ts/src/supportlive.ts planStep, planDone; ts/src/ticketboard.ts; ts/src/supportview.ts"
     },
     {
      "id": "assistant_tests",
      "leader": "Practice conversations test the assistant before a change (Intercom)",
-     "lynkomni": "Sample conversations in every language, in writing and by voice, before every change of LynkAssist's support answers",
-     "built": false,
-     "build_in": "12"
+     "lynkomni": "Sample conversations in every language, before every change of LynkAssist's support answers",
+     "built": true,
+     "where": "ts/src/supportcare.ts (LynkAssist's practice); ts/src/supportteam.ts"
     }
    ],
    "tasks_target": 48,

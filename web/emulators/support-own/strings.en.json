@@ -547,5 +547,18 @@
  "ohg_person": "Talk to a person",
  "ohg_done": "Done",
  "ohg_any": "All kinds",
- "ohg_eg": "Card reader"
+ "ohg_eg": "Card reader",
+ "ohm_rule": "An email to this address becomes a ticket. Your customer's reply joins the same ticket, and your answer goes back by email.",
+ "ohm_forward": "Do you already have a support address? In your own mail settings, forward it to this address.",
+ "ohm_no_address": "The address appears here once your business has its handle.",
+ "ohm_aside_rule": "Nobody got an answer to these. They are deleted after {days} days.",
+ "ohm_none": "Nothing was set aside.",
+ "ohm_make": "Make a ticket",
+ "ohm_w_auto": "Automatic email",
+ "ohm_w_many": "Too many in one hour",
+ "ohm_unsure": "It is not proven that this address sent this email.",
+ "ohm_unsure_how": "Ask the customer before you share anything.",
+ "ohm_aside": "Set aside",
+ "ohm_w_list": "Newsletter",
+ "ohm_w_empty": "Empty"
 }
