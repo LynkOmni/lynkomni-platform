@@ -650,6 +650,7 @@ button.lo-copy:is(.lo-copy, #lo-copy-strong):focus-visible { outline: 3px solid 
 .dv-list > .dq-open { grid-column: 1 / -1; }
 .dq-set .dv-list + .dv-row { margin-block-start: 12px; }
 .dq-code { inline-size: 200px; max-inline-size: 100%; color: var(--device-glass); } .dq-code .qr-code { display: block; inline-size: 100%; block-size: auto; } .dq-code .qr-bg { fill: var(--device-paper); }
+.dq .dv-row + .dv-row, .dq p + .dv-row, .dq .pp + p, .dq .dq-code + .dv-row, .dq .dv-row + p { margin-block-start: 12px; } .dq-mid { align-items: center; } .dq-mid [aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); color: var(--text-primary); }
 
 /* LynkMap (ts/src/mapview.ts, MAP): the map fills the screen; the panel, tools and words lie on it. Tokens only. */
 .mp { position: relative; flex: 1; min-block-size: 0; overflow: hidden; background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); font-size: 15px; line-height: 1.45; container-type: size; }
