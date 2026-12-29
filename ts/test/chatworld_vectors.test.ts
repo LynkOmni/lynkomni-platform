@@ -15,7 +15,7 @@ import { OfflineDesk } from "../src/chatreach.js";
 import { PhoneLines, lineOpen } from "../src/chatlines.js";
 import { laBackAt, laterByDay, laIsBack, laOutcome, laPlanWhy, laTaskWhy } from "../src/chatlater.js";
 import { findChats } from "../src/chatfind.js";
-import { chatFigures } from "../src/chatfigures.js";
+import { chatStaff, chatFigures } from "../src/chatfigures.js";
 import type { BizCalendar } from "../src/bizcal.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/chat-world.v1.json", import.meta.url).pathname, "utf8")) as Record<string, never[]>;
@@ -97,6 +97,7 @@ test("the phone lines ring, wait and end the same, step by step", () => {
 test("the figures count, hide small groups and find the slow hours the same", () => {
   for (const c of V["later_plan"] as unknown as Any[]) assert.equal(laPlanWhy(...(c.in as Parameters<typeof laPlanWhy>)), c.out); for (const c of V["later_outcome"] as unknown as Any[]) assert.equal(laOutcome(...(c.in as Parameters<typeof laOutcome>)), c.out); for (const c of V["later_night"] as unknown as Any[]) assert.equal(laterByDay(...(c.in as Parameters<typeof laterByDay>)), c.out);
   for (const c of V["later_back"] as unknown as Any[]) { assert.equal(laIsBack(...(c.in as Parameters<typeof laIsBack>)), c.out); assert.equal(laBackAt(c.in[0].until, c.in[1]), c.at); } for (const c of V["later_task"] as unknown as Any[]) assert.equal(laTaskWhy(...(c.in as Parameters<typeof laTaskWhy>)), c.out);
+  for (const c of V["staff"] as unknown as Any[]) assert.deepEqual(chatStaff(c.at.map((at: number) => ({ person: "c", at, channel: "chat", lang: "en", waited: 1, promised: 60, answered: true })), c.day, c.an_hour), c.out);
   for (const c of V["find"] as unknown as Any[]) { const rows = c.rows.map(([conv, msg, at, text, who, channel, state]: Any) => ({ conv, msg, at, text, who, channel, state })); assert.deepEqual(findChats(rows, c.ask), c.out); }
   for (const c of V["figures"] as unknown as Any[]) { const rows = c.rows.map(([person, at, channel, lang, waited, promised, answered]: Any) => ({ person, at, channel, lang, waited, promised, answered })); assert.deepEqual(chatFigures(rows, c.since, c.to), c.out); }
 });

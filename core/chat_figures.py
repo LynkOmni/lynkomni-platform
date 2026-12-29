@@ -51,3 +51,20 @@ def figures(rows, since, to):
     late.sort(key=lambda s: (-(s["late"] * 1_000_000 // s["chats"]), -s["late"], s["key"]))
     out["slots"] = [{"weekday": s["key"] // 100, "hour": s["key"] % 100, "late": s["late"], "chats": s["chats"]} for s in late[:RULE["slots_shown"]]]
     return out
+
+
+def staff(rows, today, an_hour):
+    """People needed through a week: [{weekday, since, to (whole hours), people, least, most}], hours that need the same number together.
+    today is a whole day since 1970; None while one of the last weeks has no chat or call. An estimate, never who should work."""
+    weeks, got = RULE["staff_weeks"], {}
+    for r in rows:
+        back = today - 1 - r["at"] // DAY
+        if 0 <= back < weeks * 7: got.setdefault((weekday(r["at"]), r["at"] % DAY // 60), [0] * weeks)[back // 7] += 1
+    if not got or 0 in [sum(v[w] for v in got.values()) for w in range(weeks)]: return None
+    up, out = lambda a, b: -(-a // b), []
+    for (day, hour), n in sorted(got.items()):
+        x = {"weekday": day, "since": hour, "to": hour + 1, "people": up(sum(n), weeks * an_hour), "least": up(min(n), an_hour), "most": up(max(n), an_hour)}
+        if out and (out[-1]["weekday"], out[-1]["to"], out[-1]["people"]) == (day, hour, x["people"]):
+            out[-1].update(to=hour + 1, least=min(out[-1]["least"], x["least"]), most=max(out[-1]["most"], x["most"]))
+        else: out.append(x)
+    return out

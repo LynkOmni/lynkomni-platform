@@ -14294,5 +14294,8 @@
  "cc_bill_ok": "The draft bill is in LynkInv.",
  "cw_ln_write": "The caller is asked to write in the chat.",
  "cw_cl_write": "Write instead",
- "cw_ln_asked": "Asked to write"
+ "cw_ln_asked": "Asked to write",
+ "cw_st_per": "Chats and calls one person can handle in an hour",
+ "cw_st_rule": "An estimate from the last four weeks. In brackets: the quietest and the busiest week.",
+ "cw_st_wait": "This starts after four weeks of chats and calls."
 }

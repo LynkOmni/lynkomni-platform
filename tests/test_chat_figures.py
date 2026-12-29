@@ -28,6 +28,16 @@ class Figures(unittest.TestCase):
     def test_the_time_before_stands_beside_it(self):
         rows = [row(n, 9, 5) for n in range(8)] + [row(n, 9, 50, day=-1) for n in range(6)]; got = F.figures(rows, MON, MON + 1440); self.assertEqual((got["all"]["chats"], got["before"]["chats"], got["before"]["half"]), (8, 6, 50))
 
+    def test_people_needed_come_from_the_same_hour_of_four_weeks(self):
+        today = MON // 1440 + 28; rows = [row(n, 9, 1, day=7 * w) for w, many in enumerate((12, 6, 18, 12)) for n in range(many)] + [row(n, 10, 1, day=7 * w) for w in range(4) for n in range(12)]
+        self.assertEqual(F.staff(rows, today, 6), [{"weekday": 1, "since": 9, "to": 11, "people": 2, "least": 1, "most": 3}], "48 in four weeks is 12 an hour: two people; the quietest week 6, the busiest 18")
+        self.assertEqual(F.staff(rows, today, 20)[0]["people"], 1); self.assertIsNone(F.staff([r for r in rows if r["at"] >= MON + 7 * 1440], today, 6), "three weeks are too little to go by")
+
+    def test_the_cloud_gives_the_same_and_names_nobody(self):
+        p = Platform(); w = p.chat_world; p.billing.set_plan("shop", "lynkchat", "max"); link = w.add_link("shop", "window", "Window")["id"]
+        for n in range(4): w.guest_write(w.scan("shop", link, f"phone-{n}", "en", MON + n)["guest"], "1", "Hello (sample)", MON + 540 + 7 * 1440 * n)
+        self.assertEqual(w.staff_needed("shop", MON + 28 * 1440 + 5, 6), [{"weekday": 1, "since": 9, "to": 10, "people": 1, "least": 1, "most": 1}]); self.assertIsNone(w.staff_needed("shop", MON + 21 * 1440 + 5, 6)); self.assertIsNone(w.staff_needed("shop", MON + 28 * 1440, 7))
+
     def test_the_cloud_counts_chats_and_calls_and_names_nobody(self):
         p = Platform(); w = p.chat_world; p.billing.set_plan("shop", "lynkchat", "max"); link = w.add_link("shop", "window", "Window")["id"]
         for n in range(6):

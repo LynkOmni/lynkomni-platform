@@ -258,6 +258,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .cw-qr { display: inline-block; inline-size: 132px; max-inline-size: 100%; color: var(--on-device-paper); }   /* a code is printed: dark on white paper in both themes, or a phone cannot read it */
 .cw-qr svg { display: block; inline-size: 100%; block-size: auto; }
 .cw-qr .qr-bg { fill: var(--device-paper); }
+.cw-st { display: inline-block; margin-inline-end: 12px; white-space: nowrap; }
 .of-table.cw-fig { table-layout: fixed; inline-size: 100%; min-inline-size: 0; }   /* three short columns stay one table on a phone */
 .of-table.cw-fig th, .of-table.cw-fig td { white-space: normal; overflow-wrap: anywhere; hyphens: auto; padding-inline: 6px; }
 .cw-fig th:first-child { inline-size: 46%; }

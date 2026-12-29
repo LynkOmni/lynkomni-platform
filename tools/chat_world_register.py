@@ -256,6 +256,11 @@ def job_vectors():
         rows = [{"person": f"c{r.randrange(crowd)}", "at": (since + r.randrange(-span - 900, span + 900)) // 1440 * 1440 + r.choice([540, 545, 720, 1020, 1439]), "channel": r.choice(["chat", "chat", "chat", "phone", "email"]), "lang": r.choice(["en", "en", "fr", "rw", "sw"]), "waited": r.choice([0, 1, 4, 30, 61, 300]), "promised": r.choice([1, 60, 240]),
                  "answered": r.random() < .8} for _ in range(r.randrange(0, r.choice([12, 160])))]
         out["figures"].append({"rows": [list(x.values()) for x in rows], "since": since, "to": since + span, "out": F.figures(rows, since, since + span)})
+    r = random.Random(28); out["staff"] = []
+    for g in range(40):
+        day, busy = 20_800 + r.randrange(20), r.choice([3, 60, 400])
+        rows = [{"person": f"c{n}", "at": (day - 1 - r.randrange(r.choice([20, 28, 28, 31]))) * 1440 + r.choice([539, 540, 599, 600, 700, 720, 1439]), "channel": "chat", "lang": "en", "waited": 1, "promised": 60, "answered": True} for n in range(busy)]
+        an = r.choice(F.RULE["staff_an_hour"]); out["staff"].append({"at": [x["at"] for x in rows], "day": day, "an_hour": an, "out": F.staff(rows, day, an)})
     from core import chat_later as T
     r = random.Random(14); out["later_plan"], out["later_outcome"], out["later_back"], out["later_night"], out["later_task"] = [], [], [], [], []
     now = 29_970_000

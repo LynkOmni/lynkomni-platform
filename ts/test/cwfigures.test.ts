@@ -19,3 +19,8 @@ test("few customers show no figures, and five show how long they waited, never w
 test("the sample says that it is one, finds the slow hour and goes away again", () => {
   const { v, h } = make(); v.act("of:cw:fgsample"); const page = h(); assert.ok(page.includes(EN["of_sample_note"]!)); assert.match(page, /<li>Monday, 12:00–13:00: \d+ of \d+ waited too long<\/li>/); assert.ok(page.includes("French") && page.includes("bd-bar")); v.act("of:cw:fgsample"); assert.ok(h().includes(EN["cw_fg_start"]!));
 });
+
+test("people needed by the hour wait for four weeks, and follow what one person can handle", () => {
+  const { v, I, h } = make(); for (let n = 0; n < 6; n++) I.fromCustomer(I.open("chat", `c${n}`, "", "en", "Rice", NOON - n).id!, "Hello", NOON - n); assert.ok(h().includes(EN["cw_st_wait"]!)); v.act("of:cw:fgsample"); const a = h(); assert.ok(a.includes(EN["cw_st_rule"]!) && a.includes("Monday") && /12:00–13:00: <strong>\d/.test(a), a.slice(-900));
+  v.input("of:cw:f:fgan", "2"); const b = h(), sum = (x: string): number => [...x.matchAll(/: <strong>(\d+)<\/strong>/g)].reduce((s, m) => s + Number(m[1]), 0); assert.ok(sum(b) > sum(a), "slower work needs more people");
+});

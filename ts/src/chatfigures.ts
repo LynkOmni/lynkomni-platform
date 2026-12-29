@@ -31,3 +31,16 @@ export function chatFigures(rows: readonly FigRow[], since: number, to: number):
   out.slots = figBy(now, (r) => figWeekday(r.at) * 100 + hour(r))[0].filter((s) => s.late).sort((a, b) => rate(b) - rate(a) || b.late - a.late || a.key - b.key).slice(0, FI.slots_shown).map((s) => ({ weekday: Math.floor(s.key / 100), hour: s.key % 100, late: s.late, chats: s.chats }));
   return out;
 }
+export interface FigStaff { weekday: number; since: number; to: number; people: number; least: number; most: number }
+/** People needed through a week, hours that need the same number together; null while one of the last weeks has no chat or call. today is a
+ *  whole day since 1970. An estimate, never who should work. */
+export function chatStaff(rows: readonly FigRow[], today: number, anHour: number): FigStaff[] | null {
+  const weeks = FI.staff_weeks, got = new Map<number, number[]>(), week = new Array<number>(weeks).fill(0), out: FigStaff[] = [];
+  for (const r of rows) { const back = today - 1 - Math.floor(r.at / FI_DAY); if (back < 0 || back >= weeks * 7) continue; const k = figWeekday(r.at) * 100 + Math.floor((r.at % FI_DAY) / 60), w = Math.floor(back / 7); (got.get(k) ?? got.set(k, new Array<number>(weeks).fill(0)).get(k)!)[w]! += 1; week[w]! += 1; }
+  if (week.includes(0)) return null;
+  for (const [k, n] of [...got].sort((a, b) => a[0] - b[0])) {
+    const weekday = Math.floor(k / 100), since = k % 100, up = (a: number, b = 1): number => Math.ceil(a / (b * anHour)), people = up(n.reduce((a, b) => a + b, 0), weeks), least = up(Math.min(...n)), most = up(Math.max(...n)), last = out.at(-1);
+    if (last && last.weekday === weekday && last.to === since && last.people === people) Object.assign(last, { to: since + 1, least: Math.min(last.least, least), most: Math.max(last.most, most) }); else out.push({ weekday, since, to: since + 1, people, least, most });
+  }
+  return out;
+}

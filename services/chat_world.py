@@ -281,7 +281,16 @@ class ChatWorld:
     def figures(s, business, since, to, promised, offset=0, open_minutes=lambda a, b: b - a):
         """Counts and waits of the chats and calls that came from since to before to (minutes since 1970), and the time before. promised is the
         business's own promise for a first answer; offset its clock; open_minutes counts only its open hours. Never who, neither side."""
-        frm, rows = 2 * since - to, []
+        return F.figures(s._came(business, 2 * since - to, to, promised, offset, open_minutes), since + offset, to + offset)
+
+    def staff_needed(s, business, at, an_hour, offset=0):
+        """People needed for each hour of a week, from the last four weeks; None while there is too little to go by. Never who."""
+        if an_hour not in F.RULE["staff_an_hour"]: return None
+        day = (at + offset) // W.DAY; to = day * W.DAY - offset
+        return F.staff(s._came(business, to - F.RULE["staff_weeks"] * 7 * W.DAY, to, 0, offset), day, an_hour)
+
+    def _came(s, business, frm, to, promised, offset, open_minutes=lambda a, b: b - a):
+        rows = []
         for conv, at, who in s.db.execute("select conv, min(at), by_whom from cw_msg where business=? and customer=1 group by conv having min(at)>=? and min(at)<?", (business, frm, to)).fetchall():
             got = s._one("select min(at) from cw_msg where business=? and conv=? and customer=0 and at>=?", business, conv, at)[0]
             lang = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
@@ -290,7 +299,7 @@ class ChatWorld:
         for c in s._job(desk[0], "phone")[1]["calls"] if desk else ():
             if c["back"] or c["state"] in ("waiting", "ringing") or not frm <= c["at"] // 60 < to: continue           # who asked to be called back did not wait on the line
             rows.append({"person": c["who"], "at": c["at"] // 60 + offset, "channel": "phone", "lang": "", "waited": -(-((c["began"] or c["ended"]) - c["at"]) // 60), "promised": L.RULE["in_time_s"] // 60, "answered": bool(c["began"])})
-        return F.figures(rows, since + offset, to + offset)
+        return rows
 
     # ---- an answer that goes out later, a chat put aside, a task from a message (core/chat_later.py) ----------------------------------
     def _fact(s, business, conv, person):

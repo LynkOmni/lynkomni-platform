@@ -581,6 +581,19 @@
    "smallest": 5,
    "most_of_100": 90,
    "slots_shown": 3,
+   "staff_weeks": 4,
+   "staff_an_hour": [
+    6,
+    2,
+    3,
+    4,
+    8,
+    10,
+    12,
+    15,
+    20
+   ],
+   "staff_rule": "People needed for each hour of a week: the chats and calls of the same hour in the last four weeks, shared by what the business itself says one person can handle in an hour. Always an estimate, with the quietest and the busiest of the four weeks beside it, and nothing at all while one of the four weeks is empty. It never says who should work.",
    "days": [
     7,
     28
