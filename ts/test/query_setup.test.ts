@@ -314,3 +314,11 @@ test("changes on the own website are news, one line for a day", () => {
   const row = (day: string, what: "hidden" | "title_changed", n: number) => ({ day, what, n, pages: [], visits: null });
   assert.deepEqual(qyWhatChanged({ today: "2026-12-29", limit: 3, words: [], rivals: [], check: null, lost: null, goals: [], rising: [], wrong: [], own: [row("2026-12-28", "hidden", 2), row("2026-12-28", "title_changed", 14), row("2026-12-01", "hidden", 1)] }), [{ kind: "own", day: "2026-12-28", n: 14 }, { kind: "own", day: "2026-12-01", n: 1 }]);
 });
+
+test("a finding is set aside with a reason, for one page or everywhere, and counted again", () => {
+  const w = qsWorld(1_798_531_200), W0 = w.live.asides(w.site).length, page = w.findings.find((f) => f.id === "few_words")!.page, out = (): number => w.findings.filter((f) => !w.live.isAside(w.site, f.id, f.page)).length, all = out();
+  assert.deepEqual([w.live.setAside("Keza", w.site, "few_words", page, "Fine"), w.live.setAside("Ama", w.site, "few_words", page, "  ")].map((r) => r.ok), [false, false], "staff may not, and a reason is needed");
+  assert.ok(w.live.setAside("Joel", w.site, "few_words", page, " Short  on purpose ").ok); assert.equal(out(), all - 1); assert.deepEqual(w.live.asides(w.site)[0], { id: "few_words", page, why: "Short on purpose", who: "Joel", day: "2026-12-29", n: 1 });
+  assert.ok(w.live.setAside("Joel", w.site, "few_words", "", "All short").ok); assert.equal(out(), all - 4); assert.ok(w.live.countAgain("Ama", w.site, "few_words", "").ok); assert.equal(out(), all - 1); assert.ok(w.live.countAgain("Ama", w.site, "few_words", page).ok); assert.equal(w.live.asides(w.site).length, W0); assert.equal(w.live.countAgain("Ama", w.site, "few_words", page).ok, false);
+  assert.deepEqual(w.live.send().map((c) => [c.kind, c.data["on"]]).slice(-4), [["aside", true], ["aside", true], ["aside", false], ["aside", false]]);
+});

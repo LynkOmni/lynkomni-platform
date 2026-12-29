@@ -51,7 +51,7 @@ class Listen(unittest.TestCase):
                 self.open(s)
                 r = self.pg.evaluate("""(i)=>{document.querySelectorAll('#screen details').forEach(d=>d.open=true);const b=document.getElementById(i),f=b.closest('[data-form]'),m=[...f.querySelectorAll('[data-must]')];for(const x of m){x.value='';x.dispatchEvent(new Event('input',{bubbles:true}))}b.click();
                     return {must:m.length,said:f.querySelectorAll('.sf-note').length,list:!!f.querySelector('.sf-list'),at:document.activeElement===m[0],marked:m.every(x=>x.closest('label').querySelector('.sf-req')),sent:!!document.querySelector('.qv-said')}}""", i)
-                n += 1; self.assertEqual(r, {"must": r["must"], "said": r["must"], "list": True, "at": True, "marked": True, "sent": False}, f"{s} {i}"); self.assertGreater(r["must"], 0)
+                n += 1; self.assertEqual(r, {"must": r["must"], "said": r["must"], "list": r["must"] > 1, "at": True, "marked": True, "sent": False}, f"{s} {i}"); self.assertGreater(r["must"], 0)
         self.assertGreaterEqual(n, 38)
         self.open("setup"); self.pg.fill("#qin-site", "not an address"); self.pg.click("#qs-site"); self.pg.wait_for_timeout(100)
         self.assertEqual((self.focus(), self.pg.input_value("#qin-site"), self.pg.locator("#screen .qv-said [data-level=error]").count()), ("qin-site", "not an address", 1), "a wrong address stays typed, and the cursor stands in it")

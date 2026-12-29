@@ -137,7 +137,7 @@ class QuerySee:
 
     def page_list(s, owner, site):
         """The page list search engines read (sitemap), when a website has more pages than its screen shows. The same as qySiteList in ts/src/querysee.ts."""
-        s.q._site(owner, site); shut = {p for p, in s.db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state='open'", (owner, site))}
+        s.q._site(owner, site); shut = {p for p, in s.db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state<>'fixed'", (owner, site))}
         l = [a for a, in s.db.execute(f"select address from qy_page where owner=? and site=? and {OPEN} order by address limit ?", (owner, site, Q.REG["see"]["list_most"] + len(shut))) if a not in shut][:Q.REG["see"]["list_most"]]
         return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{html.escape(a)}</loc></url>\n" for a in l) + "</urlset>\n"
 

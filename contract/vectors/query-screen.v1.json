@@ -235,6 +235,16 @@
       "text": "New oven"
      }
     ],
+    "asides": [
+     {
+      "id": "share_kind",
+      "page": "",
+      "why": "We do not use social media",
+      "who": "Ama",
+      "day": "2026-12-25",
+      "n": 3
+     }
+    ],
     "tones": [
      {
       "word": "friendly",
@@ -732,6 +742,12 @@
       "who": "Keza",
       "what": "fix",
       "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "aside",
+      "about": "ama-cafe.example"
      }
     ],
     "visits": [
@@ -878,7 +894,7 @@
     ],
     "many": {
      "pages": 5,
-     "findings": 75,
+     "findings": 72,
      "words": 4,
      "list": 2,
      "parts": null,
@@ -1063,13 +1079,6 @@
       "count": 1
      },
      {
-      "id": "share_kind",
-      "group": "sharing",
-      "level": "low",
-      "page": "https://ama-cafe.example/",
-      "count": 1
-     },
-     {
       "id": "share_picture",
       "group": "sharing",
       "level": "low",
@@ -1238,13 +1247,6 @@
       "count": 1
      },
      {
-      "id": "share_kind",
-      "group": "sharing",
-      "level": "low",
-      "page": "https://ama-cafe.example/cakes",
-      "count": 1
-     },
-     {
       "id": "share_picture",
       "group": "sharing",
       "level": "low",
@@ -1379,13 +1381,6 @@
      },
      {
       "id": "share_description",
-      "group": "sharing",
-      "level": "low",
-      "page": "https://ama-cafe.example/rye",
-      "count": 1
-     },
-     {
-      "id": "share_kind",
       "group": "sharing",
       "level": "low",
       "page": "https://ama-cafe.example/rye",
@@ -2043,6 +2038,16 @@
       "text": "New oven"
      }
     ],
+    "asides": [
+     {
+      "id": "share_kind",
+      "page": "",
+      "why": "We do not use social media",
+      "who": "",
+      "day": "2026-12-25",
+      "n": 3
+     }
+    ],
     "tones": [
      {
       "word": "friendly",
@@ -2264,7 +2269,7 @@
     ],
     "many": {
      "pages": 5,
-     "findings": 75,
+     "findings": 72,
      "words": 4,
      "list": 2,
      "parts": null,
@@ -2449,13 +2454,6 @@
       "count": 1
      },
      {
-      "id": "share_kind",
-      "group": "sharing",
-      "level": "low",
-      "page": "https://ama-cafe.example/",
-      "count": 1
-     },
-     {
       "id": "share_picture",
       "group": "sharing",
       "level": "low",
@@ -2624,13 +2622,6 @@
       "count": 1
      },
      {
-      "id": "share_kind",
-      "group": "sharing",
-      "level": "low",
-      "page": "https://ama-cafe.example/cakes",
-      "count": 1
-     },
-     {
       "id": "share_picture",
       "group": "sharing",
       "level": "low",
@@ -2765,13 +2756,6 @@
      },
      {
       "id": "share_description",
-      "group": "sharing",
-      "level": "low",
-      "page": "https://ama-cafe.example/rye",
-      "count": 1
-     },
-     {
-      "id": "share_kind",
       "group": "sharing",
       "level": "low",
       "page": "https://ama-cafe.example/rye",
@@ -3224,6 +3208,7 @@
     "ad_results": [],
     "sheets": [],
     "marks": [],
+    "asides": [],
     "tones": [],
     "announcing": false,
     "history": [],

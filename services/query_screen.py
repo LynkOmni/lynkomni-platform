@@ -42,7 +42,7 @@ def drops(c, owner, site, t, most):
     for x in out:
         p = x.pop("address"); r = db.execute("select json_extract(answer,'$.status') from qy_page where owner=? and site=? and address=?", (owner, site, p)).fetchone()
         x["changed"] = [dict(zip(("what", "day"), y)) for y in db.execute("select what, day from qy_own where owner=? and site=? and address=? and day>? and what<>'new' order by day desc, id desc limit 3", (owner, site, p, day(56)))]
-        x.update(status=200 if r is None else r[0] or 0, hidden=bool(db.execute("select 1 from qy_found where owner=? and site=? and page=? and id='hidden_from_search' and state='open'", (owner, site, p)).fetchone()))
+        x.update(status=200 if r is None else r[0] or 0, hidden=bool(db.execute("select 1 from qy_found where owner=? and site=? and page=? and id='hidden_from_search' and state<>'fixed'", (owner, site, p)).fetchone()))
     return out, len(fell)
 
 
@@ -88,12 +88,12 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "facts": desk.facts(owner, site), "meanings": desk.meanings(owner, site), "noted": desk.noted(owner, site), "law": [p for p, in db.execute("select page from qy_law where owner=? and site=? order by page", (owner, site))], "links": lists,
         "questions": c.asks.questions(owner, site), "names": c.asks.names(owner, site), "rivals": [r["rival"] for r in rv["rivals"]], "club": rv["club"], "hand": rv["places"], "rival_words": rv["words"], "said_no": c.begin.said_no(owner),
         "limit": (db.execute("select places from qy_limit where owner=? and site=?", (owner, site)).fetchone() or [None])[0], "ad_results": see.ad_results(owner, site),
-        "sheets": [{k: x[k] for k in ("name", "note", "parts", "monthly")} for x in c.write.sheets(owner, site)], "marks": see.marks(owner, site), "tones": see.tones(owner, site),
+        "sheets": [{k: x[k] for k in ("name", "note", "parts", "monthly")} for x in c.write.sheets(owner, site)], "marks": see.marks(owner, site), "asides": [{**x, "who": "" if me else x["who"]} for x in c.check.asides(owner, site)], "tones": see.tones(owner, site),
         "announcing": bool((db.execute("select on_now from qy_tell where owner=? and site=?", (owner, site)).fetchone() or [0])[0]), "history": [], "tags": c.keep.tags(owner, site),
         "listings": [x["address"] for x in st.listings(owner, site)], "fixes": [{"site": site, **f} for f in st.fixes(owner, site)], "log": [x for x in reversed(c.keep.history(owner, S["log"]))],
         "visits": [list(r) for r in db.execute(f"select day, {many} p, source, device, sum(visits) from qy_visit where owner=? and site=? and day>=? group by day, p, source, device having sum(visits)>0 order by day, p, source, device", (*([] if many == "page" else top), owner, site, since))],
         "finds": [[w, bool(f), n] for f in (1, 0) for w, n in c.searches(owner, site, day(27), today, f)], "ways": see.ways(owner, site, day(27), today)}
-    found = c.check.report(owner, site, S["findings"]); shut = {p for p, in db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state='open'", (owner, site))}
+    found = c.check.report(owner, site, S["findings"]); shut = {p for p, in db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state<>'fixed'", (owner, site))}
     findings = found["findings"]; whole = lambda sql, *a: db.execute(f"select count(*) from qy_page where owner=? and site=? and {sql}", (owner, site, *a)).fetchone()[0]
     many = {"pages": whole(PAGE), "findings": found["all"], "words": len(words.get(site, [])), "list": 0, "parts": None}
     # a big website: the pages with something to say, then the first by address; the rest is counted, never left out in silence

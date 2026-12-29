@@ -63,6 +63,8 @@
 .qv-field :is(input, select) { max-inline-size: 100%; }
 .qv-find { flex-wrap: wrap; }
 .qv-find .qv-main { flex: 1 1 200px; }
+.qv-find > .qv-form { flex: 1 1 100%; }
+.qv-btn.quiet { border-color: transparent; background: none; color: var(--brand-ink); padding-inline: 8px; }
 /* the browser's own file box speaks the browser's language: it stays reachable by keys, and LynkOmni's button is what people see */
 .qv-pick { position: relative; justify-self: start; }
 .qv-pick input { position: absolute; inset: 0; inline-size: 100%; opacity: 0; cursor: pointer; }

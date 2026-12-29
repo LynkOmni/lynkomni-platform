@@ -68,6 +68,25 @@ class Check(unittest.TestCase):
         self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all(); self.assertEqual(self.c.report("m", SITE)["last"]["back"], len(came)); self.assertEqual(len(self.c.report("m", SITE)["history"]), 4)
         row = next(r for r in self.c.rows("m") if r["id"] == f"{one} {AT}/rye"); self.assertEqual((row["state"], row["came_back"]), ("open", 1)); self.assertGreater(row["first_seen"], T)
 
+    def test_a_finding_set_aside_no_longer_counts(self):
+        """The health is worked out by hand from the findings: high 5, medium 2, low 1, taken from what was asked."""
+        self.q.keep.apply("m", "Ama", "owner", "x", [], T); n = [0]
+        def do(i, page="", on=True, why="We sell only online", who="Ama", role="owner"):
+            n[0] += 1; return self.q.keep.apply("m", who, role, "phone", [{"seq": n[0], "at": T + n[0], "kind": "aside", "data": {"site": SITE, "id": i, "page": page, "why": why, "on": on, "who": "Somebody else"}}], T + 900)[0]["why"]
+        def r(): x = self.c.report("m", SITE); return x["last"], x["findings"], x["all"]
+        cost = lambda l: sum({"high": 5, "medium": 2, "low": 1}[f["level"]] for f in l)
+        self.run_all(); last, found, many = r(); asked, lost = last["asked"], cost(found); self.assertEqual(last["health"], (asked - lost) * 100 // asked, "nothing twice on one page here")
+        by = {}; [by.setdefault(f["id"], []).append(f) for f in found]; i = max(by, key=lambda k: (len(by[k]), cost(by[k]))); self.assertGreater(len(by[i]), 1); one = by[i][0]
+        self.assertEqual((do(i, role="staff"), do(i, why=" "), do("never_found"), do(i, "https://other.example/")), ("not_allowed", "not_complete", "not_found", "not_complete")); self.assertEqual(r()[2], many)
+        self.assertIsNone(do(i, one["page"])); last, found, now = r(); self.assertEqual((now, last["health"]), (many - 1, (asked - lost + cost([one])) * 100 // asked)); self.assertNotIn((i, one["page"]), {(f["id"], f["page"]) for f in found})
+        self.assertIsNone(do(i)); last, found, now = r(); self.assertEqual((now, last["health"]), (many - len(by[i]), (asked - lost + cost(by[i])) * 100 // asked)); a = self.c.asides("m", SITE); self.assertEqual([(x["page"], x["why"], x["who"], x["n"]) for x in a], [("", "We sell only online", "Ama", len(by[i])), (one["page"], "We sell only online", "Ama", 1)], "who did it comes from the session")
+        health = last["health"]; self.run_all(); last = r()[0]; self.assertEqual((last["health"], last["new"], last["fixed"], last["back"], r()[2]), (health, 0, 0, 0, now), "the next check leaves it aside")
+        row = next(x for x in self.c.rows("m") if x["id"] == f"{i} {one['page']}"); self.assertEqual(row["state"], "set_aside")
+        self.assertIsNone(do(i, on=False)); self.assertEqual(r()[2], many - 1, "the one page is still set aside"); self.assertIsNone(do(i, one["page"], on=False)); last, found, now = r(); self.assertEqual((now, last["health"]), (many, (asked - lost) * 100 // asked)); self.assertEqual(do(i, on=False), "not_found")
+        # a page that hides itself is still told as hidden, whoever set the finding aside
+        self.assertIsNone(do("hidden_from_search")); self.assertEqual(self.q.db.execute("select state from qy_found where id='hidden_from_search'").fetchall(), [("aside",)]); self.assertNotIn(AT + "/cakes", self.q.see.page_list("m", SITE))
+        self.c.forget("m"); self.assertEqual(self.q.db.execute("select count(*) from qy_aside").fetchone(), (0,))
+
     def test_what_changed_on_the_own_website(self):
         """Worked out by hand: three checks on 21 December, 22 December and 12 January; 10 visits a day to /rye before the change, 4 after it."""
         own = lambda: [(r["day"], r["what"], r["n"], [x["address"][len(AT):] for x in r["pages"]]) for r in self.c.own_changes("m", SITE, self.t)]

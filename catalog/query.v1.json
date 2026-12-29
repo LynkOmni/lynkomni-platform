@@ -3428,6 +3428,11 @@
   "each": ["query-source-stopped", "query-page-moved", "query-before-publish"],
   "rule": "While LynkQuery's switch stands on look only or off (catalog/switches.v1.json): visits that come in are held and counted afterwards on their own day, customers' websites go on with what was given last, the robot visits nobody, automations wait and run once, devices and servers send again, and apps get the time to try again. Days on which the service itself stood still never count as a fall in visits."
  },
+ "set_aside": {
+  "most": 500,
+  "letters": 200,
+  "rule": "An owner or a manager may set a finding aside, for one page or for the whole website, with the reason. It no longer counts in the health, in what is new or back, or in what LynkAssist drafts, and stands in a list of its own until somebody counts it again. What the check finds does not change: a page that hides itself from search is still told as hidden."
+ },
  "own_changes": {
   "days": 90,
   "lines": 60,

@@ -18,10 +18,12 @@ import urllib.parse
 import zlib
 
 from services import query as Q
+from services.query_keep import Refused
 
 WORKER = os.path.join(Q.ROOT, "services", "workers", "query_check.mjs")
 WHOLE = {"seconds": 900, "memory": 4096}          # the one job that looks at all pages of a website together
 WEIGHT = {"high": 9, "medium": 3, "low": 1}
+COSTS = {"high": 5, "medium": 2, "low": 1}                      # what a finding takes from the health: qyWeighed in ts/src/querycheck.ts
 SECONDS, MEMORY_MB, LISTS, SAME_PATH = 60, 512, 10, 20
 
 
@@ -45,7 +47,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -59,6 +61,7 @@ class QueryCheck:
         create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
         create table if not exists qy_print(owner text, site text, address text, kept text, primary key(owner, site, address)) without rowid;
         create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
+        create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, primary key(owner, site, id, page));
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
         create index if not exists qy_own_path on qy_own(owner, site, path, day);
         create index if not exists qy_found_first on qy_found(owner, site, state, place, id, page);
@@ -249,7 +252,7 @@ class QueryCheck:
         if s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
             s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
-        here = set()
+        here, off = {}, s._off(owner, site); lost = base["lost"] + sum(COSTS[f["level"]] for f in res["findings"])
         def worth(f):
             """What to fix first, as qyFirst in ts/src/querycheck.ts: the level, how many visits the page brings, how often; a smaller number comes first."""
             try: v = visits.get(urllib.parse.urlsplit(f["page"]).path or "/", 0)
@@ -258,14 +261,48 @@ class QueryCheck:
         parts = (f for l, in s.db.execute("select findings from qy_part_found where run=? order by rowid", (run,)).fetchall() for f in json.loads(l))
         for f in itertools.chain(parts, res["findings"]):
             place = worth(f)
-            key = (f["page"], f["id"]); here.add(key); was = old.get(key)
-            if was is None: n["new"] += 1
+            key = (f["page"], f["id"]); here[key] = here.get(key, 0) + 1; was = old.get(key); state = "aside" if off(*key) else "open"
+            if here[key] > 1: f = {**f, "same": here[key]}                        # the same thing twice on one page, such as two kinds of page data
+            elif state == "aside": pass
+            elif was is None: n["new"] += 1
             elif was == "fixed": n["back"] += 1
-            s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,'open',0,?) on conflict do update set about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state='open', place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, place))
+            s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,?,0,?) on conflict do update set about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state=excluded.state, place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, state, place))
         for (p, i), st in old.items():
-            if st == "open" and (p, i) not in here and p in read: n["fixed"] += 1; s.db.execute("update qy_found set state='fixed' where owner=? and site=? and page=? and id=?", (owner, site, p, i))
-        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts='{}' where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], run))
+            if st != "fixed" and (p, i) not in here and p in read: n["fixed"] += st == "open"; s.db.execute("update qy_found set state='fixed' where owner=? and site=? and page=? and id=?", (owner, site, p, i))
+        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts=? where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], json.dumps({"lost": lost}), run)); s._health(owner, site)
         s._clear(owner, site)
+
+    # ---- set aside: a person decided to live with it
+    def _off(s, owner, site):
+        rules = set(s.db.execute("select id, page from qy_aside where owner=? and site=?", (owner, site))); return lambda page, i: (i, page) in rules or (i, "") in rules
+
+    def _health(s, owner, site):
+        """The health of the last check without what is set aside, by the same sum as qyHealth in ts/src/querycheck.ts."""
+        r = s.db.execute("select id, asked, facts from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 1", (owner, site)).fetchone(); lost = r and json.loads(r[2]).get("lost")
+        if lost is None or not r[1]: return
+        lost -= sum(COSTS[l] * json.loads(a).get("same", 1) for l, a in s.db.execute("select level, about from qy_found where owner=? and site=? and state='aside'", (owner, site)))
+        s.db.execute("update qy_run set health=? where id=?", (max(0, (r[1] - max(0, min(r[1], lost))) * 100 // r[1]), r[0]))
+
+    def _aside(s, owner, d, at, now):
+        """A finding set aside with its reason, for one page or (page empty) the whole website; or counted again. Who did it comes from the session, never from the device."""
+        site, i, page = s.q.keep._own(owner, d["site"]), d["id"], d["page"]; R = Q.REG["set_aside"]
+        if not isinstance(i, str) or not isinstance(page, str) or (page and s.q.host_of(page) != site) or type(d["on"]) is not bool: raise Refused("not_complete")
+        if d["on"]:
+            if not s.db.execute("select 1 from qy_found where owner=? and site=? and id=? and (?='' or page=?)", (owner, site, i, page, page)).fetchone(): raise Refused("not_found")
+            why = " ".join(d["why"].split())
+            if not why or len(why) > R["letters"]: raise Refused("not_complete")
+            if s.db.execute("select count(*) from qy_aside where owner=? and site=? and not (id=? and page=?)", (owner, site, i, page)).fetchone()[0] >= R["most"]: raise Refused("plan_limit")
+            s.db.execute("insert or replace into qy_aside values(?,?,?,?,?,?,?)", (owner, site, i, page, why, s.q.keep.by, at))
+        elif not s.db.execute("delete from qy_aside where owner=? and site=? and id=? and page=?", (owner, site, i, page)).rowcount: raise Refused("not_found")
+        off = s._off(owner, site)
+        for p, st in s.db.execute("select page, state from qy_found where owner=? and site=? and id=? and state<>'fixed'", (owner, site, i)).fetchall():
+            s.db.execute("update qy_found set state=? where owner=? and site=? and page=? and id=?", ("aside" if off(p, i) else "open", owner, site, p, i))
+        s._health(owner, site); return site
+
+    def asides(s, owner, site):
+        """What is set aside, the newest first, and on how many pages it stands now."""
+        many = lambda i, p: s.db.execute("select count(*) from qy_found where owner=? and site=? and id=? and (?='' or page=?) and state='aside'", (owner, site, i, p, p)).fetchone()[0]
+        return [{"id": i, "page": p, "why": w, "who": n, "day": Q.time.strftime("%Y-%m-%d", Q.time.gmtime(at)), "n": many(i, p)} for i, p, w, n, at in s.db.execute("select id, page, why, who, at from qy_aside where owner=? and site=? order by at desc, id, page", (owner, site)).fetchall()]
 
     def _clear(s, owner, site):
         for x in ("qy_part", "qy_part_found", "qy_listed"): s.db.execute(f"delete from {x} where owner=? and run in (select id from qy_run where owner=? and site=? and ended is not null)", (owner, owner, site))
@@ -280,7 +317,7 @@ class QueryCheck:
     def rows(s, owner, site=None, one=None, after=None, most=-1):
         """For a business's own app, page by page: every open or fixed finding with the day it was first seen."""
         c, p = (one or after or " ").split(" ", 1); where = "and page=? and id=?" if one else "and (page, id)>(?, ?)" if after else ""
-        return [{"id": f"{i} {p}", "website": w, "page": p, "check": i, "level": lv, "times": json.loads(a)["count"], "state": st, "first_seen": f, "last_seen": e, "came_back": b} for w, p, i, a, lv, f, e, st, b in s.db.execute(f"select site, page, id, about, level, first_seen, last_seen, state, times_back from qy_found where owner=? and (? is null or site=?) {where} order by page, id limit ?", (owner, site, site, *((p, c) if where else ()), most))]
+        return [{"id": f"{i} {p}", "website": w, "page": p, "check": i, "level": lv, "times": json.loads(a)["count"], "state": "set_aside" if st == "aside" else st, "first_seen": f, "last_seen": e, "came_back": b} for w, p, i, a, lv, f, e, st, b in s.db.execute(f"select site, page, id, about, level, first_seen, last_seen, state, times_back from qy_found where owner=? and (? is null or site=?) {where} order by page, id limit ?", (owner, site, site, *((p, c) if where else ()), most))]
 
     def forget(s, owner):
         for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))
