@@ -87,3 +87,9 @@
 .stc-list { margin: 0; padding-inline-start: 20px; color: var(--text-primary); } .stc-list li { overflow-wrap: anywhere; }
 .field textarea { min-block-size: 84px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 14px/1.4 var(--font-body); resize: vertical; }
 .sas { margin-block-end: 12px; } .sas p { margin: 0; } .sas-bar { margin-block-end: 12px; } .sas-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+/* breaks, several at once and the keys */
+.sq-bar { display: flex; flex-direction: column; gap: 8px; margin-block-end: 12px; min-inline-size: 0; } .sq-bar > .btn { align-self: flex-start; }
+.sq-on[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); font-weight: 700; }
+.sq-keys summary { min-height: 44px; padding-block: 11px; line-height: 22px; cursor: pointer; } .sq-keys dl { margin: 0 0 8px; } .sq-keys dl > div { display: flex; justify-content: space-between; gap: 12px; padding-block: 4px; } .sq-keys dd { margin: 0; }
+.sq-keys kbd { display: inline-block; min-inline-size: 28px; text-align: center; padding: 2px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); font: 600 14px var(--font-body); }

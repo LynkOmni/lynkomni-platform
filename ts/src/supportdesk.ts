@@ -15,6 +15,8 @@ import { newTbState, ticketBoardAct, ticketBoardHtml, ticketFactsHtml, ticketToo
 import type { TbState } from "./ticketboard.js";
 import { coverHtml, coveredText, mayPractise, newStcState, practiceHtml, restHtml, supportTeamAct, ticketNeedsHtml } from "./supportteam.js";
 import type { StcState } from "./supportteam.js";
+import { newSqState, quickAct, quickHtml } from "./supportquick.js";
+import type { SqState } from "./supportquick.js";
 import { noticeHtml } from "./errorbox.js";
 import { supDangerHtml, supMarkHtml } from "./supportmark.js";
 import type { Notice } from "./errorbox.js";
@@ -25,8 +27,8 @@ export interface SudLook { t: (k: string, v?: Record<string, string | number>) =
   /** Someone's display name, or the helper's first name. */
   name: (id: string) => string }
 export interface SudState { me: string; now: number; online: boolean; open: string; draft: string; warn: string[]; details: string; note: string; joining: string; why: string; msg: Notice | null;
-  /** Passing the open request on, the notes of a shift that ends, and the lead's board. */ pass: { open: boolean; to: string; reason: string; note: string }; shift: Record<string, string> | null; board: boolean; /** The ticket board and the tools of one ticket. */ board2: TbState; /** Practice, covered messages, a tried change and LynkAssist's practice. */ care: StcState }
-export const newSudState = (me: string, now: number): SudState => ({ me, now, online: true, open: "", draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" }, shift: null, board: false, board2: newTbState(), care: newStcState() });
+  /** Passing the open request on, the notes of a shift that ends, and the lead's board. */ pass: { open: boolean; to: string; reason: string; note: string }; shift: Record<string, string> | null; board: boolean; /** The ticket board and the tools of one ticket. */ board2: TbState; /** Practice, covered messages, a tried change and LynkAssist's practice. */ care: StcState; /** Breaks, several at once and the keys. */ quick: SqState }
+export const newSudState = (me: string, now: number): SudState => ({ me, now, online: true, open: "", draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" }, shift: null, board: false, board2: newTbState(), care: newStcState(), quick: newSqState() });
 
 const sudBtn = (L: SudLook, act: string, key: string, cls = "", off = ""): string => `<button type="button" class="btn${cls ? ` ${cls}` : ""}" data-act="${L.esc(act)}"${off ? ` disabled data-why="${L.esc(off)}"` : ""}>${L.esc(L.t(key))}</button>`;
 const sudOpen = (c: SuCase): boolean => c.step === "waiting" || c.step === "assigned" || c.step === "waiting_for_person";
@@ -48,13 +50,13 @@ function sudClock(L: SudLook, key: string, k: SuClock, over: boolean): string {
 }
 function sudItem(H: LiveSupport, L: SudLook, st: SudState, c: SuCase): string {
   const k = H.clocks(c.id, st.now)!, now = k.reply.state === "met" || k.reply.state === "missed" && c.answered !== null ? k.resolve : k.reply, on = st.open === c.id;
-  return `<li><button type="button" class="sud-item${on ? " on" : ""}" data-act="sud:open:${L.esc(c.id)}" aria-current="${on ? "true" : "false"}"><strong>${L.esc(L.name(c.account))}</strong><span>${L.esc(c.text)}</span>
+  const pick = st.quick.pick && c.helper === st.me ? st.quick.pick.includes(c.id) : null; return `<li><button type="button" class="sud-item${pick ?? on ? " on" : ""}" ${pick === null ? `data-act="sud:open:${L.esc(c.id)}" aria-current="${on ? "true" : "false"}"` : `data-act="sud:pickit:${L.esc(c.id)}" aria-pressed="${pick}"`}><strong>${L.esc(L.name(c.account))}</strong><span>${L.esc(c.text)}</span>
     <span class="sud-meta">${supMarkHtml(L.t, L.esc, now.state, !sudOpen(c))}<span>${L.esc(now.due !== null ? L.t("sud_due", { time: L.when(now.due) }) : L.t(`sud_t_${c.topic}`))}</span></span></button></li>`;
 }
 function sudList(H: LiveSupport, L: SudLook, st: SudState): string {
   const desk = sudDesk(H, st.me), mine = sudMine(H, st.me), line = desk ? H.line(desk) : [];
   const part = (key: string, none: string, rows: SuCase[]): string => `<section class="sud-sec"><h2>${L.esc(L.t(key))} <span class="sud-n">${rows.length}</span></h2>${rows.length ? `<ul class="sud-list">${rows.map((c) => sudItem(H, L, st, c)).join("")}</ul>` : `<p class="sud-none">${L.esc(L.t(none))}</p>`}</section>`;
-  return `<div class="sud-side">${part("sud_yours", "sud_none", mine)}${part("sud_waiting", "sud_none_waiting", line)}</div>`;
+  return `<div class="sud-side">${quickHtml(H, L, st, mine)}${part("sud_yours", "sud_none", mine)}${part("sud_waiting", "sud_none_waiting", line)}</div>`;
 }
 /** The same person's other open requests at this desk: joined only with a reason; both histories stay. */
 function sudOthers(H: LiveSupport, L: SudLook, st: SudState, c: SuCase): string {
@@ -101,7 +103,7 @@ export function sudSay(H: LiveSupport, st: SudState, t: SudLook["t"], text: stri
 }
 /** The desk's own acts (the chat's stay with the host). True: draw again. */
 export function supportDeskAct(H: LiveSupport, A: SupportAutomations, st: SudState, t: SudLook["t"], act: string, langs: readonly string[] = ["en"]): boolean {
-  const [, what = "", a = ""] = act.split(":"); if (what !== "open") st.msg = null; if (supportTeamAct(H, st, t, act, langs)) return true; if (ticketBoardAct(H, st, t, act)) { if (what === "tickets") st.care.practice = false; return true; }
+  const [, what = "", a = ""] = act.split(":"); if (what !== "open") st.msg = null; if (supportTeamAct(H, st, t, act, langs)) return true; if (quickAct(H, st, t, what, a)) return true; if (ticketBoardAct(H, st, t, act)) { if (what === "tickets") st.care.practice = false; return true; }
   if (what === "open") { H.opened(st.me, a, st.now); st.board2.on = false; st.care.practice = false; st.board2.tool = ""; Object.assign(st, { open: a, draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" } }); return true; }
   if (what === "use") { st.draft = sudDraft(A.suggest(st.me, st.open, st.now)?.answer?.sentences ?? [], []) || st.draft; return true; }
   if (!st.online && (what === "solve" || what === "note" || what === "join")) { st.msg = sudOffline(t); return true; }

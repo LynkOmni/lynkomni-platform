@@ -1069,6 +1069,7 @@
    "good": 5,
    "rule": "A skill is earned: the helper answers sample tickets made from well-solved ones with nothing personal in them, a lead who is not the helper reads each answer, and after this many good ones real tickets come. A sample is never one the helper solved."
   },
+  "breaks": {"list": ["lunch", "meeting", "training"], "rule": "A helper on LynkOmni's own desk may take a short break with a name. No new ticket is given to them, their own stay, and nothing of the break is kept."},
   "rest": {
    "minutes": 10,
    "within": 30,

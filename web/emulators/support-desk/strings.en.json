@@ -324,5 +324,14 @@
  "sow_save": "Save",
  "sow_saved": "Saved.",
  "sup_text_missing": "Write what happened first.",
- "sup_text_hint": "The receipt printer stopped after the update"
+ "sup_text_hint": "The receipt printer stopped after the update",
+ "ohi_keys": "Keys for quick work",
+ "ohb_several": "Choose several",
+ "ohb_many": "Done: {n}. Not possible: {m}.",
+ "ohb_chosen": "Chosen: {n}",
+ "ohb_do": "Carry on",
+ "ohf_breaks": "Breaks",
+ "ex_meal_lunch": "Lunch",
+ "dr_meeting": "Meeting",
+ "cs_step_training": "Training"
 }
