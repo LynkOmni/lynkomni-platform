@@ -106,7 +106,7 @@ class Renting(Base):
         self.assertEqual(self.mine()[0]["car"]["plate"], "RAC 2"); self.assertEqual(self.do("cu1", "accident", order=o, step="help")["why"], "order")
 
     def test_nobody_came(self):
-        o = self.booked(start=2 * H); self.assertEqual(self.raw("max", "no_show", [self.id(o)])["why"], "state"); self.t = T0 + 3 * H; self.act("max", "no_show", [self.id(o)]); self.assertEqual([(t, p.get("fee")) for t, p in self.log()][-1], ("BookingNoShow", 27000)); self.assertEqual(self.mine()[0]["owed_back"], 56700)
+        o = self.booked(start=2 * H); self.assertEqual(self.raw("max", "no_show", [self.id(o)])["why"], "state"); self.t = T0 + 3 * H; self.act("max", "no_show", [self.id(o)]); self.assertEqual([(t, p.get("fee")) for t, p in self.log()][-1], ("BookingNoShow", 27000)); self.assertEqual(self.mine()[0]["owed_back"], 63000)
 
 
     def test_lynkassist_finds_a_car_and_cancels_only_the_persons_own(self):

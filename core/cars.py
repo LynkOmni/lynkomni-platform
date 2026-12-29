@@ -277,7 +277,7 @@ class Cars:
         if not r or r["state"] != "confirmed" or not r["ask"]["from"] - 3 * DAY <= s.now() <= r["ask"]["from"] + H: return no("state")
         if stated is not True: return no("not_read")
         r["ready"] = r.get("ready") or ("key_box" if s.s["shop"].get("quick") else "desk"); s._t("rentals", i); return {"ok": True, "ready": r["ready"]}
-    def _end(s, r, fee): r["state"] = "cancelled"; s.s["plan"].pop(r["id"], None); had = s.paid_in(r); r["owed_back"] = max(0, had - fee); s._t("rentals", r["id"]); return {"ok": True, "fee": min(fee, had), "owed_back": r["owed_back"]}
+    def _end(s, r, fee): r["state"] = "cancelled"; s.s["plan"].pop(r["id"], None); had = s.paid_in(r) - sum(y["amount"] for y in r["back"]); r["owed_back"] = max(0, had - fee); s._t("rentals", r["id"]); return {"ok": True, "fee": min(fee, had), "owed_back": r["owed_back"]}
     def cancel(s, i, who):
         r = s.rental(i)
         if not r or r["state"] not in ("held", "confirmed"): return no("state")
