@@ -75,6 +75,7 @@ def _stock(place, r, now): return {"below_nothing": (r["fields"].get("quantity_t
 def _leave(place, r, now): k = r["fields"].get("kind"); return {"kind": k if k in OPEN_LEAVE else "other", "state": r["fields"].get("state") or "asked"}
 def _task(place, r, now): f = r["fields"]; return {"state": f.get("state") or "todo", "priority": f.get("priority") or "normal", "days": 1 if f.get("days") is None else f["days"]}
 def _project(place, r, now): return {"method": r["fields"].get("method") or "list"}
+def _job(place, r, now): f = r["fields"]; return {"state": "draft", "last_day": f.get("last_day"), "places": f.get("places") or 1, "places_left": f.get("places") or 1}
 def _product(place, r, now): return {"unit": r["fields"].get("unit") or "each", "tracks_stock": r["fields"].get("tracks_stock", True)}
 def _listing(place, r, now): f = r["fields"]; return {"live": f.get("live") is not False, "ways": listed_ways(f)}
 def _vote(place, r, now): return {"state": "set_up"}
@@ -112,7 +113,7 @@ def _order(place, r, now):
     f = r["fields"]; name = {x["id"]: x["fields"].get("name") or "" for x in place["records"] if x["kind"] == "pos.catalog"}; end = r["at"] + MK.ANSWER_S; st = f.get("state") or ("lapsed" if now >= end else "placed")
     lines = [{"product": l["product"], "name": name.get(l["product"], ""), "quantity_thousandths": l["quantity_thousandths"], "unit_minor": l["unit_minor"], "total_minor": round_div(l["quantity_thousandths"] * l["unit_minor"], 1000)} for l in f.get("lines") or []]
     return {"state": st, "answer_by": end if st == "placed" else None, "lines": lines, "total_minor": sum(l["total_minor"] for l in lines)}
-WORKS = {"devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+WORKS = {"devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "jobs.jobs": _job, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 

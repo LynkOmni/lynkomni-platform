@@ -147,6 +147,9 @@ def register(p):
         r = p.hr.request_leave(m, b["staff"], b["kind"], b["half_days"], b["first_day"], b["last_day"]); return leave(r["request"], p.hr.leave[r["request"]])
     reads("hr:staff.read", staff); reads("hr:leave.read", lambda m, q: [leave(k, v) for k, v in own(p.hr.leave, m)]); writes("hr:leave.write", ask_leave)
 
+    # ---- LynkJobs
+    from services.job_api import register as register_jobs; register_jobs(p, d, reads, writes)
+
     # ---- LynkProj
     def project(i, v): return {"id": i, "name": v["name"], "method": v["method"]}
     def task(i, v): return {"id": i, "project": v["project"], "title": v["title"], "state": v["state"], "priority": v["priority"], "due_day": v["due"], "days": v["days"], "waits_on": list(v["waits_on"])}

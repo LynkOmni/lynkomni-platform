@@ -18,7 +18,7 @@ class SixPartners(unittest.TestCase):
         from providers import availability
         ledger = json.load(open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8"))
         mine = [i for i in ledger["items"] if i["interface"].startswith("services.six_partners:")]
-        self.assertEqual(len(mine), 11)
+        self.assertEqual(len(mine), 12)
         for i in mine:
             self.assertEqual(i["status"], "sandbox", i["id"])
             self.assertEqual(availability(i["used_by"][0], "RW")["message"], "Coming to your country soon.", i["id"])

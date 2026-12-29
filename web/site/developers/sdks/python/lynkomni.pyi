@@ -192,6 +192,33 @@ class HrLeave(TypedDict):
     first_day: str
     last_day: str
     state: str
+class JobsJobs(TypedDict):
+    id: str
+    title: str
+    kind: str
+    where: str
+    country: str
+    town: str
+    pay_min_minor: int
+    pay_max_minor: int
+    currency: str
+    per: str
+    places: int
+    places_left: int
+    state: str
+    last_day: str
+    opened_day: str | None
+    applied: int
+class JobsApplications(TypedDict):
+    id: str
+    job: str
+    stage: str
+    ended: str | None
+    reason: str | None
+    way: str
+    sent_day: str
+    answer_by: str
+    changed_day: str
 class ProjectsProjects(TypedDict):
     id: str
     name: str
@@ -504,6 +531,32 @@ class HrLeaveNew(TypedDict):
     half_days: int
     first_day: str
     last_day: str
+class JobsJobsNew(TypedDict):
+    title: str
+    words: str
+    kind: Literal["full_time", "part_time", "contract", "temporary", "seasonal", "shift", "day", "internship", "apprenticeship", "graduate", "volunteer", "household", "trade", "farm", "public", "executive"]
+    where: Literal["on_site", "hybrid", "remote"]
+    country: NotRequired[str | None]
+    town: NotRequired[str | None]
+    pay_min_minor: NotRequired[int | None]
+    pay_max_minor: NotRequired[int | None]
+    currency: NotRequired[str | None]
+    per: Literal["hour", "day", "week", "month", "year", "piece", "none"]
+    must: NotRequired[list[Any] | None]
+    nice: NotRequired[list[Any] | None]
+    languages: NotRequired[list[Any] | None]
+    criteria: NotRequired[list[Any] | None]
+    hours_week: NotRequired[int | None]
+    start_day: NotRequired[str | None]
+    hide_names: NotRequired[bool | None]
+    places: NotRequired[int | None]
+    last_day: str
+    free_for_people: bool
+class JobsOffersNew(TypedDict):
+    application: str
+    amount_minor: int
+    start_day: str
+    open_days: NotRequired[int | None]
 class ProjectsProjectsNew(TypedDict):
     name: str
     method: NotRequired[Literal["list", "board", "agile", "phased", "construction", "grant"] | None]
@@ -1440,18 +1493,16 @@ class _Property:
     leases: _PropertyLeases
     repairs: _PropertyRepairs
 class _JobsJobs:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[JobsJobs]: ...
+    def each(self, **query: Any) -> Iterator[JobsJobs]: ...
+    def get(self, id: str, **query: Any) -> JobsJobs: ...
+    def make(self, fields: JobsJobsNew, repeat_key: str | None = None) -> JobsJobs: ...
 class _JobsApplications:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[JobsApplications]: ...
+    def each(self, **query: Any) -> Iterator[JobsApplications]: ...
+    def get(self, id: str, **query: Any) -> JobsApplications: ...
 class _JobsOffers:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def make(self, fields: JobsOffersNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Jobs:
     jobs: _JobsJobs
     applications: _JobsApplications

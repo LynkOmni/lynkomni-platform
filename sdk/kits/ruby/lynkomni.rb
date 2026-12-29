@@ -67,7 +67,7 @@ module LynkOmni
     "school" => { "classes" => "lg", "timetable" => "lg", "attendance" => "lg", "marks" => "lg", "fees" => "lg" }.freeze,
     "academy" => { "courses" => "lgmc", "learners" => "lg", "results" => "lg" }.freeze,
     "property" => { "properties" => "lg", "units" => "lg", "leases" => "lg", "repairs" => "lgmc" }.freeze,
-    "jobs" => { "jobs" => "lgmc", "applications" => "lg", "offers" => "mc" }.freeze,
+    "jobs" => { "jobs" => "lgm", "applications" => "lg", "offers" => "m" }.freeze,
     "devices" => { "devices" => "lg", "connections" => "lgmc" }.freeze,
     "medix-care" => { "visits" => "lgmc", "records" => "mc", "counts" => "lg" }.freeze,
     "medix-cover" => { "plans" => "mc", "members" => "mc", "cover" => "lg", "claims" => "lgmc" }.freeze,

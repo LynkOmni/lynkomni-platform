@@ -66,7 +66,7 @@ const APIS = [
   "school" => ["classes" => "lg", "timetable" => "lg", "attendance" => "lg", "marks" => "lg", "fees" => "lg"],
   "academy" => ["courses" => "lgmc", "learners" => "lg", "results" => "lg"],
   "property" => ["properties" => "lg", "units" => "lg", "leases" => "lg", "repairs" => "lgmc"],
-  "jobs" => ["jobs" => "lgmc", "applications" => "lg", "offers" => "mc"],
+  "jobs" => ["jobs" => "lgm", "applications" => "lg", "offers" => "m"],
   "devices" => ["devices" => "lg", "connections" => "lgmc"],
   "medix-care" => ["visits" => "lgmc", "records" => "mc", "counts" => "lg"],
   "medix-cover" => ["plans" => "mc", "members" => "mc", "cover" => "lg", "claims" => "lgmc"],

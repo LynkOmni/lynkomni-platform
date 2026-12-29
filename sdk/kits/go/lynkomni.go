@@ -378,7 +378,7 @@ func apis(c *Client) Apis {
 		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
 		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
 		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
-		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
+		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgm"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "m")},
 		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 		MedixCare:   MedixCareAPI{Visits: r("medix-care", "visits", "lgmc"), Records: r("medix-care", "records", "mc"), Counts: r("medix-care", "counts", "lg")},
 		MedixCover:  MedixCoverAPI{Plans: r("medix-cover", "plans", "mc"), Members: r("medix-cover", "members", "mc"), Cover: r("medix-cover", "cover", "lg"), Claims: r("medix-cover", "claims", "lgmc")},
@@ -604,6 +604,35 @@ type HrLeave struct {
 	FirstDay string `json:"first_day"`
 	LastDay  string `json:"last_day"`
 	State    string `json:"state"`
+}
+type JobsJobs struct {
+	Id          string  `json:"id"`
+	Title       string  `json:"title"`
+	Kind        string  `json:"kind"`
+	Where       string  `json:"where"`
+	Country     string  `json:"country"`
+	Town        string  `json:"town"`
+	PayMinMinor int64   `json:"pay_min_minor"`
+	PayMaxMinor int64   `json:"pay_max_minor"`
+	Currency    string  `json:"currency"`
+	Per         string  `json:"per"`
+	Places      int64   `json:"places"`
+	PlacesLeft  int64   `json:"places_left"`
+	State       string  `json:"state"`
+	LastDay     string  `json:"last_day"`
+	OpenedDay   *string `json:"opened_day,omitempty"`
+	Applied     int64   `json:"applied"`
+}
+type JobsApplications struct {
+	Id         string  `json:"id"`
+	Job        string  `json:"job"`
+	Stage      string  `json:"stage"`
+	Ended      *string `json:"ended,omitempty"`
+	Reason     *string `json:"reason,omitempty"`
+	Way        string  `json:"way"`
+	SentDay    string  `json:"sent_day"`
+	AnswerBy   string  `json:"answer_by"`
+	ChangedDay string  `json:"changed_day"`
 }
 type ProjectsProjects struct {
 	Id     string `json:"id"`
@@ -961,6 +990,34 @@ type HrLeaveNew struct {
 	HalfDays int64  `json:"half_days"`
 	FirstDay string `json:"first_day"`
 	LastDay  string `json:"last_day"`
+}
+type JobsJobsNew struct {
+	Title         string  `json:"title"`
+	Words         string  `json:"words"`
+	Kind          string  `json:"kind"`
+	Where         string  `json:"where"`
+	Country       *string `json:"country,omitempty"`
+	Town          *string `json:"town,omitempty"`
+	PayMinMinor   *int64  `json:"pay_min_minor,omitempty"`
+	PayMaxMinor   *int64  `json:"pay_max_minor,omitempty"`
+	Currency      *string `json:"currency,omitempty"`
+	Per           string  `json:"per"`
+	Must          []any   `json:"must,omitempty"`
+	Nice          []any   `json:"nice,omitempty"`
+	Languages     []any   `json:"languages,omitempty"`
+	Criteria      []any   `json:"criteria,omitempty"`
+	HoursWeek     *int64  `json:"hours_week,omitempty"`
+	StartDay      *string `json:"start_day,omitempty"`
+	HideNames     *bool   `json:"hide_names,omitempty"`
+	Places        *int64  `json:"places,omitempty"`
+	LastDay       string  `json:"last_day"`
+	FreeForPeople bool    `json:"free_for_people"`
+}
+type JobsOffersNew struct {
+	Application string `json:"application"`
+	AmountMinor int64  `json:"amount_minor"`
+	StartDay    string `json:"start_day"`
+	OpenDays    *int64 `json:"open_days,omitempty"`
 }
 type ProjectsProjectsNew struct {
 	Name   string  `json:"name"`

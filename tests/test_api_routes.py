@@ -143,6 +143,18 @@ class Answers(Base):
 
 class Full(Base):
     biz = "0190a000-0000-7000-8000-0000000000a1"
+    def hiring(self):
+        """A business that hires: a job an app wrote and a manager opened, one application with an offer."""
+        p, m, j = self.p, self.biz, self.p.jobs; [p.shared.roles.put(f"{m}|{w}", {"role": r}) for w, r in (("jo", "owner"), ("jm", "manager"))]; j.start(m, "jo", "Corner shop", "RW"); j.business_checked(m, True)
+        day = lambda n: time.strftime("%Y-%m-%d", time.gmtime(time.time() + n * 86400)); b = {**Shape.F["samples"]["jobs:jobs.write"], "last_day": day(30)}; w = self.ok("jobs:jobs.write", "POST", body=b); r = j.act(m, "jm", "open", w["id"]); self.assertTrue(r["ok"], r)
+        a = j.apply("amina", f"{m}/{w['id']}", {"name": NAMES[0], "skills": ["Baking"], "proved": [], "langs": ["en"], "note": "I bake at home"}, {})["id"]; [j.act(m, "jm", "move", a, s) for s in ("shortlisted", "offer")]
+        return b, w, a, day
+    def test_an_app_writes_a_job_and_an_offer_and_a_person_decides(self):
+        b, w, a, day = self.hiring(); self.assertEqual((w["state"], w["pay_min_minor"], w["places_left"], w["applied"]), ("draft", 42000, 1, 0)); self.assertEqual([(x["id"], x["state"], x["applied"]) for x in self.ok("jobs:jobs.read")["records"]], [(w["id"], "open", 1)]); self.assertEqual(self.ok("jobs:jobs.read", tail="?state=draft")["records"], [])
+        for x, word in (({"free_for_people": False}, "nobody pays"), ({"last_day": "2020-01-01"}, "last_day"), ({"words": "Call 0788 123 456"}, "phone number"), ({"pay_max_minor": 1}, "highest"), ({"kind": "made_up"}, "kind is one of")): s, e = self.ask("jobs:jobs.write", "POST", body={**b, **x}); self.assertEqual(s, 422, x); self.assertIn(word, e["error"]["message"])
+        x = self.ok("jobs:applications.read", tail=f"?job={w['id']}")["records"][0]; self.assertEqual((x["id"], x["stage"], x["ended"]), (a, "offer", None)); [self.assertNotIn(k, json.dumps(x)) for k in (*NAMES, "amina", "Baking", "bake at home")]
+        self.assertEqual(self.ask("jobs:offers.write", "POST", body={"application": a, "amount_minor": 41_999, "start_day": day(40)})[0], 422, "below the pay shown"); o = self.ok("jobs:offers.write", "POST", body={"application": a, "amount_minor": 50_000, "start_day": day(40)}); self.assertEqual(o["state"], "awaiting_approval"); self.assertEqual(self.p.jobs.mine("amina")[0]["offers"], [], "the person sees it only once somebody else approved"); self.assertTrue(self.p.jobs.act(self.biz, "jm", "approve_offer", o["id"])["ok"])
+        self.assertEqual(self.ask("jobs:offers.write", "POST", body={"application": "a99", "amount_minor": 50_000, "start_day": day(40)})[0], 404)
     def test_a_payment_plan_is_only_a_suggestion_and_adds_up(self):
         i = self.ok("invoicing:invoices.write", "POST", body={"customer": "c1", "lines": [{"quantity_thousandths": 1000, "unit_minor": 1000}]})["id"]; r = self.ok("assistant:drafts.write", "POST", body={"invoice": i})
         self.assertEqual(([x["amount_minor"] for x in r["instalments"]], r["owed_minor"], r["state"]), ([394, 393, 393], 1180, "suggestion")); self.assertEqual(self.ok("invoicing:invoices.read", tail=f"/{i}")["owed_minor"], 1180)      # 1,000 and 18%, in three
@@ -186,7 +198,7 @@ class Shape(Base):
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.billing.set_plan(t.biz, "lynksupport", "max"); t.p.shared.set_role(t.biz, "ama", "owner", "boss"); t.p.own_help.start(t.biz, "ama", "Ama", ["en"], "Help", "Shop", 0, 1_800_000_000); t.ok("support:tickets.write", "POST", body=F["samples"]["support:tickets.write"]); t.ok("support:articles.write", "POST", body=F["samples"]["support:articles.write"])
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
-        t.everything()
+        t.everything(); t.hiring()
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
         t.p.shared.set_role(t.biz, "own", "owner", "x"); t.p.layouts.use(t.biz, "event", "e1", LAYOUTS[0], "own", now=1_800_000_000)
         for scope, want in F["gives"].items():

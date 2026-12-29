@@ -29585,7 +29585,98 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "where": {
+              "type": "string"
+             },
+             "country": {
+              "type": "string"
+             },
+             "town": {
+              "type": "string"
+             },
+             "pay_min_minor": {
+              "type": "integer"
+             },
+             "pay_max_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "per": {
+              "type": "string"
+             },
+             "places": {
+              "type": "integer"
+             },
+             "places_left": {
+              "type": "integer"
+             },
+             "state": {
+              "type": "string"
+             },
+             "last_day": {
+              "type": "string",
+              "format": "date"
+             },
+             "opened_day": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "applied": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "title",
+             "kind",
+             "where",
+             "country",
+             "town",
+             "pay_min_minor",
+             "pay_max_minor",
+             "currency",
+             "per",
+             "places",
+             "places_left",
+             "state",
+             "last_day",
+             "opened_day",
+             "applied"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29641,17 +29732,112 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "words": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "full_time",
+           "part_time",
+           "contract",
+           "temporary",
+           "seasonal",
+           "shift",
+           "day",
+           "internship",
+           "apprenticeship",
+           "graduate",
+           "volunteer",
+           "household",
+           "trade",
+           "farm",
+           "public",
+           "executive"
+          ]
+         },
+         "where": {
+          "type": "string",
+          "enum": [
+           "on_site",
+           "hybrid",
+           "remote"
+          ]
+         },
+         "country": {
+          "type": "string"
+         },
+         "town": {
+          "type": "string"
+         },
+         "pay_min_minor": {
+          "type": "integer"
+         },
+         "pay_max_minor": {
+          "type": "integer"
+         },
+         "currency": {
+          "type": "string"
+         },
+         "per": {
+          "type": "string",
+          "enum": [
+           "hour",
+           "day",
+           "week",
+           "month",
+           "year",
+           "piece",
+           "none"
+          ]
+         },
+         "must": {
+          "type": "array"
+         },
+         "nice": {
+          "type": "array"
+         },
+         "languages": {
+          "type": "array"
+         },
+         "criteria": {
+          "type": "array"
+         },
+         "hours_week": {
+          "type": "integer"
+         },
+         "start_day": {
+          "type": "string",
+          "format": "date"
+         },
+         "hide_names": {
+          "type": "boolean"
+         },
+         "places": {
+          "type": "integer"
+         },
+         "last_day": {
+          "type": "string",
+          "format": "date"
+         },
+         "free_for_people": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "title",
+         "words",
+         "kind",
+         "where",
+         "per",
+         "last_day",
+         "free_for_people"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -29733,83 +29919,80 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "jobs_jobs_change",
-    "tags": [
-     "LynkJobs"
-    ],
-    "security": [
-     {
-      "key": [
-       "jobs:jobs.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "where": {
+           "type": "string"
+          },
+          "country": {
+           "type": "string"
+          },
+          "town": {
+           "type": "string"
+          },
+          "pay_min_minor": {
+           "type": "integer"
+          },
+          "pay_max_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "per": {
+           "type": "string"
+          },
+          "places": {
+           "type": "integer"
+          },
+          "places_left": {
+           "type": "integer"
+          },
+          "state": {
+           "type": "string"
+          },
+          "last_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "opened_day": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "applied": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "title",
+          "kind",
+          "where",
+          "country",
+          "town",
+          "pay_min_minor",
+          "pay_max_minor",
+          "currency",
+          "per",
+          "places",
+          "places_left",
+          "state",
+          "last_day",
+          "opened_day",
+          "applied"
+         ]
         }
        }
       }
@@ -29880,7 +30063,74 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "job": {
+              "type": "string"
+             },
+             "stage": {
+              "type": "string"
+             },
+             "ended": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "reason": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "way": {
+              "type": "string"
+             },
+             "sent_day": {
+              "type": "string",
+              "format": "date"
+             },
+             "answer_by": {
+              "type": "string",
+              "format": "date"
+             },
+             "changed_day": {
+              "type": "string",
+              "format": "date"
+             }
+            },
+            "required": [
+             "id",
+             "job",
+             "stage",
+             "ended",
+             "reason",
+             "way",
+             "sent_day",
+             "answer_by",
+             "changed_day"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29951,7 +30201,56 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "job": {
+           "type": "string"
+          },
+          "stage": {
+           "type": "string"
+          },
+          "ended": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "way": {
+           "type": "string"
+          },
+          "sent_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "answer_by": {
+           "type": "string",
+           "format": "date"
+          },
+          "changed_day": {
+           "type": "string",
+           "format": "date"
+          }
+         },
+         "required": [
+          "id",
+          "job",
+          "stage",
+          "ended",
+          "reason",
+          "way",
+          "sent_day",
+          "answer_by",
+          "changed_day"
+         ]
         }
        }
       }
@@ -30009,95 +30308,27 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   }
-  },
-  "/v1/jobs/offers/{record}": {
-   "patch": {
-    "operationId": "jobs_offers_change",
-    "tags": [
-     "LynkJobs"
-    ],
-    "security": [
-     {
-      "key": [
-       "jobs:offers.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "application": {
+          "type": "string"
+         },
+         "amount_minor": {
+          "type": "integer"
+         },
+         "start_day": {
+          "type": "string",
+          "format": "date"
+         },
+         "open_days": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "application",
+         "amount_minor",
+         "start_day"
+        ],
+        "additionalProperties": false
        }
       }
      }
