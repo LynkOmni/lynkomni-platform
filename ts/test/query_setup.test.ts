@@ -32,7 +32,7 @@ import { qyAround, qyByDay } from "../src/querysee.js";
 import { qyAsked, qyPageLangs, qyTogether } from "../src/querywords.js";
 import { qySameRival } from "../src/queryrivals.js";
 
-const W = Object.assign({}, ...["query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")))) as Record<string, string>;
+const W = Object.assign({}, ...["fields", "query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")))) as Record<string, string>;
 const make = (): { v: QueryView; w: ReturnType<typeof qsWorld> } => { const w = qsWorld(Date.UTC(2026, 11, 25) / 1000); return { w, v: new QueryView({ t: (k, x = {}) => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])); }, num: String, money: (n) => `$${n}`, day: (d) => d }, w) }; };
 const PLANNER = "Keyword Stats 2026-12-25 at 10_00_00\nDecember 1, 2025 - November 30, 2026\nKeyword\tCurrency\tAvg. monthly searches\tCompetition\nmandazi kigali\tRWF\t1,300\tLow\nRye Bread\tRWF\t1100\tLow\n\nrye bread\tRWF\t1100\tLow\nrye bread\tRWF\t900\tLow\nama@shop.example\tRWF\t50\tLow\nsamosa\tRWF\t10 – 100\tLow\n";
 

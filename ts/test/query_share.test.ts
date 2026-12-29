@@ -29,3 +29,8 @@ test("pages about a topic, names in AI answers and a city stand on the screen an
   v.act("go:answers"); assert.ok(v.draw().includes("In 21 of 48 answers") && v.draw().includes("In 22 of 48 answers")); v.act("go:ranks"); assert.ok(v.draw().includes(W["qy_vw_sub"]!)); assert.ok(!/NaN|undefined/.test(v.draw()));
   v.act("go:setup"); Object.assign(v.f, { hstool: "Bing", hskind: "place", hsland: "RW", hscity: "Kigali", hsrows: "Keyword,Position\nrye bread,3" }); v.act("history"); assert.equal(w.live.history(w.site).find((h) => h.tool === "Bing")!.rows[0]!.country, "RW:Kigali"); v.act("go:ranks"); assert.ok(v.draw().includes("Kigali, RW: 3"));
 });
+test("a rival's ads from the public record, and the name it is looked for by", () => {
+  const { v, w } = make(), y = w.rivals.find((x) => x.rival === "good-oven.example")!; v.act("go:links"); v.act("onerival:good-oven.example"); let h = v.draw(); assert.ok(h.includes("Good Oven Ltd")); assert.match(h, /Shown 12,?000 to 20,?000 times/); assert.ok(h.includes("good-oven/3"));
+  v.f["raname"] = "a@b.example"; v.act("advertiser"); assert.equal(v.note?.ok, false); v.f["raname"] = " Good  Oven  Rwanda "; v.act("advertiser"); assert.equal(y.ads!.name, "Good Oven Rwanda"); assert.deepEqual(w.live.changes.at(-1)!.data, { site: w.site, rival: "good-oven.example", name: "Good Oven Rwanda" }); h = v.draw(); assert.ok(h.includes(W["qy_ra_wait"]!));
+  v.act("advertiser"); assert.equal(y.ads, null); v.act("advertiser"); assert.equal(v.note?.text, W["qy_why_fields"]); v.act("who:Keza"); v.act("go:links");
+});

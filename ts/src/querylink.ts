@@ -10,7 +10,7 @@ import type { QyScreen } from "./queryload.js";
 import type { QsWorld } from "./querysample.js";
 import type { QyTwoPages, QyTableRow } from "./querysee.js";
 
-export interface QyAsk { id: number; kind: "check" | "outline" | "draft" | "log_key" | "page_list" | "everything" | "reviews" | "invite" | "show" | "table" | "pair"; data: Record<string, unknown> }
+export interface QyAsk { id: number; kind: "check" | "outline" | "draft" | "log_key" | "gate" | "page_list" | "everything" | "reviews" | "invite" | "show" | "table" | "pair"; data: Record<string, unknown> }
 export interface QyCall { visit: string; site: string | null; changes: Pick<QyChange, "seq" | "at" | "kind" | "data">[]; asks: QyAsk[]; have: string | null }
 /** LynkQuery's switch stands on look only or off (services/query_rest.py): why, when it is expected back, and when to ask again. */
 export interface QyRest { position: "look" | "off"; why: string; /** Seconds since 1970; null when nobody can say. */ back_at: number | null; late: boolean; try_again_s: number }
@@ -34,7 +34,7 @@ export class QyLink {
   private ask(kind: QyAsk["kind"], data: Record<string, unknown>): boolean { if (this.asks.length >= QUERY_REG.door.asks_most) return false; if (!this.asks.some((a) => a.kind === kind && JSON.stringify(a.data) === JSON.stringify(data))) this.asks.push({ id: ++this.lastAsk, kind, data }); return true; }
   private doors(): QyDoors {
     return { ...this.other, keeps: true, check: (site) => this.ask("check", { site }), outline: (site, word, addresses, country = "") => this.ask("outline", { site, word, addresses, ...(country ? { country } : {}) }), draftText: (site, plan) => this.ask("draft", { site, plan }),
-      everything: (site) => this.ask("everything", { site }), pageList: (site) => this.ask("page_list", { site }), reviews: (site) => this.ask("reviews", { site }), table: (site, lines) => this.ask("table", { site, lines }), pair: (site, mine, other) => this.ask("pair", { site, mine, other }), show: (site, sheet) => (this.ask("show", { site, ...sheet }) ? "" : null), invite: (client, site) => (this.ask("invite", { site, client }) ? "" : null), logKey: (site) => (this.ask("log_key", { site }) ? "" : null), page: this.other.page ?? ((address) => { const s = [...(this.world?.live.sites.values() ?? [])].find((x) => address.startsWith(x.address)); return !!s?.counter; }) };
+      everything: (site) => this.ask("everything", { site }), pageList: (site) => this.ask("page_list", { site }), reviews: (site) => this.ask("reviews", { site }), table: (site, lines) => this.ask("table", { site, lines }), pair: (site, mine, other) => this.ask("pair", { site, mine, other }), show: (site, sheet) => (this.ask("show", { site, ...sheet }) ? "" : null), invite: (client, site) => (this.ask("invite", { site, client }) ? "" : null), connectGate: (site, login) => this.ask("gate", { site, ...login, consent: true }), logKey: (site) => (this.ask("log_key", { site }) ? "" : null), page: this.other.page ?? ((address) => { const s = [...(this.world?.live.sites.values() ?? [])].find((x) => address.startsWith(x.address)); return !!s?.counter; }) };
   }
   /** What this device kept for this very person; anything else, or anything broken, is forgotten. */
   open(): QsWorld | null {
@@ -48,7 +48,7 @@ export class QyLink {
   /** Keeps the page as it is now, with all that waits. Figures too big to keep are left out, the waiting work never. */
   keep(): boolean {
     const w = this.world; if (!w || this.at === null) return false; const live = w.live, wait = live.changes.filter((c) => c.state !== "accepted");
-    const s = JSON.stringify({ v: 1, me: this.me, visit: this.visit, seq: live.lastSeq, ask: this.lastAsk, at: this.at, version: this.version, screen: qyDump(w, this.who(live)), changes: wait, asks: this.asks } satisfies QyKeptHere);
+    const s = JSON.stringify({ v: 1, me: this.me, visit: this.visit, seq: live.lastSeq, ask: this.lastAsk, at: this.at, version: this.version, screen: qyDump(w, this.who(live)), changes: wait, asks: this.asks.filter((a) => a.kind !== "gate") } satisfies QyKeptHere);
     if (new TextEncoder().encode(s).length > QUERY_REG.door.kept_bytes) { const lean = JSON.stringify({ ...(JSON.parse(s) as QyKeptHere), version: null, screen: qyLean(qyDump(w, this.who(live))) }); if (new TextEncoder().encode(lean).length > QUERY_REG.door.kept_bytes) return false; this.store.write(lean); return true; } this.store.write(s); return true;
   }
   private who(live: LiveQuery): string { return live.me; }
@@ -63,7 +63,8 @@ export class QyLink {
         this.again = false; const live = this.world?.live; if (live) live.online = true;
         const changes = (live?.send() ?? []).slice(0, QUERY_REG.door.changes_most), asks = this.asks.slice(), whole = this.wanted === null && !changes.length && !asks.length;
         let r: unknown; try { r = await this.post({ visit: this.visit, site: this.wanted ?? this.world?.site ?? null, changes: changes.map(({ seq, at, kind, data }) => ({ seq, at, kind, data })), asks, have: whole ? this.version : null }); } catch { r = null; }
-        if (!qlAnswer(r)) { if (live) live.online = false; this.keep(); return "offline"; }
+        if (!qlAnswer(r)) { if (live) live.online = false; this.asks = this.asks.filter((a) => a.kind !== "gate");                      // a login never waits on a device: it is typed again
+          this.keep(); return "offline"; }
         this.rest = r.state === "rest" ? r.rest ?? null : null;
         if (this.rest) {                                                                                     // nothing was taken: all that waits stays here, and what can be seen is seen
           if (r.screen && !this.waits) { const w = qyWorld(r.screen, this.now, this.doors()); w.live.lastSeq = live?.lastSeq ?? 0; w.live.changes.push(...(live?.changes.filter((c) => c.state === "failed") ?? [])); this.world = w; this.version = r.version; this.at = this.now(); this.wanted = null; }

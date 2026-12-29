@@ -134,6 +134,46 @@ class SandboxPopularityBands(PopularityBands):
     def bands(self, hosts): return {h: b for h in hosts if (b := self.STEPS[hashlib.sha256(h.encode()).digest()[0] % 8])}
 
 
+class AdRecords:
+    """A free public record of ads, made because the law asks for it: which ads a company showed, when and where. It holds no price."""
+
+    def ads(self, names, since):
+        """{name in small letters: [{id, link, kind: text | picture | video, first, last, lands: [code], low, high}]} for ads last shown since a day.
+        All names in one question, because each question reads the whole record. low and high: how often an ad was shown, or None."""
+        raise NotImplementedError
+
+
+class GoogleAdRecords(AdRecords):
+    """Google's public data set of its Ads Transparency Center: ads shown in the European Economic Area, Türkiye and Brazil (its own page and
+    descriptions of its columns, read 29 December 2026). call(question, values) -> rows as dictionaries, handed in with the connection.
+    NOT YET RUN against the real data set: its first run with the real connection is the check of these column names."""
+    ASK = """select creative_id, creative_page_url, ad_format_type, lower(advertiser_disclosed_name) as name, region_stats
+from `bigquery-public-data.google_ads_transparency_center.creative_stats`
+where lower(advertiser_disclosed_name) in unnest(@names) and exists (select 1 from unnest(region_stats) r where r.last_shown >= @since)"""
+    KIND = {"TEXT": "text", "IMAGE": "picture", "VIDEO": "video"}
+
+    def __init__(self, call): self.call = call
+
+    def ads(self, names, since):
+        out = {}
+        for r in self.call(self.ASK, {"names": sorted(names), "since": since}):
+            l = [x for x in r["region_stats"] or [] if x.get("last_shown")]; kind = self.KIND.get(r["ad_format_type"])
+            if not l or not kind: continue
+            lands = sorted({x["region_code"] for x in l if len(x.get("region_code") or "") == 2 and x["region_code"] != "EU"}); every = [x for x in l if x.get("times_shown_lower_bound") is not None and x.get("times_shown_upper_bound") is not None]
+            whole = [x for x in every if x["region_code"] in ("EEA", "EU")]; every = whole + [x for x in every if x["region_code"] in ("TR", "BR")] if whole else every       # the area's own sum, not its countries once more
+            out.setdefault(r["name"], []).append({"id": r["creative_id"], "link": r["creative_page_url"], "kind": kind, "first": min(str(x["first_shown"])[:10] for x in l if x.get("first_shown")) if any(x.get("first_shown") for x in l) else str(l[0]["last_shown"])[:10], "last": max(str(x["last_shown"])[:10] for x in l), "lands": lands,
+                                                  "low": sum(int(x["times_shown_lower_bound"]) for x in every) if every else None, "high": sum(int(x["times_shown_upper_bound"]) for x in every) if every else None})
+        return out
+
+
+class SandboxAdRecords(AdRecords):
+    """SANDBOX: the ads handed in, so tests and the emulator repeat."""
+
+    def __init__(self, rows=None): self.rows, self.asked = rows or {}, []
+
+    def ads(self, names, since): self.asked.append(sorted(names)); return {n: [x for x in self.rows[n] if x["last"] >= since] for n in names if n in self.rows}
+
+
 class PublicCopy:
     """A free public copy of the web, made new every month or so, in many packed files that list each page's title and links."""
 

@@ -142,8 +142,9 @@ def _cut(wire):
     except OSError: pass
 
 
-def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic, whole=60, how="GET"):
-    """One polite visit. Returns the last answer with every step it took; status 0 is no answer. Raises PermissionError for an address we never visit."""
+def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic, whole=60, how="GET", sign=None):
+    """One polite visit. Returns the last answer with every step it took; status 0 is no answer. Raises PermissionError for an address we never visit.
+    sign: a login that travels only to its own website and folder (services/query_gate.py), asked again at every step."""
     most, hops, start = most or ROBOT["page_max_bytes"], [], clock()
     for _ in range(HOPS + 1):
         try:
@@ -168,7 +169,7 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
                 sock = tls.wrap_socket(sock, server_hostname=u.hostname)
             c = http.client.HTTPConnection(u.hostname, port, timeout=timeout)
             c.sock = sock
-            c.request(how, urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip"})
+            c.request(how, urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip", **({"Authorization": sign[2]} if sign and _signs(url, *sign[:2]) else {})})
             r = c.getresponse()
             head = {k.lower(): v for k, v in r.getheaders()}
             body = b"" if r.status in (301, 302, 303, 307, 308) else _unpack(r.read(most), head.get("content-encoding", "").lower(), most)
@@ -189,10 +190,15 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
 
 
 
-def look(url, visit=fetch):
+def _signs(url, host, folder):
+    from services.query_gate import goes
+    return goes(url, host, folder)
+
+
+def look(url, visit=fetch, **more):
     """Is it there, and how big is it? Only the head is asked for; a server that does not answer that is asked for the first letter."""
-    a = visit(url, how="HEAD")
-    return a if 200 <= a["status"] < 300 or a["status"] in (404, 410) else visit(url, most=1)
+    a = visit(url, how="HEAD", **more)
+    return a if 200 <= a["status"] < 300 or a["status"] in (404, 410) else visit(url, most=1, **more)
 
 
 
@@ -271,6 +277,8 @@ class QueryCloud:
         s.google = QueryGoogle(s)
         from services.query_leave import QueryLeave
         s.leave = QueryLeave(s)
+        from services.query_gate import QueryGate
+        s.gate = QueryGate(s)
         from services.query_guests import QueryGuests
         s.guests = QueryGuests(s)
         from services.query_show import QueryShow
@@ -427,7 +435,9 @@ class QueryCloud:
                     if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
                     continue
                 least = max(ROBOT["pace_ms"], REG["scope"]["slow_pace_ms"] if mine and s.check.scope(owner, site)["slow"] else 0, min(ROBOT["pace_max_ms"], (0 if rob == "closed" else rob["delay_s"]) * 1000))
-                a = (s.peek if file else s.visit)(address)
+                sign = s.gate.sign(owner, site, address) if mine or file else None
+                a = (s.peek if file else s.visit)(address, **({"sign": sign} if sign else {}))
+                if sign and _signs(a.get("address", address), *sign[:2]): s.gate.answered(owner, site, a["status"])
             except PermissionError:
                 s.db.execute("delete from qy_wait where id=?", (i,))
                 if file: continue
@@ -670,7 +680,7 @@ class QueryCloud:
     def forget(s, owner):
         """Everything of a business that leaves, in every table that has an owner."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
-        for r, in s.db.execute("select google_ref from qy_site where owner=? and google_ref is not null union select secret_ref from qy_ai where owner=?", (owner, owner)).fetchall(): s.let_go(r)
+        for r, in s.db.execute("select google_ref from qy_site where owner=? and google_ref is not null union select secret_ref from qy_ai where owner=? union select secret_ref from qy_gate where owner=?", (owner, owner, owner)).fetchall(): s.let_go(r)
         for t in s.leave.tables(): s.db.execute(f"delete from {t} where owner=?", (owner,))
         s.begin.unwanted(); s.db.commit()
 
@@ -730,7 +740,7 @@ class QueryAutomations:
         s.q.asks.step(subject, now, 5)                         # as above
 
     def rivals_week(s, subject, payload, now=None):
-        n = s.q.rivals.week(subject, now); return {"waiting": n} if n else None
+        n = s.q.rivals.week(subject, now); s.q.rivals.ads(now); return {"waiting": n} if n else None
 
     def branches(s, subject, payload, now=None):
         n = s.q.near.week(subject, now); return {"words": n} if n else None

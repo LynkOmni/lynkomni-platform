@@ -3194,6 +3194,9 @@
   "most": 10,
   "pages": 10,
   "words": 20000,
+  "ads_every": 7,
+  "ads_days": 365,
+  "ads_most": 500,
   "club_min": 10
  },
  "history": {

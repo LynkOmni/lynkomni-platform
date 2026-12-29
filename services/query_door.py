@@ -13,7 +13,7 @@ from services.query_screen import nothing_yet, screen
 D = Q.REG["door"]
 VISIT = re.compile(r"[a-z0-9]{16,40}\Z")
 LOOKS = {"page_list", "reviews", "table", "pair"}                   # these only look: when their answer was lost, it is given again
-SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many"}
+SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many", "fields", "no_consent"}
 
 
 class QueryDoor:
@@ -57,6 +57,7 @@ class QueryDoor:
             elif kind == "outline": s.q.desk.outline(me.owner, me.role, site, d["word"], d["addresses"], t, d.get("country", ""))
             elif kind == "draft": s.q.write.draft(me.owner, me.role, site, d["plan"], t)
             elif kind == "log_key": more = {"key": s.q.logs.make_key(me.owner, me.role, me.name, site, t)}
+            elif kind == "gate": s.q.gate.set(me.owner, me.role, me.name, site, d["name"], d["password"], d["folder"], d["consent"], t)
             elif kind == "everything": more = {"ticket": s.q.leave.ticket(me.owner, me.role, site, t)}
             elif kind == "invite": more = {"invite": {"client": d["client"], "code": s.q.guests.invite(me.owner, me.role, me.name, d["client"], t)}}
             elif kind == "show": more = {"show": s.q.show.make(me.owner, me.role, me.name, site, d, t)}

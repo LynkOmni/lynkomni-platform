@@ -43,6 +43,7 @@
       "ill": null,
       "over": false,
       "gstate": "soon",
+      "gate": null,
       "goes": null,
       "proof": "proven",
       "counter": true,
@@ -59,6 +60,7 @@
       "ill": null,
       "over": false,
       "gstate": "soon",
+      "gate": null,
       "goes": null,
       "proof": "not_asked",
       "counter": false,
@@ -75,6 +77,7 @@
       "ill": null,
       "over": false,
       "gstate": "soon",
+      "gate": null,
       "goes": null,
       "proof": "not_asked",
       "counter": false,
@@ -1749,7 +1752,8 @@
         "heads": []
        }
       ],
-      "changes": []
+      "changes": [],
+      "ads": null
      }
     ],
     "band": null,
@@ -2326,6 +2330,7 @@
       "ill": null,
       "over": false,
       "gstate": "soon",
+      "gate": null,
       "goes": null,
       "proof": "proven",
       "counter": true,
@@ -2342,6 +2347,7 @@
       "ill": null,
       "over": false,
       "gstate": "soon",
+      "gate": null,
       "goes": null,
       "proof": "not_asked",
       "counter": false,
@@ -3549,7 +3555,8 @@
         "heads": []
        }
       ],
-      "changes": []
+      "changes": [],
+      "ads": null
      }
     ],
     "band": null,
@@ -4060,6 +4067,7 @@
       "ill": null,
       "over": false,
       "gstate": "soon",
+      "gate": null,
       "goes": null,
       "proof": "not_asked",
       "counter": false,
