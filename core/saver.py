@@ -78,6 +78,9 @@ def _best(E, steps, rules, own, full, low):
             break
     best, took = -1, ()
     base = sum(low)
+    # What everything together gives at the highest step, where no other deal is bigger: a safe line below which no other way counts.
+    last, plain = levels[-1][0], all(r["bps"] <= levels[-1][0] for r in rules)
+    sea = sum(full(i, last, 0) for i in range(n)) if plain else -1
     for d, cap in levels:
         gain = [full(i, d, 0) - low[i] for i in range(n)]
         order = sorted(free, key=lambda i: (-gain[i], i))
@@ -85,6 +88,10 @@ def _best(E, steps, rules, own, full, low):
         for i in order:
             pre.append(pre[-1] + gain[i])
         ts = sorted(tied, key=lambda i: (-gain[i], i))
+        if plain and d == last and cap >= n:                                  # everything counts and nothing else is bigger
+            if sea > best:
+                best, took = sea, (d, tuple(ts), tuple(order))
+            continue
         rest = [0] * (len(ts) + 1)
         for j in range(len(ts) - 1, -1, -1):
             rest[j] = rest[j + 1] + gain[ts[j]]
@@ -94,7 +101,8 @@ def _best(E, steps, rules, own, full, low):
             group = [E[i] for i in T]
             sure = sum(full(i, d, deal_of(rules, E[i], group)) - low[i] for i in T)
             room = cap - len(T)
-            if base + sure + rest[j] + pre[min(room, len(order))] <= best:
+            most = base + sure + (rest[j] - rest[min(len(ts), j + room)]) + pre[min(room, len(order))]
+            if most <= best or most < sea:
                 return
             v = base + sure + pre[min(room, len(order))]
             if v > best:
@@ -170,6 +178,8 @@ def plans(held, steps, least=LEAST, rules=(), includes=None, coin=1):
                     carried.add(x["id"])
     items = [{"id": x["id"], "price": x["tiers"][x["tier"]] - inside.get(x["id"], 0), "deal": x.get("deal", 0)} for x in held]
     r = price(items, steps, least, rules, coin)
+    if len(carried) > 4:                                                       # several companies together (core/plan_clock.py join)
+        return _together(held, asked, steps, least, rules, includes, coin, carried, r, items)
     for p in sorted(carried):
         rest = plans([x for x in held if x["id"] != p], steps, least, rules, includes, coin)["pay"]
         want = min(r["normal"], rest + by[p]["tiers"][by[p]["tier"]] * least // (U * coin) * coin)
@@ -183,6 +193,27 @@ def plans(held, steps, least=LEAST, rules=(), includes=None, coin=1):
     r["without_saver"] = max(r["without_saver"], r["pay"])
     at = {x["id"]: i for i, x in enumerate(items)}
     r["prices"], r["lines"] = [items[at[i]]["price"] for i in asked], [r["lines"][at[i]] for i in asked]
+    return r
+
+
+def _together(held, asked, steps, least, rules, includes, coin, carried, r, items):
+    """Many plans that carry another, in different companies: each such pair is worked out by itself at the highest step, which the whole set
+    has with or without any of them, so the sum is the same as trying every way."""
+    top, at = steps[-1][1], {x["id"]: i for i, x in enumerate(items)}
+    if sum(x["price"] > 0 for x in items) - len(carried) < steps[-1][0] or any(q["bps"] > top for q in rules):
+        raise ValueError("too many plans inside each other to work out exactly")
+    for p in sorted(carried):
+        mine = {p, *(q for q in includes.get((p, next(x["tier"] for x in held if x["id"] == p)), {}) if q in at)}
+        one = plans([x for x in held if x["id"] in mine], [[1, top]], least, rules, includes, coin)
+        for x, v in zip([x for x in held if x["id"] in mine], one["lines"]):
+            i = at[x["id"]]
+            r["pay"] += v - r["lines"][i]
+            r["lines"][i] = v
+    r["saved"] = r["normal"] - r["pay"]
+    r["saved_bps"] = r["saved"] * U // r["normal"] if r["normal"] else 0
+    r["by_saver"] = max(0, r["without_saver"] - r["pay"])
+    r["without_saver"] = max(r["without_saver"], r["pay"])
+    r["prices"], r["lines"] = [items[at[x]]["price"] for x in asked], [r["lines"][at[x]] for x in asked]
     return r
 
 

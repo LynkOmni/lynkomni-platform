@@ -56,15 +56,17 @@ export function svPrice(items: readonly SvItem[], steps: SvSteps, least: number 
     held.forEach((x, j) => (rules.some((r) => r.off.includes(x.id) || r.with.includes(x.id)) ? tied : loose).push(j));
     let best = -1, took: { d: number; T: number[]; F: number[] } = { d: 0, T: [], F: [] };
     const marks = [1, ...steps.map((s) => s[0])];
+    const last = svStep(steps, n), plain = rules.every((r) => r.bps <= last), sea = plain ? held.reduce((a, _, j) => a + full(j, last, 0), 0) : -1;   // what everything together gives: a safe line
     for (let l = 0; l < marks.length; l++) {
       const top = l + 1 < marks.length ? marks[l + 1]! - 1 : n, cap = Math.min(top, n), d = svStep(steps, marks[l]!);
       const gain = held.map((_, j) => full(j, d, 0) - low[j]!), by = (a: number, b: number): number => gain[b]! - gain[a]! || a - b;
       const order = loose.slice().sort(by), ts = tied.slice().sort(by), pre = [0]; for (const j of order) pre.push(pre[pre.length - 1]! + gain[j]!);
+      if (plain && d === last && cap >= n) { if (sea > best) { best = sea; took = { d, T: ts, F: order }; } break; }   // everything counts and nothing else is bigger
       const rest = new Array<number>(ts.length + 1).fill(0); for (let j = ts.length - 1; j >= 0; j--) rest[j] = rest[j + 1]! + gain[ts[j]!]!;
       const look = (from: number, T: number[]): void => {
         const group = T.map((j) => held[j]!); let v = base; for (const j of T) v += full(j, d, svDeal(rules, held[j]!, group)) - low[j]!;
         const room = cap - T.length, more = pre[Math.min(room, order.length)]!;
-        if (v + rest[from]! + more <= best) return;
+        const most = v + rest[from]! - rest[Math.min(ts.length, from + room)]! + more; if (most <= best || most < sea) return;
         if (v + more > best) { best = v + more; took = { d, T, F: order.slice(0, room) }; }
         if (room === 0) return;
         for (let q = from; q < ts.length; q++) look(q + 1, [...T, ts[q]!]);
@@ -97,7 +99,13 @@ export function svPlans(asked: readonly SvPlan[], steps: SvSteps, least: number 
     const part = Math.min(own(y), y.tiers[t] ?? 0); inside[q] = Math.max(inside[q] ?? 0, part); if (part < own(y) && !carried.includes(x.id)) carried.push(x.id);
   }
   const items = held.map((x) => ({ id: x.id, price: own(x) - (inside[x.id] ?? 0), deal: x.deal ?? 0 })), r = svPrice(items, steps, least, rules, coin);
-  for (const p of carried.sort(svText)) {
+  if (carried.length > 4) {                                                   // several companies together (ts/src/planclock.ts join): the port of core/saver.py _together
+    const top = steps[steps.length - 1]!; if (items.filter((x) => x.price > 0).length - carried.length < top[0] || rules.some((q) => q.bps > top[1])) throw new Error("too many plans inside each other to work out exactly");
+    for (const p of carried.sort(svText)) {
+      const me = held.find((x) => x.id === p)!, gives = includes.find((i) => i.plan === p && i.tier === me.tier)!.gives, some = held.filter((x) => x.id === p || x.id in gives), one = svPlans(some, [[1, top[1]]], least, rules, includes, coin);
+      some.forEach((x, k) => { const i = items.findIndex((y) => y.id === x.id); r.pay += one.lines[k]! - r.lines[i]!; r.lines[i] = one.lines[k]!; });
+    }
+  } else for (const p of carried.sort(svText)) {
     const me = held.find((x) => x.id === p)!, rest = svPlans(held.filter((x) => x.id !== p), steps, least, rules, includes, coin).pay;
     const want = Math.min(r.normal, rest + Math.floor((own(me) * least) / (SV_U * coin)) * coin);
     const order = items.map((_, i) => i).sort((a, b) => Number(items[a]!.id !== p) - Number(items[b]!.id !== p) || a - b);

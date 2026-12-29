@@ -33,6 +33,7 @@ class PlanClock:
         s.asleep = {}                                                         # a paused plan: tier, every, until (None: until the owner wakes it)
         s.days = {}                                                           # day: {plan: (tier, every)} held that day
         s.paid = {}                                                           # day: what is paid for that day, as a month's price
+        s.low = {}                                                            # day: what a refund counts from, after a company left a group (never more than was paid)
         s.soft = {}                                                           # day: plans that still count for the step in a soft landing
         s.soft_last, s.since, s.exact, s.charged, s.bills = None, None, Fraction(0), 0, []
         s._memo = {}
@@ -76,9 +77,22 @@ class PlanClock:
             now = s._q(held, s.soft.get(d, 0)) if held else Fraction(0)
             if tier is not None and s.soft.get(d):                            # a soft landing lowers what is still to pay, never gives money out
                 now = max(now, s.paid.get(d, Fraction(0)))
-            total += (now - s.paid.get(d, Fraction(0))) * share
-            s.days[d], s.paid[d] = held, now
+            total += s._move(d, now) * share
+            s.days[d] = held
         return total
+
+    def _move(s, d, now):
+        """What is still to pay (or comes back) when a day's price becomes `now`. After leaving a group a day may be paid with the group's
+        discount: up to its own price nothing more is charged, and only what is below the money really paid comes back."""
+        was = s.paid.get(d, Fraction(0))
+        low = s.low.get(d, was)
+        if low <= now <= was and low != was:
+            return Fraction(0)
+        diff = now - was if now > was else now - low
+        s.paid[d] = now
+        if d in s.low:
+            s.low[d] = low + diff if now > was else now
+        return diff
 
     def _bill(s, day, plan, why, amount):
         """Rounded once: the running total never drifts by more than half a coin."""
@@ -157,8 +171,8 @@ class PlanClock:
             held = {k: v for k, v in s.days.get(d, {}).items() if k != plan}
             held[to] = (tier, p["every"])
             now = s._q(held, s.soft.get(d, 0))
-            total += (now - s.paid.get(d, Fraction(0))) * share
-            s.days[d], s.paid[d] = held, now
+            total += s._move(d, now) * share
+            s.days[d] = held
         del s.plans[plan]
         s.asleep.pop(to, None)
         return s._bill(day, to, "swapped", total)
@@ -261,6 +275,92 @@ class PlanClock:
         amount = d["amount"] + s._set(plan, p["tier"], d["until"], d["end"])
         p["end"], p["due"] = d["end"], None
         return s._bill(day, plan, "paid_late", amount)
+
+    # ---- companies proven to have the same owner (SAVER 7, 13): one clock for all their plans, each named company|plan
+    def named(s, who):
+        """The same clock with every plan named who|plan, ready to stand beside other companies' plans. Another deal between plans and a plan
+        inside another stay within the one company."""
+        f = lambda p: f"{who}|{p}"
+        s.prices, s.deals = {f(k): v for k, v in s.prices.items()}, {f(k): v for k, v in s.deals.items()}
+        s.rules = [{**r, "off": tuple(map(f, r["off"])), "with": tuple(map(f, r["with"])), **({"kinds": {f(k): v for k, v in r["kinds"].items()}} if r.get("kinds") else {})} for r in s.rules]
+        s.includes = {(f(p), t): {f(k): v for k, v in x.items()} for (p, t), x in s.includes.items()}
+        s.plans, s.asleep = {f(k): v for k, v in s.plans.items()}, {f(k): v for k, v in s.asleep.items()}
+        s.days = {d: {f(k): v for k, v in h.items()} for d, h in s.days.items()}
+        s.bills, s._memo = [{**b, "plan": f(b["plan"])} for b in s.bills], {}
+        return s
+
+    def join(s, day, other):
+        """Another company's plans count with these from today. For the days both have already paid, the difference comes back at once, as when
+        a plan is added; every next payment is worked out for all together. Nobody pays anything for joining."""
+        s.run(day)
+        other.run(day)
+        if set(s.prices) & set(other.prices):
+            raise ValueError("this company is already counted")
+        sides = [(k.days, k.paid, min(k.plans, default=None)) for k in (s, other)]
+        days, paid, low, back = {}, {}, {**other.low, **s.low}, [Fraction(0), Fraction(0)]
+        s.prices, s.deals, s.includes = {**s.prices, **other.prices}, {**s.deals, **other.deals}, {**s.includes, **other.includes}
+        s.rules, s.plans, s.asleep = [*s.rules, *other.rules], {**s.plans, **other.plans}, {**s.asleep, **other.asleep}
+        s.exact, s.charged, s.bills, s._memo = s.exact + other.exact, s.charged + other.charged, s.bills + other.bills, {}
+        for d, n in other.soft.items():
+            s.soft[d] = max(n, s.soft.get(d, 0))
+        month = {d: share for d, share in s._span(day, day, max([day, *(d + DAY for k in sides for d in k[0])]))}
+        for d in set(sides[0][0]) | set(sides[1][0]):
+            a, b = (k[0].get(d, {}) for k in sides)
+            was = [k[1].get(d, Fraction(0)) for k in sides]
+            days[d], paid[d] = {**a, **b}, sum(was)
+            low[d] = sum(k.low.get(d, w) for k, w in zip((s, other), was))
+            if d >= day and a and b:
+                now = min(low[d], s._q(days[d], s.soft.get(d, 0)))
+                lines = s.price(days[d], FINE, s.soft.get(d, 0))
+                part = Fraction(sum(v for p, v in zip(sorted(days[d]), lines["lines"]) if p in a), max(1, lines["pay"]))
+                mine = [was[0] - now * part, was[1] - now * (1 - part)]
+                mine = [max(Fraction(0), min(low[d] - now, mine[0])), Fraction(0)]
+                mine[1] = low[d] - now - mine[0]
+                back = [x + m * month[d] for x, m in zip(back, mine)]
+                paid[d] = low[d] = now
+        s.days, s.paid, s.low = days, paid, {d: v for d, v in low.items() if v != paid.get(d, v)}
+        s.soft_last = max((x for x in (s.soft_last, other.soft_last) if x), default=None)
+        s.since = min((x for x in (s.since, other.since) if x), default=None)
+        s._watch(day)
+        return [s._bill(day, k[2], "joined", -x) for k, x in zip(sides, back) if x]
+
+    def leave(s, day, who, last=False):
+        """A company goes its own way: its plans stand alone from today. What is already paid is never charged again, on either side; the next
+        payments are worked out for each side by itself. Returns the leaving company's clock, its plans under their own names. last: the one company
+        that is left keeps the clock's whole past."""
+        import copy
+        s.run(day)
+        mine = lambda p: p.startswith(who + "|")
+        out = copy.deepcopy(s)
+        all_days = {d: dict(h) for d, h in s.days.items() if d >= day}
+        lines = {d: s.price(h, FINE, s.soft.get(d, 0)) for d, h in all_days.items()}
+        for k, keep in ((s, lambda p: not mine(p)), (out, mine)):
+            k.prices, k.deals = {p: v for p, v in k.prices.items() if keep(p)}, {p: v for p, v in k.deals.items() if keep(p)}
+            k.rules, k.includes = [r for r in k.rules if keep(r["off"][0])], {x: v for x, v in k.includes.items() if keep(x[0])}
+            k.plans, k.asleep, k._memo = {p: v for p, v in k.plans.items() if keep(p)}, {p: v for p, v in k.asleep.items() if keep(p)}, {}
+            k.bills = [b for b in k.bills if keep(b["plan"])]
+            for d in list(k.days):
+                k.days[d] = {p: v for p, v in k.days[d].items() if keep(p)}
+                if d < day:
+                    continue
+                if not k.days[d]:
+                    k.paid.pop(d, None), k.low.pop(d, None), k.days.pop(d)
+                    continue
+                got = Fraction(sum(v for p, v in zip(sorted(all_days[d]), lines[d]["lines"]) if keep(p)), max(1, lines[d]["pay"])) * k.low.get(d, k.paid[d])
+                k.paid[d] = max(got, k._q(k.days[d], k.soft.get(d, 0)))
+                k.low[d] = got
+        if not last:
+            out.exact, out.charged, out.since = Fraction(0), 0, None
+        for k in (s, out):
+            k._watch(day)
+        cut = len(who) + 1
+        out.prices, out.deals = {p[cut:]: v for p, v in out.prices.items()}, {p[cut:]: v for p, v in out.deals.items()}
+        out.rules = [{**r, "off": tuple(p[cut:] for p in r["off"]), "with": tuple(p[cut:] for p in r["with"]), **({"kinds": {p[cut:]: v for p, v in r["kinds"].items()}} if r.get("kinds") else {})} for r in out.rules]
+        out.includes = {(p[cut:], t): {q[cut:]: v for q, v in x.items()} for (p, t), x in out.includes.items()}
+        out.plans, out.asleep = {p[cut:]: v for p, v in out.plans.items()}, {p[cut:]: v for p, v in out.asleep.items()}
+        out.days = {d: {p[cut:]: v for p, v in h.items()} for d, h in out.days.items()}
+        out.bills, out._memo = [{**b, "plan": b["plan"][cut:]} for b in out.bills], {}
+        return out
 
     def _watch(s, day):
         """Since when two or more plans have been held without a break."""

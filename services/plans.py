@@ -10,6 +10,7 @@ from core.books import rate_bp
 from core.money import to_minor
 from core.plan_clock import PlanClock
 from core.regions import country
+from core.secrethash import lookup_digest
 from services import billing as B
 
 ACTS = ("buy", "change", "drop", "keep", "give_back", "swap", "pause", "wake")
@@ -39,25 +40,75 @@ class PlanDesk:
         return saver.with_tax(amount, rate_bp(country(s.c.profile(account)["country"])["tax_rate"]))
 
     # ---- the clock, rebuilt from the log
-    def clock(s, account, day=None):
-        """Prices are the ones of the day the first plan was bought until a new price list is announced; they travel in the log."""
-        k = None
-        for e in s.c.store.of(account, "plan.changed", "plan.run"):
-            x = e["payload"]
-            if k is None:
-                k = PlanClock(x["prices"], B.PLAN_DEALS, deals=x["deals"], includes=B.INCLUDES)
+    def _new(s, account):
+        return PlanClock(s.prices(account), B.PLAN_DEALS, deals=s._sector(account), includes=B.INCLUDES)
+
+    def _line(s, account):
+        """Every company that ever counted its plans with this one, and all their changes in the order they were written."""
+        seen, todo = {account}, [account]
+        while todo:
+            for e in s.c.store.of(todo.pop(), "plan.group"):
+                for a in (e["payload"]["with"], *e["payload"].get("others", ())):
+                    if a not in seen:
+                        seen.add(a)
+                        todo.append(a)
+        return sorted((e for a in seen for e in s.c.store.of(a, "plan.changed", "plan.run", "plan.group")), key=lambda e: e["seq"])
+
+    def _clocks(s, account):
+        """{company: its clock}; companies counted together share one, in which each plan is named company|plan."""
+        ks, sets = {}, {}
+        for e in s._line(account):
+            x, a = e["payload"], e["merchant"]
             at = date.fromisoformat(x["day"])
-            if x["act"] == "run":
-                k.run(at, fails=tuple(x["fails"]))
+            if x["act"] == "told":                                             # the other company's own pointer to the same change
+                continue
+            if a not in ks:
+                ks[a] = PlanClock(x["prices"], B.PLAN_DEALS, deals=x["deals"], includes=B.INCLUDES)
+            k, n = ks[a], s._name(sets, a)
+            if x["act"] == "join":
+                b = x["with"]
+                for c in (a, b):
+                    if c not in sets:
+                        sets[c], ks[c] = {c}, ks[c].named(c)
+                ks[a].join(at, ks[b])
+                k = ks[a]
+                both = sets[a] | sets[b]
+                for c in both:
+                    ks[c], sets[c] = k, both
+            elif x["act"] == "leave":
+                out = k.leave(at, a)
+                left = sets.pop(a) - {a}
+                ks[a] = out
+                for c in left:
+                    sets[c] = left
+                if len(left) == 1:                                            # one company alone is no group any more
+                    c = next(iter(left))
+                    ks[c] = k.leave(at, c, last=True)
+                    sets.pop(c)
+            elif x["act"] == "run":
+                k.run(at, fails=tuple(n(p) if "|" not in p else p for p in x["fails"]))
             elif x["act"] == "pay_late":
-                k.pay_late(at, x["plan"])
+                k.pay_late(at, n(x["plan"]))
             else:
                 k.run(at)
-                s._do(k, at, x["act"], x["plan"], x.get("tier"), x.get("every"), x.get("to"), x.get("until"))
-        k = k or PlanClock(s.prices(account), B.PLAN_DEALS, deals=s._sector(account), includes=B.INCLUDES)
+                s._do(k, at, x["act"], n(x["plan"]), x.get("tier"), x.get("every"), x.get("to") and n(x["to"]), x.get("until"))
+        return ks, sets
+
+    @staticmethod
+    def _name(sets, account):
+        return (lambda p: f"{account}|{p}") if account in sets else (lambda p: p)
+
+    def at(s, account, day=None):
+        """The clock this company is on, how it names this company's plans, and the companies counted together (this one alone: just it)."""
+        ks, sets = s._clocks(account)
+        k = ks.get(account) or s._new(account)
         if day:
             k.run(day)
-        return k
+        return k, s._name(sets, account), sorted(sets.get(account, {account}))
+
+    def clock(s, account, day=None):
+        """Prices are the ones of the day the first plan was bought until a new price list is announced; they travel in the log."""
+        return s.at(account, day)[0]
 
     @staticmethod
     def _do(k, day, act, plan, tier=None, every="month", to=None, until=None):
@@ -91,10 +142,10 @@ class PlanDesk:
         """What a change costs now, with tax, and the new month's price of the whole set. Nothing changes."""
         if act not in ACTS:
             raise ValueError("no such change")
-        k = s.clock(account, day)
+        k, n, _ = s.at(account, day)
         before = k.look(day)
         until = until.isoformat() if isinstance(until, date) else until
-        r = s._do(k, day, act, plan, tier, every, to, until)
+        r = s._do(k, day, act, n(plan), tier, every, to and n(to), until)
         r = r if isinstance(r, dict) else {"amount": 0, "from": r}
         after = k.look(day)
         s.n += 1
@@ -144,11 +195,11 @@ class PlanDesk:
         s._check(account, person)
         if act not in ACTS or on <= today:
             raise ValueError("choose a day after today")
-        k = s.clock(account, today)
+        k, n, _ = s.at(account, today)
         for x in s.planned(account):                                          # the changes already planned before that day come first
             if date.fromisoformat(x["on"]) <= on:
-                s._do(k, date.fromisoformat(x["on"]), x["act"], x["plan"], x["tier"], x["every"], x["to"], x["until"])
-        r = s._do(k, on, act, plan, tier, every, to, until.isoformat() if isinstance(until, date) else until)
+                s._do(k, date.fromisoformat(x["on"]), x["act"], n(x["plan"]), x["tier"], x["every"], x["to"] and n(x["to"]), x["until"])
+        r = s._do(k, on, act, n(plan), tier, every, to and n(to), until.isoformat() if isinstance(until, date) else until)
         amount = max(0, r["amount"]) if isinstance(r, dict) else 0
         s.n += 1
         x = {"id": f"p{len(s.c.store.of(account, 'plan.planned')) + 1}", "on": on.isoformat(), "act": act, "plan": plan, "tier": tier, "every": every, "to": to,
@@ -187,25 +238,30 @@ class PlanDesk:
 
     # ---- every day, by the cloud
     def run(s, account, day, fails=()):
-        """Renewals of the day. `fails`: plans whose payment the partner refused. Only a day on which something happens is written."""
-        k = s.clock(account)
+        """Renewals of the day. `fails`: plans whose payment the partner refused. Only a day on which something happens is written.
+        Companies counted together renew in one go, whichever is asked first; each payment is its own company's."""
+        k, n, us = s.at(account)
+        fails = [p if "|" in p else n(p) for p in fails]
         before = len(k.bills)
         out = k.run(day, fails=tuple(fails))
         if out or len(k.bills) != before:
             s.c.store.append(account, "server", "plan.run", {"act": "run", "day": day.isoformat(), "fails": sorted(fails)})
-        s._follow(account, day)
-        return [{**x, **s._taxed(account, max(0, x["amount"]))} for x in out]
+        for a in us:
+            s._follow(a, day)
+        own = lambda x: (x["plan"].split("|") if "|" in x["plan"] else (account, x["plan"]))
+        return [{**x, "plan": own(x)[1], **({"company": own(x)[0]} if len(us) > 1 else {}), **s._taxed(own(x)[0], max(0, x["amount"]))} for x in out]
 
     def paid_late(s, account, plan, day):
-        k = s.clock(account, day)
-        bill = k.pay_late(day, plan)
+        k, n, _ = s.at(account, day)
+        bill = {**k.pay_late(day, n(plan)), "plan": plan}
         s.c.store.append(account, "server", "plan.run", {"act": "pay_late", "plan": plan, "day": day.isoformat()})
         s._follow(account, day)
         return {**bill, **s._taxed(account, bill["amount"])}
 
     def _follow(s, account, day):
         """The services open at the tiers held today, and close when a plan ends."""
-        held = {p: t for p, (t, _) in s.clock(account, day).days.get(day, {}).items()}
+        k, n, _ = s.at(account, day)
+        held = {p.split("|")[-1]: t for p, (t, _) in k.days.get(day, {}).items() if n(p.split("|")[-1]) == p}
         now, front = s.billing._held(account), s.billing.storefront_tier(account)
         for p in set(x for e in s.c.store.of(account, "plan.changed") for x in (e["payload"]["plan"], e["payload"].get("to")) if x):
             tier = held.get(p, "free")
@@ -214,6 +270,95 @@ class PlanDesk:
                     s.billing.set_storefront_plan(account, tier)
             elif p in B.FAMILIES and now.get(p, "free") != tier:
                 s.billing.set_plan(account, p, tier)
+
+    # ---- companies of one proven owner (SAVER 7, 13; 10.10)
+    def owner_answer(s, account, check, owner):
+        """Written by the cloud alone, from LynkCheck's own answer about who owns the company. Only a one-way code of the owner is kept. A company
+        that turns out to have another owner stops counting with the others the same day."""
+        code = lookup_digest(f"owner:{owner}") if owner else None
+        s.c.store.append(account, "server", "plan.owner", {"check": check, "owner": code})
+
+    def owner_of(s, account):
+        return next((e["payload"]["owner"] for e in reversed(s.c.store.of(account, "plan.owner"))), None)
+
+    def _can_join(s, account, other):
+        one = s.owner_of(account)
+        if account == other or other in s.at(account)[2]:
+            return "already_together"
+        if one is None or s.owner_of(other) is None:
+            return "owner_not_proven"
+        if one != s.owner_of(other):
+            return "other_owner"
+        if s.billing.bill_currency(account) != s.billing.bill_currency(other):
+            return "other_currency"                                           # never converted by a guess: each keeps its own discount
+        return None
+
+    def see_join(s, account, person, other, day):
+        """What counting together would give, before the yes: each side alone now, and all of them together."""
+        s._check(account, person)
+        s._check(other, person)
+        no = s._can_join(account, other)
+        if no:
+            return {"state": "no", "why": no}
+        (a, na, ua), (b, nb, ub) = s.at(account, day), s.at(other, day)
+        now = a.look(day)["price"] + b.look(day)["price"]
+        a = a if len(ua) > 1 else a.named(account)
+        b = b if len(ub) > 1 else b.named(other)
+        back = [{"company": x["plan"].split("|")[0], **s._taxed(x["plan"].split("|")[0], -x["amount"])} for x in a.join(day, b)]
+        after = a.look(day)
+        return {"state": "seen", "companies": sorted(ua + ub), "month_now": now, "month_after": after["price"], "month_less": now - after["price"], "saved": after["saved"],
+                "percent": after["percent"], "count": after["count"], "back_now": back, "currency": s.billing.bill_currency(account)}
+
+    def join(s, account, person, other, day):
+        """The yes. Nothing is charged today; for days both sides already paid the difference comes back, and each next payment is worked out for
+        all of them together."""
+        seen = s.see_join(account, person, other, day)
+        if seen["state"] == "no":
+            return seen
+        for a, b in ((account, other), (other, account)):                     # a company with no plan yet still needs its own first line
+            if not s.c.store.of(a, "plan.changed", "plan.group"):
+                s.c.store.append(a, "server", "plan.run", {"act": "run", "day": day.isoformat(), "fails": [], "prices": s.prices(a), "deals": s._sector(a)})
+        us = s.at(account)[2], s.at(other)[2]
+        s.c.store.append(account, "server", "plan.group", {"act": "join", "with": other, "others": sorted({*us[0], *us[1]} - {account, other}), "day": day.isoformat(), "by": person})
+        s._tell(account, [other], day)
+        return {**seen, "state": "together"}
+
+    def _tell(s, account, others, day):
+        for a in others:
+            s.c.store.append(a, "server", "plan.group", {"act": "told", "with": account, "day": day.isoformat()})
+
+    def see_leave(s, account, person, day):
+        """What each side would pay a month once this company counts by itself: shown before a yes, a sale or a transfer."""
+        s._check(account, person)
+        k, _, us = s.at(account, day)
+        if len(us) < 2:
+            return {"state": "no", "why": "not_together"}
+        now, out = k.look(day)["price"], None
+        out = k.leave(day, account)
+        mine, rest = out.look(day), k.look(day)
+        return {"state": "seen", "month_now": now, "company": mine["price"], "others": rest["price"], "month_more": mine["price"] + rest["price"] - now,
+                "company_count": mine["count"], "others_count": rest["count"], "currency": s.billing.bill_currency(account)}
+
+    def leave(s, account, person, day):
+        seen = s.see_leave(account, person, day)
+        if seen["state"] == "no":
+            return seen
+        return {**seen, **s._part(account, day, person)}
+
+    def _part(s, account, day, by):
+        us = s.at(account, day)[2]
+        rest = [a for a in us if a != account]
+        s.c.store.append(account, "server", "plan.group", {"act": "leave", "with": rest[0], "others": rest[1:], "day": day.isoformat(), "by": by})
+        s._tell(account, rest, day)
+        return {"state": "apart", "others": rest}
+
+    def owners_day(s, account, day):
+        """Every day, by the cloud: a company sold to another owner, or no longer proven, counts by itself from today."""
+        us, one = s.at(account)[2], s.owner_of(account)
+        if len(us) < 2:
+            return None
+        same = [a for a in us if a != account and s.owner_of(a) == one]
+        return s._part(account, day, "server") if one is None or len(same) * 2 < len(us) - 1 or not same else None
 
     # ---- what people see
     def look(s, account, person, day):
@@ -226,7 +371,8 @@ class PlanDesk:
         k = s.clock(account, day)
         held = dict(sorted(k.days.get(day, {}).items()))
         r = k.price(held, 12)
-        lines = [{"plan": p, "tier": t, "every": e, "normal": (n + 6) // 12, "pay": a // 12} for (p, (t, e)), n, a in zip(held.items(), r["prices"], r["lines"])]
+        name = lambda p: {"company": p.split("|")[0], "plan": p.split("|")[1]} if "|" in p else {"plan": p}
+        lines = [{**name(p), "tier": t, "every": e, "normal": (n + 6) // 12, "pay": a // 12} for (p, (t, e)), n, a in zip(held.items(), r["prices"], r["lines"])]
         tax = s._taxed(account, r["pay"] // 12)
         return {"count": r["count"], "step_bps": saver.step_of(k.steps, r["count"]), "least_bps": k.least, "lines": lines, "normal": (r["normal"] + 6) // 12, "pay": r["pay"] // 12, "tax": tax["tax"], "total": tax["total"]}
 
