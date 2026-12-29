@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xrQCJG5t5kogVU8zJL0yXfw8Kq4QJQmj6QblOvyot20=' 'sha256-EXamj6cNuWCjjUraoJv8pA74VHNDQqtE1lWBAD0TqFU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xrQCJG5t5kogVU8zJL0yXfw8Kq4QJQmj6QblOvyot20=' 'sha256-7d9tAPY+NEs94urEupllVZMKmFLXK0zylEN4KpYS0V0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -62250,6 +62250,19 @@ class LiveBooking {
         this.freed();
         return { ok: true, fee: b.fee, owed_back: b.owed_back };
     }
+    callOff(session, by) {
+        const x = this.session(session);
+        if (!this.may(by, "set_up"))
+            return bkRefuse("not_allowed");
+        if (!x || x.stopped || x.to <= this.now())
+            return bkRefuse("state");
+        x.stopped = true;
+        const l = this.bookings.filter((b) => b.session === session && ["held", "asked", "confirmed"].includes(b.state)), told = l.filter((b) => b.state !== "held").length;
+        let owed_back = 0;
+        for (const b of l)
+            owed_back += this.cancel(b.id, "business", by).owed_back ?? 0;
+        return { ok: true, told, owed_back };
+    }
     change(id, a, who) {
         const b = this.get(id);
         if (!b || b.state !== "confirmed")
@@ -70712,6 +70725,7 @@ const sqDay = SQ_DAY;
 const VISITDESK_PAGES = ["bk_tours", "bk_tables", "bk_visits", "bk_classes", "bk_spaces"];
 const vtEsc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), vtInt = (s) => (/^\d{1,7}$/.test((s ?? "").trim()) ? Number(s) : NaN), vtTime = (s) => { const m = /^(\d{1,2}):(\d\d)$/.exec((s ?? "").trim()); return m && Number(m[1]) <= 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; }, vtDay = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(Date.parse(s)).toISOString().slice(0, 10) === s, vtHm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const VT_READ = ["kitchen", "waiter", "bill", "table"], VT_WHERE = { kitchen: "of_dept_kitchen", waiter: "vt_waiter", bill: "bu_f_bill", table: "vt_at_table" };
+const vtOpen = (a) => VT_READ.filter((w) => !(w in a.read));
 class VisitPages {
     v;
     tours = [];
@@ -70722,7 +70736,6 @@ class VisitPages {
     seated = null;
     queue = [];
     now1 = "";
-    moved = new Map();
     classes = [];
     teachers = [];
     cover = null;
@@ -70755,12 +70768,43 @@ class VisitPages {
     } return g; }
     gridHtml(k, word = "acl_save") { return `${this.grid(k).html(this.t, vtEsc, `of:bo:vtgrid:${k}`, this.why.get(k) ?? [])}${this.v.acts(this.v.btn(`vtadd:${k}`, word, "primary"))}`; }
     sampleBtn(have) { return this.v.sampleOn || have ? "" : this.v.acts(this.v.btn("sample", "so_load_sample")); }
-    draw(page) { return this.v.top(page) + this.news() + (page === "bk_tours" ? this.toursPage() : page === "bk_tables" ? this.tablesPage() : page === "bk_visits" ? this.queuePage() : page === "bk_classes" ? this.classesPage() : this.spacesPage()); }
+    pull() {
+        const v = this.v, B = v.live;
+        if (!v.onLive)
+            return;
+        const day = (t) => bkDate(t, v.zone()), kind = (id) => B.service(id)?.kind ?? "", live = B.bookings.filter((b) => !b.clash && ["confirmed", "checked_in"].includes(b.state));
+        this.tours = B.sessions.filter((x) => kind(x.service) === "tour" && x.to > v.now - 86400).map((x) => ({ id: x.id, name: B.service(x.service).name, at: x.from, min: Math.round((x.to - x.from) / 60), price: B.service(x.service).price, places: x.room, off: x.stopped }));
+        const on = new Set(this.tours.map((x) => x.id));
+        this.guests = live.filter((b) => b.session !== null && on.has(b.session)).map((b) => ({ id: b.id, tour: b.session, name: b.customer, n: b.guests, leaves: "", paid: B.paidIn(b), back: 0 }));
+        const dinner = live.filter((b) => B.service(b.service)?.way === "table" && day(b.from) === v.day).sort((a, b) => a.from - b.from), first = dinner[0];
+        this.booked = dinner.filter((b) => !this.parties.some((p) => p.day === v.day && p.name === b.customer)).map((b) => ({ key: b.id, name: b.customer, day: v.day, n: b.guests, sit: [b.from < first.to ? "1" : "2"], allergy: null }));
+        this.called = live.filter((b) => b.state === "confirmed" && kind(b.service) === "appointment" && day(b.from) === v.day && !this.queue.some((q) => q.id === b.id)).map((b) => ({ id: b.id, name: b.customer, at: b.from, came: b.from, need: 3, min: Math.max(5, Math.round((b.to - b.from) / 60)), done: false, day: v.day }));
+        this.lessons = B.sessions.filter((x) => kind(x.service) === "class" && !x.stopped && day(x.from) === v.day).map((x) => { const s = B.service(x.service), z = bkAt(v.day, 0, v.zone()); return { id: `${s.name} ${v.hm(x.from)}`, from: x.from - z, to: x.to - z, place: B.place(s.place)?.name ?? "1", kind: s.name.toLowerCase(), n: live.filter((b) => b.session === x.id).reduce((n, b) => n + b.guests, 0) }; });
+        this.stand = B.units.filter((u) => u.kind === "table" && !u.stopped).map((u) => ({ id: u.name, seats: u.fits }));
+    }
+    booked = [];
+    called = [];
+    lessons = [];
+    stand = [];
+    eaters() { return [...this.parties.filter((p) => p.day === this.v.day), ...this.booked]; }
+    waiting() { return [...this.queue.filter((x) => x.day === this.v.day), ...this.called]; }
+    taught() { return [...this.classes, ...this.lessons.filter((x) => !this.classes.some((c) => c.id === x.id))]; }
+    laid() { return [...this.tables, ...this.stand.filter((x) => !this.tables.some((t) => t.id === x.id))]; }
+    forget() { if (this.v.onLive)
+        return; /* there the cloud does it, for every desk */ /* there the cloud does it, for every desk */ const last = bkDay(this.v.day < bkDate(this.v.now, this.v.zone()) ? this.v.day : bkDate(this.v.now, this.v.zone()), -2); if (this.parties.some((p) => p.day < last))
+        this.parties = this.parties.filter((p) => p.day >= last); if (this.queue.some((q) => q.day < last))
+        this.queue = this.queue.filter((q) => q.day >= last); }
+    kept(q) { if (!this.queue.includes(q)) {
+        this.queue.push(q);
+        this.called = this.called.filter((x) => x !== q);
+    } return q; }
+    draw(page) { this.pull(); return this.v.top(page) + this.news() + (page === "bk_tours" ? this.toursPage() : page === "bk_tables" ? this.tablesPage() : page === "bk_visits" ? this.queuePage() : page === "bk_classes" ? this.classesPage() : this.spacesPage()); }
     left(x) { return x.places - this.guests.filter((g) => g.tour === x.id && !g.back).reduce((n, g) => n + g.n, 0); }
     toursPage() {
         const v = this.v, l = [...this.tours].sort((a, b) => a.at - b.at), on = l.filter((x) => !x.off && x.at > v.now), opts = on.map((x) => [x.id, `${x.name} · ${v.when(x.at)}`]);
-        return `${l.length ? this.rows(l.map((x) => ({ name: x.name, note: `${v.when(x.at)} · ${x.off ? this.t("bo_s_cancelled") : this.t("bo_left_n", { n: this.left(x) })} · ${this.money(x.price)}` }))) : v.none()}${on.length ? v.section(this.t("vt_weather"), `<div class="acl-form">${v.select("vt_vw", "bo_k_tour", opts)}</div>${v.acts(v.btn("vtweather", "vt_call_off", "primary"))}`, "vt_weather_rule") : ""}${v.section(this.t("vt_missing"), `<div class="acl-form">${v.field("vt_vd", "vt_due", "16:00")}${v.field("vt_vk", "vt_dark", "18:30")}</div>${v.acts(v.btn("vtmissing", "of_col_check", "primary"))}`)}${on.length ? v.section(this.t("vt_guests"), `<div class="acl-form">${v.select("vt_vg", "bo_k_tour", opts)}</div>${this.gridHtml("guests")}`) : ""}${v.section(this.t("vt_tour_add"), `${this.gridHtml("tours")}${this.sampleBtn(!!l.length)}`)}${v.section(this.t("vt_guides"), `<div class="acl-form">${v.field("vt_vt", "vt_tip", "50")}</div>${this.gridHtml("guides", "ho_work_out")}`, "vt_guides_rule")}`;
+        return `${l.length ? this.rows(l.map((x) => ({ name: x.name, note: `${v.when(x.at)} · ${x.off ? this.t("bo_s_cancelled") : this.t("bo_left_n", { n: this.left(x) })} · ${this.money(x.price)}` }))) : v.none()}${on.length ? v.section(this.t("vt_weather"), `<div class="acl-form">${v.select("vt_vw", "bo_k_tour", opts)}</div>${v.acts(v.btn("vtweather", "vt_call_off", "primary"))}`, "vt_weather_rule") : ""}${v.section(this.t("vt_missing"), `<div class="acl-form">${v.field("vt_vd", "vt_due", "16:00")}${v.field("vt_vk", "vt_dark", "18:30")}</div>${v.acts(v.btn("vtmissing", "of_col_check", "primary"))}`)}${v.onLive ? this.whoComes(on) : on.length ? v.section(this.t("vt_guests"), `<div class="acl-form">${v.select("vt_vg", "bo_k_tour", opts)}</div>${this.gridHtml("guests")}`) : ""}${v.onLive ? "" : v.section(this.t("vt_tour_add"), `${this.gridHtml("tours")}${this.sampleBtn(!!l.length)}`)}${v.section(this.t("vt_guides"), `<div class="acl-form">${v.field("vt_vt", "vt_tip", "50")}</div>${this.gridHtml("guides", "ho_work_out")}`, "vt_guides_rule")}`;
     }
+    whoComes(on) { const v = this.v, l = on.filter((x) => this.guests.some((g) => g.tour === x.id)); return l.length ? v.section(this.t("vt_guests"), l.map((x) => `<h3 data-names="off">${vtEsc(`${x.name} · ${v.when(x.at)}`)}</h3>${this.rows(this.guests.filter((g) => g.tour === x.id).map((g) => ({ name: g.name, note: this.t("bo_guests_n", { n: g.n }) })))}`).join("")) : ""; }
     room = null;
     sitting = "1";
     rooms() { return this.v.planner.mine.map((m) => ({ name: m.name, plan: this.v.planner.kept(m) })).filter((m) => m.plan.ok && !llBuilt(m.plan) && m.plan.parts.some((p) => p.kind === "table")); }
@@ -70773,16 +70817,16 @@ class VisitPages {
         return v.section(this.t("pp_u_layout"), `<div class="pp">${S ? `<div class="pp-tabs" role="tablist" aria-label="${vtEsc(this.t("vt_sitting"))}">${["1", "2"].map((x) => `<button type="button" role="tab" aria-selected="${this.sitting === x}" data-act="of:bo:vtsit:${x}">${vtEsc(`${this.t("vt_sitting")} ${v.digits(Number(x))}`)}</button>`).join("")}</div>` : ""}<div class="pp-box pp-see" tabindex="0" role="region" aria-label="${vtEsc(this.t("pp_plan"))}">${pdSvg(P, { t: this.t, esc: vtEsc, num: (n) => v.digits(n), see: true, state: (x) => (by.has(P.part(x.part).name) ? "yours" : "") }, 100, this.t("pp_plan"))}</div>${list.length ? `<p class="note" data-names="off">${vtEsc(list.join(" · "))}</p>` : ""}</div>${pick}`);
     }
     tablesPage() {
-        const v = this.v, S = this.seated, al = this.parties.filter((p) => p.allergy), plan = S ? `<h2>${vtEsc(this.t("vt_seated", { n: S.guests }))}</h2>${v.table(["bd_kind_table", "ho_guest"], [...S.seat].sort(([, a], [, b]) => a.sitting.localeCompare(b.sitting) || a.table.localeCompare(b.table)).map(([p, x]) => [vtEsc(`${x.table} · ${this.t("vt_sitting")} ${x.sitting}`), vtEsc(p)]))}${S.wait.length ? noticeHtml(this.t, { level: "warning", text: this.t("vt_no_table", { list: S.wait.join(", ") }) }) : ""}` : "";
-        return `${plan}${this.roomHtml()}${al.length ? v.section(this.t("vt_allergies"), this.rows(al.map((p) => { const o = p.allergy.open(), i = this.parties.indexOf(p); return { name: `${p.name}: ${p.allergy.what}`, note: o.length ? this.t("vt_not_read", { list: o.map((w) => this.t(VT_WHERE[w])).join(", ") }) : this.t("vt_all_read"), ...(o.length ? { end: v.btn(`vtread:${i}:${o[0]}`, "vt_read") } : {}) }; })), "vt_allergy_rule") : ""}${this.tables.length && this.parties.length ? `<div class="acl-form">${v.num("vt_vs", "vt_stay", "120")}</div>${v.acts(v.btn("vtseat", "vt_plan", S ? "secondary" : "primary"))}` : ""}${v.section(this.t("vt_parties"), `${this.rows(this.parties.map((p) => ({ name: p.name, note: `${this.t("bo_guests_n", { n: p.n })} · ${this.t("vt_sitting")} ${p.sit.join(", ")}` })))}${this.gridHtml("parties")}`)}${v.section(this.t("vt_tables"), `${this.rows(this.tables.map((x) => ({ name: x.id, note: `${this.t("cs_f_seats")}: ${x.seats}` })))}${this.gridHtml("tables")}${this.sampleBtn(!!this.tables.length)}`)}`;
+        const v = this.v, S = this.seated, eat = this.eaters(), set = this.laid(), al = this.parties.filter((p) => p.allergy && p.day === v.day), plan = S ? `<h2>${vtEsc(this.t("vt_seated", { n: S.guests }))}</h2>${v.table(["bd_kind_table", "ho_guest"], [...S.seat].sort(([, a], [, b]) => a.sitting.localeCompare(b.sitting) || a.table.localeCompare(b.table)).map(([p, x]) => [vtEsc(`${x.table} · ${this.t("vt_sitting")} ${x.sitting}`), vtEsc(p)]))}${S.wait.length ? noticeHtml(this.t, { level: "warning", text: this.t("vt_no_table", { list: S.wait.join(", ") }) }) : ""}` : "";
+        return `${plan}${this.roomHtml()}${al.length ? v.section(this.t("vt_allergies"), this.rows(al.map((p) => { const o = vtOpen(p.allergy), i = this.parties.indexOf(p); return { name: `${p.name}: ${p.allergy.what}`, note: o.length ? this.t("vt_not_read", { list: o.map((w) => this.t(VT_WHERE[w])).join(", ") }) : this.t("vt_all_read"), ...(o.length ? { end: v.btn(`vtread:${i}:${o[0]}`, "vt_read") } : {}) }; })), "vt_allergy_rule") : ""}${set.length && eat.length ? `<div class="acl-form">${v.num("vt_vs", "vt_stay", "120")}</div>${v.acts(v.btn("vtseat", "vt_plan", S ? "secondary" : "primary"))}` : ""}${v.section(this.t("vt_parties"), `${this.rows(eat.map((p) => ({ name: p.name, note: `${this.t("bo_guests_n", { n: p.n })} · ${this.t("vt_sitting")} ${p.sit.join(", ")}` })))}${this.gridHtml("parties")}`)}${v.section(this.t("vt_tables"), `${this.rows(set.map((x) => ({ name: x.id, note: `${this.t("cs_f_seats")}: ${x.seats}` })))}${this.gridHtml("tables")}${this.sampleBtn(!!set.length)}`)}`;
     }
     queuePage() {
-        const v = this.v, l = this.queue.filter((x) => !x.done), next = this.queue.find((x) => x.id === this.now1), at = (x) => this.moved.get(x.id) ?? x.at ?? x.came;
-        return `${next ? `<p class="acl-big" data-names="off">${vtEsc(this.t("vt_in_now", { name: next.name }))}</p>` : ""}${l.length ? `${v.acts(v.btn("vtnext", "vt_who_next", "primary"))}${v.table(["dr_f_time", "crl_f_name"], [...l].sort((a, b) => at(a) - at(b)).map((x) => [this.moved.has(x.id) ? v.hm(at(x)) : x.at === null ? vtEsc(this.t("vt_no_time")) : v.hm(x.at), vtEsc(`${x.name} · ${this.t("vt_need")} ${x.need}`)]))}${v.section(this.t("vt_away"), `<div class="acl-form">${v.field("vt_va", "vt_back_at", "11:30")}</div>${v.acts(v.btn("vtaway", "vt_new_times", "primary"))}`, "vt_away_rule")}` : v.none()}${v.section(this.t("vt_queue_add"), `<p class="note">${vtEsc(this.t("vt_need_how"))}</p>${this.gridHtml("queue")}${this.sampleBtn(!!this.queue.length)}`)}`;
+        const v = this.v, all = this.waiting(), l = all.filter((x) => !x.done), next = all.find((x) => x.id === this.now1), at = (x) => x.moved ?? x.at ?? x.came;
+        return `${next ? `<p class="acl-big" data-names="off">${vtEsc(this.t("vt_in_now", { name: next.name }))}</p>` : ""}${l.length ? `${v.acts(v.btn("vtnext", "vt_who_next", "primary"))}${v.table(["dr_f_time", "crl_f_name"], [...l].sort((a, b) => at(a) - at(b)).map((x) => [x.moved !== undefined ? v.hm(at(x)) : x.at === null ? vtEsc(this.t("vt_no_time")) : v.hm(x.at), vtEsc(`${x.name} · ${this.t("vt_need")} ${x.need}`)]))}${v.section(this.t("vt_away"), `<div class="acl-form">${v.field("vt_va", "vt_back_at", "11:30")}</div>${v.acts(v.btn("vtaway", "vt_new_times", "primary"))}`, "vt_away_rule")}` : v.none()}${v.section(this.t("vt_queue_add"), `<p class="note">${vtEsc(this.t("vt_need_how"))}</p>${this.gridHtml("queue")}${this.sampleBtn(!!all.length)}`)}`;
     }
     classesPage() {
-        const v = this.v, C = this.cover;
-        return `${this.classes.length ? v.table(["bo_k_class", "vt_teacher"], this.classes.map((c) => [vtEsc(`${c.id} · ${vtHm(c.from / 60)}–${vtHm(c.to / 60)}`), vtEsc(C ? C.by.get(c.id) ?? this.t("vt_nobody") : "–")])) : v.none()}${C?.none.length ? noticeHtml(this.t, { level: "warning", text: this.t("vt_no_teacher", { list: C.none.join(", ") }) }) : ""}${this.classes.length && this.teachers.length ? v.acts(v.btn("vtcover", "vt_who_teaches", "primary")) : ""}${this.pick.length ? v.section(this.t("vt_home"), `<div class="acl-form">${v.select("vt_vc", "cb_child", [...new Set(this.pick.map((p) => p.child))].map((c) => [c, c]))}${v.select("vt_vh", "vt_adult", [...new Set(this.pick.map((p) => p.who))].map((c) => [c, c]))}${v.num("vt_vo", "tx_f_code", "4821")}</div>${v.acts(v.btn("vthome", "of_col_check", "primary"))}`, "vt_home_rule") : ""}${v.section(this.t("vt_class_add"), `${this.gridHtml("classes")}${this.sampleBtn(!!this.classes.length)}`)}${v.section(this.t("vt_teachers"), `${this.rows(this.teachers.map((x) => ({ name: x.id, note: x.kinds.join(", ") })))}${this.gridHtml("teachers")}`)}${v.section(this.t("vt_pick"), this.gridHtml("pick"))}${v.section(this.t("vt_pay"), `<div class="acl-form">${v.num("vt_pc", "vt_came", "14")}${v.num("vt_pp", "vt_places", "16")}${v.field("vt_pe", "vt_each", "2")}${v.field("vt_pl", "ts_cov_min", "20")}${v.field("vt_pb", "vt_bonus", "5")}${v.num("vt_pf", "vt_bonus_from", "80")}</div>${v.acts(v.btn("vtpay", "ho_work_out", "primary"))}`)}`;
+        const v = this.v, C = this.cover, on = this.taught();
+        return `${on.length ? v.table(["bo_k_class", "vt_teacher"], on.map((c) => [vtEsc(`${c.id} · ${vtHm(c.from / 60)}–${vtHm(c.to / 60)}`), vtEsc(C ? C.by.get(c.id) ?? this.t("vt_nobody") : "–")])) : v.none()}${C?.none.length ? noticeHtml(this.t, { level: "warning", text: this.t("vt_no_teacher", { list: C.none.join(", ") }) }) : ""}${on.length && this.teachers.length ? v.acts(v.btn("vtcover", "vt_who_teaches", "primary")) : ""}${this.pick.length ? v.section(this.t("vt_home"), `<div class="acl-form">${v.select("vt_vc", "cb_child", [...new Set(this.pick.map((p) => p.child))].map((c) => [c, c]))}${v.select("vt_vh", "vt_adult", [...new Set(this.pick.map((p) => p.who))].map((c) => [c, c]))}${v.num("vt_vo", "tx_f_code", "4821")}</div>${v.acts(v.btn("vthome", "of_col_check", "primary"))}`, "vt_home_rule") : ""}${v.section(this.t("vt_class_add"), `${this.gridHtml("classes")}${this.sampleBtn(!!on.length)}`)}${v.section(this.t("vt_teachers"), `${this.rows(this.teachers.map((x) => ({ name: x.id, note: x.kinds.join(", ") })))}${this.gridHtml("teachers")}`)}${v.section(this.t("vt_pick"), this.gridHtml("pick"))}${v.section(this.t("vt_pay"), `<div class="acl-form">${v.num("vt_pc", "vt_came", "14")}${v.num("vt_pp", "vt_places", "16")}${v.field("vt_pe", "vt_each", "2")}${v.field("vt_pl", "ts_cov_min", "20")}${v.field("vt_pb", "vt_bonus", "5")}${v.num("vt_pf", "vt_bonus_from", "80")}</div>${v.acts(v.btn("vtpay", "ho_work_out", "primary"))}`)}`;
     }
     spacesPage() {
         const v = this.v, W = this.week, days = [0, 1, 2, 3, 4];
@@ -70790,7 +70834,7 @@ class VisitPages {
     }
     add(k) {
         const v = this.v;
-        if (!v.manages()) {
+        if (!(["parties", "queue", "pick"].includes(k) ? v.deskMay() : v.manages())) {
             this.no();
             return;
         }
@@ -70844,10 +70888,10 @@ class VisitPages {
                 num(i("n"));
                 if (!w && (!sit.length || sit.some((x) => !["1", "2"].includes(x))))
                     w = "vt_why_sitting";
-                if (!w && this.parties.some((x) => x.name === s("name")))
+                if (!w && this.parties.some((x) => x.name === s("name") && x.day === v.day))
                     w = "acl_why_twice";
                 if (!w)
-                    this.parties.push({ name: s("name"), n: i("n"), sit, allergy: s("allergy") ? new RsAllergy(s("allergy")) : null });
+                    this.parties.push({ key: `gp${++this.n}`, name: s("name"), day: v.day, n: i("n"), sit, allergy: s("allergy") ? { what: s("allergy"), read: {} } : null });
             }
             else if (k === "queue") {
                 const m = s("time") ? vtTime(s("time")) : null, need = s("need") ? i("need") : 3;
@@ -70857,7 +70901,7 @@ class VisitPages {
                 if (!w && m !== null && Number.isNaN(m))
                     w = "bo_why_time";
                 if (!w)
-                    this.queue.push({ id: `q${++this.n}`, name: s("name"), at: m === null ? null : bkAt(v.day, m, v.zone()), came: v.now + this.queue.length, need, min: i("min"), done: false });
+                    this.queue.push({ id: `q${++this.n}`, name: s("name"), at: m === null ? null : bkAt(v.day, m, v.zone()), came: v.now + this.queue.length, need, min: i("min"), done: false, day: v.day });
             }
             else if (k === "classes") {
                 const a = vtTime(s("from")), b = vtTime(s("to"));
@@ -70878,12 +70922,12 @@ class VisitPages {
                 if (!w && this.teachers.some((x) => x.id === s("name")))
                     w = "acl_why_twice";
                 if (!w)
-                    this.teachers.push({ id: s("name"), kinds: list("kinds"), most: i("most") });
+                    this.teachers.push({ key: `tc${++this.n}`, id: s("name"), kinds: list("kinds"), most: i("most") });
             }
             else if (k === "pick") {
                 w = !s("child") || !s("name") ? "bo_why_name" : /^\d{4,8}$/.test(s("code")) ? null : "vt_why_code";
                 if (!w)
-                    this.pick.push({ child: s("child"), who: s("name"), code: `#${shaHex(sha256(shaUtf8(s("code"))))}` });
+                    this.pick.push({ key: `pk${++this.n}`, child: s("child"), who: s("name"), code: `#${shaHex(sha256(shaUtf8(s("code"))))}` });
             }
             else if (k === "halls") {
                 num(i("most"));
@@ -70959,6 +71003,8 @@ class VisitPages {
             this.grid(x[0]).act(x.slice(1).join(":"));
             return true;
         }
+        this.pull();
+        this.forget();
         this.told = [];
         this.warn = [];
         v.note = null;
@@ -70969,7 +71015,14 @@ class VisitPages {
         if (k === "vtweather") {
             if (!v.manages())
                 return this.no();
-            const on = this.tours.filter((y) => !y.off && y.at > v.now).sort((a, b) => a.at - b.at), e = on.find((y) => y.id === v.sel("vt_vw", on.map((z) => z.id))), day = (s) => Math.round(Date.parse(s) / 86400000), others = on.filter((y) => y !== e && y.name === e.name), g = this.guests.filter((y) => y.tour === e.id && !y.back), r = tuMoved(g.map((y) => ({ id: y.id, n: y.n, leaves: day(y.leaves), paid: y.paid })), others.map((y) => ({ day: day(bkDate(y.at, v.zone())), places: this.left(y) })));
+            const on = this.tours.filter((y) => !y.off && y.at > v.now).sort((a, b) => a.at - b.at), e = on.find((y) => y.id === v.sel("vt_vw", on.map((z) => z.id))), day = (s) => Math.round(Date.parse(s) / 86400000), others = v.onLive ? [] : on.filter((y) => y !== e && y.name === e.name), g = this.guests.filter((y) => y.tour === e.id && !y.back), r = tuMoved(g.map((y) => ({ id: y.id, n: y.n, leaves: day(y.leaves), paid: y.paid })), others.map((y) => ({ day: day(bkDate(y.at, v.zone())), places: this.left(y) })));
+            if (v.onLive) {
+                const c = v.live.callOff(e.id, v.who);
+                if (!v.said(c))
+                    return true;
+                this.told = [`${this.t("sh_told", { n: c.told })}.`, ...(c.owed_back ? [`${this.t("sh_told_back", { amount: this.money(c.owed_back) })}.`] : [])];
+                return true;
+            }
             e.off = true;
             for (const y of g) {
                 const d = r.to.get(y.id);
@@ -71012,21 +71065,22 @@ class VisitPages {
             const m = (f["vt_vs"] ?? "").trim() ? vtInt(f["vt_vs"]) : 120;
             if (!(m > 0))
                 return this.bad("bo_why_number");
-            this.seated = rsEvening(this.tables, [{ id: "1", at: 0, min: m }, { id: "2", at: 0, min: m }], this.parties.map((p) => ({ id: p.name, n: p.n, ok: p.sit })), m);
+            this.seated = rsEvening(this.laid(), [{ id: "1", at: 0, min: m }, { id: "2", at: 0, min: m }], this.eaters().map((p) => ({ id: p.name, n: p.n, ok: p.sit })), m);
             return true;
         }
         if (k === "vtread") {
             const p = this.parties[Number(x[0])];
-            p?.allergy?.read(x[1] ?? "", v.who);
+            if (p?.allergy && VT_READ.includes(x[1] ?? ""))
+                p.allergy.read[x[1]] = v.who;
             return true;
         }
         if (k === "vtnext") {
-            const l = this.queue.filter((y) => !y.done), id = this.moved.size ? [...l].sort((a, b) => (this.moved.get(a.id) ?? Infinity) - (this.moved.get(b.id) ?? Infinity))[0]?.id ?? null : amNext(l.map((y) => ({ id: y.id, came: Math.min(y.came, v.now), at: y.at })), v.now);
+            const l = this.waiting().filter((y) => !y.done), id = l.some((y) => y.moved !== undefined) ? [...l].sort((a, b) => (a.moved ?? Infinity) - (b.moved ?? Infinity))[0]?.id ?? null : amNext(l.map((y) => ({ id: y.id, came: Math.min(y.came, v.now), at: y.at })), v.now);
             if (!id) {
                 this.told = [this.t("vt_nobody_yet")];
                 return true;
             }
-            this.queue.find((y) => y.id === id).done = true;
+            this.kept(l.find((y) => y.id === id)).done = true;
             this.now1 = id;
             return true;
         }
@@ -71037,14 +71091,16 @@ class VisitPages {
             const back = bkAt(v.day, m, v.zone());
             if (back <= v.now)
                 return this.bad("bo_why_past");
-            this.moved = new Map(amOrder(this.queue.filter((y) => !y.done).map((y) => ({ id: y.id, need: y.need, at: y.at ?? y.came, min: y.min })), back).map((y) => [y.id, y.at]));
+            const l = this.waiting().filter((y) => !y.done), to = amOrder(l.map((y) => ({ id: y.id, need: y.need, at: y.at ?? y.came, min: y.min })), back);
+            for (const y of to)
+                this.kept(l.find((z) => z.id === y.id)).moved = y.at;
             v.said({ ok: true });
-            this.told = [this.t("vt_told_new", { n: this.moved.size })];
+            this.told = [this.t("vt_told_new", { n: to.length })];
             delete f["vt_va"];
             return true;
         }
         if (k === "vtcover") {
-            this.cover = klCover(this.classes, this.teachers.map((y) => ({ ...y, busy: [] })), (a, b) => (a === b ? 0 : 900));
+            this.cover = klCover(this.taught(), this.teachers.map((y) => ({ ...y, busy: [] })), (a, b) => (a === b ? 0 : 900));
             return true;
         }
         if (k === "vthome") {
@@ -71103,14 +71159,14 @@ class VisitPages {
         this.tours = [{ id: "s1", name: "Reef Dive", at: at(1, 540), min: 240, price: 45 * u, places: 8, off: false }, { id: "s2", name: "Reef Dive", at: at(2, 540), min: 240, price: 45 * u, places: 4, off: false }, { id: "s3", name: "Old Town Walk", at: at(1, 630), min: 120, price: 12 * u, places: 14, off: false }];
         this.guests = [["Ama", 2, 3], ["Leo", 2, 5], ["Nia", 2, 2]].map(([name, n, l], i) => ({ id: `sg${i}`, tour: "s1", name: name, n: n, leaves: day(l), paid: 90 * u, back: 0 }));
         this.tables = [2, 2, 4, 6].map((seats, i) => ({ id: String(i + 1), seats }));
-        this.parties = [["Ama", 2, ["1"], ""], ["Leo", 4, ["1", "2"], this.t("vt_eg_allergy")], ["Nia", 6, ["2"], ""], ["Kofi", 2, ["1"], ""], ["Zoe", 5, ["1", "2"], ""]].map(([name, n, sit, a]) => ({ name, n, sit, allergy: a ? new RsAllergy(a) : null }));
+        this.parties = [["Ama", 2, ["1"], ""], ["Leo", 4, ["1", "2"], this.t("vt_eg_allergy")], ["Nia", 6, ["2"], ""], ["Kofi", 2, ["1"], ""], ["Zoe", 5, ["1", "2"], ""]].map(([name, n, sit, a], i) => ({ key: `sp${i}`, name, day: d, n, sit, allergy: a ? { what: a, read: {} } : null }));
         this.act("vtseat", []);
-        this.queue = [["Ama", 500, 3, 20], ["Leo", null, 3, 15], ["Nia", 480, 2, 20], ["Kofi", 520, 1, 30]].map(([name, m, need, min], i) => ({ id: `sq${i}`, name, at: m === null ? null : at(0, m), came: at(0, 470) + i * 60, need, min, done: false }));
+        this.queue = [["Ama", 500, 3, 20], ["Leo", null, 3, 15], ["Nia", 480, 2, 20], ["Kofi", 520, 1, 30]].map(([name, m, need, min], i) => ({ id: `sq${i}`, name, at: m === null ? null : at(0, m), came: at(0, 470) + i * 60, need, min, done: false, day: d }));
         this.classes = [{ id: "Morning Yoga", from: 420 * 60, to: 480 * 60, place: "1", kind: "yoga", n: 12 }, { id: "Evening Dance", from: 1110 * 60, to: 1170 * 60, place: "1", kind: "dance", n: 16 }, { id: "Everyday French", from: 1080 * 60, to: 1170 * 60, place: "2", kind: "french", n: 10 }];
-        this.teachers = [{ id: "Nia", kinds: ["yoga", "dance"], most: 4 }];
+        this.teachers = [{ key: "stc", id: "Nia", kinds: ["yoga", "dance"], most: 4 }];
         this.cover = null;
         this.act("vtcover", []);
-        this.pick = [{ child: "Leo", who: "Ama", code: `#${shaHex(sha256(shaUtf8("4821")))}` }];
+        this.pick = [{ key: "spk", child: "Leo", who: "Ama", code: `#${shaHex(sha256(shaUtf8("4821")))}` }];
         this.halls = [{ id: "A", most: 80 }, { id: "B", most: 150 }];
         this.week = sqDesks(20, [{ id: "A", n: 12, days: 3, wants: [0, 1] }, { id: "B", n: 8, days: 3, wants: [0] }, { id: "C", n: 10, days: 2, wants: [4] }], [0, 1, 2, 3, 4]);
     }
@@ -78361,7 +78417,7 @@ class WorkPages {
 }
 
 // ---- ts/src/deskrecords.generated.js
-const DESK_RECORDS = { "most": 200, "apps": { "hotel": { "taxes": { "kind": "map" }, "items": { "kind": "list", "id": ["key"] }, "paid": { "kind": "list", "id": ["key"] }, "groups": { "kind": "list", "id": ["id"] }, "holds": { "kind": "list", "id": ["id"] }, "plans": { "kind": "map" }, "claims": { "kind": "list", "id": ["id"] }, "rooms": { "kind": "map" }, "early": { "kind": "map" }, "closed": { "kind": "list", "id": ["place", "date"] }, "limits": { "kind": "map" } }, "homes": { "homes": { "kind": "map" }, "musts": { "kind": "map" }, "rules": { "kind": "map" }, "costs": { "kind": "list", "id": ["service", "date", "what", "amount"] }, "long": { "kind": "map" }, "meters": { "kind": "map" }, "reads": { "kind": "list", "id": ["booking", "what", "t"] }, "deposits": { "kind": "map" }, "helpers": { "kind": "list", "id": ["host", "who"] }, "payouts": { "kind": "list", "id": ["id"] }, "refusals": { "kind": "list", "id": ["host", "service", "t"] }, "looks": { "kind": "list", "id": ["host", "t"] }, "reports": { "kind": "list", "id": ["id"] }, "outages": { "kind": "list", "id": ["id"] }, "terms": { "kind": "map" }, "moves": { "kind": "map" }, "paidOut": { "kind": "map" } }, "boats": { "sailings": { "kind": "map" } } } };
+const DESK_RECORDS = { "most": 200, "apps": { "hotel": { "taxes": { "kind": "map" }, "items": { "kind": "list", "id": ["key"] }, "paid": { "kind": "list", "id": ["key"] }, "groups": { "kind": "list", "id": ["id"] }, "holds": { "kind": "list", "id": ["id"] }, "plans": { "kind": "map" }, "claims": { "kind": "list", "id": ["id"] }, "rooms": { "kind": "map" }, "early": { "kind": "map" }, "closed": { "kind": "list", "id": ["place", "date"] }, "limits": { "kind": "map" } }, "homes": { "homes": { "kind": "map" }, "musts": { "kind": "map" }, "rules": { "kind": "map" }, "costs": { "kind": "list", "id": ["service", "date", "what", "amount"] }, "long": { "kind": "map" }, "meters": { "kind": "map" }, "reads": { "kind": "list", "id": ["booking", "what", "t"] }, "deposits": { "kind": "map" }, "helpers": { "kind": "list", "id": ["host", "who"] }, "payouts": { "kind": "list", "id": ["id"] }, "refusals": { "kind": "list", "id": ["host", "service", "t"] }, "looks": { "kind": "list", "id": ["host", "t"] }, "reports": { "kind": "list", "id": ["id"] }, "outages": { "kind": "list", "id": ["id"] }, "terms": { "kind": "map" }, "moves": { "kind": "map" }, "paidOut": { "kind": "map" } }, "boats": { "sailings": { "kind": "map" } }, "visits": { "parties": { "kind": "list", "id": ["key"] }, "queue": { "kind": "list", "id": ["id"] }, "tables": { "kind": "list", "id": ["id"] }, "classes": { "kind": "list", "id": ["id"] }, "teachers": { "kind": "list", "id": ["key"] }, "pick": { "kind": "list", "id": ["key"] }, "halls": { "kind": "list", "id": ["id"] } } } };
 
 // ---- ts/src/deskrecords.js
 
@@ -78430,7 +78486,7 @@ class DeskRecords {
         return; let top = this.desk * DR_BLOCK; for (const [c, s] of Object.entries(this.spec))
         if (s.kind === "list")
             for (const r of this.e[c]) {
-                const m = /^[a-z]+(\d+)$/.exec(String(r["id"] ?? "")), k = m ? Number(m[1]) : 0;
+                const m = /^[a-z]+(\d+)$/.exec(drId(r, s.id)), k = m ? Number(m[1]) : 0;
                 if (k > top && k < (this.desk + 1) * DR_BLOCK)
                     top = k;
             } const now = this.e.n; this.e.n = now > top && now < (this.desk + 1) * DR_BLOCK ? now : top; }
@@ -78658,12 +78714,12 @@ class BookView {
         this.N = ln?.L ?? new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg });
         this.NO = ln?.O ?? new LineOps(this.N);
         this.boats = new LiveBoat(this.N.people, this.N.now);
-        this.beside();
         this.lp = new LinePages(this);
         this.cv = new CarPages(this);
         this.cb = new CabPages(this);
         this.sv = new ShowPages(this);
         this.vt = new VisitPages(this);
+        this.beside();
         this.vm = new DeskExtra(this);
         this.ly = new LiveLayouts(this.people, () => this.now);
         this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who).word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn && !this.c.layouts ? this.c.unit(this.cur()) : null), price: (x) => this.sy.price(x), places: () => this.B.places.map((p) => p.name), online: () => this.c.online?.() ?? true, ...(this.c.sold ? { sold: this.c.sold } : {}), currency: () => this.cur(), ...(this.c.layouts ? { cloud: this.c.layouts, ...(this.c.redraw ? { draw: this.c.redraw } : {}) } : {}) });
@@ -78691,6 +78747,9 @@ class BookView {
     fileIn(key, bytes) { return this.mp.fileIn(key, bytes); }
     money(n, currency) { return this.c.money(n, currency); }
     minor(typed) { return this.c.minor(typed, this.cur()); }
+    /** On a real business: its bookings are the live ones and every desk has the same. */ get onLive() { return !!this.c.desk; }
+    /** Who works at the desk: more than looking, less than setting things up. */ deskMay() { return this.people.some((p) => p.id === this.who && ["owner", "manager", "desk"].includes(p.role)); }
+    get live() { return this.B; }
     manages() { return this.people.some((p) => p.id === this.who && ["owner", "manager"].includes(p.role)); }
     reset() { this.note = null; this.open = ""; this.fresh = ""; }
     zone() { return this.B.places[0]?.zone ?? this.c.zone(); }
@@ -78975,7 +79034,7 @@ class BookView {
         if (!d)
             return;
         const no = (c, why) => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, one = (app, e) => new DeskRecords(app, e, d.cloud.book, { refused: no, ...d.box?.(app) });
-        this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats)] : [];
+        this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats), one("visits", this.vt)] : [];
         const own = [d.line, d.cars, d.cabs, d.shows].filter((x) => !!x);
         for (const x of own)
             x.heard = no;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9EI4vRU87ZVdN0690z516iPkfj2MkGigkQebTXxrkEk=' 'sha256-N53Tv7CG2piBEw8iwQXfaO94hqUevgcNvyH1EqaW6ew='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4wW6mcaF4AExRsI4j8OlNTk6/B303z1BnDoZ4cmXpIw=' 'sha256-N53Tv7CG2piBEw8iwQXfaO94hqUevgcNvyH1EqaW6ew='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -12655,6 +12655,19 @@ class LiveBooking {
         this.owe(b, this.paidIn(b) - this.givenBack(b) - b.fee);
         this.freed();
         return { ok: true, fee: b.fee, owed_back: b.owed_back };
+    }
+    callOff(session, by) {
+        const x = this.session(session);
+        if (!this.may(by, "set_up"))
+            return bkRefuse("not_allowed");
+        if (!x || x.stopped || x.to <= this.now())
+            return bkRefuse("state");
+        x.stopped = true;
+        const l = this.bookings.filter((b) => b.session === session && ["held", "asked", "confirmed"].includes(b.state)), told = l.filter((b) => b.state !== "held").length;
+        let owed_back = 0;
+        for (const b of l)
+            owed_back += this.cancel(b.id, "business", by).owed_back ?? 0;
+        return { ok: true, told, owed_back };
     }
     change(id, a, who) {
         const b = this.get(id);

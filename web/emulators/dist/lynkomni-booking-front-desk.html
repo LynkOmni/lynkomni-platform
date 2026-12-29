@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/KkliYOAUhx/La/Asyzn9UY34KeNSiGMLyl2b6vbVJ8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CEHIyu8gV0mOAFal141AR/dtr3rKee0hVDH37VxspzY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Front Desk</title>
 <meta name="description" content="Interactive emulator of the tablet or computer at the desk with LynkBooking: sign in with your own PIN, see who is still to come today and who is here, check a ticket, take cash, mark someone who did not come, and book a guest who walks in from what is really free, with or without internet.">
@@ -10233,6 +10233,19 @@ class LiveBooking {
         this.owe(b, this.paidIn(b) - this.givenBack(b) - b.fee);
         this.freed();
         return { ok: true, fee: b.fee, owed_back: b.owed_back };
+    }
+    callOff(session, by) {
+        const x = this.session(session);
+        if (!this.may(by, "set_up"))
+            return bkRefuse("not_allowed");
+        if (!x || x.stopped || x.to <= this.now())
+            return bkRefuse("state");
+        x.stopped = true;
+        const l = this.bookings.filter((b) => b.session === session && ["held", "asked", "confirmed"].includes(b.state)), told = l.filter((b) => b.state !== "held").length;
+        let owed_back = 0;
+        for (const b of l)
+            owed_back += this.cancel(b.id, "business", by).owed_back ?? 0;
+        return { ok: true, told, owed_back };
     }
     change(id, a, who) {
         const b = this.get(id);

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-da7zkJSzn7iHq70MzdJhuUCFevkqOV7pcvHOUTG0qGo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4NC+VKjR7UtubnPXalMWTVF0Nfksi0+BLmORVKfiCRU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Ticket Checker</title>
 <meta name="description" content="Interactive emulator of the phone at the door with LynkBooking: sign in with your own PIN, scan a ticket or type its code, and see at once whether to let the guests in. A ticket lets in once, and it works with no internet.">
@@ -10267,6 +10267,19 @@ class LiveBooking {
         this.owe(b, this.paidIn(b) - this.givenBack(b) - b.fee);
         this.freed();
         return { ok: true, fee: b.fee, owed_back: b.owed_back };
+    }
+    callOff(session, by) {
+        const x = this.session(session);
+        if (!this.may(by, "set_up"))
+            return bkRefuse("not_allowed");
+        if (!x || x.stopped || x.to <= this.now())
+            return bkRefuse("state");
+        x.stopped = true;
+        const l = this.bookings.filter((b) => b.session === session && ["held", "asked", "confirmed"].includes(b.state)), told = l.filter((b) => b.state !== "held").length;
+        let owed_back = 0;
+        for (const b of l)
+            owed_back += this.cancel(b.id, "business", by).owed_back ?? 0;
+        return { ok: true, told, owed_back };
     }
     change(id, a, who) {
         const b = this.get(id);
