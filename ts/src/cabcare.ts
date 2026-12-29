@@ -29,6 +29,7 @@ export class CabCare {
   board(run: string, stop: number, list: readonly CdChild[], seen: readonly string[]): { missing: string[]; unknown: string[] } { const on = this.aboard.get(run) ?? new Set<string>(); this.aboard.set(run, on); const due = list.filter((c) => c.stop === stop).map((c) => c.who); for (const s of seen) if (due.includes(s)) on.add(s); return { missing: due.filter((d) => !seen.includes(d)), unknown: seen.filter((s) => !due.includes(s)) }; }
   /** A child leaves the bus only with an adult the family named. */
   hand(run: string, child: string, adult: string, list: readonly CdChild[]): CbRes { const on = this.aboard.get(run), c = list.find((x) => x.who === child); if (!on?.has(child) || !c) return cbNo("not_on_board"); if (!c.adults.includes(adult)) return cbNo("not_named"); on.delete(child); return { ok: true }; }
+  /** Who is on the bus now, as the desk's own records say. */ load(run: string, who: readonly string[]): void { this.aboard.set(run, new Set(who)); }
   still(run: string): string[] { return [...(this.aboard.get(run) ?? [])]; }
 
   // ---- a hospital's day

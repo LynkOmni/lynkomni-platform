@@ -330,7 +330,7 @@ export class BookView {
   /** On a real business the bills, rooms, taxes and homes are kept together with the other desks. */
   private beside(): void {
     const d = this.c.desk, call = d?.records; if (!d) return; const no = (c: string, why: string): void => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, one = (app: string, e: object): DeskRecords => new DeskRecords(app, e, d.cloud.book, { refused: no, ...d.box?.(app) });
-    this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats), one("visits", this.vt)] : []; const own = [d.line, d.cars, d.cabs, d.shows].filter((x) => !!x); for (const x of own) x.heard = no; d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call!) })), ...own.map((x) => ({ send: () => x.flush() }))];
+    this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats), one("visits", this.vt), one("schoolbus", this.cb)] : []; const own = [d.line, d.cars, d.cabs, d.shows].filter((x) => !!x); for (const x of own) x.heard = no; d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call!) })), ...own.map((x) => ({ send: () => x.flush() }))];
   }
   /** Whether a bill, a room or a home changed here and the cloud does not have it yet. */
   get besideWaits(): number { return this.recs.reduce((n, r) => n + r.waits, (this.c.desk?.line?.waits ?? 0) + (this.c.desk?.cars?.waits ?? 0) + (this.c.desk?.cabs?.waits ?? 0) + (this.c.desk?.shows?.waits ?? 0)); }
