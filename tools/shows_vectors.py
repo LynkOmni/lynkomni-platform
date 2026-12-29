@@ -26,7 +26,8 @@ def day(seed):
         a = json.loads(json.dumps(a)); r = getattr(e, op)(*json.loads(json.dumps(a))); steps.append({"t": w["t"], "op": op, "a": a, "out": json.loads(json.dumps(r))}); return r
     hall = [sec("A", "seat", 0, 0, rows("AB", 6, [3]), [{"n": 4, "price": 2500}, {"n": 3, "price": 2900}, {"n": 0, "price": 3301}]), sec("S", "stand", 1800, 14), sec("W", "chair", 1200, 0, rows("W", 3)), sec("H", "seat", 900, 0, rows("CD", 5), None, "home")]
     act("add_event", {"name": "x", "at": T + 9 * H, "sections": hall}, "d"); act("add_event", {"name": " ", "at": T + 9 * H, "sections": hall}, "o"); act("add_event", {"name": "x", "at": T, "sections": hall}, "o"); act("add_event", {"name": "x", "at": T + 9 * H, "sections": [*hall, hall[0]]}, "o"); act("add_event", {"name": "x", "at": T + 9 * H, "sections": []}, "o")
-    evs = [act("add_event", {"name": n, "at": T + h * H, "sections": json.loads(json.dumps(s)), **x}, "o")["id"] for n, h, s, x in (("Cup", 60, hall, {"limit": 5, "tour": "cup", "back_h": 1}), ("Cup 2", 80, hall, {"limit": 5, "tour": "cup"}), ("Late", 30, [sec("A", "seat", 1500, 0, rows("ABC", 4))], {"adult": True, "opens": T + 2 * H, "back_h": 24}), ("Film", 26, [sec("H", "seat", 700, 0, rows("ABCDEF", 6))], {"kind": "cinema", "minutes": 104, "limit": 8, "back_h": 1}), ("Free", 40, [sec("S", "stand", 0, 30)], {}))]
+    act("add_event", {"name": "x", "at": T + 9 * H, "sections": hall, "less": {"dogs": 1}}, "o"); act("add_event", {"name": "x", "at": T + 9 * H, "sections": hall, "less": {"kids": 10001}}, "o")
+    evs = [act("add_event", {"name": n, "at": T + h * H, "sections": json.loads(json.dumps(s)), **x}, "o")["id"] for n, h, s, x in (("Cup", 60, hall, {"limit": 5, "tour": "cup", "back_h": 1, "less": {"kids": 5000, "seniors": 7550}}), ("Cup 2", 80, hall, {"limit": 5, "tour": "cup"}), ("Late", 30, [sec("A", "seat", 1500, 0, rows("ABC", 4))], {"adult": True, "opens": T + 2 * H, "back_h": 24}), ("Film", 26, [sec("H", "seat", 700, 0, rows("ABCDEF", 6))], {"kind": "cinema", "minutes": 104, "limit": 8, "back_h": 1}), ("Free", 40, [sec("S", "stand", 0, 30)], {}))]
     act("most", 40, "d"); act("most", 40, "m"); act("gates", 3, "o"); O, orders, links, codes, n = e.s["orders"], [], [], {}, 0
     new = lambda: rnd.choice(["AB", "ABC", "BC"])
     for n in range(420):
@@ -35,6 +36,8 @@ def day(seed):
             x = rnd.choice(e.event(v)["sections"]); a = {"key": f"k{n - (rnd.random() < .05)}", "adult": rnd.random() < .8, "needs_chair": rnd.random() < .5, "club": rnd.choice(["any", "home", "away"]), "source": rnd.choice(["lynkbooking", "own_link"])}
             if rnd.random() < .4 and x["rows"]: r = rnd.choice(x["rows"]); a["seats"] = [f"{r['id']}{rnd.randint(1, r['seats'] + 1)}" for _ in range(rnd.choice([1, 2]))]
             else: a["n"] = rnd.choice([1, 1, 2, 3, 4, 7])
+            if rnd.random() < .3: a["kids"] = rnd.choice([1, 1, 2, -1])
+            if rnd.random() < .15: a["seniors"] = 1
             r = act("hold", v, x["id"] if rnd.random() < .98 else "Z", f"p{n % 11}", a)
             if r["ok"] and r["id"] not in orders: orders.append(r["id"])
         elif k < .54: i = some("held"); act("book", i)

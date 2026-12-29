@@ -45,7 +45,7 @@ export class ShowDesk extends ActDesk<never> {
 export class FarShows extends LiveShows {
   far(l: readonly (ShEvent & { sold: Record<string, number[]>; taken: string[] })[]): void { this.events = new Map(l.map(({ sold: _s, taken: _t, ...e }) => [e.id, e])); this.phases.clear(); this.at.clear(); for (const e of l) { for (const [s, n] of Object.entries(e.sold)) this.phases.set(`${e.id}|${s}`, n); for (const q of e.taken) this.at.set(`${e.id}|${q}`, "·"); } }
 }
-export interface ScTicket { id: string; section: string; seat: string; price: number; state: ShTicket["state"] }
+export interface ScTicket { id: string; section: string; seat: string; price: number; state: ShTicket["state"]; group?: ShTicket["group"] }
 export interface ScOrder extends ScMoney { until: number; state: ShOrder["state"]; total: number; ask: ShOrder["ask"]; made: number; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "stopped">; back_until: number | null; tickets: ScTicket[]; gives: { id: string; tickets: string[]; price: number; taker: boolean }[] }
 export interface ScLink { name: string; zone: string; currency: string; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "adult">; price: number; tickets: { section: string; seat: string }[]; own: boolean }
 export interface ScShop { business: string; name: string; handle: string; event: boolean; cinema: boolean; zone: string; currency: string; E: FarShows }
@@ -67,7 +67,7 @@ export class ShowRide {
   private async step(m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> { if (this.busy || !m) return null; this.busy = true; this.h.after(); const r = await this.ask(m, op, a); await this.read({ business: m }); this.busy = false; this.h.after(); return r; }
   private async once(m: string, op: string, a: Record<string, unknown>): Promise<{ order: string; amount: number } | null> { const k = JSON.stringify([m, op, a]), key = this.keys.get(k) ?? (this.h.key ?? adKey)(); this.keys.set(k, key); const r = await this.step(m, op, { ...a, key }); if (r) this.keys.delete(k); return r ? { order: r["order"] as string, amount: r["amount"] as number } : null; }
   /** Places at the price of this moment; the same press sent twice keeps them once. */
-  async hold(m: string, a: { event: string; section: string; n?: number; seats?: string[]; adult?: boolean; needs_chair?: boolean }): Promise<{ order: string; amount: number } | null> { return this.once(m, "hold", a); }
+  async hold(m: string, a: { event: string; section: string; n?: number; kids?: number; seniors?: number; seats?: string[]; adult?: boolean; needs_chair?: boolean }): Promise<{ order: string; amount: number } | null> { return this.once(m, "hold", a); }
   async pay(order: string): Promise<{ code: string | null; amount: number } | null> { const r = await this.step(this.orders.get(order)?.shop ?? "", "pay", { order }); return r ? { code: (r["pay"] as string | undefined) ?? null, amount: Number(r["amount"] ?? 0) } : null; }
   async act(order: string, op: "cancel" | "let_go" | "choose" | "ungive", a: Record<string, unknown> = {}): Promise<BdAnswer | null> { return this.step(this.orders.get(order)?.shop ?? "", op, { order, ...a }); }
   /** The codes for this phone. The ones shown before stop. */

@@ -11897,5 +11897,11 @@
  "cb_r_small": "Start price, up to 4 seats",
  "cb_r_big": "Start price, more than 4 seats",
  "sh_sell_week": "Put these shows on sale",
+ "sh_kids_pay": "Children pay, % of the price",
+ "sh_seniors_pay": "Seniors pay, % of the price",
+ "sh_kids": "Children",
+ "sh_seniors": "Seniors",
+ "sh_g_kids": "This is a child ticket.",
+ "sh_g_seniors": "This is a senior ticket.",
  "sh_sell_rule": "Buyers can give tickets back until one hour before the show."
 }

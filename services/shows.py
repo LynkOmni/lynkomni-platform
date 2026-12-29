@@ -103,7 +103,7 @@ class Events(LiveDesk):
         e.sweep(); l = [o for o in e.s["orders"].values() if o["customer"] == who and o["made"] > s.t - KEPT and not (o["state"] == "off" and not s._in(o))]; return {"ok": True, "orders": [s._card(e, o) for o in l]}
     def _card(s, e, o):
         v = e.event(o["event"]); return {**{k: o[k] for k in ("until", "state", "total", "ask", "made")}, "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "stopped")}, "back_until": e.back_until(o), **s._money(o),
-                "tickets": [{k: t[k] for k in ("id", "section", "seat", "price", "state")} for t in map(e.ticket, o["tickets"])], "gives": [{k: g[k] for k in ("id", "tickets", "price", "taker")} | {"taker": bool(g["taker"])} for g in e.s["gives"].values() if g["order"] == o["id"] and g["state"] == "open"]}
+                "tickets": [{k: t[k] for k in ("id", "section", "seat", "price", "state", "group") if k in t} for t in map(e.ticket, o["tickets"])], "gives": [{k: g[k] for k in ("id", "tickets", "price", "taker")} | {"taker": bool(g["taker"])} for g in e.s["gives"].values() if g["order"] == o["id"] and g["state"] == "open"]}
     def _money(s, o): a = s.acct(o); return {"id": o["told"]["id"], "way": a["way"], "paid": s._in(o) - s._out(o), "owed": a["owed_back"], "due": s.due(o)}
 
     # ---- the customer's steps
@@ -117,7 +117,7 @@ class Events(LiveDesk):
         """key: the page's own word for this try, so that a press sent twice after a bad connection keeps the places once."""
         if sum(1 for o in e.s["orders"].values() if o["customer"] == who and o["state"] == "held") >= 5: return no("too_many")
         seats = [str(q)[:80] for q in a.get("seats") or []][:30]
-        return s._begun(e, m, e.hold(str(a["event"]), str(a["section"]), who, {"key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking", "adult": a.get("adult") is True, "needs_chair": a.get("needs_chair") is True, "club": a.get("club"), **({"seats": seats} if seats else {"n": a.get("n", 1)})}))
+        return s._begun(e, m, e.hold(str(a["event"]), str(a["section"]), who, {"key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking", "adult": a.get("adult") is True, "needs_chair": a.get("needs_chair") is True, "club": a.get("club"), "kids": a.get("kids") or 0, "seniors": a.get("seniors") or 0, **({"seats": seats} if seats else {"n": a.get("n", 1)})}))
     def _pay(s, e, m, who, a):
         e.sweep(); o = s._own(e, m, who, a); d = s.due(o)
         if o["state"] == "off": return no("hold_over")
@@ -153,7 +153,7 @@ class Events(LiveDesk):
                 "gives": [{**g, "digest": ""} for g in e.s["gives"].values() if g["state"] == "open" and g["order"] in ids], "told": {}}
     def _a_sell(s, e, by, a):
         """Sold at a desk for cash. digests: of the codes that were printed or shown there. A place somebody else had by then is refused, and the desk is told."""
-        v, x, w = a; r = e.hold(v, x, s._keep(e.people.m, w["customer"]), {"key": f"desk|{w['key']}", "source": "front_desk", "adult": w.get("adult") is True, "needs_chair": w.get("needs_chair") is True, **({"seats": w["seats"]} if w.get("seats") else {"n": w.get("n", 1)})})
+        v, x, w = a; r = e.hold(v, x, s._keep(e.people.m, w["customer"]), {"key": f"desk|{w['key']}", "source": "front_desk", "adult": w.get("adult") is True, "needs_chair": w.get("needs_chair") is True, "kids": w.get("kids") or 0, "seniors": w.get("seniors") or 0, **({"seats": w["seats"]} if w.get("seats") else {"n": w.get("n", 1)})})
         if not r["ok"]: return r
         o = e.order(r["id"]); s.acct(o)["way"] = "cash"
         if o["state"] == "held":

@@ -5,7 +5,7 @@ dicts, a person is only a reference, a code is kept only as a digest and money i
 import json
 import os
 
-from core.bookings import SAFE, no
+from core.bookings import SAFE, no, share
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = json.load(open(os.path.join(ROOT, "catalog", "shows.v1.json"), encoding="utf-8"))
@@ -74,7 +74,9 @@ class Shows:
         if not name: return no("name")
         if not whole(x["at"]) or x["at"] <= s.now(): return no("time")
         if not s._good(x["sections"]) or not whole(x.get("limit", 6), 1) or not whole(x.get("back_h") or 0): return no("sections")
-        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {})}
+        less = x.get("less") or {}
+        if set(less) - set(R["event"]["groups"]) or any(not whole(b) or b > 10000 for b in less.values()): return no("less")
+        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {}), **({"less": less} if less else {})}
         s._t("events", i); return {"ok": True, "id": i}
     def layout(s, e, sections, by, plan=None):
         """Another layout of the house for an event on sale: everybody keeps their place by its name, at what they paid. Would one be gone, nothing changes and they are named."""
@@ -106,6 +108,10 @@ class Shows:
             left -= max(0, room)
         return len(l) - 1
     def price(s, e, x, n): return sum(x["phases"][s.phase(e, x, i)]["price"] for i in range(n))
+    @staticmethod
+    def groups(v, n, a):
+        """Who sits on each of n places, adults first, or None when the event has no such price. What each group pays is a share of the place's price."""
+        g = [k for k in R["event"]["groups"] for _ in range(a.get(k) or 0) if whole(a.get(k) or 0)]; return None if any(not whole(a.get(k) or 0) for k in R["event"]["groups"]) or len(g) > n or any(k not in (v.get("less") or {}) for k in g) else [""] * (n - len(g)) + g
     def together(s, e, x, n):
         for r in x["rows"]:
             run = []
@@ -141,12 +147,14 @@ class Shows:
         want = a.get("seats") or None; n = len(want) if want else a.get("n", 1)
         if not whole(n, 1) or s.mine.get((v["tour"], who), 0) + n > v["limit"]: return no("limit")
         if s.free(e, x) < n: return no("full")
+        g = s.groups(v, n, a)
+        if g is None: return no("less")
         seats = [""] * n if c["kind"] == "stand" else [str(q) for q in want] if want else s.together(e, c, n)
         if not seats: return no("apart")
         if c["kind"] != "stand" and (len(set(seats)) < n or any((e, q) in s.at or not s.is_seat(c, q) for q in seats)): return no("taken")
         i = s.id("o"); o = s.s["orders"][i] = {"id": i, "customer": who, "event": e, "tickets": [], "key": a["key"], "made": s.now(), "until": s.now() + HOLD, "state": "held", "total": 0, "source": a.get("source") or "front_desk", "ask": None, "give": None}; s.keys[a["key"]] = i; s.open.append(i); s._t("orders", i)
-        for seat in seats:
-            j = s.phase(e, c); k = s.id("t"); t = s.s["tickets"][k] = {"id": k, "event": e, "section": x, "seat": seat, "price": c["phases"][j]["price"], "phase": j, "owner": who, "order": i, "digest": "", "state": "held"}; s._count(t, 1); s._t("tickets", k); o["tickets"].append(k); o["total"] += t["price"]
+        for seat, who_for in zip(seats, g):
+            j = s.phase(e, c); k = s.id("t"); t = s.s["tickets"][k] = {"id": k, "event": e, "section": x, "seat": seat, "price": share(c["phases"][j]["price"], v["less"][who_for]) if who_for else c["phases"][j]["price"], "phase": j, "owner": who, "order": i, "digest": "", "state": "held", **({"group": who_for} if who_for else {})}; s._count(t, 1); s._t("tickets", k); o["tickets"].append(k); o["total"] += t["price"]
         return {"ok": True, "id": i, "total": o["total"]}
     def book(s, i):
         """Paid in full, or for nothing: each ticket is its owner's now. A ticket that was passed on has a new code and leaves the order it came from."""
