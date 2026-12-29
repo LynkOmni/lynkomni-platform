@@ -38,7 +38,7 @@ export class WheelEdit {
     const v = this.v, D = this.now(), t = this.t, grid = (k: WeGrid): string => D.g[k].html(t, weEsc, `of:bo:pgvg:${k}`, D.why[k]), tick = (k: string, w: string): string => `<label class="of-check"><input type="checkbox" data-act="of:bo:pgvt:${k}"${D.on.has(k) ? " checked" : ""}><span>${weEsc(t(w))}</span></label>`, day = t("cr_price_day");
     return v.section(t("cr_pg_classes"), grid("models")) + v.section(t("bc_wh_place"), grid("where"))
       + v.section(t("bc_wh_cover"), `<div class="acl-form">${this.field(D, "glass", `${t(WE_COVER.glass)}: ${day}`, "5")}${this.field(D, "full", `${t(WE_COVER.full)}: ${day}`, "14")}${this.field(D, "low", t("cr_pg_low"), "50")}</div>`, "cr_way_rule")
-      + v.section(t("bc_wh_add"), grid("extras"), "bo_pg_adds_rule") + v.section(t("cr_pg_codes"), grid("codes")) + v.section(t("bc_st_when_pay"), `<fieldset class="dp-ticks"><legend>${weEsc(t("bc_st_when_pay"))}</legend>${tick("there", "bc_st_p_there")}${tick("quick", "cr_pg_quick")}</fieldset>${v.acts(v.btn("pgvsave", "acl_save", "primary"))}`);
+      + v.section(t("bc_wh_add"), grid("extras"), "bo_pg_adds_rule") + v.section(t("cr_pg_codes"), grid("codes")) + v.section(t("cr_rules"), `<fieldset class="dp-ticks"><legend>${weEsc(t("cr_rules"))}</legend>${tick("there", "bc_st_p_there")}${tick("quick", "cr_pg_quick")}</fieldset>${v.acts(v.btn("pgvsave", "acl_save", "primary"))}`);
   }
   act(k: string, x: string[]): boolean {
     const v = this.v, D = this.now(); if (k === "pgvt") { if (!D.on.delete(x[0]!)) D.on.add(x[0]!); return true; } if (k === "pgvg") { D.g[x[0] as WeGrid].act(x.slice(1).join(":")); return true; } if (k !== "pgvsave") return false;
