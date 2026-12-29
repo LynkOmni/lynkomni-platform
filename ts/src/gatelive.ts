@@ -4,7 +4,7 @@
  *  internet. A plate, a tag or a phone number is only ever kept as a one-way code. The barrier itself stays with the site's hardware:
  *  this engine answers open, pay, check or stop, and the barrier's own safety sensor always wins. Times are UTC seconds. */
 import { GATE_RULES } from "./gate.generated.js";
-import { gtSort, gtInHours, gtParkingPrice, gtParkingProblem, gtPassRead, gtPassShort, gtPassToken, gtPlateCode, gtPlateNear, gtSplit, gtTollPrice, gtTooFast, gtZoneDue } from "./gate.js";
+import { gtLocal, gtSort, gtInHours, gtParkingPrice, gtParkingProblem, gtPassRead, gtPassShort, gtPassToken, gtPlateCode, gtPlateNear, gtSplit, gtTollPrice, gtTooFast, gtZoneDue } from "./gate.js";
 import type { GtAxles, GtHours, GtParking, GtToll } from "./gate.js";
 
 export type GtType = keyof typeof GATE_RULES.types;
@@ -18,9 +18,9 @@ export type GtUrgent = (typeof GATE_RULES.emergency.kinds)[number];
 type GtTurnStep = (typeof GATE_RULES.reversible.steps)[number];
 export interface GtRes { ok: boolean; why?: string; id?: string }
 export interface GtPayParts { change?: number }
-export interface GtSite { id: string; name: string; kind: GtSiteKind; currency: string; parking?: GtParking; toll?: GtToll; exit_s?: number; spaces?: number; hours?: GtHours[]; zone?: GtHours[]; passback?: boolean; missing_metres?: number; max_grams?: number; second?: boolean; offline_passages?: number }
+export interface GtSite { id: string; name: string; kind: GtSiteKind; currency: string; parking?: GtParking; toll?: GtToll; exit_s?: number; spaces?: number; hours?: GtHours[]; /** Prices that start on a day to come, and prices for some days: a car pays what was shown when it came in. */ prices?: { from: number; parking: GtParking }[]; special?: { id: string; name: string; days: number[]; from: number | null; until: number | null; parking: GtParking }[]; /** The longest a pass of each kind lasts here, in days; never longer than the register. */ pass_days?: Record<string, number>; /** The site's own words on its signs. */ say?: string; zone?: GtHours[]; passback?: boolean; missing_metres?: number; max_grams?: number; second?: boolean; offline_passages?: number }
 export interface GtLane { id: string; site: string; name: string; dir: "in" | "out"; turns: boolean; types: GtType[]; people: boolean; at_m: number; shut: { from: number; until: number; note: string } | null; urgent: { kind: GtUrgent; t: number } | null; turn: { step: GtTurnStep; to: "in" | "out"; by: string; t: number; second: string | null } | null }
-export interface GtAccount { id: string; name: string; kind: GtAccountKind; site: string | null; plates: string[]; tags: string[]; balance: number; low: number; discount_bp: number; cls: string | null; hours: GtHours[] | null; per_day: number | null; until: number | null; exempt_why: string | null; unsent: number; closed: boolean }
+export interface GtAccount { id: string; name: string; kind: GtAccountKind; site: string | null; plates: string[]; tags: string[]; balance: number; low: number; discount_bp: number; cls: string | null; hours: GtHours[] | null; per_day: number | null; until: number | null; exempt_why: string | null; unsent: number; closed: boolean; /** The last two signs of each plate or tag, so that a manager knows which is which; the whole is never kept. */ marks?: Record<string, string>; group?: string | null }
 export interface GtPass { id: string; kind: GtPassKind; site: string; name: string; from: number; until: number; entries: number | null; plate: string | null; host: string; cancelled: boolean; used: number[] }
 export interface GtStay { id: string; site: string; came: number; lane: string; plate: string | null; account: string | null; given: number; given_by: string[]; paid: number; paid_t: number | null; left: number | null; cls: string }
 export interface GtPay { id: string; for: string; way: GtWay; amount: number; change: number; t: number; by: string; state: "waiting" | "paid" | "failed" }
@@ -33,6 +33,7 @@ interface GtHere extends GtAnswer { seen: GtSeen; plate: string | null; tag: str
 const gtOk = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 const gtNo = (why: string): GtRes => ({ ok: false, why });
 const DAY_S = 86_400;
+export const gtMark = (s: string): string => s.toUpperCase().replace(/[^\p{L}\p{N}]/gu, "").slice(-2);
 
 export class LiveGate {
   sites: GtSite[] = [];
@@ -108,7 +109,7 @@ export class LiveGate {
     if ([...plates, ...tags].some((c) => !c)) return gtNo("plate");
     if (this.accounts.some((a) => !a.closed && (a.site === null || !x.site || a.site === x.site) && (plates.some((c) => a.plates.includes(c!)) || tags.some((c) => a.tags.includes(c!))))) return gtNo("already_there");
     const id = this.id("ga");
-    this.accounts.push({ id, name: x.name, kind: x.kind, site: x.site ?? null, plates: plates as string[], tags: tags as string[], balance: 0, low: x.low ?? 0, discount_bp: x.discount_bp ?? 0, cls: x.cls ?? null, hours: x.hours ?? null, per_day: x.per_day ?? null, until: x.until ?? null, exempt_why: x.exempt_why ?? null, unsent: 0, closed: false });
+    this.accounts.push({ id, name: x.name, kind: x.kind, site: x.site ?? null, plates: plates as string[], tags: tags as string[], balance: 0, low: x.low ?? 0, discount_bp: x.discount_bp ?? 0, cls: x.cls ?? null, hours: x.hours ?? null, per_day: x.per_day ?? null, until: x.until ?? null, exempt_why: x.exempt_why ?? null, unsent: 0, closed: false, marks: Object.fromEntries([...(x.plates ?? []), ...(x.tags ?? [])].map((p) => [this.code(p)!, gtMark(p)])), group: null });
     return { ok: true, id };
   }
   /** The account ends: its vehicles are no longer let in. What was written down stays. */
@@ -121,7 +122,7 @@ export class LiveGate {
     if (!this.site(x.site)) return gtNo("no_site");
     if (!x.name.trim()) return gtNo("name_missing");
     if (!gtOk(x.from) || !gtOk(x.until) || x.until <= x.from || x.until <= this.now()) return gtNo("times");
-    const days = (GATE_RULES.pass.max_days as Record<string, number>)[x.kind]; if (days && x.until - x.from > days * DAY_S) return gtNo("too_long");
+    const most = (GATE_RULES.pass.max_days as Record<string, number>)[x.kind], own = this.site(x.site)!.pass_days?.[x.kind], days = own === undefined ? most : most === undefined ? own : Math.min(own, most); if (days && x.until - x.from > days * DAY_S) return gtNo("too_long");
     if (["season", "fleet", "exempt", "resident", "staff"].includes(x.kind) && !this.may(host, "manage")) return gtNo("not_allowed");
     if (!this.passRoom()) return gtNo("month_full");
     const plate = x.plate ? this.code(x.plate) : null; if (x.plate && !plate) return gtNo("plate");
@@ -152,7 +153,7 @@ export class LiveGate {
   /** What the sign over a lane says. */
   sign(lane: string): "closed" | "go" | "full" | "pay" | "welcome" | "wait" {
     const l = this.lane(lane)!, h = this.here.get(lane);
-    if (l.urgent) return "go"; if (!this.isOpen(lane)) return "closed";
+    if (l.urgent) return "go"; if (!this.isOpen(lane)) return "closed"; if (this.held(lane)) return "go";
     if (h) return h.answer === "open" ? "go" : h.answer === "pay" ? "pay" : h.why === "full" ? "full" : "wait";
     return l.dir === "in" && this.spacesLeft(l.site) === 0 ? "full" : "welcome";
   }
@@ -162,6 +163,16 @@ export class LiveGate {
 
   // ---- a vehicle or a person at the lane
   isOpen(lane: string): boolean { const l = this.lane(lane); if (!l || l.turn) return false; const t = this.now(); return !(l.shut && t >= l.shut.from && t < l.shut.until); }
+  /** Lanes that stay open for some time, once or every week, each with who said so and why. */
+  holds: { id: string; lane: string; from: number; until: number | null; weekly: GtHours | null; note: string; by: string }[] = [];
+  held(lane: string): boolean { const t = this.now(); return this.holds.some((h) => h.lane === lane && t >= h.from && (h.until === null || t < h.until) && (!h.weekly || gtInHours(h.weekly, t, this.offset))); }
+  /** The parking price a car was shown when it came in: that of a special day, else the newest that had started. */
+  parkingAt(site: string, came: number): GtParking {
+    const s = this.site(site)!, day = gtLocal(came, this.offset)[0], x = s.special?.find((q) => (q.from === null || came >= q.from) && (q.until === null || came < q.until) && (!q.days.length || q.days.includes(day)));
+    return x?.parking ?? s.prices?.filter((p) => p.from <= came).sort((a, b) => b.from - a.from)[0]?.parking ?? s.parking!;
+  }
+  /** What a group of people may do here (ts/src/gatesetlive.ts), when a site uses groups: why this account may not use this lane now, or null. */
+  rights: ((account: string, lane: string) => string | null) | null = null;
   private findAccount(site: string, code: string, by: "plates" | "tags"): GtAccount | undefined { return this.accounts.find((a) => !a.closed && (a.site === null || a.site === site) && a[by].includes(code)); }
   arrive(lane: string, seen: GtSeen): GtAnswer | GtRes {
     const l = this.lane(lane); if (!l) return gtNo("no_lane");
@@ -198,7 +209,7 @@ export class LiveGate {
     // The hours of the account and of the site.
     if (acc) { const day = Math.floor((t + this.offset) / DAY_S);
       if (acc.until !== null && t >= acc.until) why = "ended"; else if (acc.hours && !acc.hours.some((h) => gtInHours(h, t, this.offset))) why = "outside_hours";
-      else if (acc.per_day !== null && l.dir === "in" && this.passed.filter((p) => p.who === acc!.id && p.dir === "in" && Math.floor((p.t + this.offset) / DAY_S) === day).length >= acc.per_day) why = "day_limit";
+      else if (acc.per_day !== null && l.dir === "in" && this.passed.filter((p) => p.who === acc!.id && p.dir === "in" && Math.floor((p.t + this.offset) / DAY_S) === day).length >= acc.per_day) why = "day_limit"; else why = this.rights?.(acc.id, lane) ?? why;
       if (why) { acc = undefined; who = null; how = null; } }
     if (acc && l.dir === "out" && this.leaving?.(acc.id)) why = "guard_says_wait";
     // The price.
@@ -206,7 +217,7 @@ export class LiveGate {
     const cls = seen.cls ?? looked?.cls ?? acc?.cls ?? "car", trailer = seen.trailer ?? looked?.trailer ?? false; let price = 0, due = 0, metres: number | null = null, marked = false;
     if (s.kind === "parking" && l.dir === "out" && !(acc && acc.kind !== "prepaid") && !pass) {
       if (stay) { const o = this.owed(stay.id); price = o.price; due = o.due; } else if (acc?.kind === "prepaid") { stay = this.stays.find((q) => q.account === acc!.id && q.left === null); if (stay) { price = this.owed(stay.id).price; due = price; } }
-      else if (seen.lost) { price = due = s.parking!.day_max; why = null; }
+      else if (seen.lost) { price = due = this.parkingAt(s.id, t).day_max; why = null; }
     } else if (s.kind === "toll" || (s.kind === "road" && l.dir === "out") || (s.kind === "zone" && l.dir === "in")) {
       if (s.kind === "road") { const from = who && this.passed.filter((p) => p.who === who && p.site === s.id).at(-1) || (plate && this.passed.filter((p) => p.who === `v${plate}` && p.site === s.id).at(-1)); if (from && from.dir === "in") metres = Math.abs(l.at_m - this.lane(from.lane)!.at_m); else if (s.missing_metres !== undefined) { metres = s.missing_metres; marked = true; } else why = "no_way_in"; }
       const v = who ?? (plate ? `v${plate}` : null), again = s.kind === "zone" && !gtZoneDue(s.zone!, v ? this.passed.filter((p) => p.who === v && p.site === s.id && p.price > 0).map((p) => p.t) : [], t, this.offset);
@@ -232,6 +243,7 @@ export class LiveGate {
       else if (this.spacesLeft(s.id) === 0) { answer = "stop"; why = "full"; }
       else how = "ticket";
     } else if (priced && !how) how = price > 0 ? "paid" : "ticket";
+    if (answer !== "open" && this.held(lane)) { answer = "open"; how = "held"; due = 0; }                           // the barrier stands open: nobody is asked for anything, and what was seen stays written down
     const h: GtHere = { answer, flags, why, price, due, how, who, metres, marked, seen: { ...seen, ...(unsure ? {} : { cls, trailer }) }, plate, tag, stay: stay?.id ?? null, paid: 0, pay: null, t };
     this.here.set(lane, h); this.note("arrived", null, lane); if (flags.length) this.note("flagged", null, `${lane}:${flags.join("+")}`);
     return this.show(h);
@@ -259,8 +271,8 @@ export class LiveGate {
   // ---- money
   /** What a stay costs now, what is paid, and what is still due. After paying there is time to reach the exit. */
   owed(stay: string): { price: number; paid: number; due: number } {
-    const q = this.stays.find((x) => x.id === stay)!, s = this.site(q.site)!, t = q.left ?? this.now(), price = gtParkingPrice(s.parking!, q.came, t, q.given);
-    const free = q.paid_t !== null && t <= q.paid_t + (s.exit_s ?? 0); const then = free ? gtParkingPrice(s.parking!, q.came, q.paid_t!, q.given) : price;
+    const q = this.stays.find((x) => x.id === stay)!, s = this.site(q.site)!, t = q.left ?? this.now(), p = this.parkingAt(q.site, q.came), price = gtParkingPrice(p, q.came, t, q.given);
+    const free = q.paid_t !== null && t <= q.paid_t + (s.exit_s ?? 0); const then = free ? gtParkingPrice(p, q.came, q.paid_t!, q.given) : price;
     return { price: then, paid: q.paid, due: Math.max(0, then - q.paid) };
   }
   /** A shop gives a customer some free time. Each shop once for a ticket. */

@@ -323,6 +323,7 @@
   "stop"
  ],
  "opened": [
+  "held",
   "pass",
   "account",
   "ticket",
@@ -431,8 +432,18 @@
   "glass_used",
   "cash_back",
   "class_set",
-  "looked_for_car"
+  "looked_for_car",
+  "site_set",
+  "people_set",
+  "held_open"
  ],
+ "setting_up": {
+  "rule": "The owner and the managers set a site up on the screen. A new parking price is tried on the screen before it starts and starts on a day to come or at once; a car always pays the price that was shown when it came in. A lane can be kept open for some time or every week, with who said so and why; what passes is still written down and nobody is asked to pay. Of a plate or a tag only its one-way code and its last two signs are kept. A group gives many people the same rights at once. A list from a file is checked row by row and shown before anything is added.",
+  "hold_hours": [1, 4, 12, 24],
+  "prices_ahead": 12,
+  "specials": 24,
+  "rows": 2000
+ },
  "desk": {
   "kinds": [
    "pass",
