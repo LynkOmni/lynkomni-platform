@@ -14,14 +14,20 @@ export interface QyLink { from: string; to: string | null; words?: string }
 export interface QyLinkList { day: string; links: QyLink[]; before: QyLink[] | null }
 const qoAddress = (s: string): string | null => { const x = s.trim(); if (!x || /\s|@/.test(x) || !/^(https?:\/\/)?[^/.]+\.[^/]+/i.test(x)) return null; const a = qyAddress(/^https?:/i.test(x) ? x : ["https", x].join("://")); return a && /\.[^.\d][^.]*$/.test(qyHost(a)) ? a : null; };
 
-/** The rows of a links list. `own` is the website the links go to when it is the business's own list, null for a rival's. */
-export function qyReadLinks(from: string | string[][], own: string | null): { links: QyLink[]; out: number; rows: number } {
-  let rows: string[][];
-  if (typeof from === "string") { const l = from.replace(/\r\n?/g, "\n").split("\n").filter((x) => x.trim()), sep = ["\t", ";", ","].find((c) => l.some((x) => x.includes(c))); rows = !sep ? l.map((x) => [x]) : sep === "," ? splitCsv(l.join("\n")) : l.map((x) => x.split(sep).map((c) => c.replace(/^"|"$/g, ""))); } else rows = from;
-  const seen = new Set<string>(), links: QyLink[] = []; let out = 0, n = 0, begun = false, at = -1;
+/** The rows of a list, as a file or as pasted text. */
+export function qyLinkRows(from: string | string[][]): string[][] { if (typeof from !== "string") return from; const l = from.replace(/\r\n?/g, "\n").split("\n").filter((x) => x.trim()), sep = ["\t", ";", ","].find((c) => l.some((x) => x.includes(c))); return !sep ? l.map((x) => [x]) : sep === "," ? splitCsv(l.join("\n")) : l.map((x) => x.split(sep).map((c) => c.replace(/^"|"$/g, ""))); }
+/** The columns that can hold the words of the links, whatever language their heading is in: most rows have letters there, and few an address, a number or a day. */
+export function qyWordColumns(from: string | string[][]): { at: number; name: string }[] {
+  const rows = qyLinkRows(from), first = rows.findIndex((r) => r.some((x) => qoAddress(x) !== null)); if (first < 0) return []; const head = rows[first - 1] ?? [], body = rows.slice(first, first + 200), wide = Math.max(...body.map((r) => r.length));
+  return Array.from({ length: wide }, (_, at) => ({ at, name: (head[at] ?? "").trim() || body.map((r) => (r[at] ?? "").trim()).find(Boolean) || "" })).filter(({ at }) => { const l = body.map((r) => (r[at] ?? "").trim()).filter(Boolean); return l.length > 0 && 2 * l.filter((x) => /\p{L}/u.test(x) && qoAddress(x) === null).length > l.length; });
+}
+/** The rows of a links list. `own` is the website the links go to when it is the business's own list, null for a rival's; `column`: the one with the words, when a person chose it. */
+export function qyReadLinks(from: string | string[][], own: string | null, column = -1): { links: QyLink[]; out: number; rows: number } {
+  const rows = qyLinkRows(from);
+  const seen = new Set<string>(), links: QyLink[] = []; let out = 0, n = 0, begun = false, at = column;
   for (const r of rows) {
     const a = r.map(qoAddress).filter((x): x is string => x !== null), src = own === null ? a[0] : a.find((x) => qySite(x) !== own), to = own === null ? null : a.find((x) => qySite(x) === own) ?? null;
-    if (!a.length && !begun) { const i = r.findIndex((x) => (QUERY_REG.links.words_heads as readonly string[]).includes(qyNorm(x))); if (i >= 0) at = i; continue; }   // titles above the table
+    if (!a.length && !begun) { const i = r.findIndex((x) => (QUERY_REG.links.words_heads as readonly string[]).includes(qyNorm(x))); if (i >= 0 && column < 0) at = i; continue; }   // titles above the table
     begun = true; n++; const k = `${src}\n${to}`; if (!src || seen.has(k) || links.length >= QUERY_REG.links.list_max) { out++; continue; } seen.add(k); const words = at < 0 ? null : qyLinkText(r[at] ?? ""); links.push({ from: src, to, ...(words === null ? {} : { words }) });
   }
   return { links, out, rows: n };

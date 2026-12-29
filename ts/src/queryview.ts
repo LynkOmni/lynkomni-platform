@@ -16,7 +16,7 @@ import { qyLetters, qyLinkGap, qyRescue } from "./querylinks.js";
 import { qyMerge, qyMove, qyParts100, qyWordGap } from "./queryrivals.js";
 import { qyWouldWin } from "./queryown.js";
 import { qySite } from "./queryweb.js";
-import { qyLinkRescue, qySaidLinks, qyLinkingSites, qyListGap, qyLostSites, qyReadLinks } from "./queryown.js";
+import { qyLinkRescue, qySaidLinks, qyLinkingSites, qyListGap, qyLostSites, qyReadLinks, qyWordColumns } from "./queryown.js";
 import { qyTopPages, qyWhatChanged } from "./querynews.js";
 import { qyDraftCheck, qyHard, qyWants } from "./queryhard.js";
 import type { QyHard } from "./queryhard.js";
@@ -290,6 +290,7 @@ export class QueryView {
     else if (k === "history") this.takeHistory((this.f["hsrows"] ?? "").trim() || (this.oldFile ?? ""));
     else if (k === "historyout") { const h = q.history(this.w.site)[Number(x)]; if (h) said(q.dropHistory(this.who, this.w.site, h.tool, h.kind), "qy_said_out"); }
     else if (k === "links") this.takeLinks(this.f["lkrows"] ?? "");
+    else if (k === "linkwords") { const F = this.linkFile, l = F ? qyWordColumns(F.rows) : [], at = l.find((y) => String(y.at) === this.f["lkcol"])?.at ?? l[0]?.at; if (F?.site === this.w.site && at !== undefined) { const got = qyReadLinks(F.rows, F.site, at), r = q.setLinks(this.who, F.site, "", got.links); if (r.ok) { this.linkFile = null; this.f["lkcol"] = ""; this.note = { ok: true, text: t("qy_said_links", { a: got.links.length, b: got.out }) }; } else said(r, ""); } }
     else if (k === "linksout") said(q.dropLinks(this.who, this.w.site, a.slice(9)), "qy_said_out");
     else if (k === "copied") { const A = (this.f["cpa"] ?? "").trim(), B = (this.f["cpb"] ?? "").trim(); if (!A || !B) { this.copied = null; this.note = { ok: false, text: t("qy_why_fields") }; } else this.copied = qyCopied(A, [{ address: "", text: B }]); }
     else if (k === "advert") { const b = qvCents(this.f["budget"] ?? ""), d = b === null ? null : qyAdDraft(this.w.words.filter((x) => this.figsOf(x, this.f["filand"]).length && this.priceOf(x) > 0).map((x) => ({ word: x.word, price: this.priceOf(x) })), b, 30, "USD"); if (!d) this.note = { ok: false, text: t("qy_whole") }; else said(q.toAds(this.who, d), "qy_said_ad"); }
@@ -744,7 +745,7 @@ ${this.card(t("qy_clean"), `<label class="qv-field"><span>${qvEsc(t("qy_clean_la
     const t = this.c.t, w = this.w, l = w.live.links(w.site).get(""), x = l ? qySaidLinks(l.links, w.site, w.live.names(w.site).filter((n) => n.mine).map((n) => n.name), w.live.followed(w.site)) : null; if (!x) return null; const n = (v: number): string => this.c.num(v);
     return { kinds: (["name", "address", "word", "other", "none"] as const).filter((k) => x.kinds[k]).map((k) => ({ name: t(`qy_aw_${k}`), text: n(x.kinds[k]) })), rows: x.rows.map((r) => ({ name: qvApart(r.text), text: n(r.sites), before: t(`qy_aw_${r.kind}`) })), all: x.all }; }
   private saidCard(): string {
-    const t = this.c.t, x = this.saidRows(), has = this.w.live.links(this.w.site).has(""); return this.card(t("qy_aw"), !x ? `<p>${qvEsc(t(has ? "qy_aw_need" : "qy_lk_none"))}</p>` : `${this.counted(x.kinds.map((k) => ({ ...k, before: "" })))}${x.rows.length ? `<h3>${qvEsc(t("qy_aw_top"))}</h3>${this.counted(x.rows)}${x.all > x.rows.length ? `<p class="qv-sub">${qvEsc(t("qy_shown_of", { a: this.c.num(x.rows.length), b: this.c.num(x.all) }))}</p>` : ""}` : ""}`, t("qy_aw_sub")); }
+    const t = this.c.t, x = this.saidRows(), has = this.w.live.links(this.w.site).has(""); return this.card(t("qy_aw"), !x ? (has && this.wordColumn()) || `<p>${qvEsc(t(has ? "qy_aw_need" : "qy_lk_none"))}</p>` : `${this.counted(x.kinds.map((k) => ({ ...k, before: "" })))}${x.rows.length ? `<h3>${qvEsc(t("qy_aw_top"))}</h3>${this.counted(x.rows)}${x.all > x.rows.length ? `<p class="qv-sub">${qvEsc(t("qy_shown_of", { a: this.c.num(x.rows.length), b: this.c.num(x.all) }))}</p>` : ""}` : ""}`, t("qy_aw_sub")); }
   private links(): string {
     const t = this.c.t, { mine, rivals, r, path, g, sites, lost } = this.linkFigures(), names = [...rivals.keys()], none = `<p>${qvEsc(t("qy_lk_none"))}</p>`, li = (b: string, x: string, more = ""): string => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(b)}</b>${x ? `<span>${qvEsc(x)}</span>` : ""}</span>${more}</li>`, of = this.f["lkof"] ?? "";
     const gone = r.redirects.map((x) => li(qvApart(`${path(x.from)} → ${path(x.to)}`), t("qy_one_step"))).join("") + r.ask.map((x) => li(qvApart(path(x.from)), t("qy_ask_you"))).join("");
@@ -756,10 +757,13 @@ ${this.letterCard()}
 ${this.card(t("qy_lk_in"), `${this.choose("lkof", t("qy_lk_of"), [["", t("qy_lk_mine")], ...names.map((n, i) => [`r${i}`, n] as [string, string]), ["new", t("qy_lk_new")]])}${of === "new" ? this.input("lkname", t("qy_lk_rival"), "Good Oven") : ""}<div class="qv-pick"><input type="file" id="qin-lkfile" data-qfile="links" aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-lkfile">${qvEsc(t("qy_file_pick"))}</label></div>${this.area("lkrows", t("qy_file_rows"), `city-news.example/bread; ${QV_SITE}/cakes`)}${this.btn("links", t("qy_file_do"), "main")}${[...(mine ? [["", t("qy_lk_mine")]] : []), ...names.map((n) => [n, n])].length ? `<ul class="qv-list">${[...(mine ? [["", t("qy_lk_mine")]] : []), ...names.map((n) => [n, n])].map(([k, n]) => li(n!, "", this.btn(`linksout:${k}`, t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${n}`)}"`))).join("")}</ul>` : ""}`, t("qy_lk_in_sub"))}</div>`;
   }
   private area(id: string, label: string, hint: string, ltr = true): string { return `<label class="qv-field"><span>${qvEsc(label)}</span><textarea rows="4"${ltr ? ' dir="ltr" spellcheck="false"' : ""} id="qin-${id}" data-in="qin-${id}" data-qin="${id}" data-draft="query:${id}" aria-label="${qvEsc(label)}" placeholder="${qvEsc(hint)}">${qvEsc(this.f[id] ?? "")}</textarea></label>`; }
+  /** The own list that was read last without the words of its links, so a person can say which column holds them. Never kept. */
+  private linkFile: { site: string; rows: string | string[][] } | null = null;
+  private wordColumn(): string { const t = this.c.t, l = this.linkFile?.site === this.w.site && this.can("linkwords") ? qyWordColumns(this.linkFile.rows) : []; return l.length ? `${this.choose("lkcol", t("qy_col_word"), l.map((x) => [String(x.at), x.name.slice(0, 60)]))}${this.btn("linkwords", t("qy_file_do"), "main")}` : ""; }
   /** A read list joins at once; the note says how many rows were used. */
   private takeLinks(x: string | string[][]): void {
     const w = this.w, of = this.f["lkof"] ?? "", rivals = [...w.live.links(w.site).keys()].filter(Boolean), name = of === "new" ? (this.f["lkname"] ?? "").trim() : of ? rivals[Number(of.slice(1))] ?? "" : ""; if (of && !name) { this.note = { ok: false, text: this.c.t("qy_why_rival") }; return; }
-    const l = qyReadLinks(x, of ? null : w.site); if (!l.links.length) { this.note = { ok: false, text: this.c.t("qy_why_links") }; return; } const r = w.live.setLinks(this.who, w.site, name, l.links); if (!r.ok) { this.note = { ok: false, text: this.c.t(`qy_why_${r.why}`) }; return; }
+    const l = qyReadLinks(x, of ? null : w.site); if (!l.links.length) { this.note = { ok: false, text: this.c.t("qy_why_links") }; return; } const r = w.live.setLinks(this.who, w.site, name, l.links); if (!r.ok) { this.note = { ok: false, text: this.c.t(`qy_why_${r.why}`) }; return; } if (!of) this.linkFile = l.links.some((y) => y.words !== undefined) ? null : { site: w.site, rows: x };
     this.f["lkrows"] = this.f["lkname"] = this.f["lkof"] = ""; this.note = { ok: true, text: this.c.t("qy_said_links", { a: l.links.length, b: l.out }) };
   }
   /** A server's log, also packed (.gz), read piece by piece on this device; only totals stay. */

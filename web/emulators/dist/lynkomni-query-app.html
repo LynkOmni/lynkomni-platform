@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KZEVvv9PtCM/O+H94/xLanpyIhET79XrMal57OY7SHs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9pJi7nfQRZn5uCD9UHFPMAlpziUwDWpxwGoe98imv2A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -13204,21 +13204,24 @@ function qyAsk(typed, questions, words) {
 
 const qoAddress = (s) => { const x = s.trim(); if (!x || /\s|@/.test(x) || !/^(https?:\/\/)?[^/.]+\.[^/]+/i.test(x))
     return null; const a = qyAddress(/^https?:/i.test(x) ? x : ["https", x].join("://")); return a && /\.[^.\d][^.]*$/.test(qyHost(a)) ? a : null; };
-function qyReadLinks(from, own) {
-    let rows;
-    if (typeof from === "string") {
-        const l = from.replace(/\r\n?/g, "\n").split("\n").filter((x) => x.trim()), sep = ["\t", ";", ","].find((c) => l.some((x) => x.includes(c)));
-        rows = !sep ? l.map((x) => [x]) : sep === "," ? splitCsv(l.join("\n")) : l.map((x) => x.split(sep).map((c) => c.replace(/^"|"$/g, "")));
-    }
-    else
-        rows = from;
+function qyLinkRows(from) { if (typeof from !== "string")
+    return from; const l = from.replace(/\r\n?/g, "\n").split("\n").filter((x) => x.trim()), sep = ["\t", ";", ","].find((c) => l.some((x) => x.includes(c))); return !sep ? l.map((x) => [x]) : sep === "," ? splitCsv(l.join("\n")) : l.map((x) => x.split(sep).map((c) => c.replace(/^"|"$/g, ""))); }
+function qyWordColumns(from) {
+    const rows = qyLinkRows(from), first = rows.findIndex((r) => r.some((x) => qoAddress(x) !== null));
+    if (first < 0)
+        return [];
+    const head = rows[first - 1] ?? [], body = rows.slice(first, first + 200), wide = Math.max(...body.map((r) => r.length));
+    return Array.from({ length: wide }, (_, at) => ({ at, name: (head[at] ?? "").trim() || body.map((r) => (r[at] ?? "").trim()).find(Boolean) || "" })).filter(({ at }) => { const l = body.map((r) => (r[at] ?? "").trim()).filter(Boolean); return l.length > 0 && 2 * l.filter((x) => /\p{L}/u.test(x) && qoAddress(x) === null).length > l.length; });
+}
+function qyReadLinks(from, own, column = -1) {
+    const rows = qyLinkRows(from);
     const seen = new Set(), links = [];
-    let out = 0, n = 0, begun = false, at = -1;
+    let out = 0, n = 0, begun = false, at = column;
     for (const r of rows) {
         const a = r.map(qoAddress).filter((x) => x !== null), src = own === null ? a[0] : a.find((x) => qySite(x) !== own), to = own === null ? null : a.find((x) => qySite(x) === own) ?? null;
         if (!a.length && !begun) {
             const i = r.findIndex((x) => QUERY_REG.links.words_heads.includes(qyNorm(x)));
-            if (i >= 0)
+            if (i >= 0 && column < 0)
                 at = i;
             continue;
         } // titles above the table
@@ -15132,6 +15135,19 @@ class QueryView {
         }
         else if (k === "links")
             this.takeLinks(this.f["lkrows"] ?? "");
+        else if (k === "linkwords") {
+            const F = this.linkFile, l = F ? qyWordColumns(F.rows) : [], at = l.find((y) => String(y.at) === this.f["lkcol"])?.at ?? l[0]?.at;
+            if (F?.site === this.w.site && at !== undefined) {
+                const got = qyReadLinks(F.rows, F.site, at), r = q.setLinks(this.who, F.site, "", got.links);
+                if (r.ok) {
+                    this.linkFile = null;
+                    this.f["lkcol"] = "";
+                    this.note = { ok: true, text: t("qy_said_links", { a: got.links.length, b: got.out }) };
+                }
+                else
+                    said(r, "");
+            }
+        }
         else if (k === "linksout")
             said(q.dropLinks(this.who, this.w.site, a.slice(9)), "qy_said_out");
         else if (k === "copied") {
@@ -15804,7 +15820,7 @@ ${this.card(t("qy_clean"), `<label class="qv-field"><span>${qvEsc(t("qy_clean_la
     }
     saidCard() {
         const t = this.c.t, x = this.saidRows(), has = this.w.live.links(this.w.site).has("");
-        return this.card(t("qy_aw"), !x ? `<p>${qvEsc(t(has ? "qy_aw_need" : "qy_lk_none"))}</p>` : `${this.counted(x.kinds.map((k) => ({ ...k, before: "" })))}${x.rows.length ? `<h3>${qvEsc(t("qy_aw_top"))}</h3>${this.counted(x.rows)}${x.all > x.rows.length ? `<p class="qv-sub">${qvEsc(t("qy_shown_of", { a: this.c.num(x.rows.length), b: this.c.num(x.all) }))}</p>` : ""}` : ""}`, t("qy_aw_sub"));
+        return this.card(t("qy_aw"), !x ? (has && this.wordColumn()) || `<p>${qvEsc(t(has ? "qy_aw_need" : "qy_lk_none"))}</p>` : `${this.counted(x.kinds.map((k) => ({ ...k, before: "" })))}${x.rows.length ? `<h3>${qvEsc(t("qy_aw_top"))}</h3>${this.counted(x.rows)}${x.all > x.rows.length ? `<p class="qv-sub">${qvEsc(t("qy_shown_of", { a: this.c.num(x.rows.length), b: this.c.num(x.all) }))}</p>` : ""}` : ""}`, t("qy_aw_sub"));
     }
     links() {
         const t = this.c.t, { mine, rivals, r, path, g, sites, lost } = this.linkFigures(), names = [...rivals.keys()], none = `<p>${qvEsc(t("qy_lk_none"))}</p>`, li = (b, x, more = "") => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(b)}</b>${x ? `<span>${qvEsc(x)}</span>` : ""}</span>${more}</li>`, of = this.f["lkof"] ?? "";
@@ -15817,6 +15833,8 @@ ${this.letterCard()}
 ${this.card(t("qy_lk_in"), `${this.choose("lkof", t("qy_lk_of"), [["", t("qy_lk_mine")], ...names.map((n, i) => [`r${i}`, n]), ["new", t("qy_lk_new")]])}${of === "new" ? this.input("lkname", t("qy_lk_rival"), "Good Oven") : ""}<div class="qv-pick"><input type="file" id="qin-lkfile" data-qfile="links" aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-lkfile">${qvEsc(t("qy_file_pick"))}</label></div>${this.area("lkrows", t("qy_file_rows"), `city-news.example/bread; ${QV_SITE}/cakes`)}${this.btn("links", t("qy_file_do"), "main")}${[...(mine ? [["", t("qy_lk_mine")]] : []), ...names.map((n) => [n, n])].length ? `<ul class="qv-list">${[...(mine ? [["", t("qy_lk_mine")]] : []), ...names.map((n) => [n, n])].map(([k, n]) => li(n, "", this.btn(`linksout:${k}`, t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${n}`)}"`))).join("")}</ul>` : ""}`, t("qy_lk_in_sub"))}</div>`;
     }
     area(id, label, hint, ltr = true) { return `<label class="qv-field"><span>${qvEsc(label)}</span><textarea rows="4"${ltr ? ' dir="ltr" spellcheck="false"' : ""} id="qin-${id}" data-in="qin-${id}" data-qin="${id}" data-draft="query:${id}" aria-label="${qvEsc(label)}" placeholder="${qvEsc(hint)}">${qvEsc(this.f[id] ?? "")}</textarea></label>`; }
+    linkFile = null;
+    wordColumn() { const t = this.c.t, l = this.linkFile?.site === this.w.site && this.can("linkwords") ? qyWordColumns(this.linkFile.rows) : []; return l.length ? `${this.choose("lkcol", t("qy_col_word"), l.map((x) => [String(x.at), x.name.slice(0, 60)]))}${this.btn("linkwords", t("qy_file_do"), "main")}` : ""; }
     takeLinks(x) {
         const w = this.w, of = this.f["lkof"] ?? "", rivals = [...w.live.links(w.site).keys()].filter(Boolean), name = of === "new" ? (this.f["lkname"] ?? "").trim() : of ? rivals[Number(of.slice(1))] ?? "" : "";
         if (of && !name) {
@@ -15833,6 +15851,8 @@ ${this.card(t("qy_lk_in"), `${this.choose("lkof", t("qy_lk_of"), [["", t("qy_lk_
             this.note = { ok: false, text: this.c.t(`qy_why_${r.why}`) };
             return;
         }
+        if (!of)
+            this.linkFile = l.links.some((y) => y.words !== undefined) ? null : { site: w.site, rows: x };
         this.f["lkrows"] = this.f["lkname"] = this.f["lkof"] = "";
         this.note = { ok: true, text: this.c.t("qy_said_links", { a: l.links.length, b: l.out }) };
     }

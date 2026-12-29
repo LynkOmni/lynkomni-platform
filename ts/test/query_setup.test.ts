@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { QUERY_REG } from "../src/query.generated.js";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
 import { qyOnlyThere } from "../src/querysee.js";
-import { qyLinkText, qyLostSites, qyReadLinks, qySaidLinks, qyWouldWin } from "../src/queryown.js";
+import { qyLinkText, qyLostSites, qyReadLinks, qySaidLinks, qyWordColumns, qyWouldWin } from "../src/queryown.js";
 import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
 import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
@@ -446,4 +446,10 @@ test("a page beside another: only what was read, and which headings only one of 
   const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "tools"; v.draw(); v.f["prmine"] = v.f["prother"] = "/rye"; v.act("pair"); assert.equal(v.note!.text, W["qy_why_same_page"]);
   v.f["prother"] = "https://good-oven.example/rye"; v.f["prword"] = "rye bread"; v.act("pair"); const h = plain(v.draw()); for (const x of ["good-oven.example/rye", "Rye bread from 3,200", "410", W["qy_pr_there"]!, "Fresh bread every morning", W["qy_pr_here"]!]) assert.ok(h.includes(x), x); assert.ok(!h.includes("<li class=\"qv-row\"><span>Our rye bread"), "rye bread is on both");
   assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_pr"]!)); const o = w.outlines[0]!.results.find((x) => !x.address.includes("good-oven"))!.address; v.f["prother"] = o; v.act("pair"); assert.ok(v.draw().includes(W["qy_no_data"]!), "the title of a page read for a plan is not kept"); assert.equal(w.live.bringPair("Lina", w.site, "/rye", "/").ok, false); assert.deepEqual(w.live.bringPair("Ama", w.site, "/rye", ""), { ok: false, why: "fields" });
+});
+test("a list with headings in another language: a person says which column holds the words of the links", () => {
+  const T = "Seite;Linktext;Ziel;Gefunden;Rang;Titel\nhttps://a.example/1;Frisches Brot;https://amas-bread.example/;2026-12-01;12;Brotblog\nhttps://b.example/1;;https://amas-bread.example/rye;2026-12-02;9;Essen", none = "Seite;Ziel;Rang\nhttps://a.example/1;https://amas-bread.example/;12";
+  assert.deepEqual(qyWordColumns(T), [{ at: 1, name: "Linktext" }, { at: 5, name: "Titel" }]); assert.deepEqual(qyWordColumns("a.example\nb.example"), []); assert.deepEqual(qyReadLinks(T, "amas-bread.example", 1).links.map((x) => x.words), ["Frisches Brot", ""]);
+  const { v, w } = make(); w.live.dropLinks("Ama", w.site, ""); v.page = "links"; v.f["lkrows"] = none; v.act("links"); assert.ok(v.draw().includes(W["qy_aw_need"]!)); v.f["lkrows"] = T; v.act("links"); const h = v.draw(); assert.ok(h.includes('data-qy="linkwords"') && h.includes("Linktext") && !h.includes(W["qy_aw_need"]!)); v.who = "Lina"; assert.ok(!v.draw().includes('data-qy="linkwords"')); v.who = "Ama";
+  v.act("linkwords"); assert.equal(v.note!.ok, true); assert.deepEqual(w.live.links(w.site).get("")!.links.map((x) => x.words), ["Frisches Brot", ""]); const g = v.draw(); assert.ok(g.includes("Frisches Brot") && !g.includes('data-qy="linkwords"'));
 });
