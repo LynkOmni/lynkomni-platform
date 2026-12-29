@@ -1,0 +1,38 @@
+/** What a mail screen needs from the engine, and nothing more. The real app reaches it over the network; the sample keeps it in the page. */
+import type { FactCard } from "../src/card.js";
+export interface Who { name: string; email: string }
+/** Where a sent email is for one person, and why it did not arrive. */
+export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; why: "" | "nobody" | "full" | "large" | "blocked" | "late" | "other"; at?: number; hidden?: boolean; words?: string }
+export interface FileChip { name: string; size: number; kind: "doc" | "picture" | "sheet" | "film" | "program"; link?: string; type?: string; /** On its way up. */ going?: boolean; done?: number }
+export interface Msg { id: string; from: Who; to: Who[]; cc: Who[]; at: number; html: string; designed: boolean; pictures: number; files: FileChip[]; proven: "yes" | "no" | "own"; warn: "" | "false_link" | "not_who"; auto: boolean; /** The address this sender could be mistaken for, or the usual one of the person whose name they use. */ near?: { address: string; by: "name" | "look" }; /** Why it went to spam. */ signs?: string[]; /** Orders, bills, parcels and bookings in it, from a proven sender. */ cards?: FactCard[]; /** Where an answer goes, when the sender asked for another place. */ reply?: Who[]; /** A sign-in code found in it, while it may still work. */ code?: string; /** Pictures inside the email that wait on a weak connection. */ waits?: { n: number; bytes: number }; /** How large all its pictures are, once the person asked. */ weight?: { n: number; bytes: number; more: boolean } }
+export type Place = "inbox" | "snoozed" | "sent" | "drafts" | "scheduled" | "spam" | "trash" | "archive" | "door";
+export interface Conv { /** The number the help desk gave it. */ ticket?: string; id: string; box: string; subject: string; place: Place; labels: string[]; star: boolean; unread: boolean; muted: boolean; until: number; msgs: Msg[]; way: string[]; holder: string; answered: string; draft: string }
+export interface Box { id: string; name: string; email: string; shared: boolean }
+/** The name of every mailbox at once, in one list. */
+export const EVERY = "*";
+export interface Draft { id: string; box: string; to: string[]; cc: string[]; bcc: string[]; subject: string; html: string; files: FileChip[]; reply: string; at: number; /** The signature chosen for this email; left out means the one the address always uses, empty means none. */ sign?: string }
+/** Something the engine tells the screen while it is open. */
+export interface News { kind: "mail" | "failed" | "seen" | "sign_in"; conv: string; who: Who; title: string; at: number }
+export type Act = "archive" | "trash" | "spam" | "inbox" | "read" | "unread" | "star" | "unstar" | "mute" | "unmute" | "take" | "leave" | { snooze: number } | { label: string; on: boolean };
+export interface Door {
+  /** Only over a real connection: still on its way, how many lines are wanted, the pictures of one email, and a file for a draft (what comes back is its key). */
+  loading?(box: string, place: string, query: string): boolean; want?(n: number): void; pictures?(msg: string): Promise<void>; attach?(d: Draft, b: File, step: (part: number) => void): Promise<string>; opening?(id: string): boolean; look?(): Promise<void>; /** The mailbox's name on the server, and fetching its labels again after they changed. */ real?(box: string): string; relabel?(): Promise<void>; /** Whether this person may run the company's mail. */ runs?(): boolean;
+  /** How pictures are liked and whether the connection is weak; whether it proved slow by itself; and how large the pictures of one email are. */ like?(x: { pictures: boolean; light: boolean }): void; slow?(): boolean; weigh?(msg: string): Promise<void>;
+  /** Where an email this person sent is now, person by person. */ way?(msg: string): Promise<Trip[]>;
+  /** What is in one file of an email: its words, lists and tables. */ peek?(f: FileChip): Promise<Answer>;
+  /** Opens the way to one email by the mailbox and name an alert carries, and says its conversation. */ reach?(at: string): Promise<string>; /** Looks for new mail now. */ look?(): Promise<void>;
+  /** Where one email can be fetched as a file. */ whole?(msg: string): string;
+  me: Who; boxes(): Box[]; labels(): string[]; people(): Who[];
+  list(box: string, place: string, query: string): Conv[]; one(id: string): Conv | null; unread(box: string, place: string): number; space(): { used: number; all: number };
+  /** Does something to many conversations at once and gives back how to undo it. */
+  act(ids: string[], a: Act): () => void;
+  vip(email: string): boolean; setVip(email: string, on: boolean): void; block(box: string, email: string, on: boolean): void; news(tell: (n: News) => void): void;
+  save(d: Draft): void; draft(id: string): Draft | null; drop(id: string): void;
+  /** Sends now or later; what comes back takes the email back while it still waits. */
+  send(d: Draft, at: number, wait: number): () => Draft;
+}
+export interface Answer { v?: unknown; error?: string; detail?: string }
+export type Ask = (name: string, args?: Record<string, unknown>) => Promise<Answer>;
+/** The words of an email without its styling, for the one line in a list. */
+export const clean = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+export const snippet = (c: Conv): string => clean(c.msgs.at(-1)?.html ?? "");

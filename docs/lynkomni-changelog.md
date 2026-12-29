@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.461.3 (2026-12-29)
+LynkOmni's own mail engine and the new sending address, joined with this train.
+- The mail engine with its screens stands in its own folder (mail/) with its own checks. It is not switched on: no mail server, domain or price is live before the owner says so.
+- LynkOmni's automatic emails send from notify.lynkomni.com; mail.lynkomni.com sends nothing any more and is a reserved word like every other host.
+- The map's own screen test moved to a part of the screen checks that has time for it.
+
 ## v0.461.2 (2026-12-26)
 Repairs found by the watch and by the account page's own walk.
 - LynkCRM's map: a mark is as large as the area a finger can press, and the tick stays on its corner.
