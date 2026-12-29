@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Wonke amakhasi efayeleni elilodwa, elamathuluzi e-AI",
   "dc_answer": "Impendulo",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Qala ngephrojekthi encane esivele isebenza. Ifolda yayo inekhithi, uhlelo nokhiye wakho wokuzijwayeza.",
   "dc_kit_6": "Vula leyo folda kusihleli sakho sekhodi. Isitolo sokuzijwayeza nohlelo lwakho kuqala ndawonye lapho.",
   "dc_kit_7": "Ungasetha ummeleli wenethiwekhi, omunye umkhawulo wesikhathi wekholi eyodwa, nomsebenzi owaziswa ngomzamo ngamunye.",
+  "dc_kit_8": "Kukhona nesandiso sesihleli sakho sekhodi. Sibonisa isicelo ngasinye sohlelo lwakho futhi simaka ukhiye obhalwe ekhodini.",
   "dc_lim_1": "Uma isimo singu-429, linda imizuzwana eshiwo yi-Retry-After.",
   "dc_lis_1": "Uhlu lubonisa amarekhodi angu-{page} ngesikhathi. Ukuze uthole alandelayo, thumela inombolo yerekhodi lokugcina njenge-after.",
   "dc_md": "Leli khasi njengombhalo olula",

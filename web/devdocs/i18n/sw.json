@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Kurasa zote katika faili moja, kwa zana za AI",
   "dc_answer": "Jibu",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Anza na mradi mdogo ambao tayari unafanya kazi. Folda yake ina kifurushi, programu na ufunguo wako wa mazoezi.",
   "dc_kit_6": "Fungua folda hiyo katika kihariri chako cha msimbo. Duka la mazoezi na programu yako huanza pamoja kutoka hapo.",
   "dc_kit_7": "Unaweza kuweka seva mbadala, kikomo kingine cha muda kwa ombi moja, na kitendakazi kinachoarifiwa kila jaribio.",
+  "dc_kit_8": "Pia kuna kiendelezi cha kihariri chako cha msimbo. Huonyesha kila ombi la programu yako na kutia alama ufunguo ulioandikwa ndani ya msimbo.",
   "dc_lim_1": "Hali ikiwa 429, subiri sekunde ambazo Retry-After inasema.",
   "dc_lis_1": "Orodha huonyesha rekodi {page} kwa wakati mmoja. Kupata zinazofuata, tuma namba ya rekodi ya mwisho kama after.",
   "dc_md": "Ukurasa huu kama maandishi ya kawaida",

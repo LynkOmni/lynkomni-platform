@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Toate paginile într-un fișier, pentru instrumente AI",
   "dc_answer": "Răspuns",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Porniți de la un proiect mic care funcționează deja. În dosarul lui se află kitul, programul și cheia de exersare.",
   "dc_kit_6": "Deschideți acel dosar în editorul de cod. Magazinul de exersare și programul pornesc împreună de acolo.",
   "dc_kit_7": "Puteți seta un proxy, altă limită de timp pentru un singur apel și o funcție care află de fiecare încercare.",
+  "dc_kit_8": "Există și o extensie pentru editorul de cod. Ea arată fiecare cerere a programului și marchează o cheie scrisă în cod.",
   "dc_lim_1": "Când starea este 429, așteptați câte secunde spune Retry-After.",
   "dc_lis_1": "O listă arată câte {page} fișe. Pentru următoarele, trimiteți numărul ultimei fișe ca after.",
   "dc_md": "Această pagină ca text simplu",

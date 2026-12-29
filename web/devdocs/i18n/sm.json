@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Itulau uma i se faila e tasi, mo meafaigaluega AI",
   "dc_answer": "Tali",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Amata i se poloketi laʻititi ua uma ona galue. O lona faila o loʻo i ai le pusa, le polokalama ma lau ki faʻataʻitaʻi.",
   "dc_kit_6": "Tatala lena faila i lau faʻatonu code. E amata faʻatasi mai iina le faleʻoloa faʻataʻitaʻi ma lau polokalama.",
   "dc_kit_7": "E mafai ona e seti se sui o fesoʻotaʻiga, se isi taimi faʻatapulaʻa mo le valaʻau e tasi, ma se galuega e logoina i taumafaiga taʻitasi.",
+  "dc_kit_8": "E iai foʻi se faʻaopoopoga mo lau faʻatonu code. E faʻaalia ai talosaga taʻitasi a lau polokalama ma faʻailoga se ki ua tusia i le code.",
   "dc_lim_1": "A o le tulaga o le 429, faʻatali mo sekone e taʻu mai e le Retry-After.",
   "dc_lis_1": "E faʻaalia e se lisi ni faʻamaumauga e {page} i le taimi e tasi. Mo isi e sosoʻo ai, lafo le numera o le faʻamaumauga mulimuli o le after.",
   "dc_md": "O lenei itulau o se tusitusiga faigofie",

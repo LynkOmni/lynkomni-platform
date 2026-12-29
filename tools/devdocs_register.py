@@ -24,7 +24,7 @@ SAMPLE = next(c["profile"] for c in json.load(open(os.path.join(ROOT, "contract"
 def facts():
     """Every single thing a developer can depend on, by its own name."""
     apis = json.load(open(os.path.join(ROOT, "catalog", "apis.v1.json"), encoding="utf-8"))["apis"]
-    return sorted([f"api:{a['id']}" for a in apis] + [f"permission:{a['id']}:{s}" for a in apis for s in a["scopes"]] + [f"kit:{k['id']}" for k in KITS] + [f"notice:{e['type']}" for e in D.REG["events"]] + [f"error:{c}" for c in D.REG["errors"]] + [f"field:{p}:{f}" for p, x in FIELDS.items() for f in x])
+    return sorted([f"api:{a['id']}" for a in apis] + [f"permission:{a['id']}:{s}" for a in apis for s in a["scopes"]] + [f"kit:{k['id']}" for k in KITS] + [f"kit:{k['id']} {v}" for k in KITS for v in SDK["kit_versions"]] + [f"notice:{e['type']}" for e in D.REG["events"]] + [f"error:{c}" for c in D.REG["errors"]] + [f"field:{p}:{f}" for p, x in FIELDS.items() for f in x])
 
 
 def merge(old, now, ended, day):

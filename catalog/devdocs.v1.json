@@ -120,6 +120,8 @@
     {"kind": "line", "id": "dc_kit_5"},
     {"kind": "code", "id": "sample"},
     {"kind": "line", "id": "dc_kit_6"},
+    {"kind": "line", "id": "dc_kit_8"},
+    {"kind": "code", "id": "editor"},
     {"kind": "line", "id": "dc_kit_2"},
     {"kind": "line", "id": "dc_kit_3"},
     {"kind": "code", "id": "box"},

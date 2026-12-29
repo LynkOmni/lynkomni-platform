@@ -147,6 +147,7 @@
  "dc_kit_5": "Start from a small project that already works. Its folder holds the kit, the program and your practice key.",
  "dc_kit_6": "Open that folder in your code editor. The practice shop and your program start together from there.",
  "dc_kit_7": "You can set a proxy, another time limit for one call, and a function that is told of every try.",
+ "dc_kit_8": "There is also an extension for your code editor. It shows each request of your program and marks a key written in code.",
  "dc_kit_4": "Use a kit on a server or a till, never in a page or app your customers have in their hands. The key is a secret.",
  "dc_col_file": "File",
  "dc_col_needs": "Needs",

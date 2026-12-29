@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Sve stranice u jednoj datoteci, za AI alate",
   "dc_answer": "Odgovor",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Počnite od malog projekta koji već radi. U njegovoj mapi su paket koda, program i vaš ključ za vježbu.",
   "dc_kit_6": "Otvorite tu mapu u svom uređivaču koda. Prodavnica za vježbu i vaš program odatle se pokreću zajedno.",
   "dc_kit_7": "Možete postaviti proxy, drugo vremensko ograničenje za jedan poziv i funkciju kojoj se javlja svaki pokušaj.",
+  "dc_kit_8": "Postoji i proširenje za vaš uređivač koda. Ono prikazuje svaki zahtjev vašeg programa i označava ključ upisan u kod.",
   "dc_lim_1": "Kad je status 429, sačekajte onoliko sekundi koliko kaže Retry-After.",
   "dc_lis_1": "Lista prikazuje {page} zapisa odjednom. Za sljedeće pošaljite broj posljednjeg zapisa kao after.",
   "dc_md": "Ova stranica kao običan tekst",

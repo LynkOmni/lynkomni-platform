@@ -18,6 +18,7 @@ class Kits(unittest.TestCase):
         for k in S.K["kits"]:
             for x in re.findall(own[k["id"]], read("sdk", "kits", k["id"], k["files"][0]), re.M): self.assertTrue(ok[k["id"]](x), (k["id"], x))
             for f in k["files"]: self.assertLess(len(read("sdk", "kits", k["id"], f).encode()), 80_000, f)                       # raised from 75,000 on 29 December 2026 for a proxy, a watcher and one-call settings in every kit
+    def test_each_new_version_is_among_what_changed(self): self.assertEqual(S.K["kit_versions"][-1], S.K["kit_version"]); since = json.loads(read("contract", "vectors", "devdocs-since.v1.json")); self.assertTrue(all(f"kit:{k['id']} {v}" in json.dumps(since) for k in S.K["kits"] for v in S.K["kit_versions"]))
     def test_what_is_given_out_has_its_mark(self):
         marks = dict(reversed(l.split("  ")) for l in read("web", "site", "developers", "sdks", "sha256.txt").splitlines())
         self.assertEqual(marks, {f"{k['id']}/{f}": hashlib.sha256(read("sdk", "kits", k["id"], f).encode()).hexdigest() for k in S.K["kits"] for f in k["files"]})

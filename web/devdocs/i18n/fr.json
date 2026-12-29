@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Toutes les pages en un fichier, pour les outils d’IA",
   "dc_answer": "Réponse",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Partez d’un petit projet qui fonctionne déjà. Son dossier contient le kit, le programme et votre clé d’essai.",
   "dc_kit_6": "Ouvrez ce dossier dans votre éditeur de code. La boutique d’essai et votre programme démarrent ensemble à partir de là.",
   "dc_kit_7": "Vous pouvez définir un proxy, une autre limite de temps pour un seul appel et une fonction informée de chaque tentative.",
+  "dc_kit_8": "Il existe aussi une extension pour votre éditeur de code. Elle montre chaque requête de votre programme et signale une clé écrite dans le code.",
   "dc_lim_1": "Quand le statut est 429, attendez autant de secondes que l’indique Retry-After.",
   "dc_lis_1": "Une liste montre {page} fiches à la fois. Pour avoir les suivantes, envoyez le numéro de la dernière fiche comme after.",
   "dc_md": "Cette page en texte simple",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Wszystkie strony w jednym pliku, dla narzędzi AI",
   "dc_answer": "Odpowiedź",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Zacznij od małego projektu, który już działa. W jego folderze są zestaw, program i Twój klucz ćwiczebny.",
   "dc_kit_6": "Otwórz ten folder w edytorze kodu. Sklep ćwiczebny i Twój program uruchamiają się stamtąd razem.",
   "dc_kit_7": "Możesz ustawić serwer proxy, inny limit czasu dla jednego wywołania i funkcję, która dowiaduje się o każdej próbie.",
+  "dc_kit_8": "Jest też rozszerzenie do edytora kodu. Pokazuje każde żądanie Twojego programu i zaznacza klucz wpisany w kodzie.",
   "dc_lim_1": "Gdy status to 429, poczekaj tyle sekund, ile podaje Retry-After.",
   "dc_lis_1": "Lista pokazuje {page} wpisów naraz. Aby dostać następne, wyślij numer ostatniego wpisu jako after.",
   "dc_md": "Ta strona jako zwykły tekst",

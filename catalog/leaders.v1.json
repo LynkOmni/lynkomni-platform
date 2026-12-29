@@ -7837,6 +7837,76 @@
      "where": "ts/test/docslive.test.ts"
     },
     {
+     "id": "one_call",
+     "leader": "Its tries, time limit, key, account and version can be set for one call",
+     "lynkomni": "kit.with(...) in every language: any setting for one call or one business, and the first kit stays as it was",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "proxy",
+     "leader": "A proxy can be set",
+     "lynkomni": "A proxy with its name and word, the same in every language; https goes through a tunnel the proxy cannot read",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "every_try_told",
+     "leader": "Its log can be switched on and each request listened to",
+     "lynkomni": "A function is told of every try with its status, time and request number; it never sees the key and never breaks a request; nothing is counted or sent to LynkOmni",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "own_client",
+     "leader": "Your own http client can be handed in",
+     "lynkomni": "The same in every language, for your own certificates or tests; a redirect never carries the key",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "app_name",
+     "leader": "The app's name and version go with each request",
+     "lynkomni": "The same, and what is not plain text is left out",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "raw_request",
+     "leader": "A request the kit has no method for can be sent",
+     "lynkomni": "kit.request in every language, with the same tries, repeat key and checks",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "test_signature",
+     "leader": "A signed test notice can be made for your own tests",
+     "lynkomni": "sign() in every language; a signature made in one is trusted in every other",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "python_async",
+     "leader": "Python can be used with asyncio",
+     "lynkomni": "kit.aio gives every call and every page of records without stopping the event loop, and no package is added",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "sample_projects",
+     "leader": "Sample projects to start from",
+     "lynkomni": "lynkdev sample: three projects in seven languages with the kit, a practice key and editor settings, made and run without internet by a test",
+     "built": true,
+     "where": "tests/test_sdk_samples.py"
+    },
+    {
+     "id": "code_editor",
+     "leader": "An extension for a code editor: requests, notices, events, documentation and a warning for keys in code",
+     "lynkomni": "The same without an account and without internet, in every language of the kits; a test uses the packed file",
+     "built": true,
+     "where": "sdk/editor, tests/test_sdk_editor.py"
+    },
+    {
      "id": "package_stores",
      "leader": "Installed with one command from each language's package store",
      "lynkomni": "The files are ready with their marks; putting them in the package stores needs the owner's accounts",

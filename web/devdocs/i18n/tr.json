@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Tüm sayfalar tek dosyada, yapay zekâ araçları için",
   "dc_answer": "Yanıt",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Zaten çalışan küçük bir projeyle başlayın. Klasöründe kit, program ve alıştırma anahtarınız bulunur.",
   "dc_kit_6": "O klasörü kod düzenleyicinizde açın. Alıştırma mağazası ve programınız oradan birlikte başlar.",
   "dc_kit_7": "Bir vekil sunucu, tek bir çağrı için başka bir süre sınırı ve her denemeden haberdar edilen bir işlev ayarlayabilirsiniz.",
+  "dc_kit_8": "Kod düzenleyiciniz için bir uzantı da var. Programınızın her isteğini gösterir ve koda yazılmış bir anahtarı işaretler.",
   "dc_lim_1": "Durum 429 ise Retry-After ne diyorsa o kadar saniye bekleyin.",
   "dc_lis_1": "Bir liste her seferinde {page} kayıt gösterir. Sonrakiler için son kaydın numarasını after olarak gönderin.",
   "dc_md": "Bu sayfa düz metin olarak",

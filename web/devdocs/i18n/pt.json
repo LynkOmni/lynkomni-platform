@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Todas as páginas num ficheiro, para ferramentas de IA",
   "dc_answer": "Resposta",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Comece com um pequeno projeto que já funciona. A pasta tem o kit, o programa e a sua chave de treino.",
   "dc_kit_6": "Abra essa pasta no seu editor de código. A loja de treino e o seu programa arrancam juntos a partir daí.",
   "dc_kit_7": "Pode definir um proxy, outro limite de tempo para uma só chamada e uma função que é informada de cada tentativa.",
+  "dc_kit_8": "Há também uma extensão para o seu editor de código. Mostra cada pedido do seu programa e assinala uma chave escrita no código.",
   "dc_lim_1": "Quando o estado é 429, espere tantos segundos como diz Retry-After.",
   "dc_lis_1": "Uma lista mostra {page} registos de cada vez. Para ver os seguintes, envie o número do último registo como after.",
   "dc_md": "Esta página em texto simples",

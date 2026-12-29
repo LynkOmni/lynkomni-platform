@@ -93,6 +93,7 @@ const DOC_ON_SITE: Record<string, string> = {
   tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
   rates: `<lynk-rates src="/rates"></lynk-rates>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/rates/lynk-rates.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/rates/README.md`,
 };
+const DOC_EDITOR = "code --install-extension lynkomni.vsix\n\nhttps://lynkomni.com/developers/editor/README.md";
 const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
 /** The one step of Continue with LynkOmni an app does on its own server: the code is swapped for the signed answer. The library most apps use does the same. */
 export function docSignin(lang: string, host: string = ELSEWHERE.issuer): string {
@@ -108,7 +109,7 @@ export function docSignin(lang: string, host: string = ELSEWHERE.issuer): string
     default: return `curl "${url}" \\\n${each((k, v) => `  --data-urlencode "${k}=${v}"`, (k, v) => `  --data-urlencode "${k}=$${v}"`, " \\\n")}`;
   }
 }
-export const docCodeOf = (id: string, lang: string): string => (id === "signin" ? docSignin(lang) : id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "set" ? docSet(lang) : id === "sample" ? docSample(lang) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
+export const docCodeOf = (id: string, lang: string): string => (id === "signin" ? docSignin(lang) : id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "set" ? docSet(lang) : id === "sample" ? docSample(lang) : id === "editor" ? DOC_EDITOR : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
 
 // ---- the pages
 /** The fields a permission gives or takes, and whether each may be left empty; null when they are not decided yet. */

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Alle Seiten in einer Datei, für KI-Werkzeuge",
   "dc_answer": "Antwort",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Beginnen Sie mit einem kleinen Projekt, das schon läuft. In seinem Ordner liegen das Kit, das Programm und Ihr Übungsschlüssel.",
   "dc_kit_6": "Öffnen Sie diesen Ordner in Ihrem Code-Editor. Der Übungsladen und Ihr Programm starten von dort gemeinsam.",
   "dc_kit_7": "Sie können einen Proxy, ein anderes Zeitlimit für einen einzelnen Aufruf und eine Funktion festlegen, die von jedem Versuch erfährt.",
+  "dc_kit_8": "Es gibt auch eine Erweiterung für Ihren Code-Editor. Sie zeigt jede Anfrage Ihres Programms und markiert einen Schlüssel, der im Code steht.",
   "dc_lim_1": "Ist der Status 429, warten Sie so viele Sekunden, wie Retry-After angibt.",
   "dc_lis_1": "Eine Liste zeigt {page} Einträge auf einmal. Für die nächsten senden Sie die Nummer des letzten Eintrags als after.",
   "dc_md": "Diese Seite als einfacher Text",

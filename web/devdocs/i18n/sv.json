@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Alla sidor i en fil, för AI-verktyg",
   "dc_answer": "Svar",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Börja med ett litet projekt som redan fungerar. I mappen finns kodpaketet, programmet och din övningsnyckel.",
   "dc_kit_6": "Öppna mappen i din kodredigerare. Övningsbutiken och ditt program startar tillsammans därifrån.",
   "dc_kit_7": "Du kan ange en proxy, en annan tidsgräns för ett enda anrop och en funktion som får veta om varje försök.",
+  "dc_kit_8": "Det finns också ett tillägg för din kodredigerare. Det visar varje förfrågan från ditt program och markerar en nyckel som står i koden.",
   "dc_lim_1": "När statusen är 429, vänta så många sekunder som Retry-After säger.",
   "dc_lis_1": "En lista visar {page} poster åt gången. För att få nästa, skicka den sista postens nummer som after.",
   "dc_md": "Den här sidan som ren text",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Lahat ng pahina sa isang file, para sa mga AI tool",
   "dc_answer": "Sagot",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Magsimula sa isang maliit na proyektong gumagana na. Nasa folder nito ang kit, ang programa at ang iyong key na pang-ensayo.",
   "dc_kit_6": "Buksan ang folder na iyon sa iyong code editor. Doon sabay na magsisimula ang tindahang pang-ensayo at ang iyong programa.",
   "dc_kit_7": "Maaari kang magtakda ng proxy, ibang limitasyon sa oras para sa isang tawag, at function na sinasabihan ng bawat pagsubok.",
+  "dc_kit_8": "May extension din para sa iyong code editor. Ipinapakita nito ang bawat kahilingan ng iyong programa at minamarkahan ang key na nakasulat sa code.",
   "dc_lim_1": "Kapag 429 ang status, maghintay ng kasindaming segundo ng sinasabi ng Retry-After.",
   "dc_lis_1": "Nagpapakita ang listahan ng {page} tala sa bawat pagkakataon. Para sa kasunod, ipadala ang numero ng huling tala bilang after.",
   "dc_md": "Ang pahinang ito bilang simpleng teksto",

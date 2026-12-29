@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Semua halaman dalam satu berkas, untuk alat AI",
   "dc_answer": "Jawaban",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Mulailah dari proyek kecil yang sudah berjalan. Foldernya berisi kit, program, dan kunci latihan Anda.",
   "dc_kit_6": "Buka folder itu di editor kode Anda. Toko latihan dan program Anda dimulai bersama dari sana.",
   "dc_kit_7": "Anda dapat mengatur proksi, batas waktu lain untuk satu panggilan, dan fungsi yang diberi tahu setiap percobaan.",
+  "dc_kit_8": "Ada juga ekstensi untuk editor kode Anda. Ekstensi ini menampilkan setiap permintaan program Anda dan menandai kunci yang tertulis di dalam kode.",
   "dc_lim_1": "Jika statusnya 429, tunggu selama jumlah detik di Retry-After.",
   "dc_lis_1": "Satu daftar menampilkan {page} catatan sekaligus. Untuk yang berikutnya, kirim nomor catatan terakhir sebagai after.",
   "dc_md": "Halaman ini sebagai teks biasa",

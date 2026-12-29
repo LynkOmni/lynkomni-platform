@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Semua halaman dalam satu fail, untuk alat AI",
   "dc_answer": "Jawapan",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Mulakan dengan projek kecil yang sudah berfungsi. Foldernya mengandungi kit, program dan kunci latihan anda.",
   "dc_kit_6": "Buka folder itu dalam editor kod anda. Kedai latihan dan program anda bermula bersama dari situ.",
   "dc_kit_7": "Anda boleh menetapkan proksi, had masa lain untuk satu panggilan, dan fungsi yang diberitahu tentang setiap percubaan.",
+  "dc_kit_8": "Ada juga sambungan untuk editor kod anda. Ia menunjukkan setiap permintaan program anda dan menandakan kunci yang ditulis dalam kod.",
   "dc_lim_1": "Apabila statusnya 429, tunggu selama bilangan saat dalam Retry-After.",
   "dc_lis_1": "Satu senarai menunjukkan {page} rekod pada satu masa. Untuk yang seterusnya, hantar nombor rekod terakhir sebagai after.",
   "dc_md": "Halaman ini sebagai teks biasa",

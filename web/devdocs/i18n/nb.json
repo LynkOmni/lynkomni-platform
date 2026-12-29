@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Alle sidene i én fil, for KI-verktøy",
   "dc_answer": "Svar",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Start med et lite prosjekt som allerede virker. Mappen har kodepakken, programmet og øvingsnøkkelen din.",
   "dc_kit_6": "Åpne mappen i kodeeditoren din. Øvingsbutikken og programmet ditt starter sammen derfra.",
   "dc_kit_7": "Du kan angi en proxy, en annen tidsgrense for ett enkelt kall og en funksjon som får vite om hvert forsøk.",
+  "dc_kit_8": "Det finnes også en utvidelse for kodeeditoren din. Den viser hver forespørsel fra programmet ditt og markerer en nøkkel som er skrevet i koden.",
   "dc_lim_1": "Når statusen er 429, vent så mange sekunder som Retry-After sier.",
   "dc_lis_1": "En liste viser {page} poster om gangen. For å få de neste, send nummeret til den siste posten som after.",
   "dc_md": "Denne siden som ren tekst",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Alle pagina’s in één bestand, voor AI-tools",
   "dc_answer": "Antwoord",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Begin met een klein project dat al werkt. In de map zitten de kit, het programma en uw oefensleutel.",
   "dc_kit_6": "Open die map in uw code-editor. De oefenwinkel en uw programma starten daar samen.",
   "dc_kit_7": "U kunt een proxy instellen, een andere tijdslimiet voor één aanroep en een functie die van elke poging hoort.",
+  "dc_kit_8": "Er is ook een extensie voor uw code-editor. Die toont elk verzoek van uw programma en markeert een sleutel die in de code staat.",
   "dc_lim_1": "Is de status 429, wacht dan zoveel seconden als Retry-After zegt.",
   "dc_lis_1": "Een lijst toont {page} records tegelijk. Stuur voor de volgende het nummer van het laatste record mee als after.",
   "dc_md": "Deze pagina als platte tekst",

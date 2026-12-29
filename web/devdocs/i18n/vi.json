@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Mọi trang trong một tệp, cho công cụ AI",
   "dc_answer": "Câu trả lời",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Hãy bắt đầu từ một dự án nhỏ đã chạy được. Thư mục của nó có bộ mã, chương trình và khóa luyện tập của bạn.",
   "dc_kit_6": "Mở thư mục đó trong trình soạn mã của bạn. Cửa hàng luyện tập và chương trình của bạn cùng khởi động từ đó.",
   "dc_kit_7": "Bạn có thể đặt proxy, giới hạn thời gian khác cho riêng một lần gọi và một hàm được báo về mỗi lần thử.",
+  "dc_kit_8": "Cũng có một tiện ích mở rộng cho trình soạn mã của bạn. Tiện ích hiển thị từng yêu cầu của chương trình và đánh dấu khóa được viết trong mã.",
   "dc_lim_1": "Khi trạng thái là 429, hãy chờ đúng số giây mà Retry-After ghi.",
   "dc_lis_1": "Danh sách hiện {page} bản ghi mỗi lần. Để lấy tiếp, hãy gửi số của bản ghi cuối làm after.",
   "dc_md": "Trang này dạng văn bản thuần",

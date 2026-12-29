@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Todas las páginas en un archivo, para herramientas de IA",
   "dc_answer": "Respuesta",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Empiece con un proyecto pequeño que ya funciona. Su carpeta contiene el kit, el programa y su clave de práctica.",
   "dc_kit_6": "Abra esa carpeta en su editor de código. La tienda de práctica y su programa se inician juntos desde ahí.",
   "dc_kit_7": "Puede fijar un proxy, otro límite de tiempo para una sola llamada y una función que se entera de cada intento.",
+  "dc_kit_8": "También hay una extensión para su editor de código. Muestra cada solicitud de su programa y señala una clave escrita en el código.",
   "dc_lim_1": "Cuando el estado es 429, espera tantos segundos como diga Retry-After.",
   "dc_lis_1": "Una lista muestra {page} registros a la vez. Para ver los siguientes, envía el número del último registro como after.",
   "dc_md": "Esta página en texto simple",

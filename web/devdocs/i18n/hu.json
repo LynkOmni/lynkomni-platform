@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
+ "source_sha256": "daa73eeb188bbe355f8b98675c0090282cd3b44583c28608c0fffc1112a25edc",
  "texts": {
   "dc_all": "Minden oldal egy fájlban, MI-eszközökhöz",
   "dc_answer": "Válasz",
@@ -109,6 +109,7 @@
   "dc_kit_5": "Induljon ki egy kis projektből, amely már működik. A mappájában ott van a készlet, a program és az Ön gyakorló kulcsa.",
   "dc_kit_6": "Nyissa meg ezt a mappát a kódszerkesztőjében. A gyakorló bolt és a programja onnan együtt indul.",
   "dc_kit_7": "Beállíthat proxyt, más időkorlátot egyetlen híváshoz, és egy függvényt, amely minden próbálkozásról értesül.",
+  "dc_kit_8": "A kódszerkesztőjéhez bővítmény is van. Megmutatja a programja minden kérését, és megjelöli a kódba írt kulcsot.",
   "dc_lim_1": "Ha az állapot 429, várjon annyi másodpercet, amennyit a Retry-After ír.",
   "dc_lis_1": "Egy lista egyszerre {page} bejegyzést mutat. A következőkhöz küldje el az utolsó bejegyzés számát after néven.",
   "dc_md": "Ez az oldal egyszerű szövegként",
