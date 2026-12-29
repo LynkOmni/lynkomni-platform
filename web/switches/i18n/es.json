@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Abrir de nuevo",
   "sw_agree": "Aceptar",
@@ -42,6 +42,8 @@
   "sw_p_on": "Activado",
   "sw_parts": "Servicios conectados que pierden una parte: {n}. Siguen activos.",
   "sw_prepared": "Preparado. Una segunda persona tiene que aprobarlo.",
+  "sw_r_pay": "Pagos en espera: {n}",
+  "sw_r_way": "Entregas en camino: {n}",
   "sw_ready": "Ya está de vuelta",
   "sw_role": "Su rol no lo permite. Pregunte al propietario.",
   "sw_say_why": "Diga primero por qué.",

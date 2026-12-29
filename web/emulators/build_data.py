@@ -117,6 +117,10 @@ def with_late(src, path):
                   lambda m: "import " if m[1] is None or later & set(re.findall(r"\w+", m[1])) or re.match(r'[^;]*/(?:docs(?:live|view)|riandemo)\.js";', src[m.end():]) else m[0], src, flags=re.M)
 
 
+STEP_UP_ONLY = ("control-center",)          # screens that draw only the step-up card of ts/src/waysview.ts, never its sign-up or sign-in pages
+def step_up_word(k): return k.startswith(("wy_su_", "wy_pw_")) or k == "wy_cancel"
+
+
 def part_words_left_out(emulator):
     """The word prefixes of the parts this emulator does not import (true for every emulator, the full-shell ones included)."""
     # the hardware line's words are the device kit's own (emk_): a page that shows hardware without the whole kit needs them too
@@ -331,6 +335,8 @@ def language_packs(emulator):
             import re
             with open(os.path.join(ROOT, "ts", "src", "myrewards.ts"), encoding="utf-8") as f: named = set(re.findall(r'"(rw_[a-z0-9_]+)"', f.read())) | imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(("rw_why_", "rw_club_", "rw_s_"))}} for lang, v in shared.items()}
+        if emulator in STEP_UP_ONLY and folder.endswith("waysin"):   # only the step-up card is on this screen (size budget)
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if step_up_word(k)}} for lang, v in shared.items()}
         if emulator != "account-site" and folder.endswith("waysin"):   # Your names (ts/src/mynames.ts) is on the account site alone (size budget)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith("wy_nm_")}} for lang, v in shared.items()}
         if emulator != "account-site" and folder.endswith("ideas"):   # a person's own Ideas and ratings page (ts/src/myown.ts) is on the account site alone (size budget)

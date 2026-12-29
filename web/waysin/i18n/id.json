@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "Aktivitas keamanan",
   "wy_add_contact": "Tambahkan orang",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "mengubah kontak pemulihan",
   "wy_su_act_remove_passkey": "menghapus kunci sandi",
   "wy_su_act_remove_security_key": "menghapus kunci keamanan",
+  "wy_su_act_service_switch": "menyalakan atau mematikan layanan",
   "wy_su_act_sign_out_everywhere": "mengunci semuanya dan keluar di mana saja",
   "wy_su_act_staff_role_change": "mengubah peran anggota tim",
   "wy_su_act_storefront_delete": "menghapus etalase Anda",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Alle pagina’s in één bestand, voor AI-tools",
   "dc_answer": "Antwoord",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Op uw eigen computer start het AI-hulpmiddel deze opdracht zelf.",
   "dc_c_batch_rule": "Eén verzoek per regel. Eerst wordt het hele bestand gecontroleerd, en er gaat niets weg zolang een regel fout is.",
   "dc_c_changes": "Wijzigt gegevens",
+  "dc_c_code": "Code",
   "dc_c_code_language": "Programmeertaal",
   "dc_c_copied": "Gekopieerd",
   "dc_c_copy": "Kopiëren",

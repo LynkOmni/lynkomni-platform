@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "보안 활동",
   "wy_add_contact": "사람 추가",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "복구 연락처를 변경",
   "wy_su_act_remove_passkey": "패스키를 삭제",
   "wy_su_act_remove_security_key": "보안 키를 삭제",
+  "wy_su_act_service_switch": "서비스 켜기 또는 끄기",
   "wy_su_act_sign_out_everywhere": "모든 것을 잠그고 모든 곳에서 로그아웃",
   "wy_su_act_staff_role_change": "팀원의 역할 변경",
   "wy_su_act_storefront_delete": "스토어프런트를 삭제",

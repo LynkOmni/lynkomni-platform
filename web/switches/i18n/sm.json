@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Toe tatala",
   "sw_agree": "Malie",
@@ -42,6 +42,8 @@
   "sw_p_on": "Ola",
   "sw_parts": "Auaunaga fesootai e leiloa se vaega: {n}. E ola pea.",
   "sw_prepared": "Ua saunia. E tatau ona faʻamaonia e se tagata lona lua.",
+  "sw_r_pay": "Totogi o loʻo faʻatali: {n}",
+  "sw_r_way": "Momoliga o loʻo i luga o le ala: {n}",
   "sw_ready": "Ua toe foi mai",
   "sw_role": "E le faatagaina e lau matafaioi lenei mea. Fesili i le pule sili.",
   "sw_say_why": "Taʻu muamua le mafuaʻaga.",

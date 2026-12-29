@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Alle Seiten in einer Datei, für KI-Werkzeuge",
   "dc_answer": "Antwort",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Auf Ihrem eigenen Computer startet das KI-Werkzeug diesen Befehl selbst.",
   "dc_c_batch_rule": "Eine Anfrage je Zeile. Zuerst wird die ganze Datei geprüft, und nichts läuft, solange eine Zeile falsch ist.",
   "dc_c_changes": "Ändert Daten",
+  "dc_c_code": "Code",
   "dc_c_code_language": "Programmiersprache",
   "dc_c_copied": "Kopiert",
   "dc_c_copy": "Kopieren",

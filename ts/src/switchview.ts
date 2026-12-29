@@ -2,17 +2,19 @@
  *  website and all of LynkOmni above them. Every rule is ts/src/switches.ts. Off or look only is asked for with a reason and a length; a
  *  second person agrees from their own sign-in, or confirms afterwards in an emergency. Opening goes staff, one country, everyone, and
  *  only once the checks passed. Words: web/switches (prefix sw_). Styles: web/shell/switches.css. Acts: sx:<what>:<id>. */
-import { LiveSwitches, type SwRes, type SwRow } from "./switches.js";
+import { LiveSwitches, type SwAsk, type SwRes, type SwRow } from "./switches.js";
 import { SWITCHES } from "./switches.generated.js";
 import { noticeHtml } from "./errorbox.js";
 import { nameById, plainOf } from "./names.js";
 import { menuOrder } from "./navigation.js";
 
-export interface SxLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; /** This minute. */ now: () => number; me: () => string; who: (id: string) => string; time: (minute: number) => string; minutes: (n: number) => string; countries: readonly (readonly [string, string])[]; /** The services a service is joined to (catalog/connections.v1.json). */ joined: (id: string) => readonly string[]; mark: (id: string) => string }
+export interface SxLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; /** This minute. */ now: () => number; num: (n: number) => string; /** Work under way now, which ends first (services/switches.py running). */ running: () => { payments: number; deliveries: number }; me: () => string; who: (id: string) => string; time: (minute: number) => string; minutes: (n: number) => string; countries: readonly (readonly [string, string])[]; /** The services a service is joined to (catalog/connections.v1.json). */ joined: (id: string) => readonly string[]; mark: (id: string) => string }
 const SX_WHY: Record<string, string> = { right: "sw_role", second_same: "sw_second_why", second_right: "sw_role", open_votes: "sw_e_votes", checks: "sw_e_checks", too_long: "sw_long", why: "sw_say_why", until: "sw_long", nothing: "sw_done_already", step: "sw_done_already" };
 const SX_LONG = [30, 60, 120, 240, 480] as const;
 export class SwitchView {
   open = ""; tab: "switches" | "log" = "switches"; private f: Record<string, string> = {}; private note: { ok: boolean; text: string } | null = null;
+  /** An act that waits until the person has proved again that it is them (the step-up card service_switch, shown by the screen). */
+  pending = "";
   constructor(readonly X: LiveSwitches, private readonly c: () => SxLook) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c().t(k, v);
   /** The name of a switch: a service, the website, or all of LynkOmni. */
@@ -32,6 +34,7 @@ export class SwitchView {
     const c = this.c(), e = c.esc, master = id === "everything", parts = c.joined(id), how = this.f["to"] ?? "look";
     const pick = (v: string, word: string, say: string): string => `<label class="sx-pick"><input type="radio" name="sxTo" data-in="sx:to" value="${v}"${how === v ? " checked" : ""}><span><strong>${e(this.t(word))}</strong><span>${e(this.t(say))}</span></span></label>`;
     return `<div class="sx-form" data-form><h3>${e(this.t("sw_switch_off"))}: ${e(this.name(id))}</h3>${this.said()}${noticeHtml(this.t, { level: "warning", text: this.t(master ? "sw_stays" : id === "website" ? "sw_site_how" : "sw_parts", { n: parts.length }), ...(parts.length && !master ? { how: parts.map((p) => this.name(p)).join(", ") } : {}) })}
+      ${id === "website" ? "" : `<p class="sx-run">${e(this.t("sw_r_pay", { n: c.num(c.running().payments) }))} · ${e(this.t("sw_r_way", { n: c.num(c.running().deliveries) }))}</p>`}
       <fieldset class="sx-to"><legend class="sx-hide">${e(this.t("sw_switch_off"))}</legend>${pick("look", "sw_p_look", "sw_look")}${pick("off", "sw_p_off", "sw_off_how")}</fieldset>
       <label class="sx-f" for="sxWhy"><span>${e(this.t("sw_why"))}</span><input id="sxWhy" data-in="sx:why" data-must data-must-say="${e(this.t("sw_say_why"))}" maxlength="120" value="${e(this.f["why"] ?? "")}" placeholder="${e(this.t("sw_why_hint"))}"></label>
       <label class="sx-f" for="sxLong"><span>${e(this.t("sw_long"))}</span><select id="sxLong" data-in="sx:minutes" data-must data-order="fixed" data-why="time_size"><option value=""></option>${SX_LONG.map((n) => `<option value="${n}"${this.f["minutes"] === String(n) ? " selected" : ""}>${e(c.minutes(n))}</option>`).join("")}</select></label>
@@ -58,12 +61,20 @@ export class SwitchView {
       ${this.open ? "" : this.said()}${this.tab === "log" ? this.logHtml() : this.open ? `<ul class="sx-list" data-order="fixed" data-why="steps">${this.rowHtml(this.open, this.open === "everything" ? "sw_stays" : this.open === "website" ? "sw_site_how" : "")}</ul>` : `<ul class="sx-list sx-all" data-order="fixed" data-why="anchors">${this.rowHtml("everything", "sw_stays")}${this.rowHtml("website", "sw_site_how")}</ul><h2>${e(off.length ? this.t("sw_some", { n: off.length }) : this.t("sw_every_on"))}</h2><div class="sx-find"><ul class="sx-list" data-order="alpha" data-menu="switches">${order.map((x) => this.rowHtml(x.id)).join("")}</ul></div>`}</div>`;
   }
   private say(r: SwRes, word: string): void { this.note = r.ok ? { ok: true, text: this.t(word) } : { ok: false, text: r.why.map((w) => this.t(SX_WHY[w] ?? "sw_done_already")).join(" ") }; }
+  private asking(what: string, emergency: boolean): SwAsk { const f = this.f; return { by: this.c().me(), what, to: f["to"] ?? "look", why: f["why"] ?? "", minutes: Number(f["minutes"] ?? 0), ...(f["land"] ? { countries: [f["land"]] } : {}), ...(emergency ? { emergency: true } : {}) } as SwAsk; }
+  /** The person proved it is them: the waiting act goes on. */
+  proved(): void { if (this.pending) this.act(this.pending); }
   act(a: string): boolean {
     if (!a.startsWith("sx:")) return false; const [, k = "", v = "", w = ""] = a.split(":"), c = this.c(), me = c.me(), at = c.now(), f = this.f; if (k !== "open") this.note = null;
+    if (["ask", "now", "yes", "confirm", "back"].includes(k) && this.pending !== a) {
+      const wrong = k === "ask" || k === "now" ? this.X.missing(this.asking(v, k === "now")) : k === "back" && f["checks"] !== "yes" ? ["checks"] : [];
+      if (wrong.length) this.say({ ok: false, why: wrong }, ""); else this.pending = a; return true;
+    }
+    this.pending = "";
     if (k === "tab") { this.tab = v === "log" ? "log" : "switches"; this.open = ""; }
     else if (k === "open") { this.open = this.open === v ? "" : v; this.f = {}; this.note = null; }
     else if (k === "shut") this.open = "";
-    else if (k === "ask" || k === "now") { const r = this.X.switch({ by: me, what: v, to: f["to"] ?? "look", why: f["why"] ?? "", minutes: Number(f["minutes"] ?? 0), ...(f["land"] ? { countries: [f["land"]] } : {}), ...(k === "now" ? { emergency: true } : {}) }, at); this.say(r, k === "now" ? "sw_ok" : "sw_prepared"); if (r.ok) this.f = {}; }
+    else if (k === "ask" || k === "now") { const r = this.X.switch(this.asking(v, k === "now"), at); this.say(r, k === "now" ? "sw_ok" : "sw_prepared"); if (r.ok) this.f = {}; }
     else if (k === "yes" || k === "no") { const r = this.X.answer(v, me, k === "yes", at); this.say(r, k === "yes" ? "sw_ok" : "sw_declined"); if (r.ok && k === "no") this.open = ""; }
     else if (k === "confirm") this.say(this.X.confirm(v, me, at), "sw_confirmed");
     else if (k === "back") { const r = this.X.open(w, me, v, at, f["checks"] === "yes", v === "country" ? f["first"] ?? c.countries[0]?.[0] ?? "" : ""); this.say(r, "sw_ok"); if (r.ok && v === "everyone") this.open = ""; }

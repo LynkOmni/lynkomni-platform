@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "重新開啟",
   "sw_agree": "同意",
@@ -42,6 +42,8 @@
   "sw_p_on": "開",
   "sw_parts": "會失去部分功能的關聯服務：{n}。它們保持開啟。",
   "sw_prepared": "已準備。需要第二個人核准。",
+  "sw_r_pay": "等待中的付款：{n}",
+  "sw_r_way": "配送途中：{n}",
   "sw_ready": "已恢復",
   "sw_role": "您的角色不允許此操作。請詢問擁有者。",
   "sw_say_why": "請先說明原因。",

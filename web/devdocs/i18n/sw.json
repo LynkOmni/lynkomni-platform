@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Kurasa zote katika faili moja, kwa zana za AI",
   "dc_answer": "Jibu",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Kwenye kompyuta yako mwenyewe, zana ya AI huanzisha amri hii yenyewe.",
   "dc_c_batch_rule": "Ombi moja kwa kila mstari. Faili yote hukaguliwa kwanza, na hakuna kinachotumwa wakati mstari wowote una kosa.",
   "dc_c_changes": "Hufanya mabadiliko",
+  "dc_c_code": "Msimbo",
   "dc_c_code_language": "Lugha ya msimbo",
   "dc_c_copied": "Imenakiliwa",
   "dc_c_copy": "Nakili",

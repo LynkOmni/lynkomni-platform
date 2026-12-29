@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "다시 열기",
   "sw_agree": "승인",
@@ -42,6 +42,8 @@
   "sw_p_on": "켜짐",
   "sw_parts": "일부 기능을 잃는 연결 서비스: {n}. 계속 켜져 있습니다.",
   "sw_prepared": "준비했습니다. 두 번째 사람이 승인해야 합니다.",
+  "sw_r_pay": "대기 중인 결제: {n}",
+  "sw_r_way": "배송 중: {n}",
   "sw_ready": "다시 열렸습니다",
   "sw_role": "현재 역할로는 할 수 없습니다. 소유자에게 문의하세요.",
   "sw_say_why": "먼저 이유를 말하세요.",
