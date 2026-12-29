@@ -3472,7 +3472,7 @@
  },
  "home": {
   "usual": ["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report"],
-  "more": {"own": "site", "web": "site", "share": "site", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors"},
+  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors"},
   "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
  },
  "web": {

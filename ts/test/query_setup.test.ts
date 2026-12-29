@@ -338,6 +338,7 @@ test("a person arranges the own Home: order, cards of other pages, back to the u
 });
 test("a business's own checks: added, refused, taken away, told with their figures, and read the way a visitor reads", () => {
   const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_rl_bad"]!.replace("{n}", "3/31"))); assert.ok(v.draw().includes(W["qy_site_new"]!)); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("3/31"));
+  v.page = "home"; assert.match(v.draw().replace(/[\u2066\u2069]/g, ""), /Your own checks · Kigali · 3\/31/); v.page = "site";
   const n = q.rules(w.site).length; v.act("rule"); assert.equal(q.rules(w.site).length, n); v.f["rlwords"] = " Free   delivery "; v.f["rlhow"] = "not_say"; v.f["rlpart"] = "/shop"; v.act("rule"); assert.deepEqual(q.rules(w.site).at(-1), { part: "/shop", how: "not_say", words: "Free delivery", pages: null, broken: null, shown: [] });
   assert.ok(!q.rule("Ama", w.site, "/shop", "not_say", "Free delivery").ok); assert.ok(!q.rule("Ama", w.site, "shop", "say", "x").ok); assert.ok(!q.rule("Lina", w.site, "", "say", "x").ok); v.act(`ruleout:${n}`); assert.equal(q.rules(w.site).length, n); assert.deepEqual(q.changes.slice(-2).map((c) => c.kind), ["rule", "rule_out"]);
   v.who = "Lina"; assert.ok(!v.draw().includes('data-qy="rule"'));
