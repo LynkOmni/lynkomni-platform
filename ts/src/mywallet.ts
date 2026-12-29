@@ -1,7 +1,7 @@
 /** Gift cards, store credit, orders waiting for goods, and scan and pay yourself (SERVICES UPDATE 67.2, build section 7;
  *  account.lynkomni.com/wallet and /shopping). Rules: ts/src/walletlive.ts; the cloud keeps the truth (services/wallet.py). Words: web/wallet
  *  (prefix wl_); acts and typing carry the host's prefix; styles web/shell/rewards.css. */
-import { copyFieldHtml } from "./copyfield.js";
+import { copyFieldHtml, copyIconHtml } from "./copyfield.js";
 import { personNameHtml, type ShownName } from "./personname.js";
 import { noticeHtml } from "./errorbox.js";
 import { rwEsc, rwLang, rwSay } from "./myrewards.js";
@@ -53,7 +53,7 @@ export class MyWallet {
         : on === "show" ? `<p class="rw-big wl-code"><bdi>${rwEsc(this.code)}</bdi></p><p class="note">${rwEsc(this.t("wl_show_why"))}</p><div class="actions">${this.btn("shut", "wl_close")}</div>`
         : on === "send" ? `${this.field(`words:${x.id}`, "wl_f_words", "wl_eg_words", ` maxlength="${WALLET.gift.words_most}" data-draft="wl-words"`)}${this.cloud.me ? `<label class="kd-switch"><input type="checkbox" data-act="${rwEsc(this.c.prefix)}from"${this.sayFrom ? " checked" : ""}><span>${rwEsc(this.t("wl_say_from"))}</span></label>${this.sayFrom ? personNameHtml(this.cloud.me(), this.t, this.c.icon("ui-check")) : ""}` : ""}<p class="note">${rwEsc(this.t("wl_send_why"))}</p><div class="actions">${this.btn(`make:${x.id}`, "wl_make", "primary", shop)}${this.btn("shut", "wl_close")}</div>`
         : `<div class="actions">${x.held > 0 ? this.btn(`show:${x.id}`, "wl_show", "secondary", shop) + this.btn(`send:${x.id}`, "wl_send", "secondary", shop) : ""}</div>`;
-      return `<li class="wl-item"><strong>${rwEsc(shop)}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span><bdi class="rw-code note">${rwEsc(x.number)}</bdi><div class="wl-more">${this.told(x.id)}${more}</div></li>`; }).join("");
+      return `<li class="wl-item"><strong>${rwEsc(shop)}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span><span class="rw-coded"><bdi class="rw-code note">${rwEsc(x.number)}</bdi>${copyIconHtml(this.t, { name: shop, value: x.number })}</span><div class="wl-more">${this.told(x.id)}${more}</div></li>`; }).join("");
     const credit = D.credit.map((x) => `<li><strong>${rwEsc(this.t("wl_credit_at", { shop: this.say(x.shop) }))}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span></li>`).join("");
     return `<div class="card rw-card"><h2>${rwEsc(this.t("wl_gifts"))}</h2>${this.told("gifts")}${got}${cards || credit ? `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${cards}${credit}</ul>` : `<p>${rwEsc(this.t("wl_gifts_none"))}</p>`}<details class="rw-more"${this.f["gift"] ? " open" : ""}><summary>${rwEsc(this.t("wl_have"))}</summary>${this.field("gift", "wl_f_gift", "wl_eg_gift", ' dir="ltr" autocapitalize="off" spellcheck="false"')}<div class="actions">${this.btn("look", "wl_open")}${this.btn("sample", "wl_sample_gift")}</div></details></div>`;
   }

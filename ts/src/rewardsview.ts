@@ -1,6 +1,7 @@
 /** LynkRewards for the business (SERVICES UPDATE 67.4, build section 7; Business app and browser at /loyalty): the shop's own programme,
  *  points at the till, and the members. The rules are ts/src/rewardslive.ts; a member joins only with their own yes, so members are never
  *  brought in from a list. Words: web/rewards (prefix rw_); acts and typing: of:rw:… */
+import { copyIconHtml } from "./copyfield.js";
 import { asciiDigits } from "./codefield.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -102,7 +103,7 @@ export class RewardsView {
     const sales = [...R.sales].filter(([, v]) => v.member === m.id).slice(-8).reverse().map(([k, v]) => [`<bdi>${rwEsc(k)}</bdi>`, rwEsc(this.day(v.day)), rwEsc(this.money(v.total)), String(v.points), v.back >= v.total ? rwEsc(this.t("rw_refunded")) : this.btn(`refund:${k}`, "rw_refund", "link", k)]);
     return `${this.top("rw_till")}<div class="acl-form">${pick}</div><section class="of-form"><h2 data-names="off"><bdi>${rwEsc(m.name)}</bdi></h2><p><strong>${rwEsc(this.t("rw_points_n", { n: have }))}</strong>${m.level >= 0 ? ` · ${rwEsc(this.say(lv[m.level]!.name))}` : ""}</p>${st.map((x) => `<p class="note">${rwEsc(x)}</p>`).join("")}</section>
       ${this.part("rw_sale", `<div class="acl-form">${this.field("total", "rw_f_total", this.plain(25 * this.unit))}${this.field("ref", "rw_f_ref", "R-1204", "text")}</div><div class="acl-acts">${this.btn("sale", "rw_sale_do", "primary")}</div>`, "rw_sale_rule")}
-      ${vs.length ? this.part("rw_vouchers", this.table(["rw_f_reward", "rw_until_col", "of_col_action"], vs.map((v) => [`<strong>${rwEsc(this.say(v.what))}</strong> <bdi class="rw-code">${rwEsc(v.id)}</bdi>`, rwEsc(this.day(v.until)), this.btn(`use:${v.id}`, "rw_use", "link", `${this.say(v.what)} ${v.id}`)])), "rw_use_rule") : ""}
+      ${vs.length ? this.part("rw_vouchers", this.table(["rw_f_reward", "rw_until_col", "of_col_action"], vs.map((v) => [`<strong>${rwEsc(this.say(v.what))}</strong> <bdi class="rw-code">${rwEsc(v.id)}</bdi>${copyIconHtml(this.t, { name: this.say(v.what), value: v.id })}`, rwEsc(this.day(v.until)), this.btn(`use:${v.id}`, "rw_use", "link", `${this.say(v.what)} ${v.id}`)])), "rw_use_rule") : ""}
       ${can.length ? this.part("rw_can", this.table(["rw_f_reward", "rw_f_cost", "of_col_action"], can.map((r) => [rwEsc(this.say(r.name)), String(r.cost), this.btn(`redeem:${r.id}`, "rw_get", "link", this.say(r.name))]), [1])) : ""}
       ${sales.length ? this.part("rw_sales", `${this.table(["rw_f_ref", "of_col_date", "of_col_amount", "rw_col_points", "of_col_action"], sales, [2, 3])}<div class="acl-form">${this.field("backpart", "rw_f_backpart", this.plain(5 * this.unit))}</div>`, "rw_refund_rule") : ""}${join}`;
   }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DaI6SYDVDKoBJG9y8MwG0ztHs319B/9Q/YOOY2gwZuk=' 'sha256-64L9XsVWZPzi491KgMyKM6hM7Qx64Y6HJ4Ax0KBrHpQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DaI6SYDVDKoBJG9y8MwG0ztHs319B/9Q/YOOY2gwZuk=' 'sha256-c5m8fQlXxMNTywmi+InFlnRqacccVuyOWAFEjAuHbZ0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1806,7 +1806,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .wl-bag li > .wl-price { flex: 1 1 40%; text-align: end; }
 .wl-bag li > strong:first-child { flex: 1 1 45%; }
 .wl-bag li > button { margin-inline-start: auto; }
-.wl-item > .rw-code { flex: 1 1 100%; }
+.wl-item > .rw-coded { flex: 1 1 100%; }
 .wl-steps button { min-inline-size: 44px; font-size: 1.2rem; line-height: 1; }
 .wl-held { margin-inline-start: auto; font-weight: 700; }
 .wl-more { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
@@ -1854,6 +1854,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ad-field { display: grid; gap: 4px; margin-block: 0 12px; font-weight: 600; } .ad-field input, .ad-field select { inline-size: 100%; min-block-size: 48px; padding: 0 12px; font: inherit; font-weight: 400; } .ad-form { margin-block-end: 12px; } .ad-form .note { margin-block: 0 12px; } .ad-pin { display: grid; gap: 12px; margin-block-end: 0; } .ad-pin > button { justify-self: start; } .ad-set { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; } .ad-wishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 4px 16px; margin: 0 0 12px; padding: 0; border: 0; } .ad-wishes legend { padding: 0; margin-block-end: 4px; font-weight: 600; } .ad-one { display: grid !important; gap: 8px; } .ad-one:first-child { border-block-start: 0 !important; } .ad-what { display: grid; gap: 2px; } .ad-first { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--status-success-text); } .ad-first svg { inline-size: 14px; block-size: 14px; } .ad-line { overflow-wrap: anywhere; } .ad > .muted { margin-block: 0 12px; }
 .rw-goal { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; }
 .rw-goal progress { flex: 1 1 auto; min-inline-size: 0; block-size: 10px; accent-color: var(--brand-primary); }
+.rw-coded { display: inline-flex; align-items: center; gap: 4px; }
 
 /* Pay a provider (blueprint 85), drawn by ts/src/essentialview.ts */
 .es-back { margin-block-end: 8px; } .es-find { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin-block-end: 12px; max-inline-size: 36rem; }
@@ -24959,6 +24960,7 @@ class LiveRewardStand {
 
 
 
+
 const rwEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const rwSay = (t, s) => (/^rw_s_\w+$/.test(s) ? t(s) : s);
 const RW_WHY = { expire: "points", family: "family", to: "to", reward: "state", reason: "state", club: "state", most: "state", stamps: "state", rewards: "state" };
@@ -25037,7 +25039,7 @@ class MyRewards {
         const R = s.R, p = R.programme, d = this.c.today(), shop = this.say(s.name), have = R.balance(this.me, d), own = rwBalance(m.lots, d), lv = p.levels ?? [], next = lv.find((x) => x.from > rwEarned(m.lots, d)), level = m.level >= 0 ? this.say(lv[m.level].name) : "";
         const out = Object.entries(rwExpiring(m.lots, d)).map(([day, n]) => this.line("ui-info", this.t("rw_run_out", { n, day: this.day(day) }))).join("");
         const stamps = (p.stamps ?? []).map((c) => { const k = m.stamps[c.id] ?? 0; return `<div class="rw-stamps"><p>${rwEsc(this.t("rw_stamps_of", { reward: this.say(c.reward), n: k, all: c.need }))}</p><div class="rw-dots" aria-hidden="true">${Array.from({ length: c.need }, (_, i) => `<i${i < k ? ' class="on"' : ""}>${i < k ? this.c.icon("ui-check") : ""}</i>`).join("")}</div></div>`; }).join("");
-        const vs = R.mine(this.me, d).map((v) => `<li><strong>${rwEsc(this.say(v.what))}</strong><span class="note">${rwEsc(this.t("rw_until", { day: this.day(v.until) }))}</span><bdi class="rw-code">${rwEsc(v.id)}</bdi></li>`).join("");
+        const vs = R.mine(this.me, d).map((v) => `<li><strong>${rwEsc(this.say(v.what))}</strong><span class="note">${rwEsc(this.t("rw_until", { day: this.day(v.until) }))}</span><span class="rw-coded"><bdi class="rw-code">${rwEsc(v.id)}</bdi>${copyIconHtml(this.t, { name: this.say(v.what), value: v.id })}</span></li>`).join("");
         const rw = (p.rewards ?? []).map((r) => `<li><strong>${rwEsc(this.say(r.name))}</strong><span class="note">${rwEsc(this.t(have >= r.cost ? "rw_costs" : "rw_costs_more", { n: r.cost, more: r.cost - have }))}</span>${have >= r.cost ? this.btn(`get:${s.id}:${r.id}`, "rw_get", this.say(r.name)) : ""}</li>`).join("");
         const club = p.club, until = m.club && d < m.club.until ? m.club.until : null, sent = [...R.pays.values()].some((x) => x.member === m.id && x.state === "sent"), asked = R.asks.has(m.id), fam = m.family ? R.families.get(m.family) : null;
         const clubHtml = !club ? "" : `<details class="rw-more" data-form><summary>${rwEsc(this.t("rw_club"))}</summary>${until ? this.line("ui-check", this.t("rw_club_until", { day: this.day(until) })) : ""}${sent ? this.line("ui-info", this.t("rw_club_sent")) : `<div class="actions">${["month", "year"].filter((x) => club[x]).map((x) => `<button type="button" class="secondary" data-act="${rwEsc(`${this.c.prefix}club:${s.id}:${x}`)}"><span>${rwEsc(this.t(`rw_club_${x}`, { money: this.c.money(club[x]) }))}</span></button>`).join("")}</div>`}<p class="note">${rwEsc(this.t("rw_club_rule"))}</p></details>`;
@@ -25048,7 +25050,7 @@ class MyRewards {
         const leave = this.sure === s.id ? `${noticeHtml(this.t, { level: "warning", text: this.t("rw_leave_sure", { shop }) })}<div class="actions">${this.btn(`leave:${s.id}`, "rw_leave", shop)}${this.btn(`stay:${s.id}`, "rw_stay", shop)}</div>` : `<div class="actions">${this.btn(`leave:${s.id}`, "rw_leave", shop)}</div>`;
         return `<section class="card rw-card"><h2 data-names="off">${rwEsc(shop)}</h2>${this.at === s.id ? this.told() : ""}<p class="rw-big">${rwEsc(this.t("rw_points_n", { n: have }))}</p>${level ? this.line("ui-check", this.t("rw_level", { level })) : ""}${next ? `<p class="note">${rwEsc(this.t("rw_to_next", { n: next.from - rwEarned(m.lots, d), level: this.say(next.name) }))}</p>` : ""}${out}${stamps}
       ${vs ? `<h3>${rwEsc(this.t("rw_vouchers"))}</h3><ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${vs}</ul>` : ""}${rw ? `<h3>${rwEsc(this.t("rw_rewards"))}</h3><ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rw}</ul>` : ""}
-      <p class="note">${rwEsc(this.t("rw_f_member"))} <bdi class="rw-code">${rwEsc(m.id)}</bdi></p>${this.extras(s, m, own)}${clubHtml}${birthday}${family}${give}${leave}</section>`;
+      <p class="note">${rwEsc(this.t("rw_f_member"))} <bdi class="rw-code">${rwEsc(m.id)}</bdi>${copyIconHtml(this.t, { name: this.t("rw_f_member"), value: m.id })}</p>${this.extras(s, m, own)}${clubHtml}${birthday}${family}${give}${leave}</section>`;
     }
     extras(s, m, own) {
         const O = s.O, d = this.c.today(), e = rwEsc, t = this.t;
@@ -25058,7 +25060,7 @@ class MyRewards {
         const now = [...O.offers.values()].filter((o) => !o.ended && d >= o.from && d <= o.to && !roHeld(o, m.id) && !(o.first && [...O.sales.values()].some((x) => x.member === m.id)) && (!o.levels?.length || o.levels.includes(m.level)) && (!o.pot || o.kind === "voucher" || (O.given.get(o.id) ?? 0) < o.pot)), list = (rows) => `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rows.join("")}</ul>`;
         const offers = now.length ? `<h3>${e(t("rw_offers"))}</h3>${list(now.map((o) => `<li><strong>${e(this.say(o.name))}</strong><span class="note">${e(`${gives(o)} · ${t("rw_f_ends")}: ${this.day(o.to)}`)}</span></li>`))}` : "";
         const goals = O.standing(this.me, d), challenges = goals.length ? `<h3>${e(t("rw_challenges"))}</h3>${list(goals.map((c) => `<li><strong>${e(this.say(c.name))}</strong><span class="note">${e(`${c.points ? t("rw_points_n", { n: c.points }) : this.say(c.reward)} · ${t("rw_f_ends")}: ${this.day(c.to)}`)}</span>${c.won ? `<span class="rw-line">${this.c.icon("ui-check")}<span>${e(t("rw_done"))}</span></span>` : c.in ? `<span class="rw-goal"><progress max="${c.need}" value="${c.have}" aria-label="${e(this.say(c.name))}"></progress><span>${e(c.kind === "spend" ? t("rw_of_all", { n: this.c.money(c.have), all: this.c.money(c.need) }) : t("rw_of_all", { n: c.have, all: c.need }))}</span></span>` : this.btn(`joinch:${s.id}:${c.id}`, "rw_take_part", this.say(c.name))}</li>`))}` : "";
-        const code = this.code[s.id], r = O.referral, friend = !r ? "" : fold("rw_friends", `<p>${e(t("rw_f_mine"))}: ${r.mine}. ${e(t("rw_f_friend"))}: ${r.friend}. ${e(t("rw_friends_wait", { n: RW.referral.wait_days }))}</p>${code ? `<p><strong>${e(t("rw_friend_code"))}</strong> <bdi class="rw-code">${e(code)}</bdi></p>` : `<div class="actions">${this.btn(`invite:${s.id}`, "rw_get_code", this.say(s.name))}</div>`}`, !!code);
+        const code = this.code[s.id], r = O.referral, friend = !r ? "" : fold("rw_friends", `<p>${e(t("rw_f_mine"))}: ${r.mine}. ${e(t("rw_f_friend"))}: ${r.friend}. ${e(t("rw_friends_wait", { n: RW.referral.wait_days }))}</p>${code ? `<p><strong>${e(t("rw_friend_code"))}</strong></p>${copyFieldHtml(t, { name: t("rw_friend_code"), value: code })}` : `<div class="actions">${this.btn(`invite:${s.id}`, "rw_get_code", this.say(s.name))}</div>`}`, !!code);
         const claim = fold("rw_claim", `<p>${e(t("rw_claim_why", { n: RW.claim.days }))}</p>${this.field(s, "receipt", "rw_f_receipt", "RC7KMNPQ")}<div class="actions">${this.btn(`claim:${s.id}`, "rw_get", this.say(s.name))}</div>`);
         const paper = fold("rw_st_card_yes", `${this.field(s, "card", "rw_st_card", "ABCD-EFGH-JKMN")}<div class="actions">${this.btn(`card:${s.id}`, "rw_st_card_yes", this.say(s.name))}</div>`);
         const causes = !O.causes.size || !own ? "" : fold("rw_causes", `${this.field(s, "causen", "rw_col_points", "20", "numeric")}${list([...O.causes].map(([k, c]) => `<li><strong>${e(this.say(c.name))}</strong><span class="note">${e(t("rw_cause_worth", { money: this.c.money(roWorth(100, c.per_100)) }))}</span>${this.btn(`cause:${s.id}:${k}`, "rw_give", this.say(c.name))}</li>`))}`);
@@ -25351,7 +25353,7 @@ class MyWallet {
                 : on === "show" ? `<p class="rw-big wl-code"><bdi>${rwEsc(this.code)}</bdi></p><p class="note">${rwEsc(this.t("wl_show_why"))}</p><div class="actions">${this.btn("shut", "wl_close")}</div>`
                     : on === "send" ? `${this.field(`words:${x.id}`, "wl_f_words", "wl_eg_words", ` maxlength="${WALLET.gift.words_most}" data-draft="wl-words"`)}${this.cloud.me ? `<label class="kd-switch"><input type="checkbox" data-act="${rwEsc(this.c.prefix)}from"${this.sayFrom ? " checked" : ""}><span>${rwEsc(this.t("wl_say_from"))}</span></label>${this.sayFrom ? personNameHtml(this.cloud.me(), this.t, this.c.icon("ui-check")) : ""}` : ""}<p class="note">${rwEsc(this.t("wl_send_why"))}</p><div class="actions">${this.btn(`make:${x.id}`, "wl_make", "primary", shop)}${this.btn("shut", "wl_close")}</div>`
                         : `<div class="actions">${x.held > 0 ? this.btn(`show:${x.id}`, "wl_show", "secondary", shop) + this.btn(`send:${x.id}`, "wl_send", "secondary", shop) : ""}</div>`;
-            return `<li class="wl-item"><strong>${rwEsc(shop)}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span><bdi class="rw-code note">${rwEsc(x.number)}</bdi><div class="wl-more">${this.told(x.id)}${more}</div></li>`;
+            return `<li class="wl-item"><strong>${rwEsc(shop)}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span><span class="rw-coded"><bdi class="rw-code note">${rwEsc(x.number)}</bdi>${copyIconHtml(this.t, { name: shop, value: x.number })}</span><div class="wl-more">${this.told(x.id)}${more}</div></li>`;
         }).join("");
         const credit = D.credit.map((x) => `<li><strong>${rwEsc(this.t("wl_credit_at", { shop: this.say(x.shop) }))}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span></li>`).join("");
         return `<div class="card rw-card"><h2>${rwEsc(this.t("wl_gifts"))}</h2>${this.told("gifts")}${got}${cards || credit ? `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${cards}${credit}</ul>` : `<p>${rwEsc(this.t("wl_gifts_none"))}</p>`}<details class="rw-more"${this.f["gift"] ? " open" : ""}><summary>${rwEsc(this.t("wl_have"))}</summary>${this.field("gift", "wl_f_gift", "wl_eg_gift", ' dir="ltr" autocapitalize="off" spellcheck="false"')}<div class="actions">${this.btn("look", "wl_open")}${this.btn("sample", "wl_sample_gift")}</div></details></div>`;
@@ -29416,6 +29418,7 @@ function easyAct(act) { if (act !== "ra-easy")
 
 
 
+
 const bslEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BF_SIDES = ["home", "draw", "away"], BF_DAY = 86_400;
 class LiveBetSelf {
@@ -29552,7 +29555,7 @@ class BetSelfView {
     }
     codeHtml(c) {
         const { t } = this.d;
-        return `<div class="bf-mid"><h3>${bslEsc(t("bf_code_head"))}</h3><p class="bf-num" dir="ltr">${bslEsc(`${c.code.slice(0, 4)} ${c.code.slice(4)}`)}</p>${this.own ? "" : `<p>${bslEsc(t("bf_code_printed"))}</p>`}<p>${bslEsc(t("bf_not_yet"))}</p><dl class="bf-sum"><div><dt>${bslEsc(t("bf_due"))}</dt><dd><strong>${bslEsc(this.d.money(c.due))}</strong></dd></div></dl><p class="bf-small">${bslEsc(t("bf_code_days", { date: this.d.when(c.until) }))}</p><div class="bf-row">${this.own ? this.btn("again", t("bf_change"), { main: true }) : this.btn("stop", t("bf_stop"), { main: true }) + this.btn("again", t("bf_change"))}</div></div>`;
+        return `<div class="bf-mid"><h3>${bslEsc(t("bf_code_head"))}</h3>${this.own ? copyFieldHtml(t, { name: t("bf_code_head"), value: c.code, shown: `${c.code.slice(0, 4)} ${c.code.slice(4)}` }) : `<p class="bf-num" dir="ltr">${bslEsc(`${c.code.slice(0, 4)} ${c.code.slice(4)}`)}</p>`}${this.own ? "" : `<p>${bslEsc(t("bf_code_printed"))}</p>`}<p>${bslEsc(t("bf_not_yet"))}</p><dl class="bf-sum"><div><dt>${bslEsc(t("bf_due"))}</dt><dd><strong>${bslEsc(this.d.money(c.due))}</strong></dd></div></dl><p class="bf-small">${bslEsc(t("bf_code_days", { date: this.d.when(c.until) }))}</p><div class="bf-row">${this.own ? this.btn("again", t("bf_change"), { main: true }) : this.btn("stop", t("bf_stop"), { main: true }) + this.btn("again", t("bf_change"))}</div></div>`;
     }
     slip() { const c = this.k.code, { t } = this.d; return this.page === "code" && c && !this.own ? [`${c.code.slice(0, 4)} ${c.code.slice(4)}`, ...c.picks.map((p) => `${t("bf_game", { n: this.k.games.find((g) => g.id === p.game).n })}: ${t(`bf_${p.pick}`)}`), `${t("bf_due")}: ${this.d.money(c.due)}`, t("bf_not_yet"), t("bf_age", { age: this.k.adult }), `${t("bf_help")} ${t("bf_help_line")}`] : null; }
     says(k) { const { t } = this.d; return k.answer === "pay" ? `${t("bf_a_pay", { amount: this.d.money(k.amount) })} ${t("bf_a_where")}` : t(`bf_a_${k.answer}`); }

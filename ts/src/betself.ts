@@ -2,6 +2,7 @@
  *  their account, and the shop's board on LynkDScreen. Nothing here is a bet: a code only holds picks, the money is paid at the counter and
  *  the licensed operator decides every bet, result and amount. No credit, no offers, nothing about betting before staff checked the age, and
  *  nothing is prepared without internet. Money is whole minor units. It brings in no other service. Every name starts with "bf". */
+import { copyFieldHtml } from "./copyfield.js";
 import { noticeHtml } from "./errorbox.js";
 import { BETTING } from "./betting.generated.js";
 import { BET_SCALE, betLines, betOddsText, betPossibleWin, betTotalOdds } from "./betting.js";
@@ -96,7 +97,7 @@ export class BetSelfView {
       ${this.btn("make", t("bf_get"), { main: true, ...(!this.d.online() ? { off: t("bf_offline") } : k.picks.length ? {} : { off: t("bf_slip_empty") }) })}${this.note(t("bf_not_yet"))}`;
   }
   private codeHtml(c: BfCode): string {
-    const { t } = this.d; return `<div class="bf-mid"><h3>${bslEsc(t("bf_code_head"))}</h3><p class="bf-num" dir="ltr">${bslEsc(`${c.code.slice(0, 4)} ${c.code.slice(4)}`)}</p>${this.own ? "" : `<p>${bslEsc(t("bf_code_printed"))}</p>`}<p>${bslEsc(t("bf_not_yet"))}</p><dl class="bf-sum"><div><dt>${bslEsc(t("bf_due"))}</dt><dd><strong>${bslEsc(this.d.money(c.due))}</strong></dd></div></dl><p class="bf-small">${bslEsc(t("bf_code_days", { date: this.d.when(c.until) }))}</p><div class="bf-row">${this.own ? this.btn("again", t("bf_change"), { main: true }) : this.btn("stop", t("bf_stop"), { main: true }) + this.btn("again", t("bf_change"))}</div></div>`;
+    const { t } = this.d; return `<div class="bf-mid"><h3>${bslEsc(t("bf_code_head"))}</h3>${this.own ? copyFieldHtml(t, { name: t("bf_code_head"), value: c.code, shown: `${c.code.slice(0, 4)} ${c.code.slice(4)}` }) : `<p class="bf-num" dir="ltr">${bslEsc(`${c.code.slice(0, 4)} ${c.code.slice(4)}`)}</p>`}${this.own ? "" : `<p>${bslEsc(t("bf_code_printed"))}</p>`}<p>${bslEsc(t("bf_not_yet"))}</p><dl class="bf-sum"><div><dt>${bslEsc(t("bf_due"))}</dt><dd><strong>${bslEsc(this.d.money(c.due))}</strong></dd></div></dl><p class="bf-small">${bslEsc(t("bf_code_days", { date: this.d.when(c.until) }))}</p><div class="bf-row">${this.own ? this.btn("again", t("bf_change"), { main: true }) : this.btn("stop", t("bf_stop"), { main: true }) + this.btn("again", t("bf_change"))}</div></div>`;
   }
   /** What the slot prints on the kiosk: the code, the games and what to pay at the counter. */
   slip(): string[] | null { const c = this.k.code, { t } = this.d; return this.page === "code" && c && !this.own ? [`${c.code.slice(0, 4)} ${c.code.slice(4)}`, ...c.picks.map((p) => `${t("bf_game", { n: this.k.games.find((g) => g.id === p.game)!.n })}: ${t(`bf_${p.pick}`)}`), `${t("bf_due")}: ${this.d.money(c.due)}`, t("bf_not_yet"), t("bf_age", { age: this.k.adult }), `${t("bf_help")} ${t("bf_help_line")}`] : null; }
