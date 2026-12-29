@@ -5,12 +5,12 @@ import type { MsLook } from "../src/marketdesk.js";
 
 const goods = Array.from({ length: 12 }, (_, i) => ({ name: `Good ${i}`, price: 100 * (i + 1) }));
 const L: MsLook = { t: (k, v) => (v ? `${k}(${Object.values(v).join(",")})` : k), esc: (s) => s, icon: () => "", lang: "en", dir: "ltr", money: (n, c) => `${c} ${n}`, num: (n) => String(n), clock: (s) => `@${s}`, parse: (x) => Number(x), decimals: 0, online: true, now: 1e6, country: "KE", countries: [{ code: "KE", name: "Kenya" }] };
-const W = { shirt: "Shirt", blue: "Blue", white: "White" };
+const W = { shirt: "Shirt", blue: "Blue", white: "White", ask: "Is it warm?" };
 const make = (): DeskDemo => new DeskDemo(goods, "KES", 1e6, "Open box.", W, () => undefined);
 
 test("the sample adds up: an order's total is its lines, and what waits is counted", () => {
   for (const o of ddSample(goods, "KES", 1e6, "", W).orders) assert.equal(o.total, o.lines.reduce((a, l) => a + l.qty * l.price, 0));
-  assert.equal(make().waiting, 7); // three new orders (one of them needs an age check), one late order, one problem, one return asked, one question about a brand
+  assert.equal(make().waiting, 8); // one public question, three new orders (one of them needs an age check), one late order, one problem, one return asked, one question about a brand
 });
 test("an order is received only on the buyer's code, five tries at most", () => {
   const m = make(); m.act("open:o4", L); for (let i = 0; i < 5; i++) { m.input("code", "000000"); m.act("do:hand_over", L); }

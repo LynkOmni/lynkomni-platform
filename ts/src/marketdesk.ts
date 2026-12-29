@@ -2,6 +2,7 @@
  *  figures, in the Storefront of the Business app. The rules are ts/src/market.ts; the cloud (services/market.py desk, figures) alone
  *  moves an order, a problem or money: this part only asks, and draws what came back. It never shows who bought, and the buyer's
  *  hand-over code is typed, sent and forgotten. Words: web/market (prefix mkd_). */
+import { mtWordsProblem } from "./markettalk.js";
 import { OfferDesk } from "./marketofferdesk.js";
 import type { OdAsk, OdDesk } from "./marketofferdesk.js";
 import { ChoiceDesk } from "./marketchoicedesk.js";
@@ -26,9 +27,10 @@ export interface MsReturn { id: string; order: string; item: string; /** What th
 export interface MsReview { id: string; item: string; stars: number; text: string; answer: string | null; pictures: number }
 export interface MsOwed { id: string; order: string; amount: number; currency: string; byHand: boolean; state: "due" | "asked" }
 export interface MsItem { name: string; seen: number | null; seenChange: number | null; orders: number; ordersChange: number | null; perHundred: number | null; money: number; currency: string; reviews: number; stars: number | null; price: number; priceWas: number | null; /** what could help it sell (core/market.py coach) */ coach?: readonly MkAdvice[] }
-export interface MsDesk { /** Offers, codes and prices for larger numbers. */ offers: OdDesk; /** Items in sizes, colours and other choices. */ choices: { currency: string; items: CwItem[] }; orders: MsOrder[]; problems: MsProblem[]; returns: MsReturn[]; reviews: MsReview[]; owed: MsOwed[]; items: MsItem[]; words: { word: string; visits: number }[]; /** words buyers look for that no name in the shop says */ addWords?: readonly string[]; /** The minutes the shop said last. */ readyIn?: number; /** Brands: questions about the shop's items, and the brands it holds itself. */ brands: BvDesk }
+export interface MsQuestion { id: string; item: string; text: string; answer: string | null; others: number }
+export interface MsDesk { /** Public questions on the shop's items: never who asked. */ questions: MsQuestion[]; /** Offers, codes and prices for larger numbers. */ offers: OdDesk; /** Items in sizes, colours and other choices. */ choices: { currency: string; items: CwItem[] }; orders: MsOrder[]; problems: MsProblem[]; returns: MsReturn[]; reviews: MsReview[]; owed: MsOwed[]; items: MsItem[]; words: { word: string; visits: number }[]; /** words buyers look for that no name in the shop says */ addWords?: readonly string[]; /** The minutes the shop said last. */ readyIn?: number; /** Brands: questions about the shop's items, and the brands it holds itself. */ brands: BvDesk }
 /** What the shop asked for: the host sends it and puts the cloud's answer back. */
-export type MsAsk = CwAsk | OdAsk | { what: "order"; id: string; to: MkShopAct; reason?: string; code?: string; minutes?: number } | { what: "time"; id: string; minutes: number } | { what: "problem"; id: string; outcome: string; amount: number } | { what: "return"; id: string; to: string; reason?: string } | { what: "review"; id: string; text: string } | { what: "refund" | "back"; id: string } | { what: "weigh"; id: string; line: string; milli: number } | { what: "made"; id: string } | BvAsk;
+export type MsAsk = { what: "question"; id: string; text: string } | CwAsk | OdAsk | { what: "order"; id: string; to: MkShopAct; reason?: string; code?: string; minutes?: number } | { what: "time"; id: string; minutes: number } | { what: "problem"; id: string; outcome: string; amount: number } | { what: "return"; id: string; to: string; reason?: string } | { what: "review"; id: string; text: string } | { what: "refund" | "back"; id: string } | { what: "weigh"; id: string; line: string; milli: number } | { what: "made"; id: string } | BvAsk;
 export interface MsLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; dir: "ltr" | "rtl"; money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; clock: (s: number) => string; parse: (text: string) => number | null; decimals: number; online: boolean; now: number; countries: readonly { code: string; name: string }[]; country: string }
 
 const MS_TABS = ["orders", "problems", "returns", "reviews", "figures", "choices", "offers", "brands"] as const;
@@ -48,16 +50,16 @@ export class MarketDesk {
   readonly R = new MrDesk(); readonly B: BrandDesk; readonly O: ChoiceDesk; readonly F: OfferDesk;
   constructor(readonly d: MsDesk) { this.B = new BrandDesk(d.brands); this.O = new ChoiceDesk(d.choices.items, d.choices.currency); this.F = new OfferDesk(d.offers); }
   /** What waits on the shop: the number beside Online orders. */
-  static waiting(d: MsDesk, now: number): number { return d.orders.filter((o) => o.step === "placed" || mkOrderLate(o.step, o.readyBy, now)).length + d.problems.filter((p) => p.step === "open").length + d.returns.filter((r) => r.step === "asked").length + d.brands.questions.filter((q) => q.step === "asked").length; }
+  static waiting(d: MsDesk, now: number): number { return d.orders.filter((o) => o.step === "placed" || mkOrderLate(o.step, o.readyBy, now)).length + d.problems.filter((p) => p.step === "open").length + d.returns.filter((r) => r.step === "asked").length + d.questions.filter((q) => q.answer === null).length + d.brands.questions.filter((q) => q.step === "asked").length; }
   private clear(): void { this.asking = this.reason = this.code = this.outcome = this.amount = ""; this.tried = this.newTime = false; this.minutes = 0; this.R.clear(); }
   show(tab: MsTab, open = ""): void { this.tab = tab; this.open = open; this.told = null; this.clear(); }
 
   html(o: MsLook): string {
-    const { t, esc } = o, n: Partial<Record<MsTab, number>> = { orders: this.d.orders.filter((x) => x.step === "placed" || mkOrderLate(x.step, x.readyBy, o.now)).length, problems: this.d.problems.filter((p) => p.step === "open").length, returns: this.d.returns.filter((r) => r.step === "asked").length, brands: this.B.waiting };
+    const { t, esc } = o, n: Partial<Record<MsTab, number>> = { orders: this.d.orders.filter((x) => x.step === "placed" || mkOrderLate(x.step, x.readyBy, o.now)).length, problems: this.d.problems.filter((p) => p.step === "open").length, returns: this.d.returns.filter((r) => r.step === "asked").length, reviews: this.d.questions.filter((q) => q.answer === null).length, brands: this.B.waiting };
     const tabs = `<div class="ms-tabs" role="group" aria-label="${esc(t("mkd_orders"))}" data-order="fixed" data-why="most_used" data-item="desk_tabs">${MS_TABS.map((x) => `<button type="button" class="pk-chip" data-item="desk_${x}" data-act="ms:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(MS_TAB[x]))}${n[x] ? `<span class="ms-n">${esc(o.num(n[x]!))}</span>` : ""}</button>`).join("")}</div>`;
     const said = this.told && !this.told.field ? noticeHtml(t, { level: this.told.level, text: this.told.text, ...(this.told.how ? { how: this.told.how } : {}) } as Parameters<typeof noticeHtml>[1]) : "";
     const off = o.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
-    const body = this.tab === "orders" ? (this.d.orders.some((x) => x.id === this.open) ? this.order(o) : this.orders(o)) : this.tab === "problems" ? this.problems(o) : this.tab === "returns" ? this.returns(o) : this.tab === "reviews" ? this.reviews(o) : this.tab === "brands" ? this.B.html(o) : this.tab === "choices" ? this.O.html(o) : this.tab === "offers" ? this.F.html(o) : this.figures(o);
+    const body = this.tab === "orders" ? (this.d.orders.some((x) => x.id === this.open) ? this.order(o) : this.orders(o)) : this.tab === "problems" ? this.problems(o) : this.tab === "returns" ? this.returns(o) : this.tab === "reviews" ? this.questions(o) + this.reviews(o) : this.tab === "brands" ? this.B.html(o) : this.tab === "choices" ? this.O.html(o) : this.tab === "offers" ? this.F.html(o) : this.figures(o);
     const inside = (this.tab === "choices" && this.O.open) || (this.tab === "offers" && this.F.open);          // one item or one offer fills the screen; its Back leads to the list
     return `<div class="ms" data-item="market_orders">${inside ? "" : tabs}${said}${off}<div class="ms-body">${body}</div></div>`;
   }
@@ -115,6 +117,14 @@ export class MarketDesk {
       const does = r.step === "asked" ? (this.asking === r.id ? this.why(o, MARKET.returns.refuse_reasons, `ret:${r.id}:refused`, "mkd_ret_refuse") : `<div class="ms-acts">${this.btn(o, `ret:${r.id}:accepted`, "mkd_ret_accept", true)}${this.btn(o, `retask:${r.id}`, "mkd_ret_refuse")}</div>`) : r.step === "accepted" ? `<div class="ms-acts">${this.btn(o, `ret:${r.id}:back`, "mkd_ret_back", true)}</div><p>${esc(t("mkd_ret_note"))}</p>` : "";
       return `<section class="card"><h2>${esc(r.item)}</h2><p><span dir="ltr">${esc(r.order)}</span> · ${esc(t(MS_RET[r.step] ?? "mk_ret_asked"))}</p>${r.to ? `<p><strong>${esc(t("mko_for", { what: r.to }))}</strong></p>` : ""}<p>${esc(t(r.shopPays ? "mk_r_shop" : "mkd_ret_buyer_pays"))}</p>${does}</section>${r.step === "back" ? this.owed(o, r.order) : ""}`;
     }).join("");
+  }
+  /** Public questions on the shop's items, those without its answer first. */
+  private questions(o: MsLook): string {
+    const { t, esc } = o, rows = [...this.d.questions].sort((a, b) => Number(a.answer !== null) - Number(b.answer !== null)); if (!rows.length) return "";
+    return `<h2 class="ms-h">${esc(t("mko_q_title"))}</h2>${rows.map((q) => {
+      const mine = this.open === q.id, text = this.answers[q.id] ?? "", no = this.tried ? mtWordsProblem(text, "answer") : null;
+      const form = `<label class="ms-field" for="msAnswer"><span>${esc(t("mkd_answer"))}</span><textarea class="text" id="msAnswer" data-must rows="3" dir="auto" maxlength="${MARKET.talk.answer.longest}" data-in="ms:text" data-draft="market:question:${esc(q.id)}" placeholder="${esc(t("hint_answer"))}">${esc(text)}</textarea></label>${no ? noticeHtml(t, { level: "error", text: t(no === "contact_details" ? "mk_no_contact" : "mk_need"), field: "msAnswer", how: t(no === "contact_details" ? "mk_no_contact_how" : "mko_q_short") }) : ""}<div class="ms-acts">${this.btn(o, `tell:${q.id}`, "mk_publish", true)}</div>`;
+      return `<section class="card"><h2>${esc(q.item)}</h2><blockquote class="ms-said" dir="auto">${esc(q.text)}</blockquote>${q.others ? `<p class="sub">${esc(t("mkd_q_others", { n: o.num(q.others) }))}</p>` : ""}${q.answer !== null ? `<p>${esc(t("mk_v_answer", { text: q.answer }))}</p>` : mine ? `<div data-form>${form}</div>` : `<div class="ms-acts">${this.btn(o, `take:${q.id}`, "mkd_answer_it", true)}</div>`}</section>`; }).join("")}<h2 class="ms-h">${esc(t("mk_reviews"))}</h2>`;
   }
   private reviews(o: MsLook): string {
     const { t, esc } = o; if (!this.d.reviews.length) return this.empty(o, "mkd_none_reviews");
@@ -179,6 +189,7 @@ export class MarketDesk {
       }
       case "ret": this.tried = true; if (more === "refused" && !this.reason) return null; { const a: MsAsk = { what: "return", id, to: more, ...(more === "refused" ? { reason: this.reason } : {}) }; if (o.online) this.clear(); return send(a); }
       case "say": { const text = (this.answers[id] ?? "").trim(); this.tried = true; if (!text || mkReviewProblem(1, text)) return null; if (o.online) { this.clear(); this.open = ""; delete this.answers[id]; } return send({ what: "review", id, text }); }
+      case "tell": { const text = (this.answers[id] ?? "").trim(); this.tried = true; if (mtWordsProblem(text, "answer")) return null; if (o.online) { this.clear(); this.open = ""; delete this.answers[id]; } return send({ what: "question", id, text }); }
       case "id": this.R.sawId = !this.R.sawId; return null;
       case "made": return send({ what: "made", id: this.open });
       case "weigh": { const n = this.R.weight(id); return n === null ? null : send({ what: "weigh", id: this.open, line: id, milli: n }); }

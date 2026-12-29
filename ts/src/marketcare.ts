@@ -17,7 +17,7 @@ export interface McLine { id: string; name: string; category: string; price: num
 /** A picture in a review: a small copy to show, and where it stands. Others see it only once the cloud's own scan is clean. */
 export interface McPic { id: string; src: string; state: "queued" | "confirmed" | "held"; print?: string; name?: string }
 /** What people see of a review: who wrote it only when the writer chose to show their name. */
-export interface McSaid { stars: number; text: string; answer: string | null; pics?: McPic[]; by?: ShownName | null }
+export interface McSaid { at?: number; stars: number; text: string; answer: string | null; pics?: McPic[]; by?: ShownName | null }
 export interface McProblem { picked?: string[]; kind: string; step: "open" | "offered" | "with_support" | "settled"; offer: { outcome: string; amount: number } | null; outcome: string }
 /** One order of the person: what was bought, where it stands, and what was said about it since. */
 export interface McOrder {

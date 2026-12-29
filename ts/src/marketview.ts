@@ -18,6 +18,8 @@ import { pictureHtml } from "./placeholder.js";
 import { moCodeAnswer, moCodeOf, moOff, moOnePrice, moStepPrice } from "./marketoffers.js";
 import type { MoLine, MoOffer, MoWhy } from "./marketoffers.js";
 import { mofCodeHtml, mofFound, mofGroups, mofItemHtml, mofPriceHtml, mofSavedHtml, mofSays } from "./marketofferview.js";
+import { mvHere, mvInput, mvOpen, mvPick, mvStart, mvTalkHtml, mvTap, mvToolsHtml, type MvState } from "./markettalkview.js";
+import type { MtQuestion } from "./markettalk.js";
 import { chCard } from "./marketchoice.js";
 import type { ChChart, ChFit, ChUnit } from "./marketchoice.js";
 import { cwhChooseHtml, cwhFitHtml, cwhGuideHtml, cwhPicturesHtml, cwhTitle } from "./marketchoiceview.js";
@@ -37,16 +39,16 @@ export interface MkList { id: string; name: string; items: { id: string; price: 
 export type MkPast = McOrder;
 export interface MkState {
   place: MkPlace; query: string; filters: MkFilters; priceText: string; sort: string; compare: string[]; baskets: Record<string, Record<string, number>>;
-  /** The picture shown large and the unit of the size guide. */ shot: number; unit: ChUnit; /** What is typed as a code, and the code each shop was asked about. */ codeText: string; codes: Record<string, string>;
+  /** The picture shown large and the unit of the size guide. */ shot: number; unit: ChUnit; /** What is typed as a code, and the code each shop was asked about. */ codeText: string; codes: Record<string, string>; /** Reading reviews and asking about an item. */ talk: MvState;
   lists: MkList[]; newList: string; alerts: (MkAlert & { item: string })[]; past: MkPast[]; care: McForm; help: MhState; look: MlRead | null; lookBad: boolean; regulars: McRegular[]; often: string; mostPct: number; reported: string[]; /** the saved address the order goes to; "" is the first one */ to: string;
   way: string; choice: string; told: { level: "success" | "info" | "error"; word: string; how?: string; vars?: Record<string, string | number> } | null;
 }
-export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; decimals?: number; tracker?: (order: string) => string; now?: number; said?: Record<string, McSaid[]>; me?: ShownName | null; /** Every shop's offers; one with a code is never shown, only answered. */ deals?: readonly MoOffer[]; /** By item in sizes: its size guide and how buyers said it fits (null under five answers). */ about?: Record<string, { chart: ChChart | null; fit: ChFit | null }>;
+export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; decimals?: number; tracker?: (order: string) => string; now?: number; said?: Record<string, McSaid[]>; me?: ShownName | null; /** Every shop's offers; one with a code is never shown, only answered. */ deals?: readonly MoOffer[]; /** Public questions by item (in sizes: by the item they belong to). */ questions?: Record<string, MtQuestion[]>; /** By item in sizes: its size guide and how buyers said it fits (null under five answers). */ about?: Record<string, { chart: ChChart | null; fit: ChFit | null }>;
   /** The person's saved addresses (LynkID), the one used first on top, with how far each is from a shop as the cloud worked it out (null: no pin). */ mine?: readonly MkMine[];
   /** The age of the person's own passed age check, or nothing: a yes, never a date of birth. */ adult?: number | null }
 export interface MkMine { id: string; label: string; line: string; away: Record<string, number | null> }
 
-export const mkStart = (): MkState => ({ place: { at: "home" }, query: "", filters: {}, priceText: "", sort: "best", compare: [], baskets: {}, lists: [{ id: "first", name: "", items: [], share: "" }], newList: "", alerts: [], past: [], care: mcForm(), help: mhStart(), look: null, lookBad: false, regulars: [], often: "", mostPct: 10, reported: [], to: "", way: "", choice: "", told: null, shot: 0, unit: "cm", codeText: "", codes: {} });
+export const mkStart = (): MkState => ({ place: { at: "home" }, query: "", filters: {}, priceText: "", sort: "best", compare: [], baskets: {}, lists: [{ id: "first", name: "", items: [], share: "" }], newList: "", alerts: [], past: [], care: mcForm(), help: mhStart(), look: null, lookBad: false, regulars: [], often: "", mostPct: 10, reported: [], to: "", way: "", choice: "", told: null, shot: 0, unit: "cm", codeText: "", codes: {}, talk: mvStart() });
 const GROUP_ICON: Record<string, string> = { food_and_drink: "ui-cart", groceries: "ui-cart", goods: "ui-grid", services: "ui-user", digital: "ui-doc" };
 const slug = (id: string): string => id.replace(/_/g, "-");
 /** The address of a place (catalog/addresses.v1.json): LynkMarket at /, /explore/(category), /(shop), and one item under its shop. */
@@ -220,6 +222,8 @@ function againHtml(s: MkState, w: MkWorld, o: MkLook): string {
 const MK_CAN = ["same", "lower", "higher"], MK_THEN: Record<string, string> = { same: "mk_t_same", lower: "mk_t_lower", higher: "mk_t_higher", out_of_stock: "mk_out" };
 /** The messages that go out now, for the host to hand to the message service. */
 export const mkAlertsDue = (s: MkState, w: MkWorld, now: number): (MkAlert & { item: string })[] => s.alerts.filter((a) => { const x = w.listings.find((y) => y.id === a.item); return !!x && mkAlertDue(a, atPrice(x, w), now); });
+/** The item a page is about, in all its sizes. */
+const talkKey = (w: MkWorld, id: string): string => w.listings.find((x) => x.id === id)?.group ?? id;
 /** What buyers said about an item, the person's own review with the rest. A picture shows once it is checked, never after this person reported it. */
 function saidOf(s: MkState, w: MkWorld, id: string): (McSaid & { shown: { id: string; src: string; n: number }[] })[] {
   let n = 0; const x = w.listings.find((y) => y.id === id), ids = x ? mkSizesOf(w, x).map((y) => y.id) : [id];        // an item in sizes is one item to a reader of reviews
@@ -228,8 +232,8 @@ function saidOf(s: MkState, w: MkWorld, id: string): (McSaid & { shown: { id: st
 }
 /** What buyers said, their pictures, and the shop's one answer; who wrote it only when they chose to show their name. */
 function saidHtml(s: MkState, w: MkWorld, id: string, o: MkLook): string {
-  const said = saidOf(s, w, id);
-  return said.length ? `<h2>${o.esc(o.t("mk_reviews"))}</h2><ul class="mk-list" data-order="fixed" data-why="time_size">${said.map((r) => `<li class="mk-card">${r.by ? personNameHtml(r.by, o.t, o.icon("ui-check")) : ""}<p class="mk-lname">${o.esc(o.t("mk_out_of", { stars: o.num(r.stars) }))}</p>${r.text ? `<p>${o.esc(r.text)}</p>` : ""}${r.shown.length ? `<div class="mk-thumbs">${r.shown.map((x) => `<button type="button" class="mk-thumb" aria-label="${o.esc(o.t("mk_v_pic", { n: o.num(x.n) }))}" data-act="mk:picture:${o.esc(id)}~${o.esc(x.id)}">${pictureHtml(x.src, o.t("mk_v_pic", { n: o.num(x.n) }), "1 / 1")}</button>`).join("")}</div>` : ""}${r.answer ? `<p class="mk-sub">${o.esc(o.t("mk_v_answer", { text: r.answer }))}</p>` : ""}</li>`).join("")}</ul><p class="mk-note">${o.esc(o.t("mk_v_rule"))}</p>` : "";
+  const every = saidOf(s, w, id), k = talkKey(w, id), v = mvHere(s.talk, k) ? s.talk : mvStart(), said = mvPick(every, v);
+  return every.length ? `<h2>${o.esc(o.t("mk_reviews"))}</h2>${mvToolsHtml(every.map((r) => ({ stars: r.stars, pictures: r.shown.length })), v, o)}${said.length ? "" : `<p class="mk-sub" role="status">${o.esc(o.t("mko_t_none"))}</p>`}<ul class="mk-list" data-order="fixed" data-why="time_size">${said.map((r) => `<li class="mk-card">${r.by ? personNameHtml(r.by, o.t, o.icon("ui-check")) : ""}<p class="mk-lname">${o.esc(o.t("mk_out_of", { stars: o.num(r.stars) }))}</p>${r.text ? `<p>${o.esc(r.text)}</p>` : ""}${r.shown.length ? `<div class="mk-thumbs">${r.shown.map((x) => `<button type="button" class="mk-thumb" aria-label="${o.esc(o.t("mk_v_pic", { n: o.num(x.n) }))}" data-act="mk:picture:${o.esc(id)}~${o.esc(x.id)}">${pictureHtml(x.src, o.t("mk_v_pic", { n: o.num(x.n) }), "1 / 1")}</button>`).join("")}</div>` : ""}${r.answer ? `<p class="mk-sub">${o.esc(o.t("mk_v_answer", { text: r.answer }))}</p>` : ""}</li>`).join("")}</ul><p class="mk-note">${o.esc(o.t("mk_v_rule"))}</p>` : "";
 }
 /** One picture from a review, large, with what was said beside it; anyone may report it. */
 function pictureHtmlOf(s: MkState, w: MkWorld, o: MkLook, item: string, pic: string): string {
@@ -251,7 +255,7 @@ function itemHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
     ${mhItemHtml(s.help, x, helpWorld(w), o)}
     ${keepHtml(s, x, o)}
     <button type="button" class="mk-seller" data-act="mk:shop:${esc(shop.id)}">${shop.avatarHtml}<span><strong>${esc(shop.name)}</strong><span class="mk-sub">${esc(t("mk_visit"))}</span></span>${o.icon("ui-chevron-right")}</button></article>
-    ${saidHtml(s, w, x.id, o)}${same.length ? `<h2>${esc(t("mk_similar"))}</h2><ul class="mk-list" data-order="fixed" data-why="most_used">${same.map((y) => cardHtml(y, s, w, o)).join("")}</ul>` : ""}`;
+    ${mvTalkHtml(talkKey(w, x.id), w.questions?.[talkKey(w, x.id)] ?? [], s.talk, w.online, o)}${saidHtml(s, w, x.id, o)}${same.length ? `<h2>${esc(t("mk_similar"))}</h2><ul class="mk-list" data-order="fixed" data-why="most_used">${same.map((y) => cardHtml(y, s, w, o)).join("")}</ul>` : ""}`;
 }
 function offersHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const { t, esc } = o, found = mofFound(w.listings, w.deals, nowOf(w));
@@ -305,6 +309,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
   const i = act.indexOf(":"), what = i < 0 ? act : act.slice(0, i), v = i < 0 ? "" : act.slice(i + 1), item = w.listings.find((x) => x.id === v);
   s.told = null; if (what !== "compare") { s.look = null; s.lookBad = false; }                    // a picture is forgotten as soon as the person goes on
   const add = (n: number): void => { if (!item) return; const b = (s.baskets[item.shop] ??= {}); b[item.id] = Math.min(999, Math.max(0, (b[item.id] ?? 0) + n)); if (!b[item.id]) delete b[item.id]; };
+  if (what.startsWith("v_") && s.place.at === "item") { mvTap(s.talk, what, v, talkKey(w, s.place.id), w.online, nowOf(w), () => `q${Object.values(s.talk.asked).flat().length + 1}-${nowOf(w)}`); return null; }
   if (mcTap(s.care, what, v) || mhTap(s.help, act, s.baskets, helpWorld(w), s.past)) return null;
   switch (what) {
     case "ask": s.place = { at: "ask" }; break;
@@ -325,7 +330,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
     case "gotback": case "code": case "cancel": return what;
     case "home": s.place = { at: "home" }; s.query = ""; s.filters = {}; s.priceText = ""; s.sort = "best"; break;
     case "category": s.place = { at: "category", id: v }; s.query = ""; break;
-    case "item": if (item) { s.place = { at: "item", id: v }; s.shot = 0; } break;
+    case "item": if (item) { s.place = { at: "item", id: v }; s.shot = 0; s.talk = mvOpen(s.talk, talkKey(w, v)); } break;
     case "shot": s.shot = Number(v) || 0; break;
     case "unit": s.unit = v === "in" ? "in" : "cm"; break;
     case "picture": { const [id = "", pic = ""] = v.split("~"); s.place = { at: "picture", item: id, pic }; break; }
@@ -390,6 +395,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
 /** What typing or choosing does; true when the page should be drawn again (never while a person types). */
 export function mkInput(s: MkState, field: string, value: string, parse: (text: string) => number | null): boolean {
   if (mhTyped(s.help, field, value)) return false;
+  if (field.startsWith("v_") && s.place.at === "item") { const r = mvInput(s.talk, field, value); if (r !== null) return r; }
   if (field === "caretext") { s.care.text = value; return false; }
   if (field === "newlist") { s.newList = value; return false; }
   if (field === "code") { s.codeText = value; return false; }

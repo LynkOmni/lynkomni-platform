@@ -18,7 +18,7 @@ const ddLook = (o: DdLook): MsLook => ({ ...o, parse: (x) => parseAmount(x, o.de
 const DD_CODE = "123456";                                       // the sample code the page names as a sample
 
 /** The words of the sample shirt, in the reader's language. */
-export interface DdWords { shirt: string; blue: string; white: string }
+export interface DdWords { shirt: string; blue: string; white: string; ask: string }
 /** Sample orders, problems, returns, reviews and figures made from the shop's own sample goods, now. */
 export function ddSample(goods: readonly DdGoods[], currency: string, now: number, said: string, w: DdWords): MsDesk {
   const g = (i: number): DdGoods => goods[i % goods.length]!, min = 60, hour = 3600, day = 86400, answer = MARKET.orders.answer_minutes * min, ask = MARKET.problems.answer_hours * hour;
@@ -36,7 +36,7 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
   const items: OdItem[] = goods.slice(0, 8).map((x, i) => ({ id: `g${i}`, name: x.name, category: "pantry", price: x.price, listed: now - 90 * day, prices: [], ...(i === 4 ? { steps: [{ from: 10, price: x.price - Math.ceil(x.price / 10) }] } : {}) })), run = (of: Partial<OdOffer> & Pick<OdOffer, "id" | "kind">): OdOffer => ({ from: now - 4 * day, to: now + 3 * day, state: "on", orders: 0, given: 0, ...of });
   const sold = orders.map((x) => x.lines.map((l): MoLine => [items.find((y) => y.name === l.name) ?? { id: l.name, category: "pantry", price: l.price }, l.qty * 1000]));
   const offers: OdOffer[] = [run({ id: "f1", kind: "percent", bp: 2000, skus: ["g0"], orders: 6, given: 6 * Math.round(g(0).price / 5) }), run({ id: "f2", kind: "spend", least: g(5).price * 5, off: g(5).price, code: "WELCOME", once: true, orders: 2, given: 2 * g(5).price }), run({ id: "f3", kind: "n_pay", n: 3, pay: 2, skus: ["g3"], from: now - 20 * day, to: now - 6 * day, state: "over", orders: 9, given: 9 * g(3).price })];
-  return { orders, offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
+  return { orders, questions: [{ id: "q1", item: w.shirt, text: w.ask, answer: null, others: 1 }, { id: "q2", item: g(0).name, text: w.ask, answer: said, others: 0 }], offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
     problems: [{ id: "p1", order: "LOORD-8126-4470-9931", kind: "damaged", want: "refund", text: said, items: [g(5).name], most: g(5).price, currency, step: "open", answerBy: now - 3 * hour + ask }, { id: "p2", order: "LOORD-2749-6085-1138", kind: "missing_items", want: "replace", text: "", items: [g(6).name], most: 2 * g(6).price, currency, step: "offered", answerBy: null }],
     returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: `${w.shirt} (M, ${w.blue})`, to: `${w.shirt} (L, ${w.blue})`, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],
     reviews: [{ id: "v1", item: g(0).name, stars: 5, text: "", answer: null, pictures: 1 }, { id: "v2", item: g(5).name, stars: 2, text: said, answer: null, pictures: 0 }],
@@ -64,6 +64,7 @@ export class DeskDemo {
     if (a.what === "brand_withdraw") { b.reports.find((r) => r.id === a.id)!.step = "withdrawn"; return; }
     if (a.what === "brand_add") { b.brands.push({ id: `br${++this.n}`, name: a.record.name.trim(), kind: a.record.kind, until: a.record.day, state: "waiting" }); B.told = { level: "success", text: o.t("mkb_checking") }; return; }
     if (a.what === "brand_report") { b.reports.unshift({ id: `rp${++this.n}`, name: a.address.split("/").pop()!.replace(/-LOLST-.*/i, "").replace(/-/g, " "), reason: a.reason, step: "asked" }); B.told = { level: "success", text: o.t("mkb_after", { n: o.num(72) }) }; return; }
+    if (a.what === "question") { d.questions.find((q) => q.id === a.id)!.answer = a.text; return; }
     if (a.what === "offer") { const L = d.offers.offers, ok = !a.offer.code || !L.some((x) => x.code === a.offer.code && x.state !== "over"); if (ok) L.unshift({ ...a.offer, id: `f${++this.n + 3}`, state: "on", orders: 0, given: 0 }); this.desk.F.done(o, ok); return; }
     if (a.what === "offer_end") { const x = d.offers.offers.find((y) => y.id === a.id); if (x) { x.state = "over"; x.to = o.now; } return; }
     if (a.what === "steps") { d.offers.items = d.offers.items.map((x) => (x.id === a.id ? { ...x, steps: a.steps } : x)); this.desk.F.done(o, true); return; }
