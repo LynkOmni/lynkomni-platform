@@ -59,5 +59,9 @@
  "hms_wish_off": "Stopped. You will not hear any more.",
  "hms_wish_many": "You can keep {n} of these. Stop one first.",
  "hms_wishes": "What I am looking for",
- "hms_new": "A home like yours is free"
+ "hms_new": "A home like yours is free",
+ "hms_note": "Anything the business should know",
+ "hms_note_eg": "I play the piano, only by day.",
+ "hms_note_rule": "Please write nothing about your health, family, faith or origin. Nobody may ask you for that.",
+ "hms_contact": "They answer you here. Your phone number and email address are not given."
 }

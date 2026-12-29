@@ -25,6 +25,7 @@ import { LiveSpace } from "../../../ts/src/propertyspace.js";
 import { LiveAhead } from "../../../ts/src/propertyahead.js";
 import { LiveNamePass, npOwnHtml } from "../../../ts/src/namepass.js";
 import { LiveDoors } from "../../../ts/src/propertydoors.js";
+import { chatToEnd } from "../../../ts/src/chatview.js";
 import { LiveTenant } from "../../../ts/src/tenantlive.js";
 import { TP_FIELDS, TP_WHY, TenantPage } from "../../../ts/src/tenantpage.js";
 
@@ -61,6 +62,7 @@ function seed(k = ""): void {
   if (k === "change") { H.addPage("leo", mine, { from: letMonths(first, 2), rent: 880 * unit, words: t("prp_c_eg") }); H.agreePage(mine, 0, "mia"); }
   if (k === "look") { NAMES.give("lease", mine, "Nadia"); CARE.look("cal", { unit: a1, kind: "move_in", items: [{ room: t("of_dept_kitchen"), item: t("prp_door_window"), found: "good", note: "", photos: [] }, { room: t("of_dept_kitchen"), item: t("prp_plumbing"), found: "worn", note: t("prp_tap_drips"), photos: [] }] }); }
   if (k === "owner") AHEAD.offer("Vera", { place, amount: 98_000 * unit, words: "", ends: letMonths(end, 1) });
+  if (k === "write") { PAGE_T.C.write("Nadia", mine, null, t("prp_ht_eg"), t, true); PAGE_T.C.tick(true); PAGE_T.C.answer("mia", PAGE_T.C.threads[0]!.id, t("prp_ht_eg_2"), t, true); PAGE_T.C.tick(true); PAGE_T.act("write:"); }
   if (k === "choice") { SPACE.addChoice("mia", { lease: mine, kind: "renew", unit: null, tell_from: end, tell_to: letAdd(end, 30), words: t("prp_o_eg") }); }
   if (k === "guest" || k === "lockaway") { DOORS.guest("Nadia", DOORS.doors[1]!.id, "omar.k", end, letAdd(end, 2)); DOORS.open("omar.k", DOORS.doors[1]!.id); DOORS.open("mia", DOORS.doors[1]!.id); }
   if (k === "rise") { const r = H.prepareRise("leo", mine, { from: letMonths(first, 3), kind: "percent", bp: 300 }); if (r.id) H.approveRise(mine, r.id, "mia"); }
@@ -173,10 +175,10 @@ const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document
 function draw(): void {
   const el = $("#screen"); if (!el) return; const keep = el.querySelector(".rbody")?.scrollTop ?? 0, has = tabs(); if (!has.some(([v]) => v === S.view)) S.view = has[0]![0];
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  const tab = has.find(([v]) => v === S.view)!, body = S.view === "rent" ? rent() : S.view === "repairs" ? repairs() : S.view === "building" ? PAGE_T.building() : S.view === "own" ? own() : home();
+  const tab = has.find(([v]) => v === S.view)!, body = PAGE_T.talking ? PAGE_T.chat(icon) : S.view === "rent" ? rent() : S.view === "repairs" ? repairs() : S.view === "building" ? PAGE_T.building() : S.view === "own" ? own() : home();
   el.innerHTML = `<header class="rtop"><strong>${esc(t("hom_title"))}</strong><span class="net${S.online ? "" : " off"}">${esc(t(S.online ? "online" : "offline"))}</span></header><div class="rbody" data-wait-area data-shape="list"><h2>${esc(t(tab[1]))}</h2>${danger()}${says()}${body}<p class="note">${esc(t("hom_sample"))}</p></div>
     ${has.length < 2 ? "" : `<nav class="mtabs" style="grid-template-columns:repeat(${has.length},1fr)" aria-label="${esc(t("hom_title"))}" data-order="fixed" data-why="most_used">${has.map(([v, k, i]) => `<button data-act="view:${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(i)}<span>${esc(t(k))}</span></button>`).join("")}</nav>`}`;
-  const b = el.querySelector<HTMLElement>(".rbody"); if (b) b.scrollTop = keep;
+  const b = el.querySelector<HTMLElement>(".rbody"); if (b) b.scrollTop = keep; if (PAGE_T.talking) chatToEnd(el);
   const ad = document.getElementById("address"); if (ad) ad.textContent = `https://account.lynkomni.com${PATH[S.view]}`;
   wireNotices(el); pageWaiting(WAIT, S, el, t, draw); TRAIL?.seen();
 }
@@ -184,7 +186,7 @@ const PH_WHY: Record<string, string> = { notice_days: "prp_agreement_asks_more_d
 function act(a: string): void {
   const [k = "", v = "", w = ""] = a.split(":"), l = lease(); NOTE = null;
   if (k === "tp") { const rest = a.slice(3); if (v === "all" && l) { if (S.online) { const r = TEN.pay(S.me, l.id, Number(w)); if (!r.ok) said(r); S.ticks = 0; } } else { PAGE_T.act(rest); S.ticks = 0; } draw(); return; }
-  if (k === "view") { S.view = v as View; SURE = false; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }
+  if (k === "view") { PAGE_T.leave(); S.view = v as View; SURE = false; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }
   else if (k === "sign" && S.online && l) said(H.sign(v, S.me, H.hash(l)));
   else if (k === "say" && l) said(H.says(l.id, Number(v), S.me, w === "1"));
   else if (k === "leave" && l) { const d = F["last"] ?? "", ok = /^\d{4}-\d\d-\d\d$/.test(d) && d >= letAdd(H.today(), l.notice_days); if (ok) SURE = true; else said({ ok: false, why: /^\d{4}-\d\d-\d\d$/.test(d) ? "notice_days" : "typed" }); }
@@ -205,20 +207,20 @@ function act(a: string): void {
   if (NOTE && ["door", "guest", "gback", "page", "choose"].includes(k)) { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }      // the answer stands at the top of the page
   draw();
 }
-const STATES = ["home", "sign", "rise", "change", "choice", "look", "guest", "lockaway", "deposit", "rent", "paid", "repairs", "fixed", "danger", "owner", "both", "share", "auto", "building", "none"];
+const STATES = ["home", "sign", "rise", "change", "choice", "look", "guest", "lockaway", "deposit", "rent", "paid", "repairs", "fixed", "danger", "owner", "both", "share", "auto", "building", "write", "none"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
-  stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = k === "building" ? "building" : k === "rent" || k === "paid" || k === "share" || k === "auto" ? "rent" : k === "repairs" || k === "fixed" || k === "danger" ? "repairs" : k === "owner" || k === "both" ? "own" : "home"; draw(); });
+  stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = k === "building" || k === "write" ? "building" : k === "rent" || k === "paid" || k === "share" || k === "auto" ? "rent" : k === "repairs" || k === "fixed" || k === "danger" ? "repairs" : k === "owner" || k === "both" ? "own" : "home"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (!DEV.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { DEV.key(e); });
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (["last", "still", "what", "guest", "gfrom", "gto", ...TP_FIELDS].includes(i.id) || /^tpart\d$/.test(i.id)) F[i.id] = plain(i.value).slice(0, 120); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (["last", "still", "what", "guest", "gfrom", "gto", ...TP_FIELDS].includes(i.id) || /^tpart\d$/.test(i.id)) F[i.id] = plain(i.value).slice(0, 120); else if (i.id === "chIn") PAGE_T.write(i.value); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.id === "kind") F["kind"] = i.value; if (i.id === "tphoto") { const x = e.target as HTMLInputElement; if (x.files?.length) PAGE_T.files(x.files); x.value = ""; } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(c, S, DATA)) panel(); if (c.dataset["ctl"] === "lang" || c.dataset["ctl"] === "country") seed(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   // the sandbox provider answers a waiting payment after a moment, only while the phone is online
-  window.setInterval(() => { S.ticks += 1; const p = H.pays.find((x) => x.state === "sent"); if (p && S.online && S.ticks > 4) { H.answer(p.id, true); draw(); } const o = lease() && TEN.order(S.me, lease()!.id); if (o?.state === "asked" && S.online && S.ticks > 4) { TEN.standingAnswer(o.person, o.lease, true); TEN.runStanding(); draw(); } }, 700);
+  window.setInterval(() => { S.ticks += 1; if (S.ticks % 3 === 0 && PAGE_T.tick()) draw(); const p = H.pays.find((x) => x.state === "sent"); if (p && S.online && S.ticks > 4) { H.answer(p.id, true); draw(); } const o = lease() && TEN.order(S.me, lease()!.id); if (o?.state === "asked" && S.online && S.ticks > 4) { TEN.standingAnswer(o.person, o.lease, true); TEN.runStanding(); draw(); } }, 700);
   REFIT = fitRig($("#rig"), 400); turnNow();
   TRAIL = deviceTrail(HISTORY_RULES, { where: () => ({ id: S.view, path: PATH[S.view] }), state: S, keys: ["view", "me"], draw: () => { NOTE = null; draw(); }, scroll: () => document.querySelector<HTMLElement>("#screen .rbody"), device: "phone" });
 }

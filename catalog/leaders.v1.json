@@ -6352,6 +6352,13 @@
      "lynkomni": "One message for each home, for ninety days, seen only by the person; it never gives anybody a place before others",
      "built": true,
      "where": "ts/src/homeads.ts (ts/test/homeads.test.ts), ts/src/homelook.ts and web/emulators/property-homes/app.ts"
+    },
+    {
+     "id": "home_talk",
+     "leader": "Two-way messages between residents and the office",
+     "lynkomni": "In the shared chat part, about the home or one repair; people who share a home never read each other's; a card number is hidden before anything is kept",
+     "built": true,
+     "where": "ts/src/hometalk.ts (ts/test/hometalk.test.ts)"
     }
    ],
    "tasks_target": 20,

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "2705cd523be398c0457c38a4bbc0ccd2c6175a65bfb2b32ad0fd2f51d8544f25",
+ "source_sha256": "edc04a40e2e06ad4a36ce3a1ac4796b8a252cb43f7fd8863a01950ea7f1e45d1",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14591,6 +14591,13 @@
   "prp_look_title": "Pictures and what it has",
   "prp_pic_eg": "Living room with two windows",
   "prp_pic_first": "Show it first",
-  "prp_pic_words": "What the picture shows"
+  "prp_pic_words": "What the picture shows",
+  "prp_ht_eg": "Hello, may I paint one wall?",
+  "prp_ht_eg_2": "Yes, in a light colour. Tell us when you begin.",
+  "prp_ht_home": "About the home",
+  "prp_ht_none": "Nobody has written.",
+  "prp_ht_title": "Messages from tenants",
+  "prp_ht_write": "Write to the office",
+  "prp_when_in": "The day you would like to move in"
  }
 }

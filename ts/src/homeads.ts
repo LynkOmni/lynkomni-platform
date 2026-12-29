@@ -2,7 +2,7 @@
  *  LynkProperty's ads. A picture is put here only after every picture check; what is not said is shown as not said. */
 import { PROPERTY } from "./property.generated.js";
 import type { LiveHomes, PhHome } from "./propertyhomes.js";
-import { letAdd } from "./propertylive.js";
+import { letAdd, letDayOk } from "./propertylive.js";
 import type { LetRes, LiveProperty } from "./propertylive.js";
 
 const HA_RULES = PROPERTY.links.look, hlNo = (why: string): LetRes => ({ ok: false, why });
@@ -24,6 +24,11 @@ export class LiveHomeAds {
   /** The first picture is the one in the list. */
   firstPicture(by: string, unit: string, at: number): LetRes { const l = this.pictures[unit]; if (!this.h.can(by, HA_RULES.set)) return hlNo("not_allowed"); if (!l?.[at]) return hlNo("nothing_waiting"); l.unshift(...l.splice(at, 1)); return { ok: true }; }
   dropPicture(by: string, unit: string, at: number): LetRes { const l = this.pictures[unit]; if (!this.h.can(by, HA_RULES.set)) return hlNo("not_allowed"); if (!l?.[at]) return hlNo("nothing_waiting"); l.splice(at, 1); return { ok: true }; }
+
+  /** What a person adds to their application by choice: the day they would like, and their own words. Gone when the application is over. */
+  private extras: Record<string, { from: string; note: string }> = {};
+  addTo(person: string, apply: string, d: { from?: string; note?: string }): LetRes { const a = this.h.applied.find((x) => x.id === apply && x.person === person); if (!a) return hlNo("not_allowed"); if (a.state !== "open") return hlNo("closed"); const from = (d.from ?? "").trim(), note = (d.note ?? "").trim(); if ((from && (!letDayOk(from) || from < this.h.today())) || note.length > HA_RULES.note_most) return hlNo("days"); this.extras[apply] = { from, note }; return { ok: true }; }
+  added(by: string, apply: string): { from: string; note: string } | null { const a = this.h.applied.find((x) => x.id === apply); if (!a || a.state === "refused" || a.state === "withdrawn") { delete this.extras[apply]; return null; } return this.h.can(by, HA_RULES.set) || a.person === by ? this.extras[apply] ?? null : null; }
 
   // ---- for whoever looks ----
   look(p: LiveHomes, ad: string): { facts: HaFacts | null; pictures: readonly HaPicture[] } { const u = p.links.adverts.find((a) => a.id === ad && a.state === "up")?.unit; return u ? { facts: this.facts[u] ?? null, pictures: this.pictures[u] ?? [] } : { facts: null, pictures: [] }; }

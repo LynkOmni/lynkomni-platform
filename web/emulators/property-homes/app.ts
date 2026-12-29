@@ -18,7 +18,7 @@ import { turnDevice } from "../../../ts/src/turn.js";
 import { ckParseAmount } from "../../../ts/src/checkout.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { PROPERTY } from "../../../ts/src/property.generated.js";
-import { LiveProperty, letAdd } from "../../../ts/src/propertylive.js";
+import { LiveProperty, letAdd, letDayOk } from "../../../ts/src/propertylive.js";
 import type { LetRes, LetUnit } from "../../../ts/src/propertylive.js";
 import { LiveAhead } from "../../../ts/src/propertyahead.js";
 import { LivePropertyLinks } from "../../../ts/src/propertylinks.js";
@@ -43,11 +43,11 @@ const HM_HAS: Record<HaHas, string> = { step_free: "prp_h_step_free", lift: "pp_
 const LOOK = PROPERTY.links.look;
 const HM_BAD: Record<PhReport, string> = { not_real: "hms_r_real", wrong_price: "hms_r_price", money_first: "hms_r_money", unfair: "hms_r_unfair" };
 const HM_WHY: Record<string, string> = { sign_in: "hms_sign_in", too_many: "hms_many", same_time: "hms_same", already: "hms_same", not_open: "hms_closed", limit: "hms_wish_many" };
-const F: { rooms: number; has: HaHas[]; open: boolean; pic: number; map: boolean; only: string[]; kind: string; most: string; tick: Record<string, boolean>; why: string } = { rooms: 0, has: [], open: false, pic: 0, map: false, only: [], kind: "", most: "", tick: {}, why: "not_real" };
+const F: { rooms: number; has: HaHas[]; open: boolean; pic: number; map: boolean; only: string[]; kind: string; most: string; tick: Record<string, boolean>; day: string; note: string; why: string } = { rooms: 0, has: [], open: false, pic: 0, map: false, only: [], kind: "", most: "", tick: {}, day: "", note: "", why: "not_real" };
 const decimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0;
 let NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, P: LiveHomes, ADS: LiveHomeAds, NEWS: { person: string; ad: string }[] = [], NO = 0;
 function seed(k = ""): void {
-  NOTE = null; NEWS = []; Object.assign(F, { rooms: 0, has: [], open: k === "choices", pic: 0, map: k === "map", only: [], kind: "", most: k === "nofit" ? "1" : "", tick: {}, why: "not_real" }); S.me = ["", "map", "signedout", "nofit", "choices"].includes(k) ? "" : "Zoe";
+  NOTE = null; NEWS = []; Object.assign(F, { rooms: 0, has: [], open: k === "choices", pic: 0, map: k === "map", only: [], kind: "", most: k === "nofit" ? "1" : "", tick: {}, day: "", note: "", why: "not_real" }); S.me = ["", "map", "signedout", "nofit", "choices"].includes(k) ? "" : "Zoe";
   H = new LiveProperty([{ id: "mia", name: "Mia", role: "manager" }, { id: "leo", name: "Leo", role: "letting" }], TODAY); const A = new LiveAhead(H, nowS), L = new LivePropertyLinks(H, A, { now: nowS });
   P = new LiveHomes(H, A, L, () => `LORPT-${++NO}`); S.ad = ""; ADS = new LiveHomeAds(H);
   const cur = C.pack().currency, unit = 10 ** decimals(), day = TODAY(), noon = (Math.floor(nowS() / 86_400) + 1) * 86_400 + 12 * 3600;
@@ -116,10 +116,11 @@ function gallery(h: PhHome): string {
   return `<section class="mcard" aria-label="${esc(t("hms_pictures"))}">${pictureHtml(p.src, p.words, "4 / 3")}<p dir="auto">${esc(p.words)}</p>${l.length > 1 ? `<div class="days hm-pics">${l.map((x, n) => `<button class="secondary" data-act="pic:${n}" aria-pressed="${n === i}" aria-label="${esc(x.words)}">${n + 1}</button>`).join("")}</div>` : ""}</section>`;
 }
 function having(h: PhHome): string { const f = ADS.look(P, h.id).facts; return card("has", t("hms_has"), f ? `${ul([...(f.rooms !== null ? [row(t("sch_rooms"), "", tag(String(f.rooms)))] : []), ...(f.floor !== null ? [row(t("prp_floor"), "", tag(String(f.floor)))] : []), ...f.has.map((x) => row(t(HM_HAS[x]), "", tag(t("acl_yes"))))])}${note("hms_not_said")}` : note("hms_not_said")); }
+function added(h: PhHome): string { const u = P.links.adverts.find((a) => a.id === h.id)?.unit, x = H.applied.filter((y) => y.unit === u && y.person === S.me).at(-1), e = x && ADS.added(S.me, x.id); return e ? `${e.from ? `<p>${esc(t("prp_when_in"))}: ${esc(date(e.from))}</p>` : ""}${e.note ? `<p dir="auto">${esc(e.note)}</p>` : ""}` : ""; }
 function applying(h: PhHome): string {
   const asks = P.asks(h.id), mine = S.me ? P.applied(S.me, h.id) : null; if (!asks && !mine) return note("hms_closed");
-  if (mine) return `<p role="status">${esc(t(mine.state === "taken" ? "hms_yes" : mine.state === "refused" ? "hms_no" : "hms_applied"))}</p>${mine.state === "open" && mine.missing.length ? `<p>${esc(t("prp_missing", { list: mine.missing.map((m) => t(HM_ASK[m]!)).join(", ") }))}</p>` : ""}${mine.state === "open" ? note("hms_person") : ""}`;
-  return `<p>${esc(t("hms_asks"))}</p>${asks!.map((a) => `<label class="tick"><input type="checkbox" data-tick="${a}"${F.tick[a] ? " checked" : ""}><span>${esc(t(HM_ASK[a]!))}</span></label>`).join("")}${note("hms_ticks")}${note("hms_person")}${S.me ? btn("apply", t("hms_send"), "primary", !S.online) : btn("signin", t("sign_in"), "secondary", !S.online)}`;
+  if (mine) return `<p role="status">${esc(t(mine.state === "taken" ? "hms_yes" : mine.state === "refused" ? "hms_no" : "hms_applied"))}</p>${mine.state === "open" && mine.missing.length ? `<p>${esc(t("prp_missing", { list: mine.missing.map((m) => t(HM_ASK[m]!)).join(", ") }))}</p>` : ""}${added(h)}${mine.state === "open" ? note("hms_person") : ""}`;
+  return `<p>${esc(t("hms_asks"))}</p>${asks!.map((a) => `<label class="tick"><input type="checkbox" data-tick="${a}"${F.tick[a] ? " checked" : ""}><span>${esc(t(HM_ASK[a]!))}</span></label>`).join("")}${note("hms_ticks")}<label class="mfield" for="aday"><span>${esc(t("prp_when_in"))}</span><input id="aday" inputmode="numeric" autocomplete="off" value="${esc(F.day)}" placeholder="${esc(t("of_grid_eg", { x: h.from }))}"></label><label class="mfield" for="anote"><span>${esc(t("hms_note"))}</span><textarea id="anote" rows="3" maxlength="${LOOK.note_most}" placeholder="${esc(t("of_grid_eg", { x: t("hms_note_eg") }))}">${esc(F.note)}</textarea></label>${note("hms_note_rule")}${note("hms_contact")}${note("hms_person")}${S.me ? btn("apply", t("hms_send"), "primary", !S.online) : btn("signin", t("sign_in"), "secondary", !S.online)}`;
 }
 function one(): string {
   const h = P.home(S.ad); if (!h) return `<p role="status">${esc(t("hms_gone"))}</p>${btn("view:list", t("hms_all"))}`;
@@ -176,7 +177,7 @@ function act(a: string): void {
   else if (k === "nowish") { if (S.me) said(ADS.endWish(S.me, v), "hms_wish_off"); }
   else if (k === "book") said(P.book(S.me || null, S.ad, v), "hms_booked");
   else if (k === "cancel") said(P.back(S.me, v), "hms_cancelled");
-  else if (k === "apply") said(P.apply(S.me || null, S.ad, Object.keys(F.tick).filter((x) => F.tick[x])), "hms_applied");
+  else if (k === "apply") { const day = F.day.trim(); if (day && (!letDayOk(day) || day < TODAY())) NOTE = { ok: false, text: t("prp_check_what_you_typed") }; else { const r = P.apply(S.me || null, S.ad, Object.keys(F.tick).filter((x) => F.tick[x])); if (r.id && (day || F.note.trim())) ADS.addTo(S.me, r.id, { from: day, note: F.note }); if (r.ok) { F.day = ""; F.note = ""; } said(r, "hms_applied"); } }
   else if (k === "report") said(P.report(S.me || null, S.ad, F.why as PhReport), "hms_reported");
   draw();
 }
@@ -189,7 +190,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; mwCountry(() => (C.pack().sample ? "" : C.pack().code)); seed(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (!DEV.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { DEV.key(e); });
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.id === "most") F.most = plain(i.value).slice(0, 14); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.id === "most") F.most = plain(i.value).slice(0, 14); else if (i.id === "aday") F.day = plain(i.value).slice(0, 10); else if (i.id === "anote") F.note = plain(i.value).slice(0, LOOK.note_most); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement; if (["kind", "most", "rooms"].includes(i.id) || i.dataset["has"]) { F.only = []; MAPS.list.forget(); }
     if (i.id === "rooms") F.rooms = Number(i.value); else if (i.dataset["has"]) { const x = i.dataset["has"] as HaHas; F.has = i.checked ? [...F.has, x] : F.has.filter((y) => y !== x); F.open = true; } else if (i.id === "kind") F.kind = i.value; else if (i.id === "why") F.why = i.value; else if (i.dataset["tick"]) F.tick[i.dataset["tick"]] = i.checked; if (["kind", "most", "rooms"].includes(i.id) || i.dataset["has"]) draw(); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(c, S, DATA)) panel(); if (c.dataset["ctl"] === "lang" || c.dataset["ctl"] === "country") { seed(); if (S.view === "one") S.view = "list"; } if (c.dataset["ctl"] === "turn") turnNow(); draw(); });

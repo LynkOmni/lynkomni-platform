@@ -14584,5 +14584,12 @@
  "prp_h_internet": "Internet",
  "prp_pic_words": "What the picture shows",
  "prp_pic_eg": "Living room with two windows",
- "prp_pic_first": "Show it first"
+ "prp_pic_first": "Show it first",
+ "prp_when_in": "The day you would like to move in",
+ "prp_ht_title": "Messages from tenants",
+ "prp_ht_home": "About the home",
+ "prp_ht_none": "Nobody has written.",
+ "prp_ht_write": "Write to the office",
+ "prp_ht_eg": "Hello, may I paint one wall?",
+ "prp_ht_eg_2": "Yes, in a light colour. Tell us when you begin."
 }

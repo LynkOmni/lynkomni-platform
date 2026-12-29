@@ -529,7 +529,8 @@
    "words_most": 80,
    "wishes_most": 3,
    "wish_days": 90,
-   "rule": "What a home has is ticked by the business and nothing is guessed: what is not ticked is shown as not said, never as no. Every picture has words that say what it shows, for people who cannot see it, and is checked before anybody sees it. Pets and step-free are facts about the home; nobody is asked about their own body, family or beliefs. A person may ask to hear when a home like the one they want is free: it is seen only by them, ends by itself after the days kept here, tells them once for each home, and gives nobody a place before others."
+   "note_most": 400,
+   "rule": "What a home has is ticked by the business and nothing is guessed: what is not ticked is shown as not said, never as no. Every picture has words that say what it shows, for people who cannot see it, and is checked before anybody sees it. Pets and step-free are facts about the home; nobody is asked about their own body, family or beliefs. A person may ask to hear when a home like the one they want is free: it is seen only by them, ends by itself after the days kept here, tells them once for each home, and gives nobody a place before others. A person may add to an application the day they would like and their own words; their phone number and email address are not given, and what they added goes when they do not get the home."
   }
  },
  "asking": {

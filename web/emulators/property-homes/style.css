@@ -57,3 +57,4 @@
 .hm-more summary { min-height: 44px; padding-block: 11px; font-weight: 600; cursor: pointer; } .hm-more > * + * { margin-top: 8px; }
 .hm-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); } .hm-pics button { padding: 8px 4px; }
 .hm-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 0 8px; }
+.mfield textarea { padding: 10px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: inherit; resize: vertical; }

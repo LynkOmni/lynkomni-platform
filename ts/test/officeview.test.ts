@@ -1749,3 +1749,9 @@ test("LynkProperty: what a home to let has and its pictures, each with its words
   P("sample"); assert.ok(page().includes(EN["prp_look_note"]!)); const u = v.prp.f["aunit"]!; put("lkrooms", "2"); put("lkfloor", "x"); P("lksave"); assert.equal(v.prp.note!.ok, false); put("lkfloor", "-1"); put("lk_pets", "true"); P("lksave"); assert.deepEqual(v.prp.look.A.facts[u], { rooms: 2, floor: -1, has: ["pets"] });
   v.prp.look.A.addPicture("mia", u, "data:image/webp;base64,AA==", "Kitchen"); v.prp.look.A.addPicture("mia", u, "data:image/webp;base64,AA==", "Garden"); page(); P("lkfirst:1"); assert.equal(v.prp.look.A.pictures[u]![0]!.words, "Garden"); assert.ok(page().includes("Kitchen")); P("lkdrop:1"); assert.ok(!page().includes("Kitchen"));
 });
+
+test("LynkProperty: a tenant writes to the office and is answered; a card number is asked about first (section 9B)", () => {
+  const v = view(), P = (a: string): boolean => v.act(`of:prp:${a}`), put = (k: string, x: string) => v.input(`of:prp:f:${k}`, x), page = (): string => { const h = v.draw("lynkproperty", "prp_repairs"); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{30}(MISSING:\w+|undefined|NaN)/)?.[0]); return h; };
+  P("sample"); assert.ok(page().includes(EN["prp_ht_eg"]!)); const C = v.prp.tell.C, id = C.threads[0]!.id; assert.equal(C.threads[0]!.office_unread, 1); P(`nht:${id}`); const h = page(); assert.equal(C.threads[0]!.office_unread, 0); assert.ok(h.includes('data-in="of:prp:f:httext"') && !h.includes(":record"), "no voice here");
+  put("httext", "Pay with 4111 1111 1111 1111"); P("nht:send"); assert.equal(C.threads[0]!.msgs.length, 1); P("nht:edit"); put("httext", "Yes, of course"); P("nht:send"); assert.equal(C.threads[0]!.msgs.at(-1)!.text, "Yes, of course"); assert.ok(page().includes("Yes, of course"));
+});

@@ -2,6 +2,9 @@
  *  ts/src/tenantlive.ts: a part of the rent, their own part in a shared home, paying by itself, receipts and papers, the list for moving
  *  in and out, photos and times on a report, notices to the building and its shared spaces. The host gives the page's own parts. */
 import { ckParseAmount } from "./checkout.js";
+import { CHAT } from "./chat.generated.js";
+import type { ChatRegister, ChatState } from "./chat.js";
+import { HomeTalk } from "./hometalk.js";
 import { copyFieldHtml } from "./copyfield.js";
 import { deliverOutput, OUTPUT_KINDS, outputsHtml } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
@@ -38,12 +41,23 @@ export function tpPhoto(file: Blob, done: (src: string | null) => void): void {
 }
 
 export class TenantPage {
-  photos: string[] = []; private went = new Set<string>(); private paper = ""; private big = ""; constructor(private o: TpHost) {}
+  photos: string[] = []; private talk: HomeTalk | null = null; private job_: string | null | undefined = undefined; private draft = ""; private warn: string[] = []; private went = new Set<string>(); private paper = ""; private big = ""; constructor(private o: TpHost) {}
   private t(k: string, v?: Record<string, string | number>): string { return this.o.t(k, v); }
   private e(k: string, v?: Record<string, string | number>): string { return this.o.esc(this.o.t(k, v)); }
   private note(k: string, v?: Record<string, string | number>): string { return `<p class="note">${this.e(k, v)}</p>`; }
   private cash(id: string): number { return ckParseAmount(this.o.f[id] ?? "", this.o.decimals()) ?? NaN; }
-  reset(): void { this.photos = []; this.paper = ""; this.big = ""; }
+  /** The conversation with the office about this home, or about one repair. */
+  get C(): HomeTalk { const o = this.o; return this.talk?.h === o.H() && this.talk.care === o.care() ? this.talk : (this.talk = new HomeTalk(o.H(), o.care(), Date.now, CHAT as unknown as ChatRegister)); }
+  get talking(): boolean { return this.job_ !== undefined; }
+  write(v: string): void { this.draft = v; }
+  tick(): boolean { return this.C.tick(this.o.online()); }
+  leave(): void { this.job_ = undefined; this.draft = ""; this.warn = []; }
+  private pen(job: string): string { const l = this.o.lease(), n = l ? this.C.thread(this.o.me(), l.id, job || null)?.tenant_unread ?? 0 : 0; return this.o.btn(`tp:write:${job}`, `${this.t("prp_ht_write")}${n ? ` (${n})` : ""}`); }
+  chat(icon: (id: string) => string): string {
+    const o = this.o, l = o.lease(), job = this.job_ ?? null; if (!l) return this.note("hom_none"); const x = this.C.thread(o.me(), l.id, job); if (x) this.C.read(x.id, "tenant"); const title = job ? o.care().jobs.find((j) => j.id === job)?.what ?? "" : this.t("prp_ht_home");
+    return `<p><strong dir="auto">${o.esc(title)}</strong></p>${this.C.html({ t: o.t, icon, chip: (s: ChatState) => `<span class="tag">${this.e(`st_${s}`)}</span>`, clock: (ms) => o.clock(ms / 1000) }, x, "tenant", { title, draft: this.draft, warning: this.warn, online: o.online(), act: "tp:ch" })}${o.btn("tp:back", this.t("back"))}`;
+  }
+  reset(): void { this.leave(); this.photos = []; this.paper = ""; this.big = ""; }
 
   // ---- rent ----
   /** Another amount than all of it, for whoever wants to pay a part now. */
@@ -87,10 +101,10 @@ export class TenantPage {
   picker(): string { const n = this.photos.length; return `<p class="note">${this.e("hom_photos_note", { n: TNR.photos.most })}</p>${this.strip(this.photos, true)}${n >= TNR.photos.most ? "" : `<label class="secondary tp-pick" for="tphoto"><span>${this.e("bd_add")}</span><input id="tphoto" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>${this.o.btn("tp:sample", this.t("emk_fi_sample_photo"))}`}`; }
   private strip(list: readonly string[], mine = false, went = true): string { return !list.length ? "" : `<div class="tp-photos">${list.map((x, i) => `<figure><button class="tp-shot" data-act="tp:big:${mine ? "new" : "job"}-${i}" aria-expanded="${this.big === `${mine ? "new" : "job"}-${i}`}">${pictureHtml(x, this.t("prp_photo_n", { n: i + 1 }), "4 / 3")}</button>${mine ? this.o.btn(`tp:drop:${i}`, this.t("ex_remove")) : uploadHtml(this.t("prp_photo_n", { n: i + 1 }), went ? 100 : 0, went ? "accepted" : "queued", this.o.t)}</figure>`).join("")}</div>`; }
   job(j: LcJob): string {
-    const o = this.o, off = o.T().times[j.id], wait = (j.state === "new" || (j.state === "given" && !j.visit?.yes)); if (o.online()) this.went.add(j.id); const shots = this.strip(j.photos, false, this.went.has(j.id)); if (!wait) return shots;
+    const o = this.o, off = o.T().times[j.id], wait = (j.state === "new" || (j.state === "given" && !j.visit?.yes)); if (o.online()) this.went.add(j.id); const shots = this.strip(j.photos, false, this.went.has(j.id)); if (!wait) return shots + (j.state === "closed" ? "" : this.pen(j.id));
     const list = off ? `${o.ul(off.list.map((x) => o.row(`${o.when(x.from)} – ${o.clock(x.to)}`, "")))}${o.btn(`tp:notimes:${j.id}`, this.t("hom_times_back"))}` : "";
     const more = (off?.list.length ?? 0) >= TNR.times.most ? "" : `${o.box("tday", "sc_f_day", o.H().today(), TNR_NUM)}<div class="tp-two">${o.box("tfrom", "acl_f_from", "9:00", TNR_NUM)}${o.box("tto", "acl_f_to", "12:00", TNR_NUM)}</div>${o.btn(`tp:time:${j.id}`, this.t("ex_add_line"))}`;
-    return `${shots}<details class="tp-times"${off || o.f["tday"] ? " open" : ""}><summary>${this.e("hom_times")}</summary>${this.note("hom_times_note")}${list}${more}</details>`;
+    return `${shots}<details class="tp-times"${off || o.f["tday"] ? " open" : ""}><summary>${this.e("hom_times")}</summary>${this.note("hom_times_note")}${list}${more}</details>${this.pen(j.id)}`;
   }
 
   // ---- the building ----
@@ -98,7 +112,7 @@ export class TenantPage {
     const o = this.o, T = o.T(), me = o.me(), l = o.lease(); if (!l) return this.note("hom_none"); const seen = T.noticesFor(me), sp = T.spaces(me, o.g());
     const news = o.card("news", this.t("of_page_dev_notices"), seen.length ? seen.map((x) => `<article class="mask${x.kind === "urgent" ? " tp-now" : ""}"><p><strong dir="auto">${o.esc(x.title)}</strong>${x.kind === "urgent" ? ` ${o.tag(this.t("of_prio_urgent"))}` : ""}</p><p dir="auto">${o.esc(x.text)}</p><p class="note">${o.esc(o.date(x.day))} – ${o.esc(o.date(x.until))}</p>${x.seen ? "" : o.btn(`tp:saw:${x.id}`, this.t("vt_read"))}</article>`).join("") : this.note("hom_nothing"));
     const rooms = !sp.length ? "" : o.card("spaces", this.t("prp_shared_spaces"), `${this.note("hom_space_note")}${sp.map((s) => `<div class="mask"><p><strong dir="auto">${o.esc(s.name)}</strong></p>${this.note("hom_space_most", { n: s.most_hours })}${s.taken.length ? o.ul(s.taken.map((b) => o.row(`${o.when(b.from)} – ${o.clock(b.to)}`, this.t(b.mine ? "hom_space_mine" : "bo_taken"), b.mine ? o.btn(`tp:unbook:${b.mine}`, this.t("of_cancel"), "secondary", !o.online()) : ""))) : ""}${o.f["space"] !== s.id ? o.btn(`tp:pick:${s.id}`, this.t("bo_book"), "secondary", !o.online()) : `${o.box("sday", "sc_f_day", o.H().today(), TNR_NUM)}<div class="tp-two">${o.box("sfrom", "acl_f_from", "9:00", TNR_NUM)}${o.box("sto", "acl_f_to", "12:00", TNR_NUM)}</div>${o.btn(`tp:book:${s.id}`, this.t("bo_book"), "primary", !o.online())}`}</div>`).join("")}`);
-    return news + rooms;
+    return news + o.card("write", this.t("prp_ht_home"), this.pen("")) + rooms;
   }
 
   // ---- acts ----
@@ -106,6 +120,8 @@ export class TenantPage {
   private clear(...k: string[]): void { for (const x of k) delete this.o.f[x]; }
   act(rest: string): void {
     const o = this.o, [k = "", v = ""] = rest.split(":"), T = o.T(), me = o.me(), l = o.lease(), on = o.online();
+    if (k === "write") { this.job_ = v || null; this.draft = ""; this.warn = []; return; } if (k === "back") { this.leave(); return; }
+    if (k === "ch") { if (v === "edit") this.warn = []; else if ((v === "send" || v === "sendmasked") && l && this.job_ !== undefined) { const r = this.C.write(me, l.id, this.job_, this.draft, o.t, on, v === "sendmasked"); this.warn = r.why === "masked" ? r.found ?? [] : []; if (r.ok) this.draft = ""; else if (r.why === "not_allowed") o.said(r); } return; }
     if (k === "big") { this.big = this.big === v ? "" : v; return; } if (k === "drop") { this.photos.splice(Number(v), 1); return; } if (k === "paper") { this.paper = v; return; } if (k === "pick") { o.f["space"] = o.f["space"] === v ? "" : v; return; }
     if (k === "sample") { if (this.photos.length < TNR.photos.most) this.photos.push(tpSample()); return; }
     if (k === "out") { const p = T.papers(me).find((x) => `${x.kind}-${x.id}-${x.at}` === this.paper); if (p && (OUTPUT_KINDS as readonly string[]).includes(v)) deliverOutput(this.doc(p), v as OutputKind); return; }
