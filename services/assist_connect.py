@@ -28,6 +28,8 @@ def _base(role):
 
 
 class ConnectAssist(OfficeAssist):
+    kinds, areas = KINDS, PART_AREA                       # a part of LynkOmni with a door of its own (services/assist_mail.py) adds to its own list, never to this one
+
     def __init__(self, platform, merchant, owner, acting_as, now=time.time, **kw):
         super().__init__(platform, merchant, owner, acting_as, **kw)
         self.now, self.saved = now, {}
@@ -42,7 +44,7 @@ class ConnectAssist(OfficeAssist):
         day = lambda x: time.strftime("%Y-%m-%d", time.gmtime(x))
         out, hidden = {}, []
         for n in names:
-            if not SH.may("base", _base(role), PART_AREA[n], "view"):
+            if not SH.may("base", _base(role), self.areas[n], "view"):
                 hidden.append(n); continue
             if n == "sales":
                 s = [e for e in p.c.store.of(m, "sale.recorded") if (e["ts"] or "") >= since]
@@ -80,12 +82,12 @@ class ConnectAssist(OfficeAssist):
         role = getattr(self, "_role", "staff")
         if action_id == "ask_across":
             kind = args["kind"]
-            if kind not in KINDS: raise ValueError("a question across services is one of " + ", ".join(KINDS))
+            if kind not in self.kinds: raise ValueError("a question across services is one of " + ", ".join(self.kinds))
             limit = self.question_limit()
             if limit is not None and self.used_this_month() >= limit:
                 return {"over_limit": True, "limit": limit, "parts": {}}, None
             since = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(t - (7 if kind == "week" else 1) * DAY))
-            parts, hidden = self._parts(KINDS[kind], since, role)
+            parts, hidden = self._parts(self.kinds[kind], since, role)
             return {"kind": kind, "parts": parts, "hidden": hidden, "label": "from the records"}, None
         if action_id == "assist_plan":
             goal = args["goal"]
@@ -105,7 +107,7 @@ class ConnectAssist(OfficeAssist):
             say = any(v.get("count") for v in parts.values())
             return {"parts": parts, "hidden": hidden, "send": say}, None
         if action_id == "save_question":
-            if args["kind"] not in KINDS or args.get("every") not in ("daily", "weekly"): raise ValueError("a saved question has a kind and daily or weekly")
+            if args["kind"] not in self.kinds or args.get("every") not in ("daily", "weekly"): raise ValueError("a saved question has a kind and daily or weekly")
             qid = f"q{len(self.saved) + 1}"
             self.saved[qid] = {"kind": args["kind"], "every": args["every"], "person": self.by, "last": None}
             self.emit("AssistQuestionSaved", {"person": self.by, "question": args["kind"], "every": args["every"]})

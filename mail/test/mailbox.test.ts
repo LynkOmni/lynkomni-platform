@@ -124,3 +124,17 @@ test("one page for the day: promises, tasks and who waits, said once each mornin
   assert.throws(() => b.promiseSay("none", "kept", T0), { code: "promise_unknown" }); b.promiseSay(l[1]!.id, "kept", T0); assert.equal(b.promises(T0).length, 1); b.setVows(false); assert.equal(b.promises(T0).length, 0); b.deliver(await parcel({ from: bob, subject: "More", text: "I will call you tomorrow." }), how({ now: T0 + 5000 })); assert.equal(b.promises(T0).length, 0);
   const c = box(); c.deliver(await parcel({ from: bob, text: "I will call you tomorrow." }), how({ vows: false })); assert.equal(c.promises(T0).length, 0, "a plan without it keeps none"); c.deliver(await parcel({ from: who("shop@z.example"), subject: "Offer", text: "We will send you offers tomorrow.", more: [["List-Id", "<x.z.example>"]] }), how()); assert.equal(c.promises(T0).length, 0, "nor does a newsletter");
 });
+test("The numbers beside the lists are kept as emails come and go, and are always what a count would say", async () => {
+  const sql = new FileSql(":memory:"), b = new Mailbox(sql, "ama"), label = b.addLabel("Customers"), extra = b.addLabel("Old"), acts = ["read", "unread", "archive", "inbox", "trash", "spam", "not_spam", "star", "unstar", "label", "unlabel", "snooze", "delete", "undo"] as const; let seed = 7, last = ""; const roll = (n: number): number => (seed = seed * 48_271 % 2_147_483_647) % n, a = who("z@y.example", "Zoe");
+  const same = (step: string): void => {
+    const c = b.counts(), t = sql.all<{ c: number; b: number | null }>("SELECT count(*) c, sum(size) b FROM messages")[0]!, l = Object.fromEntries(sql.all<{ place: string; c: number }>("SELECT place, count(*) c FROM lists WHERE unread > 0 GROUP BY place").map((r) => [r.place, r.c])); const { out: _o, ...unread } = c.unread;
+    assert.deepEqual([c.emails, c.bytes], [t.c, t.b ?? 0], step); assert.deepEqual(Object.entries(unread).sort(), Object.entries(l).sort(), step); assert.equal(sql.all("SELECT 1 FROM news WHERE c < 0").length, 0, step);
+  };
+  for (let i = 0; i < 60; i++) b.deliver(await parcel({ from: a, subject: `Talk ${i % 25}`, mid: `t${i}@y`, refs: i >= 25 ? [`t${i - 25}@y`] : [] }), how({ now: T0 + i * 1000 })); same("came");
+  for (let i = 0; i < 600; i++) {
+    const x = acts[roll(acts.length)]!, now = T0 + 100_000 + i * 1000, thread = 1 + roll(25), pick = { threads: [thread, 1 + roll(25)] };
+    try { if (x === "undo") { if (last) b.undo(last, now); last = ""; } else last = b.act(pick, x, { now, ...(x === "snooze" ? { until: now + 60_000 } : {}), ...(x === "label" || x === "unlabel" ? { label } : {}) }).undo; } catch (e) { if (!(e instanceof Error) || !("code" in e)) throw e; }
+    if (i === 300) b.dropLabel(extra, now); if (i % 7 === 0) same(`${i} ${x}`);
+  }
+  b.dropLabel(label, T0 + 1_000_000); same("the label is gone"); assert.ok(b.counts().emails < 60, "some were deleted for good");
+});

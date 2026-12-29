@@ -104,7 +104,10 @@ const SHAPE = [[
   "ALTER TABLE messages ADD COLUMN tab TEXT NOT NULL DEFAULT 'main'", "ALTER TABLE known ADD COLUMN opened INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN liked INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN first INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN tab TEXT NOT NULL DEFAULT ''",
   "UPDATE messages SET tab = 'updates' WHERE mine = 0 AND json_extract(info, '$.machine') IN ('auto', 'bulk', 'list')", "INSERT INTO lists (place, thread, pin, at, unread) SELECT 't:' || (SELECT m.tab FROM messages m WHERE m.thread = l.thread AND m.place = 'inbox' ORDER BY m.n DESC LIMIT 1), thread, pin, at, unread FROM lists l WHERE place = 'inbox'",
   "CREATE TABLE searches (id TEXT PRIMARY KEY, name TEXT NOT NULL, q TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE quick (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX files_name ON files (name)",
- ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP, JOINT_STEP, ["ALTER TABLE trips ADD COLUMN line INTEGER"], ["CREATE TABLE answers (letter TEXT PRIMARY KEY, thread INTEGER NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID", "CREATE INDEX answers_thread ON answers (thread, at)"], ["CREATE TABLE gone (letter TEXT PRIMARY KEY, apart TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL) WITHOUT ROWID", "CREATE INDEX gone_apart ON gone (apart) WHERE apart != ''"]];
+ ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP, JOINT_STEP, ["ALTER TABLE trips ADD COLUMN line INTEGER"], ["CREATE TABLE answers (letter TEXT PRIMARY KEY, thread INTEGER NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID", "CREATE INDEX answers_thread ON answers (thread, at)"], ["CREATE TABLE gone (letter TEXT PRIMARY KEY, apart TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL) WITHOUT ROWID", "CREATE INDEX gone_apart ON gone (apart) WHERE apart != ''"], [
+  // how many emails there are and how large, kept as they come and go: nobody counts five million of them each time the mailbox opens
+  "CREATE TABLE sums (one INTEGER PRIMARY KEY CHECK (one = 1), emails INTEGER NOT NULL, bytes INTEGER NOT NULL)", "INSERT INTO sums (one, emails, bytes) SELECT 1, count(*), coalesce(sum(size), 0) FROM messages", "CREATE INDEX messages_new ON messages (n) WHERE place = 'inbox' AND read = 0 AND mine = 0",
+  "CREATE TABLE news (place TEXT PRIMARY KEY, c INTEGER NOT NULL) WITHOUT ROWID", "INSERT INTO news (place, c) SELECT place, count(*) FROM lists WHERE unread > 0 GROUP BY place"]];
 /** How an inbox is laid out: in tabs, with the people who matter first, or as one plain list. */
 export type Sorted = "tabs" | "first" | "plain";
 export interface Quick { id: string; name: string; /** What it does, one after the other. */ does: QuickDo[] }
@@ -441,7 +444,7 @@ export class Mailbox {
   private insert(n: number, p: Parcel, info: MessageInfo, x: { thread: number; place: Place; mine: number; read: number; star: number; pin: number; gone: number | null; wroteTo: string; at: number; day?: number; tab?: string }): void { this.daily(x.day ?? x.at); this.past.found(p.family);
     const files = p.files.filter((f) => !f.inline || !f.type.startsWith("image/"));
     this.s.run("INSERT INTO messages (n, id, thread, at, date, place, mine, read, star, pin, gone_at, size, files, from_name, from_address, subject, preview, raw, wrote_to, info, tab) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-      n, p.family, x.thread, x.at, p.date, x.place, x.mine, x.read, x.star, x.pin, x.gone, p.size, files.length, p.from.name, p.from.address, p.subject, p.preview, p.raw, JSON.stringify(x.wroteTo ? [x.wroteTo] : []), JSON.stringify(info), x.tab ?? "main");
+      n, p.family, x.thread, x.at, p.date, x.place, x.mine, x.read, x.star, x.pin, x.gone, p.size, files.length, p.from.name, p.from.address, p.subject, p.preview, p.raw, JSON.stringify(x.wroteTo ? [x.wroteTo] : []), JSON.stringify(info), x.tab ?? "main"); this.sum(1, p.size);
     for (const f of p.files.slice(0, 200)) this.s.run("INSERT OR IGNORE INTO files (message, path, name, type, size) VALUES (?, ?, ?, ?, ?)", n, f.path, f.name, f.type, f.size);
     for (const mid of new Set([p.mid, ...p.refs])) this.s.run("INSERT OR IGNORE INTO mids (mid, thread) VALUES (?, ?)", mid, x.thread);
     const who = [...p.to, ...p.cc].slice(0, 300).map((y) => `${y.name} ${y.address}`).join(" ");
@@ -494,19 +497,23 @@ export class Mailbox {
       for (const t of all.slice(1)) {                                 // the email in the middle arrived last and joins the two halves
         this.s.run("UPDATE messages SET thread = ? WHERE thread = ?", keep, t); this.s.run("UPDATE OR IGNORE mids SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM mids WHERE thread = ?", t);
         if (one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", t)?.muted) this.s.run("UPDATE threads SET muted = 1 WHERE n = ?", keep);
-        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.asks.join(keep, t); this.vow.join(keep, t); this.rota.join(keep, t); this.chats.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
+        this.unlist(t, []); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.asks.join(keep, t); this.vow.join(keep, t); this.rota.join(keep, t); this.chats.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
       }
       return keep;
     }
     return one<{ n: number }>(this.s, "INSERT INTO threads (key, at, subject) VALUES (?, ?, ?) RETURNING n", key, p.at, p.subject)!.n;
   }
   private threadOf(n: number): number { return one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE n = ?", n)!.thread; }
+  /** Takes a conversation out of all lists. `next`: where it stands unread right after; how many wait unread in each list is kept beside them. */
+  private unlist(t: number, next: string[]): void {
+    const was = this.s.all<{ place: string }>("SELECT place FROM lists WHERE thread = ? AND unread > 0", t).map((x) => x.place); this.s.run("DELETE FROM lists WHERE thread = ?", t);
+    for (const p of was) if (!next.includes(p)) this.s.run("UPDATE news SET c = c - 1 WHERE place = ?", p); for (const p of next) if (!was.includes(p)) this.s.run("INSERT INTO news (place, c) VALUES (?, 1) ON CONFLICT (place) DO UPDATE SET c = c + 1", p);
+  }
   /** Works out again in which lists these conversations stand. Lists are read from here, so opening one never counts emails. */
   private settle(threads: Iterable<number>): void {
     for (const t of new Set(threads)) {
       const rows = this.s.all<{ n: number; at: number; place: Place; mine: number; read: number; star: number; pin: number; files: number; from_name: string; from_address: string; subject: string; preview: string; tab: string; buys: number | null }>("SELECT n, at, place, mine, read, star, pin, files, from_name, from_address, subject, preview, tab, json_extract(info, '$.buys') buys FROM messages WHERE thread = ? ORDER BY n", t);
-      this.s.run("DELETE FROM lists WHERE thread = ?", t);
-      if (!rows.length) { this.s.run("DELETE FROM threads WHERE n = ?", t); this.s.run("DELETE FROM mids WHERE thread = ?", t); this.s.run("DELETE FROM waits WHERE thread = ?", t); this.talk.gone(t); this.rota.over(t); continue; }
+      if (!rows.length) { this.unlist(t, []); this.s.run("DELETE FROM threads WHERE n = ?", t); this.s.run("DELETE FROM mids WHERE thread = ?", t); this.s.run("DELETE FROM waits WHERE thread = ?", t); this.talk.gone(t); this.rota.over(t); continue; }
       if (this.rota.runs(t)) { const last = rows.filter((r) => !r.mine).pop(); if (!last || last.place !== "inbox" && last.place !== "snoozed" || one(this.s, "SELECT 1 FROM messages WHERE n = ? AND closed = 1", last.n)) this.rota.over(t); }
       const tabs = this.tabs(), fresh = rows.filter((r) => r.place === "inbox"), newest = fresh.filter((r) => !r.mine).pop(), own = rows.some((r) => r.mine && r.place === "archive"), tab = own || !newest || !(tabs as string[]).includes(newest.tab) ? "main" : newest.tab, first = fresh.some((r) => !r.mine && this.matters(r.from_address, r.tab));
       const lists = new Map<string, { pin: number; at: number; unread: number }>(), put = (place: string, r: typeof rows[number]): void => { const l = lists.get(place) ?? { pin: 0, at: 0, unread: 0 }; l.at = Math.max(l.at, r.at); l.pin = Math.max(l.pin, r.pin); if (!r.read) l.unread++; lists.set(place, l); };
@@ -521,7 +528,7 @@ export class Mailbox {
         for (const l of labels.get(r.n) ?? []) put(`l:${l}`, r);
       }
       const waits = one<{ late: number }>(this.s, "SELECT late FROM waits WHERE thread = ?", t); if (waits) put("waits", rows[rows.length - 1]!);
-      for (const [place, l] of lists) this.s.run("INSERT INTO lists (place, thread, pin, at, unread) VALUES (?, ?, ?, ?, ?)", place, t, l.pin, l.at, l.unread);
+      this.unlist(t, [...lists].filter(([, l]) => l.unread > 0).map(([place]) => place)); for (const [place, l] of lists) this.s.run("INSERT INTO lists (place, thread, pin, at, unread) VALUES (?, ?, ?, ?, ?)", place, t, l.pin, l.at, l.unread);
       const shown = rows.filter((r) => r.place !== "trash" && r.place !== "spam"), use = shown.length ? shown : rows, last = use[use.length - 1]!, people: string[] = [];
       for (const r of use) { const w = r.mine ? "" : r.from_name || r.from_address; const i = people.indexOf(w); if (i >= 0) people.splice(i, 1); people.push(w); }   // "" is me, in the reader's language
       this.s.run("UPDATE threads SET at = ?, count = ?, people = ?, subject = ?, preview = ?, files = ? WHERE n = ?", last.at, rows.length, JSON.stringify(people.slice(-4)), use[0]!.subject, last.preview, use.reduce((x, r) => x + r.files, 0), t);
@@ -547,9 +554,10 @@ export class Mailbox {
   message(id: string): MessageRow | null { const r = one(this.s, `SELECT ${COLS} FROM messages m WHERE m.id = ?`, id); return r ? this.row(r) : null; }
   /** How many conversations wait unread in each list, and how many emails there are. */
   counts(): { given: { person: string; c: number }[]; unread: Record<string, number>; emails: number; bytes: number } {
-    const t = one<{ c: number; b: number | null }>(this.s, "SELECT count(*) c, sum(size) b FROM messages")!;
-    return { given: this.s.all<{ person: string; c: number }>("SELECT person, count(*) c FROM given WHERE state = 'open' GROUP BY person").map((r) => ({ ...r })), unread: { ...Object.fromEntries(this.s.all<{ place: string; c: number }>("SELECT place, count(*) c FROM lists WHERE unread > 0 GROUP BY place").map((r) => [r.place, r.c])), out: one<{ c: number }>(this.s, "SELECT count(DISTINCT family) c FROM trips WHERE state IN ('going', 'late')")!.c }, emails: t.c, bytes: t.b ?? 0 };
+    const t = one<{ c: number; b: number }>(this.s, "SELECT emails c, bytes b FROM sums")!;
+    return { given: this.s.all<{ person: string; c: number }>("SELECT person, count(*) c FROM given WHERE state = 'open' GROUP BY person").map((r) => ({ ...r })), unread: { ...Object.fromEntries(this.s.all<{ place: string; c: number }>("SELECT place, c FROM news WHERE c > 0").map((r) => [r.place, r.c])), out: one<{ c: number }>(this.s, "SELECT count(DISTINCT family) c FROM trips WHERE state IN ('going', 'late')")!.c }, emails: t.c, bytes: t.b };
   }
+  private sum(emails: number, bytes: number): void { this.s.run("UPDATE sums SET emails = emails + ?, bytes = bytes + ?", emails, bytes); }
   search(q: string, opt: { now: number; limit?: number; next?: string; /** Also the words in the files. */ inside?: boolean }): { rows: MessageRow[]; next: string; wrong: string[] } {
     const limit = Math.min(Math.max(1, opt.limit ?? 50), 200), c = compile(q, opt.now, this.zone(), (n) => this.labelNamed(n), opt.inside); if (c.empty) return { rows: [], next: "", wrong: c.wrong };
     const rows = this.s.all(`SELECT ${COLS} FROM messages m WHERE ${c.sql} ${opt.next ? "AND m.n < ?" : ""} ORDER BY m.n DESC LIMIT ?`, ...c.values, ...(opt.next ? [Number(opt.next)] : []), limit + 1), cut = rows.slice(0, limit);
@@ -756,9 +764,9 @@ export class Mailbox {
   }
   /** `never`: it must not come back by any way. */
   private forget(n: number, now: number, never = false): void { this.past.now(now); const kept = this.past.lose(n, never);
-    const r = one<{ raw: string; id: string; thread: number }>(this.s, "SELECT raw, id, thread FROM messages WHERE n = ?", n); if (!r) return;
+    const r = one<{ raw: string; id: string; thread: number; size: number }>(this.s, "SELECT raw, id, thread, size FROM messages WHERE n = ?", n); if (!r) return;
     for (const t of ["message_labels", "files"]) this.s.run(`DELETE FROM ${t} WHERE message = ?`, n);
-    this.pays.gone(r.id); this.vow.gone(r.id); this.aids.gone(r.id, r.thread); this.s.run("DELETE FROM messages WHERE n = ?", n);
+    this.pays.gone(r.id); this.vow.gone(r.id); this.aids.gone(r.id, r.thread); this.s.run("DELETE FROM messages WHERE n = ?", n); this.sum(-1, -r.size);
     this.s.run("DELETE FROM kin WHERE family = ?", r.id); this.s.run("DELETE FROM nods WHERE family = ?", r.id); this.s.run("DELETE FROM marks WHERE family = ?", r.id);
     if (!kept && !one(this.s, "SELECT 1 FROM messages WHERE raw = ? LIMIT 1", r.raw)) this.job("drop", `drop:${r.raw}`, { raw: r.raw }, now);
   }
@@ -776,7 +784,7 @@ export class Mailbox {
     for (let p = parent, i = 0; p !== null && i < 100; i++) { need(p !== id, "label_circle"); p = all.find((x) => x.id === p)?.parent ?? null; }
     this.s.run("UPDATE labels SET name = ?, parent = ?, colour = ? WHERE id = ?", to.name?.trim() || l!.name, parent, to.colour ?? l!.colour, id);
   }
-  dropLabel(id: number, now: number): void { this.s.tx(() => { this.past.now(now); const l = this.labels().find((x) => x.id === id); need(l, "label_unknown", String(id)); this.s.run("UPDATE labels SET parent = ? WHERE parent = ?", l!.parent, id); this.s.run("DELETE FROM message_labels WHERE label = ?", id); this.s.run("DELETE FROM lists WHERE place = ?", `l:${id}`); this.s.run("DELETE FROM labels WHERE id = ?", id); }); }
+  dropLabel(id: number, now: number): void { this.s.tx(() => { this.past.now(now); const l = this.labels().find((x) => x.id === id); need(l, "label_unknown", String(id)); this.s.run("UPDATE labels SET parent = ? WHERE parent = ?", l!.parent, id); this.s.run("DELETE FROM message_labels WHERE label = ?", id); this.s.run("DELETE FROM lists WHERE place = ?", `l:${id}`); this.s.run("DELETE FROM news WHERE place = ?", `l:${id}`); this.s.run("DELETE FROM labels WHERE id = ?", id); }); }
   labels(): Label[] { return this.s.all<Row>("SELECT id, name, parent, colour FROM labels ORDER BY id").map((r) => ({ ...r }) as unknown as Label); }
   /** A label by its name, or by its way through the folders: clients/orders. */
   labelNamed(name: string): number | null {
@@ -1217,7 +1225,7 @@ export class Mailbox {
   /** An email that was deleted for good is written down again as it was. Its stored original never left. */
   private remake(x: Lost, to: Was, now: number): number {
     const info = JSON.parse(x.info) as MessageInfo, r = x.row as Record<string, Value>, w = x.words as Record<string, Value>, thread = this.findThread({ mid: info.mid, refs: info.refs, subject: r["subject"] as string, at: r["at"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string } } as Parcel);
-    const all: Record<string, Value> = { ...r, n: x.n, id: x.id, raw: x.raw, info: x.info, thread, place: to.place, read: to.read, star: to.star, pin: to.pin, wake: to.wake, gone_at: to.gone_at }, names = Object.keys(all); this.s.run(`INSERT INTO messages (${names.join(", ")}) VALUES (${marks(names.length)})`, ...names.map((k) => all[k]!)); this.past.found(x.id); this.s.run("DELETE FROM words WHERE rowid = ?", x.n);
+    const all: Record<string, Value> = { ...r, n: x.n, id: x.id, raw: x.raw, info: x.info, thread, place: to.place, read: to.read, star: to.star, pin: to.pin, wake: to.wake, gone_at: to.gone_at }, names = Object.keys(all); this.s.run(`INSERT INTO messages (${names.join(", ")}) VALUES (${marks(names.length)})`, ...names.map((k) => all[k]!)); this.sum(1, Number(r["size"])); this.past.found(x.id); this.s.run("DELETE FROM words WHERE rowid = ?", x.n);
     for (const f of info.files.filter((y) => !y.inline || !y.type.startsWith("image/")).slice(0, 200)) this.s.run("INSERT OR IGNORE INTO files (message, path, name, type, size) VALUES (?, ?, ?, ?, ?)", x.n, f.path, f.name, f.type, f.size); for (const mid of new Set([info.mid, ...info.refs])) this.s.run("INSERT OR IGNORE INTO mids (mid, thread) VALUES (?, ?)", mid, thread);
     this.s.run("INSERT INTO words (rowid, subject, sender, people, body, files) VALUES (?, ?, ?, ?, ?, ?)", x.n, ...["subject", "sender", "people", "body", "files"].map((k) => w[k] ?? "")); this.s.run("DELETE FROM jobs WHERE key = ?", `read:${x.id}`); this.toRead(x.id, now); return thread;
   }
