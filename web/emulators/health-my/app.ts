@@ -152,7 +152,7 @@ function act(a: string): void {
   else if (k === "newcard") void MINE.card().then((r) => { if (r.ok) S.card = r.code; else S.msg = no(r.why); draw(); });
   else if (k === "look") { if (DESK.askAppeal(v, t("mh_cv_look")).ok) S.said = t("mh_cv_again"); }
   else if (k === "ask") for (const x of MINE.looks()) if (x.odd) MINE.why(x);
-  draw(); void round();
+  draw(); if (k !== "view" && k !== "days") void round();   // looking at another page never waits for the cloud
 }
 const no = (why: string): { text: string; how: string } => (why === "offline" ? { text: t("offline"), how: t("fd_go_online") } : why === "wait" ? { text: t("mh_code_bad"), how: t("fd_wait_retry") } : why === "unknown" ? { text: t("mh_code_bad"), how: t("mh_link") } : { text: t("mh_not_taken"), how: t("fd_try_again") });
 function panel(): void {

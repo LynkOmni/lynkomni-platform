@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ayXrlMxyy8548jTPb3snI3QvK1hRP1SFIZYpUPPkZMs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3fr7XLio26XM1WtWNBrvaWOUZBY7fefX/hjrPih36ec='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Health on LynkMobile</title>
 <meta name="description" content="Interactive emulator of My health on a person's own phone: medicines, tests, vaccines, an emergency card, sharing and who looked.">
@@ -12870,7 +12870,8 @@ function act(a) {
             if (x.odd)
                 MINE.why(x);
     draw();
-    void round();
+    if (k !== "view" && k !== "days")
+        void round(); // looking at another page never waits for the cloud
 }
 const no = (why) => (why === "offline" ? { text: t("offline"), how: t("fd_go_online") } : why === "wait" ? { text: t("mh_code_bad"), how: t("fd_wait_retry") } : why === "unknown" ? { text: t("mh_code_bad"), how: t("mh_link") } : { text: t("mh_not_taken"), how: t("fd_try_again") });
 function panel() {
