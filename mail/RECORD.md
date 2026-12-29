@@ -1,0 +1,84 @@
+# EMAIL: the build record
+
+The owner's rule (27 December 2026): improvements the system needs are built in without asking, and written down here. Prices, money, accounts and live mail always wait for his word.
+
+## Improvements built in
+| Date | What | Why |
+|---|---|---|
+| 27 Dec 2026 | One automatic answer for each sender across days too, not only for each email | Without it, a sender who wrote again the next day got a second answer from the next level up |
+| 27 Dec 2026 | A step on the ladder has three kinds: everything, bills only, or only when a person sends it up | The ladder says a customer's question stays with the product, and a service's bill always climbs |
+| 27 Dec 2026 | An email with two different senders written in it goes to spam | It is how a false sender passes the checks |
+| 27 Dec 2026 | Two emails hidden in one are refused by our own mail server | A known trick to send mail in somebody else's name |
+| 27 Dec 2026 | Programs are recognised by what is inside the file, and by double endings such as invoice.pdf.exe | A false name must not be enough |
+| 27 Dec 2026 | An email that says it is from one of our own domains without any proof goes to spam, whatever a person's rule says | Nobody can write to staff as the owner |
+| 27 Dec 2026 | Search in languages without spaces (Chinese, Japanese, Thai, Khmer and others) and with vowel signs (Hindi, Arabic) | The ordinary index finds nothing, or the wrong word |
+| 27 Dec 2026 | An email that arrives late and belongs in the middle joins the two halves of its conversation | Mail often arrives in the wrong order |
+| 27 Dec 2026 | Our own name on an email counts only with a proof for our own domain | A stranger who proved his own domain could write our name on top and pass |
+| 27 Dec 2026 | A failed email brings its conversation back to the inbox, unread, with the other server's reason for each person | A returned message in English that nobody reads is how failed emails get lost |
+| 27 Dec 2026 | Two devices writing the same draft never overwrite each other: the older one becomes a draft of its own | What a person typed must not vanish |
+| 27 Dec 2026 | "Taken by the sending service" is shown as on its way, never as arrived | Cloudflare tells what became of an email only later |
+| 27 Dec 2026 | Limits count people outside the company, each one once; colleagues cost nothing | It is what sending costs, and it stops one email to thousands from a free account |
+| 27 Dec 2026 | Our server never calls a machine inside a private network, whatever a stranger's records say | A known way to reach what should stay closed |
+| 27 Dec 2026 | A link that says one place and leads to another is told before it is pressed | It is the commonest trick in false bank emails |
+| 27 Dec 2026 | Where a photo was taken, and the name of its owner, are taken out of every picture a person adds | A photo in a signature travels to strangers |
+| 27 Dec 2026 | Hidden pictures (1 pixel, or not shown) never load, even when the reader asks for the pictures | They exist only to report who opened the email |
+| 27 Dec 2026 | A repeating email keeps its hour when the clocks change, and uses the last day of a short month | "Every month on the 31st" must not skip February |
+| 27 Dec 2026 | A picture that is gone is left out of a signature | A missing logo must never stop an email |
+| 27 Dec 2026 | The code of a file link stands after the # of its address, and we keep only a digest of it | No server on the way ever writes it down, and nobody who reads our records can open a file |
+| 27 Dec 2026 | We keep when a file was downloaded, never by whom or from where | The plan says no secret tracking |
+| 27 Dec 2026 | A web name that moved opens every old link at the same place on the new one, and can never lead to a stranger or in a circle | One small program; both names are settings, and the old name's emails never pass through it |
+| 27 Dec 2026 | Closing an answer nobody wrote anything into leaves no draft | Drafts stay a list of things you really began |
+| 27 Dec 2026 | A warning about a person's sign-in goes only to the mailbox that is theirs, never to one they share or help in | Colleagues must not read who signed in where; found by walking through the real app |
+| 27 Dec 2026 | A change shows at once and is put back when the server refuses or the line is down, with the reason in plain words | Nobody waits for a screen, and nothing is lost in silence |
+| 27 Dec 2026 | How a person likes their mail (colours, rows, alerts) is kept with their account, not on the device | Every device looks the same, and nothing of a person stays on a shared one |
+| 27 Dec 2026 | Our server fetches a picture only when that very email names it, from the open internet only, and only if it is a real picture | It can't be used to look at strangers' sites or at our own machines |
+| 27 Dec 2026 | The page answers only under its own name, and only its own script can run in it | A script inside an email could never start, even if the cleaning missed it |
+| 27 Dec 2026 | An email made for a wide screen is drawn smaller on a phone, down to half; what is wider still moves inside its own paper | The page itself never moves sideways |
+| 27 Dec 2026 | A company can use a domain only after its records hold a word we gave it | Nobody can write in another company's name; found while building the page that runs a company |
+| 27 Dec 2026 | The page looks at each record of a domain and gives the exact value to put, with everything the owner allowed before kept | The most common mistakes that send a company's mail to spam are seen and repaired before they happen |
+| 27 Dec 2026 | A new colleague opens their mailbox with one link that works once, and a colleague who left is shut out everywhere by one press | No password is ever sent or told |
+| 27 Dec 2026 | The signature stands between the new words and the quoted email, and the page shows it as the reader will see it | Below a long quote nobody would ever see it |
+| 27 Dec 2026 | A rule can be switched off and changed without losing its place, and reads as a sentence in the list | People see at once what a rule does |
+| 27 Dec 2026 | A person outside can save a large file by link, or send files in, on a page of ours without an account | No other service holds the file, and a broken line goes on where it stopped |
+| 27 Dec 2026 | An email from a sender who gave up is cleaned away after a week | We keep nothing we never accepted |
+| 27 Dec 2026 | Receipts, orders, deliveries and bookings from any shop show as a card, not only LynkOmni's, and only when the sender is proven | Shops and airlines already write these facts by one open standard; without proof a false bill would look official |
+| 27 Dec 2026 | A card has no links, and shows times on the clock of the place itself | A card must not lead anybody anywhere, and a flight leaves by the airport's clock |
+| 27 Dec 2026 | An answer goes to the address the sender asked for, and that address is shown | Ticket and order emails ask for answers at an address of their own |
+| 27 Dec 2026 | A ticket number comes only from the help desk; while that can't be reached the email waits here, for as long as it takes, and arrives once and in order | Our mail must work when the rest is off, and one conversation must not become two tickets |
+| 27 Dec 2026 | A ticket number that a stranger writes in the subject is only a hint to the help desk | Otherwise anybody who guesses a number reads somebody else's case |
+| 27 Dec 2026 | Our own copy of all mail, contacts and settings in open formats, made by the person themself | Nobody should have to ask us to leave |
+| 27 Dec 2026 | The weak internet mode looks at how fast our own answers come, not at what the phone says | Many browsers never say it, and a full signal can still be slow |
+| 27 Dec 2026 | In quiet hours new emails wait outside the list too, with one button to show them | A silent phone that still fills up is not quiet |
+| 27 Dec 2026 | Word, Excel, PowerPoint, OpenDocument and PDF files are read on our side and shown as plain words and tables | Nothing inside a file can run, and no outside company sees it |
+| 27 Dec 2026 | Why an email failed is said in plain words, with the other server's own words beside it | "5.1.1" helps nobody |
+| 27 Dec 2026 | Sign-in codes stand large above the email, copy with one tap and are cleared after a day unless the person keeps them | Old codes are only clutter, and a risk |
+| 27 Dec 2026 | A second spam check: nine signs of a trick, and words this mailbox learned from what its owner called spam or good. One sign alone never decides, people one knows are never judged, and the reasons are shown | It keeps honest mail out of spam, and nobody has to guess why an email went there |
+| 27 Dec 2026 | What is learned stays in that one mailbox and can be forgotten; numbers and addresses are never kept | Nobody's mail is read to protect somebody else |
+| 27 Dec 2026 | An address that only looks like one you know, in any alphabet, and a stranger who signs with a colleague's name are both told above the email | "The boss" asking for gift cards from a free address is the costliest trick there is |
+| 27 Dec 2026 | A program inside a zip is held, and a locked zip, a document with a macro or a PDF that starts something opens only after a warning, by its bytes and not its name | Renaming a file must not be enough. A list of known viruses is still missing: it needs a scanner that Cloudflare can't run |
+| 27 Dec 2026 | Alerts while the app is closed, by the open web standards, sealed for each device. The locked screen says only that an email came, and an email in two mailboxes of one person rings once | It costs nothing, needs no app store, and nobody on the way learns anything |
+| 27 Dec 2026 | Signing a device out, or changing the password, also ends its alerts | A lost phone must fall silent |
+| 27 Dec 2026 | The company draws one signature, sees it as any colleague, on a phone and in an app that turns colours dark, then gives it to everybody or to one address; people change only the details left open, and a test email shows the real thing | A design seen only with one's own name hides an empty line or a long title in somebody else's |
+| 27 Dec 2026 | A step the browser check doesn't know is an error, not nothing | A misspelt step looked like a page that was fine |
+- **Signing in (built in without being asked for each part).** By LynkOmni's own rules (catalog/ways-in.v1.json): passkeys and security keys, an authenticator app, ten backup codes, a password kept only as Argon2id and never enough by itself, waits after wrong tries that never shut the owner out, a warning for every new device that can't get lost, sign out everywhere, a session list, and one more check before a big change. Ways back in: a backup code at once; the outside address after a day and still with the second step; the company after a day (two administrators) or three (one), never for oneself. One button stops any of them. Tests: signin.test.ts with a pretend phone, argon2.test.ts against the published example and Node's own.
+- **Repaired after the code scan of pull request 518.** A word with a hyphen in the "you forgot the file" list stopped the question (now tested), and a machine on Cloudflare could hand the text of an inner fault to its caller (now only a short name; the rest stays in our log).
+
+## The 50 tests
+A test counts as passed only for both apps, on real screens where it has them, at its full size. Nothing here has touched real mail.
+
+| Test | How far | What was shown |
+|---|---|---|
+| EML-02 The whole ladder | The engine passes it at full size. The customers' app is still to come | 20,000 bills, 80,000 copies, 20,000 automatic answers, fifty rules in circles, nothing twice (`test/johnny_eml02.test.ts`) |
+| EML-01 Ten million emails | Tried in small, not passed | 1,000 emails, 200 cuts, each arrived once |
+| EML-05 Two systems, one down | One part | The engine needs no other part of LynkOmni (`tests/test_mail.py`) |
+| EML-10 Walls between customers | One part | A company cannot read another's original, even with its exact name |
+| EML-34 The poison emails | One part | 2,000 damaged emails and ten kinds of hostile ones never stop the reader |
+
+## Not proven yet
+- Cloudflare itself. The Cloudflare side runs on a stand-in that keeps Cloudflare's limits; no account has been used.
+- Sending to the real world. Emails travel between two of our own servers over a locked line, sealed and checked; no email has gone to a real address, and Cloudflare's own sending service is only a stand-in.
+- Passing an email on to an address outside the company from Cloudflare: its service sends only for our own domains, so this needs our own server.
+- What Cloudflare tells later about an email it took: the door for it is there, but it is not connected yet.
+- Large files: sending, saving and sending in work, with a page for people outside; the screen where a person sees all their links and ends one comes next.
+- The real page was walked from the first sign-in to sending against the real engine in a stand-in for a browser. The three real browser engines check the same screens with made-up mail, on emulated phones, tablets and computers, never yet on real devices.
+- A line in the change log with its version: main's next numbers belong to merge trains 15 and 16, so it is added once they are in.

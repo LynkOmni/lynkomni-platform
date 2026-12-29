@@ -7,6 +7,7 @@
 | Rust | Offline engine, sync, protocols, performance | `rust/lynk-offline` (JNI, static library, WebAssembly) | written, not compiled |
 | Kotlin | Native Android | `android/core` | written, not built |
 | Swift | Native iOS | `ios/` | written, not built |
+| TypeScript | The mail engine: Cloudflare and Node.js | `mail/` | tested on Node.js and on a stand-in for Cloudflare |
 | Python | AI services, ML, automation, data processing, executable reference spec | repository root packages and `tests/` | 144 tests passing |
 
 One Rust offline core, three shells (PWA, Android, iOS). The Python platform is the reference model and test oracle; production services are ported to TypeScript one by one, using `tests/` and `contract/vectors/` as the acceptance suite.
