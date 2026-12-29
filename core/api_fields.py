@@ -126,6 +126,10 @@ def _asked(scope):
     return works
 def _delivery(place, r, now): f = r["fields"]; return {"state": f.get("state") or "offered", "ready": True}
 DJ_PRACTICE = {"rider": "practice-rider", "code": "000000"}      # the made-up rider who is checked, and the made-up buyer's code
+# LynkBooking: what a booking from outside is told when it cannot be made or ended
+BOOK_SAYS = {"no_service": "there is no such service", "full": "this time is full", "hours": "it is closed at that time", "past": "this time is over", "time": "choose one of the free times", "start": "choose one of the free times", "guests": "this service does not take so many people", "customer": "a booking needs the customer's name", "seats": "these seats cannot be chosen", "hold_over": "the place was kept for a while and has been let go", "too_late": "it is too late for this", "state": "this booking is past that", "season": "it is closed at that time", "limit": "this customer has booked as often as the business allows", "cannot_pay": "payment is not open for this business yet"}
+def draft_says(b): return "order up to more than the level that calls for an order, and neither is below nothing" if not 0 <= b["at_or_below_thousandths"] < b["up_to_thousandths"] else None
+def draft_lines(levels, b): return [{"product": k, "on_hand_thousandths": n, "order_thousandths": b["up_to_thousandths"] - n} for k, n in sorted(levels.items()) if n <= b["at_or_below_thousandths"]]
 # LynkExchange: a practice price is worked exactly like a real one, on the practice partner's own rates (services/exchange_partners.py)
 EXCHANGE_SAYS = {"coming_soon": "LynkExchange is coming to this country soon", "no_price": "there is no price for these currencies now"}
 EX_DAYS, EX_ENDS, EX_PART = D._read("exchange.v1.json")["ask"]["most_days"], 30, 50
@@ -251,6 +255,14 @@ def refused(place, scope, body, id_=None):
     if scope == "check:checks.write" and id_ is None:
         if (not body.get("question")) == (not body.get("flow")): return 422, "either question or flow is needed"
         if body.get("flow") and (not body.get("person") or not (body.get("purpose") or "").strip()): return 422, "a flow needs person and purpose"
+    if scope == "stock:reorders.draft":
+        why = draft_says(body)
+        if why: return 422, why
+    if scope == "bookings:bookings.write":
+        if id_: return (422, BOOK_SAYS["state"]) if r("bookings.bookings", id_)["fields"].get("state") == "cancelled" else None
+        if not r("bookings.availability", body["service"]): return 404, BOOK_SAYS["no_service"]
+        why = "guests" if body["guests"] != 1 else "customer" if not body["customer"].strip() else "time" if body["start"] <= 0 else None
+        if why: return 422, BOOK_SAYS[why]
     if scope == "exchange:quotes.write":
         x = _price(body)
         if isinstance(x, str): return 422, x
@@ -311,6 +323,10 @@ def answer(place, scope, r, now):
     if scope == "translation:texts.write": f = r["fields"]; return {"source": f.get("source") or "en", "to": f["to"], "texts": [{"text": f"[{f['to']}] {x}", "translated": True, "why": None} for x in f["texts"]], "characters": sum(map(len, f["texts"]))}
     if scope == "assistant:assist.ask": return {"question": r["fields"]["question"], "parts": [{"part": k, "count": 0, **({"total_minor": 0} if money else {}), "source": src} for k, src, money in ASKED_PARTS[r["fields"]["question"]]], "left_out": [], "label": "from the records"}
     if scope == "assistant:drafts.write": o = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]; return {"invoice": r["fields"]["invoice"], "owed_minor": o, "instalments": in_parts(o, r["fields"].get("instalments") or 3), "state": "suggestion"}
+    if scope == "stock:reorders.draft": return {"id": r["id"], "state": "draft", "lines": draft_lines({x["fields"]["product"]: x["fields"].get("quantity_thousandths") or 0 for x in place["records"] if x["kind"] == "stock.stock" and x["fields"].get("product")}, r["fields"])}
+    if scope == "bookings:bookings.write":
+        f, one = r["fields"], len(r["history"]) == 1; v = shown(place, next(x for x in place["records"] if x["id"] == f["service"]), now)
+        return {"id": r["id"], "state": f.get("state") or "confirmed", "service": f["service"], "start": f["start"], "total_minor": v["price_minor"], "currency": v["currency"], "until": None, "code": f"PRACTICE-{r['id']}" if one else None, "url": None}
     if scope == "exchange:quotes.write": return {"id": r["id"], **r["fields"], **_price(r["fields"]), "until": r["at"] + EX_ENDS}
     if scope == "exchange:requests.write": return {**shown(place, r, now), "url": f"https://lynkomni.com/exchange#practice-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}

@@ -3,7 +3,8 @@ LynkEssential, LynkBet, LynkRecover, LynkProperty's repairs, LynkBooking's free 
 ticket's whole code: whoever holds a betting ticket's code could ask for its money, so an answer shows only its last four characters."""
 import datetime as dt
 from urllib.parse import parse_qs, urlsplit
-from core import api_fields as AF, developers as D, device_records as DR
+from core import api_fields as AF, developers as D, device_records as DR, stock_view
+from contract.tools.validate_contract import uuid7
 
 REWARD_SAYS = {"unknown": "this voucher is not one of this shop's", "already_used": "this voucher was used for another sale", "over": "this voucher has ended"}
 
@@ -77,6 +78,35 @@ def register(p, reads, writes):
         if not got.get("ok"): raise ValueError("there are no times to show for this service on that day")
         return {**r, "times": [x if isinstance(x, int) else x["from"] for x in got["times"]]}
     d.route("bookings:availability.read", free)
+    # A booking from the business's own website or program: the place is held and booked like one made at the desk, without LynkOmni's part (the business brought the
+    # customer itself). The name goes to the vault. What must be paid first is paid on LynkCart's page, and only the provider's answer books it.
+    pb = p.bookings; asked = lambda m, op, **a: pb.call(m, m, op, a)
+    def fine(r):
+        if not r.get("ok"): raise (KeyError if r["why"] == "no_service" else ValueError)(AF.BOOK_SAYS.get(r["why"], "this cannot be booked now"))
+        return r
+    def booking(m, i, **more):
+        e = pb.engine(m); b = e.get(pb.pub.get(i)["id"]); return {"id": i, "state": b["state"], "service": b["service"], "start": b["from"], "total_minor": b["quote"]["total"], "currency": b["quote"]["currency"], "until": b["until"] if b["state"] == "held" else None, "code": None, "url": None, **more}
+    def book(m, b):
+        i = fine(asked(m, "hold", service=b["service"], ask={"start": b["start"], "guests": b["guests"]}, source="own_link", customer=b["customer"]))["id"]; r = asked(m, "book", booking=i)
+        if r.get("ok"): return booking(m, i, code=r.get("code"))
+        if r["why"] != "pay_first": fine(r)
+        had = booking(m, i)
+        try: got = p.booking_links.make(m, i, had["total_minor"], had["until"], m, now=pb.t)
+        except (ValueError, KeyError): asked(m, "cancel", booking=i); raise ValueError(AF.BOOK_SAYS["cannot_pay"]) from None
+        return {**had, "url": f"https://pay.lynkomni.com/link#{got['code']}"}
+    def unbook(m, i, b):
+        if (pb.pub.get(i) or {}).get("m") != m: raise KeyError("there is no such booking")
+        fine(asked(m, "cancel", booking=i)); return booking(m, i)
+    writes("bookings:bookings.write", book, unbook)
+
+    # ---- LynkStock: what to order again, as a draft that changes nothing. A person orders it
+    def reorder(m, b):
+        why = AF.draft_says(b)
+        if why: raise ValueError(why)
+        levels = {}
+        for _, product, n in stock_view.moves(p.c.store.of(m, *stock_view.TYPES)): levels[product] = levels.get(product, 0) + n
+        return {"id": uuid7(), "state": "draft", "lines": AF.draft_lines(levels, b)}
+    writes("stock:reorders.draft", reorder)
 
     # ---- LynkCheck: a check with the person's own yes, one yes or no question, and a software helper's proof. The results a business may act on, each
     #      with its reasons, never as an accusation, and never who was checked

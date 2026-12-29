@@ -86,6 +86,10 @@
 | bookings:availability.read:price_minor |
 | bookings:availability.read:times |
 | bookings:availability.read:way |
+| bookings:bookings.write:customer |
+| bookings:bookings.write:guests |
+| bookings:bookings.write:service |
+| bookings:bookings.write:start |
 | cctv:alarms.read:at |
 | cctv:alarms.read:camera |
 | cctv:alarms.read:done |
@@ -346,6 +350,11 @@
 | sentry:incidents.read:opened |
 | sentry:incidents.read:outcome |
 | sentry:incidents.read:taken |
+| stock:reorders.draft lines:on_hand_thousandths |
+| stock:reorders.draft lines:order_thousandths |
+| stock:reorders.draft lines:product |
+| stock:reorders.draft:at_or_below_thousandths |
+| stock:reorders.draft:up_to_thousandths |
 | storefront:deliveries.read:arrives_at |
 | storefront:deliveries.read:cash_minor |
 | storefront:deliveries.read:changed_at |

@@ -326,7 +326,8 @@
     ["queue.places", {"sections": ["GEN"]}],
     ["devices.devices", {"kind": "LynkTab", "online": true, "waiting_records": 0}],
     ["storefront.deliveries", {"shop": "Sample shop", "items": 2, "fee_minor": 2000, "share_minor": 200, "cash_minor": 0}],
-    ["exchange.rates", {"from_currency": "USD", "to_currency": "EUR", "rate_top": 92, "rate_bottom": 100}]
+    ["exchange.rates", {"from_currency": "USD", "to_currency": "EUR", "rate_top": 92, "rate_bottom": 100}],
+    ["bookings.availability", {"name": "Sample haircut", "kind": "appointment", "way": "time", "minutes": 60, "price_minor": 5000, "place": "Sample shop"}]
    ]
   }
  },

@@ -25,7 +25,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | POST /v1/stock/transfers | stock:transfers.write |
 | PATCH /v1/stock/transfers/{record} | stock:transfers.write |
 | POST /v1/stock/reorders | stock:reorders.draft |
-| PATCH /v1/stock/reorders/{record} | stock:reorders.draft |
 
 ```
 curl "https://api.lynkomni.com/v1/stock/stock" \
@@ -83,6 +82,21 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
 | product | text | No |
 | quantity_thousandths | whole | No |
 | order | text | No |
+
+## stock:reorders.draft
+
+| Field | Type | Optional |
+|---|---|---|
+| at_or_below_thousandths | whole | No |
+| up_to_thousandths | whole | No |
+
+## stock:reorders.draft lines
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| on_hand_thousandths | whole | No |
+| order_thousandths | whole | No |
 
 ## What your server can hear about
 

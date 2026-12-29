@@ -145,9 +145,12 @@
   "check:checks.write": {"country": "text", "flow": "text?", "person": "text?", "purpose": "text?", "question": "text?"},
   "exchange:quotes.write": {"from_currency": "text", "to_currency": "text", "amount_minor": "money"},
   "exchange:requests.write": {"amount_minor": "money", "currency": "text", "days": "whole"},
+  "bookings:bookings.write": {"service": "text", "start": "whole", "guests": "whole", "customer": "text"},
+  "stock:reorders.draft": {"at_or_below_thousandths": "whole", "up_to_thousandths": "whole"},
   "check:helpers.ask": {"shown": "text", "nonce": "text", "to": "text", "act": "text", "minor": "money?", "currency": "text?"}
  },
  "changes": {
+  "bookings:bookings.write": {"state": "text"},
   "exchange:requests.write": {"state": "text"},
   "storefront:deliveries.write": {"to": "text", "rider": "text?", "arrives_at": "whole?", "reason": "text?", "code": "text?"},
   "devices:connections.write": {"state": "text"},
@@ -187,11 +190,14 @@
   "chat:notices.write": {"id": "text", "person": "text", "state": "text"},
   "exchange:quotes.write": {"id": "text", "amount_minor": "money", "from_currency": "text", "to_amount_minor": "money", "to_currency": "text", "part_minor": "money", "above_mid_bp": "whole", "until": "time"},
   "exchange:requests.write": {"id": "text", "state": "text", "amount_minor": "money", "currency": "text", "until": "time", "url": "text?"},
+  "bookings:bookings.write": {"id": "text", "state": "text", "service": "text", "start": "whole", "total_minor": "money", "currency": "text", "until": "time?", "code": "text?", "url": "text?"},
+  "stock:reorders.draft": {"id": "text", "state": "text", "lines": "list"},
   "rewards:points.write": {"id": "text", "points": "whole", "added": "whole", "voucher": "text?"},
   "check:checks.write": {"id": "text", "kind": "text", "result": "text", "code": "text?", "url": "text?", "until": "time?"},
   "check:helpers.ask": {"result": "text", "why": "text", "acts_for": "text?", "does": "list", "most_minor": "money?", "currency": "text?", "until": "time?"}
  },
  "choices": {
+  "bookings:bookings.write state": ["cancelled"],
   "exchange:requests.write state": ["ended"],
   "storefront:deliveries.write to": "delivery-jobs.v1.json asks",
   "gate:passes.write kind": ["visitor", "delivery", "taxi", "day"],
@@ -299,9 +305,13 @@
   "exchange:quotes.write": {"from_currency": "USD", "to_currency": "EUR", "amount_minor": 10000},
   "exchange:requests.write": {"amount_minor": 25000, "currency": "EUR", "days": 7},
   "exchange:requests.write change": {"state": "ended"},
+  "bookings:bookings.write": {"service": "sample-16", "start": 1800252000, "guests": 1, "customer": "Practice person"},
+  "bookings:bookings.write change": {"state": "cancelled"},
+  "stock:reorders.draft": {"at_or_below_thousandths": 50000, "up_to_thousandths": 60000},
   "check:helpers.ask": {"shown": "practice-acts_for", "nonce": "4f0c9a7be21d5538", "to": "your.username", "act": "order", "minor": 40000, "currency": "RWF"}
  },
  "inside": {
+  "stock:reorders.draft lines": {"product": "text", "on_hand_thousandths": "whole", "order_thousandths": "whole"},
   "trace:shipments.write legs": {"mode": "text", "carrier": "text", "leaves_from": "text", "goes_to": "text", "leave": "whole", "arrive": "whole", "cost_minor": "money", "currency": "text"},
   "academy:courses.write lessons": {"title": "text", "text": "text", "minutes": "whole?"},
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},

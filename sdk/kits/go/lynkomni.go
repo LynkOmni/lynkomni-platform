@@ -325,7 +325,7 @@ func apis(c *Client) Apis {
 		Accounting:  AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
 		Invoicing:   InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
 		Crm:         CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
-		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
+		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "m")},
 		Rewards:     RewardsAPI{Points: r("rewards", "points", "lgmc")},
 		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
 		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
@@ -371,6 +371,11 @@ func apis(c *Client) Apis {
 	}
 }
 
+type StockReordersLinesNew struct {
+	Product           string `json:"product"`
+	OnHandThousandths int64  `json:"on_hand_thousandths"`
+	OrderThousandths  int64  `json:"order_thousandths"`
+}
 type TraceShipmentsLegsNew struct {
 	Mode       string `json:"mode"`
 	Carrier    string `json:"carrier"`
@@ -1593,6 +1598,16 @@ type ExchangeRequestsNew struct {
 	Currency    string `json:"currency"`
 	Days        int64  `json:"days"`
 }
+type BookingsBookingsNew struct {
+	Service  string `json:"service"`
+	Start    int64  `json:"start"`
+	Guests   int64  `json:"guests"`
+	Customer string `json:"customer"`
+}
+type StockReordersNew struct {
+	AtOrBelowThousandths int64 `json:"at_or_below_thousandths"`
+	UpToThousandths      int64 `json:"up_to_thousandths"`
+}
 type CheckHelpersNew struct {
 	Shown    string  `json:"shown"`
 	Nonce    string  `json:"nonce"`
@@ -1600,6 +1615,9 @@ type CheckHelpersNew struct {
 	Act      string  `json:"act"`
 	Minor    *int64  `json:"minor,omitempty"`
 	Currency *string `json:"currency,omitempty"`
+}
+type BookingsBookingsChange struct {
+	State string `json:"state"`
 }
 type ExchangeRequestsChange struct {
 	State string `json:"state"`

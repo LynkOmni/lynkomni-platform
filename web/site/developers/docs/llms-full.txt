@@ -617,6 +617,10 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | bookings:availability.read:price_minor |
 | bookings:availability.read:times |
 | bookings:availability.read:way |
+| bookings:bookings.write:customer |
+| bookings:bookings.write:guests |
+| bookings:bookings.write:service |
+| bookings:bookings.write:start |
 | cctv:alarms.read:at |
 | cctv:alarms.read:camera |
 | cctv:alarms.read:done |
@@ -877,6 +881,11 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | sentry:incidents.read:opened |
 | sentry:incidents.read:outcome |
 | sentry:incidents.read:taken |
+| stock:reorders.draft lines:on_hand_thousandths |
+| stock:reorders.draft lines:order_thousandths |
+| stock:reorders.draft lines:product |
+| stock:reorders.draft:at_or_below_thousandths |
+| stock:reorders.draft:up_to_thousandths |
 | storefront:deliveries.read:arrives_at |
 | storefront:deliveries.read:cash_minor |
 | storefront:deliveries.read:changed_at |
@@ -1786,7 +1795,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | POST /v1/stock/transfers | stock:transfers.write |
 | PATCH /v1/stock/transfers/{record} | stock:transfers.write |
 | POST /v1/stock/reorders | stock:reorders.draft |
-| PATCH /v1/stock/reorders/{record} | stock:reorders.draft |
 
 ```
 curl "https://api.lynkomni.com/v1/stock/stock" \
@@ -1844,6 +1852,21 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
 | product | text | No |
 | quantity_thousandths | whole | No |
 | order | text | No |
+
+## stock:reorders.draft
+
+| Field | Type | Optional |
+|---|---|---|
+| at_or_below_thousandths | whole | No |
+| up_to_thousandths | whole | No |
+
+## stock:reorders.draft lines
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| on_hand_thousandths | whole | No |
+| order_thousandths | whole | No |
 
 ## What your server can hear about
 
@@ -2552,6 +2575,35 @@ curl "https://api.lynkomni.com/v1/bookings/availability" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-16",
+      "name": "Sample haircut",
+      "kind": "appointment",
+      "way": "time",
+      "minutes": 60,
+      "price_minor": 5000,
+      "currency": "USD",
+      "place": "Sample shop",
+      "times": null
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/bookings/bookings" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"service":"sample-16","start":1800252000,"guests":1,"customer":"Practice person"}'
+```
+
 ## bookings:availability.read
 
 | Field | Type | Optional |
@@ -2565,6 +2617,15 @@ curl "https://api.lynkomni.com/v1/bookings/availability" \
 | currency | text | No |
 | place | text | No |
 | times | list | Yes |
+
+## bookings:bookings.write
+
+| Field | Type | Optional |
+|---|---|---|
+| service | text | No |
+| start | whole | No |
+| guests | whole | No |
+| customer | text | No |
 
 ## bookings:layouts.read
 

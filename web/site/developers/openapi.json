@@ -4147,95 +4147,19 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   }
-  },
-  "/v1/stock/reorders/{record}": {
-   "patch": {
-    "operationId": "stock_reorders_change",
-    "tags": [
-     "LynkStock"
-    ],
-    "security": [
-     {
-      "key": [
-       "stock:reorders.draft"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "at_or_below_thousandths": {
+          "type": "integer"
+         },
+         "up_to_thousandths": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "at_or_below_thousandths",
+         "up_to_thousandths"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -10330,17 +10254,27 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "service": {
+          "type": "string"
+         },
+         "start": {
+          "type": "integer"
+         },
+         "guests": {
+          "type": "integer"
+         },
+         "customer": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "service",
+         "start",
+         "guests",
+         "customer"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -10408,17 +10342,18 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "cancelled"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }

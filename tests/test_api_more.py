@@ -50,6 +50,28 @@ class Exchange(Base):
         for bad in ({"days": 91}, {"amount_minor": 0}, {"currency": "euro"}): self.assertEqual(self.ask("exchange:requests.write", "POST", body={"amount_minor": 5, "currency": "EUR", "days": 1, **bad})[0], 422)
 
 
+class Bookings(Base):
+    biz = "0197a000-0000-7000-8000-000000000001"
+    def test_a_booking_from_the_business_own_website(self):
+        w = fill(self); b = self.p.bookings; real = b.call; b.call = lambda person, m, op, a=None, now=None: real(person, m, op, a, T); sv = w["service"]["id"]
+        times = self.ok("bookings:availability.read", tail=f"/{sv}?day=2027-01-18")["times"]; ask = {"service": sv, "start": times[0], "guests": 1, "customer": "Ann B"}; send = lambda **k: self.ask("bookings:bookings.write", "POST", body={**ask, **k})
+        s, x = send(); self.assertEqual((s, x["total_minor"], x["currency"], x["start"]), (200, 5000, "RWF", times[0]), x); self.assertEqual((x["state"], x["url"]), ("confirmed", None)); self.assertRegex(x["code"], "^[0-9A-Z]{8,}$")
+        self.assertNotIn(times[0], self.ok("bookings:availability.read", tail=f"/{sv}?day=2027-01-18")["times"], "nobody else can take it"); self.assertEqual(send()[0], 422); self.assertEqual(send(service="none")[0], 404); self.assertEqual(send(customer=" ", start=times[-1])[0], 422)
+        self.assertNotIn("Ann B", str([e["payload"] for e in self.p.c.store.since(self.biz, 0)])); one = next(iter(b.engine(self.biz).s["bookings"].values())); self.assertEqual((one["source"], one["customer"][:4]), ("own_link", "pii_"))
+        self.assertEqual(self.ok("bookings:bookings.write", "PATCH", f"/{x['id']}", {"state": "cancelled"})["state"], "cancelled"); self.assertEqual(self.ask("bookings:bookings.write", "PATCH", f"/{x['id']}", {"state": "cancelled"})[0], 422); self.assertEqual(self.ask("bookings:bookings.write", "PATCH", "/none", {"state": "cancelled"})[0], 404)
+        self.assertIn(times[0], self.ok("bookings:availability.read", tail=f"/{sv}?day=2027-01-18")["times"])
+    def test_what_is_paid_first_is_kept_until_the_provider_answers(self):
+        w = fill(self); b = self.p.bookings; real = b.call; b.call = lambda person, m, op, a=None, now=None: real(person, m, op, a, T); sv = w["service"]["id"]; b.engine(self.biz).s["services"][sv]["cash"] = False; self.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (self.biz,))
+        ask = {"service": sv, "start": 1800252000, "guests": 1, "customer": "Ann B"}; s, x = self.ask("bookings:bookings.write", "POST", body=ask); self.assertEqual(s, 200, x)
+        self.assertEqual((x["state"], x["code"]), ("held", None)); self.assertRegex(x["url"], r"^https://pay\.lynkomni\.com/link#.{16,}$"); self.assertGreater(x["until"], T)
+        self.assertEqual(self.ok("bookings:bookings.write", "PATCH", f"/{x['id']}", {"state": "cancelled"})["url"], None)
+    def test_what_to_order_again_changes_nothing(self):
+        """7 kg received of rice, 30 of beans: at or below 10 only rice, and up to 25 means 18 more."""
+        a, b = "01a00000-0000-7000-8000-000000000001", "01a00000-0000-7000-8000-000000000002"; self.p.c.store.append(self.biz, "till", "StockReceived", {"stock_receipt_id": "r", "lines": [{"product_id": a, "quantity_milli": 7000}, {"product_id": b, "quantity_milli": 30000}]}); kept = lambda: [e["type"] for e in self.p.c.store.since(self.biz, 0) if "Api" not in e["type"] and "stock" in str(e).lower()]; n = kept()
+        r = self.ok("stock:reorders.draft", "POST", body={"at_or_below_thousandths": 10000, "up_to_thousandths": 25000}); self.assertEqual((r["state"], r["lines"]), ("draft", [{"product": a, "on_hand_thousandths": 7000, "order_thousandths": 18000}])); self.assertEqual([t for t in kept() if t[:5] in ("Stock", "Purch", "Order")], [t for t in n if t[:5] in ("Stock", "Purch", "Order")])
+        self.assertEqual(self.ask("stock:reorders.draft", "POST", body={"at_or_below_thousandths": 5, "up_to_thousandths": 5})[0], 422)
+
+
 class More(Base):
     biz = "0197a000-0000-7000-8000-000000000001"
     def setUp(self): super().setUp(); self.w = fill(self)

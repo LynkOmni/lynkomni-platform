@@ -2,6 +2,10 @@
 from typing import Any, Generic, Iterator, Literal, NotRequired, Sequence, TypedDict, TypeVar
 import os
 
+class StockReordersLinesNew(TypedDict):
+    product: str
+    on_hand_thousandths: int
+    order_thousandths: int
 class TraceShipmentsLegsNew(TypedDict):
     mode: str
     carrier: str
@@ -1067,6 +1071,14 @@ class ExchangeRequestsNew(TypedDict):
     amount_minor: int
     currency: str
     days: int
+class BookingsBookingsNew(TypedDict):
+    service: str
+    start: int
+    guests: int
+    customer: str
+class StockReordersNew(TypedDict):
+    at_or_below_thousandths: int
+    up_to_thousandths: int
 class CheckHelpersNew(TypedDict):
     shown: str
     nonce: str
@@ -1074,6 +1086,8 @@ class CheckHelpersNew(TypedDict):
     act: Literal["ask", "book", "order", "change", "cancel", "receive"]
     minor: NotRequired[int | None]
     currency: NotRequired[str | None]
+class BookingsBookingsChange(TypedDict):
+    state: str
 class ExchangeRequestsChange(TypedDict):
     state: str
 class StorefrontDeliveriesChange(TypedDict):
@@ -1248,8 +1262,7 @@ class _StockTransfers:
     def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
 class _StockReorders:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def make(self, fields: StockReordersNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Stock:
     stock: _StockStock
     holds: _StockHolds
@@ -1390,8 +1403,8 @@ class _BookingsAvailability:
     def each(self, **query: Any) -> Iterator[BookingsAvailability]: ...
     def get(self, id: str, **query: Any) -> BookingsAvailability: ...
 class _BookingsBookings:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def make(self, fields: BookingsBookingsNew, repeat_key: str | None = None) -> dict[str, Any]: ...
+    def change(self, id: str, fields: BookingsBookingsChange, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _BookingsLayouts:
     def list(self, **query: Any) -> Page[BookingsLayouts]: ...
     def each(self, **query: Any) -> Iterator[BookingsLayouts]: ...
