@@ -103,6 +103,13 @@ class Renting(Base):
         o = self.booked(start=2 * H); self.assertEqual(self.raw("max", "no_show", [self.id(o)])["why"], "state"); self.t = T0 + 3 * H; self.act("max", "no_show", [self.id(o)]); self.assertEqual([(t, p.get("fee")) for t, p in self.log()][-1], ("BookingNoShow", 27000)); self.assertEqual(self.mine()[0]["owed_back"], 63000)
 
 
+    def test_lynkassist_finds_a_car_and_cancels_only_the_persons_own(self):
+        ask = {"date": "2026-12-10", "guests": 1, "nights": 3, "needs": [], "now": self.t}; self.assertEqual(self.p.bookings.find("car", ask), [{"listing": f"{self.m}/b0", "name": "City Cars", "total": 90000, "currency": "RWF", "date": "2026-12-10"}]); self.booked("cu1"); self.booked("cu2"); self.assertEqual(self.p.bookings.find("car", ask), []); self.assertEqual(self.p.bookings.find("car", {**ask, "needs": ["wheelchair"]}), [])
+        o = self.booked("cu3", start=9 * D); self.assertEqual(self.p.bookings.cancel(self.m, o, "cu3")["back_minor"], 90000); self.assertRaises(ValueError, self.p.bookings.cancel, self.m, self.id and self.mine("cu1")[0]["id"], "cu3")
+    def test_a_rental_for_work_waits_for_the_companys_yes(self):
+        B = self.p.booking_work; co = uuid4(); self.p.business.create(co, "Acme", "shop", "RW", "RWF", now=T0); self.p.shared.set_role(co, "cu1", "staff", co); self.assertTrue(B.rules(co, co, 50000, None, "RWF")["ok"]); o = self.booked("cu1"); r = B.ask(co, "cu1", o, "Visit", self.t); self.assertTrue(r["ok"], r); self.assertEqual(r["state"], "asked")
+
+
 class Desks(Base):
     def sell(self, by="max", name="Ada Eze", key="s1", cash=30000, n=None, made=None, **x):
         ask = {"cls": 1, "kind": "car", "out": "b0", "back": "b0", "from": self.t, "to": self.t + D, "drivers": [{"who": name, "age": 40, "licence": {"kinds": ["B"], "ends": "2030-01-01", "abroad": False}, "checked": None}], **x}; return self.raw(by, "sell", {"ask": ask, "customer": name, "key": key, "cash": cash}, **({"n": n, "made": made} if n else {}))

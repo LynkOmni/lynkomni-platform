@@ -529,6 +529,7 @@ class LiveBookings:
             if set(ask["needs"]) - set(x["needs"]): continue
             q = s._price_of(x["listing"], ask)
             if q: rows.append({"listing": x["listing"], "name": x["name"], "date": ask["date"], **q})
+        if svc == "car": rows += s.p.rentals.find(ask, ask.get("now") or s.t or None)                       # vehicles are the rental desks' own
         return sorted(rows, key=lambda r: (r["currency"], r["total"], r["name"].casefold()))          # two currencies are never compared
 
     def between(s, svc, start, to, ask): return s.p.lines.find(svc, start, to, ask["date"], ask["guests"], ask.get("now") or s.t or None)
@@ -537,7 +538,7 @@ class LiveBookings:
     def plan(s, parts, ask): return [l[0] for l in (s.find(x, ask) for x in parts) if l]
 
     def cancel(s, m, booking, person):
-        L = s.p.lines; r = L.call(person, m, "cancel", {"order": booking}, L.t or None) if L.pub.get(booking) else s.call(person, m, "cancel", {"booking": booking}, s.t or None)      # tickets on a line are the line's own
+        L = next((x for x in (s.p.lines, s.p.rentals) if x.pub.get(booking)), None); r = L.call(person, m, "cancel", {"order": booking}, L.t or None) if L else s.call(person, m, "cancel", {"booking": booking}, s.t or None)      # tickets on a line and rented vehicles are their own desks'
         if not r["ok"]: raise ValueError(r["why"])
         return {"back_minor": r["owed_back"]}
 

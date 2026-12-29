@@ -7,8 +7,8 @@ phone and every desk of every rental business, on core/cars.py and services/live
 - A customer's name is kept in the vault and the row has only its reference. No event carries a name, a licence, a plate or a place. Another customer's page sees only which days of which class
   are taken, never by whom, and a plate only once the vehicle is handed to them."""
 from contract.tools.validate_contract import uuid4
-from core.bookings import DAY, no
-from core.cars import INF, KINDS, LIVE, RULES, SMALL, C, Cars, num  # noqa: F401
+from core.bookings import DAY, at, date_of, no
+from core.cars import KINDS, LIVE, RULES, SMALL, Cars
 from services.bookings import CASH, _ts
 from services.live_desk import KEPT, LiveDesk, People
 
@@ -74,6 +74,29 @@ class Rentals(LiveDesk):
             e, b = s.engine(m), s.open_to_all(m); kinds = sorted({c["kind"] for c in e.s["cars"].values() if c["state"] == "ok" and f"{c['kind']}|{c['cls']}" in e.s["rates"]})
             if b and kinds: out.append({**b, "kinds": kinds, "branches": [x["name"] for x in e.s["branches"].values()]})
         return sorted(out, key=lambda x: (x["name"].casefold(), x["business"]))
+    def find(s, ask, now=None):
+        """For LynkAssist: the least a car costs from each branch for so many days, from when it opens that day, for somebody of 30 with a car licence. Only what is really free."""
+        out = []
+        for x in s.shelf(ask.get("now") if now is None else now) if not ask.get("needs") else []:
+            e = s.engine(x["business"]); e.sweep()
+            for b in e.s["branches"].values():
+                start = max(at(ask["date"], b["open"], b["zone"]), -(-s.t // 1800) * 1800 + 3600); found = []
+                if date_of(start, b["zone"]) != ask["date"] or start >= at(ask["date"], b["close"], b["zone"]): continue
+                for cls in sorted({c["cls"] for c in e.s["cars"].values() if c["branch"] == b["id"] and c["kind"] == "car" and c["state"] == "ok"}):
+                    a = {"cls": cls, "kind": "car", "out": b["id"], "back": b["id"], "from": start, "to": start + max(1, ask["nights"]) * DAY, "drivers": [{"who": "", "age": 30, "licence": {"kinds": ["B"], "ends": "9999-12-31", "abroad": False}, "checked": None}]}; q = e.quote(a)
+                    if not isinstance(q, str) and not e.problems(a) and e.free(a): found.append(q)
+                if found: q = min(found, key=lambda q: q["total"]); out.append({"listing": f"{x['business']}/{b['id']}", "name": x["name"], "total": q["total"], "currency": q["currency"], "date": ask["date"]})
+        return out
+
+    def view(s, pub):
+        """One view of a rental for booking for work (services/booking_work.py)."""
+        r = s.pub.get(pub)
+        if r is None: return None
+        m = r["m"]; e = s.engine(m); x = e.rental(r["id"]); a, q = x["ask"], x["quote"]; fee = e.fee(x)
+        return {"m": m, "customer": x["customer"], "state": {"out": "checked_in", "back": "checked_in"}.get(x["state"], x["state"]), "total": q["total"], "fee": fee, "currency": q["currency"], "from": a["from"], "until": x["until"] if x["state"] == "held" else None, "kind": "rental", "what": s._company(m), "zone": e.s["branches"][a["out"]]["zone"],
+                "keep": lambda who: None, "stop": lambda who, now: s.call(who, m, "cancel", {"order": pub}, now)}
+    def _company(s, m): return (s.p.business.db.execute("select name from biz where lynkoid=?", (m,)).fetchone() or [""])[0]
+
     def _look(s, e, m, who, a):
         """Branches, prices, rules, the fleet without plates, and the days that are taken: never by whom."""
         e.sweep(); return {"ok": True, "now": s.t, "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"],
