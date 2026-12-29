@@ -7084,7 +7084,8 @@
      "id": "templates",
      "leader": "Incident templates",
      "lynkomni": "Prepared wordings per kind of problem with fill-in parts checked before sending; free text only in the staff note",
-     "built": false,
+     "built": true,
+     "where": "ts/src/statusdesk.ts (skTemplate, skMissing, nextUpdate), web/emulators/control-center (lane M2, build section 12)",
      "build_in": "12"
     },
     {

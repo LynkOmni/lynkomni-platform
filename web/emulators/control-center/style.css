@@ -84,3 +84,6 @@
 .hd-go:focus-visible, .hd-text:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .hd-rows li { align-items: center; row-gap: 6px; }
 .hd-rows li > .hd-go { flex: 1 1 100%; }
+.sk-many { display: flex; flex-direction: column; gap: 8px; }
+.sk-reads { padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); display: flex; flex-direction: column; gap: 8px; }
+.sk-reads .cc-chip { color: var(--text-primary); }
