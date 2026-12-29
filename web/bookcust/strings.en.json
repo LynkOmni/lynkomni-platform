@@ -1841,5 +1841,7 @@
  "bc_sm_flight_on": "Flight {no}. If it is late, the car is kept for you.",
  "bc_sm_free": "A place is free again.",
  "bc_sm_mine": "Only what I saved",
- "bc_sm_ask_all": "Ask all of them"
+ "bc_sm_ask_all": "Ask all of them",
+ "bc_sm_ask": "Ask",
+ "bc_sm_cmp": "Side by side"
 }
