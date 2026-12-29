@@ -264,6 +264,37 @@
     "default": "none",
     "count": 1,
     "note": "MAP (LynkMap): a photo of the gate or door of a place somebody saved, so a driver finds it. for_id is the place. Writing is refused like on every picture; a house number the person wants to keep goes through Ask for a check. Only the owner of the place and the people they send its link to see it; location and camera data are removed like every picture's. It writes no event."
+   },
+   "work_photo": {
+    "who": "maker",
+    "shape": "any",
+    "best": [
+     1920,
+     1440
+    ],
+    "min": [
+     600,
+     600
+    ],
+    "max": [
+     6000,
+     6000
+    ],
+    "max_ratio": 4,
+    "max_bytes": 8388608,
+    "ratio": [
+     1,
+     1
+    ],
+    "whole": true,
+    "sizes": [
+     256,
+     768,
+     1536
+    ],
+    "default": "none",
+    "count": 4,
+    "note": "Lane M2, LynkJobs (section 8B): pictures a person shows of their own work, on their own profile. for_id is the piece of work. One picture of any shape is kept whole. It is no part of a business's look and writes no brand event: services/job_links.py keeps it."
    }
   },
   "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.",
@@ -389,6 +420,16 @@
      "text",
      "watermark",
      "code"
+    ],
+    "work_photo": [
+     "blank",
+     "too_dark",
+     "too_bright",
+     "blurry",
+     "text",
+     "watermark",
+     "code",
+     "duplicate"
     ]
    },
    "logo_note": "A logo's own lettering (up to two lines, like the business name) is part of the mark and allowed; small writing in a corner, faint writing over it and codes are still refused.",

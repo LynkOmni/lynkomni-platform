@@ -32,7 +32,7 @@ def walk(seed, steps):
     terms = lambda: {"what": r.choice(["Shop photos", "Shop photos", " "]) if r.random() < .2 else "Shop photos", "currency": r.choice(["USD"] * 9 + ["usd"]), "parts": [{"name": f"Part {n + 1}", "amount": r.choice([1, 333, 10_010, 99_999, 0 if r.random() < .1 else 5_000]), "due": r.choice([None, "2027-02-01"])} for n in range(r.randint(0 if r.random() < .1 else 1, 3))], "lookDays": r.choice([3, 7, 14, 30, 2])}  # noqa: E731
     who = lambda: r.choice(people + ["una-owner"])  # noqa: E731
     for _ in range(steps):
-        k = r.random(); live = [y for y in W.works if y["state"] != "ended"]; w = r.choice(live or W.works) if W.works else None; m = r.randrange(len(w["miles"])) if w else 0
+        k = r.random(); live = [y for y in W.works if y["state"] != "ended"]; w = r.choice(live or W.works) if W.works else None; m = r.randrange(len(w["miles"])) if w and w["miles"] else 0
         if .11 <= k < .17 and len(live) > 5: k = .2 + r.random() * .5                       # a few agreements that go all the way, not many that never start
         if .3 <= k < .73 and r.random() < .8:                                               # mostly a part that this step is for
             fit = ("planned",) if k < .4 else ("held", "changes") if .52 <= k < .6 else ("delivered",) if .6 <= k < .67 else ("held", "delivered") if .67 <= k < .69 else ("argued",) if .69 <= k < .72 else ("held",)
@@ -40,11 +40,22 @@ def walk(seed, steps):
             if l: w, m = r.choice(l)
         if .73 <= k < .76: w = next((y for y in W.works if y["state"] == "ended" and len(y["ratings"]) < 2), w)
         i = w["id"] if w else "zz"; c, d = (w["client"], w["worker"]) if w else ("p0", "p1"); side = lambda a: a if r.random() < .9 else who()  # noqa: E731
-        if k < .04: do("need", who(), {"what": r.choice(["Photos of bread", CONTACT[0], ""]), "currency": "USD", "last": r.choice(["2027-02-01", "2026-01-01"])})
+        if k < .04: do("need", who(), {"what": r.choice(["Photos of bread", CONTACT[0], ""]), "currency": "USD", "last": r.choice(["2027-02-01", "2026-01-01"]), **({"most": r.choice([10, 20, 61])} if r.random() < .4 else {})})
         elif k < .09: do("bid", who(), r.choice(W.briefs)["id"] if W.briefs else "zz", r.choice([5000, 0]), r.choice(["Ten photos", CONTACT[1]]))
+        elif r.random() < .08:
+            n = r.random(); pack = lambda: {"name": r.choice(["Full", "Full", " "]) if r.random() < .2 else "Small", "gets": r.choice(["Ten photos", "Ten photos", CONTACT[0]]) if r.random() < .06 else "Ten photos", "price": r.choice([333, 333, 0]) if r.random() < .2 else 4_000, "days": r.choice([3, 7, 91]) if r.random() < .2 else 3, "changes": r.choice([0, 2, 11]) if r.random() < .2 else 1}  # noqa: E731
+            v = r.choice(W.services) if W.services else None
+            if n < .45 or not v: do("offer_service", who(), {"what": r.choice(["Photos of food"] * 5 + [""]), "words": "Bright and simple", "currency": "USD", "packs": [pack() for _ in range(r.choice([1, 1, 1, 2, 2, 3, 3, 4, 0]))]}, v["id"] if v and r.random() < .3 else None)
+            elif n < .9: do("order", who(), v["id"], r.randint(0, 2), r.choice(["", "For our bakery", CONTACT[1]]))
+            elif n < .97: do("open_service", side(v["worker"]), v["id"], r.random() < .5)
+            else: do("end_service", side(v["worker"]), v["id"])
         elif k < .11 and W.bids: q = r.choice(W.bids); b = W._brief(q["brief"]); do("offers", who(), b["id"]); do("take_bid", side(b["client"]), q["id"])
-        elif k < .17: a, b = who(), who(); do("agree", r.choice([a, b, who()]), a, b, terms())
+        elif k < .17: a, b = who(), who(); do("agree", r.choice([a, b, who()]), a, b, terms() if r.random() < .6 else {"what": "Help in the shop", "currency": "USD", "parts": [], "lookDays": 14, "hourly": {"rate": r.choice([1_003, 1_003, 0]), "most": r.choice([10, 20, 61])}})
         elif k < .27: do("yes", side(r.choice([c, d])), i, w["version"] if w and r.random() < .9 else 1)
+        elif k < .4 and w and w["terms"].get("hourly") and r.random() < .7:
+            do("week", side(c), i, J.add(H.today(), r.choice([0, 0, 1, 7, 15, -1])))
+        elif k < .6 and w and w["miles"][m:m + 1] and w["miles"][m].get("week") and r.random() < .7:
+            g = w["miles"][m]["week"]; do("hours", side(d), i, m, [{"day": J.add(g["from"], z), "minutes": r.choice([125, 480, 480, 600, 0]) if r.random() < .3 else 125, "words": r.choice(["Counted the shelves"] * 5 + [" ", CONTACT[2]])} for z in sorted(r.sample(range(8), r.choice([1, 1, 2, 3])))])
         elif k < .3:
             t = terms()
             if w and r.random() < .7: t = {**w["terms"], "parts": w["terms"]["parts"] + [{"name": "Extra", "amount": 700, "due": None}]}
@@ -58,8 +69,9 @@ def walk(seed, steps):
         elif k < .67: do("changes", side(c), i, m, r.choice(["Brighter please", ""]))
         elif k < .69: do("argue", side(r.choice([c, d])), i, m, r.choice(["Not what we agreed", ""]))
         elif k < .72: do("settle", i, m, {"toWorker": r.choice([0, 1, 333, 200_000]), "client": r.random() < .8, "worker": r.random() < .8, "provider": r.choice([None, "Ann"])})
+        elif k < .72 + .005 and w: do("finish", side(r.choice([c, d])), i)
         elif k < .73: do("give_back", side(d), i, m)
-        elif k < .76 and w: do("sums", i); do("rate", side(r.choice([c, d])), i, r.randint(1, 6), r.choice(["", "Good work"])); do("ratings", i)
+        elif k < .76 and w: do("sums", i); do("extra", side(c), i, r.choice([500, 500, 0]), r.choice(["", "Thank you", CONTACT[0]])); do("bill", side(r.choice([c, d])), i, m); do("rate", side(r.choice([c, d])), i, r.randint(1, 6), r.choice(["", "Good work"])); do("ratings", i)
         elif k < .8:
             f = (at["now"] // DAY + r.randint(0, 2)) * DAY + r.randint(0, 23) * HOUR; org = r.choice(["una", "una", "duo", "solo"]); boss = "solo" if org == "solo" else f"{org}-{r.choice(['owner', 'manager', 'recruiter'])}"
             do("add_shift", boss, org, {"what": r.choice(["Ovens", "Ovens", CONTACT[2]]), "from": f, "to": f + r.choice([4, 6, 8, 13]) * HOUR + r.choice([0, 1200]), "pay": r.choice([999, 1000, 0]) if r.random() < .3 else 1001, "per": r.choice(["hour", "shift"]), "currency": "USD", "way": r.choice(["cash", "provider"]), "places": r.randint(1, 2), **({"lateOff": r.choice([5000, 3333, 10_001])} if r.random() < .5 else {})})
@@ -80,7 +92,7 @@ def walk(seed, steps):
 
 
 def main(argv):
-    text = json.dumps({"version": 1, "staff": STAFF, "share_bp": SHARE, "walks": [walk(n, 420) for n in range(1, 7)]}, ensure_ascii=False, separators=(",", ":")) + "\n"
+    text = json.dumps({"version": 1, "staff": STAFF, "share_bp": SHARE, "walks": [walk(n, 420) for n in range(1, 9)]}, ensure_ascii=False, separators=(",", ":")) + "\n"
     if "--check" in argv:
         with open(OUT, encoding="utf-8") as f: same = f.read() == text
         print("jobwork vectors: " + ("ok" if same else "stale, run python3 tools/jobwork_vectors.py")); return 0 if same else 1

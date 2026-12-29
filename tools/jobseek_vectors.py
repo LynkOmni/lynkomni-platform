@@ -50,6 +50,11 @@ def walk(seed, steps):
         elif k < .495 and S.alerts: a = r.choice(S.alerts); do("often", r.choice([a["person"], who]), a["id"], r.choice(["day", "week"]))
         elif k < .5 and S.alerts: a = r.choice(S.alerts); do("stop", r.choice([a["person"], who]), a["id"])
         elif k < .53: do("ring")
+        elif r.random() < .05:
+            who = r.choice([y["person"] for y in S.profiles] or [who])
+            mine = [y["id"] for y in S.shown if y["person"] == who]; x = do("show", who, {"what": r.choice(["Bread for a wedding", "Bread for a wedding", " "]), "words": r.choice(["Forty loaves", "Forty loaves", "", "Call 0788 123 456"]), "link": r.choice(["", "", "https://bread.example/a", "https://bread.example/work?p=1", "http://bread.example", "https://a@bread.example", "https://bread.example/ä"])}, r.choice(mine + ["zz"]) if mine and r.random() < .4 else None)
+            for n in range(r.choice([1, 1, 5])): do("show_pic", who, x.get("id") or r.choice(mine or ["zz"]), f"pic{n}", r.random() < .85)
+            do("gives", who); do("unshow", r.choice(people), r.choice(S.shown)["id"]) if S.shown and r.random() < .3 else None
         elif k < .55:
             to = r.choice(people); x = do("ask_ref", who, to, r.choice(["Bo L.", ""]) if r.random() < .2 else "Bo L.", r.choice(["My first manager", "Call 0788 123 456"]))
             if x["ok"]: do("say_ref", r.choice([to, who]), x["id"], r.random() < .8, r.choice(["Always on time.", ""])); do("say_ref", to, x["id"], True, "Always on time."); do("gives", who); do("end_ref", r.choice([to, who, "zz"]), x["id"]) if r.random() < .3 else None

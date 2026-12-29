@@ -91,6 +91,13 @@ class Links(unittest.TestCase):
         self.act("rui", "move", a, "shortlisted"); self.assertEqual(self.j.look(self.m, "rui", a, T0)["gave"]["refs"], [{"name": "@bo.lind", "how": "My first manager", "words": "Always on time."}])
         self.assertNotIn("Always on time", self.raw()); self.l.forget("acc-bo", T0); self.assertEqual(self.l.asked_of("acc-bo", T0), []); e = self.l._seek(T0, "amina")[0]; self.assertNotIn("refs", e.gives("amina"))
 
+    def test_own_work_is_shown_with_checked_pictures_only(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import picture_samples as PS  # noqa: E401, E702
+        self.l.keep("amina", P, now=T0); self.assertEqual(self.l.show("amina", {"what": "Wedding bread", "words": "", "link": "http://bread.example"}, now=T0)["why"], "link"); i = self.l.show("amina", {"what": "Wedding bread", "words": "Forty loaves", "link": ""}, now=T0)["id"]
+        self.assertEqual(self.l.add_work_picture("ben", i, b"x", now=T0)["why"], "not_yours"); x = self.l.add_work_picture("amina", i, PS.png_bytes(PS.scene(1200, 900)), now=T0); self.assertTrue(x["ok"]); self.assertEqual(self.l.showing("amina", T0)[0]["pics"], [] if x["held"] else [x["picture"]])
+        self.p.images.pics.get(x["picture"])["state"] = "accepted"; self.p.images.pics.put(x["picture"], {**self.p.images.pics.get(x["picture"]), "state": "accepted"}); self.assertEqual(self.l.showing("amina", T0)[0]["pics"], [])
+        self.assertTrue(self.l.unshow("amina", i, now=T0)["ok"]); self.assertTrue(self.p.images.pics.get(x["picture"])["removed"]); self.assertEqual(self.l.showing("amina", T0), [])
+
     def test_other_sites_wait_for_a_signed_partner_and_end_with_the_job(self):
         i = self.opened()
         with mock.patch("services.job_links.regions.enabled", lambda c, x: False): self.assertEqual(self.l.publish(self.m, "eve", i, ["site_a"], T0)["why"], "coming_soon")

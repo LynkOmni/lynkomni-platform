@@ -30,7 +30,9 @@ export interface JbPast { kind: (typeof JR.apply.past_kinds)[number]; what: stri
 /** A CV file: its bytes are kept and looked at by LynkFiles, here only what it is called. */
 export interface JbFile { name: string; size: number; ref: string }
 export type JbLevel = (typeof JR.seeker.levels)[number];
-export interface JbShares { name: string; photo?: boolean; school?: string; skills: string[]; proved: string[]; langs: string[]; note: string; /** For this job only. */ letter?: string; file?: JbFile; past?: JbPast[]; /** How well each language is spoken, where the person said it. */ speak?: Record<string, JbLevel>; /** What people the person named wrote about them, with their yes. */ refs?: { name: string; how: string; words: string }[] }
+/** A piece of somebody's own work, as others see it; pics are the picture records. */
+export interface JbShown { what: string; words: string; link: string; pics: string[] }
+export interface JbShares { name: string; photo?: boolean; school?: string; skills: string[]; proved: string[]; langs: string[]; note: string; /** For this job only. */ letter?: string; file?: JbFile; past?: JbPast[]; /** How well each language is spoken, where the person said it. */ speak?: Record<string, JbLevel>; /** Pieces of their own work. */ shown?: JbShown[]; /** What people the person named wrote about them, with their yes. */ refs?: { name: string; how: string; words: string }[] }
 export interface JbLog { at: string; by: string; stage: JbStage | JbEnd; reason?: JbReason; words?: string }
 export interface JbApp {
   id: string; job: string; person: string; day: string; way: (typeof JR.apply.ways)[number]; agency: string | null; gave: JbShares; answers: Record<string, string>; stage: JbStage; end: JbEnd | null; reason: JbReason | null; words: string;
@@ -158,7 +160,7 @@ export class LiveJobs {
   /** What the employer sees. With blind hiring the name, the picture, the school, a CV file and references wait for a named person's shortlist; the person's id is never given. */
   view(by: string, id: string): (Omit<JbApp, "person" | "gave"> & { gave: Partial<JbShares>; before: number }) | null {
     const a = this.app(id), j = a && this.job(a.job); if (!a || !j || !this.may(by, j.org, JR.roles)) return null; if (this.staff.find((s) => s.id === by)!.role === "interviewer" && !this.meets.some((m) => m.app === id && !m.off && m.panel.includes(by))) return null;
-    const { person, gave, ...rest } = structuredClone(a), g: Partial<JbShares> = gave; for (const l of rest.log) if (l.by === person) l.by = ""; if (!a.shown) { delete g.name; delete g.photo; delete g.school; delete g.file; delete g.refs; for (const x of g.past ?? []) if (x.kind === "school") x.where = ""; }
+    const { person, gave, ...rest } = structuredClone(a), g: Partial<JbShares> = gave; for (const l of rest.log) if (l.by === person) l.by = ""; if (!a.shown) { delete g.name; delete g.photo; delete g.school; delete g.file; delete g.refs; delete g.shown; for (const x of g.past ?? []) if (x.kind === "school") x.where = ""; }
     return { ...rest, gave: g, before: this.apps.filter((x) => x.person === person && x.id !== id && !x.gone && x.day <= a.day && this.job(x.job)?.org === j.org).length };
   }
   /** Which must-haves and which asked answers do not fit, for the person who decides. It never moves anybody. */

@@ -33,3 +33,12 @@
 .jo-help { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-control); background: var(--brand-subtle); min-width: 0; }
 .jo-help p { white-space: pre-line; } .jo-help .jo-note { color: var(--text-primary); }
 .jo-btns button.jo-chosen { background: var(--brand-subtle); }
+.jo-piece { display: flex; flex-direction: column; gap: 8px; padding-block-start: 10px; border-block-start: 1px solid var(--border-subtle); min-width: 0; }
+.jo-size { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); min-width: 0; }
+.jo-size legend { padding-inline: 6px; font: 600 14px var(--font-body); }
+.jo-days { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.jo-parts .jo-days li { display: block; padding: 0; border: 0; overflow-wrap: anywhere; } .jo-days .jo-btns { margin-block-start: 6px; }
+.jo-link { overflow-wrap: anywhere; }
+.jo-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.jo-upload { min-height: 44px; padding: 10px 16px; box-sizing: border-box; border: 1px solid var(--border-input); border-radius: var(--radius-control); font: 600 15px var(--font-body); }
+.jo-btns .jo-note { align-self: center; }

@@ -25,6 +25,7 @@ import { jobCalendar, jobCalendarKeep, jobWay } from "../../../ts/src/jobsway.js
 import type { JyTime } from "../../../ts/src/jobsway.js";
 import type { JbJob } from "../../../ts/src/jobslive.js";
 import { jfLook } from "../../../ts/src/jobsfind.js";
+import { JobPics } from "../../../ts/src/jobspics.js";
 import type { JqLearn } from "../../../ts/src/jobsmore.js";
 import { jcChoose } from "../../../ts/src/jobscv.js";
 import { deliverOutput } from "../../../ts/src/outputs.js";
@@ -34,7 +35,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ReportHost } from "../../../ts/src/reportform.js";
 
 declare const DATA: Build & { jobsShareBp: number };
-const STAGES = ["find", "find_choices", "jobs_map", "job_open", "apply_more", "practice", "business", "apply_missing", "work_abroad", "applications", "interview_time", "ask_times", "interview_set", "offer", "ask_offer", "offer_letter", "not_chosen", "work", "passport", "profile", "work_school", "reference", "profile_help", "no_profile", "waits_offline"] as const;
+const STAGES = ["find", "find_choices", "jobs_map", "job_open", "apply_more", "practice", "business", "apply_missing", "work_abroad", "applications", "interview_time", "ask_times", "interview_set", "offer", "ask_offer", "offer_letter", "not_chosen", "work", "services", "own_service", "order", "work_hours", "bill_extra", "show_work", "passport", "profile", "work_school", "reference", "profile_help", "no_profile", "waits_offline"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "find", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -53,7 +54,7 @@ function amounts(): { currency: string; amt: (cents: number) => number } {
 }
 let X: JbSample, CUR = "USD";
 /** The offer letters signed on this sample page. */
-const SIGNED = new Set<string>();
+const SIGNED = new Set<string>(), BILLED = new Set<string>();
 const HOME = { lat: -1_301_250, lon: 36_830_680 };
 const ST = newJmState(JB_ME);   // one state for the page's whole life: the trail puts its places back into it
 /** Real streets of LynkMap's sample city around the sample home. The way to a job is worked out once for each job. */
@@ -61,6 +62,8 @@ const WAYS = new Map<string, JyTime[]>();
 const ways = (j: JbJob): JyTime[] => { const me = X.S.profile(JB_ME)?.spot; if (!me || !j.spot || j.where === "remote") return []; const k = `${j.id}/${me.lat}/${me.lon}`, had = WAYS.get(k); if (had) return had; const l = jobWay(mwLand().city().net, me, j.spot, NOW()); WAYS.set(k, l); return l; };
 const MAP = new JobMap({ t: (k, v) => t(k, v), look: () => look(), H: () => X.H, S: () => X.S, person: JB_ME, ways, now: () => ({ find: jfLook(look(), X, ST), only: ST.only, open: ST.open, way: ST.way }) });
 function sample(): void { const a = amounts(); X = jobSample({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, spot: HOME }); jobSampleMore(X, a); CUR = a.currency; }
+/** The pictures a person adds to the work they show; on this page they stay on the page. */
+const PICS = new JobPics((k, v) => t(k, v), esc, (piece, pic) => { X.S.showPic(JB_ME, piece, pic, true); ST.fr = {}; ST.note = { ok: true, key: "jf_saved" }; }, () => draw());
 /** LynkAcademy's sample courses and tests for a skill, and accounts a person can name; made up like the rest of this page. */
 const LEARN: Record<string, JqLearn[]> = { "Food safety": [{ id: "fs1", kind: "course", title: "Food safety, level 2", by: "Riverside School", price: null, hours: 6 }, { id: "fs2", kind: "test", title: "Food safety test", by: "Riverside School", price: null, hours: 1 }], Till: [{ id: "ti1", kind: "test", title: "Working the till", by: "Town College", price: null, hours: 1 }], Typing: [{ id: "ty1", kind: "course", title: "Typing with ten fingers", by: "Town College", price: null, hours: 8 }] };
 const PEOPLE: Record<string, string> = { "bo.lind": "Bo Lind", "lina.m": "Lina M." };
@@ -70,6 +73,7 @@ const REPORT = new ReportHost({ look: () => ({ t, esc, lang: W.htmlLang(), when:
 const look = (): JmLook => ({ t, esc, lang: W.htmlLang(), online: S.online, money: (m, cur) => C.money(m, cur), date: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)),
   when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(n),
   chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, dir: $("#screen").getAttribute("dir") === "rtl" ? "rtl" : "ltr", out: (d, kind) => deliverOutput(d, kind), countries: DATA.packOrder.filter((c) => !DATA.packs[c]?.sample), place: (town) => { const at = mwTown(town); return at ? { lat: at[0], lon: at[1] } : null; }, learn: (s) => LEARN[s] ?? [], who: (h) => (PEOPLE[h] ? { id: h === "bo.lind" ? "bo" : "lina", name: PEOPLE[h]! } : null), langs: [...new Set(["en", ...Object.keys(DATA.i18n)])].filter((x) => x !== "sr-Latn"),
+  share: DATA.jobsShareBp, pic: (i) => PICS.of(i), picBox: (piece) => PICS.box(piece), invoice: { has: (w, i) => BILLED.has(`${w}:${i}`), put: (w, i) => { BILLED.add(`${w}:${i}`); return { ok: true }; } },
   currency: CUR, amount: (s, cur) => ckParseAmount(s, digits(cur)), whole: (s) => ckParseAmount(s, 0), typed: (m, cur) => { const d = digits(cur), s = String(m).padStart(d + 1, "0"); return d ? `${s.slice(0, -d)}${/^0+$/.test(s.slice(-d)) ? "" : `.${s.slice(-d)}`}` : s; },
   way: ways, map: { any: () => MAP.any(), list: () => MAP.list.html(), way: () => MAP.one.html() },
   calendar: (i) => { const m = X.H.meets.find((y) => y.id === i), j = m && X.H.job(X.H.app(m.app)!.job); if (m && j && m.picked !== null) jobCalendarKeep(jobCalendar({ ref: `interview-${i}`, title: `${j.title}, ${X.H.org(j.org)!.name}`, ...m.times[m.picked]! }, NOW())); },
@@ -100,16 +104,19 @@ function act(a: string): void {
   if (a.startsWith("jo:report:")) { const j = X.H.job(a.slice(10)); if (j) REPORT.start({ kind: "job", ref: j.id, label: j.title, owner: j.org, lang: "en" }); draw(); return; }
   if (a === "jo:back" && (ST.open || ST.biz) && TRAIL?.canBack()) { TRAIL.back(); return; }
   if (a.startsWith("jo:spot:")) (ST.open ? MAP.one : MAP.list).pressed(a.slice(8).split("+"));
+  if (PICS.act(a)) return;
   if (jobsMeAct(look(), X, ST, a)) draw();
 }
 function stage(k: Stage): void {
-  S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); SIGNED.clear(); sample(); Object.assign(ST, newJmState(JB_ME)); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
+  S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); SIGNED.clear(); BILLED.clear(); PICS.clear(); sample(); Object.assign(ST, newJmState(JB_ME)); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
   if (k === "jobs_map") ST.map = true; if (k === "find_choices") { ST.f = { open: "1", sort: "pay", within: "25", checked: "1" }; } if (k === "business") ST.biz = "umu"; if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
   if (k === "applications" || k === "not_chosen" || k === "interview_time" || k === "interview_set" || k === "offer" || k === "offer_letter") ST.tab = "apps"; if (k === "interview_time" || k === "interview_set") ST.open = job("Shop"); if (k === "interview_set") { const m = X.H.meets.find((y) => !y.off && X.H.app(y.app)!.person === JB_ME); if (m) X.H.pick(JB_ME, m.id, 0); } if (k === "not_chosen") ST.open = job("Van");
   if (k === "offer" || k === "offer_letter" || k === "ask_offer") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); } if (k === "ask_offer") { ST.tab = "apps"; jobsMeAct(L, X, ST, `jo:askform:offer:${X.H.offers.at(-1)?.id ?? ""}`); } if (k === "offer_letter") jobsMeAct(L, X, ST, `jo:letter:${X.H.offers.at(-1)?.id ?? ""}`);
   if (k === "apply_more") { ST.open = job("Baker"); ST.answers = { "~letter": "I live ten minutes away and like early mornings." }; ST.cv = { name: "Amina K CV.pdf", size: 84_000, ref: "sample" }; }
   if (k === "ask_times") { ST.tab = "apps"; ST.open = job("Shop"); jobsMeAct(L, X, ST, `jo:askform:times:${X.H.meets.find((y) => !y.off && X.H.app(y.app)!.person === JB_ME)?.id ?? ""}`); }
   if (k === "practice") { ST.open = job("Baker"); ST.more = "practice"; } if (k === "reference") { ST.tab = "me"; ST.more = "ref"; } if (k === "work_school") { ST.tab = "me"; ST.more = "past"; } if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
+  if (["services", "own_service", "order", "work_hours", "bill_extra"].includes(k)) { ST.tab = "work"; const of = (id: string): string => X.W.services.find((y) => y.worker === id)?.id ?? "", deal = (what: string): string => X.W.works.find((y) => y.terms.what.startsWith(what))?.id ?? ""; if (k === "own_service") ST.fr = { open: `service:${of(JB_ME)}` }; if (k === "order") ST.fr = { open: `order:${of("noor")}:1` }; if (k === "services") { ST.fr = { find: "food" }; } if (k === "work_hours") ST.fr = { [`time:${deal("Help")}:0`]: "3:30" }; if (k === "bill_extra") { const id = deal("Ten recipes"), w = X.W.works.find((y) => y.id === id)!; w.client = JB_ME; w.worker = "noor"; ST.fr = { open: `extra:${id}` }; } }
+  if (k === "show_work") { ST.tab = "me"; ST.fr = { open: "show:" }; }
   if (k === "waits_offline") { ST.open = job("Baker"); ST.answers = { early: "yes", years: "3" }; jobsMeAct(L, X, ST, "jo:apply"); }
   panel(); draw();
 }
@@ -122,7 +129,8 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; mwCountry(() => (C.pack().sample ? "" : C.pack().code)); sample(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  const typed = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("jo:") && jobsMeInput(ST, k, i.value, i.checked) && e.type === "change") draw(); };
+  const typed = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (/^(jo|fr):/.test(k) && jobsMeInput(ST, k, i.value, i.checked) && e.type === "change") draw(); };
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, p = i.dataset?.["file"]?.startsWith("jpic:") ? i.files?.[0] : undefined; if (p) { PICS.choose(i.dataset["file"]!, p); i.value = ""; } });
   document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, f = i.dataset?.["file"] === "jo:cv" ? i.files?.[0] : undefined; if (f) void f.slice(0, 8).arrayBuffer().then((b) => { jcChoose(ST, { name: f.name, size: f.size, ref: "chosen" }, new Uint8Array(b)); draw(); }); });
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "jo:q") { e.preventDefault(); ST.q = i.value; draw(); } });

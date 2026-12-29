@@ -257,7 +257,7 @@ class Jobs:
         for l in r["log"]:
             if l["by"] == person: l["by"] = ""
         if not a["shown"]:
-            for k in ("name", "photo", "school", "file", "refs"): r["gave"].pop(k, None)
+            for k in ("name", "photo", "school", "file", "refs", "shown"): r["gave"].pop(k, None)
             for x in r["gave"].get("past") or []:
                 if x["kind"] == "school": x["where"] = ""
         r["before"] = sum(x["person"] == person and x["id"] != i and not x["gone"] and x["day"] <= a["day"] and s.job(x["job"])["org"] == j["org"] for x in s.apps)

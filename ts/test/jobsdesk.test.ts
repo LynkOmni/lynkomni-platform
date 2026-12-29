@@ -10,7 +10,7 @@ import type { JdLook, JdState } from "../src/jobsdesk.js";
 const ROOT = existsSync("web") ? "." : "..", EN: Record<string, string> = Object.assign({}, ...["jobs", "jobsdesk", "jobhelp", "fields", "office"].map((n) => JSON.parse(readFileSync(`${ROOT}/web/${n}/strings.en.json`, "utf8")) as Record<string, string>));
 const t = (k: string, v: Record<string, string | number> = {}): string => { const w = EN[k]; if (w === undefined) throw new Error(`no word ${k}`); return w.replace(/\{(\w+)\}/g, (m, x: string) => String(v[x] ?? m)); };
 const NOW = 1_798_545_600;   // 29 December 2026, 12:00 UTC
-const look = (online = true): JdLook => ({ t, esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: "en", dir: "ltr", online, currency: "USD", money: (m, c) => `${m} ${c}`, date: (d) => d, when: (s) => new Date(s * 1000).toISOString().slice(0, 16), num: String, country: (c) => c, language: (c) => c, langs: [{ id: "en", label: "English" }],
+const look = (online = true): JdLook => ({ share: 500, t, esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: "en", dir: "ltr", online, currency: "USD", money: (m, c) => `${m} ${c}`, date: (d) => d, when: (s) => new Date(s * 1000).toISOString().slice(0, 16), num: String, country: (c) => c, language: (c) => c, langs: [{ id: "en", label: "English" }],
   amount: (s) => (/^\d+$/.test(s) ? Number(s) * 100 : null), whole: (s) => (/^\d+$/.test(s) ? Number(s) : null), typed: (m) => String(m / 100), sec: (d, h) => { const x = Date.parse(`${d}T${h}:00Z`) / 1000 - 7200; return Number.isNaN(x) ? null : x; }, hm: (s) => new Date((s + 7200) * 1000).toISOString().slice(11, 16) });
 const make = (who: keyof typeof JT_TEAM, plan = { openJobs: 10 as number | null, contacts: null as number | null }, checked = true): { X: JtSample; st: JdState } => ({ X: jobsTeam({ now: () => NOW, country: "RW", other: "KE", currency: "USD", lang: "en", amt: (c) => c, shareBp: 500, plan, checked }), st: newJdState(JT_TEAM[who], JT_ORG) });
 const id = (X: JtSample, who: string, job = X.baker): string => X.H.apps.find((a) => a.person === who && (a.job === job || !job))!.id;
@@ -63,7 +63,7 @@ test("hours: the same on both sides settles them; a difference is settled only b
 });
 test("freelance: accepting hands the money step to the partner, and the share is on top", () => {
   const { X, st } = make("owner"); st.tab = "work"; const w = X.W.works[0]!; assert.ok(jobsDeskHtml(look(), X, st).includes("You pay 15750 USD. 750 USD of it is the LynkOmni share."));   // 5% of 15,000
-  jobsDeskAct(look(), X, st, `jd:accept:${w.id}:0`); assert.deepEqual([w.miles[0]!.state, w.miles[0]!.asked], ["accepted", "release"]); const b = X.W.bids.find((q) => q.worker === "Noor H.")!; jobsDeskAct(look(), X, st, `jd:bid:${b.id}`); assert.equal(b.state, "taken");
+  jobsDeskAct(look(), X, st, `fr:accept:${w.id}:0`); assert.deepEqual([w.miles[0]!.state, w.miles[0]!.asked], ["accepted", "release"]); const b = X.W.bids.find((q) => q.worker === "Noor H.")!; jobsDeskAct(look(), X, st, `jd:bid:${b.id}`); assert.equal(b.state, "taken");
 });
 test("looking for people shows no name; a letter goes once", () => {
   const { X, st } = make("recruiter"); st.tab = "search"; const h = jobsDeskHtml(look(), X, st); assert.ok(!h.includes("Vera B.") && h.includes("Yuki A."));   // Yuki said yes

@@ -5,7 +5,6 @@
 import { JOBS } from "./jobs.generated.js";
 import type { JbJob, JbKind, JbPer } from "./jobslive.js";
 import type { JsAlert, JsLook, JsProfile } from "./jobseek.js";
-import type { JwWork } from "./jobwork.js";
 import type { JmEngines, JmLook, JmState } from "./jobsme.js";
 import { juBtn, juCard, juP, juPay, juPlace, juRow } from "./jobsui.js";
 import { jqDone, jqFollow, jqHome, jqKept, jqPermits, jqSpeak } from "./jobsmore.js";
@@ -102,10 +101,6 @@ export const jfWishDone = (st: JmState): void => { for (const k of JF_WISH) dele
 // ---- freelance work that clients ask for, and rating it afterwards ----
 export function jfAsked(L: JmLook, E: JmEngines, st: JmState): string {
   const t = E.H.today(), l = E.W.briefs.filter((b) => b.open && b.last >= t && b.client !== st.person); if (!l.length) return "";
-  return `<h2>${L.esc(L.t("jf_asked"))}</h2>${l.map((b) => { const mine = E.W.offers(st.person, b.id).find((q) => q.state === "open"); return juCard(`<h3 data-names="off" dir="auto">${L.esc(b.what)}</h3>${juP(L, L.t("jo_until", { day: L.date(b.last) }), "")}${mine ? `<p class="jo-pay">${L.esc(L.money(mine.amount, b.currency))}</p>${juP(L, L.t("jf_bid_sent"), "jo-tag")}` : st.more === `bid:${b.id}` ? `${jfBox(L, "jfBid", `${L.t("jf_bid_pay")} (${b.currency})`, "bid", st.bid, "250", "decimal")}<label class="jo-field" for="jfBidW"><span>${L.esc(L.t("jf_letter"))}</span><textarea id="jfBidW" rows="2" data-in="jo:words" data-draft="jobs:bid" placeholder="${L.esc(L.t("jf_letter_hint"))}">${L.esc(st.words)}</textarea></label>${juP(L, L.t("jf_bid_free"))}${juRow([juBtn(L, `jo:bid:${b.id}`, "jf_bid_send", "jo-main", b.what), juBtn(L, "jo:more:", "jo_back")])}` : juRow([juBtn(L, `jo:tobid:${b.id}`, "jf_bid_send", "jo-main", b.what)])}`); }).join("")}`;
-}
-export function jfRateWork(L: JmLook, E: JmEngines, st: JmState, w: JwWork): string {
-  if (w.state !== "ended") return ""; const side = w.worker === st.person ? "worker" : "client", both = E.W.ratings(w.id); if (both.length) return `<ul class="jo-parts">${both.map((r) => `<li><strong>${L.esc(L.num(r.stars))} ★</strong><span data-names="off" dir="auto">${L.esc(r.words)}</span></li>`).join("")}</ul>`;
-  return `${w.ratings.some((r) => r.by === side) || !w.miles.some((m) => m.toWorker > 0) ? "" : jfRateForm(L, st, `jo:ratework:${w.id}`)}${juP(L, L.t("jf_rate_both", { n: L.num(JOBS.reviews.days) }))}`;
+  return `<h2>${L.esc(L.t("jf_asked"))}</h2>${l.map((b) => { const mine = E.W.offers(st.person, b.id).find((q) => q.state === "open"); return juCard(`<h3 data-names="off" dir="auto">${L.esc(b.what)}</h3>${juP(L, L.t("jo_until", { day: L.date(b.last) }), "")}${b.most ? juP(L, `${L.t("jf_need_hour")} · ${L.t("jf_need_most")}: ${L.num(b.most)}`) : ""}${mine ? `<p class="jo-pay">${L.esc(L.money(mine.amount, b.currency))}</p>${juP(L, L.t("jf_bid_sent"), "jo-tag")}` : st.more === `bid:${b.id}` ? `${jfBox(L, "jfBid", b.most ? L.t("jf_bid_hour", { currency: b.currency }) : `${L.t("jf_bid_pay")} (${b.currency})`, "bid", st.bid, "250", "decimal")}<label class="jo-field" for="jfBidW"><span>${L.esc(L.t("jf_letter"))}</span><textarea id="jfBidW" rows="2" data-in="jo:words" data-draft="jobs:bid" placeholder="${L.esc(L.t("jf_letter_hint"))}">${L.esc(st.words)}</textarea></label>${juP(L, L.t("jf_bid_free"))}${juRow([juBtn(L, `jo:bid:${b.id}`, "jf_bid_send", "jo-main", b.what), juBtn(L, "jo:more:", "jo_back")])}` : juRow([juBtn(L, `jo:tobid:${b.id}`, "jf_bid_send", "jo-main", b.what)])}`); }).join("")}`;
 }
 

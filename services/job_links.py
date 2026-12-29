@@ -18,7 +18,7 @@ from services import six_partners
 from services.jobs import _now, _who
 
 LINKS = J.JOBS["links"]
-MINE = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "refs")
+MINE = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "refs", "shown")
 
 
 class Board:
@@ -95,7 +95,31 @@ class JobLinks:
 
     def apply(s, person, ref, answers, now=None, letter="", **more):
         """With the saved profile and the skills somebody proved; what goes is exactly what the person's page showed."""
-        gave = s._seek(_now(now), person)[0].gives(person); return s.jobs.apply(person, ref, {**gave, **({"letter": letter.strip()} if letter.strip() else {})}, answers, now=now, **more) if gave else J.no("name")
+        gave = s._seek(_now(now), person)[0].gives(person)
+        if gave and gave.get("shown"): gave["shown"] = s._seen(gave["shown"])
+        return s.jobs.apply(person, ref, {**gave, **({"letter": letter.strip()} if letter.strip() else {})}, answers, now=now, **more) if gave else J.no("name")
+
+    # ---- showing own work: words, one secure address and pictures; every picture passes the picture rules and the safety scan first
+    def show(s, person, d, i=None, now=None): return s._mine(person, "show", person, d, i, now=now)
+    def unshow(s, person, i, now=None):
+        r = s._mine(person, "unshow", person, i, now=now)
+        if r["ok"]: [s.p.images.remove(person, k) for k in s._pics(person, i)]
+        return r
+    def add_work_picture(s, person, i, data, ask_for_check=False, now=None):
+        """A picture that breaks a rule raises images.PictureRefused with every reason; one held for a person at LynkOmni is not shown until then."""
+        x = next((y for y in s._seek(_now(now), person)[0].shown if y["id"] == i), None)
+        if not x: return J.no("not_yours")
+        if len(x["pics"]) >= K.SEEK["shown_pictures"]: return J.no("too_many")
+        got = s.p.images.add(person, "work_photo", data, for_id=i, ask_for_check=ask_for_check); s._mine(person, "show_pic", person, i, got["picture_id"], True, now=now); return J.yes(picture=got["picture_id"], held=got["state"] != "confirmed")
+    def remove_work_picture(s, person, i, pic, now=None):
+        if pic not in s._pics(person, i): return J.no("not_yours")
+        s.p.images.remove(person, pic); return s._mine(person, "show_pic", person, i, pic, False, now=now)
+    def _pics(s, person, i): return [k for k, r in s.p.images.pics.items() if r["owner"] == person and r["kind"] == "work_photo" and r.get("for_id") == i and not r.get("removed")]
+    def _seen(s, l):
+        """Only pictures whose check is clean."""
+        def ok(k): r = s.p.images.pics.get(k) or {}; return r.get("state") == "confirmed" and not r.get("removed")
+        return [{**x, "pics": [k for k in x["pics"] if ok(k)]} for x in l]
+    def showing(s, person, now=None): return s._seen(s._seek(_now(now), person)[0].showing(person))
 
     # ---- references: the person named writes them, or says no
     def ask_ref(s, person, handle, how, now=None):
@@ -121,6 +145,7 @@ class JobLinks:
 
     def forget(s, person, now=None):
         for _, i, b in s._all("ref", _who(person)): s._mine(b["person"], "end_ref", person, i, now=now)
+        [s.p.images.remove(person, k) for x in s._seek(_now(now), person)[0].shown for k in s._pics(person, x["id"])]
         e, _ = s._seek(_now(now), person); e.forget(person); e.keys.pop(person, None); s._keep(e, person)
 
     def held(s, person, now=None):

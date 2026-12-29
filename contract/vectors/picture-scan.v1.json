@@ -1018,6 +1018,41 @@
     "jpeg",
     "webp"
    ]
+  },
+  "work_photo": {
+   "any_shape_up_to": 4,
+   "best": [
+    1920,
+    1440
+   ],
+   "checks": [
+    "blank",
+    "too_dark",
+    "too_bright",
+    "blurry",
+    "text",
+    "watermark",
+    "code",
+    "duplicate"
+   ],
+   "max": [
+    6000,
+    6000
+   ],
+   "max_bytes": 8388608,
+   "min": [
+    600,
+    600
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "types": [
+    "png",
+    "jpeg",
+    "webp"
+   ]
   }
  },
  "version": 1

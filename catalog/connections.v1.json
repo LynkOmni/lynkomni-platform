@@ -422,6 +422,18 @@
    "build_section": "8B"
   },
   {
+   "id": "jobs-inv",
+   "from": "lynkjobs",
+   "to": "lynkinv",
+   "what": "A paid part of freelance work becomes a paid invoice in the worker's own LynkInv, only when the worker asks",
+   "events": [
+    "InvoiceIssued"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "8B"
+  },
+  {
    "id": "academy-jobs",
    "from": "lynkacademy",
    "to": "lynkjobs",

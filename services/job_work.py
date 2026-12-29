@@ -15,10 +15,11 @@ from core import secretbox
 from services import six_partners
 from services.billing import JOBS_FREELANCE_SHARE_BPS
 from services.job_links import Board
+from services.improvements import _cur
 from services.jobs import _now, _who
 
-EITHER = {"need", "bid", "take_bid", "yes", "alter", "hold", "deliver", "accept", "changes", "argue", "give_back", "rate"}
-LISTS = {"brief": "briefs", "bid": "bids", "work": "works", "shift": "shifts", "take": "takes", "held": "held", "yes": "yesses"}
+EITHER = {"offer_service", "open_service", "end_service", "order", "week", "hours", "finish", "extra", "need", "bid", "take_bid", "yes", "alter", "hold", "deliver", "accept", "changes", "argue", "give_back", "rate"}
+LISTS = {"service": "services", "brief": "briefs", "bid": "bids", "work": "works", "shift": "shifts", "take": "takes", "held": "held", "yes": "yesses"}
 
 
 class Hiring(Board):
@@ -34,6 +35,7 @@ class JobWork:
         s.p, s.jobs, s.db, s.partner = platform, platform.jobs, platform.c.store.db, partner or six_partners.SandboxWorkHold()
         s.db.executescript("""create table if not exists jobs_work(kind text not null, id text not null, box blob not null, primary key(kind, id));
             create table if not exists jobs_where(id text primary key, country text not null);
+            create table if not exists jobs_billed(work text not null, part integer not null, m text not null, invoice text not null, primary key(work, part));
             create table if not exists jobs_settle(work text not null, part integer not null, side text not null, amount integer not null, primary key(work, part, side));""")
         platform.flow.on_tick.append(lambda kind, subjects, now: s.daily(now) if kind == "daily" else [])
 
@@ -77,9 +79,10 @@ class JobWork:
         if step not in EITHER: raise ValueError(f"{step} is not a step people take themselves")
         me = s._me(by, m)
         if step == "need" and country not in regions.COUNTRIES: return J.no("place")
-        if step == "hold" and not regions.enabled(s._country(a[0]) or "", "work_hold"): return J.no("coming_soon")
+        if step in ("offer_service", "order") and country not in regions.COUNTRIES and not (step == "offer_service" and len(a) > 1 and a[1]): return J.no("place")
+        if step in ("hold", "week", "extra") and not regions.enabled(s._country(a[0]) or "", "work_hold"): return J.no("coming_soon")
         r = s._do(step, me, *a, now=now)
-        if r["ok"] and step == "need": s._set_country(r["id"], country)
+        if r["ok"] and step in ("need", "offer_service", "order") and country in regions.COUNTRIES: s._set_country(r["id"], country)
         if r["ok"] and step == "take_bid": q = s._one("bid", a[0]); s._set_country(r["id"], s._country(q["brief"]))
         return r
 
@@ -110,6 +113,33 @@ class JobWork:
         r = s._do("settle", work, part, d, now=now)
         if r["ok"]: s.db.execute("delete from jobs_settle where work=? and part=?", (work, part)); s.db.commit()
         return r
+
+    # ---- own services, for anybody who looks
+    def find_services(s, words="", country=None, now=None):
+        """Every word asked for is in the service; the newest first, never a rank of people. The worker's name is the one on their own profile."""
+        t, want, out = _now(now), [w for w in words.casefold().split() if w], []
+        for x in s._all("service"):
+            text = " ".join([x["what"], x["words"], *(f"{p['name']} {p['gets']}" for p in x["packs"])]).casefold(); land = s._country(x["id"])
+            if x["open"] and all(w in text for w in want) and (not country or land == country): out.append({**{k: x[k] for k in ("id", "what", "words", "currency", "packs")}, "name": s._name(x["worker"], t), "country": land, "shown": [] if x["worker"].startswith("m:") else s.p.job_links.showing(x["worker"], t)})
+        return out[::-1]
+
+    # ---- a bill for a paid part, and the same bill in the worker's own LynkInv
+    def bill(s, by, work, part, m=None, now=None):
+        t = _now(now); b = s._open(t, [], []).bill(s._me(by, m), work, part); return b and {**{k: v for k, v in b.items() if k not in ("worker", "client")}, "from": s._name(b["worker"], t), "to": s._name(b["client"], t)}
+    def to_invoice(s, by, m, work, part, now=None):
+        """The worker's own business in LynkInv gets the paid part as a paid invoice, once; the money already went through the licensed partner."""
+        if s.p.shared.role(m, by) not in J.JOB["approve"]: return J.no("not_allowed")
+        x = s._one("work", work)
+        if not x or x["worker"] not in (by, f"m:{m}"): return J.no("not_yours")
+        b = s.bill(by, work, part, m=m if x["worker"].startswith("m:") else None, now=now)
+        if not b: return J.no("not_ended")
+        if b["currency"] != _cur(s.p, m): return J.no("pay")
+        old = s.db.execute("select invoice from jobs_billed where work=? and part=?", (work, part)).fetchone()
+        if old: return J.yes(invoice=old[0])
+        try: inv = s.p.invoicing.issue(m, b["to"], [{"name": " · ".join(y for y in (b["what"], b["name"]) if y), "qty_milli": 1000, "unit_minor": b["amount"]}], due_days=0, included=True)
+        except PermissionError: return J.no("plan")
+        s.p.invoicing.record_payment(m, inv["id"], "provider", b["amount"], provider_confirmed=True, payment_ref=f"job:{work}:{part}")
+        s.db.execute("insert into jobs_billed values(?,?,?,?)", (work, part, m, inv["id"])); s.db.commit(); return J.yes(invoice=inv["id"])
 
     # ---- day and shift work
     def add_shift(s, m, by, d, now=None):
@@ -162,7 +192,7 @@ class JobWork:
         t, me = _now(now), s._me(by, m); w = s._open(t, [], [])
         works = [{"id": x["id"], "side": "client" if x["client"] == me else "worker", "with": s._name(x["worker"] if x["client"] == me else x["client"], t), "terms": x["terms"], "version": x["version"], "state": x["state"], "miles": [{k: v for k, v in y.items() if k != "told"} for y in x["miles"]], "sums": w.sums(x["id"]), "ratings": w.ratings(x["id"]), "can_pay_in": regions.enabled(s._country(x["id"]) or "", "work_hold")} for x in w.works if me in (x["client"], x["worker"])]
         shifts = [] if m else [{**{k: y[k] for k in ("id", "what", "from", "to", "pay", "per", "currency", "way", "off")}, **{k: x[k] for k in ("state", "minutes", "due", "paid")}} for x in w.takes if x["person"] == me and (y := w.shift(x["shift"]))]
-        briefs = [{**{k: b[k] for k in ("id", "what", "currency", "last", "open")}, "offers": [{"id": q["id"], "name": s._name(q["worker"], t), "amount": q["amount"], "words": q["words"], "state": q["state"]} for q in w.offers(me, b["id"])]} for b in w.briefs if b["client"] == me]
-        return {"works": works, "shifts": shifts, "needs": briefs}
+        briefs = [{**{k: b[k] for k in ("id", "what", "currency", "last", "open", "most") if k in b}, "offers": [{"id": q["id"], "name": s._name(q["worker"], t), "amount": q["amount"], "words": q["words"], "state": q["state"]} for q in w.offers(me, b["id"])]} for b in w.briefs if b["client"] == me]
+        return {"works": works, "shifts": shifts, "needs": briefs, "services": [dict(x) for x in w.services if x["worker"] == me]}
 
     def daily(s, now=None): s._do("tick", now=now); return []

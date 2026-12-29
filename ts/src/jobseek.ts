@@ -4,13 +4,16 @@
 import { JOBS } from "./jobs.generated.js";
 import { locDistanceM } from "./location.js";
 import { jbAdd, jbContact, jbDayOk, jbDays, jbIsIn, jbKey, jbPastBad, jbWhole } from "./jobslive.js";
-import type { JbJob, JbKind, JbLevel, JbPast, JbPer, JbRes, JbShares, JbSpot, LiveJobs } from "./jobslive.js";
+import type { JbJob, JbKind, JbLevel, JbPast, JbPer, JbRes, JbShares, JbShown, JbSpot, LiveJobs } from "./jobslive.js";
 
+/** One secure address, no name or password in it. */
+export const jsLinkOk = (s: string): boolean => s.length <= 300 && /^https:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?:[/?#][!-~]*)?$/.test(s);
 const JS = JOBS.seeker, JP = JOBS.passport, jsNo = (why: string): JbRes => ({ ok: false, why });
 export interface JsProfile {
   person: string; name: string; school: string; skills: string[]; langs: string[]; note: string; country: string; spot: JbSpot | null; far: number | null; kinds: JbKind[]; remote: boolean; pay: { least: number; currency: string; per: JbPer } | null;
   from: string | null; hours: number | null; permits: string[]; access: string[]; open: (typeof JS.open_to)[number]; hide: string[]; worksAt: string | null; /** Work and school the person wrote down. */ past?: JbPast[]; /** The town the distance is measured from, as typed. */ town?: string; speak?: Record<string, JbLevel>;
 }
+export interface JsShown extends JbShown { id: string; person: string }
 /** Somebody the person named, who writes a few words about them only when they want to. */
 export interface JsRef { id: string; person: string; to: string; name: string; how: string; state: "asked" | "yes" | "no" | "back"; words: string; day: string }
 export interface JsLook { words?: string; country?: string; kinds?: JbKind[]; remote?: boolean; near?: JbSpot | null; within?: number; pay?: { least: number; currency: string; per: JbPer } | null; by?: string; hours?: number; access?: string[]; permit?: boolean; today?: boolean; where?: JbJob["where"][]; /** Shown for fewer days than this. */ fresh?: number; checked?: boolean; org?: string; /** Asks for no skill. */ easy?: boolean; sort?: (typeof JS.sorts)[number] }
@@ -22,7 +25,7 @@ export interface JsNote { id: string; org: string; person: string; by: string; d
 
 export class LiveSeek {
   profiles: JsProfile[] = []; saved: { person: string; job: string }[] = []; hidden: { person: string; job: string }[] = []; alerts: JsAlert[] = []; lines: JsLine[] = []; shares: JsShare[] = []; notes: JsNote[] = [];
-  refs: JsRef[] = [];
+  refs: JsRef[] = []; shown: JsShown[] = [];
   rated: { org: string; line: string; stars: number; day: string; words: string; answer: string }[] = [];
   constructor(readonly H: LiveJobs, public told: (person: string, what: string, about: string) => void = () => undefined) {}
 
@@ -33,9 +36,18 @@ export class LiveSeek {
   }
   profile(person: string): JsProfile | undefined { return this.profiles.find((p) => p.person === person); }
   /** Everything about the person goes: profile, saved jobs, alerts, passport, shares and letters. Running applications are taken back first. */
-  forget(person: string): void { for (const a of this.H.apps) if (a.person === person && !a.end && a.stage !== "hired") this.H.withdraw(person, a.id); const not = <T extends { person: string }>(l: T[]): T[] => l.filter((x) => x.person !== person); this.profiles = not(this.profiles); this.saved = not(this.saved); this.hidden = not(this.hidden); this.alerts = not(this.alerts); this.shares = not(this.shares); this.notes = not(this.notes); this.lines = not(this.lines); this.refs = not(this.refs).filter((x) => x.to !== person); }
+  forget(person: string): void { for (const a of this.H.apps) if (a.person === person && !a.end && a.stage !== "hired") this.H.withdraw(person, a.id); const not = <T extends { person: string }>(l: T[]): T[] => l.filter((x) => x.person !== person); this.profiles = not(this.profiles); this.saved = not(this.saved); this.hidden = not(this.hidden); this.alerts = not(this.alerts); this.shares = not(this.shares); this.notes = not(this.notes); this.lines = not(this.lines); this.refs = not(this.refs).filter((x) => x.to !== person); this.shown = not(this.shown); }
   /** What goes with an application: the saved profile, with the skills that somebody proved. */
-  gives(person: string): JbShares | null { const p = this.profile(person); return p ? { name: p.name, ...(p.school ? { school: p.school } : {}), skills: [...p.skills], proved: this.proved(person), langs: [...p.langs], note: p.note, ...(p.past?.length ? { past: structuredClone(p.past) } : {}), ...(Object.keys(p.speak ?? {}).length ? { speak: { ...p.speak } } : {}), ...(this.refs.some((x) => x.person === person && x.state === "yes") ? { refs: this.refs.filter((x) => x.person === person && x.state === "yes").map((x) => ({ name: x.name, how: x.how, words: x.words })) } : {}) } : null; }
+  // ---- showing own work ----
+  /** A piece of the person's own work: what it is, a few words and one secure web address. Pictures join one by one, after their own check. */
+  show(person: string, d: { what: string; words: string; link: string }, id: string | null = null): JbRes {
+    if (!this.profile(person)) return jsNo("no_profile"); const had = id === null ? undefined : this.shown.find((x) => x.id === id && x.person === person); if (id !== null && !had) return jsNo("not_yours"); if (!d.what.trim()) return jsNo("words"); if ([...d.what, ...d.words].length > JOBS.apply.letter_most) return jsNo("long"); if (jbContact(`${d.what} ${d.words}`) !== null) return jsNo("contact"); const link = d.link.trim(); if (link && !jsLinkOk(link)) return jsNo("link");
+    if (!had && this.shown.filter((x) => x.person === person).length >= JOBS.seeker.shown_most) return jsNo("too_many"); const x = { what: d.what.trim(), words: d.words.trim(), link }; if (had) { Object.assign(had, x); return { ok: true, id: had.id }; } const n = this.H.next("p"); this.shown.push({ id: n, person, ...x, pics: [] }); return { ok: true, id: n };
+  }
+  showPic(person: string, id: string, pic: string, on: boolean): JbRes { const x = this.shown.find((y) => y.id === id && y.person === person); if (!x) return jsNo("not_yours"); if (on && !x.pics.includes(pic) && x.pics.length >= JOBS.seeker.shown_pictures) return jsNo("too_many"); x.pics = [...x.pics.filter((p) => p !== pic), ...(on ? [pic] : [])]; return { ok: true, id }; }
+  unshow(person: string, id: string): JbRes { if (!this.shown.some((y) => y.id === id && y.person === person)) return jsNo("not_yours"); this.shown = this.shown.filter((y) => y.id !== id); return { ok: true }; }
+  showing(person: string): JbShown[] { return this.shown.filter((x) => x.person === person).map(({ what, words, link, pics }) => ({ what, words, link, pics: [...pics] })); }
+  gives(person: string): JbShares | null { const p = this.profile(person); return p ? { name: p.name, ...(p.school ? { school: p.school } : {}), skills: [...p.skills], proved: this.proved(person), langs: [...p.langs], note: p.note, ...(p.past?.length ? { past: structuredClone(p.past) } : {}), ...(Object.keys(p.speak ?? {}).length ? { speak: { ...p.speak } } : {}), ...(this.refs.some((x) => x.person === person && x.state === "yes") ? { refs: this.refs.filter((x) => x.person === person && x.state === "yes").map((x) => ({ name: x.name, how: x.how, words: x.words })) } : {}), ...(this.shown.some((x) => x.person === person) ? { shown: this.showing(person) } : {}) } : null; }
   // ---- references: only with the yes and the own words of the person named ----
   /** to: the account of the person named; name: as that account shows itself. */
   askRef(person: string, to: string, name: string, how: string): JbRes {

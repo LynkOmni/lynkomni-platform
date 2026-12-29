@@ -6625,8 +6625,8 @@
      "id": "freelance_more",
      "leader": "Work paid by the hour, services at a fixed price, a portfolio, tips and bills",
      "lynkomni": "Hours are written and agreed by both, never filmed",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "ts/src/jobwork.ts, ts/src/jobsfree.ts, core/jobwork.py, services/job_work.py (tests/test_job_work.py, ts/test/jobsme.test.ts)"
     },
     {
      "id": "hiring_tools",

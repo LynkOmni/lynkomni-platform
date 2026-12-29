@@ -78,7 +78,7 @@ const names = (type: "region" | "language", c: string): string => { try { return
 /** Seconds the place is ahead of UTC at a moment. */
 const ahead = (sec: number): number => { const p = Object.fromEntries(new Intl.DateTimeFormat("en", { timeZone: C.pack().tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(sec * 1000).map((x) => [x.type, x.value])); return Date.parse(`${p["year"]}-${p["month"]}-${p["day"]}T${p["hour"]}:${p["minute"]}:00Z`) / 1000 - Math.floor(sec / 60) * 60; };
 const DESK_LANGS = [...new Set(["en", ...Object.keys(DATA.i18n)])].filter((x) => x !== "sr-Latn");
-const look = (): JdLook => ({ t, esc, lang: W.htmlLang(), dir: $("#screen").getAttribute("dir") === "rtl" ? "rtl" : "ltr", online: S.online, currency: MONEY.currency, money: (m, cur) => C.money(m, cur), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 2 }).format(n),
+const look = (): JdLook => ({ t, esc, lang: W.htmlLang(), dir: $("#screen").getAttribute("dir") === "rtl" ? "rtl" : "ltr", online: S.online, currency: MONEY.currency, share: DATA.jobsShareBp, out: (d, kind) => deliverOutput(d, kind), money: (m, cur) => C.money(m, cur), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 2 }).format(n),
   date: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)), when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000),
   country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), langs: DESK_LANGS.map((id) => ({ id, label: names("language", id) })),
   open: (f, g) => deliverOutput({ title: g.name ?? "", about: [f.name], sections: [{ heading: t("jd_past_got"), lines: (g.past ?? []).map((x) => jcLine(look(), x)) }], lang: W.htmlLang(), dir: "ltr", file: f.name.replace(/\.\w+$/, "") }, "docx"),   // the sample's file, made here; a real one comes from LynkFiles
@@ -119,7 +119,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; sample(); panel(); draw(); wireSends(document, () => t);
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  const typed = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("jd:") && jobsDeskInput(ST, k, i.value, i.checked, i.type === "checkbox") && e.type === "change") draw(); };
+  const typed = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (/^(jd|fr):/.test(k) && jobsDeskInput(ST, k, i.value, i.checked, i.type === "checkbox") && e.type === "change") draw(); };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "jd:find") { e.preventDefault(); act("jd:find"); } });
   $("#panel").addEventListener("change", (e) => { const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (S.country !== was) stage(NOWSTAGE); draw(); refit(); });

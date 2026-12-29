@@ -6,10 +6,12 @@
 import { JOBS } from "./jobs.generated.js";
 import type { JbApp, JbFile, JbJob, JbOffer, JbShares, JbRes, LiveJobs } from "./jobslive.js";
 import type { JsProfile, LiveSeek } from "./jobseek.js";
-import type { JwShift, JwTake, JwWork, LiveWork } from "./jobwork.js";
+import type { JwShift, JwTake, LiveWork } from "./jobwork.js";
+import { frAct, frDeal, frInput, frMyServices, frSaid, frServices, frShowMine } from "./jobsfree.js";
+import type { FrLook } from "./jobsfree.js";
 import { juBtn, juCard, juP, juPay, juPlace, juRow } from "./jobsui.js";
 import type { JuLook } from "./jobsui.js";
-import { jfAlerts, jfAsked, jfBusiness, jfChoices, jfGuide, jfHidden, jfLook, jfRateWork, jfSame, jfWishDone, jfWished, jfWishes } from "./jobsfind.js";
+import { jfAlerts, jfAsked, jfBusiness, jfChoices, jfGuide, jfHidden, jfLook, jfSame, jfWishDone, jfWished, jfWishes } from "./jobsfind.js";
 import type { JyTime } from "./jobsway.js";
 import { jcLang, jcLine } from "./jobsgave.js";
 import { jcApply, jcDoc, jcMine, jcMore, jcOffer, jcPast, jcTimes, jcTyped } from "./jobscv.js";
@@ -23,7 +25,7 @@ import { menuOrder } from "./navigation.js";
 
 export const JM_TABS = ["find", "apps", "work", "passport", "me"] as const;
 export type JmTab = (typeof JM_TABS)[number];
-export interface JmLook extends JuLook { km: (metres: number) => string;
+export interface JmLook extends FrLook { km: (metres: number) => string;
   chip: (s: "queued" | "sent" | "confirmed") => string;
   /** Seconds the place is ahead of UTC: hours worked are typed in the place's own time. */
   ahead: number;
@@ -48,9 +50,9 @@ export interface JmLook extends JuLook { km: (metres: number) => string;
   calendar?: (meet: string) => void; letter?: { state: (offer: string) => "none" | "waits" | "signed"; sign: (offer: string) => JbRes };
   /** The report form for this job, handed in by the page; empty while closed. */
   report?: (id: string) => string }
-export interface JmState { person: string; tab: JmTab; open: string; q: string; kind: string; remote: boolean; mine: boolean; map: boolean; only: string[]; /** Choices for finding work, each as typed. */ f: Record<string, string>; /** The business whose page is open. */ biz: string; stars: number; said: string; bid: string; /** The CV file chosen for the open job. */ cv: JbFile | null; way: string; answers: Record<string, string>; read: boolean; missing: string[]; more: string; words: string; to: string; days: string; pick: string[]; hours: { from: string; to: string };
+export interface JmState { person: string; tab: JmTab; open: string; q: string; kind: string; remote: boolean; mine: boolean; map: boolean; only: string[]; /** Choices for finding work, each as typed. */ f: Record<string, string>; /** The business whose page is open. */ biz: string; stars: number; said: string; bid: string; /** The CV file chosen for the open job. */ cv: JbFile | null; way: string; answers: Record<string, string>; read: boolean; missing: string[]; more: string; words: string; to: string; days: string; pick: string[]; hours: { from: string; to: string }; /** What is typed and open in freelance work (ts/src/jobsfree.ts). */ fr: Record<string, string>;
   note: { ok: boolean; key: string } | null; queue: { job: string; answers: Record<string, string>; read: string | null; more: Pick<JbShares, "letter" | "file"> }[] }
-export const newJmState = (person: string, tab: JmTab = "find"): JmState => ({ person, tab, open: "", q: "", kind: "", remote: false, mine: false, map: false, only: [], f: {}, biz: "", stars: 0, said: "", bid: "", cv: null, way: "", answers: {}, read: false, missing: [], more: "", words: "", to: "", days: "14", pick: [], hours: { from: "", to: "" }, note: null, queue: [] });
+export const newJmState = (person: string, tab: JmTab = "find"): JmState => ({ person, tab, open: "", q: "", kind: "", remote: false, mine: false, map: false, only: [], f: {}, biz: "", stars: 0, said: "", bid: "", cv: null, way: "", answers: {}, read: false, missing: [], more: "", words: "", to: "", days: "14", pick: [], hours: { from: "", to: "" }, fr: {}, note: null, queue: [] });
 export interface JmEngines { H: LiveJobs; S: LiveSeek; W: LiveWork }
 
 const jmBtn = juBtn, jmP = juP, jmRow = juRow, jmCard = juCard, jmPay = juPay, jmPlace = juPlace;
@@ -130,18 +132,14 @@ function jmTake(L: JmLook, E: JmEngines, st: JmState, s: JwShift, k: JwTake): st
   const pay = k.due ? jmP(L, `${L.t("jo_due_pay", { pay: L.money(k.due, s.currency) })}${k.paid === "none" ? "" : ` · ${L.t(k.paid === "confirmed" ? "jo_paid" : "jo_pay_sent")}`}`, "") : "";
   return jmCard(`${jmShiftLine(L, E, s)}${hours}${pay}${k.paid === "sent" && s.way === "cash" ? jmRow([jmBtn(L, `jo:came:${s.id}`, "jo_cash_came", "jo-main"), jmBtn(L, `jo:notcame:${s.id}`, "jo_cash_not")]) : ""}${!over && s.from > now && k.state === "taken" ? jmRow([jmBtn(L, `jo:leave:${s.id}`, "jo_leave", "", s.what)]) : ""}${s.off !== null ? jmP(L, L.t("jo_called_off"), "") : ""}`);
 }
-function jmDeal(L: JmLook, E: JmEngines, st: JmState, w: JwWork): string {
-  const me = w.worker === st.person, sums = E.W.sums(w.id), cur = w.terms.currency;
-  return jmCard(`<h3 data-names="off" dir="auto">${L.esc(w.terms.what)}</h3><p>${L.esc(L.t("jo_whole", { pay: L.money(sums.whole, cur) }))}</p>${w.state === "asked" ? (w.yes[me ? "worker" : "client"] === w.version ? jmP(L, L.t("jo_other_yes"), "") : jmRow([jmBtn(L, `jo:agree:${w.id}:${w.version}`, "jo_agree", "jo-main", w.terms.what)])) : ""}
-    <ul class="jo-parts">${w.miles.map((m, i) => `<li><strong data-names="off" dir="auto">${L.esc(m.name)}</strong><span>${L.esc(L.money(m.amount, cur))} · ${L.esc(L.t(m.asked ? "jo_m_asked" : `jo_m_${m.state}`))}</span>${m.due ? `<span class="jo-note">${L.esc(L.t("jo_until", { day: L.date(m.due) }))}</span>` : ""}${me && !m.asked && (m.state === "held" || m.state === "changes") ? `${jmBox(L, `joN${w.id}${i}`, "jo_deliver_note", `note:${w.id}:${i}`, st.more === `${w.id}:${i}` ? st.words : "", L.t("jo_deliver_hint"), true)}${jmRow([jmBtn(L, `jo:deliver:${w.id}:${i}`, "jo_deliver", "jo-main", m.name)])}` : ""}${me && !m.asked && m.state === "delivered" ? jmRow([jmBtn(L, `jo:argue:${w.id}:${i}`, "jo_argue", "", m.name)]) : ""}</li>`).join("")}</ul>${jmP(L, L.t("jo_held_rule"))}${jfRateWork(L, E, st, w)}`);
-}
 function jmWork(L: JmLook, E: JmEngines, st: JmState): string {
   const mine = E.W.takes.filter((k) => k.person === st.person && k.state !== "back").map((k) => ({ k, s: E.W.shifts.find((s) => s.id === k.shift)! })).sort((a, b) => a.s.from - b.s.from), now = E.H.now();
   const free = E.W.shifts.filter((s) => s.off === null && s.from > now && !mine.some((x) => x.s.id === s.id) && E.W.takes.filter((k) => k.shift === s.id && !["back", "off"].includes(k.state)).length < s.places), deals = E.W.works.filter((w) => w.worker === st.person || w.client === st.person);
   return `<h2>${L.esc(L.t("jo_my_shifts"))}</h2>${mine.length ? mine.map(({ k, s }) => jmTake(L, E, st, s, k)).join("") : jmP(L, L.t("jo_shifts_none"), "")}
     <h2>${L.esc(L.t("jo_shifts_free"))}</h2>${free.length ? free.map((s) => jmCard(`${jmShiftLine(L, E, s)}${jmRow([jmBtn(L, `jo:take:${s.id}`, "jo_take", "jo-main", s.what)])}`)).join("") : jmP(L, L.t("jo_shifts_none_free"), "")}
     ${jfAsked(L, E, st)}
-    ${deals.length ? `<h2>${L.esc(L.t("jo_freelance"))}</h2>${deals.map((w) => jmDeal(L, E, st, w)).join("")}` : ""}`;
+    ${deals.length ? `<h2>${L.esc(L.t("jo_freelance"))}</h2>${deals.map((w) => frDeal(L, E, st, w, st.person)).join("")}` : ""}
+    ${frMyServices(L, E, st, st.person)}${frServices(L, E, st, st.person)}`;
 }
 
 // ---- the work passport and the profile ----
@@ -158,13 +156,13 @@ function jmMe(L: JmLook, E: JmEngines, st: JmState): string {
   const draft = st.more === "note" ? jnDraft(L, E.H, E.S, st.person, { skills: jmSkills(v("skills")), langs: p?.langs ?? [] }) : "";
   const help = draft ? `<div class="jo-help" role="status"><strong>${L.esc(L.t("jh_by"))}</strong><p data-names="off" dir="auto">${L.esc(draft)}</p>${jmP(L, L.t("jh_me_from"))}${jmRow([jmBtn(L, "jo:usenote", "jh_use", "jo-main"), jmBtn(L, "jo:more:", "jh_leave")])}</div>` : `${st.more === "note" ? noticeHtml(L.t, { level: "info", text: L.t("jh_me_first") }) : ""}${jmRow([jmBtn(L, "jo:more:note", "jh_write")])}`;
   return `${jqAsked(L, E, st)}${notes.map((n) => jmCard(`<p><strong><bdi data-names="off">${L.esc(E.H.org(n.org)!.name)}</bdi></strong></p><p data-names="off" dir="auto">${L.esc(n.words)}</p>${jmP(L, L.t("jo_ask_rule"))}${jmRow([jmBtn(L, `jo:say:${n.id}:yes`, "jo_say_yes", "jo-main"), jmBtn(L, `jo:say:${n.id}:no`, "jo_say_no")])}`)).join("")}
-    ${jmCard(`${JM_FIELDS.map(([k, key]) => jmBox(L, `joM_${k}`, key, `me:${k}`, v(k), L.t(`${key}_hint`), k === "note")).join("")}${help}<label class="jo-field" for="joOpen"><span>${L.esc(L.t("jo_me_open"))}</span><select id="joOpen" data-in="jo:me:open">${JOBS.seeker.open_to.map((o) => `<option value="${o}"${o === open ? " selected" : ""}>${L.esc(L.t(`jo_o_${o}`))}</option>`).join("")}</select></label>${jmP(L, L.t("jo_me_rule"))}${jmRow([jmBtn(L, "jo:keepme", "jo_keep_changes", "jo-main")])}`)}${jfWishes(L, E, st)}${p ? jqProve(L, E, st) : ""}${jcPast(L, E, st)}${jqRefs(L, E, st)}${jcMine(L, E, st)}
+    ${jmCard(`${JM_FIELDS.map(([k, key]) => jmBox(L, `joM_${k}`, key, `me:${k}`, v(k), L.t(`${key}_hint`), k === "note")).join("")}${help}<label class="jo-field" for="joOpen"><span>${L.esc(L.t("jo_me_open"))}</span><select id="joOpen" data-in="jo:me:open">${JOBS.seeker.open_to.map((o) => `<option value="${o}"${o === open ? " selected" : ""}>${L.esc(L.t(`jo_o_${o}`))}</option>`).join("")}</select></label>${jmP(L, L.t("jo_me_rule"))}${jmRow([jmBtn(L, "jo:keepme", "jo_keep_changes", "jo-main")])}`)}${jfWishes(L, E, st)}${p ? jqProve(L, E, st) : ""}${jcPast(L, E, st)}${p ? frShowMine(L, E, st, st.person) : ""}${jqRefs(L, E, st)}${jcMine(L, E, st)}
     ${p ? jmCard(`${jmP(L, L.t("jo_forget_why"), "")}${st.more === "forget" ? jmRow([jmBtn(L, "jo:forget", "jo_forget_yes", "jo-danger"), jmBtn(L, "jo:more:", "jo_back")]) : jmRow([jmBtn(L, "jo:more:forget", "jo_forget")])}`) : ""}`;
 }
 
 export function jobsMeHtml(L: JmLook, E: JmEngines, st: JmState): string {
   const tabs = `<nav class="jo-tabs" aria-label="${L.esc(L.t("jo_title"))}" data-order="fixed" data-why="most_used">${JM_TABS.map((k) => `<button type="button" data-act="jo:tab:${k}" aria-current="${k === st.tab ? "page" : "false"}">${L.esc(L.t(`jo_tab_${k}`))}</button>`).join("")}</nav>`;
-  const said = st.note ? noticeHtml(L.t, st.note.ok ? { level: "success", text: L.t(st.note.key) } : { level: "error", text: L.t(st.note.key), how: L.t(L.online ? "jo_how" : "jo_how_offline") }) : "", off = L.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("jo_offline") });
+  const said = st.note ? noticeHtml(L.t, st.note.ok ? { level: "success", text: frSaid(L, st.note) } : { level: "error", text: frSaid(L, st.note), how: L.t(L.online ? "jo_how" : "jo_how_offline") }) : "", off = L.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("jo_offline") });
   const body = st.open && E.H.job(st.open) ? jmJob(L, E, st) : st.biz && E.H.org(st.biz) ? jfBusiness(L, E, st, (id) => jmJobCard(L, E, st, id, E.S.fit(st.person, id)?.far ?? null)) : { find: jmFind, apps: jmApps, work: jmWork, passport: jmPassport, me: jmMe }[st.tab](L, E, st);
   return `<div class="jo">${tabs}${off}${said}${body}</div>`;
 }
@@ -172,7 +170,7 @@ export function jobsMeHtml(L: JmLook, E: JmEngines, st: JmState): string {
 /** Why something was refused, in the person's own words; anything else is said plainly as not possible now. */
 const JM_WHY: Record<string, string> = { closed: "jo_x_closed", gone: "jo_x_closed", full: "jo_x_full", busy: "jo_x_busy", rest: "jo_x_rest", too_late: "jo_x_late", twice: "jo_x_twice", contact: "jo_x_contact", times: "jo_x_times", words: "jo_x_words", days: "jo_x_days", what: "jo_x_what", name: "jo_x_name", expired: "jo_x_expired", changed: "jo_x_changed", too_many: "jo_x_many", marks: "jf_x_stars", amount: "jf_x_amount", file: "jc_x_file", long: "jc_x_long", past: "jc_x_past", start: "jc_x_start", no_profile: "jf_x_profile", nobody: "jf_x_nobody", own_work: "jf_x_self" };
 export function jobsMeInput(st: JmState, box: string, value: string, checked: boolean): boolean {
-  if (!box.startsWith("jo:")) return false; const [, k = "", id = "", i = ""] = box.split(":");
+  if (frInput(st, box, value)) return false; if (!box.startsWith("jo:")) return false; const [, k = "", id = "", i = ""] = box.split(":");
   if (["q", "kind", "remote", "mine"].includes(k)) st.only = [];
   if (k === "f") { st.f[id] = /^(checked|easy|permit|today)$/.test(id) ? (checked ? "1" : "") : value; st.only = []; return id === "sort"; }
   if (k === "past") { st.answers[`past:${id}`] = value; return false; }
@@ -188,7 +186,7 @@ export function jobsMeOnline(E: JmEngines, st: JmState): boolean {
 }
 /** Everything a person taps. Returns true when it was one of LynkJobs' own. */
 export function jobsMeAct(L: JmLook, E: JmEngines, st: JmState, act: string): boolean {
-  if (!act.startsWith("jo:")) return false; const [, k = "", id = "", i = ""] = act.split(":"), me = st.person; st.note = null;
+  if (frAct(L, E, st, st.person, act)) return true; if (!act.startsWith("jo:")) return false; const [, k = "", id = "", i = ""] = act.split(":"), me = st.person; st.note = null;
   const go = (r: JbRes, ok: string): void => { st.note = r.ok ? (ok ? { ok: true, key: ok } : null) : { ok: false, key: JM_WHY[r.why!] ?? "jo_x_other" }; if (r.ok) { st.more = ""; st.words = ""; } };
   const net = (): boolean => { if (L.online) return true; st.note = { ok: false, key: "jo_x_offline" }; return false; };
   if (k === "map") { st.map = !st.map; st.only = []; return true; } if (k === "way") { st.way = id; return true; }
@@ -202,7 +200,7 @@ export function jobsMeAct(L: JmLook, E: JmEngines, st: JmState, act: string): bo
   else if (k === "unpermit") { const now = (st.answers["me:permits"] ?? E.S.profile(me)?.permits.join() ?? "").split(",").filter((x) => x && x !== id); st.answers["me:permits"] = now.join(); }
   else if (k === "choices") st.f["open"] = st.f["open"] ? "" : "1"; else if (k === "show") st.f["open"] = ""; else if (k === "off") { st.only = []; if (id === "q") st.q = ""; else if (id === "kind") st.kind = ""; else if (id === "remote") st.remote = false; else st.f[id] = ""; }
   else if (k === "hide" || k === "unhide") { E.S.hide(me, id, k === "hide"); if (k === "hide") { if (st.open === id) st.open = ""; st.note = { ok: true, key: "jf_hidden_now" }; } } else if (k === "never") go(E.S.never(me, id, i === "1"), i === "1" ? "jf_never_now" : "jo_kept");
-  else if (k === "often") { if (net()) E.S.often(me, id, i as "day" | "week"); } else if (k === "stars") st.stars = Number(id); else if (k === "rate" || k === "ratework") { if (net()) { const r = k === "rate" ? E.S.rate(me, id, st.stars, st.said) : E.W.rate(me, id, st.stars, st.said); go(r, "jf_rated"); if (r.ok) { st.stars = 0; st.said = ""; } } }
+  else if (k === "often") { if (net()) E.S.often(me, id, i as "day" | "week"); } else if (k === "stars") st.stars = Number(id); else if (k === "rate") { if (net()) { const r = E.S.rate(me, id, st.stars, st.said); go(r, "jf_rated"); if (r.ok) { st.stars = 0; st.said = ""; } } }
   else if (k === "tobid") { st.more = `bid:${id}`; st.words = ""; st.bid = ""; } else if (k === "bid") { if (net()) { const b = E.W.briefs.find((x) => x.id === id), r = b ? E.W.bid(me, id, L.amount(st.bid, b.currency) ?? 0, st.words) : ({ ok: false, why: "gone" } as JbRes); go(r, "jf_bid_sent"); if (r.ok) st.bid = ""; } }
   else if (k === "unkind" || k === "unlang") { const p = E.S.profile(me), n = k === "unkind" ? "kinds" : "langs", now = (st.answers[`me:${n}`] ?? p?.[n].join() ?? "").split(",").filter((x) => x && x !== id); st.answers[`me:${n}`] = now.join(); }
   else if (k === "keepwish") { const p = E.S.profile(me), w = p && jfWished(L, st, p); if (net()) { if (!p) st.note = { ok: false, key: "jf_x_profile" }; else if (!w) st.note = { ok: false, key: "jf_x_amount" }; else { const r = E.S.keep(w); go(r, "jo_kept"); if (r.ok) jfWishDone(st); } } }
@@ -224,7 +222,7 @@ export function jobsMeAct(L: JmLook, E: JmEngines, st: JmState, act: string): bo
   else if (k === "hours") {
     const s = E.W.shifts.find((x) => x.id === id); if (!s || !net()) return true; const base = Math.floor((s.from + L.ahead) / 86400) * 86400 - L.ahead, sec = (v: string, d: number): number => (/^\d\d:\d\d$/.test(v) ? base + Number(v.slice(0, 2)) * 3600 + Number(v.slice(3)) * 60 : d), f = sec(st.hours.from, s.from); let e = sec(st.hours.to, s.to); if (e <= f) e += 86400;   // a night shift ends the next day
     const r = E.W.worked(me, id, me, f, e); go(r, "jo_hours_sent"); if (r.ok) st.hours = { from: "", to: "" };
-  } else if (k === "agree") { if (net()) go(E.W.yes(me, id, Number(i)), "jo_agreed"); } else if (k === "deliver") { if (net()) go(E.W.deliver(me, id, Number(i), st.more === `${id}:${i}` ? st.words : ""), "jo_delivered"); } else if (k === "argue") { if (net()) go(E.W.argue(me, id, Number(i), L.t("jo_argue_words")), "jo_argued"); }
+  }
   else if (k === "wrong") { if (net()) go(E.S.wrong(me, id, st.words), "jo_wrong_kept"); } else if (k === "pass") { if (net()) { const own = E.S.lines.filter((x) => x.person === me && st.pick.includes(x.id)).map((x) => x.id), r = E.S.share(me, st.to, own, /^\d{1,3}$/.test(st.days) ? Number(st.days) : 0); go(r, "jo_shared"); if (r.ok) { st.pick = []; st.to = ""; } } } else if (k === "unshare") { if (net()) go(E.S.unshare(me, id), "jo_unshared"); }
   else if (k === "say") { if (net()) go(E.S.say(me, id, i === "yes"), i === "yes" ? "jo_said_yes" : "jo_said_no"); }
   else if (k === "usenote") { const p = E.S.profile(me), text = jnDraft(L, E.H, E.S, me, { skills: jmSkills(st.answers["me:skills"] ?? p?.skills.join(", ") ?? ""), langs: p?.langs ?? [] }); if (text) st.answers["me:note"] = text; st.more = ""; }

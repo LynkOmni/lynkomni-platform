@@ -10,15 +10,16 @@ from core.location import distance_m
 
 SEEK, PASS, REVIEWS = JOBS["seeker"], JOBS["passport"], JOBS["reviews"]
 FAR = math.inf
+LINK = re.compile(r"https://(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?:[/?#][!-~]*)?")      # one secure address, no name or password in it
 
 
 class Seek:
     """H: core.jobs.Jobs. told(person, what, about) hands a line to the person's own way of hearing."""
-    KEPT = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "refs", "rated", "keys")
+    KEPT = ("profiles", "saved", "hidden", "alerts", "lines", "shares", "notes", "refs", "rated", "keys", "shown")
 
     def __init__(s, H, told=lambda *a: None):
         s.H, s.told = H, told
-        s.profiles, s.saved, s.hidden, s.alerts, s.lines, s.shares, s.notes, s.refs, s.rated, s.keys = [], [], [], [], [], [], [], [], [], {}
+        s.profiles, s.saved, s.hidden, s.alerts, s.lines, s.shares, s.notes, s.refs, s.rated, s.keys, s.shown = [], [], [], [], [], [], [], [], [], {}, []
 
     # ---- the profile
     def keep(s, p):
@@ -39,13 +40,39 @@ class Seek:
         """Everything about the person goes. Running applications are taken back first."""
         for a in s.H.apps:
             if a["person"] == person and not a["end"] and a["stage"] != "hired": s.H.withdraw(person, a["id"])
-        for k in ("profiles", "saved", "hidden", "alerts", "shares", "notes", "lines", "refs"): setattr(s, k, [x for x in getattr(s, k) if x["person"] != person])
+        for k in ("profiles", "saved", "hidden", "alerts", "shares", "notes", "lines", "refs", "shown"): setattr(s, k, [x for x in getattr(s, k) if x["person"] != person])
         s.refs = [x for x in s.refs if x["to"] != person]
 
     def gives(s, person):
         """What goes with an application: the saved profile, with the skills that somebody proved."""
         p = s.profile(person); refs = [{k: x[k] for k in ("name", "how", "words")} for x in s.refs if x["person"] == person and x["state"] == "yes"]
-        return p and {"name": p["name"], **({"school": p["school"]} if p["school"] else {}), "skills": list(p["skills"]), "proved": s._proved(person), "langs": list(p["langs"]), "note": p["note"], **({"past": copy.deepcopy(p["past"])} if p.get("past") else {}), **({"speak": dict(p["speak"])} if p.get("speak") else {}), **({"refs": refs} if refs else {})}
+        return p and {"name": p["name"], **({"school": p["school"]} if p["school"] else {}), "skills": list(p["skills"]), "proved": s._proved(person), "langs": list(p["langs"]), "note": p["note"], **({"past": copy.deepcopy(p["past"])} if p.get("past") else {}), **({"speak": dict(p["speak"])} if p.get("speak") else {}), **({"refs": refs} if refs else {}), **({"shown": s.showing(person)} if s.showing(person) else {})}
+
+    # ---- showing own work
+    def show(s, person, d, i=None):
+        """A piece of the person's own work: what it is, a few words and one secure web address. Pictures join one by one, after their own check."""
+        if not s.profile(person): return no("no_profile")
+        had = next((x for x in s.shown if x["id"] == i and x["person"] == person), None) if i is not None else None
+        if i is not None and not had: return no("not_yours")
+        if not d["what"].strip(): return no("words")
+        if len(d["what"]) + len(d["words"]) > APPLY["letter_most"]: return no("long")
+        if contact(f"{d['what']} {d['words']}") is not None: return no("contact")
+        link = d["link"].strip()
+        if link and (len(link) > 300 or not LINK.fullmatch(link)): return no("link")
+        if not had and sum(x["person"] == person for x in s.shown) >= SEEK["shown_most"]: return no("too_many")
+        x = {"what": d["what"].strip(), "words": d["words"].strip(), "link": link}
+        if had: had.update(x); return yes(id=had["id"])
+        n = s.H.next("p"); s.shown.append({"id": n, "person": person, **x, "pics": []}); return yes(id=n)
+    def show_pic(s, person, i, pic, on):
+        x = next((y for y in s.shown if y["id"] == i and y["person"] == person), None)
+        if not x: return no("not_yours")
+        if on and pic not in x["pics"] and len(x["pics"]) >= SEEK["shown_pictures"]: return no("too_many")
+        x["pics"] = [p for p in x["pics"] if p != pic] + ([pic] if on else []); return yes(id=i)
+    def unshow(s, person, i):
+        x = next((y for y in s.shown if y["id"] == i and y["person"] == person), None)
+        if not x: return no("not_yours")
+        s.shown = [y for y in s.shown if y is not x]; return yes()
+    def showing(s, person): return [{"what": x["what"], "words": x["words"], "link": x["link"], "pics": list(x["pics"])} for x in s.shown if x["person"] == person]
 
     # ---- references: only with the yes and the own words of the person named
     def ask_ref(s, person, to, name, how):

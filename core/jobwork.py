@@ -20,19 +20,20 @@ def minutes(x): return (x["to"] - x["from"]) // 60
 
 class Work:
     """H: core.jobs.Jobs or what looks like it. share_bp: LynkOmni's share, only from services/billing.py. ask(d) hands a money step to the licensed provider."""
-    KEPT = ("briefs", "bids", "works", "shifts", "takes", "held", "yesses")
+    KEPT = ("services", "briefs", "bids", "works", "shifts", "takes", "held", "yesses")
 
     def __init__(s, H, share_bp, ask=lambda d: None, told=lambda *a: None):
         s.H, s.share_bp, s.ask, s.told = H, share_bp, ask, told
-        s.briefs, s.bids, s.works, s.shifts, s.takes, s.held, s.yesses = [], [], [], [], [], [], []
+        s.services, s.briefs, s.bids, s.works, s.shifts, s.takes, s.held, s.yesses = [], [], [], [], [], [], [], []
 
     # ---- a piece of work somebody needs
     def need(s, client, d):
+        if d.get("most") is not None and (not whole(d["most"], 1) or d["most"] > FREE["week_hours_most"]): return no("hours")
         if not d["what"].strip(): return no("what")
         if contact(d["what"]): return no("contact")
         if not CUR.fullmatch(d["currency"]): return no("pay")
         if not day_ok(d["last"]) or d["last"] < s.H.today(): return no("last")
-        i = s.H.next("b"); s.briefs.append({"id": i, "client": client, "what": d["what"].strip(), "currency": d["currency"], "last": d["last"], "open": True}); return yes(id=i)
+        i = s.H.next("b"); s.briefs.append({"id": i, "client": client, "what": d["what"].strip(), "currency": d["currency"], "last": d["last"], "open": True, **({"most": d["most"]} if d.get("most") is not None else {})}); return yes(id=i)
 
     def _brief(s, i): return next((b for b in s.briefs if b["id"] == i), None)
     def bid(s, worker, brief, amount, words):
@@ -52,7 +53,7 @@ class Work:
         q = next((x for x in s.bids if x["id"] == i), None); b = q and s._brief(q["brief"])
         if not b or b["client"] != client: return no("not_yours")
         if not b["open"] or q["state"] != "open": return no("closed")
-        r = s.agree(client, client, q["worker"], {"what": b["what"], "currency": b["currency"], "parts": [{"name": b["what"], "amount": q["amount"], "due": None}], "lookDays": FREE["look_days"]})
+        r = s.agree(client, client, q["worker"], {"what": b["what"], "currency": b["currency"], "parts": [] if b.get("most") else [{"name": b["what"], "amount": q["amount"], "due": None}], "lookDays": FREE["look_days"], **({"hourly": {"rate": q["amount"], "most": b["most"]}} if b.get("most") else {})})
         if not r["ok"]: return r
         b["open"] = False
         for x in s.bids:
@@ -61,11 +62,52 @@ class Work:
                 if x is not q: s.told(x["worker"], "bid_no", b["id"])
         return r
 
+    # ---- an own service at a fixed price
+    def _service(s, i): return next((x for x in s.services if x["id"] == i), None)
+    def offer_service(s, worker, d, i=None):
+        """Puts up a service, or changes one: orders already made keep what they were made on."""
+        had = s._service(i) if i is not None else None
+        if i is not None and (not had or had["worker"] != worker): return no("not_yours")
+        if not d["what"].strip(): return no("what")
+        if contact(f"{d['what']} {d['words']} " + " ".join(f"{p['name']} {p['gets']}" for p in d["packs"])) is not None: return no("contact")
+        if not CUR.fullmatch(d["currency"]): return no("pay")
+        if not d["packs"] or len(d["packs"]) > FREE["packs_most"] or any(not p["name"].strip() or not p["gets"].strip() for p in d["packs"]): return no("parts")
+        if any(not whole(p["price"], 1) for p in d["packs"]): return no("amount")
+        if any(not whole(p["days"], 1) or p["days"] > FREE["pack_days_most"] or not whole(p["changes"]) or p["changes"] > FREE["pack_changes_most"] for p in d["packs"]): return no("days")
+        if not had and sum(x["worker"] == worker for x in s.services) >= FREE["services_most"]: return no("too_many")
+        x = {"id": had["id"] if had else s.H.next("v"), "worker": worker, "what": d["what"].strip(), "words": d["words"].strip(), "currency": d["currency"],
+             "packs": [{"name": p["name"].strip(), "gets": p["gets"].strip(), "price": p["price"], "days": p["days"], "changes": p["changes"]} for p in d["packs"]], "open": had["open"] if had else True}
+        if had: had.update(x)
+        else: s.services.append(x)
+        return yes(id=x["id"])
+    def open_service(s, worker, i, is_open):
+        x = s._service(i)
+        if not x or x["worker"] != worker: return no("not_yours")
+        x["open"] = is_open; return yes(id=i)
+    def end_service(s, worker, i):
+        x = s._service(i)
+        if not x or x["worker"] != worker: return no("not_yours")
+        s.services = [y for y in s.services if y is not x]; return yes()
+    def order(s, client, i, k, wish=""):
+        """The order is the client's yes to exactly what the service says, and the service is the worker's: the work is agreed at once."""
+        x = s._service(i); p = x["packs"][k] if x and whole(k) and k < len(x["packs"]) else None
+        if not p or not x["open"]: return no("closed")
+        if x["worker"] == client: return no("own_work")
+        if contact(wish) is not None: return no("contact")
+        r = s.agree(client, client, x["worker"], {"what": x["what"], "currency": x["currency"], "parts": [{"name": p["name"], "amount": p["price"], "due": add(s.H.today(), p["days"])}], "lookDays": FREE["look_days"], "changes": p["changes"], **({"wish": wish.strip()} if wish.strip() else {})})
+        if not r["ok"]: return r
+        s.yes(x["worker"], r["id"], 1); s.told(x["worker"], "ordered", r["id"]); return r
+
     # ---- the agreement, on one version
     @staticmethod
     def _bad(t):
         if not t["what"].strip() or not CUR.fullmatch(t["currency"]): return "what"
-        if not t["parts"] or len(t["parts"]) > FREE["milestones_most"] or any(not p["name"].strip() or not whole(p["amount"], 1) or (p["due"] is not None and not day_ok(p["due"])) for p in t["parts"]): return "parts"
+        if t.get("changes") is not None and (not whole(t["changes"]) or t["changes"] > FREE["pack_changes_most"]): return "days"
+        if t.get("wish") is not None and contact(t["wish"]) is not None: return "contact"
+        if t.get("hourly"):
+            if t["parts"]: return "parts"
+            if not whole(t["hourly"]["rate"], 1) or not whole(t["hourly"]["most"], 1) or t["hourly"]["most"] > FREE["week_hours_most"]: return "hours"
+        elif not t["parts"] or len(t["parts"]) > FREE["milestones_most"] or any(not p["name"].strip() or not whole(p["amount"], 1) or (p["due"] is not None and not day_ok(p["due"])) for p in t["parts"]): return "parts"
         return None if whole(t["lookDays"], 3) and t["lookDays"] <= 30 else "days"
     def _mile(s, p): return {"name": p["name"].strip(), "amount": p["amount"], "fee": part(p["amount"], s.share_bp, 10_000), "due": p["due"], "state": "planned", "delivered": None, "note": "", "asked": None, "told": [], "toWorker": 0}
 
@@ -91,13 +133,14 @@ class Work:
         w = s.work(i)
         if not w or by not in (w["client"], w["worker"]): return no("not_yours")
         if w["state"] == "ended": return no("ended")
+        if bool(t.get("hourly")) != bool(w["terms"].get("hourly")): return no("parts")
         bad = s._bad(t); busy = lambda m: m["state"] != "planned" or m["asked"]  # noqa: E731
         if bad: return no(bad)
         if t["currency"] != w["terms"]["currency"] and any(busy(m) for m in w["miles"]): return no("pay")
-        n = next((k for k, m in enumerate(w["miles"]) if not busy(m)), len(w["miles"]))
-        if len(t["parts"]) < n or any(t["parts"][k]["amount"] != m["amount"] or t["parts"][k]["name"].strip() != m["name"] for k, m in enumerate(w["miles"][:n])): return no("held")
+        n = next((k for k, m in enumerate(w["miles"]) if not busy(m) and not m.get("week")), len(w["miles"])); own = [m for m in w["miles"][:n] if not m.get("extra") and not m.get("week")]
+        if len(t["parts"]) < len(own) or any(t["parts"][k]["amount"] != m["amount"] or t["parts"][k]["name"].strip() != m["name"] for k, m in enumerate(own)): return no("held")
         if any(busy(m) for m in w["miles"][n:]): return no("held")
-        w["terms"] = copy.deepcopy(t); w["version"] += 1; w["yes"] = {"client": w["version"] if by == w["client"] else 0, "worker": w["version"] if by == w["worker"] else 0}; w["state"] = "asked"; w["miles"] = w["miles"][:n] + [s._mile(p) for p in t["parts"][n:]]; return yes(id=i)
+        w["terms"] = copy.deepcopy(t); w["version"] += 1; w["yes"] = {"client": w["version"] if by == w["client"] else 0, "worker": w["version"] if by == w["worker"] else 0}; w["state"] = "asked"; w["miles"] = w["miles"][:n] + [s._mile(p) for p in t["parts"][len(own):]]; return yes(id=i)
 
     # ---- the parts and their money
     def _at(s, i, k): w = s.work(i); return w, (w["miles"][k] if w and whole(k) and k < len(w["miles"]) else None)
@@ -111,19 +154,81 @@ class Work:
         if m["state"] != "planned" or m["asked"]: return no("held")
         s._step(w, k, "hold", m["amount"], m["fee"]); return yes(n=m["amount"] + m["fee"])
 
+    def week(s, by, i, start):
+        """Work by the hour: the client pays the most hours of one week to the provider before it starts."""
+        w = s.work(i); h = w and w["terms"].get("hourly")
+        if not h or by != w["client"]: return no("not_yours")
+        if w["state"] != "agreed": return no("not_agreed")
+        t, weeks = s.H.today(), [m for m in w["miles"] if m.get("week")]
+        if not day_ok(start) or start < t or start > add(t, FREE["week_ahead_days"]): return no("start")
+        if any(m["state"] != "returned" and abs(days(m["week"]["from"], start)) < 7 for m in weeks): return no("twice")
+        if len(weeks) >= FREE["weeks_most"]: return no("too_many")
+        w["miles"].append({**s._mile({"name": start, "amount": h["rate"] * h["most"], "due": add(start, 6)}), "week": {"from": start, "rate": h["rate"], "most": h["most"], "days": []}}); return s.hold(by, i, len(w["miles"]) - 1)
+
+    def hours(s, by, i, k, l):
+        """The worker's own time for a week: each day once, up to today, with what was done. Never more than the week was paid in for."""
+        w, m = s._at(i, k); g = m and m.get("week")
+        if not g or by != w["worker"]: return no("not_yours")
+        if m["asked"] or m["state"] not in ("held", "changes"): return no("not_held")
+        end, t = add(g["from"], 6), s.H.today()
+        if any(not day_ok(d["day"]) or not g["from"] <= d["day"] <= min(end, t) for d in l) or len({d["day"] for d in l}) != len(l): return no("start")
+        if any(not whole(d["minutes"], 1) or d["minutes"] > 1_440 for d in l): return no("hours")
+        if any(not d["words"].strip() for d in l): return no("words")
+        if any(contact(d["words"]) is not None for d in l): return no("contact")
+        if sum(d["minutes"] for d in l) > g["most"] * 60: return no("too_many")
+        g["days"] = sorted(({"day": d["day"], "minutes": d["minutes"], "words": d["words"].strip()} for d in l), key=lambda d: d["day"]); return yes(id=i)
+
+    @staticmethod
+    def owed(m):
+        """What a part comes to for the worker: its price, or for a week only the time written."""
+        return part(m["week"]["rate"], sum(d["minutes"] for d in m["week"]["days"]), 60) if m.get("week") else m["amount"]
+    @staticmethod
+    def _over(m): return m["state"] in ("released", "settled", "returned")
+    def _pay(s, w, k): m = w["miles"][k]; n = s.owed(m); m["state"] = "accepted"; m["fee"] = part(n, s.share_bp, 10_000); s._step(w, k, "release", n, m["fee"])
+
+    def finish(s, by, i):
+        """Work by the hour ends when either side says so and no week is still open."""
+        w = s.work(i)
+        if not w or not w["terms"].get("hourly") or by not in (w["client"], w["worker"]): return no("not_yours")
+        if w["state"] == "ended": return no("ended")
+        if any(not s._over(m) and not (m.get("week") and m["state"] == "planned" and not m["asked"]) for m in w["miles"]): return no("held")
+        [m.update(state="returned") for m in w["miles"] if m["state"] == "planned"]; w["state"] = "ended"; w["ended"] = s.H.today(); s.told(w["worker"] if by == w["client"] else w["client"], "work_ended", i); return yes()
+
+    def extra(s, by, i, amount, words=""):
+        """Extra money after good work, paid out as soon as the provider has it. Only once something was paid and nothing is still planned."""
+        w = s.work(i)
+        if not w or by != w["client"]: return no("not_yours")
+        if not any(m["toWorker"] > 0 for m in w["miles"]): return no("not_ended")
+        if any(m["state"] == "planned" for m in w["miles"]): return no("held")
+        if not whole(amount, 1): return no("amount")
+        if contact(words) is not None: return no("contact")
+        if w["ended"] and days(w["ended"], s.H.today()) > REVIEWS["days"]: return no("too_late")
+        m = {**s._mile({"name": "", "amount": amount, "due": None}), "note": words.strip(), "extra": True}; w["miles"].append(m); s._step(w, len(w["miles"]) - 1, "hold", m["amount"], m["fee"]); return yes(id=i, n=m["amount"] + m["fee"])
+
+    def bill(s, who, i, k):
+        """A bill for a part the worker was paid for: the same figures for both sides, from the record alone."""
+        w, m = s._at(i, k)
+        if not m or who not in (w["client"], w["worker"]) or not s._over(m) or not m["toWorker"]: return None
+        g = m.get("week"); return {"work": i, "part": k, "worker": w["worker"], "client": w["client"], "what": w["terms"]["what"], "name": m["name"], "currency": w["terms"]["currency"], "amount": m["toWorker"], "fee": m["fee"], "day": m["paidOn"], "rate": g["rate"] if g else None, "minutes": sum(d["minutes"] for d in g["days"]) if g else None}
+
     def answer(s, i, k, what, ok):
         """Only the provider's answer, written by the cloud; a repeat changes nothing."""
         w, m = s._at(i, k)
         if not m or m["asked"] != what: return no("nothing_waiting")
         m["asked"] = None
-        if not ok: s.told(w["client"], "money_failed", i); return yes()
+        if not ok:
+            if m.get("extra") and what == "hold": m["state"] = "returned"
+            s.told(w["client"], "money_failed", i); return yes()
         argued = m["state"] == "argued"
-        if what == "hold": m["state"] = "held"; s.told(w["worker"], "held", i)
+        if what == "hold":
+            if m.get("extra"): s._pay(w, k); return yes()
+            m["state"] = "held"; s.told(w["worker"], "held", i)
         elif what == "release":
-            if m["state"] == "accepted": m["toWorker"] = m["amount"]
+            if m["state"] == "accepted": m["toWorker"] = s.owed(m)
+            m["paidOn"] = s.H.today()
             m["state"] = "settled" if argued else "released"; s.told(w["worker"], "paid", i)
         else: m["state"] = "settled" if argued else "returned"
-        if all(x["state"] in ("released", "settled", "returned") for x in w["miles"]) and w["state"] == "agreed": w["state"] = "ended"; w["ended"] = s.H.today()
+        if not w["terms"].get("hourly") and all(s._over(x) for x in w["miles"]) and w["state"] == "agreed": w["state"] = "ended"; w["ended"] = s.H.today()
         return yes()
 
     def deliver(s, by, i, k, note):
@@ -131,20 +236,22 @@ class Work:
         if not m or by != w["worker"]: return no("not_yours")
         if m["asked"] or m["state"] not in ("held", "changes"): return no("not_held")
         if not note.strip(): return no("words")
+        if s.owed(m) < 1: return no("hours")
         m.update(state="delivered", delivered=s.H.today(), note=note.strip(), told=[]); s.told(w["client"], "delivered", i); return yes()
 
     def accept(s, by, i, k):
         w, m = s._at(i, k)
         if not m or by != w["client"]: return no("not_yours")
-        if m["state"] != "delivered": return no("not_delivered")
-        m["state"] = "accepted"; s._step(w, k, "release", m["amount"], m["fee"]); return yes()
+        if m["asked"] or m["state"] not in ("delivered", "accepted"): return no("not_delivered")
+        s._pay(w, k); return yes()
 
     def changes(s, by, i, k, words):
         w, m = s._at(i, k)
         if not m or by != w["client"]: return no("not_yours")
         if m["state"] != "delivered": return no("not_delivered")
         if not words.strip(): return no("reason")
-        m.update(state="changes", note=words.strip(), delivered=None); s.told(w["worker"], "changes", i); return yes()
+        if w["terms"].get("changes") is not None and m.get("turns", 0) >= w["terms"]["changes"]: return no("changes")
+        m["turns"] = m.get("turns", 0) + 1; m.update(state="changes", note=words.strip(), delivered=None); s.told(w["worker"], "changes", i); return yes()
 
     def tick(s):
         """Once a day: reminds a silent client, and after the days both agreed to lets the provider release on the client's own standing yes."""
@@ -158,7 +265,7 @@ class Work:
                     if d >= r and r not in m["told"]:
                         m["told"].append(r)
                         if d < look: reminded += 1; s.told(w["client"], "look", w["id"])
-                if d >= look: m["state"] = "accepted"; released += 1; s._step(w, k, "release", m["amount"], m["fee"])
+                if d >= look: released += 1; s._pay(w, k)
         return {"reminded": reminded, "released": released}
 
     def argue(s, by, i, k, words):
@@ -187,6 +294,7 @@ class Work:
         """For the worker and the client: what is held, paid and still to come, always adding up to the whole."""
         r = {"whole": 0, "held": 0, "paid": 0, "back": 0, "planned": 0}
         for m in s.work(i)["miles"]:
+            if m.get("extra") and m["state"] == "returned": continue              # never reached the provider
             r["whole"] += m["amount"]
             if m["state"] in ("released", "settled"): r["paid"] += m["toWorker"]; r["back"] += m["amount"] - m["toWorker"]
             else: r[{"planned": "planned", "returned": "back"}.get(m["state"], "held")] += m["amount"]
