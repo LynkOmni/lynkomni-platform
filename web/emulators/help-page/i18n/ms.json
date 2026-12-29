@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
+ "source_sha256": "ec49a976537ca36ccec85dcec9ecf6c39c84e5120130f48fe06f5c9d210f0678",
  "texts": {
   "hlp_size": "Saiz skrin",
   "hlp_tablet": "Tablet",
@@ -24,6 +24,7 @@
   "ohc_take": "Ambil masa ini",
   "ohc_yours": "Masa anda: {when}. Anda tidak perlu menunggu di sini.",
   "ohe_form_pick": "Ini tentang apa?",
+  "ohf_why": "Apa yang tidak kena?",
   "ohg_cannot": "Saya tidak dapat melakukannya",
   "ohg_done": "Selesai",
   "ohg_eg": "Pembaca kad",

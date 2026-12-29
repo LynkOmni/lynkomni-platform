@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
+ "source_sha256": "ec49a976537ca36ccec85dcec9ecf6c39c84e5120130f48fe06f5c9d210f0678",
  "texts": {
   "hlp_size": "পর্দার আকার",
   "hlp_tablet": "ট্যাবলেট",
@@ -24,6 +24,7 @@
   "ohc_take": "এই সময়টি নিন",
   "ohc_yours": "আপনার সময়: {when}। আপনাকে এখানে অপেক্ষা করতে হবে না।",
   "ohe_form_pick": "এটি কী বিষয়ে?",
+  "ohf_why": "কী ভুল হয়েছে?",
   "ohg_cannot": "আমি এটি করতে পারছি না",
   "ohg_done": "হয়েছে",
   "ohg_eg": "কার্ড রিডার",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
+ "source_sha256": "ec49a976537ca36ccec85dcec9ecf6c39c84e5120130f48fe06f5c9d210f0678",
  "texts": {
   "hlp_size": "画面の大きさ",
   "hlp_tablet": "タブレット",
@@ -24,6 +24,7 @@
   "ohc_take": "この時間にする",
   "ohc_yours": "ご予約の時間：{when}。ここでお待ちいただく必要はありません。",
   "ohe_form_pick": "何についてですか？",
+  "ohf_why": "何が問題でしたか？",
   "ohg_cannot": "できません",
   "ohg_done": "完了",
   "ohg_eg": "カードリーダー",

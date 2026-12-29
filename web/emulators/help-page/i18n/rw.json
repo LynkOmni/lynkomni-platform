@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
+ "source_sha256": "ec49a976537ca36ccec85dcec9ecf6c39c84e5120130f48fe06f5c9d210f0678",
  "texts": {
   "hlp_size": "Ingano ya ekara",
   "hlp_tablet": "Tablete",
@@ -24,6 +24,7 @@
   "ohc_take": "Hitamo iki gihe",
   "ohc_yours": "Igihe cyanyu: {when}. Si ngombwa gutegerereza hano.",
   "ohe_form_pick": "Ni ku byerekeye iki?",
+  "ohf_why": "Ni iki kitagenze neza?",
   "ohg_cannot": "Sinshobora kubikora",
   "ohg_done": "Byarangiye",
   "ohg_eg": "Igisoma amakarita",

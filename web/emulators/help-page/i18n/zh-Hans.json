@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
+ "source_sha256": "ec49a976537ca36ccec85dcec9ecf6c39c84e5120130f48fe06f5c9d210f0678",
  "texts": {
   "hlp_size": "屏幕大小",
   "hlp_tablet": "平板电脑",
@@ -24,6 +24,7 @@
   "ohc_take": "选这个时间",
   "ohc_yours": "您的时间：{when}。您不必在这里等候。",
   "ohe_form_pick": "是关于什么的？",
+  "ohf_why": "出了什么问题？",
   "ohg_cannot": "我做不到",
   "ohg_done": "完成",
   "ohg_eg": "读卡器",

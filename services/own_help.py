@@ -20,7 +20,7 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "file_article", "set_section", "remove_section", "set_label", "remove_label", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
 MOVES = ("change", "many", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
@@ -115,16 +115,18 @@ class OwnHelpDesks:
     def _number(s, d, id_): t = d.find(id_) if isinstance(id_, str) else None; return t["ref"] if t else ""
 
     # ---- the people of the desk
-    def do(s, business, by, step, *args, now=None, show=False):
+    def do(s, business, by, step, *args, now=None, show=False, names=()):
         """One step by a person of the desk. The desk itself says who may do what; a refusal changes and logs nothing. show: a partner who is asked may read the conversation."""
         if step not in STAFF: raise ValueError("there is no such step")
         s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now)
-        r = getattr(d, step)(by, *args, at, *([show is True] if step == "ask_expert" else []))
+        r = getattr(d, step)(by, *args, *([] if step == "read_named" else [at]), *([show is True] if step == "ask_expert" else [list(names)] if step == "note" else []))
         if r["ok"]:
             if step in MOVES: s._assign(business, d, at, now)
             for t in ([d.find(i) for i in r["done"]] if step == "many" else [d.find(args[0])] if step == "solve" else [d.find(args[0]), *(t for t in d.tickets if t["main"] == args[0])] if step == "answer_all" else []):
                 if t["step"] == "solved" and t["solved"] == at: s._tell(business, t, "solved", now)
+            for who in dict.fromkeys(names) if step == "note" else ():
+                t = d.find(args[0]); s.about[(who, "own_help_named")] = (business, t["id"]); s.p.notifier.notify("own_help_named", who, f"own_help_named:{t['ref']}:{len(t['messages'])}", time.time() if now is None else now, record=t["ref"], business=business)
             if step == "ask_expert" and d._in(d.partners, args[1]):
                 t = d.find(args[0]); s.about[(args[1], "own_help_asked")] = (business, t["id"])
                 s.p.notifier.notify("own_help_asked", args[1], f"own_help_asked:{t['ref']}:{r['id']}", time.time() if now is None else now, record=t["ref"], business=business)
@@ -333,8 +335,8 @@ class OwnHelpDesks:
         """Each chosen time that is near, told to its customer once."""
         d, at = s.of(business), minute(now); near = [t for t in d.tickets if d._later(t, at) and t["time"]["at"] - at <= REMIND] if d else []
         return [t["ref"] for t in near if s._tell(business, t, "time", now, t["time"]["at"])]
-    def rate(s, business, customer, ticket, stars, said="", now=None):
-        d = s._desk(business); r = d.rate(customer, ticket, stars, said)
+    def rate(s, business, customer, ticket, stars, said="", now=None, why=""):
+        d = s._desk(business); r = d.rate(customer, ticket, stars, said, why)
         if r["ok"]: s._keep(business, "rated", s._number(d, ticket), now)
         return r
     def customer_solved(s, business, customer, ticket, now=None):

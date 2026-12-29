@@ -625,5 +625,18 @@
  "ohe_here": "Here now",
  "ohe_days": "Each day",
  "ohe_rows": "Table",
- "ohe_form_pick": "What is it about?"
+ "ohe_form_pick": "What is it about?",
+ "ohf_breaks": "Breaks",
+ "ohf_whys": "Reasons after a low rating",
+ "ohf_tell": "Tell a colleague",
+ "ohf_named": "A colleague named you here",
+ "ohf_hide": "Take words out",
+ "ohf_hide_rule": "The words are gone for everybody and cannot come back.",
+ "ohf_hide_what": "Words to take out",
+ "ohf_s_promise": "Promised time first",
+ "ohf_s_new": "Newest first",
+ "ohf_s_old": "Oldest first",
+ "ohf_sort": "Sort by",
+ "ohf_why": "What went wrong?",
+ "ohf_eg_break": "Lunch"
 }

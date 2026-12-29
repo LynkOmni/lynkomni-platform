@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
+ "source_sha256": "ec49a976537ca36ccec85dcec9ecf6c39c84e5120130f48fe06f5c9d210f0678",
  "texts": {
   "hlp_size": "גרייס פֿון עקראַן",
   "hlp_tablet": "טאַבלעט",
@@ -24,6 +24,7 @@
   "ohc_take": "נעמט די צייט",
   "ohc_yours": "אײַער צײַט: {when}. איר דאַרפֿט נישט וואַרטן דאָ.",
   "ohe_form_pick": "וועגן וואָס איז עס?",
+  "ohf_why": "וואָס איז געווען נישט גוט?",
   "ohg_cannot": "איך קען דאָס נישט טאָן",
   "ohg_done": "פֿאַרטיק",
   "ohg_eg": "לייענער פֿון קאַרטלעך",
