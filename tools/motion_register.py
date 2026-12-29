@@ -51,6 +51,14 @@ def problems(r):
     for w in ("never converted by guess", "goes to LynkAcc once", "never answers about a driver", "never decides about a person"):
         if w not in f["rule"]:
             out.append(f"the fleet says: {w}")
+    v = r["dashcam"]
+    if "driver" in v["set"] or any(e not in r["coaching"]["events"] for e in v["events"]) or set(v["before_s"]) != set(v["reasons"]) or set(v["after_s"]) != set(v["reasons"]):
+        out.append("dashcams: who sets them, and which moments make a clip")
+    if max(v["before_s"].values()) + max(v["after_s"].values()) > 120 or v["keep_days"] > 90 or v["first_look_s"] < c["first_look_s"] or not set(v["clear_for"]) < set(v["receivers"]):
+        out.append("dashcams: short clips, a short time, the driver first, and blurred by default")
+    for w in ("never of a private one", "has no sound", "only while that driver says yes", "sees a clip first", "never an accusation", "second person's yes", "never sends one to the police by itself", "Every look is written down"):
+        if w not in v["rule"]:
+            out.append(f"dashcams say: {w}")
     return out
 
 

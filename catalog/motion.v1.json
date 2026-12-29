@@ -238,5 +238,55 @@
    "credit": "2010"
   },
   "rule": "Fuel use for a period is worked only between full fills, and only for the part that ends in the period. A cost goes to LynkAcc once: as one journal for a month, for a second person to approve there, or it is marked as already there; a cost in another currency stays apart, never converted by guess. If the books refuse the journal, its costs wait again. LynkAssist answers questions about the fleet only from the fleet's own records, shows the records behind each figure and says when it does not understand; it never answers about a driver and never decides about a person."
+ },
+ "dashcam": {
+  "set": [
+   "owner",
+   "manager"
+  ],
+  "sides": [
+   "road",
+   "cab"
+  ],
+  "reasons": [
+   "event",
+   "crash",
+   "driver"
+  ],
+  "events": [
+   "hard_brake",
+   "hard_turn"
+  ],
+  "before_s": {
+   "event": 10,
+   "crash": 30,
+   "driver": 60
+  },
+  "after_s": {
+   "event": 10,
+   "crash": 30,
+   "driver": 60
+  },
+  "ring_h": 48,
+  "slack_ms": 2000,
+  "kbps": 2000,
+  "mobile_mb": 500,
+  "driver_asks_day": 5,
+  "first_look_s": 259200,
+  "keep_days": 30,
+  "hold_check_days": 180,
+  "alive_s": 600,
+  "receivers": [
+   "insurer",
+   "police",
+   "lawyer"
+  ],
+  "clear_for": [
+   "police",
+   "lawyer"
+  ],
+  "share_days": 14,
+  "wrong_codes": 5,
+  "rule": "The camera keeps its own last two days and writes over them; LynkMotion fetches only short clips of a business trip, never of a private one. A clip has no sound: one with sound is refused and never kept. The camera towards the driver works only while that driver says yes, and the driver takes the yes back in one tap. The driver sees a clip first: a manager sees it once the driver has looked or after three days, except after a crash, and then the driver is told at the same moment. A clip is a help and never an accusation, never a rank and never decides pay or work. It is deleted after thirty days unless an owner or a manager holds it with a reason, and somebody else ends the hold. Outside the business it goes only with a second person's yes, with faces and number plates blurred unless a lawyer or the police asked in writing, by a link that ends. LynkOmni never sends one to the police by itself. Every look is written down, refused ones too."
  }
 }
