@@ -80,7 +80,7 @@
     },
     {
      "name": "Sales · December 1, 2026 – December 28, 2026",
-     "text": "Rice: 120\nBeans: 90\nOil: 30\nSugar: 10"
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nRice: 120\nBeans: 90\nOil: 30\nSugar: 10"
     }
    ],
    "need": [
@@ -106,7 +106,7 @@
     },
     {
      "name": "Sales · December 1, 2026 – December 28, 2026",
-     "text": "Beans: 90"
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nBeans: 90"
     }
    ],
    "need": [
@@ -132,7 +132,7 @@
     },
     {
      "name": "Sales · December 1, 2026 – December 28, 2026",
-     "text": "Rice: 120"
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nRice: 120"
     }
    ],
    "need": [
@@ -160,7 +160,7 @@
     },
     {
      "name": "Sales · December 1, 2026 – December 28, 2026",
-     "text": "Rice: 120"
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nRice: 120"
     },
     {
      "name": "Sales",
@@ -418,7 +418,7 @@
     },
     {
      "name": "Ventas · 1 de diciembre de 2026 – 28 de diciembre de 2026",
-     "text": "Rice: 120\nBeans: 90\nOil: 30\nSugar: 10"
+     "text": "Ventas · 1 de diciembre de 2026 – 28 de diciembre de 2026:\nRice: 120\nBeans: 90\nOil: 30\nSugar: 10"
     }
    ],
    "need": [

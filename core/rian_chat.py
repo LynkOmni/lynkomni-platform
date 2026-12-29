@@ -137,7 +137,7 @@ def days_beside(chat, i):
     """The count that belongs beside an answer: the question asks for days, LynkOmni counted them, and the answer names none of the counts. {"from", "to", "n"} or None."""
     t = chat["turns"][i]
     asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
-    if "days" not in t or not rian_contract.says_days(asked) or not rian.asks_amount(asked) or t["days"]["from"] in rian_contract.days_in(asked, t["days"]["from"]) or any(abs(n) in rian.numbers_in(t["text"]) for _, n in t["days"]["to"]):
+    if "days" not in t or t["days"].get("far") or not rian_contract.says_days(asked) or not rian.asks_amount(asked) or t["days"]["from"] in rian_contract.days_in(asked, t["days"]["from"]) or any(abs(n) in rian.numbers_in(t["text"]) for _, n in t["days"]["to"]):
         return None
     day, n = t["days"]["to"][0]
     return {"from": t["days"]["from"], "to": day, "n": abs(n)}
@@ -149,7 +149,9 @@ def _show(chat, whole, subject, records, known):
     if "days" not in t:
         days = _counted(chat, len(chat["turns"]) - 1, records, chat["day"])
         if days:
-            t["days"] = {"from": chat["day"], "to": [list(x) for x in days]}   # kept with the answer, so "Check this" shows the same count later on
+            asked = next((x["text"] for x in reversed(chat["turns"]) if x["who"] == "person"), "")
+            near = [d for x in [asked] + standing(asked, [p for f in chat["files"] for p in f["passages"]] + [r["text"] for r in records]) for d in rian_contract.days_in(x, chat["day"])]
+            t["days"] = {"from": chat["day"], "to": [list(x) for x in days], **({} if days[0][0] in near else {"far": True})}   # kept with the answer, so "Check this" shows the same count later on
     if "days" in t:
         stands.append({"name": "calendar", "text": "; ".join(str(abs(n)) for _, n in t["days"]["to"])})
     cut = circling(t["raw"])
@@ -231,15 +233,16 @@ def asked_figures(chat, i, records=()):
     [{"value", "name", "line"}] stands there, and the answer names no figure at all (a bare "Yes") or leaves out something the line says of it ("paid")."""
     asked = next((t["text"] for t in reversed(chat["turns"][:i]) if t["who"] == "person"), "")
     stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
-    lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(_PART, s["text"]) if line.strip()]
-    bare, out, told = not rian.numbers_in(chat["turns"][i]["text"]), [], rian_zap.words(chat["turns"][i]["text"])
+    dec = _decimal(chat, stands)
+    lines = [(s["name"], line, rian.numbers_in(line, dec)) for s in stands for line in re.split(_PART, s["text"]) if line.strip()]
+    bare, out, told = not rian.numbers_in(chat["turns"][i]["text"], dec), [], rian_zap.words(chat["turns"][i]["text"])
     known, unknown, asked = codes(asked, [s["text"] for s in stands]) if stands and chat["turns"][i]["text"] else ([], [], "")
     for c in known:                                                          # a paper named by its number: what its line says, when the answer leaves it out
         name, line = next((n, x) for n, x, _ in lines if c in _CODE.findall(x))
         if _about(_CODE.sub(" ", line)) and any(not any(rian_zap._same(w, x) for x in told) for w in _about(_CODE.sub(" ", line))):
             out.append({"value": c, "name": name, "line": line.strip()[:CHAT["where_chars"]]})
     out += [{"value": c} for c in unknown]
-    for v in dict.fromkeys(rian.numbers_in(asked)):
+    for v in dict.fromkeys(rian.numbers_in(asked, dec)):
         if v >= CHAT["new_figures"]["least"]:
             found = next(((n, line) for n, line, vs in lines if v in vs), None)
             if found is None or bare or any(not any(rian_zap._same(w, x) for x in told) for w in _about(found[1])):
@@ -260,8 +263,9 @@ def other_day(chat, i, yesterday, records=()):
     if len(days) != 1:
         return None
     stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
-    lines = [(s["name"], x.strip(), rian.numbers_in(x)) for s in stands for x in re.split(_PART, s["text"]) if x.strip()]
-    said = rian.numbers_in(" ".join([t["text"], *(s for s, _ in t.get("sums", []))]))
+    dec = _decimal(chat, stands)
+    lines = [(s["name"], x.strip(), rian.numbers_in(x, dec)) for s in stands for x in re.split(_PART, s["text"]) if x.strip()]
+    said = rian.numbers_in(" ".join([t["text"], *(s for s, _ in t.get("sums", []))]), dec)
     right = [x for x in lines if x[2] and days <= names(x[1])]
     if any(v in x[2] for x in right for v in said):
         return None
@@ -287,10 +291,11 @@ def other_name(chat, i, records=()):
     t = chat["turns"][i]
     asked = _names(next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), ""))
     stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
-    lines = [(s["name"], x.strip(), rian.numbers_in(x)) for s in stands for x in re.split(_PART, s["text"]) if x.strip()]
-    said = rian.numbers_in(" ".join([t["text"], *(s for s, _ in t.get("sums", []))]))
+    dec = _decimal(chat, stands)
+    lines = [(s["name"], x.strip(), rian.numbers_in(x, dec)) for s in stands for x in re.split(_PART, s["text"]) if x.strip()]
+    said = rian.numbers_in(" ".join([t["text"], *(s for s, _ in t.get("sums", []))]), dec)
     said = [v for v in said if v >= CHAT["new_figures"]["least"]]
-    big = [[v for v in rian.numbers_in(_CODE.sub(" ", x[1])) if v >= CHAT["new_figures"]["least"]] for x in lines]   # INV-104 is no amount
+    big = [[v for v in rian.numbers_in(_CODE.sub(" ", x[1]), dec) if v >= CHAT["new_figures"]["least"]] for x in lines]   # INV-104 is no amount
     points = [len(asked & _names(x[1])) if b else 0 for x, b in zip(lines, big)]
     right = [x for x, n in zip(lines, points) if n and n == max(points)]
     if not right or any(v in x[2] for x in right for v in said) or not any(v in x[2] for x in lines for v in said):
@@ -299,16 +304,40 @@ def other_name(chat, i, records=()):
     return {"value": rian.shown(v)[0], "name": right[0][0], "line": right[0][1][:CHAT["where_chars"]]}
 
 
+def other_paper(chat, i, records=()):
+    """An answer that gives one paper the figure of another ("INV-202 is 26 days late", when that is INV-201): {"value": the paper, "name", "line"} what the
+    records say of it, or None. Also when an amount stands beside a paper and none of its own does."""
+    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+    dec, t = _decimal(chat, stands), chat["turns"][i]
+    asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
+    lines = [(s["name"], x.strip(), set(_CODE.findall(x)), rian.numbers_in(_CODE.sub(" ", x), dec)) for s in stands for x in re.split(r"[\n;]", s["text"]) if _CODE.search(x)]
+    out = {v for _, v in t.get("sums", [])}
+    mine = rian.numbers_in(asked, dec)
+    for s in sentences(t["text"], True)[0]:
+        named = {c for c in _CODE.findall(s) if any(c in x[2] for x in lines)}
+        if not named:
+            continue
+        own = [x for x in lines if x[2] & named]
+        there = [v for x in own for v in x[3]]
+        said = [v for v in rian.numbers_in(_CODE.sub(" ", s), dec) if v not in mine and rian.shown(v)[0] not in out]
+        paid = [v for m in _MONEY.findall(_CODE.sub(" ", s)) for v in rian.numbers_in(m, dec) if v in said]
+        strange = [v for v in said if v not in there and any(v in x[3] for x in lines if not x[2] & named)]
+        if strange or paid and not any(v in there for v in paid):
+            return {"value": sorted(named)[0], "name": own[0][0], "line": own[0][1][:CHAT["where_chars"]]}
+    return None
+
+
 def beside(chat, i, records=()):
     """A checked answer whose one figure stands in a line that shares no telling word with the question or the answer, as when sugar is given the
     price of rice: {"value", "name", "line"} that line, or None. It says nothing is wrong; it shows where the figure comes from."""
+    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+    dec = _decimal(chat, stands)
     t = chat["turns"][i]
     if t.get("sums") or t["check"] != "checked":
         return None
     asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
-    said = list(dict.fromkeys(v for v in rian.numbers_in(_CODE.sub(" ", t["text"])) if v >= CHAT["new_figures"]["least"]))
-    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
-    lines = [(s["name"], x.strip()) for s in stands for x in re.split(_PART, s["text"]) if len(said) == 1 and said[0] in rian.numbers_in(x)]
+    said = list(dict.fromkeys(v for v in rian.numbers_in(_CODE.sub(" ", t["text"]), dec) if v >= CHAT["new_figures"]["least"]))
+    lines = [(s["name"], x.strip()) for s in stands for x in re.split(_PART, s["text"]) if len(said) == 1 and said[0] in rian.numbers_in(x, dec)]
     told = _about(asked) | _about(t["text"])
     if not lines or any(rian_zap._same(w, x) for _, line in lines for w in _about(line) for x in told):
         return None

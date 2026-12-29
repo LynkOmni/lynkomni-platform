@@ -67,3 +67,7 @@ test("figures written with a comma are read, and a wrong one is held back in eve
 test("LynkOmni's own sums stand beside an answer about a percent that holds none of them", () => {
   for (const [q, a, want] of V.percent_beside) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.percent_shop); R.rhFinish(c, "records", "volt", "device", V.percent_shop); assert.deepEqual(R.rhPercentBeside(c, 1, V.percent_shop), want, q); }
 });
+test("one invoice with the figure of another is no checked answer", () => {
+  for (const [a, state, want] of V.other_paper) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, "Who is late?", "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.owed); R.rhFinish(c, "records", "volt", "device", V.owed); assert.equal((c.turns[1] as { state: string }).state, state, a); assert.deepEqual(R.rhOtherPaper(c, 1, V.owed), want, a); }
+  assert.deepEqual(V.other_paper.map((x: [string, string, { value: string } | null]) => x[2]?.value ?? null), [null, "INV-201", "INV-202", null, null, null, null, null, "INV-202"]);
+});

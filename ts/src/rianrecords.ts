@@ -293,7 +293,7 @@ function rqLines(question: string, all: RkRecords, c: RqCtx, only: boolean): { n
   const names = new Map(items.map((i) => [i.id, i.name])), four = sold.filter((x) => names.has(x.item) && x.day >= day(28) && x.day < c.today);
   if (four.length && (anyItem || about("rn_rq_top") || about("rn_rq_goods") && about("rn_rq_sold") || about("rn_rq_stock"))) {
     const m = new Map<string, number>(); for (const x of four) m.set(x.item, (m.get(x.item) ?? 0) + x.quantity); const rows = [...m].map(([id, n]) => ({ name: names.get(id)!, n })).sort((a, b) => b.n - a.n || (a.name < b.name ? -1 : 1));
-    put(`${t("rn_tk_sales")} \u00b7 ${c.day(day(28))} \u2013 ${c.day(day(1))}`, [], (anyItem ? rows.filter(mine) : rows).map((x) => `${x.name}: ${c.count(x.n / 1000)}`));
+    const span = `${t("rn_tk_sales")} \u00b7 ${c.day(day(28))} \u2013 ${c.day(day(1))}`; put(span, [`${span}:`], (anyItem ? rows.filter(mine) : rows).map((x) => `${x.name}: ${c.count(x.n / 1000)}`));
   }
   if (role(RQ_OWNER)) for (const k of ["sales", "costs"] as const) {
     const rows = (all[k] ?? []).filter((r) => r.day >= day(RQ_BACK) && r.day <= c.today); if (!may(k) || !rows.length || !about(...(k === "sales" ? ["rn_rq_sold", "rn_rq_made", "rn_rq_than"] : ["rn_rq_costs"]), "rn_rq_gain")) continue;
