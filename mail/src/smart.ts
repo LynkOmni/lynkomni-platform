@@ -20,7 +20,7 @@ const WAITS = 45_000, A_MINUTE = 12;
 export interface SmartAsk { task: Writes | "summary" | "translate" | "seek" | "ask"; rules: string; person: string; read: string; most: number }
 export interface SmartGiven { text: string; /** The language the words were in, when it was asked to translate. */ from?: string; /** The model wouldn't. */ refused?: boolean }
 /** A language model. `keeps` says what it holds on to after answering: one that keeps anything is never used. */
-export interface Smart { readonly keeps: "nothing" | "something"; ask(q: SmartAsk): Promise<SmartGiven>; /** Writes down what is said in a sound. Not every model can listen. */ hear?(sound: { bytes: Uint8Array; type: string; lang: string }): Promise<string>; /** Reads the words in a picture, line by line. */ see?(picture: { bytes: Uint8Array; type: string; lang: string }): Promise<string> }
+export interface Smart { readonly keeps: "nothing" | "something"; /** The regions in which it works and which nothing leaves that it is sent. Left out: it can't say, so a company that chose a region has no smart help. */ readonly stays?: readonly string[]; ask(q: SmartAsk): Promise<SmartGiven>; /** Writes down what is said in a sound. Not every model can listen. */ hear?(sound: { bytes: Uint8Array; type: string; lang: string }): Promise<string>; /** Reads the words in a picture, line by line. */ see?(picture: { bytes: Uint8Array; type: string; lang: string }): Promise<string> }
 export const usable = (s: Smart | undefined): s is Smart => s?.keeps === "nothing";
 
 /** What a person sees of an answer: the words, and every figure in it that stands nowhere in what was read. */

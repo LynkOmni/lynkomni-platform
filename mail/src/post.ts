@@ -1,6 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
+import type { RegionState } from "./region.js";
 import { linksIn, placeOf, pressable } from "./links.js";
 import { siteOf } from "./ownlook.js";
 import type { AutoMail, AutoNo, AutoSaid } from "./named.js"; import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
@@ -31,6 +32,7 @@ export async function wayOut(co: Far<Company>, l: { from: string; name: string; 
 export const wayOutOf = (co: Far<Company>, me: { name: string; address: string }, l: Letter): Promise<FlowDo[]> => wayOut(co, { from: plain(l.from) || me.address, name: me.name, to: l.to, cc: l.cc, subject: l.subject, words: l.text || htmlWords(l.html), files: l.files.map((f) => ({ name: f.name, inline: f.cid !== undefined, size: f.size })), all: addressesIn(l) });
 /** Mail that leaves for the rest of the world. `key` names it, and the same key is never sent twice. */
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
+export interface Regions { list: readonly string[]; of(company: string, fresh?: boolean): Promise<RegionState>; go(company: string, to: string): Promise<void> }
 export interface World {
   /** The internet's address book, for names that look like ours. */ dns?: Dns;
   registry(): Far<Registry>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; keeper(company: string, branch: string): Keeper;
@@ -47,6 +49,7 @@ export interface World {
   /** Reads the words in a picture of a paper, for the look for leaks. */ eyes?(company: string, p: { bytes: Uint8Array; type: string }): Promise<string | null>; /** Where the big mail services send their daily reports about who writes in our names. */ reports?: string;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
   /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>; /** How many days the time machine of its plan goes back, 0 for none; null: a year. */ pastDays?(company: string): Promise<number | null>; /** Says to the store of the large files whether a case holds this mailbox. */ hold?(company: string, mailbox: string, on: boolean): Promise<void>;
+  /** The regions in which this server can keep a company's mail. Left out: there is only one place, and nothing to choose. */ regions?: Regions;
   /** Tells the host that this mailbox has work to do now. */
   wake(company: string, mailbox: string): Promise<void>;
 }

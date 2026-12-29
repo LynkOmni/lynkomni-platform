@@ -8,7 +8,7 @@ import { apiWorld, wayBackMail } from "../../src/notice.js";
 import { SignIn } from "../../src/signin.js";
 import { Shares } from "../../src/share.js";
 import { Front } from "../../src/front.js"; import { SOLD } from "../../src/sold.js"; import { cloudPlaces } from "./places.js";
-import { readUpTo, type Fetcher, type Poster } from "../../src/outside.js"; import type { Talk } from "../../src/sso.js";
+import { readUpTo, type Fetcher, type Poster } from "../../src/outside.js"; import type { Talk } from "../../src/sso.js"; import { Ground, headed, HERE, Mover, RegionBlobs, REGIONS, ROAMS, type After, type Kind, type Page, type RegionState } from "../../src/region.js";
 import { lynkRule } from "../rule.js";
 import { Company, Registry, NO_LIMITS } from "../../src/company.js";
 import { Mailbox } from "../../src/mailbox.js";
@@ -27,16 +27,16 @@ import { DeskLine } from "../../src/ticket.js"; import { StopLine, WorkLine } fr
 // The few parts of Cloudflare the engine uses, written down here so it type-checks with no download.
 interface Cursor { toArray(): Record<string, Value>[] }
 export interface Storage { sql: { exec(q: string, ...p: Value[]): Cursor }; transactionSync<T>(f: () => T): T; setAlarm(at: number): Promise<void>; getAlarm(): Promise<number | null> }
-export interface State { id: { name?: string }; storage: Storage }
+export interface State { id: { name?: string; /** The region this machine never leaves. */ jurisdiction?: string }; storage: Storage }
 interface Stub { fetch(url: string, init: { method: string; body: string }): Promise<Response> }
-export interface Namespace { idFromName(n: string): unknown; get(id: unknown): Stub }
-export interface Bucket { put(k: string, b: Uint8Array, o?: { onlyIf?: { etagDoesNotMatch: string } }): Promise<unknown>; get(k: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null>; delete(k: string): Promise<void>; list(o: { prefix: string; limit?: number; cursor?: string }): Promise<{ objects: { key: string }[]; truncated: boolean; cursor?: string }> }
+export interface Namespace { idFromName(n: string): unknown; get(id: unknown): Stub; /** The same machines, held in one region: another machine for the same name. */ jurisdiction?(region: string): Namespace }
+export interface Bucket { put(k: string, b: Uint8Array, o?: { onlyIf?: { etagDoesNotMatch: string } }): Promise<unknown>; get(k: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null>; delete(k: string): Promise<void>; list(o: { prefix: string; limit?: number; cursor?: string; startAfter?: string }): Promise<{ objects: { key: string }[]; truncated: boolean; cursor?: string }> }
 /** Cloudflare Email Service. While this binding is not set up, nothing can leave. */
 export interface Sender { send(m: unknown): Promise<{ messageId?: string }> }
 /** The page itself, put beside the worker when it is set up. */
 export interface Assets { fetch(r: Request): Promise<Response> }
 /** SITE is the address people type (a web name of its own, or a path on one it shares), ALSO further ways in on the same name with a space between them, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
-export interface Env { /** The master keys of our own lock on everything stored, as text (openRing in vault.ts). A secret. Lost, nothing stored can be read again, so a copy lies in a second safe place. */ VAULT_KEYS?: string; SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** The domains whose alerts are sent to the mailbox a company chose for their kind, with commas between. */ /** Where clients' own web addresses are set up: {"target", "zone", "key"}. */ PLACES?: string; /** The lists of dangerous places we may ask, with commas between. Most want a contract from a company that asks a lot. */ LINK_LISTS?: string; ALERTS?: string; /** The other services of a business that hand over their automatic emails, to go out in its own name: {"company": {"key"}}. A secret. */ AUTOS?: string; /** The list of everybody who stopped the offers of a business, kept outside its mail, as text like DESKS. A secret. */ STOPS?: string; /** The services an email can become work in, as text like DESKS, with the host their links open at ("opens"). A secret. */ WORKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
+export interface Env { /** The regions a company can choose, with a space between them ("eu us"). Each needs its own storage beside it: MAIL_EU, MAIL_US, made in that region. */ REGIONS?: string; MAIL_EU?: Bucket; MAIL_US?: Bucket; /** Carries a company from one region to another. */ MOVER?: Namespace; /** The master keys of our own lock on everything stored, as text (openRing in vault.ts). A secret. Lost, nothing stored can be read again, so a copy lies in a second safe place. */ VAULT_KEYS?: string; SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** The domains whose alerts are sent to the mailbox a company chose for their kind, with commas between. */ /** Where clients' own web addresses are set up: {"target", "zone", "key"}. */ PLACES?: string; /** The lists of dangerous places we may ask, with commas between. Most want a contract from a company that asks a lot. */ LINK_LISTS?: string; ALERTS?: string; /** The other services of a business that hand over their automatic emails, to go out in its own name: {"company": {"key"}}. A secret. */ AUTOS?: string; /** The list of everybody who stopped the offers of a business, kept outside its mail, as text like DESKS. A secret. */ STOPS?: string; /** The services an email can become work in, as text like DESKS, with the host their links open at ("opens"). A secret. */ WORKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
 export class CloudSql implements Sql {
@@ -56,10 +56,19 @@ export class CloudBlobs implements Blobs {
 }
 /** Calls between machines travel as text, so the bytes of a file are written as text on the way and are bytes again on the other side. */
 const pack = (x: unknown): string => JSON.stringify(x, (_k, v: unknown) => v instanceof Uint8Array ? { "\u0000bytes": base64(v) } : v), unpack = (t: string): unknown => JSON.parse(t, (_k, v: unknown) => v && typeof v === "object" && typeof (v as Record<string, unknown>)["\u0000bytes"] === "string" ? unbase64(utf8((v as Record<string, string>)["\u0000bytes"]!)) : v);
-/** Calls a machine of ours by its name. What it answers, and what goes wrong there, comes back as if it had happened here. */
-function far<T>(ns: Namespace, name: string): Far<T> {
+type Room = "REGISTRY" | "SIGNIN" | "MOVER" | Kind; const wait = (ms: number): Promise<void> => new Promise((ok) => { setTimeout(ok, ms); }); /** How long a call waits before it asks a machine again that is being moved. */ export const PATIENCE = { ms: 250 };
+/** How long a program may go by what it heard about a company's region, and how long a move waits until every program has heard of a change. */
+export const HEARD = 30_000, TOLD = 75_000;
+const heard = new Map<string, { v: RegionState; at: number }>(), listed = (env: Env): string[] => (env.REGIONS ?? "").split(/\s+/).filter((x) => (REGIONS as readonly string[]).includes(x) && bucketOf(env, x) && env.MOVER);
+const bucketOf = (env: Env, region: string): Bucket | undefined => region === "eu" ? env.MAIL_EU : region === "us" ? env.MAIL_US : env.MAIL;
+/** Where a company is. Without regions there is nothing to ask and nothing is asked. */
+async function whereIs(env: Env, company: string, fresh = false): Promise<RegionState> { if (!env.REGIONS) return HERE; const now = Date.now(), had = heard.get(company); if (had && !fresh && had.at > now - HEARD && had.at <= now) return had.v; const v = await far<Registry>(env, "REGISTRY", "all").regionOf(company); if (heard.size > 5000) heard.clear(); heard.set(company, { v, at: now }); return v; }
+async function call(env: Env, room: Room, region: string, name: string, body: string): Promise<{ v?: unknown; e?: string }> { const all = env[room]!, ns = region ? all.jurisdiction!(region) : all; return unpack(await (await ns.get(ns.idFromName(name)).fetch(`https://mail/${encodeURIComponent(name)}`, { method: "POST", body })).text()) as { v?: unknown; e?: string }; }
+/** Calls a machine of ours by its name, in the region where its company is. One that has moved says where to; one that is being moved this moment is asked again for a while. What it answers, and what goes wrong there, comes back as if it had happened here. */
+function far<T>(env: Env, room: Room, name: string): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => {
-    const r = await ns.get(ns.idFromName(name)).fetch(`https://mail/${encodeURIComponent(name)}`, { method: "POST", body: pack({ do: k, a }) }), got = unpack(await r.text()) as { v?: unknown; e?: string };
+    const body = pack({ do: k, a }); let region = env.REGIONS && ROAMS.includes(room) ? (await whereIs(env, name.split("/")[0]!)).at : "", got = await call(env, room, region, name, body);
+    for (let n = 0; n < 40 && got.e !== undefined && /^place_(moved|shut)\b/.test(got.e); n++) { const to = /^place_moved: (\w*)$/.exec(got.e); if (to) region = to[1]!; if (!to || n > 2) await wait(PATIENCE.ms); got = await call(env, room, region, name, body); }
     if (got.e !== undefined) throw new Error(got.e); return got.v;
   } }) as Far<T>;
 }
@@ -78,30 +87,32 @@ export class CloudCarrier implements Carrier {
   }
 }
 const here = <T extends object>(o: T): Far<T> => new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => (o as Record<string, (...x: unknown[]) => unknown>)[k as string]!(...a) }) as Far<T>;
-/** The storage, with our own lock on it as soon as the master key is there. */
-let vault: { text: string; b: Blobs } | null = null;
-function blobsOf(env: Env): Blobs { if (!env.VAULT_KEYS) return new CloudBlobs(env.MAIL); if (vault?.text !== env.VAULT_KEYS) vault = { text: env.VAULT_KEYS, b: new LockedBlobs(new CloudBlobs(env.MAIL), openRing(env.VAULT_KEYS)) }; return vault.b; }
+/** The storage, in the region of each company, with our own lock on it as soon as the master key is there. */
+let vault: { text: string; env: Env; b: Blobs } | null = null;
+function blobsOf(env: Env): Blobs { const plain = (): Blobs => env.REGIONS ? new RegionBlobs((x) => new CloudBlobs(bucketOf(env, x)!), (c) => whereIs(env, c)) : new CloudBlobs(env.MAIL); if (!env.VAULT_KEYS) return plain(); if (vault?.text !== env.VAULT_KEYS || vault.env.MAIL !== env.MAIL) vault = { text: env.VAULT_KEYS, env, b: new LockedBlobs(plain(), openRing(env.VAULT_KEYS)) }; return vault.b; }
 function office(env: Env, me?: { name: string; box: Outbox }): Office | null {
-  if (!env.SENDER || !env.OUTBOX) return null; const ns = env.OUTBOX;
-  return new Office({ blobs: blobsOf(env), carrier: new CloudCarrier(env.SENDER), seals: async () => [], outbox: (c, l) => me?.name === `${c}/${l}` ? here(me.box) : far<Outbox>(ns, `${c}/${l}`), company: (c) => far<Company>(env.COMPANY, c), mailbox: (c, id) => far<Mailbox>(env.MAILBOX, `${c}/${id}`),
-    ready: async (c, l) => { if (me?.name !== `${c}/${l}`) await far<{ poke(): void }>(ns, `${c}/${l}`).poke(); }, wake: async (c, id) => { await far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`).poke(); } });
+  if (!env.SENDER || !env.OUTBOX) return null;
+  return new Office({ blobs: blobsOf(env), carrier: new CloudCarrier(env.SENDER), seals: async () => [], outbox: (c, l) => me?.name === `${c}/${l}` ? here(me.box) : far<Outbox>(env, "OUTBOX", `${c}/${l}`), company: (c) => far<Company>(env, "COMPANY", c), mailbox: (c, id) => far<Mailbox>(env, "MAILBOX", `${c}/${id}`),
+    ready: async (c, l) => { if (me?.name !== `${c}/${l}`) await far<{ poke(): void }>(env, "OUTBOX", `${c}/${l}`).poke(); }, wake: async (c, id) => { await far<{ poke(): void }>(env, "MAILBOX", `${c}/${id}`).poke(); } });
 }
 let own: { text: string; key: Promise<PushKey> } | null = null;
 function pushKey(env: Env): Promise<PushKey> | null { if (!env.PUSH_KEY || !env.SITE) return null; if (own?.text !== env.PUSH_KEY) own = { text: env.PUSH_KEY, key: PushKey.of(env.PUSH_KEY, env.SITE) }; return own.key; }
 const cloudPush: PushAsk = async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers, body: body as Uint8Array<ArrayBuffer>, redirect: "manual", signal: AbortSignal.timeout(10_000) }); await r.body?.cancel(); return r.status; };
 const cloudDns = webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); });
+export { world as cloudWorld, far as cloudFar };
 function world(env: Env, me?: { name: string; box: Mailbox }): World {
   const blobs = blobsOf(env);
   return {
-    dns: cloudDns, dial: cloudDial, site: env.SITE ? homeOf(env.SITE) : "", reports: env.HOME ? (JSON.parse(env.HOME) as Home).reports : "", alertsFrom: (env.ALERTS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean), registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
-    mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
+    ...(listed(env).length ? { regions: { list: listed(env), of: (c: string, fresh = false) => whereIs(env, c, fresh), go: async (c: string, to: string) => { if (to && !listed(env).includes(to)) throw new Error("region_unknown"); const r = await far<Registry>(env, "REGISTRY", "all").regionGo(c, to, Date.now()); heard.delete(c); await call(env, "MOVER", to, c, pack({ do: "go", a: [r.at, to] })); } } } : {}),
+    dns: cloudDns, dial: cloudDial, site: env.SITE ? homeOf(env.SITE) : "", reports: env.HOME ? (JSON.parse(env.HOME) as Home).reports : "", alertsFrom: (env.ALERTS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean), registry: () => far<Registry>(env, "REGISTRY", "all"), company: (id) => far<Company>(env, "COMPANY", id), keeper: (c, b) => new Keeper(blobs, c, b),
+    mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env, "MAILBOX", `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
     back: async (c, box, family, gone) => (await office(env)?.back(c, box, family, gone)) ?? gone,
     desk: async (c) => { const d = sideOf(env.DESKS, c); return d ? new DeskLine({ ...d, now: Date.now, post: sidePost }) : null; },
     work: async (c) => { const d = sideOf(env.WORKS, c); return d ? new WorkLine({ url: d.url, key: d.key, now: Date.now, post: sidePost }, d.opens ?? "") : null; },
-    hold: async (c, id, on) => { if (env.SHARES) await far<Shares>(env.SHARES, `${c}/${id}`).hold(on); },
+    hold: async (c, id, on) => { if (env.SHARES) await far<Shares>(env, "SHARES", `${c}/${id}`).hold(on); },
     stops: async (c) => { const d = sideOf(env.STOPS, c); return d ? new StopLine({ ...d, now: Date.now, post: sidePost }) : null; },
-    alert: async (c, box, family, vip, only) => { const k = pushKey(env); if (k) await ring(far<Company>(env.COMPANY, c), await k, { mailbox: box, family, vip, now: Date.now(), ask: cloudPush, ...(only ? { only } : {}) }); }, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`)).poke(); },
+    alert: async (c, box, family, vip, only) => { const k = pushKey(env); if (k) await ring(far<Company>(env, "COMPANY", c), await k, { mailbox: box, family, vip, now: Date.now(), ask: cloudPush, ...(only ? { only } : {}) }); }, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env, "MAILBOX", `${c}/${id}`)).poke(); },
   };
 }
 /** Another service of the same business: where it is and the key only the two know. */
@@ -112,28 +123,48 @@ const sidePost = async (url: string, headers: Record<string, string>, body: stri
 export function codeOf(e: unknown): string { const m = e instanceof Error ? /^([a-z][a-z_]{1,40})(: [^\n]{0,500})?$/.exec(e.message) : null; if (!m) console.error("mail", e); return m ? m[0] : "broken"; }
 /** One machine that holds one thing and answers for it. Only the thing's own functions can be asked for. */
 abstract class Machine<T extends object> {
-  protected thing: T | null = null;
+  protected thing: T | null = null; private busy = 0; private known = false;
   constructor(protected state: State, protected env: Env) {}
   protected abstract make(name: string): T;
   protected open(name: string): T { return this.thing ??= this.make(name); }
+  /** Whether this machine belongs to a company and goes with it from region to region. */ protected roams(): boolean { return false; }
+  private ground(): Ground { return new Ground(new CloudSql(this.state.storage)); }
+  /** A machine that has moved sends everybody on, and nothing new begins in a region where the company isn't. */
+  private async may(name: string): Promise<void> {
+    if (!this.env.REGIONS || !this.roams()) return; const g = this.ground(), p = g.state(Date.now()); if (p.is === "moved") throw new Error(`place_moved: ${p.to}`); if (p.is !== "open") throw new Error("place_shut"); if (this.known) return;
+    if (g.empty()) { const r = await whereIs(this.env, name.split("/")[0]!, true); if (r.born !== (this.state.id.jurisdiction ?? "")) throw new Error(`place_moved: ${r.born}`); } this.known = true;
+  }
+  /** Does something while nobody can move the machine away. */
+  protected async held<X>(name: string, f: () => Promise<X>): Promise<X> { this.busy++; try { await this.may(name); return await f(); } finally { this.busy--; } }
+  /** What only a move asks for. */
+  private async moved(what: string, a: unknown[], name: string): Promise<unknown> {
+    const g = this.ground(), now = Date.now(); switch (what) {
+      case "shut": { const p = g.shut(now, now + (a[0] as number)); for (let n = 0; this.busy && n < 400; n++) await wait(50); if (this.busy) { g.open(); throw new Error("place_busy"); } this.thing = null; return p.moved ? p : { ...g.shut(now, Date.now() + (a[0] as number)), empty: p.empty }; }                    // what was going on is waited for, and only then is it written down what there is
+      case "page": if (a[2]) g.longer(now, now + (a[2] as number)); return g.page(a[0] as After | null, a[1] === true); case "begin": this.thing = null; this.known = false; g.begin(a[0] as string[]); return null; case "load": g.load(a[0] as Page["rows"]); return null; case "finish": g.finish(a[0] as string[]); return null; case "gone": this.thing = null; g.gone(a[0] as string, now); return null; case "wake": if (!g.empty()) { await this.may(name); this.open(name); await this.after(); } return null; default: throw new Error("not_there");
+    }
+  }
   async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> {
     const name = decodeURIComponent(new URL(q.url).pathname.slice(1));
     try {
-      const { do: what, a } = unpack(await q.text()) as { do: string; a: unknown[] }; if (what === "poke") { await this.poke(); return new Response("{}"); }
-      const t = this.open(name) as Record<string, unknown>, f = Object.prototype.hasOwnProperty.call(Object.getPrototypeOf(t), what) || Object.prototype.hasOwnProperty.call(t, what) ? t[what] : undefined; if (typeof f !== "function" || what === "constructor") throw new Error("not_there");
-      const v: unknown = await (f as (...x: unknown[]) => unknown).apply(t, a); await this.after(); return new Response(pack({ v }));
+      const { do: what, a, move } = unpack(await q.text()) as { do: string; a: unknown[]; move?: string }; if (move) return new Response(pack({ v: await this.moved(move, a, name) }));
+      return await this.held(name, async () => {
+        if (what === "poke") { await this.poke(); return new Response("{}"); }
+        const t = this.open(name) as Record<string, unknown>, f = Object.prototype.hasOwnProperty.call(Object.getPrototypeOf(t), what) || Object.prototype.hasOwnProperty.call(t, what) ? t[what] : undefined; if (typeof f !== "function" || what === "constructor") throw new Error("not_there");
+        const v: unknown = await (f as (...x: unknown[]) => unknown).apply(t, a); await this.after(); return new Response(pack({ v }));
+      });
     } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); }
   }
   protected async poke(): Promise<void> { /* only a mailbox has an alarm */ }
   protected async after(): Promise<void> { /* only a mailbox has an alarm */ }
 }
 export class RegistryMachine extends Machine<Registry> { protected make(): Registry { return new Registry(new CloudSql(this.state.storage)); } }
-export class CompanyMachine extends Machine<Company> { protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
+export class CompanyMachine extends Machine<Company> { protected override roams(): boolean { return true; } protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
 /** Logins lie in 256 machines, by the name people type, so no place holds them all. */
 export class SignInMachine extends Machine<SignIn> { protected make(): SignIn { return new SignIn(new CloudSql(this.state.storage), { site: this.env.SITE ?? "https://none.invalid", app: this.env.APP ?? "Mail", rule: lynkRule }); } }
-export class SharesMachine extends Machine<Shares> { protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(new CloudSql(this.state.storage), blobsOf(this.env), c, id); } }
+export class SharesMachine extends Machine<Shares> { protected override roams(): boolean { return true; } protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(new CloudSql(this.state.storage), blobsOf(this.env), c, id); } }
 /** A machine that has things to do at a certain time. It remembers its own name, because an alarm doesn't say it. */
 abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T> {
+  protected override roams(): boolean { return true; }
   protected abstract build(s: CloudSql, name: string): T;
   protected abstract due(name: string, thing: T, now: number): Promise<void>;
   protected make(name: string): T { const s = new CloudSql(this.state.storage); s.run("CREATE TABLE IF NOT EXISTS me (name TEXT NOT NULL)"); if (!s.all("SELECT 1 FROM me").length) s.run("INSERT INTO me (name) VALUES (?)", name); return this.build(s, name); }
@@ -143,7 +174,7 @@ abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T>
   /** The alarm: what the clock does, then the jobs. Cloudflare calls it again when it fails, and doing it twice is safe. */
   async alarm(): Promise<void> {
     const name = this.thing || (await this.named()) ? (new CloudSql(this.state.storage).all<{ name: string }>("SELECT name FROM me")[0]?.name ?? "") : ""; if (!name) return;
-    const box = this.open(name); await this.due(name, box, Date.now()); await this.set(box.nextWake());
+    try { await this.held(name, async () => { const box = this.open(name); await this.due(name, box, Date.now()); await this.set(box.nextWake()); }); } catch (e) { const c = e instanceof Error ? e.message : ""; if (c === "place_shut") { await this.state.storage.setAlarm(Date.now() + 5000); return; } if (!c.startsWith("place_moved")) throw e; }                    // while it is moved the clock waits, and after that it runs in the new place
   }
   private async named(): Promise<boolean> { return new CloudSql(this.state.storage).all("SELECT 1 FROM sqlite_master WHERE name = 'me'").length > 0; }
 }
@@ -154,6 +185,20 @@ export class MailboxMachine extends Timed<Mailbox> {
 export class OutboxMachine extends Timed<Outbox> {
   protected build(s: CloudSql): Outbox { return new Outbox(s); }
   protected async due(name: string, box: Outbox, now: number): Promise<void> { const [c, lane] = name.split("/") as [string, string]; box.tidy(now); await office(this.env, { name, box })?.work(c, lane, now, 200); }
+}
+/** Carries one company over, a little at a time. It lies in the region the company goes to, so nothing passes through a third one. */
+export class MoverMachine {
+  /** How long it works before it lets others go first. */ static slice = 20_000;
+  private m: Mover | null = null; constructor(private state: State, private env: Env) {}
+  private mover(): Mover {
+    const env = this.env, reg = far<Registry>(env, "REGISTRY", "all"), bucket = (r: string): Bucket => { const b = bucketOf(env, r); if (!b) throw new Error("region_unknown"); return b; };
+    return this.m ??= new Mover(new CloudSql(this.state.storage), { now: () => Date.now(), told: TOLD, registry: { of: (c) => reg.regionOf(c), late: async (c) => { await reg.regionLate(c); }, flip: async (c) => { await reg.regionFlip(c); }, over: async (c, now) => { await reg.regionOver(c, now); }, say: async (c, x) => { await reg.regionSay(c, x); } },
+      boxes: async (c) => (await far<Company>(env, "COMPANY", c).mailboxes()).map((b) => b.id), ground: async (r, kind, name, what, ...a) => { const g = await call(env, kind, r, name, pack({ do: "", move: what, a })); if (g.e !== undefined) throw new Error(g.e); return g.v; },
+      files: (r) => { const b = bucket(r); return Object.assign(new CloudBlobs(b), { some: async (prefix: string, after: string, n: number): Promise<string[]> => (await b.list({ prefix, limit: n, ...(after ? { startAfter: after } : {}) })).objects.map((o) => o.key) }); }, tell: async (c, to) => { await far<Company>(env, "COMPANY", c).note({ who: "", what: "region.there", about: { to }, device: "" }, Date.now()); } });
+  }
+  async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> { try { const company = decodeURIComponent(new URL(q.url).pathname.slice(1)), { do: what, a } = unpack(await q.text()) as { do: string; a: [string, string] }; if (what !== "go") throw new Error("not_there"); this.mover().start(company, a[0], a[1]); await this.set(); return new Response("{}"); } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); } }
+  private async set(): Promise<void> { const at = this.mover().nextWake(); if (at !== null) await this.state.storage.setAlarm(Math.max(at, Date.now() + 1)); }
+  async alarm(): Promise<void> { await this.mover().work(Date.now() + MoverMachine.slice); await this.set(); }
 }
 /** Cloudflare checks the sender before it hands us the email, and writes the result on top. Only the first such line counts: any other
  * may have been written by the sender. */
@@ -176,7 +221,7 @@ export interface Mine { name?: string; kind?: AppKind; only?: Record<string, Cal
 let front: { env: Env; made: Promise<Front> } | null = null;
 function frontOf(env: Env, only: Record<string, Call>): Promise<Front> {
   if (front?.env.SITE === env.SITE && front?.env.ALSO === env.ALSO && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);
-  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, safe: { lines: false, vault: !!env.VAULT_KEYS, country: true }, ...(env.AUTOS ? { sideKey: async (c: string) => autoKey(env.AUTOS!, c) } : {}), fetcher: cloudFetcher, talk: cloudTalk, linkLists: (env.LINK_LISTS ?? "").split(",").map((x) => x.trim().toLowerCase()).filter((x) => /^[a-z0-9.-]+$/.test(x)), poster: cloudPoster, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: cloudDns, home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => blobsOf(env).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), ...(env.PLACES ? { places: cloudPlaces(JSON.parse(env.PLACES) as { target: string; zone: string; key: string }, async (url, x) => { const r = await fetch(url, { ...x, signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: await r.text() }; }) } : {}), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own", only), { site, also: (env.ALSO ?? "").split(/\s+/).filter(Boolean), page: await (await env.ASSETS!.fetch(new Request(`${new URL(site).origin}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${new URL(site).origin}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
+  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, safe: { lines: false, vault: !!env.VAULT_KEYS, country: true }, ...(env.AUTOS ? { sideKey: async (c: string) => autoKey(env.AUTOS!, c) } : {}), fetcher: cloudFetcher, talk: cloudTalk, linkLists: (env.LINK_LISTS ?? "").split(",").map((x) => x.trim().toLowerCase()).filter((x) => /^[a-z0-9.-]+$/.test(x)), poster: cloudPoster, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: cloudDns, home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => blobsOf(env).get(k), signin: (s) => far<SignIn>(env, "SIGNIN", s), shares: (c, id) => far<Shares>(env, "SHARES", `${c}/${id}`), ...(env.PLACES ? { places: cloudPlaces(JSON.parse(env.PLACES) as { target: string; zone: string; key: string }, async (url, x) => { const r = await fetch(url, { ...x, signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: await r.text() }; }) } : {}), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own", only), { site, also: (env.ALSO ?? "").split(/\s+/).filter(Boolean), page: await (await env.ASSETS!.fetch(new Request(`${new URL(site).origin}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${new URL(site).origin}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
   made.catch(() => { front = null; }); front = { env, made }; return made;
 }
 /** The program itself: the web side, and the door where emails come in. */

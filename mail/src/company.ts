@@ -25,7 +25,7 @@ export interface Rung extends Step { within: number; boxes: string[]; outside: s
 const CALL_MOST = 14 * 1440;
 export type Right = "read" | "answer" | "manage";
 const RIGHTS: Right[] = ["read", "answer", "manage"];
-import { MailError } from "./wrong.js"; import { SsoBook, type ListRow, type ScimSeen, type ScimWant, type SsoRules, type SsoSeen } from "./sso.js"; import { SIGN_STEP, SignRules, landOk, type SignRule } from "./signs.js"; export { MailError };
+import { MailError } from "./wrong.js"; import { RegionBook, type RegionState } from "./region.js"; import { SsoBook, type ListRow, type ScimSeen, type ScimWant, type SsoRules, type SsoSeen } from "./sso.js"; import { SIGN_STEP, SignRules, landOk, type SignRule } from "./signs.js"; export { MailError };
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 
 const SHAPE = [[
@@ -623,8 +623,8 @@ export class Company {
 
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
 export class Registry {
-  constructor(private s: Sql) {
-    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"]]);
+  private regions: RegionBook; constructor(private s: Sql) {
+    this.regions = new RegionBook(s); shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"]]);
   }
   take(domain: string, company: string): void {
     const d = asciiDomain(domain); need(d.includes("."), "domain_wrong", domain);
@@ -645,6 +645,14 @@ export class Registry {
   share(domain: string): void { this.s.run("INSERT INTO domains (name, shared) VALUES (?, 1)", asciiDomain(domain)); }
   takeAddress(address: string, company: string): void { const a = plain(address); need(one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a)), "domain_unknown", domainOf(a)); need(this.s.run("INSERT OR IGNORE INTO shared_addresses (address, company) VALUES (?, ?)", a, company) === 1, "address_taken", a); }
   companies(): string[] { return this.s.all<{ company: string }>("SELECT company FROM domains WHERE company IS NOT NULL UNION SELECT company FROM shared_addresses ORDER BY 1").map((r) => r.company); }
+  // ---- in which region a company is kept
+  regionOf(company: string): RegionState { return this.regions.of(company); }
+  regionFirst(company: string, to: string, now: number): void { this.regions.first(company, to, now); }
+  regionGo(company: string, to: string, now: number): RegionState { return this.regions.go(company, to, now); }
+  regionLate(company: string): void { this.regions.late(company); }
+  regionFlip(company: string): void { this.regions.flip(company); }
+  regionOver(company: string, now: number): void { this.regions.over(company, now); }
+  regionSay(company: string, x: { done: number; all: number; files: number; wrong: string }): void { this.regions.say(company, x); }
   has(company: string): boolean { return !!one(this.s, "SELECT 1 FROM domains WHERE company = ? UNION SELECT 1 FROM shared_addresses WHERE company = ? LIMIT 1", company, company); }
   companyOf(address: string): string | null {
     const a = plain(address), r = one<{ company: string | null; shared: number }>(this.s, "SELECT company, shared FROM domains WHERE name = ?", domainOf(a)); if (!r) return null;

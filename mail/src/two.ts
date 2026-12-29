@@ -7,7 +7,7 @@ const BIG: Record<string, Record<string, true | ((a: Record<string, unknown>) =>
   open: { "run.access.give": true, "run.person.reopen": true, "run.admin": true, "run.roles.save": true, "run.roles.give": true },
   ways: { "run.step.add": true, "run.catch_all": true, "run.flows.save": true, "run.record.onward.set": true },
   mails: { "run.pull": true, "run.keeping.save": true, "run.cases.people": true, "run.cases.end": true },
-  guard: { "run.leaks.set": true, "run.secrecy.set": true, "run.lines.set": true, "run.full.set": true, "run.fences.set": true, "run.safe.set": true, "run.target.set": true, "run.sso.save": true, "run.sso.list.key": true, "run.sso.list.most": true } };
+  guard: { "run.leaks.set": true, "run.secrecy.set": true, "run.lines.set": true, "run.full.set": true, "run.fences.set": true, "run.safe.set": true, "run.target.set": true, "run.sso.save": true, "run.sso.list.key": true, "run.sso.list.most": true, "run.region.set": true } };
 export type TwoKind = "away" | "open" | "ways" | "mails" | "guard"; export const TWO_KINDS = Object.keys(BIG) as TwoKind[];
 /** Changing these very rules always needs two, once they are on. */ export const TWO_SELF = "run.two.set";
 export const twoKind = (call: string, args: Record<string, unknown>): TwoKind | "self" | "" => { if (call === TWO_SELF) return "self"; for (const k of TWO_KINDS) { const w = BIG[k]![call]; if (w === true || w && w(args)) return k; } return ""; };

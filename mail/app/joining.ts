@@ -5,7 +5,7 @@ const VIEWS: View[] = ["sso", "sso_who", "sso_list"];
 export abstract class Joining extends Alikes {
   private jn: Page | null = null; private set: SsoRules | null = null; private once = "";
   protected override lawLines(): [string, string, Word, string][] { return this.run!.has["sso"] && this.run!.owner ? [...super.lawLines(), ["sso", "people", "jn_title", this.t("jn_row")]] : super.lawLines(); }
-  protected override lawOpens(v: View): void { super.lawOpens(v); this.once = ""; if (VIEWS.includes(v)) { if (v === "sso") this.set = null; void this.gets<Page>("run.sso", {}, (x) => { this.took_(x); }); } }
+  protected override lawOpens(v: View): void { super.lawOpens(v); this.once = ""; if (VIEWS.includes(v)) { if (v === "sso") this.set = null; if (this.jn) { this.took_(this.jn); this.draw(); } void this.gets<Page>("run.sso", {}, (x) => { this.took_(x); }); } }
   private took_(x: Page): void { const r = x.rules; this.jn = x; this.set ??= { on: r.on, issuer: r.issuer, client: r.client, only: r.only, trusts: r.trusts }; this.v["jn_issuer"] ??= r.issuer; this.v["jn_client"] ??= r.client; this.v["jn_most"] ??= String(x.list.on ? x.list.most : 25); }
   private async after(w: Word): Promise<void> { const a = await this.ask("run.sso"); if (!a.error) { this.set = null; for (const k of ["jn_issuer", "jn_client", "jn_secret", "jn_most"]) delete this.v[k]; this.took_(a.v as Page); } this.note = { level: "success", text: this.t(w) }; }
   private keeps_(act: string, on: boolean): void {

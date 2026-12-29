@@ -2,7 +2,7 @@
  * machines that forget everything but their database, and calls that travel as text. The real service has not been tried yet. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { make, cloudProof, OutboxMachine, CompanyMachine, MailboxMachine, RegistryMachine, SharesMachine, SignInMachine, type Bucket, type CloudMail, type Env, type Namespace, type State, type Storage } from "../hosts/cloudflare/worker.js";
+import worker, { make, cloudProof, SharesMachine, SignInMachine, type State } from "../hosts/cloudflare/worker.js"; import { cloud, letter, Space, type M } from "./cloud.js";
 import { FileSql } from "../hosts/node/store.js";
 import type { Value } from "../src/store.js";
 import { bytes, mail, text, who } from "./help.js";
@@ -10,35 +10,6 @@ import { LADDER, PARTS, idOf } from "./sample.js";
 import { readMail } from "../src/mime.js";
 import { shardOf } from "../src/api.js";
 import { totp } from "../src/signin.js";
-
-class Store implements Storage {
-  private db = new FileSql(":memory:"); at: number | null = null;
-  sql = { exec: (q: string, ...p: Value[]) => { assert.ok(p.length <= 100, `${p.length} values`); assert.ok(q.length <= 100_000); assert.ok(!/^\s*(BEGIN|COMMIT|SAVEPOINT|PRAGMA)/i.test(q), q); assert.ok(!p.some((x) => x === undefined)); for (const x of p) if (typeof x === "string") assert.ok(x.length < 2_000_000); const rows = this.db.all<Record<string, Value>>(q, ...p); return { toArray: () => rows }; } };
-  transactionSync<T>(f: () => T): T { return this.db.tx(f); }
-  async setAlarm(at: number): Promise<void> { this.at = at; } async getAlarm(): Promise<number | null> { return this.at; }
-}
-type M = { fetch(q: { url: string; text(): Promise<string> }): Promise<Response>; alarm?(): Promise<void> };
-class Space implements Namespace {
-  stores = new Map<string, Store>(); private live = new Map<string, M>(); down = "";
-  constructor(private make: (s: State, e: Env) => M, private env: () => Env) {}
-  idFromName(n: string): unknown { return n; }
-  machine(n: string): M { let s = this.stores.get(n); if (!s) { s = new Store(); this.stores.set(n, s); } let m = this.live.get(n); if (!m) { m = this.make({ id: { name: n }, storage: s }, this.env()); this.live.set(n, m); } return m; }
-  get(id: unknown): { fetch(url: string, init: { body: string }): Promise<Response> } { return { fetch: async (url, init) => { if (this.down && String(id).includes(this.down)) throw new Error("machine down"); return this.machine(String(id)).fetch({ url, text: async () => init.body }); } }; }
-  forget(): void { this.live.clear(); }
-}
-class R2 implements Bucket {
-  kept = new Map<string, Uint8Array>(); down = false;
-  async put(k: string, b: Uint8Array, o?: { onlyIf?: unknown }): Promise<unknown> { if (this.down) throw new Error("R2 down"); if (o?.onlyIf && this.kept.has(k)) return null; this.kept.set(k, b.slice()); return {}; }
-  async get(k: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null> { const b = this.kept.get(k); return b ? { arrayBuffer: async () => b.slice().buffer as ArrayBuffer } : null; } async delete(k: string): Promise<void> { this.kept.delete(k); }
-  async list(o: { prefix: string; limit?: number; cursor?: string }): Promise<{ objects: { key: string }[]; truncated: boolean; cursor?: string }> { const all = [...this.kept.keys()].filter((k) => k.startsWith(o.prefix)).sort(), from = Number(o.cursor ?? 0), n = Math.min(o.limit ?? 1000, 3); return { objects: all.slice(from, from + n).map((key) => ({ key })), truncated: from + n < all.length, cursor: String(from + n) }; }
-}
-function cloud(): { env: Env; mailbox: Space; outbox: Space; company: Space; registry: Space; r2: R2; settle: () => Promise<number>; ask: (s: Space, n: string, what: string, ...a: unknown[]) => Promise<unknown> } {
-  const r2 = new R2(), env = {} as Env, mailbox = new Space((s, e) => new MailboxMachine(s, e) as unknown as M, () => env), company = new Space((s, e) => new CompanyMachine(s, e) as unknown as M, () => env), registry = new Space((s, e) => new RegistryMachine(s, e) as unknown as M, () => env); const outbox = new Space((s, e) => new OutboxMachine(s, e) as unknown as M, () => env); Object.assign(env, { MAILBOX: mailbox, COMPANY: company, REGISTRY: registry, MAIL: r2 });
-  const settle = async (): Promise<number> => { let n = 0; for (let again = true; again && n < 500;) { again = false; for (const sp of [mailbox, outbox]) for (const [k, s] of [...sp.stores]) if (s.at !== null && s.at <= Date.now()) { s.at = null; again = true; n++; await sp.machine(k).alarm!(); } } return n; };
-  const ask = async (s: Space, n: string, what: string, ...a: unknown[]): Promise<unknown> => { const r = JSON.parse(await (await s.get(n).fetch(`https://mail/${encodeURIComponent(n)}`, { body: JSON.stringify({ do: what, a }) })).text()) as { v?: unknown; e?: string }; if (r.e !== undefined) throw new Error(r.e); return r.v; };
-  return { env, mailbox, outbox, company, registry, r2, settle, ask };
-}
-const letter = (raw: Uint8Array, to: string, from = "z@z.example"): CloudMail & { refused: string } => { const m = { from, to, rawSize: raw.length, refused: "", raw: new Blob([raw as Uint8Array<ArrayBuffer>]).stream() as ReadableStream<Uint8Array>, setReject(w: string): void { m.refused = w; } }; return m; };
 
 test("the group's mail on Cloudflare: the ladder, machines that fall asleep, and trying again after a fault", async () => {
   const x = cloud(); for (const p of PARTS) { await x.ask(x.registry, "all", "take", p.domain, "group"); await x.ask(x.company, "group", "addDomain", p.domain, p.branch); }
