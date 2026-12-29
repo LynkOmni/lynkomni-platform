@@ -49,7 +49,7 @@ export class WheelPart extends ShopPart<WvState> {
   }
   start(_svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.made1?.O.orders.length) this.made1 = null; const was = this.S; this.S = this.fresh(); this.S.ask = { ...was.ask }; if (day && day > this.today()) { const n = Math.max(0, Math.round((Date.parse(was.ask.until) - Date.parse(was.ask.day)) / 86_400_000)); this.S.ask.day = day; this.S.ask.until = bkDay(day, n); } if (this.S.ask.day <= this.today()) Object.assign(this.S.ask, { day: bkDay(this.today(), 1), until: bkDay(this.today(), 4) }); }
   /** The order a rental belongs to, for the part that draws what happens around it. */
-  orderOf(shop: string, rental: string): string | null { for (const [id, r] of this.W.rides) if (r.shop === shop && r.rental === rental) return id; return null; }
+  orderOf(shop: string, rental: string): string | null { for (const [id, r] of this.made1?.rides ?? []) if (r.shop === shop && r.rental === rental) return id; return null; }
   get shops(): WsShop[] { return this.W.shops; }
 
   // ---- words

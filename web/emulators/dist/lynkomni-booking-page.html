@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7BtBmSb3zrKAUACT1VIxva21vy+ncnDkJUmIuMY28hU=' 'sha256-bJKs5cxzqbsnzh4Kp26VGpKzGXH7ryP0/j7RCC9Pt04='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7BtBmSb3zrKAUACT1VIxva21vy+ncnDkJUmIuMY28hU=' 'sha256-4llBaPAp0KGFBrdHQYDyBKLUOT+t6ByiWXmETBJ8ifc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -37646,7 +37646,8 @@ const OV_HOURS = [60, 90, 120, 180, 240, 360, 480, 600];
 class OfferPart extends ShopPart {
     old;
     S;
-    L;
+    made1 = null; /** Built when a page first needs it, so that opening My bookings never waits for it. */
+    get L() { return (this.made1 ??= this.shop()); }
     cur = "";
     lent = false; /** The picture of the hall while seats are chosen. */
     seating = null;
@@ -37654,7 +37655,6 @@ class OfferPart extends ShopPart {
         super(h, svcs);
         this.old = old;
         this.S = this.fresh(svcs[0]);
-        this.L = this.shop();
         for (const p of new Set(Object.values(old))) {
             p.orders = this.orders;
             p.made = this.made;
@@ -37671,15 +37671,15 @@ class OfferPart extends ShopPart {
             for (const service of Object.values(y.service))
                 h.find?.().others.push({ id: x.id, svc: x.svc === "ride" ? "transfer" : x.svc, service, name: x.name, handle: x.handle, metres: x.metres, stars: { n: x.score?.n ?? 0, tenths: null }, source: "direct", checked: true, needs: [], at: x.at });
         } return L; }
-    start(svc, day) { if (this.cur !== this.h.currency() && !this.O.orders.length)
-        this.L = this.shop(); this.lent = false; this.seating = null; this.S = this.fresh(svc); if (day && day > this.today())
+    start(svc, day) { if (this.cur !== this.h.currency() && !this.made1?.O.orders.length)
+        this.made1 = null; this.lent = false; this.seating = null; this.S = this.fresh(svc); if (day && day > this.today())
         this.S.ask.day = day; this.part?.start(svc, day); }
     orderOf(booking) { for (const o of this.O.orders) {
         const i = o.refs.indexOf(booking);
         if (i >= 0)
             return { id: o.id, second: i > 0 };
     } return null; }
-    coming() { return [...this.orders.values()].filter((o) => o.state === "booked" && (!this.O.get(o.id) || !this.h.ticket)); }
+    coming() { const own = [...this.orders.values()].filter((o) => o.state === "booked" && this.O.get(o.id) && !this.h.ticket), old = new Set(Object.values(this.old).flatMap((p) => p.coming()).filter((o) => !this.O.get(o.id))); return [...own, ...old]; }
     people(a) { return this.L.people(a); }
     about(o) { const b = this.L.books.get(o.id), x = this.L.item(b.item), w = this.L.option(x, { option: b.option }); return { svc: x.svc, by: { name: x.by, handle: x.handle }, title: x.name, what: [x.row ? "" : w.name, `${this.t("bc_people")}: ${this.num(this.people(b.ask))}`, b.ask.seats?.length ? `${this.t("bc_of_seats")}: ${b.ask.seats.join(", ")}` : "", o.refs.length > 1 ? this.t("bc_of_weeks_n", { n: this.num(o.refs.length) }) : ""].filter(Boolean).join(" · ") }; }
     itemOf() { const b = this.S.at === "order" ? this.L.books.get(this.S.id) : undefined; return this.L.item(b ? b.item : this.S.id); }
@@ -37801,14 +37801,18 @@ class OfferPart extends ShopPart {
         return `${this.head(this.t("bc_ticket"))}${this.say()}${this.card(m, [x.by, ...(b.ask.who ? [`${this.t("bc_of_who")}: ${b.ask.who}`] : []), ...(b.ask.area ? [b.ask.area] : []), ...(b.ask.place ? [`${this.t("bc_of_spot")}: ${b.ask.place}`] : [])], first.state === "checked_in" ? "bo_s_checked_in" : "")}${live ? this.h.ticket?.(o.refs) ?? "" : ""}${x.meet && live ? `${this.h2(this.t(x.svc === "tour" ? "bc_of_meet" : "bc_st_where"))}<p lang="en" data-names="off">${this.e(x.meet)}</p>` : ""}${this.paidLine(m)}${this.dueBox(o)}${this.nextBox(o, what)}${this.lowerBox(o)}${x.svc === "space" ? "" : this.thankBox(o)}${!n && S.open ? this.changeBox(o, x) : ""}
       ${soon ? this.acts(this.btn("open:time", this.t("bc_of_o_time"), "secondary", false), x.extras.length ? this.btn("open:more", this.t("bc_of_add"), "secondary", false) : "", this.btn("open:cancel", this.t("bo_cancel_booking"), "secondary", false)) : ""}${live ? `${x.bring.length ? `${this.h2(this.t("bc_wh_bring"))}${this.plain(x.bring)}` : ""}${m.total ? this.billBox(o) : ""}${this.askBox(x.id)}` : ""}${this.acts(this.calBtn(o), this.btn("rebook", this.t(x.svc === "ride" ? "bc_of_way_back" : "bc_st_again"), "secondary", false))}${x.svc === "event" || x.svc === "cinema" ? this.h.under?.({ id: o.id, state: live ? "confirmed" : "cancelled" }) ?? "" : ""}`;
     }
-    html() { const S = this.S, p = this.part; if (p && (this.lent || (S.at === "order" && !this.O.get(S.id)))) {
-        if (!this.lent) {
-            Object.assign(p.S, { at: "order", id: S.id, open: "", why: "", did: "" });
-            this.lent = true;
-        }
-        return p.html();
-    } return S.at === "order" ? this.O.get(S.id) ? this.order() : this.listPage() : S.at === "one" ? this.one() : this.listPage(); }
+    lend() { const S = this.S, p = this.part; if (p && S.at === "order" && S.did !== "lent" && !this.O.get(S.id)) {
+        Object.assign(p.S, { at: "order", id: S.id, open: "", why: "", did: "" });
+        this.lent = true;
+        S.did = "lent"; /* opening an order clears this, so another one is lent anew */
+    }
+    else if (S.at === "order" && S.did !== "lent")
+        this.lent = false; if (!p)
+        this.lent = false; }
+    html() { const S = this.S; this.lend(); if (this.lent)
+        return this.part.html(); return S.at === "order" ? this.O.get(S.id) ? this.order() : this.listPage() : S.at === "one" ? this.one() : this.listPage(); }
     input(f, v, on) {
+        this.lend();
         if (this.lent) {
             this.part.input(f, v, on);
             return;
@@ -37863,6 +37867,7 @@ class OfferPart extends ShopPart {
     }
     act(a) {
         const S = this.S, i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), p = this.part;
+        this.lend();
         if (this.lent && p) {
             const r = p.act(a);
             if (k === "back" && r?.do === "home") {
@@ -38450,13 +38455,13 @@ const WV_SORT = { best: "bc_o_best", price: "bc_o_price", score: "bc_o_stars", s
 class WheelPart extends ShopPart {
     h;
     S;
-    W;
+    made1 = null; /** Built when a page first needs it. */
+    get W() { return (this.made1 ??= this.fleet()); }
     cur = "";
     constructor(h) {
         super(h, ["car"]);
         this.h = h;
         this.S = this.fresh();
-        this.W = this.fleet();
     }
     paid(id, n, ref) { const ok = super.paid(id, n, ref); if (ok)
         this.W.settle(id); return ok; }
@@ -38488,8 +38493,8 @@ class WheelPart extends ShopPart {
         add("green", "Green Drive", 95, 64, [["gd-air", "Airport", "terminal", 150, air, 6, 22, true], ["gd-mid", "Central", "town", 300, [-1_286_900, 36_818_800], 7, 21, true]], { km: null, deposit: 100, excess: 500, full: 10, glass: 3, there: true, later: true, quick: true, free_h: 24 }, [["small", "Volt Mini", 4, 5, 1, "automatic", "electric", 33, 2, "car-electric"], ["family", "Volt Tour", 5, 5, 2, "automatic", "electric", 46, 2, "car-electric"], ["suv", "Volt Cross", 5, 5, 3, "automatic", "electric", 64, 1, "car-electric"]], ex([...usual.slice(0, 4), ["charge_card", 0, "stay", 0, 1], ["deliver", 10, "stay", 10, 1]]));
         return W;
     }
-    start(_svc, day) { if (this.cur !== this.h.currency() && !this.O.orders.length)
-        this.W = this.fleet(); const was = this.S; this.S = this.fresh(); this.S.ask = { ...was.ask }; if (day && day > this.today()) {
+    start(_svc, day) { if (this.cur !== this.h.currency() && !this.made1?.O.orders.length)
+        this.made1 = null; const was = this.S; this.S = this.fresh(); this.S.ask = { ...was.ask }; if (day && day > this.today()) {
         const n = Math.max(0, Math.round((Date.parse(was.ask.until) - Date.parse(was.ask.day)) / 86_400_000));
         this.S.ask.day = day;
         this.S.ask.until = bkDay(day, n);
@@ -39535,11 +39540,12 @@ const SL_WHY = { too_small: "bc_st_w_small", too_many_rooms: "bc_st_w_rooms", pa
 const SL_SORT = { best: "bc_o_best", price: "bc_o_price", score: "bc_o_stars", stars: "bc_st_o_stars", near: "bc_st_o_near" }, SL_INSURER = "Safe Travel Cover";
 class SleepPart extends MpPart {
     S;
-    E;
-    M;
+    made1 = null; /** Built when a page first needs them. */
+    get E() { return (this.made1 ??= this.shop()); }
+    get M() { void this.E; return this.more; }
     saved = new Set();
     cur = "";
-    constructor(h) { super(h, ["hotel", "accommodation"]); this.S = this.fresh("hotel"); this.E = this.shop(); this.M = this.more; }
+    constructor(h) { super(h, ["hotel", "accommodation"]); this.S = this.fresh("hotel"); }
     more;
     daily = new Map();
     fresh(svc) {
@@ -39588,10 +39594,8 @@ class SleepPart extends MpPart {
             return { id: o.id, second: i > 0 };
     } return null; }
     coming() { return this.h.ticket ? [] : super.coming(); }
-    start(svc, day) { if (this.cur !== this.h.currency() && !this.E.orders.length) {
-        this.E = this.shop();
-        this.M = this.more;
-    } const was = this.S; this.S = this.fresh(svc === "accommodation" ? "accommodation" : "hotel"); if (was.day >= this.today())
+    start(svc, day) { if (this.cur !== this.h.currency() && !this.made1?.orders.length)
+        this.made1 = null; const was = this.S; this.S = this.fresh(svc === "accommodation" ? "accommodation" : "hotel"); if (was.day >= this.today())
         Object.assign(this.S, { day: was.day, nights: was.nights, rooms: was.rooms, adults: was.adults, young: was.young, n: was.n, pets: was.pets }); if (day && day > this.today())
         this.S.day = day; }
     house(id, day = "") { const h = this.E.house(id); if (!h)

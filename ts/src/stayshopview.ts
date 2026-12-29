@@ -61,7 +61,7 @@ export class SleepPart extends MpPart<SlState> {
     return E;
   }
   /** The order a booking in LynkBooking's own engine belongs to, and whether it is a further room of it. */
-  orderOf(booking: string): { id: string; second: boolean } | null { for (const [id, d] of this.daily) if (d.booking === booking) return { id, second: false }; for (const o of this.E.orders) { const i = o.rooms.findIndex((r) => r.booking === booking); if (i >= 0) return { id: o.id, second: i > 0 }; } return null; }
+  orderOf(booking: string): { id: string; second: boolean } | null { for (const [id, d] of this.daily) if (d.booking === booking) return { id, second: false }; for (const o of this.made1?.orders ?? []) { const i = o.rooms.findIndex((r) => r.booking === booking); if (i >= 0) return { id: o.id, second: i > 0 }; } return null; }
   /** With one engine for all, My bookings lists the bookings themselves. */
   override coming(): MpOrder[] { return this.h.ticket ? [] : super.coming(); }
   start(svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.made1?.orders.length) this.made1 = null; const was = this.S; this.S = this.fresh(svc === "accommodation" ? "accommodation" : "hotel"); if (was.day >= this.today()) Object.assign(this.S, { day: was.day, nights: was.nights, rooms: was.rooms, adults: was.adults, young: was.young, n: was.n, pets: was.pets }); if (day && day > this.today()) this.S.day = day; }
