@@ -385,6 +385,11 @@ export class LiveBooking {
     this.freed();
     return { ok: true, fee: b.fee, owed_back: b.owed_back };
   }
+  /** A departure, a showing or a class that does not take place: nobody can take a place in it any more, and whoever had one has everything back. */
+  callOff(session: string, by: string): BkRes & { told?: number; owed_back?: number } {
+    const x = this.session(session); if (!this.may(by, "set_up")) return bkRefuse("not_allowed"); if (!x || x.stopped || x.to <= this.now()) return bkRefuse("state");
+    x.stopped = true; const l = this.bookings.filter((b) => b.session === session && ["held", "asked", "confirmed"].includes(b.state)), told = l.filter((b) => b.state !== "held").length; let owed_back = 0; for (const b of l) owed_back += this.cancel(b.id, "business", by).owed_back ?? 0; return { ok: true, told, owed_back };
+  }
   /** Another time for the same booking, while cancelling is still free or by the desk. The old place is given up only once the new one is there. */
   change(id: string, a: Partial<BkAsk>, who: string): BkRes & { more?: number; code?: string } {
     const b = this.get(id);

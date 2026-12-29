@@ -207,7 +207,7 @@ class Platform(_Base):
         s.rides = Rides(s)                                          # taxis and airport transfers on the live bookings (section 8)
         from services.shows import Events
         s.shows = Events(s)                                         # events and cinema on the live bookings (section 8)
-        s.flow.on_tick.append(lambda kind, subjects, now: (s.lines.tick(now), s.rentals.tick(now), s.rides.tick(now), s.shows.tick(now)) and [])   # places nobody paid for are free again, and a pass is earned trip by trip
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.lines.tick(now), s.rentals.tick(now), s.rides.tick(now), s.shows.tick(now), s.desk_records.tick(now)) and [])   # places nobody paid for are free again, and a pass is earned trip by trip
         from services.desk_records import DeskRecords
         s.desk_records = DeskRecords(s)                        # what the desks of a hotel or a host keep together beside the bookings (section 8)
         s.flow.on_tick.insert(0, lambda kind, subjects, now: s.bookings.tick(now) and [])   # first, so that the automations see what is free now

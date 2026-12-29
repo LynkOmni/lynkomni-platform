@@ -76,7 +76,7 @@ export class BookView {
     this.B = this.c.desk?.cloud.book ?? new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
     this.X = this.c.desk?.cloud.plus ?? new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
     this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
-    const ln = this.c.desk?.line; this.N = ln?.L ?? new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = ln?.O ?? new LineOps(this.N); this.boats = new LiveBoat(this.N.people, this.N.now); this.beside(); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
+    const ln = this.c.desk?.line; this.N = ln?.L ?? new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = ln?.O ?? new LineOps(this.N); this.boats = new LiveBoat(this.N.people, this.N.now); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.beside(); this.vm = new DeskExtra(this);
     this.ly = new LiveLayouts(this.people, () => this.now);
     this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn && !this.c.layouts ? this.c.unit(this.cur()) : null), price: (x) => this.sy.price(x), places: () => this.B.places.map((p) => p.name), online: () => this.c.online?.() ?? true, ...(this.c.sold ? { sold: this.c.sold } : {}), currency: () => this.cur(), ...(this.c.layouts ? { cloud: this.c.layouts, ...(this.c.redraw ? { draw: this.c.redraw } : {}) } : {}) });
     this.lu = new LayoutUse({ t: this.t, e: boEsc, n: (n) => this.digits(n), f: () => this.f, now: () => this.now, who: () => this.who, people: () => this.people.map((p) => [p.id, this.t(BO_STAFF.find((q) => q.id === p.id)?.word ?? "")] as const).filter(([, w]) => w), manages: () => this.manages(), btn: (a, w, c) => this.btn(a, w, c), field: (k, l, e, m) => this.field(k, l, e, m), select: (k, l, o) => this.select(k, l, o), sel: (k, o) => this.sel(k, o), when: (x) => this.when(x), stamp: (x) => this.stamp(x), day: () => this.day, tell: (ok, text) => { this.note = { ok, text }; } }, this.ly, this.pp);
@@ -101,6 +101,9 @@ export class BookView {
   fileIn(key: string, bytes: Uint8Array): boolean { return this.mp.fileIn(key, bytes); }
   money(n: number, currency: string): string { return this.c.money(n, currency); }
   minor(typed: string): number | null { return this.c.minor(typed, this.cur()); }
+  /** On a real business: its bookings are the live ones and every desk has the same. */ get onLive(): boolean { return !!this.c.desk; }
+  /** Who works at the desk: more than looking, less than setting things up. */ deskMay(): boolean { return this.people.some((p) => p.id === this.who && ["owner", "manager", "desk"].includes(p.role)); }
+  get live(): LiveBooking { return this.B; }
   manages(): boolean { return this.people.some((p) => p.id === this.who && ["owner", "manager"].includes(p.role)); }
   reset(): void { this.note = null; this.open = ""; this.fresh = ""; }
 
@@ -327,7 +330,7 @@ export class BookView {
   /** On a real business the bills, rooms, taxes and homes are kept together with the other desks. */
   private beside(): void {
     const d = this.c.desk, call = d?.records; if (!d) return; const no = (c: string, why: string): void => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, one = (app: string, e: object): DeskRecords => new DeskRecords(app, e, d.cloud.book, { refused: no, ...d.box?.(app) });
-    this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats)] : []; const own = [d.line, d.cars, d.cabs, d.shows].filter((x) => !!x); for (const x of own) x.heard = no; d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call!) })), ...own.map((x) => ({ send: () => x.flush() }))];
+    this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats), one("visits", this.vt)] : []; const own = [d.line, d.cars, d.cabs, d.shows].filter((x) => !!x); for (const x of own) x.heard = no; d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call!) })), ...own.map((x) => ({ send: () => x.flush() }))];
   }
   /** Whether a bill, a room or a home changed here and the cloud does not have it yet. */
   get besideWaits(): number { return this.recs.reduce((n, r) => n + r.waits, (this.c.desk?.line?.waits ?? 0) + (this.c.desk?.cars?.waits ?? 0) + (this.c.desk?.cabs?.waits ?? 0) + (this.c.desk?.shows?.waits ?? 0)); }

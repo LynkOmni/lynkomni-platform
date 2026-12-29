@@ -90,6 +90,7 @@ def case(seed, zone, day0, steps):
         elif m < .96: act("settle_clash", [i, "cancel", "max"])
         elif m < .98: act("free", [r.choice(["sv10", "sv12", "sv15"]), B.day_plus(B.date_of(c.t, zone), r.randrange(0, 4)), r.randrange(1, 4)])
         else: act("day", ["pl1", B.day_plus(B.date_of(c.t, zone), r.randrange(0, 4)), r.choice(["sam", "cu1"])]); act("left", ["ss16"])
+        if k == steps - 15: [act("call_off", x) for x in (["ss16", "dee"], ["ss99", "ann"], ["ss16", "ann"], ["ss16", "max"])]; act("left", ["ss16"])
         if k % 40 == 39 or k == steps - 1: done[-1]["all"] = [e.status_for(x) | {"owed_back": e.get(x)["owed_back"], "units": e.get(x)["units"]} for x in e.s["bookings"]]
     return {"zone": zone, "steps": done}
 

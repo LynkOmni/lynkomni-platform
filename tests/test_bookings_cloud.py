@@ -58,6 +58,13 @@ class Money(Base):
         self.assertEqual(self.do("dee", "back")["why"], "not_allowed")
         self.b.refunded(a["id"], 2500, "rf1", self.t); self.b.refunded(a["id"], 2500, "rf1", self.t); self.assertEqual(self.types(), ["BookingConfirmed", "BookingPaid", "BookingCancelled", "BookingRefunded"]); self.assertEqual(self.ok(self.m, "back")["owed"], [])
 
+    def test_a_tour_called_off_gives_everybody_everything_back_and_takes_nobody_else(self):
+        v = self.ok(self.m, "service", place=self.place, name="Tour", way="tickets", kind="tour", price=3000, currency="USD", more={"per": "guest"})["id"]; x = self.ok(self.m, "session", service=v, **{"from": T0 + 30 * H}, minutes=120, room=4)["id"]
+        ask = lambda n: {"session": x, "guests": n}; a, c = (self.ok(w, "hold", service=v, ask=ask(n))["id"] for w, n in (("cu1", 3), ("cu2", 1))); self.b.paid(a, 9000, "pr1", self.t); self.ok("cu2", "book", booking=c); self.ok("cu3", "wait", service=v, ask=ask(2)); self.sent.clear()
+        act = lambda k, by: self.ok("dee", "acts", list=[{"key": k, "t": self.t, "by": by, "op": "call_off", "a": {"session": x}}])["done"][0]; self.assertEqual(act("k1", "dee")["why"], "not_allowed", "a manager decides"); self.assertTrue(act("k2", "max")["ok"]); self.assertTrue(act("k2", "max")["ok"], "sent again: once")
+        e = [y for y in self.log() if y[0] == "BookingCancelled"]; self.assertEqual([(y[1]["by"], y[1]["fee"]) for y in e], [("business", 0)] * 2); self.assertEqual(self.ok(self.m, "back")["owed"], [{"booking": a, "amount": 9000, "currency": "USD"}])
+        self.b.tick(self.t + 60); self.assertNotIn("booking_place_free", [k for k, _ in self.sent], "nobody who waits is offered a tour that does not go"); self.assertFalse(self.do("cu3", "hold", service=v, ask=ask(1))["ok"]); self.assertEqual(sorted({w for _, w in self.sent}), ["cu1", "cu2"], str(self.sent))
+
     def test_a_payment_that_came_too_late_books_nothing_and_is_owed_back(self):
         a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); self.t += 700; b = self.ok("cu2", "hold", service=self.cut, ask=self.at(30)); self.ok("cu2", "book", booking=b["id"])
         r = self.b.paid(a["id"], 5000, "pr1", self.t); self.assertEqual((r["why"], r["owed_back"]), ("place_gone", 5000)); self.assertEqual(self.types(), ["BookingConfirmed"]); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["owed_back"], 5000)

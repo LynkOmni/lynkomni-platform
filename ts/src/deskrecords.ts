@@ -37,7 +37,7 @@ export class DeskRecords {
   waiting(c: string, id: string): boolean { return this.wait.has(this.key(c, id)); }
   private get spec(): Record<string, { kind: string; id?: string[] }> { return DESK_RECORDS.apps[this.app]!; }
   /** New names (gr…, ag…, dm…) come from this device's own block, so two desks without internet never give one name to two things. */
-  private count(): void { if (!this.desk) return; let top = this.desk * DR_BLOCK; for (const [c, s] of Object.entries(this.spec)) if (s.kind === "list") for (const r of (this.e as DrEngine)[c] as Record<string, unknown>[]) { const m = /^[a-z]+(\d+)$/.exec(String(r["id"] ?? "")), k = m ? Number(m[1]) : 0; if (k > top && k < (this.desk + 1) * DR_BLOCK) top = k; } const now = (this.e as { n: number }).n; (this.e as { n: number }).n = now > top && now < (this.desk + 1) * DR_BLOCK ? now : top; }
+  private count(): void { if (!this.desk) return; let top = this.desk * DR_BLOCK; for (const [c, s] of Object.entries(this.spec)) if (s.kind === "list") for (const r of (this.e as DrEngine)[c] as Record<string, unknown>[]) { const m = /^[a-z]+(\d+)$/.exec(drId(r, s.id!)), k = m ? Number(m[1]) : 0; if (k > top && k < (this.desk + 1) * DR_BLOCK) top = k; } const now = (this.e as { n: number }).n; (this.e as { n: number }).n = now > top && now < (this.desk + 1) * DR_BLOCK ? now : top; }
   private *rows(): Generator<[string, string, unknown]> {
     for (const [c, s] of Object.entries(this.spec)) { const h = (this.e as DrEngine)[c]; if (h instanceof Map) for (const [k, v] of h) yield [c, String(k), drOut(v)]; else for (const r of h as Record<string, unknown>[]) yield [c, drId(r, s.id!), drOut(r)]; }
   }

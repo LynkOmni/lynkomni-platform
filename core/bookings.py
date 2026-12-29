@@ -348,6 +348,14 @@ class Bookings:
         s._set(b, "cancelled", who); b["fee"] = min(fee, b["quote"]["total"]); s._owe(b, s.paid_in(b) - s.given_back(b) - b["fee"]); s._freed()
         return {"ok": True, "fee": b["fee"], "owed_back": b["owed_back"]}
 
+    def call_off(s, session, by):
+        """A departure, a showing or a class that does not take place: nobody can take a place in it any more, and whoever had one has everything back."""
+        x = s.s["sessions"].get(session)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not x or x["stopped"] or x["to"] <= s.now(): return no("state")
+        x["stopped"] = True; l = [b for b in s.s["bookings"].values() if b["session"] == session and b["state"] in ("held", "asked", "confirmed")]; n = sum(b["state"] != "held" for b in l); owed = sum(s.cancel(b["id"], "business", by)["owed_back"] for b in l)
+        return {"ok": True, "told": n, "owed_back": owed}
+
     def change(s, i, a, who):
         b = s.get(i)
         if not b or b["state"] != "confirmed": return no("state" if b else "no_booking")

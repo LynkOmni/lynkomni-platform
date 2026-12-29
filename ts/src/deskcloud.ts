@@ -66,6 +66,7 @@ export class DeskBooking extends LiveBooking {
   override refunded(id: string, amount: number, ref: string): BkRes { return this.act("cash_back", this.by, { id, amount, ref }, () => super.refunded(id, amount, ref), id); }
   override answer(id: string, yes: boolean, by: string): ReturnType<LiveBooking["answer"]> { return this.act("answer", by, { id, yes }, () => super.answer(id, yes, by), id); }
   override cancel(id: string, by: "customer" | "business", who: string): ReturnType<LiveBooking["cancel"]> { return this.act("cancel", who, { id }, () => super.cancel(id, by, who), id); }
+  override callOff(session: string, by: string): ReturnType<LiveBooking["callOff"]> { return this.act("call_off", by, { session }, () => super.callOff(session, by)); }
   override change(id: string, a: Partial<BkAsk>, who: string): ReturnType<LiveBooking["change"]> { return this.act("change", who, { id, ask: a }, () => super.change(id, a, who), id); }
   override noShow(id: string, by: string): ReturnType<LiveBooking["noShow"]> { return this.act("no_show", by, { id }, () => super.noShow(id, by), id); }
   override settle(id: string, keep: boolean, by: string): BkRes { return this.act("settle", by, { id, keep }, () => super.settle(id, keep, by), id); }

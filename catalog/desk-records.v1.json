@@ -1,7 +1,7 @@
 {
  "version": 1,
  "agreed": "2026-12-26 (build section 8, LynkBooking: the pages of a business on its live records)",
- "rule": "What the desks of one business keep together beside its bookings: a hotel's bills and rooms, a host's homes and shares. Each record has its own number of changes; a change made on an older one is refused and the desk is shown what is true. The whole content is kept in the vault, because a room list or a bill can hold a person's name. A provider's reference is written by the cloud alone: a desk may only write its own cash and what goes on a company's invoice. services/desk_records.py and ts/src/deskrecords.ts read this file (python3 tools/desk_records_register.py after a change). Places and seats are never decided here: that is services/bookings.py.",
+ "rule": "What the desks of one business keep together beside its bookings: a hotel's bills and rooms, a host's homes and shares, a restaurant's guests and what they may not eat, the queue of the day, teachers, and who may take a child home. Each record has its own number of changes; a change made on an older one is refused and the desk is shown what is true. The whole content is kept in the vault, because a room list or a bill can hold a person's name. A provider's reference is written by the cloud alone: a desk may only write its own cash and what goes on a company's invoice. services/desk_records.py and ts/src/deskrecords.ts read this file (python3 tools/desk_records_register.py after a change). Places and seats are never decided here: that is services/bookings.py.",
  "max_bytes": 200000,
  "most": 200,
  "own_ref": "cash:",
@@ -48,6 +48,18 @@
    "engine": "ts/src/boatlive.ts LiveBoat",
    "collections": {
     "sailings": {"kind": "map", "write": "see"}
+   }
+  },
+  "visits": {
+   "engine": "ts/src/visitview.ts VisitPages",
+   "collections": {
+    "parties": {"kind": "list", "id": ["key"], "write": "see", "gone_after": {"day": "day", "days": 2}},
+    "queue": {"kind": "list", "id": ["id"], "write": "desk", "gone_after": {"day": "day", "days": 2}},
+    "tables": {"kind": "list", "id": ["id"], "write": "set_up"},
+    "classes": {"kind": "list", "id": ["id"], "write": "set_up"},
+    "teachers": {"kind": "list", "id": ["key"], "write": "set_up"},
+    "pick": {"kind": "list", "id": ["key"], "write": "desk"},
+    "halls": {"kind": "list", "id": ["id"], "write": "set_up"}
    }
   }
  }

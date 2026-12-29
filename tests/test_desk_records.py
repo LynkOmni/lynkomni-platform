@@ -90,6 +90,13 @@ class Records(Base):
         b = self.booked(); self.good("dee", "groups", "gr1", {"id": "gr1", "name": "Acme", "company": "Acme", "bookings": [b], "names": {"$map": [[b, "Ada Eze"]]}, "route": {}, "changes": 0}); db = self.p.c.store.db
         self.assertNotIn("Ada Eze", json.dumps([r[0] for r in db.execute("select v from imp_dr_records")])); self.assertNotIn("Ada Eze", json.dumps(self.p.c.store.since(self.m, 0), default=str)); self.assertIn("Ada Eze", json.dumps(self.r.all(self.m, "hotel", "groups")))
 
+    def test_a_restaurants_guests_and_what_they_may_not_eat_stay_in_the_vault(self):
+        g = lambda **x: {"key": "gp1", "name": "Ada Eze", "day": "2026-12-08", "n": 3, "sit": ["1"], "allergy": {"what": "nuts", "read": x}}; self.good("dee", "parties", "gp1", g(), app="visits"); self.good("dee", "parties", "gp1", g(kitchen="dee"), app="visits", v=1)
+        for w in ("Ada", "nuts"): self.assertNotIn(w, json.dumps([list(r) for r in self.p.c.store.db.execute("select * from imp_dr_records")], default=str)); self.assertNotIn(w, json.dumps(self.p.c.store.since(self.m, 0), default=str))
+        self.assertEqual(self.write("dee", "parties", "gp2", {**g(), "key": "gp2", "day": "soon"}, app="visits")["why"], "none"); self.good("dee", "parties", "gp2", {**g(), "key": "gp2"}, app="visits"); left = lambda: len(self.r.all(self.m, "visits", "parties")); self.r.tick(T0 + 2 * 86400); self.assertEqual(left(), 2); self.r.tick(T0 + 5 * 86400); self.assertEqual(left(), 0, "two days after the visit nobody keeps it")
+        self.good("dee", "parties", "gp1", g(), app="visits", v=4); self.good("dee", "parties", "gp1", None, app="visits", v=6); self.assertNotIn("nuts", json.dumps([list(r) for r in self.p.c.store.db.execute("select * from pii_vault")]), "deleted at the desk is deleted in the vault, older versions too")
+        self.assertEqual(self.write("dee", "teachers", "tc1", {"key": "tc1", "id": "Kofi", "kinds": ["yoga"], "most": 3}, app="visits")["why"], "not_allowed", "who may teach is a manager's")
+
     def test_the_page_and_the_cloud_still_agree(self):
         for f in ("stay_rules_vectors", "desk_records_vectors", "desk_records_register"): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", f + ".py"), "--check"], capture_output=True, text=True).returncode, 0, f)
 

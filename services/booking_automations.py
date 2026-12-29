@@ -143,7 +143,7 @@ class BookingAutomations:
             parts.append({"merchant": r["m"], "booking": r["id"], "why": p["why"], "short_min": 0 if gone else -(-(free - r["from"]) // 60), "fee_minor": fee, "currency": r["currency"],
                           "options": [] if fee else s.options(r["m"], r["id"], free)[: FIND["trip"]["options"]]})
         owed = hit["paid"] if gone else 0
-        if not parts and not owed: return None
+        if not parts and not gone: return None                 # only late, and it breaks nothing; one that is cancelled is always told
         i = f"{person}|{s._next('trip')}"
         s.trips.put(i, {"id": i, "person": person, "merchant": hit["m"], "booking": hit["id"], "parts": parts, "refund_due": owed, "currency": hit["currency"], "answers": {}, "at": now})
         s.p.notifier.notify("booking_trip_changed", person, f"trip:{i}", now, record=i, facts={"parts": len(parts)})

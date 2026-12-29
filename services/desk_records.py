@@ -25,6 +25,11 @@ def _broken(x):
     return isinstance(x, float) or (isinstance(x, int) and abs(x) > B.SAFE) or (isinstance(x, dict) and any(_broken(v) for v in x.values())) or (isinstance(x, list) and any(_broken(v) for v in x))
 
 
+def _last(spec, data):
+    """The first day on which this record is not kept any more; a record that must go and names no real day is refused."""
+    g = spec.get("gone_after"); return B.day_plus(data[g["day"]], g["days"] + 1) if g and data is not None else None
+
+
 def _refs(data, path):
     """Every value at a path such as "ref" or "parts.ref"."""
     if isinstance(data, list): return [v for x in data for v in _refs(x, path)]
@@ -45,7 +50,19 @@ class DeskRecords:
 
     def _next(s, m, app): k = f"{m}|{app}"; n = (s.n.get(k) or {"n": 0})["n"] + 1; s.n.put(k, {"n": n}); return n
     def _data(s, r): return json.loads(s.p.vault.get(r["ref"])) if r["ref"] else None
-    def _put(s, m, app, c, i, data): n = s._next(m, app); s.t.put(f"{m}|{app}|{c}|{i}", {"v": n, "c": c, "id": i, "ref": s.p.vault.put(f"desk|{m}", f"{app}_{c}", json.dumps(data, ensure_ascii=False)) if data is not None else None}); return n
+    def _put(s, m, app, c, i, data):
+        """The new content is kept and the older one is gone from the vault: what a desk deletes is deleted here too."""
+        key = f"{m}|{app}|{c}|{i}"; old, n = s.t.get(key), s._next(m, app)
+        last = _last(R["apps"][app]["collections"][c], data)
+        s.t.put(key, {"v": n, **({"last": last} if last else {}), "c": c, "id": i, "ref": s.p.vault.put(f"desk|{m}", f"{app}_{c}", json.dumps(data, ensure_ascii=False)) if data is not None else None})
+        if old and old["ref"]: s.p.vault.delete(old["ref"])
+        return n
+
+    def tick(s, now):
+        """What is only needed around its day, such as what a guest may not eat, goes by itself (gone_after in the register), and every desk hears of it."""
+        today = B.date_of(now, "Etc/GMT+12")                                       # the place on earth where a day ends last
+        for k, r in list(s.t.items()):
+            if r.get("last") and r["last"] < today: m, app, c, i = k.split("|", 3); s._put(m, app, c, i, None)
 
     def call(s, who, m, op, a, now=None):
         """The page's door; the person comes from the signed-in session."""
@@ -101,7 +118,7 @@ class DeskRecords:
             c, i, new = str(x["c"]), str(x["id"])[:300], x.get("data"); spec = R["apps"][app]["collections"].get(c)
             try:
                 if spec is None or len(json.dumps(new, ensure_ascii=False)) > R["max_bytes"] or _broken(new) or (new is not None and spec["kind"] == "list" and SECOND.join(str(new[f]) for f in spec["id"]) != i): out.append({"c": c, "id": i, "ok": False, "why": "none", "v": 0, "data": None}); continue
-                r = s.t.get(f"{m}|{app}|{c}|{i}"); old = s._data(r) if r else None; v = r["v"] if r else 0
+                r = s.t.get(f"{m}|{app}|{c}|{i}"); old = s._data(r) if r else None; v = r["v"] if r else 0; _last(spec, new)
                 if old == new: out.append({"c": c, "id": i, "ok": True, "v": v}); continue
                 why = "changed" if int(x.get("v") or 0) != v else s._why_not(m, spec, i, str(x["by"]), old, new)
             except (KeyError, TypeError, ValueError, AttributeError): why, v, old = "none", 0, None
