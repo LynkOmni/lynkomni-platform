@@ -338,3 +338,5 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .px-lines li { padding-block: 4px; overflow-wrap: anywhere; }
 .px-said { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
 .px-part > summary { min-block-size: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.px-send { border-block-start: 1px solid var(--border-subtle); padding-block: 10px; margin-block-start: 12px; }
+.of-form .kd-pick + .acl-acts, .of-form .note + .kd-pick { margin-block-start: 10px; }
