@@ -1593,7 +1593,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/safetydesk.ts triage"
   },
   {
    "id": "fraud-signal",
@@ -2008,7 +2009,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "ts/src/safetydesk.ts notices"
   },
   {
    "id": "arrival-window-update",

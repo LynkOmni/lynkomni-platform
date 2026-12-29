@@ -3625,6 +3625,43 @@
    "build_section": 6
   },
   {
+   "id": "safety_decided",
+   "area": "safety",
+   "trigger": "SafetyDecisionMade",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSafety: what was decided about something of yours, the rule, and how to ask for another look; also when another look changes it; never who reported"
+  },
+  {
+   "id": "safety_report_decided",
+   "area": "safety",
+   "trigger": "SafetyDecisionMade",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSafety: your report was decided; only whether LynkOmni acted, nothing about the other side"
+  },
+  {
    "id": "subscription_payment_soon",
    "area": "money",
    "trigger": "CartPlanTold",

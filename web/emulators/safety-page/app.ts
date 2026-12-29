@@ -12,6 +12,8 @@ import { brandMark } from "../../../ts/src/brand.js";
 import { LiveSafety } from "../../../ts/src/safetylive.js";
 import type { SaTarget } from "../../../ts/src/safetylive.js";
 import { newSfForm, safetyArticleText, safetyAct, safetyInput, safetyOnline, safetyPageHtml } from "../../../ts/src/safetyview.js";
+import { szYearHtml } from "../../../ts/src/safetyyear.js";
+import type { SzYear } from "../../../ts/src/safetydesk.js";
 import type { SfLook, SfState } from "../../../ts/src/safetyview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -20,7 +22,7 @@ import { easyAct, ReadAloud } from "../../../ts/src/readaloud.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["visitor", "from_an_offer", "danger", "sent", "by_number", "my_reports", "on_hold", "decision", "asking_again", "looked_again", "account_closed", "staying_safe"] as const;
+const STAGES = ["visitor", "from_an_offer", "danger", "sent", "by_number", "my_reports", "on_hold", "decision", "asking_again", "looked_again", "account_closed", "staying_safe", "yearly_report"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "visitor", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -39,13 +41,17 @@ let minted = 0;
 const make = (): LiveSafety => { minted = 0; return new LiveSafety([{ id: "ines", desk: "safety" }, { id: "omar", desk: "safety" }, { id: "li", desk: "safety" }, { id: "sam", desk: "security" }], () => `LORPT-SAMPLE-${++minted}`, (code) => `LO${code}-`); };
 let H = make();
 const V: SfState = { account: "", now: NOW, online: true, form: newSfForm(), appeal: "", why: "", missing: false, waiting: [], check: "", checked: "", helpOpen: "", aloud: new ReadAloud(() => draw()) };
+/** LynkOmni's yearly reports that two people approved (sample figures; the staff desk makes them, ts/src/safetydesk.ts). */
+let YEARS: SzYear[] = [];
+const yearSample = (): SzYear => ({ year: new Date(NOW * 60_000).getUTCFullYear() - 1, edition: 1, reason: "", yes: ["a", "b"], day: Math.floor(NOW / 1440) - 200, totals: { reports: 412, byReason: { scam: 121, fake: 74, counterfeit: 63, spam: 58, untrue: 41 }, decisions: { no_action: 158, warn: 61, hide: 47, remove: 112, limit: 19, close_account: 8 }, medianHours: 19, appeals: 37, restored: 11 } });
+const yearHtml = (): string => YEARS.length ? `<section class="sfr-sec sfr-year"><h2>${esc(t("sz_year"))}</h2><p class="sfr-note">${esc(t("sfr_sample"))}</p>${szYearHtml({ t, esc, lang: C.locale() }, YEARS[0]!)}</section>` : "";
 const item = (owner: string): SaTarget => ({ kind: "offer", ref: "LOLST-SAMPLE-1", label: t("sfr_x_item"), owner, lang: S.lang });
 
 function page(): string {
   V.online = S.online; safetyOnline(H, V); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">lynkomni.com/safety</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sfr_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="form">${safetyPageHtml(H, look(), V)}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="form">${safetyPageHtml(H, look(), V)}${yearHtml()}</div>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0;
@@ -62,6 +68,7 @@ function stage(k: Stage): void {
   S.stage = k; H = make(); V.aloud!.stop(); Object.assign(V, { account: k === "visitor" || k === "danger" || k === "by_number" ? "" : "ama", form: newSfForm(), appeal: "", why: "", missing: false, waiting: [], check: "", checked: "", helpOpen: k === "staying_safe" ? "meet_buyer" : "" });
   const at = NOW - 600;
   if (k === "from_an_offer" || k === "sent") V.form = newSfForm(item("kofi"));
+  YEARS = k === "yearly_report" ? [yearSample()] : [];
   if (k === "danger") V.form.reason = "danger";
   if (k === "sent") { V.form.reason = "counterfeit"; safetyAct(H, V, "sfr:send"); }
   if (k === "by_number") { V.check = V.checked = H.report({ reporter: "", target: item("kofi"), reason: "scam", text: "", at }).id ?? ""; H.take("sam", "case1", at + 30); }

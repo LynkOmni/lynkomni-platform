@@ -60,3 +60,6 @@
 .sfr-art .ra-easy { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.6; }
 .sfr-art .ra-easy li { overflow-wrap: anywhere; }
 .sfr-art button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.sfr-year h3 { margin: 8px 0 0; font: 700 15px var(--font-heading); }
+.sfr-year .cc-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sfr-year .cc-rows li { display: flex; justify-content: space-between; gap: 12px; } .sfr-year .cc-rows li > span { min-width: 0; overflow-wrap: anywhere; }

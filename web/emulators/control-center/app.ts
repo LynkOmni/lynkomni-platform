@@ -54,11 +54,16 @@ import type { HlpKind } from "../../../ts/src/helplive.js";
 import { LiveStatus } from "../../../ts/src/statuslive.js";
 import { StatusDesk, newSkView, skTemplate, statusDeskAct, statusDeskHtml, statusDeskInput } from "../../../ts/src/statusdesk.js";
 import type { SkLook } from "../../../ts/src/statusdesk.js";
+import { SafetyDesk } from "../../../ts/src/safetydesk.js";
+import type { SzBody } from "../../../ts/src/safetydesk.js";
+import { newSzView, safetyDeskAct, safetyDeskHtml, safetyDeskInput } from "../../../ts/src/safetydeskview.js";
+import type { SzLook } from "../../../ts/src/safetydeskview.js";
+import type { SaReason, SaThing } from "../../../ts/src/safetylive.js";
 import { tokens } from "../../../ts/src/tokens.js";
 import { SignInDesk, newSiView, signInDeskAct, signInDeskHtml, signInDeskInput, siSample } from "../../../ts/src/signindesk.js";
 
 declare const DATA: Build & { adPhoto: string };
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name", "advert_waiting", "advert_new_words", "advert_photo", "advert_video", "odd_clicks", "link_changed", "words_to_look_at", "platform_changed", "country_to_stop", "adverts_board", "articles_board", "article_sent_back", "article_new", "article_second_yes", "article_ready", "article_old", "trouble_seen", "trouble_new", "trouble_open", "trouble_over", "work_planned"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name", "advert_waiting", "advert_new_words", "advert_photo", "advert_video", "odd_clicks", "link_changed", "words_to_look_at", "platform_changed", "country_to_stop", "adverts_board", "articles_board", "article_sent_back", "article_new", "article_second_yes", "article_ready", "article_old", "trouble_seen", "trouble_new", "trouble_open", "trouble_over", "work_planned", "safety_first", "safety_decision", "safety_two_people", "safety_look_again", "safety_year"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -84,6 +89,8 @@ const STAFF = new StaffLock([
   { person: "max", name: "Max", role: "signin_staff", pin: "3479" },
   { person: "ivy", name: "Ivy", role: "signin_lead", pin: "8150" },
   { person: "tia", name: "Tia", role: "ads_reviewer", pin: "3816" },
+  { person: "nia", name: "Nia", role: "safety_lead", pin: "7384" },
+  { person: "omar", name: "Omar", role: "safety_staff", pin: "1946" },
   { person: "yara", name: "Yara", role: "status_lead", pin: "5208" },
   { person: "raj", name: "Raj", role: "engineer_on_call", pin: "9461" },
   { person: "zoe", name: "Zoe", role: "help_writer", pin: "4926" },
@@ -247,14 +254,32 @@ function troubles(k: Stage): StatusDesk {
   }
   S2.plan("yara", { services: ["files"], countries: [], from: AT + 3 * 1440, to: AT + 3 * 1440 + 120 }, AT - 60); return d;
 }
+/** LynkSafety's staff desk (samples). Nobody who reported is ever shown. */
+const SAFETY_STAGE: Partial<Record<Stage, string>> = { safety_first: "omar", safety_decision: "omar", safety_two_people: "nia", safety_look_again: "nia", safety_year: "nia" };
+let SFD = new SafetyDesk({}, () => "", () => ""), SFV = newSzView();
+const sflook = (): SzLook => ({ t, esc, lang: C.locale(), person: qlook().person, when: clook().when });
+function safetySample(k: Stage): SafetyDesk {
+  let n = 0; const bodies: SzBody[] = [{ id: "b1", name: t("sz_x_body"), reasons: ["counterfeit", "scam", "illegal"], until: AT + 200 * 1440, stopped: false }];
+  const d = new SafetyDesk({ nia: "safety_lead", omar: "safety_staff" }, () => `LORPT-SAMPLE-${++n}`, () => "LOLST-", bodies);
+  const one = (label: string, kind: SaThing, reason: SaReason, text: string, ago: number, who = `p${n}`): string => { const x = { target: { kind, ref: `LOLST-SAMPLE-${label.length}-${n}`, label, owner: "shop1", lang: S.lang }, reason, text, at: AT - ago }, r = who === "body" ? d.bodyReport("b1", x) : d.live.report({ ...x, reporter: who }); return d.live.reports.find((y) => y.id === r.id)!.case; };
+  const bag = t("sz_x_item"), facts = t("sz_x_facts");
+  if (k === "safety_year") for (let i = 0; i < 14; i++) { const at = AT - 400 * 1440 + i * 90, c = d.live.find(d.live.report({ reporter: `y${i}`, target: { kind: "offer", ref: `LOLST-SAMPLE-Y${i}`, label: bag, owner: `s${i}`, lang: "" }, reason: i % 2 ? "counterfeit" : "untrue", text: "", at }).id ? d.live.cases.at(-1)!.id : "")!; d.live.take("omar", c.id, at + 60); d.decide("omar", c.id, { decision: i < 6 ? "no_action" : "remove", rule: c.reason, facts: i < 6 ? "" : facts }, at + 60 * (i + 2)); }
+  if (k === "safety_first") one(t("asv_x_beds"), "message", "threat", "", 30);
+  const c = one(bag, "offer", "counterfeit", t("sz_x_wrote"), 600, "body"); one(t("asv_x_bread"), "advert", "untrue", "", 300);
+  if (k === "safety_decision") { d.live.take("omar", c, AT - 20); SFV.open = c; SFV.decision = "remove"; }
+  if (k === "safety_two_people") { d.live.take("omar", c, AT - 60); d.decide("omar", c, { decision: "close_account", rule: "counterfeit", facts }, AT - 30); SFV.open = c; }
+  if (k === "safety_look_again") { d.live.take("omar", c, AT - 500); d.decide("omar", c, { decision: "remove", rule: "counterfeit", facts }, AT - 400); d.live.appeal("shop1", c, t("sz_x_say"), AT - 90); }
+  if (k === "safety_year") d.draft("nia", new Date(NOW - 400 * DAYMS).getUTCFullYear(), AT);
+  d.triage(AT); return d;
+}
 const ASSIST_STAGE: Partial<Record<Stage, true>> = { answers_to_read: true, answer_could_harm: true, scores_got_worse: true, switched_off: true };
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
   S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); SI = new SignInDesk(siSample(t("si_x_why"), t("si_x_stop"))); SIV = newSiView(); SIV.open = k === "app_open" ? "wait/night-bus" : k === "app_reported" ? "rep/prize-club" : k === "app_stopped" ? "off/fast-gifts" : "";
-  PART = k in HELP_STAGE ? "articles" : k in STATUS_STAGE ? "status" : k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in AD_STAGE ? "adverts" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); ADV = adverts(k); ADVV = newAsvView(); ADT = elsewhere(k); ADTV = newAdtView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
+  PART = k in SAFETY_STAGE ? "safety" : k in HELP_STAGE ? "articles" : k in STATUS_STAGE ? "status" : k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in AD_STAGE ? "adverts" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); ADV = adverts(k); ADVV = newAsvView(); ADT = elsewhere(k); ADTV = newAdtView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
   CASES = { n: 38, average100: 442 };
   SDV = newSkView(); SD = troubles(k); if (k === "trouble_new") SDV.form = { ...skTemplate("payments_waiting"), services: ["pos"] };
-  HD = helpSample(k); HDV = newHdView(); HDV.open = k === "article_sent_back" || k === "article_ready" ? "names" : k === "article_second_yes" ? "money" : k === "article_old" ? "offline" : "";
+  SFV = newSzView(); SFD = safetySample(k); HD = helpSample(k); HDV = newHdView(); HDV.open = k === "article_sent_back" || k === "article_ready" ? "names" : k === "article_second_yes" ? "money" : k === "article_old" ? "offline" : "";
   if (k === "article_new") HDV.edit = { id: "", kind: "how_to", audience: "everyone", service: "", title: "", summary: "", rest: "" };
   const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
     const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
@@ -290,6 +315,7 @@ function act(a: string): void {
   if (PART === "trust" && !GATE.limited && checkTrustAct(TR, TRV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   if (PART === "articles" && !GATE.limited && helpDeskAct(HD, HDV, hdlook(), GATE.me()?.person ?? "", S.online, NOW, a, (article, did, version) => LOG.emit("help.article_moved", { article, did, version }, "server"))) { draw(); return; }
   if (PART === "status" && !GATE.limited && statusDeskAct(SD, SDV, sdlook(), GATE.me()?.person ?? "", S.online, AT, a, (what, about) => LOG.emit("status.desk_step", { what, about }, "server"))) { draw(); return; }
+  if (PART === "safety" && !GATE.limited && safetyDeskAct(SFD, SFV, sflook(), GATE.me()?.person ?? "", S.online, AT, a, (about, what) => { LOG.emit("safety.desk_step", { about, what }, "server"); for (const x of SFD.notices()) LOG.emit("safety.told", { message: x.message, about: x.about }, "server"); })) { draw(); return; }
   if (PART === "apps" && !GATE.limited && signInDeskAct(SI, SIV, t, GATE.me()?.person ?? "", S.online, a, (type, app) => LOG.emit(type, { app_id: app }, "server"))) { draw(); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
@@ -302,7 +328,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "status" ? statusDeskHtml(SD, sdlook(), SDV, GATE.me()?.person ?? "", AT) : PART === "articles" ? helpDeskHtml(HD, hdlook(), HDV, GATE.me()?.person ?? "", NOW) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "adverts" ? adSalesHtml(ADV, advlook(), ADVV, GATE.me()?.person ?? "", role(), AT) + (GATE.limited ? "" : adStaffHtml(ADT, adtlook(), ADTV, GATE.me()?.person ?? "")) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "safety" ? safetyDeskHtml(SFD, sflook(), SFV, GATE.me()?.person ?? "", AT) : PART === "status" ? statusDeskHtml(SD, sdlook(), SDV, GATE.me()?.person ?? "", AT) : PART === "articles" ? helpDeskHtml(HD, hdlook(), HDV, GATE.me()?.person ?? "", NOW) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "adverts" ? adSalesHtml(ADV, advlook(), ADVV, GATE.me()?.person ?? "", role(), AT) + (GATE.limited ? "" : adStaffHtml(ADT, adtlook(), ADTV, GATE.me()?.person ?? "")) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -319,7 +345,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // a part that belongs to one role asks for that person's PIN; any other page asks for Noor's again
-    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? HELP_STAGE[x as Stage] ?? STATUS_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? AD_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
+    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? HELP_STAGE[x as Stage] ?? SAFETY_STAGE[x as Stage] ?? STATUS_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? AD_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = whose(k); }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
@@ -345,9 +371,9 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && (i.tagName === "INPUT" || i.tagName === "TEXTAREA") && helpDeskInput(HD, HDV, GATE.me()?.person ?? "", NOW, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && statusDeskInput(SDV, k, i.value) === "typed") return; if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !adStaffInput(ADTV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && (i.tagName === "INPUT" || i.tagName === "TEXTAREA") && helpDeskInput(HD, HDV, GATE.me()?.person ?? "", NOW, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && safetyDeskInput(SFV, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && statusDeskInput(SDV, k, i.value) === "typed") return; if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !adStaffInput(ADTV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
   document.addEventListener("keydown", (e) => { GATE.key(e); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && statusDeskInput(SDV, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && helpDeskInput(HD, HDV, GATE.me()?.person ?? "", NOW, k, i.value, (article) => LOG.emit("help.article_moved", { article, did: "given" }, "server")) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && !legalDeskInput(LGV, k, i.value) && (adStaffInput(ADTV, k, i.value) || adSalesInput(ADVV, k, i.value) || lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && safetyDeskInput(SFV, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && statusDeskInput(SDV, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && helpDeskInput(HD, HDV, GATE.me()?.person ?? "", NOW, k, i.value, (article) => LOG.emit("help.article_moved", { article, did: "given" }, "server")) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && !legalDeskInput(LGV, k, i.value) && (adStaffInput(ADTV, k, i.value) || adSalesInput(ADVV, k, i.value) || lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
   window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);

@@ -45,6 +45,9 @@ def problems(r):
     d = r["decisions"]
     if d["no_action"]["told"] or not all(v["told"] for k, v in d.items() if k != "no_action") or not d["close_account"].get("two_people"):
         out.append("everyone affected is told, and closing an account needs two people")
+    k = r["desk"]
+    if not all(set(v) <= set(r["desks"]) for v in k["staff"].values()) or set(k["staff"]["safety_lead"]) != set(r["desks"]) or k["report"]["approvals"] < 2 or not 0 < k["recognised"]["right_bp"] < 10_000:
+        out.append("staff work at desks of the register, the lead at every one, and two people approve the yearly report")
     if r["appeal"]["days"] < 183:
         out.append("an appeal is possible for at least six months")
     if r["reporters"]["limit_after"] < 5 or r["totals"]["hide_below"] != 5:
