@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Ibyo abashyitsi bakoze",
   "qy_ac_away": "Bagiye ku rundi rubuga",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Yangiwe",
   "qy_st_undone": "Yasubijweho",
   "qy_sure": "Gukuraho {name}? Ibi ntibisubizwa inyuma.",
+  "qy_sw": "Amagambo ajyana",
+  "qy_sw_sub": "Ahuriye ku ijambo ryanditse mu nyuguti zitose. Yahe ikirango kugira ngo uyakurikiranire hamwe.",
   "qy_sz": "Iyo umuntu asangije impapuro zawe",
   "qy_sz_nopic": "Nta foto yatoranyijwe",
   "qy_sz_notext": "Nta mwandiko wo gusangiza watoranyijwe",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -806,6 +806,8 @@
   "qy_st_refused": "A kọ̀ ọ́",
   "qy_st_undone": "A ti dá a padà",
   "qy_sure": "Ṣé kí a yọ {name} kúrò? A kò lè dá èyí padà.",
+  "qy_sw": "Àwọn ọ̀rọ̀ tó bára wọn tan",
+  "qy_sw_sub": "Gbogbo wọn ní ọ̀rọ̀ tí a kọ nípọn. Ẹ fún wọn ní àmì láti tẹ̀ lé wọn papọ̀.",
   "qy_sz": "Nígbà tí ẹnìkan bá pín àwọn ojú ìwé yín",
   "qy_sz_nopic": "Kò sí àwòrán tí a yàn",
   "qy_sz_notext": "Kò sí ọ̀rọ̀ tí a yàn fún pínpín",

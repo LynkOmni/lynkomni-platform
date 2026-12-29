@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Geweigerd",
   "qy_st_undone": "Ongedaan gemaakt",
   "qy_sure": "{name} verwijderen? Dit kan niet ongedaan worden gemaakt.",
+  "qy_sw": "Woorden die bij elkaar horen",
+  "qy_sw_sub": "Ze delen het vetgedrukte woord. Geef ze een label om ze samen te volgen.",
   "qy_sz": "Als iemand uw pagina’s deelt",
   "qy_sz_nopic": "Geen afbeelding gekozen",
   "qy_sz_notext": "Geen tekst gekozen om te delen",

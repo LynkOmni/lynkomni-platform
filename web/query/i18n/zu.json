@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Okwenziwe yizivakashi",
   "qy_ac_away": "Baye kwenye iwebhusayithi",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Kwenqatshiwe",
   "qy_st_undone": "Kuhlehlisiwe",
   "qy_sure": "Susa {name}? Lokhu akubuyiseleki.",
+  "qy_sw": "Amagama ahambisanayo",
+  "qy_sw_sub": "Wonke anegama elibhalwe ngokugqamile. Wanike ilebula ukuze uwalandele ndawonye.",
   "qy_sz": "Uma othile abelana ngamakhasi akho",
   "qy_sz_nopic": "Asikho isithombe esikhethiwe",
   "qy_sz_notext": "Awukho umbhalo wokwabelana okhethiwe",

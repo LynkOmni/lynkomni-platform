@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Abgelehnt",
   "qy_st_undone": "Rückgängig gemacht",
   "qy_sure": "{name} entfernen? Das lässt sich nicht rückgängig machen.",
+  "qy_sw": "Wörter, die zusammengehören",
+  "qy_sw_sub": "Sie teilen das fett geschriebene Wort. Geben Sie ihnen ein Etikett, um sie zusammen zu verfolgen.",
   "qy_sz": "Wenn jemand Ihre Seiten teilt",
   "qy_sz_nopic": "Kein Bild gewählt",
   "qy_sz_notext": "Kein Text zum Teilen gewählt",

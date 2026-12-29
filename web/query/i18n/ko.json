@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -806,6 +806,8 @@
   "qy_st_refused": "거절됨",
   "qy_st_undone": "실행 취소됨",
   "qy_sure": "{name}을(를) 삭제할까요? 되돌릴 수 없습니다.",
+  "qy_sw": "함께 묶이는 단어",
+  "qy_sw_sub": "굵게 쓴 단어가 모두 들어 있습니다. 라벨을 붙이면 함께 추적할 수 있습니다.",
   "qy_sz": "누군가 내 페이지를 공유할 때",
   "qy_sz_nopic": "선택한 사진 없음",
   "qy_sz_notext": "공유용 글 없음",

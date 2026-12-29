@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "訪問者がしたこと",
   "qy_ac_away": "別のサイトへ移動した",
@@ -806,6 +806,8 @@
   "qy_st_refused": "却下済み",
   "qy_st_undone": "元に戻しました",
   "qy_sure": "{name}を削除しますか？元に戻せません。",
+  "qy_sw": "まとまりのある言葉",
+  "qy_sw_sub": "太字の語が共通しています。ラベルを付けると、まとめて追えます。",
   "qy_sz": "ページが共有されたときの見え方",
   "qy_sz_nopic": "画像が選ばれていません",
   "qy_sz_notext": "共有用の文章が選ばれていません",

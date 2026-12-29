@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Ce que les visiteurs ont fait",
   "qy_ac_away": "Sont allés sur un autre site",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Refusé",
   "qy_st_undone": "Annulé",
   "qy_sure": "Retirer {name} ? Cette action est définitive.",
+  "qy_sw": "Mots qui vont ensemble",
+  "qy_sw_sub": "Ils ont en commun le mot en gras. Donnez-leur une étiquette pour les suivre ensemble.",
   "qy_sz": "Quand quelqu’un partage vos pages",
   "qy_sz_nopic": "Aucune image choisie",
   "qy_sz_notext": "Aucun texte choisi pour le partage",

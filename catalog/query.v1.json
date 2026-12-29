@@ -3522,6 +3522,13 @@
   "shown": 5,
   "rule": "A business's own checks: what every page, or every page whose address begins in a given way, must say or must never say, in what visitors read or in the page's code. Plain words, no formulas. Judged on every page a website check reads; they never change the health, which stays comparable."
  },
+ "together": {
+  "least": 3,
+  "shown": 20,
+  "words": 6,
+  "common_from": 10,
+  "rule": "Words that share a term, found from the words alone in any language: at least three of them. A term that stands in more than half of ten or more words says nothing and is left out; two terms that always stand together are one group; endings of one or two letters do not make another term. Nothing is grouped by meaning, and nothing is labelled until a person says so."
+ },
  "day_by_day": {
   "days": 90,
   "shown": 30,

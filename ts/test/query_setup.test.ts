@@ -29,6 +29,7 @@ import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { LiveQuery, qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
 import { qyAround, qyByDay } from "../src/querysee.js";
+import { qyTogether } from "../src/querywords.js";
 import { qySameRival } from "../src/queryrivals.js";
 
 const W = Object.assign({}, ...["query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")))) as Record<string, string>;
@@ -510,4 +511,11 @@ test("what happened, day by day: gathered once a day, with visits only where eve
   assert.deepEqual(qyByDay([{ day: "2026-12-02", text: "a" }, { day: "2026-12-05", text: "b" }, { day: "2026-12-02", text: "a" }, { day: "2026-12-02", text: "c" }, { day: "2026-11-30", text: "x" }, { day: "2026-12-21", text: "y" }], "2026-12-01", "2026-12-20", 5), [{ day: "2026-12-05", texts: ["b"] }, { day: "2026-12-02", texts: ["a", "c"] }]);
   const { v } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "visitors"; const h = plain(v.draw()), c = h.slice(h.indexOf(W["qy_dd"]!)); for (const x of ["New rye recipe", "Page hidden from search: /cakes", "Website health: 79", "Google changes its search", "Days: 7. Visits before:"]) assert.ok(c.includes(x), x);
   assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_dd"]!)); v.f["rpadd"] = "day_by_day"; v.act("partadd"); v.act("go:report"); assert.ok(plain(JSON.stringify(v.doc("en", "ltr"))).includes("New rye recipe"));
+});
+test("words that belong together: by what they share, in any script, and one tap gives them a label", () => {
+  const T = (...l: string[]): [string, string[]][] => qyTogether(l).map((x) => [x.term, x.words]);
+  assert.deepEqual(T("birthday cake", "wedding cakes", "cake prices", "rye bread", "order rye", "rye flour"), [["cake", ["birthday cake", "wedding cakes", "cake prices"]], ["rye", ["rye bread", "order rye", "rye flour"]]]);
+  assert.deepEqual(T("birthday cake a", "birthday cake b", "birthday cake c"), [["birthday cake", ["birthday cake a", "birthday cake b", "birthday cake c"]]], "two terms that always stand together are one group"); assert.deepEqual(T("care", "car", "cart"), [], "short words are not joined by their beginning"); assert.deepEqual(T("rye", "rye bread"), []);
+  const kigali = Array.from({ length: 10 }, (_, i) => `x${i}yz kigali`); assert.deepEqual(T(...kigali), [], "a term in most words says nothing"); assert.deepEqual(T("хлеб ржаной", "хлеб белый", "свежий хлеб").map((x) => x[0]), ["хлеб"]); assert.equal(T("生日蛋糕", "婚礼蛋糕", "蛋糕价格")[0]?.[1].length, 3);
+  const { v, w } = make(), q = w.live, site = w.site; q.follow("Ama", site, ["rye rolls", "rye cookies", "dark rye"]); v.page = "words"; const g = v.draw(); assert.ok(g.includes(W["qy_sw"]!) && g.includes('data-qy="tagall:rye"')); v.act("tagall:rye"); assert.ok(["rye rolls", "rye cookies", "dark rye"].every((x) => q.tags(site, x).includes("rye"))); assert.ok(!v.draw().includes('data-qy="tagall:rye"')); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_sw"]!));
 });

@@ -7,7 +7,7 @@ import { QY_AUTO } from "./queryauto.js";
 import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyChecksTotal, qyFacts, qyFirst, qyHealth } from "./querycheck.js";
 import type { QyFinding } from "./querycheck.js";
-import { QyClean, qyDemand, qyFault, qyForecast, qyGroups, qyMeaning, qyShows, qyIdeas, qyJoin, qyNorm, qySeason } from "./querywords.js";
+import { QyClean, qyDemand, qyFault, qyForecast, qyGroups, qyMeaning, qyShows, qyTogether, qyIdeas, qyJoin, qyNorm, qySeason } from "./querywords.js";
 import { qyBranchSpots, qyDrop, qyProve, qySeparate, qyVoice } from "./queryrank.js";
 import type { QyPair, QyProof } from "./queryrank.js";
 import { qyAddress, qyAllowed, qyRobots, qyRuleFor } from "./queryweb.js";
@@ -145,7 +145,7 @@ export class QueryView {
     if (this.page === "site") shares(t("qy_oc"), this.ownLines().map((x) => ({ name: `${x.day} · ${x.name}`, text: x.about.join(" · ") })));
     if (this.page === "words") S.push({ heading: t("qy_searches"), table: { head: [t("qy_h_word"), t("qy_searches")], rows: this.wordRows().map(({ x, figs }) => { const j = qyJoin(figs); return [x.word, j.state === "no_data" ? t("qy_no_data") : j.low === j.high ? this.c.num(j.low) : `${this.c.num(j.low)} – ${this.c.num(j.high)}`]; }), num: [1] } });
     if (this.page === "ranks") { const at = (x: number): string => (x ? this.c.num(x / 10) : t("qy_no_data")); add(t("qy_places"), ["word", "now", "before"], this.tracked().map((x) => [x.word, at(x.now), at(x.before)]), [1, 2]); }
-    if (this.page === "words") { shares(t("qy_ri"), this.risingRows()); shares(t("qy_fr"), this.freeRows()); if (this.learnLines().length) S.push({ heading: t("qy_lr"), lines: this.learnLines().map(plain) }); shares(t("qy_wp"), this.planRows()); shares(t("qy_wp_ideas"), this.nextPages().map((x) => ({ name: qvApart(x.word), text: this.ideaWhy(x) }))); shares(t("qy_cl"), this.calRows()); shares(t("qy_tm"), this.topicRows()); shares(t("qy_rw"), this.themeRows()); }
+    if (this.page === "words") { shares(t("qy_sw"), this.shareRows().map((x) => ({ name: x.name, text: x.text }))); shares(t("qy_ri"), this.risingRows()); shares(t("qy_fr"), this.freeRows()); if (this.learnLines().length) S.push({ heading: t("qy_lr"), lines: this.learnLines().map(plain) }); shares(t("qy_wp"), this.planRows()); shares(t("qy_wp_ideas"), this.nextPages().map((x) => ({ name: qvApart(x.word), text: this.ideaWhy(x) }))); shares(t("qy_cl"), this.calRows()); shares(t("qy_tm"), this.topicRows()); shares(t("qy_rw"), this.themeRows()); }
     if (this.page === "links") shares(t("qy_lq"), this.worthRows());
     if (this.page === "site") shares(t("qy_in"), w.inside.map((x) => ({ name: new URL(x.from).pathname, text: t("qy_in_row", { a: x.words, b: new URL(x.to).pathname }) })));
     if (this.page === "links" && this.wrote) for (const x of this.wrote.letters) S.push({ heading: x.contact, lines: x.text.split("\n") });
@@ -287,6 +287,7 @@ export class QueryView {
     else if (k === "logkey") { const r = q.logKey(this.who, this.w.site); this.logkey = r.ok ? r.key : ""; if (!r.ok) said(r, ""); else if (!r.key) this.note = { ok: true, text: t("qy_moment") }; }
     else if (k === "sum") { const n = asciiDigits(this.f["sales"] ?? "").trim(); if (qvCents(this.f["budget"] ?? "") === null || !/^\d{1,2}$/.test(n)) this.note = { ok: false, text: t("qy_whole") }; }
     else if (k === "find") this.f["fishow"] = this.f["fifind"] ?? "";
+    else if (k === "tagall") { const g = this.shareRows().find((y) => y.name === a.slice(7)); if (g) { let r = q.tag(this.who, this.w.site, g.free[0] ?? "", g.name, true); for (const y of g.free.slice(1)) { if (!r.ok) break; r = q.tag(this.who, this.w.site, y, g.name, true); } said(r, "qy_said_kept"); } }
     else if (k === "tag") { const r = q.tag(this.who, this.w.site, this.f["tgword"] || q.followed(this.w.site)[0] || "", this.f["tglabel"] ?? "", true); said(r, "qy_said_kept"); if (r.ok) this.f["tglabel"] = ""; }
     else if (k === "untag") { said(q.tag(this.who, this.w.site, this.f["tgword"] || q.followed(this.w.site)[0] || "", a.slice(6), false), "qy_said_out"); if (!q.allTags(this.w.site).includes(this.f["fitag"]!)) this.f["fitag"] = ""; }
     else if (k === "text") { this.texted = false; if (!(this.f["mytext"] ?? "").trim()) this.note = { ok: false, text: t("qy_why_fields") }; else if (this.pagePlan()?.state !== "draft") this.note = { ok: false, text: t("qy_tx_first") }; else this.texted = true; }
@@ -465,6 +466,12 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
   /** A planned page as a task in LynkProj, until it is written. */
   private planTask(x: { word: string; name: string; open: boolean }): string { const t = this.c.t, q = this.w.live; return !x.open || !q.hasTasks ? "" : q.tasked(`write|${this.w.site}|${x.word}`) ? `<span class="qv-lvl low">${qvEsc(t("qy_in_task"))}</span>` : this.can("plantask") ? this.btn(`plantask:${x.word}`, t("qy_to_task"), "soft", ` aria-label="${qvEsc(`${t("qy_to_task")}: ${x.name}`)}"`) : ""; }
   private ideaWhy(x: QyIdea): string { const t = this.c.t; return `${this.monthName(x.month)} · ${x.why === "season" ? t("qy_wp_season", { a: x.peaks.map((m) => this.c.month?.(m) ?? this.c.num(m)).join(", ") }) : t(x.why === "rising" ? "qy_ri" : "qy_wp_not")}`; }
+  /** Words that belong together by the terms they share; free: followed words of the group that do not carry its label yet. */
+  private shareRows(): { name: string; text: string; free: string[] }[] {
+    const t = this.c.t, q = this.w.live, site = this.w.site, mine = q.followed(site), R = QUERY_REG.together, l = [...new Set([...this.w.words.map((x) => x.word), ...mine])], seen = new Set(mine);
+    return qyTogether(l).map((g) => ({ name: g.term, text: `${g.words.slice(0, R.words).join(", ")}${g.words.length > R.words ? ` · ${t("qy_shown_of", { a: R.words, b: this.c.num(g.words.length) })}` : ""}`, free: g.words.filter((w) => seen.has(w) && !q.tags(site, w).includes(g.term)) })); }
+  private shareWordCard(): string {
+    const t = this.c.t, l = this.shareRows(), may = this.can("tagall"); return !l.length ? "" : this.card(t("qy_sw"), this.long("qy_sw", l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.name)}</b><span>${qvEsc(x.text)}</span></span>${may && x.free.length ? this.btn(`tagall:${x.name}`, t("qy_tg"), "soft", ` aria-label="${qvEsc(`${t("qy_tg")}: ${x.name}`)}"`) : ""}</li>`)), t("qy_sw_sub")); }
   private plannedCard(): string {
     const t = this.c.t, may = this.can("research"), l = this.planRows(), open = l.filter((x) => x.open), ideas = this.nextPages(), site = this.w.site, first = Date.parse(`${this.w.today.slice(0, 7)}-01`), months = Array.from({ length: 13 }, (_, i) => { const d = new Date(first); d.setUTCMonth(d.getUTCMonth() + i); return d.toISOString().slice(0, 7); }), planned = new Set(this.w.live.writing(site).map((x) => x.word)), words = this.w.live.followed(site).filter((x) => !planned.has(x)).slice(0, 200), side = (act: string, label: string, name: string): string => this.btn(act, label, "soft", ` aria-label="${qvEsc(`${label}: ${name}`)}"`);
     return this.card(t("qy_wp"), `${l.length ? `<ul class="qv-list">${l.map((x, i) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.name)}</b><span>${qvEsc(x.text)}</span></span>${may ? ((task, out) => (task.startsWith("<span") ? out + task : task + out))(this.planTask(x), side(`planout:${i}`, t("qy_old_remove"), x.name)) : ""}</li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_wp_none"))}</p>`}${ideas.length ? `<h3>${qvEsc(t("qy_wp_ideas"))}</h3><ul class="qv-list">${ideas.map((x, i) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(x.word))}</b><span>${qvEsc(this.ideaWhy(x))}</span></span>${may ? side(`planidea:${i}`, t("qy_wp_do"), qvApart(x.word)) : ""}</li>`).join("")}</ul>` : ""}${
@@ -738,7 +745,7 @@ ${this.meaningsCard()}${this.freeCard()}${this.learnCard()}${this.risingCard()}$
 ${this.wordCards()}
 ${this.plannedCard()}
 ${this.textCard()}
-${this.tagCard()}
+${this.shareWordCard()}${this.tagCard()}
 ${this.card(t("qy_clean"), `<label class="qv-field"><span>${qvEsc(t("qy_clean_label"))}</span><textarea id="qin-words" data-in="qin-words" data-qin="words" aria-label="${qvEsc(t("qy_clean_label"))}" data-draft="query:words" rows="5" placeholder="${qvEsc(t("qy_clean_hint"))}">${qvEsc(this.f["words"])}</textarea></label>${this.btn("clean", t("qy_clean_do"), "main")}${c ? `<p class="qv-sub">${qvEsc(t("qy_clean_got", { a: c.rows, b: c.kept.size, c: c.removed.length }))}</p><ul class="qv-list">${[...c.kept.keys()].slice(0, 50).map((x) => `<li class="qv-row"><b>${qvEsc(x)}</b></li>`).join("")}${c.removed.slice(0, 50).map((r) => `<li class="qv-row"><span class="qv-lvl low">${qvEsc(t("qy_row", { n: r.row }))}</span><span>${qvEsc(t(`qy_r_${r.reason}`))}</span></li>`).join("")}</ul>` : ""}`, t("qy_clean_sub"))}</div>`;
   }
   private ranks(): string {

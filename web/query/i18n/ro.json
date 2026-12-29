@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Ce au făcut vizitatorii",
   "qy_ac_away": "Au mers pe alt site",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Refuzat",
   "qy_st_undone": "Anulat",
   "qy_sure": "Eliminați {name}? Nu se poate anula.",
+  "qy_sw": "Cuvinte care merg împreună",
+  "qy_sw_sub": "Au în comun cuvântul scris îngroșat. Dați-le o etichetă ca să le urmăriți împreună.",
   "qy_sz": "Când cineva distribuie paginile dvs.",
   "qy_sz_nopic": "Nicio imagine aleasă",
   "qy_sz_notext": "Niciun text ales pentru distribuire",

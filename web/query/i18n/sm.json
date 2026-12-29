@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Ua teʻena",
   "qy_st_undone": "Ua toe faʻafoʻi",
   "qy_sure": "Aveese {name}? E lē mafai ona toe faʻafoʻi.",
+  "qy_sw": "Upu e ō faatasi",
+  "qy_sw_sub": "O loʻo iai uma iā i latou le upu mataʻituʻitusi māfiafia. Tuʻu i ai se faʻailoga e mulimuli faatasi ai.",
   "qy_sz": "Pe a faasoa atu e se tasi au itulau",
   "qy_sz_nopic": "E leai se ata ua filifilia",
   "qy_sz_notext": "E leai se tusitusiga mo le faasoa ua filifilia",

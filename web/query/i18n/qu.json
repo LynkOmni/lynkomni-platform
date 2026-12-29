@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Watukuqkuna ima rurasqanku",
   "qy_ac_away": "Huk web p'anqaman rirqanku",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Mana nisqa",
   "qy_st_undone": "Kutichisqa",
   "qy_sure": "{name} hurqusqachu kanqa? Kayqa manam kutichiy atikunchu.",
+  "qy_sw": "Huñunakuq simikuna",
+  "qy_sw_sub": "Yanayasqa qillqasqa simim llapankupi kachkan. Unanchata churay huñusqata qatinaykipaq.",
   "qy_sz": "Pipas p'anqaykikunata rakinakuptin",
   "qy_sz_nopic": "Mana siq'i akllasqachu",
   "qy_sz_notext": "Rakinakunapaq mana qillqa akllasqachu",

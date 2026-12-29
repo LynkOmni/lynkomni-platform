@@ -51,6 +51,19 @@ export function qyGroups(rows: QyResults[]): QyGroup[] {
   return out;
 }
 
+export interface QyShare { term: string; words: string[] }
+/** The words of one text; writing without spaces is cut where the language's own rules cut it. */
+const QW_JOINED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/;
+const qwTerms = (w: string): string[] => {
+  const cut = (x: string): string[] => (QW_JOINED.test(x) && "Segmenter" in Intl ? [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(x)].map((y) => y.segment).flatMap((y) => (/^[\u3400-\u9fff]{3,}$/.test(y) ? [y, ...Array.from({ length: y.length - 1 }, (_, i) => y.slice(i, i + 2))] : [y])) : [x]);
+  return [...new Set(w.split(/[^\p{L}\p{N}\p{M}+#]+/u).flatMap(cut))].filter((x) => /[\u3400-\u9fff]/.test(x) || [...x].length > 2); };
+/** Words that belong together by the terms they share (catalog "together"), the largest group first. The words keep the order they came in. */
+export function qyTogether(list: readonly string[]): QyShare[] {
+  const R = QUERY_REG.together, words = [...new Set(list)], by = new Map<string, Set<number>>(); words.forEach((w, i) => { for (const x of qwTerms(w)) (by.get(x) ?? by.set(x, new Set()).get(x)!).add(i); });
+  const terms = [...by.keys()].sort(); for (let i = terms.length - 1; i > 0; i--) { const long = terms[i]!; for (let j = i - 1; j >= 0 && long.startsWith(terms[j]!.slice(0, 4)) && [...terms[j]!].length > 3; j--) { const short = terms[j]!; if (long.startsWith(short) && long.length - short.length <= 2) { for (const n of by.get(long)!) by.get(short)!.add(n); by.delete(long); break; } } }          // cake and cakes
+  const same = new Map<string, string[]>(); for (const [x, s] of by) { if (s.size < R.least || (words.length >= R.common_from && s.size * 2 > words.length)) continue; const k = [...s].sort((a, b) => a - b).join(","); (same.get(k) ?? same.set(k, []).get(k)!).push(x); }
+  return [...same].map(([k, l]) => { const at = k.split(",").map(Number), first = words[at[0]!]!; const own = l.filter((x) => !l.some((y) => y !== x && y.includes(x))).sort((a, b) => first.indexOf(a) - first.indexOf(b)); return { term: QW_JOINED.test(own[0]!) ? own[0]! : own.join(" "), words: at.map((n) => words[n]!) }; }).sort((a, b) => b.words.length - a.words.length || (a.term < b.term ? -1 : 1)).slice(0, R.shown);
+}
 /** Whether a heading shows a sign word: the whole word, or the start of a longer one when the sign has four letters or more ("bake" in "bakery", never "car" in "scarf" or "care"). Scripts written without spaces are looked through as they are. */
 export function qyShows(heading: string, sign: string): boolean { if (/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(sign)) return heading.includes(sign); const words = ` ${heading.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, s = sign.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim(); return !!s && words.includes([...s].length > 3 ? ` ${s}` : ` ${s} `); }
 /** What a word means in one country, from the pages that answer it there. Two meanings close together: not sure. */

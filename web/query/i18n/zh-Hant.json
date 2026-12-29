@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -806,6 +806,8 @@
   "qy_st_refused": "已拒絕",
   "qy_st_undone": "已復原",
   "qy_sure": "移除{name}？此操作無法復原。",
+  "qy_sw": "彼此相關的詞",
+  "qy_sw_sub": "它們都含有粗體的詞。加上標籤就能一起關注。",
   "qy_sz": "別人分享您的頁面時",
   "qy_sz_nopic": "未選擇圖片",
   "qy_sz_notext": "未選擇分享用的文字",

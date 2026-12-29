@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Što su posjetitelji učinili",
   "qy_ac_away": "Otišli na drugo web-mjesto",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Odbijeno",
   "qy_st_undone": "Poništeno",
   "qy_sure": "Ukloniti {name}? To se ne može poništiti.",
+  "qy_sw": "Riječi koje idu zajedno",
+  "qy_sw_sub": "Zajednička im je podebljana riječ. Dajte im oznaku da ih pratite zajedno.",
   "qy_sz": "Kad netko podijeli vaše stranice",
   "qy_sz_nopic": "Slika nije odabrana",
   "qy_sz_notext": "Tekst za dijeljenje nije odabran",

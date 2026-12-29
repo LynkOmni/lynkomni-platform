@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
+ "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
  "texts": {
   "qy_ac": "Apa yang dilakukan pelawat",
   "qy_ac_away": "Pergi ke laman web lain",
@@ -806,6 +806,8 @@
   "qy_st_refused": "Ditolak",
   "qy_st_undone": "Dibuat asal",
   "qy_sure": "Buang {name}? Ini tidak boleh dibatalkan.",
+  "qy_sw": "Perkataan yang berkaitan",
+  "qy_sw_sub": "Semuanya mengandungi perkataan yang ditulis tebal. Beri label untuk mengikutinya bersama.",
   "qy_sz": "Apabila seseorang berkongsi halaman anda",
   "qy_sz_nopic": "Tiada gambar dipilih",
   "qy_sz_notext": "Tiada teks dipilih untuk perkongsian",
