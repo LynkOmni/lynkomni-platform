@@ -27,6 +27,18 @@ def fee_for_shop(money, delivery, seller_pays, matched):
     return {"cost": cost, "taken": min(seller_pays, max(0, money - delivery))}
 
 
+def payout_orders(payouts, lines, orders):
+    """Every payout with the orders behind it, newest first, and the paid orders in none yet. payouts: core/office_money.py payouts;
+    lines: the payment partner's report [{ref, amount, provider_fee, lynkomni_part, payout}]; orders: [{ref, order, paid}] paid online.
+    other is what the payout holds beside these orders, so each payout adds up exactly."""
+    by, out = {o["ref"]: o for o in orders if o["ref"]}, []
+    for p in reversed(payouts):
+        rows = [{"order": by[l["ref"]]["order"], "paid": l["amount"], "fee": l["provider_fee"], "part": l["lynkomni_part"], "left": l["amount"] - l["provider_fee"] - l["lynkomni_part"]} for l in lines if l["payout"] == p["id"] and l["ref"] in by]
+        out.append({**p, "rows": rows, "other": p["amount"] - sum(r["left"] for r in rows)})
+    known = {p["id"] for p in payouts}; done = {l["ref"] for l in lines if l["payout"] in known}
+    return {"payouts": out, "waiting": [{"order": o["order"], "paid": o["paid"]} for o in orders if o["ref"] not in done]}
+
+
 def shops_part(total, delivery, matched):
     """What the shop itself sold for: a matched delivery's fee belongs to who brought it."""
     return total - (delivery if matched else 0)

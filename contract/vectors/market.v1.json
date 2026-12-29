@@ -28368,6 +28368,253 @@
    }
   ]
  },
+ "payouts": [
+  {
+   "payouts": [
+    {
+     "id": "p1",
+     "expected_on": "2026-12-01",
+     "amount": 9350,
+     "currency": "KES",
+     "state": "arrived",
+     "day": "2026-12-01"
+    },
+    {
+     "id": "p2",
+     "expected_on": "2026-12-08",
+     "amount": 4000,
+     "currency": "KES",
+     "state": "late",
+     "day": "2026-12-08"
+    }
+   ],
+   "lines": [
+    {
+     "ref": "a",
+     "amount": 10000,
+     "provider_fee": 150,
+     "lynkomni_part": 500,
+     "payout": "p1"
+    },
+    {
+     "ref": "b",
+     "amount": 5000,
+     "provider_fee": 75,
+     "lynkomni_part": 250,
+     "payout": "p2"
+    },
+    {
+     "ref": "x",
+     "amount": 700,
+     "provider_fee": 0,
+     "lynkomni_part": 0,
+     "payout": "p2"
+    },
+    {
+     "ref": "c",
+     "amount": 300,
+     "provider_fee": 5,
+     "lynkomni_part": 15,
+     "payout": null
+    }
+   ],
+   "orders": [
+    {
+     "ref": "a",
+     "order": "o1",
+     "paid": 10000
+    },
+    {
+     "ref": "b",
+     "order": "o2",
+     "paid": 5000
+    },
+    {
+     "ref": "c",
+     "order": "o3",
+     "paid": 300
+    },
+    {
+     "ref": null,
+     "order": "o4",
+     "paid": 900
+    }
+   ],
+   "out": {
+    "payouts": [
+     {
+      "id": "p2",
+      "expected_on": "2026-12-08",
+      "amount": 4000,
+      "currency": "KES",
+      "state": "late",
+      "day": "2026-12-08",
+      "rows": [
+       {
+        "order": "o2",
+        "paid": 5000,
+        "fee": 75,
+        "part": 250,
+        "left": 4675
+       }
+      ],
+      "other": -675
+     },
+     {
+      "id": "p1",
+      "expected_on": "2026-12-01",
+      "amount": 9350,
+      "currency": "KES",
+      "state": "arrived",
+      "day": "2026-12-01",
+      "rows": [
+       {
+        "order": "o1",
+        "paid": 10000,
+        "fee": 150,
+        "part": 500,
+        "left": 9350
+       }
+      ],
+      "other": 0
+     }
+    ],
+    "waiting": [
+     {
+      "order": "o3",
+      "paid": 300
+     },
+     {
+      "order": "o4",
+      "paid": 900
+     }
+    ]
+   }
+  },
+  {
+   "payouts": [],
+   "lines": [
+    {
+     "ref": "a",
+     "amount": 10000,
+     "provider_fee": 150,
+     "lynkomni_part": 500,
+     "payout": "p1"
+    },
+    {
+     "ref": "b",
+     "amount": 5000,
+     "provider_fee": 75,
+     "lynkomni_part": 250,
+     "payout": "p2"
+    },
+    {
+     "ref": "x",
+     "amount": 700,
+     "provider_fee": 0,
+     "lynkomni_part": 0,
+     "payout": "p2"
+    },
+    {
+     "ref": "c",
+     "amount": 300,
+     "provider_fee": 5,
+     "lynkomni_part": 15,
+     "payout": null
+    }
+   ],
+   "orders": [
+    {
+     "ref": "a",
+     "order": "o1",
+     "paid": 10000
+    },
+    {
+     "ref": "b",
+     "order": "o2",
+     "paid": 5000
+    },
+    {
+     "ref": "c",
+     "order": "o3",
+     "paid": 300
+    },
+    {
+     "ref": null,
+     "order": "o4",
+     "paid": 900
+    }
+   ],
+   "out": {
+    "payouts": [],
+    "waiting": [
+     {
+      "order": "o1",
+      "paid": 10000
+     },
+     {
+      "order": "o2",
+      "paid": 5000
+     },
+     {
+      "order": "o3",
+      "paid": 300
+     },
+     {
+      "order": "o4",
+      "paid": 900
+     }
+    ]
+   }
+  },
+  {
+   "payouts": [
+    {
+     "id": "p1",
+     "expected_on": "2026-12-01",
+     "amount": 9350,
+     "currency": "KES",
+     "state": "arrived",
+     "day": "2026-12-01"
+    },
+    {
+     "id": "p2",
+     "expected_on": "2026-12-08",
+     "amount": 4000,
+     "currency": "KES",
+     "state": "late",
+     "day": "2026-12-08"
+    }
+   ],
+   "lines": [],
+   "orders": [],
+   "out": {
+    "payouts": [
+     {
+      "id": "p2",
+      "expected_on": "2026-12-08",
+      "amount": 4000,
+      "currency": "KES",
+      "state": "late",
+      "day": "2026-12-08",
+      "rows": [],
+      "other": 4000
+     },
+     {
+      "id": "p1",
+      "expected_on": "2026-12-01",
+      "amount": 9350,
+      "currency": "KES",
+      "state": "arrived",
+      "day": "2026-12-01",
+      "rows": [],
+      "other": 9350
+     }
+    ],
+    "waiting": []
+   }
+  }
+ ],
  "paying": {
   "company": [
    {

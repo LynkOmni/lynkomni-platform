@@ -779,5 +779,15 @@
  "mkd_s_few": "Too few orders to say yet.",
  "mkd_s_late_how": "Give yourself more time when you accept an order.",
  "mkd_s_refused_how": "Keep the numbers in stock right, and set the days you are away.",
- "mkd_s_prob_how": "Compare the item with its page before it leaves."
+ "mkd_s_prob_how": "Compare the item with its page before it leaves.",
+ "mkd_s_late_pay": "Late since {day}. Ask the payment partner.",
+ "mkd_s_exp": "Expected {day}",
+ "mkd_s_arr": "Arrived {day}",
+ "mkd_s_took": "The payment partner took {amount}",
+ "mkd_s_ours": "LynkOmni's share was {amount}",
+ "mkd_s_other": "Other sales, and money that went back",
+ "mkd_s_next": "Not in a payout yet",
+ "mkd_s_next_note": "Buyers have paid for these. The payment partner says when it pays them out.",
+ "mkd_s_hand": "Orders paid by hand are never in a payout: that money is already with you.",
+ "mkd_s_see": "See the orders in it"
 }

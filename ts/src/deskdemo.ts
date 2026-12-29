@@ -1,6 +1,7 @@
 /** The Business app's place for LynkMarket orders on sample data: the desk (ts/src/marketdesk.ts) with a sandbox that answers as the
  *  cloud would, on the same rules (services/market.py). A page's later part: the first screen never waits for it. */
 import { MARKET } from "./market.generated.js";
+import { mpoOrders } from "./marketpayouts.js";
 import { mkCoach, mkMayMove, mkStanding } from "./market.js";
 import type { MkCoachFacts, MkStep } from "./market.js";
 import { parseAmount } from "./enterprise.js";
@@ -41,7 +42,12 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
   const today = Math.floor(now / day), first = orders[0]!; first.wish = { slot: [today + 1, 600, 660], gift: { words: w.gift, wrap: true }, note: w.note, reward: g(1).name, firm: { name: w.firm, number: "P051234567X" } };
   const shelf: MidItem[] = goods.slice(0, 8).map((x, i) => ({ id: `g${i}`, name: x.name, text: i < 5 ? said : "", category: "pantry", price: x.price, live: i !== 7, on_hand_milli: i === 6 ? null : i === 3 ? 0 : (i + 4) * 1000, unit: i === 0 ? { qty_milli: 1000, per: "kg" } : null, ways: null, code: null })), spare = goods[8] ?? goods[0]!;
   const doing = mkStanding(Array.from({ length: 42 }, (_, i) => ({ step: i % 14 === 3 ? "refused" : "received", late: i % 9 === 1, problem: i === 20 })));
-  return { standing: doing, goods: { currency, items: shelf, stock: [{ code: "4006381333931", name: spare.name, price: spare.price }] }, orders, times: { currency, wrap: Math.max(1, Math.round(g(0).price / 5)), away: null, times: { hours: Object.fromEntries([1, 2, 3, 4, 5].map((d) => [String(d), [[540, 1080]]])), slot: 60, ahead: 7, lead: 60 } }, questions: [{ id: "q1", item: w.shirt, text: w.ask, answer: null, others: 1 }, { id: "q2", item: g(0).name, text: w.ask, answer: said, others: 0 }], offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
+  // SANDBOX: the payment partner's own report and its fee; real figures come only from the partner
+  const dayOf = (ago: number): string => new Date((now - ago * day) * 1000).toISOString().slice(0, 10), past: Record<string, string> = { h1: "LOORD-1174-8036-4498", h2: "LOORD-5530-2918-7745", h3: "LOORD-8126-4470-9931" };
+  const line = (ref: string, i: number, qty: number, payout: string): { ref: string; amount: number; provider_fee: number; lynkomni_part: number; payout: string } => { const amount = g(i).price * qty; return { ref, amount, provider_fee: Math.round(amount * 0.015), lynkomni_part: Math.round(amount * 0.08), payout }; };
+  const lines = [line("h1", 11, 1, "y1"), line("h2", 5, 4, "y1"), line("h3", 5, 1, "y2")], net = (y: string): number => lines.filter((l) => l.payout === y).reduce((a, l) => a + l.amount - l.provider_fee - l.lynkomni_part, 0);
+  const paid = { currency, past, all: mpoOrders([{ id: "y1", expected_on: dayOf(8), day: dayOf(8), amount: net("y1"), currency, state: "arrived" }, { id: "y2", expected_on: dayOf(-1), day: dayOf(-1), amount: net("y2") + g(2).price, currency, state: "expected" }], lines, [...Object.keys(past).map((k) => ({ ref: k, order: k, paid: lines.find((l) => l.ref === k)!.amount })), ...orders.filter((x) => !x.cash && x.refund === "none").map((x) => ({ ref: x.id, order: x.id, paid: x.total }))]) };
+  return { standing: doing, paid, goods: { currency, items: shelf, stock: [{ code: "4006381333931", name: spare.name, price: spare.price }] }, orders, times: { currency, wrap: Math.max(1, Math.round(g(0).price / 5)), away: null, times: { hours: Object.fromEntries([1, 2, 3, 4, 5].map((d) => [String(d), [[540, 1080]]])), slot: 60, ahead: 7, lead: 60 } }, questions: [{ id: "q1", item: w.shirt, text: w.ask, answer: null, others: 1 }, { id: "q2", item: g(0).name, text: w.ask, answer: said, others: 0 }], offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
     problems: [{ id: "p1", order: "LOORD-8126-4470-9931", kind: "damaged", want: "refund", text: said, items: [g(5).name], most: g(5).price, currency, step: "open", answerBy: now - 3 * hour + ask }, { id: "p2", order: "LOORD-2749-6085-1138", kind: "missing_items", want: "replace", text: "", items: [g(6).name], most: 2 * g(6).price, currency, step: "offered", answerBy: null }],
     returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: `${w.shirt} (M, ${w.blue})`, to: `${w.shirt} (L, ${w.blue})`, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],
     reviews: [{ id: "v1", item: g(0).name, stars: 5, text: "", answer: null, pictures: 1 }, { id: "v2", item: g(5).name, stars: 2, text: said, answer: null, pictures: 0 }],
@@ -56,6 +62,8 @@ export class DeskDemo {
   constructor(goods: readonly DdGoods[], currency: string, private now: number, said: string, w: DdWords, private readonly redraw: () => void) { this.desk = new MarketDesk(ddSample(goods, currency, now, said, w)); }
   get waiting(): number { return MarketDesk.waiting(this.desk.d, this.now); }
   /** What waits is counted by the page's own clock. */
+  left(o: DdLook): string { return this.desk.I.left(ddLook(o)); }
+  payouts(o: DdLook): string { return this.desk.payouts(ddLook(o)); }
   html(o: DdLook): string { const l = ddLook(o); this.now = l.now; return this.desk.html(l); }
   input(field: string, value: string): boolean { return this.desk.input(field, value); }
   /** A chosen file of items, read on the device. */

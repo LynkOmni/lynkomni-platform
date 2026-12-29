@@ -66,10 +66,10 @@ export class ItemsDesk {
       <section class="card" data-form><label class="ms-field" for="midFind"><span>${esc(t("mkd_i_find"))}</span><input class="text" id="midFind" type="search" autocomplete="off" data-in="ms:i:find" data-recents="items" placeholder="${esc(t("p_rice"))}" value="${esc(this.query)}"></label><label class="ms-field" for="midOnly"><span>${esc(t("mk_filters"))}</span><select class="text" id="midOnly" data-in="ms:i:only" data-order="fixed" data-why="most_used">${opt("", "ntf_all")}${opt("on", "mkd_i_on")}${opt("off", "mkd_i_off")}${opt("out", "mk_out")}</select></label><div class="ms-acts">${btn("look", "mk_search")}</div></section>
       ${rows ? `<div class="ms-acts">${btn("all", "mkd_i_all")}${n ? `${btn("change", "mkd_i_change", true)}<span class="mid-n" role="status">${esc(t("mkd_i_chosen", { n: o.num(n) }))}</span>` : ""}</div><ul class="list card" data-order="alpha" data-label=".nm">${rows}</ul>` : `<div class="card ms-empty"><p><strong>${esc(t("mk_none"))}</strong></p></div>`}`;
   }
-  /** What stays with the shop from one sale at this price, said while the price is being set. */
-  private left(o: MidLook): string {
+  /** What stays with the shop from one sale at this price, said while the price is being set (the host puts it in place as the price is typed). */
+  left(o: MidLook): string {
     const n = o.parse(this.f.price); if (!n || n < 1 || o.shareBps === undefined) return ""; const left = n - Number((BigInt(n) * BigInt(o.shareBps) + 5000n) / 10000n);
-    return `<p class="mid-left" role="status"><strong>${o.esc(`${o.t("mkd_s_left")}: ${o.money(left, this.d.currency)}`)}</strong><span class="sub">${o.esc(o.t("mkd_s_left_note"))}</span></p>`;
+    return `<strong>${o.esc(`${o.t("mkd_s_left")}: ${o.money(left, this.d.currency)}`)}</strong><span class="sub">${o.esc(o.t("mkd_s_left_note"))}</span>`;
   }
   /** No way ticked at all is a problem of its own; the rules read an empty list as every way. */
   private wrong(x: MitItem): string[] { const p = mitProblems(x); return x.ways && !x.ways.length && !p.includes("ways") ? [...p, "ways"] : p; }
@@ -79,7 +79,7 @@ export class ItemsDesk {
     return `<section class="card" data-form><h2${f.listing ? ` data-names="off"` : ""}>${esc(f.listing ? this.d.items.find((x) => x.id === f.listing)?.name ?? f.name : t("mkd_o_add"))}</h2>${box("midCode", "code", "barcode", f.code, "4006381333931", ' inputmode="numeric" dir="ltr"')}${hit ? `<p role="status">${esc(t("mkd_i_found", { name: hit.name }))}</p><div class="ms-acts">${btn("fill", "mkd_i_use")}</div>` : ""}
       ${box("midName", "name", "mkd_o_name", f.name, t("p_rice"), ` data-must maxlength="${MID.longest_name}"`)}
       <label class="ms-field" for="midKind"><span>${esc(t("mkd_i_kind"))}</span><select class="text" id="midKind" data-in="ms:i:category" data-must data-order="alpha"><option value="" data-place="first">–</option>${this.kinds(o).map(([v, w]) => `<option value="${v}"${v === f.category ? " selected" : ""}>${esc(w)}</option>`).join("")}</select></label>${bad.includes("category") ? noticeHtml(t, { level: "error", text: this.why("category", o), field: "midKind", how: t("mkd_choose") }) : ""}
-      ${box("midPrice", "price", "mk_price", f.price, o.num(25), ' data-must inputmode="decimal" dir="ltr"')}${this.left(o)}
+      ${box("midPrice", "price", "mk_price", f.price, o.num(25), ' data-must inputmode="decimal" dir="ltr"')}<div class="mid-left" role="status" data-mid-left>${this.left(o)}</div>
       <div class="mid-two">${box("midAmount", "amount", "mkd_i_amount", f.amount, o.num(1), ' inputmode="decimal" dir="ltr"')}<label class="ms-field" for="midPer"><span>${esc(t("mkd_i_unit"))}</span><select class="text" id="midPer" data-in="ms:i:per" data-order="fixed" data-why="most_used">${MARKET.compare.units.map((u) => `<option value="${u}"${u === f.per ? " selected" : ""}>${esc(this.unitWord(u, o))}</option>`).join("")}</select></label></div>
       ${box("midStock", "stock", "mkd_i_stock", f.stock, "10", ' inputmode="numeric" dir="ltr"')}
       <label class="ms-field" for="midWords"><span>${esc(t("mkd_i_words"))}</span><textarea class="text" id="midWords" rows="4" dir="auto" maxlength="${MID.longest_text}" data-draft data-in="ms:i:text" placeholder="${esc(t("mk_tell_hint"))}">${esc(f.text)}</textarea></label>

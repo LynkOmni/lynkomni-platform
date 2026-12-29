@@ -91,6 +91,16 @@ class Paying(unittest.TestCase):
         x.update({"pay": "cards", "paid": 0, "rest": 0}); self.x.received(x, 0, T0); b = self.books("market_delivery"); self.assertEqual((b["6000"], b["2000"]), (400, -300))
         self.assertEqual(MP.fee_for_shop(500, 200, 100, False), {"cost": 0, "taken": 0})
 
+    def test_a_payout_leads_to_its_orders_and_adds_up(self):
+        import unittest.mock as mock
+        with mock.patch("services.market.regions.enabled", return_value=True): a, b = self.order(q=3, pay="online"), self.order(q=2, pay="online")
+        self.k.provider_answer(a["payment"], True, "PSP-1", now=T0); self.k.provider_answer(b["payment"], True, "PSP-2", now=T0); self.hand(self.order()["order"]); om = self.p.office_money
+        got = self.x.payouts(self.m); self.assertEqual((got["payouts"], sorted(w["order"] for w in got["waiting"])), ([], sorted([a["order"], b["order"]])))         # cash is never here
+        paid = self.k.orders[a["order"]]["paid"]; om.provider_report(self.m, [{"provider_reference": "PSP-1", "amount": paid, "currency": "KES", "provider_fee": 45, "lynkomni_part": 240, "settled_on": "2026-12-01", "payout_id": "PO-1"}])
+        om.payout_scheduled(self.m, "PO-1", "2026-12-02", paid - 285 + 100, "KES"); got = self.x.payouts(self.m, "2026-12-09"); p = got["payouts"][0]
+        self.assertEqual((p["state"], [(r["order"], r["left"]) for r in p["rows"]], p["other"], [w["order"] for w in got["waiting"]]), ("late", [(a["order"], paid - 285)], 100, [b["order"]]))
+        self.assertEqual(sum(r["left"] for r in p["rows"]) + p["other"], p["amount"]); self.assertEqual(p["rows"][0]["code"], self.k.orders[a["order"]]["code"]); self.assertEqual(self.x.payouts("nobody")["payouts"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

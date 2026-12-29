@@ -1524,7 +1524,7 @@ function storefrontChats(): string {
   return `${sfBar(t("sf_buyer_chats"), "view:storefront")}<div class="body"><p class="sub" data-item="buyer_chats">${esc(t("sf_buyer_chats_note"))}</p><div class="chips" data-item="filter_orders"><button class="pill" aria-pressed="true">${esc(t("sf_orders"))}</button></div><p class="sub">${esc(t("sf_no_chats"))}</p></div>`;
 }
 function storefrontPayouts(): string {
-  return `${sfBar(t("sf_payouts"), "view:storefront")}<div class="body"><div class="card" data-item="payouts"><p class="sub">${esc(t("sf_no_payouts"))}</p></div><p data-item="share">${esc(sfPlanLine())}</p><p class="sub" data-item="provider">${esc(t("sf_payouts_note"))}</p></div>`;
+  return `${sfBar(t("sf_payouts"), "view:storefront")}<div class="body"><div class="ms" data-item="payouts">${lateReady() ? mdDesk().payouts(mdLook()) : `<div class="card"><p class="sub">${esc(t("sf_no_payouts"))}</p></div>`}</div><p data-item="share">${esc(sfPlanLine())}</p><p class="sub" data-item="provider">${esc(t("sf_payouts_note"))}</p></div>`;
 }
 const driverLine = (): string => { const d = drv(); return d.state === "current" ? t("drv_current", { v: d.latest }) : d.state === "not_installed" ? t("drv_not_installed") : d.state === "available" ? t("drv_due", { date: dateOnly((d.deadline ?? 0) * 1000) }) : t("drv_overdue_short"); };
 const dateOnly = (ms: number): string => { try { return new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, dateStyle: "medium" }).format(ms); } catch { return new Date(ms).toISOString().slice(0, 10); } };
@@ -2405,7 +2405,7 @@ function act(a: string): void {
   if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
   if (k === "ot" && lateReady()) { otDesk().act(a.slice(3), { online: online(), now: nowS() }); draw(); return; }                 // an order from another sales channel
   if (a.startsWith("mr:")) { mrForm()?.act(a.slice(3)); draw(); return; }
-  if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
+  if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); if (S.view === "sfpayouts" && a.startsWith("ms:open:")) { S.view = "sforders" as View; mdDesk().desk.show("orders", a.slice(8)); } draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); hubPageInView(); return; }   // an office page inside its hub
   if (k === "rn" && lateReady() && OV.act(a)) { draw(); return; }
   if (k === "mesh" && MESH_NEAR?.act(a.slice(5), t)) { draw(); return; }
@@ -2622,7 +2622,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("rn:")) { if (lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }   // LynkAssist's chat: typing never redraws the box
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("mr:")) { mrForm()?.input(k.slice(3), el.value); return; }
-  if (k.startsWith("ms:")) { if (lateReady() && mdDesk().input(k.slice(3), el.value)) draw(); return; }   // typed and kept, never redrawn
+  if (k.startsWith("ms:")) { if (lateReady()) { const again = mdDesk().input(k.slice(3), el.value), left = document.querySelector("[data-mid-left]"); if (again) draw(); else if (left && k === "ms:i:price") left.innerHTML = mdDesk().left(mdLook()); } return; }   // typed and kept, never redrawn
   if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }

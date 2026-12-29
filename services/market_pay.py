@@ -68,6 +68,17 @@ class MarketPay:
         if company is not None and MP.company_problem(company.get("name", ""), company.get("number")): raise ValueError("a company has a name, and its number only letters and digits")
         if company is not None and company.get("books") is not None and company["books"] not in {b["id"] for b in s.firms(person, s.p.market._biz(m)["currency"], m)}: raise ValueError("only a business this person works at")
 
+    def payouts(s, m, today=None):
+        """For the shop: every payout of the payment partner with the orders behind it. Only the partner's report fills it; money paid by hand is never here."""
+        om = s.p.office_money; seen = lambda o: {"order": o["id"], "code": o["code"]}
+        lines = [{"ref": r, "amount": l["amount"], "provider_fee": l["provider_fee"], "lynkomni_part": l["lynkomni_part"], "payout": l.get("payout_id")} for r, l in om._rows(om.pay, m)]
+        mine = {o["id"]: o for o in s.p.market.orders.values() if o["merchant"] == m and o["pay"] == "online" and o["paid"]}
+        got = MP.payout_orders([{**p, "day": s._day(m, p)} for p in om.payout_calendar(m, today)], lines, [{"ref": o.get("pay_ref"), "order": o["id"], "paid": o["paid"]} for o in mine.values() if o["refund"] != "returned" or o.get("pay_ref")])
+        for r in [x for p in got["payouts"] for x in p["rows"]] + got["waiting"]: r.update(seen(mine[r["order"]]))
+        return got
+
+    def _day(s, m, p): return (s.p.office_money.out.get(f"{m}|{p['id']}")["arrived"] or p["expected_on"]) if p["state"] == "arrived" else p["expected_on"]
+
     def firms(s, person, currency, but=None):
         """The businesses this person works at that can take the order as an expense: never the shop itself, and in one currency."""
         def cur(m):

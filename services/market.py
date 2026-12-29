@@ -315,7 +315,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if not confirmed:
             if o["step"] == "waiting_payment": s._end(o, "payment_failed", None, t)
             return p["state"]
-        o["paid"] = o["rest"]
+        o["paid"] = o["rest"]; o["pay_ref"] = reference                 # the partner's own number leads a payout back to its order
         if o["step"] != "waiting_payment": s._owe(o, t); return p["state"]                       # it ended while the provider decided
         s._holds(m).expire(t)
         if any(s._holds(m).holds[r]["state"] == "released" and s._free(s.listings[s._holds(m).holds[r]["product"]], t) < s._holds(m).holds[r]["qty_milli"] for r in o["holds"]):

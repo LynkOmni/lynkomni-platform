@@ -204,6 +204,10 @@ def vectors():
     hl = [{"listing": "a", "name": "Rice 5 kg"}, {"listing": "b", "name": "Headphones"}]
     out["help_report"] = {"lines": hl, "labels": kl, "cases": [{"text": s, "out": M.help_report(s, hl, list(kl), kl)} for s in ("The headphones came damaged", "The rice is missing", "I am not happy", "", "wrong and damaged", "The rice and the headphone are the wrong item")]}
     from core import market_pay as MP
+    po = [{"id": "p1", "expected_on": "2026-12-01", "amount": 9350, "currency": "KES", "state": "arrived", "day": "2026-12-01"}, {"id": "p2", "expected_on": "2026-12-08", "amount": 4000, "currency": "KES", "state": "late", "day": "2026-12-08"}]
+    pl = [{"ref": "a", "amount": 10000, "provider_fee": 150, "lynkomni_part": 500, "payout": "p1"}, {"ref": "b", "amount": 5000, "provider_fee": 75, "lynkomni_part": 250, "payout": "p2"}, {"ref": "x", "amount": 700, "provider_fee": 0, "lynkomni_part": 0, "payout": "p2"}, {"ref": "c", "amount": 300, "provider_fee": 5, "lynkomni_part": 15, "payout": None}]
+    oo = [{"ref": "a", "order": "o1", "paid": 10000}, {"ref": "b", "order": "o2", "paid": 5000}, {"ref": "c", "order": "o3", "paid": 300}, {"ref": None, "order": "o4", "paid": 900}]
+    out["payouts"] = [{"payouts": a, "lines": b, "orders": c, "out": MP.payout_orders(a, b, c)} for a, b, c in ((po, pl, oo), ([], pl, oo), (po, [], []))]
     out["paying"] = {"company": [{"name": n, "number": x, "out": MP.company_problem(n, x)} for n, x in (("Kilimo Foods Ltd", "P051234567X"), ("Kilimo", ""), ("K", "1"), ("  a  ", ""), ("x" * 121, ""), ("Foods", "12-345/6.7 8"), ("Foods", "<b>"), ("Foods", "1" * 31), ("Foods", "1--2"), ("食品", "九一"))],
                      "back": [{"amount": a, "left": b, "out": MP.back_split(a, b)} for a, b in ((500, 1000), (500, 200), (500, 0), (0, 5), (500, -3))]}
     from core import market_ahead as MA

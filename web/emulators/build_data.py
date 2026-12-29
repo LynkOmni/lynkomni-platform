@@ -206,7 +206,7 @@ def market_words(emulator, texts):
     named, desk = imported_literals(emulator), set()
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f:
         if "ts/src/deskdemo.js" in f.read():                      # reached through the page's later part (ts/src/later.ts)
-            for m in ("marketdesk.ts", "marketchoiceview.ts", "marketchoicedesk.ts", "marketofferview.ts", "marketofferdesk.ts", "markettalkview.ts", "marketwishview.ts", "markethelpsview.ts", "markettimesdesk.ts", "marketitemsdesk.ts", "deskdemo.ts", "outsideview.ts", "marketpublic.ts"):
+            for m in ("marketdesk.ts", "marketchoiceview.ts", "marketchoicedesk.ts", "marketofferview.ts", "marketofferdesk.ts", "markettalkview.ts", "marketwishview.ts", "markethelpsview.ts", "markettimesdesk.ts", "marketitemsdesk.ts", "marketpayouts.ts", "deskdemo.ts", "outsideview.ts", "marketpublic.ts"):
                 with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as g:
                     desk |= set(re.findall(r"[\"'`](mk[do]?_[a-z0-9_]+)[\"'`]", g.read()))
     if desk: desk |= {k for k in texts if k.startswith("mk_c_")}      # the kinds a shop chooses from (ts/src/marketitemsdesk.ts)
