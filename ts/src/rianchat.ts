@@ -19,7 +19,7 @@ export type RhState = "writing" | "done" | "stopped" | "held" | "help";
 export interface RhPerson { who: "person"; text: string }
 export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][]; /** What these files and records cannot answer ("no_costs"): then no sum counts as the answer. */ doubt?: "no_costs"; /** It went round in circles and was stopped. */ repeats?: true; /** The days LynkOmni counted for the question, from the day it was asked. */ days?: { from: string; to: [string, number][]; /** The first day is only the nearest one there, not one the question speaks of. */ far?: true } }
 export type RhTurn = RhPerson | RhAnswer;
-export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[]; home?: string }
+export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[]; home?: string; pinned?: true; archived?: true }
 export interface RhSource { name: string; text: string }
 export type RhSaid = { ok: true; help: boolean } | { ok: false; why: string };
 export type RhStores = Record<string, Record<string, unknown>> & { chats: Record<string, RhChat> };
@@ -325,11 +325,31 @@ export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSou
 // ---- history ----
 const rhDays = (a: string, b: string): number => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
 const rhOver = (c: RhChat, plan: RcPlan, day: string): boolean => { const most: number | null = RIAN_CHOICE.plans[plan].history_days; return most !== null && rhDays(c.day, day) > most; };
-/** A person's own chats, newest first: those kept, inside their plan's days, holding every word searched for. */
-export function rhHistory(chats: Readonly<Record<string, RhChat>>, who: string, plan: RcPlan, day: string, search = ""): { id: string; title: string; day: string }[] {
+export interface RhRow { id: string; title: string; day: string; pinned?: true; archived?: true }
+/** A person's own chats, the pinned ones first, then newest first: those kept, inside their plan's days, holding every word searched for. An archived chat is left out of the usual list and still found by a search; archived shows only those. */
+export function rhHistory(chats: Readonly<Record<string, RhChat>>, who: string, plan: RcPlan, day: string, search = "", archived = false): RhRow[] {
   const want = rzWords(search), less = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
-  return Object.values(chats).filter((c) => { if (c.by !== who || !c.kept || !c.turns.length || rhOver(c, plan, day)) return false; const has = new Set(rzWords([c.title, ...c.turns.map((t) => t.text)].join(" "))); return want.every((w) => has.has(w)); }).map((c) => ({ id: c.id, title: c.title, day: c.day })).sort((a, b) => less(b.day, a.day) || less(a.id, b.id));
+  return Object.values(chats).filter((c) => { if (c.by !== who || !c.kept || !c.turns.length || rhOver(c, plan, day) || archived && !c.archived || c.archived && !archived && !want.length) return false; const has = new Set(rzWords([c.title, ...c.turns.map((t) => t.text)].join(" "))); return want.every((w) => has.has(w)); })
+    .map((c): RhRow => ({ id: c.id, title: c.title, day: c.day, ...(c.pinned ? { pinned: true } : {}), ...(c.archived ? { archived: true } : {}) })).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || less(b.day, a.day) || less(a.id, b.id));
 }
+/** Pins or archives a chat, or takes that back. An archived chat is never pinned. */
+export function rhMark(chat: RhChat, who: string, what: "pinned" | "archived", on: boolean): boolean {
+  if (who !== chat.by || !chat.kept) return false; delete chat[what]; if (on) { chat[what] = true; delete chat[what === "pinned" ? "archived" : "pinned"]; } return true;
+}
+/** Archives all of a person's kept chats, or brings them all back. How many changed. */
+export function rhMarkAll(chats: Readonly<Record<string, RhChat>>, who: string, on: boolean): number { const mine = Object.values(chats).filter((c) => c.by === who && c.kept && c.turns.length > 0 && !!c.archived !== on); for (const c of mine) rhMark(c, who, "archived", on); return mine.length; }
+/** Every chat of this person from every store. How many there were. */
+export function rhDeleteAll(stores: RhStores, who: string): number { const mine = Object.keys(stores.chats).filter((k) => stores.chats[k]!.by === who); for (const k of mine) rhDelete(stores, k, who); return mine.length; }
+/** A new chat that goes on from one answer: the same words and files up to it. The first chat stays as it is. */
+export function rhBranch(chat: RhChat, i: number, id: string, day: string): RhChat | null {
+  if (rhWriting(chat) || chat.turns[i]?.who !== "assistant") return null; const { pinned: _p, archived: _a, ...rest } = structuredClone(chat); return { ...rest, id, day, turns: rest.turns.slice(0, i + 1) };
+}
+/** A chat that was not to be kept is kept after all, only when the person says so. */
+export function rhKeep(chat: RhChat, who: string): boolean { if (who !== chat.by || chat.kept || !chat.turns.length) return false; chat.kept = true; return true; }
+/** Takes a file away again; the next answers no longer read it. */
+export function rhDropFile(chat: RhChat, i: number): boolean { if (rhWriting(chat) || !chat.files[i]) return false; chat.files.splice(i, 1); return true; }
+/** Chats as one plain text to keep: every title with its day, and who said what. */
+export const rhAsText = (chats: readonly RhChat[], me: string, it: string): string => chats.map((c) => [`# ${c.title}`, c.day, ...c.turns.filter((t) => t.text).map((t) => `${t.who === "person" ? me : it}: ${t.text}`)].join("\n\n")).join("\n\n---\n\n") + (chats.length ? "\n" : "");
 export function rhRename(chat: RhChat, who: string, title: string): boolean { const t = title.replace(/\s+/g, " ").trim(); if (who !== chat.by || !t || rhLen(t) > RIAN_CHAT.title_chars) return false; chat.title = t; return true; }
 /** Removes one chat from every store at once; false when it is not theirs. */
 export function rhDelete(stores: RhStores, id: string, who: string): boolean {

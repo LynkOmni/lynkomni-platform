@@ -47,7 +47,8 @@ export class RianDemo {
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }
   /** The sample reply, piece by piece as a model would give it. */
   private readonly say: RnModel = (p, stop) => { const c = this.c; return (async function* () { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } await roWait(RO_WAIT); if (p.system === RIAN_DIGEST.prompt.system) { yield roPoints(p.messages[0]!.content); return; } if (p.system === RIAN_EXPLAIN.prompt.system) { yield roSides(p.messages[0]!.content); return; } const last = p.messages[p.messages.length - 1]!.content, sum = /([0-9][0-9.,]*)\s*[x\u00d7*]\s*([0-9][0-9.,]*)/i.exec(last);   // a sum the person types is worked out by the real check, so "where the figures stand" can be tried
-    for (const w of `${c.t("rn_sample_say")}${sum ? ` ${sum[1]} \u00d7 ${sum[2]} = {{${sum[1]} * ${sum[2]}}}.` : ""}`.split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
+    const own = last.slice(last.lastIndexOf("Question:\n") + 1).replace(/^uestion:\n/, ""), shaped = /^(?:#{1,4} |[-*] |\|.*\||```)/m.test(own) ? `\n\n${own}` : "";   // a list or a table the person pastes comes back drawn, so the way answers look can be tried
+    for (const w of `${c.t("rn_sample_say")}${sum ? ` ${sum[1]} \u00d7 ${sum[2]} = {{${sum[1]} * ${sum[2]}}}.` : ""}${shaped}`.split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
   /** Sample records in the business's own currency, counted from today. */
   private records(): RkRecords {
     const c = this.c, t = c.t, cur = c.currency!(), one = 10 ** roPlaces(cur), at = (n: number): string => new Date(Date.parse(`${c.day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10), who = t("rn_h_name"), firm = t("rn_h_supplier"), money = (n: number, amount: number): { day: string; amount: number; currency: string } => ({ day: at(n), amount: amount * one, currency: cur });
@@ -71,14 +72,14 @@ export class RianDemo {
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDay(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDay(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
       ...(c.shop ? { shop: c.shop() } : {}),
       ...(c.currency ? { tasks: { records: () => this.records(), money: (n: number, cur: string) => roMoney(n, cur, c.locale?.() ?? lang), minor: roMinor } } : {}),
     };
-    const view = new RianView(host); view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, role, view }; return view;
+    const view = new RianView(host); roView = view; view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, role, view }; return view;
   }
   /** The sandbox's answer to a hard question: worked out for the sample papers only, never for anything else. */
   private work(kind: string): string {
@@ -110,6 +111,17 @@ function roMinor(typed: string, cur: string): number | null {
   const d = roPlaces(cur), m = /^([0-9]{1,12})(?:[.,\u066b]([0-9]{1,4}))?$/.exec(riDigits(typed).replace(/[\s\u00a0\u202f]/g, "")), part = m?.[2] ?? ""; return !m || part.length > d ? null : Number(m[1]! + part.padEnd(d, "0"));
 }
 /** A document from the person's own device, read here (ts/src/riandocs.ts); nothing leaves it. */
+let roView: RianView | null = null;
+/** A file dropped on the chat or pasted into it is read like a chosen one. */
+function roTake(files: FileList | undefined, at: EventTarget | null): boolean {
+  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.take(f.name, await rfRead(new Uint8Array(b)))); return true;
+}
+if (typeof document !== "undefined") {
+  document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("Files") && (e.target as Element | null)?.closest?.(".rn")) e.preventDefault(); });
+  document.addEventListener("drop", (e) => { if (roTake(e.dataTransfer?.files, e.target)) e.preventDefault(); });
+  document.addEventListener("paste", (e) => { if (roTake(e.clipboardData?.files, e.target)) e.preventDefault(); });
+  document.addEventListener("scroll", (e) => { const l = e.target as HTMLElement; if (l.id === "rn-log") l.parentElement?.toggleAttribute("data-up", l.scrollHeight - l.scrollTop - l.clientHeight > 160); }, { capture: true, passive: true });   // the way back to the newest answer shows only when it is out of sight
+}
 function roFile(got: (name: string, file: RfResult) => void): void {
   const i = document.createElement("input"); i.type = "file"; i.accept = ".pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
   i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await rfRead(new Uint8Array(b)))); }; i.click();

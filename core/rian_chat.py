@@ -3,7 +3,7 @@ sentence and only once its figures are checked, a long chat that keeps an early 
 every store, and Turn this into a draft.
 
 The Python reference; ts/src/rianchat.ts must agree on every case of contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py)."""
-import datetime, json, os, re, unicodedata
+import copy, datetime, json, os, re, unicodedata
 
 from core import rian, rian_contract, rian_choice, rian_digest, rian_safe, rian_zap
 
@@ -624,16 +624,82 @@ def _days(a, b):
     return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
 
 
-def history(chats, who, plan, day, search=""):
-    """A person's own chats, newest first: those kept, inside their plan's days, holding every word searched for."""
+def history(chats, who, plan, day, search="", archived=False):
+    """A person's own chats, the pinned ones first, then newest first: those kept, inside their plan's days, holding every word searched for. An
+    archived chat is left out of the usual list and still found by a search; archived shows only those."""
     most, want = rian_choice.P[plan]["history_days"], set(rian_zap.words(search))
     out = []
     for c in chats.values():
         if c["by"] != who or not c["kept"] or not c["turns"] or most is not None and _days(c["day"], day) > most:
             continue
+        away = bool(c.get("archived"))
+        if archived and not away or away and not archived and not want:
+            continue
         if want <= set(rian_zap.words(c["title"] + " " + " ".join(t["text"] for t in c["turns"]))):
-            out.append({"id": c["id"], "title": c["title"], "day": c["day"]})
-    return sorted(sorted(out, key=lambda c: c["id"]), key=lambda c: c["day"], reverse=True)
+            out.append({"id": c["id"], "title": c["title"], "day": c["day"], **{k: True for k in ("pinned", "archived") if c.get(k)}})
+    out = sorted(sorted(out, key=lambda c: c["id"]), key=lambda c: c["day"], reverse=True)
+    return sorted(out, key=lambda c: not c.get("pinned"))
+
+
+def mark(chat, who, what, on):
+    """Pins or archives a chat, or takes that back. An archived chat is never pinned."""
+    if who != chat["by"] or what not in ("pinned", "archived") or not chat["kept"]:
+        return False
+    chat.pop(what, None)
+    if on:
+        chat[what] = True
+        chat.pop("archived" if what == "pinned" else "pinned", None)
+    return True
+
+
+def mark_all(chats, who, on):
+    """Archives all of a person's kept chats, or brings them all back. How many changed."""
+    mine = [c for c in chats.values() if c["by"] == who and c["kept"] and c["turns"] and bool(c.get("archived")) != on]
+    for c in mine:
+        mark(c, who, "archived", on)
+    return len(mine)
+
+
+def delete_all(stores, who):
+    """Every chat of this person from every store. How many there were."""
+    mine = [k for k, c in stores["chats"].items() if c["by"] == who]
+    for k in mine:
+        delete(stores, k, who)
+    return len(mine)
+
+
+def branch(chat, i, new_id, day):
+    """A new chat that goes on from one answer: the same words and files up to it. The first chat stays as it is. None while something is being written."""
+    if writing(chat) or not 0 <= i < len(chat["turns"]) or chat["turns"][i]["who"] != "assistant":
+        return None
+    out = copy.deepcopy({k: v for k, v in chat.items() if k not in ("pinned", "archived")})
+    out.update(id=new_id, day=day, turns=out["turns"][:i + 1])
+    return out
+
+
+def keep(chat, who):
+    """A chat that was not to be kept is kept after all, only when the person says so."""
+    if who != chat["by"] or chat["kept"] or not chat["turns"]:
+        return False
+    chat["kept"] = True
+    return True
+
+
+def drop_file(chat, i):
+    """Takes a file away again; the next answers no longer read it."""
+    if writing(chat) or not 0 <= i < len(chat["files"]):
+        return False
+    del chat["files"][i]
+    return True
+
+
+def as_text(chats, me, it):
+    """Chats as one plain text to keep: every title with its day, and who said what. me and it are the names shown for the person and the assistant."""
+    parts = []
+    for c in chats:
+        lines = [f"# {c['title']}", c["day"]] + [f"{me if t['who'] == 'person' else it}: {t['text']}" for t in c["turns"] if t["text"]]
+        parts.append("\n\n".join(lines))
+    return "\n\n---\n\n".join(parts) + ("\n" if parts else "")
 
 
 def rename(chat, who, title):

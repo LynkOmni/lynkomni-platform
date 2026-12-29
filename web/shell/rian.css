@@ -33,6 +33,23 @@
 .rn-it { display: flex; gap: 12px; align-items: flex-start; }
 .rn-it > .rn-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
 .rn-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rn-rich { display: flex; flex-direction: column; gap: 10px; overflow-wrap: anywhere; }
+.rn-rich h4 { margin: 4px 0 0; font: 700 17px/1.35 var(--font-heading); }
+.rn .rn-rich ul, .rn .rn-rich ol { margin: 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 4px; }
+.rn-rich blockquote { margin: 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--border-strong); color: var(--text-secondary); }
+.rn-rich code { font: 14px/1.5 ui-monospace, monospace; background: var(--bg-subtle); border-radius: var(--radius-small); padding: 1px 5px; }
+.rn-code { display: flex; align-items: flex-start; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); }
+.rn-code pre { flex: 1; margin: 0; padding: 12px; overflow-x: auto; text-align: start; }
+.rn-code code { padding: 0; background: none; }
+.rn-table { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.rn-table table { border-collapse: collapse; inline-size: 100%; font-size: 15px; }
+.rn .rn-table th, .rn .rn-table td { padding: 8px 12px; text-align: start; vertical-align: top; min-inline-size: 72px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: break-word; }
+.rn-table th { background: var(--bg-subtle); font-weight: 600; }
+.rn-table tr:last-child td { border-block-end: 0; }
+.rn-grow { flex: 1; overflow-wrap: anywhere; }
+.rn-talk { position: relative; }
+.rn button.rn-down { display: none; position: absolute; inset-block-end: 132px; inset-inline-end: 16px; border-color: var(--border-strong); background: var(--bg-surface); border-radius: var(--radius-pill); }
+.rn-talk[data-up] .rn-down { display: inline-flex; }
 .rn-src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; line-height: 1.4; color: var(--text-secondary); }
 .rn-src > span { display: inline-flex; align-items: center; gap: 6px; }
 .rn-src .ic, .rn-note .ic { inline-size: 16px; block-size: 16px; }

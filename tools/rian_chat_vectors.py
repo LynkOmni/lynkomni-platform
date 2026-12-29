@@ -46,6 +46,26 @@ def files():
     chats = {x["id"]: x for x in (mk("a", "ama", "2026-12-25", True, "Rent in Huye"), mk("b", "ama", "2026-11-25", True, "Rent"), mk("c", "ama", "2026-11-24", True, "rent"), mk("d", "joe", "2026-12-25", True, "rent"), mk("e", "ama", "2026-12-25", False, "rent"), mk("f", "ama", "2026-12-24", False, "rent"), mk("g", "ama", "2026-12-25", True, "Invoice Kivu Paper for 20 desks at 95.5"), mk("h", "ama", "2026-12-25", True))}
     stores = {"chats": copy.deepcopy(chats), "files": {"1": {"chat": "a"}, "2": {"chat": "b"}}, "facts": {"x": {"chat": "a"}}, "line": {"j": {"chat": "a"}}, "drafts": {"q": {"chat": "a"}, "r": {"chat": "g"}}}
     gone = copy.deepcopy(stores)
+    kept = copy.deepcopy(chats)
+    kept["a"]["turns"].append({"who": "assistant", "text": "It is 90,000 RWF.", "raw": "", "state": "done", "check": "checked", "model": "volt", "place": "device", "before": []})
+    kept["a"]["files"] = [{"name": "one", "passages": ["x"]}, {"name": "two", "passages": ["y"]}]
+    keeping = []
+    for do, args in (("mark", ["b", "ama", "pinned", True]), ("mark", ["a", "ama", "archived", True]), ("mark", ["d", "ama", "pinned", True]), ("mark", ["e", "ama", "pinned", True]), ("mark", ["b", "ama", "archived", True]), ("mark", ["b", "ama", "pinned", True]),
+                     ("mark", ["a", "ama", "archived", False]), ("branch", ["a", 1, "n1"]), ("branch", ["a", 0, "n2"]), ("branch", ["a", 9, "n3"]), ("drop_file", ["a", 0]), ("drop_file", ["a", 5]), ("keep", ["e", "joe"]), ("keep", ["e", "ama"]), ("keep", ["e", "ama"]),
+                     ("mark_all", ["ama", True]), ("as_text", [["a", "b"]]), ("as_text", [[]]), ("mark_all", ["ama", False]), ("delete_all", ["ama"]), ("delete_all", ["ama"])):
+        if do == "mark": got = C.mark(kept[args[0]], *args[1:])
+        elif do == "branch":
+            got = C.branch(kept[args[0]], args[1], args[2], "2026-12-29")
+            if got: kept[args[2]] = copy.deepcopy(got)
+        elif do == "drop_file": got = C.drop_file(kept[args[0]], args[1])
+        elif do == "keep": got = C.keep(kept[args[0]], args[1])
+        elif do == "mark_all": got = C.mark_all(kept, *args)
+        elif do == "as_text": got = C.as_text([kept[x] for x in args[0]], "You", "LynkAssist")
+        else: got = C.delete_all({"chats": kept}, *args)
+        keeping.append([do, args, got, [C.history(kept, "ama", "max", "2026-12-29", *x) for x in (("",), ("rent",), ("", True))]])
+    kept_start = copy.deepcopy(chats)
+    kept_start["a"]["turns"].append({"who": "assistant", "text": "It is 90,000 RWF.", "raw": "", "state": "done", "check": "checked", "model": "volt", "place": "device", "before": []})
+    kept_start["a"]["files"] = [{"name": "one", "passages": ["x"]}, {"name": "two", "passages": ["y"]}]
     deletes = [[i, w, C.delete(gone, i, w)] for i, w in (("a", "joe"), ("a", "ama"), ("a", "ama"), ("zz", "ama"))]
     TEXTS = ["One. Two! Three", "It is 22.50 USD. {{1.5 . 2}} x. y", "今日は。はい", "ठीक है। हाँ", "1. Call. 12. Go. 123. No.", "a\nb\n", "", "Hi"]
     ends = {k: run(v)[-1][2] for k, v in CHATS.items()}
@@ -121,7 +141,7 @@ def files():
     for a in ("Dear Northwind,\nyour invoice INV-201 is late.", "Dear Northwind,\nyou owe \u20ac1,200.00.", "Dear Contoso,\nyou owe \u20ac1,200.00.", "Dear Northwind,\nthank you for your order."):
         c = C.new_chat("p", "x", "2026-12-29"); C.say(c, "Write to Contoso", "2026-12-29", True); C.write(c, a + " ", "records", alone); C.finish(c, "records", "volt", "device", alone); person_all.append([a, C.other_person(c, 1, alone, ["Northwind", "Contoso", " "])])
     many_said = [[a, C._named(a, sorted(["Ama", "Contoso Foods Ltd", "Contoso Paper", "\u5927\u7c73\u516c\u53f8", "Northwind Bikes"]))] for a in ("Dear Ama", "Amazon", "Mama", "Contoso", "contoso foods ltd and Contoso  Paper", "\u5c0a\u656c\u7684\u5927\u7c73\u516c\u53f8\u60a8\u597d", "Dear Northwind,", "")]
-    cases = {"other_person": person, "arab_shop": arab_shop, "arab": arab, "person_shop": alone, "person_all": person_all, "named_in": [[a, sorted(x)] for a, x in many_said], "owed": owed, "other_paper": paper, "comma_shop": comma_shop, "comma": comma, "percent_shop": pct_shop, "percent_beside": beside_pct, "counted": counted, "counted_shop": CAFE, "dates": dates, "percent": percent, "papers": papers, "papers_asked": named, "papers_shop": SHOP, "standing": standing, "unnamed": unnamed, "circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
+    cases = {"other_person": person, "keeping": keeping, "kept_start": kept_start, "arab_shop": arab_shop, "arab": arab, "person_shop": alone, "person_all": person_all, "named_in": [[a, sorted(x)] for a, x in many_said], "owed": owed, "other_paper": paper, "comma_shop": comma_shop, "comma": comma, "percent_shop": pct_shop, "percent_beside": beside_pct, "counted": counted, "counted_shop": CAFE, "dates": dates, "percent": percent, "papers": papers, "papers_asked": named, "papers_shop": SHOP, "standing": standing, "unnamed": unnamed, "circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],
              "stores": stores, "deletes": deletes, "gone": gone, "expired": [[p, C.expired(stores, {"ama": p, "joe": "free"}, "2026-12-25")] for p in ("free", "max")],

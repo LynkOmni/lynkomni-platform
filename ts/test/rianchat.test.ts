@@ -75,3 +75,11 @@ test("one invoice with the figure of another is no checked answer", () => {
   for (const [a, state, want] of V.other_person) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, "Write to the one who is late", "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.owed); R.rhFinish(c, "records", "volt", "device", V.owed); assert.equal((c.turns[1] as { state: string }).state, state, a); assert.deepEqual(R.rhOtherPerson(c, 1, V.owed), want, a); }
   assert.deepEqual(V.other_paper.map((x: [string, string, { value: string } | null]) => x[2]?.value ?? null), [null, "INV-201", "INV-202", null, null, null, null, null, "INV-202"]);
 });
+test("a chat is pinned, archived, kept, branched and taken along only by its own person, as the reference says", () => {
+  const k = structuredClone(V.kept_start) as Record<string, R.RhChat>, stores = { chats: k } as unknown as Parameters<typeof R.rhDelete>[0], plain = (x: unknown): unknown => JSON.parse(JSON.stringify(x ?? null));
+  for (const [act, a, want, lists] of V.keeping) {
+    let got: unknown; if (act === "mark") got = R.rhMark(k[a[0]]!, a[1], a[2], a[3]); else if (act === "branch") { const c = R.rhBranch(k[a[0]]!, a[1], a[2], "2026-12-29"); got = c; if (c) k[a[2]] = structuredClone(c); } else if (act === "drop_file") got = R.rhDropFile(k[a[0]]!, a[1]); else if (act === "keep") got = R.rhKeep(k[a[0]]!, a[1]);
+    else if (act === "mark_all") got = R.rhMarkAll(k, a[0], a[1]); else if (act === "as_text") got = R.rhAsText((a[0] as string[]).map((x) => k[x]!), "You", "LynkAssist"); else got = R.rhDeleteAll(stores, a[0]);
+    assert.deepEqual(plain(got), want, act + JSON.stringify(a)); assert.deepEqual([["", false], ["rent", false], ["", true]].map(([q, x]) => R.rhHistory(k, "ama", "max", "2026-12-29", q as string, x as boolean)), lists, act + JSON.stringify(a));
+  }
+});
