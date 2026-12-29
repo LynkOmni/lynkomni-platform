@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Nazwy w odpowiedziach AI",
   "qy_ab_row": "W {a} z {b} odpowiedzi",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Pokazujemy od 5 wyszukiwań, aby nikogo nie dało się rozpoznać.",
   "qy_undo": "Cofnij",
   "qy_up": "Lepiej niż {a} w zeszłym miesiącu",
+  "qy_us": "Słowa, których nie ma na stronach",
+  "qy_us_row": "{a}. Wyświetlenia: {b}. Brak na stronie: {c}",
+  "qy_us_sub": "Wyszukiwarka pokazuje stronę dla tych słów, ale na stronie ich nie ma. Proszę dodać je tam, gdzie są prawdziwe.",
   "qy_v_assistant": "Asystenci AI",
   "qy_v_computer": "Komputer",
   "qy_v_direct": "Weszli bezpośrednio",

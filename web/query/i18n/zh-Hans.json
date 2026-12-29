@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "AI 回答中的名称",
   "qy_ab_row": "{b} 个回答中有 {a} 个",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "从 5 次搜索起显示，这样没有人会被认出。",
   "qy_undo": "撤销",
   "qy_up": "比上个月的 {a} 更好",
+  "qy_us": "您的网页没有提到的词",
+  "qy_us_row": "{a}。显示次数：{b}。网页上没有：{c}",
+  "qy_us_sub": "搜索会为这些词显示您的网页，但网页上没有这些词。请在符合事实的地方加上。",
   "qy_v_assistant": "AI 助手",
   "qy_v_computer": "电脑",
   "qy_v_direct": "直接来访",

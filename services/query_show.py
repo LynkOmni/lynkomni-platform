@@ -67,13 +67,14 @@ class QueryShow:
     def look(s, owner):
         """The logo and colour of the business where it has them; never a stand-in."""
         pictures = getattr(s.q.p, "images", None)
-        if pictures is None: return {"logo": None, "colour": None}
+        own = s.q.own_host(owner) if s.q.own_host else None; more = {"host": own} if own else {}          # the business's own web address, once it answers there
+        if pictures is None: return {"logo": None, "colour": None, **more}
         x, logo = pictures.look(owner, PLACE), None
         if x["logo"]:
             for size in R["logo_sizes"]:
                 b = pictures.store.get(f"{x['logo']}/{size}"); kind = next((k for m, k in TYPES if b and b.startswith(m)), None)
                 if kind and len(b) <= R["logo_bytes"]: logo = f"data:image/{kind};base64,{base64.b64encode(b).decode()}"; break
-        return {"logo": logo, "colour": (x["palette"] or {}).get("colour")}
+        return {"logo": logo, "colour": (x["palette"] or {}).get("colour"), **more}
 
     def page(s, code, now=None):
         """What the link shows now; None once it ended, was ended, or when the business left LynkQuery. The same figures serve everybody for some hours."""

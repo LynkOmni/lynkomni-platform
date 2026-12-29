@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Mga pangalan sa mga sagot ng AI",
   "qy_ab_row": "Sa {a} sa {b} sagot",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Ipinapakita mula 5 paghahanap pataas, para walang makilalang tao.",
   "qy_undo": "I-undo",
   "qy_up": "Mas mahusay kaysa {a} noong nakaraang buwan",
+  "qy_us": "Mga salitang wala sa mga pahina mo",
+  "qy_us_row": "{a}. Beses ipinakita: {b}. Wala sa pahina: {c}",
+  "qy_us_sub": "Ipinapakita ng paghahanap ang pahina mo para sa mga salitang ito, pero wala ang mga ito sa pahina. Idagdag kung saan totoo.",
   "qy_v_assistant": "Mga AI assistant",
   "qy_v_computer": "Computer",
   "qy_v_direct": "Diretsong pumunta sa iyo",

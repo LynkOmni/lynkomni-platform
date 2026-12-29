@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Nomes nas respostas de IA",
   "qy_ab_row": "Em {a} de {b} respostas",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Mostrado a partir de 5 pesquisas, para que ninguém seja reconhecido.",
   "qy_undo": "Anular",
   "qy_up": "Melhor do que {a} no mês passado",
+  "qy_us": "Palavras que as suas páginas não dizem",
+  "qy_us_row": "{a}. Vezes mostrada: {b}. Não está na página: {c}",
+  "qy_us_sub": "A pesquisa mostra a sua página para estas palavras, mas a página não as diz. Acrescente-as onde forem verdade.",
   "qy_v_assistant": "Assistentes de IA",
   "qy_v_computer": "Computador",
   "qy_v_direct": "Vieram diretamente",

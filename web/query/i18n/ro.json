@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Nume în răspunsurile AI",
   "qy_ab_row": "În {a} din {b} răspunsuri",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Se arată de la 5 căutări în sus, ca nimeni să nu poată fi recunoscut.",
   "qy_undo": "Anulează",
   "qy_up": "Mai bine decât {a} luna trecută",
+  "qy_us": "Cuvinte pe care paginile nu le spun",
+  "qy_us_row": "{a}. Afișări: {b}. Lipsește din pagină: {c}",
+  "qy_us_sub": "Căutarea arată pagina pentru aceste cuvinte, dar pagina nu le conține. Adăugați-le acolo unde sunt adevărate.",
   "qy_v_assistant": "Asistenți AI",
   "qy_v_computer": "Computer",
   "qy_v_direct": "Au venit direct la dumneavoastră",

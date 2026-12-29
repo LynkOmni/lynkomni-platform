@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Nevek az MI válaszaiban",
   "qy_ab_row": "{b} válaszból {a} esetben",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "5 kereséstől mutatjuk, hogy senkit se lehessen felismerni.",
   "qy_undo": "Visszavonás",
   "qy_up": "Jobb, mint a múlt havi {a}",
+  "qy_us": "Szavak, amelyek nincsenek az oldalain",
+  "qy_us_row": "{a}. Megjelenések: {b}. Nincs az oldalon: {c}",
+  "qy_us_sub": "A kereső ezekre a szavakra mutatja az oldalát, de azok nem szerepelnek rajta. Írja be őket oda, ahol igazak.",
   "qy_v_assistant": "AI-asszisztensek",
   "qy_v_computer": "Számítógép",
   "qy_v_direct": "Közvetlenül Önhöz jöttek",

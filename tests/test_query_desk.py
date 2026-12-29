@@ -56,6 +56,17 @@ class Desk(unittest.TestCase):
         self.assertEqual(x["devices"], [{"word": "tart", "phone_x10": 120, "computer_x10": 60, "shows": 90}], "tart on a computer: (40 x 20 + 70 x 40) / 60 = 60; pie is shown too seldom, bun is only two places apart")
         self.assertEqual(x["seldom"], [{"word": "cake", "place_x10": 40, "shows": 1000, "rate_bp": 200, "usual_bp": 500, "missed": 30, "path": "/cakes"}]); q.db.execute("delete from qy_shown"); q.keep.anew("m9", S); self.assertEqual(q.desk.chances("m9", S, _today(T))["clash"], [])
 
+    def test_words_a_page_is_shown_for_but_does_not_say(self):
+        from services.query_desk import unsaid
+        from services.query_keep import _today
+        T1 = "Rye bread from Kigali. We bake cakes and cafés love it."
+        for word, gone in (("rye bread", []), ("gluten free bread", ["gluten", "free"]), ("cake", []), ("how to bake rye bread near me", []), ("cafe kigali", []), ("breads", []), ("rye 24", [])): self.assertEqual(unsaid(word, T1), gone, word)
+        self.assertEqual(unsaid("パン", "おいしいパンの店"), []); self.assertEqual(unsaid("ケーキ", "おいしいパンの店"), ["ケーキ"])
+        F, S, day = "https://amas.example/", "amas.example", _today(T - 3 * Q.DAY); q = self.q; q.add_site("m8", F)
+        q.desk._shown("m8", S, [(F + "rye", "gluten free bread", day, 300, 9), (F + "rye", "rye bread", day, 900, 90), (F + "x", "tart", day, 500, 5), (F + "long", "tart shop", day, 400, 5)])
+        q.keep_page("m8", F + "rye", "Rye", "Rye bread", T1, False); q.keep_page("m8", F + "long", "Long", "", "a " * 3000, False)
+        self.assertEqual(q.desk.chances("m8", S, _today(T))["unsaid"], [{"word": "gluten free bread", "path": "/rye", "shows": 300, "missing": ["gluten", "free"]}], "a page not read, or cut, says nothing")
+
     def test_a_wrong_answer_is_found_on_the_own_page_and_asked_again(self):
         self.assertEqual(self.note("3000"), "not_found"); self.assertEqual(self.go("fact", {"name": "Price", "value": "3,500", "source": AT + "/rye"}), "accepted"); self.assertEqual(self.note("3 500"), "accepted"); self.assertEqual(self.d.wrong("m", SITE), [])
         self.assertEqual(self.note("3000"), "accepted"); self.q.check.start("m", "staff", SITE, self.t); self.run_all(); w = self.d.wrong("m", SITE)[0]

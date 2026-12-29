@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "AI kutichiykunapi sutikuna",
   "qy_ab_row": "{b} kutichiymanta {a} nisqapi",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "5 maskaymanta rikuchisqam, ama pipas riqsisqa kananpaq.",
   "qy_undo": "Kutichiy",
   "qy_up": "Qayna killap {a} nisqammanta aswan allin",
+  "qy_us": "P'anqaykikuna mana nisqan simikuna",
+  "qy_us_row": "{a}. Rikuchisqa: {b}. Mana p'anqapichu: {c}",
+  "qy_us_sub": "Maskaypi p'anqayki rikukun kay simikunapaq, ichaqa p'anqa mana ninchu. Chiqaq kaptinqa yapay.",
   "qy_v_assistant": "AI yanapaqkuna",
   "qy_v_computer": "Computadora",
   "qy_v_direct": "Chiqa qamman hamurqanku",

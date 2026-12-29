@@ -76,6 +76,7 @@
 .qv-state { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .qv h3 { margin: 0; font: 600 15px/1.4 var(--font-heading); }
 .qv .qv-acts + h3 { margin-block-start: 20px; }
+.qv .qv-acts + .qv-form { margin-block-start: 14px; }
 .qv-asks { display: flex; flex-wrap: wrap; gap: 8px; }
 .qv-asks .qv-btn { text-align: start; }
 .qv-ans { display: grid; gap: 8px; }

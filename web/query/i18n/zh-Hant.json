@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "AI 回答中的名稱",
   "qy_ab_row": "{b} 個回答中有 {a} 個",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "從 5 次搜尋起顯示，這樣沒有人會被認出。",
   "qy_undo": "復原",
   "qy_up": "比上個月的 {a} 更好",
+  "qy_us": "您的網頁沒有提到的詞",
+  "qy_us_row": "{a}。顯示次數：{b}。網頁上沒有：{c}",
+  "qy_us_sub": "搜尋會為這些詞顯示您的網頁，但網頁上沒有這些詞。請在符合事實的地方加上。",
   "qy_v_assistant": "AI 助理",
   "qy_v_computer": "電腦",
   "qy_v_direct": "直接來訪",

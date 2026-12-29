@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Namn i AI-svar",
   "qy_ab_row": "I {a} av {b} svar",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Visas från 5 sökningar och uppåt, så att ingen kan kännas igen.",
   "qy_undo": "Ångra",
   "qy_up": "Bättre än {a} förra månaden",
+  "qy_us": "Ord som dina sidor inte säger",
+  "qy_us_row": "{a}. Gånger visad: {b}. Finns inte på sidan: {c}",
+  "qy_us_sub": "Sökningen visar din sida för de här orden, men sidan säger dem inte. Lägg till dem där de stämmer.",
   "qy_v_assistant": "AI-assistenter",
   "qy_v_computer": "Dator",
   "qy_v_direct": "Kom direkt till dig",

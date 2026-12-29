@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Nama dalam jawaban AI",
   "qy_ab_row": "Dalam {a} dari {b} jawaban",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Ditampilkan mulai 5 pencarian, agar tidak ada orang yang bisa dikenali.",
   "qy_undo": "Batalkan",
   "qy_up": "Lebih baik dari {a} bulan lalu",
+  "qy_us": "Kata yang tidak ada di halaman Anda",
+  "qy_us_row": "{a}. Kali ditampilkan: {b}. Tidak ada di halaman: {c}",
+  "qy_us_sub": "Pencarian menampilkan halaman Anda untuk kata ini, tetapi halamannya tidak menyebutnya. Tambahkan di tempat yang memang benar.",
   "qy_v_assistant": "Asisten AI",
   "qy_v_computer": "Komputer",
   "qy_v_direct": "Datang langsung ke Anda",

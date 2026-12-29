@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Majina katika majibu ya AI",
   "qy_ab_row": "Katika majibu {a} kati ya {b}",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Huonyeshwa kuanzia utafutaji 5, ili mtu yeyote asitambulike.",
   "qy_undo": "Tendua",
   "qy_up": "Bora kuliko {a} mwezi uliopita",
+  "qy_us": "Maneno ambayo kurasa zako hazisemi",
+  "qy_us_row": "{a}. Mara ulizoonyeshwa: {b}. Haipo kwenye ukurasa: {c}",
+  "qy_us_sub": "Utafutaji unaonyesha ukurasa wako kwa maneno haya, lakini ukurasa hauyasemi. Yaongeze pale yalipo kweli.",
   "qy_v_assistant": "Wasaidizi wa AI",
   "qy_v_computer": "Kompyuta",
   "qy_v_direct": "Walikuja moja kwa moja kwako",

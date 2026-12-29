@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "AIの回答に出る名前",
   "qy_ab_row": "{b}件の回答のうち{a}件",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "誰か分からないように、5 回以上の検索だけを表示します。",
   "qy_undo": "元に戻す",
   "qy_up": "先月の {a} より上",
+  "qy_us": "ページに書かれていない言葉",
+  "qy_us_row": "{a}。表示回数：{b}。ページにない言葉：{c}",
+  "qy_us_sub": "検索ではこれらの言葉でページが表示されますが、ページには書かれていません。事実に合う所に加えてください。",
   "qy_v_assistant": "AI アシスタント",
   "qy_v_computer": "パソコン",
   "qy_v_direct": "直接の訪問",

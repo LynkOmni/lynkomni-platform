@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "በAI መልሶች ውስጥ ያሉ ስሞች",
   "qy_ab_row": "ከ{b} መልሶች በ{a}",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "ማንም እንዳይታወቅ ከ 5 ፍለጋ ጀምሮ ይታያል።",
   "qy_undo": "ይቀልብሱ",
   "qy_up": "ካለፈው ወር {a} የተሻለ",
+  "qy_us": "ገጾችዎ የማይሏቸው ቃላት",
+  "qy_us_row": "{a}። የታየበት ብዛት፦ {b}። በገጹ ላይ የሌለ፦ {c}",
+  "qy_us_sub": "ፍለጋ ለእነዚህ ቃላት ገጽዎን ያሳያል፣ ገጹ ግን አይላቸውም። እውነት በሆነበት ቦታ ይጨምሯቸው።",
   "qy_v_assistant": "የኤአይ ረዳቶች",
   "qy_v_computer": "ኮምፒዩተር",
   "qy_v_direct": "በቀጥታ ወደ እርስዎ የመጡ",

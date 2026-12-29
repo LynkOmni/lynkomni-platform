@@ -1936,7 +1936,8 @@
     "chances": {
      "clash": [],
      "seldom": [],
-     "devices": []
+     "devices": [],
+     "unsaid": []
     },
     "trail": {
      "days": [
@@ -3834,7 +3835,8 @@
     "chances": {
      "clash": [],
      "seldom": [],
-     "devices": []
+     "devices": [],
+     "unsaid": []
     },
     "trail": {
      "days": [
@@ -4338,7 +4340,8 @@
     "chances": {
      "clash": [],
      "seldom": [],
-     "devices": []
+     "devices": [],
+     "unsaid": []
     },
     "trail": {
      "days": [],

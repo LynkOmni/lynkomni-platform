@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Namen in AI-antwoorden",
   "qy_ab_row": "In {a} van {b} antwoorden",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Getoond vanaf 5 zoekopdrachten, zodat niemand herkenbaar is.",
   "qy_undo": "Ongedaan maken",
   "qy_up": "Beter dan {a} vorige maand",
+  "qy_us": "Woorden die uw pagina's niet noemen",
+  "qy_us_row": "{a}. Keer getoond: {b}. Niet op de pagina: {c}",
+  "qy_us_sub": "De zoekmachine toont uw pagina voor deze woorden, maar de pagina noemt ze niet. Voeg ze toe waar ze kloppen.",
   "qy_v_assistant": "AI-assistenten",
   "qy_v_computer": "Computer",
   "qy_v_direct": "Kwamen direct naar u toe",

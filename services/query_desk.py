@@ -46,6 +46,22 @@ def _said(x):
     return None if re.search(r"[^\s@]+@[^\s@]+|\+?\d(?:[\s().-]?\d){8,}", x) else x
 
 
+def _bare(x): return "".join(c for c in unicodedata.normalize("NFKD", x.casefold()) if not unicodedata.combining(c))
+
+
+def unsaid(word, text):
+    """The parts of a searched word that a page's own text does not say. "cakes" is said by "cake"; words that only ask or mean "near me" are left out. Scripts without spaces are looked up as written."""
+    R, text = Q.REG["chances"], _bare(text); skip = {_bare(x) for l in Q.REG["asked"]["start"].values() for x in l} | {_bare(x) for x in R["skip"]}
+    said, out = set(re.findall(r"\w+", text)), []
+    def near(a, b):                     # one begins the other, or two long words differ only at the end
+        k = min(len(a), len(b)); n = next((i for i in range(k) if a[i] != b[i]), k); return k >= 3 and abs(len(a) - len(b)) <= 3 and (n == k or (k > 6 and n >= k - 2))
+    for shown in dict.fromkeys(re.findall(r"\w+", word)):
+        t = _bare(shown)
+        if t in skip or t in said or (len(t) < R["letters"] and t.isascii()) or (t in text and re.search(r"[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]", t)) or any(near(t, u) for u in said): continue
+        out.append(shown)
+    return out
+
+
 class QueryDesk:
     TABLES = ("qy_fact", "qy_fact_old", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
 
@@ -287,7 +303,7 @@ class QueryDesk:
 
     def _chances(s, owner, site, today):
         from services.query_ask import names_in
-        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": [], "devices": []}
+        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": [], "devices": [], "unsaid": []}
         if end is None: return out
         back = lambda n: (dt.date.fromisoformat(end) - dt.timedelta(days=n)).isoformat(); span = (owner, site, back(R["days"]), back(1)); own = [n["name"] for n in s.q.asks.names(owner, site) if n["mine"]]; path = lambda a: urllib.parse.urlsplit(a).path or "/"
         most = {}                                            # one pass over the figures: {word: [(page, shows, clicks)]}, only for words shown often enough
@@ -313,6 +329,12 @@ class QueryDesk:
             if abs(p - c) >= R["device_apart_x10"]: out["devices"].append({"word": w, "phone_x10": p, "computer_x10": c, "shows": a + b})
         out["devices"] = sorted(out["devices"], key=lambda r: (-abs(r["phone_x10"] - r["computer_x10"]) * r["shows"], r["word"]))[:R["shown"]]
         out["seldom"] = sorted(out["seldom"], key=lambda r: (-r["missed"], r["word"]))[:R["shown"]]
+        for w, (l, n) in sorted(most.items(), key=lambda x: (-x[1][1], x[0])):
+            if len(out["unsaid"]) == R["shown"]: break
+            a, shows, _ = l[0]; x = s.db.execute("select title, heads, words from qy_list where owner=? and address=?", (owner, a)).fetchone()
+            if shows * 10_000 < n * R["part_bp"] or names_in(w, own) or not x or len(x[2]) >= Q.REG["search_box"]["text_max"]: continue          # a text that was cut says nothing about what is missing
+            gone = unsaid(w, " ".join(x))
+            if gone: out["unsaid"].append({"word": w, "path": path(a), "shows": shows, "missing": gone})
         for r in out["seldom"]: r["path"] = path(most[r["word"]][0][0][0]) if r["word"] in most else None
         return out
 

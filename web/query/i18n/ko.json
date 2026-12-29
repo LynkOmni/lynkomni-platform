@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "AI 답변 속 이름",
   "qy_ab_row": "답변 {b}개 중 {a}개",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "누구인지 알아볼 수 없도록 검색 5회부터 보여 줍니다.",
   "qy_undo": "실행 취소",
   "qy_up": "지난달 {a}보다 높음",
+  "qy_us": "페이지에 없는 단어",
+  "qy_us_row": "{a}. 보인 횟수: {b}. 페이지에 없음: {c}",
+  "qy_us_sub": "검색에서 이 단어로 페이지가 보이지만 페이지에는 그 말이 없습니다. 사실인 곳에 넣으세요.",
   "qy_v_assistant": "AI 도우미",
   "qy_v_computer": "컴퓨터",
   "qy_v_direct": "직접 방문",

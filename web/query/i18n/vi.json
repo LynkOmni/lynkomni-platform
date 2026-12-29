@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Tên trong câu trả lời của AI",
   "qy_ab_row": "Trong {a} trên {b} câu trả lời",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Chỉ hiện từ 5 lượt tìm trở lên, để không ai bị nhận ra.",
   "qy_undo": "Hoàn tác",
   "qy_up": "Tốt hơn {a} của tháng trước",
+  "qy_us": "Từ mà trang của bạn không nhắc đến",
+  "qy_us_row": "{a}. Số lần hiện: {b}. Không có trên trang: {c}",
+  "qy_us_sub": "Tìm kiếm hiện trang của bạn cho các từ này, nhưng trang không có chúng. Hãy thêm vào chỗ nào đúng sự thật.",
   "qy_v_assistant": "Trợ lý AI",
   "qy_v_computer": "Máy tính",
   "qy_v_direct": "Đến thẳng với bạn",

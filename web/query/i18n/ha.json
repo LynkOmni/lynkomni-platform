@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Sunaye a amsoshin AI",
   "qy_ab_row": "A cikin amsoshi {a} daga {b}",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Ana nunawa daga bincike 5, don kada a gane kowa.",
   "qy_undo": "Soke",
   "qy_up": "Ya fi {a} na watan da ya gabata",
+  "qy_us": "Kalmomin da shafukanka ba sa faɗa",
+  "qy_us_row": "{a}. Yawan nunawa: {b}. Ba ya cikin shafin: {c}",
+  "qy_us_sub": "Bincike yana nuna shafinka don waɗannan kalmomi, amma shafin bai faɗe su ba. Ƙara su inda suke gaskiya.",
   "qy_v_assistant": "Mataimakan AI",
   "qy_v_computer": "Kwamfuta",
   "qy_v_direct": "Sun zo kai tsaye wurinka",

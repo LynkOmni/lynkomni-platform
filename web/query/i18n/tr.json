@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Yapay zekâ yanıtlarındaki adlar",
   "qy_ab_row": "{b} yanıtın {a} tanesinde",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Kimse tanınmasın diye 5 aramadan başlayarak gösterilir.",
   "qy_undo": "Geri al",
   "qy_up": "Geçen ayki {a} sırasından daha iyi",
+  "qy_us": "Sayfalarınızda geçmeyen kelimeler",
+  "qy_us_row": "{a}. Gösterilme: {b}. Sayfada yok: {c}",
+  "qy_us_sub": "Arama bu kelimeler için sayfanızı gösteriyor, ama sayfada bunlar geçmiyor. Doğru oldukları yere ekleyin.",
   "qy_v_assistant": "Yapay zekâ asistanları",
   "qy_v_computer": "Bilgisayar",
   "qy_v_direct": "Doğrudan size gelenler",

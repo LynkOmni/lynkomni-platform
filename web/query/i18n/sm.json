@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Igoa i tali a le AI",
   "qy_ab_row": "I tali e {a} mai le {b}",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "E faʻaali mai le 5 suʻesuʻega, ina ia aua neʻi iloa se tagata.",
   "qy_undo": "Toe faʻafoʻi",
   "qy_up": "E sili atu i le {a} o le masina talu ai",
+  "qy_us": "Upu e lē o iai i au itulau",
+  "qy_us_row": "{a}. Taimi na faʻaalia ai: {b}. E lē o i le itulau: {c}",
+  "qy_us_sub": "E faʻaalia lau itulau i le suʻesuʻega mo nei upu, ae e lē o iai i le itulau. Faʻaopoopo i le mea e moni ai.",
   "qy_v_assistant": "Fesoasoani AI",
   "qy_v_computer": "Komepiuta",
   "qy_v_direct": "Na o mai saʻo ia te oe",

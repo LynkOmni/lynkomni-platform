@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Imena u odgovorima AI",
   "qy_ab_row": "U {a} od {b} odgovora",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Prikazuje se od 5 pretraga naviše, da niko ne može da se prepozna.",
   "qy_undo": "Poništi",
   "qy_up": "Bolje nego {a} prošlog meseca",
+  "qy_us": "Reči kojih nema na vašim stranicama",
+  "qy_us_row": "{a}. Prikazivanja: {b}. Nema na stranici: {c}",
+  "qy_us_sub": "Pretraga prikazuje vašu stranicu za ove reči, ali ih na njoj nema. Dodajte ih tamo gde su tačne.",
   "qy_v_assistant": "VI asistenti",
   "qy_v_computer": "Računar",
   "qy_v_direct": "Došli direktno kod vas",

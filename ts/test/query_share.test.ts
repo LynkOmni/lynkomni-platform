@@ -21,7 +21,7 @@ test("whoever opens the link reads, comments on one part, and finds no way into 
   w.reading = null; assert.ok(v.draw().includes(W["qy_gs_end"]!)); const sent: unknown[] = [], o = make({ remark: (p: number, x: string) => { sent.push([p, x]); return "wait"; } }); o.v.page = "reading"; o.v.act("remarkon:0"); o.v.f["rmtext"] = "ok"; o.v.act("remark"); assert.deepEqual(sent, [[0, "ok"]]); assert.equal(o.v.note?.text, W["qy_why_wait"]);
 });
 test("a link is made by who may, only online, shows once, and is ended", () => {
-  const { v, w } = make(), q = w.live; v.act("go:words"); v.act("pagetext"); assert.ok(v.f["mytext"]); v.f["txname"] = ""; v.act("passnew"); assert.equal(v.note?.ok, false); v.f["txname"] = "Rye"; v.act("passnew"); assert.ok(v.draw().includes(`${QUERY_REG.passing.address}sample-code`)); assert.equal(w.passed!.length, 2);
+  const { v, w } = make(), q = w.live; v.act("go:words"); v.act("pagetext"); assert.ok(v.f["mytext"]); v.f["txname"] = ""; v.act("passnew"); assert.equal(v.note?.ok, false); v.f["txname"] = "Rye"; v.act("passnew"); assert.ok(v.draw().includes(`https://shop.amas-bread.example/${QUERY_REG.passing.address.replace(/^[^/]+\//, "")}sample-code`)); assert.equal(w.passed!.length, 2);
   v.act("go:home"); v.act("go:words"); assert.ok(!v.draw().includes("sample-code")); const id = w.passed![1]!.id; v.act(`passend:${id}`); assert.equal(w.passed!.length, 1); assert.equal(q.changes.at(-1)!.kind, "pass_out");
   q.online = false; assert.deepEqual(q.passOn("Ama", w.site, { title: "a", text: "b", lang: "en" }), { ok: false, why: "offline" }); q.online = true; assert.equal(new LiveQuery("Ama", "max", () => 1, { pass: () => null }).passOn("Ama", "a.example", { title: "a", text: "b", lang: "en" }).ok, false);
 });

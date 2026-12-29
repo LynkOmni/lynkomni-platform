@@ -43,6 +43,9 @@ class Show(unittest.TestCase):
         self.assertIn("000 000", json.dumps(self.q.show.page(code, T + 3600))); y = self.q.show.page(code, T + 7 * 3600); self.assertIn("111 111", json.dumps(y)); self.assertEqual(y["day"], "2026-12-25")
         z = self.q.show.page(fr, T); self.assertEqual(z["title"], SITE); self.assertNotIn("No data", json.dumps(z)); self.assertIn("déc", z["when"])
 
+    def test_the_business_own_web_address(self):
+        self.assertNotIn("host", self.q.show.look("m")); self.q.own_host = lambda owner: "shop.amas.example" if owner == "m" else None; self.assertEqual(self.q.show.look("m")["host"], "shop.amas.example"); self.assertNotIn("host", self.q.show.look("n"))
+
     def test_it_ends(self):
         a, b = self.make(), self.make(); l = self.q.show.list("m", SITE, T); self.assertEqual([(x["name"], x["by"], x["ends"]) for x in l], [("Hill Hotel", "Ama", "2027-03-25")] * 2)
         self.assertEqual(self.go("show_out", {"id": l[0]["id"]}, "viewer"), "not_allowed"); self.assertEqual(self.go("show_out", {"id": l[0]["id"]}), "accepted"); self.assertIsNone(self.q.show.page(a, T)); self.assertEqual(self.go("show_out", {"id": l[0]["id"]}), "not_found")

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Amagama ezimpendulweni ze-AI",
   "qy_ab_row": "Ezimpendulweni ezingu-{a} kwezingu-{b}",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Kuboniswa kusukela osesheni olungu-5, ukuze kungabonakali muntu.",
   "qy_undo": "Hlehlisa",
   "qy_up": "Kungcono kuno-{a} wenyanga edlule",
+  "qy_us": "Amagama amakhasi akho angawasho",
+  "qy_us_row": "{a}. Izikhathi eliboniswe ngazo: {b}. Akukho ekhasini: {c}",
+  "qy_us_sub": "Ukusesha kubonisa ikhasi lakho ngala magama, kodwa ikhasi aliwasho. Wangeze lapho eyiqiniso.",
   "qy_v_assistant": "Abasizi be-AI",
   "qy_v_computer": "Ikhompyutha",
   "qy_v_direct": "Beze ngqo kuwe",

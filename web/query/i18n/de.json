@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Namen in KI-Antworten",
   "qy_ab_row": "In {a} von {b} Antworten",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Ab 5 Suchen gezeigt, damit niemand erkennbar ist.",
   "qy_undo": "Rückgängig",
   "qy_up": "Besser als {a} im letzten Monat",
+  "qy_us": "Wörter, die auf Ihren Seiten fehlen",
+  "qy_us_row": "{a}. Gezeigt: {b}. Nicht auf der Seite: {c}",
+  "qy_us_sub": "Die Suche zeigt Ihre Seite für diese Wörter, aber die Seite nennt sie nicht. Bitte dort ergänzen, wo sie stimmen.",
   "qy_v_assistant": "KI-Assistenten",
   "qy_v_computer": "Computer",
   "qy_v_direct": "Kamen direkt zu Ihnen",

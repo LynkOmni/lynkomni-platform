@@ -226,7 +226,8 @@ class QueryCloud:
     """Websites, whose turn it is, and what waits. visit: how a page is fetched (tests hand in their own)."""
 
     def __init__(s, platform, visit=fetch):
-        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}; s.peek = look if visit is fetch else visit; s.wire = door if visit is fetch else None
+        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}; s.own_host = None          # own_host(owner): the business's own web address, once its pages answer there (M sets it with the route)
+        s.peek = look if visit is fetch else visit; s.wire = door if visit is fetch else None
         s.db.executescript("""
         create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
         create table if not exists qy_once(owner text, site text, kind text, about text, at integer, primary key(owner, site, kind, about));

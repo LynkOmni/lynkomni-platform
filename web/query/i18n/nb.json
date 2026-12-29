@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Navn i AI-svar",
   "qy_ab_row": "I {a} av {b} svar",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Vises fra 5 søk og oppover, så ingen kan kjennes igjen.",
   "qy_undo": "Angre",
   "qy_up": "Bedre enn {a} forrige måned",
+  "qy_us": "Ord sidene dine ikke sier",
+  "qy_us_row": "{a}. Ganger vist: {b}. Ikke på siden: {c}",
+  "qy_us_sub": "Søket viser siden din for disse ordene, men siden sier dem ikke. Legg dem til der de er sanne.",
   "qy_v_assistant": "KI-assistenter",
   "qy_v_computer": "Datamaskin",
   "qy_v_direct": "Kom rett til deg",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Àwọn orúkọ nínú ìdáhùn AI",
   "qy_ab_row": "Nínú ìdáhùn {a} lára {b}",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "A ń fi hàn láti ìwádìí 5 lọ sókè, kí a má bàa dá ẹnikẹ́ni mọ̀.",
   "qy_undo": "Ẹ dá a padà",
   "qy_up": "Ó dára ju {a} ti oṣù tó kọjá",
+  "qy_us": "Àwọn ọ̀rọ̀ tí ojú ìwé rẹ kò sọ",
+  "qy_us_row": "{a}. Iye ìgbà tí a fi hàn: {b}. Kò sí lórí ojú ìwé: {c}",
+  "qy_us_sub": "Ìṣàwárí ń fi ojú ìwé rẹ hàn fún àwọn ọ̀rọ̀ yìí, ṣùgbọ́n ojú ìwé náà kò sọ wọ́n. Fi wọ́n sí ibi tí wọ́n ti jẹ́ òtítọ́.",
   "qy_v_assistant": "Olùrànlọ́wọ́ AI",
   "qy_v_computer": "Kọ̀ǹpútà",
   "qy_v_direct": "Wọ́n wá tààrà sọ́dọ̀ yín",

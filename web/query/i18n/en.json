@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "e5dd0930646e64044cec33ee86984ebf67ff121f6ef3a2dc30835c0d1293c25a",
+ "source_sha256": "8e3c855caea4bf0d255fac1878cbaa96b1544e9a5258f90aa3d639ad4ddc6056",
  "texts": {
   "qy_ab": "Names in AI answers",
   "qy_ab_row": "In {a} of {b} answers",
@@ -1191,6 +1191,9 @@
   "qy_typed_sub": "Shown from 5 searches up, so no single person can be seen.",
   "qy_undo": "Undo",
   "qy_up": "Better than {a} last month",
+  "qy_us": "Words your pages do not say",
+  "qy_us_row": "{a}. Times shown: {b}. Not on the page: {c}",
+  "qy_us_sub": "Search shows your page for these words, but the page does not say them. Add them where they are true.",
   "qy_v_assistant": "AI assistants",
   "qy_v_computer": "Computer",
   "qy_v_direct": "Came straight to you",
