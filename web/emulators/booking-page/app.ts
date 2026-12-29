@@ -38,6 +38,8 @@ import { PageWait } from "../../../ts/src/placeholder.js";
 import type { BookWay } from "../../../ts/src/bookway.js";
 import type { PracticeCloud, pqOpen } from "../../../ts/src/bookpractice.js";
 import type { opOpen, OpOpen } from "../../../ts/src/offerpractice.js";
+import { stTaxes } from "../../../ts/src/staytax.js";
+import type { HtTax } from "../../../ts/src/hotellive.js";
 import type { ypOpen, YpOpen } from "../../../ts/src/staypractice.js";
 import type { offerSamples as ozOpen } from "../../../ts/src/offersample.js";
 import type { PracticeCars, cqOpen } from "../../../ts/src/carpractice.js";
@@ -364,6 +366,8 @@ function town(): void {
   add("meeting", "space", "Work Loft Meeting Room", "space", 15, { needs: [units("space", [8, 12], [420, 1320])], minutes: 60, step: 60, per: "hour", rule: "flexible" }, { metres: 1300, stars: { n: 36, tenths: 45 }, ...needs("pay_there", "power", "wifi", "step_free") });
   for (const l of F.listings) { const p = AT[l.handle]; if (p) { l.at = [p[0], p[1]]; if (p[2]) l.door = p[2]; } }
   { const g = PLUS.gift({ amount: unit(100), currency: cur(), days: 365, code: GIFT }).id!; PLUS.giftPaid(g, unit(100), "prov-gift"); const p = PLUS.sellPass({ name: "Ten yoga mornings", services: [KEYS["yoga"]!], uses: 10, days: 90, price: 0, currency: cur(), customer: WHO, by: BY }); if (!p.ok) throw new Error(p.why); WORK = new WorkTrips((w) => (w === WHO ? "staff" : w === "boss" ? "manager" : ""), (id) => void F.book.cancel(id, "customer", WHO)); WORK.setRules({ free_to: unit(40), most: unit(200), currency: cur() }, "boss"); PLUS.setKind({ name: "Ten yoga mornings", services: [KEYS["yoga"]!], uses: 10, days: 90, price: unit(50), currency: cur() }, BY); }
+  // the list shows the same whole price as the house's own page: the town tax and the dearer nights of a weekend
+  { const homes = new Set(["lakeview", "hilltop", "central", "garden", "hillside", "river"].map((k) => KEYS[k]!)); for (const id of homes) E.service(id)!.seasons = [{ from: "2020-01-01", to: "2099-12-31", days: [5, 6], minutes: null, bp: 11_500 }]; E.taxesOn.push((s, a, _t, net) => (homes.has(s.id) ? stTaxes(townTax(), a, net) : [])); }
   F.book.service(KEYS["lakeview"]!)!.long_hold_s = 86400;                              // this hotel keeps a room for a day while friends pay
   for (const [k, i, n] of [["coach", 0, 5], ["cinema", 1, 9], ["rail", 0, 3]] as const) { const x = E.sessions.filter((y) => y.service === KEYS[k] && y.from >= bkAt(bkDay(day, 1), 0, zone))[i]; if (x?.seats) E.book(E.hold(x.service, { session: x.id, seats: x.seats.slice(2, 2 + n), guests: n }, { customer: "other", source: "front_desk" }).id ?? ""); }
 }
@@ -376,7 +380,7 @@ const forWork: BcWork = { companies: () => [{ id: "co", name: "Lakeside Trading"
 let LIVE = document.documentElement.hasAttribute("data-live"), LV: PracticeCloud | null = null, LV_OF: LiveBooking | null = null;
 const live = (): PracticeCloud | null => {
   if (!LIVE || !lateReady()) return null; if (LV && LV_OF === F.book) return LV; const E = LV_OF = F.book;
-  LV = late<typeof pqOpen>("pqOpen")(E, { me: WHO, by: BY, hello: () => t("bc_m_hello"), now, online: () => S.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), plus: PLUS, listings: F.listings, rooms: (b) => sampleRooms(b.id), keep: (s) => (s === KEYS["lakeview"] ? unit(50) : 0), heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server"),
+  LV = late<typeof pqOpen>("pqOpen")(E, { me: WHO, by: BY, hello: () => t("bc_m_hello"), now, online: () => S.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), plus: PLUS, taxes: townTax(), listings: F.listings, rooms: (b) => sampleRooms(b.id), keep: (s) => (s === KEYS["lakeview"] ? unit(50) : 0), heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server"),
     page: { me: WHO, after: () => { if (!typing()) draw(); }, refused: (why) => { B.told = { level: "warning", text: t(why === "offline" ? "bc_offline" : "bo_nothing_free") }; draw(); }, code: (id, code) => void TICKET_CODES.set(id, code) } });
   void LV.C.seek("", LV.F.listings); return LV;
 };
@@ -389,6 +393,7 @@ const liveView = (): BcWorld | null => { const V = live(); if (!V) return null; 
 /** The rooms and houses of the full page have a practice cloud of their own: their messages, door, deposit and stars are asked there. */
 const stayView = (): BcWorld | null => { const V = LIVE ? STAYS_LIVE?.V : null; return V ? { ...liveView()!, F: V.F, cloud: { C: V.C, did: (r) => { if (r.do === "came") wrote(r); draw(); }, setAside: (_b, _n, code) => { window.setTimeout(() => void V.kept(code), 1500); } } } : null; };
 const ofStay = (booking: string): boolean => LIVE && !!STAYS_LIVE?.V.C.knows(booking);
+const townTax = (): HtTax[] => [{ id: "tx1", name: "City tax", how: "guest_night", amount: Math.round(1.5 * unit(1)), from: "2020-01-01", to: null, free_under: 12, most_nights: 7, counts: "night" }];
 const view = (step = ""): BcWorld => ([...step.slice(step.indexOf(":") + 1).split("~"), ...Object.values(B.place).filter((x): x is string => typeof x === "string")].some(ofStay) ? stayView() : null) ?? liveView() ?? sampleView();
 /** The booking of a place to sleep that has a ticket of its own (ts/src/stayshopview.ts). */
 const stayOf = (booking: string): { id: string; second: boolean } | null => { for (const s of ["hotel", "event", "tour", "appointment", "space", "ride"]) { const p = MV?.has(s) ? MV.part(s) : null, o = p && "orderOf" in p ? (p as unknown as { orderOf(b: string): { id: string; second: boolean } | null }).orderOf(booking) : null; if (o) return o; } return null; };
