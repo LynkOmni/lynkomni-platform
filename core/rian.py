@@ -535,9 +535,9 @@ def _one_number(text, decimal):
 
 def _percent_here(t, a, b):
     """Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it."""
-    if t[b:].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
+    if t[b:].lstrip(" \u00a0\u202f\u200e\u200f\u061c").startswith(tuple(D["percent_words"])):
         return True
-    before = t[:a].rstrip(" \u00a0\u202f")
+    before = t[:a].rstrip(" \u00a0\u202f\u200e\u200f\u061c")
     word = next((w for w in D["percent_first"] if before.endswith(w)), "")
     return bool(word) and not re.search(r"[0-9][ \u00a0\u202f]*$", before[:len(before) - len(word)])   # in "10% 20 bags" the sign belongs to the 10
 
@@ -597,7 +597,10 @@ def months_between(text):
     return out
 
 
-_CLOCK = r"([0-9]{1,2})(?:([:h])([0-9]{2}))?\s?(am|pm|a\.m\.|p\.m\.|uhr|h)?(?![\w%])"
+_HALVES = {w: k for k, ws in D["day_halves"].items() for w in ws}
+_HALF = "|".join(re.escape(w) for w in sorted(_HALVES, key=lambda w: (-len(w), w)))        # before or after noon, in every language, before the time (오후 7:00) or after it (7:00 μ.μ.)
+_BIDI = "\u200e\u200f\u061c"
+_CLOCK = rf"(?:({_HALF})\s?)?([0-9]{{1,2}})(?:([:h])([0-9]{{2}}))?[\s{_BIDI}]?({_HALF}|uhr|h)?(?![\w%])"
 _SPAN = re.compile(r"(?<![0-9:.,\w])" + _CLOCK + r"([^0-9.;!?,\n]{1,12}?)(?<![\w])" + _CLOCK)
 
 
@@ -708,19 +711,19 @@ def clock_spans(text):
     how many hours lie between them, over midnight when the second is earlier. Only times that show they are times; one bare number beside a price is none."""
     out, t = [], digits(text)
     low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
-    def minute(h, sign, m, mark):
-        h, m, half = int(h), int(m or 0), (mark or "").replace(".", "")
+    def minute(half, h, sign, m, mark):
+        h, m, half = int(h), int(m or 0), _HALVES.get(half or mark, "")
         if h > 24 or m > 59 or h == 24 and m or half in ("am", "pm") and not 1 <= h <= 12:
             return None
         return ((h % 12 + 12 * (half == "pm")) if half in ("am", "pm") else h) * 60 + m
     for g in _SPAN.finditer(low):
-        a, b, mark = g.groups()[:4], g.groups()[5:9], (g.group(4), g.group(9))
-        if not ((a[1] or a[3]) and (b[1] or b[3]) or mark[1] == "uhr"):
+        a, b = g.groups()[:5], g.groups()[6:11]
+        if not ((a[0] or a[2] or a[4]) and (b[0] or b[2] or b[4]) or b[4] == "uhr"):
             continue
         one, two = minute(*a), minute(*b)
         if one is None or two is None or (one - two) % 1440 == 0:
             continue
-        out.append((text[g.start():g.end()], text[g.start():g.start(5)].strip(), text[g.end(5):g.end()].strip(), Fraction((two - one) % 1440, 60)))
+        out.append((text[g.start():g.end()], text[g.start():g.start(6)].strip(), text[g.end(6):g.end()].strip(), Fraction((two - one) % 1440, 60)))
     return out
 
 

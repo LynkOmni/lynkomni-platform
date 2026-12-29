@@ -18,8 +18,17 @@ function words(shapes, langs) {
 }
 const full = words([{ month: "long" }, { month: "long", day: "numeric" }], langs).map((l, i) => [...new Set([...l, ...(old[i] ?? [])])].sort()), known = new Set(full.flat());
 const short = words([{ dateStyle: "medium" }, { month: "short" }, { month: "short", day: "numeric", year: "numeric" }, { month: "long" }, { month: "long", day: "numeric" }], [...langs, ...places]).map((l) => l.filter((w) => !known.has(w) && !/^[0-9]/.test(w)));
+const halves = new Map();   // the words for before and after noon ("오후", "μ.μ."); a word used on both sides of noon is left out
+for (const lang of langs) {
+  if (!Intl.DateTimeFormat.supportedLocalesOf([lang]).length) continue;
+  for (let h = 0; h < 24; h++) {
+    const w = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC", numberingSystem: "latn" }).formatToParts(new Date(Date.UTC(2026, 0, 3, h))).find((p) => p.type === "dayPeriod")?.value.toLowerCase().normalize("NFC").trim();
+    if (w && !/[0-9]/.test(w)) halves.set(w, (halves.get(w) ?? new Set()).add(h < 12 ? "am" : "pm"));
+  }
+}
+const day_halves = Object.fromEntries(["am", "pm"].map((k) => [k, [...halves].filter(([, s]) => s.size === 1 && s.has(k)).map(([w]) => w).sort()])); console.log("both sides of noon", [...halves].filter(([, s]) => s.size > 1).map(([w]) => w).join(" | "));
 let text = readFileSync(file, "utf8");
-for (const [k, months] of [["month_words", full], ["month_short", short]]) {
-  const line = `  "${k}": ${JSON.stringify(months)},\n`, row = new RegExp(`  "${k}": .*\\n`); text = row.test(text) ? text.replace(row, () => line) : text.replace(/  "hour_words": /, (x) => line + x); console.log(k, months.map((x) => x.length).join(" "), Buffer.byteLength(line));
+for (const [k, months] of [["month_words", full], ["month_short", short], ["day_halves", day_halves]]) {
+  const line = `  "${k}": ${JSON.stringify(months)},\n`, row = new RegExp(`  "${k}": .*\\n`); text = row.test(text) ? text.replace(row, () => line) : text.replace(/  "hour_words": /, (x) => line + x); console.log(k, Object.values(months).map((x) => x.length).join(" "), Buffer.byteLength(line));
 }
 writeFileSync(file, text);

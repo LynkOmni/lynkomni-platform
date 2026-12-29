@@ -233,8 +233,8 @@ function riBarePercent(job: RiJob, s: string): boolean {
 }
 /** Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it. */
 function riPercentHere(t: string, a: number, b: number): boolean {
-  const after = t.slice(b).replace(/^[ \u00a0\u202f]+/, ""); if (RIR.percent_words.some((w) => after.startsWith(w))) return true;
-  const before = t.slice(0, a).replace(/[ \u00a0\u202f]+$/, ""), word = RIR.percent_first.find((w) => before.endsWith(w));
+  const after = t.slice(b).replace(/^[ \u00a0\u202f\u200e\u200f\u061c]+/, ""); if (RIR.percent_words.some((w) => after.startsWith(w))) return true;
+  const before = t.slice(0, a).replace(/[ \u00a0\u202f\u200e\u200f\u061c]+$/, ""), word = RIR.percent_first.find((w) => before.endsWith(w));
   return !!word && !/[0-9][ \u00a0\u202f]*$/.test(before.slice(0, before.length - word.length));   // in "10% 20 bags" the sign belongs to the 10
 }
 /** The percents standing in a text, each once and in their order. */
@@ -336,14 +336,15 @@ export function riDayGaps(question: string, passages: readonly string[]): [RiDay
   return counted[0]!.filter((r) => counted.every((x) => x.some((y) => String(y) === String(r)))).slice(0, RIR.days_max);
 }
 const riJobGaps = (job: RiJob, a: RiAsk): [RiDayName, RiDayName, number][] => riDayGaps(job.question, riNear(job, a).map((p) => p.text));
-const RI_CLOCK_TIME = "([0-9]{1,2})(?:([:h])([0-9]{2}))?\\s?(am|pm|a\\.m\\.|p\\.m\\.|uhr|h)?(?![\\p{L}\\p{N}_%])", RI_SPAN = new RegExp(`(?<![0-9:.,\\p{L}\\p{N}_])(${RI_CLOCK_TIME})([^0-9.;!?,\\n]{1,12}?)(?<![\\p{L}\\p{N}_])(${RI_CLOCK_TIME})`, "gu");
+const RI_HALVES = new Map<string, string>(Object.entries(RIR.day_halves).flatMap(([k, ws]) => (ws as readonly string[]).map((w): [string, string] => [w, k]))), RI_HALF = [...RI_HALVES.keys()].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map((w) => w.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|");   // before or after noon, in every language, before the time or after it
+const RI_CLOCK_TIME = `(?:(${RI_HALF})\\s?)?([0-9]{1,2})(?:([:h])([0-9]{2}))?[\\s\u200e\u200f\u061c]?(${RI_HALF}|uhr|h)?(?![\\p{L}\\p{N}_%])`, RI_SPAN = new RegExp(`(?<![0-9:.,\\p{L}\\p{N}_])(${RI_CLOCK_TIME})([^0-9.;!?,\\n]{1,12}?)(?<![\\p{L}\\p{N}_])(${RI_CLOCK_TIME})`, "gu");
 /** Two clock times named one after the other: as they stand there, the first, the second and the hours between them, over midnight when the second is earlier. Only times that show they are times. */
 export function riClockSpans(text: string): [string, string, string, RiFrac][] {
   const out: [string, string, string, RiFrac][] = [], low = Array.from(riDigits(text)).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join("");
-  const minute = (hour: string, min: string | undefined, mark: string | undefined): number | null => { const h = Number(hour), m = Number(min ?? 0), half = (mark ?? "").replace(/\./g, ""), twelve = half === "am" || half === "pm"; return h > 24 || m > 59 || h === 24 && m || twelve && !(h >= 1 && h <= 12) ? null : (twelve ? h % 12 + (half === "pm" ? 12 : 0) : h) * 60 + m; };
+  const minute = (first: string | undefined, hour: string, min: string | undefined, mark: string | undefined): number | null => { const h = Number(hour), m = Number(min ?? 0), half = RI_HALVES.get(first ?? mark ?? ""), twelve = half !== undefined; return h > 24 || m > 59 || h === 24 && m || twelve && !(h >= 1 && h <= 12) ? null : (twelve ? h % 12 + (half === "pm" ? 12 : 0) : h) * 60 + m; };
   for (const g of low.matchAll(RI_SPAN)) {
-    if (!((g[3] || g[5]) && (g[9] || g[11]) || g[11] === "uhr")) continue; const one = minute(g[2]!, g[4], g[5]), two = minute(g[8]!, g[10], g[11]); if (one === null || two === null || (one - two) % 1440 === 0) continue;
-    const at = g.index, first = at + g[1]!.length, second = first + g[6]!.length, end = at + g[0].length;
+    if (!((g[2] || g[4] || g[6]) && (g[9] || g[11] || g[13]) || g[13] === "uhr")) continue; const one = minute(g[2], g[3]!, g[5], g[6]), two = minute(g[9], g[10]!, g[12], g[13]); if (one === null || two === null || (one - two) % 1440 === 0) continue;
+    const at = g.index, first = at + g[1]!.length, second = first + g[7]!.length, end = at + g[0].length;
     out.push([text.slice(at, end), text.slice(at, first).trim(), text.slice(second, end).trim(), riFrac(BigInt(((two - one) % 1440 + 1440) % 1440), 60n)]);
   }
   return out;
