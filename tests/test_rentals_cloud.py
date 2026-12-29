@@ -106,7 +106,7 @@ class Renting(Base):
         self.assertEqual(self.mine()[0]["car"]["plate"], "RAC 2"); self.assertEqual(self.do("cu1", "accident", order=o, step="help")["why"], "order")
 
     def test_nobody_came(self):
-        o = self.booked(start=2 * H); self.assertEqual(self.raw("max", "no_show", [self.id(o)])["why"], "state"); self.t = T0 + 3 * H; self.act("max", "no_show", [self.id(o)]); self.assertEqual([(t, p.get("fee")) for t, p in self.log()][-1], ("BookingNoShow", 27000)); self.assertEqual(self.mine()[0]["owed_back"], 63000)
+        o = self.booked(start=2 * H); self.assertEqual(self.raw("max", "no_show", [self.id(o)])["why"], "state"); self.t = T0 + 3 * H; self.act("max", "no_show", [self.id(o)]); self.assertEqual([(t, p.get("fee")) for t, p in self.log()][-1], ("BookingNoShow", 27000)); self.assertEqual(self.mine()[0]["owed_back"], 56700)
 
 
     def test_lynkassist_finds_a_car_and_cancels_only_the_persons_own(self):
@@ -137,6 +137,46 @@ class Desks(Base):
         o = self.booked(); before = json.dumps(self.ok("max", "desk"), sort_keys=True); self.s.live.clear(); self.assertEqual(json.dumps(self.ok("max", "desk"), sort_keys=True), before); self.assertEqual(self.mine()[0]["id"], o)
     def test_the_clock_lets_go_what_nobody_paid(self):
         h = self.hold(); self.assertEqual(self.s.tick(self.t + 901), [{"business": self.m, "released": [h["order"]]}])
+
+
+SHOP = {"there": True, "quick": True, "low_deposit": 10000, "protect": {"glass": 5000, "full": 14000}, "extras": [{"kind": k, "name": n, "price": p, "per": w, "cap": c, "most": 3} for k, n, p, w, c in (("child_seat", "Child seat", 3000, "day", 10000), ("more_driver", "Another driver", 5000, "day", 20000), ("deliver", "Brought to you", 15000, "stay", 15000))],
+        "codes": {"WELCOME": 1000}, "models": {"car|1": {"size": "small", "seats": 4, "doors": 5, "bags": 1, "gear": "manual", "fuel": "petrol", "air": True, "range_km": None}}, "where": {"b0": {"town": "Central", "place": "town"}}}
+MORE = {"adds": [{"kind": "child_seat", "n": 2}], "protect": "full", "code": "welcome"}
+
+
+class FullPage(Base):
+    """The full page of a rental business: 90,000 for 3 days, two child seats 2 x 9,000, the full cover 3 x 14,000 and 10 % of the 90,000 off: 141,000."""
+    def setUp(self): super().setUp(); self.act("max", "set_shop", [SHOP])
+    def pay(self, code, member=None):
+        self.k += 1; C = self.p.checkout; C.provider_answer(C.ask(code, now=self.t + 5, **({"member": member} if member else {})), True, reference=f"S-{self.k}", now=self.t + 6)
+    def other(self, o, x, **k): return self.do("cu1", "change", order=o, ask=x, **k)
+
+    def test_everything_in_one_price_and_a_change_only_at_the_price_seen(self):
+        self.assertEqual(self.ok("cu9", "look")["shop"]["codes"], {}, "a code is never shown"); self.assertEqual(self.do("cu1", "price", ask={"cls": 1, "out": "b0", "back": "b0", "from": T0 + D, "to": T0 + 2 * D, "code": "NOPE"}, drivers=[{"age": 30}])["why"], "code")
+        h = self.hold(**MORE); self.assertEqual(h["total"], 141000); self.pay(self.ok("cu1", "pay", order=h["order"])["pay"]); o = h["order"]; x = self.mine()[0]; self.assertEqual((x["state"], x["quote"]["rate"]["deposit"], x["quote"]["rate"]["excess"]), ("confirmed", 10000, 0))
+        bring = {"adds": [*MORE["adds"], {"kind": "deliver", "n": 1}]}; r = self.other(o, bring); self.assertEqual((r["was"], r["now"], r["ask"]), (141000, 156000, 15000)); self.assertEqual(self.other(o, bring, now=150000)["why"], "changed")
+        p = self.other(o, bring, now=156000)["pay"]; self.assertEqual(self.mine()[0]["quote"]["total"], 141000, "nothing before the money"); self.pay(p); self.assertEqual(self.mine()[0]["quote"]["total"], 156000); self.assertEqual(self.other(o, {"adds": MORE["adds"]})["why"], "too_late", "what was bought is not made smaller here")
+        four = {"to": T0 + 6 * D}; r = self.other(o, four); self.assertEqual((r["now"], r["ask"]), (199000, 43000), "120,000 less 12,000, seats at their most 2 x 10,000, cover 56,000, brought 15,000"); p = self.other(o, four, now=199000)["pay"]
+        for w, c in (("cu2", 1), ("cu3", 2)): self.booked(w, cls=c, start=5 * D + H, days=1)
+        self.pay(p); x = self.mine()[0]; self.assertEqual((x["quote"]["total"], x["owed_back"]), (156000, 43000), "the day went meanwhile: the money goes back"); self.assertTrue(self.s.refunded(o, 43000, "back_0001", self.t)["ok"])
+        self.assertEqual({k: v for k, v in self.ok("cu1", "cost", order=o).items() if k != "ok"}, {"fee": 0, "back": 156000}); self.t = T0 + D + 4 * H + 60
+        self.assertEqual({k: v for k, v in self.ok("cu1", "cost", order=o).items() if k != "ok"}, {"fee": 99300, "back": 56700}, "30 % of 81,000 (90,000 less the code), and the 75,000 of what was added"); self.assertEqual(self.other(o, four)["why"], "too_late"); self.assertEqual(self.do("cu1", "cancel", order=o, back=156000)["why"], "changed"); self.ok("cu1", "cancel", order=o, back=56700); self.assertEqual(self.mine()[0]["owed_back"], 56700)
+
+    def test_a_change_put_aside_costs_nothing_and_a_cheaper_one_gives_money_back(self):
+        o = self.booked(**MORE); r = self.other(o, {"to": T0 + 6 * D}); self.other(o, {"to": T0 + 6 * D}, now=r["now"]); self.ok("cu1", "drop", order=o); self.assertNotIn("want", self.e().rental(self.id(o)))
+        r = self.other(o, {"to": T0 + 4 * D}); self.assertEqual((r["now"], r["ask"]), (94000, 0), "60,000 less 6,000, seats 12,000, cover 28,000"); self.assertTrue(self.other(o, {"to": T0 + 4 * D}, now=94000)["done"]); self.assertEqual(self.mine()[0]["owed_back"], 47000)
+
+    def test_paid_at_the_desk_shared_and_checked_in_from_home(self):
+        o = self.hold()["order"]; self.ok("cu1", "book", order=o); self.assertEqual((self.mine()[0]["state"], self.books()), ("confirmed", {})); r = self.other(o, {"protect": "glass"}); self.assertEqual((r["now"], r["ask"]), (105000, 0), "nothing was paid yet, so nothing is asked now")
+        self.assertEqual(self.do("cu1", "ready", order=o)["why"], "not_read"); self.assertEqual(self.ok("cu1", "ready", order=o, stated=True)["ready"], "key_box"); self.assertEqual(self.mine()[0]["ready"], "key_box")
+        self.act("max", "set_shop", [{**SHOP, "there": False}]); h = self.hold("cu2", cls=2); self.assertEqual(self.do("cu2", "book", order=h["order"])["why"], "pay_first"); p = self.ok("cu2", "share", order=h["order"], n=3)
+        for n in "123": self.assertEqual([x["paid"] for x in self.mine("cu2")[0]["parts"]].count(True), int(n) - 1); self.pay(p["pay"], n)
+        self.assertEqual(self.mine("cu2")[0]["state"], "confirmed"); self.k += 1
+        two = [{"age": 30, "licence": {"kinds": ["B"], "ends": "2030-01-01", "abroad": False}}] * 2; ask = {"cls": 1, "out": "b0", "back": "b0", "from": T0 + 20 * D, "to": T0 + 21 * D}; self.assertEqual(self.do("cu3", "hold", ask=ask, drivers=two, key="t")["why"], "adds"); self.assertEqual(self.ok("cu3", "hold", ask={**ask, "adds": [{"kind": "more_driver", "n": 1}]}, drivers=two, key="t")["total"], 35000)
+
+    def test_a_question_first_and_what_was_saved(self):
+        self.ok("cu1", "ask_first", words="Can I pay the deposit with a debit card?", key="q1"); l = self.ok("cu1", "answers_first")["asks"]; self.assertEqual([(q["a"], q["mine"]) for q in l], [(None, True)]); self.assertEqual(self.ok("cu2", "answers_first")["asks"], [], "nobody else sees it before it is answered")
+        call = lambda op, **a: self.s.call("cu1", "", op, a, self.t); self.assertTrue(call("save", kind="car", id=f"{self.m}~1~b0")["ok"]); self.assertEqual([x["id"] for x in call("saved")["saved"]], [f"{self.m}~1~b0"]); call("save", kind="car", id=f"{self.m}~1~b0", on=False); self.assertEqual(call("saved")["saved"], [])
 
 
 class Vectors(unittest.TestCase):

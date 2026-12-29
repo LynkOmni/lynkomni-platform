@@ -164,7 +164,8 @@ class Rentals(LiveDesk):
     def _change(s, e, m, who, a):
         """Another day, class or place, more with it or a better cover: the price first (`now` is the one that was seen). A dearer one counts once the partner confirmed the money."""
         r, x = s._own(e, m, who, a), a["ask"]; ask = {**{k: str(x[k]) for k in ("out", "back") if k in x}, **{k: x[k] for k in ("cls", "from", "to") if k in x}, **s._with({**r["ask"], **{k: x[k] for k in ("adds", "protect") if k in x}})}
-        if any(isinstance(ask.get(k, 0), bool) or not isinstance(ask.get(k, 0), int) for k in ("cls", "from", "to")) or ask.get("to", 0) - ask.get("from", 0) > 400 * DAY or s.t + 730 * DAY < ask.get("from", 0): raise ValueError("times")
+        c, start, end = ({**r["ask"], **ask}[k] for k in ("cls", "from", "to"))
+        if any(isinstance(k, bool) or not isinstance(k, int) for k in (c, start, end)) or end - start > 400 * DAY or start > s.t + 730 * DAY: raise ValueError("times")
         had = {y["kind"]: y["n"] for y in r["ask"].get("adds") or []}; new = {y["kind"]: y["n"] for y in ask.get("adds") or []}; order = list(SHOP["protect"])
         if any(new.get(k, 0) < n for k, n in had.items()) or order.index(ask.get("protect") or "basic") < order.index(r["ask"].get("protect") or "basic"): return no("too_late")
         if s.t > r["ask"]["from"] - r["quote"]["rules"]["cancel_free_h"] * 3600 and set(x) - {"adds", "protect"}: return no("too_late")      # as long as cancelling is free
