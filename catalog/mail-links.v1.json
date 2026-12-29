@@ -65,7 +65,9 @@
   },
   "calendar": {
    "what": "Its days stand in the calendar beside the mail, and never move there by themselves",
-   "state": "due"
+   "state": "built",
+   "code": "mail/src/linked.ts",
+   "test": "mail/test/linked.test.ts"
   },
   "people": {
    "what": "Who joins, is away or leaves there gets a mailbox, an away answer and duty hours, or a handover",

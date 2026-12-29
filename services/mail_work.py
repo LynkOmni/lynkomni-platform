@@ -9,10 +9,11 @@ Nothing here issues an invoice, confirms a booking or moves money.
 
 The words of the email and the contact stay in the PII vault; the record keeps their references. A business without a key has no
 line, and nothing is answered."""
-import base64, hmac, json, threading, time
+import base64, datetime, hmac, json, threading, time
 from core import files as F
 from core.money import CURRENCIES
 from core.regions import business_currency
+from core.shared import SHARED
 from services.improvements import Table
 from services.mail_stops import KEY_LEAST, LATE_S, seal
 
@@ -21,6 +22,9 @@ FILE_NAME_MOST = 300
 DRAFTS = ("order", "invoice", "booking")                    # these wait for a person in their own service
 INVOICE_STATE = {"paid": "paid", "overdue": "late", "void": "cancelled", "voided": "cancelled", "credited": "cancelled", "written_off": "cancelled"}    # every other one still waits to be paid
 CASE_STATE = {"open": "open", "solved": "done", "closed": "done"}
+DAYS_LINK = {"lynkinv": "inv-mail-days", "lynkacc": "acc-mail-days", "lynkhr": "hr-mail-days", "lynkproject": "proj-mail-days", "lynkbooking": "booking-mail-days"}    # the business's own yes for each (catalog/connections.v1.json)
+DAYS_AT = {"lynkinv": "/invoicing", "lynkacc": "/accounting", "lynkhr": "/hr", "lynkproject": "/project", "lynkbooking": "/booking"}
+DAYS_MOST, DAYS_SPAN = 2000, 800
 HOST, PROJECT, BY = "app.lynkomni.com", "Email", "mail"
 
 
@@ -54,6 +58,8 @@ class MailWork:
             return {"kinds": s.kinds(business), "currency": business_currency(profile.get("currency"), profile.get("country"))}
         if q.get("ask") == "about":
             return {"records": s._about(business, q.get("addresses"))}
+        if q.get("ask") == "days":
+            return s._days(business, q.get("from"), q.get("to"))
         if q.get("ask") == "file":
             with s.lock:
                 return s._file(business, q)
@@ -191,6 +197,32 @@ class MailWork:
             if r["merchant"] == business and r.get("state") == "waiting" and r["customer"] in people:
                 add(r["kind"], r["number"], r["at"], "waiting", r["amount_minor"], r["currency"])
         return sorted(out, key=lambda x: -x["at"])[:50]
+
+    # ---- the days of the other services, for the calendar beside the mail -------------------------------------------------------------
+    def _days(s, business, first, last):
+        """What has a day in the services this business said yes to, read from the one shared calendar (services/shared.py): the kind, the
+        day and the number, and a task's own title. Never a name, never an amount, never what kind of leave it is. `on`: the kinds the
+        business shares, so the mail can say which there are even when nothing stands in these days."""
+        try:
+            a, z = (datetime.date.fromisoformat(x) for x in (first, last))
+        except (TypeError, ValueError):
+            raise ValueError("this question can't be read") from None
+        if not 0 <= (z - a).days <= DAYS_SPAN:
+            raise ValueError("this question can't be read")
+        service = {x["id"]: x["service"] for x in SHARED["calendar"]["sources"]}
+        may = {k for k, v in service.items() if v in DAYS_LINK and s.p.shared.link_on(business, DAYS_LINK[v])}
+        ms, out = lambda day: int(datetime.datetime.fromisoformat(day + "T00:00:00+00:00").timestamp()) * 1000, []
+        for x in s.p.shared.calendar(business, a.isoformat(), z.isoformat()):
+            if x["source"] in may:
+                out.append({"kind": x["source"], "number": s._printed(x), "title": s.p.projects.tasks[x["ref"]]["title"] if x["source"] == "task" else "", "day": ms(x["date"]), "until": ms(x.get("until") or x["date"]),
+                            "at": x["at"] * 1000 if x.get("at") else None, "end": x["end"] * 1000 if x.get("at") else None, "link": f"https://{HOST}{DAYS_AT[service[x['source']]]}"})
+        return {"on": sorted(may), "days": out[:DAYS_MOST]}
+
+    def _printed(s, x):
+        """The number a person knows a record by; a record without one has none."""
+        if x["source"] in ("invoice_due", "promise_to_pay"):
+            return str(s.p.invoicing.inv[x["ref"]]["number"])
+        return x["ref"] if x["source"] == "task" else ""
 
     # ---- the drafts that wait for a person ------------------------------------------------------------------------------------------
     def waiting(s, business, kind):

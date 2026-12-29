@@ -1,6 +1,7 @@
 """An email becomes work (services/mail_work.py with mail/src/works.ts): one record for one key, tickets and tasks at once, orders,
 invoices and bookings as drafts a person finishes; the line is sealed; no event carries the words, the name or the address."""
 import base64, json, os, unittest
+from unittest import mock
 from concurrent.futures import ThreadPoolExecutor
 
 from services.mail_stops import seal
@@ -53,6 +54,35 @@ class Work(unittest.TestCase):
             got = list(many.map(lambda _i: json.dumps(self.make("ticket")), range(24)))
         self.assertEqual(len(set(got)), 1); self.assertEqual(len(self.p.crm.cases.items()), 1)
         self.make("ticket", "c1/e2/ticket"); self.assertEqual(len(self.p.crm.cases.items()), 2)
+
+    def days(self, a="2027-01-01", z="2027-12-31", business="m1", key=KEY): return self.ask({"ask": "days", "company": "c1", "from": a, "to": z}, business, key)
+
+    def test_the_days_of_the_other_services_after_the_businesss_yes(self):
+        """1 February 2027 is day 20,850: 57 years of 365 days, 14 leap days and 31 days of January."""
+        self.assertEqual(57 * 365 + 14 + 31, 20_850)
+        p = self.p; p.invoicing.now = lambda: T                                                  # T is 15 January 2027, 12:00 UTC
+        i = p.invoicing.issue("m1", "cust", [{"qty_milli": 1000, "unit_minor": 9000}], due_days=17); p.invoicing.issue("m2", "cust", [{"qty_milli": 1000, "unit_minor": 9000}], due_days=17)
+        pid = p.projects.create("m1", "ama", "Shop"); t = p.projects.add_task("m1", pid, "ama", "Paint the door", due=20_851); done = p.projects.add_task("m1", pid, "ama", "Old", due=20_851); p.projects.tasks[done]["state"] = "done"
+        p.hr.leave.put("l1", {"merchant": "m1", "staff": "s1", "kind": "sick", "half_days": 4, "first": "2027-02-03", "last": "2027-02-04", "state": "approved"})
+        self.assertEqual(self.days(), {"on": [], "days": []}, "nothing before the business said yes")
+        for one in ("inv-mail-days", "proj-mail-days", "hr-mail-days"): p.shared.set_link("m1", one, True, "owner")
+        got = self.days(); self.assertEqual(got["on"], ["invoice_due", "leave", "promise_to_pay", "task"])
+        self.assertEqual([(x["kind"], x["number"], x["title"], x["day"] // DAY, x["until"] // DAY, x["at"]) for x in got["days"]],
+                         [("invoice_due", str(p.invoicing.inv[i["id"]]["number"]), "", 20_850, 20_850, None), ("task", t, "Paint the door", 20_851, 20_851, None), ("leave", "", "", 20_852, 20_853, None)])
+        self.assertNotIn("sick", json.dumps(got)); self.assertNotIn("s1", json.dumps(got["days"]))
+        self.assertEqual(self.days(z="2027-02-01")["days"], got["days"][:1])
+        p.shared.set_link("m1", "hr-mail-days", False, "owner"); self.assertNotIn("leave", [x["kind"] for x in self.days()["days"]])
+        self.w.connect("m2", "z" * 40); self.assertEqual(self.days(business="m2", key="z" * 40), {"on": [], "days": []})
+        for a, z in (("2027-02-02", "2027-02-01"), ("2027-01-01", "2030-01-01"), ("soon", "2027-01-01"), (None, None), (1, 2)):
+            with self.assertRaises(ValueError): self.days(a, z)
+
+    def test_bookings_join_when_their_section_is_built(self):
+        at = "2027-02-05T09:30:00Z"; ms = (20_854 * 86_400 + 9 * 3600 + 30 * 60) * 1000                  # 5 February 2027 is four days after day 20,850
+        self.p.c.store.append("m1", "server", "BookingConfirmed", {"booking_id": "b1", "kind": "table", "place_id": "p", "starts_at": at, "minutes": 90, "guests": 2, "source": "qr", "total": 0, "currency": "RWF"})
+        self.p.shared.set_link("m1", "booking-mail-days", True, "owner")
+        with mock.patch("services.shared._built", lambda n: True):
+            self.assertEqual([(x["kind"], x["number"], x["title"], x["day"] // DAY, x["at"], x["end"]) for x in self.days()["days"]], [("booking", "", "", 20_854, ms, ms + 90 * 60_000)])
+            self.p.c.store.append("m1", "server", "BookingCancelled", {"booking_id": "b1", "by": "customer", "fee": 0, "currency": "RWF"}); self.assertEqual(self.days()["days"], [])
 
     def test_what_is_not_whole_or_not_sealed_makes_nothing(self):
         for bad in ({"amount": 12.5}, {"amount": True}, {"currency": "EU"}, {"title": " "}, {"day": -1}, {"note": 7}, {"title": "x" * 201}):

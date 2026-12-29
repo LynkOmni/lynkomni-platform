@@ -6,7 +6,8 @@
   "storefront",
   "ads",
   "track",
-  "messages"
+  "messages",
+  "mail"
  ],
  "links": [
   {
@@ -2080,6 +2081,69 @@
    "planned_events": [],
    "consent": "person",
    "build_section": "7B"
+  },
+  {
+   "id": "inv-mail-days",
+   "from": "lynkinv",
+   "to": "mail",
+   "what": "Due invoices and promises to pay stand in the calendar beside the mail, for the people the business chooses",
+   "events": [
+    "InvoiceIssued",
+    "PromiseToPayRecorded"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
+  },
+  {
+   "id": "acc-mail-days",
+   "from": "lynkacc",
+   "to": "mail",
+   "what": "Bills to pay and the books' lock date stand in the calendar beside the mail, for the people the business chooses",
+   "events": [
+    "BillRecorded"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
+  },
+  {
+   "id": "hr-mail-days",
+   "from": "lynkhr",
+   "to": "mail",
+   "what": "Who is away on which days stands in the calendar beside the mail, never what kind of leave it is",
+   "events": [
+    "LeaveAnswered"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "4B"
+  },
+  {
+   "id": "proj-mail-days",
+   "from": "lynkproject",
+   "to": "mail",
+   "what": "Tasks with a day stand in the calendar beside the mail",
+   "events": [
+    "TaskCreated"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "4B"
+  },
+  {
+   "id": "booking-mail-days",
+   "from": "lynkbooking",
+   "to": "mail",
+   "what": "Bookings stand in the calendar beside the mail, with their time and number, never a guest's name",
+   "events": [
+    "BookingConfirmed",
+    "BookingRescheduled",
+    "BookingCancelled"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 8
   }
  ],
  "journeys": [

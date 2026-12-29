@@ -163,11 +163,11 @@ export function auditHtml(st: SharedState, o: SharedLook): string {
 /** Consents: what is shared with others, the links that need the business's consent and how many contacts agreed per channel. */
 export function consentsHtml(st: SharedState, o: SharedLook, links: readonly ConsentLink[]): string {
   const canSwitch = sharedMay("base", st.role, "crm", "admin");
-  const shared = st.shared.filter((x) => !x.withdrawn);
+  const shared = st.shared.filter((x) => !x.withdrawn), end = (f: string): string => f === "mail" ? o.t("sv_ch_email") : o.name(f);          // the business's mail has a plain word, no family
   return `<section class="sv" data-item="shared_with_others"><h2>${o.esc(o.t("sv_cs_shared"))}</h2>${intro(o, "sv_cs_shared_help")}
     ${shared.length ? `<ul class="rows sv-rows">${shared.map((x) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(x.word))}</span><span class="sv-sub">${o.esc(o.t("sv_until", { date: o.date(x.until) }))}</span></span><button class="${o.btn.secondary}" data-act="shv:withdraw:${o.esc(x.id)}">${o.esc(o.t("sv_withdraw"))}</button></li>`).join("")}</ul>` : `<p class="sv-note">${o.esc(o.t("sv_cs_none"))}</p>`}</section>
     <section class="sv" data-item="links"><h2>${o.esc(o.t("sv_cs_links"))}</h2><p class="sv-note">${o.esc(o.t("sv_cs_links_help"))}</p><ul class="rows sv-rows">${links.map((l) => { const on = !!st.links[l.id];
-      return `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t("sv_link_pair", { from: o.name(l.from), to: o.name(l.to) }))}</span></span>${o.toggle(on, `shv:link:${l.id}`, o.t("sv_link_pair", { from: o.name(l.from), to: o.name(l.to) }), canSwitch ? null : o.t("sv_owner_only"))}</li>`; }).join("")}</ul></section>
+      return `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t("sv_link_pair", { from: end(l.from), to: end(l.to) }))}</span></span>${o.toggle(on, `shv:link:${l.id}`, o.t("sv_link_pair", { from: end(l.from), to: end(l.to) }), canSwitch ? null : o.t("sv_owner_only"))}</li>`; }).join("")}</ul></section>
     <section class="sv" data-item="contact_channels"><h2>${o.esc(o.t("sv_cs_channels"))}</h2><ul class="rows sv-rows">${Object.entries(st.channels).map(([ch, n]) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(CH_WORD, ch)))}</span><span class="sv-sub">${o.esc(o.t("sv_cs_count", { n }))}</span></span></li>`).join("")}</ul></section>`;
 }
 

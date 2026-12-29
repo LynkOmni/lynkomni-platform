@@ -128,7 +128,7 @@
   {"id": "take_your_data", "group": "Law and records", "name": "Take your data", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "move_from_another_service", "group": "Connections and moving in", "name": "Move from another service", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "part"},
   {"id": "outlook_and_apple_mail", "group": "Connections and moving in", "name": "Outlook and Apple Mail", "for": "sold", "step": 3, "tiers": [false, true, true, true], "state": "to_build"},
-  {"id": "lynkomni_links", "group": "Connections and moving in", "name": "LynkOmni links", "for": "both", "step": 3, "tiers": [false, true, true, true], "state": "to_build"},
+  {"id": "lynkomni_links", "group": "Connections and moving in", "name": "LynkOmni links", "for": "both", "step": 3, "tiers": [false, true, true, true], "state": "part"},
   {"id": "open_door_for_programs", "group": "Connections and moving in", "name": "Open door for programs", "for": "both", "step": 3, "tiers": [false, false, "Read only", "Full"], "state": "to_build"},
   {"id": "phone_tablet_computer", "group": "Devices and use", "name": "Phone, tablet, computer", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "part"},
   {"id": "no_internet", "group": "Devices and use", "name": "No internet", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},

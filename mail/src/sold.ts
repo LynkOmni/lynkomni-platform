@@ -1,12 +1,20 @@
 /** What only the sold app has. The group's own app is built without these calls, and refuses to start when somebody hands them to it. */
 import { type Call, type Kit } from "./api.js"; import { MailError } from "./wrong.js";
-import { LOGO, lookAgain, type Mode } from "./ownlook.js"; import type { Level, Period } from "./plans.js"; import { planNow } from "./signup.js"; import { readPicture } from "./picture.js";
+import { LOGO, lookAgain, type Mode } from "./ownlook.js"; import type { Level, Period } from "./plans.js"; import { planNow } from "./signup.js"; import { readPicture } from "./picture.js"; import { looked, spanOf } from "./linked.js";
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 
 const asked = <T>(p: Promise<T>): Promise<T> => p.catch((e: unknown) => { throw e instanceof MailError ? e : new MailError("plan_away"); });
 const seen = async (k: Kit): Promise<unknown> => { const l = await k.co.logo(), h = await k.co.webHost(); return { name: await k.co.named(), logo: l, rules: LOGO, host: h, target: k.w.places?.target ?? "", domains: (await k.co.domains()).filter((d) => d.state === "on").map((d) => d.name) }; };
 const planSeen = async (k: Kit): Promise<unknown> => ({ ...await k.co.planSaid(k.now), grow: await k.co.growSays(k.now), here: !!await k.w.planHouse?.(k.who.company), names: await k.co.domains().then((l) => l.map((d) => d.name)) });
 export const SOLD: Record<string, Call> = {
+  // ---- the other services of the business, beside the mail
+  /** Their days for the calendar: asked each time, never kept here. One of them being away never empties the calendar. */
+  "cal.days": { fn: "lynkomni_links", may: "read", run: async (k, a) => {
+    const { from, to } = spanOf(a.n("from", -4e12), a.n("to", -4e12)), h = await k.w.work?.(k.who.company) ?? null; if (!h?.days) return { on: [], days: [], away: false }; const money = await k.co.linkedMoney() === "all" || (await k.co.duty(k.who.person)).kind !== "";
+    let away = false; const got = await h.days(k.who.company, from, to).catch(() => { away = true; return { on: [], days: [] }; }); return { ...looked(got, money), away };
+  } },
+  "run.links": { fn: "lynkomni_links", may: "run", run: async (k) => { const h = await k.w.work?.(k.who.company) ?? null, today = new Date(k.now).toISOString().slice(0, 10); let away = false; const on = h?.days ? looked(await h.days(k.who.company, today, today).catch(() => { away = true; return { on: [], days: [] }; }), true).on : []; return { here: !!h?.days, on, away, money: await k.co.linkedMoney() }; } },
+  "run.links.set": { fn: "lynkomni_links", may: "run", run: async (k, a) => { await k.co.setLinkedMoney(a.one("money", ["run", "all"])); return null; } },
   // ---- the plan. Everybody's own company has one, also on the free plan, so these ask for no function of a bigger one.
   "plan": { fn: "many_mailboxes", may: "own", run: async (k) => { await planNow(k.w, k.who.company, k.now, true); return planSeen(k); } },
   "plan.try": { fn: "many_mailboxes", may: "own", run: async (k) => { const h = await k.w.planHouse?.(k.who.company); need(h, "plan_none"); await k.co.planKeep(await asked(h!.try(k.who.company)), null, k.now); return planSeen(k); } },
