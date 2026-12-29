@@ -270,5 +270,14 @@
   "tries_wait_s": 300,
   "member_per_day": 1,
   "rule": "A wash code works once and is kept only as a one-way mark. A wash that breaks down gives the code back. After too many wrong codes the unit waits. A member washes once a day while the membership runs. A wash bought at the unit starts only when the payment's provider has confirmed."
- }
+ },
+  "cloud": {
+    "rule": "The cloud keeps each station's record and reads it again; it never sells, starts or stops a pump. Each entry counts once and a device's own come in their order. What a provider says is written here alone: a device that writes it is refused and it is shown. Every look by a person is written down, refusals too.",
+    "provider_only": ["confirmed", "food.paid", "food.refunded", "wash.paid", "wash.back"],
+    "provider_when": ["given_back", "order.paid"],
+    "cloud_only": ["fleet.heard"],
+    "entries_max": 500,
+    "silent_minutes": 30,
+    "flag_days": 7
+  }
 }

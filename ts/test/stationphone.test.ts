@@ -15,7 +15,7 @@ test("LynkStation on a basic phone gives the same pages as the Python reference"
 });
 test("meters read ahead on a basic phone wait in the open shift and sell nothing by themselves", async () => {
   const { LiveStation } = await import("../src/stationlive.js"), { FuShifts } = await import("../src/stationstock.js"), nz = (id: string, grade: "petrol" | "diesel") => ({ id, grade, tank: "T1", meter: 1000 });
-  const p = new LiveStation({ id: "S", unit: "litre", currency: "USD", cash_step: 1, digits: 9, offset: 0, regulated: false, no_discount: false, pumps: [{ id: "P1", mode: "manual", nozzles: [nz("a", "petrol"), nz("b", "diesel")] }], prices: { petrol: 1000, diesel: 1000 }, people: [{ id: "c", role: "cashier" }, { id: "k", role: "kitchen_staff" }] }, "d", () => 100), h = new FuShifts(p);
+  const p = new LiveStation({ id: "S", unit: "litre", currency: "USD", cash_step: 1, digits: 9, offset: 0, regulated: false, no_discount: false, pumps: [{ id: "P1", mode: "attendant", nozzles: [nz("a", "petrol"), nz("b", "diesel")] }], prices: { petrol: 1000, diesel: 1000 }, people: [{ id: "c", role: "cashier" }, { id: "k", role: "kitchen" }] }, "d", () => 100), h = new FuShifts(p);
   h.open("c", { a: 1000, b: 1000 }); const id = h.list[0]!.id;
   assert.equal(h.note(id, { a: 5000 }, "c").ok, false); assert.equal(h.note(id, { a: 5000, b: 1000 }, "k").ok, false); assert.equal(h.note(id, { a: 5000, b: 1000 }, "c").ok, true);
   assert.deepEqual([h.list[0]!.noted, h.list[0]!.to, p.manual.length], [{ a: 5000, b: 1000 }, null, 0]); h.close(id, { a: 5000, b: 1000 }, 4, 0, "c"); assert.equal(h.list[0]!.total, 4);   // 4 litres at 1 cent
