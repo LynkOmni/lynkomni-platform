@@ -12,6 +12,7 @@ export type MkSort = (typeof MARKET.find.sorts)[number];
 export interface MkListing {
   id: string; shop: string; name: string; text?: string; category: string; price: number; currency: string; live: boolean; in_stock: boolean; listed: number;
   ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; slug?: string; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
+  /** One of an item's sizes, colours and the like (ts/src/marketchoice.ts): the same group for all of them, the name without the choice, and the choice itself. */ group?: string; title?: string; pick?: Record<string, string>; /** More pictures than the first one. */ pics?: readonly string[];
   /** What it holds, by weight, how long it stays hot (ts/src/marketrules.ts); `open` and `rule`: what the cloud says of alcohol and pharmacy items now. */ facts?: MrFacts; open?: boolean; rule?: { no?: MrNo | null; delivery?: boolean; age?: number };
 }
 export interface MkFilters { group?: string; category?: string; way?: string; currency?: string; price_from?: number; price_to?: number; in_stock?: boolean; condition?: string; stars_from?: number; metres_to?: number }
@@ -92,12 +93,13 @@ export function mkFind(listings: readonly MkListing[], query = "", f: MkFilters 
     nearest: (k) => [k.metres === null, k.metres ?? 0, k.x.id], rating: (k) => [k.stars === null, -(k.stars ?? 0), -(k.x.reviews ?? 0), k.x.id],
   };
   kept.sort(byKey(Object.hasOwn(keys, sort) ? keys[sort]! : keys["best"]!));
-  return { ids: kept.map((k) => k.x.id), other_currency: other };
+  const had = new Set<string>(), ids = kept.filter(({ x }) => !x.group || (!had.has(x.group) && !!had.add(x.group))).map((k) => k.x.id);   // an item with choices stands once, as its best match (ts/src/marketchoice.ts)
+  return { ids, other_currency: other };
 }
 /** How many items each open category has now; an empty category is not offered. */
 export function mkCounts(listings: readonly MkListing[]): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const c of mkOpenCategories()) { const n = listings.filter((x) => x.category === c && mkShown(x)).length; if (n) out[c] = n; }
+  for (const c of mkOpenCategories()) { const n = new Set(listings.filter((x) => x.category === c && mkShown(x)).map((x) => x.group ?? x.id)).size; if (n) out[c] = n; }
   return out;
 }
 export const mkPublicPage = (n: number): boolean => n >= MARKET.public_page_from;

@@ -3842,411 +3842,1074 @@
    }
   }
  ],
- "choices": [
-  {
-   "shop": {
-    "own": {
-     "rule": "fixed",
-     "fee": 15000,
-     "by": "own_rider",
-     "minutes": 45
+ "choices": {
+  "group": [
+   {
+    "id": "a",
+    "group": "g1",
+    "title": "Shirt",
+    "pick": {
+     "size": "M",
+     "colour": "Blue"
     },
-    "show_offers": true
+    "price": 2000,
+    "in_stock": true,
+    "live": true,
+    "shop": "s",
+    "name": "a",
+    "category": "fashion",
+    "currency": "KES",
+    "listed": 1
    },
-   "goods": 50000,
-   "metres": 2500,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
+   {
+    "id": "b",
+    "group": "g1",
+    "title": "Shirt",
+    "pick": {
+     "size": "L",
+     "colour": "Blue"
     },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
+    "price": 2200,
+    "in_stock": true,
+    "live": true,
+    "shop": "s",
+    "name": "b",
+    "category": "fashion",
+    "currency": "KES",
+    "listed": 1
+   },
+   {
+    "id": "c",
+    "group": "g1",
+    "title": "Shirt",
+    "pick": {
+     "size": "S",
+     "colour": "Blue"
     },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
+    "price": 2000,
+    "in_stock": false,
+    "live": true,
+    "shop": "s",
+    "name": "c",
+    "category": "fashion",
+    "currency": "KES",
+    "listed": 1
+   },
+   {
+    "id": "d",
+    "group": "g1",
+    "title": "Shirt",
+    "pick": {
+     "size": "M",
+     "colour": "Red"
+    },
+    "price": 1800,
+    "in_stock": true,
+    "live": true,
+    "shop": "s",
+    "name": "d",
+    "category": "fashion",
+    "currency": "KES",
+    "listed": 1
+   },
+   {
+    "id": "e",
+    "group": "g1",
+    "title": "Shirt",
+    "pick": {
+     "size": "XL",
+     "colour": "Red"
+    },
+    "price": 2500,
+    "in_stock": true,
+    "live": true,
+    "shop": "s",
+    "name": "e",
+    "category": "fashion",
+    "currency": "KES",
+    "listed": 1
+   },
+   {
+    "id": "f",
+    "group": "g1",
+    "title": "Shirt",
+    "pick": {
+     "size": "XS",
+     "colour": "Red"
+    },
+    "price": 100,
+    "in_stock": true,
+    "live": false,
+    "shop": "s",
+    "name": "f",
+    "category": "fashion",
+    "currency": "KES",
+    "listed": 1
+   }
+  ],
+  "rows": [
+   {
+    "here": "a",
+    "out": [
+     {
+      "kind": "size",
+      "values": [
+       {
+        "value": "S",
+        "listing": "c",
+        "state": "out"
+       },
+       {
+        "value": "M",
+        "listing": "a",
+        "state": "here"
+       },
+       {
+        "value": "L",
+        "listing": "b",
+        "state": "ok"
+       },
+       {
+        "value": "XL",
+        "listing": "e",
+        "state": "other"
+       }
+      ]
+     },
+     {
+      "kind": "colour",
+      "values": [
+       {
+        "value": "Blue",
+        "listing": "a",
+        "state": "here"
+       },
+       {
+        "value": "Red",
+        "listing": "d",
+        "state": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "here": "b",
+    "out": [
+     {
+      "kind": "size",
+      "values": [
+       {
+        "value": "S",
+        "listing": "c",
+        "state": "out"
+       },
+       {
+        "value": "M",
+        "listing": "a",
+        "state": "ok"
+       },
+       {
+        "value": "L",
+        "listing": "b",
+        "state": "here"
+       },
+       {
+        "value": "XL",
+        "listing": "e",
+        "state": "other"
+       }
+      ]
+     },
+     {
+      "kind": "colour",
+      "values": [
+       {
+        "value": "Blue",
+        "listing": "b",
+        "state": "here"
+       },
+       {
+        "value": "Red",
+        "listing": "d",
+        "state": "other"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "here": "c",
+    "out": [
+     {
+      "kind": "size",
+      "values": [
+       {
+        "value": "S",
+        "listing": "c",
+        "state": "here"
+       },
+       {
+        "value": "M",
+        "listing": "a",
+        "state": "ok"
+       },
+       {
+        "value": "L",
+        "listing": "b",
+        "state": "ok"
+       },
+       {
+        "value": "XL",
+        "listing": "e",
+        "state": "other"
+       }
+      ]
+     },
+     {
+      "kind": "colour",
+      "values": [
+       {
+        "value": "Blue",
+        "listing": "c",
+        "state": "here"
+       },
+       {
+        "value": "Red",
+        "listing": "d",
+        "state": "other"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "here": "d",
+    "out": [
+     {
+      "kind": "size",
+      "values": [
+       {
+        "value": "S",
+        "listing": "c",
+        "state": "out"
+       },
+       {
+        "value": "M",
+        "listing": "d",
+        "state": "here"
+       },
+       {
+        "value": "L",
+        "listing": "b",
+        "state": "other"
+       },
+       {
+        "value": "XL",
+        "listing": "e",
+        "state": "ok"
+       }
+      ]
+     },
+     {
+      "kind": "colour",
+      "values": [
+       {
+        "value": "Blue",
+        "listing": "a",
+        "state": "ok"
+       },
+       {
+        "value": "Red",
+        "listing": "d",
+        "state": "here"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "here": "e",
+    "out": [
+     {
+      "kind": "size",
+      "values": [
+       {
+        "value": "S",
+        "listing": "c",
+        "state": "out"
+       },
+       {
+        "value": "M",
+        "listing": "d",
+        "state": "ok"
+       },
+       {
+        "value": "L",
+        "listing": "b",
+        "state": "other"
+       },
+       {
+        "value": "XL",
+        "listing": "e",
+        "state": "here"
+       }
+      ]
+     },
+     {
+      "kind": "colour",
+      "values": [
+       {
+        "value": "Blue",
+        "listing": "a",
+        "state": "other"
+       },
+       {
+        "value": "Red",
+        "listing": "e",
+        "state": "here"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "card": [
+   {
+    "ids": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "out": {
+     "n": 5,
+     "low": 1800,
+     "high": 2500
     }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [
+   },
+   {
+    "ids": [
+     "c"
+    ],
+    "out": {
+     "n": 1,
+     "low": 2000,
+     "high": 2000
+    }
+   },
+   {
+    "ids": [
+     "c",
+     "f"
+    ],
+    "out": {
+     "n": 1,
+     "low": 2000,
+     "high": 2000
+    }
+   }
+  ],
+  "order": [
+   {
+    "in": [
+     "L",
+     "s",
+     "XXL",
+     "M"
+    ],
+    "out": [
+     "s",
+     "M",
+     "L",
+     "XXL"
+    ]
+   },
+   {
+    "in": [
+     "42",
+     "38,5",
+     "38",
+     "9.5"
+    ],
+    "out": [
+     "9.5",
+     "38",
+     "38,5",
+     "42"
+    ]
+   },
+   {
+    "in": [
+     "500 ml",
+     "1 l",
+     "250 ml"
+    ],
+    "out": [
+     "1 l",
+     "250 ml",
+     "500 ml"
+    ]
+   },
+   {
+    "in": [
+     "Red",
+     "Blue"
+    ],
+    "out": [
+     "Red",
+     "Blue"
+    ]
+   },
+   {
+    "in": [
+     "10",
+     "Large"
+    ],
+    "out": [
+     "10",
+     "Large"
+    ]
+   }
+  ],
+  "problems": [
+   {
+    "kinds": [
+     "size"
+    ],
+    "picks": [
      {
-      "id": "firm-b",
-      "by": "matched",
-      "fee": 9000,
-      "seller_pays": 0,
-      "buyer_pays": 9000,
-      "share": 900,
-      "minutes": 90,
-      "stars": null
+      "size": "M"
      },
      {
-      "id": "rider-a",
-      "by": "matched",
-      "fee": 12345,
-      "seller_pays": 0,
-      "buyer_pays": 12345,
-      "share": 1235,
-      "minutes": 35,
-      "stars": 47
-     },
-     {
-      "id": "own",
-      "by": "own_rider",
-      "fee": 15000,
-      "seller_pays": 0,
-      "buyer_pays": 15000,
-      "share": 0,
-      "minutes": 45,
-      "stars": null
+      "size": "L"
      }
     ],
-    "closed": null
-   }
-  },
-  {
-   "shop": {
-    "own": {
-     "rule": "fixed",
-     "fee": 15000,
-     "by": "own_rider",
-     "minutes": 45
-    },
-    "show_offers": true
+    "out": null
    },
-   "goods": 50000,
-   "metres": 20000,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
-    },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
-    },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
+   {
+    "kinds": [],
+    "picks": [
+     {}
+    ],
+    "out": {
+     "why": "kinds",
+     "row": null
     }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [
+   },
+   {
+    "kinds": [
+     "size",
+     "size"
+    ],
+    "picks": [
      {
-      "id": "firm-b",
-      "by": "matched",
-      "fee": 9000,
-      "seller_pays": 0,
-      "buyer_pays": 9000,
-      "share": 900,
-      "minutes": 90,
-      "stars": null
-     },
-     {
-      "id": "rider-a",
-      "by": "matched",
-      "fee": 12345,
-      "seller_pays": 0,
-      "buyer_pays": 12345,
-      "share": 1235,
-      "minutes": 35,
-      "stars": 47
-     },
-     {
-      "id": "own",
-      "by": "own_rider",
-      "fee": 15000,
-      "seller_pays": 0,
-      "buyer_pays": 15000,
-      "share": 0,
-      "minutes": 45,
-      "stars": null
+      "size": "M"
      }
     ],
-    "closed": null
-   }
-  },
-  {
-   "shop": {
-    "own": {
-     "rule": "distance",
-     "base": 5000,
-     "per_km": 3000,
-     "most_metres": 10000,
-     "by": "own_courier"
-    },
-    "show_offers": false
-   },
-   "goods": 50000,
-   "metres": 2500,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
-    },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
-    },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
+    "out": {
+     "why": "kinds",
+     "row": null
     }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [
+   },
+   {
+    "kinds": [
+     "taste"
+    ],
+    "picks": [
      {
-      "id": "own",
-      "by": "own_courier",
-      "fee": 14000,
-      "seller_pays": 0,
-      "buyer_pays": 14000,
-      "share": 0,
-      "minutes": null,
-      "stars": null
+      "taste": "x"
      }
     ],
-    "closed": null
-   }
-  },
-  {
-   "shop": {
-    "own": {
-     "rule": "distance",
-     "base": 5000,
-     "per_km": 3000,
-     "most_metres": 10000,
-     "by": "own_courier"
-    },
-    "show_offers": false
-   },
-   "goods": 50000,
-   "metres": 20000,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
-    },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
-    },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
+    "out": {
+     "why": "kinds",
+     "row": null
     }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [],
-    "closed": "too_far"
-   }
-  },
-  {
-   "shop": {
-    "show_offers": true,
-    "pays_up_to": 10000
    },
-   "goods": 50000,
-   "metres": 2500,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
-    },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
-    },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
+   {
+    "kinds": [
+     "size"
+    ],
+    "picks": [],
+    "out": {
+     "why": "rows",
+     "row": null
     }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [
+   },
+   {
+    "kinds": [
+     "size",
+     "colour"
+    ],
+    "picks": [
      {
-      "id": "firm-b",
-      "by": "matched",
-      "fee": 9000,
-      "seller_pays": 9000,
-      "buyer_pays": 0,
-      "share": 900,
-      "minutes": 90,
-      "stars": null
+      "size": "M"
+     }
+    ],
+    "out": {
+     "why": "value",
+     "row": 0
+    }
+   },
+   {
+    "kinds": [
+     "size"
+    ],
+    "picks": [
+     {
+      "size": "M"
      },
      {
-      "id": "rider-a",
-      "by": "matched",
-      "fee": 12345,
-      "seller_pays": 10000,
-      "buyer_pays": 2345,
-      "share": 1235,
-      "minutes": 35,
-      "stars": 47
+      "size": " m "
      }
     ],
-    "closed": null
-   }
-  },
-  {
-   "shop": {
-    "show_offers": true,
-    "pays_up_to": 10000
-   },
-   "goods": 50000,
-   "metres": 20000,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
-    },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
-    },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
+    "out": {
+     "why": "twice",
+     "row": 1
     }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [
+   },
+   {
+    "kinds": [
+     "size"
+    ],
+    "picks": [
      {
-      "id": "firm-b",
-      "by": "matched",
-      "fee": 9000,
-      "seller_pays": 9000,
-      "buyer_pays": 0,
-      "share": 900,
-      "minutes": 90,
-      "stars": null
+      "size": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    ],
+    "out": {
+     "why": "value",
+     "row": 0
+    }
+   },
+   {
+    "kinds": [
+     "size"
+    ],
+    "picks": [
+     {
+      "size": "0"
      },
      {
-      "id": "rider-a",
-      "by": "matched",
-      "fee": 12345,
-      "seller_pays": 10000,
-      "buyer_pays": 2345,
-      "share": 1235,
-      "minutes": 35,
-      "stars": 47
+      "size": "1"
+     },
+     {
+      "size": "2"
+     },
+     {
+      "size": "3"
+     },
+     {
+      "size": "4"
+     },
+     {
+      "size": "5"
+     },
+     {
+      "size": "6"
+     },
+     {
+      "size": "7"
+     },
+     {
+      "size": "8"
+     },
+     {
+      "size": "9"
+     },
+     {
+      "size": "10"
+     },
+     {
+      "size": "11"
+     },
+     {
+      "size": "12"
+     },
+     {
+      "size": "13"
+     },
+     {
+      "size": "14"
+     },
+     {
+      "size": "15"
+     },
+     {
+      "size": "16"
+     },
+     {
+      "size": "17"
+     },
+     {
+      "size": "18"
+     },
+     {
+      "size": "19"
+     },
+     {
+      "size": "20"
+     },
+     {
+      "size": "21"
+     },
+     {
+      "size": "22"
+     },
+     {
+      "size": "23"
+     },
+     {
+      "size": "24"
+     },
+     {
+      "size": "25"
+     },
+     {
+      "size": "26"
+     },
+     {
+      "size": "27"
+     },
+     {
+      "size": "28"
+     },
+     {
+      "size": "29"
+     },
+     {
+      "size": "30"
+     },
+     {
+      "size": "31"
+     },
+     {
+      "size": "32"
+     },
+     {
+      "size": "33"
+     },
+     {
+      "size": "34"
+     },
+     {
+      "size": "35"
+     },
+     {
+      "size": "36"
+     },
+     {
+      "size": "37"
+     },
+     {
+      "size": "38"
+     },
+     {
+      "size": "39"
+     },
+     {
+      "size": "40"
+     },
+     {
+      "size": "41"
+     },
+     {
+      "size": "42"
+     },
+     {
+      "size": "43"
+     },
+     {
+      "size": "44"
+     },
+     {
+      "size": "45"
+     },
+     {
+      "size": "46"
+     },
+     {
+      "size": "47"
+     },
+     {
+      "size": "48"
+     },
+     {
+      "size": "49"
+     },
+     {
+      "size": "50"
+     },
+     {
+      "size": "51"
+     },
+     {
+      "size": "52"
+     },
+     {
+      "size": "53"
+     },
+     {
+      "size": "54"
+     },
+     {
+      "size": "55"
+     },
+     {
+      "size": "56"
+     },
+     {
+      "size": "57"
+     },
+     {
+      "size": "58"
+     },
+     {
+      "size": "59"
+     },
+     {
+      "size": "60"
+     },
+     {
+      "size": "61"
+     },
+     {
+      "size": "62"
+     },
+     {
+      "size": "63"
+     },
+     {
+      "size": "64"
+     },
+     {
+      "size": "65"
+     },
+     {
+      "size": "66"
+     },
+     {
+      "size": "67"
+     },
+     {
+      "size": "68"
+     },
+     {
+      "size": "69"
+     },
+     {
+      "size": "70"
+     },
+     {
+      "size": "71"
+     },
+     {
+      "size": "72"
+     },
+     {
+      "size": "73"
+     },
+     {
+      "size": "74"
+     },
+     {
+      "size": "75"
+     },
+     {
+      "size": "76"
+     },
+     {
+      "size": "77"
+     },
+     {
+      "size": "78"
+     },
+     {
+      "size": "79"
+     },
+     {
+      "size": "80"
+     },
+     {
+      "size": "81"
+     },
+     {
+      "size": "82"
+     },
+     {
+      "size": "83"
+     },
+     {
+      "size": "84"
+     },
+     {
+      "size": "85"
+     },
+     {
+      "size": "86"
+     },
+     {
+      "size": "87"
+     },
+     {
+      "size": "88"
+     },
+     {
+      "size": "89"
+     },
+     {
+      "size": "90"
+     },
+     {
+      "size": "91"
+     },
+     {
+      "size": "92"
+     },
+     {
+      "size": "93"
+     },
+     {
+      "size": "94"
+     },
+     {
+      "size": "95"
+     },
+     {
+      "size": "96"
+     },
+     {
+      "size": "97"
+     },
+     {
+      "size": "98"
+     },
+     {
+      "size": "99"
+     },
+     {
+      "size": "100"
      }
     ],
-    "closed": null
-   }
-  },
-  {
-   "shop": {},
-   "goods": 50000,
-   "metres": 2500,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
-    },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
-    },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
+    "out": {
+     "why": "rows",
+     "row": null
     }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [],
-    "closed": null
    }
-  },
-  {
-   "shop": {},
-   "goods": 50000,
-   "metres": 20000,
-   "offers": [
-    {
-     "id": "rider-a",
-     "verified": true,
-     "fee": 12345,
-     "minutes": 35,
-     "stars": 47
+  ],
+  "charts": [
+   {
+    "chart": {
+     "measures": [
+      "chest",
+      "length"
+     ],
+     "rows": {
+      "M": [
+       980,
+       700
+      ],
+      "l": [
+       1040,
+       720
+      ]
+     }
     },
-    {
-     "id": "firm-b",
-     "verified": true,
-     "fee": 9000,
-     "minutes": 90,
-     "stars": null
+    "out": null
+   },
+   {
+    "chart": {
+     "measures": [],
+     "rows": {}
     },
-    {
-     "id": "new-c",
-     "verified": false,
-     "fee": 100
-    }
-   ],
-   "share_bps": 1000,
-   "out": {
-    "choices": [],
-    "closed": null
+    "out": "measures"
+   },
+   {
+    "chart": {
+     "measures": [
+      "chest"
+     ],
+     "rows": {}
+    },
+    "out": "number"
+   },
+   {
+    "chart": {
+     "measures": [
+      "chest"
+     ],
+     "rows": {
+      "XL": [
+       1
+      ]
+     }
+    },
+    "out": "size"
+   },
+   {
+    "chart": {
+     "measures": [
+      "chest"
+     ],
+     "rows": {
+      "M": [
+       0
+      ]
+     }
+    },
+    "out": "number"
+   },
+   {
+    "chart": {
+     "measures": [
+      "chest"
+     ],
+     "rows": {
+      "M": [
+       1,
+       2
+      ]
+     }
+    },
+    "out": "number"
    }
-  }
- ],
+  ],
+  "measured": [
+   {
+    "mm": 1,
+    "unit": "cm",
+    "out": 1
+   },
+   {
+    "mm": 1,
+    "unit": "in",
+    "out": 0
+   },
+   {
+    "mm": 980,
+    "unit": "cm",
+    "out": 980
+   },
+   {
+    "mm": 980,
+    "unit": "in",
+    "out": 386
+   },
+   {
+    "mm": 1040,
+    "unit": "cm",
+    "out": 1040
+   },
+   {
+    "mm": 1040,
+    "unit": "in",
+    "out": 409
+   },
+   {
+    "mm": 3000,
+    "unit": "cm",
+    "out": 3000
+   },
+   {
+    "mm": 3000,
+    "unit": "in",
+    "out": 1181
+   }
+  ],
+  "fit": [
+   {
+    "counts": {},
+    "out": null
+   },
+   {
+    "counts": {
+     "right": 4
+    },
+    "out": null
+   },
+   {
+    "counts": {
+     "right": 3,
+     "small": 2
+    },
+    "out": "right"
+   },
+   {
+    "counts": {
+     "right": 2,
+     "small": 3
+    },
+    "out": "small"
+   },
+   {
+    "counts": {
+     "large": 3,
+     "small": 3
+    },
+    "out": null
+   },
+   {
+    "counts": {
+     "large": 5,
+     "right": 5
+    },
+    "out": "large"
+   }
+  ],
+  "exchange": [
+   {
+    "to": "d",
+    "paid": 2000,
+    "qty_milli": 1000,
+    "free": null,
+    "out": null
+   },
+   {
+    "to": "b",
+    "paid": 2000,
+    "qty_milli": 1000,
+    "free": null,
+    "out": "dearer"
+   },
+   {
+    "to": "c",
+    "paid": 2000,
+    "qty_milli": 1000,
+    "free": null,
+    "out": "out_of_stock"
+   },
+   {
+    "to": "a",
+    "paid": 2000,
+    "qty_milli": 1000,
+    "free": null,
+    "out": "other_item"
+   },
+   {
+    "to": "f",
+    "paid": 2000,
+    "qty_milli": 1000,
+    "free": null,
+    "out": "other_item"
+   },
+   {
+    "to": "d",
+    "paid": 2000,
+    "qty_milli": 2000,
+    "free": 1000,
+    "out": "out_of_stock"
+   },
+   {
+    "to": "b",
+    "paid": 2200,
+    "qty_milli": 1000,
+    "free": 1000,
+    "out": null
+   }
+  ]
+ },
  "totals": [
   {
    "lines": [

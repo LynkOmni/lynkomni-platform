@@ -8,6 +8,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import market as M, market_rules as X, picture_look as PL      # noqa: E402
+from core import market_choices as MC  # noqa: E402
 from core.readable import item_id, item_part, readable      # noqa: E402
 
 NOW = 1_800_000_000
@@ -105,6 +106,16 @@ def vectors():
     whole = {"category": "pantry", "in_stock": True, "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.", "pictures": 3, "ways": ["pickup", "delivery"], "unit": {"qty_milli": 1000, "per": "kg"}, "seen": 400, "orders": 40, "problems": {}}
     out["coach"] = [{"facts": {**whole, **c}, "out": M.coach({**whole, **c})} for c in ({}, {"in_stock": False, "pictures": 0, "text": " ", "unit": None}, {"pictures": 1, "text": "Rice", "unit": None, "ways": ["pickup"]}, {"seen": 49, "orders": 0}, {"seen": 50, "orders": 0}, {"seen": 400, "orders": 7}, {"seen": 400, "orders": 8},
                      {"seen": None, "orders": 0}, {"problems": {"damaged": 3, "wrong_item": 3}}, {"problems": {"damaged": 2, "wrong_item": 4}}, {"problems": {"damaged": 2}}, {"category": "lessons", "ways": ["online"], "unit": None}, {"text": "米" * 80}, {"text": "🍚" * 79})]
+    ch = lambda i, pick, price=2000, stock=True, live=True: {"id": i, "group": "g1", "title": "Shirt", "pick": pick, "price": price, "in_stock": stock, "live": live, "shop": "s", "name": i, "category": "fashion", "currency": "KES", "listed": 1}
+    shirts = [ch("a", {"size": "M", "colour": "Blue"}), ch("b", {"size": "L", "colour": "Blue"}, 2200), ch("c", {"size": "S", "colour": "Blue"}, 2000, False), ch("d", {"size": "M", "colour": "Red"}, 1800), ch("e", {"size": "XL", "colour": "Red"}, 2500), ch("f", {"size": "XS", "colour": "Red"}, 100, True, False)]
+    out["choices"] = {
+        "group": shirts, "rows": [{"here": x["id"], "out": MC.rows(shirts, x)} for x in shirts[:5]], "card": [{"ids": i, "out": MC.card([x for x in shirts if x["id"] in i])} for i in (["a", "b", "c", "d", "e", "f"], ["c"], ["c", "f"])],
+        "order": [{"in": v, "out": MC.in_order(v)} for v in (["L", "s", "XXL", "M"], ["42", "38,5", "38", "9.5"], ["500 ml", "1 l", "250 ml"], ["Red", "Blue"], ["10", "Large"])],
+        "problems": [{"kinds": k, "picks": p, "out": MC.problem(k, p)} for k, p in ((["size"], [{"size": "M"}, {"size": "L"}]), ([], [{}]), (["size", "size"], [{"size": "M"}]), (["taste"], [{"taste": "x"}]), (["size"], []), (["size", "colour"], [{"size": "M"}]), (["size"], [{"size": "M"}, {"size": " m "}]), (["size"], [{"size": "x" * 31}]), (["size"], [{"size": str(n)} for n in range(101)]))],
+        "charts": [{"chart": c, "out": MC.chart_problem(c, ["M", "L"])} for c in ({"measures": ["chest", "length"], "rows": {"M": [980, 700], "l": [1040, 720]}}, {"measures": [], "rows": {}}, {"measures": ["chest"], "rows": {}}, {"measures": ["chest"], "rows": {"XL": [1]}}, {"measures": ["chest"], "rows": {"M": [0]}}, {"measures": ["chest"], "rows": {"M": [1, 2]}})],
+        "measured": [{"mm": n, "unit": u, "out": MC.measured(n, u)} for n in (1, 980, 1040, 3000) for u in ("cm", "in")],
+        "fit": [{"counts": c, "out": MC.fit(c)} for c in ({}, {"right": 4}, {"right": 3, "small": 2}, {"right": 2, "small": 3}, {"large": 3, "small": 3}, {"large": 5, "right": 5})],
+        "exchange": [{"to": x, "paid": p, "qty_milli": q, "free": f, "out": MC.exchange_problem(shirts[0], p, next(y for y in shirts if y["id"] == x), q, f)} for x, p, q, f in (("d", 2000, 1000, None), ("b", 2000, 1000, None), ("c", 2000, 1000, None), ("a", 2000, 1000, None), ("f", 2000, 1000, None), ("d", 2000, 2000, 1000), ("b", 2200, 1000, 1000))]}
     held = ["Our blog", "Straße"]
     out["links"] = [{"held": h, "name": n, "address": a, "out": M.link_problem(h, n, a), "kept": M.link_address(a)} for h, n, a in (
         (held, "Our videos", "https://videos.example/kitchen"), (held, "Our videos", "  videos.example/kitchen "), (held, "our BLOG", "https://a.example"), (held, "STRASSE", "https://a.example"), (held, " ", "https://a.example"), (held, "x" * 41, "https://a.example"), (held, "é" * 40, "https://a.example"),

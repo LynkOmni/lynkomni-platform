@@ -135,14 +135,20 @@ def find(listings, query="", filters=None, sort="best", labels=None):
             "nearest": lambda k: (k[3] is None, k[3] or 0, k[0]["id"]),
             "rating": lambda k: (k[2] is None, -(k[2] or 0), -(k[0].get("reviews") or 0), k[0]["id"])}
     kept.sort(key=keys[sort if sort in keys else "best"])
-    return {"ids": [k[0]["id"] for k in kept], "other_currency": other}
+    ids, had = [], set()                                       # an item with choices stands once, as its best match (core/market_choices.py)
+    for x, *_ in kept:
+        if x.get("group"):
+            if x["group"] in had: continue
+            had.add(x["group"])
+        ids.append(x["id"])
+    return {"ids": ids, "other_currency": other}
 
 
 def counts(listings):
     """How many items each open category has now (only categories with something in them are offered as a choice)."""
     out = {}
     for c in open_categories():
-        n = sum(1 for x in listings if x["category"] == c and shown(x))
+        n = len({x.get("group") or x["id"] for x in listings if x["category"] == c and shown(x)})
         if n:
             out[c] = n
     return out
