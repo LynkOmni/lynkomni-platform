@@ -110,7 +110,7 @@ function detail(j: Job): string {
     <p class="state">${esc(stateWord(j.state))} ${syncChip}</p>
     ${next === "picked_up" ? `<button class="primary" data-act="pickup">${esc(t("picked_up"))}</button>` : ""}
     ${next === "delivered" ? `<label class="codebox">${esc(t("delivery_code", { code: "" }))}<input id="riderCode" inputmode="numeric" maxlength="6" data-sensitive data-field="code" value="${esc(S.typed)}" autocomplete="off"></label>
-      <button class="primary" data-act="deliver:code" ${S.typed.length === 6 ? "" : "disabled"}>${esc(t("delivered"))}</button><p class="note">${esc(t("proof_code"))}</p>
+      <button class="primary" data-act="deliver:code">${esc(t("delivered"))}</button><p class="note">${esc(t("proof_code"))}</p>
       <button class="secondary" data-act="deliver:photo">${icon("ui-receipt")}${esc(t("proof_photo"))}</button>` : ""}
     ${batteryNote()}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "riderCode", how: t("fd_type_again") }) : ""}
     ${(() => { const v = tracker(j); return v ? trackerHtml(v, look, t("order", { n: j.order })) : ""; })()}
