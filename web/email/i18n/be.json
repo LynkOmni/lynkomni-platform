@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Вашу рабочую паездку не ўхвалілі",
   "em_booking_work_waits": "Рабочая паездка чакае вашай згоды",
   "em_booking_work_yes": "Вашу рабочую паездку ўхвалілі",
+  "em_booking_your_turn": "Надышла ваша чарга купіць білеты",
   "em_confirm_your_number": "Пацвердзіце свой нумар тэлефона",
   "em_consent_ending": "Дадзены вамі дазвол хутка скончыцца",
   "em_contact_change_requested": "Змена вашай пошты або тэлефона чакае",

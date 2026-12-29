@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Ваш аккаунт будет закрыт",
   "em_account_created": "Ваш аккаунт LynkOmni готов",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Вашу рабочую поездку не одобрили",
   "em_booking_work_waits": "Рабочая поездка ждёт вашего согласия",
   "em_booking_work_yes": "Вашу рабочую поездку одобрили",
+  "em_booking_your_turn": "Подошла ваша очередь купить билеты",
   "em_confirm_your_number": "Подтвердите свой номер телефона",
   "em_consent_ending": "Данное вами разрешение скоро закончится",
   "em_contact_change_requested": "Изменение вашей почты или телефона ожидает",

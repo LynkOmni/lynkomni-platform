@@ -11910,5 +11910,9 @@
  "sh_seniors": "Seniors",
  "sh_g_kids": "This is a child ticket.",
  "sh_g_seniors": "This is a senior ticket.",
+ "sh_opens": "Sale opens on",
+ "sh_line": "Waiting line for many buyers",
+ "sh_line_no": "No line",
+ "sh_line_yes": "With a line",
  "sh_sell_rule": "Buyers can give tickets back until one hour before the show."
 }

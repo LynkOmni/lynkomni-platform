@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Your account will be closed",
   "em_account_created": "Your LynkOmni account is ready",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Your trip for work was not approved",
   "em_booking_work_waits": "A trip for work waits for your yes",
   "em_booking_work_yes": "Your trip for work was approved",
+  "em_booking_your_turn": "It is your turn to buy your tickets",
   "em_confirm_your_number": "Please confirm your phone number",
   "em_consent_ending": "A permission you gave ends soon",
   "em_contact_change_requested": "A change to your email or phone is waiting",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "A máa ti àkántì rẹ",
   "em_account_created": "Àkántì LynkOmni rẹ ti ṣetán",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "A kò fọwọ́ sí ìrìnàjò iṣẹ́ yín",
   "em_booking_work_waits": "Ìrìnàjò iṣẹ́ kan ń dúró de ìfọwọ́sí yín",
   "em_booking_work_yes": "A ti fọwọ́ sí ìrìnàjò iṣẹ́ yín",
+  "em_booking_your_turn": "Ó kàn ọ́ láti ra tíkẹ́ẹ̀tì rẹ",
   "em_confirm_your_number": "Jọ̀wọ́ jẹ́rìí sí nọ́ńbà fóònù rẹ",
   "em_consent_ending": "Ìyọ̀ǹda tí o fún wa máa parí láìpẹ́",
   "em_contact_change_requested": "Ìyípadà ímeèlì tàbí fóònù rẹ ń dúró",

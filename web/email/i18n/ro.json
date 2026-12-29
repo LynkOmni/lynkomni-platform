@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Deplasarea dvs. de serviciu nu a fost aprobată",
   "em_booking_work_waits": "O deplasare de serviciu așteaptă acordul dvs.",
   "em_booking_work_yes": "Deplasarea dvs. de serviciu a fost aprobată",
+  "em_booking_your_turn": "Este rândul dvs. să cumpărați biletele",
   "em_confirm_your_number": "Confirmați numărul de telefon",
   "em_consent_ending": "O permisiune dată de dvs. expiră curând",
   "em_contact_change_requested": "O schimbare a e-mailului sau telefonului așteaptă",

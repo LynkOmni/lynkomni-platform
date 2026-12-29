@@ -76,7 +76,7 @@ class Shows:
         if not s._good(x["sections"]) or not whole(x.get("limit", 6), 1) or not whole(x.get("back_h") or 0): return no("sections")
         less = x.get("less") or {}
         if set(less) - set(R["event"]["groups"]) or any(not whole(b) or b > 10000 for b in less.values()): return no("less")
-        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {}), **({"less": less} if less else {})}
+        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {}), **({"less": less} if less else {}), **({"line": True} if x.get("line") is True else {})}
         s._t("events", i); return {"ok": True, "id": i}
     def layout(s, e, sections, by, plan=None):
         """Another layout of the house for an event on sale: everybody keeps their place by its name, at what they paid. Would one be gone, nothing changes and they are named."""

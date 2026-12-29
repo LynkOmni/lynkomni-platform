@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "A fiókja be fog zárulni",
   "em_account_created": "A LynkOmni fiókja elkészült",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Munkahelyi utazását nem hagyták jóvá",
   "em_booking_work_waits": "Egy munkahelyi utazás az Ön jóváhagyására vár",
   "em_booking_work_yes": "Munkahelyi utazását jóváhagyták",
+  "em_booking_your_turn": "Ön következik, megveheti a jegyeit",
   "em_confirm_your_number": "Erősítse meg a telefonszámát",
   "em_consent_ending": "Hamarosan lejár egy engedélye",
   "em_contact_change_requested": "Várakozik az e-mail-címe vagy telefonszáma módosítása",

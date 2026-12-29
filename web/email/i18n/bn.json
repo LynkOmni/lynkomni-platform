@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "আপনার কাজের ভ্রমণ অনুমোদিত হয়নি",
   "em_booking_work_waits": "কাজের একটি ভ্রমণ আপনার সম্মতির অপেক্ষায় আছে",
   "em_booking_work_yes": "আপনার কাজের ভ্রমণ অনুমোদিত হয়েছে",
+  "em_booking_your_turn": "আপনার টিকিট কেনার পালা এসেছে",
   "em_confirm_your_number": "অনুগ্রহ করে আপনার ফোন নম্বর নিশ্চিত করুন",
   "em_consent_ending": "আপনার দেওয়া একটি অনুমতি শিগগির শেষ হবে",
   "em_contact_change_requested": "আপনার ইমেল বা ফোনের বদল অপেক্ষায় আছে",

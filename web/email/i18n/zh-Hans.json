@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "您的账户将被关闭",
   "em_account_created": "您的 LynkOmni 账户已就绪",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "您的出差未获批准",
   "em_booking_work_waits": "有一次出差在等您同意",
   "em_booking_work_yes": "您的出差已获批准",
+  "em_booking_your_turn": "轮到您购票了",
   "em_confirm_your_number": "请确认您的电话号码",
   "em_consent_ending": "您给出的一项许可即将结束",
   "em_contact_change_requested": "您的邮箱或电话更改正在等待",

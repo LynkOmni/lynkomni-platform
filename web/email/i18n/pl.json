@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Twoje konto zostanie zamknięte",
   "em_account_created": "Twoje konto LynkOmni jest gotowe",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Twoja podróż służbowa nie została zatwierdzona",
   "em_booking_work_waits": "Podróż służbowa czeka na Twoją zgodę",
   "em_booking_work_yes": "Twoja podróż służbowa została zatwierdzona",
+  "em_booking_your_turn": "Twoja kolej na zakup biletów",
   "em_confirm_your_number": "Potwierdź swój numer telefonu",
   "em_consent_ending": "Udzielona przez Ciebie zgoda wkrótce wygaśnie",
   "em_contact_change_requested": "Zmiana Twojego e-maila lub telefonu czeka",

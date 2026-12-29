@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "گەشتی کارەکەت پەسەند نەکرا",
   "em_booking_work_waits": "گەشتێکی کار چاوەڕێی ڕەزامەندیی تۆیە",
   "em_booking_work_yes": "گەشتی کارەکەت پەسەند کرا",
+  "em_booking_your_turn": "نۆرەی تۆیە بلیتەکانت بکڕیت",
   "em_confirm_your_number": "تکایە ژمارەی تەلەفۆنت پشتڕاست بکەرەوە",
   "em_consent_ending": "ڕێپێدانێک کە داوتە بەم زووانە کۆتایی دێت",
   "em_contact_change_requested": "گۆڕینی ئیمەیل یان تەلەفۆنت چاوەڕێیە",

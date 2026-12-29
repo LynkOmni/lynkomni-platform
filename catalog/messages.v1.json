@@ -3039,6 +3039,26 @@
    "note": "Told to the rider: found or not; what it is stays on the ride's own page"
   },
   {
+   "id": "booking_your_turn",
+   "area": "bookings",
+   "trigger": "a customer who waited in line may buy tickets now",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told to the customer once; the turn lasts ten minutes"
+  },
+  {
    "id": "booking_answered",
    "area": "bookings",
    "trigger": "a business answered what a customer said was not right",

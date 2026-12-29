@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Chuyến công tác của bạn không được duyệt",
   "em_booking_work_waits": "Một chuyến công tác đang chờ bạn đồng ý",
   "em_booking_work_yes": "Chuyến công tác của bạn đã được duyệt",
+  "em_booking_your_turn": "Đến lượt bạn mua vé",
   "em_confirm_your_number": "Vui lòng xác nhận số điện thoại của bạn",
   "em_consent_ending": "Một quyền bạn đã cho sắp hết hạn",
   "em_contact_change_requested": "Thay đổi email hoặc số điện thoại của bạn đang chờ",

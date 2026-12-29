@@ -8,13 +8,19 @@ organiser, on core/shows.py and services/live_desk.py.
 - When an event moves, the tickets stay good and each buyer may take the money instead; when it falls away, all of it goes back. Whoever has a ticket is told each time, once.
 - Names typed at a desk are kept in the vault, codes only as digests. No event carries a name, a code or a seat. Another customer sees only which places are taken, never by whom."""
 import hashlib
+import json
+import secrets
 
 from contract.tools.validate_contract import uuid4
 from core import layouts as LY
 from core.bookings import DAY, date_of, no
-from core.shows import KINDS, SMALL, SOLD, Shows, whole
+from core.shows import KINDS, SMALL, SOLD, R, Shows, whole
 from services.bookings import CASH, _ts
+from services.improvements import Table
 from services.live_desk import KEPT, LiveDesk, People
+
+
+def draw(): return secrets.token_hex(16)
 
 
 class Events(LiveDesk):
@@ -22,7 +28,7 @@ class Events(LiveDesk):
 
     def __init__(s, platform):
         super().__init__(platform); act = lambda op: lambda e, by, a: getattr(e, op)(*a, by); role = lambda what, f: lambda e, by, a: f(e, by, a) if e.may(by, what) else no("not_allowed")
-        s.ops |= {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "choose": s._choose, "give": s._give, "ungive": s._ungive, "link": s._link, "take": s._take, "desk": s._desk}
+        s.ops |= {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "choose": s._choose, "give": s._give, "ungive": s._ungive, "link": s._link, "take": s._take, "desk": s._desk, "join": s._join, "leave": s._leave}; s.lines = Table(platform.c.store.db, "sw_line")
         s.does = {"add_event": lambda e, by, a: e.add_event(s._drawn(a[0]), by), "layout": lambda e, by, a: e.layout(a[0], s._drawn({"sections": a[1], "plan": a[2] if len(a) > 2 else None})["sections"], by, a[2] if len(a) > 2 else None), "off": act("off"), "move": act("move"), "sell": role("desk", s._a_sell), "cancel": role("desk", lambda e, by, a: s._off(e, a[0], by, "business")),
                   "cash_back": role("desk", lambda e, by, a: s._back(e, a[0], a[1], CASH + str(a[2]))), "scan": lambda e, by, a: e.scan(str(a[0]), a[1], by, "out" if a[2] == "out" else "in", a[3]), "gates": act("gates"), "gate_net": act("gate_net"), "most": act("most"), "people_in": act("people_in")}
 
@@ -66,6 +72,39 @@ class Events(LiveDesk):
     def fee(s, m, pub): return 0
     def owed(s, m): e = s.engine(m); return [{"booking": o["told"]["id"], "amount": s.acct(o)["owed_back"], "currency": s.cur(m)} for o in e.s["orders"].values() if s.acct(o)["owed_back"]]
 
+    # ---- the line before a sale: everybody who came before it opens has the same chance, whoever comes later stands behind them
+    def _line(s, e, m, v):
+        """Who may buy now and who waits, in their order. The order of those who came early is drawn only once the sale is open, so nobody can know it before."""
+        k = f"{m}|{v['id']}"; x = s.lines.get(k); x = json.loads(json.dumps(dict(x))) if x else {"draw": "", "who": {}}; L = R["event"]["line"]
+        if s.t < v["opens"] or v["stopped"] or s.t >= v["at"]: return x, []
+        if not x["draw"]: x["draw"] = draw()
+        rank = lambda i: (1, x["who"][i]["n"]) if x["who"][i]["t"] >= v["opens"] else (0, hashlib.sha256(f"{x['draw']}|{i}".encode()).hexdigest())
+        for i in [i for i, w in x["who"].items() if w["until"] and w["until"] <= s.t]: del x["who"][i]          # their turn is over: the next one comes in, and they may stand in line again
+        wait = sorted((i for i, w in x["who"].items() if not w["until"]), key=rank); room = min(L["at_once"] - sum(1 for w in x["who"].values() if w["until"]), sum(max(0, e.free(v["id"], c["id"])) for c in v["sections"]))
+        for i in wait[:max(0, room)]:
+            x["who"][i]["until"] = s.t + L["turn_s"]
+            s.p.notifier.notify("booking_your_turn", i, f"turn:{k}:{x['who'][i]['n']}", s.t, business=m, record=v["id"])
+        s.lines.put(k, x); return x, wait[max(0, room):]
+    def clock(s, m, e):
+        for v in e.s["events"].values():
+            if v.get("line"):
+                if v["stopped"] or s.t >= v["at"]: s.lines.pop(f"{m}|{v['id']}", None)               # nobody has to be remembered any more
+                elif s.t >= v["opens"]: s._line(e, m, v)
+        return e.sweep()
+    def _join(s, e, m, who, a):
+        v = e.event(str(a["event"]))
+        if not v or not v.get("line") or v["stopped"] or s.t >= v["at"]: return no("no_event")
+        k = f"{m}|{v['id']}"; x = s.lines.get(k); x = json.loads(json.dumps(dict(x))) if x else {"draw": "", "who": {}}
+        if who not in x["who"]: x["n"] = x.get("n", 0) + 1; x["who"][who] = {"t": s.t, "n": x["n"], "until": 0}; s.lines.put(k, x)
+        return {"ok": True, "line": s._stand(e, m, who, v)}
+    def _leave(s, e, m, who, a):
+        k = f"{m}|{a['event']}"; x = s.lines.get(k)
+        if x and who in x["who"]: x = json.loads(json.dumps(dict(x))); del x["who"][who]; s.lines.put(k, x)
+        return {"ok": True}
+    def _stand(s, e, m, who, v):
+        """Where this person stands: in line before the opening (place 0), so many before them, or their turn until a time."""
+        x, wait = s._line(e, m, v); w = x["who"].get(who); return None if not w else {"event": v["id"], "place": wait.index(who) + 1 if who in wait else 0, "until": w["until"] or None}
+
     # ---- money
     def paid(s, pub, amount, reference, now=None):
         """The provider's own answer, written by the cloud alone; the same answer twice changes nothing. Only now a place is somebody's."""
@@ -100,7 +139,7 @@ class Events(LiveDesk):
         """What is on, its prices and which places are taken: never by whom."""
         e.sweep(); return {"ok": True, "now": s.t, "zone": s.zone(m), "currency": s.cur(m), "events": [{**v, "sold": {x["id"]: [e.n.get((v["id"], x["id"]), {}).get(j, 0) for j in range(len(x["phases"]))] for x in v["sections"]}, "taken": e.seats(v["id"])} for v in s._on(e)]}
     def _mine(s, e, m, who, a):
-        e.sweep(); l = [o for o in e.s["orders"].values() if o["customer"] == who and o["made"] > s.t - KEPT and not (o["state"] == "off" and not s._in(o))]; return {"ok": True, "orders": [s._card(e, o) for o in l]}
+        e.sweep(); l = [o for o in e.s["orders"].values() if o["customer"] == who and o["made"] > s.t - KEPT and not (o["state"] == "off" and not s._in(o))]; return {"ok": True, "orders": [s._card(e, o) for o in l], "lines": [y for v in s._on(e) if v.get("line") and (y := s._stand(e, m, who, v))]}
     def _card(s, e, o):
         v = e.event(o["event"]); return {**{k: o[k] for k in ("until", "state", "total", "ask", "made")}, "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "stopped")}, "back_until": e.back_until(o), **s._money(o),
                 "tickets": [{k: t[k] for k in ("id", "section", "seat", "price", "state", "group") if k in t} for t in map(e.ticket, o["tickets"])], "gives": [{k: g[k] for k in ("id", "tickets", "price", "taker")} | {"taker": bool(g["taker"])} for g in e.s["gives"].values() if g["order"] == o["id"] and g["state"] == "open"]}
@@ -116,8 +155,12 @@ class Events(LiveDesk):
     def _hold(s, e, m, who, a):
         """key: the page's own word for this try, so that a press sent twice after a bad connection keeps the places once."""
         if sum(1 for o in e.s["orders"].values() if o["customer"] == who and o["state"] == "held") >= 5: return no("too_many")
+        v = e.event(str(a["event"]))
+        if v and v.get("line") and s.t >= v["opens"] and f"{who}|{str(a['key'])[:60]}" not in e.keys and not (s._stand(e, m, who, v) or {}).get("until"): return no("line")
         seats = [str(q)[:80] for q in a.get("seats") or []][:30]
-        return s._begun(e, m, e.hold(str(a["event"]), str(a["section"]), who, {"key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking", "adult": a.get("adult") is True, "needs_chair": a.get("needs_chair") is True, "club": a.get("club"), "kids": a.get("kids") or 0, "seniors": a.get("seniors") or 0, **({"seats": seats} if seats else {"n": a.get("n", 1)})}))
+        r = s._begun(e, m, e.hold(str(a["event"]), str(a["section"]), who, {"key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking", "adult": a.get("adult") is True, "needs_chair": a.get("needs_chair") is True, "club": a.get("club"), "kids": a.get("kids") or 0, "seniors": a.get("seniors") or 0, **({"seats": seats} if seats else {"n": a.get("n", 1)})}))
+        if r["ok"] and v.get("line"): s._leave(e, m, who, a)                      # somebody else may come in now
+        return r
     def _pay(s, e, m, who, a):
         e.sweep(); o = s._own(e, m, who, a); d = s.due(o)
         if o["state"] == "off": return no("hold_over")

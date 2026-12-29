@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Kontoen din blir stengt",
   "em_account_created": "LynkOmni-kontoen din er klar",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Jobbreisen din ble ikke godkjent",
   "em_booking_work_waits": "En jobbreise venter på ditt ja",
   "em_booking_work_yes": "Jobbreisen din ble godkjent",
+  "em_booking_your_turn": "Det er din tur til å kjøpe billettene",
   "em_confirm_your_number": "Bekreft telefonnummeret ditt",
   "em_consent_ending": "En tillatelse du ga, utløper snart",
   "em_contact_change_requested": "En endring av e-posten eller telefonen din venter",

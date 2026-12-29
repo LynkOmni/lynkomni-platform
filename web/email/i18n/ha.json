@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Ba a amince da tafiyarku ta aiki ba",
   "em_booking_work_waits": "Tafiyar aiki tana jiran amincewarku",
   "em_booking_work_yes": "An amince da tafiyarku ta aiki",
+  "em_booking_your_turn": "Lokacinka ya yi na sayen tikitinka",
   "em_confirm_your_number": "Da fatan ka tabbatar da lambar wayarka",
   "em_consent_ending": "Izinin da ka bayar zai ƙare nan ba da daɗewa ba",
   "em_contact_change_requested": "Canjin imel ko wayarka yana jira",

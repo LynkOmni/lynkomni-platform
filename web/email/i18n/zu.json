@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "I-akhawunti yakho izovalwa",
   "em_account_created": "I-akhawunti yakho ye-LynkOmni isilungile",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "Uhambo lwakho lomsebenzi aluvunywanga",
   "em_booking_work_waits": "Uhambo lomsebenzi lulinde imvume yakho",
   "em_booking_work_yes": "Uhambo lwakho lomsebenzi luvunyiwe",
+  "em_booking_your_turn": "Yithuba lakho lokuthenga amathikithi akho",
   "em_confirm_your_number": "Sicela uqinisekise inombolo yakho yocingo",
   "em_consent_ending": "Imvume oyinikezile izophela maduze",
   "em_contact_change_requested": "Ushintsho lwe-imeyili noma ucingo lwakho lulindile",

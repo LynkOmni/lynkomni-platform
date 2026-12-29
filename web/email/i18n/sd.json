@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "توهان جي ڪم جو سفر منظور نه ٿيو",
   "em_booking_work_waits": "ڪم جو هڪ سفر توهان جي منظوري جي انتظار ۾ آهي",
   "em_booking_work_yes": "توهان جي ڪم جو سفر منظور ٿي ويو",
+  "em_booking_your_turn": "پنهنجون ٽڪيٽون خريد ڪرڻ جو توهان جو وارو آهي",
   "em_confirm_your_number": "مهرباني ڪري پنهنجو فون نمبر پڪو ڪريو",
   "em_consent_ending": "توهان جي ڏنل اجازت جلد ختم ٿيندي",
   "em_contact_change_requested": "توهان جي اي ميل يا فون جي تبديلي انتظار ۾ آهي",

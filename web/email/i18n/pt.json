@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
+ "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
  "texts": {
   "em_account_close_requested": "A sua conta será encerrada",
   "em_account_created": "A sua conta LynkOmni está pronta",
@@ -31,6 +31,7 @@
   "em_booking_work_no": "A sua viagem de trabalho não foi aprovada",
   "em_booking_work_waits": "Uma viagem de trabalho espera a sua aprovação",
   "em_booking_work_yes": "A sua viagem de trabalho foi aprovada",
+  "em_booking_your_turn": "É a sua vez de comprar os bilhetes",
   "em_confirm_your_number": "Confirme o seu número de telefone",
   "em_consent_ending": "Uma autorização que deu termina em breve",
   "em_contact_change_requested": "Uma mudança do seu email ou telefone está em espera",
