@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Show all",
   "mdd_away": "{n} km away, open jobs: {m}",
@@ -56,6 +56,7 @@
   "mdd_w_skill": "Lacks a skill",
   "mdd_who": "Who could take it",
   "mdd_with_driver": "With a driver",
-  "title": "LynkMotion dispatch desk"
+  "title": "LynkMotion dispatch desk",
+  "mdd_seats": "Nobody has checked the seats. Call the driver now."
  }
 }

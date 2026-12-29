@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "顯示全部",
   "mdd_away": "相距 {n} 公里，未完成任務：{m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "已到達",
   "mdd_s_offered": "已派出",
   "mdd_s_on_the_way": "在路上",
+  "mdd_seats": "還沒有人檢查座位。請立即致電司機。",
   "mdd_size": "按車高 {h} 公尺規劃。",
   "mdd_stop_line": "約 {time} 到達，{n} 公里",
   "mdd_take_back": "收回任務",

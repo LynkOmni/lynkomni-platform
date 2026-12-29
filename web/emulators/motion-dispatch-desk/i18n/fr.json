@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Tout afficher",
   "mdd_away": "À {n} km, missions en cours : {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Arrivé",
   "mdd_s_offered": "Proposée",
   "mdd_s_on_the_way": "En route",
+  "mdd_seats": "Personne n'a vérifié les sièges. Appelez le conducteur maintenant.",
   "mdd_size": "Prévu pour un véhicule de {h} m de haut.",
   "mdd_stop_line": "Arrivée vers {time}, {n} km",
   "mdd_take_back": "Reprendre la mission",

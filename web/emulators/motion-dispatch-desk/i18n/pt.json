@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Mostrar tudo",
   "mdd_away": "A {n} km, trabalhos em aberto: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Chegou",
   "mdd_s_offered": "Oferecido",
   "mdd_s_on_the_way": "A caminho",
+  "mdd_seats": "Ninguém verificou os lugares. Ligue já ao condutor.",
   "mdd_size": "Planeado para um veículo com {h} m de altura.",
   "mdd_stop_line": "Chega por volta das {time}, {n} km",
   "mdd_take_back": "Retomar o trabalho",

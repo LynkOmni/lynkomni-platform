@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "להציג הכול",
   "mdd_away": "במרחק {n} ק״מ, משימות פתוחות: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "הגיע",
   "mdd_s_offered": "הוצעה",
   "mdd_s_on_the_way": "בדרך",
+  "mdd_seats": "איש לא בדק את המושבים. התקשרו לנהג עכשיו.",
   "mdd_size": "תוכנן לרכב בגובה {h} מ׳.",
   "mdd_stop_line": "הגעה בסביבות {time}, {n} ק״מ",
   "mdd_take_back": "להחזיר את המשימה",

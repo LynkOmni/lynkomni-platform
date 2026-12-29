@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Nuna duka",
   "mdd_away": "Nisan km {n}, ayyukan da ke buɗe: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Ya iso",
   "mdd_s_offered": "An miƙa",
   "mdd_s_on_the_way": "A kan hanya",
+  "mdd_seats": "Babu wanda ya duba kujerun. Kira direban yanzu.",
   "mdd_size": "An tsara don mota mai tsayin mita {h}.",
   "mdd_stop_line": "Zai iso kusan {time}, km {n}",
   "mdd_take_back": "Karɓo aikin",

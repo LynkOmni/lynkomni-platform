@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "แสดงทั้งหมด",
   "mdd_away": "ห่าง {n} กม. งานที่ค้างอยู่: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "ถึงแล้ว",
   "mdd_s_offered": "เสนอแล้ว",
   "mdd_s_on_the_way": "กำลังเดินทาง",
+  "mdd_seats": "ยังไม่มีใครตรวจที่นั่ง โทรหาคนขับเดี๋ยวนี้",
   "mdd_size": "วางแผนสำหรับรถสูง {h} ม.",
   "mdd_stop_line": "ถึงประมาณ {time} ระยะ {n} กม.",
   "mdd_take_back": "ดึงงานกลับ",

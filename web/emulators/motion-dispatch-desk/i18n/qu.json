@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Llapanta rikuchiy",
   "mdd_away": "{n} km karupi, kichasqa llamkaykuna: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Chayarun",
   "mdd_s_offered": "Haywasqa",
   "mdd_s_on_the_way": "Ñanpi",
+  "mdd_seats": "Manam pipas tiyanakunata qawarqachu. Kunan choferta waqyay.",
   "mdd_size": "{h} m sayayniyuq awtupaqmi wakichisqa.",
   "mdd_stop_line": "{time} hinapi chayanqa, {n} km",
   "mdd_take_back": "Llamkayta kutichimuy",

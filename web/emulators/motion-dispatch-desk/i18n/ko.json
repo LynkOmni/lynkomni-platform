@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "모두 보기",
   "mdd_away": "{n} km 거리, 진행 중인 작업: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "도착함",
   "mdd_s_offered": "제안됨",
   "mdd_s_on_the_way": "이동 중",
+  "mdd_seats": "아무도 좌석을 확인하지 않았습니다. 지금 운전자에게 전화하세요.",
   "mdd_size": "높이 {h} m 차량에 맞춘 계획입니다.",
   "mdd_stop_line": "{time}쯤 도착, {n} km",
   "mdd_take_back": "작업 회수",

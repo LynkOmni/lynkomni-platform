@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "すべて表示",
   "mdd_away": "{n} km 先、対応中の仕事：{m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "到着",
   "mdd_s_offered": "依頼中",
   "mdd_s_on_the_way": "移動中",
+  "mdd_seats": "誰も座席を確認していません。今すぐ運転者に電話してください。",
   "mdd_size": "高さ{h} mの車両向けの計画です。",
   "mdd_stop_line": "{time}ごろ到着、{n} km",
   "mdd_take_back": "仕事を引き取る",

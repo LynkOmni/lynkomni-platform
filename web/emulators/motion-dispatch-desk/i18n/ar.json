@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "عرض الكل",
   "mdd_away": "على بعد {n} كم، المهام المفتوحة: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "تم الوصول",
   "mdd_s_offered": "معروضة",
   "mdd_s_on_the_way": "في الطريق",
+  "mdd_seats": "لم يفحص أحد المقاعد. اتصل بالسائق الآن.",
   "mdd_size": "مخطط لمركبة ارتفاعها {h} م.",
   "mdd_stop_line": "يصل نحو {time}، {n} كم",
   "mdd_take_back": "استرجاع المهمة",

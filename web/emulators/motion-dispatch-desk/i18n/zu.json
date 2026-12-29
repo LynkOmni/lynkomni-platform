@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Bonisa konke",
   "mdd_away": "Ibanga elingu-{n} km, imisebenzi evuliwe: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Ifikile",
   "mdd_s_offered": "Unikeziwe",
   "mdd_s_on_the_way": "Isendleleni",
+  "mdd_seats": "Akekho ohlole izihlalo. Shayela umshayeli ucingo manje.",
   "mdd_size": "Kuhlelelwe imoto enobude obungu-{h} m ukuya phezulu.",
   "mdd_stop_line": "Ufika cishe ngo-{time}, {n} km",
   "mdd_take_back": "Buyisa umsebenzi",

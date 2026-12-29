@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "پیشاندانی هەموو",
   "mdd_away": "{n} کم دوور، کارە کراوەکان: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "گەیشت",
   "mdd_s_offered": "پێشنیار کراوە",
   "mdd_s_on_the_way": "لە ڕێگادایە",
+  "mdd_seats": "کەس کورسییەکانی نەپشکنیوە. ئێستا پەیوەندی بە شۆفێر بکە.",
   "mdd_size": "بۆ ئۆتۆمبێلێک داڕێژراوە کە بەرزییەکەی {h} مەترە.",
   "mdd_stop_line": "نزیکەی {time} دەگات، {n} کم",
   "mdd_take_back": "کارەکە وەربگرەوە",

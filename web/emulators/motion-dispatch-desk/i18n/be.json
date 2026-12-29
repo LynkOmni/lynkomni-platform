@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Паказаць усё",
   "mdd_away": "За {n} км, адкрытых заданняў: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Прыбыў",
   "mdd_s_offered": "Прапанавана",
   "mdd_s_on_the_way": "У дарозе",
+  "mdd_seats": "Ніхто не праверыў месцы. Патэлефануйце кіроўцу зараз.",
   "mdd_size": "Разлічана на машыну вышынёй {h} м.",
   "mdd_stop_line": "Прыбыццё каля {time}, {n} км",
   "mdd_take_back": "Забраць заданне",

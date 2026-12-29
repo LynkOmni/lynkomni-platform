@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Onyesha zote",
   "mdd_away": "Umbali wa km {n}, kazi zilizo wazi: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Amefika",
   "mdd_s_offered": "Imetolewa",
   "mdd_s_on_the_way": "Njiani",
+  "mdd_seats": "Hakuna aliyekagua viti. Mpigie dereva sasa.",
   "mdd_size": "Imepangwa kwa gari lenye urefu wa kwenda juu wa mita {h}.",
   "mdd_stop_line": "Atafika karibu {time}, km {n}",
   "mdd_take_back": "Rudisha kazi",

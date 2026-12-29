@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Tampilkan semua",
   "mdd_away": "Berjarak {n} km, pekerjaan terbuka: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Tiba",
   "mdd_s_offered": "Ditawarkan",
   "mdd_s_on_the_way": "Dalam perjalanan",
+  "mdd_seats": "Belum ada yang memeriksa kursi. Hubungi pengemudi sekarang.",
   "mdd_size": "Direncanakan untuk kendaraan setinggi {h} m.",
   "mdd_stop_line": "Tiba sekitar {time}, {n} km",
   "mdd_take_back": "Ambil kembali pekerjaan",

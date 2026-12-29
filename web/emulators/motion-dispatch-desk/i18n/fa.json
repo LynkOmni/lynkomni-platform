@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "نمایش همه",
   "mdd_away": "{n} کیلومتر فاصله، کارهای باز: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "رسیده",
   "mdd_s_offered": "پیشنهادشده",
   "mdd_s_on_the_way": "در راه",
+  "mdd_seats": "هیچ‌کس صندلی‌ها را بررسی نکرده است. همین حالا با راننده تماس بگیرید.",
   "mdd_size": "برنامه‌ریزی‌شده برای خودرویی به ارتفاع {h} متر.",
   "mdd_stop_line": "حدود {time} می‌رسد، {n} کیلومتر",
   "mdd_take_back": "پس گرفتن کار",

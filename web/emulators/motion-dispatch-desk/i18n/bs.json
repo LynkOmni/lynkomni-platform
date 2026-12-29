@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Prikaži sve",
   "mdd_away": "Na {n} km, otvoreni poslovi: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Stigao",
   "mdd_s_offered": "Ponuđeno",
   "mdd_s_on_the_way": "Na putu",
+  "mdd_seats": "Niko nije provjerio sjedišta. Odmah pozovite vozača.",
   "mdd_size": "Planirano za vozilo visoko {h} m.",
   "mdd_stop_line": "Stiže oko {time}, {n} km",
   "mdd_take_back": "Vrati posao",

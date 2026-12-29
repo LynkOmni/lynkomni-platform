@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Vis alle",
   "mdd_away": "{n} km unna, åpne oppdrag: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Framme",
   "mdd_s_offered": "Tilbudt",
   "mdd_s_on_the_way": "På vei",
+  "mdd_seats": "Ingen har sjekket setene. Ring sjåføren nå.",
   "mdd_size": "Planlagt for et kjøretøy som er {h} m høyt.",
   "mdd_stop_line": "Framme rundt {time}, {n} km",
   "mdd_take_back": "Ta oppdraget tilbake",

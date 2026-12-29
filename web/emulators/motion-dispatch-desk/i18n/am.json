@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "ሁሉንም አሳይ",
   "mdd_away": "{n} ኪሜ ርቀት፣ ክፍት ሥራዎች፦ {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "ደርሷል",
   "mdd_s_offered": "ቀርቧል",
   "mdd_s_on_the_way": "በመንገድ ላይ",
+  "mdd_seats": "መቀመጫዎቹን ማንም አላረጋገጠም። አሁን ለሾፌሩ ይደውሉ።",
   "mdd_size": "{h} ሜትር ከፍታ ላለው ተሽከርካሪ የታቀደ።",
   "mdd_stop_line": "በ{time} ገደማ ይደርሳል፣ {n} ኪሜ",
   "mdd_take_back": "ሥራውን መልሰህ ውሰድ",

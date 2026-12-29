@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Fi gbogbo rẹ̀ hàn",
   "mdd_away": "Ó jìnnà tó km {n}, àwọn iṣẹ́ tó ṣí sílẹ̀: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Ti dé",
   "mdd_s_offered": "A ti fi lọ̀",
   "mdd_s_on_the_way": "Lójú ọ̀nà",
+  "mdd_seats": "Kò sí ẹni tó yẹ àwọn ìjókòó wò. Ẹ pe awakọ̀ báyìí.",
   "mdd_size": "A ṣètò rẹ̀ fún ọkọ̀ tó ga ní mítà {h}.",
   "mdd_stop_line": "Yóò dé ní nǹkan bí {time}, km {n}",
   "mdd_take_back": "Gba iṣẹ́ náà padà",

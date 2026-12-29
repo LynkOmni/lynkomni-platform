@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "সব দেখান",
   "mdd_away": "{n} কিমি দূরে, খোলা কাজ: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "পৌঁছেছে",
   "mdd_s_offered": "প্রস্তাবিত",
   "mdd_s_on_the_way": "পথে",
+  "mdd_seats": "কেউ আসন দেখেনি। এখনই চালককে ফোন করুন।",
   "mdd_size": "{h} মিটার উঁচু গাড়ির জন্য পরিকল্পিত।",
   "mdd_stop_line": "প্রায় {time}-এ পৌঁছাবে, {n} কিমি",
   "mdd_take_back": "কাজ ফিরিয়ে নিন",

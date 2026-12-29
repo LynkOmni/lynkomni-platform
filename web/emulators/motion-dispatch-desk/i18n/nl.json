@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Alles tonen",
   "mdd_away": "{n} km verderop, open opdrachten: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Aangekomen",
   "mdd_s_offered": "Aangeboden",
   "mdd_s_on_the_way": "Onderweg",
+  "mdd_seats": "Niemand heeft de stoelen gecontroleerd. Bel nu de bestuurder.",
   "mdd_size": "Gepland voor een voertuig van {h} m hoog.",
   "mdd_stop_line": "Aankomst rond {time}, {n} km",
   "mdd_take_back": "Opdracht terugnemen",

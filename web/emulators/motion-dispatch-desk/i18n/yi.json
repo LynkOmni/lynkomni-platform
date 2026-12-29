@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "ווײַזן אַלץ",
   "mdd_away": "{n} ק״מ ווײַט, אָפֿענע אַרבעטן: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "אָנגעקומען",
   "mdd_s_offered": "אָנגעבאָטן",
   "mdd_s_on_the_way": "אויפֿן וועג",
+  "mdd_seats": "קיינער האָט נישט קאָנטראָלירט די זיצן. קלינגט איצט צום שאָפֿער.",
   "mdd_size": "געפּלאַנט פֿאַר אַ פֿאָרמיטל {h} מעטער הויך.",
   "mdd_stop_line": "קומט אָן אַרום {time}, {n} ק״מ",
   "mdd_take_back": "צוריקנעמען די אַרבעט",

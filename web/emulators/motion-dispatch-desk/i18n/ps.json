@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "ټول وښایاست",
   "mdd_away": "{n} کیلومتره لرې، پرانیستې دندې: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "رسېدلی",
   "mdd_s_offered": "وړاندیز شوې",
   "mdd_s_on_the_way": "په لاره کې",
+  "mdd_seats": "هېچا څوکۍ نه دي کتلې. اوس چلوونکي ته زنګ ووهئ.",
   "mdd_size": "د {h} مترو لوړ موټر لپاره پلان شوې.",
   "mdd_stop_line": "شاوخوا {time} رسېږي، {n} کیلومتره",
   "mdd_take_back": "دنده بېرته واخلئ",

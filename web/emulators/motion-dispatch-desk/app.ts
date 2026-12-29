@@ -27,6 +27,8 @@ import { MotionRoads, mrStreets } from "../../../ts/src/motionroads.js";
 import { MOTION_STREETS } from "../../../ts/src/motionstreets.generated.js";
 import { LiveDispatch, dsRoute } from "../../../ts/src/dispatchlive.js";
 import type { DsDriver, DsFail, DsJob, DsPlan, DsState } from "../../../ts/src/dispatchlive.js";
+import { LiveFleetWork } from "../../../ts/src/fleetwork.js";
+import { LiveMotion } from "../../../ts/src/motionlive.js";
 import { MOTION } from "../../../ts/src/motion.generated.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -65,7 +67,18 @@ const now = (): number => Math.floor(Date.now() / 1000);
 const me = (): string => (GATE.role() === "owner" ? "o1" : "m1");
 let D = new LiveDispatch(PEOPLE, now), NUM: Record<string, number> = {}, CREW: DsDriver[] = [];
 const SIZE: Record<string, { h_cm: number }> = { d1: { h_cm: 260 }, d2: { h_cm: 190 } };   // 1048 is a garage 210 cm high: Jean's van is too high for it, Aline's car is not
+/** Buses whose round ended and whose seats nobody has looked at in time (ts/src/fleetwork.ts): the desk calls the driver. */
+let FLEET = new LiveMotion(PEOPLE, now), BUSES = new LiveFleetWork(FLEET, (c) => c);
+function busSample(late: boolean): void {
+  FLEET = new LiveMotion(PEOPLE, now); BUSES = new LiveFleetWork(FLEET, (c) => c); if (!late) return;
+  const bus = FLEET.addUnit({ name: "Bus 2", kind: "vehicle", by: "m1" }).id!; BUSES.setCode(bus, "K7P-24M", "m1"); BUSES.endRound(bus, "d2"); BUSES.rounds[0]!.ended -= MOTION.work.seats.late_s + 60;
+}
+function seats(): string {
+  BUSES.tick(); if (GATE.limited) return "";
+  return BUSES.rounds.filter((r) => r.closed === null && r.told).map((r) => alertNoteHtml(t, { word: "urgent", text: `${FLEET.unit(r.unit)?.name ?? ""} · ${NAME[r.driver] ?? ""}`, how: t("mdd_seats") })).join("");
+}
 function seed(): void {
+  busSample(false);
   D = new LiveDispatch(PEOPLE, now); NUM = {};
   CREW = [{ id: "d1", on_duty: true, place: [-1_291_000, 36_814_000], room: 10, skills: [] }, { id: "d2", on_duty: true, place: [-1_285_000, 36_834_000], room: 4, skills: [] }, { id: "d3", on_duty: false, place: null, room: 10, skills: [] }];
   const t0 = now();
@@ -109,7 +122,7 @@ function board(): string {
   const all = shown();
   const col = (id: string, title: string, list: DsJob[]): string => `<section class="col" aria-labelledby="c_${id}"><h3 id="c_${id}">${esc(title)} <span>${list.length}</span></h3>${list.length ? `<ul data-order="fixed" data-why="time_size">${list.map(jobButton).join("")}</ul>` : `<p class="sub">${esc(t("mdd_none"))}</p>`}</section>`;
   const duty = GATE.limited ? [] : CREW.filter((d) => d.on_duty);   // the quiet duress view shows nobody
-  return `${waiting}<h2>${esc(t("mdd_board"))}</h2>
+  return `${waiting}<h2>${esc(t("mdd_board"))}</h2>${seats()}
     <div class="cols">${col("w", t("ppl_qu_state_waiting"), all.filter((j) => j.state === "waiting"))}${col("o", t("mdd_s_offered"), all.filter((j) => j.state === "offered"))}${col("d", t("mdd_with_driver"), all.filter((j) => ["accepted", "on_the_way", "arrived"].includes(j.state)))}${col("f", t("mdd_finished"), all.filter((j) => ["done", "failed", "cancelled"].includes(j.state)))}</div>
     ${duty.length ? `<section class="card" aria-labelledby="c_dr"><h3 id="c_dr">${esc(t("mdd_drivers"))}</h3>${duty.map((d) => `<div class="row"><div><strong>${esc(NAME[d.id] ?? "")}</strong><span class="sub">${esc(t("mdd_jobs"))}: ${D.open(d.id).length}</span></div></div>`).join("")}
       <div class="acts"><button class="secondary" data-act="view:route">${esc(t("mdd_plan_route"))}</button></div></section>` : ""}`;
@@ -199,9 +212,9 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "waiting", "offered", "with_driver", "no_reason", "clash", "failed", "route"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "waiting", "offered", "with_driver", "no_reason", "clash", "failed", "route", "seats"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); S.msg = ""; S.typed = ""; S.open = ""; S.who = "d1"; S.view = k === "route" ? "route" : "board";
+    GATE.goAfterPin(() => { seed(); if (k === "seats") busSample(true); S.msg = ""; S.typed = ""; S.open = ""; S.who = "d1"; S.view = k === "route" ? "route" : "board";
       const [a, b, c, , e] = D.jobs.map((x) => x.id);
       if (k === "waiting") { S.view = "job"; S.open = c!; }
       if (k === "offered") { S.view = "job"; S.open = b!; }

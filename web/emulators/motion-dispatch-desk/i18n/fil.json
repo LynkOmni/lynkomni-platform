@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Ipakita lahat",
   "mdd_away": "{n} km ang layo, mga bukas na trabaho: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Dumating na",
   "mdd_s_offered": "Inialok",
   "mdd_s_on_the_way": "Papunta na",
+  "mdd_seats": "Walang tumingin sa mga upuan. Tawagan ang drayber ngayon.",
   "mdd_size": "Nakaplano para sa sasakyang {h} m ang taas.",
   "mdd_stop_line": "Darating bandang {time}, {n} km",
   "mdd_take_back": "Bawiin ang trabaho",

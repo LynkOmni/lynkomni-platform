@@ -49,5 +49,6 @@
  "mdd_r_unsafe_place": "Unsafe place",
  "mdd_size": "Planned for a vehicle {h} m high.",
  "mdd_low": "Low bridge (sample): {h} m.",
- "mdd_all": "Show all"
+ "mdd_all": "Show all",
+ "mdd_seats": "Nobody has checked the seats. Call the driver now."
 }

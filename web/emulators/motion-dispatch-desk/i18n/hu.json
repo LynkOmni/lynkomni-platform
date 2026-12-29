@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Összes megjelenítése",
   "mdd_away": "{n} km-re, nyitott munkák: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Megérkezett",
   "mdd_s_offered": "Felajánlva",
   "mdd_s_on_the_way": "Úton",
+  "mdd_seats": "Senki sem ellenőrizte az üléseket. Hívja fel most a sofőrt.",
   "mdd_size": "{h} m magas járműre tervezve.",
   "mdd_stop_line": "Érkezés {time} körül, {n} km",
   "mdd_take_back": "Munka visszavétele",

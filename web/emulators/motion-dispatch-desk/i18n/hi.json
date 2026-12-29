@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "सभी दिखाएँ",
   "mdd_away": "{n} किमी दूर, खुले काम: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "पहुँच गए",
   "mdd_s_offered": "प्रस्तावित",
   "mdd_s_on_the_way": "रास्ते में",
+  "mdd_seats": "किसी ने सीटें नहीं जाँचीं। ड्राइवर को अभी फ़ोन करें।",
   "mdd_size": "{h} मीटर ऊँचे वाहन के लिए योजना।",
   "mdd_stop_line": "लगभग {time} पर पहुँचेगा, {n} किमी",
   "mdd_take_back": "काम वापस लें",

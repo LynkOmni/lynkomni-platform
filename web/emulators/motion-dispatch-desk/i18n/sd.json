@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "سڀ ڏيکاريو",
   "mdd_away": "{n} ڪلوميٽر پري، کليل ڪم: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "پهچي ويو",
   "mdd_s_offered": "آڇيل",
   "mdd_s_on_the_way": "رستي ۾",
+  "mdd_seats": "ڪنهن به سيٽون نه جاچيون آهن. هاڻي ڊرائيور کي فون ڪريو.",
   "mdd_size": "{h} ميٽر اوچي گاڏي لاءِ رٿيل.",
   "mdd_stop_line": "اٽڪل {time} تي پهچندو، {n} ڪلوميٽر",
   "mdd_take_back": "ڪم واپس وٺو",

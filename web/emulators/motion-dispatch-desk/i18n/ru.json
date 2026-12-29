@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Показать все",
   "mdd_away": "В {n} км, открытых заданий: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Прибыл",
   "mdd_s_offered": "Предложено",
   "mdd_s_on_the_way": "В пути",
+  "mdd_seats": "Никто не проверил места. Позвоните водителю сейчас.",
   "mdd_size": "Рассчитано на машину высотой {h} м.",
   "mdd_stop_line": "Прибытие около {time}, {n} км",
   "mdd_take_back": "Забрать задание",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Показати всі",
   "mdd_away": "За {n} км, відкритих завдань: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Прибув",
   "mdd_s_offered": "Запропоновано",
   "mdd_s_on_the_way": "У дорозі",
+  "mdd_seats": "Ніхто не перевірив місця. Зателефонуйте водієві зараз.",
   "mdd_size": "Розраховано на машину заввишки {h} м.",
   "mdd_stop_line": "Прибуття близько {time}, {n} км",
   "mdd_take_back": "Забрати завдання",

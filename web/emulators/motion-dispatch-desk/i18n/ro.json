@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "4216e457fbb7faa73a785c521483c5b56644b8aa5ddf6488cff45f5a1589ce37",
+ "source_sha256": "f1c7687b384f252b89c6f5fa28a6f75bbc24f6f76b2984ac2dbd703b14128d60",
  "texts": {
   "mdd_all": "Arătați tot",
   "mdd_away": "La {n} km, lucrări deschise: {m}",
@@ -45,6 +45,7 @@
   "mdd_s_arrived": "Ajuns",
   "mdd_s_offered": "Oferită",
   "mdd_s_on_the_way": "Pe drum",
+  "mdd_seats": "Nimeni nu a verificat locurile. Sunați acum șoferul.",
   "mdd_size": "Planificat pentru un vehicul înalt de {h} m.",
   "mdd_stop_line": "Sosire în jurul orei {time}, {n} km",
   "mdd_take_back": "Luați înapoi lucrarea",
