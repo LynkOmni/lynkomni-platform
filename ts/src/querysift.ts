@@ -1,0 +1,35 @@
+/** LynkQuery's word table: filters, order, totals and the choice of several words. Pure rules; ts/src/queryview.ts draws them.
+ *  Nothing is guessed: a word without a figure never passes a filter on that figure, and totals say only what is known. */
+import { asciiDigits } from "./codefield.js";
+import { qyJoin, qyNorm, qyShows, type QyFigure } from "./querywords.js";
+
+export interface QySiftRow { word: string; /** Searches a month; null where there is no figure. */ low: number | null; high: number | null; hard: { score: number; level: string } | null; want: string | null; /** Price of a click in cents; 0 where unknown. */ price: number; tags: string[] }
+export interface QySiftAsk { find?: string; tag?: string; low?: number | null; high?: number | null; level?: string; want?: string; from?: number | null; to?: number | null; has?: string[]; not?: string[]; size?: number }
+export const QY_ORDERS = ["most", "least", "easy", "tough", "dear", "cheap", "az"] as const;
+
+/** Words typed with a comma or a new line between them, in any script. */
+export const qyCommas = (s: string): string[] => [...new Set(s.split(/[,،、，;؛\n]/).map(qyNorm).filter(Boolean))];
+/** A whole number as people type it; null when the box is empty, undefined when it is no whole number. */
+export function qyCount(s: string): number | null | undefined { const v = asciiDigits(s).replace(/[\s,.\u00a0\u202f\u066c]/g, ""); return !v ? null : /^\d{1,12}$/.test(v) ? Number(v) : undefined; }
+
+export function qySift<T extends QySiftRow>(rows: T[], a: QySiftAsk): T[] {
+  const find = qyNorm(a.find ?? ""), low = a.low ?? null, high = a.high ?? null, from = a.from ?? null, to = a.to ?? null;
+  return rows.filter((r) => { const w = qyNorm(r.word); return (!find || w.includes(find)) && (!a.tag || r.tags.includes(a.tag))
+    && (low === null || (r.high !== null && r.high >= low)) && (high === null || (r.low !== null && r.low <= high)) && (!a.level || r.hard?.level === a.level) && (!a.want || r.want === a.want)
+    && (from === null || (r.price > 0 && r.price >= from)) && (to === null || (r.price > 0 && r.price <= to))
+    && (!a.has?.length || a.has.some((x) => qyShows(w, x))) && !(a.not ?? []).some((x) => qyShows(w, x)) && (!a.size || w.split(" ").length >= a.size); });
+}
+/** What is not known stands last, whichever way the list is turned. */
+export function qyOrder<T extends QySiftRow>(rows: T[], by: string): T[] {
+  const of = (r: T): number | null => (by === "easy" || by === "tough" ? r.hard?.score ?? null : by === "dear" || by === "cheap" ? r.price || null : by === "az" ? null : r.high), up = by === "easy" || by === "cheap" || by === "least";
+  return [...rows].sort((a, b) => { const x = of(a), y = of(b); return (x === null || y === null ? Number(x === null) - Number(y === null) : up ? x - y : y - x) || a.word.localeCompare(b.word); });
+}
+/** The whole list in figures: words, their searches together as a range, and how hard they are on average. */
+export function qySums(rows: QySiftRow[]): { words: number; known: number; low: number; high: number; hard: number | null } {
+  const k = rows.filter((r) => r.low !== null), h = rows.filter((r) => r.hard); return { words: rows.length, known: k.length, low: k.reduce((n, r) => n + r.low!, 0), high: k.reduce((n, r) => n + r.high!, 0), hard: h.length ? Math.round(h.reduce((n, r) => n + r.hard!.score, 0) / h.length) : null };
+}
+/** One word in all countries that have a figure of their own. Figures that name no country are left out, so nothing is counted twice. */
+export function qyAllLands(figs: QyFigure[]): { low: number; high: number; lands: { country: string; low: number; high: number }[] } | null {
+  const lands = [...new Set(figs.map((f) => f.country ?? ""))].filter(Boolean).flatMap((country) => { const j = qyJoin(figs.filter((f) => f.country === country)); return j.state === "no_data" ? [] : [{ country, low: j.low, high: j.high }]; }).sort((a, b) => b.high - a.high || a.country.localeCompare(b.country));
+  return lands.length ? { low: lands.reduce((n, x) => n + x.low, 0), high: lands.reduce((n, x) => n + x.high, 0), lands } : null;
+}

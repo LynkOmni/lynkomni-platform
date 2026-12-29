@@ -134,3 +134,12 @@
 .qv-qr { box-sizing: border-box; inline-size: 176px; block-size: 176px; padding: 8px; border-radius: var(--radius-control); background: var(--device-paper); color: var(--on-device-paper); }
 .qv-qr svg { inline-size: 100%; block-size: 100%; display: block; }
 .qv-qr .qr-bg { fill: var(--device-paper); }
+/* choosing several words: a box beside each */
+.qv-tick { flex: none; display: grid; place-items: center; inline-size: 48px; block-size: 48px; margin: -10px -10px -10px -12px; padding: 0; border: 0; background: none; color: var(--text-primary); cursor: pointer; align-self: start; }
+.qv-tick::before { content: ""; box-sizing: border-box; inline-size: 22px; block-size: 22px; border: 2px solid var(--border-input); border-radius: var(--radius-small); background: var(--bg-surface); }
+.qv-tick[aria-checked="true"]::before { border-color: var(--brand-ink); background: var(--brand-ink); color: var(--bg-surface); content: "✓"; font: 700 15px/18px var(--font-body); text-align: center; }
+.qv-btn[aria-pressed="true"] { border-color: var(--brand-ink); color: var(--brand-ink); }
+.qv-chosen { padding: 12px; border-radius: var(--radius-control); background: var(--bg-subtle); }
+.qv-chosen .qv-sub { color: var(--text-primary); }
+.qv-form > .qv-acts { align-items: center; }
+.qv-row > .qv-tick + .qv-main:has(+ strong) > b { flex-basis: 30%; }
