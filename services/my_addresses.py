@@ -35,8 +35,18 @@ class MyAddresses:
         a = json.loads(s.vault.get(l["ref"]) or "{}") if l else {}
         return {k: a[k] for k in D.address_seen(who, step) if a.get(k)}
 
+    def open_of(s, person, aid): return s._one(person, aid).get("open")
+
+    def order_open(s, order):
+        l = s.lent.get(order); return json.loads(s.vault.get(l["ref"]) or "{}").get("open") if l else None
+
+    def _no_door(s, l):
+        """The code of the gate or door goes the moment the order ends, before the rest of the address."""
+        a = json.loads(s.vault.get(l["ref"]) or "{}")
+        if a.pop("door", ""): s._drop(l["ref"]); l["ref"] = s.vault.put(l["person"], "address", json.dumps(a, ensure_ascii=False))
+
     def ended(s, order, now=None):
-        if order in s.lent and s.lent[order]["ends"] is None: s.lent[order]["ends"] = (int(time.time()) if now is None else now) + DETAILS["copy_days_after_end"] * D.DAY
+        if order in s.lent and s.lent[order]["ends"] is None: s._no_door(s.lent[order]); s.lent[order]["ends"] = (int(time.time()) if now is None else now) + DETAILS["copy_days_after_end"] * D.DAY
 
     def tick(s, now):
         over = [o for o, l in s.lent.items() if l["ends"] is not None and now >= l["ends"]]

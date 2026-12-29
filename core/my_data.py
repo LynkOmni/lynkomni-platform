@@ -1,7 +1,7 @@
 """What is kept about a person and the privacy checkup: the rules alone (catalog/my-data.v1.json; LynkID, build section 7).
 
 The cloud service is identity/my_data.py and the device side ts/src/mydata.ts (python3 tools/my_data_vectors.py after a change)."""
-import json, os
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "my-data.v1.json"), encoding="utf-8") as _f:
@@ -79,7 +79,23 @@ def pin_ok(p): return isinstance(p, (list, tuple)) and len(p) == 2 and all(isins
 def address_details(more):
     """The details as they are kept: single spaces, each wish once in the register's order, nothing unknown."""
     a, more = REG["follow"]["addresses"]["details"], more or {}
-    return {**{k: " ".join(str(more.get(k) or "").split()) for k in a["longest"]}, "pin": list(more["pin"]) if more.get("pin") else None, "wishes": [w for w in a["wishes"] if w in (more.get("wishes") or [])]}
+    return {**{k: " ".join(str(more.get(k) or "").split()) for k in a["longest"]}, "pin": list(more["pin"]) if more.get("pin") else None, "wishes": [w for w in a["wishes"] if w in (more.get("wishes") or [])],
+            "door": " ".join(str(more.get("door") or "").split()), "open": _open(more.get("open"))}
+
+
+def _open(o):
+    """{days: [1 Monday .. 7 Sunday], from, to} in minutes of the day, or None: at any time."""
+    return {"days": sorted(set(o.get("days") or [])), "from": o.get("from"), "to": o.get("to")} if o else None
+
+
+def open_ok(o):
+    whole = lambda n: isinstance(n, int) and not isinstance(n, bool)
+    return o is None or (bool(o["days"]) and all(whole(d) and 1 <= d <= 7 for d in o["days"]) and whole(o["from"]) and whole(o["to"]) and 0 <= o["from"] < o["to"] <= 1440)
+
+
+def open_at(o, weekday, start, end):
+    """Whether somebody is at the address for the whole of this time (weekday 1 Monday to 7 Sunday, minutes of the day)."""
+    return not o or (weekday in o["days"] and o["from"] <= start and end <= o["to"])
 
 
 def address_problems(label, text, more, held):
@@ -94,13 +110,15 @@ def address_problems(label, text, more, held):
     out += [f"long_{k}" for k, n in a["details"]["longest"].items() if len(d[k]) > n]
     asked = (more or {}).get("wishes") or []
     if any(x in asked and y in asked for x, y in a["details"]["not_together"]): out.append("wishes")
+    if d["door"] and (len(d["door"]) > a["details"]["door_longest"] or not re.fullmatch(r"[A-Za-z0-9*# ]+", d["door"])): out.append("door")
+    if not open_ok(d["open"]): out.append("open")
     if "secret" not in out and any(chat.mask(d[k])["found"] for k in a["details"]["longest"]): out.append("secret")
     return out
 
 
 def address_seen(who, step):
     """What an order's address shows: the buyer all of it, whoever brings it everything but its label and only while carrying it, the shop nothing."""
-    d = REG["follow"]["addresses"]["details"]; parts = ("text", *d["longest"], "pin", "wishes")
+    d = REG["follow"]["addresses"]["details"]; parts = ("text", *d["longest"], "pin", "wishes", "door", "open")
     return (*parts, "label") if who == "buyer" else parts if who == "deliverer" and step == d["carried_at"] else ()
 
 

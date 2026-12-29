@@ -1523,6 +1523,15 @@
    ],
    "note": "A season permit became free and is offered to the next in line until this time."
   },
+  "CarryLineSaid": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "by",
+    "n"
+   ],
+   "note": "The buyer or whoever brings an order on its way sent a line: only which side, never the line and never who."
+  },
   "PreOrderMoved": {
    "written_by": "cloud",
    "payload": [

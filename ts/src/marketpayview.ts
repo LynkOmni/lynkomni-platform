@@ -8,9 +8,9 @@ import type { MwLook } from "./marketwishview.js";
 
 export interface MpCard { id: string; held: number; /** The last four of its printed code. */ ends: string }
 /** What this person has at a shop. `look` asks the cloud about a typed code: the card, or null when nothing is known or left. */
-export interface MpShop { cards: readonly MpCard[]; rewards: readonly { id: string; what: string }[]; look: (code: string) => MpCard | null }
-export interface MpState { on: string[]; typed: string; found: MpCard[]; bad: boolean; reward: string; company: boolean; name: string; number: string; tried: boolean }
-export const mpStart = (): MpState => ({ on: [], typed: "", found: [], bad: false, reward: "", company: false, name: "", number: "", tried: false });
+export interface MpShop { cards: readonly MpCard[]; rewards: readonly { id: string; what: string }[]; look: (code: string) => MpCard | null; /** The person's own businesses that can take the order as an expense: never the shop, in the shop's currency. */ firms?: readonly { id: string; name: string; number?: string }[] }
+export interface MpState { on: string[]; typed: string; found: MpCard[]; bad: boolean; reward: string; company: boolean; /** The buyer's own business that takes the order as an expense, chosen here; send: they said so. */ books: string; send: boolean; name: string; number: string; tried: boolean }
+export const mpStart = (): MpState => ({ on: [], typed: "", found: [], bad: false, reward: "", company: false, books: "", send: false, name: "", number: "", tried: false });
 
 const mpAll = (x: MpShop | undefined, s: MpState): MpCard[] => [...(x?.cards ?? []), ...s.found.filter((c) => !x?.cards.some((y) => y.id === c.id))];
 /** What the chosen cards pay, in the order they were chosen, and what is left. */
@@ -26,8 +26,9 @@ export function mpHtml(x: MpShop | undefined, s: MpState, cur: string, o: MwLook
     <div class="mk-find mk-codebox"><label for="mkCard">${esc(t("mko_p_code"))}</label><div class="mk-findrow"><input id="mkCard" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="7F3A-90BC-12DE" value="${esc(s.typed)}" data-in="mk:p_code"><button type="button" class="${o.btn.secondary}" data-act="mk:p_use"${off}>${esc(t("mko_p_use"))}</button></div></div>
     ${s.bad ? noticeHtml(t, { level: "error", text: t("mko_p_unknown"), field: "mkCard", how: t("fd_type_again") }) : ""}<p class="mk-note">${esc(t("mko_p_held"))}</p></div></details>`;
   const rewards = x?.rewards.length ? `<label class="mk-find" for="mkReward"><span>${esc(t("mko_p_reward"))}</span><select id="mkReward" data-in="mk:p_reward" data-order="fixed" data-why="most_used"><option value="">–</option>${x.rewards.map((r) => `<option value="${esc(r.id)}"${r.id === s.reward ? " selected" : ""}>${esc(r.what)}</option>`).join("")}</select></label>` : "";
-  const company = `${tick("p_company", s.company, t("mko_p_company"), o)}${s.company ? `<div class="mk-find"><label for="mkFirm">${esc(t("mko_p_name"))}</label><input id="mkFirm" type="text" autocomplete="organization" dir="auto" data-must placeholder="${esc(t("hint_shop"))}" value="${esc(s.name)}" data-in="mk:p_name"></div>${bad === "name" ? noticeHtml(t, { level: "error", text: t("mk_need"), field: "mkFirm", how: t("mko_p_e_name") }) : ""}
-    <div class="mk-find"><label for="mkFirmNo">${esc(t("mko_p_number"))}</label><input id="mkFirmNo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="P051234567X" value="${esc(s.number)}" data-in="mk:p_number"></div>${bad === "number" ? noticeHtml(t, { level: "error", text: t("mko_p_e_number"), field: "mkFirmNo", how: t("fd_type_again") }) : ""}<p class="mk-note">${esc(t("mko_p_later"))}</p>` : ""}`;
+  const firms = x?.firms ?? [], firm = firms.find((f) => f.id === s.books);
+  const company = `${tick("p_company", s.company, t("mko_p_company"), o)}${s.company ? `${firms.length ? `<label class="mk-find" for="mkOwn"><span>${esc(t("mko_p_own"))}</span><select id="mkOwn" data-in="mk:p_own" data-order="alpha"><option value="" data-place="first">–</option>${firms.map((f) => `<option value="${esc(f.id)}"${f === firm ? " selected" : ""}>${esc(f.name)}</option>`).join("")}</select></label>` : ""}<div class="mk-find"><label for="mkFirm">${esc(t("mko_p_name"))}</label><input id="mkFirm" type="text" autocomplete="organization" dir="auto" data-must placeholder="${esc(t("hint_shop"))}" value="${esc(s.name)}" data-in="mk:p_name"></div>${bad === "name" ? noticeHtml(t, { level: "error", text: t("mk_need"), field: "mkFirm", how: t("mko_p_e_name") }) : ""}
+    <div class="mk-find"><label for="mkFirmNo">${esc(t("mko_p_number"))}</label><input id="mkFirmNo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="P051234567X" value="${esc(s.number)}" data-in="mk:p_number"></div>${bad === "number" ? noticeHtml(t, { level: "error", text: t("mko_p_e_number"), field: "mkFirmNo", how: t("fd_type_again") }) : ""}<p class="mk-note">${esc(t("mko_p_later"))}</p>${firm ? `${tick("p_send", s.send, t("mko_p_exp", { name: firm.name }), o)}<p class="mk-note">${esc(t("mko_p_exp_how"))}</p>` : ""}` : ""}`;
   return `${cards}<div class="mk-wish">${rewards}${company}</div>`;
 }
 /** Under the full amount: what the cards pay and what is left. */
@@ -38,10 +39,11 @@ export function mpSumsHtml(total: number, rest: number, cur: string, o: MwLook):
 export function mpTap(s: MpState, what: string, v: string, x: MpShop | undefined, online: boolean): boolean {
   if (what === "p_card") s.on = s.on.includes(v) ? s.on.filter((i) => i !== v) : [...s.on, v];
   else if (what === "p_company") { s.company = !s.company; s.tried = false; }
+  else if (what === "p_send") s.send = !s.send;
   else if (what === "p_use") { if (!online || !s.typed.trim()) return true; const c = x?.look(s.typed.toUpperCase().replace(/[^A-Z0-9]/g, "")) ?? null; s.bad = !c; if (c) { if (!mpAll(x, s).some((y) => y.id === c.id)) s.found = [...s.found, c]; if (!s.on.includes(c.id)) s.on = [...s.on, c.id]; s.typed = ""; } }
   else return false; return true;
 }
 /** Typing keeps the words; null: not one of these. */
-export function mpInput(s: MpState, field: string, v: string): boolean | null {
-  if (field === "p_code") s.typed = v.slice(0, 40); else if (field === "p_name") s.name = v; else if (field === "p_number") s.number = v; else if (field === "p_reward") { s.reward = v; return true; } else return null; return false;
+export function mpInput(s: MpState, field: string, v: string, x?: MpShop): boolean | null {
+  if (field === "p_code") s.typed = v.slice(0, 40); else if (field === "p_name") s.name = v; else if (field === "p_number") s.number = v; else if (field === "p_own") { s.books = v; s.send = false; const f = x?.firms?.find((y) => y.id === v); if (f) { s.name = f.name; s.number = f.number ?? ""; } return true; } else if (field === "p_reward") { s.reward = v; return true; } else return null; return false;
 }

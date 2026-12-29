@@ -66,15 +66,24 @@ class MarketPay:
     def check(s, person, m, reward, company, t):
         if reward is not None and reward not in {v["id"] for v in s.rewards(person, m, t)}: raise ValueError("this reward cannot be used")
         if company is not None and MP.company_problem(company.get("name", ""), company.get("number")): raise ValueError("a company has a name, and its number only letters and digits")
+        if company is not None and company.get("books") is not None and company["books"] not in {b["id"] for b in s.firms(person, s.p.market._biz(m)["currency"], m)}: raise ValueError("only a business this person works at")
+
+    def firms(s, person, currency, but=None):
+        """The businesses this person works at that can take the order as an expense: never the shop itself, and in one currency."""
+        def cur(m):
+            try: return s.p.market._biz(m)["currency"]
+            except ValueError: return None
+        return [{"id": b["internal"], "name": b["name"]} for b in s.p.account.memberships(person) if b["internal"] != but and cur(b["internal"]) == currency]
 
     def keep(s, o, reward, company):
+        if company is not None and company.get("books"): o["books"] = company["books"]
         if reward is not None: s.p.rewards.use(o["merchant"], reward, o["id"], s.p.market._at); o["reward"] = reward
         if company is not None: o["company"] = s.p.vault.put(o["buyer"], "order_company", json.dumps({"name": " ".join(company["name"].split()), "number": str(company.get("number") or "").strip()}, ensure_ascii=False))
 
     def seen(s, o):
         """For the buyer and the shop alike: who the bill is for, its number once it exists, and the reward to add."""
         v = s.p.rewards.vouchers.get(o.get("reward")); c = json.loads(s.p.vault.get(o["company"]) or "null") if o.get("company") else None
-        return {"reward": v["what"] if v else None, "company": c, "bill": o.get("bill")}
+        return {"reward": v["what"] if v else None, "company": c, "bill": o.get("bill"), "expense": o.get("expense")}
 
     # ---- the order goes on
     def ended(s, o):
@@ -90,6 +99,9 @@ class MarketPay:
         for x in o["stored"]:
             if x["amount"]: s.p.c.store.append(m, "server", "VoucherRedeemed", {"redemption_id": uuid7(), "voucher_id": x["id"], "amount": x["amount"], "currency": o["currency"], "side": "external"})
         money = cash if o["pay"] == "cash" else o["paid"]; mine = max(0, MP.shops_part(money, o["delivery"], bool(o["choice"] and o["choice"]["by"] == "matched")))
+        matched = bool(o["choice"] and o["choice"]["by"] == "matched"); fee = MP.fee_for_shop(money, o["delivery"], (o["choice"] or {}).get("seller_pays", 0), matched and o["way"] == "delivery")
+        if fee["cost"]: online = fee["taken"] if o["pay"] == "online" else 0; s.p.books._post_journal(m, "market_delivery", [l for l in (["6000", fee["cost"], 0], ["1010", 0, online], ["2000", 0, fee["cost"] - online]) if l[1] or l[2]], "lynkmarket")
+        if o.get("books"): s._expense(o, money)
         if not o.get("company"): s._post(m, "1000" if o["pay"] == "cash" else "1010", mine); return
         o["bill"] = s._bill(o, mine, by_cards)
 
@@ -98,6 +110,19 @@ class MarketPay:
         if not amount: return
         tot = s.p.invoicing.totals(m, [{"qty_milli": 1000, "unit_minor": amount}], included=True)
         s.p.books._post_journal(m, "market_sale", [l for l in ([into, amount, 0], ["4000", 0, tot["net_minor"]], ["2100", 0, tot["tax_minor"]]) if l[1] or l[2]], "lynkmarket")
+
+    def _expense(s, o, money):
+        """What the person paid with their own money, as a claim at the business they chose; somebody else there approves it."""
+        if not money or o["books"] not in {b["id"] for b in s.firms(o["buyer"], o["currency"], o["merchant"])}: return   # they left it since
+        o["expense"] = {"claim": s.p.books.submit_claim(o["books"], o["buyer"], "receipt", total_minor=money)["claim"], "over": 0}
+
+    def _expense_back(s, o, amount):
+        """Money that came back: a claim nobody approved yet asks for less; after that the person is told to give it back."""
+        x = o.get("expense")
+        if not x or not amount: return
+        c = s.p.books.claims[x["claim"]]
+        if c["state"] != "submitted": x["over"] += amount; return
+        c["total"] = max(0, c["total"] - amount); c["state"] = c["state"] if c["total"] else "withdrawn"
 
     def _bill(s, o, mine, by_cards):
         """LynkInv makes the bill for the company, paid already. When the shop's plan cannot, the sale still posts and the shop is told."""
@@ -127,4 +152,5 @@ class MarketPay:
 
     def went_back(s, o, amount, by_hand):
         """Money that was returned for goods already sold leaves the books the way it came."""
+        s._expense_back(o, amount)
         if amount and o["received_at"]: s.p.books._post_journal(o["merchant"], "market_refund", [["6400", amount, 0], ["1000" if by_hand else "1010", 0, amount]], "lynkmarket")

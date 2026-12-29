@@ -64,6 +64,17 @@ def register(flow, platform):
 
     flow.handle("ahead-item-here", ahead_here); flow.handle("ahead-day-moved", ahead_moved)
 
+    def carry_said(f, m, p, now):
+        """The other side is told that a line waits, never which one: it is read on the order itself, while it is on its way."""
+        o = k.orders.get(p["order_id"])
+        if not o or o["step"] != "on_the_way": return None
+        ref = f"{o['id']}:{p['n']}"
+        if p["by"] == "carrier": platform.notifier.notify("carrier_line", o["buyer"], ref, now, record=o["id"])
+        else: platform.notifier.notify("carrier_answer", m, ref, now, record=o["id"], business=m)
+        return {"why": "the buyer and whoever brings the order reach each other without a number"}
+
+    flow.handle("carry-line-told", carry_said)
+
     c = platform.brand_care
 
     def staff(m, kind, ref, now, facts, record):

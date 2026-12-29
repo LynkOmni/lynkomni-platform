@@ -3507,6 +3507,26 @@
    "note": "LynkMarket: the price of an item you asked about dropped, once for each lower price (104)"
   },
   {
+   "id": "carrier_line",
+   "area": "orders",
+   "trigger": "CarryLineSaid",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: whoever brings your order sent you a line; it is read on the order while it is on its way, never in the message, and no number is shown (104)"
+  },
+  {
    "id": "ahead_day_moved",
    "area": "orders",
    "trigger": "PreOrderDayMoved",
@@ -3565,6 +3585,26 @@
    "actions": [],
    "build_section": 7,
    "note": "LynkMarket: your question about an item was answered; only when you ticked that you want to hear (104)"
+  },
+  {
+   "id": "carrier_answer",
+   "area": "orders",
+   "trigger": "CarryLineSaid",
+   "audience": "merchant_owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: the buyer of an order on its way sent a line to whoever brings it; the message never names the buyer (104)"
   },
   {
    "id": "item_question",

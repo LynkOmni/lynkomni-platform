@@ -233,7 +233,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if (buyer, key) in s.asked: return s.view(buyer, s.asked[(buyer, key)], t)
         if pay not in ("online", "cash"): raise ValueError("unknown way to pay")
         if way == "delivery" and address is not None: metres = s.metres(buyer, m, address)      # worked out here from the two places, never taken from the page
-        no = s.p.market_wishes.problem(m, slot, gift, note, t)                                  # the shop is away, or that time is full
+        no = s.p.market_wishes.problem(m, slot, gift, note, t, there=s.p.my_addresses.open_of(buyer, address) if way == "delivery" and address is not None else None)                                  # the shop is away, or that time is full
         if no: return {"refused": no["why"], **{k: v for k, v in no.items() if k != "why"}}
         q = s.quote(m, items, way, choice, metres, area, offers, t, _off, code, buyer, s.p.market_wishes.wrap(m, gift))
         if "why" in q: return {"refused": q["why"], **{k: v for k, v in q.items() if k != "why"}}
@@ -332,7 +332,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         s._signal(o["merchant"], "MarketOrderMoved", {"state": "prepared" if to == "ready" and o["way"] == "delivery" else to, "order_id": o["id"], "to": to}, t)
 
     def _end(s, o, to, why, t):
-        s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None; s.p.market_pay.ended(o); s.p.my_addresses.ended(o["id"], t)
+        s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None; s.p.market_pay.ended(o); s.p.market_carry.ended(o["id"]); s.p.my_addresses.ended(o["id"], t)
         s._signal(o["merchant"], "MarketOrderMoved", {"state": "cancelled" if to == "lapsed" else "failed" if to == "payment_failed" else to, "order_id": o["id"], "to": to, **({"reason": why} if why else {})}, t)
         s._owe(o, t)
 
@@ -430,7 +430,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         return s._received(o, t)
 
     def _received(s, o, t):
-        o["step"], o["hand"], o["received_at"] = "received", None, t; s.p.my_addresses.ended(o["id"], t)
+        o["step"], o["hand"], o["received_at"] = "received", None, t; s.p.market_carry.ended(o["id"]); s.p.my_addresses.ended(o["id"], t)
         c = o["choice"]
         if c and c["by"] == "matched": o["share"] = c["share"]             # earned only when the matched delivery arrived
         less = sum(l.get("weighed_back", 0) for l in o["lines"]); cash = max(0, o["rest"] - less) if o["pay"] == "cash" else 0      # the scale said less: cash takes less, a card gets it back

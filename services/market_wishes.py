@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from contract.tools.validate_contract import uuid7
 from core import market as M
 from core import market_times as MI
+from core import my_data as D
 from merchant.automations import _tz
 
 W = MI.W
@@ -57,11 +58,11 @@ class MarketWishes:
             if o["merchant"] == m and o.get("slot") and o["step"] not in OVER and i != but: key = f"{o['slot'][0]}:{o['slot'][1]}"; taken[key] = taken.get(key, 0) + 1
         return MI.slots(x["times"], x["away"], day, minute, taken)
 
-    def problem(s, m, slot, gift, note, t, but=None):
-        """Why this order cannot go like this: {why: away, back_on} or {why: time}; None when it can. Words that are too long are the page's fault."""
+    def problem(s, m, slot, gift, note, t, but=None, there=None):
+        """Why this order cannot go like this: {why: away, back_on}, {why: time} or {why: nobody_there} (there: when somebody is at the address); None when it can. Words that are too long are the page's fault."""
         if MI.words_problem(note, (gift or {}).get("words")): raise ValueError("too many words")
         if gift and gift.get("wrap") and s.of(m)["wrap"] is None: raise ValueError("this shop does not wrap")
-        if slot is not None: return None if list(slot) in s.slots(m, t, but) else {"why": "time"}
+        if slot is not None: return {"why": "time"} if list(slot) not in s.slots(m, t, but) else None if D.open_at(there, MI.weekday(slot[0]), slot[1], slot[2]) else {"why": "nobody_there"}
         back = MI.back_on(s.of(m)["away"], s.clock(m, t)[0]); return {"why": "away", "back_on": back} if back else None
 
     def wrap(s, m, gift): return s.of(m)["wrap"] or 0 if gift and gift.get("wrap") else 0
@@ -94,7 +95,7 @@ class MarketWishes:
         k, t = s.k, _now(now); o = k._own(buyer, oid); m = o["merchant"]; k._at = t
         if o["step"] not in W["change_steps"]: return {"refused": "not_now"}
         if not {i["listing"] for i in items} <= {l["listing"] for l in o["lines"]}: raise ValueError("only what is in the order")
-        no = s.problem(m, slot, None, None, t, but=oid)
+        no = s.problem(m, slot, None, None, t, but=oid, there=None if way != "delivery" else s.p.my_addresses.open_of(buyer, address) if address is not None else s.p.my_addresses.order_open(oid))
         if no and not (no["why"] == "away" and slot is None): return {"refused": no["why"]}
         if way == "delivery" and address is not None: metres = k.metres(buyer, m, address)
         gift = o.get("gift"); had, used, taken = list(o["holds"]), o["offers"], o["taken"]

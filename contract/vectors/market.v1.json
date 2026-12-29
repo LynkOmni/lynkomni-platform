@@ -28749,6 +28749,204 @@
    }
   ]
  },
+ "carry": [
+  {
+   "by": "carrier",
+   "line": "here",
+   "step": "on_the_way",
+   "said": [],
+   "out": null
+  },
+  {
+   "by": "buyer",
+   "line": "here",
+   "step": "on_the_way",
+   "said": [],
+   "out": "unknown"
+  },
+  {
+   "by": "shop",
+   "line": "here",
+   "step": "on_the_way",
+   "said": [],
+   "out": "unknown"
+  },
+  {
+   "by": "buyer",
+   "line": "coming",
+   "step": "ready",
+   "said": [],
+   "out": "not_now"
+  },
+  {
+   "by": "carrier",
+   "line": "here",
+   "step": "on_the_way",
+   "said": [
+    {
+     "by": "carrier",
+     "line": "here"
+    }
+   ],
+   "out": "twice"
+  },
+  {
+   "by": "carrier",
+   "line": "here",
+   "step": "on_the_way",
+   "said": [
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "buyer",
+     "line": "coming"
+    }
+   ],
+   "out": null
+  },
+  {
+   "by": "buyer",
+   "line": "coming",
+   "step": "on_the_way",
+   "said": [
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    }
+   ],
+   "out": null
+  },
+  {
+   "by": "carrier",
+   "line": "late",
+   "step": "on_the_way",
+   "said": [
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    }
+   ],
+   "out": "full"
+  },
+  {
+   "by": "carrier",
+   "line": "late",
+   "step": "on_the_way",
+   "said": [
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    },
+    {
+     "by": "carrier",
+     "line": "gate"
+    },
+    {
+     "by": "carrier",
+     "line": "here"
+    }
+   ],
+   "out": null
+  }
+ ],
  "helps": {
   "goods": [
    {

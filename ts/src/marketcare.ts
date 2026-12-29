@@ -1,5 +1,6 @@
 /** LynkMarket after the order, on screen (section 7, blueprint 104): one order with its help, a problem, sending an item back and a
  *  review. Every rule is ts/src/market.ts; the cloud (services/market.py) alone moves a problem, a return or money. Words: web/market. */
+import type { McaLine } from "./marketcarry.js";
 import type { MoOrder } from "./marketorders.js";
 import { MARKET } from "./market.generated.js";
 import { mkMayRepeat, mkMayReturn, mkMayReview, mkRegularDay, mkMostBack, mkLineValue, mkProblemKinds, mkReviewProblem, mkMayMove } from "./market.js";
@@ -24,7 +25,7 @@ export interface McProblem { picked?: string[]; kind: string; step: "open" | "of
 export interface McOrder {
   order: string; shop: string; when: string; lines: McLine[]; step: MkStep; since: number; delivery: number; back: number; given?: Record<string, number>; cash: boolean; rule: MkReturnRule | null;
   problem: McProblem | null; rets: Record<string, string>; /** What was asked for instead of the money: the new one's name. */ swaps?: Record<string, string>; revs: Record<string, number>; owed: { amount: number; done: boolean } | null;
-  said?: Record<string, McSaid>;
+  said?: Record<string, McSaid>; /** Lines with whoever brings it, while it is on its way. */ carry?: McaLine[];
   /** What was added: a time, a gift, a note, the receiver's own link. */ wish?: MwKept; code?: string; /** The cards it is paid with and what each held, for a change. */ held?: { id: string; held: number }[];
   offers?: readonly string[];                           // the shop's offers it had: one that counts once is not given again
   run?: MoOrder;                                      // where it stands between paying and receiving (ts/src/marketorders.ts)

@@ -693,5 +693,11 @@
  "mkd_a_now": "On sale now",
  "mkd_a_e": "Choose a day after today, at most {n} days ahead.",
  "mko_s_share": "Share this item",
- "mko_s_how": "Copy the address and send it to whoever you like. It says nothing about you."
+ "mko_s_how": "Copy the address and send it to whoever you like. It says nothing about you.",
+ "mko_w_there": "Only times when somebody is at this address are shown.",
+ "mko_p_own": "One of your businesses",
+ "mko_p_exp": "Also send it to the expenses of {name}",
+ "mko_p_exp_how": "Somebody else there approves it. Then the business pays you back.",
+ "mko_p_exp_in": "Sent to the expenses of",
+ "mko_p_over": "{amount} came back to you after the business approved it. Give it to the business."
 }

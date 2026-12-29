@@ -912,6 +912,122 @@
    "expect": [
     "pin"
    ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "door": "1234#",
+    "open": {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "from": 480,
+     "to": 1080
+    }
+   },
+   "held": 0,
+   "expect": []
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "door": "xxxxxxxxxxxxx"
+   },
+   "held": 0,
+   "expect": [
+    "door"
+   ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "door": "<b>"
+   },
+   "held": 0,
+   "expect": [
+    "door"
+   ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "open": {
+     "days": [],
+     "from": 1,
+     "to": 2
+    }
+   },
+   "held": 0,
+   "expect": [
+    "open"
+   ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "open": {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "from": 480,
+     "to": 480
+    }
+   },
+   "held": 0,
+   "expect": [
+    "open"
+   ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "open": {
+     "days": [
+      8
+     ],
+     "from": 480,
+     "to": 1080
+    }
+   },
+   "held": 0,
+   "expect": [
+    "open"
+   ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "open": {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "from": 480,
+     "to": null
+    }
+   },
+   "held": 0,
+   "expect": [
+    "open"
+   ]
   }
  ],
  "address_kept": [
@@ -922,7 +1038,9 @@
     "floor": "",
     "note": "",
     "pin": null,
-    "wishes": []
+    "wishes": [],
+    "door": "",
+    "open": null
    }
   },
   {
@@ -951,7 +1069,39 @@
     "wishes": [
      "call",
      "reception"
-    ]
+    ],
+    "door": "",
+    "open": null
+   }
+  },
+  {
+   "more": {
+    "door": " 12  34# ",
+    "open": {
+     "days": [
+      5,
+      1,
+      1
+     ],
+     "from": 480,
+     "to": 1080
+    }
+   },
+   "expect": {
+    "look_for": "",
+    "floor": "",
+    "note": "",
+    "pin": null,
+    "wishes": [],
+    "door": "12 34#",
+    "open": {
+     "days": [
+      1,
+      5
+     ],
+     "from": 480,
+     "to": 1080
+    }
    }
   }
  ],
@@ -966,6 +1116,8 @@
     "note",
     "pin",
     "wishes",
+    "door",
+    "open",
     "label"
    ]
   },
@@ -979,6 +1131,8 @@
     "note",
     "pin",
     "wishes",
+    "door",
+    "open",
     "label"
    ]
   },
@@ -992,6 +1146,8 @@
     "note",
     "pin",
     "wishes",
+    "door",
+    "open",
     "label"
    ]
   },
@@ -1009,7 +1165,9 @@
     "floor",
     "note",
     "pin",
-    "wishes"
+    "wishes",
+    "door",
+    "open"
    ]
   },
   {
@@ -1031,6 +1189,128 @@
    "who": "shop",
    "step": "received",
    "expect": []
+  }
+ ],
+ "address_open": [
+  {
+   "open": null,
+   "day": 1,
+   "from": 480,
+   "to": 540,
+   "expect": true
+  },
+  {
+   "open": null,
+   "day": 1,
+   "from": 420,
+   "to": 480,
+   "expect": true
+  },
+  {
+   "open": null,
+   "day": 5,
+   "from": 1020,
+   "to": 1080,
+   "expect": true
+  },
+  {
+   "open": null,
+   "day": 5,
+   "from": 1050,
+   "to": 1110,
+   "expect": true
+  },
+  {
+   "open": null,
+   "day": 6,
+   "from": 540,
+   "to": 600,
+   "expect": true
+  },
+  {
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "from": 480,
+    "to": 1080
+   },
+   "day": 1,
+   "from": 480,
+   "to": 540,
+   "expect": true
+  },
+  {
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "from": 480,
+    "to": 1080
+   },
+   "day": 1,
+   "from": 420,
+   "to": 480,
+   "expect": false
+  },
+  {
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "from": 480,
+    "to": 1080
+   },
+   "day": 5,
+   "from": 1020,
+   "to": 1080,
+   "expect": true
+  },
+  {
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "from": 480,
+    "to": 1080
+   },
+   "day": 5,
+   "from": 1050,
+   "to": 1110,
+   "expect": false
+  },
+  {
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "from": 480,
+    "to": 1080
+   },
+   "day": 6,
+   "from": 540,
+   "to": 600,
+   "expect": false
   }
  ],
  "parts": [

@@ -658,5 +658,12 @@
  "pk_not_sure": "Your phone is not sure where you are. Go near the door and press again.",
  "pk_made_up": "An app on this phone makes up its place. Turn it off, or use the door.",
  "pk_stop": "Stop using my phone for this",
- "pk_out": "Checked out at {time}"
+ "pk_out": "Checked out at {time}",
+ "ad_door_how": "Only the person who brings your order sees it, and only while they carry it.",
+ "ad_err_door": "The code has up to {n} letters, numbers, * or #.",
+ "ad_open": "Somebody is here only at certain times",
+ "ad_err_open": "Choose at least one day, and an end after the start.",
+ "ad_f_door": "Gate or door code",
+ "ad_from": "From",
+ "ad_to": "To"
 }

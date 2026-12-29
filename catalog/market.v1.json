@@ -146,7 +146,15 @@
  "paying": {
   "note": "Paying part or all of an order with the shop's own gift cards and store credit, using a reward from LynkRewards, and a bill on a company's name (LynkMarket options, piece 6). A card is only held while the order runs and is used when the buyer has received it, so an order that ends takes nothing off it. Money goes back first to where money came from, then as store credit of the shop. The company's name and tax number live in the vault with the order; the bill comes from LynkInv once the order is received, and it is called a tax invoice only where the country's workflow is confirmed. What was sold reaches LynkAcc once, when it is received.",
   "wrong_tries_a_day": 10,
+  "own_books": "A buyer who works at a business with LynkOmni may send the order to that business's expense claims, never ticked before they do: once received it is a claim there that somebody else approves, in that business's own currency only; money that goes back before the approval makes it smaller.",
   "company": {"shortest_name": 2, "longest_name": 120, "longest_number": 30}
+ },
+ "carry": {
+  "note": "The buyer and whoever brings the order reach each other without a number (LynkMarket options, piece 7). Each side taps a line of this list and the other reads it in their own language; nobody types, no number, name or place is shown, and nothing is recorded by voice. Lines are said only while the order is on its way, so many for each side, and they are deleted the moment the order ends. An event says only which side spoke. The hand-over code is never a line: it is given at the door.",
+  "at": "on_the_way",
+  "carrier": ["here", "find", "gate", "late", "nobody"],
+  "buyer": ["coming", "wait", "door", "inside", "again"],
+  "most_each": 10
  },
  "helps": {
   "note": "The smaller helps while shopping (LynkMarket options, piece 4). Words suggested while a person types come only from what is on sale and in stock and from the open categories; nothing typed is kept and no shop pays to be there. What goes well together is said by the shop itself, never worked out from what people bought. Saved for later and buying now live on the person's own device, beside the basket; the full amount is always shown before paying.",

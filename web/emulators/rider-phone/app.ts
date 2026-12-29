@@ -24,11 +24,13 @@ import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { mcaHtml, mcaPlaceHtml, type McaPlace } from "../../../ts/src/marketcarryview.js";
+import { mcaProblem, type McaLine } from "../../../ts/src/marketcarry.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 
 declare const DATA: Build;
-interface Job { id: string; order: number; area: string; amount: number; state: DeliveryState; code: string; proof?: "code" | "photo" }
+interface Job { id: string; order: number; area: string; amount: number; state: DeliveryState; code: string; proof?: "code" | "photo"; /** Where it goes and the lines with the buyer: here only while the order is carried. */ to?: McaPlace; said?: McaLine[] }
 /** NEW UPDATE 1 (build section 3): battery warnings and the last message, off-shift privacy, sealed hand-overs and SOS on the watch. */
 const RX = { battery: 100, lastSent: false, onShift: true, sos: "" as "" | "confirm" | "sent", seals: {} as Record<string, string> };
 async function seal(j: Job): Promise<void> {          // the hand-over as one sealed record (services/sealing.py in the cloud); the screen shows its hash
@@ -109,6 +111,7 @@ function detail(j: Job): string {
   return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(t("order", { n: j.order }))}</h2><p>${esc(t(j.area))}${GATE.limited ? "" : ` · ${esc(C.money(j.amount))}`}</p>
     <p class="state">${esc(stateWord(j.state))} ${syncChip}</p>
     ${next === "picked_up" ? `<button class="primary" data-act="pickup">${esc(t("picked_up"))}</button>` : ""}
+    ${j.state === "picked_up" && !GATE.limited && j.to ? mcaPlaceHtml(j.to, { t, esc }) + mcaHtml("carrier", j.said ?? [], { t, esc, online: S.online, cls: "secondary", act: "say:" }) : ""}
     ${next === "delivered" ? `<label class="codebox">${esc(t("delivery_code", { code: "" }))}<input id="riderCode" inputmode="numeric" maxlength="6" data-sensitive data-field="code" value="${esc(S.typed)}" autocomplete="off"></label>
       <button class="primary" data-act="deliver:code">${esc(t("delivered"))}</button><p class="note">${esc(t("proof_code"))}</p>
       <button class="secondary" data-act="deliver:photo">${icon("ui-receipt")}${esc(t("proof_photo"))}</button>` : ""}
@@ -169,6 +172,7 @@ function act(a: string): void {
   else if (k === "back") { back(); return; }
   else if (k === "shift") { RX.onShift = v === "on"; if (!RX.onShift) S.share = false; }
   else if (k === "sos") { if (v === "ask") RX.sos = "confirm"; else if (v === "cancel") RX.sos = ""; else if (v === "send") { RX.sos = "sent"; LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: "rider-1", alert: "sos", level: "urgent" }); } }
+  else if (k === "say" && j && S.online && mcaProblem("carrier", v, j.state === "picked_up" ? "on_the_way" : "", j.said ?? []) === null) { j.said = [...(j.said ?? []), { by: "carrier", line: v }]; if (v === "gate" || v === "here") setTimeout(() => { if (j.state === "picked_up" && j.said?.[j.said.length - 1]?.by === "carrier") { j.said = [...j.said, { by: "buyer", line: "coming" }]; draw(); } }, 1500); }
   else if (k === "pickup" && j && nextDeliveryStep(j.state) === "picked_up") { j.state = "picked_up"; S.trip = 0; LOG.emit("DeliveryPickedUp", { delivery_id: j.id }); }
   else if (k === "deliver" && j && nextDeliveryStep(j.state) === "delivered") {
     if (v === "code" && S.typed !== j.code) { S.msg = t("wrong_code"); draw(); return; }
@@ -177,7 +181,7 @@ function act(a: string): void {
   draw();
 }
 function seed(): void {
-  S.jobs = [{ id: newId(), order: 1042, area: "area_1", amount: 8500, state: "accepted", code: code6() }, { id: newId(), order: 1043, area: "area_2", amount: 23000, state: "accepted", code: code6() }, { id: newId(), order: 1039, area: "area_3", amount: 4000, state: "delivered", code: code6(), proof: "code" }];
+  S.jobs = [{ id: newId(), order: 1042, area: "area_1", amount: 8500, state: "accepted", code: code6(), to: { text: "12 Market Street", floor: "3", door: "2580#", wishes: ["ring", "reception"] } }, { id: newId(), order: 1043, area: "area_2", amount: 23000, state: "accepted", code: code6() }, { id: newId(), order: 1039, area: "area_3", amount: 4000, state: "delivered", code: code6(), proof: "code" }];
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(RK.device === "rider-phone" && DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C)
@@ -186,11 +190,11 @@ function panel(): void {
     + (RK.device === "car-screen" ? `<label><input type="checkbox" data-ctl="moving"${RK.moving ? " checked" : ""}> <span>${esc(t("rk_moving"))}</span></label>` : "")
     + (RK.device === "rider-phone" ? DEV.control() : "");
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "list", "pickup", "deliver", "delivered", "wrong", "sos"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "list", "pickup", "deliver", "lines", "delivered", "wrong", "sos"], (k) => {
     if (k === "lock_screen") { GATE.lockNow(); S.open = ""; draw(); return; }
     if (k === "duress") { GATE.lockNow(); S.open = ""; draw(); return; }   // type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); const j = S.jobs[0]!; S.open = k === "list" || k === "sos" ? "" : j.id; S.msg = ""; RX.sos = k === "sos" ? "sent" : "";
-      if (k === "deliver" || k === "delivered" || k === "wrong") j.state = "picked_up"; if (k === "delivered") { j.state = "delivered"; } if (k === "wrong") { S.typed = "000000"; S.msg = t("wrong_code"); } draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
+      if (k === "deliver" || k === "delivered" || k === "wrong" || k === "lines") j.state = "picked_up"; if (k === "lines") j.said = [{ by: "carrier", line: "late" }, { by: "buyer", line: "door" }, { by: "carrier", line: "here" }]; if (k === "delivered") { j.state = "delivered"; } if (k === "wrong") { S.typed = "000000"; S.msg = t("wrong_code"); } draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();

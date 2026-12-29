@@ -72,5 +72,25 @@ class Paying(unittest.TestCase):
         self.assertEqual(w["back"], 2000); self.assertEqual((next(iter(self.k.backs.values()))["amount"], self.k.orders[o]["paid"], self.k.orders[o]["rest"]), (2000, 500, 500))
 
 
+    def test_the_order_goes_to_the_expenses_of_the_buyers_own_business_only_when_they_say_so(self):
+        b2 = str(uuid.uuid4()); far = str(uuid.uuid4()); self.p.business.create(b2, "Kilimo", "shop", "KE", "KES", now=T0); self.p.business.create(far, "Far", "shop", "US", "USD", now=T0)
+        self.p.account.memberships = lambda who: [{"internal": x, "name": x, "role": "manager", "lynkoid": x} for x in (b2, far, self.m)] if who == "ana" else []
+        self.assertEqual([f["id"] for f in self.x.firms("ana", "KES", self.m)], [b2]); firm = {"name": "Kilimo", "books": b2}
+        with self.assertRaises(ValueError): self.order(company={**firm, "books": far})
+        o = self.order(company={"name": "Kilimo"})["order"]; self.hand(o); self.assertIsNone(self.k.view("ana", o)["expense"])
+        v = self.order(company=firm); o = v["order"]; self.assertIsNone(v["expense"]); self.hand(o); x = self.k.view("ana", o)["expense"]; c = self.p.books.claims[x["claim"]]
+        self.assertEqual((c["merchant"], c["by"], c["total"], c["state"]), (b2, "ana", 2000, "submitted")); self.assertRaises(PermissionError, self.p.books.approve_claim, b2, x["claim"], "ana", "owner")
+        self.x.went_back(self.k.orders[o], 500, True); self.assertEqual(self.p.books.claims[x["claim"]]["total"], 1500); self.p.books.approve_claim(b2, x["claim"], "ben", "owner")
+        self.x.went_back(self.k.orders[o], 300, True); self.assertEqual((self.p.books.claims[x["claim"]]["total"], self.k.view("ana", o)["expense"]["over"]), (1500, 300))
+        o2 = self.order(company=firm)["order"]; self.hand(o2); self.x.went_back(self.k.orders[o2], 2000, True); self.assertEqual(self.p.books.claims[self.k.view("ana", o2)["expense"]["claim"]]["state"], "withdrawn")
+
+    def test_the_shops_part_of_a_matched_delivery_is_a_cost_in_its_books(self):
+        from core import market_pay as MP
+        o = self.order(pay="cash")["order"]; x = self.k.orders[o]; x.update({"way": "delivery", "delivery": 200, "choice": {"by": "matched", "id": "r", "seller_pays": 100, "share": 0}})
+        x.update({"pay": "online", "paid": 2200, "rest": 2200}); self.x.received(x, 0, T0); b = self.books("market_delivery"); self.assertEqual((b["6000"], b["1010"], b.get("2000", 0)), (100, -100, 0))
+        x.update({"pay": "cards", "paid": 0, "rest": 0}); self.x.received(x, 0, T0); b = self.books("market_delivery"); self.assertEqual((b["6000"], b["2000"]), (400, -300))
+        self.assertEqual(MP.fee_for_shop(500, 200, 100, False), {"cost": 0, "taken": 0})
+
+
 if __name__ == "__main__":
     unittest.main()

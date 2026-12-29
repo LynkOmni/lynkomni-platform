@@ -5506,6 +5506,23 @@
    "implemented_by": "services/market_automations.py question_asked on services/market_talk.py"
   },
   {
+   "id": "carry-line-told",
+   "area": "Customer app and shop",
+   "build_section": 7,
+   "family": "storefront",
+   "min_tier": "free",
+   "trigger": "event:CarryLineSaid",
+   "action": "Tell the buyer, or whoever brings the order, that the other side sent a line while it is on its way",
+   "level": "auto",
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "consent": "transactional",
+   "implemented_by": "services/market_automations.py carry_said on services/market_carry.py"
+  },
+  {
    "id": "ahead-day-moved",
    "area": "Customer app and shop",
    "build_section": 7,

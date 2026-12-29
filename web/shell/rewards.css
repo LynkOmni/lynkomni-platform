@@ -76,3 +76,4 @@
 .rw-goal { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; }
 .rw-goal progress { flex: 1 1 auto; min-inline-size: 0; block-size: 10px; accent-color: var(--brand-primary); }
 .rw-coded { display: inline-flex; align-items: center; gap: 4px; }
+.ad-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr)); gap: 4px 16px; margin: 0 0 12px; padding: 0; border: 0; } .ad-hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 0 16px; }
