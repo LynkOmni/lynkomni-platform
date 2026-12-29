@@ -1102,7 +1102,7 @@
  "bc_f_g_kept": "The seats are kept. Send the names and pay by {date}.",
  "bc_f_status": "Flight status",
  "bc_f_st_no": "Airline and flight number",
- "bc_f_st_eg": "Sample Air 204",
+ "bc_f_st_eg": "Example: XX 204",
  "bc_f_st_unknown": "We found no flight with this number on this day.",
  "bc_f_st_none": "The airline has said nothing new.",
  "bc_f_st_on_time": "On time, leaves at {time}.",
