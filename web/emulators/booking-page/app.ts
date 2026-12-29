@@ -49,7 +49,7 @@ import type { CbRide } from "../../../ts/src/cablive.js";
 import type { mpOpen } from "../../../ts/src/bookhub.js";
 import type { MoreHub, MpOrder } from "../../../ts/src/bookmore.js";
 import type { CarPart, cpOpen } from "../../../ts/src/bookcar.js";
-import { bsAt, bsCards, bsHeader, bsHero, bsMoved, bsOf, bsOthers, bsPage, bsThumb, bsWhy } from "../../../ts/src/booksite.js";
+import { bsAt, bsCards, bsHeader, bsHero, bsMoved, bsOf, bsOthers, bsPage, bsPath, bsThumb, bsWhy } from "../../../ts/src/booksite.js";
 import type { BsCard, BsLook, BsPage } from "../../../ts/src/booksite.js";
 import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
@@ -373,7 +373,8 @@ const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? f
 const ways = () => paymentOptions(C.pack(), C.pack().sample).filter((m) => m.id !== "cash").map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 /** Full screen, with no phone around it: the website itself (web/emulators/dist/full/lynkomni-booking-page.html). */
 const SITE_VIEW = document.documentElement.dataset["view"] === "site";
-const address = (): string => bsMoved(stepAddress());
+/** A step of a booking (details, paying, messages, the way there) stays under the page of its own service. */
+const address = (): string => { const a = stepAddress(), svc = a.startsWith("/booking?step=") ? siteSvc() : ""; return svc && bsOf(svc) ? `${bsPath(svc)}${a.slice(8)}` : bsMoved(a); };
 const stepAddress = (): string => (WD?.at ? "/booking?step=details" : P.step ? "/booking?step=pay" : RIDING && RV ? RV.address() : GOING && XV ? XV.address() : MORE && MV ? MV.address() : RENTING && CV ? CV.address() : FLYING && FV ? FV.address() : FLYING ? "/booking/flight" : bcAddress(B));
 const site = (): string => (B.place.at === "shop" && !P.step ? "shop.lynkomni.com" : "booking.lynkomni.com");
 
@@ -475,7 +476,7 @@ const OTHER_SVC: Record<string, string> = { today: "event", mix: "", trial: "spa
 /** The service that is open; empty: the one search for everything and the person's own bookings. */
 function siteSvc(): string {
   if (P.flight || FLYING) return "flight"; if (RIDING) return RV?.S.svc ?? "bus"; if (GOING) return XV?.S.svc ?? "local"; if (RENTING) return "car"; if (MORE && MV) return OTHER_SVC[MV.now] ?? MV.now;
-  const p = B.place, w = view(), l = p.at === "item" ? w.F.listing(p.id) : p.at === "ticket" ? ((b) => (b ? w.F.listings.find((x) => x.service === b.service) : undefined))(w.F.book.get(p.id)) : undefined; return l?.svc ?? (p.at === "results" || p.at === "map" ? B.ask.svc : "");
+  const p = B.place, w = view(), l = p.at === "item" || p.at === "way" ? w.F.listing(p.id) : p.at === "ticket" || p.at === "chat" || p.at === "late" ? ((b) => (b ? bcListing(w, b) : undefined))(w.F.book.get(p.id)) : undefined; return l?.svc ?? (p.at === "results" || p.at === "map" ? B.ask.svc : "");
 }
 /** True on the first screen of a service, where the page opens on its picture. */
 function siteStart(): boolean { return !P.step && !WD?.at && (FLYING ? (FV?.S.at ?? "search") === "search" : RIDING ? (RV?.S.at ?? "search") === "search" : GOING ? XV?.S.at === "search" : RENTING ? CV?.S.at === "search" : MORE ? MV?.part().S.at === "list" && !["mix", "today", "trial", "invite"].includes(MV.now) : B.place.at === "results" && !!bsOf(B.ask.svc)); }
