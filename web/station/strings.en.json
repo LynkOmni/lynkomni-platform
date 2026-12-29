@@ -335,5 +335,15 @@
  "fu_u_play_broke": "The wash breaks down",
  "fu_u_play_works": "The wash works again",
  "fu_u_play_code": "Another driver keeps this charger",
- "fu_u_play_type": "Type the sample code"
+ "fu_u_play_type": "Type the sample code",
+ "fu_y_tab_near": "Stations nearby",
+ "fu_y_day_night": "Open day and night",
+ "fu_y_price_told": "Price told at {time}",
+ "fu_y_old_price": "This price is from {time}. It may have changed.",
+ "fu_y_closed_too": "Show closed ones too",
+ "fu_y_way": "The way there",
+ "fu_y_way_ask": "Press “{button}” on the map to see the way from where you are.",
+ "fu_y_way_is": "{km} by road, about {time}",
+ "fu_y_open_station": "Open this station",
+ "fu_y_see_all": "Show all stations"
 }

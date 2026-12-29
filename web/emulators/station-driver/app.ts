@@ -1,5 +1,5 @@
 /** LynkStation on a driver's own phone (build section 9; STATION UPDATE, master blueprint 88.4, 88.5 and 88.17, emulator station.driver;
- *  the station's public page): the prices and what is free, paying at the pump, a charge, and fuel or gas brought to the door. A pump
+ *  the station's public page): stations nearby on the map with what is open and the cheapest first, the prices and what is free, paying at the pump, a charge, and fuel or gas brought to the door. A pump
  *  starts only when the payment's provider confirms, and only what was filled is paid. An order is handed over only on the customer's own
  *  code, which is made on this phone. The buttons beside it play the station. The real rules are ts/src/stationlive.ts, stationcharge.ts
  *  and stationorders.ts. Sample data only. */
@@ -26,6 +26,11 @@ import type { FuOrder, FuWant } from "../../../ts/src/stationorders.js";
 import { FuFood } from "../../../ts/src/stationfood.js";
 import type { FuMeal } from "../../../ts/src/stationfood.js";
 import { fuPlace } from "../../../ts/src/stationplace.js";
+import { FleetMap } from "../../../ts/src/fleetmap.js";
+import { mrSays, mrWay } from "../../../ts/src/maproad.js";
+import { mwLand } from "../../../ts/src/mapworld.js";
+import { fsFind, fsOld, fsShow } from "../../../ts/src/stationfind.js";
+import type { FsNow, FsStation, FsWant } from "../../../ts/src/stationfind.js";
 import { FV_GRADE, FV_ORDER, FV_WHY, fvPer, fvPumpLook, fvQty, fvState } from "../../../ts/src/stationview.js";
 import type { FvCtx } from "../../../ts/src/stationview.js";
 
@@ -50,13 +55,13 @@ const V: FvCtx = { t, icon: (id) => icon(id), money, price, num };
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));
 let P = null as unknown as LiveStation, EV = null as unknown as FuChargers, ORD = null as unknown as FuOrders, EAT = null as unknown as FuFood, PAID: { at: number; what: string; amount: number }[] = [], CODES: Record<string, string> = {}, WAITS: { kind: "pump" | "charge" | "order" | "food" | "back"; id: string; pay: string; at: number }[] = [], NO = 0, WH = 0;
 /** What the driver chose and typed. */
-const F = { tab: "here" as "here" | "food" | "order" | "mine", want: {} as Record<string, number>, to: "", pump: "", grade: "petrol" as FuGrade, money: 0, fill: "", point: "", charge: "", kind: "fuel" as "fuel" | "gas", qty: "", gas: "12", count: 1, empties: 1, day: 1, msg: "", how: "", good: "" };
+const F = { tab: "here" as "near" | "here" | "food" | "order" | "mine", find: "petrol" as FsWant, shut: false, at: "", want: {} as Record<string, number>, to: "", pump: "", grade: "petrol" as FuGrade, money: 0, fill: "", point: "", charge: "", kind: "fuel" as "fuel" | "gas", qty: "", gas: "12", count: 1, empties: 1, day: 1, msg: "", how: "", good: "" };
 function seed(): void {
   const u = unitMinor(), setup: FuSetup = { id: "S1", unit: "litre", currency: C.pack().currency, cash_step: 1, digits: 9, offset: 0, regulated: false, no_discount: false, pumps: PUMPS.map((id) => ({ id, mode: "card", nozzles: FUELS.map((grade, i) => ({ id: `${id}-${i + 1}`, grade, tank: `T${i + 1}`, meter: 0 })) })), prices: { petrol: 1849 * u, diesel: 1729 * u }, people: [{ id: "m1", role: "manager" }, { id: "d1", role: "driver" }] };
   P = new LiveStation(setup, "phone", now); EV = new FuChargers(P, POINTS.map((id) => ({ id, most: 50_000 })), 100_000, { bands: [{ from_min: 0, to_min: 0, kwh: 420 * u }], minute: 0, start: 0, idle_minute: 0, idle_free_s: 900 });
   ORD = new FuOrders(P, { fuel: { diesel: { least: 100_000, most: 2_000_000 }, petrol: { least: 50_000, most: 200_000 } }, gas: [{ id: "6", price: 9 * u, deposit: 25 * u }, { id: "12", price: 17 * u, deposit: 40 * u }], fee: 15 * u, free_from: 1000 * u });
   EAT = new FuFood(P, [{ id: "coffee", name: "fu_i_coffee", price: 3 * u }, { id: "sandwich", name: "fu_i_sandwich", price: 6 * u }, { id: "water", name: "fu_i_water", price: 2 * u }]);
-  CODES = {}; WAITS = []; NO = 0; WH = 0; PAID = []; Object.assign(F, { tab: "here", want: {}, to: "", pump: "", grade: "petrol", money: 0, fill: "", point: "", charge: "", kind: "fuel", qty: "", gas: "12", count: 1, empties: 1, day: 1, msg: "", how: "", good: "" });
+  CODES = {}; WAITS = []; NO = 0; WH = 0; PAID = []; Object.assign(F, { tab: "here", find: "petrol", shut: false, at: "", want: {}, to: "", pump: "", grade: "petrol", money: 0, fill: "", point: "", charge: "", kind: "fuel", qty: "", gas: "12", count: 1, empties: 1, day: 1, msg: "", how: "", good: "" });
   P.authorise("P3", "m1"); P.up("P3", "P3-1", 0, ++NO); ORD.load("V1", "P1-2", 3_000_000, "d1");
 }
 const today = (): number => Math.floor(now() / DAY_S), dayName = (d: number): string => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d * DAY_S * 1000));
@@ -65,6 +70,29 @@ const picks = (label: string, list: readonly { act: string; name: string; on?: b
 const says = (): string => `${F.good ? noticeHtml(t, { level: "success", text: F.good }) : ""}${F.msg ? noticeHtml(t, { level: "error", text: F.msg, how: F.how || t("fd_try_again") }) : ""}`;
 const payWays = (kind: string): string => (S.online ? `<p>${esc(t("fu_y_pay_way"))}</p>${picks(t("fu_y_pay_way"), WAYS().map(([m, w]) => ({ act: `pay:${kind}:${m}`, name: t(w) })))}` : noticeHtml(t, { level: "info", text: t("fu_y_offline") }));
 const waiting = (kind: string): boolean => WAITS.some((w) => w.kind === kind);
+/** Stations nearby: sample ones around Horizon, in the time of the country chosen. Where the driver is, only the map part knows, after they asked. */
+const near = (): FsStation[] => { const u = unitMinor(), cur = C.pack().currency, t0 = now(), off = zoneOff(), m = Math.floor((t0 + off) / 60) % 1440, week = (a: number, b: number): [number, number, number][] => [0, 1, 2, 3, 4, 5, 6].map((d) => [d, (a + 1440) % 1440, (b + 1440) % 1440]); return [
+  { id: "S1", name: "Horizon", at: [-1_285_500, 36_821_500], offset: off, currency: cur, hours: [], price: { petrol: P.live["petrol"]!, diesel: P.live["diesel"]!, charge: EV.plan.bands[0]!.kwh }, told: t0 },
+  { id: "S2", name: "Palm Street", at: [-1_262_000, 36_803_000], offset: off, currency: cur, hours: week(m - 300, m + 240), price: { petrol: 1829 * u, diesel: 1749 * u }, told: t0 - 900 },
+  { id: "S3", name: "River Road", at: [-1_309_000, 36_846_000], offset: off, currency: cur, hours: week(m + 420, m - 60), price: { petrol: 1799 * u, diesel: 1699 * u, charge: 390 * u }, told: t0 - 7200 },
+  { id: "S4", name: "Hill Top", at: [-1_300_500, 36_786_000], offset: off, currency: cur, hours: [], price: { petrol: 1789 * u }, told: t0 - 2 * DAY_S }]; };
+const zoneOff = (): number => { try { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: C.pack().tz, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, Number(x.value)])); return Date.UTC(p["year"]!, p["month"]! - 1, p["day"]!, p["hour"]!, p["minute"]!) / 1000 - Math.floor(now() / 60) * 60; } catch { return 0; } };
+const FIND: readonly FsWant[] = [...FUELS, "charge"], per = (w: FsWant, n: number): string => fvPer(V, n, w === "charge" ? "kwh" : "litre"), when = (s: number): string => (now() - s < DAY_S / 2 && s - now() < DAY_S / 2 ? C.clock(s * 1000) : `${C.date(s * 1000)}, ${C.clock(s * 1000)}`);
+let ME = "";
+const MAP: FleetMap = new FleetMap({ t: (k, v) => t(k, v), all: () => t("fu_y_see_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }), moved: () => { const me = MAP.me()?.join() ?? ""; if (me !== ME) { ME = me; queueMicrotask(draw); } else { const el = document.getElementById("screen"); if (el) onMap(el); } } });
+const nearList = (): { s: FsStation; now: FsNow }[] => fsFind(near(), F.find, now(), C.pack().currency, F.shut);
+const wayTo = (s: FsStation) => { const me = MAP.me(); return me && mrWay(mwLand(), me, s.at, now()); };
+const short = (n: number): string => { const d = decimals(); return new Intl.NumberFormat(C.locale(), { minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); };
+function onMap(el: HTMLElement): void {
+  const slot = el.querySelector<HTMLElement>("[data-nearmap]"); if (!slot) return; const list = nearList(), way = list.filter((x) => x.s.id === F.at).map((x) => wayTo(x.s))[0];
+  const show = (spots: Parameters<typeof fsShow>[8]): ReturnType<typeof fsShow> => fsShow(list, F.find, F.at, "at", t("fu_y_tab_near"), price, way?.line, !way?.road, spots, short), first = show([]);
+  if (first && MAP.ready(slot, first.key, first.fit ?? [])) MAP.show(slot, show(MAP.spots(list.map((x) => x.s.at)))!);
+}
+function nearView(): string {
+  const list = nearList(), L = mrSays(C.locale());
+  const card = ({ s, now: o }: { s: FsStation; now: FsNow }): string => { const on = F.at === s.id, w = on && wayTo(s); return `<section class="fy-card"><h3>${esc(s.name)}</h3><p class="due"><bdi>${esc(per(F.find, s.price[F.find]!))}</bdi></p><p>${icon(o.open ? "ui-check" : "ui-close")} ${esc(o.always ? t("fu_y_day_night") : t(o.open ? "mp_bz_until" : "mp_bz_opens", { time: when(o.next!) }))}</p>${fsOld(s, now()) ? noticeHtml(t, { level: "info", text: t("fu_y_old_price", { time: when(s.told) }) }) : `<p class="sub">${esc(t("fu_y_price_told", { time: when(s.told) }))}</p>`}${on ? `<p aria-live="polite">${esc(w ? (w.road ? t("fu_y_way_is", { km: L.km(w.m), time: L.time(w.s!) }) : t("mp_ans_none", { km: L.km(w.m) })) : t("fu_y_way_ask", { button: t("mp_near_me") }))}</p>` : ""}<div class="fy-picks"><button type="button" data-act="at:${s.id}" aria-pressed="${on}">${esc(t("fu_y_way"))}</button>${s.id === "S1" ? `<button type="button" data-act="tab:here">${esc(t("fu_y_open_station"))}</button>` : ""}</div></section>`; };
+  return `<section class="fy-card"><h2>${esc(t("fu_y_tab_near"))}</h2>${picks(t("fu_y_what"), FIND.map((w) => ({ act: `find:${w}`, name: t(w === "charge" ? "fu_charge" : FV_GRADE[w]!), on: F.find === w })))}${picks(t("fu_y_closed_too"), [{ act: "shut", name: t("fu_y_closed_too"), on: F.shut }])}${list.length ? "<div data-nearmap></div>" : `<p>${esc(t("mp_bz_none"))}</p>`}</section>${list.map(card).join("")}`;
+}
 function pumpCard(): string {
   const p = F.pump ? P.now_[F.pump]! : null, u = unitMinor(), n = PUMPS.indexOf(F.pump) + 1, mine = P.fills.find((f) => f.id === F.fill);
   const head = `<h3>${esc(t("fu_y_pay_here"))}</h3>`;
@@ -112,8 +140,8 @@ function draw(): void {
   const el = $("#screen"), top = el.scrollTop; DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  el.innerHTML = `<p class="qp-addr" dir="ltr">shop.lynkomni.com/horizon</p><nav class="fy-tabs" aria-label="${esc(t("title"))}">${(["here", "food", "order", "mine"] as const).map((k) => `<button type="button" data-act="tab:${k}" aria-pressed="${F.tab === k}">${esc(t(k === "here" ? "fu_y_tab_here" : k === "food" ? "fu_y_tab_food" : k === "order" ? "fu_y_tab_order" : "fu_y_tab_mine"))}</button>`).join("")}</nav><div class="fy-body" data-wait-area data-wrap data-shape="record">${F.tab === "food" ? foodView() : F.tab === "order" ? orderView() : F.tab === "mine" ? mineView() : `${says()}${hereView()}`}</div>`;
-  el.scrollTop = top; wireNotices(el);
+  el.innerHTML = `<p class="qp-addr" dir="ltr">shop.lynkomni.com/horizon</p><nav class="fy-tabs" aria-label="${esc(t("title"))}">${(["near", "here", "food", "order", "mine"] as const).map((k) => `<button type="button" data-act="tab:${k}" aria-pressed="${F.tab === k}">${esc(t(k === "near" ? "fu_y_tab_near" : k === "here" ? "fu_y_tab_here" : k === "food" ? "fu_y_tab_food" : k === "order" ? "fu_y_tab_order" : "fu_y_tab_mine"))}</button>`).join("")}</nav><div class="fy-body" data-wait-area data-wrap data-shape="record">${F.tab === "near" ? nearView() : F.tab === "food" ? foodView() : F.tab === "order" ? orderView() : F.tab === "mine" ? mineView() : `${says()}${hereView()}`}</div>`;
+  onMap(el); el.scrollTop = top; wireNotices(el);
   const tl = $("#till"), o = ORD.list.filter((x) => x.who === "me").at(-1), p = F.pump ? P.now_[F.pump]! : null, b = (a: string, k: string, off: boolean): string => `<button type="button" data-act="site:${a}"${off ? " disabled" : ""}>${esc(t(k))}</button>`; applyRoot(tl, W);
   tl.innerHTML = `<h3>${esc(t("fu_play"))}</h3><div class="tbtns">${b("fill", "fu_play_fill", !(p?.held && p.state === "free"))}${b("yes", "fu_y_say_yes", o?.state !== "placed")}${b("no", "fu_y_say_no", o?.state !== "placed")}${b("leave", "fu_y_leaves", o?.state !== "accepted")}${b("bring", "fu_y_brings", o?.state !== "on_the_way")}${b("food_make", "fu_f_play_make", meal()?.state !== "paid")}${b("food_no", "fu_f_play_no", meal()?.state !== "paid")}${b("food_hand", "fu_f_play_hand", meal()?.state !== "ready")}</div>`;
   pageWaiting(WAIT, S, el, t, draw);
@@ -122,7 +150,7 @@ const meal = (): FuMeal | undefined => EAT.list.filter((m) => m.who === "me").at
 const tell = (r: FuRes): boolean => { if (r.ok) return true; F.msg = t(r.why === "fu_why_amount" ? "fu_w_amount" : FV_WHY[r.why ?? ""] ?? "fu_w_busy"); F.how = t("fd_type_again"); return false; };
 function act(a: string): void {
   const [k = "", v = "", w = "", x = ""] = a.split(":"); F.msg = ""; F.how = ""; F.good = ""; const o = ORD.list.filter((y) => y.who === "me").at(-1);
-  if (k === "tab") F.tab = v as typeof F.tab; else if (k === "pump") F.pump = v; else if (k === "grade") F.grade = v as FuGrade; else if (k === "money") F.money = Number(v); else if (k === "point") F.point = v; else if (k === "kind") F.kind = v as typeof F.kind; else if (k === "gas") F.gas = v; else if (k === "count") F.count = Number(v); else if (k === "empties") F.empties = Number(v); else if (k === "day") F.day = Number(v);
+  if (k === "tab") F.tab = v as typeof F.tab; else if (k === "find") F.find = v as FsWant; else if (k === "shut") F.shut = !F.shut; else if (k === "at") F.at = F.at === v ? "" : v; else if (k === "pump") F.pump = v; else if (k === "grade") F.grade = v as FuGrade; else if (k === "money") F.money = Number(v); else if (k === "point") F.point = v; else if (k === "kind") F.kind = v as typeof F.kind; else if (k === "gas") F.gas = v; else if (k === "count") F.count = Number(v); else if (k === "empties") F.empties = Number(v); else if (k === "day") F.day = Number(v);
   else if (k === "want") F.want = { ...F.want, [v]: Number(w) }; else if (k === "to") F.to = v; else if (k === "move") tell(EAT.move(v, "me", w));
   else if (k === "hold") tell(EV.hold(F.point, "me", now(), now() + HOLD_MIN * 60, "")); else if (k === "letgo") { const h = held(); if (h) EV.letGo(h.id, "me"); }
   else if (k === "site" && v.startsWith("food_")) { const m = meal(); if (m) { if (v === "food_make") EAT.ready(m.id, "m1"); if (v === "food_no" && EAT.cannot(m.id, "m1").ok) WAITS.push({ kind: "back", id: m.id, pay: "", at: Date.now() }); if (v === "food_hand") EAT.hand(m.id, "m1"); } F.tab = "food"; }
@@ -157,7 +185,7 @@ function moves(): boolean {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + deviceChoiceHtml(DM, t) + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["station", "choose_pump", "paying", "ready_to_fill", "filling", "filled", "not_paid", "choose_charger", "charging", "charge_to_pay", "charge_paid", "order_fuel", "order_gas", "too_little", "no_orders", "order_placed", "order_accepted", "order_refused", "on_the_way", "order_to_pay", "order_paid", "order_cancelled", "food", "food_to_pay", "food_waiting", "food_paid", "food_ready", "food_handed", "food_back", "food_not_paid", "charger_kept", "receipts", "offline"], (k) => {
+  stateButtons($("#stateButtons"), ["station", "choose_pump", "paying", "ready_to_fill", "filling", "filled", "not_paid", "choose_charger", "charging", "charge_to_pay", "charge_paid", "order_fuel", "order_gas", "too_little", "no_orders", "order_placed", "order_accepted", "order_refused", "on_the_way", "order_to_pay", "order_paid", "order_cancelled", "food", "food_to_pay", "food_waiting", "food_paid", "food_ready", "food_handed", "food_back", "food_not_paid", "charger_kept", "receipts", "nearby", "nearby_all", "nearby_way", "offline"], (k) => {
     S.online = true; S.fail = false; seed(); const settle = (): void => { for (const w of WAITS) w.at = 0; answers(); }, u = unitMinor(), gas = (): void => { act("tab:order"); act("kind:gas"); act("place"); };
     if (["choose_pump", "paying", "ready_to_fill", "filling", "filled", "not_paid", "offline"].includes(k)) { act("pump:P1"); act(`money:${50 * u}`); } if (["paying", "ready_to_fill", "filling", "filled", "not_paid"].includes(k)) act("pay:pump:card"); if (["ready_to_fill", "filling", "filled"].includes(k)) settle(); if (k === "not_paid") { S.fail = true; settle(); S.fail = false; }
     if (k === "filling" || k === "filled") { act("site:fill"); for (let i = 0; i < (k === "filled" ? 12 : 3); i++) moves(); }
@@ -166,8 +194,9 @@ function panel(): void {
     if (["order_placed", "order_accepted", "order_refused", "on_the_way", "order_to_pay", "order_paid", "order_cancelled"].includes(k)) gas(); if (["order_accepted", "on_the_way", "order_to_pay", "order_paid"].includes(k)) act("site:yes"); if (k === "order_refused") act("site:no"); if (k === "order_cancelled") act("cancel:O1");
     if (["on_the_way", "order_to_pay", "order_paid"].includes(k)) act("site:leave"); if (k === "order_to_pay" || k === "order_paid") act("site:bring"); if (k === "order_paid") { act("pay:order:O1:card"); settle(); }
     if (k.startsWith("food") || k === "receipts") { act("tab:food"); if (k !== "food") { act("want:coffee:2"); act("want:sandwich:1"); act("to:P2"); } if (!["food", "food_to_pay"].includes(k)) act("pay:food:card"); if (k === "food_not_paid") { S.fail = true; settle(); S.fail = false; } else if (!["food", "food_to_pay", "food_waiting"].includes(k)) settle(); if (k === "food_ready" || k === "food_handed") act("site:food_make"); if (k === "food_handed") act("site:food_hand"); if (k === "food_back") { act("site:food_no"); settle(); } if (k === "receipts") act("tab:mine"); }
+    if (k.startsWith("nearby")) { act("tab:near"); if (k === "nearby_all") act("shut"); if (k === "nearby_way") act("at:S2"); }
     if (k === "charger_kept") { act("point:E1"); act("hold"); }
-    if (k === "offline") S.online = false; $("#screen").scrollTop = 0; draw(); if (/charge/.test(k)) $("#screen").scrollTop = 400;
+    if (k === "offline") S.online = false; $("#screen").scrollTop = 0; draw(); if (k.startsWith("nearby")) $("#screen").scrollTop = k === "nearby" ? 0 : 400; if (/charge/.test(k)) $("#screen").scrollTop = 400;
   });
 }
 function main(): void {

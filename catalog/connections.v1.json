@@ -1868,6 +1868,18 @@
    "build_section": "9"
   },
   {
+   "id": "station-map",
+   "from": "lynkpos",
+   "to": "lynkmap",
+   "what": "Fuel and charging nearby, what is open now and the way there; where a driver is stays on the phone",
+   "events": [
+    "PlaceNameChanged"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": "9"
+  },
+  {
    "id": "school-map",
    "from": "lynkschool",
    "to": "lynkmap",

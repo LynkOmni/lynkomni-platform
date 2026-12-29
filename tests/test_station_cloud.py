@@ -58,6 +58,15 @@ class Cloud(unittest.TestCase):
             self.assertEqual(self.c.record(i).truth(), want.truth())
             self.c.made.clear(); self.assertEqual(self.c.record(i).truth(), want.truth())         # read again from what is kept
 
+    def test_drivers_find_only_a_station_that_was_put_there_with_its_live_prices(self):
+        page = {"name": " Horizon ", "at": [-1_285_500, 36_821_500], "hours": [[0, 360, 1320]]}; who = {r: next(p["id"] for p in setup()["people"] if p["role"] == r) for r in ("manager", "cashier")}
+        self.refused("fu_why_role", self.c.show, "m", "A", page, who["cashier"]); self.refused("unknown_station", self.c.show, "other", "A", page, who["manager"])
+        for bad in ({"name": " "}, {"at": [91_000_000, 0]}, {"at": [1.5, 0]}, {"hours": [[7, 0, 60]]}, {"hours": [[0, 0, 1440]]}): self.refused("fu_why_amount", self.c.show, "m", "A", {**page, **bad}, who["manager"])
+        self.c.show("m", "A", page, who["manager"]); self.assertEqual(self.c.shown(), [], "a station that never told anything has no price to show")
+        d = Dev("till"); d.fill("P1", 1, 0, 10_000); self.c.take("m", "A", "till", d.out); x = self.c.shown()[0]
+        self.assertEqual((x["name"], x["price"], x["told"]), ("Horizon", dict(self.c.record("A").live), T0)); self.assertEqual(set(x), {"id", "name", "at", "hours", "offset", "unit", "currency", "price", "told"})
+        self.c.site("m", setup(), ["till", "tab"]); self.assertEqual(len(self.c.shown()), 1, "kept when its people change"); self.c.show("m", "A", None, who["manager"]); self.assertEqual(self.c.shown(), [])
+
     def test_only_the_providers_answer_pays(self):
         d = Dev("till"); f = d.fill("P1", 1, 0, 10_000); d.w("paid", "cy", fill=f, way="card", amount=2_000, pay="p1"); d.w("confirmed", "provider", pay="p1", ok=True); d.w("paid", "cy", fill=d.fill("P2", 1, 0, 5_000), way="cash", amount=1_000, pay="p2")
         self.assertEqual(self.c.take("m", "A", "till", d.out), {"till": 9}); r = self.c.record("A")

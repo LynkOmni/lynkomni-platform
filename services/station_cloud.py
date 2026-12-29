@@ -36,7 +36,7 @@ class StationCloud:
             if had["m"] != m: raise StationRefused("unknown_station")
             same = lambda x: {k: v for k, v in x.items() if k != "people"}
             if s.have(i) and same(had["setup"]) != same(setup): raise StationRefused("fu_why_twice")
-        s.sites.put(i, {"m": m, "setup": setup, "devices": list(devices), "heard": had["heard"] if had else None}); s.made.pop(i, None)
+        s.sites.put(i, {"m": m, "setup": setup, "devices": list(devices), "heard": had["heard"] if had else None, "page": had.get("page") if had else None}); s.made.pop(i, None)
 
     def _site(s, m, station):
         x = s.sites.get(station)
@@ -147,6 +147,25 @@ class StationCloud:
             if why is None: s._write(i, "price", {"id": pid, "grade": grade, "price": price, "at": at, "ref": ref.strip()}, by, key, t)
             out[i] = why or "sent"
         return out
+
+    # ---- drivers nearby ------------------------------------------------------------------------------------------------------------
+    def show(s, m, station, page, by):
+        """The owner or a manager puts a station where drivers find it, {name, at, hours}, or takes it away with None. at: millionths of
+        a degree; hours: [weekday 0 Monday to 6, opens, closes] in minutes of the day, empty for day and night."""
+        x = s._site(m, station)
+        if not s._may(x, by): raise StationRefused("fu_why_role")
+        if page is not None:
+            whole = lambda v, top: type(v) is int and 0 <= v < top
+            if not page["name"].strip() or [type(v) for v in page["at"]] != [int, int] or abs(page["at"][0]) > 90_000_000 or abs(page["at"][1]) > 180_000_000: raise StationRefused("fu_why_amount")
+            if not all(len(h) == 3 and whole(h[0], 7) and whole(h[1], 1440) and whole(h[2], 1440) for h in page["hours"]): raise StationRefused("fu_why_amount")
+            page = {"name": page["name"].strip(), "at": list(page["at"]), "hours": [list(h) for h in page["hours"]]}
+        x["page"] = page; s.sites.put(station, x)
+
+    def shown(s):
+        """What a driver's phone reads (ts/src/stationfind.ts): only stations put there, their live prices and when the station last told
+        them. Nothing about a pump, a sale or a person; the phone looks for the nearest itself and never says where it is."""
+        return [{"id": i, **x["page"], "offset": x["setup"]["offset"], "unit": x["setup"]["unit"], "currency": x["setup"]["currency"], "price": dict(s.record(i).live), "told": x["heard"]}
+                for i, x in s.sites.items() if x.get("page") and x["heard"]]
 
     def without(s, m, pid):
         """The stations that do not show this price yet, as far as they have told: {station: "waiting" | "planned" | "none"}."""

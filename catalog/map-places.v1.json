@@ -343,6 +343,20 @@
     "web/emulators/gate-pass/app.ts"
    ]
   },
+  "station-map": {
+   "service": "lynkpos",
+   "section": "9",
+   "session": "M5",
+   "own": [
+    "groups",
+    "route",
+    "near_me"
+   ],
+   "state": "built",
+   "screens": [
+    "web/emulators/station-driver/app.ts"
+   ]
+  },
   "school-map": {
    "service": "lynkschool",
    "section": "9B",
@@ -475,18 +489,6 @@
     "areas"
    ],
    "what": "Where an ad shows, drawn as areas"
-  },
-  {
-   "id": "station-map",
-   "service": "lynkstation",
-   "session": "M5",
-   "section": "9",
-   "own": [
-    "groups",
-    "route",
-    "near_me"
-   ],
-   "what": "Fuel and charging nearby, open now"
   },
   {
    "id": "bet-map",

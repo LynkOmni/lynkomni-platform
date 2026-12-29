@@ -48,7 +48,7 @@ export class FleetMap extends MapFrame {
     super({ t: f.t, esc: fmEsc, locale: f.locale, lang: f.locale, home: () => f.home?.() ?? { country: mwCountry(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, dark: f.dark, still: () => matchMedia("(prefers-reduced-motion: reduce)").matches, now: () => Math.floor(Date.now() / 1000), font: "Inter, sans-serif", keep: mwKeep, kept: mwKept, pictures: mwPictures(), ...(f.door ? { door: f.door } : {}) }, mwLand());
     const say = { t: f.t, esc: fmEsc, locale: f.locale, km: this.km, btn: (a: string, x: string, o?: { main?: boolean; on?: boolean; id?: string }) => this.btn(a, x, o) };
     this.kit = new MapTools({ ...say, now: this.h.now, net: () => this.land.city().net, box: () => this.seen(), look: (at, zoom) => { this.ui.go({ at, zoom, tilt: 0, turn: 0, fly: true, pad: this.pad() }); }, fit: (pts) => this.ui.fit([...pts], this.pad(), 500), keep: (_k, v) => mwKeepAreas(v), kept: () => mwAreas(), places: MF_INNER });
-    this.offer = new MapOffer({ ...say, me: () => { const W = this.whereI; return W.near && W.fix ? [W.fix.at[0], W.fix.at[1]] : null; }, clock: (t) => new Intl.DateTimeFormat(f.locale(), { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: this.h.home().zone }).format(new Date(t * 1000)), when: (t) => new Intl.DateTimeFormat(f.locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: this.h.home().zone }).format(new Date(t * 1000)) });
+    this.offer = new MapOffer({ ...say, me: () => this.me(), clock: (t) => new Intl.DateTimeFormat(f.locale(), { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: this.h.home().zone }).format(new Date(t * 1000)), when: (t) => new Intl.DateTimeFormat(f.locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: this.h.home().zone }).format(new Date(t * 1000)) });
   }
   private made(): HTMLElement {
     if (this.box) return this.box; const b = document.createElement("div"); this.box = b; b.classList.add("mp-pane"); this.build(b); this.names_again(); this.open(false);
@@ -60,6 +60,8 @@ export class FleetMap extends MapFrame {
     new ResizeObserver(() => { const c = this.ui.cam, w = c.w, h = c.h; this.ui.size(); this.room(); if (this.ui.cam.w !== w || this.ui.cam.h !== h) this.fit(0); }).observe(this.q(".mp-map"));
     return b;
   }
+  /** Where the person is, only once they asked the map for places near them; it stays on the device. */
+  me(): LocPlace | null { return this.whereI.near && this.whereI.fix ? [this.whereI.fix.at[0], this.whereI.fix.at[1]] : null; }
   words(): void { this.names_again(); this.dress_frame(this.T("mp_search")); this.room(); this.ui.size(); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
   protected override moreTools(): string { return `${this.btn("whole", this.f.all())}${this.btn("full", this.T("mp_full"), { on: !!this.big })}${this.btn("more", this.T("mp_more"), { on: this.more })}`; }
   /** The part of the world in the picture. */

@@ -277,6 +277,10 @@
     "kinds": ["fleet_card", "roaming", "plug_and_charge"],
     "valid_s": 180
   },
+  "find": {
+    "rule": "A station's own prices and hours, with the time it told them. A price older than price_fresh_h hours says that it may have changed and is never ranked as the cheapest. Where the person is stays on the phone.",
+    "price_fresh_h": 24
+  },
   "cloud": {
     "rule": "The cloud keeps each station's record and reads it again; it never sells, starts or stops a pump. Each entry counts once and a device's own come in their order. What a provider says is written here alone: a device that writes it is refused and it is shown. Every look by a person is written down, refusals too.",
     "provider_only": ["confirmed", "outside.said", "food.paid", "food.refunded", "wash.paid", "wash.back"],
