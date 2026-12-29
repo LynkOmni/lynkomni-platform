@@ -854,5 +854,6 @@
  "mko_a_clear": "Customs clearance",
  "mko_a_all": "Everything is paid here. Nothing more is asked at the door.",
  "mko_a_no": "This shop does not send these items to {country}.",
- "mko_a_sum": "Import costs"
+ "mko_a_sum": "Import costs",
+ "mko_a_soon": "Coming to your country soon."
 }

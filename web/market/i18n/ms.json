@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke bakul",
@@ -658,6 +658,7 @@
   "mko_a_here": "Ia sudah tiba, dan disimpan untuk anda sehingga {date}.",
   "mko_a_how": "Tiada bayaran sekarang. Apabila ia tiba, kedai menyimpannya untuk anda selama {n} hari, pada harga hari ini atau lebih rendah.",
   "mko_a_no": "Kedai ini tidak menghantar barang ini ke {country}.",
+  "mko_a_soon": "Akan datang ke negara anda.",
   "mko_a_sum": "Kos import",
   "mko_a_tax": "Cukai import",
   "mko_a_title": "Ditempah awal",

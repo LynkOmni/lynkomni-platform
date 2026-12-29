@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -658,6 +658,7 @@
   "mko_a_here": "Ó ti dé, a sì pa á mọ́ fún yín títí di {date}.",
   "mko_a_how": "Ẹ kò san ohunkóhun báyìí. Bó bá dé, ilé ìtajà máa pa á mọ́ fún yín fún ọjọ́ {n}, ní iye òní tàbí èyí tó kéré jù bẹ́ẹ̀.",
   "mko_a_no": "Ilé ìtajà yìí kì í fi àwọn ọjà wọ̀nyí ránṣẹ́ sí {country}.",
+  "mko_a_soon": "Ó ń bọ̀ sí orílẹ̀-èdè yín láìpẹ́.",
   "mko_a_sum": "Iye owó ìkówọlé",
   "mko_a_tax": "Owó orí ìkówọlé",
   "mko_a_title": "A ti paṣẹ ṣáájú",

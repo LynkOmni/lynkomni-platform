@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Accepter",
   "mk_add": "Ajouter au panier",
@@ -658,6 +658,7 @@
   "mko_a_here": "Il est arrivé et vous est gardé jusqu'au {date}.",
   "mko_a_how": "Vous ne payez rien maintenant. À son arrivée, la boutique vous le garde {n} jours, au prix d'aujourd'hui ou moins cher.",
   "mko_a_no": "Cette boutique n’envoie pas ces articles vers ce pays : {country}.",
+  "mko_a_soon": "Bientôt disponible dans votre pays.",
   "mko_a_sum": "Coûts d’importation",
   "mko_a_tax": "Taxe à l’importation",
   "mko_a_title": "Précommandes",

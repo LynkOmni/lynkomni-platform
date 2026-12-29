@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Talia",
   "mk_add": "Tuʻu i le ato",
@@ -658,6 +658,7 @@
   "mko_a_here": "Ua taunuʻu mai, ma ua teu mo oe seʻia oʻo i le {date}.",
   "mko_a_how": "E te lē totogia se mea nei. A taunuʻu mai, e teu e le faleoloa mo oe i le {n} aso, i le tau o le aso nei pe maualalo ifo.",
   "mko_a_no": "E lē lafoina e lenei faleoloa nei aitema i {country}.",
+  "mko_a_soon": "O le a oʻo vave mai i lou atunuʻu.",
   "mko_a_sum": "Tau faʻaulufale mai",
   "mko_a_tax": "Lafoga faʻaulufale mai",
   "mko_a_title": "Ua oka muamua",

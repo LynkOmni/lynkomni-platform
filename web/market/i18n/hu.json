@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Elfogadom",
   "mk_add": "Kosárba teszem",
@@ -658,6 +658,7 @@
   "mko_a_here": "Megérkezett, és eddig félretettük Önnek: {date}.",
   "mko_a_how": "Most nem fizet semmit. Amikor megérkezik, a bolt {n} napig félreteszi Önnek, a mai áron vagy olcsóbban.",
   "mko_a_no": "Ez a bolt nem küldi ezeket a termékeket ide: {country}.",
+  "mko_a_soon": "Hamarosan az Ön országában.",
   "mko_a_sum": "Behozatali költségek",
   "mko_a_tax": "Behozatali adó",
   "mko_a_title": "Előrendelve",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入购物篮",
@@ -658,6 +658,7 @@
   "mko_a_here": "已到货，为您保留至{date}。",
   "mko_a_how": "现在无需付款。到货后，店铺会为您保留 {n} 天，按今天的价格或更低的价格。",
   "mko_a_no": "这家店铺不把这些商品寄往{country}。",
+  "mko_a_soon": "即将在您的国家推出。",
   "mko_a_sum": "进口费用",
   "mko_a_tax": "进口税",
   "mko_a_title": "已预订",

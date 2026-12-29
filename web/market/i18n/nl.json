@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -658,6 +658,7 @@
   "mko_a_here": "Het is er en wordt tot {date} voor u bewaard.",
   "mko_a_how": "U betaalt nu niets. Als het er is, houdt de winkel het {n} dagen voor u apart, voor de prijs van vandaag of minder.",
   "mko_a_no": "Deze winkel verzendt deze artikelen niet naar: {country}.",
+  "mko_a_soon": "Binnenkort in uw land.",
   "mko_a_sum": "Invoerkosten",
   "mko_a_tax": "Invoerbelasting",
   "mko_a_title": "Vooraf besteld",

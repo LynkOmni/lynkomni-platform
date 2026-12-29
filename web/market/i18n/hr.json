@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Prihvati",
   "mk_add": "Dodaj u košaricu",
@@ -658,6 +658,7 @@
   "mko_a_here": "Stiglo je i čuva se za vas do {date}.",
   "mko_a_how": "Sada ne plaćate ništa. Kada stigne, trgovina ga čuva za vas {n} dana, po današnjoj cijeni ili nižoj.",
   "mko_a_no": "Ova trgovina ne šalje ove artikle u: {country}.",
+  "mko_a_soon": "Uskoro u vašoj zemlji.",
   "mko_a_sum": "Troškovi uvoza",
   "mko_a_tax": "Uvozni porez",
   "mko_a_title": "Naručeno unaprijed",

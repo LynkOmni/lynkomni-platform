@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Tanggapin",
   "mk_add": "Idagdag sa basket",
@@ -658,6 +658,7 @@
   "mko_a_here": "Nandito na ito, at nakatabi para sa inyo hanggang {date}.",
   "mko_a_how": "Wala kayong babayaran ngayon. Pagdating nito, itatabi ito ng tindahan para sa inyo nang {n} araw, sa presyo ngayon o mas mababa.",
   "mko_a_no": "Hindi ipinapadala ng tindahang ito ang mga item na ito sa {country}.",
+  "mko_a_soon": "Malapit na sa bansa mo.",
   "mko_a_sum": "Mga gastos sa pag-angkat",
   "mko_a_tax": "Buwis sa pag-angkat",
   "mko_a_title": "Inorder nang maaga",

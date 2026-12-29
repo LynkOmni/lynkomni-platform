@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ca20a3dab2804133d79499aa111085839a51ace1528ef707f30031756a700528",
+ "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke keranjang",
@@ -658,6 +658,7 @@
   "mko_a_here": "Barangnya sudah tiba, dan disimpan untuk Anda sampai {date}.",
   "mko_a_how": "Sekarang Anda tidak membayar apa pun. Saat tiba, toko menyimpannya untuk Anda selama {n} hari, dengan harga hari ini atau lebih murah.",
   "mko_a_no": "Toko ini tidak mengirim barang tersebut ke {country}.",
+  "mko_a_soon": "Segera hadir di negara Anda.",
   "mko_a_sum": "Biaya impor",
   "mko_a_tax": "Pajak impor",
   "mko_a_title": "Dipesan lebih awal",

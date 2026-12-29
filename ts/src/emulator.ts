@@ -82,6 +82,8 @@ export class Country {
   money(minor: number, currency = this.pack().currency): string { return formatMoney(minor, currency, this.locale()); }
   clock(ms: number): string { return new Intl.DateTimeFormat(this.locale(), { timeZone: this.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms); }
   date(ms: number): string { return new Intl.DateTimeFormat(this.locale(), { timeZone: this.pack().tz, dateStyle: "medium" }).format(ms); }
+  /** One country in the person's language. */
+  nameOf(code: string, sampleWord: string): string { const p = this.data.packs[code]; if (!p || p.sample) return sampleWord; try { const n = new Intl.DisplayNames([(TEST_LANGS as readonly string[]).includes(this.lang()) ? "en" : this.lang()], { type: "region" }).of(code); return n && n !== code ? n : p.name; } catch { return p.name; } }
   /** The chooser's <option>s: the neutral sample first, then every country in the person's language (browser CLDR data). */
   options(sampleWord: string): string {
     const lang = (TEST_LANGS as readonly string[]).includes(this.lang()) ? "en" : this.lang();
