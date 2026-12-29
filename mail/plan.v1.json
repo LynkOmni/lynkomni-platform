@@ -62,7 +62,7 @@
   {"id": "large_files", "group": "Files", "name": "Large files", "for": "both", "step": 1, "tiers": ["1 GB, 7 days", "3 GB, 30 days", "5 GB, 90 days", "5 GB, 1 year"], "state": "engine"},
   {"id": "preview", "group": "Files", "name": "Preview", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "all_attachments", "group": "Files", "name": "All attachments", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},
-  {"id": "save_to_lynkfiles", "group": "Files", "name": "Save to LynkFiles", "for": "both", "step": 3, "tiers": [false, true, true, true], "state": "to_build"},
+  {"id": "save_to_lynkfiles", "group": "Files", "name": "Save to LynkFiles", "for": "both", "step": 3, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "write_and_reply", "group": "Smart help", "name": "Write and reply", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "part"},
   {"id": "short_summary", "group": "Smart help", "name": "Short summary", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "part"},
   {"id": "ask_your_inbox", "group": "Smart help", "name": "Ask your inbox", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"},

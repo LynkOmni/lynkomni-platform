@@ -9,13 +9,15 @@ Nothing here issues an invoice, confirms a booking or moves money.
 
 The words of the email and the contact stay in the PII vault; the record keeps their references. A business without a key has no
 line, and nothing is answered."""
-import hmac, json, threading, time
+import base64, hmac, json, threading, time
+from core import files as F
 from core.money import CURRENCIES
 from core.regions import business_currency
 from services.improvements import Table
 from services.mail_stops import KEY_LEAST, LATE_S, seal
 
 KINDS = {"order": ("ORD", "/business/online-shop"), "invoice": ("DOC", "/invoicing"), "booking": ("BK", "/booking"), "ticket": ("CASE", "/crm"), "task": ("TSK", "/project")}
+FILE_NAME_MOST = 300
 DRAFTS = ("order", "invoice", "booking")                    # these wait for a person in their own service
 INVOICE_STATE = {"paid": "paid", "overdue": "late", "void": "cancelled", "voided": "cancelled", "credited": "cancelled", "written_off": "cancelled"}    # every other one still waits to be paid
 CASE_STATE = {"open": "open", "solved": "done", "closed": "done"}
@@ -52,6 +54,9 @@ class MailWork:
             return {"kinds": s.kinds(business), "currency": business_currency(profile.get("currency"), profile.get("country"))}
         if q.get("ask") == "about":
             return {"records": s._about(business, q.get("addresses"))}
+        if q.get("ask") == "file":
+            with s.lock:
+                return s._file(business, q)
         if q.get("ask") != "make":
             raise ValueError("this question can't be read")
         with s.lock:                                                        # two presses at once wait for each other
@@ -105,6 +110,41 @@ class MailWork:
         rec["words_ref"] = s.p.vault.put(rec["number"], "mail_work", json.dumps(words, ensure_ascii=False))
         s.made.put(slot, rec)
         return s._said(rec)
+
+    def _file(s, business, q):
+        """A file of an email goes into LynkFiles, beside the customer it came from when LynkCRM knows them. The same file is kept once.
+        A file that LynkFiles doesn't keep, or that no longer fits, is refused with the reason, so the person can be told."""
+        key = q.get("key")
+        if not isinstance(key, str) or not 0 < len(key) <= 400:
+            raise ValueError("this question can't be read")
+        slot = f"{business}|{key}"
+        old = s.made.get(slot)
+        if old and not (s.p.files.docs.get(old["doc"]) or {}).get("deleted"):       # deleted there since: it may come in again
+            return s._filed(old)
+        name, kind, person = s._text(q, "name", FILE_NAME_MOST, True), q.get("kind"), s._text(q, "person", 320)
+        try:
+            data = base64.b64decode(q.get("data") or "", validate=True)
+        except (ValueError, TypeError):
+            raise ValueError("the file can't be read") from None
+        if not data or kind not in F.FILES["kinds"]:
+            raise ValueError("this question can't be read")
+        if len(data) > F.FILES["content"]["max_mb"] * 1024 * 1024:
+            return {"refused": "large"}
+        if F.sniff(data) in (None, "blocked"):
+            return {"refused": "kind"}
+        customer = next(iter(s.p.mail_stops._people(business, person)), None) if person else None
+        try:
+            doc = s.p.files.store(business, BY, "customer" if customer else "other", customer or "email", kind, data)
+        except PermissionError:
+            return {"refused": "full"}
+        rec = {"merchant": business, "kind": "file", "doc": doc, "at": s.now(), "customer": customer, "number": s.p.ids.assign("DOC", doc)}
+        rec["words_ref"] = s.p.vault.put(rec["number"], "mail_file", json.dumps({"name": name}, ensure_ascii=False))
+        s.made.put(slot, rec)
+        return s._filed(rec)
+
+    @staticmethod
+    def _filed(rec):
+        return {"number": rec["number"], "link": f"https://{HOST}/files"}
 
     @staticmethod
     def _said(rec):

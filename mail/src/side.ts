@@ -1,5 +1,5 @@
 /** A sealed line to another service of the same business. Each question carries its time and a seal made with a key only the two know. */
-import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
+import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { REFUSED } from "./filed.js"; import type { FileAsk, FileSaid } from "./work.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
 export interface SideOptions { url: string; key: string; post: Poster; now: () => number }
 class Side {
   constructor(private o: SideOptions, private name: string) { if (!/^https:/.test(o.url) || !mayAsk(o.url) || o.key.length < 32) throw new Error(`${name}_wrong`); }
@@ -25,7 +25,11 @@ export class WorkLine extends Side implements WorkHouse {
     const l = (await this.ask({ ask: "about", company, addresses }))["records"]; if (!Array.isArray(l)) throw this.away();
     return l.slice(0, 50).flatMap((x: Partial<WorkRecord>) => { const whole = Number.isSafeInteger(x.amount) && (x.amount as number) >= 0 && /^[A-Z]{3}$/.test(x.currency ?? ""); return WORKS.includes(x.kind as Work) && RECORD_STATES.includes(x.state as "open") && typeof x.number === "string" && x.number && x.number.length <= 60 && !/[\x00-\x1f<>]/.test(x.number) && Number.isSafeInteger(x.at) ? [{ kind: x.kind!, number: x.number, link: this.safe(x.link), at: x.at!, state: x.state!, amount: whole ? x.amount! : null, currency: whole ? x.currency! : "" }] : []; });
   }
+  async file(m: FileAsk): Promise<FileSaid> {
+    const { bytes, ...rest } = m; let s = ""; for (let i = 0; i < bytes.length; i += 24_576) s += btoa(String.fromCharCode(...bytes.subarray(i, i + 24_576))); const a = await this.ask({ ask: "file", ...rest, data: s }), no = REFUSED.find((x) => x === a["refused"]); if (no) return { refused: no }; return this.record(a);
+  }
+  private record(a: Record<string, unknown>): { number: string; link: string } { const n = a["number"]; if (typeof n !== "string" || !n || n.length > 60 || /[\x00-\x1f<>]/.test(n)) throw this.away(); return { number: n, link: this.safe(a["link"]) }; }
   async make(m: { key: string; company: string; mailbox: string; by: { name: string; address: string }; at: number; draft: WorkDraft }): Promise<{ number: string; link: string }> {
-    const a = await this.ask({ ask: "make", ...m }), n = a["number"], link = a["link"]; if (typeof n !== "string" || !n || n.length > 60 || /[\x00-\x1f<>]/.test(n)) throw this.away(); return { number: n, link: this.safe(link) };
+    return this.record(await this.ask({ ask: "make", ...m }));
   }
 }

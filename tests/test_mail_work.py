@@ -1,6 +1,6 @@
 """An email becomes work (services/mail_work.py with mail/src/works.ts): one record for one key, tickets and tasks at once, orders,
 invoices and bookings as drafts a person finishes; the line is sealed; no event carries the words, the name or the address."""
-import json, os, unittest
+import base64, json, os, unittest
 from concurrent.futures import ThreadPoolExecutor
 
 from services.mail_stops import seal
@@ -66,6 +66,26 @@ class Work(unittest.TestCase):
         self.w.disconnect("m1")
         with self.assertRaises(PermissionError): self.make("order")
         self.assertEqual(self.w.made.items(), []); self.assertEqual(self.p.crm.recs.items(), [])
+
+    def file(self, raw=b"%PDF-1.7 a bill", key="c1/file/1", **q):
+        return self.ask({**{"ask": "file", "key": key, "company": "c1", "mailbox": "ama@shop.example", "by": {"name": "Ama", "address": "ama@shop.example"}, "at": T * 1000, "name": "Invoice of Kofi.pdf",
+                         "type": "application/pdf", "kind": "bill", "person": "kofi@far.example", "data": base64.b64encode(raw).decode()}, **q})
+
+    def test_a_file_lies_in_lynkfiles_once_beside_its_customer(self):
+        cid = self.p.crm.create("m1", "ama", "customer", name="Kofi Mensah", email="kofi@far.example", source="email")
+        got = self.file(); self.assertEqual(got, self.file()); self.assertEqual(got["link"], f"https://{HOST}/files")
+        docs = [d for _, d in self.p.files.docs.items() if d["merchant"] == "m1"]; self.assertEqual(len(docs), 1)
+        self.assertEqual((docs[0]["record_kind"], docs[0]["record_id"], docs[0]["kind"], docs[0]["type"]), ("customer", cid, "bill", "pdf")); self.assertEqual(base64.b64decode(self.p.files.blobs.get(docs[0]["versions"][0]["sha256"])["b64"]), b"%PDF-1.7 a bill")
+        self.file(key="c1/file/2", person="nobody@far.example"); self.assertEqual([d["record_kind"] for _, d in self.p.files.docs.items()][-1], "other")
+        said = json.dumps([str(e) for e in self.p.c.store.since("m1", 0)]) + json.dumps(self.w.made.items(), default=str)
+        for word in ("Kofi", "kofi@", "ama@"): self.assertNotIn(word, said)
+        self.p.files.delete("m1", docs[0]["id"], "ama"); self.assertNotEqual(self.file()["number"], got["number"])            # deleted there: it may come in again
+
+    def test_what_lynkfiles_does_not_keep_is_refused_with_its_reason(self):
+        self.assertEqual(self.file(b"MZ a program"), {"refused": "kind"}); self.assertEqual(self.file(b"\x00\x01\x02"), {"refused": "kind"})
+        self.p.files.ent = lambda m: {"storage_gb": 0}; self.assertEqual(self.file(), {"refused": "full"}); self.assertEqual(self.w.made.items(), [])
+        for bad in ({"data": "###"}, {"data": ""}, {"kind": "rocket"}, {"name": ""}, {"key": ""}):
+            with self.assertRaises(ValueError): self.file(**bad)
 
     def test_no_event_and_no_record_carries_the_words(self):
         for kind in KINDS: self.make(kind)

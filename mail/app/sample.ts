@@ -150,6 +150,7 @@ export class SampleDoor implements Door {
   async sound(href: string): Promise<Uint8Array | null> { if (href.startsWith("blob:")) return new Uint8Array(await (await fetch(href)).arrayBuffer()); return hum(); }
   async hear(): Promise<Answer> { await new Promise((r) => setTimeout(r, 700)); return { v: { text: "Hello, this is how my voice reads when it is written down." } }; }
   works(): boolean { return true; }
+  private kept = 7; stores(): boolean { return true; } async keep(f: FileChip): Promise<Answer> { await new Promise((r) => setTimeout(r, 300)); if (f.kind === "film") return { error: "file_no_kind" }; f.kept = { number: `DOC-${1000 + ++this.kept}`, link: "" }; return { v: { ...f.kept, had: false } }; }
   /** Set by the walk and the pictures; nobody asks in the preview by itself. */ knocked: Knock | null = null; knock(): Knock | null { return this.knocked; }
   async calm(): Promise<Answer> { this.knocked = null; return { v: { stopped: true } }; }
   private asked(id: string): Msg | undefined { return this.all.flatMap((c) => c.msgs).find((x) => x.id === id && x.poll); }
