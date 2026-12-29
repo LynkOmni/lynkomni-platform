@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Añadir algo",
   "bc_a_alone": "Si cancela una parte, las demás se quedan.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Ningún vehículo tiene sitio para tanto equipaje.",
   "bc_x_w_needs": "Ningún vehículo tiene todo lo que marcó.",
   "bc_x_w_nobody": "No hay ningún conductor libre ahora.",
+  "bc_x_w_over": "Se acabó el tiempo para pagar. Reserva de nuevo.",
   "bc_x_w_seats": "Hay demasiadas personas para este vehículo.",
   "bc_x_which": "¿Cuál quiere decir?",
   "bc_x_wrong": "Algo no estuvo bien",

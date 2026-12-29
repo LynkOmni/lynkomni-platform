@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Add something",
   "bc_a_alone": "If you cancel one part, the others stay.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "No vehicle has room for so much luggage.",
   "bc_x_w_needs": "No vehicle has everything you ticked.",
   "bc_x_w_nobody": "No driver is free now.",
+  "bc_x_w_over": "The time to pay is over. Please book again.",
   "bc_x_w_seats": "There are too many people for this vehicle.",
   "bc_x_which": "Which one do you mean?",
   "bc_x_wrong": "Something was not right",

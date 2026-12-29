@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "添加其他",
   "bc_a_alone": "取消其中一项，其他的仍然保留。",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "没有车能放下这么多行李。",
   "bc_x_w_needs": "没有车具备您勾选的全部条件。",
   "bc_x_w_nobody": "现在没有空闲的司机。",
+  "bc_x_w_over": "付款时间已过。请重新预订。",
   "bc_x_w_seats": "人数超过了这辆车的座位。",
   "bc_x_which": "您指的是哪一个?",
   "bc_x_wrong": "有些地方不对",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Dodaj nešto",
   "bc_a_alone": "Ako otkažete jedan deo, ostali ostaju.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Nijedno vozilo nema mesta za toliko prtljaga.",
   "bc_x_w_needs": "Nijedno vozilo nema sve što ste označili.",
   "bc_x_w_nobody": "Sada nema slobodnog vozača.",
+  "bc_x_w_over": "Vreme za plaćanje je isteklo. Rezervišite ponovo.",
   "bc_x_w_seats": "Previše je ljudi za ovo vozilo.",
   "bc_x_which": "Na koje mislite?",
   "bc_x_wrong": "Nešto nije bilo u redu",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Tambah sesuatu",
   "bc_a_alone": "Jika satu bahagian dibatalkan, yang lain kekal.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Tiada kenderaan yang muat bagasi sebanyak ini.",
   "bc_x_w_needs": "Tiada kenderaan yang mempunyai semua pilihan anda.",
   "bc_x_w_nobody": "Tiada pemandu lapang sekarang.",
+  "bc_x_w_over": "Masa untuk membayar sudah tamat. Sila tempah semula.",
   "bc_x_w_seats": "Terlalu ramai orang untuk kenderaan ini.",
   "bc_x_which": "Yang mana satu maksud anda?",
   "bc_x_wrong": "Ada sesuatu yang tidak kena",

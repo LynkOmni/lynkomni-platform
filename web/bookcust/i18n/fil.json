@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Walang sasakyang kasya ang ganito karaming bagahe.",
   "bc_x_w_needs": "Walang sasakyang may lahat ng minarkahan mo.",
   "bc_x_w_nobody": "Walang libreng driver ngayon.",
+  "bc_x_w_over": "Tapos na ang oras ng pagbabayad. Mag-book muli.",
   "bc_x_w_seats": "Sobra ang tao para sa sasakyang ito.",
   "bc_x_which": "Alin ang ibig mong sabihin?",
   "bc_x_wrong": "May hindi tama",

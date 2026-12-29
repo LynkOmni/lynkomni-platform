@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Dodaj coś",
   "bc_a_alone": "Jeśli odwołasz jedną część, pozostałe zostają.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Żaden pojazd nie zmieści tyle bagażu.",
   "bc_x_w_needs": "Żaden pojazd nie ma wszystkiego, co zaznaczono.",
   "bc_x_w_nobody": "Teraz żaden kierowca nie jest wolny.",
+  "bc_x_w_over": "Czas na płatność minął. Zarezerwuj ponownie.",
   "bc_x_w_seats": "Za dużo osób na ten pojazd.",
   "bc_x_which": "O które miejsce chodzi?",
   "bc_x_wrong": "Coś było nie tak",

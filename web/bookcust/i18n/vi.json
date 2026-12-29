@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Không xe nào đủ chỗ cho nhiều hành lý như vậy.",
   "bc_x_w_needs": "Không xe nào có đủ mọi thứ bạn chọn.",
   "bc_x_w_nobody": "Hiện không có tài xế rảnh.",
+  "bc_x_w_over": "Đã hết thời gian thanh toán. Vui lòng đặt lại.",
   "bc_x_w_seats": "Quá nhiều người cho xe này.",
   "bc_x_which": "Bạn muốn nói nơi nào?",
   "bc_x_wrong": "Có điều không ổn",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "이만큼의 짐을 실을 차가 없습니다.",
   "bc_x_w_needs": "선택한 것을 모두 갖춘 차가 없습니다.",
   "bc_x_w_nobody": "지금 가능한 기사가 없습니다.",
+  "bc_x_w_over": "결제 시간이 지났습니다. 다시 예약해 주세요.",
   "bc_x_w_seats": "이 차에 타기에는 사람이 너무 많습니다.",
   "bc_x_which": "어느 곳을 말씀하시나요?",
   "bc_x_wrong": "문제가 있었어요",

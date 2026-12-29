@@ -11872,5 +11872,16 @@
  "cr_dep_back": "Give the deposit back",
  "cr_no_car": "{who} has a booking and no car. Offer another one, or give all the money back.",
  "cr_give_all": "Give all the money back",
- "cr_owed": "Money to give back"
+ "cr_owed": "Money to give back",
+ "cb_prices": "Prices and rules",
+ "cb_prices_rule": "The rider sees the full price before saying yes.",
+ "cb_r_base": "Start of a ride",
+ "cb_r_km": "Each kilometre",
+ "cb_r_minute": "Each minute",
+ "cb_r_least": "Lowest price of a ride",
+ "cb_r_share": "Percent of the taxi price",
+ "cb_r_free": "Minutes to cancel free of charge",
+ "cb_r_cancel": "Fee for cancelling later",
+ "cb_r_small": "Start price, up to 4 seats",
+ "cb_r_big": "Start price, more than 4 seats"
 }

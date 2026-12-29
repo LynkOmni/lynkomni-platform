@@ -929,5 +929,6 @@
  "bc_w_each": "Each part follows the rule of its own company.",
  "bc_l_divides": "This train divides at {stop}. Sit in the part to {end}.",
  "bc_c_gone": "They have no car left for you. Call them, or take all your money back.",
- "bc_c_pick": "Pick it up at"
+ "bc_c_pick": "Pick it up at",
+ "bc_x_w_over": "The time to pay is over. Please book again."
 }

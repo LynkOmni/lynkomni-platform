@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Niciun vehicul nu are loc pentru atâtea bagaje.",
   "bc_x_w_needs": "Niciun vehicul nu are tot ce ai bifat.",
   "bc_x_w_nobody": "Niciun șofer nu este liber acum.",
+  "bc_x_w_over": "Timpul de plată a expirat. Rezervați din nou.",
   "bc_x_w_seats": "Sunt prea multe persoane pentru acest vehicul.",
   "bc_x_which": "La care te referi?",
   "bc_x_wrong": "Ceva nu a fost în regulă",

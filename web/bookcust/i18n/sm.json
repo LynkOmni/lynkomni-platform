@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "E leai se taʻavale e lava lona avanoa mo ia ato uma.",
   "bc_x_w_needs": "E leai se taʻavale e iai mea uma na e filifilia.",
   "bc_x_w_nobody": "E leai se avetaʻavale avanoa i le taimi nei.",
+  "bc_x_w_over": "Ua uma le taimi e totogi ai. Faamolemole toe faʻapolopolo.",
   "bc_x_w_seats": "Ua toʻatele naua tagata mo lenei taʻavale.",
   "bc_x_which": "O le fea e te uiga i ai?",
   "bc_x_wrong": "Sa iai se mea e leʻi saʻo",

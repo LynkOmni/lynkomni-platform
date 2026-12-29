@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Ennyi poggyász egyik járműbe sem fér be.",
   "bc_x_w_needs": "Egyik járműben sincs meg minden, amit bejelölt.",
   "bc_x_w_nobody": "Most nincs szabad sofőr.",
+  "bc_x_w_over": "Lejárt a fizetési idő. Kérjük, foglaljon újra.",
   "bc_x_w_seats": "Túl sokan vannak ehhez a járműhöz.",
   "bc_x_which": "Melyikre gondol?",
   "bc_x_wrong": "Valami nem volt rendben",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Aggiungi qualcosa",
   "bc_a_alone": "Se annulla una parte, le altre restano.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Nessun veicolo ha posto per così tanti bagagli.",
   "bc_x_w_needs": "Nessun veicolo ha tutto ciò che hai spuntato.",
   "bc_x_w_nobody": "Nessun conducente è libero ora.",
+  "bc_x_w_over": "Il tempo per pagare è scaduto. Prenota di nuovo.",
   "bc_x_w_seats": "Ci sono troppe persone per questo veicolo.",
   "bc_x_which": "Quale intendi?",
   "bc_x_wrong": "Qualcosa non andava",

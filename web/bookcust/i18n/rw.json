@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Ongeraho ikindi",
   "bc_a_alone": "Nuhagarika igice kimwe, ibindi bigumaho.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Nta modoka ifite umwanya w’imizigo ingana itya.",
   "bc_x_w_needs": "Nta modoka ifite ibyo wahisemo byose.",
   "bc_x_w_nobody": "Nta mushoferi uhari ubu.",
+  "bc_x_w_over": "Igihe cyo kwishyura cyarangiye. Ongera ubike umwanya.",
   "bc_x_w_seats": "Abantu ni benshi cyane kuri iyi modoka.",
   "bc_x_which": "Ushatse kuvuga hehe?",
   "bc_x_wrong": "Hari ibitagenze neza",

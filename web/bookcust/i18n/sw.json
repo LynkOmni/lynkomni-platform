@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "Ongeza kitu",
   "bc_a_alone": "Ukighairi sehemu moja, nyingine zinabaki.",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "Hakuna gari lenye nafasi ya mizigo mingi hivi.",
   "bc_x_w_needs": "Hakuna gari lenye kila ulichochagua.",
   "bc_x_w_nobody": "Hakuna dereva aliye huru sasa.",
+  "bc_x_w_over": "Muda wa kulipa umekwisha. Tafadhali weka nafasi tena.",
   "bc_x_w_seats": "Watu ni wengi mno kwa gari hili.",
   "bc_x_which": "Unamaanisha ipi?",
   "bc_x_wrong": "Kuna jambo halikuwa sawa",

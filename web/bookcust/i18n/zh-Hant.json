@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "956256fa52fa604fe53ec6f08267d1f11d65418226c64184d64308b924fda8b6",
+ "source_sha256": "2ef44d1879c6a2e4688cb7586edb1ae6cc60de6c5eba6e70cc56f32cbeb26932",
  "texts": {
   "bc_a_add": "新增其他",
   "bc_a_alone": "取消其中一項，其他的仍然保留。",
@@ -857,6 +857,7 @@
   "bc_x_w_bags": "沒有車能放下這麼多行李。",
   "bc_x_w_needs": "沒有車具備您勾選的全部條件。",
   "bc_x_w_nobody": "現在沒有空閒的司機。",
+  "bc_x_w_over": "付款時間已過。請重新預訂。",
   "bc_x_w_seats": "人數超過了這輛車的座位。",
   "bc_x_which": "您指的是哪一個?",
   "bc_x_wrong": "有些地方不對",
