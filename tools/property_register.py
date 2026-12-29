@@ -21,6 +21,7 @@ SAYS = {
     "upkeep": ("without the tenant's yes", "gets no work", "never lower danger without a reason", "Fair wear is never charged", "never runs backwards"),
     "together": ("adding up exactly", "votes once", "Without the quorum nothing is decided", "never booked twice"),
     "ahead": ("always shown as a range", "never from what other landlords charge", "only signed agreements", "only when the tenant asks"),
+    "doors": ("software alone never opens it", "never kept for later", "without the tenant's yes", "never sees when a tenant comes or goes"),
     "asking": ("never names a tenant", "never added together", "never screens, ranks, accepts or refuses", "never raises a rent"),
 }
 

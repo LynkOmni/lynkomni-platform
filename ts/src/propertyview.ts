@@ -8,6 +8,8 @@ import type { LetLease, LetRes, LetRole, LetStaff, LetTerms } from "./propertyli
 import { LiveUpkeep } from "./propertycare.js";
 import { LiveSpace } from "./propertyspace.js";
 import { LiveAhead } from "./propertyahead.js";
+import { PropertyKeys } from "./propertykeys.js";
+import type { PdLock } from "./propertydoors.js";
 import { paAnswer, paMay, paToday } from "./propertyassist.js";
 import type { PaAsk, PaRow, PaWait } from "./propertyassist.js";
 import { PQ_PAGES, PropertyMore } from "./propertymore.js";
@@ -20,8 +22,8 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface PqCtx { t: Tf; icon: (id: string) => string; today: string; money: (n: number, cur: string) => string; minor: (x: string, cur: string) => number | null; currency: () => string; country: () => string; share: (bp: number) => string; time: (t: number) => string; offset: () => number; invoicer?: () => LkInvoicer }
-export const PRP_PAGES = ["prp_today", "prp_places", "prp_leases", "prp_rent", "prp_deposits", "prp_owners", "prp_repairs", ...PQ_PAGES, "prp_all"] as const;
+export interface PqCtx { t: Tf; icon: (id: string) => string; today: string; money: (n: number, cur: string) => string; minor: (x: string, cur: string) => number | null; currency: () => string; country: () => string; share: (bp: number) => string; time: (t: number) => string; offset: () => number; invoicer?: () => LkInvoicer; /** The place's own locks, by LynkDriver; without them no lock can be reached. */ lock?: PdLock }
+export const PRP_PAGES = ["prp_today", "prp_places", "prp_leases", "prp_rent", "prp_deposits", "prp_owners", "prp_repairs", "prp_keys", ...PQ_PAGES, "prp_all"] as const;
 export const pqEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const pqInt = (s: string | undefined): number => (/^\d{1,9}$/.test((s ?? "").trim()) ? Number((s ?? "").trim()) : NaN);
 /** The sample's staff; a real business's own come from LynkHR or its own list. */
@@ -47,8 +49,8 @@ export const PQ_WHY: Record<string, string> = {
 
 export class PropertyView {
   who = "mia"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = ""; f: Record<string, string> = {};
-  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; private n = 0;
-  constructor(readonly c: PqCtx) { this.H = this.make(); this.K = new LiveUpkeep(this.H, () => this.now()); this.S = new LiveSpace(this.H); this.A = new LiveAhead(this.H, () => this.now()); this.more = new PropertyMore(this); this.wide = new PropertyWide(this); this.join = new PropertyJoin(this); }
+  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; keys: PropertyKeys; private n = 0;
+  constructor(readonly c: PqCtx) { this.H = this.make(); this.K = new LiveUpkeep(this.H, () => this.now()); this.S = new LiveSpace(this.H); this.A = new LiveAhead(this.H, () => this.now()); this.more = new PropertyMore(this); this.wide = new PropertyWide(this); this.join = new PropertyJoin(this); this.keys = new PropertyKeys(this, c.lock); }
   private make(): LiveProperty { return new LiveProperty([...PQ_STAFF], () => this.day); }
   /** The day the engines work on; the sample walks through a year with it. */
   day = "";
@@ -92,7 +94,7 @@ export class PropertyView {
     this.day ||= this.c.today;
     if (!this.H.places.length && page !== "prp_places") return `${this.top(page, false)}<div class="of-empty"><p>${pqEsc(this.t("sd_none"))}</p><p class="note">${pqEsc(this.t("prp_add_place_first_look"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`;
     if ((PQ_PAGES as readonly string[]).includes(page)) return this.more.draw(page);
-    return page === "prp_today" ? this.todayPage() : page === "prp_places" ? this.placesPage() : page === "prp_leases" ? this.leasesPage() : page === "prp_rent" ? this.rentPage() : page === "prp_deposits" ? this.depositsPage() : page === "prp_owners" ? this.ownersPage() : page === "prp_repairs" ? this.more.repairsPage() : page === "prp_all" ? this.wide.allPage() : "";
+    return page === "prp_today" ? this.todayPage() : page === "prp_places" ? this.placesPage() : page === "prp_leases" ? this.leasesPage() : page === "prp_rent" ? this.rentPage() : page === "prp_deposits" ? this.depositsPage() : page === "prp_owners" ? this.ownersPage() : page === "prp_repairs" ? this.more.repairsPage() : page === "prp_keys" ? this.keys.page() : page === "prp_all" ? this.wide.allPage() : "";
   }
   private todayPage(): string {
     const H = this.H, d = H.today(), rows = H.places.map((p) => { const r = H.roll(p.id, d), n = (s: string): number => r.filter((x) => x.status === s).length, a = H.aged({ place: p.id }, d), late = a.late.reduce((x, y) => x + y, 0); return [this.two(p.name, this.t(PQ_KINDS[p.kind]!)), String(n("let")), String(n("empty")), String(n("off")), pqEsc(this.c.money(late, p.currency))]; });
@@ -191,7 +193,7 @@ export class PropertyView {
     for (let m = 0; m <= 6; m++) { const f = letMonths(start, m); if (f > end) break; this.day = f; H.billAll("bea"); for (const l of [a, b, gone, shop]) { const o = H.bills.filter((x) => x.lease === l).reduce((n, x) => n + H.open(x), 0); if (o > 0 && !(l === b && m >= 5)) H.pay("bea", l, o, "cash"); } }
     this.day = end; H.pay("Tom", b, 400 * unit, "link"); H.prepareRise("leo", a, { from: letMonths(`${end.slice(0, 7)}-01`, 3), kind: "percent", bp: 300 }); H.keepBack("bea", gone, { reason: "damage", amount: 75 * unit, was: this.t("prp_door_whole"), is: this.t("prp_door_broken") });
     H.cost("bea", { place, kind: "insurance", what: this.t("prp_building_insurance"), amount: 480 * unit, day: end }); H.cost("bea", { place, kind: "upkeep", what: this.t("prp_garden"), amount: 60 * unit, day: end }); H.write("leo", terms({ unit: us[2]!, tenants: ["Rosa"], from: letAdd(end, 10) }));
-    this.more.sample({ place, us, a, b, shop, unit }); this.S.value("olu", place, end, 600_000 * unit, this.t("fa_hint_valuer"));
+    this.more.sample({ place, us, a, b, shop, unit }); this.keys.sample(place, us); this.S.value("olu", place, end, 600_000 * unit, this.t("fa_hint_valuer"));
     const cur2 = cur === "EUR" ? "USD" : "EUR", two = H.addPlace("mia", { name: "Mill Lane 3", kind: "building", currency: cur2, country: this.c.country() || "XX", owners: [{ owner: "Ann", bp: 10000 }], from: end }).id!, m1 = H.addUnit("mia", { place: two, name: "1", kind: "home", area: 6400 }).id!; H.addUnit("mia", { place: two, name: "2", kind: "home", area: 5800 });
     const ml = H.write("leo", terms({ unit: m1, tenants: ["Lena"], from: end, to: letAdd(end, 60), rent: 80_000, deposit: 0, rise: null })).id!; H.agree(ml, "mia"); H.sign(ml, "Lena", H.hash(H.lease(ml)!)); this.join.reset();
     const L = this.join.L; L.setSpot("mia", place, { lat: -1_286_400, lon: 36_817_200 }); L.setSpot("mia", two, { lat: -1_262_300, lon: 36_803_900 }); L.setHood("mia", place, this.t("prp_hood_eg"));
@@ -201,7 +203,7 @@ export class PropertyView {
   act(a: string): boolean {
     if (!a.startsWith("of:prp:")) return false; const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), H = this.H, f = this.f, w = this.who;
     this.day ||= this.c.today; const on = this.join.chart.act(a, w); if (on) { this.note = null; if (this.join.chart.chosen) { f["place"] = this.join.chart.chosen; this.open = ""; } return true; }
-    if (this.H.places.length) { if (this.wide.act(rest) || this.join.act(rest)) return true; if (this.more.act(rest)) return true; }
+    if (this.H.places.length) { if (this.wide.act(rest) || this.join.act(rest)) return true; if (this.more.act(rest) || this.keys.act(rest)) return true; }
     if (k === "ask") { this.note = null; this.asked = (f["ask"] ?? "") as PaAsk; return true; }
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null; const bp = (key: string): number => { const s = (f[key] ?? "").trim().replace(",", "."); return /^\d{1,3}(\.\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : s ? NaN : 0; };

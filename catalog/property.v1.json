@@ -579,5 +579,22 @@
    "tell a tenant what another tenant pays or owes"
   ],
   "rule": "LynkAssist answers a plain question about the places only with figures counted from the business's own records at that moment, and says which records. It never guesses, never says why, and never names a tenant: a row is a unit, a day or a place. Two currencies are never added together. It never screens, ranks, accepts or refuses anybody, never sends a notice, never ends an agreement and never raises a rent. Somebody at the business decides what to do."
+ },
+ "doors": {
+  "set": [
+   "owner",
+   "manager"
+  ],
+  "open": [
+   "owner",
+   "manager",
+   "caretaker"
+  ],
+  "view_before_min": 10,
+  "answer_s": 30,
+  "pass_days": 14,
+  "passes_most": 5,
+  "keep_days": 90,
+  "rule": "A door opens only through the place's own lock or controller, by LynkDriver: software alone never opens it, and it is shown as open only when the lock says so. A request the lock does not answer in the seconds kept here has failed and is never kept for later. A tenant opens their own door and the shared doors while their agreement runs, somebody with an agreed viewing only around that time, and whoever came to repair only in the time the tenant said yes to. Nobody at the business opens a home that is let without the tenant's yes, except for a repair that is urgent, and the tenant sees that at once. A tenant may let a guest in for some days and take it back. The business sees refused tries and whether a lock works; it never sees when a tenant comes or goes. What was opened is kept for the days said here. When an agreement ends its door says that the code or key must change."
  }
 }

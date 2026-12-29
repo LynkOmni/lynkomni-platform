@@ -13,6 +13,7 @@ import { test } from "node:test";
 import { saMay } from "../src/schoolassist.js";
 import { PORT_DOORS } from "../src/portview.js";
 import assert from "node:assert/strict";
+import { PROPERTY } from "../src/property.generated.js";
 import { readFileSync } from "node:fs";
 import { OfficeView } from "../src/officeview.js";
 import { CW_PAGES } from "../src/cwview.js";
@@ -1512,6 +1513,11 @@ test("LynkProperty's pages: a place of one's own, then a labelled sample worked 
   clean("prp_places"); put("jspot", "here"); act("jmap"); assert.equal(v.prp.note!.ok, false); put("jspot", "3.848013, 11.502117"); act("jmap"); ok("map"); clean("prp_apply"); const free4 = H.units.find((u) => u.name === "2")!; put("place", free4.place); put("aunit", free4.id); put("jrent", "900.00"); put("jwords", "Bright and quiet"); clean("prp_apply"); put("aunit", free4.id); act("jup"); ok("up"); const ad = v.prp.join.L.adverts[0]!; act(`jsite:${ad.id}:Site A`); ok("site"); act(`jlive:${ad.id}:Site A`); assert.ok(clean("prp_apply").includes(EN["fb_state_live"]!)); act(`jdown:${ad.id}`); ok("down");
   put("place", H.places[0]!.id); const tom = H.leases.find((x) => x.tenants[0] === "Tom")!; act("open:nothing"); act(`open:${tom.id}`); clean("prp_rent"); act(`jcov:${tom.id}`); ok("ask"); const cv = v.prp.join.L.covers[0]!; act(`jsays:${cv.id}`); act(`jtake:${cv.id}`); ok("take"); assert.ok(!v.prp.join.L.covered(cv.id)); act(`jsays:${cv.id}`); assert.ok(v.prp.join.L.covered(cv.id)); clean("prp_rent");
   who("mia"); act("open:nothing"); for (const p of PRP_PAGES) clean(p);
+  // keys, doors with their own lock, and an empty home made ready by two people
+  put("place", H.places[0]!.id); const D = v.prp.keys.D, door = (n: string) => D.doors.find((d) => d.name === n)!.id; clean("prp_keys"); act(`dopen:${door("A1")}`); bad(EN["prp_door_right"]!); act(`dopen:${door(EN["prp_k_street"]!)}`); assert.equal(v.prp.note!.text, EN["prp_door_open"]); act(`dopen:${door("A4")}`); bad(EN["prp_door_away"]!); pg = clean("prp_keys"); assert.ok(pg.includes(EN["prp_k_refused"]!) && pg.includes(EN["prp_k_no_answer"]!));
+  who("sam"); act(`kback:${K.keys[0]!.id}`); ok("back"); act(`kopen:${K.keys[0]!.id}`); clean("prp_keys"); put("kto", "Nadia"); act(`kout:${K.keys[0]!.id}`); ok("out"); put("kto", "Tom"); act(`kout:${K.keys[0]!.id}`); bad(EN["prp_k_already"]!); const a4 = H.units.find((u) => u.name === "A4")!.id; act(`rstep:${a4}:cleaned`); bad(EN["prp_s_before"]!); act(`rstep:${a4}:repaired`); ok("repaired"); act(`rstep:${a4}:cleaned`); act(`rstep:${a4}:checked`); bad(EN["acl_why_own"]!); who("mia"); act(`rstep:${a4}:checked`); assert.equal(v.prp.note!.text, EN["prp_ready_done"]); clean("prp_keys");
+  // LynkAssist answers each role's own questions from the records
+  for (const p of ["olu", "sam", "bea", "leo"]) { who(p); clean("prp_today"); for (const q of Object.keys(PROPERTY.asking.asks)) { put("ask", q); act("ask"); clean("prp_today"); } }
 });
 
 test("LynkSchool's fees go to LynkInv from the page, once, by the bursar only", () => {
