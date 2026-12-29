@@ -3059,6 +3059,26 @@
    "note": "Told to the customer once for each answer of the partner"
   },
   {
+   "id": "booking_message",
+   "area": "bookings",
+   "trigger": "the business wrote to the guest about a booking",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Says only that a message waits, never its words; the guest reads it in the booking"
+  },
+  {
    "id": "booking_asks_you",
    "area": "bookings",
    "trigger": "a business writes down a damage or an outage that a guest has to answer",
