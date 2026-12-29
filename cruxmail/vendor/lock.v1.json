@@ -1,0 +1,18 @@
+{
+ "about": "Exact copies from the group's own logo repository. Never edited here: a new logo is copied in whole and this list is made again (python3 cruxmail/vendor.py <that repository>).",
+ "commit": "0fea99f34f8cca85e5b5dbed03de50c5069d3817",
+ "files": {
+  "brand/themes.v1.json": "ddb0bde68c05d22c1c1297a833022be4026ec025039d336bfca769304492f7f0",
+  "cruxmail/svg/cruxmail-logo-contrast-dark.svg": "2a7bedcf3b4c62649622263518dd43ae4e404398342a2667107ad9b959e4f581",
+  "cruxmail/svg/cruxmail-logo-contrast-light.svg": "1af728948be21373735a99b172a0549fb3c36de57e4679a340f68676ffe7b078",
+  "cruxmail/svg/cruxmail-logo-dark.svg": "149657871e4192087589f101903e0ad2027151c29735a745e60270737202c30b",
+  "cruxmail/svg/cruxmail-logo-light.svg": "b9e4132974680da377e994008a07aadce6467e7836c70f89fd357b91b1762398",
+  "cruxmail/web/apple-touch-icon-180.png": "d5ead0421d0cf0fb7e16b76169023724c0df8295ee651a2ce768d8eea62589ed",
+  "cruxmail/web/favicon-32.png": "b569035235893f450af82a15afa3586166ebee5d926a5e288123a256c83f6ee8",
+  "cruxmail/web/favicon.svg": "efea5c1a92ba82be5737e736cf1574ee7d9f6dd0812d93fbb35f723c4b653186",
+  "cruxmail/web/notification-badge-96.png": "6e0cdddaafcd2b566c7db725652fc75fa714d36981aa2627416c55284eaf572f",
+  "cruxmail/web/pwa-192.png": "cf3a490bfd0fa983e0c42c5283e1e3afabcaf76279f7a3e286847b53f1cd6c97",
+  "cruxmail/web/pwa-512.png": "20670f72ac670fcf54c0a74153145d01cb81b53f5ee06b402e32d73ae5e6b10b",
+  "cruxmail/web/pwa-maskable-512.png": "b2f486d33d145626d2a5b242b58e9ae1f81585d9783f42e9a8d7c3fcee4ae3c0"
+ }
+}

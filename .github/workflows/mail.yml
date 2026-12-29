@@ -2,7 +2,7 @@
 name: mail
 on:
   push: {branches: [main]}
-  pull_request: {paths: ["mail/**", ".github/workflows/mail.yml", "tests/test_mail.py"]}
+  pull_request: {paths: ["mail/**", "cruxmail/**", "tests/test_cruxmail.py", ".github/workflows/mail.yml", "tests/test_mail.py"]}
 permissions: {contents: read}
 env: {GIT_HTTP_LOW_SPEED_LIMIT: 50000, GIT_HTTP_LOW_SPEED_TIME: 60}   # a stuck download of the code is dropped after a minute and tried again, instead of using up the whole job
 concurrency: {group: "mail-${{ github.ref }}", cancel-in-progress: true}
@@ -10,12 +10,12 @@ jobs:
   engine:                      # the owner's hard tests run at their full size
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {run: cd ts && npm install}, {run: node mail/plan.mjs --check}, {run: ts/node_modules/.bin/tsc -p mail && node --test "mail/dist/mail/test/*.test.js"}]
-  screens:                     # the mail screens in the three browser engines: phone, tablet and computer, upright and sideways, light and dark; the pictures are kept a week
+    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {run: cd ts && npm install}, {run: node mail/plan.mjs --check}, {run: ts/node_modules/.bin/tsc -p mail && node --test "mail/dist/mail/test/*.test.js"}, {run: node cruxmail/build.mjs --live && ts/node_modules/.bin/tsc -p cruxmail && node --test "cruxmail/dist/cruxmail/test/*.test.js"}]
+  screens:                     # the mail screens in the three browser engines: phone, tablet and computer, upright and sideways, light and dark, and CruxMail in its own colours; the pictures are kept a week
     strategy: {fail-fast: false, matrix: {engine: [chromium, webkit, firefox], part: [1, 2, 3, 4, 5]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {uses: actions/setup-python@v7, with: {python-version: "3.12"}}, {run: cd ts && npm install}, {run: node mail/app/build.mjs && node mail/app/build.mjs --second}, {uses: actions/cache@v6, with: {path: "~/.cache/ms-playwright", key: "mail-${{ matrix.engine }}-1.63.0"}}, {name: "a browser, tried again when a download is stuck", run: "pip install playwright==1.63.0; printf 'DPkg::Lock::Timeout \"200\"; Acquire::Retries \"3\"; Acquire::http::Timeout \"30\";' | sudo tee /etc/apt/apt.conf.d/90wait; for i in 1 2 3; do timeout 240 python -m playwright install --with-deps ${{ matrix.engine }} && exit 0; done; exit 1"}, {run: "python mail/app/shots.py shots ${{ matrix.engine }} ${{ matrix.part }}/5"}, {if: always(), uses: actions/upload-artifact@v7, with: {name: "screens-${{ matrix.engine }}-${{ matrix.part }}", path: shots, retention-days: 7}}]
+    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {uses: actions/setup-python@v7, with: {python-version: "3.12"}}, {run: cd ts && npm install}, {run: node mail/app/build.mjs && node cruxmail/build.mjs}, {uses: actions/cache@v6, with: {path: "~/.cache/ms-playwright", key: "mail-${{ matrix.engine }}-1.63.0"}}, {name: "a browser, tried again when a download is stuck", run: "pip install playwright==1.63.0; printf 'DPkg::Lock::Timeout \"200\"; Acquire::Retries \"3\"; Acquire::http::Timeout \"30\";' | sudo tee /etc/apt/apt.conf.d/90wait; for i in 1 2 3; do timeout 240 python -m playwright install --with-deps ${{ matrix.engine }} && exit 0; done; exit 1"}, {run: "python mail/app/shots.py shots ${{ matrix.engine }} ${{ matrix.part }}/5", env: {MAIL_SECOND: cruxmail/dist/page/index.html}}, {if: always(), uses: actions/upload-artifact@v7, with: {name: "screens-${{ matrix.engine }}-${{ matrix.part }}", path: shots, retention-days: 7}}]
   press:                       # every button on every screen is pressed, in the three browser engines: none may do nothing, break something or say a word that is no word
     strategy: {fail-fast: false, matrix: {engine: [chromium, webkit, firefox], size: [phone, tablet, computer]}}
     runs-on: ubuntu-24.04

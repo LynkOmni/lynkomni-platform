@@ -1,7 +1,7 @@
 /** The same engine on Cloudflare. Email Routing hands each email to `email()`. Every mailbox and company is a small machine with a
  * database of its own (a Durable Object), the originals lie in R2, and an alarm wakes a mailbox when it has something to do. */
 import { webDns } from "../../src/dns.js"; import { NO_HOME, type Home } from "../../src/domain.js";
-import { Api } from "../../src/api.js";
+import { Api, type AppKind, type Call } from "../../src/api.js";
 import { apiWorld, wayBackMail } from "../../src/notice.js";
 import { SignIn } from "../../src/signin.js";
 import { Shares } from "../../src/share.js";
@@ -151,18 +151,24 @@ export function cloudProof(raw: Uint8Array): Proof {
 /** Pictures from outside. The cloud itself lets a worker reach only the open internet; the address is checked by us as well before it comes here. */
 export const cloudFetcher: Fetcher = async (url, most) => { const r = await fetch(url, { redirect: "manual", headers: { accept: "image/*", "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10_000) }); return { status: r.status, to: r.headers.get("location") ?? "", bytes: r.status === 200 ? await readUpTo(r.body, most) : new Uint8Array() }; };
 export const cloudPoster: Poster = async (url, type, body, more = {}) => { const r = await fetch(url, { method: "POST", redirect: "manual", headers: { ...more, "content-type": type, "user-agent": "Mozilla/5.0" }, body, signal: AbortSignal.timeout(15_000) }); await r.body?.cancel(); return r.status; };
+/** Which app this program is. Its own folder says so; without one the settings do. */
+export interface Mine { name?: string; kind?: AppKind; only?: Record<string, Call> }
 let front: { env: Env; made: Promise<Front> } | null = null;
-function frontOf(env: Env): Promise<Front> {
+function frontOf(env: Env, only: Record<string, Call>): Promise<Front> {
   if (front?.env.SITE === env.SITE && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);
-  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, poster: cloudPoster, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); }), home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${site}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
+  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, poster: cloudPoster, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); }), home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own", only), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${site}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
   made.catch(() => { front = null; }); front = { env, made }; return made;
 }
-export default {
-  async fetch(r: Request, env: Env): Promise<Response> { if (!env.SITE || !env.ASSETS || !env.SIGNIN || !env.SHARES) return new Response("", { status: 404 }); try { return await (await frontOf(env)).answer(r, r.headers.get("cf-connecting-ip") ?? ""); } catch (e) { console.error("mail", e); return new Response("", { status: 500 }); } },
+/** The program itself: the web side, and the door where emails come in. */
+export const appOf = (mine: Mine = {}): { fetch(r: Request, env: Env): Promise<Response>; email(m: CloudMail, env: Env): Promise<void> } => {
+  const as = (env: Env): Env => mine.name || mine.kind ? { ...env, ...(mine.name ? { APP: mine.name } : {}), ...(mine.kind ? { KIND: mine.kind } : {}) } : env; return {
+  async fetch(r: Request, env0: Env): Promise<Response> { const env = as(env0); if (!env.SITE || !env.ASSETS || !env.SIGNIN || !env.SHARES) return new Response("", { status: 404 }); try { return await (await frontOf(env, mine.only ?? {})).answer(r, r.headers.get("cf-connecting-ip") ?? ""); } catch (e) { console.error("mail", e); return new Response("", { status: 500 }); } },
   /** When keeping it fails this throws: Cloudflare then tells the sender to try again, and trying again never makes a second copy. */
-  async email(m: CloudMail, env: Env): Promise<void> {
+  async email(m: CloudMail, env0: Env): Promise<void> {
+    const env = as(env0);
     const parts: Uint8Array[] = [], r = m.raw.getReader(); for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); }
     const raw = join(parts), a = await new PostRoom(world(env)).receive({ from: m.from, to: [m.to], raw, proof: cloudProof(raw), at: Date.now() });
     if (!a.ok) { if (a.again) throw new Error(a.text); m.setReject(a.text); }
   },
-};
+}; };
+export default appOf();
