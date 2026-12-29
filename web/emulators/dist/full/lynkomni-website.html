@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-y0Eb9XSml5GHpgWdLtsvz60ziAHVciv7Dx59S5iXcU8=' 'sha256-h/d12oFDLeo86HioWDM1pwi7nI0KjxqucISN7/+rbCo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5d8c7UC9JWfCv6Or60SuUIbyASWHiyF3/KvVx8ozCP8=' 'sha256-h/d12oFDLeo86HioWDM1pwi7nI0KjxqucISN7/+rbCo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -3230,6 +3230,11 @@ class DeviceKeyboard {
             if (this.el && !this.el.contains(n) && !inApp(n))
                 this.hide();
         }, true);
+        document.addEventListener("input", (e) => { if (this.el && e.target === this.target)
+            requestAnimationFrame(() => { if (this.el)
+                this.place(); }); });
+        document.addEventListener("click", (e) => { if (this.el && e.target.closest?.("[data-kb-done]"))
+            setTimeout(() => { this.hide(); document.activeElement?.blur?.(); }, 0); }, true);
         document.addEventListener("mousedown", (e) => {
             const n = e.target;
             if (this.el && !this.el.contains(n) && inApp(n) && !n.matches?.(TYPING) && !n.closest?.("label,select"))
@@ -3346,7 +3351,7 @@ class DeviceKeyboard {
         let box = f.parentElement; // scroll whichever part of the screen holds it
         while (box && box !== s && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY)))
             box = box.parentElement;
-        const sc = box ?? s, cr = sc.getBoundingClientRect(), fr = f.getBoundingClientRect();
+        const sc = box ?? s, cr = sc.getBoundingClientRect(), all = f.closest("[data-kb-whole]")?.getBoundingClientRect(), fr = all && all.height < room * k * 0.6 ? all : f.getBoundingClientRect(); // a part marked data-kb-whole (a box with its Send button under it) shows whole
         const bottom = Math.min(cr.bottom, sr.top + room * k) - 8 * k, top = Math.max(cr.top, sr.top) + 8 * k;
         if (fr.bottom > bottom)
             sc.scrollTop += (fr.bottom - bottom) / k;
