@@ -162,13 +162,13 @@
   "rn_mem_empty": "Noch nichts gemerkt.",
   "rn_mem_forget": "Vergessen",
   "rn_mem_keep": "Merken",
-  "rn_mem_lead": "Merke dir, dass…",
+  "rn_mem_lead": "Merken Sie sich, dass…",
   "rn_mem_no": "Nicht gemerkt.",
   "rn_mem_note": "Nur für dieses Unternehmen. Nie Kartennummern, PINs oder Codes. Nie verkauft oder weitergegeben.",
   "rn_mem_off": "Das Gedächtnis ist aus.",
   "rn_mem_on": "Gedächtnis an",
   "rn_mem_secret": "Nicht gemerkt: das sieht aus wie eine Kartennummer oder ein Code.",
-  "rn_mem_short": "Merke dir",
+  "rn_mem_short": "Merken Sie sich",
   "rn_mem_title": "Was sich LynkAssist merkt",
   "rn_missing": "Noch nötig: {what}",
   "rn_model_crux": "Schwierige Fragen",
@@ -475,6 +475,6 @@
   "rn_wrong_send": "An den Inhaber senden",
   "rn_wrong_sent": "Danke. Es wird verwendet, sobald der Inhaber zustimmt.",
   "rn_wrong_what": "Was ist richtig?",
-  "rn_yours": "Enthält Zahlen von dir, nicht aus deinen Daten oder Dateien"
+  "rn_yours": "Enthält Zahlen, die Sie genannt haben, nicht aus Ihren Aufzeichnungen oder Dateien"
  }
 }

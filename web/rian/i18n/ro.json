@@ -443,7 +443,7 @@
   "rn_way": "Cum să vă răspundă",
   "rn_way_about": "Despre dvs. și ce răspunsuri vă plac",
   "rn_way_full": "În detaliu",
-  "rn_way_hint": "Răspunsuri scurte, te rog",
+  "rn_way_hint": "Răspunsuri scurte, vă rog",
   "rn_way_short": "Scurt",
   "rn_way_usual": "Standard",
   "rn_weekly": "În fiecare săptămână",
@@ -475,6 +475,6 @@
   "rn_wrong_send": "Trimiteți proprietarului",
   "rn_wrong_sent": "Mulțumim. Va fi folosit după ce proprietarul îl aprobă.",
   "rn_wrong_what": "Ce este corect?",
-  "rn_yours": "Folosește cifre date de tine, nu din datele sau fișierele tale"
+  "rn_yours": "Folosește cifre date de dvs., nu din datele sau fișierele dvs."
  }
 }

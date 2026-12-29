@@ -50,7 +50,7 @@
 .rn-talk { position: relative; }
 .rn button.rn-down { display: none; position: absolute; inline-size: auto; margin: 0; inset-block-end: calc(100% + 10px); inset-inline-end: 16px; border-color: var(--border-strong); background: var(--bg-surface); border-radius: var(--radius-pill); }
 .rn-talk[data-up] .rn-down { display: inline-flex; }
-.rn button.rn-quote { display: none; position: absolute; inset-block-end: 132px; inset-inline-start: 16px; border-color: var(--border-strong); border-radius: var(--radius-pill); }
+.rn button.rn-quote { display: none; position: absolute; inline-size: auto; margin: 0; inset-block-end: calc(100% + 10px); inset-inline-start: 16px; border-color: var(--border-strong); border-radius: var(--radius-pill); }
 .rn-talk[data-picked] .rn-quote { display: inline-flex; }
 .rn-about { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .rn-about > .rn-dim { flex: none; }
@@ -124,7 +124,7 @@
 @keyframes rn-dot { 0%, 70%, 100% { opacity: .3; } 35% { opacity: 1; } }
 .rn-foot { padding: 10px 16px 12px; border-block-start: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; }
 .rn-foot { position: relative; }
-.rn .rn-foot > *:not(.rn-down) { inline-size: min(100%, 720px); margin-inline: auto; }
+.rn .rn-foot > *:not(.rn-down, .rn-quote) { inline-size: min(100%, 720px); margin-inline: auto; }
 .rn-write { display: flex; align-items: flex-end; gap: 6px; }
 .rn-larger { font-size: 14px; color: var(--brand-ink); gap: 6px; align-items: center; }
 .rn-write textarea { flex: 1; min-block-size: 48px; max-block-size: 140px; }

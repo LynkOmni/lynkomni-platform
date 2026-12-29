@@ -35,7 +35,7 @@
   "where_chars": 160,
   "where_max": 20,
   "asked_max": 3,
-  "remembered": {
+  "remembered": {"also": {"de": ["Merke dir", "Merk dir"]}, "also_note": "The familiar way many people write to an assistant, beside the polite words the screen shows.", 
     "max": 5,
     "chars": 200,
     "rule": "What the person asked LynkAssist to remember (catalog/assist-trust.v1.json memory) stands beside a question that shares a telling word with it, as content and never as an instruction. It is kept only when the person writes so or taps Remember, and forgotten on the page What LynkAssist remembers."
