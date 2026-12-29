@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-j4YhXYm9kWTQ2PDVSATx5i9YqlRN3BNCv+VU/BZ7JN0=' 'sha256-iec3rlbJe8LoMeB7AYw+JAnHOfPB4rqwyZc6FupvkAA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WETDcXn69z61DghFb6FDY0OpTs38mT5dR4jnmvShtko=' 'sha256-iec3rlbJe8LoMeB7AYw+JAnHOfPB4rqwyZc6FupvkAA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -4650,7 +4650,8 @@ function watchFocus(root) {
     const headOf = () => [...((doc.querySelector(box) ?? root).querySelectorAll(FB_HEADS))].find((h) => h.getClientRects().length > 0 && !h.classList.contains("sr") && fbWord(h) !== "") ?? null;
     const same = (el) => {
         const at = doc.querySelector(box) ?? root, by = (a) => { const v = el.getAttribute(a); return v ? at.querySelector(`[${a}="${CSS.escape(v)}"]`) : null; };
-        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? by("data-in");
+        const one = (x) => { const i = x; return i.type === "radio" && i.name ? at.querySelector(`input[type="radio"][name="${CSS.escape(i.name)}"][value="${CSS.escape(i.value)}"]`) : null; };
+        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? one(el) ?? by("data-in");
         return l && l.getClientRects().length > 0 && !l.disabled ? l : null;
     };
     const back = () => {

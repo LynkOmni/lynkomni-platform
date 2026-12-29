@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HLuDGen1ZnPB41tsbXmOSdf4+X61FMYRrHHY9NtZRuI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aYF1pJJMwBP8rFY5+A/b5/me9sb3W9EHDQcSkyT/AVs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Arrivals Board</title>
 <meta name="description" content="Interactive emulator of the wall screen of LynkBooking: what starts today, the next first, and whether to come in now, wait, or that it is full or cancelled. Never a name, and with no internet it says from when its list is.">
@@ -3069,7 +3069,8 @@ function watchFocus(root) {
     const headOf = () => [...((doc.querySelector(box) ?? root).querySelectorAll(FB_HEADS))].find((h) => h.getClientRects().length > 0 && !h.classList.contains("sr") && fbWord(h) !== "") ?? null;
     const same = (el) => {
         const at = doc.querySelector(box) ?? root, by = (a) => { const v = el.getAttribute(a); return v ? at.querySelector(`[${a}="${CSS.escape(v)}"]`) : null; };
-        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? by("data-in");
+        const one = (x) => { const i = x; return i.type === "radio" && i.name ? at.querySelector(`input[type="radio"][name="${CSS.escape(i.name)}"][value="${CSS.escape(i.value)}"]`) : null; };
+        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? one(el) ?? by("data-in");
         return l && l.getClientRects().length > 0 && !l.disabled ? l : null;
     };
     const back = () => {
@@ -9774,6 +9775,7 @@ class LiveBooking {
     }
     may(who, what) { const r = this.people.find((p) => p.id === who)?.role; return !!r && R.roles[what].includes(r); }
     id(p) { return `${p}${++this.n}`; }
+    startAt(n) { this.n = Math.max(this.n, n); }
     place(id) { return this.places.find((x) => x.id === id); }
     unit(id) { return this.unitAt.get(id); }
     service(id) { return this.services.find((x) => x.id === id); }
@@ -10308,6 +10310,16 @@ class LiveBooking {
             owed_back += this.cancel(b.id, "business", by).owed_back ?? 0;
         return { ok: true, told, owed_back };
     }
+    other(b, a) {
+        const { service, ...x } = a, old = this.service(b.service), v = this.service(service || old.id), ask = { ...b.ask, ...x };
+        if (!v || v === old)
+            return [ask, v];
+        if (v.way !== "nights" || v.way !== old.way || v.place !== old.place || v.currency !== old.currency)
+            return [ask, undefined];
+        if (!("prefer" in x))
+            delete ask.prefer;
+        return [ask, v];
+    }
     change(id, a, who) {
         const b = this.get(id);
         if (!b || b.state !== "confirmed")
@@ -10315,7 +10327,9 @@ class LiveBooking {
         const desk = this.may(who, "desk");
         if (!desk && who !== b.customer)
             return bkRefuse("not_allowed");
-        const ask = { ...b.ask, ...a }, s = this.service(b.service);
+        const [ask, s] = this.other(b, a);
+        if (!s)
+            return bkRefuse("service");
         if (a.adds && Object.keys(a).length === 1) { // only more of what is added: the price of the booking itself stays as it was
             const more = this.addsOf(s, ask);
             if (typeof more === "string")
@@ -10331,22 +10345,23 @@ class LiveBooking {
         }
         if (!desk && this.feeNow(b) > 0)
             return bkRefuse("too_late");
-        const q = this.quote(b.service, ask);
+        const q = this.quote(s.id, ask);
         if (typeof q === "string")
             return bkRefuse(q);
         const f = this.fit(s, ask, b.customer, b.id);
         if (typeof f === "string")
             return bkRefuse(f);
         const was = b.quote.total;
-        Object.assign(b, { ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false });
+        Object.assign(b, { service: s.id, cash: b.cash && s.cash, ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false });
         this.index(b);
         b.log.push({ t: this.now(), what: "changed", by: who });
         this.owe(b, this.paidIn(b) - this.givenBack(b) - q.total);
         this.freed();
         return { ok: true, id, more: q.total - was, code: this.ticket(b) };
     }
-    canMove(id, a) { const b = this.get(id), s = b && this.service(b.service); if (!b || !s)
-        return "no_booking"; const ask = { ...b.ask, ...a }, q = this.quote(b.service, ask); if (typeof q === "string")
+    canMove(id, a) { const b = this.get(id); if (!b)
+        return "no_booking"; const [ask, s] = this.other(b, a); if (!s)
+        return "service"; const q = this.quote(s.id, ask); if (typeof q === "string")
         return q; const f = this.fit(s, ask, b.customer, b.id); return typeof f === "string" ? f : q; }
     noShow(id, by) {
         const b = this.get(id);

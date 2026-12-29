@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ObrnKolF5b32nk3ZuVFvFNv0gKRm3B7UnhcGeSeasYM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QWJlA34KMcf4auCjqsTzyBhYGL9izSMCicWS1+hrJtI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratory on LynkTab</title>
 <meta name="description" content="Interactive emulator of a laboratory's tablet: tubes known by number, quality checks before results, a second look, corrections and other laboratories.">
@@ -3125,7 +3125,8 @@ function watchFocus(root) {
     const headOf = () => [...((doc.querySelector(box) ?? root).querySelectorAll(FB_HEADS))].find((h) => h.getClientRects().length > 0 && !h.classList.contains("sr") && fbWord(h) !== "") ?? null;
     const same = (el) => {
         const at = doc.querySelector(box) ?? root, by = (a) => { const v = el.getAttribute(a); return v ? at.querySelector(`[${a}="${CSS.escape(v)}"]`) : null; };
-        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? by("data-in");
+        const one = (x) => { const i = x; return i.type === "radio" && i.name ? at.querySelector(`input[type="radio"][name="${CSS.escape(i.name)}"][value="${CSS.escape(i.value)}"]`) : null; };
+        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? one(el) ?? by("data-in");
         return l && l.getClientRects().length > 0 && !l.disabled ? l : null;
     };
     const back = () => {

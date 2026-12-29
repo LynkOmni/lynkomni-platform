@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8oxTeRFinsQddPrvs1X0+69sR1CNKvibF81pXqaB8A4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SMbL2pGGK93PrRWVteH7KhT944YibyJv4SxpGZ8r88k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Tracker App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a worker&#39;s phone used as a tracker with LynkMotion: the worker agrees first, the position is shared only during the shift and only with the owner and managers, sharing stops in one tap, the phone reports less often on a low battery, and positions made offline are kept and sent when a link exists.">
@@ -3138,7 +3138,8 @@ function watchFocus(root) {
     const headOf = () => [...((doc.querySelector(box) ?? root).querySelectorAll(FB_HEADS))].find((h) => h.getClientRects().length > 0 && !h.classList.contains("sr") && fbWord(h) !== "") ?? null;
     const same = (el) => {
         const at = doc.querySelector(box) ?? root, by = (a) => { const v = el.getAttribute(a); return v ? at.querySelector(`[${a}="${CSS.escape(v)}"]`) : null; };
-        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? by("data-in");
+        const one = (x) => { const i = x; return i.type === "radio" && i.name ? at.querySelector(`input[type="radio"][name="${CSS.escape(i.name)}"][value="${CSS.escape(i.value)}"]`) : null; };
+        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? one(el) ?? by("data-in");
         return l && l.getClientRects().length > 0 && !l.disabled ? l : null;
     };
     const back = () => {

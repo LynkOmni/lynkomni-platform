@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Qxq47/9fIyMIOwXozvG6hUJTOGlDDxYeTU2kZteRJWs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4Jr/wn5LaLQWWI3dhTSaQ8Kd8mH3pHmL54WZoUmfzBk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Front Desk</title>
 <meta name="description" content="Interactive emulator of the tablet or computer at the desk with LynkBooking: sign in with your own PIN, see who is still to come today and who is here, check a ticket, take cash, mark someone who did not come, and book a guest who walks in from what is really free, with or without internet.">
@@ -3115,7 +3115,8 @@ function watchFocus(root) {
     const headOf = () => [...((doc.querySelector(box) ?? root).querySelectorAll(FB_HEADS))].find((h) => h.getClientRects().length > 0 && !h.classList.contains("sr") && fbWord(h) !== "") ?? null;
     const same = (el) => {
         const at = doc.querySelector(box) ?? root, by = (a) => { const v = el.getAttribute(a); return v ? at.querySelector(`[${a}="${CSS.escape(v)}"]`) : null; };
-        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? by("data-in");
+        const one = (x) => { const i = x; return i.type === "radio" && i.name ? at.querySelector(`input[type="radio"][name="${CSS.escape(i.name)}"][value="${CSS.escape(i.value)}"]`) : null; };
+        const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? one(el) ?? by("data-in");
         return l && l.getClientRects().length > 0 && !l.disabled ? l : null;
     };
     const back = () => {
@@ -9820,6 +9821,7 @@ class LiveBooking {
     }
     may(who, what) { const r = this.people.find((p) => p.id === who)?.role; return !!r && R.roles[what].includes(r); }
     id(p) { return `${p}${++this.n}`; }
+    startAt(n) { this.n = Math.max(this.n, n); }
     place(id) { return this.places.find((x) => x.id === id); }
     unit(id) { return this.unitAt.get(id); }
     service(id) { return this.services.find((x) => x.id === id); }
@@ -10354,6 +10356,16 @@ class LiveBooking {
             owed_back += this.cancel(b.id, "business", by).owed_back ?? 0;
         return { ok: true, told, owed_back };
     }
+    other(b, a) {
+        const { service, ...x } = a, old = this.service(b.service), v = this.service(service || old.id), ask = { ...b.ask, ...x };
+        if (!v || v === old)
+            return [ask, v];
+        if (v.way !== "nights" || v.way !== old.way || v.place !== old.place || v.currency !== old.currency)
+            return [ask, undefined];
+        if (!("prefer" in x))
+            delete ask.prefer;
+        return [ask, v];
+    }
     change(id, a, who) {
         const b = this.get(id);
         if (!b || b.state !== "confirmed")
@@ -10361,7 +10373,9 @@ class LiveBooking {
         const desk = this.may(who, "desk");
         if (!desk && who !== b.customer)
             return bkRefuse("not_allowed");
-        const ask = { ...b.ask, ...a }, s = this.service(b.service);
+        const [ask, s] = this.other(b, a);
+        if (!s)
+            return bkRefuse("service");
         if (a.adds && Object.keys(a).length === 1) { // only more of what is added: the price of the booking itself stays as it was
             const more = this.addsOf(s, ask);
             if (typeof more === "string")
@@ -10377,22 +10391,23 @@ class LiveBooking {
         }
         if (!desk && this.feeNow(b) > 0)
             return bkRefuse("too_late");
-        const q = this.quote(b.service, ask);
+        const q = this.quote(s.id, ask);
         if (typeof q === "string")
             return bkRefuse(q);
         const f = this.fit(s, ask, b.customer, b.id);
         if (typeof f === "string")
             return bkRefuse(f);
         const was = b.quote.total;
-        Object.assign(b, { ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false });
+        Object.assign(b, { service: s.id, cash: b.cash && s.cash, ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false });
         this.index(b);
         b.log.push({ t: this.now(), what: "changed", by: who });
         this.owe(b, this.paidIn(b) - this.givenBack(b) - q.total);
         this.freed();
         return { ok: true, id, more: q.total - was, code: this.ticket(b) };
     }
-    canMove(id, a) { const b = this.get(id), s = b && this.service(b.service); if (!b || !s)
-        return "no_booking"; const ask = { ...b.ask, ...a }, q = this.quote(b.service, ask); if (typeof q === "string")
+    canMove(id, a) { const b = this.get(id); if (!b)
+        return "no_booking"; const [ask, s] = this.other(b, a); if (!s)
+        return "service"; const q = this.quote(s.id, ask); if (typeof q === "string")
         return q; const f = this.fit(s, ask, b.customer, b.id); return typeof f === "string" ? f : q; }
     noShow(id, by) {
         const b = this.get(id);
@@ -10704,7 +10719,29 @@ class LiveBooking {
 // ---- ts/src/hotel.generated.js
 const HOTEL = { "version": 1, "agreed": "2026-12-25", "blueprint": "64.12.9", "rule": "A hotel or guest house run on LynkBooking's one engine. Every tax and set fee is in the first price shown, and the bill is that price. Every line of a bill has one payer or shares that add up exactly. A room is never sold twice and no booking is ever dropped: what cannot be placed is named for a person. A price suggestion never leaves the owner's limits and changes nothing by itself. A flag is please check, never an accusation. Money is whole minor units; a payment other than cash counts only when the provider confirmed it.", "roles": { "set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "clean": ["owner", "manager", "desk", "staff"], "decide": ["owner", "manager"] }, "taxes": { "how": ["share", "guest_night", "night", "stay"], "counts": ["night", "arrival"] }, "bill": { "kinds": ["room", "tax", "food", "bar", "shop", "laundry", "spa", "transport", "damage", "other"], "ways": ["cash", "card", "mobile_money", "bank", "company"] }, "rooms": { "states": ["dirty", "clean", "checked", "closed"], "clean_min": 30 }, "leave_early": { "rule": "Taxes of nights not slept always come off. How much of the price of those nights is kept is the house's own share, as it stood when the booking was made." }, "no_room": { "rule": "The guest pays no more than was booked. The house that has no room pays the difference and the way there." }, "damage": { "before_s": 172800, "after_s": 172800, "answer_s": 604800, "rule": "A claim needs a picture from before the stay and another from after it, each with its day. One without them is refused at once. The guest answers first; a claim the guest does not accept is settled by someone who did not make it." }, "plan": { "every_days": [7, 14, 28], "grace_days_max": 14 }, "price": { "busy_bp": 8000, "quiet_bp": 3500, "near_days": 7, "step_bp": 1000, "reasons": ["busy", "very_busy", "quiet_near", "quiet_far", "as_usual", "top", "bottom"] }, "agent": { "release_days_max": 60 }, "listing": { "checks": ["person", "right_to_let", "address", "payout_name", "place_seen", "pictures"], "again_days": 365, "near_bits": 10, "cool_off_s": 259200, "rule": "No listing is shown before every check passed. A picture that another listing already has waits for a person. A new person, payout account or address is checked again, and the listing waits meanwhile." }, "reviews": { "gift_days": 30, "holds": ["tied", "paid_for", "many_same_day"], "same_day": 5, "rule": "Only a guest who stayed may review. One from somebody tied to this house or to another one nearby, or given money or a gift for it, waits for a person at LynkOmni. It is never thrown away in silence: the writer is told." }, "keeping": { "money_days": 3650, "rule": "What the books, a dispute or the law still need stays and is named with its reason. The rest goes. The number of days is the longest usual one until the country's lawyer confirms its own." } };
 
+// ---- ts/src/staytax.js
+function stTaxes(list, a, net) {
+    const out = [], first = net[0]?.date;
+    if (!first)
+        return out;
+    for (const t of list) {
+        const on = net.filter((x, i) => { const d = t.counts === "arrival" ? first : x.date; return d >= t.from && (t.to === null || d <= t.to) && (t.most_nights === null || i < t.most_nights); });
+        if (!on.length)
+            continue;
+        const pay = a.guests - (a.young ?? []).filter((y) => y < t.free_under).length, n = t.how === "share" ? 1 : t.how === "stay" ? 1 : t.how === "night" ? on.length : on.length * pay;
+        if (t.how === "stay" && !on.some((x) => x.date === first))
+            continue;
+        const each = t.how === "share" ? Math.floor((on.reduce((k, x) => k + x.amount, 0) * t.amount + 5_000) / 10_000) : t.amount;
+        if (n && each)
+            out.push({ tag: t.name, n, each, amount: n * each });
+    }
+    return out;
+}
+function stLong(l, nights, r) { if (!l)
+    return null; const t = nights >= r.month_nights ? { tag: "month", bp: l.month_bp } : nights >= r.week_nights ? { tag: "week", bp: l.week_bp } : null; return t && t.bp ? t : null; }
+
 // ---- ts/src/hotellive.js
+
 
 
 const htNo = (why) => ({ ok: false, why }), htWhole = (n, least = 0) => Number.isSafeInteger(n) && n >= least, sumOf = (l) => l.reduce((n, x) => n + x.amount, 0);
@@ -10745,23 +10782,7 @@ class LiveHotel {
         this.taxes.set(place, list.map((t, i) => ({ ...t, id: `tx${i + 1}` })));
         return { ok: true };
     }
-    taxLines(place, a, net) {
-        const out = [], first = net[0]?.date;
-        if (!first)
-            return out;
-        for (const t of this.taxes.get(place) ?? []) {
-            const on = net.filter((x, i) => { const d = t.counts === "arrival" ? first : x.date; return d >= t.from && (t.to === null || d <= t.to) && (t.most_nights === null || i < t.most_nights); });
-            if (!on.length)
-                continue;
-            const pay = a.guests - (a.young ?? []).filter((y) => y < t.free_under).length, n = t.how === "share" ? 1 : t.how === "stay" ? 1 : t.how === "night" ? on.length : on.length * pay;
-            if (t.how === "stay" && !on.some((x) => x.date === first))
-                continue;
-            const each = t.how === "share" ? bkShare(sumOf(on), t.amount) : t.amount;
-            if (n && each)
-                out.push({ tag: t.name, n, each, amount: n * each });
-        }
-        return out;
-    }
+    taxLines(place, a, net) { return stTaxes(this.taxes.get(place) ?? [], a, net); }
     open(booking, by) {
         const b = this.book.get(booking);
         if (!this.may(by, "desk"))
