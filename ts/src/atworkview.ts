@@ -73,7 +73,7 @@ export class AtWorkView {
     const W = this.W, boss = this.h.boss(), who = this.h.who(), mine = W.payIns.filter((p) => p.ended === null && (boss || p.driver === who)); if (!boss && !mine.length) return "";
     const rows = mine.map((p) => {
       const s = W.payState(p.id, who, this.day(this.h.now()))!, m = (n: number): string => `<bdi>${awEsc(this.h.money(n, p.currency))}</bdi>`;
-      const note = [`${awEsc(this.t("of_state_paid"))}: ${m(s.paid)}`, s.late ? `${awEsc(this.t("of_case_late"))}: ${m(s.late)}` : s.ahead ? `${awEsc(this.t("prp_paid_ahead"))}: ${m(s.ahead)}` : "", s.left ? `${awEsc(this.t("dv_w_left"))}: ${m(s.left)}` : ""].filter(Boolean).join(" · ");
+      const note = [`${awEsc(this.t("of_state_paid"))}: ${m(s.paid)}`, s.late ? `${awEsc(this.t("of_case_late"))}: ${m(s.late)}` : s.ahead ? `${awEsc(this.t("prp_paid_ahead"))}: ${m(s.ahead)}` : "", s.left ? `${awEsc(this.t("dv_w_left"))}: ${m(s.left)}` : ""].filter(Boolean).map((x) => `<span>${x}</span>`).join(" · ");
       const act = !boss || s.own ? "" : `<li><span class="acl-form">${this.field(`cash${p.id}`, "dv_w_took", "10")}<span class="acl-acts">${this.btn(`cash:${p.id}`, "acl_save", "primary")}</span></span></li><li><span class="acl-form">${this.field(`day${p.id}`, "of_col_date", this.day(this.h.now()))}${this.field(`why${p.id}`, "acl_f_reason", this.t("ct_hint_reason"))}<span class="acl-acts">${this.btn(`free:${p.id}`, "dv_w_off")}</span></span></li>`;
       return `${this.row(`${p.driver} · ${this.name(p.unit)}`, note, s.own ? awEsc(this.t("dv_w_own")) : "")}${act}`;
     });

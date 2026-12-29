@@ -31,6 +31,7 @@ import type { DmoQuick } from "../../../ts/src/dispatchmore.js";
 import { LiveDispatchWeek } from "../../../ts/src/dispatchweek.js";
 import type { DwkPaper } from "../../../ts/src/dispatchweek.js";
 import { MOTION } from "../../../ts/src/motion.generated.js";
+import { uploadHtml } from "../../../ts/src/placeholder.js";
 
 declare const DATA: Build;
 type View = "home" | "check" | "jobs" | "job" | "seats";
@@ -149,7 +150,7 @@ const PAPER: Record<DwkPaper, string> = { delivery_note: "mdp_pk_delivery_note",
 /** Papers and photos from this job, kept with it in LynkFiles; not while driving. */
 function papers(j: DsJob): string {
   if (!["accepted", "arrived"].includes(j.state)) return ""; const l = WEEK.read(ME, j.id);
-  return `<section class="mcard" aria-labelledby="mPapers"><h3 id="mPapers">${esc(t("mdp_papers"))}</h3><p class="hint">${esc(t("mdp_paper_rule"))}</p>${l.map((p) => `<p><strong>${esc(t(PAPER[p.kind]))}</strong> <bdi>${esc(p.name)}</bdi><br><span class="hint">${esc(t("mdp_paper_sent"))} · ${esc(C.clock(p.t * 1000))}</span></p>`).join("")}${PAPER_BAD ? noticeHtml(t, { level: "error", text: PAPER_BAD, how: t("mdp_paper_add") }) : ""}
+  return `<section class="mcard" aria-labelledby="mPapers"><h3 id="mPapers">${esc(t("mdp_papers"))}</h3><p class="hint">${esc(t("mdp_paper_rule"))}</p>${l.map((p) => `<p><strong>${esc(t(PAPER[p.kind]))}</strong> </p>${uploadHtml(p.name, 100, S.online ? "sent" : "queued", t)}<p class="hint">${S.online ? `${esc(t("mdp_paper_sent"))} · ` : ""}${esc(C.clock(p.t * 1000))}</p>`).join("")}${PAPER_BAD ? noticeHtml(t, { level: "error", text: PAPER_BAD, how: t("mdp_paper_add") }) : ""}
     <label class="notebox" for="pKind">${esc(t("mdp_paper_kind"))}<select id="pKind" data-field="pkind">${MOTION.week.paper_kinds.map((k) => `<option value="${k}"${k === PKIND ? " selected" : ""}>${esc(t(PAPER[k]))}</option>`).join("")}</select></label><div class="mfile"><input class="bd-file" id="pFile" type="file" data-field="pfile" accept=".jpg,.jpeg,.png,.webp,.pdf"><label class="secondary bd-upload" for="pFile">${icon("ui-plus")}<span>${esc(t("mdp_paper_add"))}</span></label></div></section>`;
 }
 async function takePaper(file: File, job: string): Promise<void> {

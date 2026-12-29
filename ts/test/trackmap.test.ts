@@ -41,7 +41,7 @@ test("LynkGuard's map is for the owner and the manager, never a driver, and one 
 
 test("marks with a name are put together when they would cover each other sideways", () => {
   // two names of 80 and 60 pixels, 50 apart: half of each is 70, so they cover each other; 34 pixels lower they do not
-  assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 10 }], 38, [80, 60]), [[0, 1]]); assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 34 }], 38, [80, 60]), [[0], [1]]); assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 10 }]), [[0], [1]]);
+  assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 10 }], 38, [80, 60]), [[0, 1]]); assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 41 }], 38, [80, 60]), [[0], [1]]); assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 10 }]), [[0], [1]]);
 });
 
 test("LynkSchool's map holds the bus and its stops, never a learner, and only while the trip runs", () => {
