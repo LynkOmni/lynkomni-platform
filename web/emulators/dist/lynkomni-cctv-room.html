@@ -719,6 +719,8 @@ html { font-size: 100%; }
 .cv-bd-pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; inline-size: 26px; block-size: 26px; box-sizing: border-box; border-radius: var(--radius-pill); border: 2px solid var(--bg-surface); background: var(--brand-ink); color: var(--bg-surface); font-size: 12px; font-weight: 700; cursor: pointer; } .cv-bd-pin.new { background: var(--bg-surface); color: var(--brand-ink); border: 2px dashed var(--brand-ink); } .cv-bd-pin.on { outline: 3px solid var(--focus-ring); outline-offset: 1px; } .cv-bd-pin.hot { background: var(--status-danger-text); }
 .cv-bd .cv-bd-grid button { min-block-size: 0; min-inline-size: 0; padding: 0; } .cv-bd-grid { inset: 0; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); aspect-ratio: auto; gap: 4px; padding: 0; } .cv-bd-now { color: var(--status-danger-text); } .cv-bd-need { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; } .cv-ln-page { margin-block: 8px; }
 .out-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* A square of a picture is exactly as large as it looks: larger ones would lie over each other on a phone and take the wrong tap. */
+:is(#screen, #screenA, #screenB) .cv-part-grid button { min-height: 0; min-width: 0; }
 
 /* Shared by every real-device emulator: page head, stage, control panel, event log, the five state chips. Colours are design tokens only. */
 * { box-sizing: border-box; }
