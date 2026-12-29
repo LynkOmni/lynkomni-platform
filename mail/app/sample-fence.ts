@@ -1,5 +1,7 @@
 /** Access limits in the made-up mail: two limits, a device that asks, and the page people see when the mail is closed to them. */
 import type { Answer } from "./door.js"; import type { FenceDevice, Fences, FenceWhy } from "../src/fences.js";
+/** What the made-up company does with doubtful files. */
+export const SAFE: { keep: boolean; who: string[] } = { keep: false, who: [] };
 /** Which of the four pages the review shows. */
 export const SHUT: { why: FenceWhy; asked: "" | "asked" | "on" | "no" } = { why: "hours", asked: "" };
 export function sampleFence(names: () => { id: string; name: string }[]): (name: string, a: Record<string, unknown>) => Answer | null {
@@ -8,7 +10,7 @@ export function sampleFence(names: () => { id: string; name: string }[]): (name:
   return (name, a) => { switch (name) {
     case "here": return { v: { why: SHUT.why, name: "Office hours", device: "Chrome on Android", hours: SHUT.why === "hours" ? office : null, asked: SHUT.asked } }; case "here.ask": SHUT.asked = "asked"; return { v: null };
     case "run.fences": return { v: structuredClone({ rules, devices: devices.map((d) => ({ ...d, name: names().find((p) => p.id === d.person)?.name ?? d.person })), country: true, here: { country: "CM", ip: "203.0.113.7" } }) };
-    case "run.fences.set": rules = structuredClone(a["rules"] as Fences); return { v: null }; case "run.fences.device": { const d = devices.find((x) => x.code === a["code"]); if (!d) return { error: "fence_device_unknown" }; d.state = a["yes"] ? "on" : "no"; d.at = Date.now(); return { v: null }; } case "run.fences.forget": devices = devices.filter((x) => x.code !== a["code"]); return { v: null };
+    case "run.safe": return { v: structuredClone(SAFE) }; case "run.safe.set": Object.assign(SAFE, structuredClone(a["rule"])); return { v: null }; case "run.fences.set": rules = structuredClone(a["rules"] as Fences); return { v: null }; case "run.fences.device": { const d = devices.find((x) => x.code === a["code"]); if (!d) return { error: "fence_device_unknown" }; d.state = a["yes"] ? "on" : "no"; d.at = Date.now(); return { v: null }; } case "run.fences.forget": devices = devices.filter((x) => x.code !== a["code"]); return { v: null };
     case "run.fences.try": { const who = String(a["person"]), from = String(a["country"] ?? "CM"), on = new Date(Number(a["at"] ?? Date.now())), at = on.getHours() * 60 + on.getMinutes(); if (!rules.on || rules.owners && who === "ama") return { v: null };
       for (const f of rules.list) if (!f.people.length || f.people.includes(who)) { if (f.countries.length && !f.countries.includes(from)) return { v: { why: "country", name: f.name } }; if (f.hours && !(f.hours.days.includes(on.getDay()) && at >= f.hours.from && at < f.hours.to)) return { v: { why: "hours", name: f.name } }; } return { v: null }; }
     default: return null;

@@ -100,7 +100,7 @@
   {"id": "spam_and_virus_checks", "group": "Protection from attacks", "name": "Spam and virus checks", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "part"},
   {"id": "fake_sender_check", "group": "Protection from attacks", "name": "Fake sender check", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "safe_links", "group": "Protection from attacks", "name": "Safe links", "for": "both", "step": 3, "tiers": [true, true, true, true], "state": "engine"},
-  {"id": "safe_file_opening", "group": "Protection from attacks", "name": "Safe file opening", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"},
+  {"id": "safe_file_opening", "group": "Protection from attacks", "name": "Safe file opening", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "pull_back_bad_mail", "group": "Protection from attacks", "name": "Pull back bad mail", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "two_step_sign_in", "group": "Protection from attacks", "name": "Two-step sign-in", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "getting_back_in", "group": "Protection from attacks", "name": "Getting back in", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},

@@ -1,5 +1,5 @@
 /** The full lock on its way between the screens and the server: a draft is locked before it is saved, an email before it is sent, and what came is opened here. Nothing of it goes to the server in the clear, not even a file that was only just chosen. */
-import { base64, join, unbase64, utf8 } from "../src/bytes.js"; import { clean, escapeText } from "../src/clean.js"; import { armor, certOf, lockFor, openWith, readCert, type B } from "../src/pgp.js"; import { seeInto } from "../src/see.js"; import { domainOf, plain } from "../src/address.js"; import type { Draft as Whole } from "../src/build.js";
+import { base64, join, unbase64, utf8 } from "../src/bytes.js"; import { clean, escapeText } from "../src/clean.js"; import { armor, certOf, lockFor, openWith, readCert, type B } from "../src/pgp.js"; import { seeInto } from "../src/see.js"; import { doubtsIn } from "../src/unsafe.js"; import { domainOf, plain } from "../src/address.js"; import type { Draft as Whole } from "../src/build.js";
 import { openMail, sealMail, signedBy, wayFor, type FullKeys, type Inside, type Secrets } from "./fullkeys.js"; import { namedPictures, shownPictures } from "./pieces.js"; import type { Answer, Ask, Draft, FileChip, FullSeen } from "./door.js"; import type { KeyKind, KnownKey } from "../src/keys.js";
 export interface FullHost { keys: FullKeys; ask: Ask; /** The bytes behind an address of our own server. */ get(href: string): Promise<Uint8Array | null>; put(path: string, b: Blob): Promise<Answer>; /** The subject everybody may read. */ outer: string; file(box: string, key: string): string; kind(f: { name: string; type: string }): FileChip["kind"]; plain(html: string): string }
 /** All files together: locked they grow by more than half, and other mail services take 25 MB at most. */
@@ -60,7 +60,7 @@ export class FullNet {
   /** Whether the number was compared with its owner, and whether the key is another than before. */
   private async known(f: FullSeen, from: string, box: string): Promise<Partial<FullSeen>> { if (f.signed !== "good") return {}; const k = ((await this.h.keys.of(box, [from]))[plain(from)] ?? []).find((x) => x.fp === f.fp); return { sure: !!k?.sure, changed: !!k?.was }; }
   /** Looks into a file on this device, without sending it anywhere. */
-  async look(f: FileChip): Promise<Answer> { try { const b = await this.h.get(f.link!); return b ? { v: await seeInto(b, f.name, f.type ?? "") } : { error: "file_unknown" }; } catch (e) { return codeOf(e); } }
+  async look(f: FileChip): Promise<Answer> { try { const b = await this.h.get(f.link!); if (!b) return { error: "file_unknown" }; const doubts = await doubtsIn(b, f.name, f.type ?? ""); return { v: { ...await seeInto(b, f.name, f.type ?? ""), ...(doubts.length ? { doubts, clean: false, held: false } : {}) } }; } catch (e) { return codeOf(e); } }
   /** After signing out nothing opened stays in the page. */
   clear(): void { for (const u of this.urls) URL.revokeObjectURL(u); this.urls = []; this.read_.clear(); this.here.clear(); }
   /** The key left this device: what it opened closes again. Files of an email in writing stay. */
