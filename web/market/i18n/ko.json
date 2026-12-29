@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
+ "source_sha256": "9c7b05b5a11da00f85d8c6a74390e99318f4cda51b06147ae9f7a3127d59aa68",
  "texts": {
   "mk_accept": "수락",
   "mk_add": "바구니에 담기",
@@ -659,7 +659,6 @@
   "mko_a_how": "지금은 아무것도 내지 않습니다. 상품이 오면 가게가 오늘 가격이나 더 낮은 가격으로 {n}일 동안 맡아 둡니다.",
   "mko_a_no": "이 상점은 이 상품을 {country}(으)로 보내지 않습니다.",
   "mko_a_soon": "곧 회원님의 나라에서 시작합니다.",
-  "mko_a_sum": "수입 비용",
   "mko_a_tax": "수입세",
   "mko_a_title": "미리 주문한 상품",
   "mko_after": "가게가 새 상품을 보관해 둡니다. 이전 상품이 가게에 도착하면 받으실 수 있습니다.",

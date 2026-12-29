@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
+ "source_sha256": "9c7b05b5a11da00f85d8c6a74390e99318f4cda51b06147ae9f7a3127d59aa68",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入購物籃",
@@ -659,7 +659,6 @@
   "mko_a_how": "現在無需付款。到貨後，店舖會為您保留 {n} 天，按今天的價格或更低的價格。",
   "mko_a_no": "這家商店不把這些商品寄往{country}。",
   "mko_a_soon": "即將在您的國家推出。",
-  "mko_a_sum": "進口費用",
   "mko_a_tax": "進口稅",
   "mko_a_title": "已預訂",
   "mko_after": "店舖會為您保留新的一件。店舖收到舊的後，您就能拿到。",

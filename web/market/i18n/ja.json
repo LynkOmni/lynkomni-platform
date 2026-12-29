@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
+ "source_sha256": "9c7b05b5a11da00f85d8c6a74390e99318f4cda51b06147ae9f7a3127d59aa68",
  "texts": {
   "mk_accept": "承諾する",
   "mk_add": "かごに入れる",
@@ -659,7 +659,6 @@
   "mko_a_how": "今は何も支払いません。届いたら、お店が今日の価格かそれより安い価格で{n}日間取り置きます。",
   "mko_a_no": "このお店はこれらの商品を{country}に送っていません。",
   "mko_a_soon": "まもなくお住まいの国で始まります。",
-  "mko_a_sum": "輸入費用",
   "mko_a_tax": "輸入税",
   "mko_a_title": "予約した商品",
   "mko_after": "お店が新しい品を取り置きします。元の品がお店に届くと受け取れます。",

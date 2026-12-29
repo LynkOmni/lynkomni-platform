@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
+ "source_sha256": "9c7b05b5a11da00f85d8c6a74390e99318f4cda51b06147ae9f7a3127d59aa68",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Add to basket",
@@ -659,7 +659,6 @@
   "mko_a_how": "You pay nothing now. When it is here, the shop keeps it for you for {n} days, at today's price or a lower one.",
   "mko_a_no": "This shop does not send these items to {country}.",
   "mko_a_soon": "Coming to your country soon.",
-  "mko_a_sum": "Import costs",
   "mko_a_tax": "Import tax",
   "mko_a_title": "Ordered ahead",
   "mko_after": "The shop keeps the new one for you. You get it once the shop has the old one.",

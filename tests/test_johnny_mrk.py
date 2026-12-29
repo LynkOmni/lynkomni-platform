@@ -155,8 +155,8 @@ class Mrk(unittest.TestCase):
 
     def test_mrk_16_a_wedding_list_shared_with_two_hundred_guests(self):
         m = self.shop(); ids = [self.item(m, f"Gift {i}", 1000 + i, 1000, "household_supplies") for i in range(201)]; l = self.k.new_list("ana", "Our wedding"); [self.k.save("ana", l, i) for i in ids[:200]]
-        self.assertEqual(self.no(self.k.save, "ana", l, ids[200]), "full"); code = self.k.share_list("ana", l); [self.k.take_down(m, i) for i in ids[:25]]; s = self.k.shared_list(code); self.assertEqual((s["name"], len(s["items"])), ("Our wedding", 175)); self.assertEqual(set(s), {"name", "items"})
-        self.assertNotIn(code, json.dumps(self.k.lists)); self.no(self.k.share_list, "ben", l); new = self.k.share_list("ana", l); self.assertIsNone(self.k.shared_list(code)); self.k.share_list("ana", l, False); self.assertIsNone(self.k.shared_list(new)); self.assertIsNone(self.k.shared_list(""))
+        self.assertEqual(self.no(self.k.save, "ana", l, ids[200]), "full"); code = self.k.share_list("ana", l); [self.k.take_down(m, i) for i in ids[:25]]; s = self.k.shared_list(code); self.assertEqual((s["name"], len(s["items"])), ("Our wedding", 175)); self.assertEqual((set(s), s["got"], s["mine"]), ({"name", "items", "got", "adds", "mine"}, [], []))
+        self.assertNotIn(code, json.dumps(self.k.lists, default=sorted)); self.no(self.k.share_list, "ben", l); new = self.k.share_list("ana", l); self.assertIsNone(self.k.shared_list(code)); self.k.share_list("ana", l, False); self.assertIsNone(self.k.shared_list(new)); self.assertIsNone(self.k.shared_list(""))
 
     def test_mrk_17_what_a_shop_may_know_about_its_buyers(self):
         """Lamp: 80 visits and 12 orders (15.0 of each 100, kept in tenths) now, 40 and 6 before. Vase: 4 visits, too few to say. Nobody is named."""
