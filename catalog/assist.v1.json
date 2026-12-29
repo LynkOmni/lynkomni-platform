@@ -2015,6 +2015,26 @@
    "offline": "never"
   },
   {
+   "id": "market_item_words",
+   "area": "market",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "stock_staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Drafts an item's words only from what the shop filled in, labelled a suggestion, and names what buyers look for and is not said; the shop decides",
+   "offline": "never"
+  },
+  {
    "id": "market_report",
    "area": "market",
    "class": "A",

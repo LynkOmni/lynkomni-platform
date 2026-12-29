@@ -7,9 +7,12 @@ person's yes; the person orders and pays. A problem form is filled in and never 
 says only what was done and how many items it showed."""
 import json, os, time
 from core import market as M
+from core import market_page as MG
 from services.assist_account import AccountAssist
+from services.assist_business import BusinessAssist
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SELLER_ACTIONS = ("market_item_words",)
 MARKET_ACTIONS = ("market_find", "market_reorder", "market_report")
 _WORDS = {}
 
@@ -55,3 +58,12 @@ class MarketAssist(AccountAssist):
         o, w = self.market._own(person, order), market_words(lang)
         kinds = M.problem_kinds(o["step"], o["received_at"] or o["placed_at"], time.time() if now is None else now)
         return {**M.help_report(text, o["lines"], kinds, {k: w[f"mk_k_{k}"] for k in M.PROBLEMS["kinds"]}), "sent": False}
+
+
+class SellerAssist(BusinessAssist):
+    """LynkAssist for the shop's side: words for an item made only from what the shop filled in, always a suggestion the shop reads first."""
+    def __init__(self, platform, merchant, owner, **kw): super().__init__(merchant, owner, **kw); self.p, self.m = platform, merchant
+
+    def _run(self, action_id, args):
+        if action_id not in SELLER_ACTIONS: return super()._run(action_id, args)
+        w = market_words(args.get("lang", "en")); return self.p.market_page.draft(self.m, args["listing"], {k: w[f"mkp_{k}"] for k in MG.R["details"]}), None

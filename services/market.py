@@ -269,6 +269,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
 
     def _placed(s, o, t):
         o["placed_at"] = t
+        for i in {l["listing"] for l in o["lines"]}: s.p.market_page.count(i, "orders", t)
         s._signal(o["merchant"], "MarketOrderPlaced", {"state": "placed", "order_id": o["id"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "lines": len(o["lines"])}, t)
 
     def _take(s, o):
@@ -393,7 +394,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             if o["step"] == "placed" and t >= o["placed_at"] + M.ANSWER_S: s._end(o, "lapsed", None, t); out.append(o["id"])
             elif M.order_late(o["step"], o.get("ready_by"), t) and o.get("late_told") != o["ready_by"]:          # once for each time the shop gave
                 o["late_told"] = o["ready_by"]; s._signal(o["merchant"], "MarketOrderLate", {"order_id": o["id"], "minutes": int((t - o["ready_by"]) // 60)}, t)
-        s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t); s.p.market_wishes.tick(t); s.p.market_pay.tick(t); s.p.market_ahead.tick(t)
+        s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t); s.p.market_wishes.tick(t); s.p.market_pay.tick(t); s.p.market_ahead.tick(t); s.p.market_page.tick(t)
         for i, p in s.problems.items():
             if p["step"] == "open" and M.overdue(p["at"], t): s._problem_to(i, "with_support", "cloud", t)      # the shop did not answer in time
         return out
@@ -720,7 +721,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
     def saw(s, listing, visit, now=None):
         """An item was opened. `visit` is the page's own random mark for this visit; it is kept only as today's digest."""
         x, day = s.listings.get(listing), int(_now(now) // M.DAY)
-        if x and s._once(day, "saw", listing, visit): k = (x["merchant"], day, listing); s.visits[k] = s.visits.get(k, 0) + 1
+        if x and s._once(day, "saw", listing, visit): k = (x["merchant"], day, listing); s.visits[k] = s.visits.get(k, 0) + 1; s.p.market_page.count(listing, "seen", _now(now))
 
     def looked_for(s, query, found, visit, now=None):
         """A search that found something. Its words count once for each shop whose items it found, and are kept as words only from the smallest group up."""

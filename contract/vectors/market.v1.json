@@ -28368,6 +28368,464 @@
    }
   ]
  },
+ "page": {
+  "missing": [
+   {
+    "category": "fashion",
+    "details": {
+     "made_of": " Cotton  and linen ",
+     "care": "Wash at 30",
+     "size": ""
+    },
+    "out": [
+     "size",
+     "use",
+     "warranty"
+    ]
+   },
+   {
+    "category": "pantry",
+    "details": {},
+    "out": [
+     "contents",
+     "keep",
+     "origin"
+    ]
+   },
+   {
+    "category": "courses",
+    "details": {
+     "use": "x"
+    },
+    "out": [
+     "contents",
+     "for_whom"
+    ]
+   },
+   {
+    "category": "nothing",
+    "details": {},
+    "out": []
+   }
+  ],
+  "problems": [
+   {
+    "details": {
+     "made_of": " Cotton  and linen ",
+     "care": "Wash at 30",
+     "size": ""
+    },
+    "parts": [
+     {
+      "head": "How it is made",
+      "text": "By hand",
+      "picture": null
+     },
+     {
+      "head": "Look",
+      "text": "",
+      "picture": "p2"
+     }
+    ],
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": []
+   },
+   {
+    "details": {
+     "colour": "x",
+     "care": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "origin": "call +254 712 345 678"
+    },
+    "parts": [
+     {
+      "head": "",
+      "text": "x",
+      "picture": null
+     },
+     {
+      "head": "Head",
+      "text": "",
+      "picture": null
+     },
+     {
+      "head": "Head",
+      "text": "x",
+      "picture": "p9"
+     },
+     {
+      "head": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "text": "x",
+      "picture": null
+     },
+     {
+      "head": "Mail",
+      "text": "me@shop.example",
+      "picture": null
+     },
+     {
+      "head": "ok",
+      "text": "ok",
+      "picture": null
+     }
+    ],
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": [
+     [
+      "colour",
+      "kind"
+     ],
+     [
+      "care",
+      "long"
+     ],
+     [
+      "origin",
+      "contact"
+     ],
+     [
+      "part:0",
+      "empty"
+     ],
+     [
+      "part:1",
+      "empty"
+     ],
+     [
+      "part:2",
+      "picture"
+     ],
+     [
+      "part:3",
+      "long"
+     ],
+     [
+      "part:4",
+      "contact"
+     ],
+     [
+      "parts",
+      "many"
+     ]
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "name": "Shirt",
+    "details": {
+     "made_of": " Cotton  and linen ",
+     "care": "Wash at 30",
+     "size": ""
+    },
+    "labels": {
+     "made_of": "Made_Of",
+     "contents": "Contents",
+     "size": "Size",
+     "for_whom": "For_Whom",
+     "use": "Use",
+     "care": "Care",
+     "keep": "Keep",
+     "origin": "Origin",
+     "warranty": "Warranty"
+    },
+    "out": {
+     "text": "Shirt\nMade_Of: Cotton and linen\nCare: Wash at 30",
+     "used": [
+      "made_of",
+      "care"
+     ]
+    }
+   },
+   {
+    "name": "Shirt",
+    "details": {},
+    "labels": {
+     "made_of": "Made_Of",
+     "contents": "Contents",
+     "size": "Size",
+     "for_whom": "For_Whom",
+     "use": "Use",
+     "care": "Care",
+     "keep": "Keep",
+     "origin": "Origin",
+     "warranty": "Warranty"
+    },
+    "out": {
+     "text": "",
+     "used": []
+    }
+   },
+   {
+    "name": "",
+    "details": {
+     "made_of": " Cotton  and linen ",
+     "care": "Wash at 30",
+     "size": ""
+    },
+    "labels": {
+     "made_of": "Made_Of",
+     "contents": "Contents",
+     "size": "Size",
+     "for_whom": "For_Whom",
+     "use": "Use",
+     "care": "Care",
+     "keep": "Keep",
+     "origin": "Origin",
+     "warranty": "Warranty"
+    },
+    "out": {
+     "text": "",
+     "used": []
+    }
+   },
+   {
+    "name": "N",
+    "details": {
+     "made_of": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "contents": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "size": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "for_whom": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "use": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "care": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "keep": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "origin": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "warranty": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+    },
+    "labels": {
+     "made_of": "Made_Of",
+     "contents": "Contents",
+     "size": "Size",
+     "for_whom": "For_Whom",
+     "use": "Use",
+     "care": "Care",
+     "keep": "Keep",
+     "origin": "Origin",
+     "warranty": "Warranty"
+    },
+    "out": {
+     "text": "N\nMade_Of: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nContents: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nSize: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nFor_Whom: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nUse: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nCare: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nKeep: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nOrigin: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\nWarranty: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "used": [
+      "made_of",
+      "contents",
+      "size",
+      "for_whom",
+      "use",
+      "care",
+      "keep",
+      "origin",
+      "warranty"
+     ]
+    }
+   }
+  ],
+  "version": [
+   {
+    "v": {
+     "what": "name",
+     "name": "Long rice"
+    },
+    "name": "Rice",
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": null
+   },
+   {
+    "v": {
+     "what": "name",
+     "name": " Rice "
+    },
+    "name": "Rice",
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": "name"
+   },
+   {
+    "v": {
+     "what": "name",
+     "name": ""
+    },
+    "name": "Rice",
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": "name"
+   },
+   {
+    "v": {
+     "what": "picture",
+     "picture": "p2"
+    },
+    "name": "Rice",
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": null
+   },
+   {
+    "v": {
+     "what": "picture",
+     "picture": "p1"
+    },
+    "name": "Rice",
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": "picture"
+   },
+   {
+    "v": {
+     "what": "price"
+    },
+    "name": "Rice",
+    "pictures": [
+     "p1",
+     "p2"
+    ],
+    "out": "what"
+   }
+  ],
+  "turn": [
+   {
+    "started": 1000,
+    "now": -2600,
+    "out": "a"
+   },
+   {
+    "started": 1000,
+    "now": 1000,
+    "out": "a"
+   },
+   {
+    "started": 1000,
+    "now": 4600,
+    "out": "b"
+   },
+   {
+    "started": 1000,
+    "now": 8200,
+    "out": "a"
+   },
+   {
+    "started": 1000,
+    "now": 83800,
+    "out": "b"
+   },
+   {
+    "started": 1000,
+    "now": 87400,
+    "out": "b"
+   },
+   {
+    "started": 1000,
+    "now": 91000,
+    "out": "a"
+   },
+   {
+    "started": 1000,
+    "now": 173800,
+    "out": "a"
+   }
+  ],
+  "compare": [
+   {
+    "a": {
+     "seen": 99,
+     "orders": 5
+    },
+    "b": {
+     "seen": 400,
+     "orders": 40
+    },
+    "out": {
+     "enough": false,
+     "better": null
+    }
+   },
+   {
+    "a": {
+     "seen": 400,
+     "orders": 20
+    },
+    "b": {
+     "seen": 400,
+     "orders": 24
+    },
+    "out": {
+     "enough": true,
+     "better": null
+    }
+   },
+   {
+    "a": {
+     "seen": 400,
+     "orders": 20
+    },
+    "b": {
+     "seen": 400,
+     "orders": 44
+    },
+    "out": {
+     "enough": true,
+     "better": "b"
+    }
+   },
+   {
+    "a": {
+     "seen": 1000,
+     "orders": 90
+    },
+    "b": {
+     "seen": 1000,
+     "orders": 40
+    },
+    "out": {
+     "enough": true,
+     "better": "a"
+    }
+   },
+   {
+    "a": {
+     "seen": 200,
+     "orders": 0
+    },
+    "b": {
+     "seen": 200,
+     "orders": 0
+    },
+    "out": {
+     "enough": true,
+     "better": null
+    }
+   },
+   {
+    "a": {
+     "seen": 100,
+     "orders": 100
+    },
+    "b": {
+     "seen": 100,
+     "orders": 100
+    },
+    "out": {
+     "enough": true,
+     "better": null
+    }
+   }
+  ]
+ },
  "payouts": [
   {
    "payouts": [

@@ -158,6 +158,16 @@
   "percent_most": 90,
   "undo_minutes": 30
  },
+ "page": {
+  "note": "An item's own page (LynkMarket options, piece 10). Details are short facts the shop fills in; the buyer reads each one's name in their own language. A longer page has up to five parts, each with a heading and words or one of the item's own pictures; it is the same for every shop, with no fee. LynkAssist drafts the item's words only from what the shop filled in, labelled a suggestion, and names what buyers of this kind of item look for and the shop has not said; the shop decides. Two versions of a name or a first picture take turns by the hour, the same for everybody at that moment, so nobody is put in a group or followed; only totals are kept, a better one is named only when the difference is clear, and a price is never compared this way. No contact details anywhere on the page.",
+  "details": ["made_of", "contents", "size", "for_whom", "use", "care", "keep", "origin", "warranty"],
+  "ask": {"food_and_drink": ["contents", "size", "keep"], "groceries": ["contents", "keep", "origin"], "goods": ["made_of", "size", "use", "care", "warranty"], "services": ["contents", "for_whom"], "digital": ["contents", "for_whom", "use"]},
+  "longest_detail": 160,
+  "most_parts": 5,
+  "longest_head": 60,
+  "longest_part": 800,
+  "versions": {"what": ["name", "picture"], "visits_least": 100, "sure": 384, "days_most": 28}
+ },
  "around": {
   "note": "Looking around, choosing and lists made together (LynkMarket options, piece 8). A topic is a set of categories chosen by people at LynkOmni, never paid and never worked out from anybody; it shows only items on sale and in stock, no alcohol and no medicine, a turn for each category, and is left out while it holds fewer than so many items. Help me choose reads only prices, sizes and reviews of the items of one category: three price ranges with as many items in each as can be, and at most one item for each reason. A list's owner may let whoever has its link add to it: they take off only what they added, nobody's name is shown, and stopping ends it at once.",
   "topics": [
