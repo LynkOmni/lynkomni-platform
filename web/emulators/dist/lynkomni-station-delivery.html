@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Iy93dMyRSWA/4Z9FVBpanB/ZZ8L0qsY/8vRHI6YWyYk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wHN0zCq+iPfJJeiN7PeZ4q24Nn8rMn/JmtSdnEjDqfc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation Deliveries on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone of a driver who brings fuel and gas with LynkStation: sign in with your own PIN, load the van, start a delivery, write what the van's meter shows, hand over only on the customer's own code, and take the cash.">
@@ -12753,9 +12753,9 @@ catch {
     return 2;
 } };
 const money = (n) => C.money(n), clock = (s) => C.clock(s * 1000);
-const num = (n, places) => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n, places) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 const price = (n) => { const d = decimals(); try {
-    return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
+    return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
 }
 catch {
     return String(n / 1000 / 10 ** d);
@@ -12869,7 +12869,7 @@ function go(v, at = "") { clear(); S.view = v; S.at = at; }
 const tell = (r) => { if (r.ok)
     return true; F.msg = t(FV_WHY[r.why ?? ""] ?? "fu_w_reading"); F.how = t(r.why === "fu_why_code_locked" || r.why === "fu_why_role" ? "fd_ask_manager" : r.why === "fu_why_van" ? "fu_v_load" : "fd_type_again"); return false; };
 const wrong = (word) => { F.msg = t(word); F.how = t("fd_type_again"); };
-const amount = (id) => readUnits(F.typed[id] ?? "", decimals()), qty = (id, places = 3) => fuRead(F.typed[id] ?? "", places, S.lang);
+const amount = (id) => readUnits(F.typed[id] ?? "", decimals()), qty = (id, places = 3) => fuRead(F.typed[id] ?? "", places, C.locale());
 function act(a) {
     const [k = "", v = ""] = a.split(":");
     if (GATE.act(a)) {
@@ -12944,7 +12944,7 @@ function panel() {
         GATE.goAfterPin(() => {
             seed();
             go("home");
-            const fuel = ["fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "paying_by_phone", "paid"].includes(k), gas = k.startsWith("gas_"), read = () => { Object.assign(F.typed, { from: fuTyped(120_000, 3, S.lang), to: fuTyped(618_500, 3, S.lang), full: "2", empty: "1", code: CODES[S.at] }); };
+            const fuel = ["fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "paying_by_phone", "paid"].includes(k), gas = k.startsWith("gas_"), read = () => { Object.assign(F.typed, { from: fuTyped(120_000, 3, C.locale()), to: fuTyped(618_500, 3, C.locale()), full: "2", empty: "1", code: CODES[S.at] }); };
             if (k === "load_van")
                 act("view:load");
             if (k === "start_delivery")

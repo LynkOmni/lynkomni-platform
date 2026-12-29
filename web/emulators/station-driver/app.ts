@@ -38,9 +38,9 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 // ---- the real engines, with a sample station
 const now = (): number => Math.floor(Date.now() / 1000), DAY_S = 86_400, PUMPS = ["P1", "P2", "P3"], POINTS = ["E1", "E2"], FUELS = ["petrol", "diesel"] as const;
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
-const num = (n: number, places: number): string => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n: number, places: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 /** A price may have more decimals than money: 1.849. */
-const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
+const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
 const money = (n: number): string => C.money(n);
 const V: FvCtx = { t, icon: (id) => icon(id), money, price, num };
 /** Sample prices in the money of the country chosen, not a real station's. */
@@ -76,7 +76,7 @@ function chargeCard(): string {
 }
 const hereView = (): string => `<section class="fy-card"><h2>Horizon</h2><dl class="fy-prices">${FUELS.map((g) => `<div><dt>${esc(t(FV_GRADE[g]!))}</dt><dd><bdi>${esc(fvPer(V, P.live[g]!, "litre"))}</bdi></dd></div>`).join("")}<div><dt>${esc(t("fu_charge"))}</dt><dd><bdi>${esc(fvPer(V, EV.plan.bands[0]!.kwh, "kwh"))}</bdi></dd></div></dl><p>${esc(t("fu_board_pumps", { n: PUMPS.filter((id) => P.now_[id]!.state === "free").length }))} · ${esc(t("fu_board_points", { n: POINTS.filter((id) => !EV.at(id)).length }))}</p></section>${pumpCard()}${chargeCard()}`;
 /** What is asked for, read from the choices and the box; a quantity that cannot be read is never guessed. */
-const want = (): FuWant | null => { const day = today() + F.day; if (F.kind === "gas") return { kind: "gas", gas: F.gas, count: F.count, empties: Math.min(F.empties, F.count), day }; const q = fuRead(F.qty, 3, S.lang); return q === null ? null : { kind: "fuel", grade: F.grade, qty: q, day }; };
+const want = (): FuWant | null => { const day = today() + F.day; if (F.kind === "gas") return { kind: "gas", gas: F.gas, count: F.count, empties: Math.min(F.empties, F.count), day }; const q = fuRead(F.qty, 3, C.locale()); return q === null ? null : { kind: "fuel", grade: F.grade, qty: q, day }; };
 function quoteHtml(): string {
   const w = want(), q = w && ORD.quote(w); if (!q) return ""; const rows: [string, string][] = [[F.kind === "gas" ? t("fu_gas") : t(FV_GRADE[F.grade]!), money(q.goods)], ...(q.deposit ? [[t("fu_y_deposit"), money(q.deposit)] as [string, string]] : []), [t("fu_y_tab_order"), q.fee ? money(q.fee) : t("fu_y_free")], [t("fu_y_total"), money(q.total)]];
   return `<dl class="fy-prices">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd><bdi>${esc(b)}</bdi></dd></div>`).join("")}</dl><p class="sub">${esc(t("fu_y_most"))}</p>`;

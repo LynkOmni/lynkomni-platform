@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9E8r29RQFDGxZaPnY9KVAjKUOQE6COXONBybQAXaa00='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NZPFCfbkhz7BZmN/HBYLAWLn9y8mhKbmqfFss0Vyl5Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation Tanks on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet for the tanks of a fuel station with LynkStation: sign in with your own PIN, see what each tank holds, do the daily check, and take a delivery compartment by compartment. A difference is shown as Please check and never accuses anyone.">
@@ -11941,6 +11941,9 @@ class FuShifts {
     drop(id, amount, by) { if (!this.open_(id) || !fuWhole(amount) || !amount)
         return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell"))
         return fuNo("fu_why_role"); this.s.write("shift.drop", { id, amount }, by); return { ok: true }; }
+    note(id, meters, by) { const x = this.open_(id); if (!x || !this.same(x, meters))
+        return fuNo("fu_why_reading"); if (!this.s.allowed(by, "sell"))
+        return fuNo("fu_why_role"); this.s.write("shift.read", { id, meters }, by); return { ok: true }; }
     close(id, meters, cash, others, by) { const x = this.open_(id); if (!x || !this.same(x, meters))
         return fuNo("fu_why_reading"); if (!fuWhole(cash, others))
         return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell"))
@@ -11958,6 +11961,8 @@ class FuShifts {
             x.parts.push({ meters: d.meters, price: d.before });
         else if (e.kind === "shift.drop")
             x.drops.push(d.amount);
+        else if (e.kind === "shift.read")
+            x.noted = d.meters;
         else if (e.kind === "shift.close") {
             const all = [...x.parts, { meters: d.meters, price: d.price }];
             let from = x.start;
@@ -12978,9 +12983,9 @@ const PEOPLE = STAFF.staff.map((p) => ({ id: p.person, role: p.role })), PATH = 
 let SHIFT = 0; // the sample's earlier days
 const now = () => Math.floor(Date.now() / 1000) + SHIFT;
 const me = () => GATE.me()?.person ?? "";
-const num = (n, places) => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : places, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n, places) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : places, maximumFractionDigits: places }).format(n / 10 ** places);
 let P = null, DESK = null;
-const CX = { t, icon: (id) => icon(id), money: (n) => C.money(n), price: (n) => C.money(n), num, locale: () => S.lang, me, may: () => !GATE.limited, day: (s) => new Intl.DateTimeFormat(S.lang, { day: "numeric", month: "long" }).format(new Date(s * 1000)),
+const CX = { t, icon: (id) => icon(id), money: (n) => C.money(n), price: (n) => C.money(n), num, locale: () => C.locale(), me, may: () => !GATE.limited, day: (s) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "long" }).format(new Date(s * 1000)),
     notice: (level, text, how = "", field = "") => { const more = field ? { field } : {}; const fixed = how || t("fd_type_again"); return level === "error" ? noticeHtml(t, { level, text, how: fixed, ...more }) : level === "warning" ? noticeHtml(t, { level, text, how: fixed, ...more }) : noticeHtml(t, { level, text, ...more }); } };
 function seed() {
     const L = 1000, nz = (p, i, grade, tank) => ({ id: `${p}-${i}`, grade, tank, meter: 0 });

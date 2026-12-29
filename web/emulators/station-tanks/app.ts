@@ -44,9 +44,9 @@ const PEOPLE = STAFF.staff.map((p) => ({ id: p.person, role: p.role as "owner" |
 let SHIFT = 0;                                                     // the sample's earlier days
 const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 const me = (): string => GATE.me()?.person ?? "";
-const num = (n: number, places: number): string => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : places, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n: number, places: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : places, maximumFractionDigits: places }).format(n / 10 ** places);
 let P = null as unknown as LiveStation, DESK = null as unknown as FkDesk;
-const CX: FkCtx = { t, icon: (id) => icon(id), money: (n) => C.money(n), price: (n) => C.money(n), num, locale: () => S.lang, me, may: () => !GATE.limited, day: (s) => new Intl.DateTimeFormat(S.lang, { day: "numeric", month: "long" }).format(new Date(s * 1000)),
+const CX: FkCtx = { t, icon: (id) => icon(id), money: (n) => C.money(n), price: (n) => C.money(n), num, locale: () => C.locale(), me, may: () => !GATE.limited, day: (s) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "long" }).format(new Date(s * 1000)),
   notice: (level, text, how = "", field = "") => { const more = field ? { field } : {}; const fixed = how || t("fd_type_again"); return level === "error" ? noticeHtml(t, { level, text, how: fixed, ...more }) : level === "warning" ? noticeHtml(t, { level, text, how: fixed, ...more }) : noticeHtml(t, { level, text, ...more }); } };
 /** Three tanks: petrol in order, diesel nearly empty with a tanker on its way, and a third that loses a little every day. */
 function seed(): void {

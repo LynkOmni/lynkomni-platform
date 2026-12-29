@@ -54,9 +54,9 @@ const now = (): number => Math.floor(Date.now() / 1000);
 const me = (): string => GATE.me()?.person ?? "";
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 const money = (n: number): string => C.money(n), clock = (s: number): string => C.clock(s * 1000);
-const num = (n: number, places: number): string => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n: number, places: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 /** A price may have more decimals than money: 1.849. */
-const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
+const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
 const V: FvCtx = { t, icon, money, price, num };
 /** Sample prices in the money of the country chosen, not a real station's. */
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));
@@ -133,7 +133,7 @@ function body(): string { if (GATE.limited) { S.view = "home"; S.at = ""; } retu
 function go(v: View, at = ""): void { clear(); S.view = v; S.at = at; }
 const tell = (r: FuRes): boolean => { if (r.ok) return true; F.msg = t(FV_WHY[r.why ?? ""] ?? "fu_w_reading"); F.how = t(r.why === "fu_why_code_locked" || r.why === "fu_why_role" ? "fd_ask_manager" : r.why === "fu_why_van" ? "fu_v_load" : "fd_type_again"); return false; };
 const wrong = (word: string): void => { F.msg = t(word); F.how = t("fd_type_again"); };
-const amount = (id: string): number | null => readUnits(F.typed[id] ?? "", decimals()), qty = (id: string, places = 3): number | null => fuRead(F.typed[id] ?? "", places, S.lang);
+const amount = (id: string): number | null => readUnits(F.typed[id] ?? "", decimals()), qty = (id: string, places = 3): number | null => fuRead(F.typed[id] ?? "", places, C.locale());
 function act(a: string): void {
   const [k = "", v = ""] = a.split(":");
   if (GATE.act(a)) { if (!GATE.open) go("home"); return; }
@@ -155,7 +155,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), ["lock_screen", "duress", "deliveries", "load_van", "start_delivery", "not_enough", "fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "gas_there", "gas_to_pay", "paying_by_phone", "paid", "none_left"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); go("home"); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); go("home"); const fuel = ["fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "paying_by_phone", "paid"].includes(k), gas = k.startsWith("gas_"), read = (): void => { Object.assign(F.typed, { from: fuTyped(120_000, 3, S.lang), to: fuTyped(618_500, 3, S.lang), full: "2", empty: "1", code: CODES[S.at]! }); };
+    GATE.goAfterPin(() => { seed(); go("home"); const fuel = ["fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "paying_by_phone", "paid"].includes(k), gas = k.startsWith("gas_"), read = (): void => { Object.assign(F.typed, { from: fuTyped(120_000, 3, C.locale()), to: fuTyped(618_500, 3, C.locale()), full: "2", empty: "1", code: CODES[S.at]! }); };
       if (k === "load_van") act("view:load"); if (k === "start_delivery") act("order:O1"); if (k === "not_enough") { act("order:O1"); act("leave"); act("order:O3"); act("leave"); } if (fuel || gas) { act(gas ? "order:O2" : "order:O1"); act("leave"); }
       if (k === "wrong_code" || k === "code_locked") for (let i = 0; i < (k === "code_locked" ? 6 : 1); i++) { read(); F.typed["code"] = "000000"; act("hand"); }
       if (["fuel_to_pay", "too_little", "gas_to_pay", "paying_by_phone", "paid"].includes(k)) { read(); act("hand"); } if (k === "too_little") { F.typed["given"] = "1"; act("cash"); } if (k === "paying_by_phone") act("phone"); if (k === "paid") act("cash");

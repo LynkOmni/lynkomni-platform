@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FqbPFEIzhTp7ph5fEEGdT+NbcnDNPGMRXswBc4PpymI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5UeJDhUo2CmpQWxMiTSbxCyckOruROsrpwjsYIv76ek='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation on Your Phone</title>
 <meta name="description" content="Interactive emulator of LynkStation on a driver's own phone: see the prices and what is free, pay at the pump without leaving the car, start and stop a charge, order fuel or gas to your door, and give your hand-over code only when it is there. The buttons beside it play the station.">
@@ -9397,9 +9397,9 @@ const decimals = () => { try {
 catch {
     return 2;
 } };
-const num = (n, places) => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n, places) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 const price = (n) => { const d = decimals(); try {
-    return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
+    return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
 }
 catch {
     return String(n / 1000 / 10 ** d);
@@ -9448,7 +9448,7 @@ function chargeCard() {
 }
 const hereView = () => `<section class="fy-card"><h2>Horizon</h2><dl class="fy-prices">${FUELS.map((g) => `<div><dt>${esc(t(FV_GRADE[g]))}</dt><dd><bdi>${esc(fvPer(V, P.live[g], "litre"))}</bdi></dd></div>`).join("")}<div><dt>${esc(t("fu_charge"))}</dt><dd><bdi>${esc(fvPer(V, EV.plan.bands[0].kwh, "kwh"))}</bdi></dd></div></dl><p>${esc(t("fu_board_pumps", { n: PUMPS.filter((id) => P.now_[id].state === "free").length }))} · ${esc(t("fu_board_points", { n: POINTS.filter((id) => !EV.at(id)).length }))}</p></section>${pumpCard()}${chargeCard()}`;
 const want = () => { const day = today() + F.day; if (F.kind === "gas")
-    return { kind: "gas", gas: F.gas, count: F.count, empties: Math.min(F.empties, F.count), day }; const q = fuRead(F.qty, 3, S.lang); return q === null ? null : { kind: "fuel", grade: F.grade, qty: q, day }; };
+    return { kind: "gas", gas: F.gas, count: F.count, empties: Math.min(F.empties, F.count), day }; const q = fuRead(F.qty, 3, C.locale()); return q === null ? null : { kind: "fuel", grade: F.grade, qty: q, day }; };
 function quoteHtml() {
     const w = want(), q = w && ORD.quote(w);
     if (!q)

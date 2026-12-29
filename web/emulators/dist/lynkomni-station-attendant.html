@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0TW7dVq4AbdZJZkE7owLsgih4U5gsgSWVOKZcD19bjg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2ExEV8fs1jFRaLPWgQNYOcBBmQrn3PWM6650tu9uHXE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation Attendant on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the handheld an attendant carries at a fuel station with LynkStation: sign in with your own PIN, open the shift with the meters, let a pump fill, take cash or mobile money, put cash in the safe, sell and take back gas cylinders, and close the shift. The emergency stop is one tap and needs no PIN.">
@@ -11992,6 +11992,9 @@ class FuShifts {
     drop(id, amount, by) { if (!this.open_(id) || !fuWhole(amount) || !amount)
         return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell"))
         return fuNo("fu_why_role"); this.s.write("shift.drop", { id, amount }, by); return { ok: true }; }
+    note(id, meters, by) { const x = this.open_(id); if (!x || !this.same(x, meters))
+        return fuNo("fu_why_reading"); if (!this.s.allowed(by, "sell"))
+        return fuNo("fu_why_role"); this.s.write("shift.read", { id, meters }, by); return { ok: true }; }
     close(id, meters, cash, others, by) { const x = this.open_(id); if (!x || !this.same(x, meters))
         return fuNo("fu_why_reading"); if (!fuWhole(cash, others))
         return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell"))
@@ -12009,6 +12012,8 @@ class FuShifts {
             x.parts.push({ meters: d.meters, price: d.before });
         else if (e.kind === "shift.drop")
             x.drops.push(d.amount);
+        else if (e.kind === "shift.read")
+            x.noted = d.meters;
         else if (e.kind === "shift.close") {
             const all = [...x.parts, { meters: d.meters, price: d.price }];
             let from = x.start;
@@ -12897,9 +12902,9 @@ catch {
     return 2;
 } };
 const money = (n) => C.money(n), clock = (s) => C.clock(s * 1000);
-const num = (n, places) => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n, places) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 const price = (n) => { const d = decimals(); try {
-    return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
+    return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
 }
 catch {
     return String(n / 1000 / 10 ** d);
@@ -13083,7 +13088,7 @@ const wrong = (word) => { F.msg = t(word); F.how = t("fd_type_again"); };
 const amount = (id) => readUnits(F.typed[id] ?? "", decimals());
 function typedMeters() { const out = {}; for (const p of PUMPS)
     for (let i = 0; i < FUELS.length; i++) {
-        const id = nozzleOf(p, i), n = fuRead(F.typed[id] ?? "", 3, S.lang);
+        const id = nozzleOf(p, i), n = fuRead(F.typed[id] ?? "", 3, C.locale());
         if (n === null)
             return null;
         out[id] = n;
@@ -13202,7 +13207,7 @@ function panel() {
             seed();
             go("home");
             const d = decimals(), read = () => { for (const [id, n] of Object.entries(metersNow()))
-                F.typed[id] = fuTyped(n, 3, S.lang); }, due = () => P.unpaid("P2")[0].id, end = (more) => { const h = mine(), cash = P.takings()["cash"] ?? 0, u = P.unpaid("P2")[0]; P.pay(u.id, "cash", P.due(u), me()); act("view:shift"); read(); F.typed["cash"] = gvTyped(cash + u.amount + more, d); void h; act("close"); };
+                F.typed[id] = fuTyped(n, 3, C.locale()); }, due = () => P.unpaid("P2")[0].id, end = (more) => { const h = mine(), cash = P.takings()["cash"] ?? 0, u = P.unpaid("P2")[0]; P.pay(u.id, "cash", P.due(u), me()); act("view:shift"); read(); F.typed["cash"] = gvTyped(cash + u.amount + more, d); void h; act("close"); };
             if (k === "pump_free" || k === "pump_filling")
                 act("pump:P1");
             if (k === "pump_filling") {

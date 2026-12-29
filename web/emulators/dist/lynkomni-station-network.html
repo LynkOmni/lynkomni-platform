@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-UQUNKuzOBOeTHHWjOZMdmUwDagtKzUxwLSF3WF36+00='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1CAGbgMdh6qvX9WwsU+0Ws2yH2bALcCZ+pOw2fnZniI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation Network on LynkTab</title>
 <meta name="description" content="Interactive emulator of the head office of a group of fuel stations with LynkStation: sign in with your own PIN, see every station with its prices and tanks, send a new price to all of them at once, and close the month. A station without internet gets the price when it is back.">
@@ -12710,6 +12710,9 @@ class FuShifts {
     drop(id, amount, by) { if (!this.open_(id) || !fuWhole(amount) || !amount)
         return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell"))
         return fuNo("fu_why_role"); this.s.write("shift.drop", { id, amount }, by); return { ok: true }; }
+    note(id, meters, by) { const x = this.open_(id); if (!x || !this.same(x, meters))
+        return fuNo("fu_why_reading"); if (!this.s.allowed(by, "sell"))
+        return fuNo("fu_why_role"); this.s.write("shift.read", { id, meters }, by); return { ok: true }; }
     close(id, meters, cash, others, by) { const x = this.open_(id); if (!x || !this.same(x, meters))
         return fuNo("fu_why_reading"); if (!fuWhole(cash, others))
         return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell"))
@@ -12727,6 +12730,8 @@ class FuShifts {
             x.parts.push({ meters: d.meters, price: d.before });
         else if (e.kind === "shift.drop")
             x.drops.push(d.amount);
+        else if (e.kind === "shift.read")
+            x.noted = d.meters;
         else if (e.kind === "shift.close") {
             const all = [...x.parts, { meters: d.meters, price: d.price }];
             let from = x.start;
@@ -13753,9 +13758,9 @@ const decimals = () => { try {
 catch {
     return 2;
 } };
-const num = (n, places) => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n, places) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 const price = (n) => { const d = decimals(); try {
-    return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
+    return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
 }
 catch {
     return String(n / 1000 / 10 ** d);
@@ -13821,7 +13826,7 @@ function pricesView() {
     if (!boss)
         return `<h2>${esc(t("fu_prices"))}</h2><p>${esc(t("fd_ask_manager"))}</p>`;
     return `<h2>${esc(t("fu_prices"))}</h2><section class="card">${says()}<p>${esc(t("fu_which_fuel"))}</p><div class="acts" role="group" aria-label="${esc(t("fu_which_fuel"))}">${FUELS.map((g) => press(`grade:${g}`, `${t(FV_GRADE[g])} · ${fvPer(V, BR[0].station.live[g], "litre")}`, F.grade === g)).join("")}</div><p>${esc(t("fu_n_who"))}</p><div class="acts" role="group" aria-label="${esc(t("fu_n_who"))}">${press("own:1", t("fu_n_own"), F.own)}${press("own:0", t("fu_n_title"), !F.own)}</div>
-    <label class="field" for="nPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]) }))}</span><input id="nPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(now_, decimals() + 3, S.lang).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="send">${esc(t("fu_n_send"))}</button></div><p class="sub">${esc(t("fu_price_rule"))}</p></section>`;
+    <label class="field" for="nPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]) }))}</span><input id="nPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(now_, decimals() + 3, C.locale()).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="send">${esc(t("fu_n_send"))}</button></div><p class="sub">${esc(t("fu_price_rule"))}</p></section>`;
 }
 function monthView() {
     const m = HO.closed.get("now"), rows = m ? [["fu_n_fuel", fvQty(V, m.sold, "litre")], ["fu_n_gross", money(m.gross)], ["fu_n_net", money(m.net)], ["fu_n_commission", money(m.commission)], ["fu_n_stock", money(m.stock)], ["fu_n_missing", money(m.rows.reduce((a, r) => a + r.lost, 0))]] : [];
@@ -13920,7 +13925,7 @@ function act(a) {
     draw();
 }
 function send() {
-    const live = BR[0].station.live[F.grade], n = fuReadPrice(F.price, decimals() + 3, S.lang, live);
+    const live = BR[0].station.live[F.grade], n = fuReadPrice(F.price, decimals() + 3, C.locale(), live);
     if (!n) {
         F.msg = t("fu_w_price");
         F.how = t("fd_type_again");
@@ -13957,11 +13962,11 @@ function panel() {
             if (k === "wrong_price")
                 act("send");
             if (k === "far_price") {
-                F.price = fuTyped(189 * unitMinor(), decimals() + 3, S.lang);
+                F.price = fuTyped(189 * unitMinor(), decimals() + 3, C.locale());
                 act("send");
             }
             if (["price_sent", "price_waits", "back_online"].includes(k)) {
-                F.price = fuTyped(1899 * unitMinor(), decimals() + 3, S.lang);
+                F.price = fuTyped(1899 * unitMinor(), decimals() + 3, C.locale());
                 act("send");
             }
             if (k === "price_waits" || k === "back_online") {

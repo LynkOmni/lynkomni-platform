@@ -52,9 +52,9 @@ let SHIFT = 0;                                                     // the sample
 const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 const me = (): string => GATE.me()?.person ?? "";
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
-const num = (n: number, places: number): string => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n: number, places: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 /** A price may have more decimals than money: 1.849. */
-const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
+const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
 const money = (n: number): string => C.money(n), V: FvCtx = { t, icon, money, price, num };
 /** Sample prices in the money of the country chosen, not a real station's. */
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));
@@ -96,7 +96,7 @@ function pricesView(): string {
   const boss = GATE.role() !== "cashier", now_ = BR[0]!.station.live[F.grade]!, press = (act_: string, name: string, on: boolean): string => `<button class="secondary" data-act="${act_}" aria-pressed="${on}">${esc(name)}</button>`;
   if (!boss) return `<h2>${esc(t("fu_prices"))}</h2><p>${esc(t("fd_ask_manager"))}</p>`;
   return `<h2>${esc(t("fu_prices"))}</h2><section class="card">${says()}<p>${esc(t("fu_which_fuel"))}</p><div class="acts" role="group" aria-label="${esc(t("fu_which_fuel"))}">${FUELS.map((g) => press(`grade:${g}`, `${t(FV_GRADE[g]!)} · ${fvPer(V, BR[0]!.station.live[g]!, "litre")}`, F.grade === g)).join("")}</div><p>${esc(t("fu_n_who"))}</p><div class="acts" role="group" aria-label="${esc(t("fu_n_who"))}">${press("own:1", t("fu_n_own"), F.own)}${press("own:0", t("fu_n_title"), !F.own)}</div>
-    <label class="field" for="nPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]!) }))}</span><input id="nPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(now_, decimals() + 3, S.lang).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="send">${esc(t("fu_n_send"))}</button></div><p class="sub">${esc(t("fu_price_rule"))}</p></section>`;
+    <label class="field" for="nPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]!) }))}</span><input id="nPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(now_, decimals() + 3, C.locale()).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="send">${esc(t("fu_n_send"))}</button></div><p class="sub">${esc(t("fu_price_rule"))}</p></section>`;
 }
 function monthView(): string {
   const m = HO.closed.get("now"), rows: [string, string][] = m ? [["fu_n_fuel", fvQty(V, m.sold, "litre")], ["fu_n_gross", money(m.gross)], ["fu_n_net", money(m.net)], ["fu_n_commission", money(m.commission)], ["fu_n_stock", money(m.stock)], ["fu_n_missing", money(m.rows.reduce((a, r) => a + r.lost, 0))]] : [];
@@ -143,7 +143,7 @@ function act(a: string): void {
 }
 /** Dealers set their own prices: a price for our own stations never reaches them. */
 function send(): void {
-  const live = BR[0]!.station.live[F.grade]!, n = fuReadPrice(F.price, decimals() + 3, S.lang, live); if (!n) { F.msg = t("fu_w_price"); F.how = t("fd_type_again"); return; } if (fuFarPrice(n, live) && F.sure !== n) { F.sure = n; F.msg = t("fu_far_price", { price: fvPer(V, live, "litre") }); F.how = t("fu_far_how"); return; }
+  const live = BR[0]!.station.live[F.grade]!, n = fuReadPrice(F.price, decimals() + 3, C.locale(), live); if (!n) { F.msg = t("fu_w_price"); F.how = t("fd_type_again"); return; } if (fuFarPrice(n, live) && F.sure !== n) { F.sure = n; F.msg = t("fu_far_price", { price: fvPer(V, live, "litre") }); F.how = t("fu_far_how"); return; }
   const to = BR.filter((b) => !F.own || b.kind !== "dealer").map((b) => b.station.s.id), id = `net-${now()}-${F.grade}`; NET.price(id, F.grade, n, now(), me(), to); SENT = { id, to }; F.price = ""; const late = NET.without(id).filter((x) => to.includes(x)).length;
   F.done = [t("fu_n_sent", { n: num(to.length - late, 0) }), late ? t("fu_n_later", { n: num(late, 0) }) : ""].filter(Boolean).join(". ");
 }
@@ -152,7 +152,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), ["lock_screen", "duress", "stations", "prices", "wrong_price", "far_price", "price_sent", "price_waits", "back_online", "month", "tank_not_checked", "month_closed"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); toStations(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); toStations(); if (["prices", "wrong_price", "far_price", "price_sent", "price_waits", "back_online"].includes(k)) act("view:prices"); if (k === "wrong_price") act("send"); if (k === "far_price") { F.price = fuTyped(189 * unitMinor(), decimals() + 3, S.lang); act("send"); } if (["price_sent", "price_waits", "back_online"].includes(k)) { F.price = fuTyped(1899 * unitMinor(), decimals() + 3, S.lang); act("send"); } if (k === "price_waits" || k === "back_online") { if (k === "back_online") NET.back("Lakeside"); act("view:stations"); }
+    GATE.goAfterPin(() => { seed(); toStations(); if (["prices", "wrong_price", "far_price", "price_sent", "price_waits", "back_online"].includes(k)) act("view:prices"); if (k === "wrong_price") act("send"); if (k === "far_price") { F.price = fuTyped(189 * unitMinor(), decimals() + 3, C.locale()); act("send"); } if (["price_sent", "price_waits", "back_online"].includes(k)) { F.price = fuTyped(1899 * unitMinor(), decimals() + 3, C.locale()); act("send"); } if (k === "price_waits" || k === "back_online") { if (k === "back_online") NET.back("Lakeside"); act("view:stations"); }
       if (["month", "tank_not_checked", "month_closed"].includes(k)) act("view:month"); if (k === "month_closed") { const b = BR[4]!; for (const x of b.tanks.tanks) b.tanks.closeDay(x.id, { qty: b.tanks.book(x.id), water: 0, tenths: 150 }, "m1"); } if (k === "tank_not_checked" || k === "month_closed") act("close");
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }

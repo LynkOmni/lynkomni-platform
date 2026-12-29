@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JfLDOvM22xxVd5UVe03Fv7+BqFzyQ40JryW/7UfUMCk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-k8b89mQHWULmk2UVUgkqQpIj+H4Tn+uiUotQJ/SAl7M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation Price Sign on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of the price sign of a fuel and charging station with LynkStation, on any TV with a browser or display board: the price of each fuel and of charging, and how many pumps and chargers are free. The prices change together with the till and the pumps. The buttons beside it play what happens at the station.">
@@ -11955,7 +11955,7 @@ catch {
     return 2;
 } };
 const price = (n) => { const d = decimals(); try {
-    return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
+    return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
 }
 catch {
     return String(n / 1000 / 10 ** d);

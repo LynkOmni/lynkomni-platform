@@ -31,7 +31,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const now = (): number => Math.floor(Date.now() / 1000), PUMPS = ["P1", "P2", "P3", "P4"], POINTS = ["E1", "E2"], FUELS = ["petrol", "diesel"] as const;
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 /** A price may have more decimals than money: 1.849. */
-const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
+const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
 const V: FvCtx = { t, icon: (id) => icon(id), money: (n) => C.money(n), price, num: (n) => String(n) };
 /** Sample prices in the money of the country chosen, not a real station's. */
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));

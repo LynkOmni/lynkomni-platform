@@ -55,9 +55,9 @@ const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 const me = (): string => GATE.me()?.person ?? "";
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 const money = (n: number): string => C.money(n), clock = (s: number): string => C.clock(s * 1000);
-const num = (n: number, places: number): string => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n: number, places: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 /** A price may have more decimals than money: 1.849. */
-const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
+const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
 const V: FvCtx = { t, icon, money, price, num };
 /** Sample prices in the money of the country chosen, not a real station's. */
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));
@@ -170,7 +170,7 @@ const tell = (r: FuRes): boolean => { if (r.ok) return true; F.msg = t(FV_WHY[r.
 const wrong = (word: string): void => { F.msg = t(word); F.how = t("fd_type_again"); };
 const amount = (id: string): number | null => readUnits(F.typed[id] ?? "", decimals());
 /** Every meter as typed; one that is missing or cannot be read is never made up. */
-function typedMeters(): Record<string, number> | null { const out: Record<string, number> = {}; for (const p of PUMPS) for (let i = 0; i < FUELS.length; i++) { const id = nozzleOf(p, i), n = fuRead(F.typed[id] ?? "", 3, S.lang); if (n === null) return null; out[id] = n; } return out; }
+function typedMeters(): Record<string, number> | null { const out: Record<string, number> = {}; for (const p of PUMPS) for (let i = 0; i < FUELS.length; i++) { const id = nozzleOf(p, i), n = fuRead(F.typed[id] ?? "", 3, C.locale()); if (n === null) return null; out[id] = n; } return out; }
 function act(a: string): void {
   const [k = "", ...more] = a.split(":"), v = more.join(":");
   if (k === "stopall") { P.stop(null, GATE.open ? me() : ""); draw(); return; }      // never asks for a PIN, signed in or not
@@ -194,7 +194,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), ["lock_screen", "duress", "pumps", "pump_free", "pump_filling", "pump_to_pay", "cash_change", "too_little", "mobile_waiting", "shift", "wrong_meter", "shift_right", "shift_differs", "no_shift", "cylinders", "cylinder_full", "cylinder_out", "cylinder_too_old", "cylinder_sold", "all_stopped"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); go("home"); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); go("home"); const d = decimals(), read = (): void => { for (const [id, n] of Object.entries(metersNow())) F.typed[id] = fuTyped(n, 3, S.lang); }, due = (): string => P.unpaid("P2")[0]!.id, end = (more: number): void => { const h = mine()!, cash = P.takings()["cash"] ?? 0, u = P.unpaid("P2")[0]!; P.pay(u.id, "cash", P.due(u), me()); act("view:shift"); read(); F.typed["cash"] = gvTyped(cash + u.amount + more, d); void h; act("close"); };
+    GATE.goAfterPin(() => { seed(); go("home"); const d = decimals(), read = (): void => { for (const [id, n] of Object.entries(metersNow())) F.typed[id] = fuTyped(n, 3, C.locale()); }, due = (): string => P.unpaid("P2")[0]!.id, end = (more: number): void => { const h = mine()!, cash = P.takings()["cash"] ?? 0, u = P.unpaid("P2")[0]!; P.pay(u.id, "cash", P.due(u), me()); act("view:shift"); read(); F.typed["cash"] = gvTyped(cash + u.amount + more, d); void h; act("close"); };
       if (k === "pump_free" || k === "pump_filling") act("pump:P1"); if (k === "pump_filling") { act("let"); drivers(); drivers(); drivers(); } if (["pump_to_pay", "cash_change", "too_little", "mobile_waiting"].includes(k)) act("pump:P2");
       if (k === "cash_change" || k === "too_little") { act(`cash:${due()}`); F.typed["given"] = gvTyped((k === "too_little" ? 1 : 100) * unitMinor(), d); } if (k === "too_little") act(`take:${due()}`); if (k === "mobile_waiting") act(`mobile:${due()}`);
       if (k === "shift" || k === "wrong_meter") act("view:shift"); if (k === "wrong_meter") act("close"); if (k === "shift_right" || k === "shift_differs") end(k === "shift_right" ? 0 : -5 * unitMinor()); if (k === "no_shift") { end(0); act("view:home"); }

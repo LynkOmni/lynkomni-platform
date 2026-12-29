@@ -58,9 +58,9 @@ const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 const me = (): string => GATE.me()?.person ?? "";
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 const money = (n: number): string => C.money(n), clock = (s: number): string => C.clock(s * 1000);
-const num = (n: number, places: number): string => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n: number, places: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 /** A price may have more decimals than money: 1.849. */
-const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
+const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
 const V: FvCtx = { t, icon, money, price, num };
 /** Sample prices in the money of the country chosen, not a real station's. */
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));
@@ -145,7 +145,7 @@ function basketView(): string {
 function pricesView(): string {
   const boss = GATE.role() !== "cashier", d = decimals(), planned = P.prices.filter((x) => x.state === "planned");
   return `${backLink()}<h2>${esc(t("fu_prices"))}</h2>${done()}<section class="card">${(["petrol", "diesel"] as const).map((g) => `<div class="row"><div><strong>${esc(t(FV_GRADE[g]!))}</strong><span class="sub"><bdi>${esc(fvPer(V, P.live[g]!, P.s.unit))}</bdi></span></div>${boss ? `<button class="secondary" data-act="grade:${g}" aria-pressed="${F.grade === g}">${esc(t("change"))}</button>` : ""}</div>`).join("")}${planned.map((x) => `<p>${icon("ui-clock")} ${esc(t("fu_price_planned", { fuel: t(FV_GRADE[x.grade]!), price: price(x.price), time: clock(x.at) }))}</p>`).join("")}</section>
-    ${boss ? `<section class="card">${error("sPrice")}<label class="field" for="sPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]!) }))}</span><input id="sPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(P.live[F.grade]!, d + 3, S.lang).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="set:now">${esc(t("fu_change_now"))}</button><button class="secondary" data-act="set:night">${esc(t("fu_at_midnight"))}</button></div></section>` : `<p>${esc(t("fd_ask_manager"))}</p>`}<p class="sub">${esc(t("fu_price_rule"))}</p>`;
+    ${boss ? `<section class="card">${error("sPrice")}<label class="field" for="sPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]!) }))}</span><input id="sPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(P.live[F.grade]!, d + 3, C.locale()).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="set:now">${esc(t("fu_change_now"))}</button><button class="secondary" data-act="set:night">${esc(t("fu_at_midnight"))}</button></div></section>` : `<p>${esc(t("fd_ask_manager"))}</p>`}<p class="sub">${esc(t("fu_price_rule"))}</p>`;
 }
 function toYard(): void { clear(); S.view = "yard"; S.at = ""; }
 
@@ -213,7 +213,7 @@ function cash(): void {
 }
 function paid(amount: number, back: number): void { B.settle(SALE); clear(); F.done = [t("fu_paid", { amount: money(amount) }), back ? t("ga_give_back", { amount: money(back) }) : ""].filter(Boolean).join(" "); S.view = "yard"; S.at = ""; }
 function setPrice(night: boolean): void {
-  const n = fuReadPrice(F.price, decimals() + 3, S.lang, P.live[F.grade]!); if (!n) { wrong("ga_bad_amount"); return; } if (fuFarPrice(n, P.live[F.grade]!) && F.sure !== n) { F.sure = n; F.msg = t("fu_far_price", { price: fvPer(V, P.live[F.grade]!, P.s.unit) }); F.how = t("fu_far_how"); return; } const at = night ? (Math.floor(now() / 86_400) + 1) * 86_400 : now();
+  const n = fuReadPrice(F.price, decimals() + 3, C.locale(), P.live[F.grade]!); if (!n) { wrong("ga_bad_amount"); return; } if (fuFarPrice(n, P.live[F.grade]!) && F.sure !== n) { F.sure = n; F.msg = t("fu_far_price", { price: fvPer(V, P.live[F.grade]!, P.s.unit) }); F.how = t("fu_far_how"); return; } const at = night ? (Math.floor(now() / 86_400) + 1) * 86_400 : now();
   if (tell(P.plan(F.grade, n, at, me()))) { F.done = night ? t("fu_price_planned", { fuel: t(FV_GRADE[F.grade]!), price: price(n), time: clock(at) }) : `${t(FV_GRADE[F.grade]!)}: ${fvPer(V, n, P.s.unit)}`; F.price = ""; }
 }
 /** The card partner answers a moment later (a sample answer here); only that answer pays. */
@@ -233,7 +233,7 @@ function panel(): void {
       if (k === "charger" || k === "charge_ended") act("charger:E1"); if (k === "charge_ended") { act("endc"); act("leftc"); }
       if (k === "basket_empty") act("view:basket"); if (full || k === "age_check") { act(`add:${P.unpaid()[0]!.id}`); act("item:coffee"); if (k === "age_check") act("item:beer"); }
       if (k === "too_little") { F.given = gvTyped(100, decimals()); act("cash"); } if (k === "card_waiting") act("card"); if (k === "paid") act("cash");
-      if (k === "prices" || k === "price_planned" || k === "far_price") act("view:prices"); if (k === "far_price") { F.price = fuTyped(18_490 * unitMinor(), decimals() + 3, S.lang); act("set:now"); } if (k === "price_planned") { P.plan("petrol", 1899 * unitMinor(), (Math.floor(now() / 86_400) + 1) * 86_400, "m1"); draw(); }
+      if (k === "prices" || k === "price_planned" || k === "far_price") act("view:prices"); if (k === "far_price") { F.price = fuTyped(18_490 * unitMinor(), decimals() + 3, C.locale()); act("set:now"); } if (k === "price_planned") { P.plan("petrol", 1899 * unitMinor(), (Math.floor(now() / 86_400) + 1) * 86_400, "m1"); draw(); }
       if (k === "all_stopped") act("stopall");
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }

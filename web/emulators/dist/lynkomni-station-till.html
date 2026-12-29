@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SWNs3wKQbQx0yJR3vUKz4qfM5OVTo1ZnLIyPPvejxkM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Tsr6BxbYdmU54VDH0cjhOTLd/CjyKL/5YZn3rM9Pe94='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation Till on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet at a fuel and charging station with LynkStation: sign in with your own PIN, let a pump fill, take the money first or afterwards, put fuel, a charge and things from the shop in one basket, and change a price everywhere at once. The emergency stop is one tap and needs no PIN.">
@@ -13632,9 +13632,9 @@ catch {
     return 2;
 } };
 const money = (n) => C.money(n), clock = (s) => C.clock(s * 1000);
-const num = (n, places) => new Intl.NumberFormat(S.lang, { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
+const num = (n, places) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: places === 3 ? 2 : 0, maximumFractionDigits: places }).format(n / 10 ** places);
 const price = (n) => { const d = decimals(); try {
-    return new Intl.NumberFormat(S.lang, { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
+    return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d);
 }
 catch {
     return String(n / 1000 / 10 ** d);
@@ -13763,7 +13763,7 @@ function basketView() {
 function pricesView() {
     const boss = GATE.role() !== "cashier", d = decimals(), planned = P.prices.filter((x) => x.state === "planned");
     return `${backLink()}<h2>${esc(t("fu_prices"))}</h2>${done()}<section class="card">${["petrol", "diesel"].map((g) => `<div class="row"><div><strong>${esc(t(FV_GRADE[g]))}</strong><span class="sub"><bdi>${esc(fvPer(V, P.live[g], P.s.unit))}</bdi></span></div>${boss ? `<button class="secondary" data-act="grade:${g}" aria-pressed="${F.grade === g}">${esc(t("change"))}</button>` : ""}</div>`).join("")}${planned.map((x) => `<p>${icon("ui-clock")} ${esc(t("fu_price_planned", { fuel: t(FV_GRADE[x.grade]), price: price(x.price), time: clock(x.at) }))}</p>`).join("")}</section>
-    ${boss ? `<section class="card">${error("sPrice")}<label class="field" for="sPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]) }))}</span><input id="sPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(P.live[F.grade], d + 3, S.lang).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="set:now">${esc(t("fu_change_now"))}</button><button class="secondary" data-act="set:night">${esc(t("fu_at_midnight"))}</button></div></section>` : `<p>${esc(t("fd_ask_manager"))}</p>`}<p class="sub">${esc(t("fu_price_rule"))}</p>`;
+    ${boss ? `<section class="card">${error("sPrice")}<label class="field" for="sPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]) }))}</span><input id="sPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(P.live[F.grade], d + 3, C.locale()).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="set:now">${esc(t("fu_change_now"))}</button><button class="secondary" data-act="set:night">${esc(t("fu_at_midnight"))}</button></div></section>` : `<p>${esc(t("fd_ask_manager"))}</p>`}<p class="sub">${esc(t("fu_price_rule"))}</p>`;
 }
 function toYard() { clear(); S.view = "yard"; S.at = ""; }
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "station.till", "Station till", { short_side: 768, touch: true, speaker: true, camera: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
@@ -13942,7 +13942,7 @@ function cash() {
 }
 function paid(amount, back) { B.settle(SALE); clear(); F.done = [t("fu_paid", { amount: money(amount) }), back ? t("ga_give_back", { amount: money(back) }) : ""].filter(Boolean).join(" "); S.view = "yard"; S.at = ""; }
 function setPrice(night) {
-    const n = fuReadPrice(F.price, decimals() + 3, S.lang, P.live[F.grade]);
+    const n = fuReadPrice(F.price, decimals() + 3, C.locale(), P.live[F.grade]);
     if (!n) {
         wrong("ga_bad_amount");
         return;
@@ -14044,7 +14044,7 @@ function panel() {
             if (k === "prices" || k === "price_planned" || k === "far_price")
                 act("view:prices");
             if (k === "far_price") {
-                F.price = fuTyped(18_490 * unitMinor(), decimals() + 3, S.lang);
+                F.price = fuTyped(18_490 * unitMinor(), decimals() + 3, C.locale());
                 act("set:now");
             }
             if (k === "price_planned") {
