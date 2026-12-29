@@ -151,7 +151,7 @@ def _show(chat, whole, subject, records, known):
         if days:
             asked = next((x["text"] for x in reversed(chat["turns"]) if x["who"] == "person"), "")
             near = [d for x in [asked] + standing(asked, [p for f in chat["files"] for p in f["passages"]] + [r["text"] for r in records]) for d in rian_contract.days_in(x, chat["day"])]
-            t["days"] = {"from": chat["day"], "to": [list(x) for x in days], **({} if days[0][0] in near else {"far": True})}   # kept with the answer, so "Check this" shows the same count later on
+            t["days"] = {"from": chat["day"], "to": [list(x) for x in days], **({} if days[0][0] in near or asked.upper() == asked.lower() else {"far": True})}   # in a script without capitals nobody can tell a name   # kept with the answer, so "Check this" shows the same count later on
     if "days" in t:
         stands.append({"name": "calendar", "text": "; ".join(str(abs(n)) for _, n in t["days"]["to"])})
     cut = circling(t["raw"])
