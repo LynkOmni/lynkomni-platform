@@ -243,6 +243,7 @@
   "lynkqueue",
   "lynkrecover",
   "lynkrewards",
+  "lynksaver",
   "lynkschool",
   "lynksentry",
   "lynksplit",
@@ -486,8 +487,7 @@
   "witnessmirrorsoflynkvotespubliclist",
   "www",
   "youtube",
-  "zones",
-  "lynksaver"
+  "zones"
  ],
  "cases": [
   {
