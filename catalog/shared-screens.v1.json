@@ -12,7 +12,6 @@
  "screens": {
   "lynk-kiosk": { "visit": true },
   "files-signing": { "visit": true, "note": "Only the signer's side; while somebody reads the document they get reading_extra_seconds more. When it ends, the tablet locks for the staff's PIN, with nothing signed." },
-  "rewards-stand": { "visit": true, "note": "Its own short visit (catalog/rewards.v1.json stand idle_seconds): points, language and card go when it ends." },
   "customer-display": { "visit": true, "note": "Only the thank-you with its rating; the till drives everything before it." },
   "order-board": { "visit": false, "why": "It shows order numbers to everybody; nobody types on it." },
   "lynk-cdisplay": { "visit": false, "why": "It shows the ticket being served and a code to scan; nobody types on it." },

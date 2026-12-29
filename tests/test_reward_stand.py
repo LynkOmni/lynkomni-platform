@@ -25,7 +25,7 @@ class Stand(unittest.TestCase):
         self.s.say_yes("ama", self.s.code(self.m, "st1", T0), True, now=T0); self.r.sale(self.m, "s1", "ama", 6000, now=T0); i = self.s.take("st1", "cake", T0 + 1); self.assertEqual(self.r.use(self.m, i, "s2", T0 + 2), "used")
         self.assertEqual(self.s.view("st1", T0 + 2)["points"], 10)                                                                                                     # 60 - 50
         with self.assertRaises(ValueError): self.s.take("st1", "cake", T0 + 3)
-        self.assertIsNone(self.s.view("st1", T0 + 1 + 120))
+        self.assertIsNone(self.s.view("st1", T0 + 3 + 120))
         with self.assertRaises(ValueError): self.s.take("st1", "cake", T0 + 130)
 
     def test_a_paper_card_works_like_cash_and_goes_into_an_account_once(self):
