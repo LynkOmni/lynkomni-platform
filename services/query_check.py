@@ -396,6 +396,8 @@ class QueryCheck:
             for h in {host[i] for i in json.loads(l) if i in host}: x = far.setdefault(h, [0, []]); x[0] += 1; x[1] = (x[1] + [urllib.parse.urlsplit(a).path or "/"])[:F["pages"]]
         far = sorted(far.items(), key=lambda x: (-x[1][0], x[0]))
         files = {"out": {"all": len(far), "rows": [{"site": h, "n": k, "pages": p} for h, (k, p) in far[:F["shown"]]]}, "gone": {"all": len(gone), "rows": [{"address": a, "status": st, "n": k, "pages": p} for a, st, k, p in gone[:F["shown"]]]}, "heavy": {"all": len(big), "rows": [{"address": a, "kb": -(-b // 1000), "n": k, "pages": json.loads(p or "[]")} for a, b, k, p in big[:F["shown"]]]}}
+        every = one("select kind, address, status, bytes, silent, n from qy_file where owner=? and site=? and kind<>'out' and n>0 order by coalesce(bytes,0)*n desc, n desc, address", owner, site)
+        files["files"] = {"all": len(every), "rows": [[k, a, None if st is None else int(not s._bad(k, st, q)), None if b is None else -(-b // 1000), n] for k in ("pic", "js", "css") for k2, a, st, b, q, n in [x for x in every if x[0] == k][:F["listed"]] for k in (k2,)]}
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}
         return {**s.q.alike.report(owner, site), **files, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
@@ -457,7 +459,30 @@ class QueryCheck:
         if name and " " in name: s.db.execute("insert or replace into qy_title values(?,?,?,?)", (o, w, a, name))
         else: s.db.execute("delete from qy_title where owner=? and site=? and address=?", (o, w, a)); s.db.execute("delete from qy_inside where owner=? and site=? and target=?", (o, w, a))
 
-    def inside(s, owner, site): return [{"from": a, "to": t, "words": w} for a, t, w in s.db.execute("select address, target, words from qy_inside where owner=? and site=? order by address, target limit 200", (owner, site))]
+    def inside(s, owner, site, today=None):
+        l = [{"from": a, "to": t, "words": w} for a, t, w in s.db.execute("select address, target, words from qy_inside where owner=? and site=? order by address, target limit 200", (owner, site))]; have = {(x["from"], x["to"]) for x in l}
+        return (l + [x for x in (s.q.keep.known(owner, site, "inside_search", today, lambda: s._searched(owner, site, today)) if today else ()) if (x["from"], x["to"]) not in have])[:200]
+
+    def _searched(s, owner, site, today):
+        """Own pages that say the very words another own page is found for, and do not link to it: its three best words of the last 28 days read (catalog "inside_search")."""
+        from services.query_ask import names_in
+        R, end = Q.REG["inside_search"], s.q.google.until(owner, site, today)
+        if end is None: return []
+        since = (dt.date.fromisoformat(end) - dt.timedelta(days=28)).isoformat(); best, out, own = {}, [], [n["name"] for n in s.q.asks.names(owner, site) if n["mine"]]
+        for p, w, n in s.db.execute("select page, word, sum(shows) n from qy_shown where owner=? and site=? and day>=? and day<? group by page, word having n>=? order by sum(clicks) desc, n desc, word", (owner, site, since, end, R["shows_least"])):
+            if " " in w and len(best.setdefault(p, [])) < R["words"] and not names_in(w, own): best[p].append(w)
+        if not any(best.values()): return []
+        flat = lambda x: " " + " ".join(re.findall(r"\w+", x.casefold())) + " "
+        have = set(); texts = [(a, flat(" ".join((h, x)))) for a, h, x in s.db.execute("select address, heads, words from qy_list where owner=? and site=? order by address", (owner, site))]; there = {a for a, _ in texts}
+        links = {a: {x[0].rstrip("/") for x in json.loads(l or "[]")} for a, l in s.db.execute("select address, links from qy_uses where owner=? and site=?", (owner, site))}
+        for to, l in best.items():
+            if to not in there: continue
+            for w in l:
+                k = flat(w)
+                for a, x in texts:
+                    if a != to and a in links and to.rstrip("/") not in links[a] and k in x and (a, to) not in have: have.add((a, to)); out.append({"from": a, "to": to, "words": w})
+                if len(out) >= 200: return out[:200]
+        return out
 
     def _end(s, run, owner, site, t):
         facts, front = json.loads(s.db.execute("select facts from qy_run where id=?", (run,)).fetchone()[0]), s.q._site(owner, site)["front"]

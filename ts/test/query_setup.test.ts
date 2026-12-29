@@ -421,6 +421,10 @@ test("competing pages and words seldom clicked stand on Rankings with their figu
   if (w.live.hasTasks) { v.act("clashtask:0"); assert.ok(w.live.tasked("clash|bread kigali")); assert.ok(!v.draw().includes('data-qy="clashtask:0"')); } v.who = "Lina"; assert.doesNotMatch(v.draw(), /data-qy="(asktitle|clashtask)/); v.who = "Ama";
   w.chances = { clash: [], seldom: [], devices: [] }; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_kb"]!));
 });
+test("all files of the pages, heaviest first, by kind, and in the file to take away", () => {
+  const { v } = make(); v.page = "site"; let h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.indexOf("bread-basket.jpg") < h.indexOf("shop.js") && h.indexOf("shop.js") < h.indexOf("old-oven.png"), "weight times pages"); assert.match(h, /Style sheet · [^<]*does not open/i);
+  assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("shop.js")); v.f["afkind"] = "js"; h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.includes("shop.js") && !h.includes("bread-basket.jpg"));
+});
 test("filters are kept under a name, open again on the newest list, and only who may changes them", () => {
   const { v, w } = make(), q = w.live; v.page = "words"; assert.match(v.draw(), /Kept filters/); assert.doesNotMatch(v.draw(), /data-qy="viewkeep/, "only with the filters open"); const at = q.views(w.site).findIndex((x) => x.name === "Cakes, many searches"); v.act(`viewopen:${at}`); assert.equal(v.f["fifind"], "cake"); assert.equal(v.f["filow"], "500"); assert.ok(v["sifting"]); const h = v.draw(); assert.match(h, /data-qy="viewkeep:words"/); assert.ok(v["wordRows"]().every((x) => x.word.includes("cake")));
   v.act("siftoff"); v.f["fiorder"] = ""; v.f["vwname_words"] = "Nothing"; v.act("viewkeep:words"); assert.equal(v.note!.ok, false); assert.equal(v.note!.text, W["qy_kvw_none"]); v.f["fihas"] = "rye"; v.act("viewkeep:words"); assert.equal(v.note!.ok, true); assert.deepEqual(q.views(w.site).find((x) => x.name === "Nothing"), { list: "words", name: "Nothing", set: { fihas: "rye" } }); assert.equal(q.changes.at(-1)!.kind, "view");

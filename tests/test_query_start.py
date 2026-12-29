@@ -1,6 +1,7 @@
 """LynkQuery's start: old figures from another tool, and links found in a free public copy of the web, read file by file."""
 import gzip
 import io
+import json
 import os
 import sys
 import unittest
@@ -85,6 +86,12 @@ class Start(unittest.TestCase):
 
     def test_who_said_no(self):
         self.assertEqual([self.go("no_letter", host=h) for h in ("www.News.example", "a@b.example", "nope")], ["accepted", "bad_address", "bad_address"]); self.assertEqual(self.b.said_no("m"), ["news.example"]); self.assertEqual(self.b.said_no("other"), [])
+
+    def test_links_inside_by_the_words_a_page_is_found_for(self):
+        F = f"https://{S}"; db, c = self.q.db, self.q.check; day = B._today(T - 3 * Q.DAY); self.q.google.until = lambda *a: B._today(T - Q.DAY)
+        for p, x in (("/rye", "All about it"), ("/tips", "Our Rye Bread, warm: how to keep it"), ("/linked", "rye bread here"), ("/near", "rye breadcrumbs")): self.q.keep_page("m", F + p, p, "", x, False); db.execute("insert or replace into qy_uses values('m',?,?,1,'[]',?,null)", (S, F + p, json.dumps([[F + "/rye/", "x", ""]] if p == "/linked" else [])))
+        self.q.desk._shown("m", S, [(F + "/rye", "rye bread", day, 300, 30), (F + "/rye", "warm", day, 900, 90), (F + "/rye", "keep it", day, 19, 1)])
+        self.assertEqual(c.inside("m", S), []); self.assertEqual(c.inside("m", S, B._today(T)), [{"from": F + "/tips", "to": F + "/rye", "words": "rye bread"}], "one word alone, a rare one, a linked page and a part of a longer word do not count")
 
     def test_links_inside(self):
         web = {f"https://{S}/": '<title>Start here</title><p>We bake rye bread and <a href="/cakes">x</a> <a href="/rye">y</a></p>', f"https://{S}/rye": "<title>Rye bread | Bakery</title><p>Ask for birthday cakes</p>", f"https://{S}/cakes": '<title>Birthday cakes - Bakery</title><p>with rye bread</p>'}
