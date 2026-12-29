@@ -20,9 +20,12 @@ const bytes = (s: string): number => new TextEncoder().encode(s).length;
 /** The shelf of saved posts on this device. */
 export class SavedShelf {
   private packs: SpKept[];
+  /** New posts on Home: only for a person who chose it, on this device; `seen` are the ones already shown and put away. */
+  home = false; private seen: string[] = [];
   constructor(private readonly key: string = SP_ITEM?.key ?? "", private readonly most: number = SP.most, private readonly room: number = SP_ITEM?.max_bytes ?? 0,
     private readonly read: (k: string) => string | null = keptValue, private readonly write: (k: string, v: string | null) => void = keepValue) {
-    this.packs = SavedShelf.parse(this.read(this.key));
+    const raw = this.read(this.key); this.packs = SavedShelf.parse(raw);
+    try { const v = JSON.parse(raw ?? "{}") as { v?: number; home?: unknown; seen?: unknown }; if (v.v === 1) { this.home = v.home === true; this.seen = Array.isArray(v.seen) ? v.seen.filter((x): x is string => typeof x === "string").slice(-SP.most * 4) : []; } } catch { /* nothing kept */ }
   }
   /** What was kept, read with care: anything that is not a list of packs is nothing (never a guess). */
   static parse(raw: string | null): SpKept[] {
@@ -33,8 +36,13 @@ export class SavedShelf {
       return (v.packs as SpKept[]).filter((p) => p && typeof p.key === "string" && typeof p.title === "string" && Array.isArray(p.blocks) && Number.isInteger(p.version) && Number.isInteger(p.savedAt));
     } catch { return []; }
   }
-  private text(packs: SpKept[]): string { return JSON.stringify({ v: 1, packs }); }
-  private keep(packs: SpKept[]): void { this.packs = packs; this.write(this.key, packs.length ? this.text(packs) : null); }
+  private text(packs: SpKept[]): string { return JSON.stringify({ v: 1, packs, ...(this.home ? { home: true, seen: this.seen } : {}) }); }
+  private keep(packs: SpKept[]): void { this.packs = packs; this.write(this.key, packs.length || this.home ? this.text(packs) : null); }
+  /** Switching it off forgets which posts were shown, too. */
+  showOnHome(on: boolean): void { this.home = on; if (!on) this.seen = []; this.keep(this.packs); }
+  putAway(key: string): void { if (this.home && !this.seen.includes(key)) { this.seen = [...this.seen, key].slice(-SP.most * 4); this.keep(this.packs); } }
+  /** The newest post for Home, or none: off by default, never one already saved, read or put away, and never while offline. */
+  onHome(offered: readonly BlSaved[], online: boolean): BlSaved | null { return this.home && online ? offered.find((p) => !this.has(p.key) && !this.seen.includes(p.key)) ?? null : null; }
   /** Newest first. */
   list(): SpKept[] { return [...this.packs].sort((a, b) => b.savedAt - a.savedAt); }
   get(key: string): SpKept | null { return this.packs.find((p) => p.key === key) ?? null; }
@@ -139,5 +147,9 @@ export function spListHtml(v: SpView, o: SpLook): string {
     : more.length ? `<ul class="sp-list" data-order="fixed" data-why="time_size">${more.map((p) => `<li class="sp-row"><div class="sp-text"><strong>${esc(o.tx(p.title))}</strong><span class="sp-desc">${esc(o.tx(p.description))}</span></div>
       <div class="actions"><button type="button" class="${o.btn.secondary}" data-act="sp:save:${esc(p.key)}">${esc(t("lb_sv_save"))}</button></div></li>`).join("")}</ul>`
     : `<p class="muted">${esc(t("lb_sv_all_saved"))}</p>`;
-  return `${told}<div class="cards"><div class="card"><h2>${esc(t("lb_sv_on_device"))}</h2>${shelf}<p class="muted">${esc(t("lb_sv_private"))}</p></div><div class="card"><h2>${esc(t("lb_sv_from_blog"))}</h2>${offer}</div></div>`;
+  return `${told}<div class="cards"><div class="card"><h2>${esc(t("lb_sv_on_device"))}</h2>${shelf}<p class="muted">${esc(t("lb_sv_private"))}</p></div><div class="card"><h2>${esc(t("lb_sv_from_blog"))}</h2>${offer}<label class="switch"><input type="checkbox" data-act="sp:home" ${v.shelf.home ? "checked" : ""}> <span>${esc(t("lb_sv_home"))}</span></label></div></div>`;
+}
+/** One card on Home for a person who chose it: the newest post, to save or to put away. */
+export function spHomeHtml(p: BlSaved | null, o: SpLook): string {
+  return p ? `<div class="card" data-item="new_post"><h2>${o.esc(o.t("lb_sv_new"))}</h2><div class="sp-text"><strong>${o.esc(o.tx(p.title))}</strong><span class="sp-desc">${o.esc(o.tx(p.description))}</span></div><div class="actions"><button type="button" class="${o.btn.secondary}" data-act="sp:save:${o.esc(p.key)}">${o.esc(o.t("lb_sv_save"))}</button><button type="button" class="${o.btn.secondary}" data-act="sp:away:${o.esc(p.key)}">${o.esc(o.t("lb_sv_away"))}</button></div></div>` : "";
 }

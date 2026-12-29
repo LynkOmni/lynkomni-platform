@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Je, arifa zinafika kwenye kifaa hiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hakuna kilichokuja? Angalia arifa, hali ya umakini na kuokoa betri katika mipangilio ya kifaa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Chagua sauti zako",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni hutumia sauti za kifaa hiki chenyewe. Chagua sauti kwa kila kundi na uibadilishe upendavyo. Sauti zako hubaki kwenye kifaa hiki."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nitajuaje kama huduma ina tatizo?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Amua kabla ya kuanza ni pesa na muda kiasi gani unaweza kupoteza, na uache ukifikia hapo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ninatengenezaje mpangilio wa viti na meza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chagua ni wa nini, chukua mpangilio ulio tayari na ubadilishe unachotaka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mpangilio unanigharimu nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kutengeneza na kuhifadhi ni bure. Muuzaji ndiye analipa LynkOmni, kamwe si mtu anayetengeneza mpangilio."
    }
   },
   {

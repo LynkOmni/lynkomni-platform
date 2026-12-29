@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Ẹ kọ́kọ́ fi ọjà kan sínú agbọ̀n.",
   "fd_ask_manager": "Alábòójútó tàbí olùní lè ràn yín lọ́wọ́.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Ẹ tẹ gbogbo iye tí oníbàárà fún yín.",
   "fd_error": "Àṣìṣe",
   "fd_example": "Àpẹẹrẹ: {sample}",
+  "fd_eye_caps": "Lẹ́tà ńlá ti tan.",
+  "fd_eye_hide": "Fi pamọ́",
+  "fd_eye_show": "Fihàn",
   "fd_find": "Wá",
   "fd_find_none": "Kò sí ohun tó bá a mu. Ẹ gbìyànjú àwọn lẹ́tà díẹ̀.",
   "fd_go_online": "Ẹ sopọ̀ mọ́ ẹ̀rọ ayélujára, lẹ́yìn náà ẹ gbìyànjú lẹ́ẹ̀kan sí i.",

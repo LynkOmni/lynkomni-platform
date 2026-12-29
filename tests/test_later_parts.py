@@ -11,8 +11,9 @@ APPS = ("merchant-phone", "owner-web")
 ACCOUNT = "account-site"        # its later part: learning, wallet, cards, names, picture and ideas
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 # Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
-OTHERS = {"booking-page": ("bwOpen, fpOpen", ("class BookWay", "class FlightView"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
-LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
+OTHERS = {"booking-page": ("bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
+CHAT = ("account-site",)      # its later part is LynkAssist's chat (LynkRian), reached through ts/src/later.ts as well
+LATER = ("riandemo", "rianview", "officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
 
 def read(*p):
@@ -21,7 +22,7 @@ def read(*p):
 
 class LaterParts(unittest.TestCase):
     def test_apps_never_import_the_later_part_as_running_code(self):
-        for app in APPS:
+        for app in (*APPS, *CHAT):
             src = read("web", "emulators", app, "app.ts")
             for m in LATER:
                 running = re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M)
@@ -49,10 +50,11 @@ class LaterParts(unittest.TestCase):
 
     def test_a_page_with_its_own_later_part_keeps_it_out_of_the_first_screen(self):
         for app, (names, held) in OTHERS.items():
-            self.assertFalse(re.search(r'^import (?!type )[^;]*from "[^"]*/(bookway|bookwaypage|flightview|flightlive|flightpage)\.js";', read("web", "emulators", app, "app.ts"), re.M), app)
+            self.assertFalse(re.search(r'^import (?!type )[^;]*from "[^"]*/(bookway|bookwaypage|flightview|flightlive|flightpage|bookstay|homelive|bookride|linelive|bookcar|carlive|bookcab|cablive|xferlive|bookhub|bookshow|bookout|bookcare|bookroom|bookmix|bookmixed|tourlive|tablelive|apptlive|courselive|spacelive|eventlive|cinemalive)\.js";', read("web", "emulators", app, "app.ts"), re.M), app)
             scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", f"lynkomni-{app}.html"), re.S | re.I)
             first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
-            self.assertIn(f"globalThis.__lynkLate = {{ {names} }}", later, app)
+            handed = {x.strip() for m in re.findall(r"globalThis\.__lynkLate = \{([^}]*)\}", later) for x in m.split(",")}
+            self.assertLessEqual({x.strip() for x in names.split(",")}, handed, app)      # the names, in whatever order they were joined
             for part in held:
                 self.assertNotIn(part, first, app); self.assertIn(part, later, app)
 
@@ -64,7 +66,7 @@ class LaterParts(unittest.TestCase):
 
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
-            if f.endswith(".html") and not any(a in f for a in (*APPS + tuple(OTHERS), WEBSITE, ACCOUNT)):
+            if f.endswith(".html") and not any(a in f for a in (*APPS + tuple(OTHERS), WEBSITE, *CHAT, ACCOUNT)):
                 self.assertNotIn("__lynkLateRun", read("web", "emulators", "dist", f), f)
 
 

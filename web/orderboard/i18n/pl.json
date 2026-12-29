@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Wezwij ponownie",
+  "ob_cancel": "Anuluj zamówienie",
+  "ob_collected": "Odebrano",
+  "ob_look": "Twój numer jest na paragonie",
+  "ob_mark_ready": "Gotowe",
+  "ob_missed": "Prosimy zapytać przy ladzie",
+  "ob_new": "Nowe zamówienie",
+  "ob_not_ready": "Jeszcze niegotowe",
+  "ob_page": "{n} z {total}",
+  "ob_prep_none": "Brak oczekujących zamówień",
+  "ob_preparing": "W przygotowaniu",
+  "ob_ready": "Gotowe do odbioru",
+  "ob_ready_none": "Jeszcze nic nie jest gotowe",
+  "ob_say": "Zamówienie {n} jest gotowe. Prosimy o odbiór.",
+  "ob_stale": "Ten ekran nie jest aktualny. Prosimy zapytać przy ladzie.",
+  "ob_undo": "Cofnij",
+  "ob_wait": "Około {n} min"
+ }
+}

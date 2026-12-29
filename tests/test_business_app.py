@@ -24,7 +24,16 @@ class Register(unittest.TestCase):
             app = f.read()
         hubs = _re.findall(r'(\w+): "lynk', _re.search(r"const OF_HUB[^{]*\{([^}]*)\}", app).group(1))
         line = next(x for x in app.splitlines() if "extra = officeHub(id, OF_HUB[id]!)" in x)
-        self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
+        self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app) and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
+
+    def test_a_message_that_goes_never_draws_the_page_again(self):
+        """Only the message goes (ts/src/emulator.ts toastGone): the reader keeps the place, what is being typed and the press (found on CI,
+        25 December 2026)."""
+        for f in sorted(os.listdir(os.path.join(ROOT, "web", "emulators"))):
+            path = os.path.join(ROOT, "web", "emulators", f, "app.ts")
+            if os.path.isfile(path):
+                with open(path, encoding="utf-8") as h:
+                    self.assertNotRegex(h.read(), r'(?:flash|toast) = (?:""|null); draw\(\); \}, \d', f)
 
     def test_every_screen_has_an_address_in_the_address_map(self):
         paths = set(ADDR["app_paths"]) | {"/"}

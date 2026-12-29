@@ -1,0 +1,32 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "ٻيو ڪجهه جاچيو",
+  "rh_box": "توهان ڇا جاچڻ چاهيو ٿا؟",
+  "rh_code_mistyped": "هن ڪوڊ ۾ غلطي آهي. جيئن ڇپيل آهي تيئن ٻيهر لکو.",
+  "rh_code_written_right": "ڪوڊ صحيح لکيل آهي. ان جي ڳولا جلد کلندي.",
+  "rh_email_look_alike": "هي پتو LynkOmni جي نقل ڪري ٿو. جواب نه ڏيو.",
+  "rh_email_ours": "LynkOmni هي پتو استعمال ڪري ٿو، پر موڪليندڙ جعلي ٿي سگهي ٿو. اي ميل ۾ پنهنجو ڳجهو لفظ ڳوليو.",
+  "rh_email_outside": "LynkOmni هن پتي تان نه لکندو آهي.",
+  "rh_go": "جاچيو",
+  "rh_how": "ڪوڊ ريڊر جي سامهون رکو، يا جيڪو جاچڻو آهي سو لکو.",
+  "rh_link_look_alike": "هي پتو LynkOmni جي نقل ڪري ٿو. ان کي نه کوليو ۽ اتي ڪجهه نه لکو.",
+  "rh_link_ours": "هي پتو LynkOmni جو آهي.",
+  "rh_link_outside": "هي پتو LynkOmni جو ناهي. صرف تڏهن کوليو جڏهن موڪليندڙ تي ڀروسو هجي.",
+  "rh_link_unsafe": "هي محفوظ ويب پتو ناهي. ان کي نه کوليو.",
+  "rh_none": "هن لکت ۾ ڪا لنڪ، اي ميل پتو يا ڪوڊ ناهي.",
+  "rh_none_how": "ان کي جاچي ٻيهر لکو، يا عملي کان پڇو.",
+  "rh_private": "هتي جاچيل ڪا به شيءِ محفوظ نٿي ڪئي وڃي.",
+  "rh_r_not_passed": "پاس نه ٿيو",
+  "rh_r_passed": "پاس",
+  "rh_r_please_check": "ڏسڻ جي ضرورت",
+  "rh_r_waiting": "انتظار ۾",
+  "rh_sub": "لنڪ، اي ميل يا LynkOmni ڪوڊ",
+  "rh_title": "ڇا هي اصلي آهي؟"
+ }
+}

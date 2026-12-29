@@ -10,6 +10,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | chat:queues.read | Reads only |
 | chat:statuses.read | Reads only |
 | chat:statuses.write | Makes changes |
+| chat:notices.write | Makes changes |
 
 ## What you can ask
 
@@ -25,6 +26,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/chat/statuses | chat:statuses.read |
 | GET /v1/chat/statuses/{record} | chat:statuses.read |
 | POST /v1/chat/statuses | chat:statuses.write |
+| POST /v1/chat/notices | chat:notices.write |
 
 ```
 curl "https://api.lynkomni.com/v1/chat/conversations" \
@@ -135,6 +137,14 @@ curl -X POST "https://api.lynkomni.com/v1/chat/conversations" \
 | person | text | No |
 | status | text | No |
 | custom | text | Yes |
+
+## chat:notices.write
+
+| Field | Type | Optional |
+|---|---|---|
+| person | text | No |
+| kind | text | No |
+| about | text | No |
 
 ## What your server can hear about
 

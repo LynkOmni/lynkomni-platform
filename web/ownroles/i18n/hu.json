@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Mégse",
+  "or_e_both": "Senki sem készíti elő és hagyja jóvá ugyanazt. Vegye ki az egyiket.",
+  "or_e_name": "Írjon legfeljebb {n} betűs nevet, amely más szerepkörnek nincs.",
+  "or_e_nothing": "Válasszon legalább egy dolgot, amit ez a szerepkör megtehet.",
+  "or_from": "Alapja",
+  "or_intro": "Az öt egyikéből felépített szerepkör. Kevesebbet tehet, többet soha.",
+  "or_name": "A szerepkör neve",
+  "or_name_eg": "Műszakvezető",
+  "or_new": "Új szerepkör",
+  "or_plan": "A Max csomaghoz jár Enterprise megállapodással.",
+  "or_remove": "Eltávolítás",
+  "or_save": "Mentés",
+  "or_title": "Saját szerepkörök",
+  "or_used": "Ennyi embernek van ez a szerepköre: {n}. Előbb adjon nekik másikat."
+ }
+}

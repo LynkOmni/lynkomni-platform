@@ -1,0 +1,18 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ps",
+ "native": "پښتو",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "ګام بدل کړئ",
+  "sc_code": "د پیرودونکي کوډ",
+  "sc_count": "{n} په نښه شول",
+  "sc_how": "ګام یو ځل وټاکئ، بیا یو په بل پسې سکن کړئ.",
+  "sc_same": "{item} له مخکې {step} په نښه شوی.",
+  "sc_stop": "ډېر ناسم کوډونه. له مدیر وپوښتئ.",
+  "sc_unknown": "دا کوډ د هغه څه نه دی چې دلته یې په نښه کولی شئ.",
+  "sc_wrong": "دا کوډ سم نه دی. بیا هڅه وکړئ."
+ }
+}

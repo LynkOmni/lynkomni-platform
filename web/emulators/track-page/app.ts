@@ -4,6 +4,9 @@
  *  as the shop's phone and the rider's. Only customer steps show: never an address, a phone number, the rider's identity or a
  *  position; live progress is a share of the trip. "Tell me each step" records how the customer wants to hear (by text message or
  *  in chat), in their language; offline, the page keeps the last known step and says so. */
+import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownhead.js";
+import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { guestCardHtml } from "../../../ts/src/noticemore.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
@@ -11,7 +14,7 @@ import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, publicId, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
-import { brandMark } from "../../../ts/src/brand.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { Tracking } from "../../../ts/src/tracking.js";
 import type { View } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
@@ -28,7 +31,7 @@ type Stage = "placed" | "preparing" | "ready" | "on_the_way" | "late" | "deliver
 /** A private link (TRACKING UPDATE 72.3; ts/src/tracklinks.ts): who holds it (the buyer, or the person receiving), what they asked
  *  the shop for and its answers. The sample shop takes every request; the real settings and the code live in the cloud. */
 const TAKES = { new_time: true, place: true, pickup: true, cancel: true };
-const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false };
+const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean; here: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false, here: false };
 const STAGES: readonly Stage[] = ["placed", "preparing", "ready", "on_the_way", "late", "delivered", "failed"];
 const S: PanelState & { stage: Stage; channel: string; ticks: number; last: View | null } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "on_the_way", channel: "", ticks: 0, last: null };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -73,6 +76,7 @@ function ask(action: string, choice: string): void {
   LOG.emit("TrackingRequestMade", { ask_id: newId(), kind: v.kind, record: v.kind === "order" ? ORDER : DELIVERY, action }, "server");
   window.setTimeout(() => { const x = L.asked.find((a) => a.action === action && a.state === "sent"); if (!x) return; x.state = S.fail ? "failed" : "confirmed"; LOG.emit("TrackingRequestAnswered", { ask_id: newId(), agreed: !S.fail }, "server"); draw(); }, 1800);
 }
+setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
 function page(): string {
   if (L.ended) return `<div class="urlbar">${icon("ui-lock")}<span class="u">shop.lynkomni.com/track/shared</span></div><div class="tbody"><div class="thead">${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div>
     <p class="banner" role="status">${icon("ui-info")}<span>${esc(t("tl_ended"))}</span></p>${appShortFooter(C)}</div>`;
@@ -83,15 +87,16 @@ function page(): string {
     ? `<p class="note" role="status">${esc(t("trk_notify_done"))}</p>`
     : `<div class="btns">${["sms", "chat"].map((c) => `<button data-act="notify:${c}" aria-pressed="false">${esc(t(`trk_by_${c}`))}</button>`).join("")}</div>`;
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">shop.lynkomni.com/track/shared</span></div><div class="tbody">
-    <div class="thead">${logo}<span class="from">${esc(t("trk_from_shop", { shop: t("sample_shop") }))}</span></div><h1>${esc(t(L.role === "receiver" ? "trk_k_delivery" : "track_heading"))}</h1>
+    <div class="thead">${ownHeadHtml({ name: t("sample_shop") })}${logo}</div><h1>${esc(t(L.role === "receiver" ? "trk_k_delivery" : "track_heading"))}</h1>
     ${S.online ? "" : `<p class="banner" role="status">${icon("ui-offline")}<span>${esc(t("trk_last_known"))}</span></p>`}
     <div class="twait" data-wait-area data-shape="tracker">${v ? trackerHtml(v, look, t(`trk_k_${v.kind}`)) + trackAsksHtml(askOffered(v.kind, v.step, L.role, TAKES, waitingFor()), L.asked, L.draft, askLook()) : `<p class="note">${esc(t("trk_none"))}</p>`}
-    <section class="card"><h2>${esc(t("trk_notify"))}</h2>${notify}</section>
+    <section class="card"><h2>${esc(t("trk_notify"))}</h2>${v && !(v.steps[v.steps.length - 1]?.done) ? guestCardHtml(L.here, t) : ""}${notify}</section>
     ${L.role === "buyer" ? `<section class="card"><h2>${esc(t("tl_share"))}</h2><p class="note">${esc(t("tl_share_note"))}</p><div class="btns">${L.shared ? `<span class="tl-answer" role="status">${icon("ui-check")}<span>${esc(t("tl_copied"))}</span></span><button data-act="share:stop">${esc(t("tl_stop"))}</button>` : `<button data-act="share:make"${S.online ? "" : " disabled"}>${esc(t("trk_copy"))}</button>`}</div></section>` : ""}</div>
     <p class="note">${esc(t("trk_privacy"))}</p>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
+  if (!L.ended) for (const part of el.querySelectorAll<HTMLElement>(".tbody > :not(footer)")) part.style.cssText = ownLookVars("tracking_page", { name: "", colour: "#15803D" }, S.dark ? "dark" : "light");   // the shop's own look on its own page, never on LynkOmni's footer (106.9)
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = document.getElementById("address"); if (a) a.textContent = "shop.lynkomni.com/track/shared";
@@ -107,6 +112,7 @@ function act(a: string): void {
   }
   if (k === "share" && v === "make" && S.online) { L.shared = true; LOG.emit("TrackingLinkMade", { link_id: newId(), kind: "order", record: ORDER, role: "receiver" }, "server"); }
   if (k === "share" && v === "stop") { L.shared = false; LOG.emit("TrackingLinkStopped", { link_id: newId() }, "server"); }
+  if (a === "nm:guest") { L.here = true; LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: "push", lang: W.htmlLang() }, "server"); }   // this browser only, for this one order
   if (k === "notify" && (v === "sms" || v === "chat")) {
     S.channel = v;   // the contact itself stays in the PII vault; the cloud records only the way and the language (TrackingSubscribed)
     LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: v, lang: W.htmlLang() }, "server");

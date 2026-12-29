@@ -204,7 +204,7 @@ class SandboxPictureSafety(PictureSafety):
 
 # ---- the service --------------------------------------------------------------------------------------------------------------------
 BUSINESS_KINDS = ("logo", "cover", "product_photo")
-QUIET = ("buyer",)                                    # a review's pictures: the market says so itself (services/market.py), never a brand event
+QUIET = ("buyer", "advertiser")                      # an advert's photos belong to the advert; a review's pictures: the market says so itself (services/market.py), never a brand event
 
 
 class Images:
@@ -260,7 +260,7 @@ class Images:
         if problems and not held_by_person:
             s._count(problems)
             raise PictureRefused(problems[0]["reason"], problems)
-        box = BR.crop_box(kind, w, h, zoom, x, y)
+        box = (0, 0, w, h) if BR.KINDS[kind].get("whole") else BR.crop_box(kind, w, h, zoom, x, y)   # an advert's photo is cut for each place later
         pid = uuid7()
         sha = hashlib.sha256(clean).hexdigest()
         for size, blob in s.processor.sizes(fmt, clean, box, BR.KINDS[kind]["sizes"]).items():
@@ -280,7 +280,7 @@ class Images:
                          "state": state, "review": ("asked" if held_by_person else scan["state"]) if state == "accepted" else None, "described": False,
                          "asked_about": [p["reason"] for p in problems] if held_by_person else [], "fingerprint": found["fingerprint"], **({"look": PL.look(pw, ph, rgba)} if kind == "product_photo" else {}),
                          "visibility": visibility or (BR.B["avatar_visibility"]["default"] if person else None), "reports": 0})
-        if s.review and (held_by_person or scan["state"] == "held"):
+        if s.review and BR.KINDS[kind]["who"] != "advertiser" and (held_by_person or scan["state"] == "held"):   # an advert's photo is looked at with its advert (services/ad_files.py)
             s.review(pid, owner, "asked" if held_by_person else "held")
         if person:
             s._emit(owner, "ProfilePictureChanged", {"lynkid": s.p.account._lynkid(owner), "visibility": s.pics.get(pid)["visibility"]}, person=True)

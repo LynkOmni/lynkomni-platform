@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Säg din mening",
   "k_answer_sub": "Enkät",
@@ -13,6 +13,7 @@
   "k_camera": "Kameran fungerar",
   "k_choose": "Välj vad du behöver.",
   "k_home": "Börja om",
+  "k_pay": "Betala en leverantör",
   "k_place": "Exempelplats",
   "k_reader": "Fingeravtrycksläsare ansluten",
   "k_ticket": "Ta en kölapp",

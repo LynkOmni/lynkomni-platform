@@ -14,7 +14,7 @@ States shown to people are only queued, sent, accepted, confirmed and failed."""
 import hashlib, json, secrets, time
 
 from contract.tools.validate_contract import uuid4
-from core import emulators as R
+from core import emulators as R, shared_screens as SCREENS
 from services import billing
 
 DAY = 86400
@@ -191,12 +191,36 @@ class EmulatorPanel:
         for d in devices:
             s._need(merchant, by, s._dev(d)["branch"]); out.append(s._connect(merchant, d, emulator, by, practice=practice, now=now))
         return out
+    # ---- a company's own device management, through the Devices API (section 11, 70.16): the owner's yes to the app stands for the role; it
+    # never buys a slot, never says who uses a device, and a device of another business is simply not there
+    def app_devices(s, merchant):
+        out = []
+        for d, kind in s.db.execute("select device_id, lynk_name from em_devices where merchant=? and removed=0 and lost=0 order by rowid", (merchant,)).fetchall():
+            h = s._health_of(d); out.append({"id": d, "kind": kind, "online": bool(h["online"]), "waiting_records": h["unsent"] or 0})
+        return out
+    def app_connections(s, merchant):
+        return [{"id": f"{d}.{em}", "device": d, "screen": em, "state": "disconnect_sent" if pending else "connected" if on else "disconnected"}
+                for d, em, on, pending in s.db.execute("select device_id, emulator, connected, pending from em_conn where merchant=? and practice=0 order by rowid", (merchant,)).fetchall()]
+    def app_connect(s, merchant, device, emulator, now=None):
+        if not any(x["id"] == device for x in s.app_devices(merchant)): raise KeyError("there is no such record")
+        got = s._connect(merchant, device, emulator, "api", now=now)
+        if got["state"] != "confirmed": raise ValueError({"device_lost_or_removed": "this device is lost or removed", "reapproval_needed": "a person approves this device again first"}.get(got["reason"], "every place in the plan is taken"))
+        return next(x for x in s.app_connections(merchant) if x["device"] == device and x["screen"] == emulator)
+    def app_disconnect(s, merchant, connection, now=None):
+        """The device finishes what it is doing and sends its unsent records first, as when a manager does it."""
+        c = next((x for x in s.app_connections(merchant) if x["id"] == connection), None)
+        if not c: raise KeyError("there is no such record")
+        if c["state"] == "connected": s._let_go(merchant, [c["device"]], "api", c["screen"], "manager", now)
+        return next(x for x in s.app_connections(merchant) if x["id"] == connection)
     def disconnect(s, merchant, devices, by, emulator=None, reason="manager", now=None):
         """Safe disconnect: the device finishes what it is doing and first sends its unsent records. Online, it is done at once;
         offline, it is "sent" until the device next reaches the cloud. The panel shows how many records are still to come."""
+        if reason == "manager":
+            for d in devices: s._need(merchant, by, s._dev(d)["branch"])
+        return s._let_go(merchant, devices, by, emulator, reason, now)
+    def _let_go(s, merchant, devices, by, emulator, reason, now):
         out = []
         for d in devices:
-            if reason == "manager": s._need(merchant, by, s._dev(d)["branch"])
             h = s._health_of(d)
             for (em,) in s.db.execute("select emulator from em_conn where device_id=? and connected=1" + (" and emulator=?" if emulator else ""), (d, emulator) if emulator else (d,)).fetchall():
                 if h["online"]: out.append(s._disconnected(merchant, d, em, reason, h["unsent"], by, now))
@@ -344,6 +368,19 @@ class EmulatorPanel:
         s._save_settings(device, {"tones": tones, "vibration": vibration, "volume": volume, "pin_same_tone": pin_same_tone}, user_may_change)
         s.cloud.event(merchant, "EmulatorSettingsChanged", {"device_id": device, "tones": tones, "vibration": vibration, "volume": volume,
                                                             "pin_same_tone": pin_same_tone, "by": "manager"}, now=now); s.db.commit()
+    def set_plan(s, merchant, device, by, plan, now=None):
+        """What a fixed screen shows, which way and when it rests (core/shared_screens.py; blueprint 73.9 and 76.8). Never on a person's own device."""
+        d = s._dev(device); s._need(merchant, by, d["branch"])
+        if d["merchant"] != merchant: raise PermissionError("other_business")
+        if d["staff_own"]: raise ValueError("a person's own device is never held to one direction")
+        bad = SCREENS.plan_problems(plan)
+        if bad: raise ValueError("plan: " + ", ".join(bad))
+        keep = {k: plan.get(k) for k in ("direction", "view", "slots", "rest")} | ({"private": True} if plan.get("private") is True else {})
+        s._log(merchant, by, "screen_plan", device=device, now=now); s.db.commit(); return s.cloud.signal(merchant, "ScreenPlanSet", {"device_id": device, "plan": keep, "by": by}, now=now)
+    def plan_of(s, merchant, device):
+        """The plan the device follows; without one it turns with its device and shows its own calls."""
+        l = [e["payload"]["plan"] for e in s.p.c.store.of(merchant, "ScreenPlanSet") if e["payload"]["device_id"] == device]
+        return l[-1] if l else {"direction": "free", "view": "calls", "slots": [], "rest": None}
     def _save_settings(s, device, p, user_may_change=None):
         old = s.db.execute("select user_may_change from em_settings where device_id=?", (device,)).fetchone()
         may = int(user_may_change if user_may_change is not None else (old[0] if old else 1))

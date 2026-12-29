@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Avbryt",
+  "or_e_both": "Ingen forbereder og godkjenner det samme. Ta bort ett av de to.",
+  "or_e_name": "Skriv et navn på opptil {n} bokstaver som ingen annen rolle har.",
+  "or_e_nothing": "Velg minst én ting rollen kan gjøre.",
+  "or_from": "Bygget fra",
+  "or_intro": "En rolle du bygger fra en av de fem. Den kan gjøre mindre, aldri mer.",
+  "or_name": "Navn på rollen",
+  "or_name_eg": "Skiftleder",
+  "or_new": "Ny rolle",
+  "or_plan": "Følger med Max og en Enterprise-avtale.",
+  "or_remove": "Fjern",
+  "or_save": "Lagre",
+  "or_title": "Egne roller",
+  "or_used": "Personer med denne rollen: {n}. Gi dem en annen rolle først."
+ }
+}

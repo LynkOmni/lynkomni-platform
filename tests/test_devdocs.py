@@ -20,7 +20,7 @@ class Pages(unittest.TestCase):
         for e in D.REG["events"]: self.assertIn(f"| {e['type']} | {e['api']}:{e['scope']} |", P["events"]["text"])
     def test_links_lead_to_pages(self):
         for id_, p in X.pages().items():
-            for a in re.findall(r"https://lynkomni\.com(/\S+)", p["text"]): self.assertTrue(os.path.exists(os.path.join(ROOT, "web", "site", a[1:])), f"{id_}: {a}")
+            for a in re.findall(r'https://lynkomni\.com(/[^\s"]+)', p["text"]): self.assertTrue(os.path.exists(os.path.join(ROOT, "web", "site", a[1:])), f"{id_}: {a}")
     def test_nothing_goes_without_its_notice(self):
         old = {"error:a": "2026-01-01", "error:b": "2026-01-01"}; self.assertEqual(R.merge(old, ["error:a", "error:c"], {}, "2026-12-24")[1], ["error:b is gone: apps depend on it. List it under ended with a day at least 12 months ahead first."])
         self.assertEqual(R.merge(old, ["error:a", "error:c"], {"error:b": "2026-12-01"}, "2026-12-24"), ({"error:a": "2026-01-01", "error:b": "2026-01-01", "error:c": "2026-12-24"}, []))

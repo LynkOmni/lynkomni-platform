@@ -11,6 +11,9 @@ class PiiVault:
         ref = "pii_" + secrets.token_hex(8); s.db.execute("insert into pii_vault values(?,?,?,?)", (ref, subject, field, value)); s.db.commit(); return ref
     def get(s, ref):
         r = s.db.execute("select value from pii_vault where ref=?", (ref,)).fetchone(); return r[0] if r else None
+    def replace(s, ref, value):
+        """The same reference, new words (a sealed record that goes on)."""
+        s.db.execute("update pii_vault set value=? where ref=?", (value, ref)); s.db.commit()
     def delete_subject(s, subject):
         c = s.db.execute("delete from pii_vault where subject=?", (subject,)); s.db.commit(); return c.rowcount
     def scrub(s, subject, payload):

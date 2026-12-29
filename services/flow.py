@@ -49,6 +49,7 @@ class Flow:
         s.db.commit()
     def is_on(s, subject, automation_id):
         a = REGISTER[automation_id]
+        if a.get("always_on"): return True                    # it guards somebody's safety: never switched off, paused or limited
         if s.db.execute("select 1 from flow_off where subject=? and automation=?", (subject, automation_id)).fetchone(): return False
         if s.db.execute("select 1 from flow_paused where subject=? and automation=?", (subject, automation_id)).fetchone(): return False
         return a.get("default", "on") == "on" or s.db.execute("select 1 from flow_on where subject=? and automation=?", (subject, automation_id)).fetchone() is not None
@@ -93,11 +94,11 @@ class Flow:
         if not s.is_on(subject, a["id"]) or s.db.execute("select 1 from flow_runs where key=?", (key,)).fetchone(): return []
         if a.get("customer_message") and s.is_test(subject): return []
         t = _now(now)
-        if s.runs_on_day(subject, a["id"], t) >= s.daily_limit(subject, a["id"]):
+        if not a.get("always_on") and s.runs_on_day(subject, a["id"], t) >= s.daily_limit(subject, a["id"]):
             s._tell_once(subject, f"limit|{a['id']}|{int(t // DAY)}", "automation_limited", a["id"], {"limit": s.daily_limit(subject, a["id"])})
             return []
         cap = s.cap(subject)
-        if cap is not None and a.get("customer_message") and s.spent(subject, t) >= cap:
+        if cap is not None and not a.get("always_on") and a.get("customer_message") and s.spent(subject, t) >= cap:
             s._tell_once(subject, f"cap|{a['id']}|{_month(t)}", "automation_over_cap", a["id"], {"cap_minor": cap})
             return []
         did = s.handlers[a["id"]](s, subject, payload, t)
@@ -160,7 +161,7 @@ class Flow:
         if automation_id not in REGISTER: raise ValueError(automation_id)
         if "daily_limit" in changes:
             n = changes["daily_limit"]
-            if not isinstance(n, int) or n < 0 or n > SYSTEM["limits"]["max_per_day"]: raise ValueError("a daily limit is a whole number the owner may only lower")
+            if not isinstance(n, int) or n < 0 or n > s._most(automation_id): raise ValueError("a daily limit is a whole number the owner may only lower")
         if "digest" in changes and changes["digest"] and REGISTER[automation_id]["level"] != "inform": raise ValueError("only inform-level notices go into a digest")
         if "chain" in changes and (not changes["chain"] or REGISTER[automation_id]["level"] != "draft"): raise ValueError("an approval chain belongs to a draft")
         new = {**s.settings(subject, automation_id), **changes}
@@ -176,7 +177,8 @@ class Flow:
         s.db.execute("insert into flow_settings values(?,?,?,?,?,?)", (subject, automation_id, v, json.dumps(old["settings"], sort_keys=True), by, _now(now))); s.db.commit()
         return v
     def owner(s, subject, automation_id): return s.settings(subject, automation_id).get("owner", "owner")
-    def daily_limit(s, subject, automation_id): return s.settings(subject, automation_id).get("daily_limit", SYSTEM["limits"]["max_per_day"])
+    def _most(s, automation_id): return REGISTER[automation_id].get("max_per_day", SYSTEM["limits"]["max_per_day"])
+    def daily_limit(s, subject, automation_id): return s.settings(subject, automation_id).get("daily_limit", s._most(automation_id))
 
     # the monthly spending cap for runs that cost money to send
     def set_cap(s, subject, minor):
@@ -190,7 +192,10 @@ class Flow:
     # unusual change: pause and tell
     def _watch_unusual(s, subject, automation_id, t):
         u = SYSTEM["unusual"]; today = s.runs_on_day(subject, automation_id, t)
-        if today < u["floor"]: return
+        if today < u["floor"] or REGISTER[automation_id].get("always_on"): return
+        if REGISTER[automation_id].get("busy"):               # a busy place has no usual day in its first week; the daily limit still holds
+            first = s.db.execute("select min(at) from flow_runs where subject=? and automation=?", (subject, automation_id)).fetchone()[0]
+            if first is None or t - first < u["history_days"] * DAY: return
         past = sum(s.runs_on_day(subject, automation_id, t - k * DAY) for k in range(1, u["history_days"] + 1))
         usual = past / u["history_days"]
         if today > u["factor"] * max(usual, 1):

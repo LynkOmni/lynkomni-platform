@@ -353,5 +353,8 @@
  "kh_need_money": "Handle money",
  "kh_need_children": "Work with children",
  "kh_need_drives": "Drive",
- "kh_need_homes": "Go into people's homes"
+ "kh_need_homes": "Go into people's homes",
+ "kc_made": "Made by {name} on {day}",
+ "kc_board": "Scan to check",
+ "kc_board_sub": "Is your paper, ticket or product real? Scan this with your phone, then type its code."
 }

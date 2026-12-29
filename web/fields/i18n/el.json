@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Προσθέστε πρώτα ένα είδος στο καλάθι.",
   "fd_ask_manager": "Ένας υπεύθυνος ή ο ιδιοκτήτης μπορεί να βοηθήσει.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Πληκτρολογήστε όλο το ποσό που έδωσε ο πελάτης.",
   "fd_error": "Σφάλμα",
   "fd_example": "Παράδειγμα: {sample}",
+  "fd_eye_caps": "Τα κεφαλαία είναι ενεργά.",
+  "fd_eye_hide": "Απόκρυψη",
+  "fd_eye_show": "Εμφάνιση",
   "fd_find": "Εύρεση",
   "fd_find_none": "Τίποτα δεν ταιριάζει. Δοκιμάστε λιγότερα γράμματα.",
   "fd_go_online": "Συνδεθείτε στο internet και δοκιμάστε ξανά.",

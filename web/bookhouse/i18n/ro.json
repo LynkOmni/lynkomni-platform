@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Fără internet. Acest telefon știe doar biletele pe care le-a verificat el însuși.",
   "bh_already": "Acest bilet este deja înregistrat.",
@@ -40,6 +40,15 @@
   "bh_room": "Camera dumneavoastră: {name}",
   "bh_scan": "Scanează un bilet",
   "bh_started": "A început",
+  "bh_tr_alone": "Fără internet. Acest telefon are lista acestei curse.",
+  "bh_tr_at": "Suntem la",
+  "bh_tr_off": "Coboară aici: {n}",
+  "bh_tr_on": "La bord: {n}",
+  "bh_tr_open": "Bilete la o cursă",
+  "bh_tr_other": "Acest bilet este pentru altă cursă.",
+  "bh_tr_seat": "Locul {seat}, până la {stop}",
+  "bh_tr_stop": "Acest bilet nu este pentru această parte a drumului.",
+  "bh_tr_wait": "Mai urcă aici: {n}",
   "bh_wait": "Prea multe coduri greșite. Așteptați {n} secunde.",
   "bh_wait_how": "Apoi verificați codul și încercați din nou."
  }

@@ -11,6 +11,7 @@ import { cardFormFields, cardName, cardWord } from "../../../ts/src/devicekit.js
 import { watchNames } from "../../../ts/src/names.js";
 import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeOnlyHtml, eyeWords } from "../../../ts/src/eye.js";
 import { deviceTrail, wireSystemBack, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped, type WaysLook } from "../../../ts/src/waysview.js";
@@ -59,7 +60,7 @@ function app(): string {
   if (!issuerReady()) return `<div class="soon"><h2>LynkVCard</h2><p>${esc(t("coming_soon"))}</p><button class="secondary" data-act="notify" ${notified ? "disabled" : ""}>${esc(notified ? t("saved") : t("notify_me"))}</button></div>`;
   const c = card(); const cap = c.limits["monthly_cap_usd"];
   const freezeLine = S.freeze === "none" ? "" : S.freeze === "confirmed" ? "" : `<p class="note">${esc(t("freeze_requested"))} ${chip(S.freeze)}</p>`;
-  const details = S.details > 0 ? `<div class="issuer" role="region" aria-label="${esc(t("show_details"))}"><p class="note">${esc(t("details_secure"))}</p><div class="masked" aria-hidden="true">•••• •••• •••• ••••</div><p class="note" id="secs">${S.details}s</p><button class="secondary" data-act="hidedetails">${esc(t("close"))}</button></div>` : "";
+  const details = S.details > 0 ? `<div class="issuer" role="region" aria-label="${esc(t("show_details"))}"><p class="note">${esc(t("details_secure"))}</p><p class="note" id="secs">${S.details}s</p><button class="secondary" data-act="hidedetails">${esc(t("close"))}</button></div>` : "";
   const face = FACES[(TIERS as readonly string[]).indexOf(S.tier)] ?? "edge";
   const gallery = `<h3>${esc(t("vc_twelve"))}</h3><div class="gallery" role="group" aria-label="${esc(t("vc_twelve"))}">${FACES.map((f) => GROUPS.map((g) => { const sm = DATA.samples[`${f}-${g}`]; return sm ? `<button class="thumb${G.sample === `${f}-${g}` ? " on" : ""}" data-act="sample:${f}-${g}" aria-label="${esc(cardName(g, f))}, ${esc(cardWord(g))}"><span aria-hidden="true">${sm.front}</span><span class="tl">${esc(cardName(g, f))}</span></button>` : ""; }).join("")).join("")}</div>`;
   const form = G.sent === "sent" ? `<p class="note">${esc(t("card_sent"))} ${chip("sent")}</p>` : G.sent === "confirmed" ? `<p class="note">${esc(t("card_confirmed"))} ${chip("confirmed")}</p>` : G.sent === "failed" ? `<p class="note">${esc(t("vc_failed"))} ${chip("failed")}</p>`
@@ -70,7 +71,7 @@ function app(): string {
   if (G.sample) return `<h2>${esc(cardName(G.sample.split("-")[1] ?? "prepaid", G.sample.split("-")[0] ?? "edge"))}</h2><p class="note">${esc(t("vc_sample_note"))}</p><div class="row"><button class="secondary" data-act="flip">↻ ${esc(t("flip_card"))}</button><button class="secondary" data-act="sample:">${esc(t("vc_my_card"))}</button></div>${gallery}${getCard}`;
   return `<h2>${esc(cardName(G.group, face))}</h2><p class="note">${esc(cardWord(G.group))}${G.group === "credit" ? ` · ${esc(t("card_lender"))}` : ""}</p><p class="note">${esc(t("placeholder_limits"))} ${typeof cap === "number" ? esc(t("vc_month", { amount: C.money(cap * 100, "USD") })) : ""}</p>
     <div class="row"><button class="primary" data-act="freeze">${icon("ui-lock")}${esc(t(S.frozen ? "unfreeze_card" : "freeze_card"))}</button><button class="secondary" data-act="flip" aria-label="${esc(t("flip_card"))}">↻ ${esc(t("flip_card"))}</button></div>${freezeLine}
-    <button class="secondary" data-act="details" ${S.online ? "" : "disabled"}>${esc(t("show_details"))}</button>${S.online ? "" : `<p class="note">${esc(t("online_only"))}</p>`}${details}
+    <div class="secretrow"><span>${esc(t("vc_my_card"))}</span><span class="lo-eyebox lo-eyeval"><span dir="ltr" aria-hidden="true">•••• •••• •••• ••••</span>${eyeOnlyHtml({ id: "card-details", act: S.details > 0 ? "hidedetails" : "details", on: S.details > 0, words: { show: t("show_details"), hide: eyeWords(t, t("vc_my_card")).hide }, ...(S.online ? {} : { off: t("online_only") }) })}</span></div>${S.online ? "" : `<p class="note">${esc(t("online_only"))}</p>`}${details}
     ${WY.step ? stepUpHtml(wyLook(), WY) : ""}${gallery}${getCard}`;
 }
 const WAIT = new PageWait();

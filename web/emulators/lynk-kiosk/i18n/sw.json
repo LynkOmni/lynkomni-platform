@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Toa maoni yako",
   "k_answer_sub": "Utafiti",
@@ -13,6 +13,7 @@
   "k_camera": "Kamera inafanya kazi",
   "k_choose": "Chagua unachohitaji.",
   "k_home": "Anza upya",
+  "k_pay": "Lipa mtoa huduma",
   "k_place": "Eneo la mfano",
   "k_reader": "Kisoma alama za vidole kimeunganishwa",
   "k_ticket": "Chukua tiketi",

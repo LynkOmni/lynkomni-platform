@@ -16,9 +16,9 @@ MARK = "[\u0300\u0301\u0323]"
 FAMILIAR = {
     "nl": r"\b(je|jij|jou|jouw|jullie|jezelf)\b",
     "de": r"\b(du|dich|dir|dein|deine|deinen|deinem|deiner|deines|euch|euer|eure|kannst|willst|musst|hast|bist)\b",
-    "es": r"\b(tú|tu|tus|tuyo|tuya|tuyos|tuyas|ti|contigo|puedes|pon|tienes|quieres|eres|debes|has)\b",
+    "es": r"\b(tú|tu|tus|tuyo|tuya|tuyos|tuyas|ti|contigo|puedes|pon|tienes|quieres|eres|debes|has|te)\b",
     "it": r"\b(tu|tuo|tua|tuoi|tue|puoi|hai|vuoi|devi|ti|sei stato|ti serve)\b",
-    "ro": r"\b(tu|tău|ta|tăi|tale|tine|ție|poți|vrei|ești|trebuie să faci|știi|vezi|primești|folosești)\b",
+    "ro": r"\b(te|îți|tu|tău|ta|tăi|tale|tine|ție|poți|vrei|ești|trebuie să faci|știi|vezi|primești|folosești)\b",
     "yo": rf"(?<![\w\u0300\u0301\u0323])(rẹ|ìwọ|tìrẹ|wàá)(?!\w)(?!{MARK})",
 }
 

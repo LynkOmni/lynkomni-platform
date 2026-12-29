@@ -181,6 +181,8 @@
  "mk_your_review": "Your review",
  "mk_publish": "Publish my review",
  "mk_v_rule": "Only people who received an item can review it. No shop can pay for a review or remove one.",
+ "mk_v_named": "Show my name with it",
+ "mk_v_unnamed": "Nobody sees who wrote it.",
  "mk_v_done": "Thank you. Your review is published.",
  "mk_v_pics": "Pictures (up to {n})",
  "mk_v_pics_note": "Show the item itself. Leave out people, addresses and papers.",
@@ -344,5 +346,14 @@
  "mkd_pb_delete": "Delete my Storefront",
  "mkd_pb_delete_how": "Every address of your shop stops working for good, and nobody else can take its name. Your sales records stay.",
  "mkd_pb_delete_wait": "Buyers still wait for something: {n}. Finish that first.",
- "mkd_pb_deleted": "Your Storefront is deleted."
+ "mkd_pb_deleted": "Your Storefront is deleted.",
+ "mk_directions": "How to get there",
+ "mk_where": "Where to",
+ "mk_where_add": "Add an address",
+ "mk_where_need": "Add an address, so the shop can deliver.",
+ "mk_where_pin": "This address has no place on the map, so a fee by distance is not known.",
+ "mk_away": "{distance} from the shop",
+ "mk_to_home": "My home",
+ "mk_to_work": "Work",
+ "mk_to_other": "Other"
 }

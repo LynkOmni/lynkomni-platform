@@ -24,8 +24,8 @@ class Leaders(unittest.TestCase):
         self.assertTrue(REG["must_cover"][0].startswith("standalone"))
         self.assertIn("standalone", REG["rule"])
 
-    # More than twenty only where the owner asked for more (25 December 2026).
-    MORE_TASKS = {"lynksupport": 48, "lynkchat": 50, "lynkbooking": 510}
+    # More than twenty only where the owner asked for more (25 December 2026); LynkChat: 50, and 20 for its second step, people to people.
+    MORE_TASKS = {"lynksupport": 48, "lynkcctv": 40, "lynkchat": 70, "lynkbooking": 510}
 
     def test_twenty_tasks_each(self):
         for e in REG["entries"]:

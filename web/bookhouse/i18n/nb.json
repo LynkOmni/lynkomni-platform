@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Ikke noe internett. Denne telefonen kjenner bare billettene den selv har sjekket.",
   "bh_already": "Billetten er allerede sjekket inn.",
@@ -40,6 +40,15 @@
   "bh_room": "Rommet ditt: {name}",
   "bh_scan": "Skann en billett",
   "bh_started": "Det har begynt",
+  "bh_tr_alone": "Ikke noe internett. Denne telefonen har listen for denne turen.",
+  "bh_tr_at": "Vi er ved",
+  "bh_tr_off": "Går av her: {n}",
+  "bh_tr_on": "Om bord: {n}",
+  "bh_tr_open": "Billetter på en tur",
+  "bh_tr_other": "Denne billetten er for en annen tur.",
+  "bh_tr_seat": "Plass {seat}, til {stop}",
+  "bh_tr_stop": "Denne billetten gjelder ikke denne delen av veien.",
+  "bh_tr_wait": "Skal fortsatt på her: {n}",
   "bh_wait": "For mange feil koder. Vent {n} sekunder.",
   "bh_wait_how": "Sjekk så koden og prøv igjen."
  }

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Lokacin da ya fi jama'a",
+  "oc_e_how": "Rubuta cikakkiyar lamba, ko ka bar akwatin fanko.",
+  "oc_e_room": "Wannan ba cikakkiyar lamba ba ce daga 1 zuwa {n}.",
+  "oc_enough": "Mafi yawan adadi a kwana 9 cikin 10",
+  "oc_few": "Ba a samu isassun kwanaki ba tukuna. Wannan shafi yana cika da kansa daga shigar ma'aikata da baƙin da aka yi wa rajista.",
+  "oc_hour": "Sa'a",
+  "oc_l_busy": "Da jama'a",
+  "oc_l_full": "Ya cika",
+  "oc_l_nearly": "Ya kusa cika",
+  "oc_l_over": "Ya wuce iyaka",
+  "oc_l_quiet": "Shiru",
+  "oc_now": "Suna ciki yanzu",
+  "oc_of": "{n} cikin {most}",
+  "oc_open": "Wanda bai yi rajistar fita ba ana ƙidaya shi na sa'o'i {h} kawai.",
+  "oc_over_hours": "Sa'o'in da suka wuce iyaka",
+  "oc_room": "Mafi yawan mutane a lokaci guda",
+  "oc_room_help": "Bar shi fanko idan babu iyaka. Ƙofar ba ta hana kowa; gargaɗi kawai za ka gani a nan.",
+  "oc_sample": "Alƙaluman misali don gwada shafin. Bayananka na kanka za su bayyana a nan da zarar ka fara amfani da sabis ɗin.",
+  "oc_title": "Yadda wurin ya cika",
+  "oc_top": "Mafi yawan adadi zuwa yanzu",
+  "oc_total": "Jimillar adadi kaɗai ake ajiyewa a nan, ba a taɓa ajiye wanda yake ciki ba.",
+  "oc_week": "Mako na yau da kullum",
+  "oc_week_help": "Adadin mutane da aka saba gani lokacin da kowace sa'a ta fi cika, a makonni {n} da suka wuce. Sa'a tana zama fanko sai an samu kwanaki {d} irin wannan."
+ }
+}

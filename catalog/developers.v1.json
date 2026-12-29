@@ -323,7 +323,8 @@
     ["ops.apps", {"name": "Sample repair desk", "tables": [{"id": "jobs", "name": "Jobs", "fields": [{"id": "what", "name": "What is broken", "kind": "text", "required": true}, {"id": "hours", "name": "Hours", "kind": "number", "places": 1}, {"id": "urgent", "name": "Urgent", "kind": "yes_no"}],
      "steps": [{"id": "new", "name": "New", "to": ["check"], "who": ["owner", "manager", "staff"], "needs": ["hours"]}, {"id": "check", "name": "Check", "to": ["done", "new"], "who": ["owner", "manager"], "approve": true}, {"id": "done", "name": "Done", "to": [], "who": []}],
      "see": {"owner": "all", "manager": "all", "accountant": "all", "staff": "all"}, "edit": ["owner", "manager", "staff"]}]}],
-    ["queue.places", {"sections": ["GEN"]}]
+    ["queue.places", {"sections": ["GEN"]}],
+    ["devices.devices", {"kind": "LynkTab", "online": true, "waiting_records": 0}]
    ]
   }
  },
@@ -824,6 +825,18 @@
    "api": "trace",
    "scope": "shipments.read",
    "record": "shipment_id"
+  },
+  {
+   "type": "EmulatorConnected",
+   "api": "devices",
+   "scope": "connections.read",
+   "record": "device_id"
+  },
+  {
+   "type": "EmulatorDisconnected",
+   "api": "devices",
+   "scope": "connections.read",
+   "record": "device_id"
   }
  ]
 }

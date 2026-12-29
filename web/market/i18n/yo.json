@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "d6d8a3941c1460f452aa6c964cbaf0202036a0cd1089947df8fbe74257d3553f",
+ "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -351,6 +351,17 @@
   "mkd_up": "{n}% ju ti tẹ́lẹ̀ lọ",
   "mkd_visits": "Ìbẹ̀wò: {n}",
   "mkd_wants": "Olùrà fẹ́: {what}",
-  "mkd_words_few": "Ọ̀rọ̀ kan máa ń hàn lẹ́yìn ìbẹ̀wò {n} nìkan."
+  "mkd_words_few": "Ọ̀rọ̀ kan máa ń hàn lẹ́yìn ìbẹ̀wò {n} nìkan.",
+  "mk_v_named": "Fi orúkọ mi hàn pẹ̀lú rẹ̀",
+  "mk_v_unnamed": "Kò sí ẹni tó ń rí ẹni tó kọ ọ́.",
+  "mk_away": "{distance} sí ilé ìtajà",
+  "mk_directions": "Bí ẹ ṣe máa débẹ̀",
+  "mk_to_home": "Ilé",
+  "mk_to_other": "Mìíràn",
+  "mk_to_work": "Ibi iṣẹ́",
+  "mk_where": "Níbo",
+  "mk_where_add": "Fi àdírẹ́sì kún un",
+  "mk_where_need": "Ẹ fi àdírẹ́sì kún un, kí ilé ìtajà lè gbé e wá.",
+  "mk_where_pin": "Àdírẹ́sì yìí kò ní ibi lórí máàpù, nítorí náà a kò mọ owó tó bá jíjìnnà mu."
  }
 }

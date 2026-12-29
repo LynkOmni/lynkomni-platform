@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "Alamat di bawah kod",
   "pn_camera_on": "Sedang mencari kod.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Sambungkan peranti ini kepada perniagaan",
   "pn_k_gift": "Buka kad hadiah",
   "pn_k_join_queue": "Sertai barisan",
+  "pn_k_keep_paper": "Simpan resit atau tiket",
   "pn_k_open": "Buka halaman LynkOmni",
   "pn_k_open_ballot": "Buka kertas undi",
   "pn_k_pay": "Bayar",

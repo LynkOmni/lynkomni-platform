@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Søk etter et annet nummer",
+  "kt_box": "Nummeret på kvitteringen eller kølappen",
+  "kt_go": "Vis",
+  "kt_how": "Hold koden foran leseren, eller skriv nummeret under den.",
+  "kt_how_type": "Skriv nummeret under koden.",
+  "kt_none": "Vi finner ikke dette nummeret.",
+  "kt_none_how": "Sjekk det og skriv på nytt, eller spør en ansatt.",
+  "kt_offline": "Dette søket trenger internett.",
+  "kt_offline_how": "Prøv igjen om litt, eller spør en ansatt.",
+  "kt_phone": "Denne koden åpnes på din egen telefon.",
+  "kt_phone_how": "Skann den med kameraet på telefonen.",
+  "kt_private": "Her vises bare trinnene, aldri et navn eller en adresse.",
+  "kt_sub": "Bestilling, levering eller kølapp",
+  "kt_title": "Følg en bestilling"
+ }
+}

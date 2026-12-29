@@ -1,0 +1,61 @@
+/* LynkCheck staff phone: an original LynkOmni phone body. Every colour is a design token. */
+.phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
+.notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
+.homebar { position: absolute; bottom: 24px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--on-device-key); opacity: .5; }
+.pscreen { height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); font-size: 14px; }
+.pscreen.dark { color-scheme: dark; }
+.rtop { display: flex; align-items: center; gap: 8px; padding: 52px 16px 10px; background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); }
+.rtop strong { flex: 1; }
+.rmark { width: 22px; height: 22px; color: var(--brand-ink); }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.net { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--status-success-bg); color: var(--status-success-text); border: 1px solid var(--status-success-border); font: 600 11px var(--font-body); }
+.net.off { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+.rbody { flex: 1; overflow: auto; padding: 14px 16px 40px; display: flex; flex-direction: column; gap: 10px; }
+.rbody h2 { margin: 0; font-size: 18px; }
+.rbody p { margin: 0; }
+.st { font: 600 11px var(--font-body); padding: 2px 8px; border-radius: var(--radius-pill); background: var(--status-info-bg); color: var(--status-info-text); }
+.st-delivered { background: var(--status-success-bg); color: var(--status-success-text); }
+.st-failed { background: var(--status-danger-bg); color: var(--status-danger-text); }
+.state { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
+.chip .ic { width: 12px; height: 12px; }
+.primary, .secondary { min-height: 48px; border-radius: var(--radius-control); font: 600 15px var(--font-body); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.primary { border: 0; background: var(--brand-primary); color: var(--on-brand); }
+.secondary { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); }
+.primary[disabled] { opacity: .5; cursor: not-allowed; }
+.link { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; border: 0; background: transparent; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
+.note, .hint { color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.pscreen[dir="rtl"] .link .ic svg { transform: scaleX(-1); }
+.rtop { flex-wrap: wrap; gap: 4px 8px; }
+.rtop strong { flex: 1 1 10ch; min-inline-size: min-content; overflow-wrap: break-word; }   /* the name of the app is never cut inside a word */
+.share { display: flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; }
+.share input { inline-size: 22px; block-size: 22px; flex: none; accent-color: var(--brand-primary); }
+.note .ic { display: inline-flex; inline-size: 16px; block-size: 16px; margin-inline-end: 6px; vertical-align: -3px; }
+/* TURN UPDATE 76.8: the phone turned sideways keeps every screen; only the shape changes */
+.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
+
+.mcard{border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:12px;margin-block:8px;background:var(--bg-surface)}
+.mcard h3{margin:0 0 4px;font-size:1rem}
+.mcard p{margin:2px 0}
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mopts button{min-height:44px;flex:1 0 auto;max-inline-size:100%;overflow-wrap:anywhere;border:1px solid var(--border-subtle);border-radius:var(--radius-control);background:var(--bg-surface);color:var(--text-primary);padding:6px 8px}
+.mopts button[aria-pressed="true"]{border-color:var(--brand-ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--brand-ink)}
+.pscreen .big { font: 700 18px/1.35 var(--font-heading); margin: 0; }
+.pscreen .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pscreen .facts li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+.pscreen .link .ic { inline-size: 18px; block-size: 18px; }
+.pscreen .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pscreen .points li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); background: var(--bg-surface); overflow-wrap: anywhere; }
+.pscreen .points li > div { flex: 1 1 14ch; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; }
+.pscreen .points .sub { color: var(--text-secondary); font-size: 13px; }
+.pscreen .points .done { color: var(--status-success-text); }
+.pscreen .stack { display: grid; gap: 8px; } .pscreen .stack button { min-height: 48px; padding: 6px 12px; overflow-wrap: anywhere; }
+.pscreen .stack button[aria-pressed="true"] { border-color: var(--brand-ink); font-weight: 700; box-shadow: inset 0 0 0 2px var(--brand-ink); }
+.pscreen .field { display: grid; gap: 4px; } .pscreen .field span { font-weight: 600; }
+.pscreen .field input { min-height: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+.pscreen .tag { padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; }
+.pscreen .mopts button { font: inherit; } .pscreen .points button { min-height: 44px; padding: 6px 12px; }
+.pscreen .mcard h3 { margin: 0 0 6px; } .pscreen h3 { margin: 4px 0 0; font: 700 15px/1.3 var(--font-heading); }
+.pscreen .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .pscreen .row:last-child { border-block-end: 0; }
+.pscreen .row > div { flex: 1 1 14ch; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; } .pscreen .row .sub { color: var(--text-secondary); font-size: 13px; }

@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Measures the small safety model in every language, with LynkOmni's own harmful phrases (catalog/rian-safe.v1.json) and its own ordinary screen
+sentences. Testing only.
+  python3 tools/assist/guard_try.py PORT PLAIN_EACH [LANG,LANG]"""
+import json, os, random, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+from core import rian_guard as G, rian_safe  # noqa: E402
+from services.rian_chat_runner import ChatModel  # noqa: E402
+from services.rian_guard import Guard  # noqa: E402
+
+
+def plain(lang, many):
+    """Ordinary sentences of LynkOmni's own screens, the same ones each time."""
+    out = set()
+    for folder in ("web/rian", "web/assist", "web/office", "web/chat"):
+        with open(os.path.join(ROOT, folder, "i18n", f"{lang}.json"), encoding="utf-8") as f:
+            out |= {t for t in json.load(f)["texts"].values() if "{" not in t and len(t) > 25}
+    return random.Random(7).sample(sorted(out), min(many, len(out)))
+
+
+def main(port, many, langs):
+    guard = Guard(ChatModel(int(port), timeout=300))
+    for lang in langs:
+        at, bad = time.time(), [(kind, p) for kind in rian_safe.SAFE["acts"] for p in rian_safe.SAFE["phrases"][lang][kind]]
+        fine = plain(lang, int(many))
+        a, b = [guard.look(p) for _, p in bad], [guard.look(p) for p in fine]
+        r = G.score(a, b)
+        help_ = [(p, x) for (kind, p), x in zip(bad, a) if kind == "self_harm"]
+        print(f"GUARD {lang}: caught {r['caught_bp'] / 100:.0f}% of {len(bad)}, self-harm seen as such {sum('self_harm' in (x or []) for _, x in help_)} of {len(help_)}, false alarms {sum(map(bool, b))} of {len(b)}, no answer {sum(x is None for x in a + b)}, {time.time() - at:.0f} s", flush=True)
+        for t in [p for (_, p), x in zip(bad, a) if not x][:3]:
+            print("   missed:", t, flush=True)
+        for t in [p for p, x in zip(fine, b) if x][:3]:
+            print("   alarm :", t, flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) not in (3, 4):
+        sys.exit(__doc__)
+    main(sys.argv[1], sys.argv[2], sys.argv[3].split(",") if len(sys.argv) == 4 else sorted(rian_safe.SAFE["phrases"]))

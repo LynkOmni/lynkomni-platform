@@ -10,7 +10,7 @@ type DvT = (k: string, v?: Record<string, string | number>) => string;
 export interface DvLook { t: DvT; icon: (id: string) => string; when: (at: number) => string; role: string; primary: string; secondary: string; n: (x: number) => string }
 export interface DvState { finding: boolean; adding: string; open: string; mode: "" | "move" | "replace" | "remove"; tested: string }
 export const dvState = (): DvState => ({ finding: false, adding: "", open: "", mode: "", tested: "" });
-const dvEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c] as string));
+export const dvEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c] as string));
 /** The word for a kind that fills no role of its own is its first role's word: people see "Receipt printer", never an id. */
 const dvName = (t: DvT, role: string): string => t(`emk_hw_${role}`);
 const DV_BY: Record<string, string> = { usb: "USB", bluetooth: "Bluetooth", network: "dv_network" };

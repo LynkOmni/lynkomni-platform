@@ -150,6 +150,9 @@
   },
   {
    "name": "LynkJobs"
+  },
+  {
+   "name": "Devices"
   }
  ],
  "paths": {
@@ -6189,6 +6192,96 @@
     }
    }
   },
+  "/v1/chat/notices": {
+   "post": {
+    "operationId": "chat_notices_make",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:notices.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "person": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "approval_waiting",
+           "device_health",
+           "task_assigned"
+          ]
+         },
+         "about": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "person",
+         "kind",
+         "about"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/v1/support/tickets": {
    "get": {
     "operationId": "support_tickets_list",
@@ -6249,7 +6342,134 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "kind": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "team": {
+              "type": "string"
+             },
+             "channel": {
+              "type": "string"
+             },
+             "lang": {
+              "type": "string"
+             },
+             "customer": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "urgent": {
+              "type": "boolean"
+             },
+             "with_person": {
+              "type": "boolean"
+             },
+             "asked_at": {
+              "type": "integer"
+             },
+             "promised_at": {
+              "type": "integer"
+             },
+             "answered_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "solved_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "in_time": {
+              "type": [
+               "boolean",
+               "null"
+              ]
+             },
+             "passed": {
+              "type": "integer"
+             },
+             "stars": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "messages": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "by": {
+                 "type": "string"
+                },
+                "text": {
+                 "type": "string"
+                },
+                "at": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "by",
+                "text",
+                "at"
+               ]
+              }
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "kind",
+             "team",
+             "channel",
+             "lang",
+             "customer",
+             "urgent",
+             "with_person",
+             "asked_at",
+             "promised_at",
+             "answered_at",
+             "solved_at",
+             "in_time",
+             "passed",
+             "stars",
+             "messages"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -6305,17 +6525,28 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "customer": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "ref": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "customer",
+         "text"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -6397,7 +6628,116 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "kind": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "team": {
+           "type": "string"
+          },
+          "channel": {
+           "type": "string"
+          },
+          "lang": {
+           "type": "string"
+          },
+          "customer": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "urgent": {
+           "type": "boolean"
+          },
+          "with_person": {
+           "type": "boolean"
+          },
+          "asked_at": {
+           "type": "integer"
+          },
+          "promised_at": {
+           "type": "integer"
+          },
+          "answered_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "solved_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "in_time": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "passed": {
+           "type": "integer"
+          },
+          "stars": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "messages": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "by": {
+              "type": "string"
+             },
+             "text": {
+              "type": "string"
+             },
+             "at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "by",
+             "text",
+             "at"
+            ]
+           }
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "kind",
+          "team",
+          "channel",
+          "lang",
+          "customer",
+          "urgent",
+          "with_person",
+          "asked_at",
+          "promised_at",
+          "answered_at",
+          "solved_at",
+          "in_time",
+          "passed",
+          "stars",
+          "messages"
+         ]
         }
        }
       }
@@ -6452,17 +6792,19 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "note": {
+          "type": "string"
+         },
+         "ref": {
+          "type": "string"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
        }
       }
      }
@@ -6544,7 +6886,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "title": {
+              "type": "object"
+             },
+             "text": {
+              "type": "object"
+             },
+             "live": {
+              "type": "boolean"
+             },
+             "helped": {
+              "type": "integer"
+             },
+             "did_not_help": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "title",
+             "text",
+             "live",
+             "helped",
+             "did_not_help"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -6600,17 +6988,22 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "title": {
+          "type": "object"
+         },
+         "text": {
+          "type": "object"
+         },
+         "live": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "title",
+         "text"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -6692,7 +7085,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "title": {
+           "type": "object"
+          },
+          "text": {
+           "type": "object"
+          },
+          "live": {
+           "type": "boolean"
+          },
+          "helped": {
+           "type": "integer"
+          },
+          "did_not_help": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "title",
+          "text",
+          "live",
+          "helped",
+          "did_not_help"
+         ]
         }
        }
       }
@@ -6747,17 +7168,19 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "title": {
+          "type": "object"
+         },
+         "text": {
+          "type": "object"
+         },
+         "live": {
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
        }
       }
      }
@@ -9307,6 +9730,236 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/bookings/layouts": {
+   "get": {
+    "operationId": "bookings_layouts_list",
+    "tags": [
+     "LynkBooking"
+    ],
+    "security": [
+     {
+      "key": [
+       "bookings:layouts.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "service": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "set_by": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "version": {
+              "type": "integer"
+             },
+             "places": {
+              "type": "integer"
+             },
+             "layout": {
+              "type": "object"
+             }
+            },
+            "required": [
+             "id",
+             "service",
+             "name",
+             "set_by",
+             "version",
+             "places",
+             "layout"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/bookings/layouts/{record}": {
+   "get": {
+    "operationId": "bookings_layouts_get",
+    "tags": [
+     "LynkBooking"
+    ],
+    "security": [
+     {
+      "key": [
+       "bookings:layouts.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "service": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "set_by": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "version": {
+           "type": "integer"
+          },
+          "places": {
+           "type": "integer"
+          },
+          "layout": {
+           "type": "object"
+          }
+         },
+         "required": [
+          "id",
+          "service",
+          "name",
+          "set_by",
+          "version",
+          "places",
+          "layout"
+         ]
         }
        }
       }
@@ -29436,6 +30089,634 @@
          ],
          "description": "Money is a whole number in the smallest unit of its currency."
         }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/devices": {
+   "get": {
+    "operationId": "devices_devices_list",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:devices.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "online": {
+              "type": "boolean"
+             },
+             "waiting_records": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "online",
+             "waiting_records"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/devices/{record}": {
+   "get": {
+    "operationId": "devices_devices_get",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:devices.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "online": {
+           "type": "boolean"
+          },
+          "waiting_records": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "online",
+          "waiting_records"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/connections": {
+   "get": {
+    "operationId": "devices_connections_list",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "device": {
+              "type": "string"
+             },
+             "screen": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "device",
+             "screen",
+             "state"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "devices_connections_make",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "device": {
+          "type": "string"
+         },
+         "screen": {
+          "type": "string",
+          "enum": [
+           "pos.terminal",
+           "pos.counter_tablet",
+           "pos.merchant_phone",
+           "pos.kitchen_screen",
+           "pos.rider_phone",
+           "pos.customer_display",
+           "bet.counter",
+           "pos.order_board",
+           "stock.scanner",
+           "stock.receiving_station",
+           "rewards.till",
+           "rewards.stand",
+           "pay.till",
+           "pay.qr_stand",
+           "essential.agent_counter",
+           "attend.door",
+           "attend.reception",
+           "attend.visitor_kiosk",
+           "queue.kiosk",
+           "queue.reception",
+           "queue.counter",
+           "queue.counter_screen",
+           "queue.board",
+           "survey.rating_stand",
+           "survey.kiosk",
+           "survey.interviewer",
+           "booking.front_desk",
+           "booking.check_in_kiosk",
+           "booking.ticket_checker",
+           "booking.arrivals_board",
+           "motion.driver_phone",
+           "guard.patrol_phone",
+           "guard.gate_post",
+           "guard.monitoring_wall",
+           "hr.people",
+           "project.site_phone",
+           "files.documents",
+           "files.signing_tablet",
+           "motion.map",
+           "motion.tracker_phone",
+           "motion.dispatch_desk",
+           "motion.bridge",
+           "motion.crew_phone",
+           "motion.shore_office",
+           "motion.cockpit",
+           "motion.flight_ops",
+           "motion.drone_pilot",
+           "motion.hangar",
+           "sentry.control_room",
+           "trace.rider",
+           "gate.lane_booth",
+           "gate.guard",
+           "gate.kiosk",
+           "gate.sign",
+           "gate.operator_desk",
+           "school.staff_phone",
+           "property.care_phone",
+           "check.desk",
+           "check.scanner",
+           "check.inspector",
+           "check.kiosk",
+           "check.board",
+           "gate.control_room",
+           "cctv.control_room",
+           "cctv.monitoring_desk",
+           "cctv.recorder",
+           "cctv.wall",
+           "cctv.viewer",
+           "cctv.guard",
+           "cctv.camera"
+          ]
+         }
+        },
+        "required": [
+         "device",
+         "screen"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/connections/{record}": {
+   "get": {
+    "operationId": "devices_connections_get",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "device": {
+           "type": "string"
+          },
+          "screen": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "device",
+          "screen",
+          "state"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "devices_connections_change",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "disconnected"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }

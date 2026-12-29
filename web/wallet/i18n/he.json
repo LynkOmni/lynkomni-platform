@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "הוספה",
   "wl_again": "קנייה נוספת",
@@ -70,6 +70,7 @@
   "wl_s_milk": "חלב",
   "wl_s_words": "תיהנו מקפה!",
   "wl_sample_gift": "מתנה לדוגמה",
+  "wl_say_from": "לומר שזה ממני",
   "wl_scan": "סריקת פריט",
   "wl_self": "סריקה ותשלום עצמאיים",
   "wl_self_why": "סורקים פריטים תוך כדי הקנייה, משלמים בטלפון ומדלגים על הקופה.",

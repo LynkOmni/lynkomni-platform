@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Leai se initaneti. E na o pepa na siakiina e lenei telefoni e iloa e ia.",
   "bh_already": "Ua uma ona saini lenei pepa.",
@@ -40,6 +40,15 @@
   "bh_room": "O lou potu: {name}",
   "bh_scan": "Siaki i le mea pueata le pepa",
   "bh_started": "Ua amata",
+  "bh_tr_alone": "Leai se initaneti. O loʻo i lenei telefoni le lisi o lenei malaga.",
+  "bh_tr_at": "O loʻo tatou i",
+  "bh_tr_off": "O loʻo alu ifo iinei: {n}",
+  "bh_tr_on": "I totonu: {n}",
+  "bh_tr_open": "Tiketi o se malaga",
+  "bh_tr_other": "O lenei tiketi mo se isi malaga.",
+  "bh_tr_seat": "Nofoa {seat}, e oʻo i {stop}",
+  "bh_tr_stop": "E lē mo lenei vaega o le ala lenei tiketi.",
+  "bh_tr_wait": "O loʻo totoe e o i ai iinei: {n}",
   "bh_wait": "Ua tele naua koti sese. Faʻatali sekone e {n}.",
   "bh_wait_how": "Ona siaki lea o le koti ma toe taumafai."
  }

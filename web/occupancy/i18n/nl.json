@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Drukste moment",
+  "oc_e_how": "Typ een heel getal of laat het vak leeg.",
+  "oc_e_room": "Dit is geen heel getal van 1 tot {n}.",
+  "oc_enough": "Hoogste aantal op 9 van de 10 dagen",
+  "oc_few": "Er zijn nog niet genoeg dagen. Deze pagina vult zichzelf met check-ins en aangemelde bezoekers.",
+  "oc_hour": "Uur",
+  "oc_l_busy": "Druk",
+  "oc_l_full": "Vol",
+  "oc_l_nearly": "Bijna vol",
+  "oc_l_over": "Boven de limiet",
+  "oc_l_quiet": "Rustig",
+  "oc_now": "Nu binnen",
+  "oc_of": "{n} van {most}",
+  "oc_open": "Wie niet uitcheckt, telt hooguit {h} uur mee.",
+  "oc_over_hours": "Uren boven de limiet",
+  "oc_room": "Hoogste aantal mensen tegelijk",
+  "oc_room_help": "Laat dit leeg als er geen limiet is. De deur houdt nooit iemand tegen; u ziet hier alleen een waarschuwing.",
+  "oc_sample": "Voorbeeldcijfers om de pagina te proberen. Uw eigen gegevens verschijnen hier zodra u de dienst gebruikt.",
+  "oc_title": "Hoe vol de plek is",
+  "oc_top": "Hoogste aantal tot nu toe",
+  "oc_total": "Hier bewaren we alleen totalen, nooit wie er binnen was.",
+  "oc_week": "Een gewone week",
+  "oc_week_help": "Het gewone aantal mensen op het drukste moment van elk uur, in de laatste {n} weken. Een uur blijft leeg tot er {d} zulke dagen zijn."
+ }
+}

@@ -81,6 +81,7 @@ class MessageDesk:
         s.engine = engine or TR.SandboxTranslator()
         s.on_yes = {}                       # message kind -> callback(person, business, record) for a YES reply
         s.land = None                       # callback(where, record, business, text) for an email reply; default keeps a thread
+        s.places = {}                       # a record's prefix -> (where it lands, callback(record, business, text, event)): a service that keeps its own threads
         s.on_shift = None                   # callback(business) -> people checked in now (LynkAttend)
         s.broadcasts, s.wordings, s.tokens, s.threads = {}, {}, {}, {}
         s.senders, s.held, s.drafts, s.daily, s.stops, s.warned = {}, {}, {}, {}, {}, {}
@@ -175,7 +176,12 @@ class MessageDesk:
             return {"state": "refused", "reason": "unknown_or_old_address"}
         prefix = (t["record"] or "").split("-")[0]
         where = SYS["reply_email"]["lands_in"].get(prefix, SYS["reply_email"]["else"])
-        if s.land:
+        own = s.places.get(prefix)
+        if own:
+            where = own[0]
+            if not own[1](t["record"], t["merchant"], text or "", event_id):
+                return {"state": "refused", "reason": "unknown_or_old_address"}
+        elif s.land:
             s.land(where, t["record"], t["merchant"], text)
         else:
             s.threads.setdefault((t["merchant"], t["record"]), []).append({"from": "email", "at": now, "text": text})

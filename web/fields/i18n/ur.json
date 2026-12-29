@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "پہلے ٹوکری میں کوئی چیز شامل کریں۔",
   "fd_ask_manager": "مینیجر یا مالک مدد کر سکتے ہیں۔",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "گاہک کی دی ہوئی پوری رقم لکھیں۔",
   "fd_error": "خرابی",
   "fd_example": "مثال: {sample}",
+  "fd_eye_caps": "بڑے حروف کا بٹن آن ہے۔",
+  "fd_eye_hide": "چھپائیں",
+  "fd_eye_show": "دکھائیں",
   "fd_find": "تلاش کریں",
   "fd_find_none": "کچھ نہیں ملا۔ کم حروف آزمائیں۔",
   "fd_go_online": "انٹرنیٹ سے جڑیں، پھر دوبارہ کوشش کریں۔",

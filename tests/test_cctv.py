@@ -36,6 +36,15 @@ class Cctv(unittest.TestCase):
         with self.assertRaises(ValueError):
             C.bytes_a_day(1.5, 1440, 10_000)
 
+    def test_many_cameras_never_choke_the_line(self):
+        t = lambda rank: {"full": 4000, "small": 400, "rank": rank}
+        # 10 000 a second leaves 8 000. Four small ones take 1 600, and the chosen one in full 3 600 more: 5 200 of 8 000
+        self.assertEqual(C.live_plan(10_000, [t(2), t(1), t(2), t(2)]), [("small", None), ("full", None), ("small", None), ("small", None)])
+        # 1 000 leaves 800: the alarm small (400), and 400 a second for three stills of 400 each: one every 3 seconds
+        self.assertEqual(C.live_plan(1000, [t(2), t(2), t(0), t(2)]), [("still", 3), ("still", 3), ("small", None), ("still", 3)])
+        # 20 leaves 16, and a still a minute needs 7: two of three, the alarm first, and the last one says it is off
+        self.assertEqual(C.live_plan(20, [t(2), t(2), t(0)]), [("still", 60), ("off", None), ("still", 60)])
+
     def test_a_changed_or_missing_piece_is_found(self):
         pieces, before = [], ""
         for i in range(4):

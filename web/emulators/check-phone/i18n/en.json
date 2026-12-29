@@ -1,0 +1,12 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "ede5c210429ca567acb8822591eed0eadf25d162a8fa02b02fc0a0278c12170d",
+ "texts": {
+  "role_staff": "Staff",
+  "title": "LynkCheck"
+ }
+}

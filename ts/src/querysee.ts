@@ -1,0 +1,38 @@
+/** The whole picture (LynkQuery): the ways people take through a website, its parts, labels over time, all websites at a glance, and the
+ *  list of pages a search engine may read. Only totals: a way is one step from page to page, never one person's walk, and fewer than the
+ *  register's smallest group is not shown. */
+import { QUERY_REG } from "./query.generated.js";
+import { qyNorm } from "./querywords.js";
+import type { QyHist } from "./queryhist.js";
+import type { QyPage } from "./querycheck.js";
+
+export interface QyWay { from: string; to: string; n: number }
+/** The steps taken most. */
+export const qyWays = (l: readonly QyWay[], most = 10): QyWay[] => l.filter((x) => x.n >= QUERY_REG.privacy.min_group && x.from !== x.to).sort((a, b) => b.n - a.n || (a.from + a.to < b.from + b.to ? -1 : 1)).slice(0, most);
+
+export interface QyPart { part: string; pages: number; visits: number; faults: number }
+const qsPart = (path: string): string => `/${path.split("/")[1] ?? ""}`;
+/** The website by the first word of its addresses: pages read, visits, and what is to be fixed there. */
+export function qyWebParts(pages: readonly string[], visits: Readonly<Record<string, number>>, faults: readonly string[]): QyPart[] {
+  const m = new Map<string, QyPart>(), at = (path: string): QyPart => { const k = qsPart(path); return m.get(k) ?? m.set(k, { part: k, pages: 0, visits: 0, faults: 0 }).get(k)!; };
+  for (const p of pages) at(p).pages++; for (const [p, n] of Object.entries(visits)) at(p).visits += n; for (const p of faults) at(p).faults++;
+  return [...m.values()].sort((a, b) => b.visits - a.visits || b.pages - a.pages || (a.part < b.part ? -1 : 1));
+}
+
+export interface QyLabelTrail { label: string; words: number; first: { day: string; value: number }; last: { day: string; value: number } }
+/** One label's middle place on the first and the last day that all of its measured words share, so words joining or leaving never look like
+ *  a rise or a fall. One tool's figures only; null when no two days hold them all. Places are in tenths. */
+export function qyLabelTrail(label: string, words: readonly string[], h: QyHist | undefined): QyLabelTrail | null {
+  const want = new Set(words.map(qyNorm)), by = new Map<string, Map<string, number>>(); for (const r of h?.kind === "place" ? h.rows : []) if (!r.country && want.has(r.word)) (by.get(r.word) ?? by.set(r.word, new Map()).get(r.word)!).set(r.day, r.value);
+  const l = [...by.values()], days = l.length ? [...l[0]!.keys()].filter((d) => l.every((m) => m.has(d))).sort() : []; if (days.length < 2) return null;
+  const mean = (d: string): { day: string; value: number } => { const s = l.reduce((n, m) => n + m.get(d)!, 0); return { day: d, value: Math.floor((2 * s + l.length) / (2 * l.length)) }; }; return { label, words: l.length, first: mean(days[0]!), last: mean(days[days.length - 1]!) };
+}
+
+/** One row of all websites, from the cloud (services/query_see.py overview). Null: no data, never 0. */
+export interface QySiteRow { site: string; health: number | null; visits: number | null; before: number | null; up: number; down: number }
+
+/** The page list search engines read (sitemap): open pages with their own main address, each once. */
+export function qySiteList(pages: readonly Pick<QyPage, "address" | "status" | "hops" | "hidden" | "main">[]): { xml: string; n: number } {
+  const ok = [...new Set(pages.filter((p) => p.status === 200 && !p.hops && !p.hidden && (!p.main || p.main === p.address)).map((p) => p.address))].sort().slice(0, QUERY_REG.see.list_most), x = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  return { xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${["http", "www.sitemaps.org/schemas/sitemap/0.9"].join("://")}">\n${ok.map((a) => `<url><loc>${x(a)}</loc></url>\n`).join("")}</urlset>\n`, n: ok.length };
+}

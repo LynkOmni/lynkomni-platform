@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Lépés módosítása",
+  "sc_code": "Az ügyfél kódja",
+  "sc_count": "{n} megjelölve",
+  "sc_how": "Válassza ki egyszer a lépést, majd olvassa be egymás után.",
+  "sc_same": "{item} már meg van jelölve: {step}.",
+  "sc_stop": "Túl sok hibás kód. Kérdezzen meg egy vezetőt.",
+  "sc_unknown": "Ez a kód nem olyasmié, amit itt megjelölhet.",
+  "sc_wrong": "Ez a kód nem jó. Próbálja újra."
+ }
+}

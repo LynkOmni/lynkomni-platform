@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "إضافة",
   "wl_again": "تسوّق مرة أخرى",
@@ -70,6 +70,7 @@
   "wl_s_milk": "حليب",
   "wl_s_words": "استمتع بقهوتك!",
   "wl_sample_gift": "هدية تجريبية",
+  "wl_say_from": "ذكر أنها مني",
   "wl_scan": "مسح منتج",
   "wl_self": "امسح وادفع بنفسك",
   "wl_self_why": "امسح المنتجات أثناء التسوّق وادفع من هاتفك وتجاوز الصندوق.",

@@ -141,6 +141,23 @@ export interface OfHeard { ref: string; conv: string; text: string; at: number }
 export class OfflineDesk {
   waiting: OfAnswer[] = []; heard: OfHeard[] = []; held: (OfAnswer & { why: string })[] = []; private sent = new Set<string>();
   write(a: OfAnswer): void { if (!this.sent.has(a.ref) && !this.waiting.some((x) => x.ref === a.ref)) this.waiting.push(a); }
+  /** What this device keeps through a restart, one record for each answer (sealed by ts/src/storage.ts before it is written). */
+  records(): { ref: string; text: string }[] { return [...this.waiting, ...this.held].map((a) => ({ ref: a.ref, text: JSON.stringify(a) })); }
+  /** After a restart: each kept answer waits (or is held) again, as it was written. A record that is not whole is left out. */
+  restore(records: readonly string[]): number {
+    let n = 0; for (const r of records) {
+      let a: Partial<OfAnswer & { why: string }> | null = null; try { a = JSON.parse(r) as Partial<OfAnswer & { why: string }>; } catch { continue; }
+      if (!a || [a.ref, a.conv, a.person, a.text].some((x) => typeof x !== "string" || !x) || !Number.isInteger(a.at) || [...this.waiting, ...this.held].some((x) => x.ref === a.ref) || this.sent.has(a.ref!)) continue;
+      const x: OfAnswer = { ref: a.ref!, conv: a.conv!, person: a.person!, text: a.text!, at: a.at!, seen: typeof a.seen === "string" ? a.seen : undefined };
+      if (typeof a.why === "string") { this.held.push({ ...x, why: a.why }); this.sent.add(x.ref); } else this.waiting.push(x); n++;
+    }
+    this.waiting.sort((x, y) => x.at - y.at || (x.ref < y.ref ? -1 : 1)); return n;
+  }
+  /** The writer read the colleague's answer and sends theirs anyway, or throws it away. */
+  release(I: LiveInbox, ref: string, send: boolean, at: number): { ok: boolean; why?: string } {
+    const a = this.held.find((x) => x.ref === ref); if (!a) return { ok: false, why: "missing" };
+    const r = send ? I.write(a.conv, a.person, "public", a.text, at, true, undefined, a.ref) : { ok: true }; if (r.ok) this.held = this.held.filter((x) => x !== a); return r;
+  }
   /** A customer's message that reached this device without internet; several devices may hear the same one. */
   hear(m: OfHeard): void { if (!this.heard.some((x) => x.ref === m.ref)) this.heard.push(m); }
   /** All the devices of a shop come back at once, or one after another, or twice: messages and answers go in once each, in the order they were written. */
@@ -151,8 +168,8 @@ export class OfflineDesk {
       if (x.m) { if (I.fromCustomer(x.m.conv, x.m.text, x.m.at, undefined, x.m.ref).ok) fresh.add(x.m.ref); continue; }
       const a = x.a, d = x.d; if (d.sent.has(a.ref)) continue; d.sent.add(a.ref);
       const list = I.of(a.conv), i = a.seen === undefined ? -1 : list.findIndex((m) => m.ref === a.seen || m.id === a.seen), read = list.filter((m, j) => m.fromCustomer && j <= i);
-      const why = !I.conv(a.conv) ? "conversation" : read.length > 0 && read.every((m) => m.answeredBy) ? "answered_meanwhile" : "", r = why ? { ok: false, why } : I.write(a.conv, a.person, "public", a.text, at, true, i < 0 ? undefined : list[i]!.id);
-      if (r.ok) sent++; else { d.held.push({ ...a, why: r.why ?? "" }); held++; }
+      const why = I.hasAnswer(a.ref) ? "" : !I.conv(a.conv) ? "conversation" : read.length > 0 && read.every((m) => m.answeredBy) ? "answered_meanwhile" : "", r = why ? { ok: false, why } : I.write(a.conv, a.person, "public", a.text, at, true, i < 0 ? undefined : list[i]!.id, a.ref);
+      if (r.ok) sent += "again" in r && r.again ? 0 : 1; else { d.held.push({ ...a, why: r.why ?? "" }); held++; }
     }
     for (const d of desks) { d.waiting = []; d.heard = []; } return { messages: fresh.size, sent, held };
   }

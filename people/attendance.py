@@ -294,7 +294,7 @@ class Attendance:
         elif t == "AttendanceCorrected":
             s._log(merchant, p["by"], f"corrected_{p['reason']}", now=n)
         elif t == "VisitorSignedIn":
-            st = "waiting_for_manager" if p["id_document"] == "none" and not p.get("allowed_by") else "inside"
+            st = "waiting_for_manager" if (p["id_document"] == "none" or s.p.visits.held(p["visitor_id"])) and not p.get("allowed_by") else "inside"
             s.db.execute("insert or ignore into at_visitors values(?,?,?,?,?,null,null,?,?,?,?,null)", (p["visitor_id"], merchant, dev[0], p["host_id"], p["id_document"], p.get("allowed_by"), int(bool(p.get("with_guardian"))), st, at))
             if st == "inside": s._tell("attend_visitor_arrived", p["host_id"], eid, n, record=p["visitor_id"], business=merchant)
             else:
@@ -426,7 +426,7 @@ class Attendance:
         if decision == "allow": s._tell("attend_visitor_arrived", r[0], eid, now, record=visitor_id, business=merchant)
     def purge_visitors(s, now=None, incidents=()):
         n = _now(now); gone = 0
-        for (v,) in s.db.execute("select visitor_id from at_visitors where in_at<? and id_ref is not null", (n - VISITOR_ID_KEPT_DAYS * DAY,)).fetchall():
+        for (v,) in s.db.execute("select visitor_id from at_visitors where in_at<? and (id_ref is not null or name_ref is not null)", (n - VISITOR_ID_KEPT_DAYS * DAY,)).fetchall():
             if v in incidents: continue
             s.vault.delete_subject(v); s.db.execute("update at_visitors set id_ref=null, name_ref=null where visitor_id=?", (v,)); gone += 1
         s.db.commit(); return gone
@@ -479,6 +479,7 @@ class Attendance:
         """Removes every personal detail (name, contacts, ID number, IDCN, PIN, face or finger pattern on the devices). The PIN's
         hash stays in the group so it is never given again. Hours the law requires stay, locked, with nothing personal on them."""
         m = s._m(member); n = _now(now)
+        for (x,) in s.db.execute("select distinct place from at_records where member=?", (member,)).fetchall(): s.p.occupancy.before_deletion(x, n)   # totals without names stay
         pl = s._place(m["place"]); years = s._hours_years(pl["country"])
         for (in_at, minutes) in s.db.execute("select in_at, minutes from at_records where member=? and minutes is not null", (member,)).fetchall():
             if years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, m["place"], s._local(pl["tz"], in_at)[0], minutes, n + years * 365 * DAY))

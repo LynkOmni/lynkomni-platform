@@ -1,6 +1,6 @@
 """Every sound and vibration can be switched off, the choice is remembered and followed everywhere, and only security and
 safety alerts always sound (owner rule 2026-11-20; catalog/sounds.v1.json)."""
-import json, os, re, unittest
+import json, os, re, subprocess, sys, unittest
 from core import build_sections
 from services import notify_settings as ns
 from services.messages import KINDS
@@ -80,6 +80,24 @@ class PersonSetting(unittest.TestCase):
         self.assertTrue(self.s.device_tones("p1", allowed, customer_facing=True)["tones"])
         self.s.set_sounds("p1", tones=True)
         self.assertFalse(self.s.device_tones("p1", allowed, quiet_hours=True)["tones"])
+
+
+class Choosing(unittest.TestCase):
+    """NOTICE part 4: the device's own sound first, any sound of the person's choice, danger never silent."""
+    def test_generated_parts_are_up_to_date(self):
+        r = subprocess.run([sys.executable, "tools/sounds_vectors.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_no_choice_silences_danger_or_security_for_any_message(self):
+        from core import notice as N, sounds as S
+        silent = {"source": "silent"}
+        for k in N.KINDS:
+            g = N.present(k)["sound"]
+            got = S.for_message({"all": silent, "group": {g: silent}, "kind": {k: silent}}, k, quiet=True)
+            if g in ("danger", "security"):
+                self.assertEqual(got["source"], "device", k)
+            else:
+                self.assertIsNone(got, k)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Aggiungi",
   "wl_again": "Fai altri acquisti",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Latte",
   "wl_s_words": "Buon caffè!",
   "wl_sample_gift": "Regalo di esempio",
+  "wl_say_from": "Di' che è da parte mia",
   "wl_scan": "Scansiona un articolo",
   "wl_self": "Scansiona e paga da solo",
   "wl_self_why": "Scansioni gli articoli mentre fa la spesa, paghi dal telefono ed eviti la cassa.",

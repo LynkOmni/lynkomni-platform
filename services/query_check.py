@@ -1,0 +1,229 @@
+"""LynkQuery's whole-website check in the cloud (owner, 25 December 2026; the checks: ts/src/querycheck.ts through ts/src/queryrun.ts).
+
+A check begins at the front page, the robots file and the page list, follows the website's own links at the website's own pace, and ends when
+nothing waits or the plan's pages are used. Every page is boiled down when it arrives and its text is not kept. The result is compared with
+the one before: what is new, what is fixed, and what came back. A page that was not read this time is never called fixed.
+
+Pages from the web are read by a separate program (services/workers/query_check.mjs) without keys or network, with a time and memory limit."""
+import codecs
+import itertools
+import json
+import os
+import re
+import secrets
+import shutil
+import subprocess
+import urllib.parse
+import zlib
+
+from services import query as Q
+
+WORKER = os.path.join(Q.ROOT, "services", "workers", "query_check.mjs")
+WHOLE = {"seconds": 900, "memory": 4096}          # the one job that looks at all pages of a website together
+WEIGHT = {"high": 9, "medium": 3, "low": 1}
+SECONDS, MEMORY_MB, LISTS, SAME_PATH = 60, 512, 10, 20
+
+
+def node(job, seconds=SECONDS, memory=MEMORY_MB):
+    """One job for the reader. None when it broke or took too long."""
+    try:
+        r = subprocess.run([shutil.which("node") or "node", f"--max-old-space-size={memory}", WORKER], input=json.dumps(job).encode("utf-8", "replace"), capture_output=True, timeout=seconds, env={"PATH": os.defpath})
+        return json.loads(r.stdout) if r.returncode == 0 else None
+    except (subprocess.TimeoutExpired, OSError, ValueError):
+        return None
+
+
+def text_of(body, headers):
+    """The page's letters by what the website says they are; UTF-8 when it says nothing we know."""
+    m = re.search(r"charset=[\"']?([\w.:-]{1,40})", headers.get("content-type", ""), re.I) or re.search(rb"<meta[^>]{0,200}?charset=[\"']?([\w.:-]{1,40})", body[:2048], re.I)
+    name = (m.group(1).decode() if m and isinstance(m.group(1), bytes) else m.group(1)) if m else "utf-8"
+    try: codecs.lookup(name)
+    except LookupError: name = "utf-8"
+    try: return body.decode("cp1252" if codecs.lookup(name).name == "iso8859-1" else name, "replace")
+    except (LookupError, ValueError, TypeError, AttributeError): return body.decode("utf-8", "replace")
+
+
+class QueryCheck:
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside")
+
+    def __init__(s, cloud, reader=node, drawer=None):
+        s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
+        s.db.executescript("""
+        create table if not exists qy_run(id integer primary key, owner text, site text, began integer, ended integer, most integer, facts text, health integer, asked integer, pages integer, new integer, fixed integer, back integer);
+        create table if not exists qy_part(run integer, owner text, address text, page text, primary key(run, address));
+        create table if not exists qy_listed(run integer, owner text, address text, changed text, primary key(run, address)) without rowid;
+        create table if not exists qy_part_found(run integer, owner text, address text, asked integer, lost integer, findings text, primary key(run, address));
+        create table if not exists qy_found(owner text, site text, page text, id text, about text, level text, first_seen integer, last_seen integer, state text, times_back integer default 0, place integer, primary key(owner, site, page, id));
+        create table if not exists qy_title(owner text, site text, address text, title text, primary key(owner, site, address));
+        create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
+        create index if not exists qy_found_first on qy_found(owner, site, state, place, id, page);
+        create index if not exists qy_found_page on qy_found(owner, page, id);
+        create index if not exists qy_run_now on qy_run(owner, site, ended);""")
+        cloud.check = s; s.broke = 0                          # answers that broke the reader since the start, for whoever watches the service
+
+    def running(s, owner, site): return s.db.execute("select id, most, facts from qy_run where owner=? and site=? and ended is null", (owner, site)).fetchone()
+
+    def start(s, owner, role, site, now=None):
+        """One check at a time for a website. Nothing begins when the month's pages are used."""
+        if role not in Q.REG["roles"]["research"]: raise PermissionError("not_allowed")
+        t, front, r = Q._now(now), s.q._site(owner, site)["front"], s.running(owner, site)
+        if r: return r[0]
+        left = s.q.left(owner, t)
+        if not left: raise ValueError("plan_limit")
+        i = s.db.execute("insert into qy_run(owner, site, began, most, facts) values(?,?,?,?,'{}')", (owner, site, t, left)).lastrowid
+        u = urllib.parse.urlsplit(front); host, other = u.hostname, u.hostname[4:] if u.hostname.startswith("www.") else "www." + u.hostname
+        s._probe(owner, site, t, robots=front + "robots.txt", llms=front + "llms.txt", unknown=f"{front}lynk-{secrets.token_hex(8)}", http=f"http://{host}/" if u.scheme == "https" else None, host=f"{u.scheme}://{other}/")
+        s._add(owner, site, i, left, [front], t); s.db.commit()
+        return i
+
+    def _probe(s, owner, site, t, **what):
+        for k, a in what.items():
+            if a: s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,?,0,?)", (owner, site, a, f"probe:{k}", t))
+
+    def _add(s, owner, site, run, most, addresses, t):
+        """New addresses of this website, each once in a check and never more than the plan holds. One path with endless extras is cut short."""
+        n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]
+        for a in addresses:
+            if n >= most: return
+            if s.q.host_of(a) != site or len(a) > Q.ROBOT["address_max"]: continue
+            p, _, extra = a.partition("?")
+            if extra and s.db.execute("select count(*) from qy_part where run=? and address>=? and address<?", (run, p + "?", p + "@")).fetchone()[0] >= SAME_PATH: continue
+            if s.db.execute("insert or ignore into qy_part values(?,?,?,null)", (run, owner, a)).rowcount:
+                n += 1; s.db.execute("insert into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'run',0,?) on conflict(owner, address) do update set why='run' where why='prove'", (owner, site, a, t))
+
+    def step(s, now=None, most=50):
+        """The visits whose turn has come, each read and boiled down, and the checks that are done with them."""
+        t, l = Q._now(now), s.q.step(now, most)
+        for x in l:
+            s.db.execute("savepoint taken")
+            try: s._take(x, t)
+            except Exception:                                  # one answer nobody foresaw never stops the others; its page counts as not read
+                s.db.execute("rollback to taken"); r = s.running(x["owner"], x["site"])
+                if r and not x["why"].startswith("probe:"): s.db.execute("insert or replace into qy_part values(?,?,?,null)", (r[0], x["owner"], x["address"]))
+                s.broke += 1
+            s.db.execute("release taken")
+        for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%'))").fetchall(): s._end(run, owner, site, t)
+        s.db.commit()
+        return l
+
+    def _take(s, x, t):
+        a = x["answer"]
+        if not x["why"].startswith("probe:"): s.q.desk.take(x, text_of(a["body"], a["headers"]))
+        if x["why"] == "rival": s.q.rivals.take(x, text_of(a["body"], a["headers"]), t)
+        if not x["why"].startswith("probe:"): s.q.looked(x["owner"], x["site"], x["address"], a["body"] if a["status"] == 200 and s.q.host_of(a["address"]) == x["site"] else b"")
+        if x["why"] == "prove": return
+        if x["why"] in ("moved", "listing") or x["why"].startswith("door:"): s.q.site.take(x, text_of(a["body"], a["headers"]), t); return
+        if x["why"].startswith("linked:"): s.q.harm.take(x, text_of(a["body"], a["headers"])); return
+        if x["why"] in ("outline", "rival"): return
+        r = s.running(x["owner"], x["site"])
+        if not r: return
+        run, most, facts = r[0], r[1], json.loads(r[2]); a, why = x["answer"], x["why"]
+        front = s.q._site(x["owner"], x["site"])["front"]
+        if why.startswith("probe:"):
+            k, st, end = why[6:], a["status"], urllib.parse.urlsplit(a["address"])
+            if k == "robots":
+                text = a["body"].decode("utf-8", "replace")[:Q.ROBOT["robots_max_bytes"]] if 200 <= st < 300 else ""
+                facts.update(robots_status=st, robots_text=text)
+                lists = [y for y in (s.reader({"do": "robots", "text": text}) or {"lists": []})["lists"] if s.q.host_of(y) == x["site"]][:LISTS] or [front + "sitemap.xml"]
+                s._probe(x["owner"], x["site"], t, list=lists[0]); facts["lists"] = lists[1:]
+            elif k == "list":
+                body = a["body"]
+                if body[:2] == b"\x1f\x8b":
+                    try: body = zlib.decompressobj(47).decompress(body, Q.ROBOT["page_max_bytes"])
+                    except zlib.error: body = b""
+                got = s.reader({"do": "list", "xml": body.decode("utf-8", "replace")}) if 200 <= st < 300 else None
+                facts.setdefault("list_status", st)
+                if got and got["ok"]:
+                    facts["list_status"] = st; facts["list_ok"] = True
+                    s.db.executemany("insert or replace into qy_listed values(?,?,?,?)", [(run, x["owner"], p["address"], p.get("changed")) for p in got["pages"][:r[1]]])
+                    facts["lists"] = (facts.get("lists", []) + [y for y in got["lists"] if s.q.host_of(y) == x["site"]])[:LISTS - facts.get("lists_read", 0)]
+                    s._add(x["owner"], x["site"], run, most, [p["address"] for p in got["pages"]], t)
+                facts["lists_read"] = facts.get("lists_read", 0) + 1
+                if facts.get("lists") and facts["lists_read"] < LISTS: s._probe(x["owner"], x["site"], t, list=facts["lists"].pop(0))
+            elif k == "unknown": facts["unknown_status"] = st
+            elif k == "llms": facts["llms_status"] = st
+            elif k == "http": facts["http_open"] = 200 <= st < 300 and end.scheme == "http"
+            elif k == "host": facts["two_hosts"] = 200 <= st < 300 and end.hostname == urllib.parse.urlsplit(x["address"]).hostname
+            s.db.execute("update qy_run set facts=? where id=?", (json.dumps(facts), run)); return
+        kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
+        if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
+        if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
+        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
+        got = s.reader(ask)
+        seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
+        if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
+        page = got[0] if got else None; later = page.pop("later", []) if page else []
+        s._names(x, page.pop("inside", []) if page else [], page)
+        if page:
+            f = page.pop("found"); page.pop("facts"); page.pop("data")
+            s.db.execute("insert or replace into qy_part_found values(?,?,?,?,?,?)", (run, x["owner"], x["address"], f["asked"], f["lost"], json.dumps(f["findings"])))
+        s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
+        s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []) + later, t)
+
+    def _drawn(s, run, facts, address, a, page, html):
+        """The page as a visitor's browser shows it after its scripts, for pages that say almost nothing without them; None when it is not drawn."""
+        d = Q.REG["draw"]
+        if not s.drawer or not page or a["status"] != 200 or a["hops"] or page["facts"].get("words", 0) >= d["words_below"] or "<script" not in html.lower() or facts.get("drawn", 0) >= d["a_check"]: return None
+        r = s.drawer.draw(address); facts["drawn"] = facts.get("drawn", 0) + 1; s.db.execute("update qy_run set facts=? where id=?", (json.dumps(facts), run))
+        return r["html"][:d["html_max"]] if r.get("ok") else None
+
+    def _names(s, x, inside, page):
+        """Which own pages this one names without a link; and its own name, so that later pages can be read for it."""
+        o, w, a = x["owner"], x["site"], x["address"]
+        s.db.execute("delete from qy_inside where owner=? and site=? and address=?", (o, w, a))
+        s.db.executemany("insert or ignore into qy_inside values(?,?,?,?,?)", [(o, w, a, i["to"], i["words"]) for i in inside])
+        name = re.split(r"\s[|–—-]\s", page["title"])[0].strip()[:120] if page and page["title"] and not page["hidden"] and page["status"] == 200 else ""
+        if name and " " in name: s.db.execute("insert or replace into qy_title values(?,?,?,?)", (o, w, a, name))
+        else: s.db.execute("delete from qy_title where owner=? and site=? and address=?", (o, w, a)); s.db.execute("delete from qy_inside where owner=? and site=? and target=?", (o, w, a))
+
+    def inside(s, owner, site): return [{"from": a, "to": t, "words": w} for a, t, w in s.db.execute("select address, target, words from qy_inside where owner=? and site=? order by address, target limit 200", (owner, site))]
+
+    def _end(s, run, owner, site, t):
+        facts, front = json.loads(s.db.execute("select facts from qy_run where id=?", (run,)).fetchone()[0]), s.q._site(owner, site)["front"]
+        pages = [json.loads(p) for p, in s.db.execute("select page from qy_part where run=? and page is not null order by rowid", (run,))]
+        visits = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - 30 * Q.DAY)))))
+        whole = {k: facts[k] for k in ("two_hosts", "http_open", "unknown_status", "llms_status") if k in facts}
+        listed = [{"address": a, "changed": c} for a, c in s.db.execute("select address, changed from qy_listed where run=?", (run,))] if facts.get("list_ok") else None
+        base = dict(zip(("asked", "lost"), s.db.execute("select coalesce(sum(asked),0), coalesce(sum(lost),0) from qy_part_found where run=?", (run,)).fetchone()))
+        res = s.reader({"do": "finish", "pages": pages, "front": front, "base": base, "site": {**whole, "robots_status": facts.get("robots_status", 0), "robots_text": facts.get("robots_text", ""), "list_status": facts.get("list_status", 0), "list": listed, "now": t}}, **WHOLE) if pages else None
+        if not res:                                            # nothing could be read: the results before stay as they were
+            s._clear(owner, site); s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
+        read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
+        old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
+        s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
+        s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
+        here = set()
+        def worth(f):
+            """What to fix first, as qyFirst in ts/src/querycheck.ts: the level, how many visits the page brings, how often; a smaller number comes first."""
+            try: v = visits.get(urllib.parse.urlsplit(f["page"]).path or "/", 0)
+            except ValueError: v = 0
+            return -(WEIGHT[f["level"]] * (1 + v) * 1000 + min(f["count"], 999))
+        parts = (f for l, in s.db.execute("select findings from qy_part_found where run=? order by rowid", (run,)).fetchall() for f in json.loads(l))
+        for f in itertools.chain(parts, res["findings"]):
+            place = worth(f)
+            key = (f["page"], f["id"]); here.add(key); was = old.get(key)
+            if was is None: n["new"] += 1
+            elif was == "fixed": n["back"] += 1
+            s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,'open',0,?) on conflict do update set about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state='open', place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, place))
+        for (p, i), st in old.items():
+            if st == "open" and (p, i) not in here and p in read: n["fixed"] += 1; s.db.execute("update qy_found set state='fixed' where owner=? and site=? and page=? and id=?", (owner, site, p, i))
+        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts='{}' where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], run))
+        s._clear(owner, site)
+
+    def _clear(s, owner, site):
+        for x in ("qy_part", "qy_part_found", "qy_listed"): s.db.execute(f"delete from {x} where owner=? and run in (select id from qy_run where owner=? and site=? and ended is not null)", (owner, owner, site))
+
+    # ---- reading
+    def report(s, owner, site, most=-1):
+        """The last finished check for the screens: the same shape the engines give, with what changed since the one before."""
+        s.q._site(owner, site)
+        l = [dict(zip(("ended", "health", "asked", "pages", "new", "fixed", "back"), r)) for r in s.db.execute("select ended, health, asked, pages, new, fixed, back from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 53", (owner, site))]
+        return {"running": bool(s.running(owner, site)), "last": l[0] if l else None, "history": [{"at": x["ended"], "health": x["health"]} for x in reversed(l)], "findings": [json.loads(a) for a, in s.db.execute("select about from qy_found where owner=? and site=? and state='open' order by place, id, page limit ?", (owner, site, most))], "all": s.db.execute("select count(*) from qy_found where owner=? and site=? and state='open'", (owner, site)).fetchone()[0]}
+
+    def rows(s, owner, site=None, one=None, after=None, most=-1):
+        """For a business's own app, page by page: every open or fixed finding with the day it was first seen."""
+        c, p = (one or after or " ").split(" ", 1); where = "and page=? and id=?" if one else "and (page, id)>(?, ?)" if after else ""
+        return [{"id": f"{i} {p}", "website": w, "page": p, "check": i, "level": lv, "times": json.loads(a)["count"], "state": st, "first_seen": f, "last_seen": e, "came_back": b} for w, p, i, a, lv, f, e, st, b in s.db.execute(f"select site, page, id, about, level, first_seen, last_seen, state, times_back from qy_found where owner=? and (? is null or site=?) {where} order by page, id limit ?", (owner, site, site, *((p, c) if where else ()), most))]
+
+    def forget(s, owner):
+        for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

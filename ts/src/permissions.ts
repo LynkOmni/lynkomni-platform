@@ -5,7 +5,7 @@
  *  which shows LynkOmni's own card first (why, in the person's language), then the system's question, and always leaves another
  *  way when the answer is no. Nothing is asked when an app opens, nor on a protected screen; a shared staff device never asks
  *  staff (the owner or a manager decides it once). Words: pm_ in web/permissions. */
-import { PERMISSIONS, ROLE_RIGHTS, AREA_NAME } from "./permissions.generated.js";
+import { PERMISSIONS, ROLE_RIGHTS, AREA_NAME, KEPT_APART } from "./permissions.generated.js";
 
 export type PmT = (k: string, v?: Record<string, string | number>) => string;
 export type Access = keyof typeof PERMISSIONS.kinds;
@@ -48,10 +48,18 @@ export function pmPlaceSays(state: AccessState, error: 0 | 1 | 2 | 3 = 0, acc_m:
 }
 /** A base role's rights in one area. */
 export const pmRights = (role: string, area: string): readonly string[] => ROLE_RIGHTS[role]?.[area] ?? [];
+/** An organisation's own role (109.6): built from a base role, never the owner; it may only do less (core/permissions.py own_role_*). */
+export interface PmOwn { id: string; name: string; base: string; perms: Record<string, readonly string[]> }
+export const pmOwnRights = (r: Pick<PmOwn, "base" | "perms">, area: string): readonly string[] => pmRights(r.base, area).filter((p) => (r.perms[area] ?? []).includes(p));
+export function pmOwnProblems(r: Pick<PmOwn, "name" | "base" | "perms">, taken: readonly string[] = []): string[] {
+  const O = PERMISSIONS.roles.own, out: string[] = [], n = r.name.trim(), low = (s: string): string => s.trim().toLowerCase(); if (!n || [...n].length > O.name_letters || taken.map(low).includes(low(n))) out.push("name");
+  if (!(O.base as readonly string[]).includes(r.base)) return [...out, "base"]; const l = Object.entries(r.perms).filter(([, v]) => v.length);
+  if (!l.length) out.push("nothing"); if (l.some(([a, v]) => v.some((p) => !pmRights(r.base, a).includes(p)))) out.push("more"); if (l.some(([, v]) => KEPT_APART.some(([a, b]) => v.includes(a!) && v.includes(b!)))) out.push("both"); return out;
+}
 /** null when a role change may go ahead (after the step-up card), else the reason it may not (core/permissions.py role_change). */
-export function pmRoleChange(actorId: string, actorRole: string, targetId: string, targetRole: string, newRole: string): string | null {
+export function pmRoleChange(actorId: string, actorRole: string, targetId: string, targetRole: string, newRole: string, own: readonly string[] = []): string | null {
   const rr = PERMISSIONS.roles;
-  if (!BASE_ROLES.includes(newRole) || !BASE_ROLES.includes(targetRole)) return "unknown_role";
+  if ((!BASE_ROLES.includes(newRole) && !own.includes(newRole)) || (!BASE_ROLES.includes(targetRole) && !own.includes(targetRole))) return "unknown_role";
   if (actorId === targetId) return "own_role";
   if (!(rr.change_by as readonly string[]).includes(actorRole)) return "not_allowed";
   if ((targetRole === "owner" || newRole === "owner") && !(rr.owner_role_by as readonly string[]).includes(actorRole)) return "owner_only";
@@ -63,7 +71,10 @@ const pEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;"
 
 // ---- The only place that touches the device's access questions -----------------------------------------------------------------
 type Nav = Navigator & { permissions?: { query(d: { name: string }): Promise<{ state: string }> }; bluetooth?: { requestDevice(o: object): Promise<unknown> };
-  contacts?: { select(p: string[], o?: object): Promise<unknown> } };
+  contacts?: { select(p: string[], o?: object): Promise<{ email?: string[] }[]> } };
+/** The one contact the person picked in the device's own list, until the feature that asked takes it; never kept or sent from here. */
+let pickedEmail = "";
+export const takeContactEmail = (): string => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind: Access): boolean => {
   if (typeof navigator === "undefined") return false;
   const n = navigator as Nav, w = globalThis as unknown as Record<string, unknown>;
@@ -102,7 +113,7 @@ export async function askDevice(kind: Access): Promise<boolean> {
       case "location": return await new Promise<boolean>((done) => n.geolocation.getCurrentPosition(() => done(true), () => done(false), { maximumAge: 600000, timeout: 15000 }));
       case "notifications": return (await (w["Notification"] as { requestPermission(): Promise<string> }).requestPermission()) === "granted";
       case "bluetooth": await n.bluetooth!.requestDevice({ acceptAllDevices: true }); return true;
-      case "contacts": await n.contacts!.select(["name"], { multiple: false }); return true;
+      case "contacts": { const got = await n.contacts!.select(["name", "email"], { multiple: false }); pickedEmail = got?.[0]?.email?.[0] ?? ""; return got.length > 0; }
       case "nfc": { const R = w["NDEFReader"] as new () => { scan(): Promise<void> }; await new R().scan(); return true; }
       case "motion": return (await (w["DeviceMotionEvent"] as { requestPermission(): Promise<string> }).requestPermission()) === "granted";
       case "clipboard": await n.clipboard.readText(); return true;
@@ -115,6 +126,11 @@ export async function askDevice(kind: Access): Promise<boolean> {
 /** Opens the back camera to read a code, after AccessGate said "use". The caller stops every track when it is done; nothing is kept. */
 export async function openCamera(): Promise<MediaStream | null> {
   try { return await (navigator as Nav).mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); } catch { return null; }
+}
+
+/** Opens the microphone to record a person's own words, after AccessGate said "use". The caller stops every track when it is done. */
+export async function openMicrophone(): Promise<MediaStream | null> {
+  try { return await (navigator as Nav).mediaDevices.getUserMedia({ audio: true }); } catch { return null; }
 }
 
 export interface PlaceFix { t: number; at: readonly [number, number]; acc_m: number; speed_mms: number | null }
@@ -141,15 +157,16 @@ export function accessCardHtml(t: PmT, kind: Access, icon?: (id: string) => stri
 export const otherWayHtml = (t: PmT, kind: Access): string =>
   `<p class="pm-instead" role="status"><strong>${pEsc(t("pm_instead_title"))}</strong> ${pEsc(t(`pm_in_${PERMISSIONS.kinds[kind].instead}`))}</p>`;
 
+/** One access: what it is for, its state now, how to change it, and Ask now. The page that needs it may show its own row too. */
+export function accessRowHtml(t: PmT, k: Access, s: AccessState): string {
+  const how = s === "blocked" ? "pm_change_blocked" : s === "allowed" ? "pm_change_allowed" : s === "not_on_device" ? "pm_st_not_on_device" : "pm_change_ask";
+  const act = s === "ask" ? `<button type="button" class="secondary" data-pm="ask:${k}">${pEsc(t("pm_ask_now"))}</button>` : "";
+  return `<li class="pm-item" data-access="${k}" data-state="${s}"><div class="pm-what"><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></div>
+      <div class="pm-now"><span class="pm-state">${pEsc(t(`pm_st_${s}`))}</span><span class="pm-how">${pEsc(t(how))}</span>${act}</div></li>`;
+}
 /** Every access with what it is for, its state now and how to change it (a person's own device: account site, apps). */
 export function permissionsPageHtml(t: PmT, states: Partial<Record<Access, AccessState>>): string {
-  const how = (s: AccessState): string => (s === "blocked" ? t("pm_change_blocked") : s === "allowed" ? t("pm_change_allowed") : s === "not_on_device" ? t(`pm_st_not_on_device`) : t("pm_change_ask"));
-  const rows = ACCESS_KINDS.map((k) => {
-    const s = states[k] ?? "ask";
-    const act = s === "ask" ? `<button type="button" class="secondary" data-pm="ask:${k}">${pEsc(t("pm_ask_now"))}</button>` : "";
-    return `<li class="pm-item" data-access="${k}" data-state="${s}"><div class="pm-what"><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></div>
-      <div class="pm-now"><span class="pm-state">${pEsc(t(`pm_st_${s}`))}</span><span class="pm-how">${pEsc(how(s))}</span>${act}</div></li>`;
-  }).join("");
+  const rows = ACCESS_KINDS.map((k) => accessRowHtml(t, k, states[k] ?? "ask")).join("");
   return `<section class="pm-page" aria-labelledby="pmPageT"><h2 id="pmPageT">${pEsc(t("pm_page"))}</h2><p class="pm-intro">${pEsc(t("pm_page_intro"))}</p>
     <ul class="pm-list">${rows}</ul><p class="pm-note">${pEsc(t("pm_never_asked"))}</p></section>`;
 }
@@ -161,12 +178,12 @@ export function deviceAccessHtml(t: PmT, on: Partial<Record<Access, boolean>>, c
 }
 export interface PmPerson { id: string; name: string; role: string }
 /** The team: each person, their role, what that role may do in each service, and Change role where the viewer may. */
-export function teamRolesHtml(t: PmT, people: readonly PmPerson[], me: PmPerson, open: string | null, areas: readonly string[]): string {
-  const roleWord = (r: string): string => t(`pm_role_${r}`);
+export function teamRolesHtml(t: PmT, people: readonly PmPerson[], me: PmPerson, open: string | null, areas: readonly string[], own: readonly PmOwn[] = []): string {
+  const ids = own.map((x) => x.id), roleWord = (r: string): string => own.find((x) => x.id === r)?.name ?? t(`pm_role_${r}`);
   const rows = people.map((p) => {
-    const options = BASE_ROLES.filter((r) => !pmRoleChange(me.id, me.role, p.id, p.role, r) || r === p.role);
+    const options = [...BASE_ROLES, ...ids].filter((r) => !pmRoleChange(me.id, me.role, p.id, p.role, r, ids) || r === p.role);
     const can = options.some((r) => r !== p.role);
-    const why = pmRoleChange(me.id, me.role, p.id, p.role, p.role === "staff" ? "manager" : "staff");
+    const why = pmRoleChange(me.id, me.role, p.id, p.role, p.role === "staff" ? "manager" : "staff", ids);
     const pick = can ? `<select data-pm-in="role:${pEsc(p.id)}" aria-label="${pEsc(t("pm_change_role"))}">${options.map((r) => `<option value="${r}"${r === p.role ? " selected" : ""}>${pEsc(roleWord(r))}</option>`).join("")}</select>`
       : `<span class="pm-why">${pEsc(t(`pm_why_${why ?? "not_allowed"}`))}</span>`;
     const cell = (label: string, body: string, cls = ""): string => `<td data-label="${pEsc(t(label))}"${cls ? ` class="${cls}"` : ""}>${body}</td>`;
@@ -174,7 +191,7 @@ export function teamRolesHtml(t: PmT, people: readonly PmPerson[], me: PmPerson,
   }).join("");
   const who = people.find((p) => p.id === open);
   const detail = who ? `<div class="pm-rights" aria-label="${pEsc(t("pm_col_rights"))}"><h3>${pEsc(who.name)} · ${pEsc(roleWord(who.role))}</h3><ul class="pm-list">${areas.map((a) => {
-    const r = pmRights(who.role, a);
+    const o = own.find((x) => x.id === who.role), r = o ? pmOwnRights(o, a) : pmRights(who.role, a);
     return `<li class="pm-item"><strong>${pEsc(AREA_NAME[a] ?? a)}</strong><span class="pm-for">${r.length ? r.map((x) => pEsc(t(`pm_right_${x}`))).join(", ") : pEsc(t("pm_right_none"))}</span></li>`;
   }).join("")}</ul></div>` : "";
   return `<section class="pm-page" aria-labelledby="pmRolesT"><h2 id="pmRolesT">${pEsc(t("pm_roles_title"))}</h2><p class="pm-intro">${pEsc(t("pm_roles_intro"))}</p>

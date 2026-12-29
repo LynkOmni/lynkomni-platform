@@ -13,8 +13,9 @@
  *  with the step-up card (stepUpHtml): password, passkey and 2FA always shown, any one is enough. */
 import { WAYS_IN } from "./waysin.generated.js";
 import { signUpNext, signUpSteps, outsideName, emailNeedsCode, providerName, OUTSIDE_IDS, ageCheck, ageBlocked, legalNameProblem, displayNameProblem, displayNameStart, displayNameTidy, signInWays, extraChecks, recoveryWays, backupCodesLeftNote, checkup, contactsProblem,
-  antiPhishingProblem, sessionHours, restrictedAfterRecovery, ownerCheckMethod, ownerCheckOutcome, passwordCheck, passwordWait, stepUpOptions, twoFactorOffAllowed } from "./waysin.js";
+  antiPhishingProblem, sessionHours, restrictedAfterRecovery, ownerCheckMethod, ownerCheckOutcome, passwordCheck, passwordLength, passwordWait, stepUpOptions, twoFactorOffAllowed } from "./waysin.js";
 import type { PasswordResult } from "./waysin.js";
+import { eyeFieldHtml } from "./eye.js";
 import { noticeHtml } from "./errorbox.js";
 import { asciiDigits } from "./codefield.js";
 import { check, handleFieldHtml, HANDLE_HINT } from "./usernames.js";
@@ -49,7 +50,7 @@ export interface WaysState {
   out: WyOut; linked: string[]; linkAsk: string | null;
   /** Passwords (PASSWORD UPDATE 107): what is typed in each password box (kept only on the screen, never stored), whether Show
    *  is on, the sample account's password facts (strong enough without 2FA, a breach found) and wrong tries in a row. */
-  pw: { known: string; su1: string; su2: string; suTried: boolean; show: boolean; si: string; siTries: number; siLast: number; siChange: boolean; meets: boolean;
+  pw: { known: string; su1: string; su2: string; suTried: boolean; si: string; siTries: number; siLast: number; siChange: boolean; meets: boolean;
     ch: { p1: string; p2: string; tried: boolean } | null; done: boolean; rc1: string; rc2: string; rcTried: boolean; rcSet: boolean };
   /** The step-up card open now: the crucial action, what follows once it passes, the option chosen and what was typed. */
   step: StepUp | null;
@@ -80,7 +81,7 @@ export function waysStart(now: number, random: (n: number) => number): WaysState
     sec: { left: WAYS_IN.backup_codes.count, shown: null, auth: "off", authKey: "", keys: 0, contacts: [], word: "", wordSaved: false, lock: [], old: ["Old tablet"], activity: [], appLock: false, privacy: false, basic: false, reach: true },
     po: { consent: false, method: ownerCheckMethod(true), state: "none", until: null },
     out: { provider: null, from: null, cancelled: null, email: "", emailOk: false }, linked: ["google"], linkAsk: null,
-    pw: { known: WY_SAMPLE_PASSWORD, su1: "", su2: "", suTried: false, show: false, si: "", siTries: 0, siLast: 0, siChange: false, meets: true, ch: null, done: false, rc1: "", rc2: "", rcTried: false, rcSet: false },
+    pw: { known: WY_SAMPLE_PASSWORD, su1: "", su2: "", suTried: false, si: "", siTries: 0, siLast: 0, siChange: false, meets: true, ch: null, done: false, rc1: "", rc2: "", rcTried: false, rcSet: false },
     step: null,
   };
 }
@@ -119,21 +120,32 @@ function providerSheetHtml(look: WaysLook, st: WaysState): string {
 const wyPersonal = (st: WaysState): string[] => [st.su.username, st.su.legal, st.su.display ?? "", st.si.who].filter((x) => x.trim());
 /** The ways that count as 2FA on this sample account. */
 const wyTwoFactor = (st: WaysState): boolean => st.sec.auth === "on" || st.sec.keys > 0;
-/** A password box: its label, Show or Hide, no example value ever (a sensitive field), paste and password managers welcome. */
-function passwordBoxHtml(look: WaysLook, st: WaysState, id: string, label: string, value: string, input: string, auto: string): string {
+/** A password box: its label, the LynkOmni eye inside it at its end (ts/src/eye.ts), no example value ever (a sensitive field), paste
+ *  and password managers welcome. */
+function passwordBoxHtml(look: WaysLook, id: string, label: string, value: string, input: string, auto: string): string {
   const t = look.t;
-  return `<div class="wy-field wy-pw"><label for="${id}">${wyEsc(label)}</label><span class="wy-pwrow"><input class="text" id="${id}" type="${st.pw.show ? "text" : "password"}" data-in="wy:${input}" data-sensitive autocomplete="${auto}" autocapitalize="off" spellcheck="false" maxlength="${WAYS_IN.password.max * 2}" value="${wyEsc(value)}" aria-describedby="${id}-msg">`
-    + `<button type="button" class="${look.btn.secondary} wy-pwshow" data-act="wy:pw:show" aria-pressed="${st.pw.show}" aria-controls="${id}">${wyEsc(t(st.pw.show ? "wy_pw_hide" : "wy_pw_show"))}</button></span></div>`;
+  return `<div class="wy-field wy-pw"><label for="${id}">${wyEsc(label)}</label>${eyeFieldHtml(t, { id, cls: "text", words: { show: t("wy_pw_show"), hide: t("wy_pw_hide") }, attrs: `data-in="wy:${input}" autocomplete="${auto}" maxlength="${WAYS_IN.password.max * 2}" value="${wyEsc(value)}" aria-describedby="${id}-msg"` })}</div>`;
 }
-/** The meter and every problem with its fix, drawn again in place while the person types (waysTyped). */
-function passwordLiveHtml(look: WaysLook, r: PasswordResult, field: string, tried: boolean, typed: boolean): string {
-  const t = look.t, levels = WAYS_IN.password.meter as readonly string[], lv = levels.indexOf(r.meter);
-  const meter = typed ? `<div class="wy-meter" data-level="${r.meter}"><span class="wy-meterbar" role="img" aria-label="${wyEsc(t("wy_pw_meter", { level: t(`wy_pw_lv_${r.meter}`) }))}">${levels.map((_, i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</span><span class="wy-sub">${wyEsc(t("wy_pw_meter", { level: t(`wy_pw_lv_${r.meter}`) }))}</span></div>` : "";
-  const shown = r.problems.filter((p) => tried || (typed && p !== "mismatch" && p !== "too_short"));
+/** Directly under the first box, drawn again in place while the person types (waysTyped): the strength, how many characters there
+ *  are of those needed, and every problem with its exact fix. */
+function passwordLiveHtml(look: WaysLook, r: PasswordResult, field: string, tried: boolean, pw: string): string {
+  const t = look.t, levels = WAYS_IN.password.meter as readonly string[], lv = levels.indexOf(r.meter), n = passwordLength(pw), typed = !!pw;
+  const word = typed ? t(`wy_pw_lv_${r.meter}`) : "";
+  const meter = `<div class="wy-meter" data-level="${typed ? r.meter : "none"}"><span class="wy-meterbar"${typed ? ` role="img" aria-label="${wyEsc(t("wy_pw_meter", { level: word }))}"` : ' aria-hidden="true"'}>${levels.map((_, i) => `<i class="${typed && i <= lv ? "on" : ""}"></i>`).join("")}</span>`
+    + `<span class="wy-count">${wyEsc(n < r.min ? t("wy_pw_count", { n: look.num(n), min: look.num(r.min) }) : t("wy_pw_length", { n: look.num(n) }))}</span><strong class="wy-level">${wyEsc(word)}</strong></div>`;
+  const shown = r.problems.filter((p) => p !== "mismatch" && (tried || (typed && p !== "too_short"))), more = r.min - n;
   // one message carries the box's id (the box points at it); any further problem is listed under it, never a second id
-  const probs = shown.map((p, i) => noticeHtml(t, { level: "error", text: t(`wy_pw_${p}`, { min: look.num(r.min), max: look.num(r.max) }), ...(i === 0 ? { field } : {}), how: t("fd_type_again") })).join("");
+  const probs = shown.map((p, i) => noticeHtml(t, { level: "error", text: t(`wy_pw_${p}`, { min: look.num(r.min), max: look.num(r.max) }), ...(i === 0 ? { field } : {}), how: p === "too_short" ? (more === 1 ? t("wy_pw_add_one") : t("wy_pw_add", { n: look.num(more) })) : t("fd_type_again") })).join("");
   const flags = typed ? r.flags.map((f) => noticeHtml(t, { level: "warning", text: t(`wy_pw_${f}`) })).join("") : "";
   return meter + probs + flags;
+}
+/** Under the second box: whether both are the same, said while the person types. */
+function passwordSameHtml(look: WaysLook, r: PasswordResult, field: string, tried: boolean, first: string, second: string): string {
+  const t = look.t, a = first.normalize("NFC"), b = second.normalize("NFC");
+  if (b && a === b) return `<p class="wy-same" data-same="yes"><span aria-hidden="true">✓</span> ${wyEsc(t("wy_pw_match"))}</p>`;
+  if (b && a.startsWith(b) && !tried) return `<p class="wy-same">${wyEsc(t("wy_pw_typing"))}</p>`;
+  if (tried && r.problems.includes("mismatch")) return noticeHtml(t, { level: "error", text: t("wy_pw_mismatch"), field, how: t("fd_type_again") });
+  return b ? `<p class="wy-same" data-same="no">${wyEsc(t("wy_pw_differ"))}</p>` : "";
 }
 /** A new password with its second box: sign-up, a change and a reset all use this one form. */
 /** The look of the last drawn password form, kept so the meter is drawn again in place while typing (no redraw, the box keeps its focus). */
@@ -143,9 +155,10 @@ function newPasswordHtml(look: WaysLook, st: WaysState, kind: "su" | "ch" | "rc"
   const t = look.t, v = kind === "su" ? [st.pw.su1, st.pw.su2, st.pw.suTried] as const : kind === "ch" ? [st.pw.ch?.p1 ?? "", st.pw.ch?.p2 ?? "", st.pw.ch?.tried ?? false] as const : [st.pw.rc1, st.pw.rc2, st.pw.rcTried] as const;
   const r = passwordCheck(v[0], v[1], wyPersonal(st), kind !== "su" && wyTwoFactor(st));
   const id = `wyPw${kind}`;
-  return passwordBoxHtml(look, st, id, label, v[0], `pw:${kind}1`, "new-password")
-    + passwordBoxHtml(look, st, `${id}2`, t("wy_pw_confirm_label"), v[1], `pw:${kind}2`, "new-password")
-    + `<div class="wy-pwlive" id="${id}-live" aria-live="polite">${passwordLiveHtml(look, r, id, v[2], !!v[0])}</div>`
+  return passwordBoxHtml(look, id, label, v[0], `pw:${kind}1`, "new-password")
+    + `<div class="wy-pwlive" id="${id}-live">${passwordLiveHtml(look, r, id, v[2], v[0])}</div>`
+    + passwordBoxHtml(look, `${id}2`, t("wy_pw_confirm_label"), v[1], `pw:${kind}2`, "new-password")
+    + `<div class="wy-pwlive" id="${id}2-live" aria-live="polite">${passwordSameHtml(look, r, `${id}2`, v[2], v[0], v[1])}</div>`
     + `<p class="wy-note">${wyEsc(t("wy_pw_rule", { min: look.num(r.min) }))}</p><p class="wy-note">${wyEsc(t("wy_pw_never"))}</p>`;
 }
 
@@ -164,7 +177,7 @@ export function stepUpHtml(look: WaysLook, st: WaysState): string {
   let field = "";
   if (s.ok) field = noticeHtml(t, { level: "success", text: t("wy_su_ok") });
   else if (chosen && !chosen.ready) field = `${noticeHtml(t, { level: "info", text: t("wy_su_not_ready"), how: t("wy_su_set_up") })}${wyBtn(look, "secondary", `su2:setup:${chosen.option}`, t("wy_su_set_up"))}`;
-  else if (chosen?.option === "password") field = `${passwordBoxHtml(look, st, "wyStepPw", t("wy_pw_label"), s.typed, "su2:typed", "current-password")}${wyBtn(look, "primary", "su2:go", t("wy_su_confirm"), wait || !s.typed ? " disabled" : " data-wait")}`;
+  else if (chosen?.option === "password") field = `${passwordBoxHtml(look, "wyStepPw", t("wy_pw_label"), s.typed, "su2:typed", "current-password")}${wyBtn(look, "primary", "su2:go", t("wy_su_confirm"), wait || !s.typed ? " disabled" : " data-wait")}`;
   else if (chosen?.option === "passkey") field = wyBtn(look, "primary", "su2:go", t("wy_su_use_passkey"), wait ? " disabled" : " data-wait");
   else if (chosen?.option === "two_factor") {
     field = (chosen.via.includes("authenticator") ? `${look.codeField("wyStepCode", t("wy_su_code_label"))}${wyBtn(look, "primary", "su2:go", t("wy_su_confirm"), wait ? " disabled" : " data-wait")}` : "")
@@ -357,7 +370,7 @@ function signInHtmlBody(look: WaysLook, st: WaysState): string {
       <p class="wy-note">${wyEsc(t("wy_remember_note"))}</p>`;
   } else if (si.step === "password") {
     const wait = Math.max(0, st.pw.siLast + passwordWait(st.pw.siTries) - st.now);
-    body = `${passwordBoxHtml(look, st, "wySiPw", t("wy_pw_label"), st.pw.si, "pw:si", "current-password")}`
+    body = `${passwordBoxHtml(look, "wySiPw", t("wy_pw_label"), st.pw.si, "pw:si", "current-password")}`
       + (wait ? noticeHtml(t, { level: "warning", text: t("wy_pw_wait", { n: look.num(Math.ceil(wait / 60)) }), how: t("fd_wait_retry") })
         : st.pw.siTries ? noticeHtml(t, { level: "error", text: t("wy_pw_wrong"), field: "wySiPw", how: t("fd_type_again") }) : "")
       + wyBtn(look, "primary", "si:pw", t("wy_next"), wait || !st.pw.si ? " disabled" : " data-wait") + wyBtn(look, "secondary", "si:back", t("wy_other_way"));
@@ -486,7 +499,6 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
   if (area === "go") return { go: verb };
   if (area === "pw") {
     const pw = st.pw;
-    if (verb === "show") { pw.show = !pw.show; return {}; }
     if (verb === "change") { stepUpOpen(st, "password_change", "pw:chopen"); return {}; }
     if (verb === "chopen") { pw.ch = { p1: "", p2: "", tried: false }; pw.done = false; return {}; }
     if (verb === "chno") { pw.ch = null; return {}; }
@@ -708,7 +720,9 @@ export function waysTyped(root: ParentNode, st: WaysState, field: string, _t: Wa
   if (kind) {
     const v = kind === "su" ? [st.pw.su1, st.pw.su2, st.pw.suTried] as const : kind === "ch" ? [st.pw.ch?.p1 ?? "", st.pw.ch?.p2 ?? "", st.pw.ch?.tried ?? false] as const : [st.pw.rc1, st.pw.rc2, st.pw.rcTried] as const;
     const live = root.querySelector<HTMLElement>(`#wyPw${kind}-live`);
-    if (live && liveLook) live.innerHTML = passwordLiveHtml(liveLook, passwordCheck(v[0], v[1], wyPersonal(st), kind !== "su" && wyTwoFactor(st)), `wyPw${kind}`, v[2], !!v[0]);
+    const same = root.querySelector<HTMLElement>(`#wyPw${kind}2-live`), r = passwordCheck(v[0], v[1], wyPersonal(st), kind !== "su" && wyTwoFactor(st));
+    if (live && liveLook) live.innerHTML = passwordLiveHtml(liveLook, r, `wyPw${kind}`, v[2], v[0]);
+    if (same && liveLook) { const now = passwordSameHtml(liveLook, r, `wyPw${kind}2`, v[2], v[0], v[1]); if (same.innerHTML !== now) same.innerHTML = now; }
     return;
   }
   if (f === "pw:si" || f === "su2:typed") {

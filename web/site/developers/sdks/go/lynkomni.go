@@ -98,6 +98,7 @@ type Apis struct {
 	Academy     AcademyAPI
 	Property    PropertyAPI
 	Jobs        JobsAPI
+	Devices     DevicesAPI
 }
 type PosAPI struct {
 	Catalog Records
@@ -140,6 +141,7 @@ type ChatAPI struct {
 	Messages      Records
 	Queues        Records
 	Statuses      Records
+	Notices       Records
 }
 type SupportAPI struct {
 	Tickets  Records
@@ -164,6 +166,7 @@ type DeveloperAPI struct{ Apps Records }
 type BookingsAPI struct {
 	Availability Records
 	Bookings     Records
+	Layouts      Records
 }
 type EssentialsAPI struct{ Purchases Records }
 type MotionLandAPI struct {
@@ -304,6 +307,10 @@ type JobsAPI struct {
 	Applications Records
 	Offers       Records
 }
+type DevicesAPI struct {
+	Devices     Records
+	Connections Records
+}
 
 func apis(c *Client) Apis {
 	r := func(api, name, ways string) Records { return Records{c, api, name, ways} }
@@ -316,7 +323,7 @@ func apis(c *Client) Apis {
 		Rewards:     RewardsAPI{Points: r("rewards", "points", "lgmc")},
 		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
 		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
-		Chat:        ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm")},
+		Chat:        ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm"), Notices: r("chat", "notices", "m")},
 		Support:     SupportAPI{Tickets: r("support", "tickets", "lgmc"), Articles: r("support", "articles", "lgmc")},
 		Payments:    PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
 		Recovery:    RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
@@ -324,7 +331,7 @@ func apis(c *Client) Apis {
 		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "m"), Drafts: r("assistant", "drafts", "m")},
 		Cards:       CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
 		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
-		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc")},
+		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc"), Layouts: r("bookings", "layouts", "lg")},
 		Essentials:  EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
 		MotionLand:  MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
 		MotionSea:   MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
@@ -354,6 +361,7 @@ func apis(c *Client) Apis {
 		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
 		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
 		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
+		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 	}
 }
 
@@ -389,6 +397,11 @@ type MapAreasPointsNew struct {
 type MapAreasPoints struct {
 	LatitudeUdeg  int64 `json:"latitude_udeg"`
 	LongitudeUdeg int64 `json:"longitude_udeg"`
+}
+type SupportTicketsMessages struct {
+	By   string `json:"by"`
+	Text string `json:"text"`
+	At   int64  `json:"at"`
 }
 type ChatConversationsMessages struct {
 	Id   string `json:"id"`
@@ -432,6 +445,15 @@ type SurveyAnswersAnswers struct {
 	Number   *int64  `json:"number,omitempty"`
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
+}
+type BookingsLayouts struct {
+	Id      string         `json:"id"`
+	Service string         `json:"service"`
+	Name    string         `json:"name"`
+	SetBy   *string        `json:"set_by,omitempty"`
+	Version int64          `json:"version"`
+	Places  int64          `json:"places"`
+	Layout  map[string]any `json:"layout"`
 }
 type PosSales struct {
 	Id            string          `json:"id"`
@@ -635,6 +657,33 @@ type TracePasses struct {
 	Record    map[string]any `json:"record"`
 	ChangedAt int64          `json:"changed_at"`
 }
+type SupportTickets struct {
+	Id         string                   `json:"id"`
+	State      string                   `json:"state"`
+	Kind       *string                  `json:"kind,omitempty"`
+	Team       string                   `json:"team"`
+	Channel    string                   `json:"channel"`
+	Lang       string                   `json:"lang"`
+	Customer   *string                  `json:"customer,omitempty"`
+	Urgent     bool                     `json:"urgent"`
+	WithPerson bool                     `json:"with_person"`
+	AskedAt    int64                    `json:"asked_at"`
+	PromisedAt int64                    `json:"promised_at"`
+	AnsweredAt *int64                   `json:"answered_at,omitempty"`
+	SolvedAt   *int64                   `json:"solved_at,omitempty"`
+	InTime     *bool                    `json:"in_time,omitempty"`
+	Passed     int64                    `json:"passed"`
+	Stars      *int64                   `json:"stars,omitempty"`
+	Messages   []SupportTicketsMessages `json:"messages,omitempty"`
+}
+type SupportArticles struct {
+	Id         string         `json:"id"`
+	Title      map[string]any `json:"title"`
+	Text       map[string]any `json:"text"`
+	Live       bool           `json:"live"`
+	Helped     int64          `json:"helped"`
+	DidNotHelp int64          `json:"did_not_help"`
+}
 type ChatConversations struct {
 	Id         string                      `json:"id"`
 	Channel    string                      `json:"channel"`
@@ -807,6 +856,18 @@ type QueuePlaces struct {
 	Id       string `json:"id"`
 	Sections []any  `json:"sections"`
 }
+type DevicesDevices struct {
+	Id             string `json:"id"`
+	Kind           string `json:"kind"`
+	Online         bool   `json:"online"`
+	WaitingRecords int64  `json:"waiting_records"`
+}
+type DevicesConnections struct {
+	Id     string `json:"id"`
+	Device string `json:"device"`
+	Screen string `json:"screen"`
+	State  string `json:"state"`
+}
 type QueueWaits struct {
 	Id       string               `json:"id"`
 	Sections []QueueWaitsSections `json:"sections"`
@@ -922,6 +983,18 @@ type TracePassesNew struct {
 	ColdHighTenths *int64         `json:"cold_high_tenths,omitempty"`
 	Record         map[string]any `json:"record,omitempty"`
 }
+type SupportTicketsNew struct {
+	Customer string  `json:"customer"`
+	Text     string  `json:"text"`
+	Lang     *string `json:"lang,omitempty"`
+	Kind     *string `json:"kind,omitempty"`
+	Ref      *string `json:"ref,omitempty"`
+}
+type SupportArticlesNew struct {
+	Title map[string]any `json:"title"`
+	Text  map[string]any `json:"text"`
+	Live  *bool          `json:"live,omitempty"`
+}
 type ChatConversationsNew struct {
 	Channel  string  `json:"channel"`
 	Customer string  `json:"customer"`
@@ -940,6 +1013,11 @@ type ChatStatusesNew struct {
 	Person string  `json:"person"`
 	Status string  `json:"status"`
 	Custom *string `json:"custom,omitempty"`
+}
+type ChatNoticesNew struct {
+	Person string `json:"person"`
+	Kind   string `json:"kind"`
+	About  string `json:"about"`
 }
 type OpsRecordsNew struct {
 	App    string         `json:"app"`
@@ -1012,10 +1090,17 @@ type QueueTicketsNew struct {
 	Contact  string  `json:"contact"`
 	Language *string `json:"language,omitempty"`
 }
+type DevicesConnectionsNew struct {
+	Device string `json:"device"`
+	Screen string `json:"screen"`
+}
 type VotingVotesNew struct {
 	Kind    string `json:"kind"`
 	Method  string `json:"method"`
 	Choices []any  `json:"choices"`
+}
+type DevicesConnectionsChange struct {
+	State string `json:"state"`
 }
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
@@ -1055,6 +1140,16 @@ type TracePassesChange struct {
 }
 type ProjectsProjectsChange struct {
 	Calendar string `json:"calendar"`
+}
+type SupportTicketsChange struct {
+	Text *string `json:"text,omitempty"`
+	Note *string `json:"note,omitempty"`
+	Ref  *string `json:"ref,omitempty"`
+}
+type SupportArticlesChange struct {
+	Title map[string]any `json:"title,omitempty"`
+	Text  map[string]any `json:"text,omitempty"`
+	Live  *bool          `json:"live,omitempty"`
 }
 type ChatConversationsChange struct {
 	State *string `json:"state,omitempty"`

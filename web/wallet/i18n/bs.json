@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Dodaj",
   "wl_again": "Kupujte ponovo",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Mlijeko",
   "wl_s_words": "Uživajte u kafi!",
   "wl_sample_gift": "Primjer poklona",
+  "wl_say_from": "Reci da je od mene",
   "wl_scan": "Skenirajte artikal",
   "wl_self": "Skenirajte i platite sami",
   "wl_self_why": "Skenirajte artikle dok kupujete, platite telefonom i preskočite kasu.",

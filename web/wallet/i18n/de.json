@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Hinzufügen",
   "wl_again": "Wieder einkaufen",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Milch",
   "wl_s_words": "Genießen Sie einen Kaffee!",
   "wl_sample_gift": "Beispielgeschenk",
+  "wl_say_from": "Dazusagen, dass es von mir ist",
   "wl_scan": "Artikel scannen",
   "wl_self": "Selbst scannen und zahlen",
   "wl_self_why": "Scannen Sie beim Einkaufen, zahlen Sie mit dem Telefon und sparen Sie sich die Kasse.",

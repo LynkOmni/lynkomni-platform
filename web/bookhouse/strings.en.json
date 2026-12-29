@@ -34,5 +34,14 @@
  "bh_as_of": "No internet. This list is from {time}.",
  "bh_nothing": "Nothing more starts today.",
  "bh_me": "Check me in",
- "bh_arrived": "The guest is here"
+ "bh_arrived": "The guest is here",
+ "bh_tr_open": "Tickets on a trip",
+ "bh_tr_at": "We are at",
+ "bh_tr_seat": "Seat {seat}, until {stop}",
+ "bh_tr_other": "This ticket is for another trip.",
+ "bh_tr_stop": "This ticket is not for this part of the way.",
+ "bh_tr_on": "On board: {n}",
+ "bh_tr_off": "Getting off here: {n}",
+ "bh_tr_wait": "Still to come in here: {n}",
+ "bh_tr_alone": "No internet. This phone has the list of this trip."
 }

@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Vérifier autre chose",
+  "rh_box": "Que voulez-vous vérifier ?",
+  "rh_code_mistyped": "Ce code contient une erreur. Retapez-le comme il est imprimé.",
+  "rh_code_written_right": "Le code est bien écrit. Sa recherche ouvre bientôt.",
+  "rh_email_look_alike": "Cette adresse imite LynkOmni. N'y répondez pas.",
+  "rh_email_ours": "LynkOmni utilise cette adresse, mais un expéditeur peut être imité. Cherchez votre mot secret dans l'e-mail.",
+  "rh_email_outside": "LynkOmni n'écrit pas depuis cette adresse.",
+  "rh_go": "Vérifier",
+  "rh_how": "Présentez le code au lecteur, ou tapez ce que vous voulez vérifier.",
+  "rh_link_look_alike": "Cette adresse imite LynkOmni. Ne l'ouvrez pas et n'y tapez rien.",
+  "rh_link_ours": "Cette adresse appartient à LynkOmni.",
+  "rh_link_outside": "Cette adresse n'appartient pas à LynkOmni. Ouvrez-la seulement si vous faites confiance à l'expéditeur.",
+  "rh_link_unsafe": "Ce n'est pas une adresse web sûre. Ne l'ouvrez pas.",
+  "rh_none": "Ce texte ne contient ni lien, ni adresse e-mail, ni code.",
+  "rh_none_how": "Vérifiez-le et saisissez-le à nouveau, ou adressez-vous au personnel.",
+  "rh_private": "Rien de ce que vous vérifiez ici n'est conservé.",
+  "rh_r_not_passed": "Non validé",
+  "rh_r_passed": "Validé",
+  "rh_r_please_check": "À vérifier",
+  "rh_r_waiting": "En attente",
+  "rh_sub": "Lien, adresse e-mail ou code LynkOmni",
+  "rh_title": "Est-ce vrai ?"
+ }
+}

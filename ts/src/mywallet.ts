@@ -1,6 +1,7 @@
 /** Gift cards, store credit, orders waiting for goods, and scan and pay yourself (SERVICES UPDATE 67.2, build section 7;
  *  account.lynkomni.com/wallet and /shopping). Rules: ts/src/walletlive.ts; the cloud keeps the truth (services/wallet.py). Words: web/wallet
  *  (prefix wl_); acts and typing carry the host's prefix; styles web/shell/rewards.css. */
+import { personNameHtml, type ShownName } from "./personname.js";
 import { noticeHtml } from "./errorbox.js";
 import { rwEsc, rwLang, rwSay } from "./myrewards.js";
 import type { RwLook } from "./myrewards.js";
@@ -13,10 +14,10 @@ export interface WlCard { id: string; shop: string; held: number; number: string
 export interface WlCredit { shop: string; held: number }
 export interface WlOrder { id: string; shop: string; what: string; need: number; have: number; ready: boolean }
 export interface WlShop { id: string; name: string; items: WlItem[] }
-export interface WlGift { code: string; shop: string; held: number; number: string; words: string }
+export interface WlGift { code: string; shop: string; held: number; number: string; words: string; /** Who sent it, only when they chose to say so. */ from?: ShownName | null }
 export interface WlData { cards: WlCard[]; credit: WlCredit[]; orders: WlOrder[]; shops: WlShop[]; gifts: WlGift[] }
 /** What only the cloud can say. The sandbox answers here; in use it is services/wallet.py. */
-export interface WlCloud { code: () => string; gift: () => string; look: () => boolean; later: (fn: () => void) => void; pay: (total: number, shop: string) => void; camera?: () => ScanCamera; copy: (text: string) => void }
+export interface WlCloud { code: () => string; gift: () => string; look: () => boolean; later: (fn: () => void) => void; pay: (total: number, shop: string) => void; camera?: () => ScanCamera; copy: (text: string) => void; /** How others see this person, for a gift that says who it is from. */ me?: () => ShownName }
 export const WL_GIFT = "https://account.lynkomni.com/wallet#";
 
 /** The sample: two gift cards, store credit, two orders and one shop with a few things on its shelf. `unit` is one step of money in the page's currency. */
@@ -24,13 +25,13 @@ export const wlSample = (unit: number): WlData => ({
   cards: [{ id: "c1", shop: "rw_s_shop", held: 25 * unit, number: "K7M2 QX4H 9TRB" }, { id: "c2", shop: "rw_s_homeshop", held: 40 * unit, number: "P3WD 6FJN 2VCA" }], credit: [{ shop: "rw_s_shop", held: 8 * unit }],
   orders: [{ id: "o1", shop: "rw_s_homeshop", what: "rw_s_kettle", need: 2000, have: 1000, ready: false }, { id: "o2", shop: "rw_s_homeshop", what: "wl_s_lamp", need: 1000, have: 1000, ready: true }],
   shops: [{ id: "corner", name: "wl_s_corner", items: [{ code: "4006381333931", name: "wl_s_milk", price: 2 * unit }, { code: "5901234123457", name: "wl_s_bread", price: 3 * unit }, { code: "4000417025005", name: "wl_s_apples", price: 4 * unit, unit: "kg" }, { code: "7622210449283", name: "wl_s_knife", price: 12 * unit, age: true }] }],
-  gifts: [{ code: "SAMPLE-GIFT", shop: "rw_s_shop", held: 15 * unit, number: "H8TC 4NYE 7QKM", words: "wl_s_words" }] });
+  gifts: [{ code: "SAMPLE-GIFT", shop: "rw_s_shop", held: 15 * unit, number: "H8TC 4NYE 7QKM", words: "wl_s_words", from: { name: "Amina B.", username: "amina.b", checked: true } }] });
 
 const WL_WHY: Record<string, [string, string]> = { unknown: ["wl_why_unknown", "wl_fix_unknown"], full: ["wl_why_full", "wl_fix_full"], number: ["wl_why_number", "wl_fix_number"], empty: ["wl_why_empty", "wl_fix_empty"], staff: ["wl_why_staff", "wl_fix_staff"], changed: ["wl_why_changed", "wl_fix_changed"], offline: ["rw_why_offline", "fd_go_online"], gift: ["wl_why_gift", "wl_fix_gift"], long: ["wl_why_long", "wl_fix_long"] };
 
 export class MyWallet {
   trip: LiveTrip | null = null; gift: WlGift | null = null;
-  private note: { at: string; ok: boolean; text: string; how?: string } | null = null; private sure = ""; private open = ""; private how = ""; private code = ""; private link: Record<string, string> = {}; private f: Record<string, string> = {}; private copied = "";
+  private note: { at: string; ok: boolean; text: string; how?: string } | null = null; private sure = ""; private open = ""; private how = ""; private code = ""; private link: Record<string, string> = {}; private f: Record<string, string> = {}; private copied = ""; private sayFrom = false;
   constructor(private readonly c: RwLook, private readonly cloud: WlCloud, public d: WlData) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private say = (s: string): string => (/^wl_s_\w+$/.test(s) ? this.t(s) : rwSay(this.c.t, s));
@@ -45,11 +46,11 @@ export class MyWallet {
   walletHtml(): string { return `${this.giftsHtml()}${this.ordersHtml()}<div class="card rw-card"><h2>${rwEsc(this.t("wl_self"))}</h2><p>${rwEsc(this.t("wl_self_why"))}</p><div class="actions">${this.btn("shopping", this.trip && this.trip.state !== "out" ? "wl_go_on" : "wl_begin", "primary")}</div></div>`; }
   private giftsHtml(): string {
     const g = this.gift, D = this.d;
-    const got = !g ? "" : `<div class="rw-gift"><strong>${rwEsc(this.t("wl_gift_for_you"))}</strong><p class="rw-big">${rwEsc(this.c.money(g.held))}</p><p>${rwEsc(this.say(g.shop))}</p>${g.words ? `<p data-names="off"><q>${rwEsc(this.say(g.words))}</q></p>` : ""}<div class="actions">${this.btn("keep", "wl_keep", "primary")}${this.btn("notnow", "wl_not_now")}</div></div>`;
+    const got = !g ? "" : `<div class="rw-gift"><strong>${rwEsc(this.t("wl_gift_for_you"))}</strong>${g.from ? `<p>${rwEsc(this.t("who_from"))}</p>${personNameHtml(g.from, this.t, this.c.icon("ui-check"))}` : ""}<p class="rw-big">${rwEsc(this.c.money(g.held))}</p><p>${rwEsc(this.say(g.shop))}</p>${g.words ? `<p data-names="off"><q>${rwEsc(this.say(g.words))}</q></p>` : ""}<div class="actions">${this.btn("keep", "wl_keep", "primary")}${this.btn("notnow", "wl_not_now")}</div></div>`;
     const cards = D.cards.map((x) => { const shop = this.say(x.shop), way = this.link[x.id], on = this.open === x.id ? this.how : "";
       const more = way || x.sent ? `<p class="note">${rwEsc(this.t("wl_on_its_way", { n: WALLET.gift.open_days }))}</p>${way ? `<bdi class="wl-link" dir="ltr">${rwEsc(way)}</bdi>` : ""}<div class="actions">${way ? this.btn(`copy:${x.id}`, this.copied === x.id ? "wl_copied" : "wl_copy", "secondary", shop) : ""}${this.btn(`back:${x.id}`, "wl_take_back", "secondary", shop)}</div>`
         : on === "show" ? `<p class="rw-big wl-code"><bdi>${rwEsc(this.code)}</bdi></p><p class="note">${rwEsc(this.t("wl_show_why"))}</p><div class="actions">${this.btn("shut", "wl_close")}</div>`
-        : on === "send" ? `${this.field(`words:${x.id}`, "wl_f_words", "wl_eg_words", ` maxlength="${WALLET.gift.words_most}" data-draft="wl-words"`)}<p class="note">${rwEsc(this.t("wl_send_why"))}</p><div class="actions">${this.btn(`make:${x.id}`, "wl_make", "primary", shop)}${this.btn("shut", "wl_close")}</div>`
+        : on === "send" ? `${this.field(`words:${x.id}`, "wl_f_words", "wl_eg_words", ` maxlength="${WALLET.gift.words_most}" data-draft="wl-words"`)}${this.cloud.me ? `<label class="kd-switch"><input type="checkbox" data-act="${rwEsc(this.c.prefix)}from"${this.sayFrom ? " checked" : ""}><span>${rwEsc(this.t("wl_say_from"))}</span></label>${this.sayFrom ? personNameHtml(this.cloud.me(), this.t, this.c.icon("ui-check")) : ""}` : ""}<p class="note">${rwEsc(this.t("wl_send_why"))}</p><div class="actions">${this.btn(`make:${x.id}`, "wl_make", "primary", shop)}${this.btn("shut", "wl_close")}</div>`
         : `<div class="actions">${x.held > 0 ? this.btn(`show:${x.id}`, "wl_show", "secondary", shop) + this.btn(`send:${x.id}`, "wl_send", "secondary", shop) : ""}</div>`;
       return `<li class="wl-item"><strong>${rwEsc(shop)}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span><bdi class="rw-code note">${rwEsc(x.number)}</bdi><div class="wl-more">${this.told(x.id)}${more}</div></li>`; }).join("");
     const credit = D.credit.map((x) => `<li><strong>${rwEsc(this.t("wl_credit_at", { shop: this.say(x.shop) }))}</strong><span class="wl-held">${rwEsc(this.c.money(x.held))}</span></li>`).join("");
@@ -101,6 +102,7 @@ export class MyWallet {
       case "send": if (card) { this.open = id; this.how = "send"; } break;
       case "shut": this.open = this.how = this.code = ""; break;
       case "make": if (card) { const w = (this.f[`words:${id}`] ?? "").trim(); if ([...w].length > WALLET.gift.words_most) { this.bad(id, "long"); break; } this.link[id] = WL_GIFT + this.cloud.gift(); card.sent = "1"; this.open = this.how = ""; delete this.f[`words:${id}`]; this.good(id, "wl_made"); } break;
+      case "from": this.sayFrom = !this.sayFrom; break;
       case "copy": if (this.link[id]) { this.cloud.copy(this.link[id]!); this.copied = id; } break;
       case "back": if (card) { delete this.link[id]; delete card.sent; this.good(id, "wl_yours"); } break;
       case "look": this.openGift(this.f["gift"] ?? ""); break; case "sample": if (D.gifts[0]) this.openGift(D.gifts[0].code); break; case "notnow": this.gift = null; break;

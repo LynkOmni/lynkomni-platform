@@ -522,6 +522,11 @@ export class LiveBooking {
     const b = this.get(id); if (!this.may(by, "desk")) return bkRefuse("not_allowed"); if (!b || b.state !== "checked_in" || to >= b.to || to <= b.from) return bkRefuse("state");
     b.to = to; b.quote = quote; b.log.push({ t: this.now(), what: "leaves_early", by }); this.owe(b, this.paidIn(b) - this.givenBack(b) - quote.total); this.freed(); return { ok: true, id, owed_back: b.owed_back };
   }
+  /** Part of the price given back while the booking goes on, such as for hours without water. It shows as its own line. */
+  less(id: string, amount: number, tag: string, by: string): BkRes & { owed_back?: number } {
+    const b = this.get(id); if (!this.may(by, "desk")) return bkRefuse("not_allowed"); if (!b || !["confirmed", "checked_in"].includes(b.state)) return bkRefuse("state"); if (!bkWhole(amount) || amount < 1 || amount > b.quote.total) return bkRefuse("not_whole");
+    b.quote = { ...b.quote, lines: [...b.quote.lines, { what: "offer", n: 1, each: -amount, amount: -amount, tag }], total: b.quote.total - amount }; this.owe(b, this.paidIn(b) - this.givenBack(b) - b.quote.total); return { ok: true, id, owed_back: b.owed_back };
+  }
   /** Bookings from another system keep the price they were made at (ts/src/hotellive.ts checks the list first). */
   priceKept(id: string, quote: BkQuote, by: string): BkRes { const b = this.get(id); if (!this.may(by, "set_up")) return bkRefuse("not_allowed"); if (!b) return bkRefuse("no_booking"); b.quote = quote; return { ok: true, id }; }
 

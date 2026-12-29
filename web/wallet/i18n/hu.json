@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Hozzáadás",
   "wl_again": "Vásárlás újra",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Tej",
   "wl_s_words": "Jó kávézást!",
   "wl_sample_gift": "Mintaajándék",
+  "wl_say_from": "Írja oda, hogy tőlem van",
   "wl_scan": "Termék beolvasása",
   "wl_self": "Olvassa be és fizessen egyedül",
   "wl_self_why": "Olvassa be a termékeket vásárlás közben, fizessen telefonnal, és kerülje el a pénztárt.",

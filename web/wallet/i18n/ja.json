@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "追加",
   "wl_again": "もう一度買い物する",
@@ -70,6 +70,7 @@
   "wl_s_milk": "牛乳",
   "wl_s_words": "コーヒーをどうぞ！",
   "wl_sample_gift": "サンプルのギフト",
+  "wl_say_from": "自分からだと伝える",
   "wl_scan": "商品をスキャン",
   "wl_self": "自分でスキャンして支払う",
   "wl_self_why": "買い物しながら商品をスキャンし、スマートフォンで支払えば、レジに並びません。",

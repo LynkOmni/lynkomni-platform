@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Avbryt",
+  "or_e_both": "Ingen förbereder och godkänner samma sak. Ta bort en av de två.",
+  "or_e_name": "Skriv ett namn på högst {n} bokstäver som ingen annan roll har.",
+  "or_e_nothing": "Välj minst en sak som rollen får göra.",
+  "or_from": "Byggd från",
+  "or_intro": "En roll som du bygger från en av de fem. Den får göra mindre, aldrig mer.",
+  "or_name": "Rollens namn",
+  "or_name_eg": "Skiftledare",
+  "or_new": "Ny roll",
+  "or_plan": "Ingår i Max med ett Enterprise-avtal.",
+  "or_remove": "Ta bort",
+  "or_save": "Spara",
+  "or_title": "Egna roller",
+  "or_used": "Personer med den här rollen: {n}. Ge dem en annan roll först."
+ }
+}
