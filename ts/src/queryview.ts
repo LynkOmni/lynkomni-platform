@@ -21,7 +21,7 @@ import { qyDraftCheck, qyHard, qyWants } from "./queryhard.js";
 import type { QyHard } from "./queryhard.js";
 import { qyHistAll, qyReadHistory, qyTrails } from "./queryhist.js";
 import type { QyDayOrder, QyHistKind } from "./queryhist.js";
-import { qyLabelTrail, qySiteList, qyWays, qyWebParts } from "./querysee.js";
+import { qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts } from "./querysee.js";
 import { qhPlain } from "./queryhard.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "./querymore.js";
 import type { QyTheme } from "./querymore.js";
@@ -134,6 +134,7 @@ export class QueryView {
     if (this.page === "site") add(this.many("findings") > this.finds.length ? `${t("qy_found", { n: this.c.num(this.many("findings")) })}. ${t("qy_shown_of", { a: this.c.num(this.finds.length), b: this.c.num(this.many("findings")) })}` : t("qy_found", { n: this.c.num(this.finds.length) }), ["soon", "found", "do", "page"], this.finds.map((f) => { const [say, fix] = this.said(f); return [t(`qy_l_${f.level}`), f.count > 1 ? `${say} (${this.c.num(f.count)})` : say, fix, f.page]; }));
     if (this.page === "site") shares(t("qy_sa"), this.asideRows());
     if (this.page === "ranks") { shares(t("qy_kb"), this.seldomRows()); shares(t("qy_ka"), this.clashRows()); shares(t("qy_kd"), this.deviceRows()); }
+    if (this.page === "visitors") { const r = this.timeRows(); if (r.lines.length) S.push({ heading: t("qy_vt"), lines: r.lines.map(plain) }); shares(t("qy_vt"), r.bars); }
     if (this.page === "site") shares(t("qy_rl"), this.ruleRows().map((x) => ({ name: x.name, text: [x.what, x.text, x.shown].filter(Boolean).join(" · ") })));
     if (this.page === "site") { shares(t("qy_wb"), this.webBars()); for (const x of this.webParts()) shares(x.name, x.rows); shares(t("qy_sz"), [...this.shareGaps(), ...(this.w.web?.share.rows ?? []).map((x) => ({ name: x.path, text: [x.title, x.text, x.picture, ...this.shareNotes(x)].filter(Boolean).join(" · ") }))]); }
     if (this.page === "site") shares(t("qy_oc"), this.ownLines().map((x) => ({ name: `${x.day} · ${x.name}`, text: x.about.join(" · ") })));
@@ -510,6 +511,13 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
     return this.card(t("qy_sl"), `${n ? this.btn(big ? "wholelist" : "save:list", t("qy_sl_do", { n: this.c.num(n) }), "main") : `<p>${qvEsc(t("qy_no_data"))}</p>`}<h3>${qvEsc(t("qy_te"))}</h3><p>${qvEsc(t("qy_te_sub"))}</p><p>${qvEsc(t("qy_te_how", { f: qvApart(`${w.tell.key}.txt`) }))}</p><pre class="qv-code" tabindex="0" aria-label="${qvEsc(t("qy_add_code"))}"><code>${qvEsc(w.tell.key)}</code></pre>${bad ? `<p class="qv-note bad" role="status">${qvEsc(t(`qy_te_${w.tell.state}`))}</p>` : ""}${["owner", "manager"].includes(w.live.role(this.who) ?? "") ? this.btn("announce", t(on ? "qy_te_off" : "qy_te_on"), on ? "soft" : "main") : `<p class="qv-sub">${qvEsc(t(on ? "qy_te_is" : "qy_te_not"))}</p>`}`, t("qy_sl_sub"));
   }
   private limitCard(): string { const t = this.c.t; return this.card(t("qy_lm"), `<label class="qv-field"><span>${qvEsc(t("qy_lm_label"))}</span><input inputmode="numeric" id="qin-limit" data-in="qin-limit" data-qin="limit" aria-label="${qvEsc(t("qy_lm_label"))}" value="${qvEsc(this.f["limit"] || this.c.num(this.w.live.limit(this.w.site)))}" placeholder="${this.c.num(3)}"></label>${this.btn("limit", t("qy_keep_it"), "main")}`, t("qy_lm_sub")); }
+  private timeRows(): { bars: { name: string; bp: number; text: string }[]; lines: string[] } {
+    const t = this.c.t, S = QUERY_REG.trail.spans, at = S.find((x) => String(x[0]) === this.f["span"]) ?? S[1], r = qyOverTime(this.w.trail, this.w.today, at[0]!, at[1]!, QUERY_REG.trail.year), top = Math.max(1, ...r.bars.map((b) => b.n)), n = (x: number): string => this.c.num(x); if (r.now === null) return { bars: [], lines: [] };
+    return { bars: r.bars.map((b) => ({ name: b.from === b.to ? this.c.day(b.from) : `${this.c.day(b.from)} – ${this.c.day(b.to)}`, bp: Math.round((b.n * 10_000) / top), text: n(b.n) })), lines: [`${t("qy_vt_days", { n: at[0]! })}: ${n(r.now)}`, ...(r.before === null ? [] : [t("qy_vt_before", { n: n(r.before) })]), ...(r.year === null ? [] : [t("qy_vt_year", { n: n(r.year) })])] }; }
+  /** Visits over a time the person picks. */
+  private timeCard(): string {
+    const t = this.c.t, r = this.timeRows(); if (!r.lines.length) return this.card(t("qy_vt"), "");
+    return this.card(t("qy_vt"), `${this.choose("span", t("qy_vt_pick"), QUERY_REG.trail.spans.map((x) => [String(x[0]), t("qy_vt_days", { n: x[0]! })]))}<p><b>${qvEsc(r.lines[0]!)}</b></p>${r.lines.slice(1).map((x) => `<p class="qv-sub">${qvEsc(x)}</p>`).join("")}${this.bars(r.bars)}`); }
   private topCard(): string {
     const t = this.c.t, r = qyTopPages(this.w.live.visitsOf(this.w.site, "page", this.since())), row = (a: string, b: string, c = ""): string => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(a))}</b>${c ? `<span>${qvEsc(c)}</span>` : ""}</span><strong>${b}</strong></li>`;
     return this.card(t("qy_tp"), r.all ? `<ul class="qv-list">${r.pages.map((x) => row(x.path, this.c.num(x.visits), this.pct(x.share_bp))).join("")}</ul>${r.parts.length > 1 ? `<h3>${qvEsc(t("qy_tp_parts"))}</h3><ul class="qv-list">${r.parts.slice(0, 10).map((x) => row(x.part, this.c.num(x.visits))).join("")}</ul>` : ""}` : `<p>${qvEsc(t("qy_no_data"))}</p>`, this.days());
@@ -895,7 +903,7 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
     const t = this.c.t, q = this.w.live, s = this.w.site, bars = (by: "source" | "device") => this.visitBars(by);
     const list = (found: boolean): string => { const l = q.searches(s, found); return l.length ? `<ul class="qv-list">${l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.word)}</b></span><strong>${this.c.num(x.n)}</strong></li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_no_data"))}</p>`; };
     const add = this.embed("", "\n<lynk-search></lynk-search>");
-    return `<div class="qv-cols">${this.card(t("qy_came"), this.bars(bars("source")), this.days("qy_came_sub"))}${this.card(t("qy_nothing_found"), list(false), this.days("qy_nothing_found_sub"))}${this.card(t("qy_typed"), list(true), this.days("qy_typed_sub"))}${this.card(t("qy_devices"), this.bars(bars("device")), this.days())}${this.speedCard()}${this.topCard()}${this.waysCard()}${this.doorCard()}${add ? this.card(t("qy_add"), add, t("qy_add_sub")) : ""}</div>`;
+    this.f["span"] ??= "28"; return `<div class="qv-cols">${this.timeCard()}${this.card(t("qy_came"), this.bars(bars("source")), this.days("qy_came_sub"))}${this.card(t("qy_nothing_found"), list(false), this.days("qy_nothing_found_sub"))}${this.card(t("qy_typed"), list(true), this.days("qy_typed_sub"))}${this.card(t("qy_devices"), this.bars(bars("device")), this.days())}${this.speedCard()}${this.topCard()}${this.waysCard()}${this.doorCard()}${add ? this.card(t("qy_add"), add, t("qy_add_sub")) : ""}</div>`;
   }
   /** What an invitation says before anybody accepts; the person is signed in, and nothing of the business is shown yet. */
   private invited(): string {

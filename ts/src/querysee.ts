@@ -41,6 +41,15 @@ export interface QyWebRow { path: string; links: number; taps: number | null; vi
 /** How one page can look when somebody shares it; `same`: how many own pages show this same picture. */
 export interface QyShared { path: string; title: string; text: string; own_title: boolean; own_text: boolean; picture: string; visits: number; same: number }
 export interface QyWeb { share: { pages: number; no_picture: number; no_title: number; no_text: number; rows: QyShared[] }; taps: [taps: number | null, pages: number][]; top: QyWebRow[]; far: QyWebRow[]; alone: QyWebRow[]; far_n: number; alone_n: number }
+/** Visits by day, two years back, and the days on which the service itself did not count. */
+export interface QyTrail { days: [day: string, visits: number][]; doubt: string[] }
+/** Visits of the last n days, beside the n days before and the same days 52 weeks earlier; null where there is nothing honest to compare with. */
+export function qyOverTime(x: QyTrail, today: string, span: number, step: number, year: number): { now: number | null; before: number | null; year: number | null; bars: { from: string; to: string; n: number }[] } {
+  const on = (n: number): string => new Date(Date.parse(`${today}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10), first = x.days[0]?.[0] ?? null;
+  const sum = (far: number, near: number): number => { const a = on(far), b = on(near); return x.days.reduce((s, [d, n]) => (d >= a && d <= b ? s + n : s), 0); }, sure = (far: number, near: number): boolean => first !== null && first <= on(far) && !x.doubt.some((d) => d >= on(far) && d <= on(near));
+  const ok = sure(span - 1, 0), same = (back: number): number | null => (ok && sure(span - 1 + back, back) ? sum(span - 1 + back, back) : null);
+  return { now: first === null ? null : sum(span - 1, 0), before: same(span), year: span === year ? null : same(year), bars: first === null ? [] : Array.from({ length: span / step }, (_, i) => span - (i + 1) * step).map((near) => ({ from: on(near + step - 1), to: on(near), n: sum(near + step - 1, near) })).filter((b) => b.to >= first) };
+}
 /** One row of all websites, from the cloud (services/query_see.py overview). Null: no data, never 0. */
 export interface QySiteRow { site: string; health: number | null; visits: number | null; before: number | null; up: number; down: number }
 

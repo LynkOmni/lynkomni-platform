@@ -14,7 +14,7 @@ import { qyRules, qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src
 import { qyOwnChanges } from "../src/queryrivals.js";
 import type { QyPrint } from "../src/queryrivals.js";
 import { qyTopPages, qyWhatChanged } from "../src/querynews.js";
-import { qyLabelTrail, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
+import { qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
 import { qyFrontCheck, qySpeedLevel, qyWithin } from "../src/querysite.js";
 import { qyDraftCheck, qyHard, qyWants } from "../src/queryhard.js";
@@ -286,7 +286,7 @@ test("LynkAssist writes a title or a description for a finding; it waits for a p
 test("a client's person sees only the own website, no other client, no staff, and no button or box that is not for them", () => {
   const { v, w } = make(), q = w.live; q.addClient("Ama", "Bread Client", ""); q.addClient("Ama", "Secret Hotel", ""); const [mine, other] = [...q.clients.values()].slice(-2); q.addPerson("Ama", "Cora", "client"); v.who = "Cora";
   other!.people.add("Cora"); for (const p of [...QY_PAGES, "report", "shop"] as const) { v.page = p; assert.ok(v.draw().includes(W["qy_not_shared"]!), p); assert.equal(v.doc("en", "ltr"), null, p); }
-  q.sites.get(w.site)!.client = mine!.id; mine!.people.add("Cora"); for (const p of [...QY_PAGES, "report", "shop"] as const) { v.page = p; const h = v.draw(), all = h + JSON.stringify(v.doc("en", "ltr")); for (const x of ["Secret Hotel", "amas-cafe", "Keza", "Joel", "Lina"]) assert.ok(!all.includes(x), `${p}: ${x}`); assert.ok(!/data-qy="(yes|no|site|follow|rival|links|fact|hand|goal|client|askfix|task|keepsheet|mark|tone|send)[:"]/.test(h), p); if (["links", "answers", "visitors"].includes(p)) assert.ok(!/<(input|textarea|select)/.test(h), p); }
+  q.sites.get(w.site)!.client = mine!.id; mine!.people.add("Cora"); for (const p of [...QY_PAGES, "report", "shop"] as const) { v.page = p; const h = v.draw(), all = h + JSON.stringify(v.doc("en", "ltr")); for (const x of ["Secret Hotel", "amas-cafe", "Keza", "Joel", "Lina"]) assert.ok(!all.includes(x), `${p}: ${x}`); assert.ok(!/data-qy="(yes|no|site|follow|rival|links|fact|hand|goal|client|askfix|task|keepsheet|mark|tone|send)[:"]/.test(h), p); if (["links", "answers", "visitors"].includes(p)) assert.ok(!/<(input|textarea|select)/.test(h.replace(/<select id="qin-span"[\s\S]*?<\/select>/, "")), p); }   // the time shown may be picked by anyone
   v.page = "setup"; v.draw(); assert.equal(v.page, "home"); v.who = "Keza"; v.page = "approve"; assert.ok(!/data-qy="(yes|no):/.test(v.draw())); v.who = "Joel"; assert.ok(/data-qy="yes:/.test(v.draw()));
 });
 test("a website checked in two parts gives exactly what one whole check gives", () => {
@@ -368,4 +368,12 @@ test("what a website check reads: left out addresses, most pages, how often; an 
   const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_cr"]!)); v.f["crleave"] = "/tag\n\n /print "; v.f["crmost"] = "1,500"; v.f["crevery"] = "month"; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: ["/tag", "/print"], most: 1500, every: "month" }); assert.deepEqual(q.changes.at(-1)!.kind, "scope");
   assert.match(v.draw(), /value="month" selected/); v.f["crleave"] = "tag"; v.act("scope"); assert.equal(v.note!.ok, false); assert.equal(v.f["crleave"], "tag", "a wrong entry stays typed"); v.f["crleave"] = ""; v.f["crmost"] = ""; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: [], most: null, every: "month" });
   assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).every, "month"); v.who = "Keza"; assert.ok(!v.draw().includes(W["qy_cr"]!)); assert.ok(!q.setScope("Keza", w.site, { leave: [], most: null, every: "week" }).ok);
+});
+test("visits over a time a person picks: worked out by hand, and nothing compared where counting had not begun or stood still", () => {
+  const day = (n: number): string => new Date(Date.UTC(2026, 11, 25) - n * 86_400_000).toISOString().slice(0, 10), days = Array.from({ length: 392 }, (_, i): [string, number] => [day(391 - i), 391 - i < 28 ? 3 : 391 - i < 56 ? 2 : 1]);
+  const a = qyOverTime({ days, doubt: [] }, day(0), 28, 7, 364); assert.deepEqual([a.now, a.before, a.year], [84, 56, 28]); assert.deepEqual(a.bars.map((b) => b.n), [21, 21, 21, 21]); assert.deepEqual([a.bars[0]!.from, a.bars[3]!.to], [day(27), day(0)]);
+  assert.deepEqual([7, 84, 364].map((n) => { const r = qyOverTime({ days, doubt: [] }, day(0), n, n === 7 ? 1 : n === 84 ? 7 : 28, 364); return [r.now, r.before, r.year, r.bars.length]; }), [[21, 21, 7, 7], [84 + 56 + 28, 84, null, 12], [84 + 56 + 308, null, null, 13]]);
+  const b = qyOverTime({ days, doubt: [day(30)] }, day(0), 28, 7, 364); assert.deepEqual([b.now, b.before, b.year], [84, null, 28]); const c = qyOverTime({ days, doubt: [day(3)] }, day(0), 28, 7, 364); assert.deepEqual([c.before, c.year], [null, null]);
+  const d = qyOverTime({ days: [[day(9), 5]], doubt: [] }, day(0), 28, 7, 364); assert.deepEqual([d.now, d.before, d.bars.map((x) => x.n)], [5, null, [5, 0]]); assert.equal(qyOverTime({ days: [], doubt: [] }, day(0), 28, 7, 364).now, null);
+  const { v } = make(); v.page = "visitors"; const h = v.draw(); assert.ok(h.includes("Last 28 days: 1260")); v.f["span"] = "364"; assert.match(v.draw(), /value="364" selected/); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_vt"]!));
 });
