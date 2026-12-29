@@ -1,0 +1,146 @@
+"""An email of the business becomes work in LynkOmni: an order, an invoice, a booking, a support ticket or a task.
+
+The mail system (mail/src/works.ts) reads the email, a person there looks at every field and says yes, and the result arrives here
+over one sealed line. One key makes one record, however often it is sent, so a second press or a lost answer never doubles work.
+
+A ticket is opened in LynkCRM and a task is added in LynkProj at once. An order, an invoice and a booking are only drafts that wait
+in their own service: a person there finishes them, because prices, stock, tax and free hours are known there and not in an email.
+Nothing here issues an invoice, confirms a booking or moves money.
+
+The words of the email and the contact stay in the PII vault; the record keeps their references. A business without a key has no
+line, and nothing is answered."""
+import hmac, json, threading, time
+from core.money import CURRENCIES
+from core.regions import business_currency
+from services.improvements import Table
+from services.mail_stops import KEY_LEAST, LATE_S, seal
+
+KINDS = {"order": ("ORD", "/business/online-shop"), "invoice": ("DOC", "/invoicing"), "booking": ("BK", "/booking"), "ticket": ("CASE", "/crm"), "task": ("TSK", "/project")}
+DRAFTS = ("order", "invoice", "booking")                    # these wait for a person in their own service
+HOST, PROJECT, BY = "app.lynkomni.com", "Email", "mail"
+
+
+class MailWork:
+    def __init__(s, p, now=time.time):
+        s.p, s.now, s.keys, s.made, s.lock = p, now, {}, Table(p.c.store.db, "mail_work"), threading.RLock()
+
+    def connect(s, business, key):
+        """The key only this business's mail and LynkOmni know. It comes from the secret store and is never shown again."""
+        if not isinstance(key, str) or len(key) < KEY_LEAST:
+            raise ValueError("the key needs at least %d characters" % KEY_LEAST)
+        s.keys[business] = key
+
+    def disconnect(s, business):
+        s.keys.pop(business, None)
+
+    def kinds(s, business):
+        """What an email can become in this business: a ticket only where its LynkCRM plan has cases."""
+        return [k for k in KINDS if k != "ticket" or s.p.crm.ent(business).get("cases")]
+
+    def answer(s, business, body, at, sealed):
+        """One question of the mail system. Anything not sealed with the business's own key, or older than five minutes, is refused."""
+        key = s.keys.get(business)
+        if not key or not str(at).isdigit() or abs(s.now() - int(at)) > LATE_S or not hmac.compare_digest(seal(key, at, body), str(sealed)):
+            raise PermissionError("not sealed by this business's mail")
+        q = json.loads(body)
+        if not isinstance(q, dict):
+            raise ValueError("this question can't be read")
+        if q.get("ask") == "kinds":
+            profile = s.p.c.profile(business)
+            return {"kinds": s.kinds(business), "currency": business_currency(profile.get("currency"), profile.get("country"))}
+        if q.get("ask") != "make":
+            raise ValueError("this question can't be read")
+        with s.lock:                                                        # two presses at once wait for each other
+            return s._make(business, q)
+
+    # ---- one record for one key --------------------------------------------------------------------------------------------------
+    @staticmethod
+    def _text(d, name, most, needed=False):
+        x = d.get(name, "")
+        if not isinstance(x, str) or len(x) > most or (needed and not x.strip()):
+            raise ValueError(f"{name} can't be read")
+        return x.strip()
+
+    @staticmethod
+    def _whole(d, name, most):
+        x = d.get(name)
+        if x is not None and (type(x) is not int or not 0 <= x <= most):
+            raise ValueError(f"{name} is not a whole number")
+        return x
+
+    def _make(s, business, q):
+        key, d = q.get("key"), q.get("draft")
+        if not isinstance(key, str) or not 0 < len(key) <= 400 or not isinstance(d, dict) or d.get("kind") not in KINDS:
+            raise ValueError("this question can't be read")
+        slot, kind = f"{business}|{key}", d["kind"]
+        old = s.made.get(slot)
+        if old:
+            return s._said(old)
+        if kind not in s.kinds(business):
+            raise PermissionError("this business doesn't use that service")
+        title, note, name, address = s._text(d, "title", 200, True), s._text(d, "note", 5000), s._text(d, "name", 200), s._text(d, "address", 320)
+        day, minute, amount, currency = s._whole(d, "day", 4_000_000_000_000), s._whole(d, "time", 1439), s._whole(d, "amount", 2 ** 53 - 1), s._text(d, "currency", 3)
+        if amount and currency not in CURRENCIES:
+            raise ValueError("an amount needs its currency")
+        if kind == "invoice" and not amount or kind == "booking" and day is None:
+            raise ValueError("an invoice needs an amount and a booking a day")
+        by = q.get("by") if isinstance(q.get("by"), dict) else {}
+        address_by = s._text(by, "address", 320, True)                       # who pressed: only in the vault, the records say "mail"
+        rec = {"merchant": business, "kind": kind, "state": "waiting" if kind in DRAFTS else "made", "at": s.now(), "customer": None, "day": None if day is None else day // 86_400_000,
+               "time": minute, "amount_minor": amount or None, "currency": currency if amount else None}
+        words = {"title": title, "note": note, "by": address_by}
+        if kind != "task":
+            rec["customer"] = s._customer(business, name, address)
+        if kind == "task":
+            rec["number"] = s.p.projects.add_task(business, s._project(business), BY, title, source="email", due=rec["day"])
+        elif kind == "ticket":
+            rec["case"] = s.p.crm.open_case(business, rec["customer"], hour=int(s.now()) // 3600)["case"]
+            rec["number"] = s.p.ids.assign("CASE", rec["case"])
+        else:
+            rec["number"] = s.p.ids.assign(KINDS[kind][0], "mail-work:" + slot)
+        rec["words_ref"] = s.p.vault.put(rec["number"], "mail_work", json.dumps(words, ensure_ascii=False))
+        s.made.put(slot, rec)
+        return s._said(rec)
+
+    @staticmethod
+    def _said(rec):
+        return {"number": rec["number"], "link": f"https://{HOST}{KINDS[rec['kind']][1]}"}
+
+    def _customer(s, business, name, address):
+        """The customer with this email address in LynkCRM, else a new record there. Without an address nobody is guessed by name."""
+        if address:
+            for one in s.p.mail_stops._people(business, address):
+                return one
+        if not address and not name:
+            return None
+        return s.p.crm.create(business, BY, "customer", name=name or None, email=address or None, source="email")
+
+    def _project(s, business):
+        """Tasks from emails gather in one project of the business."""
+        slot = f"{business}|"
+        own = s.made.get(slot)
+        if own and s.p.projects.projects.get(own["project"]):
+            return own["project"]
+        pid = s.p.projects.create(business, BY, PROJECT)
+        s.made.put(slot, {"merchant": business, "kind": "", "project": pid})
+        return pid
+
+    # ---- the drafts that wait for a person ------------------------------------------------------------------------------------------
+    def waiting(s, business, kind):
+        """The drafts of one service, the oldest first, with their words from the vault."""
+        out = []
+        for _, r in s.made.items():
+            if r["merchant"] == business and r["kind"] == kind and r.get("state") == "waiting":
+                out.append({k: r[k] for k in ("number", "customer", "day", "time", "amount_minor", "currency", "at")} | json.loads(s.p.vault.get(r["words_ref"])))
+        return out
+
+    def finish(s, business, number, record=None):
+        """The person in that service made the real record from the draft, or let it go (no record). Once."""
+        for _, r in s.made.items():
+            if r["merchant"] == business and r.get("number") == number and r["kind"] in DRAFTS:
+                if r["state"] != "waiting":
+                    raise ValueError("this draft is finished already")
+                r["became"] = record
+                r["state"] = "made" if record else "let_go"
+                return r["state"]
+        raise KeyError("no such draft")

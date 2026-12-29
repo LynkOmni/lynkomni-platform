@@ -140,7 +140,7 @@
   {"id": "checked_business_mark", "group": "What makes it one of a kind", "name": "Checked business mark", "for": "both", "step": 3, "tiers": ["Sees it", "Sees it", "Can get it", "Can get it"], "state": "to_build"},
   {"id": "wrong_person_guard", "group": "What makes it one of a kind", "name": "Wrong person guard", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "act_inside_the_email", "group": "What makes it one of a kind", "name": "Act inside the email", "for": "both", "step": 3, "tiers": [true, true, true, true], "state": "to_build"},
-  {"id": "email_becomes_work", "group": "What makes it one of a kind", "name": "Email becomes work", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "to_build"},
+  {"id": "email_becomes_work", "group": "What makes it one of a kind", "name": "Email becomes work", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "promises_kept", "group": "What makes it one of a kind", "name": "Promises kept", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "today_page", "group": "What makes it one of a kind", "name": "Today page", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "follow_my_request", "group": "What makes it one of a kind", "name": "Follow my request", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},

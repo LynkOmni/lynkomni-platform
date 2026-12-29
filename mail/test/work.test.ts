@@ -1,6 +1,6 @@
 /** An email becomes work: what is read from it, who makes it, and that it is made once. */
 import { test } from "node:test"; import assert from "node:assert/strict";
-import { checked, decimals, minorOf, readWork, sumsIn, theSum, timeIn, type Work, type WorkDraft, type WorkHouse } from "../src/work.js"; import { WorkLine } from "../src/side.js"; import { sealed } from "../src/ticket.js";
+import { decimals, minorOf, sumsIn, theSum } from "../src/sums.js"; import { checked, readWork, timeIn, type Work, type WorkDraft, type WorkHouse } from "../src/work.js"; import { WorkLine } from "../src/side.js"; import { sealed } from "../src/ticket.js";
 import { mail, PASS, T0, who } from "./help.js"; import { company, home, says, v } from "./home.js";
 const DAY = 86_400_000;
 class Shop implements WorkHouse {

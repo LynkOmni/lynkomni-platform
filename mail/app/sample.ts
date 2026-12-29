@@ -129,6 +129,7 @@ export class SampleDoor implements Door {
   async confirm(id: string): Promise<Answer> { const t = Date.now(); SAID.set(`${id}:ama`, t); return { v: t }; }
   async saw(): Promise<Answer> { return { v: { done: true } }; }
   private gone = new Set<string>();
+  works(): boolean { return true; }
   async unlock(id: string): Promise<Answer> { const m = this.all.flatMap((c) => c.msgs).find((x) => x.id === id); return m?.lock ? { v: { ...m.lock, over: true, called: true } } : { error: "message_unknown" }; }
   async recall(id: string): Promise<Answer> { const m = this.all.flatMap((c) => c.msgs).find((x) => x.id === id); this.gone.add(id); return { v: [...(m?.to ?? []), ...(m?.cc ?? [])].map((w, k) => ({ address: w.email, how: !w.email.endsWith("@group.example") ? "outside" : k % 2 ? "read" : "back" })) }; }
   async unplan(id: string): Promise<Draft | null> { const c = this.all.find((x) => x.id === id), m = c?.msgs[0]; if (!c || !m) return null; this.all = this.all.filter((x) => x !== c); const d: Draft = { id: `d-${id}`, box: c.box, to: m.to.map((w) => w.email), cc: m.cc.map((w) => w.email), bcc: [], subject: c.subject, html: m.html, files: m.files, reply: "", at: Date.now() }; this.save(d); return d; }
