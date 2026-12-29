@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "در پیشخوان بپرسید.",
   "rs_box_card": "یک کارت کاغذی",
@@ -22,7 +22,6 @@
   "rs_e_locked": "کارت‌های ناشناس زیادی امتحان شد.",
   "rs_end": "پایان",
   "rs_have_card": "کارت دارم",
-  "rs_left": "تا {n} ثانیهٔ دیگر بسته می‌شود",
   "rs_new_card": "یک کارت به من بدهید",
   "rs_no": "الان نه",
   "rs_offline": "اکنون اینترنت نیست. کارت‌ها کار می‌کنند، اما جایزه‌ها باید صبر کنند.",

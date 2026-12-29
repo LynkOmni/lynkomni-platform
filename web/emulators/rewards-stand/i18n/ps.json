@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "په کاونټر کې وپوښتئ.",
   "rs_box_card": "د کاغذ کارت",
@@ -22,7 +22,6 @@
   "rs_e_locked": "ډېر ناپېژندل شوي کارتونه وازمویل شول.",
   "rs_end": "پای",
   "rs_have_card": "زه کارت لرم",
-  "rs_left": "په {n} ثانیو کې تړل کېږي",
   "rs_new_card": "ماته یو کارت راکړئ",
   "rs_no": "اوس نه",
   "rs_offline": "اوس انټرنېټ نشته. کارتونه کار کوي، خو انعامونه باید صبر وکړي.",

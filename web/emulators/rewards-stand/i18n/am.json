@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "በባንኮኒው ይጠይቁ።",
   "rs_box_card": "የወረቀት ካርድ",
@@ -22,7 +22,6 @@
   "rs_e_locked": "በጣም ብዙ የማይታወቁ ካርዶች ተሞክረዋል።",
   "rs_end": "ጨርስ",
   "rs_have_card": "ካርድ አለኝ",
-  "rs_left": "በ{n} ሰከንድ ውስጥ ይዘጋል",
   "rs_new_card": "ካርድ ስጡኝ",
   "rs_no": "አሁን አይደለም",
   "rs_offline": "አሁን ኢንተርኔት የለም። ካርዶች ይሠራሉ፣ ሽልማቶች ግን መጠበቅ አለባቸው።",

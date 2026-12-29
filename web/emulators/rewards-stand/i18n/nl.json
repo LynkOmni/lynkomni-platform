@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Vraag het aan de balie.",
   "rs_box_card": "Een papieren kaart",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Er zijn te veel onbekende kaarten geprobeerd.",
   "rs_end": "Klaar",
   "rs_have_card": "Ik heb een kaart",
-  "rs_left": "Dit sluit over {n} seconden",
   "rs_new_card": "Geef mij een kaart",
   "rs_no": "Nu niet",
   "rs_offline": "Er is nu geen internet. Kaarten werken nog, maar beloningen moeten wachten.",

@@ -12,7 +12,6 @@
  "rs_no": "Not now",
  "rs_ready": "Show this at the counter",
  "rs_end": "Finish",
- "rs_left": "This closes in {n} seconds",
  "rs_e_card": "We do not know this card.",
  "rs_e_locked": "Too many unknown cards were tried.",
  "rs_e_code": "The code was used or its time is over. A new one is on the screen.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "카운터에 물어보세요.",
   "rs_box_card": "종이 카드",
@@ -22,7 +22,6 @@
   "rs_e_locked": "모르는 카드를 너무 많이 시도했습니다.",
   "rs_end": "마치기",
   "rs_have_card": "카드가 있습니다",
-  "rs_left": "{n}초 후 닫힙니다",
   "rs_new_card": "카드를 주세요",
   "rs_no": "나중에",
   "rs_offline": "지금은 인터넷이 없습니다. 카드는 쓸 수 있지만 보상은 기다려야 합니다.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "請到櫃檯詢問。",
   "rs_box_card": "紙本卡",
@@ -22,7 +22,6 @@
   "rs_e_locked": "嘗試了太多未知的卡。",
   "rs_end": "結束",
   "rs_have_card": "我有卡",
-  "rs_left": "{n} 秒後關閉",
   "rs_new_card": "給我一張卡",
   "rs_no": "暫時不要",
   "rs_offline": "現在沒有網路。卡仍可使用，但獎勵需要等待。",

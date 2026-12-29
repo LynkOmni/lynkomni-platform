@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Tanya di kaunter.",
   "rs_box_card": "Kad kertas",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Terlalu banyak kad tidak dikenali dicuba.",
   "rs_end": "Selesai",
   "rs_have_card": "Saya ada kad",
-  "rs_left": "Ini ditutup dalam {n} saat",
   "rs_new_card": "Beri saya kad",
   "rs_no": "Bukan sekarang",
   "rs_offline": "Tiada internet sekarang. Kad masih berfungsi, tetapi ganjaran perlu menunggu.",

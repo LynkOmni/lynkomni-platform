@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Pitajte na pultu.",
   "rs_box_card": "Papirna kartica",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Isprobano je previše nepoznatih kartica.",
   "rs_end": "Završi",
   "rs_have_card": "Imam karticu",
-  "rs_left": "Zatvara se za {n} sekundi",
   "rs_new_card": "Dajte mi karticu",
   "rs_no": "Ne sada",
   "rs_offline": "Sada nema interneta. Kartice rade, ali nagrade moraju sačekati.",

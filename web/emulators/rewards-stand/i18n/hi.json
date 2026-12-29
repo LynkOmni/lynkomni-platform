@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "काउंटर पर पूछें।",
   "rs_box_card": "काग़ज़ का कार्ड",
@@ -22,7 +22,6 @@
   "rs_e_locked": "बहुत सारे अनजान कार्ड आज़माए गए।",
   "rs_end": "समाप्त",
   "rs_have_card": "मेरे पास कार्ड है",
-  "rs_left": "यह {n} सेकंड में बंद होगा",
   "rs_new_card": "मुझे कार्ड दें",
   "rs_no": "अभी नहीं",
   "rs_offline": "अभी इंटरनेट नहीं है। कार्ड चलते हैं, पर इनाम के लिए रुकना होगा।",

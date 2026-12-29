@@ -16,6 +16,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { fromDayNumber } from "../../../ts/src/books.js";
 import { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { rwDay, rwSample, rwSay } from "../../../ts/src/myrewards.js";
+import { VisitEnd } from "../../../ts/src/visitend.js";
 import { LiveRewardStand, RS_READ_AT } from "../../../ts/src/rewardstand.js";
 
 declare const DATA: Build;
@@ -45,9 +46,9 @@ function welcome(): string {
 function screen(): string {
   const v = R.visit; if (!v) return `${langHtml()}${welcome()}`;
   const d = today(), p = R.R.programme, have = R.R.balance(v.m.person, d), say = (s: string): string => rwSay(t, s), until = (x: string): string => t("rw_until", { day: rwDay(lang(), x) });
-  const foot = `<div class="two">${btn("end", "rs_end", true)}</div><p class="sub rshead" id="rsleft">${esc(t("rs_left", { n: R.left }))}</p>`;
-  if (step === "sure") { const r = p.rewards!.find((x) => x.id === chosen)!; return `${langHtml()}<div class="qs"><h2>${esc(say(r.name))}</h2><p>${esc(t("rs_sure", { n: r.cost }))}</p><div class="two">${btn("yes", "rs_yes", true)}${btn("no", "rs_no")}</div><p class="sub" id="rsleft">${esc(t("rs_left", { n: R.left }))}</p></div>`; }
-  if (step === "ready") { const x = R.R.vouchers.get(ready)!; return `${langHtml()}<div class="qs" role="status"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(say(x.what))}</h2><p>${esc(t("rs_ready"))}</p><bdi class="vcode qsum">${esc(x.id)}</bdi><p class="sub">${esc(until(x.until))}</p>${btn("end", "rs_end", true)}<p class="sub" id="rsleft">${esc(t("rs_left", { n: R.left }))}</p></div>`; }
+  const foot = `<div class="two">${btn("end", "rs_end", true)}</div>`;
+  if (step === "sure") { const r = p.rewards!.find((x) => x.id === chosen)!; return `${langHtml()}<div class="qs"><h2>${esc(say(r.name))}</h2><p>${esc(t("rs_sure", { n: r.cost }))}</p><div class="two">${btn("yes", "rs_yes", true)}${btn("no", "rs_no")}</div></div>`; }
+  if (step === "ready") { const x = R.R.vouchers.get(ready)!; return `${langHtml()}<div class="qs" role="status"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(say(x.what))}</h2><p>${esc(t("rs_ready"))}</p><bdi class="vcode qsum">${esc(x.id)}</bdi><p class="sub">${esc(until(x.until))}</p>${btn("end", "rs_end", true)}</div>`; }
   const level = v.m.level >= 0 ? `<p class="sub rshead">${esc(t("rw_level", { level: say(p.levels![v.m.level]!.name) }))}</p>` : "";
   const stamps = (p.stamps ?? []).map((c) => { const k = v.m.stamps[c.id] ?? 0; return `<p>${esc(t("rw_stamps_of", { reward: say(c.reward), n: k, all: c.need }))}</p><div class="dots" aria-hidden="true">${Array.from({ length: c.need }, (_, i) => `<i${i < k ? ' class="on"' : ""}>${i < k ? icon("ui-check") : ""}</i>`).join("")}</div>`; }).join("");
   const mine = R.R.mine(v.m.person, d).map((x) => `<li><span><strong>${esc(say(x.what))}</strong><span class="sub">${esc(until(x.until))}</span></span><bdi class="vcode">${esc(x.id)}</bdi></li>`).join("");
@@ -70,16 +71,18 @@ let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".qsbody"), screens: [$("#screen")], turn: S.turn, width: 720, sidewaysWidth: 960, shape: { width: 800, height: 1280, device: "tablet" } }, REFIT);
 let seen = false;
 function draw(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); seen = !!R.visit;
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = (R.visit || step ? VE.html({ t, num: (n) => new Intl.NumberFormat(document.documentElement.lang || "en").format(n), icon, logo: "", touch: DM.touch(), still: true, cards: [] }) : "") || screen(); seen = !!R.visit;
   const bx = $("#box"), pp = $("#paper"); applyRoot(bx, OWN); bx.innerHTML = box(); pp.hidden = !printed; applyRoot(pp, W); pp.innerHTML = printed ? `<span data-names="off">${esc(t("rw_s_shop"))}</span>${qrSvg(printed, t("rs_box_card"), esc)}<b dir="ltr">${esc(printed)}</b><span>${esc(t("rs_card_why"))}</span>` : "";
   turnNow(); KW.after(el);
 }
 /** The end of a visit: nothing of it stays on the stand, the language included. */
 const over = (): void => { R.end(); visit = ""; step = ""; note = ""; chosen = ""; ready = ""; printed = ""; };
+/** The visit ends by itself when nobody touches the stand any more (ts/src/visitend.ts); the start stays, because the code on it is for the next person. */
+const VE = new VisitEnd({ now: Date.now, place: () => "visit", busy: () => !R.visit && !step, draw: () => draw(), end: () => { over(); draw(); } });
 let kept = "";                                                                                       // the last card, in the tester's hand
 function did(r: { ok: boolean; why?: string }): void { note = r.ok ? "" : r.why ?? "code"; KIT.press(r.ok ? "confirm" : "error"); }
 function act(a: string): void {
-  const [k = "", v = ""] = a.split(":"); note = "";
+  if (VE.act(a)) return; const [k = "", v = ""] = a.split(":"); note = "";
   if (k === "phone") { const p = v === "new" ? `guest-${rand(6)}` : v; over(); did(R.sayYes(p, "", R.code(), true)); }
   else if (k === "have") step = "card"; else if (k === "home") step = "";
   else if (k === "new") { const r = R.newCard(); did(r); if (r.code) printed = kept = r.code; }
@@ -93,18 +96,18 @@ function sampleCard(): string { const c = R.newCard().code!, who = `card:${c.rep
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, OWN, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, OWN.t("no_events"));
-  stateButtons($("#stateButtons"), ["welcome", "member", "new_member", "sure", "ready", "hold_card", "unknown_card", "locked", "new_card", "offline"], (k) => {
+  stateButtons($("#stateButtons"), ["welcome", "member", "new_member", "sure", "ready", "hold_card", "unknown_card", "locked", "new_card", "still_here", "offline"], (k) => {
     S.online = true; R = make(); kept = ""; over();
-    if (["member", "sure", "ready"].includes(k)) act("phone:amina"); if (k === "new_member") act("phone:new"); if (k === "sure" || k === "ready") act("take:coffee"); if (k === "ready") act("yes");
-    if (k === "hold_card") step = "card"; if (k === "unknown_card") act("wrong"); if (k === "locked") for (let i = 0; i < 6; i++) act("wrong"); if (k === "new_card") act("new"); if (k === "offline") S.online = false; panel(); draw(); });
+    if (["member", "sure", "ready", "still_here"].includes(k)) act("phone:amina"); if (k === "new_member") act("phone:new"); if (k === "sure" || k === "ready") act("take:coffee"); if (k === "ready") act("yes");
+    if (k === "hold_card") step = "card"; if (k === "unknown_card") act("wrong"); if (k === "locked") for (let i = 0; i < 6; i++) act("wrong"); if (k === "new_card") act("new"); if (k === "still_here") VE.show("ask"); if (k === "offline") S.online = false; panel(); draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); draw();
-  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (R.visit) R.stay(); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); VE.touch(); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["in"] === "rslang") { visit = el.value === S.lang ? "" : el.value; draw(); } });
-  document.addEventListener("keydown", (e) => { R.stay(); DEV.key(e); });
+  document.addEventListener("keydown", (e) => { VE.touch(); DEV.key(e); });
   $("#panel").addEventListener("change", (e) => { if (DEV.change(e.target as HTMLElement)) return; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); visit = ""; draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const v = R.visit, el = document.getElementById("rsleft"); if (el && v) el.textContent = t("rs_left", { n: R.left }); if (seen && !v) { over(); draw(); } }, 500);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); if (VE.state === "live") R.stay(); if (seen && !R.visit) { over(); draw(); } }, 500);
   REFIT = fitRig($("#rig"), 720); turnNow();
 }
 main();

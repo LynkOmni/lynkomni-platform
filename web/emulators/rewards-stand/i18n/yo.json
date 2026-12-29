@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Ẹ béèrè ní káńtà.",
   "rs_box_card": "Káàdì onípépà",
@@ -22,7 +22,6 @@
   "rs_e_locked": "A ti dán ọ̀pọ̀ káàdì àìmọ̀ wò.",
   "rs_end": "Parí",
   "rs_have_card": "Mo ní káàdì",
-  "rs_left": "Ó máa tì ní ìṣẹ́jú àáyá {n}",
   "rs_new_card": "Ẹ fún mi ní káàdì",
   "rs_no": "Kì í ṣe báyìí",
   "rs_offline": "Kò sí íńtánẹ́ẹ̀tì báyìí. Àwọn káàdì ń ṣiṣẹ́, ṣùgbọ́n àwọn ẹ̀bùn gbọ́dọ̀ dúró.",

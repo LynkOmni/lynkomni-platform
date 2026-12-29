@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Kérdezze meg a pultnál.",
   "rs_box_card": "Egy papírkártya",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Túl sok ismeretlen kártyát próbáltak.",
   "rs_end": "Befejezés",
   "rs_have_card": "Van kártyám",
-  "rs_left": "Bezárul {n} másodperc múlva",
   "rs_new_card": "Kérek egy kártyát",
   "rs_no": "Most nem",
   "rs_offline": "Most nincs internet. A kártyák működnek, de a jutalmakra várni kell.",

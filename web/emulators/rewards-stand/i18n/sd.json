@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "ڪائونٽر تي پڇو.",
   "rs_box_card": "ڪاغذ جو ڪارڊ",
@@ -22,7 +22,6 @@
   "rs_e_locked": "تمام گهڻا اڻڄاتل ڪارڊ آزمايا ويا.",
   "rs_end": "ختم ڪريو",
   "rs_have_card": "مون وٽ ڪارڊ آهي",
-  "rs_left": "{n} سيڪنڊن ۾ بند ٿيندو",
   "rs_new_card": "مون کي ڪارڊ ڏيو",
   "rs_no": "هاڻي نه",
   "rs_offline": "هاڻي انٽرنيٽ ناهي. ڪارڊ هلن ٿا، پر انعامن کي انتظار ڪرڻو پوندو.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Întrebați la tejghea.",
   "rs_box_card": "Un card de hârtie",
@@ -22,7 +22,6 @@
   "rs_e_locked": "S-au încercat prea multe carduri necunoscute.",
   "rs_end": "Terminați",
   "rs_have_card": "Am un card",
-  "rs_left": "Se închide în {n} secunde",
   "rs_new_card": "Dați-mi un card",
   "rs_no": "Nu acum",
   "rs_offline": "Acum nu este internet. Cardurile funcționează, dar recompensele trebuie să aștepte.",

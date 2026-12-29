@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "カウンターでお尋ねください。",
   "rs_box_card": "紙のカード",
@@ -22,7 +22,6 @@
   "rs_e_locked": "不明なカードが何度も試されました。",
   "rs_end": "終了",
   "rs_have_card": "カードを持っています",
-  "rs_left": "あと{n}秒で閉じます",
   "rs_new_card": "カードをください",
   "rs_no": "今はしない",
   "rs_offline": "今はインターネットにつながっていません。カードは使えますが、特典はお待ちください。",

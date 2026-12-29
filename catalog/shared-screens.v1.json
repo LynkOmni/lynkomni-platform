@@ -20,6 +20,7 @@
   "booking-check-in-kiosk": { "visit": true, "note": "A guest checks in and leaves; the next person starts from the welcome." },
   "booking-arrivals-board": { "visit": false, "why": "It shows arrivals and departures to everybody; nobody types on it." },
   "guard-monitoring-wall": { "visit": false, "why": "It hangs in the guards' own room; nobody types on it." },
+  "rewards-stand": { "visit": true, "note": "A member or a person with a paper card reads points and takes a reward; the start keeps its code for the next person." },
   "gate-kiosk": { "visit": true, "note": "A driver pays or asks for help and drives on; the next one starts from the welcome." },
   "gate-sign": { "visit": false, "why": "It shows one word and its shape over a lane; nobody types on it." },
   "cctv-wall": { "visit": false, "why": "It shows the cameras in the business's own room; nobody types on it." }

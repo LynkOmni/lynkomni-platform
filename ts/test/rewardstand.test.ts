@@ -13,7 +13,7 @@ test("a visit by phone, a reward, a card, and what waits without internet", () =
   const R = new LiveRewards(); R.setProgramme("owner", { points: { every: 100, give: 1 }, rewards: [{ id: "cake", name: "Cake", cost: 50 }] }); let now = 1000, on = true, k = 0;
   const s = new LiveRewardStand(R, () => now, () => "2027-03-01", (n) => (k += 1, "ABCDEFGHJKMNPQRSTVWXYZ23".slice(k % 9).padEnd(n, "Q").slice(0, n)), () => on);
   assert.equal(s.sayYes("ama", "Ama", s.code(), false).why, "yes"); assert.equal(s.sayYes("ama", "Ama", "WRONG", true).why, "code"); assert.ok(s.sayYes("ama", "Ama", s.code(), true).ok); R.sale("s1", "ama", 6000, "2027-03-01");
-  on = false; assert.equal(s.take("cake").why, "offline"); on = true; assert.ok(s.take("cake").ok); assert.equal(R.balance("ama", "2027-03-01"), 10); assert.equal(s.take("cake").why, "few"); now += 45; assert.equal(s.visit, null); assert.equal(s.left, 0);
+  on = false; assert.equal(s.take("cake").why, "offline"); on = true; assert.ok(s.take("cake").ok); assert.equal(R.balance("ama", "2027-03-01"), 10); assert.equal(s.take("cake").why, "few"); now += 120; assert.equal(s.visit, null); assert.equal(s.left, 0);
   on = false; const c = s.newCard(); assert.match(c.code!, /^\w{4}-\w{4}-\w{4}$/); assert.equal(s.visit!.card, true); s.end(); R.sale("c1", `card:${c.code!.replace(/-/g, "")}`, 3000, "2027-03-01"); assert.ok(s.readCard(c.code!.toLowerCase()).ok);
   assert.ok(s.keepCard("ama", "Ama", c.code!, true).ok); assert.equal(R.balance("ama", "2027-03-01"), 40); assert.equal(s.readCard(c.code!).why, "card");
   for (let i = 0; i < 4; i++) s.readCard("AAAABBBBCCCC"); assert.equal(s.readCard("AAAABBBBCCCC").why, "locked");

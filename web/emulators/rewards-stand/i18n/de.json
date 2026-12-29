@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Fragen Sie am Tresen.",
   "rs_box_card": "Eine Papierkarte",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Zu viele unbekannte Karten wurden versucht.",
   "rs_end": "Fertig",
   "rs_have_card": "Ich habe eine Karte",
-  "rs_left": "Dies schließt in {n} Sekunden",
   "rs_new_card": "Geben Sie mir eine Karte",
   "rs_no": "Jetzt nicht",
   "rs_offline": "Es gibt gerade kein Internet. Karten gehen weiter, aber Prämien müssen warten.",

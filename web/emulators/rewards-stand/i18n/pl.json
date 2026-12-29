@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Zapytaj przy ladzie.",
   "rs_box_card": "Karta papierowa",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Wypróbowano zbyt wiele nieznanych kart.",
   "rs_end": "Zakończ",
   "rs_have_card": "Mam kartę",
-  "rs_left": "Zamknie się za {n} s",
   "rs_new_card": "Poproszę o kartę",
   "rs_no": "Nie teraz",
   "rs_offline": "Nie ma teraz internetu. Karty działają, ale nagrody muszą poczekać.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Tezgâha sorun.",
   "rs_box_card": "Kâğıt kart",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Çok fazla bilinmeyen kart denendi.",
   "rs_end": "Bitir",
   "rs_have_card": "Kartım var",
-  "rs_left": "{n} saniye içinde kapanır",
   "rs_new_card": "Bana bir kart verin",
   "rs_no": "Şimdi değil",
   "rs_offline": "Şu anda internet yok. Kartlar çalışır, ama ödüller beklemeli.",

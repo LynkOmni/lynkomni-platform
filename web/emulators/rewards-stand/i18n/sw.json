@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Uliza kwenye kaunta.",
   "rs_box_card": "Kadi ya karatasi",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Kadi nyingi zisizojulikana zimejaribiwa.",
   "rs_end": "Maliza",
   "rs_have_card": "Nina kadi",
-  "rs_left": "Itafungwa baada ya sekunde {n}",
   "rs_new_card": "Nipe kadi",
   "rs_no": "Si sasa",
   "rs_offline": "Hakuna intaneti sasa. Kadi zinafanya kazi, lakini zawadi zinasubiri.",

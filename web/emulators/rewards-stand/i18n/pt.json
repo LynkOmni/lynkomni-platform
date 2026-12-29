@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Pergunte no balcão.",
   "rs_box_card": "Um cartão de papel",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Foram tentados demasiados cartões desconhecidos.",
   "rs_end": "Terminar",
   "rs_have_card": "Tenho um cartão",
-  "rs_left": "Isto fecha em {n} segundos",
   "rs_new_card": "Dê-me um cartão",
   "rs_no": "Agora não",
   "rs_offline": "Agora não há Internet. Os cartões funcionam, mas as recompensas têm de esperar.",

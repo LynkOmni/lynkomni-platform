@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Pregunte en el mostrador.",
   "rs_box_card": "Una tarjeta de papel",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Se probaron demasiadas tarjetas desconocidas.",
   "rs_end": "Terminar",
   "rs_have_card": "Tengo una tarjeta",
-  "rs_left": "Esto se cierra en {n} segundos",
   "rs_new_card": "Deme una tarjeta",
   "rs_no": "Ahora no",
   "rs_offline": "Ahora no hay internet. Las tarjetas funcionan, pero las recompensas tienen que esperar.",

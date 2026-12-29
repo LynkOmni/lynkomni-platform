@@ -5,6 +5,7 @@ import { BRAND_CARE } from "./brandcare.generated.js";
 import { bcMay, bcProblem, bcReasonsFor } from "./brandcare.js";
 import type { BcDo, BcKind, BcReason, BcRecord, BcStep } from "./brandcare.js";
 import { noticeHtml } from "./errorbox.js";
+import { uploadHtml } from "./placeholder.js";
 import type { MsLook } from "./marketdesk.js";
 
 export interface BvQuestion { id: string; name: string; brand: string; reason: BcReason | "look_alike"; text: string; step: BcStep; hidden: boolean; answerBy: number | null; againBy: number | null }
@@ -33,7 +34,7 @@ export class BrandDesk {
   private back(o: BvLook): string { return `<button type="button" class="ghost inline" data-act="ms:b:never"><span>${o.esc(o.t("nv_back"))}</span></button>`; }
   private field(o: BvLook, k: string, word: string, value: string, hint: string, more = ""): string { return `<label class="ms-field" for="bv_${k}"><span>${o.esc(o.t(word))}</span><input class="text" id="bv_${k}" data-must type="text" autocomplete="off" maxlength="120" data-in="ms:b-${k}" placeholder="${o.esc(hint)}" value="${o.esc(value)}"${more}></label>`; }
   private area(o: BvLook, id: string, word: string): string { return `<label class="ms-field" for="bv_text"><span>${o.esc(o.t(word))}</span><textarea class="text" id="bv_text" data-must rows="3" maxlength="${BRAND_CARE.longest_text}" data-in="ms:b-text" data-draft="market:brand:${o.esc(id)}" placeholder="${o.esc(o.t("mkb_text_x"))}">${o.esc(this.text[id] ?? "")}</textarea></label>`; }
-  private file(o: BvLook, id: string, word: string, must: boolean): string { const f = this.files[id]; return `<div class="ms-field"><span>${o.esc(o.t(word))}</span><label class="ghost inline ms-file"><input type="file" id="bv_file" accept=".pdf,.jpg,.jpeg,.png,.webp"${must ? " data-must" : ""} data-file="ms:${o.esc(id)}"><span>${o.esc(o.t("mkb_file"))}</span></label>${f ? `<span class="sub" dir="auto">${o.esc(f)}</span>` : ""}</div>`; }
+  private file(o: BvLook, id: string, word: string, must: boolean): string { const f = this.files[id]; return `<div class="ms-field"><span>${o.esc(o.t(word))}</span><label class="ghost inline ms-file"><input type="file" id="bv_file" accept=".pdf,.jpg,.jpeg,.png,.webp"${must ? " data-must" : ""} data-file="ms:${o.esc(id)}"><span>${o.esc(o.t("mkb_file"))}</span></label>${f ? uploadHtml(f, 100, "queued", o.t) : ""}</div>`; }
   private radios<K extends string>(o: BvLook, name: string, legend: string, items: readonly { id: K; word: string }[], on: string): string { return `<fieldset class="ms-choose" data-order="fixed" data-why="most_used"><legend>${o.esc(o.t(legend))}</legend>${items.map((x) => `<label><input type="radio" name="bv_${name}" data-act="toggle:ms:b:${name}:${x.id}"${x.id === on ? " checked" : ""}><span>${o.esc(o.t(x.word))}</span></label>`).join("")}</fieldset>`; }
   private need(o: BvLook, bad: boolean, how = "mkd_choose"): string { return this.tried && bad ? noticeHtml(o.t, { level: "error", text: o.t("mk_need"), how: o.t(how) }) : ""; }
 

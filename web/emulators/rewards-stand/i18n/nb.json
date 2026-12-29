@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Spør i kassen.",
   "rs_box_card": "Et papirkort",
@@ -22,7 +22,6 @@
   "rs_e_locked": "For mange ukjente kort er prøvd.",
   "rs_end": "Ferdig",
   "rs_have_card": "Jeg har et kort",
-  "rs_left": "Dette lukkes om {n} sekunder",
   "rs_new_card": "Gi meg et kort",
   "rs_no": "Ikke nå",
   "rs_offline": "Det er ikke internett nå. Kort virker, men belønninger må vente.",

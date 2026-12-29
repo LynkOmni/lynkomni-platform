@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Tambaya a kanta.",
   "rs_box_card": "Katin takarda",
@@ -22,7 +22,6 @@
   "rs_e_locked": "An gwada katuna da yawa da ba a sani ba.",
   "rs_end": "Gama",
   "rs_have_card": "Ina da kati",
-  "rs_left": "Zai rufe cikin daƙiƙa {n}",
   "rs_new_card": "Ba ni kati",
   "rs_no": "Ba yanzu ba",
   "rs_offline": "Babu intanet yanzu. Katuna suna aiki, amma lada za ta jira.",

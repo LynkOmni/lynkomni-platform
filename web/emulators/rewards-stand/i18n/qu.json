@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Mostradorpi tapuy.",
   "rs_box_card": "Papil tarjita",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Nisyu mana riqsisqa tarjitakuna malliqasqa karqan.",
   "rs_end": "Tukuy",
   "rs_have_card": "Tarjitay kan",
-  "rs_left": "{n} sigundupi wisq'akunqa",
   "rs_new_card": "Huk tarjitata quway",
   "rs_no": "Mana kunanchu",
   "rs_offline": "Kunanqa mana internet kanchu. Tarjitakunaqa llamk'anmi, ichaqa premiokunaqa suyanan.",

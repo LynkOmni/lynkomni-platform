@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "Fesili i le fata.",
   "rs_box_card": "O se pepa togi",
@@ -22,7 +22,6 @@
   "rs_e_locked": "Ua tele naua pepa lē iloa na faʻataʻitaʻi.",
   "rs_end": "Uma",
   "rs_have_card": "E iai laʻu pepa togi",
-  "rs_left": "E tapuni i sekone e {n}",
   "rs_new_card": "Tuʻu mai se pepa togi",
   "rs_no": "Leai i le taimi nei",
   "rs_offline": "E leai se initaneti i le taimi nei. E aoga pepa togi, ae tatau ona faʻatali taui.",

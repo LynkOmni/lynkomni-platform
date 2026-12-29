@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "38eb7d9b8255b3cf919d3d04d7bd23665924ce7c2b41578b723e476c454dcac7",
+ "source_sha256": "ac0353c88b3d2dc6182c2e289af47b1cb0c8ee0b84765cf21e90769f6d0eaae2",
  "texts": {
   "rs_at_counter": "پوكەيدىن سوراڭ.",
   "rs_box_card": "قەغەز كارتا",
@@ -22,7 +22,6 @@
   "rs_e_locked": "ناتونۇش كارتا بەك كۆپ سىنالدى.",
   "rs_end": "تاماملاش",
   "rs_have_card": "كارتام بار",
-  "rs_left": "{n} سېكۇنتتا تاقىلىدۇ",
   "rs_new_card": "ماڭا كارتا بېرىڭ",
   "rs_no": "ھازىر ئەمەس",
   "rs_offline": "ھازىر تور يوق. كارتىلار ئىشلەيدۇ، ئەمما مۇكاپاتلار ساقلاپ تۇرىدۇ.",
