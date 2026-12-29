@@ -48,6 +48,12 @@ class Keep(unittest.TestCase):
         for bad in (["news", "news"], ["secret"], "news", [1]): self.assertEqual(go("Ama", "owner", bad), "not_complete", bad)
         self.assertEqual(go("Ama", "owner", []), "accepted"); self.assertEqual(self.k.home("m", "Ama"), []); self.assertEqual(len(self.k.history("m")), before); self.q.forget("m"); self.assertEqual(self.k.home("m", "Lina"), [])
 
+    def test_both_prices_of_a_click_and_how_many_advertise(self):
+        row = lambda *x: self.go("figures", {"source": "planner_file", "rows": [["rye", 90, *x]]})
+        self.assertEqual([row("2026-12-01", 80, 20, 1), row("2026-11-01", 70, 10, 3)], ["accepted"] * 2); self.assertEqual({k: v for k, v in self.k.figures("m", "rye")[0].items() if k in ("price", "low", "comp")}, {"price": 80, "low": 20, "comp": 1}, "an older file never replaces a newer one")
+        self.assertEqual(row("2026-12-02", None, None, 3), "accepted"); self.assertEqual({k: v for k, v in self.k.figures("m", "rye")[0].items() if k in ("price", "low", "comp")}, {"comp": 3})
+        for bad in ((80, 90, 1), (None, 20, 1), (80, 20, 4), (80, 1.5, 1), (0,), (80, 20, 1, 1)): self.assertEqual(row("2026-12-03", *bad), "not_complete", bad)
+
     def test_one_form_of_a_word(self):
         for raw, form, why in json.load(open(os.path.join(ROOT, "contract", "vectors", "query-words.v1.json"), encoding="utf-8"))["words"]:
             self.assertEqual(K.fault(raw), why, raw)
