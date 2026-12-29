@@ -40,10 +40,10 @@ export class LiveHomeAds {
   // ---- questions about a home ----
   /** From the ad and from nothing else: null when the ad does not say. */
   reply(p: LiveHomes, ad: string, topic: HaTopic): { yes?: boolean; n?: number; day?: string } | null {
-    const h = p.home(ad), f = this.look(p, ad).facts; if (!h) return null; if (topic === "cost") return { n: h.monthly }; if (topic === "deposit") return { n: h.deposit }; if (topic === "free") return { day: h.from }; if (topic === "visit") return { n: p.times(ad).length }; if (topic === "rooms") return f?.rooms === null || !f ? null : { n: f.rooms }; return f?.has.includes(topic) ? { yes: true } : null;
+    const h = p.home(ad), f = this.look(p, ad).facts; if (!h) return null; if (topic === "cost") return { n: h.monthly }; if (topic === "free") return { day: h.from }; if (topic === "visit") return { n: p.times(ad).length }; return f?.has.includes(topic) ? { yes: true } : null;
   }
   private contact(x: string): boolean { return /\S@\S|(?:\d[\s().-]?){7,}/u.test(x.normalize("NFKC")); }
-  ask(person: string | null, p: LiveHomes, ad: string, text: string): LetRes { const x = text.trim(); if (!person) return hlNo("sign_in"); if (!p.home(ad)) return hlNo("gone"); if (!x || x.length > HA_RULES.ask_most) return hlNo("what"); if (this.contact(x)) return hlNo("contact"); if (this.asks.filter((a) => a.person === person && !a.by).length >= HA_RULES.asks_open) return hlNo("limit"); const id = `q${++this.n}`; this.asks.push({ id, ad, person, text: x, day: this.h.today(), answer: "", by: null }); return { ok: true, id }; }
+  ask(person: string | null, p: { home(ad: string): unknown }, ad: string, text: string): LetRes { const x = text.trim(); if (!person) return hlNo("sign_in"); if (!p.home(ad)) return hlNo("gone"); if (!x || x.length > HA_RULES.ask_most) return hlNo("what"); if (this.contact(x)) return hlNo("contact"); if (this.asks.filter((a) => a.person === person && !a.by).length >= HA_RULES.asks_open) return hlNo("limit"); const id = `q${++this.n}`; this.asks.push({ id, ad, person, text: x, day: this.h.today(), answer: "", by: null }); return { ok: true, id }; }
   answerAsk(by: string, id: string, text: string): LetRes { const a = this.asks.find((x) => x.id === id), t = text.trim(); if (!this.h.can(by, HA_RULES.set)) return hlNo("not_allowed"); if (!a || a.by) return hlNo("nothing_waiting"); if (!t || t.length > HA_RULES.ask_most) return hlNo("what"); if (this.contact(t)) return hlNo("contact"); a.answer = t; a.by = by; return { ok: true }; }
   /** Answered ones for everybody, without who asked; and a person's own that wait. */
   asked(ad: string, person: string): { text: string; answer: string; mine: boolean }[] { return this.asks.filter((a) => a.ad === ad && (a.by || a.person === person)).map((a) => ({ text: a.text, answer: a.answer, mine: a.person === person })); }
@@ -65,6 +65,11 @@ export class LiveHomeAds {
   tell(p: LiveHomes): { person: string; ad: string }[] { const out: { person: string; ad: string }[] = [], d = this.h.today(); this.wishes = this.wishes.filter((w) => w.until >= d); for (const w of this.wishes) for (const h of this.list(p, w)) { const heard = this.wishes.some((x) => x.person === w.person && x.told.includes(h.id)); if (!w.told.includes(h.id)) w.told.push(h.id); if (!heard) out.push({ person: w.person, ad: h.id }); } return out; }
 }
 
+/** The drawing itself: each room with its number, which the list beside it names. */
+export function haPlanHtml(rooms: readonly HaRoom[], label: string, list: (r: HaRoom, n: number) => string, esc: (s: string) => string): string {
+  if (!rooms.length) return ""; const p = haLayout(rooms), n = (r: HaRoom): number => rooms.indexOf(r) + 1;
+  return `<svg class="ha-plan" viewBox="-4 -4 ${p.w + 8} ${p.h + 8}" role="img" aria-label="${esc(label)}">${p.at.map((a) => `<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="8"/><text x="${a.x + a.w / 2}" y="${a.y + a.h / 2}" text-anchor="middle" dominant-baseline="central">${n(a.room)}</text>`).join("")}</svg><ol class="ha-rooms" data-order="fixed" data-why="numbered">${rooms.map((r, i) => `<li>${list(r, i + 1)}</li>`).join("")}</ol>`;
+}
 /** Rooms laid beside each other in rows, all to one scale, for a drawing 1000 wide: where each stands and how large. */
 export function haLayout(rooms: readonly HaRoom[]): { w: number; h: number; at: { x: number; y: number; w: number; h: number; room: HaRoom }[] } {
   const wide = Math.max(...rooms.map((r) => Math.max(r.w, r.l)), Math.ceil(Math.sqrt(rooms.reduce((n, r) => n + r.w * r.l, 0)) * 1.25), 1), gap = Math.ceil(wide / 60), at: { x: number; y: number; w: number; h: number; room: HaRoom }[] = []; let x = 0, y = 0, high = 0;

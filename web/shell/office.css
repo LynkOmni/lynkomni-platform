@@ -333,3 +333,4 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .prp-file { position: relative; } .prp-file input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .prp-file:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 /* A list of agreements to tick, across the whole form. */
 .prp-picks { grid-column: 1 / -1; display: grid; gap: 4px; }
+.ha-plan { display: block; width: 100%; max-width: 480px; height: auto; } .ha-plan rect { fill: var(--bg-subtle); stroke: var(--border-strong); stroke-width: 4; } .ha-plan text { fill: var(--text-primary); font-size: 52px; font-weight: 700; } .ha-rooms { margin: 8px 0 0; padding-inline-start: 1.6em; display: grid; gap: 4px; }

@@ -90,5 +90,14 @@
  "hom_building": "My building",
  "hom_space_note": "You see when a space is taken, never by whom.",
  "hom_space_most": "At most {n} hours at a time",
- "hom_space_mine": "Booked by you"
+ "hom_space_mine": "Booked by you",
+ "hom_ev_note": "Everybody sees how many people come, never who.",
+ "hom_ev_how": "How many of you come?",
+ "hom_ev_come": "Say that you come",
+ "hom_ev_mine": "You said that you come. People: {n}",
+ "hom_ev_not": "We are not coming",
+ "hom_ins": "Insurance for your own things",
+ "hom_ins_have": "I already have insurance",
+ "hom_ins_rule": "The business sees only the insurer and the last day.",
+ "hom_ins_wait": "Waiting for the insurer"
 }

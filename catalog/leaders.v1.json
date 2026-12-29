@@ -6359,6 +6359,69 @@
      "lynkomni": "In the shared chat part, about the home or one repair; people who share a home never read each other's; a card number is hidden before anything is kept",
      "built": true,
      "where": "ts/src/hometalk.ts (ts/test/hometalk.test.ts)"
+    },
+    {
+     "id": "home_years",
+     "leader": "Renewal offers to many tenants at once",
+     "lynkomni": "A second person looks at the list, anything that changed is left out by itself, and nobody is pressed to sign",
+     "built": true,
+     "where": "ts/src/propertymany.ts (ts/test/propertymany.test.ts)"
+    },
+    {
+     "id": "home_texts",
+     "leader": "Lease templates",
+     "lynkomni": "Each version is approved by somebody else and says whether a lawyer looked at it; an agreement already written never changes with it",
+     "built": true,
+     "where": "ts/src/propertymany.ts"
+    },
+    {
+     "id": "home_week",
+     "leader": "A calendar of maintenance work",
+     "lynkomni": "Two visits at one time and jobs without a time are shown first",
+     "built": true,
+     "where": "ts/src/propertymany.ts"
+    },
+    {
+     "id": "home_work_link",
+     "leader": "A page for outside workers with the job, photos and bill",
+     "lynkomni": "No account; one job only, never the tenant's name, a link kept only as a fingerprint, and one bill number counts once",
+     "built": true,
+     "where": "ts/src/propertywork.ts (ts/test/propertywork.test.ts)"
+    },
+    {
+     "id": "home_trail",
+     "leader": "An audit log of who changed what",
+     "lynkomni": "Written by itself, one line for each accepted change, without amounts; nobody can change it",
+     "built": true,
+     "where": "ts/src/propertywork.ts"
+    },
+    {
+     "id": "home_events",
+     "leader": "Community events",
+     "lynkomni": "A second person looks first; everybody sees only how many come",
+     "built": true,
+     "where": "ts/src/tenantlive.ts"
+    },
+    {
+     "id": "home_cover",
+     "leader": "Renters insurance offered or shown",
+     "lynkomni": "Nothing is needed or ticked in advance; cover counts only once the insurer confirms it, and the business sees only the insurer and the last day",
+     "built": true,
+     "where": "ts/src/propertylinks.ts and ts/src/tenantpage.ts"
+    },
+    {
+     "id": "home_plan",
+     "leader": "Floor plans",
+     "lynkomni": "Drawn to one scale from measured lengths, with each size in words, and honest that it does not show how rooms join",
+     "built": true,
+     "where": "ts/src/homeads.ts (haPlanHtml)"
+    },
+    {
+     "id": "home_ask",
+     "leader": "Questions answered day and night",
+     "lynkomni": "Answered from the ad alone; what it does not say goes to a person, and everybody sees the answer without who asked",
+     "built": true,
+     "where": "ts/src/homeads.ts"
     }
    ],
    "tasks_target": 20,

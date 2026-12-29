@@ -12,18 +12,19 @@ import { pictureHtml, uploadHtml } from "./placeholder.js";
 import { PROPERTY } from "./property.generated.js";
 import { letDays } from "./propertylive.js";
 import type { LetLease, LetRes, LiveProperty } from "./propertylive.js";
+import type { LivePropertyLinks } from "./propertylinks.js";
 import type { LcJob, LiveTogether, LiveUpkeep } from "./propertycare.js";
 import type { LiveTenant, TnPaper } from "./tenantlive.js";
 
 const TNR = PROPERTY.tenant;
 export interface TpHost {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; f: Record<string, string>;
-  H: () => LiveProperty; care: () => LiveUpkeep; T: () => LiveTenant; g: () => LiveTogether; me: () => string; lease: () => LetLease | undefined; online: () => boolean;
+  H: () => LiveProperty; care: () => LiveUpkeep; T: () => LiveTenant; g: () => LiveTogether; L?: () => LivePropertyLinks; me: () => string; lease: () => LetLease | undefined; online: () => boolean;
   money: (n: number) => string; date: (d: string) => string; when: (s: number) => string; clock: (s: number) => string; share: (bp: number) => string; seconds: (day: string, hour: number) => number; decimals: () => number; doc: () => { lang: string; dir: "ltr" | "rtl" };
   card: (id: string, title: string, body: string) => string; row: (a: string, b: string, more?: string) => string; ul: (rows: string[]) => string; btn: (a: string, word: string, kind?: string, off?: boolean) => string; box: (id: string, label: string, eg: string, more?: string) => string; tag: (x: string) => string;
   said: (r: LetRes, word?: string) => boolean; redraw: () => void;
 }
-export const TP_FIELDS = ["tpay", "tmost", "tday", "tfrom", "tto", "sday", "sfrom", "sto"] as const;
+export const TP_FIELDS = ["tpay", "tmost", "tday", "tfrom", "tto", "sday", "sfrom", "sto", "icname", "icuntil"] as const;
 export const TP_WHY: Record<string, string> = { more_than_open: "hom_pay_more", pay_waiting: "hom_pay_wait", not_100: "prp_shares_do_not_add", photos: "hom_photo_bad", taken: "prp_those_days_are_already", limit: "prp_more_than_allowed", too_long: "prp_more_than_allowed", already: "cs_why_twice" };
 const TP_PAPER: Record<TnPaper["kind"], string> = { agreement: "sc_col_agreement", change: "hom_change", receipt: "of_doc_receipt", written: "prp_look", deposit: "prp_rent_deposit" };
 const TP_BEGIN: Record<string, string> = { signed: "hom_s_signed", deposit: "hom_s_deposit", first_rent: "hom_s_first", written: "hom_s_written", keys: "hom_s_keys", meters: "hom_s_meters" };
@@ -112,14 +113,26 @@ export class TenantPage {
     const o = this.o, T = o.T(), me = o.me(), l = o.lease(); if (!l) return this.note("hom_none"); const seen = T.noticesFor(me), sp = T.spaces(me, o.g());
     const news = o.card("news", this.t("of_page_dev_notices"), seen.length ? seen.map((x) => `<article class="mask${x.kind === "urgent" ? " tp-now" : ""}"><p><strong dir="auto">${o.esc(x.title)}</strong>${x.kind === "urgent" ? ` ${o.tag(this.t("of_prio_urgent"))}` : ""}</p><p dir="auto">${o.esc(x.text)}</p><p class="note">${o.esc(o.date(x.day))} – ${o.esc(o.date(x.until))}</p>${x.seen ? "" : o.btn(`tp:saw:${x.id}`, this.t("vt_read"))}</article>`).join("") : this.note("hom_nothing"));
     const rooms = !sp.length ? "" : o.card("spaces", this.t("prp_shared_spaces"), `${this.note("hom_space_note")}${sp.map((s) => `<div class="mask"><p><strong dir="auto">${o.esc(s.name)}</strong></p>${this.note("hom_space_most", { n: s.most_hours })}${s.taken.length ? o.ul(s.taken.map((b) => o.row(`${o.when(b.from)} – ${o.clock(b.to)}`, this.t(b.mine ? "hom_space_mine" : "bo_taken"), b.mine ? o.btn(`tp:unbook:${b.mine}`, this.t("of_cancel"), "secondary", !o.online()) : ""))) : ""}${o.f["space"] !== s.id ? o.btn(`tp:pick:${s.id}`, this.t("bo_book"), "secondary", !o.online()) : `${o.box("sday", "sc_f_day", o.H().today(), TNR_NUM)}<div class="tp-two">${o.box("sfrom", "acl_f_from", "9:00", TNR_NUM)}${o.box("sto", "acl_f_to", "12:00", TNR_NUM)}</div>${o.btn(`tp:book:${s.id}`, this.t("bo_book"), "primary", !o.online())}`}</div>`).join("")}`);
-    return news + o.card("write", this.t("prp_ht_home"), this.pen("")) + rooms;
+    return news + this.events() + o.card("write", this.t("prp_ht_home"), this.pen("")) + rooms;
+  }
+
+  events(): string {
+    const o = this.o, l = o.T().eventsFor(o.me()), most = TNR.events.people_most; if (!l.length) return "";
+    return o.card("events", this.t("bo_f_event"), `${l.map((x) => `<article class="mask"><p><strong dir="auto">${o.esc(x.title)}</strong></p><p>${o.esc(`${o.when(x.from)} – ${o.clock(x.to)}`)}</p><p dir="auto">${o.esc(x.text)}</p><p>${this.e("prp_e_n", { n: x.people })}</p>${x.mine ? `<p role="status">${this.e("hom_ev_mine", { n: x.mine })}</p>${o.btn(`tp:come:${x.id}:0`, this.t("hom_ev_not"), "secondary", !o.online())}` : `<label class="mfield" for="ev_${x.id}"><span>${this.e("hom_ev_how")}</span><select id="ev_${x.id}" data-order="fixed" data-why="numbered">${Array.from({ length: most }, (_, i) => `<option value="${i + 1}"${o.f[`ev_${x.id}`] === String(i + 1) ? " selected" : ""}>${i + 1}</option>`).join("")}</select></label>${o.btn(`tp:come:${x.id}:`, this.t("hom_ev_come"), "primary", !o.online())}`}</article>`).join("")}${this.note("hom_ev_note")}`);
+  }
+  /** Insurance of the tenant's own things: a price from the insurer, or their own shown. Nothing is needed and nothing is ticked in advance. */
+  things(l: LetLease): string {
+    const o = this.o, L = o.L?.(), me = o.me(), c = L?.covers.filter((x) => x.lease === l.id && x.kind === "things" && x.for === me).at(-1), p = o.T().proofs.find((x) => x.person === me && x.lease === l.id), q = c?.offer; if (o.H().state(l) !== "running") return "";
+    const buy = !L ? "" : !L.coverOn() ? this.note("dp_x_coming_soon") : c && c.state !== "refused" && c.state !== "ended" ? `${q ? o.ul([o.row(this.t("fa_f_insurer"), "", o.tag(q.insurer)), o.row(this.t("gl_ev_month"), "", o.tag(o.money(q.price))), o.row(this.t("of_col_what"), q.covers)]) : ""}${c.state === "covered" ? `<p role="status">${this.e("prp_covered", { from: o.date(c.from!), to: o.date(c.to!) })}</p>` : c.state === "offered" ? o.btn(`tp:cover:${c.id}`, this.t("prp_take_cover"), "primary", !o.online()) : `<p role="status">${this.e("hom_ins_wait")}</p>`}` : `${c?.why ? `<p dir="auto">${o.esc(c.why)}</p>` : ""}${o.btn("tp:insure", this.t("prp_ask_price"), "secondary", !o.online())}`;
+    const own = p ? `${o.ul([o.row(p.insurer, `${this.t("gl_f_until")}: ${o.date(p.until)}`, o.btn("tp:unproof", this.t("ex_remove"), "secondary", !o.online()))])}` : `<details class="tp-times"${o.f["icname"] || o.f["icuntil"] ? " open" : ""}><summary>${this.e("hom_ins_have")}</summary>${this.note("hom_ins_rule")}${o.box("icname", "fa_f_insurer", `${this.t("fa_f_insurer")} A`)}${o.box("icuntil", "gl_f_until", `${Number(o.H().today().slice(0, 4)) + 1}-01-31`, TNR_NUM)}${o.btn("tp:proof", this.t("acl_save"), "secondary", !o.online())}</details>`;
+    return o.card("things", this.t("hom_ins"), `${this.note("prp_cover_rule")}${buy}${own}`);
   }
 
   // ---- acts ----
   private window(day: string, from: string, to: string): { from: number; to: number } | null { const d = (this.o.f[day] ?? "").trim(), hour = (x: string): number => { const m = /^\s*(\d{1,2})(?::00)?\s*$/.exec(this.o.f[x] ?? ""); return m ? Number(m[1]) : NaN; }, a = hour(from), b = hour(to); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && [a, b].every((x) => Number.isInteger(x) && x >= 0 && x <= 24) && a < b ? { from: this.o.seconds(d, a), to: this.o.seconds(d, b) } : null; }
   private clear(...k: string[]): void { for (const x of k) delete this.o.f[x]; }
   act(rest: string): void {
-    const o = this.o, [k = "", v = ""] = rest.split(":"), T = o.T(), me = o.me(), l = o.lease(), on = o.online();
+    const o = this.o, [k = "", v = "", x = ""] = rest.split(":"), T = o.T(), me = o.me(), l = o.lease(), on = o.online();
     if (k === "write") { this.job_ = v || null; this.draft = ""; this.warn = []; return; } if (k === "back") { this.leave(); return; }
     if (k === "ch") { if (v === "edit") this.warn = []; else if ((v === "send" || v === "sendmasked") && l && this.job_ !== undefined) { const r = this.C.write(me, l.id, this.job_, this.draft, o.t, on, v === "sendmasked"); this.warn = r.why === "masked" ? r.found ?? [] : []; if (r.ok) this.draft = ""; else if (r.why === "not_allowed") o.said(r); } return; }
     if (k === "big") { this.big = this.big === v ? "" : v; return; } if (k === "drop") { this.photos.splice(Number(v), 1); return; } if (k === "paper") { this.paper = v; return; } if (k === "pick") { o.f["space"] = o.f["space"] === v ? "" : v; return; }
@@ -134,6 +147,9 @@ export class TenantPage {
     else if (k === "time") { const w = this.window("tday", "tfrom", "tto"), old = T.times[v]?.list ?? []; if (o.said(w ? T.offerTimes(v, me, [...old, w]) : { ok: false, why: "typed" })) this.clear("tday", "tfrom", "tto"); }
     else if (k === "notimes") o.said(T.offerTimes(v, me, [])); else if (k === "saw") T.sawNotice(v, me);
     else if (k === "book" && on) { const w = this.window("sday", "sfrom", "sto"); if (o.said(w ? T.book(me, o.g(), v, w.from, w.to) : { ok: false, why: "typed" })) this.clear("sday", "sfrom", "sto", "space"); }
+    else if (k === "come" && on) { if (o.said(T.come(me, v, x === "0" ? 0 : Number(o.f[`ev_${v}`] || 1)))) this.clear(`ev_${v}`); }
+    else if (k === "insure" && on && o.L) o.said(o.L().askCover(me, "things", l.id), "hom_ins_wait"); else if (k === "cover" && on && o.L) o.said(o.L().takeCover(me, v, o.L().print(v)), "hom_ins_wait");
+    else if (k === "proof" && on) { if (o.said(T.showProof(me, l.id, o.f["icname"] ?? "", (o.f["icuntil"] ?? "").trim()))) this.clear("icname", "icuntil"); } else if (k === "unproof" && on) o.said(T.dropProof(me, l.id));
     else if (k === "unbook" && on) o.said(T.unbook(me, o.g(), v));
   }
   /** The files a person chose; each is checked and made small on the device before it joins the report. */

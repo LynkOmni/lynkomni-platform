@@ -539,12 +539,9 @@
    "asks_open": 3,
    "topics": [
     "cost",
-    "deposit",
     "free",
-    "rooms",
     "pets",
     "step_free",
-    "lift",
     "parking",
     "internet",
     "visit"
@@ -728,6 +725,15 @@
   "text_most": 8000,
   "ahead_days": 180,
   "months_most": 60,
-  "rule": "An agreement text kept for re-use says which lawyer looked at it, or that nobody did; a second person approves each version, and an agreement already written never changes with it. A new year may be offered to many tenants at once: somebody prepares the list with each new rent, somebody else approves it, and each tenant signs or not as they like. A rise above what an agreement allows is refused, never cut quietly. Whoever gave notice or has something else waiting is left out, and the list says so. The week of whoever repairs shows two visits at the same time, and what has no time yet."
+  "rule": "An agreement text kept for re-use says which lawyer looked at it, or that nobody did; a second person approves each version, and an agreement already written never changes with it. A new year may be offered to many tenants at once: somebody prepares the list with each new rent, somebody else approves it, and each tenant signs or not as they like. A rise above what an agreement allows is refused, never cut quietly. Whoever gave notice or has something else waiting is left out, and the list says so. The week of whoever repairs shows two visits at the same time, and what has no time yet.",
+  "work_link": {
+   "days": 30,
+   "letters": 20,
+   "rule": "An outside worker opens one job by a link, with no account. The link is shown once, kept only as a fingerprint, and ends with the job, after its days or when the office ends it. The page never names the tenant and says which home it is only once the job is theirs."
+  },
+  "trail": {
+   "most": 200,
+   "rule": "Who changed what is written down by itself when a change was accepted. Nobody can change or take away a line; it holds no amount, no contact and no words anybody wrote."
+  }
  }
 }

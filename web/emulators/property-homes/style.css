@@ -58,3 +58,5 @@
 .hm-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); } .hm-pics button { padding: 8px 4px; }
 .hm-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 0 8px; }
 .mfield textarea { padding: 10px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: inherit; resize: vertical; }
+.ha-plan { display: block; width: 100%; max-width: 480px; height: auto; } .ha-plan rect { fill: var(--bg-subtle); stroke: var(--border-strong); stroke-width: 4; } .ha-plan text { fill: var(--text-primary); font-size: 52px; font-weight: 700; } .ha-rooms { margin: 8px 0 0; padding-inline-start: 1.6em; display: grid; gap: 4px; }
+.hm-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }

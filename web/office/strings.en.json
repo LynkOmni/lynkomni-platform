@@ -14616,5 +14616,22 @@
  "prp_w_no_time": "No time agreed yet",
  "prp_w_yes": "The tenant said yes",
  "prp_w_wait": "Waiting for the tenant",
- "prp_w_clash": "Two visits at the same time"
+ "prp_w_clash": "Two visits at the same time",
+ "prp_e_eg": "Garden day",
+ "prp_e_eg_text": "Bring a plant. We have soil and tools.",
+ "prp_e_n": "People coming: {n}",
+ "prp_pr_title": "Insurance that tenants showed",
+ "prp_pl_title": "Rooms to scale",
+ "prp_pl_rule": "One room on each line: its name, then its width and length in metres.",
+ "prp_pl_eg": "Living room, 5, 4",
+ "prp_q_none": "No question waits.",
+ "prp_q_eg": "Is it quiet at night?",
+ "prp_q_rule": "Everybody sees the answer, never who asked. Leave out phone numbers and email addresses.",
+ "prp_l_title": "Page for the outside worker",
+ "prp_l_rule": "No account is needed. The link opens only this job and is shown once.",
+ "prp_l_on": "The link works until {day}.",
+ "prp_v_title": "Who changed what",
+ "prp_v_rule": "Written down by itself. Nobody can change a line or take it away.",
+ "prp_pets": "Pets",
+ "prp_cars": "Cars to park"
 }
