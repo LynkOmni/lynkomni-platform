@@ -71,4 +71,13 @@ class Reminders(unittest.TestCase):
         w.cover_words("shop", "owner", ["crook"]); self.assertEqual(w.manners("shop", "manager")["pause"], 60, "the words and the choices are kept apart"); self.assertEqual(w.manners("shop", "cashier")["why"], "role")
 
 
+class Desk(unittest.TestCase):
+    def test_the_support_desk_hears_every_kind_of_button_it_draws(self):
+        """Its page threw every stc: press away, so covering, a rest and practice did nothing."""
+        import os, re
+        root = os.path.join(os.path.dirname(__file__), ".."); read = lambda *p: open(os.path.join(root, *p), encoding="utf-8").read()
+        drawn = {a for f in ("supportteam", "supportdesk", "ticketboard", "supportleadview") for a in re.findall(r'data-act="(\w+):|`(stc|sud):', read("ts", "src", f + ".ts")) for a in a if a}
+        gate = re.search(r'  if \((area !== "\w+"(?: && area !== "\w+")*)\) return;', read("web", "emulators", "support-desk", "app.ts")).group(1); self.assertEqual(drawn - set(re.findall(r'"(\w+)"', gate)), set())
+
+
 if __name__ == "__main__": unittest.main()

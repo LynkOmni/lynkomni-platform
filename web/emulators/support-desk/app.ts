@@ -150,7 +150,7 @@ function act(a: string): void {
   }
   if (area === "aw") { WD.me = V.me; if (wrongDeskAct(WR, WD, t, S.online, (s) => NEWEST[s] ?? 0, V.now, a)) draw(); return; }
   if (area === "adk") { AV.me = V.me; if (adDeskAct(AD, AV, t, S.online, V.now, a)) draw(); return; }
-  if (area !== "sud") return;
+  if (area !== "sud" && area !== "stc") return;                                       // stc: covering, a rest, practice and what a lead tries first (ts/src/supportteam.ts)
   AV.msg = null;
   WD.msg = null;
   if (what === "wait") { send(V.draft, false, true); return; }
