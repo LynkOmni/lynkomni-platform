@@ -19,6 +19,8 @@ import { jobSample, jobSampleOffer, JB_ME } from "../../../ts/src/jobsample.js";
 import type { JbSample } from "../../../ts/src/jobsample.js";
 import { jobsMeAct, jobsMeHtml, jobsMeInput, jobsMeOnline, newJmState } from "../../../ts/src/jobsme.js";
 import type { JmLook } from "../../../ts/src/jobsme.js";
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ReportHost } from "../../../ts/src/reportform.js";
 
 declare const DATA: Build & { jobsShareBp: number };
@@ -39,7 +41,8 @@ function amounts(): { currency: string; amt: (cents: number) => number } {
   const cur = C.pack().currency, r = cur === "USD" ? null : sampleRate("USD", cur, digits); if (!r) return { currency: "USD", amt: (c) => c };
   return { currency: cur, amt: (c) => { const n = Math.floor((c * r[0] * 2 + r[1]) / (r[1] * 2)), step = 10 ** Math.max(0, String(n).length - 2); return Math.max(1, Math.floor((n + step / 2) / step) * step); } };
 }
-let X: JbSample, ST = newJmState(JB_ME);
+let X: JbSample;
+const ST = newJmState(JB_ME);   // one state for the page's whole life: the trail puts its places back into it
 function sample(): void { const a = amounts(); X = jobSample({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, spot: { lat: 1_000_000, lon: 1_000_000 } }); }
 const names = (type: "region" | "language", c: string): string => { try { return new Intl.DisplayNames([W.htmlLang()], { type }).of(c) ?? c; } catch { return c; } };
 const ahead = (): number => { const d = new Date(), at = (z: string): number => Date.parse(`${d.toLocaleString("sv", { timeZone: z }).replace(" ", "T")}Z`); return Math.round((at(C.pack().tz) - at("UTC")) / 1000); };
@@ -48,7 +51,11 @@ const look = (): JmLook => ({ t, esc, lang: W.htmlLang(), online: S.online, mone
   when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(n),
   chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, report: (id) => REPORT.isOpen(id) ? REPORT.html(false) : "" });
 
-const place = (): string => `account.lynkomni.com/jobs${ST.open ? `/${ST.open}` : ST.tab === "find" ? "" : `/${{ apps: "applications", work: "work", passport: "passport", me: "profile" }[ST.tab as "apps"]}`}`;
+const TAB = { find: "", apps: "/applications", work: "/work", passport: "/passport", me: "/profile" } as const;
+/** Back and Forward (NAVIGATION UPDATE 102): each part of the page is a place, and so is an open job. */
+const where = (): { id: string; path: string; step?: string } => (ST.open ? { id: "job", path: `/jobs${TAB[ST.tab]}`, step: ST.open } : { id: ST.tab, path: `/jobs${TAB[ST.tab]}` });
+let TRAIL: ScreenTrail<Partial<typeof ST>> | null = null;
+const place = (): string => { const w = where(); return `account.lynkomni.com${w.path}${w.step ? `?step=${w.step}` : ""}`; };
 function page(): string {
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(place())}</span></div><div class="tbody"><div class="thead">${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div><h1>${esc(t("jo_title"))}</h1><p class="note">${esc(t("jo_sample"))}</p>
     <div class="twait" data-wait-area data-shape="list">${jobsMeHtml(look(), X, ST)}</div>${appShortFooter(C)}</div>`;
@@ -62,15 +69,16 @@ function draw(): void {
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = document.getElementById("address"); if (a) a.textContent = at;
   const again = el.querySelector(".tbody"); if (again) again.scrollTop = at === WAS && !ST.note ? top : 0; WAS = at;   // a new page starts at its top, and so does what was just said
-  wireNotices(el); pageWaiting(WAIT, S, el, t, draw);
+  wireNotices(el); pageWaiting(WAIT, S, el, t, draw); TRAIL?.seen();
 }
 function act(a: string): void {
   if (REPORT.act(a)) { draw(); return; }
   if (a.startsWith("jo:report:")) { const j = X.H.job(a.slice(10)); if (j) REPORT.start({ kind: "job", ref: j.id, label: j.title, owner: j.org, lang: "en" }); draw(); return; }
+  if (a === "jo:back" && ST.open && TRAIL?.canBack()) { TRAIL.back(); return; }
   if (jobsMeAct(look(), X, ST, a)) draw();
 }
 function stage(k: Stage): void {
-  S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); sample(); ST = newJmState(JB_ME); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
+  S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); sample(); Object.assign(ST, newJmState(JB_ME)); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
   if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
   if (k === "applications" || k === "not_chosen" || k === "interview_time" || k === "offer") ST.tab = "apps"; if (k === "interview_time") ST.open = job("Shop"); if (k === "not_chosen") ST.open = job("Van");
   if (k === "offer") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); }
@@ -96,6 +104,8 @@ function main(): void {
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
 }
 main();
+TRAIL = deviceTrail(HISTORY_RULES, { where, state: ST, keys: ["open", "tab"], draw: () => draw(), scroll: () => document.querySelector<HTMLElement>("#screen .tbody"), device: "phone" });
+TRAIL.seen();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 /** The device's own on-screen keyboard: typing opens the keyboard drawn inside the device screen, never the tester's own. */

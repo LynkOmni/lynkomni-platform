@@ -761,7 +761,12 @@
   "/device",
   "/addresses",
   "/keep",
-  "/essential"
+  "/essential",
+  "/jobs",
+  "/jobs/applications",
+  "/jobs/work",
+  "/jobs/passport",
+  "/jobs/profile"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -1178,6 +1183,7 @@
    "survey-page",
    "status-page",
    "help-center",
+   "jobs-person",
    "pay-page",
    "support-page",
    "safety-page",
