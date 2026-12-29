@@ -5,7 +5,7 @@ import { sendMarks } from "./sendcheck.js";
 import type { QueryView } from "./queryview.js";
 
 /** READY TO SEND: each button that sends, with the boxes it cannot do without. What each means is the engine's own rule; this only says it before. */
-const QP_SENDS: Record<string, string> = { ask: "ask", mark: "nttext", rule: "rlwords", sharelink: "snname", looks: "vstitle", mayread: "mrfile", asidego: "sawhy", keepsheet: "rpfor", keepmonthly: "rpfor", read: "html", sum: "budget sales", mckeep: "mcword mckinds", mcread: "mcfrom", result: "lrclicks lrcost lrorders", themes: "reviews", ideas: "idseed", table: "tbin", plan: "ppfrom", text: "mytext", tag: "tglabel", clean: "words", near: "nearword", hand: "hpplace", rival: "rival", watch: "watch", letters: "ltto lttext", links: "lkrows", ai: "aimost", look: "look_", tone: "tnword", qadd: "aiq", nadd: "ainame", note: "anwho anq", listing: "listing", fact: "fcname fcval", copied: "cpa cpb", mv: "mvold mvnew", pv: "pva pvb", ss: "ssin", site: "site", follow: "follow", limit: "limit", history: "hstool hsrows", rows: "rows", client: "client", siteout: "lvsite" };
+const QP_SENDS: Record<string, string> = { ask: "ask", mark: "nttext", rule: "rlwords", sharelink: "snname", looks: "vstitle", pagedata: "jdname", mayread: "mrfile", asidego: "sawhy", keepsheet: "rpfor", keepmonthly: "rpfor", read: "html", sum: "budget sales", mckeep: "mcword mckinds", mcread: "mcfrom", result: "lrclicks lrcost lrorders", themes: "reviews", ideas: "idseed", table: "tbin", plan: "ppfrom", text: "mytext", tag: "tglabel", clean: "words", near: "nearword", hand: "hpplace", rival: "rival", watch: "watch", letters: "ltto lttext", links: "lkrows", ai: "aimost", look: "look_", tone: "tnword", qadd: "aiq", nadd: "ainame", note: "anwho anq", listing: "listing", fact: "fcname fcval", copied: "cpa cpb", mv: "mvold mvnew", pv: "pva pvb", ss: "ssin", site: "site", follow: "follow", limit: "limit", history: "hstool hsrows", rows: "rows", client: "client", siteout: "lvsite" };
 /** What cannot be brought back is asked once more. */
 const QP_FOR_GOOD = new Set(["gend", "lgend", "historyout", "linksout", "clout"]);
 
@@ -47,7 +47,7 @@ export class QyPut {
     const box = document.createElement("div"); box.className = "qv-said"; box.innerHTML = noticeHtml(t, v.note.ok ? { level: "success", text: v.note.text } : { level: "error", text: v.note.text, how: "" });
     if (b) { note.remove(); row(b, box); } else note.replaceWith(box);
     if (v.note.ok || !b) return undefined;
-    const boxes = [...(b.closest(".qv-fix, .qv-form, .qv-card")?.querySelectorAll<HTMLElement>("input:not([type=file]), textarea") ?? [])].filter((x) => !b.dataset["send"] || x.dataset["must"] !== undefined), f = boxes.length === 1 ? boxes[0] : undefined;
+    const boxes = [...(b.closest(".qv-fix, .qv-form, .qv-card")?.querySelectorAll<HTMLElement>("input:not([type=file]), textarea") ?? [])].filter((x) => !b.dataset["send"] || x.dataset["must"] !== undefined), f = v.note.box ? b.closest(".qv-fix, .qv-form, .qv-card")?.querySelector<HTMLElement>(`#qin-${v.note.box}`) ?? undefined : boxes.length === 1 ? boxes[0] : undefined;
     if (f) { f.setAttribute("aria-invalid", "true"); f.dataset["sfMarked"] = ""; }
     return f;
   }

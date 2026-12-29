@@ -43,6 +43,28 @@ export function qyFactsPage(name: string, address: string, lang: string, facts: 
   return `<!doctype html>\n<html lang="${e(lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${e(name)}</title>\n<${"script"} type="application/ld+json">${data}</${"script"}>\n</head>\n<body>\n<main>\n<h1>${e(name)}</h1>\n<dl>\n${facts.map((f) => `<dt>${e(f.name)}</dt>\n<dd>${e(f.value)}</dd>`).join("\n")}\n</dl>\n</main>\n</body>\n</html>\n`;
 }
 
+export type QyDataKind = "business" | "product" | "event";
+/** What a person typed for a piece of page data. Times are 24 hours (08:30), days 2026-12-31, a price is a plain number. */
+export interface QyDataIn { kind: QyDataKind; name: string; about: string; picture: string; street: string; town: string; country: string; days: "all" | "week" | "six"; opens: string; closes: string; price: string; money: string; stock: "in" | "out"; begins: string; place: string }
+const QM_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], QM_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+/** The page data (schema.org) for a business, a product or an event, only from what was typed; what is left empty is left out and never guessed. bad: the box that cannot be used. */
+export function qyPageData(x: QyDataIn, address: string, phone: string | null): { ok: true; code: string } | { ok: false; bad: "name" | "time" | "price" | "money" | "begins" | "picture" | "place" } {
+  const v = (s: string): string => s.normalize("NFC").replace(/\s+/gu, " ").trim(), bad = (b: "name" | "time" | "price" | "money" | "begins" | "picture" | "place") => ({ ok: false as const, bad: b }), name = v(x.name), typed = v(x.picture), pic = typed && !typed.includes("://") ? `https://${typed}` : typed, tidy = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, y]) => y !== "" && y !== null && y !== undefined)) as T;
+  if (!name) return bad("name"); if (pic) { let ok = false; try { const u = new URL(pic); ok = u.protocol === "https:" && u.hostname.includes("."); } catch { /* no address */ } if (!ok) return bad("picture"); }
+  const street = v(x.street), town = v(x.town), where = street || town ? tidy({ "@type": "PostalAddress", streetAddress: street, addressLocality: town, addressCountry: x.country }) : null, first = { "@context": "https://schema.org" }; let data: object;
+  if (x.kind === "business") {
+    const a = v(x.opens), b = v(x.closes); if ((a || b) && (!QM_TIME.test(a) || !QM_TIME.test(b) || a === b)) return bad("time");
+    data = { ...first, "@type": "LocalBusiness", ...tidy({ name, description: v(x.about), url: address, telephone: phone, image: pic, address: where, openingHoursSpecification: a ? { "@type": "OpeningHoursSpecification", dayOfWeek: QM_DAYS.slice(0, x.days === "all" ? 7 : x.days === "six" ? 6 : 5), opens: a, closes: b } : null }) };
+  } else if (x.kind === "product") {
+    const p = v(x.price).replace(/^(\d+),(\d{1,2})$/, "$1.$2"), m = v(x.money).toUpperCase(); if (!/^\d{1,12}(\.\d{1,3})?$/.test(p) || !/[1-9]/.test(p)) return bad("price"); if (!/^[A-Z]{3}$/.test(m)) return bad("money");
+    data = { ...first, "@type": "Product", ...tidy({ name, description: v(x.about), image: pic }), offers: { "@type": "Offer", price: p, priceCurrency: m, availability: `https://schema.org/${x.stock === "in" ? "InStock" : "OutOfStock"}` } };
+  } else {
+    const at = v(x.begins).replace(" ", "T"), d = at.slice(0, 10), day = new Date(`${d}T00:00:00Z`); if (!/^\d{4}-\d\d-\d\d(T|$)/.test(at) || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== d || (at.length > 10 && !QM_TIME.test(at.slice(11)))) return bad("begins");
+    const place = v(x.place); if (!place) return bad("place"); data = { ...first, "@type": "Event", ...tidy({ name, description: v(x.about), image: pic }), startDate: at, location: tidy({ "@type": "Place", name: place, address: where }) };
+  }
+  return { ok: true, code: `<${"script"} type="application/ld+json">\n${JSON.stringify(data, null, 1).replace(/</g, "\\u003c")}\n</${"script"}>` };
+}
+
 export interface QyAdResult { clicks: number; cost: number; orders: number; /** What LynkQuery had expected; null when nobody noted it. */ expected: number | null; day: string }
 /** What finished ads really did. Null until enough clicks are known. Money is whole minor units. */
 export function qyLearn(l: readonly QyAdResult[], budget: number | null): { price: number; buyers_bp: number; next: { clicks: number; orders: number } | null; error_bp: number | null } | null {
