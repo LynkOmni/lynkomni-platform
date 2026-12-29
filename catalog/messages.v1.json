@@ -5499,7 +5499,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5520,7 +5520,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5541,7 +5541,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5562,7 +5562,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5583,7 +5583,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5604,7 +5604,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5625,7 +5625,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5646,7 +5646,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
