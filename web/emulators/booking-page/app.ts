@@ -476,16 +476,16 @@ function siteSvc(): string {
 /** True on the first screen of a service, where the page opens on its picture. */
 function siteStart(): boolean { return !P.step && !WD?.at && (FLYING ? (FV?.S.at ?? "search") === "search" : RIDING ? (RV?.S.at ?? "search") === "search" : GOING ? XV?.S.at === "search" : RENTING ? CV?.S.at === "search" : MORE ? MV?.part().S.at === "list" && !["mix", "today", "trial", "invite"].includes(MV.now) : B.place.at === "results" && !!bsOf(B.ask.svc)); }
 /** A picture on a card stands still: it is shown as an image, never as a moving drawing. */
-const THUMB = new Map<string, string>(); function thumb(id: string): string { const k = `${id}${S.dark}`; let x = THUMB.get(k); if (!x) { x = `<img alt="" loading="lazy" decoding="async" src="data:image/svg+xml,${encodeURIComponent(DATA.bookArt![S.dark ? "dark" : "light"]![id] ?? "")}">`; THUMB.set(k, x); } return x; }
+const THUMBS = new Map<string, string>(); function thumb(id: string): string { const k = `${id}${S.dark}`; let x = THUMBS.get(k); if (!x) { x = `<img alt="" loading="lazy" decoding="async" src="data:image/svg+xml,${encodeURIComponent(DATA.bookArt![S.dark ? "dark" : "light"]![id] ?? "")}">`; THUMBS.set(k, x); } return x; }
 const siteLook = (): BsLook => ({ t, esc, icon: (id) => icon(id), logo: `<span class="bk-mark">${brandMark(DATA.brand.places, "web-header", S.dark, "bk-lg", 128)}</span>`, hero: (id) => (DATA.bookArt![S.dark ? "dark" : "light"]![`hero-${id}`] ?? "").replace("<svg ", '<svg preserveAspectRatio="xMidYMax slice" '), thumb, dark: S.dark, menu: SITE_MENU,
   langs: `<select id="bkLang" data-in="bk:lang" data-order="alpha">${W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "").replace(`value="${esc(S.lang)}"`, `value="${esc(S.lang)}" selected`)}</select>` });
 /** Cards under a search: where to fly, and houses with their whole price for one night. They change only with the language, the country and the day. */
-let IDEAS: { key: string; html: string } | null = null;
-function ideas(p: BsPage): string {
-  const key = [p.id, S.lang, S.country, S.dark, lateReady()].join(); if (IDEAS?.key === key) return IDEAS.html; const L = siteLook(); let title = "", l: BsCard[] = [];
+let CARDS_KEPT: { key: string; html: string } | null = null;
+function siteCards(p: BsPage): string {
+  const key = [p.id, S.lang, S.country, S.dark, lateReady()].join(); if (CARDS_KEPT?.key === key) return CARDS_KEPT.html; const L = siteLook(); let title = "", l: BsCard[] = [];
   if (p.id === "flights") { const V = flights(); title = t("bs_places"); l = (V?.ideas(C.pack().code) ?? []).map((x) => ({ name: x.city, sub: t("bs_one_way"), price: t("bs_from", { amount: x.price }), pic: x.pic, act: `fv:idea:${x.code}~${C.pack().code}` })); }
   if (p.id === "stays") { const pics = ["place-lake", "place-mountains", "place-city", "place-beach", "place-oldtown", "place-savannah"], day = bkDay(bkDate(now(), C.pack().tz), 7); title = t("bs_houses"); l = F.listings.filter((x) => x.svc === "hotel" || x.svc === "accommodation").map((x, i) => ({ name: x.name, sub: t(`bc_s_${x.svc}`), price: t("bs_from", { amount: C.money(F.book.service(x.service)!.price, cur()) }), pic: pics[i % pics.length]!, act: `bc:item:${x.id}~${day}` })); }
-  const html = bsCards(L, title, l); if (l.length || !["flights", "stays"].includes(p.id)) IDEAS = { key, html }; return html;
+  const html = bsCards(L, title, l); if (l.length || !["flights", "stays"].includes(p.id)) CARDS_KEPT = { key, html }; return html;
 }
 const siteFoot = (): string => `<div class="bk-foot">${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: "" }))}</div>`;
 /** What stays while a person works in a service: a step redraws only the service's own part, so the picture keeps moving and nothing jumps. */
@@ -493,7 +493,7 @@ const siteKey = (): string => { const p = bsOf(siteSvc()); return [p?.id ?? "", 
 const inner = (): string => `<div class="pwait" id="bkBody" data-wait-area data-shape="cards">${body()}</div>`;
 function page(): string {
   const L = siteLook(), svc = siteSvc(), p = bsOf(svc), open = p && siteStart();
-  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div class="bk">${bsHeader(L, p?.id ?? "", SITE_VIEW)}<main>${open ? `${bsHero(L, p, svc, inner())}${ideas(p)}` : `<div class="bk-main">${inner()}</div>`}${open || !p ? `${bsOthers(L, open ? p.id : "")}` : ""}${open ? bsWhy(L) : ""}</main>${siteFoot()}</div></div>`;
+  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div class="bk">${bsHeader(L, p?.id ?? "", SITE_VIEW)}<main>${open ? `${bsHero(L, p, svc, inner())}${siteCards(p)}` : `<div class="bk-main">${inner()}</div>`}${open || !p ? `${bsOthers(L, open ? p.id : "")}` : ""}${open ? bsWhy(L) : ""}</main>${siteFoot()}</div></div>`;
 }
 /** Opens a service on its own page and leaves whatever was open. */
 function goSvc(svc: string): void {
