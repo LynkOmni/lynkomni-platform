@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "診療所があなたの「はい」か「いいえ」を待っています",
   "td_book_follow_up": "次の受診を予約してください",
@@ -37,6 +37,7 @@
   "td_payment_differs": "支払いが請求と合いません",
   "td_people": "人数：{n}",
   "td_please_check_looks": "はっきりした理由なく開かれた記録：確認してください",
+  "td_please_correct": "患者さんが、記録に間違いがあると言っています",
   "td_po_changed": "内容が変わりました。",
   "td_po_licence": "許可の期限が切れています",
   "td_po_offline": "オフラインです",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "いつもより病気の人が多くなっています",
   "td_usual": "今週：{n}。いつも：{m}。",
   "td_visit_bill": "受診の請求書がまだありません",
-  "td_visits": "受診：{n}"
+  "td_visits": "受診：{n}",
+  "td_wrong_day": "日が違います",
+  "td_wrong_who": "別の人のことです",
+  "td_wrong_words": "書き方が違います"
  }
 }

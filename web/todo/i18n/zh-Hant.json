@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "一家診所在等您同意或拒絕",
   "td_book_follow_up": "請預約回診",
@@ -37,6 +37,7 @@
   "td_payment_differs": "一筆付款與其理賠不符",
   "td_people": "人數：{n}",
   "td_please_check_looks": "沒有明確理由開啟的病歷：請詢問",
+  "td_please_correct": "一位患者說紀錄中有錯誤",
   "td_po_changed": "內容已改變。",
   "td_po_licence": "許可證已到期",
   "td_po_offline": "您已離線",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "生病的人比平時多",
   "td_usual": "本週：{n}。平時：{m}。",
   "td_visit_bill": "一次就診還沒有帳單",
-  "td_visits": "就診：{n}"
+  "td_visits": "就診：{n}",
+  "td_wrong_day": "日期不對",
+  "td_wrong_who": "是關於別人的",
+  "td_wrong_words": "寫錯了"
  }
 }

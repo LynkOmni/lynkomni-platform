@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "بىر شىپاخانا ھە ياكى ياق دېيىشىڭىزنى كۈتۈۋاتىدۇ",
   "td_book_follow_up": "قايتا كۆرۈنۈشنى زاكاز قىلىڭ",
@@ -37,6 +37,7 @@
   "td_payment_differs": "بىر تۆلەم تەلەپلىرىگە ماس كەلمىدى",
   "td_people": "كىشىلەر: {n}",
   "td_please_check_looks": "ئېنىق سەۋەبسىز ئېچىلغان خاتىرىلەر: سوراڭ",
+  "td_please_correct": "بىر بىمار خاتىرىدە خاتالىق بار دەيدۇ",
   "td_po_changed": "بۇ ئۆزگەردى.",
   "td_po_licence": "ئىجازەت ۋاقتى ئۆتكەن",
   "td_po_offline": "سىز تورسىز",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "كېسەللەر ئادەتتىكىدىن كۆپ",
   "td_usual": "بۇ ھەپتە: {n}. ئادەتتە: {m}.",
   "td_visit_bill": "بىر كۆرۈنۈشنىڭ تېخى تالونى يوق",
-  "td_visits": "كۆرۈنۈشلەر: {n}"
+  "td_visits": "كۆرۈنۈشلەر: {n}",
+  "td_wrong_day": "كۈنى خاتا",
+  "td_wrong_who": "باشقا بىرى ھەققىدە",
+  "td_wrong_words": "خاتا يېزىلغان"
  }
 }

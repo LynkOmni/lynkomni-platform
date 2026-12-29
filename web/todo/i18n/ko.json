@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "의원이 예 또는 아니요를 기다립니다",
   "td_book_follow_up": "다음 진료를 예약해 주세요",
@@ -37,6 +37,7 @@
   "td_payment_differs": "지급액이 청구와 맞지 않습니다",
   "td_people": "사람: {n}",
   "td_please_check_looks": "분명한 이유 없이 열린 기록: 물어봐 주세요",
+  "td_please_correct": "환자가 기록에 잘못이 있다고 합니다",
   "td_po_changed": "내용이 바뀌었습니다.",
   "td_po_licence": "허가가 만료됨",
   "td_po_offline": "오프라인 상태입니다",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "평소보다 아픈 사람이 많습니다",
   "td_usual": "이번 주: {n}. 평소: {m}.",
   "td_visit_bill": "방문에 아직 청구서가 없습니다",
-  "td_visits": "방문: {n}"
+  "td_visits": "방문: {n}",
+  "td_wrong_day": "날짜가 틀림",
+  "td_wrong_who": "다른 사람에 관한 내용",
+  "td_wrong_words": "잘못 적힘"
  }
 }

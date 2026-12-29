@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Một phòng khám chờ bạn đồng ý hoặc từ chối",
   "td_book_follow_up": "Đặt lịch tái khám",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Một khoản thanh toán không khớp với yêu cầu",
   "td_people": "Số người: {n}",
   "td_please_check_looks": "Hồ sơ được mở mà không rõ lý do: hãy hỏi",
+  "td_please_correct": "Một bệnh nhân nói có chỗ sai trong hồ sơ",
   "td_po_changed": "Mục này đã thay đổi.",
   "td_po_licence": "Giấy phép đã hết hạn",
   "td_po_offline": "Bạn đang ngoại tuyến",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Nhiều người bệnh hơn thường lệ",
   "td_usual": "Tuần này: {n}. Thường lệ: {m}.",
   "td_visit_bill": "Một lượt khám chưa có hóa đơn",
-  "td_visits": "Lượt khám: {n}"
+  "td_visits": "Lượt khám: {n}",
+  "td_wrong_day": "Sai ngày",
+  "td_wrong_who": "Nói về người khác",
+  "td_wrong_words": "Viết sai"
  }
 }

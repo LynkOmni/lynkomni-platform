@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Eine Klinik wartet auf Ihr Ja oder Nein",
   "td_book_follow_up": "Buchen Sie den Folgetermin",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Eine Zahlung passt nicht zu ihren Anträgen",
   "td_people": "Personen: {n}",
   "td_please_check_looks": "Akten ohne klaren Grund geöffnet: Bitte fragen Sie nach",
+  "td_please_correct": "Ein Patient sagt, dass in der Akte etwas nicht stimmt",
   "td_po_changed": "Das hat sich geändert.",
   "td_po_licence": "Die Lizenz ist abgelaufen",
   "td_po_offline": "Sie sind offline",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Mehr Menschen als üblich sind krank",
   "td_usual": "Diese Woche: {n}. Üblich: {m}.",
   "td_visit_bill": "Ein Besuch hat noch keine Rechnung",
-  "td_visits": "Besuche: {n}"
+  "td_visits": "Besuche: {n}",
+  "td_wrong_day": "Falscher Tag",
+  "td_wrong_who": "Über jemand anderen",
+  "td_wrong_words": "Falsch geschrieben"
  }
 }

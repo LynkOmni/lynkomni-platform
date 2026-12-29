@@ -145,10 +145,12 @@ class Cloud(unittest.TestCase):
         self.h.link("acc-mum", self.h.person_code(a, "rex", p), guardian=True)
         code = p.split("-")[0]
         self.h.take(f"dev-{a}", [{"id": f"{code}:3", "at": T // 60, "by": "rex", "p": p, "kind": "field", "d": {"field": "blood_group", "value": "O+", "on": []}}])
-        card = self.h.emergency_code("acc-mum")
-        self.assertEqual(len(self.h.mine("acc-mum")), 1)
+        self.assertEqual(self.h.mine("acc-mum"), [], "a child's record is never mixed with the parent's own")
+        child = self.h.holder("acc-mum", self.h.family("acc-mum")[0]["who"])
+        card = self.h.emergency_code(child)
+        self.assertEqual(len(self.h.mine(child)), 1)
         self.now = T + 17 * DAY
-        self.assertEqual(self.h.mine("acc-mum"), [])
+        self.assertEqual((self.h.mine(child), self.h.family("acc-mum")), ([], []))
         with self.assertRaisesRegex(PermissionError, "decides_alone"):
             self.h.link("acc-mum", self.h.person_code(a, "rex", p), guardian=True)
         self.h.link("acc-own", self.h.person_code(a, "rex", p))

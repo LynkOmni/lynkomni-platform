@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "یک کلینیک منتظر بله یا خیر شماست",
   "td_book_follow_up": "ویزیت پیگیری را رزرو کنید",
@@ -37,6 +37,7 @@
   "td_payment_differs": "یک پرداخت با درخواست‌هایش یکی نیست",
   "td_people": "افراد: {n}",
   "td_please_check_looks": "پرونده‌هایی که بی‌دلیل روشن باز شده‌اند: لطفاً بپرسید",
+  "td_please_correct": "بیماری می‌گوید در پرونده اشتباهی هست",
   "td_po_changed": "این تغییر کرده است.",
   "td_po_licence": "پروانه تمام شده است",
   "td_po_offline": "آفلاین هستید",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "بیماران بیش از حد معمول‌اند",
   "td_usual": "این هفته: {n}. معمول: {m}.",
   "td_visit_bill": "یک ویزیت هنوز صورت‌حساب ندارد",
-  "td_visits": "ویزیت‌ها: {n}"
+  "td_visits": "ویزیت‌ها: {n}",
+  "td_wrong_day": "روز اشتباه است",
+  "td_wrong_who": "دربارهٔ شخص دیگری است",
+  "td_wrong_words": "اشتباه نوشته شده"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "מרפאה מחכה לכן או לא שלך",
   "td_book_follow_up": "יש לקבוע ביקור מעקב",
@@ -37,6 +37,7 @@
   "td_payment_differs": "תשלום אינו תואם את התביעות שלו",
   "td_people": "אנשים: {n}",
   "td_please_check_looks": "תיקים נפתחו בלי סיבה ברורה: נא לשאול",
+  "td_please_correct": "מטופל אומר שיש טעות בתיק",
   "td_po_changed": "זה השתנה.",
   "td_po_licence": "תוקף הרישיון פג",
   "td_po_offline": "אתם לא מחוברים",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "יש יותר חולים מהרגיל",
   "td_usual": "השבוע: {n}. בדרך כלל: {m}.",
   "td_visit_bill": "לביקור אין עדיין חשבון",
-  "td_visits": "ביקורים: {n}"
+  "td_visits": "ביקורים: {n}",
+  "td_wrong_day": "היום שגוי",
+  "td_wrong_who": "על אדם אחר",
+  "td_wrong_words": "נכתב לא נכון"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "O loʻo faʻatali se falemaʻi i lau ioe poʻo le leai",
   "td_book_follow_up": "Faʻatulaga le asiasiga e mulimuli ane",
@@ -37,6 +37,7 @@
   "td_payment_differs": "E lē fetaui se totogi ma ona talosaga",
   "td_people": "Tagata: {n}",
   "td_please_check_looks": "Faʻamaumauga na tatala e aunoa ma se māfuaʻaga manino: faʻamolemole fesili",
+  "td_please_correct": "Ua fai mai se tagata maʻi e iai se sese i faʻamaumauga",
   "td_po_changed": "Ua suia lenei mea.",
   "td_po_licence": "Ua muta le laisene",
   "td_po_offline": "E te le o fesootai",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Ua sili atu tagata mamaʻi nai lo le masani",
   "td_usual": "Lenei vaiaso: {n}. Masani: {m}.",
   "td_visit_bill": "E leʻi i ai se pili o se asiasiga",
-  "td_visits": "Asiasiga: {n}"
+  "td_visits": "Asiasiga: {n}",
+  "td_wrong_day": "Ua sese le aso",
+  "td_wrong_who": "E uiga i se isi tagata",
+  "td_wrong_words": "Ua sese le tusiga"
  }
 }

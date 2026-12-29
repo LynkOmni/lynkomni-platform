@@ -299,29 +299,29 @@ class Door(Case):
 
     def test_a_person_reads_only_their_own_record_and_decides_who_else_may(self):
         k, staff = self.phone(), self.open()
-        self.assertEqual(self.ask(k, "mine")[1], {"ok": []})
+        self.assertEqual(self.ask(k, "mine", who="")[1], {"ok": []})
         code = self.ask(staff, "person_code", by="rex", p=self.ann)[1]["ok"]
         self.assertEqual(self.ask(k, "my_link", code=code, guardian=False)[1], {"ok": self.place})
-        r, = self.ask(k, "mine")[1]["ok"]
+        r, = self.ask(k, "mine", who="")[1]["ok"]
         self.assertEqual((r["place"], r["p"], {e["p"] for e in r["entries"]}), (self.place, self.ann, {self.ann}))
         lake = self.h.open_place("m-lake", "RW")
         until = self.now + 7 * 86400
-        self.assertEqual(self.ask(k, "my_share", to=lake, until=until, topics=[])[0], 200)
-        self.assertEqual(self.ask(k, "my_shares")[1]["ok"], [{"place": lake, "until": until, "topics": []}])
-        self.assertEqual(self.ask(k, "my_share", to=lake, until=self.now + 9999 * 86400, topics=[])[1]["why"], "needs_an_end")
-        self.assertEqual(self.ask(k, "my_stop", to=lake)[0], 200)
-        self.assertEqual(self.ask(k, "my_shares")[1]["ok"], [])
-        card = self.ask(k, "my_card")[1]["ok"]
+        self.assertEqual(self.ask(k, "my_share", who="", to=lake, until=until, topics=[])[0], 200)
+        self.assertEqual(self.ask(k, "my_shares", who="")[1]["ok"], [{"place": lake, "until": until, "topics": []}])
+        self.assertEqual(self.ask(k, "my_share", who="", to=lake, until=self.now + 9999 * 86400, topics=[])[1]["why"], "needs_an_end")
+        self.assertEqual(self.ask(k, "my_stop", who="", to=lake)[0], 200)
+        self.assertEqual(self.ask(k, "my_shares", who="")[1]["ok"], [])
+        card = self.ask(k, "my_card", who="")[1]["ok"]
         self.assertEqual(self.ask(staff, "emergency", by="ama", code=card, why="Unconscious")[0], 200)
-        self.assertEqual(self.ask(k, "my_looks")[1]["ok"][0]["why"], "Unconscious")
+        self.assertEqual(self.ask(k, "my_looks", who="")[1]["ok"][0]["why"], "Unconscious")
         self.assertNotIn("acc-ann", str(self.d.db.execute("select * from hd_count").fetchall()), "never who it is")
 
     def test_signed_out_in_the_account_is_signed_out_here(self):
         k = self.phone()
-        self.assertEqual(self.ask(k, "mine")[0], 200)
+        self.assertEqual(self.ask(k, "mine", who="")[0], 200)
         self.p.account.auth.db.execute("delete from isessions where token=?", (self.session,))
-        self.assertEqual(self.ask(k, "mine")[1]["why"], "signed_out")
-        self.assertEqual(self.ask(k, "mine")[1]["why"], "session_ended")
+        self.assertEqual(self.ask(k, "mine", who="")[1]["why"], "signed_out")
+        self.assertEqual(self.ask(k, "mine", who="")[1]["why"], "session_ended")
         self.assertEqual(self.my(k[0], self.session, "p2")[1]["why"], "signed_out")
         s = self.p.account.auth.sign_in("acc-ann", "merchant", self.now)
         self.assertEqual(self.my(k[0], s, "p3")[1]["why"], "signed_out", "a session of another site opens nothing")
@@ -332,16 +332,16 @@ class Door(Case):
         k = self.phone()
         self.h.link("acc-ann", self.h.person_code(self.place, "rex", self.ann))
         self.h._look(self.place, "nia", "nurse", self.ann, "acc-ann", self.now, "elsewhere")
-        x = self.ask(k, "my_looks")[1]["ok"][0]
+        x = self.ask(k, "my_looks", who="")[1]["ok"][0]
         self.assertEqual((x["by"], x["role"], x["odd"]), ("nia", "nurse", False))
-        why = lambda **o: self.ask(k, "my_ask", **{"place": x["place"], "by": x["by"], "at": x["at"], **o})
+        why = lambda **o: self.ask(k, "my_ask", who="", **{"place": x["place"], "by": x["by"], "at": x["at"], **o})
         self.assertEqual(why(by="ama")[1]["why"], "unknown", "only a look that really was")
         self.assertEqual([why()[0], why()[0]], [200, 200])
         self.assertEqual(len(self.tasks("please_check_looks")), 1, "asked twice is one question")
 
     def test_a_person_sees_their_own_cover_and_asks_for_another_look(self):
         k, staff, ins, day = self.phone(), self.open(), self.org(), self.now // 86400
-        self.assertEqual(self.ask(k, "my_cover")[1]["ok"], {"covers": [], "claims": []})
+        self.assertEqual(self.ask(k, "my_cover", who="")[1]["ok"], {"covers": [], "claims": []})
         self.h.link("acc-ann", self.h.person_code(self.place, "rex", self.ann))
         self.ask(ins, "cover_put", by="sen", plans=[{"was": 0, "x": {"id": "std", "pays_bp": {"C1": 8000}, "needs_yes": [], "wait_days": {}, "limit_cents": 10000}}],
                  members=[{"was": 0, "x": {"member": "M-1", "plan": "std", "from": day - 40, "paid_to": day + 30, "grace": 5, "ended": None, "employer": None}}])
@@ -352,23 +352,23 @@ class Door(Case):
         say = lambda lid, to, by="cla", **d: self.assertEqual(self.ask(ins, "answer", by=by, kind="claim", id=lid, other=self.place, to=to, d=d)[0], 200)
         send("K-T1-902", 5000), send("K-T1-903", 7000), send("K-T1-904", 5000)
         say("K-T1-902", "refused", why="Not in this plan"), say("K-T1-904", "approved", pays=4000)
-        a = self.ask(k, "my_cover")[1]["ok"]
+        a = self.ask(k, "my_cover", who="")[1]["ok"]
         self.assertEqual(a["covers"], [{"insurer": "ins", "member": "m-1", "state": "covered", "paid_to": day + 30, "left_cents": 6000}])
         self.assertEqual([(c["id"], c["state"], c["why"], c["pays"], c["asked"]) for c in a["claims"]], [("K-T1-902", "refused", "Not in this plan", None, False), ("K-T1-904", "approved", None, 4000, False)],
                          "a claim with the same member number that is somebody else's bill is never shown")
-        look = lambda c: self.ask(k, "my_look", place=self.place, claim=c)
+        look = lambda c: self.ask(k, "my_look", who="", place=self.place, claim=c)
         self.assertEqual([look("K-T1-903")[1]["why"], look("K-T1-904")[1]["why"]], ["unknown", "state"])
         self.assertEqual([look("K-T1-902")[0], look("K-T1-902")[0]], [200, 200])
         x, = self.tasks("claim_asked")
         self.assertEqual((x["role"], x["p"], x["why"]), ("billing", self.ann, "Not in this plan"))
-        self.assertTrue(self.ask(k, "my_cover")[1]["ok"]["claims"][0]["asked"])
+        self.assertTrue(self.ask(k, "my_cover", who="")[1]["ok"]["claims"][0]["asked"])
         self.assertEqual(self.ask(staff, "answer", by="rex", kind="claim", id="K-T1-902", other="ins", to="appealed", d={"why": "It is in the plan"})[0], 200)
         self.assertEqual(self.tasks("claim_asked"), [], "the appeal itself ends the task")
-        c = self.ask(k, "my_cover")[1]["ok"]["claims"][0]
+        c = self.ask(k, "my_cover", who="")[1]["ok"]["claims"][0]
         self.assertEqual((c["state"], c["asked"]), ("appealed", False))
         self.assertEqual(self.ask(staff, "my_cover")[1]["why"], "device", "only the person's own phone asks this")
         self.h.db.execute("update hc_orgs set yes='[]' where org='ins'")
-        self.assertEqual(self.ask(k, "my_cover")[1]["ok"]["covers"][0]["state"], None, "an insurer that is not connected: nothing is said")
+        self.assertEqual(self.ask(k, "my_cover", who="")[1]["ok"]["covers"][0]["state"], None, "an insurer that is not connected: nothing is said")
 
     def test_everything_for_the_phone_comes_in_one_answer_with_names(self):
         k = self.phone()
@@ -380,19 +380,56 @@ class Door(Case):
         ref, day = self.a.ref(self.place, self.ann), 86400
         self.a.fact(self.place, "BookingMade", "b1", self.now, who=ref, at=self.now + 3 * day, important=False)
         self.a.fact(self.place, "BookingMade", "b2", self.now, who=self.a.ref(self.place, self.ben), at=self.now + 2 * day, important=False)
-        a = self.ask(k, "my_all")[1]["ok"]
+        a = self.ask(k, "my_all", who="")[1]["ok"]
         self.assertEqual(a["coming"], [{"place": self.place, "at": self.now + 3 * day}], "somebody else's visit is never shown")
         self.assertEqual((a["names"], a["people"][f"{self.place}|ama"]["role"]), ({self.place: "North Clinic"}, "doctor"))
         self.assertEqual([e["d"]["usual"] for e in a["records"][0]["entries"] if e["kind"] == "result"], [[70, 100]], "the range is the laboratory's own")
         self.assertIn("problem", {e["kind"] for e in a["records"][0]["entries"]})
-        self.assertEqual(set(a), {"records", "looks", "shares", "cover", "coming", "names", "people"})
+        self.assertEqual(set(a), {"records", "looks", "shares", "cover", "coming", "names", "people", "family"})
         self.assertEqual(self.ask(self.open(), "my_all")[1]["why"], "device")
+
+    def test_a_child_has_a_record_a_card_and_shares_of_their_own(self):
+        k, staff = self.phone(), self.open()
+        self.h.link("acc-ann", self.h.person_code(self.place, "rex", self.ann))
+        self.h._add(self.place, {"id": "t1:940", "at": self.now // 60, "by": "rex", "p": self.ben, "kind": "field", "d": {"field": "born", "value": "2020-01-10", "on": []}})
+        code = self.h.person_code(self.place, "rex", self.ben)
+        self.assertEqual(self.ask(k, "my_link", code=code, guardian=True)[0], 200)
+        a = self.ask(k, "my_all", who="")[1]["ok"]
+        child, = a["family"]
+        self.assertEqual([r["p"] for r in a["records"]], [self.ann], "never mixed")
+        c = lambda what, **x: self.ask(k, what, who=child["who"], **x)
+        self.assertEqual([r["p"] for r in c("mine")[1]["ok"]], [self.ben])
+        lake = self.h.open_place("m-lake", "RW")
+        c("my_share", to=lake, until=self.now + 86400, topics=[])
+        self.assertEqual((len(c("my_shares")[1]["ok"]), self.ask(k, "my_shares", who="")[1]["ok"]), (1, []), "a yes for the child is no yes for the parent")
+        for p, to in ((self.ann, "latex"), (self.ben, "penicillin")):
+            self.h._add(self.place, {"id": f"t1:{950 + len(to)}", "at": self.now // 60, "by": "ama", "p": p, "kind": "allergy", "d": {"to": to}})
+        card = c("my_card")[1]["ok"]
+        self.assertEqual(self.ask(staff, "emergency", by="ama", code=card, why="Unconscious")[1]["ok"]["allergies"], ["penicillin"], "the child's card never shows the parent's allergies")
+        self.assertEqual(self.ask(k, "mine", who="nobody")[1]["why"], "unknown")
+
+    def test_asking_for_more_and_for_a_correction(self):
+        k = self.phone()
+        self.h.link("acc-ann", self.h.person_code(self.place, "rex", self.ann))
+        t = self.now // 60
+        add = lambda n, kind, d, p=None: self.h._add(self.place, {"id": f"t1:{n}", "at": t, "by": "ama", "p": p or self.ann, "kind": kind, "d": d})
+        add(960, "rx", {"item": "para", "qty": 10, "warned": [], "reason": None, "how": None, "days": 5}), add(961, "rx", {"item": "zinc", "qty": 10, "warned": [], "reason": None, "how": None, "days": 5}, self.ben)
+        more = lambda rx: self.ask(k, "my_more", who="", place=self.place, rx=rx)
+        self.assertEqual((more("t1:960")[1]["why"], more("t1:961")[1]["why"]), ("state", "unknown"), "nothing was handed out yet; not theirs")
+        add(962, "dispensed", {"rx": "t1:960", "from": [{"batch": "B", "qty": 10}]})
+        self.assertEqual([more("t1:960")[0], more("t1:960")[0]], [200, 200])
+        self.assertEqual([o["d"] for o in self.h._record(self.place, self.ann) if o["kind"] == "again"], [{"rx": "t1:960"}], "asked once")
+        mend = lambda entry, why: self.ask(k, "my_mend", who="", place=self.place, entry=entry, why=why)
+        self.assertEqual((mend("t1:960", "too long a story")[1]["why"], mend("t1:961", "day")[1]["why"]), ("reason", "unknown"))
+        self.assertEqual([mend("t1:960", "day")[0], mend("t1:960", "day")[0]], [200, 200])
+        x, = self.tasks("please_correct")
+        self.assertEqual((x["role"], x["p"], x["wrong"]), ("clinical_lead", self.ann, "day"))
 
     def test_a_person_finds_a_place_by_its_name_only(self):
         k = self.phone()
         lake = self.h.open_place("m-lake", "RW")
         self.h.title(self.place, "Clinique Élise"), self.h.title(lake, "Clinique du Lac")
-        find = lambda x: self.ask(k, "my_find", name=x)[1]
+        find = lambda x: self.ask(k, "my_find", who="", name=x)[1]
         self.assertEqual(find("clinique lac")["ok"], [], "a place with no working tablet is not found")
         self.open()
         self.assertEqual(find("elise")["ok"], [{"place": self.place, "name": "Clinique Élise", "country": "RW"}])

@@ -140,7 +140,7 @@ class HealthScreens(unittest.TestCase):
         self.assertNotIn(td["td_missed_visit"], text())
         self.sign(pg, "cleo", "5937")
         self.tap(pg, "view:tasks")
-        self.until(rows, 9)            # ten in the sample, one is done
+        self.until(rows, 10)            # eleven in the sample, one is done
         self.sign(pg, "ama", "8642")
         self.tap(pg, "view:tasks")
         pg.wait_for_timeout(900)
@@ -1085,6 +1085,24 @@ class HealthScreens(unittest.TestCase):
         pg.fill("#f_find", "zzz"); self.tap(pg, "find"); has(w["mh_find_none"])
         pg.fill("#f_find", "lake"); self.tap(pg, "find"); has(w["mh_p_lake"]); self.tap(pg, "share:lake"); has(w["mh_shared"].split("} ")[1].split(" {")[0])
         pg.click('#stateButtons [data-state="visit"]'); has(w["mh_note_sample"]); has(w["mh_pulse"])
+        self.assertEqual(self.errors, [])
+
+    def test_a_childs_record_more_medicine_a_mistake_and_the_cover_card(self):
+        w, pg = words("health-my"), self.page("health-my")
+        text = lambda: pg.inner_text("#screen")
+        has = lambda x: pg.wait_for_function("(x) => document.querySelector('#screen').innerText.includes(x)", arg=x, timeout=9000)
+        self.assertIn(w["mh_more"], text())
+        pg.locator('#screen [data-act^="more:"]').first.click(); has(w["mh_more_wait"])
+        pg.locator('#screen [data-act^="more:"]').count() and self.fail("asked once")
+        self.tap(pg, "view:visits"); pg.locator('#screen [data-act^="visit:"]').first.click()
+        self.tap(pg, "wrong"); pg.locator('#screen [data-act^="wrong:day"]').click(); has(w["mh_wrong_asked"])
+        with pg.expect_download() as d:
+            self.tap(pg, "one:docx")
+        self.assertTrue(d.value.suggested_filename.endswith(".docx"))
+        pg.click('#stateButtons [data-state="cover_card"]'); has("M-1041")
+        pg.click('#stateButtons [data-state="child"]'); has("Zoe"); has("latex")
+        self.assertNotIn("penicillin", text())                                           # never mixed with the parent's
+        pg.locator('#screen [data-act="who:"]').click(); has("penicillin"); self.assertNotIn("latex", text())
         self.assertEqual(self.errors, [])
 
     def test_my_health_is_the_persons_own(self):

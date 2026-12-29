@@ -43,4 +43,4 @@ test("danger stands first, however new it is", async () => {
   const h = new MedTodoView(host(), L).html(); assert.ok(h.indexOf("td_danger_sign") < h.indexOf("td_unusual_rise") && h.indexOf("td_unusual_rise") < h.indexOf("td_missed_visit"));
 });
 
-test("every kind has its word", () => { assert.equal(MED_TASK_KINDS.length, 40); });
+test("every kind has its word", () => { assert.equal(MED_TASK_KINDS.length, 41); });

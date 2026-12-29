@@ -138,7 +138,7 @@ const sandCode = (): string => Array.from({ length: 10 }, () => "23456789ABCDEFG
 function taskSeed(omar: string, alma: string, lina: string): void {
   TASKS = new MedSandTasks((by) => M.roleOf(by)); const s = Math.floor(Date.now() / 1000), day = 86_400;
   TASKS.add("danger_sign", "nurse", s - 240, { p: lina }); TASKS.add("missed_visit", "nurse", s - day, { p: omar }); TASKS.add("referral_waits", "doctor", s - 2 * day, { p: alma }); TASKS.add("book_follow_up", "reception", s - 3600, { p: alma });
-  TASKS.add("refill", "pharmacist", s - 7200, { p: omar, item: "Metformin" }); TASKS.add("order_stock", "pharmacist", s - 5400, { lines: [{ item: "Paracetamol", qty: 155 }] }); TASKS.add("claim_needs", "billing", s - 9000, { record: "K-2", needs: t("hc_cv_why") }); TASKS.add("claim_asked", "billing", s - 3600, { p: omar, record: "K-1" });
+  TASKS.add("refill", "pharmacist", s - 7200, { p: omar, item: "Metformin" }); TASKS.add("order_stock", "pharmacist", s - 5400, { lines: [{ item: "Paracetamol", qty: 155 }] }); TASKS.add("claim_needs", "billing", s - 9000, { record: "K-2", needs: t("hc_cv_why") }); TASKS.add("claim_asked", "billing", s - 3600, { p: omar, record: "K-1" }); TASKS.add("please_correct", "clinical_lead", s - 1800, { p: omar, wrong: "day", entry_day: s - 6 * 86_400 });
   TASKS.add("expires_soon", "owner", s - 600, { due: s + 30 * day }); TASKS.add("unusual_rise", "clinical_lead", s - 300, { this_week: 7, usual: 3 });
   TODO.use(new LiveMedTodo(TASKS, () => S.online));
   // what the other services sent, as the cloud keeps it: two matched, the rest waits

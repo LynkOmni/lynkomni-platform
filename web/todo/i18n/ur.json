@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "ایک کلینک آپ کی ہاں یا نہیں کا منتظر ہے",
   "td_book_follow_up": "اگلی جانچ کی وزٹ بک کریں",
@@ -37,6 +37,7 @@
   "td_payment_differs": "ایک ادائیگی اپنے دعووں سے نہیں ملتی",
   "td_people": "لوگ: {n}",
   "td_please_check_looks": "بغیر واضح وجہ کھولے گئے ریکارڈ: براہ کرم پوچھیں",
+  "td_please_correct": "ایک مریض کہتا ہے کہ ریکارڈ میں غلطی ہے",
   "td_po_changed": "یہ بدل گیا ہے۔",
   "td_po_licence": "لائسنس ختم ہو چکا ہے",
   "td_po_offline": "آپ آف لائن ہیں",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "معمول سے زیادہ لوگ بیمار ہیں",
   "td_usual": "اس ہفتے: {n}۔ عام طور پر: {m}۔",
   "td_visit_bill": "ایک وزٹ کا ابھی بل نہیں بنا",
-  "td_visits": "وزٹ: {n}"
+  "td_visits": "وزٹ: {n}",
+  "td_wrong_day": "دن غلط ہے",
+  "td_wrong_who": "کسی اور کے بارے میں ہے",
+  "td_wrong_words": "غلط لکھا ہے"
  }
 }

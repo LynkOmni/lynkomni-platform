@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Sebuah klinik menunggu ya atau tidak dari Anda",
   "td_book_follow_up": "Pesan kunjungan lanjutan",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Sebuah pembayaran tidak cocok dengan klaimnya",
   "td_people": "Orang: {n}",
   "td_please_check_looks": "Catatan dibuka tanpa alasan jelas: silakan tanyakan",
+  "td_please_correct": "Seorang pasien mengatakan ada yang salah dalam rekam medis",
   "td_po_changed": "Ini sudah berubah.",
   "td_po_licence": "Izinnya sudah berakhir",
   "td_po_offline": "Anda sedang offline",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Lebih banyak orang sakit daripada biasanya",
   "td_usual": "Minggu ini: {n}. Biasanya: {m}.",
   "td_visit_bill": "Sebuah kunjungan belum punya tagihan",
-  "td_visits": "Kunjungan: {n}"
+  "td_visits": "Kunjungan: {n}",
+  "td_wrong_day": "Harinya salah",
+  "td_wrong_who": "Tentang orang lain",
+  "td_wrong_words": "Salah tulis"
  }
 }

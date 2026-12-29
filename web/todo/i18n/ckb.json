@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "کلینیکێک چاوەڕێی بەڵێ یان نەخێری تۆیە",
   "td_book_follow_up": "سەردانی بەدواداچوون تۆمار بکە",
@@ -37,6 +37,7 @@
   "td_payment_differs": "پارەدانێک لەگەڵ داواکارییەکانی ناگونجێت",
   "td_people": "کەسەکان: {n}",
   "td_please_check_looks": "تۆماری کراوە بێ هۆکاری ڕوون: تکایە بپرسە",
+  "td_please_correct": "نەخۆشێک دەڵێت هەڵەیەک لە تۆمارەکەدا هەیە",
   "td_po_changed": "ئەمە گۆڕاوە.",
   "td_po_licence": "مۆڵەتەکە بەسەرچووە",
   "td_po_offline": "تۆ ئۆفلاینیت",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "نەخۆش لە ئاسایی زیاترن",
   "td_usual": "ئەم هەفتەیە: {n}. ئاسایی: {m}.",
   "td_visit_bill": "سەردانێک هێشتا پسوولەی نییە",
-  "td_visits": "سەردانەکان: {n}"
+  "td_visits": "سەردانەکان: {n}",
+  "td_wrong_day": "ڕۆژەکە هەڵەیە",
+  "td_wrong_who": "دەربارەی کەسێکی ترە",
+  "td_wrong_words": "بە هەڵە نووسراوە"
  }
 }

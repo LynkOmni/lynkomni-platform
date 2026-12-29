@@ -6,6 +6,7 @@ import { alertNoteHtml } from "./alertcard.js";
 import { medMinuteDraw } from "./medalert.js";
 
 export interface MedTask {
+  wrong?: string; entry_day?: number;
   id: string; kind: string; role: string; record: string; due: number | null; made: number; calls: number;
   /** The person it is about, when it is about one; the screen knows the name, the cloud never sends it. */
   p?: string; people?: readonly string[]; item?: string; batch?: string; batches?: readonly string[]; lines?: readonly { item: string; qty: number }[]; free?: readonly string[];
@@ -56,7 +57,7 @@ const TD_WORD: Readonly<Record<string, string>> = {
   reach_people: "td_reach_people", order_stock: "td_order_stock", receive_stock: "td_receive_stock", fridge_alarm: "td_fridge_alarm", give_bed: "td_give_bed", going_home: "td_going_home", staff_incomplete: "td_staff_incomplete",
   give_access: "td_give_access", find_cover: "td_find_cover", expires_soon: "td_expires_soon", stopped: "td_stopped", engineer_visit: "td_engineer_visit", book_inspection: "td_book_inspection", open_desk: "td_open_desk",
   safety_incident: "td_safety_incident", site_offline: "td_site_offline", unusual_rise: "td_unusual_rise", ministry_return: "td_ministry_return", month_summary: "td_month_summary", sponsor_report: "td_sponsor_report",
-  please_check_looks: "td_please_check_looks", referral_waits: "td_referral_waits", recall_list: "td_recall_list", claim_refused: "td_claim_refused", claim_needs: "td_claim_needs", claim_asked: "td_claim_asked", books_line: "td_books_line",
+  please_check_looks: "td_please_check_looks", referral_waits: "td_referral_waits", recall_list: "td_recall_list", claim_refused: "td_claim_refused", claim_needs: "td_claim_needs", claim_asked: "td_claim_asked", please_correct: "td_please_correct", books_line: "td_books_line",
   payment_differs: "td_payment_differs", visit_bill: "td_visit_bill", network_licence: "td_network_licence", approval_waits: "td_approval_waits", same_treatment: "td_same_treatment", employer_change: "td_employer_change",
 };
 export const MED_TASK_KINDS: readonly string[] = Object.keys(TD_WORD);
@@ -89,7 +90,7 @@ export class MedTodoView {
   private again(): void { const el = this.h.screen(); if (el && !medMinuteDraw(el, this.h.draw)) this.asked = 0; }   // somebody types: read again a little later
   private more(x: MedTask): string {
     const h = this.h, t = h.t, cents = x.difference_cents ?? x.owed_cents ?? x.billed_cents ?? x.cents, people = x.people?.map(h.name).filter(Boolean) ?? [], n = x.waiting ?? x.bookings ?? x.records;
-    return [x.p ? h.name(x.p) : "", people.join(", "), x.by ? h.who(x.by) : "", x.item ?? "", ...(x.lines ?? []).map((l) => `${l.item} × ${h.num(l.qty)}`), x.batch ?? "", (x.batches ?? []).join(", "), (x.free ?? []).map((y) => h.who(y)).filter(Boolean).join(", "), x.why ?? "", x.needs ?? "",
+    return [x.p ? h.name(x.p) : "", people.join(", "), x.by ? h.who(x.by) : "", x.item ?? "", ...(x.lines ?? []).map((l) => `${l.item} × ${h.num(l.qty)}`), x.batch ?? "", (x.batches ?? []).join(", "), (x.free ?? []).map((y) => h.who(y)).filter(Boolean).join(", "), x.why ?? "", x.needs ?? "", x.wrong ? t(x.wrong === "somebody_else" ? "td_wrong_who" : x.wrong === "day" ? "td_wrong_day" : "td_wrong_words") : "", x.entry_day ? h.date(x.entry_day) : "",
       cents === undefined ? "" : h.money(cents), typeof n === "number" ? t("td_people", { n: h.num(n) }) : "", typeof x.visits === "number" ? t("td_visits", { n: h.num(x.visits) }) : "", typeof x.this_week === "number" ? t("td_usual", { n: h.num(x.this_week), m: h.num(x.usual ?? 0) }) : "",
       x.due ? t("td_by", { date: h.date(x.due) }) : ""].filter(Boolean).join(" · ");
   }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Egy klinika az Ön igen vagy nem válaszára vár",
   "td_book_follow_up": "Foglalja le a kontrollvizitet",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Egy fizetés nem egyezik az igényekkel",
   "td_people": "Emberek: {n}",
   "td_please_check_looks": "Egyértelmű ok nélkül megnyitott kartonok: kérdezzen rá",
+  "td_please_correct": "Egy beteg szerint hiba van a kartonban",
   "td_po_changed": "Ez megváltozott.",
   "td_po_licence": "Az engedély lejárt",
   "td_po_offline": "Offline vagy",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "A szokásosnál több a beteg",
   "td_usual": "Ezen a héten: {n}. Szokásos: {m}.",
   "td_visit_bill": "Egy vizitnek még nincs számlája",
-  "td_visits": "Vizitek: {n}"
+  "td_visits": "Vizitek: {n}",
+  "td_wrong_day": "Rossz nap",
+  "td_wrong_who": "Másvalakiről szól",
+  "td_wrong_words": "Rosszul van írva"
  }
 }

@@ -91,6 +91,7 @@ class HealthCloud:
         create table if not exists hc_cover(insurer text, kind text, k text, box blob, n integer, primary key(insurer, kind, k));
         create table if not exists hc_used(insurer text, k text, claim text, place text, day integer, cents integer, primary key(insurer, claim, place));
         create table if not exists hc_asked(insurer text, k text, place text, person text, at integer);
+        create table if not exists hc_family(account text, child text, primary key(account, child));
         create table if not exists hc_titles(id text primary key, name text);
         create table if not exists hc_count(what text primary key, n integer);
         create index if not exists hc_rows_owner on hc_rows(place, owner);
@@ -548,9 +549,40 @@ class HealthCloud:
         if guardian and s._decides_alone(r[0], r[1], s._t(now)):
             s.db.commit()
             raise PermissionError("decides_alone")
-        s.db.execute("insert or ignore into hc_links values(?,?,?,?)", (account, r[0], r[1], int(bool(guardian))))
+        key = s._child_key(account, r[0], r[1]) if guardian else account
+        s.db.execute("insert or ignore into hc_links values(?,?,?,?)", (key, r[0], r[1], int(bool(guardian))))
         s.db.commit()
         return r[0]
+
+    # A child's record is never mixed with the parent's: its links, shares, emergency card and looks stand under a key of its own,
+    # "account#child". One parent may hold several children, and one child may have records at several places.
+    def _child_key(s, account, place, p):
+        """The child of this parent whose name and birth day are the same, else a new one."""
+        me = (s._names(place).get(p) or "", s._born(place, p))
+        for c, in s.db.execute("select child from hc_family where account=? order by rowid", (account,)).fetchall():
+            for a, q in s.db.execute("select place, p from hc_links where account=?", (f"{account}#{c}",)).fetchall():
+                if (a, q) == (place, p) or H.may_be_same(me, (s._names(a).get(q) or "", s._born(a, q))):
+                    return f"{account}#{c}"
+        c = secrets.token_hex(6)
+        s.db.execute("insert into hc_family values(?,?)", (account, c))
+        return f"{account}#{c}"
+
+    def holder(s, account, who=""):
+        """The key under which this person's phone reads: their own, or that of a child they hold. Anybody else is unknown."""
+        if not who:
+            return account
+        if not s.db.execute("select 1 from hc_family where account=? and child=?", (account, who)).fetchone():
+            raise KeyError("unknown")
+        return f"{account}#{who}"
+
+    def family(s, account, now=None):
+        """The children this person holds, by the name the clinic wrote. A child who decides alone is not in it any more."""
+        t, out = s._t(now), []
+        for c, in s.db.execute("select child from hc_family where account=? order by rowid", (account,)).fetchall():
+            links = s._links(f"{account}#{c}", t)
+            if links:
+                out.append({"who": c, "name": next((n for a, p in links if (n := s._names(a).get(p))), None)})
+        return out
 
     def _links(s, account, t):
         """t is None only when a life is at risk: then a grown child's record still answers."""
@@ -665,7 +697,7 @@ class HealthCloud:
         msgs = getattr(s.p, "messages", None) or getattr(s.p, "notifier", None)
         if hasattr(msgs, "notify"):
             try:
-                msgs.notify("health_card_opened", account, f"health_card|{_h(account)[:16]}|{t}", t)
+                msgs.notify("health_card_opened", account.split("#")[0], f"health_card|{_h(account)[:16]}|{t}", t)
             except Exception:
                 s._say("lynkomni", "message_failed", kind="health_card_opened")
 
@@ -777,6 +809,7 @@ class HealthCloud:
         r = {"records": s.mine(account, now=t), "looks": s.looks(account, now=t), "shares": s.shares(account, now=t), "cover": s.my_cover(account, now=t), "coming": s.coming(account, now=t)}
         ids = {x["place"] for k in ("records", "looks", "shares", "coming") for x in r[k]} | {x["place"] for x in r["cover"]["claims"]} | {x["insurer"] for k in ("covers", "claims") for x in r["cover"][k]}
         r["names"] = {i: n for i in sorted(ids) if (n := s.name_of(i))}
+        r["family"] = s.family(account, now=t) if "#" not in account else []
         r["people"] = {f"{x['place']}|{o['by']}": {"name": s._shown_as(o["by"]), "role": s.role_at(x["place"], o["by"], o["at"] * 60)} for x in r["records"] for o in x["entries"] if not o["by"].startswith("person:") and o["by"] != "machine"}
         return r
 
@@ -1040,6 +1073,36 @@ class HealthCloud:
         s.p.health_auto.task(place, "claim_asked", "billing", claim, "health-claim-refused", t, p=p, why=x["why"], cents=x["cents"])
         s.db.commit()
         return None
+
+    def ask_more(s, account, place, rx, now=None):
+        """The person asks for more of a medicine that was handed out. It becomes the same question to the doctor as the pharmacist's own,
+        once; the doctor decides, and the person reads the answer and its reason."""
+        t = s._t(now)
+        for a, p in s._links(account, t):
+            ops = s._record(a, p) if a == place else []
+            if any(op["id"] == rx and op["kind"] == "rx" for op in ops):
+                if any(op["kind"] == "again" and op["d"]["rx"] == rx for op in ops):
+                    return None
+                if not any(op["kind"] == "dispensed" and op["d"].get("rx") == rx for op in ops):
+                    raise ValueError("state")
+                s._own(place, f"person:{p}", p, "again", {"rx": rx}, t)
+                s.db.commit()
+                return None
+        raise KeyError("unknown")
+
+    def ask_mend(s, account, place, entry, why, now=None):
+        """Something in the record is wrong. The person points at an entry and says in which of three ways; no words are typed. It is a task
+        for the clinical lead. Nothing changes by itself, and the old entry always stays readable beside its correction."""
+        t = s._t(now)
+        if why not in H.REG["person"]["wrong"]:
+            raise ValueError("reason")
+        for a, p in s._links(account, t):
+            op = next((x for x in s._record(a, p) if x["id"] == entry), None) if a == place else None
+            if op and H.for_person(op, set()) is not None:
+                s.p.health_auto.task(place, "please_correct", "clinical_lead", f"mend/{lookup_digest(account)[:16]}/{entry}", "health-odd-looks", t, p=p, wrong=why, entry_day=op["at"] * 60)
+                s.db.commit()
+                return None
+        raise KeyError("unknown")
 
     def cover_looks(s, insurer, member):
         """Who asked about this member, for the insurer's own answer to the member."""

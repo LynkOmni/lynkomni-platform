@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "يو کلينيک ستاسو هو يا نه ته په تمه دی",
   "td_book_follow_up": "د تعقيب کتنه ونيسئ",
@@ -37,6 +37,7 @@
   "td_payment_differs": "يوه تاديه له خپلو غوښتنو سره سمه نه ده",
   "td_people": "خلک: {n}",
   "td_please_check_looks": "بې څرګند دليله پرانيستل شوي ريکارډونه: وپوښتئ",
+  "td_please_correct": "یو ناروغ وایي چې په ریکارډ کې غلطي ده",
   "td_po_changed": "دا بدل شوی.",
   "td_po_licence": "جواز پای ته رسېدلی",
   "td_po_offline": "تاسو آفلاین یاست",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "تر معمول ډېر خلک ناروغ دي",
   "td_usual": "دا اونۍ: {n}. معمول: {m}.",
   "td_visit_bill": "يوه کتنه لا بل نه لري",
-  "td_visits": "کتنې: {n}"
+  "td_visits": "کتنې: {n}",
+  "td_wrong_day": "ورځ غلطه ده",
+  "td_wrong_who": "د بل چا په اړه دی",
+  "td_wrong_words": "غلط لیکل شوي"
  }
 }

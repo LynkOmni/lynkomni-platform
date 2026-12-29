@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Клиника чака вашето да или не",
   "td_book_follow_up": "Запазете контролното посещение",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Плащане не съвпада с исковете си",
   "td_people": "Хора: {n}",
   "td_please_check_looks": "Досиета, отворени без ясна причина: попитайте",
+  "td_please_correct": "Пациент казва, че в записа има грешка",
   "td_po_changed": "Това се промени.",
   "td_po_licence": "Лицензът е изтекъл",
   "td_po_offline": "Офлайн сте",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Има повече болни от обичайното",
   "td_usual": "Тази седмица: {n}. Обичайно: {m}.",
   "td_visit_bill": "Едно посещение още няма сметка",
-  "td_visits": "Посещения: {n}"
+  "td_visits": "Посещения: {n}",
+  "td_wrong_day": "Грешен ден",
+  "td_wrong_who": "За друг човек",
+  "td_wrong_words": "Написано е грешно"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Ilé ìwòsàn kan ń dúró de bẹ́ẹ̀ ni tàbí rárá yín",
   "td_book_follow_up": "Ẹ ṣètò ìbẹ̀wò àtẹ̀lé",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Ìsanwó kan kò bá àwọn ìbéèrè rẹ̀ mu",
   "td_people": "Ènìyàn: {n}",
   "td_please_check_looks": "Àkọsílẹ̀ tí a ṣí láìsí ìdí tó hàn: ẹ jọ̀ọ́ ẹ béèrè",
+  "td_please_correct": "Aláìsàn kan sọ pé àṣìṣe wà nínú àkọsílẹ̀",
   "td_po_changed": "Èyí ti yí padà.",
   "td_po_licence": "Ìwé àṣẹ ti parí",
   "td_po_offline": "O kò sí lórí ìsopọ̀",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Àwọn aláìsàn pọ̀ ju bí ó ti máa ń rí lọ",
   "td_usual": "Ọ̀sẹ̀ yìí: {n}. Bí ó ti máa ń rí: {m}.",
   "td_visit_bill": "Ìbẹ̀wò kan kò tíì ní ìwé owó",
-  "td_visits": "Ìbẹ̀wò: {n}"
+  "td_visits": "Ìbẹ̀wò: {n}",
+  "td_wrong_day": "Ọjọ́ náà kò tọ́",
+  "td_wrong_who": "Nípa ẹlòmíràn ni",
+  "td_wrong_words": "A kọ ọ́ ní àṣìṣe"
  }
 }

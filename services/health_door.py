@@ -46,6 +46,7 @@ class HealthDoor:
         create table if not exists hd_keys(device text primary key, place text, key text unique, name text, seen integer);
         create table if not exists hd_count(device text, day text, what text, outcome text, n integer, primary key(device, day, what, outcome));""")
         h, a, l = (lambda: platform.health), (lambda: platform.health_auto), (lambda: platform.health_links)
+        me = lambda d, x: h().holder(d["place"], x["who"])       # the person's own record, or a child's that they hold
         staff, both, desk, any_, own = ("staff",), ("staff", "kiosk"), ("desk",), ("staff", "desk"), ("person",)
         s.calls = {                                            # what: (which devices, the fields it takes, the service that answers)
             "take": (both, {"entries": list}, lambda d, t, x: h().take(d["id"], x["entries"], now=t)),
@@ -77,18 +78,20 @@ class HealthDoor:
             "pay_runs": (desk, {"by": str}, s._runs),
             "person_set": (desk, {"by": str, "person": str, "role": str}, lambda d, t, x: h().set_person(d["place"], x["person"], x["role"] or None, x["by"], now=t)),
             # the person's own phone: their own record, and only theirs
-            "mine": (own, {}, lambda d, t, x: h().mine(d["place"], now=t)),
-            "my_looks": (own, {}, lambda d, t, x: h().looks(d["place"], now=t)),
-            "my_ask": (own, {"place": str, "by": str, "at": int}, lambda d, t, x: h().ask_why(d["place"], x["place"], x["by"], x["at"], now=t)),
-            "my_all": (own, {}, lambda d, t, x: h().my_all(d["place"], now=t)),
-            "my_find": (own, {"name": str}, lambda d, t, x: h().find_place(d["place"], x["name"], now=t)),
-            "my_cover": (own, {}, lambda d, t, x: h().my_cover(d["place"], now=t)),
-            "my_look": (own, {"place": str, "claim": str}, lambda d, t, x: h().ask_look(d["place"], x["place"], x["claim"], now=t)),
-            "my_shares": (own, {}, lambda d, t, x: h().shares(d["place"], now=t)),
+            "mine": (own, {"who": str}, lambda d, t, x: h().mine(me(d, x), now=t)),
+            "my_looks": (own, {"who": str}, lambda d, t, x: h().looks(me(d, x), now=t)),
+            "my_ask": (own, {"who": str, "place": str, "by": str, "at": int}, lambda d, t, x: h().ask_why(me(d, x), x["place"], x["by"], x["at"], now=t)),
+            "my_all": (own, {"who": str}, lambda d, t, x: h().my_all(me(d, x), now=t)),
+            "my_find": (own, {"who": str, "name": str}, lambda d, t, x: h().find_place(me(d, x), x["name"], now=t)),
+            "my_cover": (own, {"who": str}, lambda d, t, x: h().my_cover(me(d, x), now=t)),
+            "my_look": (own, {"who": str, "place": str, "claim": str}, lambda d, t, x: h().ask_look(me(d, x), x["place"], x["claim"], now=t)),
+            "my_more": (own, {"who": str, "place": str, "rx": str}, lambda d, t, x: h().ask_more(me(d, x), x["place"], x["rx"], now=t)),
+            "my_mend": (own, {"who": str, "place": str, "entry": str, "why": str}, lambda d, t, x: h().ask_mend(me(d, x), x["place"], x["entry"], x["why"], now=t)),
+            "my_shares": (own, {"who": str}, lambda d, t, x: h().shares(me(d, x), now=t)),
             "my_link": (own, {"code": str, "guardian": bool}, s._link),
-            "my_share": (own, {"to": str, "until": int, "topics": list}, lambda d, t, x: h().share(d["place"], x["to"], x["until"], x["topics"], now=t)),
-            "my_stop": (own, {"to": str}, lambda d, t, x: h().stop(d["place"], x["to"], now=t)),
-            "my_card": (own, {}, lambda d, t, x: h().emergency_code(d["place"])),
+            "my_share": (own, {"who": str, "to": str, "until": int, "topics": list}, lambda d, t, x: h().share(me(d, x), x["to"], x["until"], x["topics"], now=t)),
+            "my_stop": (own, {"who": str, "to": str}, lambda d, t, x: h().stop(me(d, x), x["to"], now=t)),
+            "my_card": (own, {"who": str}, lambda d, t, x: h().emergency_code(me(d, x))),
             "links": (staff, {"by": str}, lambda d, t, x: l().overview(d["place"], x["by"], now=t)),
             "link_switch": (staff, {"by": str, "link": str, "on": bool}, lambda d, t, x: l().switch(d["place"], x["by"], x["link"], x["on"], now=t)),
             "link_pair": (staff, {"by": str, "kind": str, "theirs": str, "ours": str}, lambda d, t, x: l().pair(d["place"], x["by"], x["kind"], x["theirs"], x["ours"], now=t)),

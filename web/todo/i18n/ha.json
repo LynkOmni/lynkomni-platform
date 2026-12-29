@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Asibiti yana jiran ku ce eh ko babu",
   "td_book_follow_up": "Ku yi rajistar ziyarar bibiya",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Biyan kuɗi bai dace da buƙatunsa ba",
   "td_people": "Mutane: {n}",
   "td_please_check_looks": "Bayanan da aka buɗe ba dalili a fili: ku tambaya",
+  "td_please_correct": "Wani mara lafiya ya ce akwai kuskure a bayanan",
   "td_po_changed": "Wannan ya canza.",
   "td_po_licence": "Lasisin ya ƙare",
   "td_po_offline": "Ba ku haɗe ba",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Marasa lafiya sun fi yadda aka saba",
   "td_usual": "Wannan makon: {n}. Yadda aka saba: {m}.",
   "td_visit_bill": "Ziyara ba ta da lissafi tukuna",
-  "td_visits": "Ziyarori: {n}"
+  "td_visits": "Ziyarori: {n}",
+  "td_wrong_day": "Ranar ba daidai ba ce",
+  "td_wrong_who": "Game da wani mutum ne",
+  "td_wrong_words": "An rubuta ba daidai ba"
  }
 }

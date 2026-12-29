@@ -243,7 +243,8 @@
    "act": [
     "question"
    ],
-   "part": "medicines"
+   "part": "medicines",
+   "or": "person"
   },
   "dispensed": {
    "act": [
@@ -648,7 +649,7 @@
    "parted",
    "parted_seen"
   ],
-  "dangerous_result_waits_for_a_person": true, "find_letters": 3, "find_most": 8,
+  "dangerous_result_waits_for_a_person": true, "find_letters": 3, "find_most": 8, "wrong": ["somebody_else", "day", "words"],
   "code_minutes": 30
  },
  "emergency": {

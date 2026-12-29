@@ -49,3 +49,11 @@ test("a place is found by the beginning of its words, never without the internet
   const { sand, L, net } = phone(); sand.names = { north: "North Clinic", hill: "Clinique Élise" }; await L.round(); assert.deepEqual(await L.find("elise cli"), { ok: true, places: [{ place: "hill", name: "Clinique Élise", country: "" }] }); assert.deepEqual(await L.find("north"), { ok: true, places: [] }, "their own already"); assert.deepEqual(await L.find("el"), { ok: false, why: "name" });
   L.share("hill", net.t + DAY); await L.round(); assert.equal(L.nameOf("hill"), "Clinique Élise"); net.on = false; assert.deepEqual(await L.find("clinique"), { ok: false, why: "offline" });
 });
+test("a child's record is its own, more medicine is asked for once, and a mistake is pointed at without typing", async () => {
+  const { sand, L, net } = phone(); sand.codeName = "Zoe"; sand.codes.set("K7P2M9QRT4", { place: "north", p: "C1", entries: [{ ...op(1, "allergy", { to: "latex" }), p: "C1" }] });
+  sand.records[0]!.entries.push(op(8, "dispensed", { rx: "d1:2", from: [{ batch: "B", qty: 20 }] })); assert.deepEqual(await L.link("K7P2M9QRT4", true), { ok: true }); assert.equal(L.records().length, 1, "never mixed"); const [c] = L.family(); assert.equal(c!.name, "Zoe");
+  const Z = new LiveMedMine(sand.of(c!.who), () => net.on, () => net.t); await Z.round(); assert.deepEqual(Z.records()[0]!.M.allergies("C1"), ["latex"]); assert.deepEqual(L.records()[0]!.M.allergies("P1"), ["penicillin"]);
+  const m = (): string | null => L.medicines()[0]!.more; assert.equal(m(), "may"); net.on = false; L.askMore("north", "d1:2"); L.askMore("north", "d1:2"); assert.deepEqual([m(), L.keep().out.length], ["waits", 1]); net.on = true; await L.round(); assert.equal(m(), "asked");
+  sand.records[0]!.entries.push(op(9, "again_answer", { rx: "d1:2", yes: false, why: "Come and see me first" })); await L.round(); assert.deepEqual([m(), L.medicines()[0]!.why], ["no", "Come and see me first"]);
+  L.mend("north", "d1:2", "day"); assert.equal(L.mending("north", "d1:2"), "waits"); await L.round(); assert.deepEqual([L.mending("north", "d1:2"), sand.mended], ["asked", ["north|d1:2|day"]]);
+});

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Une clinique attend votre oui ou votre non",
   "td_book_follow_up": "Réservez la visite de suivi",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Un paiement ne correspond pas à ses demandes",
   "td_people": "Personnes : {n}",
   "td_please_check_looks": "Dossiers ouverts sans raison claire : posez la question",
+  "td_please_correct": "Un patient dit qu’il y a une erreur dans le dossier",
   "td_po_changed": "Ceci a changé.",
   "td_po_licence": "La licence a expiré",
   "td_po_offline": "Vous êtes hors ligne",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Plus de malades que d'habitude",
   "td_usual": "Cette semaine : {n}. D'habitude : {m}.",
   "td_visit_bill": "Une visite n'a pas encore de facture",
-  "td_visits": "Visites : {n}"
+  "td_visits": "Visites : {n}",
+  "td_wrong_day": "Mauvais jour",
+  "td_wrong_who": "Concerne une autre personne",
+  "td_wrong_words": "Mal écrit"
  }
 }

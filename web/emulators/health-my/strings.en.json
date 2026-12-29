@@ -104,5 +104,18 @@
  "mh_refer": "Referral",
  "mh_find": "Search",
  "mh_find_none": "Nothing matches.",
- "mh_find_short": "Use at least 3 letters."
+ "mh_find_short": "Use at least 3 letters.",
+ "mh_whose": "Whose record",
+ "mh_me": "Me",
+ "mh_child": "Child",
+ "mh_child_tick": "This record is my child's",
+ "mh_alone": "This young person decides alone now.",
+ "mh_wrong": "Something is wrong here",
+ "mh_wrong_who": "About somebody else",
+ "mh_wrong_day": "Wrong day",
+ "mh_wrong_words": "Written wrongly",
+ "mh_wrong_asked": "The clinic is asked to correct it.",
+ "mh_cv_card": "Show my cover card",
+ "mh_more": "Ask the doctor for more",
+ "mh_more_wait": "Waiting for the doctor's answer"
 }

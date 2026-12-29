@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Klinika čeka vaše da ili ne",
   "td_book_follow_up": "Rezervirajte kontrolni posjet",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Uplata se ne slaže sa zahtjevima",
   "td_people": "Osobe: {n}",
   "td_please_check_looks": "Kartoni otvoreni bez jasnog razloga: pitajte",
+  "td_please_correct": "Pacijent kaže da u zapisu ima pogreška",
   "td_po_changed": "Ovo se promijenilo.",
   "td_po_licence": "Dozvola je istekla",
   "td_po_offline": "Niste na mreži",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Više je bolesnih nego obično",
   "td_usual": "Ovaj tjedan: {n}. Obično: {m}.",
   "td_visit_bill": "Posjet još nema račun",
-  "td_visits": "Posjeti: {n}"
+  "td_visits": "Posjeti: {n}",
+  "td_wrong_day": "Pogrešan dan",
+  "td_wrong_who": "O nekom drugom",
+  "td_wrong_words": "Pogrešno napisano"
  }
 }

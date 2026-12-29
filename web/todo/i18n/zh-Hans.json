@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "一家诊所在等您同意或拒绝",
   "td_book_follow_up": "请预约复诊",
@@ -37,6 +37,7 @@
   "td_payment_differs": "一笔付款与其理赔不符",
   "td_people": "人数：{n}",
   "td_please_check_looks": "没有明确理由打开的病历：请询问",
+  "td_please_correct": "一位患者说记录中有错误",
   "td_po_changed": "内容已改变。",
   "td_po_licence": "许可证已到期",
   "td_po_offline": "您已离线",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "生病的人比平时多",
   "td_usual": "本周：{n}。平时：{m}。",
   "td_visit_bill": "一次就诊还没有账单",
-  "td_visits": "就诊：{n}"
+  "td_visits": "就诊：{n}",
+  "td_wrong_day": "日期不对",
+  "td_wrong_who": "是关于别人的",
+  "td_wrong_words": "写错了"
  }
 }

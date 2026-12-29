@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Huk hampina wasi arí utaq mana nisqaykita suyachkan",
   "td_book_follow_up": "Qatiq watukuyta waqaychay",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Huk pago mañakuyninkunawan mana tupanchu",
   "td_people": "Runakuna: {n}",
   "td_please_check_looks": "Mana sut'i raykuyuq kichasqa qillqakuna: tapuy",
+  "td_please_correct": "Huk unquq nin qillqasqapi pantasqa kasqanta",
   "td_po_changed": "Kayqa tikrakurqunmi.",
   "td_po_licence": "Licencia tukusqaña",
   "td_po_offline": "Mana tinkisqachu kachkanki",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Unquqkuna aswan achkam kachkan",
   "td_usual": "Kay simana: {n}. Sapa kuti: {m}.",
   "td_visit_bill": "Huk watukuy manaraq manu qillqayuqchu",
-  "td_visits": "Watukuykuna: {n}"
+  "td_visits": "Watukuykuna: {n}",
+  "td_wrong_day": "P'unchawqa pantasqam",
+  "td_wrong_who": "Huk runamantam",
+  "td_wrong_words": "Pantasqa qillqasqam"
  }
 }

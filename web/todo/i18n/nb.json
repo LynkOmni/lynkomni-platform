@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "En klinikk venter på ditt ja eller nei",
   "td_book_follow_up": "Bestill oppfølgingsbesøket",
@@ -37,6 +37,7 @@
   "td_payment_differs": "En betaling stemmer ikke med kravene",
   "td_people": "Personer: {n}",
   "td_please_check_looks": "Journaler åpnet uten klar grunn: spør",
+  "td_please_correct": "En pasient sier at noe i journalen er feil",
   "td_po_changed": "Dette er endret.",
   "td_po_licence": "Lisensen er utløpt",
   "td_po_offline": "Du er frakoblet",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Flere enn vanlig er syke",
   "td_usual": "Denne uken: {n}. Vanlig: {m}.",
   "td_visit_bill": "Et besøk har ingen regning ennå",
-  "td_visits": "Besøk: {n}"
+  "td_visits": "Besøk: {n}",
+  "td_wrong_day": "Feil dag",
+  "td_wrong_who": "Gjelder noen andre",
+  "td_wrong_words": "Feil skrevet"
  }
 }

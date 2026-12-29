@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "አንድ ክሊኒክ የእርስዎን አዎ ወይም አይ ይጠብቃል",
   "td_book_follow_up": "የክትትል ጉብኝቱን ያስይዙ",
@@ -37,6 +37,7 @@
   "td_payment_differs": "አንድ ክፍያ ከጥያቄዎቹ ጋር አይዛመድም",
   "td_people": "ሰዎች፦ {n}",
   "td_please_check_looks": "ያለ ግልጽ ምክንያት የተከፈቱ መዝገቦች፦ እባክዎ ይጠይቁ",
+  "td_please_correct": "አንድ ታካሚ በመዝገቡ ውስጥ ስህተት አለ ይላል",
   "td_po_changed": "ይህ ተቀይሯል።",
   "td_po_licence": "ፈቃዱ አብቅቷል",
   "td_po_offline": "ከመስመር ውጭ ነዎት",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "ከወትሮው በላይ ሰዎች ታመዋል",
   "td_usual": "በዚህ ሳምንት፦ {n}። አብዛኛውን ጊዜ፦ {m}።",
   "td_visit_bill": "አንድ ጉብኝት እስካሁን ሂሳብ የለውም",
-  "td_visits": "ጉብኝቶች፦ {n}"
+  "td_visits": "ጉብኝቶች፦ {n}",
+  "td_wrong_day": "ቀኑ ስህተት ነው",
+  "td_wrong_who": "ስለ ሌላ ሰው ነው",
+  "td_wrong_words": "አጻጻፉ ስህተት ነው"
  }
 }

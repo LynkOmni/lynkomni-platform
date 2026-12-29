@@ -55,5 +55,9 @@
  "td_po_role": "This person's role may not write it",
  "td_po_changed": "This has changed.",
  "td_po_licence": "The licence has ended",
- "td_po_offline": "You are offline"
+ "td_po_offline": "You are offline",
+ "td_please_correct": "A patient says that something in the record is wrong",
+ "td_wrong_who": "About somebody else",
+ "td_wrong_day": "Wrong day",
+ "td_wrong_words": "Written wrongly"
 }

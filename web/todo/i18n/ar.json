@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "عيادة تنتظر موافقتك أو رفضك",
   "td_book_follow_up": "احجز زيارة المتابعة",
@@ -37,6 +37,7 @@
   "td_payment_differs": "دفعة لا تطابق مطالباتها",
   "td_people": "الأشخاص: {n}",
   "td_please_check_looks": "سجلات فُتحت دون سبب واضح: يرجى السؤال",
+  "td_please_correct": "مريض يقول إن في السجل خطأ",
   "td_po_changed": "لقد تغيّر هذا.",
   "td_po_licence": "انتهى الترخيص",
   "td_po_offline": "أنت غير متصل",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "عدد المرضى أكثر من المعتاد",
   "td_usual": "هذا الأسبوع: {n}. المعتاد: {m}.",
   "td_visit_bill": "زيارة بلا فاتورة حتى الآن",
-  "td_visits": "الزيارات: {n}"
+  "td_visits": "الزيارات: {n}",
+  "td_wrong_day": "اليوم خاطئ",
+  "td_wrong_who": "عن شخص آخر",
+  "td_wrong_words": "مكتوب بشكل خاطئ"
  }
 }

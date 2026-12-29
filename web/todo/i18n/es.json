@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Una clínica espera su sí o su no",
   "td_book_follow_up": "Reserve la visita de seguimiento",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Un pago no coincide con sus reclamaciones",
   "td_people": "Personas: {n}",
   "td_please_check_looks": "Historiales abiertos sin una razón clara: pregunte",
+  "td_please_correct": "Un paciente dice que hay un error en el historial",
   "td_po_changed": "Esto ha cambiado.",
   "td_po_licence": "La licencia ha caducado",
   "td_po_offline": "Estás sin conexión",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Hay más enfermos de lo normal",
   "td_usual": "Esta semana: {n}. Lo normal: {m}.",
   "td_visit_bill": "Una visita aún no tiene factura",
-  "td_visits": "Visitas: {n}"
+  "td_visits": "Visitas: {n}",
+  "td_wrong_day": "El día está mal",
+  "td_wrong_who": "Es de otra persona",
+  "td_wrong_words": "Está mal escrito"
  }
 }

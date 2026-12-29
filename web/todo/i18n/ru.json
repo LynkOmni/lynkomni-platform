@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Клиника ждёт вашего «да» или «нет»",
   "td_book_follow_up": "Запишите на повторный приём",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Платёж не совпадает с заявками",
   "td_people": "Людей: {n}",
   "td_please_check_looks": "Карты открыты без ясной причины: спросите",
+  "td_please_correct": "Пациент говорит, что в карте есть ошибка",
   "td_po_changed": "Это изменилось.",
   "td_po_licence": "Срок лицензии истёк",
   "td_po_offline": "Вы не в сети",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Больных больше, чем обычно",
   "td_usual": "На этой неделе: {n}. Обычно: {m}.",
   "td_visit_bill": "У посещения ещё нет счёта",
-  "td_visits": "Посещений: {n}"
+  "td_visits": "Посещений: {n}",
+  "td_wrong_day": "Неверный день",
+  "td_wrong_who": "О другом человеке",
+  "td_wrong_words": "Записано неверно"
  }
 }

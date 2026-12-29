@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "คลินิกรอคำตอบว่าใช่หรือไม่จากคุณ",
   "td_book_follow_up": "จองนัดติดตามผล",
@@ -37,6 +37,7 @@
   "td_payment_differs": "การชำระเงินไม่ตรงกับคำขอ",
   "td_people": "จำนวนคน: {n}",
   "td_please_check_looks": "มีการเปิดประวัติโดยไม่มีเหตุผลชัดเจน: กรุณาสอบถาม",
+  "td_please_correct": "ผู้ป่วยบอกว่ามีข้อผิดพลาดในบันทึก",
   "td_po_changed": "รายการนี้เปลี่ยนไปแล้ว",
   "td_po_licence": "ใบอนุญาตหมดอายุแล้ว",
   "td_po_offline": "คุณออฟไลน์อยู่",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "มีคนป่วยมากกว่าปกติ",
   "td_usual": "สัปดาห์นี้: {n} ปกติ: {m}",
   "td_visit_bill": "การมาตรวจยังไม่มีใบเรียกเก็บเงิน",
-  "td_visits": "การมาตรวจ: {n}"
+  "td_visits": "การมาตรวจ: {n}",
+  "td_wrong_day": "วันผิด",
+  "td_wrong_who": "เกี่ยวกับคนอื่น",
+  "td_wrong_words": "เขียนผิด"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Bir klinik evet veya hayır demenizi bekliyor",
   "td_book_follow_up": "Kontrol randevusunu ayırın",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Bir ödeme talepleriyle uyuşmuyor",
   "td_people": "Kişi: {n}",
   "td_please_check_looks": "Açık bir neden olmadan açılan kayıtlar: lütfen sorun",
+  "td_please_correct": "Bir hasta kayıtta yanlışlık olduğunu söylüyor",
   "td_po_changed": "Bu değişti.",
   "td_po_licence": "Ruhsatın süresi doldu",
   "td_po_offline": "Çevrimdışısınız",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Her zamankinden fazla hasta var",
   "td_usual": "Bu hafta: {n}. Normalde: {m}.",
   "td_visit_bill": "Bir ziyaretin henüz faturası yok",
-  "td_visits": "Ziyaret: {n}"
+  "td_visits": "Ziyaret: {n}",
+  "td_wrong_day": "Gün yanlış",
+  "td_wrong_who": "Başka biri hakkında",
+  "td_wrong_words": "Yanlış yazılmış"
  }
 }

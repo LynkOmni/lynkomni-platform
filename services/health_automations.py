@@ -430,7 +430,7 @@ class HealthAutomations:
         n = 0
         for account, ends in s.db.execute("select account, ends from hc_shares where place=? and ends>? and ends<=?", (place, now, now + T["share_before_days"] * DAY)).fetchall():
             if s._once("share", place, account, ends):
-                s._put(account, None, account, "share_ending", "health-share-ending", now, "push", None, None, at=ends)
+                s._put(account.split("#")[0], None, account.split("#")[0], "share_ending", "health-share-ending", now, "push", None, None, at=ends)
                 n += 1
         return {"told": n, "why": "a place's access to a record ends soon, by itself; the person renews it or lets it stop"} if n else None
 

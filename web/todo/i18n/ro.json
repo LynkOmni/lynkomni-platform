@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "O clinică așteaptă un da sau un nu de la dvs.",
   "td_book_follow_up": "Programați vizita de control",
@@ -37,6 +37,7 @@
   "td_payment_differs": "O plată nu se potrivește cu cererile ei",
   "td_people": "Persoane: {n}",
   "td_please_check_looks": "Dosare deschise fără un motiv clar: întrebați",
+  "td_please_correct": "Un pacient spune că este o greșeală în dosar",
   "td_po_changed": "Acest lucru s-a schimbat.",
   "td_po_licence": "Licența a expirat",
   "td_po_offline": "Sunteți offline",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Sunt mai mulți bolnavi decât de obicei",
   "td_usual": "Săptămâna aceasta: {n}. De obicei: {m}.",
   "td_visit_bill": "O vizită nu are încă factură",
-  "td_visits": "Vizite: {n}"
+  "td_visits": "Vizite: {n}",
+  "td_wrong_day": "Zi greșită",
+  "td_wrong_who": "Despre altcineva",
+  "td_wrong_words": "Scris greșit"
  }
 }

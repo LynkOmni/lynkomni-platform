@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "একটি ক্লিনিক আপনার হ্যাঁ বা না-এর অপেক্ষায়",
   "td_book_follow_up": "ফলো-আপ ভিজিট বুক করুন",
@@ -37,6 +37,7 @@
   "td_payment_differs": "একটি পেমেন্ট তার দাবির সঙ্গে মেলে না",
   "td_people": "মানুষ: {n}",
   "td_please_check_looks": "স্পষ্ট কারণ ছাড়া খোলা রেকর্ড: জিজ্ঞাসা করুন",
+  "td_please_correct": "একজন রোগী বলছেন রেকর্ডে ভুল আছে",
   "td_po_changed": "এটি বদলে গেছে।",
   "td_po_licence": "লাইসেন্সের মেয়াদ শেষ",
   "td_po_offline": "আপনি অফলাইনে আছেন",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "স্বাভাবিকের চেয়ে বেশি মানুষ অসুস্থ",
   "td_usual": "এই সপ্তাহে: {n}। সাধারণত: {m}।",
   "td_visit_bill": "একটি ভিজিটের এখনো বিল নেই",
-  "td_visits": "ভিজিট: {n}"
+  "td_visits": "ভিজিট: {n}",
+  "td_wrong_day": "দিন ভুল",
+  "td_wrong_who": "অন্য কারও সম্পর্কে",
+  "td_wrong_words": "ভুল লেখা হয়েছে"
  }
 }

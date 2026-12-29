@@ -2,6 +2,7 @@
  *  place of the stand-ins of medcloud.ts, medtodo.ts and medlinks.ts on a real device. The device's own key signs every request over its
  *  address, its time, a number used once and the fingerprint of its body; the private half never leaves the device. A session that ended
  *  is opened again by itself, and a device whose clock is wrong takes the cloud's time for its signatures. */
+import type { MedWrong } from "./medmine.js";
 import type { MedAnswer, MedCoverState } from "./medlink.js";
 import type { MedOp } from "./medcare.js";
 import type { MedAside, MedCardFacts, MedDeskDoor, MedElsewhere, MedNamesDoor } from "./medcloud.js";
@@ -110,7 +111,8 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
 
 export interface MedMyRecord { place: string; p: string; entries: MedOp[] }
 /** Everything the person's phone shows, asked for once. */
-export interface MedMyAll { records: MedMyRecord[]; looks: MedMyLook[]; shares: { place: string; until: number; topics: string[] }[]; cover: MedMyCover; coming: { place: string; at: number }[]; names: Record<string, string>; people: Record<string, { name: string | null; role: string | null }> }
+export interface MedMyAll { records: MedMyRecord[]; looks: MedMyLook[]; shares: { place: string; until: number; topics: string[] }[]; cover: MedMyCover; coming: { place: string; at: number }[]; names: Record<string, string>; people: Record<string, { name: string | null; role: string | null }>; family: MedChild[] }
+export interface MedChild { who: string; name: string | null }
 export interface MedFound { place: string; name: string; country: string }
 /** The person's own cover: state null means that the insurer is not connected now. */
 export interface MedMyCoverOne { insurer: string; member: string; state: MedCoverState | null; paid_to: number | null; left_cents: number | null }
@@ -120,22 +122,29 @@ export interface MedMyLook { place: string; by: string; at: number; what: "recor
 /** A person's own phone: their own record and nobody else's. Signed out in the account is signed out here at the next request. */
 export class MedMyDoor extends MedDoorBase {
   constructor(private readonly session: () => string, key: MedDoorKey, wire: MedDoorWire, now: () => number, ended?: () => void) { super(key, wire, now, ended); }
+  private whose = "";
+  /** The same phone, for a child that this person holds (`who` from the family list). */
+  of(who: string): MedMyDoor { const d = Object.create(this) as MedMyDoor; d.whose = who; return d; }
   protected async greet(ts: number, nonce: string) { const session = this.session(); return { what: "my", body: { session, key: this.key.pub, ts, nonce, sig: await this.key.sign(medDoorText({ what: "my", session_tail: session.slice(-8), ts, nonce })) } }; }
-  all() { return this.ask<MedMyAll>("my_all"); }
+  all() { return this.ask<MedMyAll>("my_all", { who: this.whose }); }
   /** Health places by their name, to let one read. */
-  find(name: string) { return this.ask<MedFound[]>("my_find", { name }); }
-  mine() { return this.ask<MedMyRecord[]>("mine"); }
-  looks() { return this.ask<MedMyLook[]>("my_looks"); }
+  find(name: string) { return this.ask<MedFound[]>("my_find", { who: this.whose, name }); }
+  mine() { return this.ask<MedMyRecord[]>("mine", { who: this.whose }); }
+  looks() { return this.ask<MedMyLook[]>("my_looks", { who: this.whose }); }
   /** Why did this person look? It goes to the privacy lead of that place. */
-  async askWhy(place: string, by: string, at: number): Promise<void> { await this.ask("my_ask", { place, by, at }); }
+  async askWhy(place: string, by: string, at: number): Promise<void> { await this.ask("my_ask", { who: this.whose, place, by, at }); }
   /** The person's own cover, and the claims made from their own bills. */
-  cover() { return this.ask<MedMyCover>("my_cover"); }
+  cover() { return this.ask<MedMyCover>("my_cover", { who: this.whose }); }
+  /** Please more of this medicine: the doctor decides. */
+  async more(place: string, rx: string): Promise<void> { await this.ask("my_more", { who: this.whose, place, rx }); }
+  /** Something here is wrong, in one of the ways the register names. */
+  async mend(place: string, entry: string, why: MedWrong): Promise<void> { await this.ask("my_mend", { who: this.whose, place, entry, why }); }
   /** Please ask the insurer to look again: it goes to the billing of the place that sent the claim. */
-  async askLook(place: string, claim: string): Promise<void> { await this.ask("my_look", { place, claim }); }
-  shares() { return this.ask<{ place: string; until: number; topics: string[] }[]>("my_shares"); }
+  async askLook(place: string, claim: string): Promise<void> { await this.ask("my_look", { who: this.whose, place, claim }); }
+  shares() { return this.ask<{ place: string; until: number; topics: string[] }[]>("my_shares", { who: this.whose }); }
   link(code: string, guardian = false) { return this.ask<string>("my_link", { code, guardian }); }
-  async share(to: string, until: number, topics: readonly string[] = []): Promise<void> { await this.ask("my_share", { to, until, topics }); }
-  async stop(to: string): Promise<void> { await this.ask("my_stop", { to }); }
+  async share(to: string, until: number, topics: readonly string[] = []): Promise<void> { await this.ask("my_share", { who: this.whose, to, until, topics }); }
+  async stop(to: string): Promise<void> { await this.ask("my_stop", { who: this.whose, to }); }
   /** A new code for the emergency card; the old one ends. */
-  newCard() { return this.ask<string>("my_card"); }
+  newCard() { return this.ask<string>("my_card", { who: this.whose }); }
 }

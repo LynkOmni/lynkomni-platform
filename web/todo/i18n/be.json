@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Клініка чакае вашага «так» або «не»",
   "td_book_follow_up": "Запішыце на паўторны прыём",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Плацеж не супадае з заяўкамі",
   "td_people": "Людзей: {n}",
   "td_please_check_looks": "Карты адкрыты без яснай прычыны: спытайце",
+  "td_please_correct": "Пацыент кажа, што ў запісе ёсць памылка",
   "td_po_changed": "Гэта змянілася.",
   "td_po_licence": "Тэрмін ліцэнзіі скончыўся",
   "td_po_offline": "Вы па-за сеткай",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Хворых больш, чым звычайна",
   "td_usual": "На гэтым тыдні: {n}. Звычайна: {m}.",
   "td_visit_bill": "У наведвання яшчэ няма рахунку",
-  "td_visits": "Наведванняў: {n}"
+  "td_visits": "Наведванняў: {n}",
+  "td_wrong_day": "Няправільны дзень",
+  "td_wrong_who": "Пра іншага чалавека",
+  "td_wrong_words": "Напісана няправільна"
  }
 }

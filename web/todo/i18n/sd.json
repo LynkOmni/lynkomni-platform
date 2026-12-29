@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "هڪ ڪلينڪ توهان جي ها يا نه جي منتظر آهي",
   "td_book_follow_up": "ايندڙ جاچ جي وزٽ بڪ ڪريو",
@@ -37,6 +37,7 @@
   "td_payment_differs": "هڪ ادائيگي پنهنجن دعوائن سان نٿي ملي",
   "td_people": "ماڻهو: {n}",
   "td_please_check_looks": "بنا چٽي سبب کوليل رڪارڊ: مهرباني ڪري پڇو",
+  "td_please_correct": "هڪ مريض چوي ٿو ته رڪارڊ ۾ غلطي آهي",
   "td_po_changed": "هي بدلجي ويو آهي۔",
   "td_po_licence": "لائسنس ختم ٿي ويو آهي",
   "td_po_offline": "توهان آف لائين آهيو",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "معمول کان وڌيڪ ماڻهو بيمار آهن",
   "td_usual": "هن هفتي: {n}. عام طور: {m}.",
   "td_visit_bill": "هڪ وزٽ جو اڃا بل ناهي",
-  "td_visits": "وزٽون: {n}"
+  "td_visits": "وزٽون: {n}",
+  "td_wrong_day": "ڏينهن غلط آهي",
+  "td_wrong_who": "ڪنهن ٻئي بابت آهي",
+  "td_wrong_words": "غلط لکيل آهي"
  }
 }

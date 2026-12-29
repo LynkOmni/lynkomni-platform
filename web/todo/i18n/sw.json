@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Kliniki inasubiri ndiyo au hapana yako",
   "td_book_follow_up": "Weka miadi ya ziara ya ufuatiliaji",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Malipo hayalingani na madai yake",
   "td_people": "Watu: {n}",
   "td_please_check_looks": "Rekodi zilizofunguliwa bila sababu wazi: tafadhali uliza",
+  "td_please_correct": "Mgonjwa anasema kuna kosa kwenye rekodi",
   "td_po_changed": "Hii imebadilika.",
   "td_po_licence": "Leseni imeisha",
   "td_po_offline": "Uko nje ya mtandao",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Wagonjwa ni wengi kuliko kawaida",
   "td_usual": "Wiki hii: {n}. Kawaida: {m}.",
   "td_visit_bill": "Ziara bado haina bili",
-  "td_visits": "Ziara: {n}"
+  "td_visits": "Ziara: {n}",
+  "td_wrong_day": "Siku si sahihi",
+  "td_wrong_who": "Ni kuhusu mtu mwingine",
+  "td_wrong_words": "Imeandikwa vibaya"
  }
 }

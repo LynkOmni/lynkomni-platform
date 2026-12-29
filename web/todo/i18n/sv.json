@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "En klinik väntar på ditt ja eller nej",
   "td_book_follow_up": "Boka återbesöket",
@@ -37,6 +37,7 @@
   "td_payment_differs": "En betalning stämmer inte med sina anspråk",
   "td_people": "Personer: {n}",
   "td_please_check_looks": "Journaler öppnade utan tydligt skäl: fråga",
+  "td_please_correct": "En patient säger att något i journalen är fel",
   "td_po_changed": "Det här har ändrats.",
   "td_po_licence": "Tillståndet har gått ut",
   "td_po_offline": "Du är offline",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Fler än vanligt är sjuka",
   "td_usual": "Den här veckan: {n}. Vanligt: {m}.",
   "td_visit_bill": "Ett besök har ingen räkning än",
-  "td_visits": "Besök: {n}"
+  "td_visits": "Besök: {n}",
+  "td_wrong_day": "Fel dag",
+  "td_wrong_who": "Gäller någon annan",
+  "td_wrong_words": "Felskrivet"
  }
 }

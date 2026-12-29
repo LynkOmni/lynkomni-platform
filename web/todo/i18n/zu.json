@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Umtholampilo ulinde uyebo noma ucha wakho",
   "td_book_follow_up": "Bhukha ukuvakasha kokulandelela",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Inkokhelo ayihambisani nezicelo zayo",
   "td_people": "Abantu: {n}",
   "td_please_check_looks": "Amarekhodi avulwe ngaphandle kwesizathu esicacile: sicela ubuze",
+  "td_please_correct": "Isiguli sithi kunephutha erekhodini",
   "td_po_changed": "Lokhu kushintshile.",
   "td_po_licence": "Ilayisense iphelelwe yisikhathi",
   "td_po_offline": "Awuxhunyiwe",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Abagulayo baningi kunokujwayelekile",
   "td_usual": "Leli sonto: {n}. Okujwayelekile: {m}.",
   "td_visit_bill": "Ukuvakasha akukabi nebhili",
-  "td_visits": "Ukuvakasha: {n}"
+  "td_visits": "Ukuvakasha: {n}",
+  "td_wrong_day": "Usuku alulungile",
+  "td_wrong_who": "Limayelana nomunye umuntu",
+  "td_wrong_words": "Kubhalwe ngephutha"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "May klinikang naghihintay ng oo o hindi mo",
   "td_book_follow_up": "I-book ang susunod na pagsusuri",
@@ -37,6 +37,7 @@
   "td_payment_differs": "May bayad na hindi tugma sa mga claim nito",
   "td_people": "Mga tao: {n}",
   "td_please_check_looks": "Mga rekord na binuksan nang walang malinaw na dahilan: magtanong",
+  "td_please_correct": "Sabi ng pasyente, may mali sa tala",
   "td_po_changed": "Nagbago na ito.",
   "td_po_licence": "Tapos na ang lisensiya",
   "td_po_offline": "Offline ka",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Mas maraming may sakit kaysa karaniwan",
   "td_usual": "Ngayong linggo: {n}. Karaniwan: {m}.",
   "td_visit_bill": "Wala pang bayarin ang isang pagbisita",
-  "td_visits": "Mga pagbisita: {n}"
+  "td_visits": "Mga pagbisita: {n}",
+  "td_wrong_day": "Mali ang araw",
+  "td_wrong_who": "Tungkol sa ibang tao",
+  "td_wrong_words": "Mali ang pagkakasulat"
  }
 }

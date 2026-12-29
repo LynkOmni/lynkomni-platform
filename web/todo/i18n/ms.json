@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Sebuah klinik menunggu ya atau tidak anda",
   "td_book_follow_up": "Tempah lawatan susulan",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Satu bayaran tidak sepadan dengan tuntutannya",
   "td_people": "Orang: {n}",
   "td_please_check_looks": "Rekod dibuka tanpa sebab jelas: sila tanya",
+  "td_please_correct": "Seorang pesakit berkata ada kesilapan dalam rekod",
   "td_po_changed": "Ini telah berubah.",
   "td_po_licence": "Lesen sudah tamat",
   "td_po_offline": "Anda di luar talian",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Lebih ramai orang sakit daripada biasa",
   "td_usual": "Minggu ini: {n}. Biasanya: {m}.",
   "td_visit_bill": "Satu lawatan belum ada bil",
-  "td_visits": "Lawatan: {n}"
+  "td_visits": "Lawatan: {n}",
+  "td_wrong_day": "Hari yang salah",
+  "td_wrong_who": "Tentang orang lain",
+  "td_wrong_words": "Salah tulis"
  }
 }

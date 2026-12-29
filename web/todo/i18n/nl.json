@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "6ea3a756197cb2705932bdc3926c0e3e6057c2fcd1d072fd3840bce8834fc051",
+ "source_sha256": "68de0bdbd712f531c09e0922bd362ca248635f3d96750f3561aaf931858a7d39",
  "texts": {
   "td_approval_waits": "Een kliniek wacht op uw ja of nee",
   "td_book_follow_up": "Boek het vervolgbezoek",
@@ -37,6 +37,7 @@
   "td_payment_differs": "Een betaling klopt niet met de aanvragen",
   "td_people": "Mensen: {n}",
   "td_please_check_looks": "Dossiers geopend zonder duidelijke reden: vraag ernaar",
+  "td_please_correct": "Een patiënt zegt dat er iets in het dossier niet klopt",
   "td_po_changed": "Dit is veranderd.",
   "td_po_licence": "De vergunning is verlopen",
   "td_po_offline": "Je bent offline",
@@ -62,6 +63,9 @@
   "td_unusual_rise": "Er zijn meer mensen ziek dan normaal",
   "td_usual": "Deze week: {n}. Normaal: {m}.",
   "td_visit_bill": "Een bezoek heeft nog geen rekening",
-  "td_visits": "Bezoeken: {n}"
+  "td_visits": "Bezoeken: {n}",
+  "td_wrong_day": "Verkeerde dag",
+  "td_wrong_who": "Gaat over iemand anders",
+  "td_wrong_words": "Verkeerd geschreven"
  }
 }
