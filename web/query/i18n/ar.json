@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "ما فعله الزوار",
   "qy_ac_away": "ذهبوا إلى موقع آخر",
@@ -72,6 +72,7 @@
   "qy_ask_label": "سؤالك",
   "qy_ask_missing": "عمَّ يبحث الناس في موقعي ولا يجدونه؟",
   "qy_ask_no": "لم نتمكن من ربط هذا بأرقامك. اختر سؤالًا من الأسفل.",
+  "qy_ask_page_groups": "كيف حال مجموعات صفحاتي؟",
   "qy_ask_page_search": "أي الصفحات تربح زيارات أو تخسرها؟",
   "qy_ask_places": "أين أنا في نتائج البحث؟",
   "qy_ask_rules": "أي الصفحات تخالف فحوصي الخاصة؟",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -72,6 +72,7 @@
   "qy_ask_label": "질문",
   "qy_ask_missing": "내 웹사이트에서 찾다가 못 찾는 것은?",
   "qy_ask_no": "내 수치와 연결할 수 없었습니다. 아래에서 질문을 고르세요.",
+  "qy_ask_page_groups": "내 페이지 그룹은 어떤가요?",
   "qy_ask_page_search": "어떤 페이지의 방문이 늘거나 줄고 있나요?",
   "qy_ask_places": "검색 결과에서 나는 어디에 있나요?",
   "qy_ask_rules": "내가 정한 점검을 지키지 않는 페이지는?",

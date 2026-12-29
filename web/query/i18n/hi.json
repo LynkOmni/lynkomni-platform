@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "आगंतुकों ने क्या किया",
   "qy_ac_away": "दूसरी वेबसाइट पर गए",
@@ -72,6 +72,7 @@
   "qy_ask_label": "आपका सवाल",
   "qy_ask_missing": "लोग मेरी वेबसाइट पर क्या ढूँढते हैं और नहीं पाते?",
   "qy_ask_no": "इसे आपके आँकड़ों से नहीं जोड़ा जा सका। नीचे से एक सवाल चुनें।",
+  "qy_ask_page_groups": "मेरे पेज समूह कैसे चल रहे हैं?",
   "qy_ask_page_search": "कौन से पेज विज़िट पा रहे हैं या खो रहे हैं?",
   "qy_ask_places": "खोज के नतीजों में मैं कहाँ हूँ?",
   "qy_ask_rules": "कौन से पेज मेरी अपनी जाँचें तोड़ते हैं?",

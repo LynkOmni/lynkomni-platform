@@ -44,12 +44,15 @@ class See(unittest.TestCase):
         put = lambda page, n, d: db.execute("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,?,'search','phone',?)", (S, day(d), page, n))
         put("/cakes", 7, 0); put("/cakes/rye", 5, 27); put("/easter", 3, 28); put("/", 50, 1)
         db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'open',0,0)", (S, F + "cakes/rye")); db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'fixed',0,0)", (S, F + "easter"))
-        want = [{"name": "Cakes", "begins": ["/cakes", "/easter", "/cakes/rye"], "pages": 3, "visits": 12, "before": None, "search": None, "faults": 1}, {"name": "Rye", "begins": ["/cakes/rye"], "pages": 1, "visits": 5, "before": None, "search": None, "faults": 1}]
+        want = [{"name": "Cakes", "begins": ["/cakes", "/easter", "/cakes/rye"], "pages": 3, "visits": 12, "before": None, "search": None, "faults": 1, "month": 7}, {"name": "Rye", "begins": ["/cakes/rye"], "pages": 1, "visits": 5, "before": None, "search": None, "faults": 1, "month": 0}]
         self.assertEqual(self.s.bunches("m", S, day(0)), want, "counting began 28 days ago, so nothing is said of the days before"); put("/", 1, 56); self.assertEqual([x["before"] for x in self.s.bunches("m", S, day(0))], [3, 0])
+        def goal(**d): self.n += 1; r = self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": self.n, "at": T, "kind": "goal", "data": {"site": S, "by_day": "2027-01-31", "kind": "group", **d}}], T)[0]; return r["why"] or r["state"]
+        self.assertEqual([goal(word="Cakes", target=7), goal(word="Rye", target=1), goal(word="No", target=5), goal(word=5, target=5), goal(word=None, target=5)], ["accepted"] * 2 + ["not_found"] * 3)
+        self.assertEqual([(g["word"], g["now_x10"], g["state"]) for g in self.q.keep.goals("m", T)], [("Cakes", 70, "reached"), ("Rye", 0, "going")], "of 12 visits, 7 are in December")
         self.s.q.keep._spans = lambda *a: {"now": (day(29), day(2))}; db.execute("insert into qy_shown(owner, site, page, word, day, shows, clicks) values('m',?,?,'cake',?,90,9)", (S, F + "cakes", day(3))); self.assertEqual([x["search"] for x in self.s.bunches("m", S, day(0))], [9, 0]); del self.s.q.keep._spans
         for i in range(18): self.assertEqual(self.go("bunch", name=f"g{i}", begins=["/"]), "accepted")
         self.assertEqual([self.go("bunch", name="one more", begins=["/"]), self.go("bunch", name="Rye", begins=["/easter"]), self.go("bunch_out", name="no"), self.go("bunch_out", name="Cakes")], ["plan_limit", "accepted", "not_found", "accepted"]); self.assertEqual(next(x for x in self.s.bunches("m", S, day(0)) if x["name"] == "Rye")["begins"], ["/easter"])
-        self.q.forget("m"); self.assertEqual(db.execute("select count(*) from qy_bunch").fetchone(), (0,))
+        self.assertEqual([g["word"] for g in self.q.keep.goals("m", T)], ["Rye"], "the goal goes with its group"); self.q.forget("m"); self.assertEqual(db.execute("select count(*) from qy_bunch").fetchone(), (0,))
 
     def test_notes_and_words_are_checked(self):
         self.assertEqual([self.go("mark", day=d, text=x) for d, x in (("2026-12-20", "New oven"), ("2099-01-01", "x"), ("2026-13-01", "x"), ("2026-12-20", " "), ("2026-12-20", "x" * 121))], ["accepted"] + ["not_complete"] * 4)

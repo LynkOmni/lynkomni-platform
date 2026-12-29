@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "O que os visitantes fizeram",
   "qy_ac_away": "Foram para outro site",
@@ -72,6 +72,7 @@
   "qy_ask_label": "A sua pergunta",
   "qy_ask_missing": "O que procuram as pessoas no meu site sem encontrar?",
   "qy_ask_no": "Não foi possível ligar isto aos seus números. Escolha uma pergunta abaixo.",
+  "qy_ask_page_groups": "Como estão os meus grupos de páginas?",
   "qy_ask_page_search": "Que páginas ganham ou perdem visitas?",
   "qy_ask_places": "Onde estou nos resultados de pesquisa?",
   "qy_ask_rules": "Que páginas não cumprem as minhas próprias verificações?",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "لیدونکو څه وکړل",
   "qy_ac_away": "بلې وېب پاڼې ته لاړل",
@@ -72,6 +72,7 @@
   "qy_ask_label": "ستاسو پوښتنه",
   "qy_ask_missing": "خلک زما په وېب پاڼه کې څه لټوي او نه یې مومي؟",
   "qy_ask_no": "دا ستاسو له شمېرو سره برابر نه شو. لاندې یوه پوښتنه وټاکئ.",
+  "qy_ask_page_groups": "زما د پاڼو ډلې څنګه دي؟",
   "qy_ask_page_search": "کومې پاڼې لیدنې ترلاسه کوي یا له لاسه ورکوي؟",
   "qy_ask_places": "زه د لټون په پایلو کې چېرته یم؟",
   "qy_ask_rules": "کومې پاڼې زما خپلې کتنې ماتوي؟",

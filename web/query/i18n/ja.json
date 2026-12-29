@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "訪問者がしたこと",
   "qy_ac_away": "別のサイトへ移動した",
@@ -72,6 +72,7 @@
   "qy_ask_label": "質問",
   "qy_ask_missing": "サイトで見つからない言葉は？",
   "qy_ask_no": "あなたの数値と結び付けられませんでした。下から質問を選んでください。",
+  "qy_ask_page_groups": "ページのグループの調子は？",
   "qy_ask_page_search": "訪問が増えたページ、減ったページはどれですか？",
   "qy_ask_places": "検索結果で私はどこにいますか？",
   "qy_ask_rules": "自分で決めた確認項目を守っていないページは？",

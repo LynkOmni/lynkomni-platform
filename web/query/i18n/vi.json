@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Khách ghé thăm đã làm gì",
   "qy_ac_away": "Sang trang web khác",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Câu hỏi của bạn",
   "qy_ask_missing": "Mọi người tìm gì trên trang web của tôi mà không thấy?",
   "qy_ask_no": "Không ghép được câu này với số liệu của bạn. Hãy chọn một câu hỏi bên dưới.",
+  "qy_ask_page_groups": "Các nhóm trang của tôi thế nào?",
   "qy_ask_page_search": "Những trang nào được thêm hay mất lượt truy cập?",
   "qy_ask_places": "Tôi đứng ở đâu trong kết quả tìm kiếm?",
   "qy_ask_rules": "Những trang nào vi phạm các kiểm tra của riêng tôi?",

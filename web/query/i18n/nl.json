@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Uw vraag",
   "qy_ask_missing": "Wat zoeken mensen op mijn website zonder het te vinden?",
   "qy_ask_no": "Dit kon niet aan uw cijfers worden gekoppeld. Kies hieronder een vraag.",
+  "qy_ask_page_groups": "Hoe gaat het met mijn groepen pagina’s?",
   "qy_ask_page_search": "Welke pagina’s winnen of verliezen bezoeken?",
   "qy_ask_places": "Waar sta ik in de zoekresultaten?",
   "qy_ask_rules": "Welke pagina’s houden zich niet aan mijn eigen controles?",

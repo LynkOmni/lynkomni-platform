@@ -490,3 +490,11 @@ test("own groups of pages: kept, counted, changed by the same name, in a report,
   v.f["bnname"] = "Orders"; v.f["bnin"] = "/order"; v.act("bunch"); assert.equal(q.bunches(site).length, n + 1); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("Orders")); v.f["rpadd"] = "page_groups"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("Orders: Pages read"));
   v.page = "site"; v.act("bunchout:Orders"); assert.equal(q.bunches(site).length, n); assert.equal(q.bunch("Lina", site, "X", ["/x"]).ok, false); v.who = "Lina"; assert.ok(!v.draw().includes('data-qy="bunchout:'));
 });
+test("own groups go on: news when one wins or loses, a goal for one group, and a question", () => {
+  const { v, w } = make(), q = w.live, site = w.site, plain = (x: string): string => x.replace(/[\u2066\u2069]/g, "");
+  const l = qyWhatChanged({ groups: [{ name: "A", from: 401, to: 301 }, { name: "B", from: 433, to: 512 }, { name: "C", from: 400, to: 420 }, { name: "D", from: 0, to: 4 }], today: w.today, limit: 3, words: [], rivals: [], check: null, lost: null, goals: [], rising: [], wrong: [] });
+  assert.deepEqual(l.map((x) => x.kind === "group" && x.name), ["A", "B"]);   // 100² > 4 × 702 and 79² > 4 × 945, but 20² < 4 × 820, and 4 is under 5
+  v.page = "home"; assert.ok(plain(JSON.stringify(v.doc("en", "ltr")) + v.draw()).includes("Pages that lose: Bread · 301"));
+  v.f["goal"] = "group:Cakes"; v.f["target"] = "490"; v.act("goal"); const g = [...q.goals.values()].find((x) => x.kind === "group")!; assert.equal(g.word, "Cakes"); assert.ok(plain(v.draw()).includes("Visits in one month: Cakes")); assert.ok(plain(v.draw()).includes("Now: 498. Goal: 490."));
+  v.f["ask"] = W["qy_ask_page_groups"]!; v.act("ask"); assert.ok(plain(v.draw()).includes("Cakes: Pages read: 6. Visits: 512. To fix: 2.")); assert.equal(q.setGoal("Ama", { site, kind: "group", word: "No", target: 5, by_day: "2030-01-01" }).ok, false); q.dropBunch("Ama", site, "Cakes"); assert.ok(![...q.goals.values()].some((x) => x.kind === "group"));
+});

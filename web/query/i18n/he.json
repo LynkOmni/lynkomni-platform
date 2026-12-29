@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "מה עשו המבקרים",
   "qy_ac_away": "עברו לאתר אחר",
@@ -72,6 +72,7 @@
   "qy_ask_label": "השאלה שלכם",
   "qy_ask_missing": "מה אנשים מחפשים באתר שלי ולא מוצאים?",
   "qy_ask_no": "לא הצלחנו לקשר את זה לנתונים שלכם. בחרו שאלה למטה.",
+  "qy_ask_page_groups": "מה מצב קבוצות העמודים שלי?",
   "qy_ask_page_search": "אילו עמודים מרוויחים או מפסידים ביקורים?",
   "qy_ask_places": "איפה אני בתוצאות החיפוש?",
   "qy_ask_rules": "אילו עמודים לא עומדים בבדיקות שקבעתי?",

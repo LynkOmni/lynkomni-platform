@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Ang tanong mo",
   "qy_ask_missing": "Ano ang hinahanap ng mga tao sa website ko na hindi nila makita?",
   "qy_ask_no": "Hindi ito maitugma sa mga bilang mo. Pumili ng tanong sa ibaba.",
+  "qy_ask_page_groups": "Kumusta ang mga grupo ko ng pahina?",
   "qy_ask_page_search": "Aling mga pahina ang nadadagdagan o nababawasan ng pagbisita?",
   "qy_ask_places": "Nasaan ako sa mga resulta ng paghahanap?",
   "qy_ask_rules": "Aling mga pahina ang lumalabag sa sarili kong mga pagsusuri?",

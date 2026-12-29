@@ -314,19 +314,22 @@ class QueryKeep:
 
     def _goal(s, owner, d, at, now):
         site, kind, word = s._own(owner, d["site"]), d["kind"], ""
-        if kind not in ("visits", "place", "done") or not _whole(d["target"], 1, 100 if kind == "place" else MOST_VALUE) or not _day(d["by_day"]) or d["by_day"] <= _today(at): raise Refused("not_complete")
+        if kind not in ("visits", "place", "done", "group") or not _whole(d["target"], 1, 100 if kind == "place" else MOST_VALUE) or not _day(d["by_day"]) or d["by_day"] <= _today(at): raise Refused("not_complete")
         if kind == "place":
             word = norm(d["word"])
             if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, word)).fetchone(): raise Refused("not_found")
         elif kind == "done":
             word = d["word"]
             if word not in Q.REG["shared_links"]["acts"]: raise Refused("not_found")
+        elif kind == "group":
+            word = d["word"]
+            if not isinstance(word, str) or not s.db.execute("select 1 from qy_bunch where owner=? and site=? and name=?", (owner, site, word)).fetchone(): raise Refused("not_found")
         s._later(owner, site, kind, word, at)
         s.db.execute("insert or replace into qy_goal values(?,?,?,?,?,?,?,'',0)", (owner, site, kind, word, d["target"], d["by_day"], at))
         return site
 
     def _goal_out(s, owner, d, at, now):
-        site, word = s._own(owner, d["site"]), norm(d["word"]) if d["kind"] == "place" else d["word"] or "" if d["kind"] == "done" else ""
+        site, word = s._own(owner, d["site"]), norm(d["word"]) if d["kind"] == "place" else d["word"] or "" if d["kind"] in ("done", "group") else ""
         s._later(owner, site, d["kind"], word, at)
         if not s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind=? and word=? and gone=0", (at, owner, site, d["kind"], word)).rowcount: raise Refused("not_found")
         return site
@@ -420,6 +423,7 @@ class QueryKeep:
         today, out = _today(Q._now(now)), []
         for site, kind, word, target, by in s.db.execute("select site, kind, word, target, by_day from qy_goal where owner=? and gone=0 order by site, kind, word", (owner,)).fetchall():
             if kind == "done": here = test = s.q.did(owner, site, today)["month"].get(word)
+            elif kind == "group": here = test = next((x["month"] for x in s.q.see.bunches(owner, site, today, Q._now(now) // 3600) if x["name"] == word), None)
             elif kind == "visits":
                 r = s.db.execute("select sum(visits) from qy_visit where owner=? and site=? and day between ? and ?", (owner, site, today[:8] + "01", today)).fetchone()[0]
                 here, test = r, r

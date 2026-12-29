@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Co zrobili odwiedzający",
   "qy_ac_away": "Przeszli na inną witrynę",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Twoje pytanie",
   "qy_ask_missing": "Czego ludzie szukają na mojej witrynie i nie znajdują?",
   "qy_ask_no": "Nie udało się powiązać tego z Twoimi liczbami. Wybierz pytanie poniżej.",
+  "qy_ask_page_groups": "Jak radzą sobie moje grupy stron?",
   "qy_ask_page_search": "Które strony zyskują lub tracą wizyty?",
   "qy_ask_places": "Gdzie jestem w wynikach wyszukiwania?",
   "qy_ask_rules": "Które strony łamią moje własne sprawdzenia?",

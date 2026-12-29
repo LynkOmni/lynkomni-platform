@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "দর্শকেরা কী করেছেন",
   "qy_ac_away": "অন্য ওয়েবসাইটে গেছেন",
@@ -72,6 +72,7 @@
   "qy_ask_label": "আপনার প্রশ্ন",
   "qy_ask_missing": "মানুষ আমার ওয়েবসাইটে কী খুঁজে পান না?",
   "qy_ask_no": "এটি আপনার সংখ্যার সঙ্গে মেলানো গেল না। নিচের একটি প্রশ্ন বেছে নিন।",
+  "qy_ask_page_groups": "আমার পাতার দলগুলো কেমন করছে?",
   "qy_ask_page_search": "কোন পাতা ভিজিট পাচ্ছে বা হারাচ্ছে?",
   "qy_ask_places": "অনুসন্ধানের ফলাফলে আমি কোথায়?",
   "qy_ask_rules": "কোন পাতা আমার নিজের পরীক্ষা ভাঙে?",

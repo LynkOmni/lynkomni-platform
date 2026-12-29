@@ -281,7 +281,8 @@
       "visits": 0,
       "before": null,
       "search": 30,
-      "faults": 22
+      "faults": 22,
+      "month": 0
      }
     ],
     "asides": [
@@ -2334,7 +2335,8 @@
       "visits": 0,
       "before": null,
       "search": 30,
-      "faults": 22
+      "faults": 22,
+      "month": 0
      }
     ],
     "asides": [

@@ -75,7 +75,7 @@ class QuerySee:
     def _bunch_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_bunch where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
-        s.q.keep.anew(owner, site); return site
+        s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='group' and word=?", (at, owner, site, d["name"])); s.q.keep.anew(owner, site); return site
 
     def bunches(s, owner, site, today, hour=None):
         """Each own group with its pages, visits in 28 days and in the 28 before, visits from search and things to fix. before, search: None when it is not known.
@@ -83,7 +83,7 @@ class QuerySee:
         l = [(n, tuple(json.loads(b))) for n, b in s.db.execute("select name, begins from qy_bunch where owner=? and site=? order by name", (owner, site))]
         if not l: return []
         me, of = (owner, site), lambda a: urllib.parse.urlsplit(a).path or "/"
-        got = {n: {"name": n, "begins": list(b), "pages": 0, "visits": 0, "before": 0, "search": 0, "faults": 0} for n, b in l}
+        got = {n: {"name": n, "begins": list(b), "pages": 0, "visits": 0, "before": 0, "search": 0, "faults": 0, "month": 0} for n, b in l}
         def add(path, **f):
             for n, b in l:
                 if path.startswith(b):
@@ -96,15 +96,16 @@ class QuerySee:
         return list(got.values())
 
     def _bunch_visits(s, owner, site, today, l):
-        me, d = (owner, site), dt.date.fromisoformat(today); day = lambda n: (d - dt.timedelta(days=n)).isoformat(); got = {n: {"visits": 0, "before": 0, "search": 0} for n, _ in l}
+        me, d = (owner, site), dt.date.fromisoformat(today); day = lambda n: (d - dt.timedelta(days=n)).isoformat(); got = {n: {"visits": 0, "before": 0, "search": 0, "month": 0} for n, _ in l}
         def add(path, **f):
             for n, b in l:
                 if path.startswith(b):
                     for k, v in f.items(): got[n][k] += v
-        for p, new, old in s.db.execute("select page, sum(case when day>=? then visits else 0 end), sum(case when day<? then visits else 0 end) from qy_visit where owner=? and site=? and day between ? and ? group by page", (day(27), day(27), *me, day(55), today)): add(p, visits=new, before=old)
+        for p, month, new, old in s.db.execute("select page, sum(case when day>=? then visits else 0 end), sum(case when day>=? then visits else 0 end), sum(case when day<? then visits else 0 end) from qy_visit where owner=? and site=? and day between ? and ? group by page", (today[:8] + "01", day(27), day(27), *me, day(55), today)): add(p, visits=new, before=old, month=month)
         S = s.q.keep._spans(owner, site, today); first = s.db.execute("select min(day) from qy_visit where owner=? and site=?", me).fetchone()[0]
         for p, n in s.db.execute("select page, sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (*me, *S["now"])) if "now" in S else (): add(urllib.parse.urlsplit(p).path or "/", search=n)
         for x in got.values():
+            if first is None: x["month"] = None
             if first is None or first > day(55): x["before"] = None
             if "now" not in S: x["search"] = None
         return got

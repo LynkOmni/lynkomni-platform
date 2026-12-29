@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -72,6 +72,7 @@
   "qy_ask_label": "您的问题",
   "qy_ask_missing": "大家在我的网站上搜什么却找不到？",
   "qy_ask_no": "无法将此与您的数据对应。请在下方选择一个问题。",
+  "qy_ask_page_groups": "我的页面分组怎么样？",
   "qy_ask_page_search": "哪些页面的访问在增加或减少？",
   "qy_ask_places": "我在搜索结果中排在哪里？",
   "qy_ask_rules": "哪些页面不符合我自己定的检查？",

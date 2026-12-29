@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Lau fesili",
   "qy_ask_missing": "O le a le mea e saili e tagata i laʻu upega tafailagi ae le maua?",
   "qy_ask_no": "E leʻi mafai ona faʻafetaui lenei mea ma au numera. Filifili se fesili i lalo.",
+  "qy_ask_page_groups": "O a mai aʻu vaega o itulau?",
   "qy_ask_page_search": "O fea itulau e maua pe leiloa ai asiasiga?",
   "qy_ask_places": "O fea o loʻo ou iai i iʻuga o suʻesuʻega?",
   "qy_ask_rules": "O fea itulau e le usitaʻia aʻu lava siaki?",

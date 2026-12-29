@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Tambayarka",
   "qy_ask_missing": "Me mutane suke nema a shafina ba su samu ba?",
   "qy_ask_no": "Ba a iya haɗa wannan da alkalumanka ba. Zaɓi tambaya a ƙasa.",
+  "qy_ask_page_groups": "Yaya rukunin shafukana suke?",
   "qy_ask_page_search": "Waɗanne shafuka ke samun ziyara ko rasa ta?",
   "qy_ask_places": "Ina nake a sakamakon bincike?",
   "qy_ask_rules": "Waɗanne shafuka ne suka karya binciken kaina?",

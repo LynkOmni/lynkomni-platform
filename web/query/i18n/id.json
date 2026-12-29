@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Pertanyaan Anda",
   "qy_ask_missing": "Apa yang dicari orang di situs saya tetapi tidak ditemukan?",
   "qy_ask_no": "Ini tidak dapat dihubungkan dengan angka Anda. Pilih pertanyaan di bawah.",
+  "qy_ask_page_groups": "Bagaimana keadaan grup halaman saya?",
   "qy_ask_page_search": "Halaman mana yang mendapat atau kehilangan kunjungan?",
   "qy_ask_places": "Di mana saya di hasil pencarian?",
   "qy_ask_rules": "Halaman mana yang melanggar pemeriksaan saya sendiri?",

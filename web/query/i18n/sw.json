@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Walichofanya wageni",
   "qy_ac_away": "Walienda tovuti nyingine",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Swali lako",
   "qy_ask_missing": "Watu wanatafuta nini kwenye tovuti yangu bila kukipata?",
   "qy_ask_no": "Hili halikuweza kuoanishwa na takwimu zako. Chagua swali hapa chini.",
+  "qy_ask_page_groups": "Makundi yangu ya kurasa yanaendeleaje?",
   "qy_ask_page_search": "Kurasa zipi zinapata au kupoteza ziara?",
   "qy_ask_places": "Niko wapi kwenye matokeo ya utafutaji?",
   "qy_ask_rules": "Kurasa zipi zinavunja ukaguzi wangu mwenyewe?",

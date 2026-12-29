@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Ibyo abashyitsi bakoze",
   "qy_ac_away": "Bagiye ku rundi rubuga",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Ikibazo cyawe",
   "qy_ask_missing": "Ni iki abantu bashakira ku rubuga rwanjye ntibakibone?",
   "qy_ask_no": "Ibi ntibyashoboye guhuzwa n'imibare yawe. Hitamo ikibazo hasi.",
+  "qy_ask_page_groups": "Amatsinda yanjye y'impapuro ameze ate?",
   "qy_ask_page_search": "Ni izihe mpapuro zunguka cyangwa zitakaza gusurwa?",
   "qy_ask_places": "Ndi he mu bisubizo by'ishakisha?",
   "qy_ask_rules": "Ni izihe mpapuro zitubahiriza amasuzuma yanjye bwite?",

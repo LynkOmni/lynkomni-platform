@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "59f1bf76cae1db0753ffe8da8e693ecf68ff60a67ab1cb1eb6015f4dcf225f27",
+ "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
  "texts": {
   "qy_ac": "Mit tettek a látogatók",
   "qy_ac_away": "Másik webhelyre mentek",
@@ -72,6 +72,7 @@
   "qy_ask_label": "Az Ön kérdése",
   "qy_ask_missing": "Mit keresnek a webhelyemen, amit nem találnak meg?",
   "qy_ask_no": "Ezt nem tudtuk a számaihoz kötni. Válasszon egy kérdést alább.",
+  "qy_ask_page_groups": "Hogy állnak az oldalcsoportjaim?",
   "qy_ask_page_search": "Mely oldalak nyernek vagy veszítenek látogatásokat?",
   "qy_ask_places": "Hol vagyok a keresési találatok között?",
   "qy_ask_rules": "Mely oldalak sértik meg a saját ellenőrzéseimet?",
