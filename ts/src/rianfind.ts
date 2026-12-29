@@ -30,6 +30,7 @@ export function rzWords(text: string): string[] {
 }
 /** A letter of Korean or Ethiopic (Amharic) writing holds a consonant and its vowel. */
 const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
+const RZ_DENSE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text: string): Map<string, number> {
   const out = new Map<string, number>();
   for (const w of rzWords(text)) {
@@ -84,7 +85,7 @@ export function rzMatch(ix: RzIndex, question: string, plain: ReadonlySet<string
   if (ix.told) {   // which answers speak of what was asked
     let every = 0; const tells = [...asked].map(([k, c]) => { const v = c * rzBits(Math.floor(said.length / (ix.known.get(k) ?? 1))); every += v; return [k, v] as const; });
     offer = new Map([...best].map(([n, v]) => { let has = 0; for (const [k, t] of tells) if (ix.told![n]!.has(k)) has += t; return [n, v + Math.floor(Math.floor(10000 * has / every) * RZ.answer_share / 100)]; }));
-    least = RZ.close_read; order = [...offer.keys()].sort((a, b) => offer.get(b)! - offer.get(a)! || a - b);
+    least = RZ_DENSE.test(question) ? RZ.close_read_syllables : RZ.close_read; order = [...offer.keys()].sort((a, b) => offer.get(b)! - offer.get(a)! || a - b);
   }
   if (offer.get(order[0]!)! < least) return none;
   const ids: string[] = [], answers: (string | null)[] = [];

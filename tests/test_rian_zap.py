@@ -93,6 +93,14 @@ class Zap(unittest.TestCase):
         f = Z.form("invoice", {"customer": "Kivu Paper", "item": "chairs", "quantity": "2", "price": "95"}, "Invoice Kivu Paper for 20 desks at 95.5 each", {})
         self.assertEqual((sorted(f["fields"]), f["ask"]), (["customer"], "item"))
 
+    def test_questions_no_answer_covers_are_never_answered_and_seldom_offered_something(self):
+        with open(os.path.join(ROOT, "tools", "assist", "find_other.v1.json"), encoding="utf-8") as f:
+            other = json.load(f)
+        for lang, asked in other.items():
+            if lang != "note":
+                ix = Z.index(V.pack(lang), True); kinds = [Z.match(ix, q)["kind"] for q in asked]
+                self.assertEqual((20, 0), (len(asked), kinds.count("sure")), lang); self.assertLessEqual(kinds.count("close"), 5, lang)
+
 
 if __name__ == "__main__":
     unittest.main()
