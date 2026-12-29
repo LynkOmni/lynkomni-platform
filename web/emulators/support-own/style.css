@@ -210,3 +210,7 @@
 .ohv-waits { display: grid; gap: 8px; margin-block: 12px; } .ohv-waits h3 { margin: 0; }
 /* steps to tick, and what is new (ts/src/ownarticle.ts, ownpageview.ts) */
 .oat ul.oat-steps { list-style: none; padding: 0; margin: 0; } .oat-step { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .oat-step input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-primary); } .owp-day { margin-inline-start: 10px; font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+/* the path of step-by-step help (ts/src/ownpath.ts) */
+.op-path { display: block; inline-size: min(100%, 260px); block-size: auto; margin: 0 auto; color: var(--text-primary); } .op-path path { fill: none; stroke: currentColor; stroke-width: 2; } .op-path marker path { fill: currentColor; stroke: none; } .op-path .op-yes { stroke: var(--brand-ink); } .op-path .op-no { stroke: var(--text-secondary); stroke-dasharray: 5 5; }
+.op-path .op-dot { fill: var(--bg-surface); stroke: currentColor; stroke-width: 2; } .op-path .op-end { fill: var(--brand-subtle); stroke: var(--brand-ink); stroke-width: 2; } .op-path .op-sign { fill: none; stroke: currentColor; stroke-width: 2; } .op-path text { fill: currentColor; font: 600 15px var(--font-body); }
+.op-ways { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; } .op-ways li { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; }

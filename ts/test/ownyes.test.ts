@@ -13,3 +13,9 @@ test("asking for a yes: never one's own, no needs a reason, and nothing is solve
   assert.ok(D.sayYes("lea", id, a, true, "", MON + 4).ok); assert.equal(D.find(id)!.asks[0]!.said, true); assert.equal(D.sayYes("lea", id, a, false, "Late", MON + 5).why, "step"); assert.equal(D.dropAsk("ama", id, a, MON + 5).why, "step");
   const b = D.askYes("ama", id, "sam", "And 30?", MON + 6).id!; assert.ok(D.dropAsk("ama", id, b, MON + 7).ok); assert.ok(D.solve("ama", id, MON + 8).ok);
 });
+test("a status of one's own: by hand on an open ticket, for the team only, and gone when the ticket moves on", () => {
+  const D = new OwnHelpDesk("pro", { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Day", offset: 0 }); D.setOnline("ama", true, MON); const a = D.setMark("ama", "", " At the  workshop ", MON).id!; assert.equal(D.setMark("ama", "", "at the workshop", MON).why, "same");
+  const id = D.open({ customer: "jean", name: "Jean", way: "help_page", text: "My card is broken", lang: "en", at: MON }).id!; D.assign(MON); assert.equal(D.mark("ama", id, "y9", MON).why, "not_found"); assert.ok(D.mark("ama", id, a, MON).ok); assert.deepEqual(D.matches("ama", { mark: a }, MON), [id]);
+  assert.ok(!JSON.stringify(D.forCustomer("jean", id)).includes("workshop")); D.say("ama", id, "It is there.", MON + 1, 9); assert.equal(D.find(id)!.mark, a); D.waitFor("ama", id, MON + 2); assert.equal(D.find(id)!.mark, undefined);
+  D.mark("ama", id, a, MON + 3); D.removeMark("ama", a, MON + 4); assert.equal(D.find(id)!.mark, undefined);
+});
