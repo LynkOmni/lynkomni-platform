@@ -9,7 +9,7 @@ from core import rian_zap as Z  # noqa: E402
 from tools.assist import knowledge_pack as K  # noqa: E402
 
 TEXTS = ["LynkStat多少钱？", "3個ください", "ราคาLynkPOSเท่าไร", "กี่", "é́a 5kg", "How much is LynkPOS?", "  ", "ΟΔΟΣ Straße İzmir", "ร้านเปิดกี่โมง", "今日は何時に開きますか", "店", "किताब कितने की है?", "كم سعر LynkPOS؟", "don't stop 12.5 kg", "e\u0301te\u0301", "LYNK LynkOmni 😀 ok"]
-LANGS = ("en", "ar", "th", "sw", "ta", "zh-Hans", "fr", "tr")
+LANGS = ("en", "ar", "th", "sw", "ta", "zh-Hans", "fr", "tr", "am", "ko")
 ASKED = {"en": ["how much does LynkPOS cost", "LynkPOS price", "does lynkomni keep my money", "what is the weather in Paris tomorrow", "how much is LynkFoo", "", "?!", "who gets my legal name"],
          "fr": ["combien coûte LynkPOS", "où est mon argent", "quel temps fait-il à Paris"], "sw": ["LynkPOS ni bei gani", "hali ya hewa ikoje kesho"]}
 
