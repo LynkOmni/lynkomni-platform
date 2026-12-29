@@ -16,11 +16,11 @@ class DevSafe:
         if not l: raise ValueError("write at least one address")
         for n in l: D.network_ok([n], "192.0.2.1")                       # a wrong address is refused here
         if len(set(s.blocked(app)) | set(l)) > D.REG["networks"]["blocked"]: raise ValueError(f"an app blocks at most {D.REG['networks']['blocked']} addresses")
-        s.db.executemany("insert or ignore into dv_blocked values(?,?)", [(app, n) for n in l]); s.db.commit(); s.d._fact("dev.networks.changed", now, app_id=app, net="blocked"); return s.blocked(app)
+        s.db.executemany("insert or ignore into dv_blocked values(?,?)", [(app, n) for n in l]); s.db.commit(); s.d.watch.did(app, by, "blocked", "made", ", ".join(l), now); s.d._fact("dev.networks.changed", now, app_id=app, net="blocked"); return s.blocked(app)
     def unblock(s, app, by, network, now=None):
         s.d._need(app, by, "live")
         if not s.db.execute("delete from dv_blocked where app=? and network=?", (app, network)).rowcount: raise KeyError("this address is not blocked")
-        s.db.commit(); s.d._fact("dev.networks.changed", now, app_id=app, net="blocked"); return s.blocked(app)
+        s.db.commit(); s.d.watch.did(app, by, "blocked", "deleted", network, now); s.d._fact("dev.networks.changed", now, app_id=app, net="blocked"); return s.blocked(app)
     def look(s, app, by, now=None):
         """The live keys that work and are open to every address, not used for long, or used from many addresses in one day."""
         s.d._need(app, by, "read"); t, S, out = s.d.now(now), D.REG["health"]["safe"], []

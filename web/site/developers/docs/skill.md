@@ -47,6 +47,19 @@ When you replace a key, the old one works for 24 more hours.
 
 Optional. The key then works only from these addresses.
 
+A pass does part of what its key does and ends by itself. Give it to a program instead of the key.
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pass" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"scopes":["pos:sales.read"],"minutes":15}'
+
+{"pass":"lk_pass_...","scopes":["pos:sales.read"],"ends":"2026-12-29T14:15:00Z"}
+```
+
+Every change to this app, its keys, team and addresses. Kept for one year.
+
 
 # Send a change only once
 
@@ -104,6 +117,14 @@ This address failed for three days, so it was stopped.
 The same notice can come twice, or in another order. Keep the numbers you have seen.
 
 Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni never asks for its key.
+
+Each request's number, time, permission and answer go there, never its content.
+
+```json
+{"type":"requests","app":"app_...","live":true,"sequence":7,"requests":[
+  {"request_id":"req_...","at":"2026-12-29T14:02:11Z","method":"GET","permission":"pos:sales.read","status":200,"reason":null,"ms":38,
+   "key_id":"...","business":"...","place":null,"address":"203.0.113.7"}]}
+```
 
 
 # How many requests you can send

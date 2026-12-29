@@ -22,9 +22,9 @@ export class DevSafe {
   block(id: string, who: string, networks: readonly string[]): DevDone {
     const a = this.X.app(id), l = networks.map((n) => n.trim()).filter(Boolean); if (!a || !["owner"].includes(this.X.role(a, who) ?? "")) return { ok: false, why: "rights" };
     if (!l.length || l.some((n) => !devNetwork(n))) return { ok: false, why: "network" }; const all = [...new Set([...a.blocked, ...l])]; if (all.length > DEVELOPERS.networks.blocked) return { ok: false, why: "many" };
-    a.blocked = all; return { ok: true };
+    a.blocked = all; this.X.watcher.did(a, who, "blocked", "made", [...new Set(l)].join(", ")); return { ok: true };
   }
-  unblock(id: string, who: string, network: string): DevDone { const a = this.X.app(id); if (!a || this.X.role(a, who) !== "owner") return { ok: false, why: "rights" }; if (!a.blocked.includes(network)) return { ok: false, why: "gone" }; a.blocked = a.blocked.filter((n) => n !== network); return { ok: true }; }
+  unblock(id: string, who: string, network: string): DevDone { const a = this.X.app(id); if (!a || this.X.role(a, who) !== "owner") return { ok: false, why: "rights" }; if (!a.blocked.includes(network)) return { ok: false, why: "gone" }; a.blocked = a.blocked.filter((n) => n !== network); this.X.watcher.did(a, who, "blocked", "deleted", network); return { ok: true }; }
   /** What is not safe yet about the live keys that work: open to every address, not used for long, or used from many addresses in one day. */
   look(id: string): { key: string; risk: DvRisk; n: number }[] {
     const a = this.X.app(id), t = this.X.now(), S = DEVELOPERS.health.safe, out: { key: string; risk: DvRisk; n: number }[] = []; if (!a) return out;

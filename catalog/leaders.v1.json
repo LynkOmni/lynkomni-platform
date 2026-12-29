@@ -7726,6 +7726,27 @@
      "where": "services/developers.py, tests/test_dev_safe.py"
     },
     {
+     "id": "short_pass",
+     "leader": "Short-lived OAuth tokens in place of a key",
+     "lynkomni": "One request turns a key into a pass with fewer permissions that ends by itself after 5 to 60 minutes and stops with its key",
+     "built": true,
+     "where": "services/dev_watch.py, tests/test_dev_watch.py"
+    },
+    {
+     "id": "log_out",
+     "leader": "A policy sends the message log to a system of the customer",
+     "lynkomni": "Every request, also the refused ones, signed, in order and sent again until it is taken; never what was sent in it",
+     "built": true,
+     "where": "services/dev_watch.py, tests/test_dev_watch.py"
+    },
+    {
+     "id": "who_changed",
+     "leader": "Audit logs of the cloud console",
+     "lynkomni": "One list in plain words of each change to the app, its keys, team and addresses, kept one year",
+     "built": true,
+     "where": "services/dev_watch.py, ts/test/devwatch.test.ts"
+    },
+    {
      "id": "practice_like_real",
      "leader": "A test environment the customer builds",
      "lynkomni": "A practice shop refuses the same fields in the same words and gives the same fields back as a real business; an agent, an automation and a batch are told before anything is sent",

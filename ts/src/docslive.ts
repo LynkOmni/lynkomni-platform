@@ -88,6 +88,8 @@ export const docSample = (lang: string): string => { const m = DEVDOCS.samples a
 /** The quote mark of an example, so the page's own check never reads an example as something it loads. */
 const DOC_QUOTE = '"';
 const DOC_ON_SITE: Record<string, string> = {
+  pass: `curl -X POST "https://api.lynkomni.com${DEVELOPERS.watch.pass.path}" \\\n  -H "Authorization: Bearer $LYNKOMNI_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"scopes":["pos:sales.read"],"minutes":15}'\n\n{"pass":"${DEVELOPERS.watch.pass.prefix}...","scopes":["pos:sales.read"],"ends":"2026-12-29T14:15:00Z"}`,
+  log: `{"type":"requests","app":"app_...","live":true,"sequence":7,"requests":[\n  {"request_id":"req_...","at":"2026-12-29T14:02:11Z","method":"GET","permission":"pos:sales.read","status":200,"reason":null,"ms":38,\n   "key_id":"...","business":"...","place":null,"address":"203.0.113.7"}]}`,
   own: `curl -X POST "https://api.lynkomni.com${DEVELOPERS.more.own.path}" \\\n  -H "Authorization: Bearer $LYNKOMNI_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"name":"report.sent","about":"sample-1"}'`,
   window: `<a href=${DOC_QUOTE}https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
   tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,

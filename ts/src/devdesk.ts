@@ -14,7 +14,7 @@ import { noticeHtml } from "./errorbox.js";
 export interface DkHost {
   readonly X: LiveDev; f: Record<string, string>; ticks: Set<string>; t(k: string, v?: Record<string, string | number>): string; esc(s: unknown): string; when(at: number | null): string; day(at: number): string; num(n: number): string;
   btn(act: string, word: string, cls?: string): string; box(title: string, body: string, rule?: string): string; field(id: string, key: string, label: string, hint: string, mode?: string): string; table(head: string[], rows: string[][]): string;
-  pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed?: boolean): string; scope(s: string): string; why(code: string): string; place(a: DevApp, id: string): string; readonly me: string; readonly more: DevMore; /** The documentation for the command box, in the reader's language. */ readonly docsIn: (asked: readonly string[]) => { ok: boolean; text: string; json: unknown };
+  pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed?: boolean): string; scope(s: string): string; why(code: string): string; place(a: DevApp, id: string): string; readonly me: string; show(what: "secret" | "pass", value: string): void; readonly more: DevMore; /** The documentation for the command box, in the reader's language. */ readonly docsIn: (asked: readonly string[]) => { ok: boolean; text: string; json: unknown };
 }
 export interface DkRow { id: string; bad: boolean; top: string; under: string; end: string; open: string; more?: string; plain?: boolean }
 const DK_TIMES: readonly (readonly [string, string])[] = [["24", "dp_col_day"], ["168", "hf_week"], ["720", "hf_month"], ["own", "dp_own_time"]];
@@ -62,7 +62,26 @@ export class DkDesk {
       return `<section class="of-form ddk-key"><h3>${this.keyName(k)}</h3><dl class="ddk-facts">${facts.map(([n, v]) => `<div><dt>${h.esc(h.t(n))}</dt><dd>${v}</dd></div>`).join("")}</dl><p class="ddk-may">${k.scopes.map((s) => h.scope(s)).join("")}</p>
         ${unused.length ? `<div class="ddk-unused"><p>${h.esc(h.t("dp_unused"))}</p><p class="ddk-may">${unused.map((s) => h.scope(s)).join("")}</p><div class="acl-acts">${h.btn(`keytrim:${k.id}`, "dp_trim")}</div></div>` : ""}<div class="acl-acts">${h.btn(`keyreqs:${k.id}`, "of_page_dev_requests")}${act}</div>${this.rolling === k.id ? this.roll() : ""}</section>`;
     }).join("");
-    return `${this.safe(a)}${cards || `<p class="note">${h.esc(h.t("dp_no_keys"))}</p>`}${this.make(a)}${this.lists(a)}${this.blocked(a)}`;
+    return `${this.safe(a)}${cards || `<p class="note">${h.esc(h.t("dp_no_keys"))}</p>`}${this.make(a)}${this.pass(a)}${this.lists(a)}${this.blocked(a)}`;
+  }
+  /** A pass from one key: chosen permissions of that key, for a short time. */
+  private pass(a: DevApp): string {
+    const h = this.h, l = a.keys.filter((k) => h.X.works(k) && !a.agents.some((g) => g.id === k.id)); if (!l.length) return "";
+    h.f["passfor"] ||= String(DEVELOPERS.watch.pass.usual); const pick = h.pick("dkPassKey", "passkey", "dp_key", l.map((k) => [k.id, `${k.name || h.t(`dp_env_${k.env}`)} …${k.hint}`] as const)), k = l.find((x) => x.id === h.f["passkey"]) ?? l[0]!;
+    return h.box("dp_pass", `<p>${h.esc(h.t("dp_pass_rule"))}</p><div class="acl-form">${pick}${h.pick("dkPassFor", "passfor", "sn_f_minutes", DEVELOPERS.watch.pass.minutes.map((n) => [String(n), h.num(n)] as const), true)}</div><fieldset class="dp-ticks"><legend>${h.esc(h.t("dp_permissions"))}</legend>${k.scopes.map((s) => `<label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:pass|${h.esc(s)}"${h.ticks.has(`pass|${s}`) ? " checked" : ""}>${h.scope(s)}</label>`).join("")}</fieldset><div class="acl-acts">${h.btn("passgo", "dp_pass")}</div>`);
+  }
+  /** The request log at the developer's own server or cloud: one address, what became of the last batch, and off again. */
+  private away(a: DevApp): string {
+    const h = this.h, o = a.out;
+    const now = o ? `<dl class="ddk-facts"><div><dt>${h.esc(h.t("crl_f_address"))}</dt><dd>${this.code(o.url)}</dd></div><div><dt>${h.esc(h.t("of_col_state"))}</dt><dd>${h.esc(`${h.t(`dp_env_${o.env}`)} · ${h.t(o.on === "on" ? "ag_state_on" : "ag_state_stopped")}`)}</dd></div><div><dt>${h.esc(h.t("gr_col_sent"))}</dt><dd>${h.esc(h.num(o.sent))}</dd></div>${o.said ? `<div><dt>${h.esc(h.t("dp_answer"))}</dt><dd>${this.code(o.said)}</dd></div>` : ""}</dl>${o.now ? `<p>${h.esc(h.t("dp_tries", { n: o.tries }))}</p>` : ""}<div class="acl-acts">${o.on === "stopped" ? h.btn("logon", "dp_turn_on", "primary") : ""}${h.btn("lognow", "of_send_now")}${h.btn("logoff", "gl_delete_record")}</div>`
+      : `<div class="acl-form">${h.field("dkLogAt", "logat", "dp_url", ["https:", "", "example.com", "log"].join("/"), ' dir="ltr" inputmode="url"')}${h.pick("dkLogEnv", "logenv", "of_page_dev_requests", [["test", h.t("of_page_dev_places")], ["live", h.t("dp_env_live")]])}</div><p class="note">${h.esc(h.t("dp_url_cloud"))}</p><div class="acl-acts">${h.btn("logset", "ex_add_line")}</div>`;
+    return h.box("dp_log_out", `<p>${h.esc(h.t("dp_log_rule"))}</p>${now}`);
+  }
+  /** Every change to the app, its keys, team and addresses, the newest first. */
+  changes(a: DevApp): string {
+    const h = this.h, NAME: Record<string, string> = { app: "dp_app", blocked: "dp_blocked_list", hooks: "of_page_dev_notices", keys: "of_page_dev_keys", log: "dp_log_out", nets: "dp_nets", scopes: "dp_permissions", team: "dp_team" }, HOW: Record<string, string> = { made: "gl_col_made", changed: "fw_log_edited", replaced: "fw_log_superseded", stopped: "ag_log_stopped", deleted: "pt_ps_removed", on: "ag_state_on", off: "dp_off" };
+    const any = ["", h.t("cc_any")] as const, people = [...new Set(a.did.map((x) => x.by))].sort(), l = h.X.watcher.changes(a, h.f["didwhat"] ?? "", h.f["didwho"] ?? "").slice(0, 30);
+    return h.box("dp_did", `<p>${h.esc(h.t("dp_did_rule"))}</p><div class="acl-form ddk-seek">${h.pick("dkDidWhat", "didwhat", "of_col_what", [any, ...DEVELOPERS.watch.changes.what.map((x) => [x, h.t(NAME[x]!)] as const)])}${h.pick("dkDidWho", "didwho", "of_col_who", [any, ...people.map((x) => [x, `@${x}`] as const)])}</div><div class="acl-acts">${h.btn("didgo", "tc_find")}</div>${l.length ? this.list(["of_col_what", "cm_details", "gl_col_when"], l.map((d, i) => ({ id: `did${i}`, bad: false, plain: true, top: `<strong>${h.esc(`${h.t(NAME[d.what]!)}: ${h.t(HOW[d.how]!)}`)}</strong>`, under: d.about ? this.code(d.about) : "", end: `<span data-names="off">@${h.esc(d.by)}</span> · ${h.esc(h.when(d.at))}`, open: "" }))) : `<p class="note">${h.esc(h.t("dp_no_match"))}</p>`}`);
   }
   /** What is not safe yet about the live keys, each with the button that puts it right. */
   private safe(a: DevApp): string {
@@ -111,7 +130,7 @@ export class DkDesk {
     const seek = `<div class="acl-form ddk-seek">${h.pick("dkHoursOf", "rqhours", "gl_col_period", DK_TIMES.map(([v, w]) => [v, h.t(w)] as const), true)}${this.more.timeFields()}${h.pick("dkRes", "rqres", "dp_answer", [any, ["bad", h.t("dp_only_bad")]])}${pick("dkMethod", "rqmethod", "of_col_method", uniq(known.map((r) => r.method)).map((x) => [x, x] as const))}${pick("dkScope", "rqscope", "dp_permission", uniq(known.map((r) => r.scope)).map((x) => [x, x] as const))}${pick("dkCode", "rqcode", "acl_f_reason", uniq(known.map((r) => r.code)).map((x) => [x, x] as const))}${pick("dkKey", "rqkey", "dp_key", a.keys.map((k) => [k.id, `${k.name || h.t(`dp_env_${k.env}`)} …${k.hint}`] as const))}${pick("dkShop", "rqshop", "of_entity_business", uniq(known.map((r) => r.place ?? r.business)).map((x) => [x, h.place(a, x)] as const))}${h.field("dkAbout", "rqabout", "dk_number", h.t("of_grid_eg", { x: "sample-1" }), ' dir="ltr"')}</div><div class="acl-acts">${h.btn("rqgo", "tc_find", "primary")}${busy ? h.btn("rqclear", "dp_all") : ""}</div>`;
     return `${this.more.timeWrong()}${h.box("of_page_stat_overview", this.bars(a, hours))}${this.more.speed(a)}
       ${groups.length ? h.box("dp_failed_by", this.list(["dp_request", "acl_f_reason", "dr_f_time"], groups.map((g) => ({ id: `${g.code}${g.method}${g.scope}`, bad: true, top: `<strong>${this.code(g.code)}</strong> ${this.code(`${g.method} ${g.scope}`)}`, under: `${h.esc(h.why(g.code))}`, end: `${h.esc(h.t("bd_unit_count"))}: ${h.esc(h.num(g.times))} · ${h.esc(h.when(g.last))}`, open: h.btn(`rqgroup:${g.code}:${g.method}:${g.scope}`, "dp_open") })))) : ""}
-      ${h.box("of_page_dev_requests", `${seek}${l.length ? this.list(["dp_request", "dp_answer", "dr_f_time"], l.map((r) => ({ id: r.id, bad: !!r.code, top: `<strong>${h.esc(r.status)}</strong> ${this.code(`${r.method} ${r.scope}`)}`, under: h.esc(r.code ? h.why(r.code) : h.t(r.again ? "dp_same" : "dp_fine")), end: `<span data-names="off">${h.esc(h.place(a, r.place ?? r.business))}</span> · ${h.esc(h.when(r.at))}`, open: this.req === r.id ? "" : h.btn(`rqopen:${r.id}`, "dp_open"), more: this.req === r.id ? this.request(a, r) : "" }))) : `<p class="note">${h.esc(h.t(known.length ? "dp_no_match" : "dp_no_requests"))}</p>`}`)}${this.more.events(a)}`;
+      ${this.away(a)}${h.box("of_page_dev_requests", `${seek}${l.length ? this.list(["dp_request", "dp_answer", "dr_f_time"], l.map((r) => ({ id: r.id, bad: !!r.code, top: `<strong>${h.esc(r.status)}</strong> ${this.code(`${r.method} ${r.scope}`)}`, under: h.esc(r.code ? h.why(r.code) : h.t(r.again ? "dp_same" : "dp_fine")), end: `<span data-names="off">${h.esc(h.place(a, r.place ?? r.business))}</span> · ${h.esc(h.when(r.at))}`, open: this.req === r.id ? "" : h.btn(`rqopen:${r.id}`, "dp_open"), more: this.req === r.id ? this.request(a, r) : "" }))) : `<p class="note">${h.esc(h.t(known.length ? "dp_no_match" : "dp_no_requests"))}</p>`}`)}${this.more.events(a)}`;
   }
   private said(r: DevReq): string { const h = this.h; return `<strong>${h.esc(r.status)}</strong> <span class="of-why">${h.esc(r.code ? h.why(r.code) : h.t(r.again ? "dp_same" : "dp_fine"))}</span>`; }
   /** The address of one request: it opens for the app's own team and nobody else. Pasted where a number goes, it finds the request too. */
@@ -195,6 +214,12 @@ export class DkDesk {
       case "unblock": say(new DevSafe(h.X).unblock(a.id, h.me, v), "gl_ok_deleted"); return true;
       case "keyedit": { const key = a.keys.find((x) => x.id === v); if (!key) return true; this.close(); this.edit = v; clear("ked"); for (const s of key.scopes) h.ticks.add(`ked|${s}`); h.f["ename"] = key.name; h.f["enote"] = key.note; h.f["enet"] = key.networks.join(", "); h.f["elist"] = key.net ?? ""; return true; }
       case "keyroll": this.close(); this.rolling = v; return true;
+      case "passgo": this.givePass(a, false, say, prove); return true;
+      case "logset": { const r = X.watcher.setOut(a.id, me, h.f["logenv"] === "live" ? "live" : "test", h.f["logat"] ?? ""); if (say(r, "dp_saved") && r.ok) { h.show("secret", r.secret); h.f["logat"] = ""; } return true; }
+      case "logoff": say(X.watcher.stopOut(a.id, me), "gl_ok_deleted"); return true;
+      case "logon": say(X.watcher.again(a.id, me), "dp_saved"); return true;
+      case "lognow": X.watcher.send(X.server); return true;
+      case "didgo": return true;
       case "keyback": this.edit = this.rolling = ""; return true;
       case "keysave": this.save(a, false, say, prove); return true;
       case "keytrim": { const key = a.keys.find((x) => x.id === v), drop = X.neverUsed(a.id, v); if (key) say(X.editKey(a.id, me, v, false, { scopes: key.scopes.filter((s) => !drop.includes(s)) }), "dp_saved"); return true; }
@@ -226,6 +251,10 @@ export class DkDesk {
       case "hookgone": if (say(X.removeHook(a.id, me, v), "gl_ok_deleted")) this.gone = ""; return true;
       default: return this.more.act(a, k, v, say, prove);
     }
+  }
+  givePass(a: DevApp, proved: boolean, say: (r: { ok: boolean; why?: string }, word: string) => boolean, prove: (what: string) => void): void {
+    const h = this.h, kid = h.f["passkey"] ?? "", k = a.keys.find((x) => x.id === kid), r = h.X.watcher.give(a.id, h.me, kid, (k?.scopes ?? []).filter((s) => h.ticks.has(`pass|${s}`)), Number(h.f["passfor"] || 15), proved); if (!r.ok && r.why === "prove") return prove("pass");
+    if (say(r, "dp_pass_ready") && r.ok) { h.show("pass", r.pass); for (const x of [...h.ticks]) if (x.startsWith("pass|")) h.ticks.delete(x); }
   }
   saveNet(a: DevApp, proved: boolean, say: (r: { ok: boolean; why?: string }, word: string) => boolean, prove: (what: string) => void): void {
     const h = this.h, r = h.X.setNet(a.id, h.me, this.net || null, h.f["nname"] ?? "", (h.f["nnets"] ?? "").split(/[\s,;]+/).filter(Boolean), proved); if (!r.ok && r.why === "prove") return prove("netsave");

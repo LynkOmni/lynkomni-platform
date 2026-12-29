@@ -12,4 +12,17 @@ When you replace a key, the old one works for 24 more hours.
 
 Optional. The key then works only from these addresses.
 
+A pass does part of what its key does and ends by itself. Give it to a program instead of the key.
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pass" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"scopes":["pos:sales.read"],"minutes":15}'
+
+{"pass":"lk_pass_...","scopes":["pos:sales.read"],"ends":"2026-12-29T14:15:00Z"}
+```
+
+Every change to this app, its keys, team and addresses. Kept for one year.
+
 Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.com/developers/docs/errors.md

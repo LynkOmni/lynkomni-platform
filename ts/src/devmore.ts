@@ -87,14 +87,15 @@ export class DevMore {
     const a = this.X.app(id); if (!this.may(a, who, "team")) return dmNo("rights"); const p = a.past.find((x) => x.n === n)?.what; if (!p) return dmNo("gone");
     this.remember(id, who); const more = p.scopes.filter((s) => !a.scopes.includes(s)), less = a.scopes.filter((s) => !p.scopes.includes(s));
     if (more.length) { const r = this.X.askMore(id, who, more); if (!r.ok) return r; } if (less.length) { const r = this.X.askLess(id, who, less); if (!r.ok) return r; }
-    a.name = p.name; for (const o of p.hooks) { const h = a.hooks.find((x) => x.id === o.id); if (!h) continue; const can = this.X.eventsFor(a), ev = o.events.filter((e) => can.includes(e)); if (ev.length) h.events = ev; h.note = o.note; if (h.on !== "stopped") h.on = o.on === "off" ? "off" : "on"; }
+    const did = (what: "app" | "hooks", how: "changed" | "on" | "off", about: string): void => this.X.watcher.did(a, who, what, how, about); if (a.name !== p.name) did("app", "changed", p.name);
+    a.name = p.name; for (const o of p.hooks) { const h = a.hooks.find((x) => x.id === o.id); if (!h) continue; const can = this.X.eventsFor(a), ev = o.events.filter((e) => can.includes(e)); if (ev.length && ev.join() !== h.events.join()) did("hooks", "changed", h.url); if (ev.length) h.events = ev; h.note = o.note; if (h.on !== "stopped" && (h.on === "off") !== (o.on === "off")) did("hooks", o.on === "off" ? "off" : "on", h.url); if (h.on !== "stopped") h.on = o.on === "off" ? "off" : "on"; }
     this.remember(id, who); return { ok: true };
   }
 
   // ---- handed to someone else
   offer(id: string, who: string, to: string, proved = false): DevDone {
     const a = this.X.app(id); if (!this.may(a, who, "team")) return dmNo("rights"); if (!/^(?!\.)(?!.*\.\.)[a-z0-9._]{3,30}(?<!\.)$/.test(to)) return dmNo("person"); if (to === who) return dmNo("own_role"); if (!proved) return dmNo("prove");
-    a.passing = { to, by: who, until: this.X.now() + DV_MORE.hand_over.days * 86400 }; return { ok: true };
+    a.passing = { to, by: who, until: this.X.now() + DV_MORE.hand_over.days * 86400 }; this.X.watcher.did(a, who, "app", "changed", `@${to}`); return { ok: true };
   }
   passing(a: DevApp): DevPassing | null { return a.passing && a.passing.until > this.X.now() ? a.passing : null; }
   offered(who: string): DevApp[] { return this.X.apps.filter((a) => this.passing(a)?.to === who); }
@@ -104,6 +105,6 @@ export class DevMore {
   accept(id: string, who: string, proved = false): DevDone {
     const a = this.X.app(id), p = a && this.passing(a); if (!a || !p) return dmNo("gone"); if (p.to !== who) return dmNo("rights"); if (!proved) return dmNo("prove"); const last = this.X.now() + DV_MORE.hand_over.keys_end_days * 86400;
     a.team = a.team.filter((m) => m.person !== who && m.role !== "owner"); a.team.unshift({ person: who, role: "owner" }); if (p.by !== who) { a.team = a.team.filter((m) => m.person !== p.by); a.team.push({ person: p.by, role: "developer" }); }
-    for (const k of a.keys) if (k.env === "live" && k.ends > last) k.ends = last; a.passing = null; return { ok: true };
+    for (const k of a.keys) if (k.env === "live" && k.ends > last) k.ends = last; a.passing = null; this.X.watcher.did(a, who, "team", "changed", `@${who} owner`); return { ok: true };
   }
 }

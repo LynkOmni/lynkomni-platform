@@ -10,6 +10,7 @@ REG = _read("developers.v1.json")
 APIS = {a["id"]: a for a in _read("apis.v1.json")["apis"]}
 EVENTS = {e["type"]: e for e in REG["events"]}
 KEY_FORM = re.compile(r"^lk_(test|live)_[A-Za-z0-9_-]{32,}$")
+PASS_FORM = re.compile(r"^lk_pass_[A-Za-z0-9_-]{32,}$")
 
 
 class ApiError(Exception):
@@ -135,7 +136,7 @@ def clean(value):
     never = REG["logs"]["never"]
     if isinstance(value, dict): return {k: "hidden" if k.lower().replace("-", "_") in never else clean(v) for k, v in value.items()}
     if isinstance(value, list): return [clean(v) for v in value]
-    if isinstance(value, str) and re.search(r"lk_(test|live)_|lkwh_", value): return "hidden"
+    if isinstance(value, str) and re.search(r"lk_(test|live|pass)_|lkwh_", value): return "hidden"
     return value
 
 
