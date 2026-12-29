@@ -1,6 +1,6 @@
 import { rxmIsLook } from "../src/rianmeans.js"; import type { RxmPrompt } from "../src/rianmeans.js"; import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RianView, RnCut } from "../src/rianview.js"; import type { RnHost, RnModel } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
-const W = Object.assign({}, ...["plans", "shell", "rian"].map((f) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${f}/strings.en.json`, import.meta.url)), "utf8")) as Record<string, string>)) as Record<string, string>;
+const W = Object.assign({}, ...["plans", "shell", "office", "rian"].map((f) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${f}/strings.en.json`, import.meta.url)), "utf8")) as Record<string, string>)) as Record<string, string>;
 const make = (reply: string, over: Partial<RnHost> = {}): { v: RianView; asked: string[] } => {
   const asked: string[] = [], say = (who: string) => async function* (p: RxmPrompt) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } asked.push(who); for (const w of reply.split(/(?<=\s)/)) yield w; };
   const h: RnHost = { t: (k, v) => { assert.ok(k in W || /^(ch|ra)_/.test(k), k); return (W[k] ?? k).replace(/\{(\w+)\}/g, (_, x: string) => String(v![x])); }, icon: () => "", picture: () => "", number: (x) => x, day: () => "2026-12-25", dayText: (d) => d, change: () => void v.html(),
@@ -110,4 +110,11 @@ test("a question at a set time is asked beside what the person does, once, and w
   const { v, asked } = make("Fine."); await v.send("tell me a story"); v.act("rn:save:0"); v.act("rn:at:0"); v.input("rn:attime", "00:00"); v.act("rn:atsave"); assert.match(v.html(), /tell me a story[^]*Every day/); const open = v.chat.id; v.act("rn:go:chat");
   await v.tick("2026-12-25", 1439); assert.equal(asked.length, 1); await v.tick("2026-12-26", 1); assert.equal(asked.length, 2); assert.equal(v.chat.id, open); assert.match(v.html(), /At a set time: tell me a story[^]*/); assert.match(v.html(), /rn-new/); v.act("rn:news:0"); assert.notEqual(v.chat.id, open); assert.equal(v.chat.turns.length, 2); assert.doesNotMatch(v.html(), /rn-new/);
   await v.tick("2026-12-26", 900); assert.equal(asked.length, 2);
+});
+test("tone, learning, looking back only when switched on, and an answer as a document", async () => {
+  const seen: { system: string; messages: { content: string }[] }[] = [], docs: unknown[] = [], model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } seen.push(p); yield "# Rent\nThe rent of the Huye shop is 500 RWF.\n\n| Shop | Rent |\n|---|---|\n| Huye | 500 |\n"; };
+  const { v } = make("", { models: { flex: model, volt: model }, output: (d, k) => void docs.push([d, k]) }); await v.send("what about the rent of the Huye shop"); v.act("rn:ask:acts"); assert.match(v.html(), /rn:ask:file/); v.act("rn:ask:file"); v.act("rn:out:docx");
+  assert.deepEqual(docs, [[{ title: "what about the rent of the Huye shop", about: ["2026-12-25"], sections: [{ heading: "Rent", lines: ["The rent of the Huye shop is 500 RWF."] }, { heading: "", table: { head: ["Shop", "Rent"], rows: [["Huye", "500"]] } }], lang: "en", dir: "ltr", file: "what about the rent of the Huye shop" }, "docx"]]);
+  v.act("rn:new"); await v.send("the rent in Huye once more"); assert.doesNotMatch(seen[1]!.messages.at(-1)!.content, /what about the rent/); v.act("rn:tone:warm"); v.act("rn:lookback"); v.act("rn:new"); v.act("rn:study"); assert.match(v.html(), /step by step/);
+  await v.send("tell me the rent in Huye"); assert.match(seen[2]!.system, /warmly.*wants to learn/); assert.match(seen[2]!.messages.at(-1)!.content, /\(what about the rent of the Huye shop\)/);
 });

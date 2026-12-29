@@ -107,3 +107,8 @@ test("helpers, votes, questions at a set time and changing a text agree with the
   const plans = {}; for (const [act, a, got, after] of V.plans) { assert.deepEqual(act === "save" ? R.rhPlanSave(plans, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]) : R.rhPlansDue(plans, a[0], a[1], a[2]), got, `${act} ${a}`); assert.deepEqual(plans, after); }
   const c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, "Make it friendlier", "2026-12-29", true); R.rhEdits(c, " Dear Jean, you owe 95,000 RWF. "); assert.deepEqual(R.rhPrompt(c, "English"), V.edit[0]); R.rhWrite(c, "Dear Jean, kindly pay the 95,000 RWF. And 7,777 RWF more. ", "records", []); R.rhFinish(c, "records", "volt", "device", []); assert.deepEqual(JSON.parse(JSON.stringify(c.turns)), V.edit[1]);
 });
+test("the tone, learning, looking back at earlier chats and a marked part agree with the reference", () => {
+  for (const [a, got, words] of V.tones) { const w = R.rhWay(a[0], a[1], a[2], a[3]); assert.deepEqual(w, got); assert.equal(R.rhOwnWords(w.ok ? w.way : null, null, null, a[3]), words); }
+  for (const [q, usual, got] of V.backs) assert.deepEqual(R.rhLookBack(V.old, "ama", "Now", q, new Set(usual)), got);
+  const c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, "Shorter", "2026-12-29", true); R.rhEdits(c, "Dear Jean, please pay soon.", "please pay soon"); assert.deepEqual(R.rhPrompt(c, "English"), V.marked);
+});

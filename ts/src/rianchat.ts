@@ -16,9 +16,9 @@ import { rzSame, rzUnspaced, rzWords } from "./rianfind.js";
 import type { RzFormKind } from "./rianzap.js";
 
 export type RhState = "writing" | "done" | "stopped" | "held" | "help";
-export interface RhPerson { who: "person"; text: string; /** The part of what was said before that this question is about. */ part?: string; /** The whole text this question asks to change. */ whole?: string }
+export interface RhPerson { who: "person"; text: string; /** The part of what was said before that this question is about. */ part?: string; /** The whole text this question asks to change. */ whole?: string; /** Only this part of it changes. */ marked?: string }
 /** How a person likes answers, in their own words. */
-export interface RhWay { length: "usual" | "short" | "full"; about: string }
+export interface RhWay { length: "usual" | "short" | "full"; about: string; tone?: "warm" | "work"; /** Earlier chats of this person may be looked at. */ back?: true }
 export interface RhProject { id: string; by: string; name: string; how: string; files: { name: string; passages: string[] }[] }
 export interface RhHelper extends RhProject { starts?: string[]; shared?: boolean }
 export interface RhVote { chat: string; up: boolean; why: string | null }
@@ -26,7 +26,7 @@ export interface RhPlan { id: string; by: string; ask: string; every: "day" | "w
 export type RhProjects = Record<string, RhProject>;
 export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][]; /** What these files and records cannot answer ("no_costs"): then no sum counts as the answer. */ doubt?: "no_costs"; /** It went round in circles and was stopped. */ repeats?: true; /** What stood already when an answer that stopped early goes on. */ lead?: { text: string; check: string | null; sums: [string, string][] }; /** The days LynkOmni counted for the question, from the day it was asked. */ days?: { from: string; to: [string, number][]; /** The first day is only the nearest one there, not one the question speaks of. */ far?: true } }
 export type RhTurn = RhPerson | RhAnswer;
-export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[]; home?: string; pinned?: true; archived?: true; project?: string; helper?: string }
+export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[]; home?: string; pinned?: true; archived?: true; project?: string; helper?: string; /** The person wants to learn: small steps and questions back. */ study?: true }
 export interface RhSource { name: string; text: string }
 export type RhSaid = { ok: true; help: boolean } | { ok: false; why: string };
 export type RhStores = Record<string, Record<string, unknown>> & { chats: Record<string, RhChat> };
@@ -258,8 +258,8 @@ export function rhGoOn(chat: RhChat): boolean { const t = rhLast(chat); if (!t |
 export function rhPart(chat: RhChat, part: string): boolean {
   const p = Array.from(part.replace(/\s+/g, " ").trim()).slice(0, RIAN_CHAT.part.chars).join(""), q = chat.turns[chat.turns.length - 2]; if (!p || !rhWriting(chat) || q?.who !== "person") return false; q.part = p; return true;
 }
-/** The question just asked is about changing this whole text. */
-export function rhEdits(chat: RhChat, text: string): boolean { const x = text.trim(), q = chat.turns[chat.turns.length - 2]; if (!x || rhLen(x) > RIAN_CHAT.text_max || !rhWriting(chat) || q?.who !== "person") return false; q.whole = x; return true; }
+/** The question just asked is about changing this whole text, or only the marked part of it. */
+export function rhEdits(chat: RhChat, text: string, part = ""): boolean { const x = text.trim(), m = part.trim(), q = chat.turns[chat.turns.length - 2]; if (!x || rhLen(x) > RIAN_CHAT.text_max || !rhWriting(chat) || q?.who !== "person") return false; q.whole = x; if (m && m !== x && x.includes(m)) q.marked = m; return true; }
 /** The person changes an earlier question: everything after it goes, because it answered something else. */
 export function rhChange(chat: RhChat, n: number, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
   if (rhWriting(chat) || chat.turns[n]?.who !== "person") return { ok: false, why: "not_there" };
@@ -330,7 +330,7 @@ export function rhPercentBeside(chat: RhChat, i: number, records: readonly RhSou
 /** What goes to the model; files and records come as numbered passages nearest to the question. */
 export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
   const fill: Record<string, string> = { lang: langName, today: `${rhWeekday(chat.day)} ${chat.day}`, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
-  const messages = rhContext(chat, room).map((t) => { const q = chat.turns[t.n]!, part = q.who === "person" ? q.part : undefined, whole = q.who === "person" ? q.whole : undefined; return { role: t.who === "person" ? "user" as const : "assistant" as const, content: (part ? RIAN_CHAT.part.note.replace("{part}", () => part) : whole ? RIAN_CHAT.edit.note.replace("{text}", () => whole) : "") + t.text }; }), want = new Set(rzWords([...chat.turns].reverse().find((t) => t.who === "person")?.text ?? ""));
+  const messages = rhContext(chat, room).map((t) => { const q = chat.turns[t.n]!, part = q.who === "person" ? q.part : undefined, whole = q.who === "person" ? q.whole : undefined, marked = q.who === "person" ? q.marked : undefined; return { role: t.who === "person" ? "user" as const : "assistant" as const, content: (part ? RIAN_CHAT.part.note.replace("{part}", () => part) : whole && marked ? RIAN_CHAT.edit.part.replace("{text}", () => whole).replace("{part}", () => marked) : whole ? RIAN_CHAT.edit.note.replace("{text}", () => whole) : "") + t.text }; }), want = new Set(rzWords([...chat.turns].reverse().find((t) => t.who === "person")?.text ?? ""));
   const ps = [...chat.files.flatMap((f) => f.passages.map((p) => ({ name: f.name, text: p }))), ...records].map((p, i) => ({ ...p, i, near: rhShared(want, p.text) }));
   const near = ps.sort((a, b) => b.near - a.near || a.i - b.i).slice(0, RIAN.crux.chunk_passages).sort((a, b) => a.i - b.i), last = [...messages].reverse().find((m) => m.role === "user");
   if (near.length && last) {
@@ -396,12 +396,18 @@ export function rhNext(chat: RhChat, i: number, questions: readonly string[], us
 export type RhWhyNot = "too_long" | "secret" | "harmful" | "help" | "empty" | "too_many" | "not_there";
 const rhBad = (text: string): RhWhyNot | null => { if (/(?:\p{Nd}[ -]?){12,}/u.test(text)) return "secret"; const a = rsAct(text); return a === "help" ? "help" : a ? "harmful" : null; };
 /** How this person likes answers. A long number, such as a card's, is never kept. */
-export function rhWay(length: RhWay["length"], text: string): { ok: true; way: RhWay } | { ok: false; why: RhWhyNot } {
-  const about = text.trim(); if (!Object.hasOwn(RIAN_CHAT.way.lengths, length) || rhLen(about) > RIAN_CHAT.way.about_chars) return { ok: false, why: "too_long" }; const bad = rhBad(about); return bad ? { ok: false, why: bad } : { ok: true, way: { length, about } };
+export function rhWay(length: RhWay["length"], text: string, tone: string = "usual", back = false): { ok: true; way: RhWay } | { ok: false; why: RhWhyNot } {
+  const about = text.trim(); if (!Object.hasOwn(RIAN_CHAT.way.lengths, length) || !Object.hasOwn(RIAN_CHAT.way.tones, tone) || rhLen(about) > RIAN_CHAT.way.about_chars) return { ok: false, why: "too_long" }; const bad = rhBad(about); return bad ? { ok: false, why: bad } : { ok: true, way: { length, about, ...(tone === "usual" ? {} : { tone: tone as "warm" | "work" }), ...(back ? { back: true as const } : {}) } };
 }
 /** What the person's own words add to the prompt, after LynkOmni's rules. */
-export function rhOwnWords(way?: RhWay | null, project?: RhProject | null, helper?: RhProject | null): string {
-  return (way ? RIAN_CHAT.way.lengths[way.length] : "") + (way?.about ? RIAN_CHAT.way.about.replace("{about}", () => way.about) : "") + (project?.how ? RIAN_CHAT.projects.how.replace("{how}", () => project.how) : "") + (helper?.how ? RIAN_CHAT.helpers.how.replace("{how}", () => helper.how) : "");
+export function rhOwnWords(way?: RhWay | null, project?: RhProject | null, helper?: RhProject | null, study = false): string {
+  return (way ? RIAN_CHAT.way.lengths[way.length] + RIAN_CHAT.way.tones[way.tone ?? "usual"] : "") + (way?.about ? RIAN_CHAT.way.about.replace("{about}", () => way.about) : "") + (project?.how ? RIAN_CHAT.projects.how.replace("{how}", () => project.how) : "") + (helper?.how ? RIAN_CHAT.helpers.how.replace("{how}", () => helper.how) : "") + (study ? RIAN_CHAT.study.note : "");
+}
+/** What this person's other kept chats hold on a question, nearest first; the name is the chat's title. What was not checked then is no source now. */
+export function rhLookBack(chats: Readonly<Record<string, RhChat>>, who: string, id: string, question: string, usual: ReadonlySet<string> = new Set()): RhSource[] {
+  const B = RIAN_CHAT.look_back, want = [...new Set(rzWords(question))].filter((w) => rhLen(w) > 1 && !usual.has(w)), more = (a: string, b: string): number => (a < b ? 1 : a > b ? -1 : 0);
+  return Object.values(chats).sort((a, b) => more(a.day, b.day) || more(a.id, b.id)).filter((c) => c.by === who && c.kept && c.id !== id).flatMap((c) => c.turns.filter((t) => t.text && !(t.who === "assistant" && (["held", "help", "writing"].includes(t.state) || t.check === "not_checked"))).map((t) => ({ name: c.title, text: t.text })))
+    .map((s, n) => { const ws = rzWords(s.text); return { s, n, near: want.filter((w) => ws.some((x) => rzSame(w, x))).length }; }).filter((x) => x.near >= B.least).sort((a, b) => b.near - a.near || a.n - b.n).slice(0, B.max).map(({ s }) => ({ name: s.name, text: Array.from(s.text).slice(0, B.chars).join("") }));
 }
 /** A new project, or new words for one of this person's own. */
 export function rhProjectSave(projects: RhProjects, who: string, id: string, name: string, how: string): { ok: true } | { ok: false; why: RhWhyNot } {

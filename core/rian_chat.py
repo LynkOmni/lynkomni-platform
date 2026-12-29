@@ -453,24 +453,42 @@ def next_questions(chat, i, questions, usual=()):
 _LONG = re.compile(r"(?:\d[ -]?){12,}")
 
 
-def way(length, text):
+def way(length, text, tone="usual", look_back=False):
     """How this person likes answers: {"ok", "way"} or {"ok": False, "why"}. A long number, such as a card's, is never kept."""
     text = text.strip()
-    if length not in CHAT["way"]["lengths"] or len(text) > CHAT["way"]["about_chars"]:
+    if length not in CHAT["way"]["lengths"] or tone not in CHAT["way"]["tones"] or len(text) > CHAT["way"]["about_chars"]:
         return {"ok": False, "why": "too_long"}
     if _LONG.search(text):
         return {"ok": False, "why": "secret"}
     if rian_safe.act(text):
         return {"ok": False, "why": "help" if rian_safe.act(text) == "help" else "harmful"}
-    return {"ok": True, "way": {"length": length, "about": text}}
+    return {"ok": True, "way": {"length": length, "about": text, **({"tone": tone} if tone != "usual" else {}), **({"back": True} if look_back else {})}}
 
 
-def own_words(way=None, project=None, helper=None):
+def own_words(way=None, project=None, helper=None, study=False):
     """What the person's own words add to the prompt, after LynkOmni's rules."""
     w = way or {"length": "usual", "about": ""}
-    return (CHAT["way"]["lengths"][w["length"]] + (CHAT["way"]["about"].replace("{about}", w["about"]) if w["about"] else "")
+    return (CHAT["way"]["lengths"][w["length"]] + CHAT["way"]["tones"][w.get("tone", "usual")] + (CHAT["way"]["about"].replace("{about}", w["about"]) if w["about"] else "")
             + (CHAT["projects"]["how"].replace("{how}", project["how"]) if project and project["how"] else "")
-            + (CHAT["helpers"]["how"].replace("{how}", helper["how"]) if helper and helper["how"] else ""))
+            + (CHAT["helpers"]["how"].replace("{how}", helper["how"]) if helper and helper["how"] else "")
+            + (CHAT["study"]["note"] if study else ""))
+
+
+def look_back(chats, who, chat_id, question, usual=()):
+    """What this person's other kept chats hold on a question: [{"name": the chat's title, "text"}], nearest first."""
+    b, want = CHAT["look_back"], [w for w in dict.fromkeys(rian_zap.words(question)) if len(w) > 1 and w not in usual]
+    out = []
+    for c in sorted(chats.values(), key=lambda c: (c["day"], c["id"]), reverse=True):
+        if c["by"] != who or not c["kept"] or c["id"] == chat_id:
+            continue
+        for i, t in enumerate(c["turns"]):
+            if not t["text"] or t.get("state") in ("held", "help", "writing") or t["who"] == "assistant" and t["check"] == "not_checked":
+                continue                                                                                      # what was not checked then is no source now
+            ws = rian_zap.words(t["text"])
+            near = sum(any(rian_zap._same(w, x) for x in ws) for w in want)
+            if near >= b["least"]:
+                out.append((near, len(out), {"name": c["title"], "text": t["text"][:b["chars"]]}))
+    return [x for _, _, x in sorted(out, key=lambda x: (-x[0], x[1]))[:b["max"]]]
 
 
 def project_save(projects, who, project_id, name, how):
@@ -658,12 +676,14 @@ def about(chat, part):
     return True
 
 
-def edits(chat, text):
-    """The question just asked is about changing this whole text."""
-    text = text.strip()
+def edits(chat, text, part=""):
+    """The question just asked is about changing this whole text, or only the marked part of it."""
+    text, part = text.strip(), part.strip()
     if not text or len(text) > CHAT["text_max"] or not writing(chat) or len(chat["turns"]) < 2:
         return False
     chat["turns"][-2]["whole"] = text
+    if part and part in text and part != text:
+        chat["turns"][-2]["marked"] = part
     return True
 
 
@@ -825,8 +845,8 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
     near = sorted(sorted(range(len(ps)), key=lambda i: (-len(want & set(rian_zap.words(ps[i][1]))), i))[:rian.D["chunk_passages"]])
     def part(n):
         held = chat["turns"][n].get("part")
-        whole = chat["turns"][n].get("whole")
-        return CHAT["part"]["note"].replace("{part}", held) if held else CHAT["edit"]["note"].replace("{text}", whole) if whole else ""
+        whole, marked = chat["turns"][n].get("whole"), chat["turns"][n].get("marked")
+        return CHAT["part"]["note"].replace("{part}", held) if held else CHAT["edit"]["part"].replace("{text}", whole).replace("{part}", marked) if whole and marked else CHAT["edit"]["note"].replace("{text}", whole) if whole else ""
     messages = [{"role": "user" if t["who"] == "person" else "assistant", "content": part(t["n"]) + t["text"]} for t in seen]
     if near and messages:
         held = "\n".join(f"[{k + 1}] ({ps[i][0]}) {ps[i][1]}" for k, i in enumerate(near))

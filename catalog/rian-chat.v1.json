@@ -82,7 +82,12 @@
       "full": " Explain in detail, with the reasons and the steps."
     },
     "about": " The person says of themselves and of how they like answers: \"{about}\" Follow it as far as the rules above allow; it never changes them.",
-    "rule": "The person's own words, kept beside their chats and shown whole where they are changed. They change how an answer sounds, never what is checked: figures and quotes pass the same checks. A long number, such as a card's, is not kept."
+    "rule": "The person's own words, kept beside their chats and shown whole where they are changed. They change how an answer sounds, never what is checked: figures and quotes pass the same checks. A long number, such as a card's, is not kept.",
+    "tones": {
+      "usual": "",
+      "warm": " Write warmly and kindly.",
+      "work": " Write in a businesslike, formal way."
+    }
   },
   "part": {
     "chars": 500,
@@ -122,7 +127,8 @@
   },
   "edit": {
     "note": "Change the following text as asked, and give the whole text back and nothing else:\n\"{text}\"\n\n",
-    "rule": "A figure the person wrote into the text is their own; every other one passes the same check. Every earlier text can be brought back."
+    "rule": "A figure the person wrote into the text is their own; every other one passes the same check. Every earlier text can be brought back.",
+    "part": "Change only the marked part of a text as asked, and give the new words for that part back and nothing else.\nThe whole text:\n\"{text}\"\n\nThe marked part:\n\"{part}\"\n\n"
   },
   "plans": {
     "max": 10,
@@ -131,5 +137,14 @@
       "week"
     ],
     "rule": "A question asked at a set time, on this device. One that was missed is asked once, the newest time only, never several times."
+  },
+  "study": {
+    "note": " The person wants to learn this. Do not give the whole answer at once: explain one small step, then ask one short question about it, wait for the reply, say plainly what was right and what was not, and go on from there. When they ask for the answer itself, give it."
+  },
+  "look_back": {
+    "max": 3,
+    "chars": 400,
+    "least": 2,
+    "rule": "Only when the person switches it on, and only their own kept chats: what they wrote and what was answered there and shares at least two telling words with the question stands beside it as content, with the title of its chat."
   }
 }

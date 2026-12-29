@@ -1,5 +1,6 @@
 // An answer drawn as the person expects it: headings, lists, tables, quotes, bold words and code with its own copy button (owner, 29 December 2026: every option on screen).
 // The words are escaped first; a web address stays plain text (a page of LynkOmni opens outside links only through ts/src/outlink.ts), and no picture is ever loaded.
+import type { DocSection, OutDoc } from "./outputs.js";
 type RwEsc = (s: string) => string;
 export type RwPart = { kind: "h"; text: string } | { kind: "p"; text: string } | { kind: "quote"; text: string } | { kind: "ul"; items: string[]; start: number } | { kind: "ol"; items: string[]; start: number } | { kind: "table"; head: string[]; rows: string[][] } | { kind: "code"; text: string };
 const RW_ITEM = /^\s{0,6}[-*\u2022]\s+(.*)$/, RW_STEP = /^\s{0,6}([0-9]{1,3})[.)]\s+(.*)$/, RW_HEAD = /^#{1,6}\s+(.*?)\s*#*$/, RW_RULE = /^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?\s*$/;
@@ -48,4 +49,14 @@ export function rwChart(text: string, value: (cell: string) => number | null): R
     return { title: plain(p.head[is]!), bars: p.rows.map((r, n) => ({ label: plain(r[by]!), says: plain(r[is]!), size: Math.round(1000 * cols[is]![n]! / most) / 10 })) };
   }
   return null;
+}
+/** An answer as a document to print or keep (Word, PDF, Excel, CSV): its headings are the parts, its tables stay tables. */
+export function rwDoc(text: string, title: string, day: string, lang: string, dir: "ltr" | "rtl"): OutDoc {
+  const sections: DocSection[] = []; let heading = ""; const add = (x: Omit<DocSection, "heading">): void => { const last = sections[sections.length - 1]; if (last && last.heading === heading && !last.table && !x.table) sections[sections.length - 1] = { heading, lines: [...last.lines ?? [], ...x.lines ?? []] }; else sections.push({ heading: last?.heading === heading ? "" : heading, ...x }); };
+  for (const p of rwParts(text)) {
+    if (p.kind === "h") { heading = rwPlain(p.text); continue; }
+    if (p.kind === "table") add({ table: { head: p.head.map(rwPlain), rows: p.rows.map((r) => r.map(rwPlain)) } });
+    else add({ lines: p.kind === "ul" || p.kind === "ol" ? p.items.map((x, i) => `${p.kind === "ol" ? `${p.start + i}.` : "\u2022"} ${rwPlain(x)}`) : (p.kind === "code" ? p.text : rwPlain(p.text)).split("\n") });
+  }
+  return { title, about: [day], sections, lang, dir, file: title };
 }
