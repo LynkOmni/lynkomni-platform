@@ -17,6 +17,7 @@
  "hours": {"most_min": 600, "ask_from_min": 540, "rest_min": 480},
  "sos_tells": ["safety_desk", "own_contacts"],
  "left_behind": ["medicine", "papers", "phone", "bag", "other"],
+ "shuttle": {"lines_most": 20, "times_most": 48, "ahead_days": 2},
  "after": {"days": 30, "says": ["came_late", "longer_way", "rude"], "late_over_s": 300, "follow_links": 5, "follow_ends_s": 3600},
  "papers": ["licence", "vehicle", "cover"],
  "peak_charge_percent": 80,

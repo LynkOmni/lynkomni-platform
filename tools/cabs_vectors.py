@@ -30,17 +30,33 @@ def day(seed, zone):
         if i != 1: act("paper", x, "licence", "ok")
         act("looked", x, "d", True); act("face", x, True, zone)
     act("paper", ds[1], "cover", "no") if seed % 2 else None; [act("add_xcar", {"id": n, "driver": n, "at": "Air", "seats": k, "bags": b, "has": h}, "o") for n, k, b, h in (("X1", 4, 4, []), ("X2", 7, 8, ["ramp"]), ("X3", 4, 3, ["child_seat"]))]
+    act("add_xcar", {"id": "BUS", "driver": "Bea", "at": "Hotel", "seats": 3, "bags": 9, "own": True}, "o"); line = {"car": "BUS", "from": "Hotel", "to": "Air", "times": [600, 420, 1100]}
+    for bad in ({**line, "car": "X1"}, {**line, "to": "Hotel"}, {**line, "times": []}, {**line, "times": [600, 600]}, {**line, "times": [1440]}): act("set_rules", {**rules, "shuttle": [bad]}, "o")
+    act("set_rules", {**rules, "shuttle": [line, {**line, "from": "Air", "to": "Hotel", "times": [660]}]}, "o")
     rides, trips = [], []
     for n in range(300):
+        if n % 6 == 5:                                                              # two who share a car, and one of them who may change their mind
+            two = [r["id"] for j in range(2) if (r := act("ask", {"from": rnd.choice(["Hotel", "Market"]), "to": rnd.choice(["School", "Air", "Lake"]), "shared": True, "people": rnd.choice([1, 1, 2, 3])}, {"customer": f"s{n}{j}", "key": f"s{n}-{j}"}))["ok"]]; rides.extend(two); act("match")
+            for i in two:
+                x = e.s["rides"][i]; d = x["driver"]
+                if not d: continue
+                z = rnd.random(); act("change", i, {"to": "Hotel"}) if z < .1 else None
+                if z < .15: act("cancel", i, x["customer"])
+                elif z < .3: act("drop", i, d)
+                else: act("at_door", i, d); act("start", i, d); w["t"] += 200
+            for i in rnd.sample(two, len(two)): act("end", i, e.s["rides"][i]["driver"] or ds[0]); act("worked", e.s["rides"][i]["driver"] or ds[0]); w["t"] += 300
         w["t"] += rnd.choice([20, 60, 200, 500, 900]); k = rnd.random(); V = e.s["rides"]; some = lambda *st: rnd.choice([i for i in rides if V[i]["state"] in st][-6:] or rides[-1:] or ["r99"]); drv = lambda i: V[i]["driver"] or ds[0] if i in V else ds[0]
         if k < .22:
             a = {"from": at(), "to": rnd.choice(["Hotel", "Market", "School", "Lake", "Air", "Moon"]), "kind": rnd.choice(["taxi", "taxi", "taxi", "moto", "wheelchair", "minibus"]), "people": rnd.choice([1, 1, 2, 4, 5, 9]), "area": "Hotel"}
             if rnd.random() < .2: a["needs"] = [rnd.choice(["child_seat", "ramp"])]
             if rnd.random() < .2: a["stops"] = [at()]
-            if rnd.random() < .2: a["shared"] = True
+            if rnd.random() < .4: a["shared"] = True; a.pop("stops", None) if rnd.random() < .8 else None
             r = act("ask", a, {"customer": f"p{n % 7}", "key": f"k{n - (rnd.random() < .05)}", "surge_bp": rnd.choice([0, 0, 1000, 9000]), "source": rnd.choice(["lynkbooking", "own_link"]), **({"pay_by": w["t"] + 600} if rnd.random() < .15 else {})})
             if r["ok"] and r["id"] not in rides: rides.append(r["id"]); act("use_credit", r["id"])
         elif k < .34: act("match")
+        elif k < .36:
+            l = act("runs", zone)
+            for j in range(3): r = act("ride_along", {"key": f"b{n}-{j % 2}", "guest": f"g{rnd.randrange(5)}", "people": rnd.choice([1, 2, 3, 0]), **{q: (rnd.choice(l[:3]) if rnd.random() < .95 else {"car": "BUS", "from": "Air", "at": 5})[q] for q in ("car", "from", "at")}}, zone); trips.append(r["id"]) if r["ok"] else None
         elif k < .40: i = some("accepted"); act("drop", i, drv(i) if rnd.random() < .9 else "d99")
         elif k < .46: i = some("asked", "accepted"); act("cancel_fee", i) if i in V else None; act("cancel", i, V[i]["customer"] if i in V and rnd.random() < .9 else "x")
         elif k < .62: i = some("accepted"); act("at_door", i, drv(i)); act("start", i, drv(i))
@@ -61,7 +77,7 @@ def day(seed, zone):
             elif p < .7: act("x_flight", i, t["at"] + rnd.choice([-H, H, 4 * H]), rnd.choice([t["from"], t["from"], "Air2"])); act("x_agree", i, g, rnd.random() < .7)
             elif p < .95: [act("x_go", i, y, "c") for y in ("waiting", "on_way", "done")]
             else: act("snow", w["t"] + 2 * H, 300)
-    e.sweep(); return {"zone": zone, "ways": WAYS, "steps": steps, "end": {"rides": [[r["id"], r["state"], r["driver"], r["arrives"], r["price"]["total"], r["credit"], r["hold"], [x["what"] for x in r["steps"]]] for r in e.s["rides"].values()], "drivers": [[d["id"], d["at"], d["free_at"], d["idle_since"], d["stopped"]] for d in e.s["drivers"].values()], "trips": [[t["id"], t["state"], t["car"], t["at"], t["from"], t["price"], t["paid"], t["code"]] for t in e.s["trips"].values()], "credits": {k: v for k, v in e.s["credits"].items() if v}}}
+    e.sweep(); return {"zone": zone, "ways": WAYS, "steps": steps, "end": {"rides": [[r["id"], r["state"], r["driver"], r["arrives"], r["price"]["total"], r["credit"], r["hold"], r.get("there"), [x["what"] for x in r["steps"]]] for r in e.s["rides"].values()], "drivers": [[d["id"], d["at"], d["free_at"], d["idle_since"], d["stopped"]] for d in e.s["drivers"].values()], "trips": [[t["id"], t["state"], t["car"], t["at"], t["from"], t["price"], t["paid"], t["code"]] for t in e.s["trips"].values()], "credits": {k: v for k, v in e.s["credits"].items() if v}}}
 
 
 def build(): return {"people": PEOPLE, "days": [day(i, z) for i, z in enumerate(["Africa/Kigali", "Pacific/Auckland", "America/New_York", "Asia/Kathmandu"])]}

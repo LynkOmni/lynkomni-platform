@@ -1,13 +1,14 @@
 /** Airport transfers in LynkBooking (section 8; blueprint 64.12.12; catalog/rides.v1.json transfer): a driver who follows the flight, waiting that costs only what
  *  was shown, leaving in time for the desk, groups into vehicles, a code that proves the right driver, papers over a border, shuttles, rotas, three rules for a
  *  closed airport and money that goes to the right one. Ways come from LynkMap through `way`. Nothing extra is charged without a yes. Money is whole minor units. */
-import { bkDate, bkDay, bkMinute, bkShare } from "./booklive.js";
+import { bkAt, bkDate, bkDay, bkMinute, bkShare } from "./booklive.js";
 import { cbNo } from "./cablive.js";
-import type { CbRes, CbWay } from "./cablive.js";
+import type { CbRes, CbShuttle, CbWay } from "./cablive.js";
 import { CABS } from "./rides.generated.js";
 
 export interface XfCar { id: string; driver: string; seats: number; bags: number; at: string; free_at: number; has: string[]; papers: { driver: string[]; car: string[] }; /** Only for a hotel's own guests: many ride together, and nobody else is given this car. */ own?: boolean }
-export interface XfTrip { id: string; guest: string; people: number; bags: number; needs: string[]; from: string; to: string; flight: string | null; at: number; price: number; car: string | null; code: string; state: "planned" | "waiting" | "on_way" | "done" | "off"; free_min: number; step_price: number; asks: { to: string; at: number; more: number } | null; paid: boolean; /** Unpaid, it is kept until here. */ until: number; /** The number on the sign, when the name is another one here. */ no?: string }
+export interface XfTrip { id: string; guest: string; people: number; bags: number; needs: string[]; from: string; to: string; flight: string | null; at: number; price: number; car: string | null; code: string; state: "planned" | "waiting" | "on_way" | "done" | "off"; free_min: number; step_price: number; asks: { to: string; at: number; more: number } | null; paid: boolean; /** Unpaid, it is kept until here. */ until: number; /** The number on the sign, when the name is another one here. */ no?: string; /** A seat in the house's own shuttle. */ run?: boolean }
+export interface XfSeat { car: string; from: string; to: string; at: number; left: number }
 export interface XfGuest { who: string; hotel: string; ready: number; people?: number }
 export interface XfRun { car: string; guests: string[]; leaves: number; stops: string[] }
 const XF = CABS.transfer, xfUp = (n: number, step: number): number => Math.ceil(n / step);
@@ -24,6 +25,20 @@ export class LiveTransfers {
   book({ key, ...x }: Pick<XfTrip, "guest" | "from" | "to" | "at" | "price"> & Partial<XfTrip> & { key?: string }): CbRes & { missing?: string } { const had = key && this.keys.get(key); if (had) return { ok: true, id: had }; const t: XfTrip = { people: 1, bags: 1, needs: [], flight: null, car: null, code: "", state: "planned", free_min: XF.free_wait_min, step_price: 0, asks: null, paid: true, until: this.now() + XF.hold_min * 60, ...x, id: "?" }, why: (string | null)[] = [], c = [...this.cars.values()].find((k) => { if (x.car ? k.id !== x.car : k.own) return false; const w = this.fits(k, t); if (w) { why.push(w); return false; } return k.own || !this.busy(k.id, t); }); if (!c) return { ...cbNo(why.length === (x.car ? 1 : [...this.cars.values()].filter((k) => !k.own).length) ? "no_car_fits" : "full"), ...(why[0] ? { missing: why[0] } : {}) }; t.id = this.next(); t.car = c.id; t.code ||= this.code(); if (key) this.keys.set(key, t.id); this.trips.set(t.id, t); return { ok: true, id: t.id }; }
   private span(t: XfTrip): [number, number] { return [t.at, t.at + (this.way(t.from, t.to)?.s ?? 0)]; }
   private busy(car: string, t: XfTrip, but = ""): boolean { const [a, b] = this.span(t); return [...this.trips.values()].some((o) => { if (o.car !== car || o.id === t.id || o.id === but || o.state === "off" || o.state === "done" || (!o.paid && o.until < this.now())) return false; const [c, d] = this.span(o), after = this.way(o.to, t.from)?.s ?? Infinity, before = this.way(t.to, o.from)?.s ?? Infinity; return !(d + after <= a || b + before <= c); }); }
+
+  // ---- the house's own shuttle: free seats at fixed times
+  /** What leaves from now on, with the seats that are left. */
+  runs(lines: readonly CbShuttle[], zone: string): XfSeat[] {
+    const first = bkDate(this.now(), zone), out: XfSeat[] = []; for (const y of lines) for (let n = 0; n <= CABS.shuttle.ahead_days; n++) for (const m of [...y.times].sort((a, b) => a - b)) { const at = bkAt(bkDay(first, n), m, zone); if (at > this.now()) out.push({ car: y.car, from: y.from, to: y.to, at, left: this.seatsLeft(y.car, y.from, at) }); }
+    const by = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0); return out.sort((a, b) => a.at - b.at || by(a.car, b.car) || by(a.from, b.from));
+  }
+  seatsLeft(car: string, from: string, at: number): number { return this.cars.get(car)!.seats - [...this.trips.values()].filter((o) => o.run && o.car === car && o.from === from && o.at === at && o.state !== "off").reduce((n, o) => n + o.people, 0); }
+  /** A seat on one departure. Nobody has seats twice on the same one, and it is never over its seats. */
+  rideAlong(x: { key: string; guest: string; car: string; from: string; at: number; people: number }, lines: readonly CbShuttle[], zone: string): CbRes {
+    const had = this.keys.get(x.key); if (had) return { ok: true, id: had }; const r = this.runs(lines, zone).find((y) => y.car === x.car && y.from === x.from && y.at === x.at); if (!r) return cbNo("past"); if (!Number.isSafeInteger(x.people) || x.people < 1) return cbNo("not_whole");
+    if ([...this.trips.values()].some((o) => o.run && o.guest === x.guest && o.at === r.at && o.car === r.car && o.state !== "off")) return cbNo("state"); if (x.people > r.left) return cbNo("full");
+    const id = this.next(); this.trips.set(id, { id, guest: x.guest, from: r.from, to: r.to, at: r.at, price: 0, people: x.people, bags: x.people, needs: [], flight: null, car: r.car, code: this.code(), state: "planned", free_min: 0, step_price: 0, asks: null, paid: true, until: this.now(), run: true }); this.keys.set(x.key, id); return { ok: true, id };
+  }
 
   /** The provider's answer. Too late, and the car may be gone: then nothing stands and the money goes back. */
   paid(id: string): CbRes { const t = this.trips.get(id); if (!t || t.paid || t.state === "off") return cbNo("state"); if (t.until < this.now() && this.busy(t.car!, t)) { const o = this.other(t); if (!o) { t.state = "off"; return cbNo("full"); } t.car = o; } t.paid = true; return { ok: true }; }
