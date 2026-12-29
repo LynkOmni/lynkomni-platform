@@ -33,6 +33,7 @@ class Choices(unittest.TestCase):
         r = self.rows(); r[0]["listing"], r[0]["price"] = self.id["M", "Blue"], 2100; r[3]["listing"] = self.id["M", "Red"]; r = [r[0], r[3], {"pick": {"size": "XL", "colour": "Red"}, "price": 2500}]
         self.assertEqual(self.k.put_choices(self.m, "Linen shirt", "fashion", ["size", "colour"], r, group=self.g, now=T0), self.g); X = self.k.listings
         self.assertEqual((X[self.id["M", "Blue"]]["price"], X[self.id["L", "Blue"]]["live"], sum(x["live"] for x in X.values())), (2100, False, 3))
+        mine = self.k.items_with_choices(self.m); self.assertEqual([(i["id"], i["title"], i["kinds"], len(i["rows"])) for i in mine], [(self.g, "Linen shirt", ["size", "colour"], 3)]); self.assertEqual(self.k.items_with_choices("other"), [])
         for bad, why in (([{**self.rows()[0]}] * 2, "twice"), ([{"pick": {"size": "M"}, "price": 1}], "value"), ([], "rows")):
             with self.assertRaises(ValueError) as e: self.k.put_choices(self.m, "Linen shirt", "fashion", ["size", "colour"], bad, group=self.g, now=T0)
             self.assertEqual(str(e.exception), why)
@@ -45,7 +46,7 @@ class Choices(unittest.TestCase):
         for to, why in ((big, "dearer"), (self.id["S", "Blue"], "out_of_stock"), (blue, "other_item")):
             with self.assertRaises(ValueError) as e: self.k.ask_return("ana", o, blue, now=T0 + D, to=to)
             self.assertEqual(str(e.exception), why)
-        r = self.k.ask_return("ana", o, blue, now=T0 + D, to=red); self.assertEqual((X[red]["on_hand_milli"], X[blue]["on_hand_milli"]), (1000, 2000))          # held at once
+        r = self.k.ask_return("ana", o, blue, now=T0 + D, to=red); self.assertEqual((X[red]["on_hand_milli"], X[blue]["on_hand_milli"]), (1000, 2000)); self.assertEqual(self.k.desk(self.m, now=T0 + D)["returns"][-1]["instead"], X[red]["name"])          # held at once
         self.k.move_return(self.m, r, "accepted", now=T0 + D); b = self.k.move_return(self.m, r, "back", now=T0 + 2 * D)
         self.assertEqual((self.k.backs[b]["amount"], X[blue]["on_hand_milli"], X[red]["on_hand_milli"]), (500, 3000, 1000))                                     # 20.00 - 15.00
         line = self.k.orders[o]["lines"][0]; self.assertEqual((line["listing"], line["price"]), (red, 1500))

@@ -104,3 +104,12 @@
 .mk-shop p.mk-links { margin-block-start: 10px; } .mk-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 10px 0 0; }
 .mk-links a { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
 .mk-to { display: grid; gap: 4px; margin-block: 12px; } .mk-to label { font-weight: 600; } .mk-to p { margin: 0; }
+/* several pictures, sizes and colours, the size guide */
+.mk-shots { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px 12px; }
+.mk-shot { padding: 0; inline-size: 64px; block-size: 64px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: none; overflow: hidden; cursor: pointer; } .mk-shot .ph-pic { display: block; inline-size: 100%; } .mk-shot[aria-pressed="true"] { border: 2px solid var(--brand-ink); }
+.mk-chs { margin-block: 12px; } .mk-chs p { margin: 0 0 6px; } .mk-chs > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-ch { min-inline-size: 48px; min-block-size: 48px; padding: 6px 14px; display: grid; justify-items: center; align-content: center; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 500 15px var(--font-body); cursor: pointer; max-inline-size: 100%; overflow-wrap: anywhere; } .mk-ch span { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.mk-ch[aria-pressed="true"] { border: 2px solid var(--brand-ink); padding: 5px 13px; } .mk-ch:is([data-state="out"], [data-state="other"]) { border-style: dashed; }
+.mk-units { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; } .mk-units .mk-chip[aria-pressed="true"] { border-color: var(--brand-ink); color: var(--brand-ink); }
+.mk-table tr.on > * { background: var(--brand-subtle); color: var(--text-primary); font-weight: 700; }
+.mk-scroll { overflow-x: auto; max-inline-size: 100%; } .mk-table { border-collapse: collapse; inline-size: 100%; font-variant-numeric: tabular-nums; } .mk-table :is(th, td) { padding: 10px 12px; text-align: start; border-block-end: 1px solid var(--border-subtle); }

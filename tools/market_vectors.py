@@ -108,7 +108,7 @@ def vectors():
                      {"seen": None, "orders": 0}, {"problems": {"damaged": 3, "wrong_item": 3}}, {"problems": {"damaged": 2, "wrong_item": 4}}, {"problems": {"damaged": 2}}, {"category": "lessons", "ways": ["online"], "unit": None}, {"text": "米" * 80}, {"text": "🍚" * 79})]
     ch = lambda i, pick, price=2000, stock=True, live=True: {"id": i, "group": "g1", "title": "Shirt", "pick": pick, "price": price, "in_stock": stock, "live": live, "shop": "s", "name": i, "category": "fashion", "currency": "KES", "listed": 1}
     shirts = [ch("a", {"size": "M", "colour": "Blue"}), ch("b", {"size": "L", "colour": "Blue"}, 2200), ch("c", {"size": "S", "colour": "Blue"}, 2000, False), ch("d", {"size": "M", "colour": "Red"}, 1800), ch("e", {"size": "XL", "colour": "Red"}, 2500), ch("f", {"size": "XS", "colour": "Red"}, 100, True, False)]
-    out["choices"] = {
+    out["item_choices"] = {
         "group": shirts, "rows": [{"here": x["id"], "out": MC.rows(shirts, x)} for x in shirts[:5]], "card": [{"ids": i, "out": MC.card([x for x in shirts if x["id"] in i])} for i in (["a", "b", "c", "d", "e", "f"], ["c"], ["c", "f"])],
         "order": [{"in": v, "out": MC.in_order(v)} for v in (["L", "s", "XXL", "M"], ["42", "38,5", "38", "9.5"], ["500 ml", "1 l", "250 ml"], ["Red", "Blue"], ["10", "Large"])],
         "problems": [{"kinds": k, "picks": p, "out": MC.problem(k, p)} for k, p in ((["size"], [{"size": "M"}, {"size": "L"}]), ([], [{}]), (["size", "size"], [{"size": "M"}]), (["taste"], [{"taste": "x"}]), (["size"], []), (["size", "colour"], [{"size": "M"}]), (["size"], [{"size": "M"}, {"size": " m "}]), (["size"], [{"size": "x" * 31}]), (["size"], [{"size": str(n)} for n in range(101)]))],

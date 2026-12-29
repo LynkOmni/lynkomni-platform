@@ -121,6 +121,15 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if chart is not None: s.charts[group] = chart
         return group
 
+    def items_with_choices(s, m):
+        """The shop's own table of each item in sizes, colours and the like, as it was last saved: what is on sale only."""
+        out = {}
+        for x in s.listings.values():
+            if x["merchant"] == m and x.get("group") and x.get("live"):
+                out.setdefault(x["group"], {"id": x["group"], "title": x["title"], "kinds": list(x["pick"]), "chart": s.charts.get(x["group"]), "rows": []})["rows"].append(
+                    {"id": x["id"], "pick": dict(x["pick"]), "price": x["price"], "on_hand_milli": x.get("on_hand_milli"), "code": x.get("code")})
+        return list(out.values())
+
     def choices(s, listing):
         """What the item's page shows beside its price: every choice with its state, the size chart and how it fits."""
         x = s.listings[listing]
@@ -657,7 +666,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
                    "lines": [{"listing": l["listing"], "name": l["name"], "qty_milli": l["qty_milli"], "price": l["price"]} for l in o["lines"]]} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
         problems = [{"id": i, "order": s.orders[p["order"]]["code"], "kind": p["kind"], "want": p["want"], "text": p["text"], "step": p["step"], "offer": p["offer"], "outcome": p["outcome"], "reason": p.get("reason"), "items": sorted(name(x) for x in p["picked"]),
                      "most": s.most_back(i) if p["step"] == "open" else 0, "currency": s.orders[p["order"]]["currency"], "answer_by": p["at"] + 3600 * M.PROBLEMS["answer_hours"] if p["step"] == "open" else None} for i, p in s.problems.items() if p["merchant"] == m]
-        returns = [{"id": i, "order": s.orders[r["order"]]["code"], "item": name(r["listing"]), "step": r["step"], "who_pays": r["who_pays"], "why": r["why"],
+        returns = [{"id": i, "order": s.orders[r["order"]]["code"], "item": name(r["listing"]), "instead": name(r["to"]) if r.get("to") else None, "step": r["step"], "who_pays": r["who_pays"], "why": r["why"],
                     "next": [x for x in M.RETURNS["steps"][r["step"]] if x in M.RETURNS["by"]["shop"]]} for i, r in s.returns.items() if r["merchant"] == m]
         reviews = [{"id": i, "item": name(r["listing"]), "stars": r["stars"], "text": r["text"], "answer": r["answer"], "pictures": s._shown_pics(i)} for i, r in s.reviews.items() if r["merchant"] == m and not r["removed"]]
         owed = [{"id": i, "order": s.orders[b["order"]]["code"], "amount": b["amount"], "currency": s.orders[b["order"]]["currency"], "by_hand": b["by_hand"], "state": b["state"]} for i, b in s.backs.items() if s.orders[b["order"]]["merchant"] == m and b["state"] != "returned"]
