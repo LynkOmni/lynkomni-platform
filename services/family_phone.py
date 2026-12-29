@@ -32,18 +32,21 @@ class FamilyPhone:
         name, k = " ".join((name or "").split()), f"{m}|{kind}|{id_}|{person}"
         if len(name) > NAME_MAX:
             raise ValueError("name")
-        had = s.lines.get(k) or {"owed": 0, "due": None, "day": None, "card": None}
+        had = s.lines.get(k) or {"owed": 0, "due": None, "day": None, "card": None, "work": []}
         s.lines.put(k, {**had, "ref": s.p.vault.put(m, "family_phone", name) if name else None})
 
     def say(s, m, kind, id_, person, **facts):
-        """owed (whole minor units of the business's currency) with due (a day), day (today's register) with on (its date), card (whole percent, only once it is given out)."""
+        """owed (whole minor units of the business's currency) with due (a day), day (today's register) with on (its date), card (whole percent, only once it is given out),
+        work (homework of today and later with its lesson: [title, its words], never a mark or an answer)."""
         k = f"{m}|{kind}|{id_}|{person}"
         row = s.lines.get(k)
-        if row is None or set(facts) - {"owed", "due", "day", "on", "card"}:
+        if row is None or set(facts) - {"owed", "due", "day", "on", "card", "work"}:
             raise ValueError("a line of this person, and facts of this page")
         whole = lambda x, most: isinstance(x, int) and not isinstance(x, bool) and 0 <= x <= most
         if not whole(facts.get("owed", 0), 2 ** 53 - 1) or facts.get("day") not in (None, *DAYS) or not (facts.get("card") is None or whole(facts["card"], 100)):
             raise ValueError("whole minor units, a day of the register and a whole percent")
+        if any(len(w) != 2 or not str(w[0]).strip() or not str(w[1]).strip() or len(w[0]) > NAME_MAX for w in facts.get("work") or []):
+            raise ValueError("a title that fits a small screen, and its words")
         if facts.get("owed") and not facts.get("due"):
             raise ValueError("what is owed has its day")
         s.lines.put(k, {**row, **facts})
@@ -74,7 +77,7 @@ class FamilyPhone:
         r, biz = s.lines.get(key), s.p.checkout._biz(m)
         hidden = kind == "learner" and s._limit(m, id_, person) == "no_records"
         jobs = [(j["made"], words[j["kind"]], words[j["state"]]) for _, j in s.p.property.jobs.items() if j["m"] == m and j["place"] == id_ and j.get("by") == person] if kind == "home" else []
-        return {"day": "none" if hidden or r.get("on") != today or not r["day"] else r["day"], "card": None if hidden else r["card"],
+        return {"day": "none" if hidden or r.get("on") != today or not r["day"] else r["day"], "card": None if hidden else r["card"], "work": [] if hidden else [tuple(w) for w in r.get("work") or []],
                 "owed": money(r["owed"], biz["currency"]) if r["owed"] else None, "due": day(r["due"]) if r["owed"] else "",
                 "pays": bool(regions.enabled(biz["country"], "paylinks")) and not s._waiting(key), "repairs": [x[1:] for x in sorted(jobs, reverse=True)]}
 

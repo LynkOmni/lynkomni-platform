@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "اکیڈمی",
   "academy_hint": "ایک مختصر سبق اسی اسکرین کے ساتھ کھلتا ہے جو وہ سکھاتا ہے۔",
@@ -253,6 +253,7 @@
   "fp_sure": "اطلاع دیں: {what}؟",
   "fp_title": "میرا خاندان اور میرا گھر",
   "fp_what": "کیا خرابی ہے",
+  "fp_words": "{text}",
   "freeze_card": "کارڈ منجمد کریں",
   "freeze_requested": "منجمد کرنے کی درخواست ہوئی۔ کارڈ تبھی منجمد دکھتا ہے جب جاری کنندہ تصدیق کرے۔",
   "frozen": "منجمد",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Akademie",
   "academy_hint": "Ein kurzer Kurs öffnet sich neben dem Bildschirm, den er erklärt.",
@@ -253,6 +253,7 @@
   "fp_sure": "Melden: {what}?",
   "fp_title": "Meine Familie und mein Zuhause",
   "fp_what": "Was nicht stimmt",
+  "fp_words": "{text}",
   "freeze_card": "Karte sperren",
   "freeze_requested": "Sperrung angefordert. Gesperrt wird erst angezeigt, wenn der Herausgeber bestätigt.",
   "frozen": "Gesperrt",

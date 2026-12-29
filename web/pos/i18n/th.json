@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "สถาบันการเรียนรู้",
   "academy_hint": "บทเรียนสั้นจะเปิดข้างหน้าจอที่สอน",
@@ -253,6 +253,7 @@
   "fp_sure": "แจ้ง: {what} ใช่ไหม",
   "fp_title": "ครอบครัวและบ้านของฉัน",
   "fp_what": "มีอะไรผิดปกติ",
+  "fp_words": "{text}",
   "freeze_card": "อายัดบัตร",
   "freeze_requested": "ขออายัดแล้ว จะแสดงว่าอายัดเมื่อผู้ออกบัตรยืนยันเท่านั้น",
   "frozen": "อายัดแล้ว",

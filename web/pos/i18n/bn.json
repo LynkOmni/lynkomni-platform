@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "একাডেমি",
   "academy_hint": "একটি ছোট কোর্স যে স্ক্রিন শেখায় তার পাশে খোলে।",
@@ -253,6 +253,7 @@
   "fp_sure": "জানাবেন: {what}?",
   "fp_title": "আমার পরিবার ও আমার বাড়ি",
   "fp_what": "কী ভুল আছে",
+  "fp_words": "{text}",
   "freeze_card": "কার্ড ফ্রিজ করুন",
   "freeze_requested": "ফ্রিজের অনুরোধ করা হয়েছে। ইস্যুকারী নিশ্চিত করলে তবেই ফ্রিজ দেখানো হবে।",
   "frozen": "ফ্রিজ করা",

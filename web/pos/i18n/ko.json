@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "아카데미",
   "academy_hint": "짧은 강의가 설명하는 화면 옆에 열립니다.",
@@ -253,6 +253,7 @@
   "fp_sure": "신고할까요: {what}?",
   "fp_title": "내 가족과 내 집",
   "fp_what": "무엇이 문제인가요",
+  "fp_words": "{text}",
   "freeze_card": "카드 정지",
   "freeze_requested": "정지를 요청했습니다. 발급사가 확인한 뒤에만 카드가 정지됨으로 표시됩니다.",
   "frozen": "정지됨",

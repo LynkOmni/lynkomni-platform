@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Et kort kurs åpnes ved siden av skjermen det lærer bort.",
@@ -253,6 +253,7 @@
   "fp_sure": "Melde fra: {what}?",
   "fp_title": "Familien min og hjemmet mitt",
   "fp_what": "Hva som er galt",
+  "fp_words": "{text}",
   "freeze_card": "Frys kortet",
   "freeze_requested": "Frysing bestilt. Vises som fryst først når utstederen bekrefter.",
   "frozen": "Fryst",

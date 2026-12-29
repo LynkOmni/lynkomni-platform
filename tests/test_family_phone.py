@@ -6,7 +6,7 @@ from core import channels as C
 
 NOW, TODAY = 1_794_200_000, "2026-11-09"
 EN = {k: v for f in ("web/pos", "web/shell", "web/emulators/button-phone") for k, v in json.load(open(f"{f}/strings.en.json", encoding="utf-8")).items()}
-NAMES = {"card": "Report card", "pay": "Pay", "report": "Report a problem", "repairs": "My repairs", "yes": "Yes"}
+NAMES = {"card": "Report card", "work": "Homework", "pay": "Pay", "report": "Report a problem", "repairs": "My repairs", "yes": "Yes"}
 
 
 class Words(dict):
@@ -72,6 +72,15 @@ class FamilyPhone(unittest.TestCase):
         self.p.property.move(self.h, out[0]["report"], "given"); self.assertEqual(self.names(self.go("mum", "1357", "2", "3")[0]), ["gas: given"])
         self.assertNotIn("My repairs", self.names(self.go("dad", "1357", "2")[0]))
         self.assertIn(("fp_danger", {}), self.go("mum", "1357", "2", "2", "1")[0]); self.assertNotIn(("fp_danger", {}), self.go("mum", "1357", "2", "2", "9", "2")[0])
+
+    def test_homework_with_its_lesson_is_read_page_by_page_and_never_to_a_guardian_without_records(self):
+        text = "A half is one of two equal parts of a whole. " * 5
+        for who in ("mum", "dad"): self.f.say(self.m, "learner", "ana", who, work=[["Fractions", text]])
+        self.assertEqual(self.names(self.go("mum", "1357", "1")[0]), ["Report card", "Homework", "Pay"]); self.assertEqual(self.names(self.go("dad", "1357", "1")[0]), ["Pay"])
+        pages = C.fam_pages(text); self.assertEqual(" ".join(pages), text.strip()); self.assertGreater(len(pages), 1)
+        for i in range(len(pages)):
+            page, _ = self.go("mum", "1357", "1", "2", "1", *["9"] * i); self.assertEqual(page[0], ("fp_words", {"text": pages[i]})); self.assertEqual(any(k == "ch_more" for k, _ in page), i + 1 < len(pages))
+        with self.assertRaises(ValueError): self.f.say(self.m, "learner", "ana", "mum", work=[["Fractions", ""]])
 
     def test_no_event_holds_a_name_and_a_line_taken_off_is_gone(self):
         self.go("mum", "1357", "2", "1", "1"); self.go("mum", "1357", "2", "1", "1")

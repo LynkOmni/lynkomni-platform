@@ -349,6 +349,8 @@ class Platform(_Base):
         s.line_feed = LineFeed(s)                           # a timetable for map apps (section 13)
         from services.own_phone import OwnPhone
         s.own_phone = OwnPhone(s)                             # Where is my vehicle? on a basic phone (section 7B)
+        from services.vote_bridge import VoteBridge
+        s.vote_bridge = VoteBridge(s)                         # a house's secret decision and a school's election through LynkVote (section 9B)
         from services.family_phone import FamilyPhone
         s.family_phone = FamilyPhone(s)                       # my family and my home on a basic phone (section 9B)
         register_map_7b(s.flow, s)

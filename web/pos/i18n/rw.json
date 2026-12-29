@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Ishuri",
   "academy_hint": "Isomo rigufi rifunguka iruhande rwa ecran ryigisha.",
@@ -253,6 +253,7 @@
   "fp_sure": "Kumenyesha: {what}?",
   "fp_title": "Umuryango wanjye n'inzu yanjye",
   "fp_what": "Ikibazo ni ikihe",
+  "fp_words": "{text}",
   "freeze_card": "Hagarika ikarita",
   "freeze_requested": "Guhagarika byasabwe. Igaragazwa ko ihagaritswe ari uko uyitanga abyemeje.",
   "frozen": "Ihagaritswe",

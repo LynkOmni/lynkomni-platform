@@ -11,6 +11,8 @@ import { LiveTimetable } from "./schooltime.js";
 import type { StLesson } from "./schooltime.js";
 import type { ScRes } from "./schoollive.js";
 import { LiveSchoolLinks } from "./schoollinks.js";
+import type { SkSource } from "./schoollinks.js";
+import { skSampleSource } from "./schoolacademyview.js";
 import { lkInvoicerFor } from "./propertylinks.js";
 import { LiveInvoices } from "./invlive.js";
 import { noticeHtml } from "./errorbox.js";
@@ -32,9 +34,15 @@ export class SchoolMore {
   I: LiveInvoices | null = null;
   private g = new Map<string, DataGrid>(); private bad = new Map<string, (string | null)[]>(); private left: { cls: string; subject: string; missing: number }[] = []; private twice: string[] = [];
   constructor(private v: SchoolView) { this.A = new LiveAdmissions(v.E); this.F = new LiveFees(v.E, v.c.currency()); this.T = new LiveTimetable(v.E, 5, 6); this.L = this.joined(); }
+  /** LynkAcademy, where the school uses it; the sample brings one of its own. */
+  private eg: SkSource | null = null;
+  get academy(): SkSource | null {
+    const v = this.v, cls = (): string => v.f["cls"] || v.E.classes[0]?.id || ""; if (!v.sampleOn) return v.c.academy?.() ?? null;
+    return (this.eg ??= skSampleSource(() => v.E.roll(cls()).map((l) => l.id), () => v.E.works.find((w) => w.id === v.f["work"])?.max ?? 0, (k) => v.t(k === "quiz" ? "sch_quiz" : "sch_ac_class")));
+  }
   private joined(): LiveSchoolLinks {
     const v = this.v; this.I = v.sampleOn ? new LiveInvoices(v.E.staff.map((s) => ({ id: s.id, name: s.name, role: s.role === "bursar" ? "accountant" : "owner" })) as never, () => v.c.today) : null; if (this.I) this.I.base = v.c.currency();
-    const inv = this.I ? lkInvoicerFor(this.I) : v.c.invoicer?.() ?? null; return new LiveSchoolLinks(v.E, this.F, inv ? { inv } : {});
+    const inv = this.I ? lkInvoicerFor(this.I) : v.c.invoicer?.() ?? null; const door = (): SkSource["door"] | undefined => this.academy?.door; return new LiveSchoolLinks(v.E, this.F, { ...(inv ? { inv } : {}), get academy() { return door(); } });
   }
   private invBox(): string { const v = this.v, on = !!this.I || !!v.c.invoicer; return v.section(this.t("c3_src_lynkinv"), `${this.note(this.t(on ? "prp_sent_inv" : "cs_why_no_billing", { n: Object.keys(this.L.sent).length }))}${on ? `<div class="acl-acts">${v.btn("fee:inv", "prp_send_inv")}</div>` : ""}`); }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
@@ -80,9 +88,9 @@ export class SchoolMore {
         const acts = c.state === "applied" ? [b("offer", "sch_offer"), b("wait", "sch_wait"), b("refuse", "wh_n_refuse")] : c.state === "waiting" ? [b("offer", "sch_offer"), b("refuse", "wh_n_refuse")] : c.state === "offered" ? [b("yes", "sch_family_yes"), b("no", "sch_family_no")] : c.state === "refused" ? (again ? [b("back", "sch_back_on"), b("uphold", "sch_uphold")] : c.steps.some((s) => s.what === "again") ? [] : [b("again", "sch_ask_again")]) : [];
         const facts = why.map((x) => (x === "distance" ? this.t("sch_metres", { n: c.facts.distance_m ?? 0 }) : x === "entrance_mark" ? `${this.t("sch_by_mark")} ${v.c.share(c.facts.entrance_mark ?? 0)}` : this.t(SM_REASON[x]))).join(" · ");
         const n = this.A.number(c.id), more = c.state === "offered" && c.until ? this.t("sch_until", { day: c.until }) : n ? this.t("sch_wait_no", { n }) : again || c.state === "refused" ? last?.text ?? "" : "";
-        return [i < live.length ? String(i + 1) : "–", `<span class="sch-who"><strong dir="auto">${shEsc(c.name)}</strong><br><span class="note" dir="auto">${shEsc(c.form)}</span></span>`, shEsc(facts || "–"), `${shEsc(this.t(again ? "sch_asked_again" : SM_CHILD[c.state]))}${more ? `<br><span class="note" dir="auto">${shEsc(more)}</span>` : ""}`, acts.join(" ")]; });
+        return [i < live.length ? String(i + 1) : "–", `<span class="sch-who"><strong dir="auto">${shEsc(c.name)}</strong><br><span class="note" dir="auto">${shEsc(c.form)}</span></span>`, shEsc(facts || "–"), `${shEsc(this.t(again ? "sch_asked_again" : SM_CHILD[c.state]))}${more ? `<br><span class="note" dir="auto">${shEsc(more)}</span>` : ""}`, [...acts, ...(r.order.includes("entrance_mark") && (c.state === "applied" || c.state === "waiting") ? [b("mark", "sch_by_mark")] : [])].join(" ")]; });
       list = `${this.note(`${v.E.cls(r.cls)?.name ?? ""} · ${r.from} – ${r.to} · ${this.t("sch_places_left", { n: this.A.free(r.id), all: r.places })}`)}${this.note(this.t("sch_order_is", { list: r.order.map((x, i) => `${i + 1}. ${this.t(SM_REASON[x])}`).join(", ") }))}
-        ${rows.length ? `<div class="acl-form">${v.field("smWhy", "awhy", "acl_f_reason", this.t("sch_adm_why_eg"))}${v.field("smDays", "adays", "sch_offer_days", "14", "numeric")}</div>${v.table(["ag_col_n", "sch_child", "sch_why_here", "of_col_state", "of_col_action"], rows, [0])}` : this.none()}`;
+        ${rows.length ? `<div class="acl-form">${v.field("smWhy", "awhy", "acl_f_reason", this.t("sch_adm_why_eg"))}${v.field("smDays", "adays", "sch_offer_days", "14", "numeric")}${v.field("smMark", "amark", "sch_by_mark", "72", "numeric")}</div>${v.table(["ag_col_n", "sch_child", "sch_why_here", "of_col_state", "of_col_action"], rows, [0])}` : this.none()}`;
     }
     return `${v.top("sch_admit")}${this.A.rounds.length > 1 ? `<div class="acl-form">${v.select("smRound", "round", "sch_round", this.A.rounds.map((x) => [x.id, x.name]))}</div>` : ""}${r ? list : ""}
       ${r ? v.section(this.t("sch_add_children"), `${this.gridHtml("kids")}<div class="acl-acts">${v.btn("m:save:kids", "acl_save", "primary")}</div>`) : ""}
@@ -91,6 +99,7 @@ export class SchoolMore {
   private admit(k: string, id: string): void {
     const v = this.v, f = v.f, why = (f["awhy"] ?? "").trim(), c = this.A.child(id), days = shInt(f["adays"] ?? "") || 14;
     if (k === "open") { if (v.said(this.A.open(v.who, { name: f["rname"] ?? "", cls: f["rcls"] ?? "", places: shInt(f["rplaces"] ?? ""), from: (f["rfrom"] ?? "").trim(), to: (f["rto"] ?? "").trim(), order: [f["ro1"], f["ro2"], f["ro3"]].filter((x): x is SaReason => !!x) }))) { f["round"] = this.A.rounds.at(-1)!.id; f["rname"] = ""; f["rplaces"] = ""; f["rfrom"] = ""; f["rto"] = ""; } return; }
+    if (k === "mark") { const n = shInt(f["amark"] ?? ""); if (v.said(this.A.entrance(v.who, id, n * 100))) f["amark"] = ""; return; }
     const ok = v.said(k === "offer" ? this.A.offer(v.who, id, days, why) : k === "wait" ? this.A.wait(v.who, id) : k === "refuse" ? this.A.refuse(v.who, id, why) : k === "yes" || k === "no" ? this.A.answer(c?.form ?? "", id, k === "yes") : k === "again" ? this.A.askAgain(c?.form ?? "", id, why) : this.A.lookAgain(v.who, id, k === "back", why), k === "yes" ? "sch_on_roll" : "acl_ok_kept");
     if (ok) f["awhy"] = "";
   }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kısa bir ders, anlattığı ekranın yanında açılır.",
@@ -253,6 +253,7 @@
   "fp_sure": "Bildirilsin mi: {what}?",
   "fp_title": "Ailem ve evim",
   "fp_what": "Sorun nedir",
+  "fp_words": "{text}",
   "freeze_card": "Kartı dondur",
   "freeze_requested": "Dondurma istendi. Kart yalnızca kartı veren kuruluş onaylayınca dondurulmuş görünür.",
   "frozen": "Donduruldu",

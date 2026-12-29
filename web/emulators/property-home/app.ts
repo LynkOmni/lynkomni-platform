@@ -23,6 +23,7 @@ import type { LcJob, LcKind } from "../../../ts/src/propertycare.js";
 import { check, handleFieldHtml } from "../../../ts/src/usernames.js";
 import { LiveSpace } from "../../../ts/src/propertyspace.js";
 import { LiveAhead } from "../../../ts/src/propertyahead.js";
+import { LiveNamePass, npOwnHtml } from "../../../ts/src/namepass.js";
 import { LiveDoors } from "../../../ts/src/propertydoors.js";
 
 declare const DATA: Build;
@@ -35,11 +36,11 @@ const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA
 
 const STAFF = ([["mia", "manager"], ["leo", "letting"], ["bea", "accountant"], ["cal", "caretaker"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role }));
 const nowS = (): number => Math.floor(Date.now() / 1000), TODAY = (): string => new Date(nowS() * 1000).toISOString().slice(0, 10);
-const F: Record<string, string> = {}; let HDAY = "", SURE = false, NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, CARE: LiveUpkeep, SPACE: LiveSpace, DOORS: LiveDoors;
+const F: Record<string, string> = {}; let HDAY = "", SURE = false, NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, CARE: LiveUpkeep, SPACE: LiveSpace, DOORS: LiveDoors, AHEAD: LiveAhead, NAMES: LiveNamePass;
 function seed(k = ""): void {
   NOTE = null; SURE = false; for (const x of Object.keys(F)) delete F[x];
   S.me = k === "sign" ? "Rosa" : k === "deposit" ? "Karl" : k === "owner" ? "Ben" : k === "both" ? "Ann" : k === "none" ? "Zed" : "Nadia";
-  HDAY = TODAY(); H = new LiveProperty(STAFF.map((s) => ({ ...s })), () => HDAY); CARE = new LiveUpkeep(H, nowS); SPACE = new LiveSpace(H); DOORS = new LiveDoors(H, CARE, new LiveAhead(H, nowS), (lock) => (k === "lockaway" && lock !== "S-1" ? null : "open"));
+  HDAY = TODAY(); H = new LiveProperty(STAFF.map((s) => ({ ...s })), () => HDAY); CARE = new LiveUpkeep(H, nowS); SPACE = new LiveSpace(H); AHEAD = new LiveAhead(H, nowS); NAMES = new LiveNamePass(() => HDAY, () => null); DOORS = new LiveDoors(H, CARE, AHEAD, (lock) => (k === "lockaway" && lock !== "S-1" ? null : "open"));
   const end = HDAY, first = `${end.slice(0, 7)}-01`, start = letMonths(first, -3), cur = C.pack().currency, unit = 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0), add = (name: string, owner: string): string => H.addPlace("mia", { name, kind: "building", currency: cur, country: S.country || "XX", owners: [{ owner, bp: 6000 }, { owner: "Ben", bp: 4000 }], from: start, fee_bp: 800, keep: 0, cost_limit: 150 * unit }).id!;
   const place = add("River House", "Ann"), far = add("Hill House", "Eve"), u = (p: string, name: string): string => H.addUnit("mia", { place: p, name, kind: "home", area: 5200 }).id!, a1 = u(place, "A1"), a2 = u(place, "A2"), a3 = u(place, "A3"), b1 = u(far, "B1");
   const terms = (x: string, who: string, o: Partial<LetTerms> = {}): LetTerms => ({ unit: x, tenants: [who], kind: "home", from: start, to: null, rent: 900 * unit, every: "month", align: "calendar", due_in: 4, extras: [], steps: [], free: [], deposit: 900 * unit, notice_days: 30, rise: { kinds: ["percent"], told_days: 30, months_between: 3, cap_bp: 500 }, late: null, words: t("prp_nothing_kept_back_before"), ...o });
@@ -50,6 +51,8 @@ function seed(k = ""): void {
   HDAY = end; write(terms(a2, "Rosa", { from: letAdd(end, 10), rent: 1100 * unit, deposit: 1100 * unit }), false);
   DOORS.add("mia", { place, name: t("prp_k_street"), lock: "S-1" }); DOORS.add("mia", { place, unit: a1, name: "A1", lock: "S-2" });
   if (k === "change") { H.addPage("leo", mine, { from: letMonths(first, 2), rent: 880 * unit, words: t("prp_c_eg") }); H.agreePage(mine, 0, "mia"); }
+  if (k === "look") { NAMES.give("lease", mine, "Nadia"); CARE.look("cal", { unit: a1, kind: "move_in", items: [{ room: t("of_dept_kitchen"), item: t("prp_door_window"), found: "good", note: "", photos: [] }, { room: t("of_dept_kitchen"), item: t("prp_plumbing"), found: "worn", note: t("prp_tap_drips"), photos: [] }] }); }
+  if (k === "owner") AHEAD.offer("Vera", { place, amount: 98_000 * unit, words: "", ends: letMonths(end, 1) });
   if (k === "choice") { SPACE.addChoice("mia", { lease: mine, kind: "renew", unit: null, tell_from: end, tell_to: letAdd(end, 30), words: t("prp_o_eg") }); }
   if (k === "guest" || k === "lockaway") { DOORS.guest("Nadia", DOORS.doors[1]!.id, "omar.k", end, letAdd(end, 2)); DOORS.open("omar.k", DOORS.doors[1]!.id); DOORS.open("mia", DOORS.doors[1]!.id); }
   if (k === "rise") { const r = H.prepareRise("leo", mine, { from: letMonths(first, 3), kind: "percent", bp: 300 }); if (r.id) H.approveRise(mine, r.id, "mia"); }
@@ -85,8 +88,14 @@ function home(): string {
   const leave = st !== "running" ? "" : l.notice ? card("leave", t("hom_leave"), `<p>${esc(t("hom_left", { day: date(l.notice.last) }))}</p>`) : card("leave", t("hom_leave"), `<p class="note">${esc(t("hom_leave_note", { n: l.notice_days }))}</p>${box("last", "so_f_promo_to", letAdd(H.today(), l.notice_days + 5), ' inputmode="numeric"')}${SURE ? `<p>${esc(t("hom_leave_sure"))} ${esc(/^\d{4}-\d\d-\d\d$/.test(F["last"] ?? "") ? date(F["last"]!) : "")}</p><div class="days">${btn("leaveyes", t("hom_leave_yes"), "primary", !S.online)}${btn("leaveno", t("acl_no"))}</div>` : btn("leave", t("hom_leave"), "secondary", !S.online)}${offline()}`);
   const kept = (dep?.less ?? []).map((x, i) => ({ x, i })).filter(({ x }) => x.ok);
   return `${card("deal", where(l), `${facts}${signed ? "" : `<p class="note">${esc(t("hom_read"))}</p>${btn(`sign:${l.id}`, t("hom_sign"), "primary", !S.online)}${offline()}`}`)}
+    ${card("legal", t("np_title"), npOwnHtml(t, NAMES, "lease", l.id, S.me, { day: date, online: S.online, back: !signed }))}${looks(l)}
     ${changes(l)}${rise ? card("rise", t("prp_rent_rises_2"), `<p>${esc(t("hom_rise", { amount: money(rise.rent), day: date(rise.from) }))}</p>`) : ""}
     ${dep ? card("dep", t("prp_rent_deposit"), `${ul([row(t("prp_held_at"), dep.ref, tag(t(PH_HELD[dep.held]!))), ...dep.back.map((b) => row(t("prp_given_back"), date(b.day), tag(money(b.amount))))])}${kept.map(({ x, i }) => `<div class="mask"><p><strong>${esc(t("hom_kept"))}: ${esc(money(x.amount))}</strong></p><p dir="auto">${esc(x.was)} → ${esc(x.is)}</p>${x.says === "disagree" ? `<p class="note">${esc(t("hom_said_no"))}</p>` : x.says ? `<p class="note">${esc(t("gd_agree"))}</p>` : `<div class="days">${btn(`say:${i}:1`, t("gd_agree"))}${btn(`say:${i}:0`, t("hom_disagree"))}</div>`}</div>`).join("")}<p class="note">${esc(t("hom_deposit_safe"))}</p>`) : ""}${choices(l)}${doors(l)}${leave}`;
+}
+/** What was written when somebody looked round this home: the tenant signs it, with their own words beside it. */
+const PH_FOUND: Record<string, string> = { good: "prp_f_good", worn: "prp_f_worn", damaged: "prp_f_damaged", missing: "prp_f_gone" };
+function looks(l: LetLease): string {
+  return CARE.checks.filter((c) => c.lease === l.id).map((c) => card(`look${c.id}`, t("prp_look"), `${ul(c.items.map((i) => row(`${i.room}: ${i.item}`, i.note, tag(t(PH_FOUND[i.found]!)))))}<p class="note">${esc(date(c.day))}</p>${c.signed ? `<p>${esc(t("sg_ok_signed", { name: c.signed.by }))}</p>${c.signed.note ? `<p dir="auto">${esc(c.signed.note)}</p>` : ""}` : `${box("lookn", "prp_look_note", t("prp_tap_drips"))}${btn(`look:${c.id}`, t("prp_look_sign"), "primary", !S.online)}`}`)).join("");
 }
 /** A page added to the agreement, which counts only once this tenant and everybody else signed it. */
 function changes(l: LetLease): string {
@@ -130,10 +139,11 @@ function repairs(): string {
 function own(): string {
   const d = H.today(), from = `${d.slice(0, 7)}-01`; const status: Record<string, string> = { let: "prp_let_tenant", partly: "prp_partly_let", empty: "prp_empty", off: "prp_out_use" };
   return H.ownerSees(S.me).map((id) => {
-    const p = H.place(id)!, r = H.statement(id, from, d).find((x) => x.owner === S.me)!, way = H.payouts.filter((x) => x.place === id && x.owner === S.me && x.state === "sent"), jobs = CARE.jobs.filter((j) => j.place === id && j.state !== "closed");
+    const p = H.place(id)!, r = H.statement(id, from, d).find((x) => x.owner === S.me)!, way = H.payouts.filter((x) => x.place === id && x.owner === S.me && x.state === "sent"), jobs = CARE.jobs.filter((j) => j.place === id && j.state !== "closed"), offers = AHEAD.offersFor(S.me).filter((o) => o.place === id && o.state === "open");
     return `${card(`o${id}`, p.name, `<p>${esc(t("hom_share", { share: share(H.sharesOn(p, d).find((s) => s.owner === S.me)?.bp ?? 0) }))}</p><p class="big">${esc(money(r.closing))}</p><p class="note">${esc(t("hom_yours"))}</p>${way.map((x) => `<p>${esc(t("hom_coming"))}: ${esc(money(x.amount))}</p>`).join("")}`)}
       ${card(`m${id}`, new Intl.DateTimeFormat(C.locale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${from}T12:00:00Z`)), `<p class="note">${esc(t("hom_owner_note"))}</p>${ul([row(t("hom_came_in"), "", tag(money(r.income))), row(t("hom_fee"), "", tag(money(r.fee))), row(t("fa_col_costs"), "", tag(money(r.costs))), row(t("prp_paid_out"), "", tag(money(r.paid)))])}`)}
       ${card(`u${id}`, t("prp_homes_units"), `${ul(H.roll(id, d).map((x) => row(H.unit(x.unit)?.name ?? x.unit, t(status[x.status]!), x.rent ? tag(money(x.rent)) : "")))}<p class="note">${esc(t("hom_private"))}</p>`)}
+      ${offers.length ? card(`f${id}`, t("prp_offers_buy"), ul(offers.map((o) => row(o.person, o.words || date(o.ends), tag(money(o.amount)))))) : ""}
       ${jobs.length ? card(`j${id}`, t("of_page_prp_repairs"), ul(jobs.map((j) => row(t(PH_REPAIR[j.kind]), "", tag(t(PH_JOB[j.state]!)))))) : ""}`;
   }).join("");
 }
@@ -167,6 +177,9 @@ function act(a: string): void {
   else if (k === "leave" && l) { const d = F["last"] ?? "", ok = /^\d{4}-\d\d-\d\d$/.test(d) && d >= letAdd(H.today(), l.notice_days); if (ok) SURE = true; else said({ ok: false, why: /^\d{4}-\d\d-\d\d$/.test(d) ? "notice_days" : "typed" }); }
   else if (k === "leaveno") SURE = false;
   else if (k === "leaveyes" && S.online && l) { SURE = false; said(H.notice(l.id, "tenant", S.me, H.today(), F["last"] ?? "")); }
+  else if (k === "npgive" && S.online && l) { NAMES.give("lease", v, S.me); said({ ok: true }); }
+  else if (k === "npstop" && S.online && l && !l.signed[S.me]) { NAMES.stop("lease", v, S.me); said({ ok: true }); }
+  else if (k === "look" && S.online) { if (said(CARE.signLook(v, S.me, F["lookn"] ?? ""))) F["lookn"] = ""; }
   else if (k === "page" && S.online && l) said(H.signPage(l.id, Number(v), S.me, H.pageHash(l, Number(v))));
   else if (k === "choose" && S.online) said(SPACE.use(v, S.me));
   else if (k === "door") { const r = DOORS.open(S.me, v); said(r, "prp_door_open"); if (r.why === "lock_away") NOTE = { ok: false, text: `${t("prp_door_away")} ${t("prp_door_how")}` }; }
@@ -180,7 +193,7 @@ function act(a: string): void {
   if (NOTE && ["door", "guest", "gback", "page", "choose"].includes(k)) { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }      // the answer stands at the top of the page
   draw();
 }
-const STATES = ["home", "sign", "rise", "change", "choice", "guest", "lockaway", "deposit", "rent", "paid", "repairs", "fixed", "danger", "owner", "both", "none"];
+const STATES = ["home", "sign", "rise", "change", "choice", "look", "guest", "lockaway", "deposit", "rent", "paid", "repairs", "fixed", "danger", "owner", "both", "none"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = k === "rent" || k === "paid" ? "rent" : k === "repairs" || k === "fixed" || k === "danger" ? "repairs" : k === "owner" || k === "both" ? "own" : "home"; draw(); });

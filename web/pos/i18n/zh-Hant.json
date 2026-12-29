@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "學院",
   "academy_hint": "簡短課程會在它所講解的畫面旁邊開啟。",
@@ -253,6 +253,7 @@
   "fp_sure": "回報：{what}？",
   "fp_title": "我的家人和我的家",
   "fp_what": "問題是什麼",
+  "fp_words": "{text}",
   "freeze_card": "凍結卡片",
   "freeze_requested": "已要求凍結。只有發卡機構確認後，卡片才會顯示為已凍結。",
   "frozen": "已凍結",

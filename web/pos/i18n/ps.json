@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "اکاډمي",
   "academy_hint": "لنډ درس د هغې پردې تر څنګ پرانیستل کېږي چې ښوونه یې کوي.",
@@ -253,6 +253,7 @@
   "fp_sure": "راپور ورکړئ: {what}؟",
   "fp_title": "زما کورنۍ او زما کور",
   "fp_what": "ستونزه څه ده",
+  "fp_words": "{text}",
   "freeze_card": "کارت کنګل کړئ",
   "freeze_requested": "د کنګل غوښتنه وشوه. کارت یوازې هغه وخت کنګل ښودل کېږي چې صادروونکی تایید کړي.",
   "frozen": "کنګل",

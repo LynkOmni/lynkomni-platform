@@ -7,6 +7,8 @@
  *  invoice never changes (credit note instead); an electronic payment counts only when the provider confirms; a bank match and
  *  a lead score are suggestions; an estimate is always labelled; a measure that divides by zero shows nothing; a branch role
  *  sees only its branch; groups below the minimum are hidden. */
+import { alSay } from "./academylearn.js";
+import { skSourceFor } from "./schoollinks.js";
 import { flMinor } from "./fleetlive.js";
 import { deliverOutput, OUTPUT_KINDS, screenDoc, withOutputs } from "./outputs.js";
 import type { OutputKind } from "./outputs.js";
@@ -351,7 +353,7 @@ export class OfficeView {
     this.bx = new BxView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), role: () => "owner" });
     this.eb = new EbView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), me: () => ({ id: "me", role: "owner" }) });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
-    this.sch = new SchoolView({ ...(c.langs && c.say ? { langs: c.langs, say: c.say } : {}), places: this.places, invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
+    this.sch = new SchoolView({ academy: () => (this.ac.X.courses.length && !this.ac.sampleOn ? skSourceFor(this.ac.X, () => c.today, (x) => alSay(c.t, x)) : null), ...(c.langs && c.say ? { langs: c.langs, say: c.say } : {}), places: this.places, invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.prp = new PropertyView({ invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, country: () => c.country?.() ?? "", time: (t) => new Date((t + ofOffset(c.country?.() ?? "", c.today)) * 1000).toISOString().slice(0, 16).replace("T", " "), offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), health: (name) => { const M = this.dv.motion, q = M.units.filter((u) => u.name.trim().toLowerCase() === name.trim().toLowerCase()), h = q.length === 1 ? M.statusFor(q[0]!.id) : null; return h ? { service: h.service, unsafe: h.unsafe } : null; } });
     this.kp = new CardView({ t: c.t, icon: c.icon, today: c.today, money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency });

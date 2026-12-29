@@ -4,6 +4,7 @@
  *  LiveFees, LiveTimetable) and ts/src/schoolassist.ts. A guardian sees only their own children and only what the school's limits allow;
  *  where a child is is never shown, no child is compared with another, and a payment counts only when the provider confirms it. Sample
  *  data only. */
+import { LiveNamePass, npOwnHtml } from "../../../ts/src/namepass.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -45,7 +46,7 @@ const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA
 const STAFF = ([["ama", "head"], ["omar", "office"], ["tia", "teacher"], ["ben", "teacher"], ["dan", "driver"], ["olu", "bursar"], ["olga", "owner"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role: role as ScRole }));
 const nowS = (): number => Math.floor(Date.now() / 1000), dayAt = (n: number): string => new Date((nowS() + n * 86_400) * 1000).toISOString().slice(0, 10);
 const REST = new Set<number>(); let ME = "Nadia", AGO = 0, NOTE: { ok: boolean; text: string } | null = null, FETCH = "", KIDS: string[] = [];
-let E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, KIN: LiveFamilies, LIFE: LiveSchoolLife, PATHS: LiveSchoolPaths, HELP: LiveSchoolBetter, WIDE: LiveSchoolWide, TERM = "";
+let NAMES: LiveNamePass, E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, KIN: LiveFamilies, LIFE: LiveSchoolLife, PATHS: LiveSchoolPaths, HELP: LiveSchoolBetter, WIDE: LiveSchoolWide, TERM = "";
 /** The mark the guardian asks about, and why. */
 let ASK = { work: "", why: "" };
 /** What the guardian is typing about days away and money paid ahead. */
@@ -56,7 +57,7 @@ let DONE: { work: string; learner: string; day: string }[] = [];
 let TYPED: SheetTyped = {}, AT: Record<string, number> = {}, HELD: { paper: string; learner: string; answers: Parameters<LiveBank["handIn"]>[2] }[] = [];
 function seed(k = ""): void {
   NOTE = null; FETCH = ""; TYPED = {}; AT = {}; HELD = []; DONE = []; AWAY = { from: "", to: "", why: "" }; PURSE = { add: "", limit: "" }; REST.clear(); ME = k === "limited" ? "Marc" : "Nadia"; AGO = 0;
-  E = new LiveSchool(STAFF, () => dayAt(-AGO), nowS); CARE = new LiveSchoolCare(E); FEES = new LiveFees(E, C.pack().currency); TIME = new LiveTimetable(E, 7, 6);
+  NAMES = new LiveNamePass(() => dayAt(0), () => null); E = new LiveSchool(STAFF, () => dayAt(-AGO), nowS); CARE = new LiveSchoolCare(E); FEES = new LiveFees(E, C.pack().currency); TIME = new LiveTimetable(E, 7, 6);
   const M = t("sch_maths"), R = t("sch_science"), t1 = E.addTerm("ama", t("sch_term_1"), dayAt(-150), dayAt(-60)).id!; TERM = E.addTerm("ama", t("sch_term_1").replace("1", "2"), dayAt(-59), dayAt(30)).id!;
   const cls = E.addClass("omar", "4A", "tia", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!;
   KIDS = ["Zoe", "Sam"].map((n) => { const l = E.enrol("omar", { name: n, adult: false, cls, since: dayAt(-150) }).id!; E.addGuardian("omar", l, "Nadia", "home", ""); return l; }); const [zoe, sam] = KIDS as [string, string]; S.child = zoe;
@@ -118,6 +119,7 @@ function today(): string {
     ${rides ? card("bus", t("of_page_sch_bus"), `<p>${esc(off ? `${t("sch_off")} ${clock(off.t)}${off.to ? ` · ${t("sch_fetched_by")} ${off.to}` : ""}` : on ? `${t(x!.way === "home" ? "sch_way_home" : "sch_way_school")} · ${t("sch_on")} ${clock(on.t)}` : t("sch_not_on"))}</p><p class="note">${esc(t("fam_no_place"))}</p>`) : ""}
     ${questions()}${sponsors()}${leader()}${passes()}${learning()}${daylog()}${awayForm()}${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
       <label class="mfield" for="fetch"><span>${esc(t("crl_f_name"))}</span><input id="fetch" value="${esc(FETCH)}" placeholder="${esc(t("of_grid_eg", { x: "Marta" }))}" autocomplete="off"></label><button class="secondary" data-act="name">${esc(t("acl_save"))}</button>`)}
+    ${card("legal", t("np_title"), npOwnHtml(t, NAMES, "school_enrolment", l, ME, { day: date, online: S.online, back: true }))}
     ${card("agree", t("fam_agree"), ul((["bus", "health"] as const).map((w) => row(t(w === "bus" ? "of_page_sch_bus" : "sch_notes"), "", CARE.agreedTo(l, w) ? `<button class="secondary" data-act="stop:${w}">${esc(t("fam_stop"))}</button>` : `<button class="secondary" data-act="agree:${w}">${esc(t("fam_yes"))}</button>`))))}`;
 }
 const KINDS: Record<SlfKind, string> = { meal: "sch_l_meal", sleep: "sch_l_sleep", care: "sch_l_care", milestone: "sch_l_first" };
@@ -137,8 +139,10 @@ function afterSchool(): string {
 }
 function sponsors(): string {
   const l = HELP.sponsors.filter((x) => x.learner === S.child && !x.ended); if (!l.length) return "";
-  return card("spon", t("sch_help_sponsor"), `${l.map((x) => `<p><bdi>${esc(t("fam_sponsor", { sponsor: x.sponsor, name: name(S.child) }))}</bdi></p><p class="note">${esc(t("fam_sponsor_how", { name: name(S.child) }))}</p>${x.yes ? `<p><span class="tag">${esc(t("of_agreed"))}</span></p><button class="secondary" data-act="spon:${x.id}:no"${offBtn()}>${esc(t("fam_stop"))}</button>` : `<button class="primary" data-act="spon:${x.id}:yes"${offBtn()}>${esc(t("fam_yes"))}</button>`}`).join("")}${later()}`);
+  return card("spon", t("sch_help_sponsor"), `${l.map((x) => `<p><bdi>${esc(t("fam_sponsor", { sponsor: x.sponsor, name: name(S.child) }))}</bdi></p><p class="note">${esc(t("fam_sponsor_how", { name: name(S.child) }))}</p>${x.yes ? `<p><span class="tag">${esc(t("of_agreed"))}</span></p><button class="secondary" data-act="spon:${x.id}:no"${offBtn()}>${esc(t("fam_stop"))}</button>` : `<button class="primary" data-act="spon:${x.id}:yes"${offBtn()}>${esc(t("fam_yes"))}</button>`}${told(x.id)}`).join("")}${later()}`);
 }
+/** What the sponsor has read: the family always sees the same words. */
+const told = (id: string): string => { const r = HELP.forSponsor(id); return r.length ? `<p><strong>${esc(t("sch_sp_told"))}</strong></p>${ul(r.map((x) => row(`${date(x.from)} – ${date(x.to)}`, x.words)))}` : ""; };
 /** Asking the school to look at a mark again, once for each mark; somebody who does not teach that work answers. */
 function askMark(): string {
   const mineA = PATHS.appeals.filter((a) => a.learner === S.child), title = (w: string): string => { const x = E.works.find((y) => y.id === w); return x ? (x.title === x.subject ? x.title : `${x.title} · ${x.subject}`) : ""; }, open = E.works.filter((w) => E.markOf(w.id, S.child)?.state === "final" && !mineA.some((a) => a.work === w.id)); if (!open.length && !mineA.length) return "";
@@ -259,6 +263,8 @@ function act(a: string): void {
   else if (k === "rest") { const n = Number(v); if (REST.has(n)) REST.delete(n); else REST.add(n); }
   else if (k === "name") { const r = CARE.name(ME, l, FETCH.trim()); said(r); if (r.ok) FETCH = ""; }
   else if (k === "unname") said(CARE.unname(ME, l, v));
+  else if (k === "npgive" && S.online) { NAMES.give("school_enrolment", v, ME); said({ ok: true }); }
+  else if (k === "npstop" && S.online) { NAMES.stop("school_enrolment", v, ME); said({ ok: true }); }
   else if (k === "agree") said(CARE.agree(ME, l, v as "bus" | "health"));
   else if (k === "stop") said(CARE.stopAgree(ME, l, v as "bus" | "health"));
   else if (k === "spon" && S.online) said(HELP.agree(ME, v, a.endsWith(":yes")));

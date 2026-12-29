@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Een korte cursus opent naast het scherm dat hij uitlegt.",
@@ -253,6 +253,7 @@
   "fp_sure": "Melden: {what}?",
   "fp_title": "Mijn gezin en mijn huis",
   "fp_what": "Wat er mis is",
+  "fp_words": "{text}",
   "freeze_card": "Kaart blokkeren",
   "freeze_requested": "Blokkering aangevraagd. Pas als geblokkeerd getoond wanneer de uitgever het bevestigt.",
   "frozen": "Geblokkeerd",

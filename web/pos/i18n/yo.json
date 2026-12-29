@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Ilé-ẹ̀kọ́",
   "academy_hint": "Ẹ̀kọ́ kúkúrú kan ṣí lẹ́gbẹ̀ẹ́ ojú-ìwé tí ó ń kọ́ni.",
@@ -253,6 +253,7 @@
   "fp_sure": "Ṣé kí a jábọ̀: {what}?",
   "fp_title": "Ìdílé mi àti ilé mi",
   "fp_what": "Kí ló burú",
+  "fp_words": "{text}",
   "freeze_card": "Dí káàdì",
   "freeze_requested": "A béèrè ìdínà. A ó fi hàn pé ó ti dínà kìkì nígbà tí olùfúnni bá fìdí rẹ̀ múlẹ̀.",
   "frozen": "Ó ti dínà",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Yachay wasi",
   "academy_hint": "Huk pisi yachachiymi yachachisqan pantallapa ladonpi kichakun.",
@@ -253,6 +253,7 @@
   "fp_sure": "¿Willasun: {what}?",
   "fp_title": "Aylluy wasiypas",
   "fp_what": "Imataq mana allinchu",
+  "fp_words": "{text}",
   "freeze_card": "Tarjetata chiriyachiy",
   "freeze_requested": "Chiriyachiy mañasqa. Urquq chiqaqchaptinllam chiriyasqa hina rikhurinqa.",
   "frozen": "Chiriyasqa",

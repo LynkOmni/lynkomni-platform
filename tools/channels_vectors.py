@@ -253,10 +253,10 @@ def build_own():
 
 
 FAM_CTX = {"things": [["a", "Ana", "learner"], ["b", "Ben", "learner"], ["h", "River House A1", "home"], ["g", "Hill House 2", "home"]], "left": 2, "urgent": ["gas", "flood"], "kinds": [["gas", "Gas smell"], ["flood", "Water coming in"]] + [[f"k{i}", f"Kind {i}"] for i in range(3, 11)],
-           "names": {"card": "Report card", "pay": "Pay", "report": "Report a problem", "repairs": "My repairs", "yes": "Yes"},
-           "facts": {"a": {"day": "present", "card": 74, "owed": "$ 40.00", "due": "30 Sep", "pays": True, "repairs": []}, "b": {"day": "none", "card": None, "owed": None, "due": "", "pays": True, "repairs": []},
-                     "h": {"day": "none", "card": None, "owed": "$ 900.00", "due": "5 Jan", "pays": True, "repairs": [["Plumbing", "Given out"]]}, "g": {"day": "none", "card": None, "owed": "$ 90.00", "due": "5 Jan", "pays": False, "repairs": []}}}
-FAM_SESSIONS = [["1111", PIN, "1", "1", "0", "2", "1"], [PIN, "2", "1", "0", "3", "2", "9", "9", "0", "1", "0", "1", "1"], [PIN, "3", "3", "0", "1", "00", "4", "1", "4", "1"], [DURESS, "1", "0"], ["9999"], ["0"], [PIN, "4", "1", "0", "0", "0"]]
+           "names": {"card": "Report card", "work": "Homework", "pay": "Pay", "report": "Report a problem", "repairs": "My repairs", "yes": "Yes"},
+           "facts": {"a": {"day": "present", "card": 74, "owed": "$ 40.00", "due": "30 Sep", "pays": True, "repairs": [], "work": [["Fractions", "Half of a cake is one of two equal parts. " * 6], ["زراعة", "النبات يحتاج إلى الماء والضوء " * 4]] + [[f"Unit {i}", "Read it."] for i in range(3, 11)]}, "b": {"day": "none", "card": None, "owed": None, "due": "", "pays": True, "repairs": [], "work": []},
+                     "h": {"day": "none", "card": None, "owed": "$ 900.00", "due": "5 Jan", "pays": True, "repairs": [["Plumbing", "Given out"]], "work": []}, "g": {"day": "none", "card": None, "owed": "$ 90.00", "due": "5 Jan", "pays": False, "repairs": [], "work": []}}}
+FAM_SESSIONS = [["1111", PIN, "1", "1", "0", "2", "1"], [PIN, "2", "1", "0", "3", "2", "9", "9", "0", "1", "0", "1", "1"], [PIN, "3", "3", "0", "1", "00", "4", "1", "4", "1"], [DURESS, "1", "0"], ["9999"], ["0"], [PIN, "4", "1", "0", "0", "0"], [PIN, "1", "2", "1", "9", "9", "9", "0", "0", "0", "0", "9", "1", "0", "2", "9", "00"], [PIN, "1", "2", "9", "2", "9", "0", "0", "0", "3"]]
 
 
 def build_fam():

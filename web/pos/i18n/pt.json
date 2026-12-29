@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Academia",
   "academy_hint": "Um curso curto abre ao lado do ecrã que explica.",
@@ -253,6 +253,7 @@
   "fp_sure": "Comunicar: {what}?",
   "fp_title": "A minha família e a minha casa",
   "fp_what": "O que está errado",
+  "fp_words": "{text}",
   "freeze_card": "Bloquear cartão",
   "freeze_requested": "Bloqueio pedido. Só aparece bloqueado quando o emissor confirmar.",
   "frozen": "Bloqueado",

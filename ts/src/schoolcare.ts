@@ -234,6 +234,7 @@ export class LiveSchoolCare {
     this.served.push({ learner, day: this.school.today(), sitting, t: this.school.now(), again: c.again }); return { ok: true };
   }
   /** For the bursar's return, as totals only: meals served, and how many of them were free. */
+  eatsFree(learner: string): boolean { return this.freeMeals.has(learner); }
   mealTotals(from: string, to: string): { served: number; free: number } { const m = this.served.filter((s) => s.day >= from && s.day <= to); return { served: m.length, free: m.filter((s) => this.freeMeals.has(s.learner)).length }; }
   lend(by: string, item: string, learner: string, due: string): ScRes {
     const day = this.school.today();

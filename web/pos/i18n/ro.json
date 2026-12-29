@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Un curs scurt se deschide lângă ecranul pe care îl explică.",
@@ -253,6 +253,7 @@
   "fp_sure": "Raportați: {what}?",
   "fp_title": "Familia mea și casa mea",
   "fp_what": "Ce este greșit",
+  "fp_words": "{text}",
   "freeze_card": "Înghețați cardul",
   "freeze_requested": "Înghețare cerută. Apare ca înghețat doar când confirmă emitentul.",
   "frozen": "Înghețat",

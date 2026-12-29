@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kursus ringkas dibuka di sebelah skrin yang diajarnya.",
@@ -253,6 +253,7 @@
   "fp_sure": "Laporkan: {what}?",
   "fp_title": "Keluarga dan rumah saya",
   "fp_what": "Apa yang tidak kena",
+  "fp_words": "{text}",
   "freeze_card": "Bekukan kad",
   "freeze_requested": "Pembekuan diminta. Ditunjukkan sebagai dibekukan hanya apabila pengeluar mengesahkan.",
   "frozen": "Dibekukan",

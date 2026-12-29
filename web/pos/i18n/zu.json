@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Isikhungo sokufunda",
   "academy_hint": "Isifundo esifushane sivuleka eduze kwesikrini esisifundisayo.",
@@ -253,6 +253,7 @@
   "fp_sure": "Bika: {what}?",
   "fp_title": "Umndeni wami nekhaya lami",
   "fp_what": "Yini engalungile",
+  "fp_words": "{text}",
   "freeze_card": "Misa ikhadi",
   "freeze_requested": "Ukumiswa kucelwe. Kuzoboniswa njengokumisiwe kuphela uma umkhiphi eqinisekisa.",
   "frozen": "Limisiwe",

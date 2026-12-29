@@ -2380,6 +2380,32 @@
    "planned_events": [],
    "consent": "person",
    "build_section": "9B"
+  },
+  {
+   "id": "property-vote",
+   "from": "lynkproperty",
+   "to": "lynkvote",
+   "what": "A secret decision of an owners' group is voted in LynkVote, one ballot for each home with its own weight; only the certified totals come back",
+   "events": [
+    "VoteRollImported",
+    "VoteResultCertified"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9B"
+  },
+  {
+   "id": "school-vote",
+   "from": "lynkschool",
+   "to": "lynkvote",
+   "what": "A school's election of a class or house leader is voted in LynkVote; only who was chosen comes back, and a head and the family still say yes",
+   "events": [
+    "VoteRollImported",
+    "VoteResultCertified"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9B"
   }
  ],
  "journeys": [

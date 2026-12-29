@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "אקדמיה",
   "academy_hint": "שיעור קצר נפתח ליד המסך שהוא מלמד.",
@@ -253,6 +253,7 @@
   "fp_sure": "לדווח על: {what}?",
   "fp_title": "המשפחה והבית שלי",
   "fp_what": "מה לא תקין",
+  "fp_words": "{text}",
   "freeze_card": "הקפאת כרטיס",
   "freeze_requested": "התבקשה הקפאה. הכרטיס מוצג כמוקפא רק אחרי שהמנפיק מאשר.",
   "frozen": "מוקפא",

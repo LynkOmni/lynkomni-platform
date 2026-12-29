@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Học viện",
   "academy_hint": "Một khóa học ngắn mở ra bên cạnh màn hình mà nó hướng dẫn.",
@@ -253,6 +253,7 @@
   "fp_sure": "Báo: {what}?",
   "fp_title": "Gia đình và nhà của tôi",
   "fp_what": "Lỗi gì",
+  "fp_words": "{text}",
   "freeze_card": "Khóa thẻ",
   "freeze_requested": "Đã yêu cầu khóa. Thẻ chỉ hiện là đã khóa khi đơn vị phát hành xác nhận.",
   "frozen": "Đã khóa",

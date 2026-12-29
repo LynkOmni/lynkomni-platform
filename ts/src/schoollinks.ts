@@ -38,7 +38,7 @@ export function skAcademyFor(A: LiveAcademy, day: () => string): SkAcademy {
 export type SkTold = { ref: string; event: "FeeInvoiced" | "ClassSynced" | "MarkProposed" | "LessonAttended"; refs: Record<string, string | number> };   // as the contract holds them: counts, a class's own label and fingerprints, never a learner
 export class LiveSchoolLinks {
   sent: Record<string, { id: string; amount: number }> = {}; carried: string[] = []; told: SkTold[] = [];
-  constructor(readonly s: LiveSchool, readonly f: LiveFees, private d: { inv?: LkInvoicer; academy?: SkAcademy; extra?: (learner: string) => number } = {}) {}
+  constructor(readonly s: LiveSchool, readonly f: LiveFees, private d: { inv?: LkInvoicer; readonly academy?: SkAcademy | undefined; extra?: (learner: string) => number } = {}) {}
   private tell(event: SkTold["event"], ref: string, refs: SkTold["refs"]): void { this.told.push({ ref, event, refs }); }
 
   // ---- fees become invoices ----
@@ -90,4 +90,10 @@ export class LiveSchoolLinks {
     return out;
   }
   liveClass(by: string, cls: string, day: string, part: number, live: string): ReturnType<LiveSchoolLinks["attended"]> { const t = this.d.academy?.there(live); return t ? this.attended(by, cls, day, part, t, "lynkacademy") : { ...slNo(this.d.academy ? "not_open" : "not_joined"), marked: 0, left: [] }; }
+}
+/** What a school can choose from in LynkAcademy: its finished papers and its live classes that are over, each with a label. */
+export interface SkSource { door: SkAcademy; papers(): { course: string; lesson: string; label: string }[]; lives(): { id: string; label: string }[] }
+export function skSourceFor(A: LiveAcademy, day: () => string, say: (x: string) => string): SkSource {
+  return { door: skAcademyFor(A, day), papers: () => A.courses.flatMap((c) => (c.versions.at(-1)?.lessons ?? []).filter((l) => l.kind === "quiz" || l.kind === "exam").map((l) => ({ course: c.id, lesson: l.id, label: `${say(c.title)} · ${say(l.title)}` }))),
+    lives: () => A.lives.filter((l) => l.over).map((l) => ({ id: l.id, label: `${say(A.course(l.course)?.title ?? "")} · ${new Date(l.start).toISOString().slice(0, 10)}` })) };
 }

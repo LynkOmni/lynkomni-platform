@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Akademia",
   "academy_hint": "Krótki kurs otwiera się obok ekranu, którego dotyczy.",
@@ -253,6 +253,7 @@
   "fp_sure": "Zgłosić: {what}?",
   "fp_title": "Moja rodzina i mój dom",
   "fp_what": "Co jest nie tak",
+  "fp_words": "{text}",
   "freeze_card": "Zablokuj kartę",
   "freeze_requested": "Zlecono blokadę. Karta będzie pokazana jako zablokowana dopiero po potwierdzeniu wydawcy.",
   "frozen": "Zablokowana",

@@ -11572,6 +11572,7 @@
    ],
    "names": {
     "card": "Report card",
+    "work": "Homework",
     "pay": "Pay",
     "report": "Report a problem",
     "repairs": "My repairs",
@@ -11584,7 +11585,49 @@
      "owed": "$ 40.00",
      "due": "30 Sep",
      "pays": true,
-     "repairs": []
+     "repairs": [],
+     "work": [
+      [
+       "Fractions",
+       "Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. "
+      ],
+      [
+       "زراعة",
+       "النبات يحتاج إلى الماء والضوء النبات يحتاج إلى الماء والضوء النبات يحتاج إلى الماء والضوء النبات يحتاج إلى الماء والضوء "
+      ],
+      [
+       "Unit 3",
+       "Read it."
+      ],
+      [
+       "Unit 4",
+       "Read it."
+      ],
+      [
+       "Unit 5",
+       "Read it."
+      ],
+      [
+       "Unit 6",
+       "Read it."
+      ],
+      [
+       "Unit 7",
+       "Read it."
+      ],
+      [
+       "Unit 8",
+       "Read it."
+      ],
+      [
+       "Unit 9",
+       "Read it."
+      ],
+      [
+       "Unit 10",
+       "Read it."
+      ]
+     ]
     },
     "b": {
      "day": "none",
@@ -11592,7 +11635,8 @@
      "owed": null,
      "due": "",
      "pays": true,
-     "repairs": []
+     "repairs": [],
+     "work": []
     },
     "h": {
      "day": "none",
@@ -11605,7 +11649,8 @@
        "Plumbing",
        "Given out"
       ]
-     ]
+     ],
+     "work": []
     },
     "g": {
      "day": "none",
@@ -11613,7 +11658,8 @@
      "owed": "$ 90.00",
      "due": "5 Jan",
      "pays": false,
-     "repairs": []
+     "repairs": [],
+     "work": []
     }
    }
   },
@@ -11734,6 +11780,13 @@
        "ch_s_choice",
        {
         "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
         "name": "Pay"
        }
       ],
@@ -11806,6 +11859,13 @@
        "ch_s_choice",
        {
         "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
         "name": "Pay"
        }
       ],
@@ -11829,17 +11889,65 @@
      "input": "2",
      "page": [
       [
-       "fp_pay",
+       "ch_s_choice",
        {
-        "amount": "$ 40.00",
-        "name": "Ana"
+        "n": 1,
+        "name": "Fractions"
        }
       ],
       [
        "ch_s_choice",
        {
-        "n": 1,
-        "name": "Yes"
+        "n": 2,
+        "name": "زراعة"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Unit 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Unit 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Unit 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Unit 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Unit 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Unit 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
        }
       ],
       [
@@ -11862,14 +11970,32 @@
      "input": "1",
      "page": [
       [
-       "fp_asked",
-       {}
+       "fp_words",
+       {
+        "text": "Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
       ]
      ],
-     "ends": true,
-     "action": {
-      "pay": "a"
-     }
+     "ends": false,
+     "action": null
     }
    ],
    [
@@ -13301,6 +13427,1316 @@
       ]
      ],
      "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "fp_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Ana"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Ben"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "River House A1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Hill House 2"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "fp_day_present",
+       {
+        "name": "Ana"
+       }
+      ],
+      [
+       "fp_owed",
+       {
+        "amount": "$ 40.00",
+        "day": "30 Sep"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Report card"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Pay"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Fractions"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "زراعة"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Unit 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Unit 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Unit 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Unit 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Unit 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Unit 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "cake is one of two equal parts."
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "cake is one of two equal parts."
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "Half of a cake is one of two equal parts. Half of a cake is one of two equal parts. Half of a cake is one of"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Fractions"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "زراعة"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Unit 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Unit 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Unit 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Unit 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Unit 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Unit 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "fp_day_present",
+       {
+        "name": "Ana"
+       }
+      ],
+      [
+       "fp_owed",
+       {
+        "amount": "$ 40.00",
+        "day": "30 Sep"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Report card"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Pay"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "fp_day_present",
+       {
+        "name": "Ana"
+       }
+      ],
+      [
+       "fp_owed",
+       {
+        "amount": "$ 40.00",
+        "day": "30 Sep"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Report card"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Pay"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "fp_card",
+       {
+        "name": "Ana",
+        "n": 74
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "fp_day_present",
+       {
+        "name": "Ana"
+       }
+      ],
+      [
+       "fp_owed",
+       {
+        "amount": "$ 40.00",
+        "day": "30 Sep"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Report card"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Pay"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Fractions"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "زراعة"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Unit 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Unit 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Unit 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Unit 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Unit 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Unit 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Unit 9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Unit 10"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "fp_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Ana"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Ben"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "River House A1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Hill House 2"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "fp_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Ana"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Ben"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "River House A1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Hill House 2"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "fp_day_present",
+       {
+        "name": "Ana"
+       }
+      ],
+      [
+       "fp_owed",
+       {
+        "amount": "$ 40.00",
+        "day": "30 Sep"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Report card"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Pay"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Fractions"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "زراعة"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Unit 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Unit 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Unit 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Unit 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Unit 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Unit 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Unit 9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Unit 10"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "Read it."
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "fp_words",
+       {
+        "text": "Read it."
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Fractions"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "زراعة"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Unit 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Unit 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Unit 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Unit 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Unit 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Unit 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "fp_day_present",
+       {
+        "name": "Ana"
+       }
+      ],
+      [
+       "fp_owed",
+       {
+        "amount": "$ 40.00",
+        "day": "30 Sep"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Report card"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Homework"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Pay"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "fp_title",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Ana"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Ben"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "River House A1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Hill House 2"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "fp_name",
+       {
+        "name": "River House A1"
+       }
+      ],
+      [
+       "fp_owed",
+       {
+        "amount": "$ 900.00",
+        "day": "5 Jan"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Pay"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Report a problem"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My repairs"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
      "action": null
     }
    ]

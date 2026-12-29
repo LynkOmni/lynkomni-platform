@@ -704,5 +704,6 @@
  "fp_a_card": "Report card",
  "fp_a_report": "Report a problem",
  "fp_a_repairs": "My repairs",
- "fp_name": "Your home: {name}"
+ "fp_name": "Your home: {name}",
+ "fp_words": "{text}"
 }

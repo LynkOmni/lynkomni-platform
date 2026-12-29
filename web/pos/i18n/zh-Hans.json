@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -253,6 +253,7 @@
   "fp_sure": "报告：{what}？",
   "fp_title": "我的家人和我的家",
   "fp_what": "问题是什么",
+  "fp_words": "{text}",
   "freeze_card": "冻结卡片",
   "freeze_requested": "已请求冻结。只有发卡机构确认后，卡片才会显示为已冻结。",
   "frozen": "已冻结",

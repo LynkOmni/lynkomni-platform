@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ba5929444577e9992ad65cb6b9f54214e80e803b8f4b21b3d77195db16b3a0e2",
+ "source_sha256": "6524eb90bd52ef1d5ca078618e9ca4cea2216f399320fe01663d89d288e517f9",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -711,6 +711,7 @@
   "fp_sent": "Your report was sent. You can follow it here.",
   "fp_sure": "Report: {what}?",
   "fp_title": "My family and my home",
-  "fp_what": "What is wrong?"
+  "fp_what": "What is wrong?",
+  "fp_words": "{text}"
  }
 }
