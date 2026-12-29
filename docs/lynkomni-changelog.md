@@ -79,6 +79,11 @@ LynkBooking and LynkLayout, its maker of seat, table, desk, bed, stall and parki
 
 ## v0.462.0 (2026-12-26)
 One map everywhere (lane E): every service's map is the full LynkMap, with its streets, five colours, tools, search and full screen; road news on every map that offers it.
+## v0.461.4 (2026-12-29)
+Only /e.
+- The old address starts /external and /ext are taken out completely. They open nothing and lead nowhere; every service on its own opens only under /e.
+- Tests refuse them in the address map, in the code and in every built page. The two words stay reserved, so nobody can take them as a username.
+
 ## v0.461.3 (2026-12-29)
 LynkOmni's own mail engine and the new sending address, joined with this train.
 - The mail engine with its screens stands in its own folder (mail/) with its own checks. It is not switched on: no mail server, domain or price is live before the owner says so.

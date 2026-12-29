@@ -1575,28 +1575,8 @@
    "side": "internal"
   },
   {
-   "address": "/external",
-   "side": "external"
-  },
-  {
-   "address": "/external/pos?view=all",
-   "side": "external"
-  },
-  {
-   "address": "/ext/pos",
-   "side": "external"
-  },
-  {
    "address": "/extra",
    "side": "internal"
-  },
-  {
-   "address": "app.lynkomni.com/external/chat",
-   "side": "external"
-  },
-  {
-   "address": "app.lynkomni.com/ext",
-   "side": "external"
   },
   {
    "address": "/e/pos?view=all",
@@ -3688,66 +3668,6 @@
   }
  ],
  "moved": [
-  {
-   "path": "/external",
-   "now": "/e"
-  },
-  {
-   "path": "/external/",
-   "now": "/e"
-  },
-  {
-   "path": "/ext",
-   "now": "/e"
-  },
-  {
-   "path": "/ext/",
-   "now": "/e"
-  },
-  {
-   "path": "/external/pos",
-   "now": "/e/pos"
-  },
-  {
-   "path": "/ext/pos",
-   "now": "/e/pos"
-  },
-  {
-   "path": "/external/pos/",
-   "now": "/e/pos"
-  },
-  {
-   "path": "/external/pos/listings/{LOLST}",
-   "now": "/e/pos/listings/{LOLST}"
-  },
-  {
-   "path": "/ext/gate/desk",
-   "now": "/e/gate/desk"
-  },
-  {
-   "path": "/external/pos?view=all",
-   "now": "/e/pos?view=all"
-  },
-  {
-   "path": "/ext/chat/{LOCNV}#last",
-   "now": "/e/chat/{LOCNV}#last"
-  },
-  {
-   "path": "/external?from=mail",
-   "now": "/e?from=mail"
-  },
-  {
-   "path": "/external/sell/sales",
-   "now": "/e/pos/sales"
-  },
-  {
-   "path": "/ext/business/growth/promotions?view=live",
-   "now": "/e/marketing/promotions?view=live"
-  },
-  {
-   "path": "/external/a-later-service",
-   "now": "/e/a-later-service"
-  },
   {
    "path": "/e/sell/sales",
    "now": "/e/pos/sales"

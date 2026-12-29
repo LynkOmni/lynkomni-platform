@@ -39,29 +39,21 @@ class AddressSystem(unittest.TestCase):
         self.assertIsNone(A.redirect("app.lynkomni.com", "/sellers"), "only whole words move")
         self.assertIsNone(A.redirect("lynkomni.com", "/pricing"))
 
-    def test_every_old_side_prefix_opens_the_same_page_under_e(self):
-        """Owner, 27 December 2026: /e is the only prefix of the external side; /external and /ext only redirect, in one step."""
-        app = "app.lynkomni.com"
-        for old in ("/external", "/ext"):
-            for p in A.ADDR["app_paths"]:
-                if p.startswith("/e/"):
-                    self.assertEqual(A.redirect(app, old + p[2:]), p)
-                    self.assertIsNone(A.redirect(app, p), p)                         # one step: where it lands never moves again
-            for path, want in ((old, "/e"), (old + "/", "/e"), (old + "/pos?view=all", "/e/pos?view=all"), (old + "/chat/{LOCNV}#last", "/e/chat/{LOCNV}#last"),
-                               (old + "/sell/sales?view=today", "/e/pos/sales?view=today"), (old + "/business/growth", "/e/marketing"),
-                               (old + "/a-later-service", "/e/a-later-service"), (old + "//elsewhere.example", "/e//elsewhere.example")):
-                self.assertEqual(A.redirect(app, path), want, path)
-            self.assertNotIn(old, "".join(f" {p}/" for p in A.ADDR["app_paths"]))
-        for p in ("/extra", "/externality", "/events", "/e", "/e/pos", "/exchange"):
-            self.assertIsNone(A.redirect(app, p), "only whole words move")
-        for host in ("lynkomni.com", "account.lynkomni.com", "shop.lynkomni.com"):
-            self.assertIsNone(A.redirect(host, "/external/pos"), "the sides are only on the app's address")
+    def test_the_old_side_prefixes_open_nothing(self):
+        """Owner, 29 December 2026: /e is the only side prefix; /external and /ext do not work, not even as a redirect."""
+        for host in ("app.lynkomni.com", "lynkomni.com", "account.lynkomni.com", "shop.lynkomni.com"):
+            for old in ("/external", "/ext"):
+                for path in (old, old + "/", old + "/pos", old + "/pos?view=all", old + "/sell/sales", old + "/chat/{LOCNV}#last"):
+                    self.assertIsNone(A.redirect(host, path), (host, path))
+        for key, paths in A.ADDR.items():
+            if key.endswith(("_paths", "_redirects")):
+                self.assertEqual([p for p in paths if re.match(r"/ext(ernal)?(/|$)", p)], [], key)
+        for p in A.ADDR["app_paths"]: self.assertIsNone(A.redirect("app.lynkomni.com", p), p)                  # where an address lands never moves again
 
     def test_no_page_or_link_uses_an_old_side_prefix(self):
-        """Every source file and every built page writes /e. The old prefixes stand only where they are kept as old: the map's own
-        list, the code and tests that redirect them, and the dated history. The mail folder is a build of its own."""
-        may = {"catalog/addresses.v1.json", "contract/vectors/sides.v1.json", "core/sides.py", "core/addresses.py", "tools/sides_vectors.py", "ts/src/sides.ts",
-               "ts/src/sides.generated.ts", "tests/test_sides.py", "tests/test_address_system.py", "docs/lynkomni-changelog.md", "docs/lynkomni-decisions.md", "CLAUDE.md"}
+        """Every source file and every built page writes /e. The old prefixes stand only in the tests that
+        refuse them, the rule that forbids them and the dated history. The mail folder is a build of its own."""
+        may = {"tests/test_sides.py", "tests/test_address_system.py", "ts/test/sides.test.ts", "docs/lynkomni-changelog.md", "docs/lynkomni-decisions.md", "CLAUDE.md"}
         old = re.compile(r"/ext(?:ernal)?(?=[/\"'`?#),;:\s]|$)")          # a whole first word: not a file's own folder, nor internal/external in a sentence
         before = re.compile(r"(?:^|[^A-Za-z0-9_.*-]|\blynkomni\.com)$")       # what may stand in front of it: nothing, a quote or a space, or LynkOmni's own host
         bad = []
