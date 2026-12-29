@@ -56,6 +56,34 @@
    "retranslated": 31,
    "texts": 31
   },
+  "arriveboard": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "de7a09ed62f2d94c821ba6ffc713d4ad4efa0a80acffa0b5d3e126e1e793a6db",
+   "retranslated": 25,
+   "texts": 25
+  },
+  "askhere": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "9eda48587efee57795189cb6a83c44917f8a1f8b15de4aff12a41032f7dc95a3",
+   "retranslated": 31,
+   "texts": 31
+  },
   "assist": {
    "checks": [
     "counts",
@@ -83,6 +111,20 @@
    "fingerprint": "b44fdd94d5f813f535ff3422cfbff7f425df42c365fa56d58461ef0c67c48a3c",
    "retranslated": 0,
    "texts": 148
+  },
+  "betting": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "2c1f2cde179aae608c626fe7ebdeb2562e5d8aae9456430db2dfe0890b885fd5",
+   "retranslated": 131,
+   "texts": 131
   },
   "blog": {
    "checks": [
@@ -238,6 +280,90 @@
    "retranslated": 67,
    "texts": 67
   },
+  "cctv-camera": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "a4caab2ef6fb32694bdc3f9cf96f825cc0abddb839f65cbce45f2d8c817071d9",
+   "retranslated": 1,
+   "texts": 1
+  },
+  "cctv-monitor": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "97a9d405c62e56e40154a840a05df362fd41f0283631efdfdbb5d3a0e37ce9b1",
+   "retranslated": 1,
+   "texts": 1
+  },
+  "cctv-phone": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "e1e9b5ef3fd69987929ea5eb1d8e422f50dbbd45ad6b3700fead5f5c2ff1d372",
+   "retranslated": 1,
+   "texts": 1
+  },
+  "cctv-recorder": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "cab2ac1b60bc1513910ef8756301979041211443fa58f2261fddca39796d0881",
+   "retranslated": 1,
+   "texts": 1
+  },
+  "cctv-room": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "d4cbc8dc0816241d6027b0297dbb91bf34bf3c7b28d7297506d5523cf9231231",
+   "retranslated": 1,
+   "texts": 1
+  },
+  "cctv-wall": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "c1f1c59c0a0266b576939eeab8c9bc395317d6d1be0120379518aaf515fccc43",
+   "retranslated": 1,
+   "texts": 1
+  },
   "chat": {
    "checks": [
     "counts",
@@ -308,6 +434,20 @@
    "retranslated": 0,
    "texts": 13
   },
+  "email": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "8eb98d7fc0d7b5464fcb3171eca879ca8a8070de4fd4ed561c72b0b1599ee486",
+   "retranslated": 118,
+   "texts": 118
+  },
   "exchange-phone": {
    "checks": [
     "counts",
@@ -363,6 +503,20 @@
    "fingerprint": "dd03db3441a1991faef500019f05169b8e3a45c16efc1cf7eae431f3b3730b3d",
    "retranslated": 0,
    "texts": 68
+  },
+  "gate-control": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "f2677a2d93cbe0c2e962dbbe2ef5a6da21db9c1327fadf8b2a524347b6b826dd",
+   "retranslated": 1,
+   "texts": 1
   },
   "gate-desk": {
    "checks": [
@@ -742,6 +896,20 @@
    "retranslated": 5,
    "texts": 5
   },
+  "mapwall": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "4ce0e1991a6d2f934b86d926d068c667d191867643f70ef6545bc010b04f5e59",
+   "retranslated": 13,
+   "texts": 13
+  },
   "market": {
    "checks": [
     "counts",
@@ -994,6 +1162,20 @@
    "retranslated": 0,
    "texts": 73
   },
+  "occupancy": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "0d5e6a6c6bd8f6f5a8a4c06cbee74f9c0d133bd26ff22b3550ec873b396a2ed4",
+   "retranslated": 23,
+   "texts": 23
+  },
   "order-board": {
    "checks": [
     "counts",
@@ -1049,6 +1231,20 @@
    "fingerprint": "3a9343385ea347e0493eeb0f58c6b729bfe8ffb1ec775edb99b7cc6933c6cdf4",
    "retranslated": 0,
    "texts": 17
+  },
+  "ownroles": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "49e6300ab49fc5ca3a034c862777169fad358ff6e51ea882ba6c20c5f3170607",
+   "retranslated": 14,
+   "texts": 14
   },
   "partner-hub": {
    "checks": [
@@ -1134,6 +1330,20 @@
    "retranslated": 1,
    "texts": 33
   },
+  "placechat": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "42fd31b2883ac96e02c9cc1fd007b9908a63299d8f34c89fe14d90b3e5eb9260",
+   "retranslated": 24,
+   "texts": 24
+  },
   "plans": {
    "checks": [
     "counts",
@@ -1218,6 +1428,20 @@
    "retranslated": 37,
    "texts": 37
   },
+  "property-homes": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "ad7f1fe1e79753d225c90c2d7e8894c38a3643f09bc4cd731d98937e22c36e58",
+   "retranslated": 45,
+   "texts": 45
+  },
   "queue-page": {
    "checks": [
     "counts",
@@ -1231,6 +1455,20 @@
    "fingerprint": "d5618073d3100f869aaf4d400dcd1e4af77cd679a7726d75cb687e0249d14aa1",
    "retranslated": 0,
    "texts": 5
+  },
+  "realhere": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "de06f2f1f99f8d2910572c1a214aa1b4087095b1bb9c635493540c3bf222d81a",
+   "retranslated": 22,
+   "texts": 22
   },
   "rider-phone": {
    "checks": [
@@ -1260,6 +1498,20 @@
    "retranslated": 3,
    "texts": 94
   },
+  "scansteps": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "f9f5001057b9a5a9c4cddb7f37771dfdf8f9105442cf25f9a1f49aa084e51f79",
+   "retranslated": 8,
+   "texts": 8
+  },
   "school-family": {
    "checks": [
     "counts",
@@ -1271,6 +1523,20 @@
    ],
    "date": "2026-12-29",
    "fingerprint": "7acad25cae349811f17de8ef859adbadafd236f25753d20f3d3ebe9a955f339d",
+   "retranslated": 44,
+   "texts": 44
+  },
+  "school-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "33e440b05d124fe5a0323639728c842436b38ace79d6584a89567f42c247bbb0",
    "retranslated": 44,
    "texts": 44
   },
@@ -1287,6 +1553,20 @@
    "fingerprint": "75dd6a484d34b2ae05b96e3e8b8d3cc69b46fdecbc7b9e349bcdedcd0da12d0c",
    "retranslated": 2,
    "texts": 2
+  },
+  "screenplan": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "7dc7356db00d7c24da3f9424e88e1037d1c6832c55b07b333ab63d6fb6df76a3",
+   "retranslated": 27,
+   "texts": 27
   },
   "screenshow": {
    "checks": [
@@ -1442,6 +1722,20 @@
    "retranslated": 1,
    "texts": 5
   },
+  "todo": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "7f371d85cf11abede64b07aaec5a13e765a0770b7d621e564fadc8073738a342",
+   "retranslated": 48,
+   "texts": 48
+  },
   "trace-rider-phone": {
    "checks": [
     "counts",
@@ -1470,6 +1764,20 @@
    "retranslated": 0,
    "texts": 2
   },
+  "trackhere": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "9ca66203ce2fd31a9488f0aee8149ddb4a33b90c7d2c3a2be31b73ef72318768",
+   "retranslated": 14,
+   "texts": 14
+  },
   "tracking": {
    "checks": [
     "counts",
@@ -1497,6 +1805,34 @@
    "fingerprint": "546c052b104dd779ad4e2408606a41ea076a48502aa51ca2590a9bb777ecf44a",
    "retranslated": 0,
    "texts": 6
+  },
+  "visitend": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "fe2d3400f75a49ca4a2e551d9d5c8c3a2691245f9cceab006706d869cc785a55",
+   "retranslated": 9,
+   "texts": 9
+  },
+  "visits": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "93baf2c46bb06abc6d7b6dead1cc02a8a11aafd852c71a657a0b358211278275",
+   "retranslated": 36,
+   "texts": 36
   },
   "vote": {
    "checks": [

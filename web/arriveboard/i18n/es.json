@@ -28,7 +28,7 @@
   "ab_ramp": "Sin escalones",
   "ab_say": "{line}, {place}: ya está en el andén {bay}.",
   "ab_stale": "Las horas pueden haber cambiado. Esta pantalla no está al día.",
-  "ab_time": "Tiempo",
+  "ab_time": "Hora",
   "ab_to": "Hacia",
   "ab_undo": "Deshacer"
  }

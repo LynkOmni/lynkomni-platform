@@ -28,7 +28,7 @@
   "ab_ramp": "Lépcsőmentes",
   "ab_say": "{line}, {place}: megérkezett a(z) {bay} kocsiálláshoz.",
   "ab_stale": "Az időpontok változhattak. Ez a képernyő nem friss.",
-  "ab_time": "Idő",
+  "ab_time": "Időpont",
   "ab_to": "Hová",
   "ab_undo": "Visszavonás"
  }
