@@ -40,7 +40,7 @@ export interface CamDeskHost {
   /** How much the line carries, in kilobits a second; null when the desk is on the site itself and nothing has to be spared. */
   line?: () => number | null;
   /** The time zone of the place, the same one its clock is drawn in. */
-  zone?: () => string;
+  zone?: () => string; /** The locale times are written in. */ locale?: () => string;
   /** The language the person types in. */
   lang?: () => string;
   /** The panic button, on a phone somebody carries. */
@@ -70,7 +70,7 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
   const siteName = (id: string): string => CAMS.site(id)?.name ?? "", camName = (id: string): string => t(CAMS.camera(id)?.name ?? "");
   const boss = (): boolean => h.role() === "manager" || h.role() === "owner";
   /** A moment of earlier to the second: with minutes only, nobody sees a picture move on. */
-  const sharp = (s: number): string => new Intl.DateTimeFormat(h.lang?.() ?? "en", { timeStyle: "medium", ...(h.zone ? { timeZone: h.zone() } : {}) }).format(new Date(s * 1000));
+  const sharp = (s: number): string => new Intl.DateTimeFormat(h.locale?.() ?? "en", { timeStyle: "medium", ...(h.zone ? { timeZone: h.zone() } : {}) }).format(new Date(s * 1000));
   /** How far the place's clock is ahead of the world's, in seconds. */
   function ahead(s: number): number { if (!h.zone) return CAMS.offset; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: h.zone(), hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date(s * 1000)).map((x) => [x.type, Number(x.value)])); return Math.round((Date.UTC(p["year"]!, p["month"]! - 1, p["day"], p["hour"], p["minute"]) / 1000 - s) / 60) * 60; }
   /** What a camera shows at a moment: its own picture, what was seen then, and the areas nobody may see. */
@@ -280,7 +280,7 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
   /** A manager puts the site itself or one of its cameras on the map, with the two numbers any map app gives. */
   function putHtml(site: string): string {
     if (!h.map || !boss()) return ""; const cams = CAMS.cameras.filter((c) => c.site === site), what = cams.some((c) => c.id === F.put) ? F.put : "", pick = (id: string, key: string, word: string, value: string, opts: readonly (readonly [string, string])[]): string => choose(id, key, word, value, opts, 'data-order="fixed" data-why="most_used"');
-    return `<section class="card" aria-labelledby="c_mpp"><h3 id="c_mpp">${esc(t("cv_mp_put"))}</h3>${pick("cPut", "put", "cv_cameras", what, [["", siteName(site)], ...cams.map((c) => [c.id, camName(c.id)] as const)])}${error("put", "cPutAt")}${field("cPutAt", "put_at", "cv_mp_nums", "-1.2833, 36.8235", F.put_at)}${what ? pick("cPutDir", "put_dir", "cv_mp_dir", F.put_dir, ["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((d, i) => [String(i * 45), t(`mp_c_${d}`)] as const)) + pick("cPutFar", "put_far", "cv_mp_far", F.put_far, [5, 10, 20, 30, 50, 100].map((m) => [String(m), new Intl.NumberFormat(h.lang?.() ?? "en", { style: "unit", unit: "meter" }).format(m)] as const)) : ""}<div class="acts">${btn("put", "save", true)}</div></section>`;
+    return `<section class="card" aria-labelledby="c_mpp"><h3 id="c_mpp">${esc(t("cv_mp_put"))}</h3>${pick("cPut", "put", "cv_cameras", what, [["", siteName(site)], ...cams.map((c) => [c.id, camName(c.id)] as const)])}${error("put", "cPutAt")}${field("cPutAt", "put_at", "cv_mp_nums", "-1.2833, 36.8235", F.put_at)}${what ? pick("cPutDir", "put_dir", "cv_mp_dir", F.put_dir, ["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((d, i) => [String(i * 45), t(`mp_c_${d}`)] as const)) + pick("cPutFar", "put_far", "cv_mp_far", F.put_far, [5, 10, 20, 30, 50, 100].map((m) => [String(m), new Intl.NumberFormat(h.locale?.() ?? "en", { style: "unit", unit: "meter" }).format(m)] as const)) : ""}<div class="acts">${btn("put", "save", true)}</div></section>`;
   }
   /** The signs of a place. Each says only what is so there: it is filmed, plates are read, and LynkOmni looks after it. */
   const SIGNS = h.signs ? new SignDesk(h.signs) : null;

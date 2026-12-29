@@ -10,6 +10,7 @@ import { tsPlain } from "./tillsell.js";
 
 export interface TdBuyer extends TsBuyer { phone?: string; email?: string; company?: string; address?: string; tax_no?: string }
 export interface TdItem { id: string; name: string; price: number; barcode: string }
+import type { TillPics } from "./tillpics.js";
 export interface TyHost {
   /** How many of one size or kind the shop had when the day began; the till takes off what it sold. */ stock?: (sku: string, option: string) => number | null;
   /** A new customer joins the shop's own list; false when the list refuses it. */ newBuyer?: (b: TdBuyer) => boolean;
@@ -17,7 +18,7 @@ export interface TyHost {
   /** An item was changed, or is new (no id yet): the device writes its event and gives back the item's number. */ keepItem?: (x: TdItem, isNew: boolean) => string;
   /** Printing or sending a past sale again. */ again?: (sale: string, how: "print" | "send" | "gift") => void;
 }
-export interface TyUi extends TsUi { who: () => string; clock: (at: number) => string; ask: (run: (yes?: string) => TlRes & { amount?: number }, done: string, v?: () => Record<string, string | number>) => void; code: () => string; gaveCredit: (code: string, amount: number, sku: string, qty: number, why: string) => void }
+export interface TyUi extends TsUi { who: () => string; clock: (at: number) => string; ask: (run: (yes?: string) => TlRes & { amount?: number }, done: string, v?: () => Record<string, string | number>) => void; code: () => string; gaveCredit: (code: string, amount: number, sku: string, qty: number, why: string) => void; /** The picture of an item: the small one, and its own part of the item's step. */ pics?: () => TillPics | null }
 export const TY_VIEWS: Readonly<Record<string, string>> = { pick: "tp_choose", how: "tp_how", notax: "tp_notax", swap: "tp_swap", sales: "tp_sales", holdname: "tp_hold", outs: "tp_out", newbuyer: "tp_newbuyer", item: "tp_item", itemform: "tp_item" };
 const tyEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Minutes until goods are collected. */
@@ -37,7 +38,7 @@ export class TillDay {
   /** An item with sizes or kinds asks for them first: true when it does. */
   tap(p: TcItem, qty = 1000): boolean { if (!p.choices?.length || this.cart.till.outs[p.id]) return false; this.pick = { sku: p.id, qty, got: {} }; return true; }
 
-  private field(key: string, word: string, eg: string, mode = "text"): string { const w = tyEsc(this.t(word)); return `<label class="tp-field"><span>${w}</span><input id="tpDay-${key}" data-tp="day:${key}" inputmode="${mode}" autocomplete="off" ${key === "find" ? 'type="search" data-recents' : 'maxlength="120"'} value="${tyEsc(this.f[key] ?? "")}" aria-label="${w}" placeholder="${tyEsc(eg)}"></label>`; }
+  private field(key: string, word: string, eg: string, mode = "text"): string { const w = tyEsc(this.t(word)); return `<label class="tp-field"><span>${w}</span><input id="tpDay-${key}" data-tp="day:${key}" inputmode="${mode}" autocomplete="off" ${key === "find" ? 'type="search" data-recents' : mode === "numeric" ? 'maxlength="14" data-count="off"' : 'maxlength="120"'} value="${tyEsc(this.f[key] ?? "")}" aria-label="${w}" placeholder="${tyEsc(eg)}"></label>`; }
   /** How many of one size are left: what the day began with, less what this till sold or has in a basket. */
   private left(sku: string, option: string): number | null {
     const n = this.h.stock?.(sku, option) ?? null; if (n === null) return null; let gone = 0;
@@ -72,8 +73,8 @@ export class TillDay {
     if (view === "holdname") return `${this.field("name", "tp_name", this.t("tp_hold_eg"))}<div class="tp-row">${this.u.btn("holdit", this.t("tp_hold"), "primary")}</div>`;
     if (view === "outs") return `<ul class="tp-list">${C.goods().map((g) => { const w = this.u.name(g.id), on = !!T.outs[g.id]; return `<li><span>${tyEsc(w)}${on ? ` · <strong>${tyEsc(this.t("tp_out"))}</strong>` : ""}</span>${this.u.btn(`outs:${g.id}`, this.t(on ? "tp_on" : "tp_out"), "ghost", "", w)}</li>`; }).join("")}</ul>`;
     if (view === "newbuyer") return `<p class="tp-note">${tyEsc(this.t("tp_buyer_rule"))} ${tyEsc(this.t("tp_only_name"))}</p>${this.field("name", "tp_name", "Amara Diallo")}${this.h.contact?.html() ?? ""}${this.field("company", "tp_company", "Diallo Foods")}${this.field("address", "tp_address", "12 Market Street")}${this.field("tax_no", "tp_tax_no", "TX-40218")}<div class="tp-row">${this.u.btn("buyerok", this.t("tp_d_do"), "primary")}</div>`;
-    if (view === "item") return `<div class="tp-row">${this.u.btn("itemof:", this.t("tp_new_item"), "primary")}</div><ul class="tp-list">${C.goods().map((g) => `<li><span><strong>${tyEsc(this.u.name(g.id))}</strong><br><small>${tyEsc(this.u.money(g.price))}</small></span>${this.u.btn(`itemof:${g.id}`, this.t("tp_change"), "ghost", "", this.u.name(g.id))}</li>`).join("")}</ul>`;
-    return `${this.item ? `<p><strong>${tyEsc(this.u.name(this.item))}</strong></p>` : this.field("name", "tp_iname", "Honey 500 g")}${this.u.sum("tp_price", 1500)}${this.u.letters() ? this.field("barcode", "tp_barcode", "6001234500017", "numeric") : ""}<div class="tp-row">${this.u.btn("itemok", this.t("tp_d_do"), "primary")}</div>`;
+    if (view === "item") return `<div class="tp-row">${this.u.btn("itemof:", this.t("tp_new_item"), "primary")}</div><ul class="tp-list">${C.goods().map((g) => `<li><span class="tp-withpic">${this.u.pics?.()?.tile(g.id) ?? ""}<span><strong>${tyEsc(this.u.name(g.id))}</strong><br><small>${tyEsc(this.u.money(g.price))}</small></span></span>${this.u.btn(`itemof:${g.id}`, this.t("tp_change"), "ghost", "", this.u.name(g.id))}</li>`).join("")}</ul>`;
+    return `${this.item ? `<p><strong>${tyEsc(this.u.name(this.item))}</strong></p>` : this.field("name", "tp_iname", "Honey 500 g")}${this.u.sum("tp_price", 1500)}${this.u.letters() ? this.field("barcode", "tp_barcode", "6001234500017", "numeric") : ""}${this.u.pics?.()?.html(this.item, this.item ? this.u.name(this.item) : this.f["name"] ?? "") ?? ""}<div class="tp-row">${this.u.btn("itemok", this.t("tp_d_do"), "primary")}</div>`;
   }
   menuHtml(basket: boolean): string {
     const has = !!this.cart.sale()?.lines.length, L = this.u.letters(), b = (v: string, w: string): string => this.u.btn(`open:${v}`, this.t(w));
@@ -112,10 +113,10 @@ export class TillDay {
       for (const [key, val] of [["phone", c?.phone], ["email", c?.email], ["company", this.f["company"]], ["address", this.f["address"]], ["tax_no", this.f["tax_no"]]] as const) if (val?.trim()) b[key] = val.trim();
       if (!this.h.newBuyer?.(b)) return no("tl_why_state"); if (C.sale()?.state === "open") T.buyer(C.id, b); this.h.contact?.clear(); return { r: ok, view: "", said: "tp_ok_held" };
     }
-    if (k === "itemof") { this.item = v; this.f = { barcode: C.goods().find((g) => g.id === v)?.barcode ?? "" }; return { r: ok, view: "itemform" }; }
+    if (k === "itemof") { this.item = v; this.u.pics?.()?.open(v); this.f = { barcode: C.goods().find((g) => g.id === v)?.barcode ?? "" }; return { r: ok, view: "itemform" }; }
     if (k === "itemok") {
       const id = this.item, name = id ? this.u.name(id) : (this.f["name"] ?? "").replace(/\s+/g, " ").trim(), barcode = this.u.digits(this.f["barcode"] ?? "").replace(/\s/g, ""); if (!name) return no("tl_why_item"); if (barcode && !/^[0-9]{6,14}$/.test(barcode)) return no("tl_why_code13"); if (barcode && C.goods().some((g) => g.id !== id && g.barcode === barcode)) return no("tl_why_twice"); const price = this.u.typed(); if (!price) return { r: { ok: false, why: "" } };
-      this.u.ask((yes) => { const w = T.mayChange(this.u.who(), yes); if (!w.ok) return w; const n = this.h.keepItem!({ id, name, price, barcode }, !id); return T.sells({ sku: n, name, ...(barcode ? { barcode } : {}) }, price); }, "tp_ok_held"); this.item = ""; return { r: ok };
+      this.u.ask((yes) => { const w = T.mayChange(this.u.who(), yes); if (!w.ok) return w; const n = this.h.keepItem!({ id, name, price, barcode }, !id); this.u.pics?.()?.renamed(id, n); return T.sells({ sku: n, name, ...(barcode ? { barcode } : {}) }, price); }, "tp_ok_held"); this.item = ""; return { r: ok };
     }
     return null;
   }

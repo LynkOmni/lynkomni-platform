@@ -166,7 +166,7 @@ const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]), SELFS = sfSample(TILL.sh
 const BUYER_TEL = new TillContact(() => fieldCtx(), () => pack().code);
 const SHIRTS_LEFT: Record<string, number> = { S: 4, M: 7, L: 1 };
 const REWARDS = tcRewards(), WEB = toSample(CATALOG.slice(0, 5), nowSec());
-const PART: TillPart = new TillPart(CART, { rewards: () => REWARDS, rewardOff: TC_REWARD_OFF, today: () => new Date(Date.now()).toISOString().slice(0, 10), giftWays: () => (["cash", "card", "mobile_money"] as PaymentMethod[]).filter((m) => methodOk(m)).map((m) => [m, t("method_" + m)] as const), online: (u) => new TillOrders({ orders: () => (S.online && S.view !== "limited" ? WEB.list : null), moveOrder: WEB.move }, u, nowSec),
+const PART: TillPart = new TillPart(CART, { pics: { draw: () => draw(), online: () => S.online, id: () => newId(), emit: (type, payload) => { emit(type, payload); } }, rewards: () => REWARDS, rewardOff: TC_REWARD_OFF, today: () => new Date(Date.now()).toISOString().slice(0, 10), giftWays: () => (["cash", "card", "mobile_money"] as PaymentMethod[]).filter((m) => methodOk(m)).map((m) => [m, t("method_" + m)] as const), online: (u) => new TillOrders({ orders: () => (S.online && S.view !== "limited" ? WEB.list : null), moveOrder: WEB.move }, u, nowSec),
   empties: () => TC_EMPTIES, sellers: () => (S.view === "limited" ? [] : STAFF.staff.map((x) => ({ id: x.person, name: x.name }))), foreign: () => tcForeign(pack().currency, new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, (n) => money(n)), foreignCash: (worth) => { if (worth < CART.due()) PART.pays(worth); pay("cash", worth); },
   cancelled: (sale, why) => { const x = S.sales.find((y) => y.till === sale); if (!x || x.voided) return; x.voided = true; emit("SaleVoided", { sale_id: x.sale.sale_id, reason_code: why }); }, invoiced: () => undefined, stock: (sku, o) => (CATALOG.find((p) => p.id === sku)?.name === "T-shirt" ? (SHIRTS_LEFT[o] ?? null) : null), contact: BUYER_TEL, tell: (x) => { S.flash = x; window.setTimeout(() => { S.flash = ""; toastGone(); }, 4000); },
   newBuyer: (b) => { b.id = newId(); BUYERS.push(b); emit("CustomerRecordCreated", { record_id: b.id, kind: "customer", source: "sale" }); return true; },
@@ -573,7 +573,7 @@ function view(): string {
       const cats = ["all", "food", "drinks", "home"];
       const items = PART.sell.order(CATALOG.filter((p) => S.category === "all" || p.category === S.category));
       return `${top("LynkPOS", false)}<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${cats.map((k) => `<button role="tab" aria-selected="${S.category === k}" data-act="cat:${k}">${esc(t(k))}</button>`).join("")}</div>${S.view === "limited" ? "" : PART.sell.toolsHtml()}
-        <div class="grid">${items.map((p) => { const q = S.cart.lines().find((l) => l.product.id === p.id); return `<button class="tile" data-act="add:${p.id}"><span class="nm">${esc(p.name)}</span><span class="pr">${esc(money(p.price))}</span>${q ? `<span class="qty" aria-label="in basket">${q.qtyMilli / 1000}</span>` : ""}</button>`; }).join("")}</div>
+        <div class="grid">${items.map((p) => { const q = S.cart.lines().find((l) => l.product.id === p.id); return `<button class="tile" data-act="add:${p.id}">${PART.pic(p.id)}<span class="nm">${esc(p.name)}</span><span class="pr">${esc(money(p.price))}</span>${q ? `<span class="qty" aria-label="in basket">${q.qtyMilli / 1000}</span>` : ""}</button>`; }).join("")}</div>
         ${S.flash ? `<div class="toast" role="status">${icon("ui-check")}${esc(S.flash)}</div>` : ""}${totalBar(t("cart"), "go:cart", S.cart.lines().length > 0)}`;
     }
     case "cart":
@@ -836,7 +836,7 @@ function wire(): void {
   });
   $("#display").addEventListener("focusin", (ev) => { const b = ev.target as HTMLInputElement; if (b.closest?.(".es") && b.matches("input")) PV_BOX = b.id; });
   $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } if (b.dataset["tp"] && PART.input(b.dataset["tp"], b.value)) return; DSH.input(ev.target as HTMLInputElement); });
-  $("#display").addEventListener("change", (ev) => { const el = ev.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
+  $("#display").addEventListener("change", (ev) => { const el = ev.target as HTMLSelectElement; if (PART.file(ev.target as HTMLInputElement)) return; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   $("#tapzone").addEventListener("click", tapCard);
   $("#slot").addEventListener("click", tapCard);

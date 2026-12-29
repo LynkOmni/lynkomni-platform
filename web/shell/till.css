@@ -79,3 +79,13 @@ button.tp-ln { display: block; margin-block-end: 6px; inline-size: 100%; grid-co
 /* On a narrow screen the room shows its tables only: the bar, the door and the rest would be too small to read. */
 .tb-wide { container-type: inline-size; }
 @container (max-width: 420px) { .tb-plan .pp-part:has(.pp-obj) { display: none; } }
+/* Pictures of the goods (ts/src/tillpics.ts): on a tile above the name, small beside a line, larger on the item's own step. */
+.tp-pic { inline-size: 100%; block-size: 56px; object-fit: cover; border-radius: var(--radius-small); display: block; }
+.tp-withpic { display: flex; align-items: center; gap: 12px; min-inline-size: 0; } .tp-withpic > .tp-pic, .cbasket .tp-pic { inline-size: 44px; block-size: 44px; flex: none; }
+.cbasket li:has(.tp-pic) { align-items: center; } .cbasket li > .cwithpic { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
+.tb-pic { max-inline-size: 260px; margin-block: 8px; } .tb-pic .tp-pic { block-size: 160px; }
+.tp-picbox { margin-block: 12px; } .tp-picbox .tp-big { inline-size: 160px; block-size: 160px; border-radius: var(--radius-card); }
+.tp-picbox label.tp-chip { display: inline-flex; align-items: center; }
+.tp-file { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); } .tp-file:focus-visible + .tp-chip { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.tp-picbox .bd-rules { font: 13px/1.45 var(--font-body); color: var(--text-secondary); } .tp-picbox .bd-rules ul { margin: 4px 0 0; padding-inline-start: 18px; } .tp-picbox .bd-rules-head { margin: 0; font-weight: 600; color: var(--text-primary); }
+.tp-picbox .bd-marked { position: relative; display: inline-block; max-inline-size: 260px; } .tp-picbox .bd-marked img { inline-size: 100%; display: block; } .tp-picbox .bd-mark { position: absolute; border: 3px solid var(--status-danger, currentColor); }

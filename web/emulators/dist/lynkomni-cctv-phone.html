@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lfv4q8C8BErLZcBB8kMd4442C6HVQ2gcogd6npdbVR8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-I++JVW+fxSXByk6+/EuaywB+gsTSoqD23LVXkrMOVko='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Phone on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkCCTV on a phone: sign in with your own PIN, see what needs somebody now, press the panic button, open a camera live or earlier, speak through it, sound its siren or switch on its lights, find a moment and keep it. The owner sees every site; a guard sees the cameras they may see.">
@@ -14883,7 +14883,7 @@ function camDesk(h, w0) {
         F[k] = ""; OPEN = null; }
     const siteName = (id) => CAMS.site(id)?.name ?? "", camName = (id) => t(CAMS.camera(id)?.name ?? "");
     const boss = () => h.role() === "manager" || h.role() === "owner";
-    const sharp = (s) => new Intl.DateTimeFormat(h.lang?.() ?? "en", { timeStyle: "medium", ...(h.zone ? { timeZone: h.zone() } : {}) }).format(new Date(s * 1000));
+    const sharp = (s) => new Intl.DateTimeFormat(h.locale?.() ?? "en", { timeStyle: "medium", ...(h.zone ? { timeZone: h.zone() } : {}) }).format(new Date(s * 1000));
     function ahead(s) { if (!h.zone)
         return CAMS.offset; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: h.zone(), hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date(s * 1000)).map((x) => [x.type, Number(x.value)])); return Math.round((Date.UTC(p["year"], p["month"] - 1, p["day"], p["hour"], p["minute"]) / 1000 - s) / 60) * 60; }
     function picture(id, at = 0, stamp = "") {
@@ -15217,7 +15217,7 @@ function camDesk(h, w0) {
         if (!h.map || !boss())
             return "";
         const cams = CAMS.cameras.filter((c) => c.site === site), what = cams.some((c) => c.id === F.put) ? F.put : "", pick = (id, key, word, value, opts) => choose(id, key, word, value, opts, 'data-order="fixed" data-why="most_used"');
-        return `<section class="card" aria-labelledby="c_mpp"><h3 id="c_mpp">${esc(t("cv_mp_put"))}</h3>${pick("cPut", "put", "cv_cameras", what, [["", siteName(site)], ...cams.map((c) => [c.id, camName(c.id)])])}${error("put", "cPutAt")}${field("cPutAt", "put_at", "cv_mp_nums", "-1.2833, 36.8235", F.put_at)}${what ? pick("cPutDir", "put_dir", "cv_mp_dir", F.put_dir, ["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((d, i) => [String(i * 45), t(`mp_c_${d}`)])) + pick("cPutFar", "put_far", "cv_mp_far", F.put_far, [5, 10, 20, 30, 50, 100].map((m) => [String(m), new Intl.NumberFormat(h.lang?.() ?? "en", { style: "unit", unit: "meter" }).format(m)])) : ""}<div class="acts">${btn("put", "save", true)}</div></section>`;
+        return `<section class="card" aria-labelledby="c_mpp"><h3 id="c_mpp">${esc(t("cv_mp_put"))}</h3>${pick("cPut", "put", "cv_cameras", what, [["", siteName(site)], ...cams.map((c) => [c.id, camName(c.id)])])}${error("put", "cPutAt")}${field("cPutAt", "put_at", "cv_mp_nums", "-1.2833, 36.8235", F.put_at)}${what ? pick("cPutDir", "put_dir", "cv_mp_dir", F.put_dir, ["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((d, i) => [String(i * 45), t(`mp_c_${d}`)])) + pick("cPutFar", "put_far", "cv_mp_far", F.put_far, [5, 10, 20, 30, 50, 100].map((m) => [String(m), new Intl.NumberFormat(h.locale?.() ?? "en", { style: "unit", unit: "meter" }).format(m)])) : ""}<div class="acts">${btn("put", "save", true)}</div></section>`;
     }
     const SIGNS = h.signs ? new SignDesk(h.signs) : null;
     const noticeOf = (site) => { const v = WORKS.visit?.sign(site); return v?.films ? { who: v.who, why: v.why, contact: v.contact } : null; };
@@ -16570,7 +16570,7 @@ const PATH = "/cctv", num = (n) => new Intl.NumberFormat(C.locale()).format(n), 
 const MIC = new AccessGate({ root: () => document.querySelector("#screen"), t: () => t, device: "shared", where: "android", screen: () => null, icon: (id) => icon(id), deviceOn: () => KIT.access, state: async () => "ask" });
 let LINE = null;
 const FITTERS = insSample(new Date().toISOString().slice(0, 10));
-const D = camDesk({ zone: () => C.pack().tz, fitters: { all: () => FITTERS, look: { t: (k, v) => t(k, v), esc, icon: (id) => icon(id), km: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer" }).format(n), day: (iso) => C.date(Date.parse(iso)) } }, signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, here: () => GATE.role() === "guard", panic: true, line: () => LINE, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
+const D = camDesk({ zone: () => C.pack().tz, locale: () => C.locale(), fitters: { all: () => FITTERS, look: { t: (k, v) => t(k, v), esc, icon: (id) => icon(id), km: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer" }).format(n), day: (iso) => C.date(Date.parse(iso)) } }, signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, here: () => GATE.role() === "guard", panic: true, line: () => LINE, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
 function seed() { W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg"), { why: t("cv_v_why_eg"), contact: t("cv_v_contact_eg") }); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
 const BELL = new AlertBell();
 function ring() { if (!GATE.open || GATE.limited)

@@ -196,6 +196,14 @@
      "built": true,
      "build_in": "14",
      "where": "ts/src/tillshop.ts, ts/src/tillorders.ts and ts/src/tablepart.ts through ts/src/tillpart.ts on the counter till, the terminal and the phone; rules in ts/src/tilllive.ts and ts/src/tilltables.ts; ts/test/tillcart.test.ts"
+    },
+    {
+     "id": "item_pictures",
+     "leader": "A picture on each dish and item, on the tiles, in the table menu and on the customer's screen",
+     "lynkomni": "The picture is checked on the device by LynkOmni's own scanner before anything is sent, every reason is shown at once with its fix, and customers see it only after the cloud checked it again; its place and camera data are taken out; the event holds only a fingerprint",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tillpics.ts through ts/src/tillpart.ts and ts/src/tablepart.ts on the terminal, the counter tablet and the phone; ts/test/tillpics.test.ts"
     }
    ],
    "tasks_target": 20,
