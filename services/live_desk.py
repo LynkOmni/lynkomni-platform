@@ -60,6 +60,8 @@ class LiveDesk:
         s.t = int(time.time() if now is None else now); a = a or {}
         if not person or not isinstance(a, dict): return no("none")
         if op == "shelf": return {"ok": True, "rows": s.shelf(s.t)}
+        if op in ("save", "saved") and not m:                             # what a person saved lies in one place for all of LynkBooking (services/booking_orders.py)
+            O = s.p.bookings.orders; return {"ok": True, "saved": O.saved(person)} if op == "saved" else O.save(person, a.get("kind"), a.get("id"), a.get("on") is not False)
         f = s.ops.get(op)
         if f is None or not m or s.p.business.db.execute("select 1 from biz where lynkoid=?", (m,)).fetchone() is None: return no("none")
         e = s.engine(m)
@@ -100,11 +102,11 @@ class LiveDesk:
             told["back"] += 1
             if x["ref"].startswith(CASH): s.p.booking_office.back(m, told["id"], x["amount"], "1000")
             else: s.p.cloud.event(m, "BookingRefunded", {"booking_id": told["id"], "amount": x["amount"], "currency": r["quote"]["currency"], "provider_reference": x["ref"]}, now=s.t)
-    def ask_money(s, m, who, pub, due, until):
-        """LynkCart's own page for what is due now; an older one for the same thing stops."""
+    def ask_money(s, m, who, pub, due, until, n=1):
+        """LynkCart's own page for what is due now, for one person or in parts; an older one for the same thing stops."""
         K = s.p.booking_links
         if not K.drop(m, pub, who, s.t): return no("state")
-        try: got = K.make(m, pub, due, until, who, now=s.t)
+        try: got = K.make(m, pub, due, until, who, people=[str(j + 1) for j in range(n)] if n > 1 else None, now=s.t)
         except (ValueError, KeyError): return no("cannot_pay")
         return {"ok": True, "order": pub, "pay": got["code"], "amount": due, "until": until}
 

@@ -8,10 +8,11 @@ phone and every desk of every rental business, on core/cars.py and services/live
   are taken, never by whom, and a plate only once the vehicle is handed to them."""
 from contract.tools.validate_contract import uuid4
 from core.bookings import DAY, at, date_of, no
-from core.cars import KINDS, LIVE, RULES, SMALL, Cars
+from core.cars import KINDS, LIVE, RULES, SHOP, SMALL, C, Cars
 from services.bookings import CASH, _ts
 from services.live_desk import KEPT, LiveDesk, People
 
+HOLD_S, SHARE_S = C["hold_s"], 7200
 PLANS = {"late", "recall", "stolen", "out", "swap", "back", "sell", "cancel", "no_show", "fixed", "add_car"}             # after these the plan may be another one
 
 
@@ -20,8 +21,8 @@ class Rentals(LiveDesk):
 
     def __init__(s, platform):
         super().__init__(platform); desk = lambda f: lambda e, by, a: f(e, by, a) if e.may(by, "desk") else no("not_allowed"); act = lambda op: lambda e, by, a: getattr(e, op)(*a, by)
-        s.ops |= {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "cancel": s._cancel, "say": s._say, "longer": s._longer, "extend": s._extend, "flight": s._flight, "driver": s._driver, "accident": s._accident, "deposit_ask": s._deposit_ask, "deposit_take": s._deposit_take, "desk": s._desk}
-        s.does = {**{op: act(op) for op in ("set_rules", "set_rate", "fixed", "seen", "no_show", "late", "damage", "cleaning", "toll", "stolen", "recall", "swap")}, "set_branch": s._a_branch, "add_car": s._a_car, "sell": s._a_sell,
+        s.ops |= {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "cancel": s._cancel, "say": s._say, "longer": s._longer, "extend": s._extend, "flight": s._flight, "driver": s._driver, "accident": s._accident, "deposit_ask": s._deposit_ask, "deposit_take": s._deposit_take, "desk": s._desk, "price": s._price, "share": s._share, "book": s._book, "change": s._change, "drop": s._drop, "cost": s._cost, "ready": s._ready, "ask_first": s._ask_first, "answers_first": s._answers}
+        s.does = {**{op: act(op) for op in ("set_rules", "set_rate", "set_shop", "fixed", "seen", "no_show", "late", "damage", "cleaning", "toll", "stolen", "recall", "swap")}, "set_branch": s._a_branch, "add_car": s._a_car, "sell": s._a_sell,
                   "cash": desk(lambda e, by, a: e.paid(a[0], a[1], CASH + str(a[2]))), "cash_back": desk(lambda e, by, a: e.refunded(a[0], a[1], CASH + str(a[2]))), "deposit": desk(lambda e, by, a: e.deposit(*a)), "released": desk(s._a_released), "cancel": desk(lambda e, by, a: e.cancel(a[0], by)),
                   "out": lambda e, by, a: e.out(a[0], a[1], by, a[2] if len(a) > 2 else None), "back": lambda e, by, a: e.back(a[0], a[1], by), "accident": desk(lambda e, by, a: e.accident(*a)), "again": desk(lambda e, by, a: {"ok": True})}
 
@@ -99,7 +100,7 @@ class Rentals(LiveDesk):
 
     def _look(s, e, m, who, a):
         """Branches, prices, rules, the fleet without plates, and the days that are taken: never by whom."""
-        e.sweep(); return {"ok": True, "now": s.t, "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"],
+        e.sweep(); return {"ok": True, "now": s.t, "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "shop": {**e.s["shop"], "codes": {}} if e.s["shop"] else None,
                 "cars": [{k: c[k] for k in ("id", "kind", "cls", "branch", "model", "colour", "fitted", "countries", "state")} for c in e.s["cars"].values() if c["state"] != "sold"],
                 "taken": [{**{k: r["ask"][k] for k in ("cls", "kind", "out", "back", "from", "to", "needs", "colour", "countries") if k in r["ask"]}, "state": r["state"], "until": r["until"], "due": r["due"], "home": r["home"], "at": r["out"]["at"] if r["out"] else None, "car": r["car"] if r["state"] == "out" else None} for r in e.s["rentals"].values() if r["state"] in LIVE and r["customer"] != who]}
 
@@ -108,7 +109,7 @@ class Rentals(LiveDesk):
     def _card(s, e, r):
         c = e.car(r["car"]) if r["car"] else None; me = lambda w: w.partition("#")[2]; bare = lambda x: x and {k: x[k] for k in ("km", "fuel", "at")}
         return {**{k: r[k] for k in ("quote", "state", "until", "made", "due", "accident", "home", "owed_back", "keep")}, "id": r["told"]["id"], "ask": {**r["ask"], "drivers": [{"n": me(d["who"]), "age": d["age"], "licence": d["licence"], "checked": d["checked"]} for d in r["ask"]["drivers"]]}, "car": c and {"id": c["id"], "name": c["name"], "plate": c["plate"]}, "out": bare(r["out"]), "in": bare(r["in"]),
-                "used": [{**u, "proof": u["proof"] if u["what"] not in ("damage", "cleaning") else ""} for u in r["used"]], "deposits": [{k: d[k] for k in ("amount", "state", "free_on")} for d in r["deposits"]], "paid": [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(r["paid"])], "back": [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(r["back"])], "why": "no_show" if r["why"] == "no_show" else "", "told": e.s["told"].get(r["id"]), "card": {"ready": s.p.deposits.ready(e.people.m), "now": s.p.deposits.shown(e.people.m, r["told"]["id"])}}
+                "used": [{**u, "proof": u["proof"] if u["what"] not in ("damage", "cleaning") else ""} for u in r["used"]], "deposits": [{k: d[k] for k in ("amount", "state", "free_on")} for d in r["deposits"]], "paid": [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(r["paid"])], "back": [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(r["back"])], "why": "no_show" if r["why"] == "no_show" else "", "told": e.s["told"].get(r["id"]), "ready": r.get("ready"), "parts": s.p.bookings._parts(e.people.m, r["told"]["id"]) if r["state"] == "held" else [], "card": {"ready": s.p.deposits.ready(e.people.m), "now": s.p.deposits.shown(e.people.m, r["told"]["id"])}}
 
     # ---- the customer's steps
     def _drivers(s, who, l, first=0):
@@ -119,10 +120,26 @@ class Rentals(LiveDesk):
         if any(isinstance(x[k], bool) or not isinstance(x[k], int) for k in ("from", "to")) or x["to"] - x["from"] > 400 * DAY: raise ValueError("times")
         if a.get("seats"): x["seats"] = max(0, min(4, int(a["seats"])))
         if a.get("needs"): x["needs"] = [str(n)[:40] for n in a["needs"]][:6]
+        x.update(s._with(a))
         if a.get("countries"): x["countries"] = [str(n)[:2] for n in a["countries"]][:8]
         return x
+    @staticmethod
+    def _with(a):
+        """What goes with a rental: extras, the cover and a code."""
+        x = {}
+        if a.get("adds"): x["adds"] = [{"kind": str(y["kind"])[:40], "n": y["n"]} for y in a["adds"]][:30]
+        if a.get("protect") and a["protect"] != "basic": x["protect"] = str(a["protect"])[:10]
+        if a.get("code"): x["code"] = str(a["code"])[:20]
+        return x
+    def _more_drivers(s, e, ask, drivers):
+        """A business that asks money for further drivers gets it when they are booked."""
+        k = next((y for y in e.s["shop"].get("extras", []) if y["kind"] == "more_driver" and y["price"]), None); return k is None or drivers - 1 <= next((y["n"] for y in ask.get("adds") or [] if y["kind"] == "more_driver"), 0)
+    def _price(s, e, m, who, a):
+        """The whole price of an ask, also with a code; nothing is held."""
+        q = e.quote({**s._ask(e, a["ask"]), "drivers": s._drivers(who, a["drivers"])}); return no(q) if isinstance(q, str) else {"ok": True, "quote": q}
     def _hold(s, e, m, who, a):
         """key: the page's own word for this try, so that a press sent twice after a bad connection holds one vehicle."""
+        if not s._more_drivers(e, a["ask"], len(a["drivers"])): return no("adds")
         r = e.book({**s._ask(e, a["ask"]), "drivers": s._drivers(who, a["drivers"])}, {"customer": who, "key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking"})
         if not r["ok"]: return r
         s._done(m, e); x = e.rental(r["id"]); return {"ok": True, "order": x["told"]["id"], "total": x["quote"]["total"], "until": x["until"]}
@@ -130,14 +147,50 @@ class Rentals(LiveDesk):
         """What is due now, paid on LynkCart's own page: the price, and later only what was really used. Only the provider's answer counts."""
         e.sweep(); r = s._own(e, m, who, a); due = e.bill(r["id"])["open"]
         if r["state"] == "cancelled": return no("hold_over")
+        if r["state"] == "confirmed" and r.get("want"): e.wants(r["id"], None, 0)
         if due <= 0:
             if r["state"] == "held": r["state"] = "confirmed"; e._t("rentals", r["id"]); return {"ok": True, "order": r["told"]["id"]}
             return no("nothing_due")
         return s.ask_money(m, who, r["told"]["id"], due, r["until"] if r["state"] == "held" else max(s.t, r["due"]) + 30 * DAY)
+    def _share(s, e, m, who, a):
+        """Several people each pay their part; the vehicle is kept meanwhile."""
+        e.sweep(); r, n = s._own(e, m, who, a), a["n"]
+        if r["state"] != "held" or r["paid"]: return no("state")
+        if isinstance(n, bool) or not isinstance(n, int) or not 2 <= n <= 9: return no("guests")
+        r["until"] = max(r["until"], min(s.t + SHARE_S, r["ask"]["from"])); e._t("rentals", r["id"]); return s.ask_money(m, who, r["told"]["id"], r["quote"]["total"], r["until"], n)
+    def _book(s, e, m, who, a):
+        """Paid at the desk: only where the business takes that."""
+        r = s._own(e, m, who, a); return no("pay_first") if not e.s["shop"].get("there") else e.promise(r["id"])
+    def _change(s, e, m, who, a):
+        """Another day, class or place, more with it or a better cover: the price first (`now` is the one that was seen). A dearer one counts once the partner confirmed the money."""
+        r, x = s._own(e, m, who, a), a["ask"]; ask = {**{k: str(x[k]) for k in ("out", "back") if k in x}, **{k: x[k] for k in ("cls", "from", "to") if k in x}, **s._with({**r["ask"], **{k: x[k] for k in ("adds", "protect") if k in x}})}
+        if any(isinstance(ask.get(k, 0), bool) or not isinstance(ask.get(k, 0), int) for k in ("cls", "from", "to")) or ask.get("to", 0) - ask.get("from", 0) > 400 * DAY or s.t + 730 * DAY < ask.get("from", 0): raise ValueError("times")
+        had = {y["kind"]: y["n"] for y in r["ask"].get("adds") or []}; new = {y["kind"]: y["n"] for y in ask.get("adds") or []}; order = list(SHOP["protect"])
+        if any(new.get(k, 0) < n for k, n in had.items()) or order.index(ask.get("protect") or "basic") < order.index(r["ask"].get("protect") or "basic"): return no("too_late")
+        if s.t > r["ask"]["from"] - r["quote"]["rules"]["cancel_free_h"] * 3600 and set(x) - {"adds", "protect"}: return no("too_late")      # as long as cancelling is free
+        t = e.change(r["id"], ask, True); tell = {k: t.get(k) for k in ("was", "now", "ask")}
+        if not t["ok"]: return t
+        if a.get("now") is None: return {"ok": True, **tell}
+        if a["now"] != t["now"]: return no("changed", **tell)
+        if not t["ask"]: return {"ok": True, **tell, "done": True} if e.change(r["id"], ask)["ok"] else no("full")
+        e.wants(r["id"], ask, t["now"]); return s.ask_money(m, who, r["told"]["id"], t["ask"], min(s.t + HOLD_S, r["ask"]["from"])) | tell
+    def _drop(s, e, m, who, a):
+        r = s._own(e, m, who, a); return e.wants(r["id"], None, 0) if s.p.booking_links.drop(m, r["told"]["id"], who, s.t) else no("state")
+    def _cost(s, e, m, who, a):
+        r = s._own(e, m, who, a); had = e.paid_in(r) - sum(b["amount"] for b in r["back"]) - r["owed_back"]; f = e.fee(r)
+        return no("state") if r["state"] != "confirmed" or r["ask"]["from"] <= s.t else {"ok": True, "fee": f, "back": max(0, had - f)}
+    def _ready(s, e, m, who, a): return e.ready(s._own(e, m, who, a)["id"], a.get("stated") is True)
+    # a question before booking lies with those of the other services; here it is about the whole business
+    def _first(s, m): return s.p.bookings.orders, s.p.bookings.engine(m), type("Any", (), {"service": staticmethod(lambda i: i == "cars")})()
+    def _ask_first(s, e, m, who, a):
+        O, _, any_ = s._first(m); s.p.bookings.t = s.t; return O._ask_first(any_, m, who, {**a, "service": "cars"})
+    def _answers(s, e, m, who, a): O, b, _ = s._first(m); return O._answers(b, m, who, {"service": "cars"})
     def _let_go(s, e, m, who, a):
         r = s._own(e, m, who, a); return e.cancel(r["id"], who) if r["state"] == "held" else no("state")
     def _cancel(s, e, m, who, a):
-        r = s._own(e, m, who, a); r["off_by"] = "customer"; x = e.cancel(r["id"], who); s._after(m, e); return {"ok": True, "owed_back": r["owed_back"]} if x["ok"] else x
+        r = s._own(e, m, who, a)
+        if a.get("back") is not None and (c := s._cost(e, m, who, a)).get("back") != a["back"]: return no("changed", **{k: c.get(k) for k in ("fee", "back")})
+        r["off_by"] = "customer"; x = e.cancel(r["id"], who); s._after(m, e); return {"ok": True, "owed_back": r["owed_back"]} if x["ok"] else x
     def _after(s, m, e):
         if e.s["told"]: s._plan(m, e)
     def _say(s, e, m, who, a):
@@ -194,7 +247,7 @@ class Rentals(LiveDesk):
         def bare(r):
             x = {k: v for k, v in r.items() if k not in ("told", "off_by")} | {"customer": s._name(r["customer"]), "payer": s._name(r["payer"]), "key": r["id"], "ask": {**r["ask"], "drivers": [{**d, "who": s._name(d["who"])} for d in r["ask"]["drivers"]]}, "drive": [{**d, "who": s._name(d["who"])} for d in r["drive"]]}
             return x if full else x | {"quote": {**r["quote"], "lines": [], "tax": 0, "total": 0}, "used": [], "paid": [], "back": [], "owed_back": 0, "deposits": [], "ask": {**x["ask"], "drivers": [{**d, "licence": None} for d in x["ask"]["drivers"]]}}
-        return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "cars": list(e.s["cars"].values()),
+        return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "shop": e.s["shop"] or None, "cars": list(e.s["cars"].values()),
                 "rentals": [bare(r) for r in l], "plan": e.s["plan"], "tolls": sorted(e.s["tolls"]) if full else [], "told": e.s["told"], "on_card": [r["id"] for r in l if full and r["state"] == "back" and (x := s.p.deposits.live(m, r["told"]["id"])) and x["state"] == "held"]}
 
     def _a_branch(s, e, by, a):
