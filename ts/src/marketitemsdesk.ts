@@ -6,15 +6,16 @@ import { parseAmount } from "./enterprise.js";
 import { noticeHtml } from "./errorbox.js";
 import { MARKET } from "./market.generated.js";
 import { mkOpenCategories, mkProductCode, mkWords } from "./market.js";
+import { mpdEmpty, PageDesk, type MpdAsk, type MpdPage, type MpdPic } from "./marketpagedesk.js";
 import { mitChanged, mitChangeProblem, mitProblems, mitRows, type MitChange, type MitItem } from "./marketitems.js";
 import { menuOrder } from "./navigation.js";
 import { uploadHtml } from "./placeholder.js";
 
-export interface MidItem { id: string; name: string; text: string; category: string; price: number; live: boolean; on_hand_milli: number | null; unit: { qty_milli: number; per: string } | null; ways: string[] | null; code: string | null }
+export interface MidItem { id: string; name: string; text: string; category: string; price: number; live: boolean; on_hand_milli: number | null; unit: { qty_milli: number; per: string } | null; ways: string[] | null; code: string | null; /** Its details, pictures and longer page (ts/src/marketpagedesk.ts). */ page?: MpdPage }
 /** `stock`: what the shop already keeps, to fill an item in from its barcode. */
 export interface MidDesk { currency: string; items: MidItem[]; stock: readonly { code: string; name: string; price: number }[] }
 export interface MidRow { id: string; was: Partial<MidItem>; now: Partial<MidItem> }
-export type MidAsk = { what: "items"; rows: (MitItem & { listing?: string })[]; one: boolean } | { what: "items_change"; ids: string[]; change: MitChange } | { what: "items_undo" };
+export type MidAsk = { what: "items"; rows: (MitItem & { listing?: string })[]; one: boolean } | { what: "items_change"; ids: string[]; change: MitChange } | { what: "items_undo" } | MpdAsk;
 export interface MidLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number, digits?: number) => string; lang: string; money: (minor: number, currency: string) => string; parse: (text: string) => number | null; decimals: number; online: boolean; /** LynkOmni's share of a sale on the shop's plan, in basis points (services/billing.py). */ shareBps?: number }
 
 const MID = MARKET.items, MID_WAY: Record<string, string> = { pickup: "mk_w_pickup", delivery: "mk_w_delivery", at_business: "mk_w_at_business", at_customer: "mkd_at_buyer", online: "mk_w_online" };
@@ -25,7 +26,7 @@ interface MidForm { listing: string; name: string; text: string; category: strin
 const midForm = (): MidForm => ({ listing: "", name: "", text: "", category: "", price: "", stock: "", amount: "", per: "piece", ways: null, code: "" });
 
 export class ItemsDesk {
-  open: "" | "one" | "many" | "change" = ""; told: { level: "success" | "error"; text: string; how?: string; undo?: boolean } | null = null;
+  open: "" | "one" | "many" | "change" | "page" = ""; private P: PageDesk | null = null; /** The host sends pictures and draws again. */ pics: (id: string, pictures: MpdPic[]) => void = () => {}; draw: () => void = () => {}; told: { level: "success" | "error"; text: string; how?: string; undo?: boolean } | null = null;
   private f = midForm(); private tried = false; private query = ""; private only = ""; private readonly on = new Set<string>(); private grid = new DataGrid("mid", [], 0); private bad: (string | null)[] = [];
   private change = "percent"; private way: "up" | "down" = "up"; private by = ""; private seen = false; /** The name of the file the rows came from. */ private from = "";
   constructor(readonly d: MidDesk) {}
@@ -57,6 +58,7 @@ export class ItemsDesk {
   html(o: MidLook): string {
     const { t, esc } = o, T = this.told, said = T ? noticeHtml(t, (T.undo ? { level: "success", text: T.text, fix: { label: t("undo"), act: "ms:i:undo" } } : { level: T.level, text: T.text, ...(T.how ? { how: T.how } : {}) }) as Parameters<typeof noticeHtml>[1]) : "", off = o.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`;
     const btn = (act: string, word: string, main = false, more = ""): string => `<button type="button" class="${main ? "primary" : "ghost"} inline" data-act="ms:i:${act}"${more}><span>${esc(t(word))}</span></button>`, back = btn("close", "nv_back");
+    if (this.open === "page" && this.P) return this.P.html(o);
     if (this.open === "one") return `${said}${this.one(o, off, btn)}`;
     if (this.open === "many") return `${said}<section class="card" data-form><h2>${esc(t("mkd_i_many"))}</h2><p>${esc(t("mkd_i_many_how"))}</p><div class="ms-acts"><label class="ghost inline ms-file"><input type="file" id="midFile" accept=".csv,text/csv" data-file="ms:items"><span>${esc(t("mkd_i_file"))}</span></label></div>${this.from ? uploadHtml(this.from, 100, "accepted", t) : ""}${this.grid.html(t, esc, "ms:i", this.bad)}<div class="ms-acts">${btn("rows", "mkd_o_save", true, ` data-send${off}`)}${back}</div></section>`;
     if (this.open === "change") return `${said}${this.many(o, off, btn, back)}`;
@@ -84,8 +86,11 @@ export class ItemsDesk {
       ${box("midStock", "stock", "mkd_i_stock", f.stock, "10", ' inputmode="numeric" dir="ltr"')}
       <label class="ms-field" for="midWords"><span>${esc(t("mkd_i_words"))}</span><textarea class="text" id="midWords" rows="4" dir="auto" maxlength="${MID.longest_text}" data-draft data-in="ms:i:text" placeholder="${esc(t("mk_tell_hint"))}">${esc(f.text)}</textarea></label>
       ${ways.length > 1 ? `<fieldset class="ms-choose" data-order="fixed" data-why="most_used"><legend>${esc(t("mk_way"))}</legend>${ways.map((w) => `<label><input type="checkbox" data-act="toggle:ms:i:way:${w}"${(f.ways ?? ways).includes(w) ? " checked" : ""}><span>${esc(t(MID_WAY[w]!))}</span></label>`).join("")}</fieldset>${bad.includes("ways") ? noticeHtml(t, { level: "error", text: this.why("ways", o), how: t("mkd_choose") }) : ""}` : ""}
-      <div class="ms-acts">${btn("save", "mkd_o_save", true, ` data-send${off}`)}${btn("close", "nv_back")}</div></section>`;
+      <div class="ms-acts">${btn("save", "mkd_o_save", true, ` data-send${off}`)}${f.listing ? btn("page", "mkp_page") : ""}${btn("close", "nv_back")}</div></section>`;
   }
+  /** The item's own page: opened from the item, or again after the cloud answered. */
+  page(id: string, told: string | null = null): void { const x = this.d.items.find((y) => y.id === id); if (!x) return; x.page ??= mpdEmpty(); const was = this.P; if (told && was && this.open === "page") { was.told = told; return; } this.P = new PageDesk(x, x.page); this.P.told = told; this.P.onPics = (p) => this.pics(id, p); this.open = "page"; }
+  picture(f: File): void { this.P?.file(f, this.draw); }
   private many(o: MidLook, off: string, btn: (a: string, w: string, m?: boolean, x?: string) => string, back: string): string {
     const { t, esc } = o, c = this.wanted(o), typed = ["percent", "amount", "stock"].includes(this.change), why = this.seen ? mitChangeProblem(c) : null, p = this.seen && !why ? this.preview(c) : null;
     const radio = (name: string, v: string, word: string, on: boolean): string => `<label><input type="radio" name="mid-${name}" data-act="toggle:ms:i:${name}:${v}"${on ? " checked" : ""}><span>${esc(t(word))}</span></label>`;
@@ -99,6 +104,7 @@ export class ItemsDesk {
   private fromStock(): { name: string; price: number } | null { const c = mkProductCode(this.f.code); return c && !this.f.listing && !this.f.name.trim() ? this.d.stock.find((x) => mkProductCode(x.code) === c) ?? null : null; }
   /** True when the page must be drawn again. */
   input(k: string, v: string): boolean {
+    if (k.startsWith("p:")) return this.P?.input(k.slice(2), v) ?? false;
     this.told = null; const g = /^mid:(\d+):(\w+)$/.exec(k); if (k === "mid:paste" || g) { this.grid.input(k, v); return false; }
     if (k === "find") { this.query = v; return false; } if (k === "only") { this.only = v; return true; } if (k === "by") { this.by = v; this.seen = false; return false; }
     if (k === "category") { this.f.category = v; this.f.ways = null; return true; } if (k === "per") { this.f.per = v; return false; }
@@ -109,11 +115,13 @@ export class ItemsDesk {
   file(text: string, name: string, o: MidLook): void { const first = text.split(/\r?\n/, 1)[0] ?? "", price = first.split(/[,;\t]/)[2]?.trim() ?? "", body = o.parse(price) === null ? text.slice(first.length) : text; this.fresh(o); this.grid.paste(!first.includes(",") && first.includes(";") ? body.replace(/;/g, "\t") : body); this.bad = this.check(o); this.from = name; this.open = "many"; }
   private check(o: MidLook): (string | null)[] { const full = this.grid.filled(), p = mitRows(full.map((r) => this.rowItem(r, o))); return this.grid.rows.map((r) => { const i = full.indexOf(r), w = i < 0 ? undefined : p[i]![0]; return w ? MID_WHY[w]! : null; }); }
   act(rest: string, o: MidLook): MidAsk | null {
+    if (rest.startsWith("p:")) return this.P?.act(rest.slice(2), o, this.draw) ?? null;
     const [what = "", id = ""] = rest.split(":"); if (what !== "undo") this.told = null;
     if (what === "mid") { this.grid.act(rest); return null; }
     switch (what) {
       case "close": this.open = ""; this.tried = this.seen = false; return null;
       case "look": return null;
+      case "page": this.page(this.f.listing); return null;
       case "open": { const x = this.d.items.find((y) => y.id === id); this.open = "one"; this.tried = false; this.f = x ? { listing: x.id, name: x.name, text: x.text, category: x.category, price: this.plain(x.price, o.decimals), stock: x.on_hand_milli === null ? "" : this.plain(x.on_hand_milli, 3), amount: x.unit ? this.plain(x.unit.qty_milli, 3) : "", per: x.unit?.per ?? "piece", ways: x.ways, code: x.code ?? "" } : midForm(); return null; }
       case "many": this.fresh(o); this.from = ""; this.open = "many"; return null;
       case "pick": if (!this.on.delete(id)) this.on.add(id); return null;

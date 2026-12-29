@@ -59,7 +59,7 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
 
 export class DeskDemo {
   readonly desk: MarketDesk; private back: { x: MidItem; now: object; was: object }[] = []; private tries: number = MARKET.orders.code.most_tries; private n = 0;
-  constructor(goods: readonly DdGoods[], currency: string, private now: number, said: string, w: DdWords, private readonly redraw: () => void) { this.desk = new MarketDesk(ddSample(goods, currency, now, said, w)); }
+  constructor(goods: readonly DdGoods[], currency: string, private now: number, said: string, w: DdWords, private readonly redraw: () => void) { this.desk = new MarketDesk(ddSample(goods, currency, now, said, w)); const I = this.desk.I; I.draw = redraw; I.pics = (id, pictures) => { const x = this.desk.d.goods.items.find((y) => y.id === id); if (x?.page) x.page.pictures = pictures; }; }
   get waiting(): number { return MarketDesk.waiting(this.desk.d, this.now); }
   /** What waits is counted by the page's own clock. */
   left(o: DdLook): string { return this.desk.I.left(ddLook(o)); }
@@ -67,6 +67,8 @@ export class DeskDemo {
   html(o: DdLook): string { const l = ddLook(o); this.now = l.now; return this.desk.html(l); }
   input(field: string, value: string): boolean { return this.desk.input(field, value); }
   /** A chosen file of items, read on the device. */
+  /** A chosen picture of the open item: every rule is checked on the device first. */
+  picture(f: File): void { this.desk.I.picture(f); }
   items(text: string, name: string, look: DdLook): void { this.desk.I.file(text, name, ddLook(look)); }
   file(id: string, name: string): void { this.desk.B.take(id, name); }
   act(act: string, look: DdLook): void { const o = ddLook(look), a = this.desk.act(act, o); if (a) this.answer(a, o); }
@@ -82,8 +84,15 @@ export class DeskDemo {
     if (a.what === "times" || a.what === "away" || a.what === "wrap") { if (a.what === "times") d.times.times = a.times; else if (a.what === "away") d.times.away = a.away; else d.times.wrap = a.wrap; this.desk.T.kept(this.desk.day(o)); return; }
     if (a.what === "items") {                                            // alcohol and pharmacy items wait for the country's law and the shop's licence
       const not = a.rows.flatMap((x, i) => ("rules" in (MARKET.categories as Record<string, object>)[x.category!]! ? [i] : []));
-      a.rows.forEach((x, i) => { if (not.includes(i)) return; const L = d.goods.items, at = L.findIndex((y) => y.id === x.listing), y: MidItem = { id: x.listing ?? `n${++this.n}`, name: x.name!, text: x.text ?? "", category: x.category!, price: x.price!, live: at < 0 || L[at]!.live, on_hand_milli: x.on_hand_milli ?? null, unit: x.unit ?? null, ways: x.ways ? [...x.ways] : null, code: x.code ?? null }; if (at < 0) L.push(y); else L[at] = y; });
+      a.rows.forEach((x, i) => { if (not.includes(i)) return; const L = d.goods.items, at = L.findIndex((y) => y.id === x.listing), y: MidItem = { id: x.listing ?? `n${++this.n}`, name: x.name!, text: x.text ?? "", category: x.category!, price: x.price!, live: at < 0 || L[at]!.live, on_hand_milli: x.on_hand_milli ?? null, unit: x.unit ?? null, ways: x.ways ? [...x.ways] : null, code: x.code ?? null, ...(L[at]?.page ? { page: L[at]!.page! } : {}) }; if (at < 0) L.push(y); else L[at] = y; });
       this.desk.I.kept(o, a.one, not); return;
+    }
+    if (a.what === "page" || a.what === "page_words" || a.what === "page_pics" || a.what === "page_try" || a.what === "page_keep") {
+      const x = d.goods.items.find((y) => y.id === a.id), p = x?.page; if (!x || !p) return;
+      if (a.what === "page") { p.details = a.details; p.parts = a.parts; } else if (a.what === "page_words") x.text = a.text; else if (a.what === "page_pics") p.pictures = a.pictures;
+      else if (a.what === "page_try") p.test = { v: a.v, a: { seen: 0, orders: 0 }, b: { seen: 0, orders: 0 } };
+      else { const v = p.test?.v; if (a.use === "b" && v?.name) x.name = v.name; if (a.use === "b" && v?.picture) p.pictures = [...p.pictures.filter((y) => y.id === v.picture), ...p.pictures.filter((y) => y.id !== v.picture)]; p.test = null; }
+      this.desk.I.page(x.id, a.what === "page_pics" ? null : "mkd_o_saved"); return;
     }
     if (a.what === "items_change") { const rows = d.goods.items.flatMap((x) => { const now = a.ids.includes(x.id) ? mitChanged(x, a.change) : null; return now ? [{ x, now, was: Object.fromEntries(Object.keys(now).map((k) => [k, x[k as keyof MidItem]])) }] : []; }); for (const r of rows) Object.assign(r.x, r.now); this.back = rows; this.desk.I.changed(o, rows.length); return; }
     if (a.what === "items_undo") { const rows = this.back.filter((r) => Object.entries(r.now).every(([k, v]) => r.x[k as keyof MidItem] === v)); for (const r of rows) Object.assign(r.x, r.was); this.back = []; this.desk.I.undone(o, rows.length); return; }
