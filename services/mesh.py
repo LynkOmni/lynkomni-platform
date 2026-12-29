@@ -96,7 +96,8 @@ class MeshCloud:
         return _b(HKDF(hashes.SHA256(), 32, salt=None, info=f"lynkmesh|{business}|{place}|{key_set}|{area}".encode()).derive(s._master))
 
     def _box(s, dev, d, key_set):
-        keys = {f"{a}|{n}": s._key(d["business"], d["place"], n, a) for a in d["areas"] for n in range(d["since_set"], key_set + 1)}
+        # "call" is the key devices of the place know each other by when they call out (core/mesh.py called); it opens no record
+        keys = {f"{a}|{n}": s._key(d["business"], d["place"], n, a) for a in (*d["areas"], "call") for n in range(d["since_set"], key_set + 1)}
         return _b(seal(json.dumps({"dev": dev, "keys": keys}).encode(), _u(d["box_pub"])))
 
     def _pass(s, dev, d, key_set):

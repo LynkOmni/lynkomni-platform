@@ -5,7 +5,6 @@ import subprocess
 import sys
 import unittest
 import unittest.mock
-from core import mesh
 from core import mesh as M  # noqa: E402
 from services.mesh import MeshCloud, open_area, packet_body, seal_area, signed, signing_pair  # noqa: E402
 from services.platform import Platform  # noqa: E402
@@ -50,7 +49,7 @@ class Mesh(unittest.TestCase):
         self.assertFalse(signed(self.c.sign_pub, g["pass"]["text"].replace("stock", "tasks"), g["pass"]["sig"]))
         self.assertIsNone(M.pass_ok(json.loads(g["pass"]["text"]), "m1", "p1", 1, self.t))
         self.assertEqual(M.pass_ok(json.loads(g["pass"]["text"]), "m1", "p1", 1, self.t + 14 * 86400), "ended")
-        self.assertEqual(sorted(self.box("a", g["box"])), ["sales|1", "stock|1"])
+        self.assertEqual(sorted(self.box("a", g["box"])), ["call|1", "sales|1", "stock|1"])
 
     def test_devices_of_one_area_read_each_other_and_nobody_else_does(self):
         a, b = self.box("a", self.dev("a")["box"]), self.box("b", self.dev("b", ["stock"])["box"])
@@ -73,10 +72,10 @@ class Mesh(unittest.TestCase):
         self.assertTrue(signed(self.c.sign_pub, n["text"], n["sig"]))
         x = json.loads(n["text"])
         self.assertEqual((x["key_set"], sorted(x["boxes"]), sorted(x["passes"])), (2, ["a", "b"], ["a", "b"]))
-        self.assertEqual(sorted(self.box("a", x["boxes"]["a"])), ["sales|1", "sales|2", "stock|1", "stock|2"])      # the old records stay readable
+        self.assertEqual(sorted(self.box("a", x["boxes"]["a"])), ["call|1", "call|2", "sales|1", "sales|2", "stock|1", "stock|2"])      # the old records stay readable
         with self.assertRaises(PermissionError):
             self.c.renew("lost")
-        self.assertEqual(sorted(self.box("new", self.dev("new")["box"])), ["sales|2", "stock|2"])                 # a newcomer reads nothing older
+        self.assertEqual(sorted(self.box("new", self.dev("new")["box"])), ["call|2", "sales|2", "stock|2"])       # a newcomer reads nothing older
 
     def test_one_answer_for_every_copy_and_none_for_a_changed_one(self):
         self.dev("a")
@@ -119,13 +118,24 @@ class Mesh(unittest.TestCase):
 
     def test_what_a_device_calls_out_names_nobody_and_changes(self):
         key, now = bytes(range(32)), 1_800_000_000
-        one, next_window = mesh.called(key, "till", now), mesh.called(key, "till", now + 900)
+        one, next_window = M.called(key, "till", now), M.called(key, "till", now + 900)
         self.assertEqual(len(one), 8)
         self.assertNotEqual(one, next_window)
-        self.assertEqual(mesh.who_called(one, key, ["till", "phone"], now + 901), "till")                         # a clock a little behind
-        self.assertIsNone(mesh.who_called(one, key, ["till", "phone"], now + 3600))
-        self.assertIsNone(mesh.who_called(one, bytes(32), ["till", "phone"], now))                                 # another place learns nothing
-        self.assertLessEqual(mesh.wait_s(60, "till"), 180)
+        self.assertEqual(M.who_called(one, key, ["till", "phone"], now + 901), "till")                         # a clock a little behind
+        self.assertIsNone(M.who_called(one, key, ["till", "phone"], now + 3600))
+        self.assertIsNone(M.who_called(one, bytes(32), ["till", "phone"], now))                                 # another place learns nothing
+        self.assertLessEqual(M.wait_s(60, "till"), 180)
+
+    def test_devices_of_a_place_share_a_key_to_know_each_other_and_a_removed_one_loses_it(self):
+        a, b = self.dev("a"), self.dev("b")
+        one = self.box("a", a["box"])["call|1"]
+        self.assertEqual(one, self.box("b", b["box"])["call|1"])
+        n = json.loads(self.c.remove("m1", "b", "owner")["text"])
+        self.assertNotIn("b", n["boxes"])
+        new = self.box("a", n["boxes"]["a"])["call|2"]
+        self.assertNotEqual(new, one)
+        tag = M.called(base64.b64decode(new), "a", 1_800_000_000)
+        self.assertIsNone(M.who_called(tag, base64.b64decode(one), ["a", "b"], 1_800_000_000))
 
 
 if __name__ == "__main__":

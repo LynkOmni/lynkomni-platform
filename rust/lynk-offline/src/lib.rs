@@ -2,8 +2,11 @@
 //! reference and verified by the TypeScript package.
 pub mod chain;
 pub mod crash;
+pub mod device;
 pub mod door;
 pub mod ids;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod keys;
 pub mod location;
 pub mod mesh;
 pub mod send;

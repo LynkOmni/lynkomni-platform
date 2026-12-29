@@ -1,13 +1,20 @@
 //! The one door the phone apps use: text in, text out, the same for Android (JNI) and iOS (C). `{"do": "track.read", "id": 1, ...}` answers
 //! `{"ok": true, "is": ...}` or `{"ok": false, "why": "..."}`. A wrong question is answered, never a crash of the app.
 use crate::crash::{Knock, Read};
+#[cfg(not(target_arch = "wasm32"))]
+use crate::{device::{Device, Gift, Hello, Phone, Signed}, keys::PhoneKeys};
 use crate::track::{Allowed, Recorder};
 use crate::{location, mesh, send};
 use serde_json::{from_value, json, Value};
 use std::collections::BTreeMap;
 use std::sync::{LazyLock, Mutex};
 
-enum Thing { Track(Box<Recorder>), Knock(Knock) }
+enum Thing {
+    Track(Box<Recorder>),
+    Knock(Knock),
+    #[cfg(not(target_arch = "wasm32"))]
+    Mesh(Box<(PhoneKeys, Option<Device>)>),
+}
 #[derive(Default)]
 struct Open { n: i64, all: BTreeMap<i64, Thing> }
 static OPEN: LazyLock<Mutex<Open>> = LazyLock::new(Mutex::default);
@@ -25,6 +32,8 @@ pub fn call(text: &str) -> String {
 fn answer(q: &Value) -> Out {
     let what: String = get(q, "do")?;
     if let Some(w) = what.strip_prefix("track.") { return track(w, q); }
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(w) = what.strip_prefix("device.") { return device(w, q); }
     if let Some(w) = what.strip_prefix("knock.") { return knock(w, q); }
     Ok(match what.as_str() {
         "mesh.called" => json!(hex::encode(mesh::called(&key(q, "key")?, &get::<String>(q, "device")?, get(q, "now")?))),
@@ -102,6 +111,59 @@ fn knock(what: &str, q: &Value) -> Out {
             "tick" => { k.tick(get(q, "now")?); json!(k.to_send()) }
             "sent" => { k.sent(&get::<String>(q, "ask")?, &get::<String>(q, "what")?); json!(k.to_send()) }
             "save" => json!(json!(k).to_string()),
+            _ => return Err(no("not_known")),
+        })
+    })
+}
+
+/// One device of LynkMesh. The app's radios carry `hello`, `offer` and `took` between two phones; it saves `keys` behind the phone's own key
+/// store and `save` in its encrypted database.
+#[cfg(not(target_arch = "wasm32"))]
+fn device(what: &str, q: &Value) -> Out {
+    match what {
+        "new" => return Ok(opened(Thing::Mesh(Box::new((PhoneKeys::new(&get::<String>(q, "device")?), None))))),
+        "open" => {
+            let (k, d) = (PhoneKeys::from_saved(&get::<String>(q, "keys")?).ok_or("saved")?, Device::open(&get::<String>(q, "saved")?).ok_or("saved")?);
+            return Ok(opened(Thing::Mesh(Box::new((k, Some(d))))));
+        }
+        "close" => return shut(q),
+        _ => {}
+    }
+    with(q, |t| {
+        let Thing::Mesh(x) = t else { return Err(no("not_open")) };
+        let (k, d) = &mut **x;
+        match what {
+            "public" => { let (open, sign) = k.public(); return Ok(json!({"box_pub": open, "sign_pub": sign})); }
+            "keys" => return Ok(json!(k.save())),
+            "join" => {
+                if !k.join(&get::<String>(q, "sign_pub")?, &get::<String>(q, "seal_pub")?, &get::<String>(q, "box")?) { return Err(no("keys")); }
+                *d = Some(Device::new(&get::<String>(q, "device")?, &get::<String>(q, "name")?, &get::<String>(q, "business")?, &get::<String>(q, "place")?, get::<Signed>(q, "pass")?, k).ok_or("not_signed")?);
+                return Ok(Value::Null);
+            }
+            _ => {}
+        }
+        let d = d.as_mut().ok_or("not_joined")?;
+        if what == "save" { return Ok(json!(d.save())); }
+        let now: i64 = get(q, "now")?;
+        Ok(match what {
+            "phone" => { d.phone = get::<Phone>(q, "phone")?; Value::Null }
+            "renew" => json!(d.renew(get(q, "pass")?, k, now)),
+            "called" => json!(hex::encode(k.called(d.key_set(), now).ok_or("not_joined")?)),
+            "who" => json!(k.who_called(&key(q, "tag")?, d.key_set(), &d.known(), now)),
+            "write" => json!(d.write(&get::<String>(q, "kind")?, &get::<String>(q, "key")?, &q["value"], k, now)?),
+            "view" => json!(d.view(k, now)),
+            "batch" => json!(d.batch(&get::<String>(q, "batch")?, &get::<String>(q, "text")?, &get::<String>(q, "kind")?, k, now)),
+            "state" => json!(d.state(&get::<String>(q, "batch")?)),
+            "hello" => json!(d.hello(&get::<String>(q, "way")?, now)),
+            "hear" => { let h: Option<Signed> = get(q, "notice")?; d.hear(h.as_ref(), &get::<String>(q, "from")?, k, now); json!({"out": d.out}) }
+            "offer" => json!(d.offer(&get::<Hello>(q, "hello")?, get(q, "budget")?, k, now)),
+            "take" => json!(d.take(&get::<Hello>(q, "hello")?, &get::<Gift>(q, "gift")?, k, now)),
+            "gave" => { d.gave(&get::<Vec<String>>(q, "took")?); Value::Null }
+            "to_upload" => json!(d.to_upload(&get::<String>(q, "net")?, now)),
+            "answered" => json!(d.answered(&get::<String>(q, "packet")?, get::<Option<Signed>>(q, "word")?.as_ref(), k)),
+            "nearby" => json!(d.nearby(now)),
+            "health" => { let h = d.health(now); json!({"waiting": h.0, "oldest_s": h.1, "carried": h.2, "carried_bytes": h.3, "told": d.told}) }
+            "tidy" => { d.tidy(now); Value::Null }
             _ => return Err(no("not_known")),
         })
     })

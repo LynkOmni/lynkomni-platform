@@ -32,7 +32,7 @@ const meCard = (v: MeValue): boolean => (String(v).match(/(?:\d[ -]?){13,19}/g) 
 
 export class LiveMesh {
   readonly recs = new Map<string, MeShare>(); have: Record<string, number> = {}; readonly held = new Map<string, MeCarried>(); readonly answers = new Map<string, MeAnswer & { signed: MeSigned }>();
-  notice: MeSigned | null = null; keySet: number; out = false; heard = new Map<string, MeHeard>(); private at = 0; private n = 0; private sent = new Map<string, number[]>(); private wrong = new Map<string, number>(); private left = new Map<string, number>(); private day = ""; mobileUsed = 0;
+  notice: MeSigned | null = null; keySet: number; out = false; heard = new Map<string, MeHeard>(); private at = 0; private n = 0; private sent = new Map<string, number[]>(); private wrong = new Map<string, number>(); private left = new Map<string, number>(); private day = ""; mobileUsed = 0; private steps = new Map<string, { n: number; at: number }>();
   /** Whether this device reaches the internet now: a packet on its last copy still goes to one that does. */
   online = false; battery = 100; charging = false; carry = true; readonly own = new Set<string>(); told: { what: "left_out" | "removed"; id: string }[] = [];
   constructor(readonly o: { id: string; name: string; business: string; place: string; ways: readonly MeWay[] }, public pass: MeSigned, private k: MeKeys, private now: () => number) { this.keySet = this.passText(pass)?.key_set ?? 0; }
@@ -77,14 +77,16 @@ export class LiveMesh {
   // ---- meeting another device ----
   private bad(from: string): void { const n = (this.wrong.get(from) ?? 0) + 1; this.wrong.set(from, n); if (meGuard(0, n, null, this.now()) === "leave_out") { this.left.set(from, this.now()); this.wrong.set(from, 0); this.told.push({ what: "left_out", id: from }); } }
   private may(from: string): string { const t = this.now(), last = (this.sent.get(from) ?? []).filter((x) => t - x < 60); this.sent.set(from, last); return meGuard(last.length, this.wrong.get(from) ?? 0, this.left.get(from) ?? null, t); }
+  /** How many steps away the internet is, from what neighbours said in the last minutes: 0 for a device that has it, null when nobody near knows a way. */
+  toInternet(): number | null { if (this.online) return 0; const t = this.now(), l = [...this.steps.values()].filter((x) => t - x.at < MESH.near.gone_s).map((x) => x.n + 1).filter((n) => n <= MESH.packet.hops); return l.length ? Math.min(...l) : null; }
   /** Everything a neighbour is told first. Nobody's name but the device's own, and never a place. */
-  hello(way: MeWay): { id: string; name: string; way: MeWay; business: string; place: string; pass: MeSigned; have: Record<string, number>; had: string[]; answers: MeSigned[]; notice: MeSigned | null; online: boolean } {
-    return { id: this.o.id, name: this.o.name, way, business: this.o.business, place: this.o.place, pass: this.pass, have: { ...this.have }, had: [...this.held.keys()], answers: [...this.answers.values()].map((a) => a.signed), notice: this.notice, online: this.online };
+  hello(way: MeWay): { id: string; name: string; way: MeWay; business: string; place: string; pass: MeSigned; have: Record<string, number>; had: string[]; answers: MeSigned[]; notice: MeSigned | null; online: boolean; to_internet: number | null } {
+    return { id: this.o.id, name: this.o.name, way, business: this.o.business, place: this.o.place, pass: this.pass, have: { ...this.have }, had: [...this.held.keys()], answers: [...this.answers.values()].map((a) => a.signed), notice: this.notice, online: this.online, to_internet: this.toInternet() };
   }
   /** What this device gives to a neighbour now, within the bytes there is time for. */
   offer(h: ReturnType<LiveMesh["hello"]>, budget: number): { shares: MeShare[]; packets: MeCarried[] } {
-    const same = h.business === this.o.business && h.place === this.o.place && !this.out && !this.passBad(h.pass, h.id), shares: MeShare[] = [], had = new Set(h.had);
-    const ask = [...this.held.values()].filter((p) => !had.has(p.id) && p.from !== h.id && (p.kind === "sos" || p.tokens > 1 || h.online)), urgent = ask.filter((p) => MESH.first[p.kind] < MESH.first.record), later = ask.filter((p) => !urgent.includes(p));
+    const same = h.business === this.o.business && h.place === this.o.place && !this.out && !this.passBad(h.pass, h.id), shares: MeShare[] = [], had = new Set(h.had), here = this.toInternet(), nearer = h.to_internet !== null && (here === null || h.to_internet < here);
+    const ask = [...this.held.values()].filter((p) => !had.has(p.id) && p.from !== h.id && (p.kind === "sos" || p.tokens > 1 || h.online || nearer)), urgent = ask.filter((p) => MESH.first[p.kind] < MESH.first.record), later = ask.filter((p) => !urgent.includes(p));
     const picked = new Set(meFits(urgent, h.way, budget)); for (const p of urgent) if (picked.has(p.id)) budget -= p.size;
     if (same) for (const [dev, from, to] of meMissing(h.have, this.have)) for (let n = from; n <= to; n++) { const s = this.recs.get(`${dev}|${n}`); if (!s || s.sealed.length > budget) break; shares.push(s); budget -= s.sealed.length; }
     for (const id of meFits(later, h.way, budget)) picked.add(id);
@@ -94,7 +96,7 @@ export class LiveMesh {
   take(h: ReturnType<LiveMesh["hello"]>, g: { shares: readonly MeShare[]; packets: readonly MeCarried[] }): { ok: boolean; why?: string; took: string[]; records: number } {
     const t = this.now(), w = this.may(h.id), out = { ok: true, took: [] as string[], records: 0 }; if (w !== "ok") return { ...out, ok: false, why: w };
     this.sent.get(h.id)!.push(...Array<number>(Math.max(1, g.packets.length)).fill(t)); let bad = 0; if (h.notice && h.notice.sig !== this.notice?.sig && this.k.signed(h.notice)) this.takeNotice(h.notice); for (const a of h.answers) if (!this.takeAnswer(a)) bad++;
-    const same = h.business === this.o.business && h.place === this.o.place && !this.out && !this.passBad(h.pass, h.id); this.heard.set(h.id, { id: h.id, name: h.name, way: h.way, at: t, same });
+    const same = h.business === this.o.business && h.place === this.o.place && !this.out && !this.passBad(h.pass, h.id); this.heard.set(h.id, { id: h.id, name: h.name, way: h.way, at: t, same }); if (h.to_internet === null) this.steps.delete(h.id); else this.steps.set(h.id, { n: h.to_internet, at: t });
     if (same) for (const s of g.shares) { if (s.n !== (this.have[s.dev] ?? 0) + 1) continue; if (this.areas().includes(s.area) && !this.openOne(s)) { bad++; break; } this.keep(s); out.records++; const r = this.areas().includes(s.area) ? this.openOne(s) : null; if (r && r.at > this.at) this.at = r.at; }
     for (const p of g.packets) {
       if (p.size !== p.body.length || !(p.kind in MESH.first)) { bad++; continue; } if (this.answers.has(p.id)) continue;

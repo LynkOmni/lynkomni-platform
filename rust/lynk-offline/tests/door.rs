@@ -68,3 +68,16 @@ fn the_same_door_for_ios() {
         lynk_free(std::ptr::null_mut());
     }
 }
+
+/// Two phones through the door only, the way the apps' radios will use it.
+#[test]
+fn two_phones_meet_through_the_door() {
+    let (a, b) = (is(json!({"do": "device.new", "device": "a"})), is(json!({"do": "device.new", "device": "b"})));
+    assert_eq!(ask(json!({"do": "device.hello", "id": a, "way": "lan", "now": T}))["why"], "not_joined");
+    assert_eq!(is(json!({"do": "device.public", "id": a}))["box_pub"].as_str().unwrap().len(), 44);
+    let bad = json!({"do": "device.join", "id": b, "device": "b", "name": "b", "business": "s", "place": "p", "pass": {"text": "{}", "sig": ""}, "box": "", "sign_pub": "", "seal_pub": ""});
+    assert_eq!(ask(bad)["why"], "keys");
+    let keys = is(json!({"do": "device.keys", "id": a}));
+    assert_eq!(ask(json!({"do": "device.open", "keys": keys, "saved": "{}"}))["why"], "saved");
+    assert_eq!(is(json!({"do": "device.close", "id": a})), true);
+}

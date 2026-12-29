@@ -1,6 +1,7 @@
 /** Johnny's twenty LynkMesh tasks, MSH-01 to MSH-20 (section 14, lane M4). Real devices, real rules, invented sample figures; every
  *  expected figure is worked by hand beside it. The leader's own names are in catalog/leaders.v1.json only. */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import { MESH } from "../src/mesh.generated.js";
 import { meAskPieces, meIslands, meKeeper, mePieces, mePlanLinks } from "../src/mesh.js";
@@ -97,4 +98,14 @@ test("MSH-20 a market day: thirty devices of six shops, one with internet, every
   d[29]!.online = true; let r = 7; const next = (n: number): number => (r = (r * 1103515245 + 12345) % 2147483648) && Math.floor(r / 65536) % n; for (let k = 0; k < 6000; k++) { const a = next(30), b = next(30); c.t += 2; if (a !== b) meMeet(d[a]!, d[b]!, "bluetooth"); if (k % 5 === 0) d[29]!.upload("wifi", cloud.take); if (k % 50 === 0) for (const x of d) x.tidy(); }
   assert.equal(new Set(cloud.got.map((g) => g.id)).size, cloud.got.length, "never twice"); assert.equal(cloud.got.length, 30); assert.ok(d.every((x, i) => x.state(`b${i}`) === "accepted"));
   for (let s = 0; s < 6; s++) for (const x of d.filter((_, i) => i % 6 === s)) assert.deepEqual(x.view(), [{ kind: "StockMoved", key: "apples", value: -(5 * (s + 1) + 60) }]);   // devices s, s+6 .. s+24 wrote s+1 .. s+25: 5(s+1) + 6+12+18+24
+});
+test("MSH-21 one phone of a long shop has internet: every sale goes out through it and every answer comes back", () => {
+  const { c, cloud, dev } = setUp(), d = Array.from({ length: 8 }, (_, i) => dev(`d${i}`)); d.forEach((x, i) => x.batch(`b${i}`, `takings ${i}`)); d[7]!.online = true;
+  const round = (): void => { c.t += 60; for (let i = 0; i < 7; i++) meMeet(d[i]!, d[i + 1]!, "bluetooth"); if (d[7]!.online) d[7]!.upload("wifi", cloud.take); };   // each hears only its neighbours
+  for (let i = 0; i < 16; i++) round();
+  assert.deepEqual(d.map((x) => x.toInternet()), [7, 6, 5, 4, 3, 2, 1, 0]); assert.equal(cloud.got.length, 8); assert.ok(d.every((x, i) => x.state(`b${i}`) === "accepted")); assert.ok(d.every((x) => x.held.size === 0), "nobody keeps a copy the cloud has answered");
+  d[7]!.online = false; for (let i = 0; i < 20; i++) round(); assert.ok(d.every((x) => x.toInternet() === null), "a way that is gone is forgotten");
+});
+test("the days the phone apps are held to are current (tools/mesh_device_vectors.mjs)", () => {
+  assert.match(execFileSync(process.execPath, [new URL("../../../tools/mesh_device_vectors.mjs", import.meta.url).pathname, "--check"], { encoding: "utf8" }), /current/);
 });
