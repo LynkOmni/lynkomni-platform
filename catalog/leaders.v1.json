@@ -9008,8 +9008,8 @@
      "id": "small_helps",
      "leader": "Suggestions while typing, bought together, save for later, buy now",
      "lynkomni": "Nothing about the person is kept",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "where": "core/market_helps.py, services/market_helps.py, ts/src/markethelps.ts, markethelpsview.ts, marketofferdesk.ts"
     },
     {
      "id": "points_and_company",
