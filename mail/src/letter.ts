@@ -35,7 +35,7 @@ export function checkLetter(l: Letter, mine: string[]): void {
   for (const p of [...l.to, ...l.cc, ...l.bcc, ...l.replyTo]) if (!isAddress(plain(p.address))) no("address_wrong", p.address);
   const n = addressesIn(l).length; if (!n) no("nobody"); if (n > MOST_PEOPLE) no("people_too_many", String(MOST_PEOPLE));
 }
-export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; /** What the secrecy mark of the email asks for. */ marked?: Marked; ask: "hole" | "leak" | "mark" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number }
+export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; /** What the secrecy mark of the email asks for. */ marked?: Marked; ask: "answered" | "given" | "hole" | "leak" | "mark" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number; /** When that was. */ at?: number }
 /** The next time for an email that repeats: the same hour on the person's own clock, also when the clocks change, and the last day of a
  * month that is too short. */
 export function nextTime(at: number, every: "day" | "week" | "month", zone: string): number {

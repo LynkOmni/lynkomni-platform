@@ -13,7 +13,7 @@ import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
 import { FREE_MAIL, like, marksOf, weigh, type Sign } from "./spam.js";
-import { twin } from "./twin.js";
+import { twinAmong } from "./twin.js";
 import { momentOf, wallOf } from "./when.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
 import { oneEmoji, REACT_MOST, REACT_WAIT, whoGets, type Small } from "./small.js";
@@ -104,7 +104,7 @@ const SHAPE = [[
   "ALTER TABLE messages ADD COLUMN tab TEXT NOT NULL DEFAULT 'main'", "ALTER TABLE known ADD COLUMN opened INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN liked INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN first INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN tab TEXT NOT NULL DEFAULT ''",
   "UPDATE messages SET tab = 'updates' WHERE mine = 0 AND json_extract(info, '$.machine') IN ('auto', 'bulk', 'list')", "INSERT INTO lists (place, thread, pin, at, unread) SELECT 't:' || (SELECT m.tab FROM messages m WHERE m.thread = l.thread AND m.place = 'inbox' ORDER BY m.n DESC LIMIT 1), thread, pin, at, unread FROM lists l WHERE place = 'inbox'",
   "CREATE TABLE searches (id TEXT PRIMARY KEY, name TEXT NOT NULL, q TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE quick (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX files_name ON files (name)",
- ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP, JOINT_STEP, ["ALTER TABLE trips ADD COLUMN line INTEGER"]];
+ ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP, JOINT_STEP, ["ALTER TABLE trips ADD COLUMN line INTEGER"], ["CREATE TABLE answers (letter TEXT PRIMARY KEY, thread INTEGER NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID", "CREATE INDEX answers_thread ON answers (thread, at)"]];
 /** How an inbox is laid out: in tabs, with the people who matter first, or as one plain list. */
 export type Sorted = "tabs" | "first" | "plain";
 export interface Quick { id: string; name: string; /** What it does, one after the other. */ does: QuickDo[] }
@@ -319,7 +319,7 @@ export class Mailbox {
       if (place === "inbox") { if (ask("trash")) place = "trash"; else if (ask("archive")) place = "archive"; }
       let signs: Sign[] = [], near: MessageInfo["near"]; const stranger = !k?.vip && k?.state !== "in" && !k?.went && !!from && p.machine !== "bounce" && !how.mine.includes(from) && !this.folk.has(from);
       if (stranger) {
-        const named = how.namesakes?.find((a) => a !== from), like_ = named ? "" : this.s.all<{ address: string }>("SELECT address FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000").find((x) => twin(from, x.address))?.address ?? how.mine.find((a) => twin(from, a)) ?? ""; if (named || like_) near = { address: named ?? like_, by: named ? "name" : "look" };
+        const named = how.namesakes?.find((a) => a !== from), like_ = named ? "" : twinAmong(from, this.s.all<{ address: string }>("SELECT address FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000").map((x) => x.address)) || twinAmong(from, how.mine); if (named || like_) near = { address: named ?? like_, by: named ? "name" : "look" };
         if ((place === "inbox" || place === "door") && !how.up && !this.answers(p) && !ask("never_spam")) { const seen = [...p.signs, ...(p.proof.dmarc !== "pass" && p.proof.spf !== "pass" && p.proof.dkim !== "pass" ? ["no_proof" as const] : []), ...(p.machine === "" && how.wroteTo && ![...p.to, ...p.cc].some((t) => how.mine.includes(t.address) || t.address === how.wroteTo) ? ["not_to_you" as const] : [])], w = weigh(seen, this.sayOf(p.subject, p.words)); signs = w.signs; if (w.spam) { place = "spam"; why = "looks_like_spam"; } }
       }
       const asks = !how.mine.includes(from) && p.machine !== "bounce" ? paysIn(`${p.subject}\n${p.words}`) : []; if (asks.length && place !== "held" && this.pays.isBad(asks)) { place = "spam"; why = "bad_account"; }
@@ -860,16 +860,21 @@ export class Mailbox {
   }
   /** Sends a draft: after a short time in which it can be called back, or at the time the person chose. `free` are the domains of the
    * company itself, which cost nothing. Asked twice, it is sent once. */
-  sendLetter(id: string, how: { now: number; who: string; mine: string[]; undo?: number; at?: number; free?: string[]; limits?: SendLimits; /** Somebody looks at it first: they are asked now, not at the hour it leaves. */ check?: boolean }): { id: string; due: number } {
+  sendLetter(id: string, how: { now: number; who: string; mine: string[]; undo?: number; at?: number; free?: string[]; limits?: SendLimits; /** Somebody looks at it first: they are asked now, not at the hour it leaves. */ check?: boolean; /** One answer for each email: a second one by somebody else stays here, unless they were told and want it. */ once?: boolean }): { id: string; due: number } {
     return this.s.tx(() => {
-      const l = this.letter(id); need(l, "letter_unknown", id); if (l!.state !== "draft") return { id, due: l!.due ?? how.now };
+      const l = this.letter(id); need(l, "letter_unknown", id); if (l!.state !== "draft") return { id, due: l!.due ?? how.now }; const other = this.doubled(l!.letter, how.who); if (how.once && other) need(false, other.did === "answered" ? "answered_meanwhile" : "given_to_other", other.who); const to = l!.letter.answers ? this.message(l!.letter.answers) : null;
       const { now } = how, letter = l!.letter, at = how.at ?? 0; if (how.at !== undefined) need(at > now && at < now + 400 * DAY, "time_past"); checkLetter(letter, how.mine); need(letter.lock?.how !== "password" || letter.lock.pass, "lock_password_missing"); if (letter.poll) { need(!letter.lock, "poll_locked"); pollReady(letter.poll, addressesIn(letter).length); }
       const first = now + Math.min(60, Math.max(0, how.undo ?? 10)) * 1000, due = Math.max(at, first), out = addressesIn(letter).filter((a) => !(how.free ?? []).includes(a.slice(a.lastIndexOf("@") + 1))).length;
       if (out && how.limits) { const left = this.left(now, how.limits); need(left.day === null || left.day >= out, "day_full", String(left.day)); need(left.month === null || left.month >= out, "month_full", String(left.month)); }
       if (out) this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(now / DAY), out);
       this.s.run("UPDATE letters SET state = 'waiting', due = ?, later = ?, who = ?, changed = ?, data = ? WHERE id = ?", due, how.at === undefined ? 0 : 1, how.who, now, JSON.stringify({ ...letter, back: undefined, waits: undefined, counted: out, sent: now }), id);
-      this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`); this.job("post", `post:${id}`, { id }, how.check ? first : due); if (this.joint.has(id)) this.joint.end(id, "sent", how.who, now); return { id, due };
+      this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`); this.job("post", `post:${id}`, { id }, how.check ? first : due); if (this.joint.has(id)) this.joint.end(id, "sent", how.who, now); if (to && how.who) this.s.run("INSERT INTO answers (letter, thread, who, at) VALUES (?, ?, ?, ?) ON CONFLICT (letter) DO UPDATE SET who = excluded.who, at = excluded.at", id, to.thread, how.who, now); return { id, due };
     });
+  }
+  /** Who else has answered this email already, or has it in their hands. An answer that is still on its way counts too; one that was taken back doesn't. */
+  doubled(l: { answers: string }, who: string): { did: "answered" | "given"; who: string; at: number } | null {
+    const m = l.answers ? this.message(l.answers) : null; if (!m) return null; const a = one<{ who: string; at: number }>(this.s, "SELECT who, at FROM answers WHERE thread = ? AND at >= ? AND who != ? ORDER BY at DESC LIMIT 1", m.thread, m.at, who); if (a) return { did: "answered", who: a.who, at: a.at };
+    const g = this.talk.given(m.thread); return g && g.state === "open" && g.person !== who ? { did: "given", who: g.person, at: g.at } : null;
   }
   // ---- several people write one email -----------------------------------------------------------------------------------------------------
   /** Begins it, or adds people to it. Each of them is told once, and has a link that opens this one draft and nothing else. */
@@ -897,7 +902,7 @@ export class Mailbox {
     return this.s.tx(() => {
       const l = this.letter(id); if (!l || l.state === "draft") return l !== null; if (l.state !== "waiting" && l.state !== "asking") return false; const { counted = 0, sent = now, check: _c, asks: _a, passed: _p, ...letter } = l.letter;
       this.s.run("UPDATE letters SET state = 'draft', due = NULL, later = 0, version = version + 1, changed = ?, data = ? WHERE id = ?", now, JSON.stringify(letter), id); this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`);
-      this.joint.again(id); if (counted) this.s.run("UPDATE went SET n = max(0, n - ?) WHERE day = ?", counted, Math.floor(sent / DAY)); return true;
+      this.joint.again(id); this.s.run("DELETE FROM answers WHERE letter = ?", id); if (counted) this.s.run("UPDATE went SET n = max(0, n - ?) WHERE day = ?", counted, Math.floor(sent / DAY)); return true;
     });
   }
   // ---- somebody looks at it before it leaves
@@ -1289,7 +1294,7 @@ export class Mailbox {
       this.set("clock_now", now); this.clockTurns(now); this.morning(now); for (const r of this.vow.rings(now)) this.job("ring", `vow:${r.id}:${now}`, { mail: r.family }, now); this.vow.tidy(now); this.moves.tidy(now); this.joint.tidy(now); this.books.tidy(now);
       for (const r of this.todo.rings(now)) this.job("ring", `task:${r.id}:${r.due}`, { task: r.id }, now);
       this.settle([...wake, ...old, ...used, ...quiet].map((x) => x.thread));
-      this.s.run("DELETE FROM taken WHERE at < ?", now - 60 * DAY); this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);
+      this.s.run("DELETE FROM taken WHERE at < ?", now - 60 * DAY); this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM answers WHERE at < ?", now - 90 * DAY); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);
       return { woke: wake.length, gone: old.length };
     });
   }

@@ -18,3 +18,8 @@ export function twin(a: string, b: string): boolean {
   if (x === y) { if (!OPEN.test(x)) return false; const p = localOf(a), q = localOf(b); return looks(p) === looks(q) || (q.length >= 6 && apart(p, q) === 1 && !(/\d/.test(p) && /\d/.test(q) && p.replace(/\d/g, "") === q.replace(/\d/g, ""))); }                  // at a company the owner of the domain gives out the names, so only free mail is compared; ama1 and ama2 are two people
   if (Math.abs(x.length - y.length) > 3) return false; if (looks(x) === looks(y)) return true; if (OPEN.test(x) && OPEN.test(y)) return false; const p = x.slice(0, x.lastIndexOf(".")), q = y.slice(0, y.lastIndexOf(".")); return x.length >= 8 && q.length >= 5 && x.slice(p.length) === y.slice(q.length) && apart(looks(p), looks(q)) === 1;
 }
+
+/** The first of these addresses that `from` could be mistaken for. Outside the free mail services only the name of the house counts, so each house is looked at once, however many people of it one knows. */
+export function twinAmong(from: string, known: Iterable<string>): string {
+  const mine = domainOf(from), open = OPEN.test(mine), seen = new Set<string>(); for (const a of known) { const d = domainOf(a); if (!open || d !== mine) { if (d === mine && !open || seen.has(d)) continue; seen.add(d); } if (twin(from, a)) return a; } return "";
+}
