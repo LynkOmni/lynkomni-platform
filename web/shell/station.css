@@ -7,3 +7,6 @@
 .fv-busy { background: var(--status-info-bg); border-color: var(--status-info-border); } .fv-ask { background: var(--status-warning-bg); border-color: var(--status-warning-border); } .fv-stop { background: var(--status-danger-bg); border-color: var(--status-danger-border); }
 .fv-line { font-variant-numeric: tabular-nums; }
 .fv-check { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.fk-yard { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.fk-bar { display: block; inline-size: 100%; block-size: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); overflow: hidden; background: var(--bg-subtle); } .fk-bar > span { display: block; block-size: 100%; background: var(--brand-ink); }
+.fk-sum { margin: 0; } .fk-sum > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .fk-sum dt { color: var(--text-secondary); } .fk-sum dd { margin: 0; font-variant-numeric: tabular-nums; }

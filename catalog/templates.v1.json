@@ -595,6 +595,7 @@
   "vote-page": "page",
   "gate-lane-booth": "device",
   "station-till": "device",
+  "station-tanks": "device",
   "gate-guard": "device",
   "health-ward": "device",
   "support-own": "page",
