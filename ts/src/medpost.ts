@@ -3,6 +3,7 @@
  *  until then it waits here in its order and says so. With no internet it goes later, once; what the cloud refuses keeps its reason and
  *  stops only the steps of that same letter. The desks' own engines (medcover.ts, medsupply.ts) still check every rule before a step is
  *  sent. LynkMedix is only the middle link: it decides nothing here. */
+import { MP_NO } from "./medalert.js";
 import type { MedR } from "./medcare.js";
 import type { LiveCoverDesk } from "./medcover.js";
 import type { MedDoor, MedLetter } from "./meddoor.js";
@@ -16,8 +17,6 @@ type Go = { do: "send"; kind: "claim" | "approval" | "supply"; to: string; body:
 export interface MedStep { key: string; by: string; go: Go; fail: string | null }
 export interface MedPostKept { letters: MedLetter[]; out: MedStep[]; at: Record<string, number> }
 const mpNo = (why: string): { ok: false; why: string } => ({ ok: false, why });
-/** The cloud's own no. Anything else (no internet, a session that ended, too many at once) is tried again later; a failure of ours holds back only its own letter. */
-export const MP_NO: ReadonlySet<string> = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
 const mpDay = (seconds: number): number => Math.floor(seconds / 86_400);
 const mpLast = (l: MedLetter): MedLetter["history"][number] => l.history[l.history.length - 1]!;
 const mpKey = (kind: Kind, id: string, other: string): string => `${kind}|${id}|${other}`;

@@ -4,7 +4,7 @@
 import type { LiveCoverDesk } from "./medcover.js";
 import type { MedCoverMemberRow, MedCoverPlanRow, MedDoor } from "./meddoor.js";
 import type { MedAnswer, MedMember, MedPlan } from "./medlink.js";
-import { MP_NO } from "./medpost.js";
+import { MP_NO } from "./medalert.js";
 
 export type MedBookDoor = Pick<MedDoor, "coverPut" | "coverList">;
 export type MedAskDoor = Pick<MedDoor, "coverCheck">;

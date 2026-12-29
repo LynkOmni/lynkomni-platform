@@ -5,7 +5,7 @@
 import type { MedOp, MedOrder } from "./medcare.js";
 import { LiveMed } from "./medcare.js";
 import type { MedFound, MedMyAll, MedMyCover, MedMyDoor, MedMyLook, MedMyRecord, MedChild  } from "./meddoor.js";
-import { MP_NO } from "./medpost.js";
+import { MP_NO } from "./medalert.js";
 
 /** The three ways in which something in a record can be wrong (catalog/health-cloud.v1.json person.wrong). */
 export const MED_WRONG = ["somebody_else", "day", "words"] as const;

@@ -55,3 +55,5 @@ let LATER: number | null = null;
 export function medDrawSoon(screen: () => HTMLElement | null, draw: () => void): void {
   const go = (): void => { LATER = null; const el = screen(); if (el && !medMinuteDraw(el, draw)) LATER = window.setTimeout(go, 300); }; if (LATER !== null) window.clearTimeout(LATER); go();
 }
+/** The cloud's own no. Anything else (no internet, a session that ended, too many at once) is tried again later; a failure of ours holds back only its own letter. */
+export const MP_NO: ReadonlySet<string> = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);

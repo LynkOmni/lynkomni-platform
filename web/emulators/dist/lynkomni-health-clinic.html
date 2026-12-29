@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zXTCtm8wC0VY7eT1iTwtthE8nTs9JY7daIkRuX9qWEI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-N/yjWjXHJtcMZcheP3qTKTRLxc4GUjYGFws6Nu0ITsw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -2396,6 +2396,7 @@ function medDrawSoon(screen, draw) {
         window.clearTimeout(LATER);
     go();
 }
+const MP_NO = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
 
 // ---- ts/src/phone.generated.js
 const EMAIL_DOMAINS = { "common": ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "live.com", "icloud.com", "aol.com", "proton.me", "protonmail.com", "yandex.ru", "mail.ru", "gmx.de", "gmx.net", "web.de", "qq.com", "163.com", "126.com", "naver.com", "daum.net", "yahoo.fr", "orange.fr", "free.fr", "laposte.net", "libero.it", "zoho.com", "yahoo.co.uk", "rediffmail.com", "mail.com", "lynkomni.com", "cruxomni.com"], "throwaway": ["10minutemail.com", "dispostable.com", "getnada.com", "guerrillamail.com", "maildrop.cc", "mailinator.com", "sharklasers.com", "temp-mail.org", "trashmail.com", "yopmail.com"] };
@@ -13660,8 +13661,8 @@ class MedTodoView {
 
 // ---- ts/src/medpost.js
 
+
 const mpNo = (why) => ({ ok: false, why });
-const MP_NO = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
 const mpDay = (seconds) => Math.floor(seconds / 86_400);
 const mpLast = (l) => l.history[l.history.length - 1];
 const mpKey = (kind, id, other) => `${kind}|${id}|${other}`;
