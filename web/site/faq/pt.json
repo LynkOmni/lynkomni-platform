@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "Uma pessoa verificou que violava uma regra. Dizemos-lhe qual e porquê."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Como funciona o LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quantos mais planos pagos tiver, menos custa cada um. Começa sozinho com o seu segundo plano."
+   }
   }
  ]
 }

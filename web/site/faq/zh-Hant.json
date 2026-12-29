@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "人員發現它違反了規則。我們會告訴您是哪一條以及原因。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver 如何運作？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的付費方案越多，每個的費用就越低。從第二個方案起自動開始。"
+   }
   }
  ]
 }

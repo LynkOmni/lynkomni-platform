@@ -98,7 +98,7 @@ function saverLine(view: CpView, by: CpBy): CpSaver[] {
 function totals(k: Stage): CpData {
   const day = (ago: number): string => new Date(NOW - ago * DAYMS).toISOString().slice(0, 10), since = day(30);
   const rate = (kind: "delivery" | "email" | "review" | "partner", id: string, good: number, all: number, g: number, a: number): CwRow => ({ kind, id, now: { good, all }, before: { good: g, all: a } }), fell = k === "something_fell";
-  return { min: 5, saver: saverLine, names: cwTotals({ [day(40)]: { flow: 90 }, [day(12)]: { stat: 21, mesh: 9, crm: 3 }, [day(2)]: { stat: 13, mesh: 8, proof: 6, crm: 1 } }, since, 5),
+  return { min: 5, saver: saverLine, steps: [{ plans: 1, customers: 214, pay: 3_842_10, saved: 0 }, { plans: 2, customers: 96, pay: 3_110_40, saved: 345_60 }, { plans: 3, customers: 41, pay: 2_006_00, saved: 354_00 }, { plans: 4, customers: 17, pay: 1_142_40, saved: 285_60 }, { plans: 5, customers: null, pay: null, saved: null }], names: cwTotals({ [day(40)]: { flow: 90 }, [day(12)]: { stat: 21, mesh: 9, crm: 3 }, [day(2)]: { stat: 13, mesh: 8, proof: 6, crm: 1 } }, since, 5),
     finds: cwTotals({ [day(9)]: { "en\tpayroll": 14, "sw\tmshahara": 6, "fr\tfiche de paie": 4 }, [day(1)]: { "en\tpayroll": 5, "sw\tmshahara": 5, "fr\tfiche de paie": 3, "en\tbarcode": 2 } }, since, 5),
     rows: [{ kind: "revenue", id: "all", now: { cents: fell ? 1_310_000 : 1_890_000, businesses: 240 }, before: { cents: 1_820_000, businesses: 236 } }, rate("delivery", "all", 1_962, 1_980, 1_890, 1_905), rate("email", "all", fell ? 4_610 : 5_020, 5_060, 4_900, 4_940),
       rate("review", "all", 118, 122, 109, 112), rate("partner", t("cp_x_partner", { n: 1 }), 968, 1_000, 971, 1_000), rate("partner", t("cp_x_partner", { n: 2 }), 11, 12, 0, 0)] };

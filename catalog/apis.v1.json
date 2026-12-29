@@ -311,6 +311,7 @@
    "scopes": [
     "apps.read",
     "apps.write",
+    "plans.read",
     "usage.read"
    ],
    "own_account": true

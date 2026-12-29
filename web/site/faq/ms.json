@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "Seseorang mendapati iklan itu melanggar peraturan. Kami memberitahu anda yang mana dan sebabnya."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah LynkSaver berfungsi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Semakin banyak pelan berbayar anda, semakin murah setiap satu. Ia bermula sendiri dengan pelan kedua anda."
+   }
   }
  ]
 }

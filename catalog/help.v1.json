@@ -56,6 +56,7 @@
   {"id": "bet_paid", "kind": "money", "audience": "everyone", "body": 1, "topic": "money", "service": "bet"},
   {"id": "identity_stolen", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "safety"},
   {"id": "ad_report", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
-  {"id": "ad_stopped", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""}
+  {"id": "ad_stopped", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
+  {"id": "saver", "kind": "money", "audience": "everyone", "body": 4, "topic": "money", "service": ""}
  ]
 }

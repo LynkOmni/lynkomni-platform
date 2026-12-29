@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver 如何运作？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的付费套餐越多，每个的费用就越低。从第二个套餐起自动开始。"
+   }
   }
  ]
 }

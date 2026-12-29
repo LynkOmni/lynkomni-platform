@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "Có người xác định quảng cáo đã vi phạm một quy tắc. Chúng tôi cho bạn biết quy tắc nào và vì sao."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver hoạt động như thế nào?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bạn càng có nhiều gói trả phí thì mỗi gói càng rẻ. Việc này tự bắt đầu từ gói thứ hai."
+   }
   }
  ]
 }

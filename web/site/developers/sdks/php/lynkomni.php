@@ -36,7 +36,7 @@ const APIS = [
   "checkout" => ["paylinks" => "lgmc"],
   "assistant" => ["assist" => "m", "drafts" => "m"],
   "cards" => ["cards" => "mc", "limits" => "mc", "statements" => "lg"],
-  "developer" => ["apps" => "lgmc"],
+  "developer" => ["apps" => "lgmc", "plans" => "lg"],
   "bookings" => ["availability" => "lg", "bookings" => "mc"],
   "essentials" => ["purchases" => "lgmc"],
   "motion-land" => ["units" => "lg", "trips" => "lg", "places" => "lg", "routes" => "lg", "maps" => "lg"],

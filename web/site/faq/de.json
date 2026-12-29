@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "Ein Mensch hat festgestellt, dass sie eine Regel verletzt. Wir sagen Ihnen, welche und warum."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie funktioniert LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Je mehr bezahlte Tarife Sie haben, desto weniger kostet jeder. Es beginnt von selbst mit Ihrem zweiten Tarif."
+   }
   }
  ]
 }

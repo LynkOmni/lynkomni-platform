@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "Een mens stelde vast dat er een regel is overtreden. Wij zeggen welke en waarom."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe werkt LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hoe meer betaalde abonnementen u hebt, hoe minder elk kost. Het begint vanzelf bij uw tweede abonnement."
+   }
   }
  ]
 }

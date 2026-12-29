@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "O persoană a constatat că încalcă o regulă. Vă spunem care și de ce."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum funcționează LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cu cât aveți mai multe planuri plătite, cu atât fiecare costă mai puțin. Pornește singur cu al doilea plan."
+   }
   }
  ]
 }

@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "A person found that it broke a rule. We tell you which one and why."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "How does LynkSaver work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The more paid plans you have, the less each one costs. It starts by itself with your second plan."
+   }
   }
  ]
 }

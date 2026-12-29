@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "담당자가 규칙 위반을 확인했습니다. 어떤 규칙인지, 왜인지 알려 드립니다."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver는 어떻게 작동하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "유료 요금제가 많을수록 각각의 값이 내려갑니다. 두 번째 요금제부터 저절로 시작됩니다."
+   }
   }
  ]
 }

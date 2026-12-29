@@ -11,7 +11,10 @@ import { menuOrder } from "./navigation.js";
 export interface CpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; name: (id: string) => string; plain: (id: string) => string; language: (code: string) => string }
 export interface CpData { names: { key: string; n: number }[]; /** key: language, a tab, the word. */ finds: { key: string; n: number }[]; rows: CwRow[]; min: number;
   /** LynkSaver's own revenue line, as services/control.py saver_line answers it: dollars in cents, null where too few sellers are behind it. */
-  saver?: (view: CpView, by: CpBy) => CpSaver[] }
+  saver?: (view: CpView, by: CpBy) => CpSaver[];
+  /** Customers by their number of plans (services/plans.py of_steps): dollars in cents, null where too few customers are behind it. */
+  steps?: readonly CpStep[] }
+export interface CpStep { plans: number; customers: number | null; pay: number | null; saved: number | null }
 export type CpView = "day" | "week" | "month" | "year";
 export type CpBy = "country" | "currency" | "service";
 export interface CpSaver { period: string; group: string; own: number | null; earned: number | null; received: number | null; apart: { currency: string; minor: number }[] }
@@ -56,7 +59,12 @@ export function cpSaverHtml(L: CpLook, d: CpData, at: CpSaverLook): string {
   const row = (x: CpSaver): string => `<section class="cp-sv"><h3 data-names="off">${esc(called(x.group))}</h3>${x.earned === null ? `<p class="cc-small">${esc(t("cp_few"))}</p>` : `<dl>${x.earned || x.received || !x.own ? figure("cp_sv_share", x.earned) + figure("cp_sv_received", x.received) : ""}${x.own ? figure("cp_sv_own", x.own) : ""}</dl>${x.apart.length ? `<p class="cc-small">${esc(t("cp_sv_apart", { list: x.apart.map((a) => money(a.minor, a.currency)).join(", ") }))}</p>` : ""}`}</section>`;
   const periods = [...new Set(rows.map((x) => x.period))].sort().reverse();
   return `${pick("view", at.view, (Object.keys(CP_VIEW) as CpView[]).map((v) => ({ id: v, label: t(CP_VIEW[v]) })), ' data-order="fixed" data-why="time_size"', t("cp_sv_period"))}${pick("by", at.by, menuOrder((Object.keys(CP_BY) as CpBy[]).map((v) => ({ id: v, label: t(CP_BY[v]) })), L.lang), "", t("cc_split"))}
-    ${periods.length ? `<div class="cc-cards">${periods.map((p) => { const of = rows.filter((x) => x.period === p), known = of.filter((x) => x.earned !== null); return `<section class="cc-block"><h2>${esc(cpPeriod(L.lang, at.view, p))}</h2>${known.length === of.length && of.length > 1 ? `<p class="cp-total"><span>${esc(t("cp_sv_share"))}</span><strong>${esc(money(of.reduce((n, x) => n + x.earned!, 0)))}</strong></p>` : ""}${of.map(row).join("")}</section>`; }).join("")}</div>` : `<p class="cc-empty">${esc(t("cc_none"))}</p>`}<p class="cc-small">${esc(t("cp_sv_note"))}</p>`;
+    ${periods.length ? `<div class="cc-cards">${periods.map((p) => { const of = rows.filter((x) => x.period === p), known = of.filter((x) => x.earned !== null); return `<section class="cc-block"><h2>${esc(cpPeriod(L.lang, at.view, p))}</h2>${known.length === of.length && of.length > 1 ? `<p class="cp-total"><span>${esc(t("cp_sv_share"))}</span><strong>${esc(money(of.reduce((n, x) => n + x.earned!, 0)))}</strong></p>` : ""}${of.map(row).join("")}</section>`; }).join("")}</div>` : `<p class="cc-empty">${esc(t("cc_none"))}</p>`}<p class="cc-small">${esc(t("cp_sv_note"))}</p>${cpSteps(L, d, money)}`;
+}
+function cpSteps(L: CpLook, d: CpData, money: (n: number) => string): string {
+  const { t, esc } = L, S = d.steps ?? [], num = (n: number): string => new Intl.NumberFormat(L.lang).format(n); if (!S.length) return "";
+  const cell = (word: string, v: string): string => `<div><dt>${esc(t(word))}</dt><dd>${esc(v)}</dd></div>`;
+  return `<section class="cc-block"><h2>${esc(t("cp_sv_steps"))}</h2>${S.map((x) => `<section class="cp-sv"><h3>${esc(t(x.plans === S[S.length - 1]!.plans && x.plans >= 5 ? "cp_sv_step_top" : x.plans === 1 ? "cp_sv_step_one" : "cp_sv_step", { n: num(x.plans) }))}</h3>${x.customers === null ? `<p class="cc-small">${esc(t("cp_few"))}</p>` : `<dl>${cell("cp_sv_customers", num(x.customers))}${cell("cp_sv_pay", money(x.pay!))}${cell("cp_sv_given", money(x.saved!))}</dl>`}</section>`).join("")}</section>`;
 }
 /** One press on the line's day, week, month or year, or on how it is split; null for anything else. */
 export function cpSaverAct(at: CpSaverLook, act: string): CpSaverLook | null {

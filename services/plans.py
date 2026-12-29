@@ -456,6 +456,30 @@ class PlanDesk:
                         "together": len(us) > 1, "currency": s.billing.bill_currency(a)})
         return sorted(out, key=lambda x: (x["next_day"] is None, x["next_day"] or day, x["client"]))
 
+    def of_steps(s, day, least=5):
+        """For LynkOmni staff: how many customers are on each number of plans, what they pay a month and what the step gives away, in US cents.
+        Companies counted together are one customer; a step with fewer than five customers shows no figures, and an amount whose dollar rate is
+        not known is told apart, never guessed."""
+        done, rows = set(), {}
+        for a in dict.fromkeys(e["merchant"] for e in s.c.store.all_of("plan.changed")):
+            if a in done:
+                continue
+            k, _, us = s.at(a, day)
+            done.update(us)
+            look = k.look(day)
+            if not look["count"]:
+                continue
+            x = rows.setdefault(min(look["count"], k.steps[-1][0]), {"customers": 0, "pay": 0, "saved": 0, "apart": 0})
+            x["customers"] += 1
+            cur = s.billing.bill_currency(a)
+            usd = [s.c.fx.try_convert(look[w], cur, B.PRICE_CURRENCY) for w in ("price", "saved")]
+            if None in usd:
+                x["apart"] += 1
+            else:
+                x["pay"] += usd[0]
+                x["saved"] += usd[1]
+        return [{"plans": n, **(x if x["customers"] >= least else {"customers": None, "pay": None, "saved": None, "apart": None})} for n, x in sorted(rows.items())]
+
     def short(s, account, person, day):
         """The basic phone's one page (SAVER 10.6): the number, the real saving and the next payment. Figures only; the page has the words."""
         import copy

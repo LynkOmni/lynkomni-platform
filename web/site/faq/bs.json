@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "Osoba je utvrdila da krši pravilo. Kažemo vam koje i zašto."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako radi LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Što više plaćenih planova imate, to svaki manje košta. Počinje sam s vašim drugim planom."
+   }
   }
  ]
 }

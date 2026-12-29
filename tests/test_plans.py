@@ -190,5 +190,11 @@ class Plans(unittest.TestCase):
         self.assertEqual((d.look(a, "ana", D(2027, 2, 3))["price"], d.look(a, "ana", D(2027, 2, 3))["state"]), (11500, "off"))
         q = d.quote(a, "change", "lynkqueue", "max", day=D(2027, 2, 3)); self.assertEqual(q["month_before"], 11500)   # a yes is given only to the cloud's price
 
+    def test_staff_see_each_step_and_never_a_few_customers(self):
+        for i in range(5): self.do(self.shop(f"q{i}", "US"), "buy", "lynkqueue", "pro")
+        b = self.shop("two", "US"); self.do(b, "buy", "lynkqueue", "pro"); self.do(b, "buy", "lynkgate", "plus")
+        r = self.d.of_steps(J1); self.assertEqual([(x["plans"], x["customers"], x["pay"], x["saved"]) for x in r], [(1, 5, 57500, 0), (2, None, None, None)])   # 5 x 115.00
+        self.assertEqual(self.d.of_steps(J1, least=1)[1]["saved"], 1440)      # 144.00 less 10%
+
 if __name__ == "__main__":
     unittest.main()

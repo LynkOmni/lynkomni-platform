@@ -37,7 +37,7 @@ module LynkOmni
     "checkout" => { "paylinks" => "lgmc" }.freeze,
     "assistant" => { "assist" => "m", "drafts" => "m" }.freeze,
     "cards" => { "cards" => "mc", "limits" => "mc", "statements" => "lg" }.freeze,
-    "developer" => { "apps" => "lgmc" }.freeze,
+    "developer" => { "apps" => "lgmc", "plans" => "lg" }.freeze,
     "bookings" => { "availability" => "lg", "bookings" => "mc" }.freeze,
     "essentials" => { "purchases" => "lgmc" }.freeze,
     "motion-land" => { "units" => "lg", "trips" => "lg", "places" => "lg", "routes" => "lg", "maps" => "lg" }.freeze,

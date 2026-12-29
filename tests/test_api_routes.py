@@ -186,6 +186,7 @@ class Shape(Base):
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
         t.everything()
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
+        today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date(); t.p.plans.role = lambda account, person: "owner"; q = t.p.plans.quote(t.biz, "buy", "lynkqueue", "plus", day=today); t.p.plans.accept(t.biz, "boss", q["id"]); t.p.plans.provider_answer(t.biz, q["id"], True, today)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:

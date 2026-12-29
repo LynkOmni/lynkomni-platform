@@ -250,6 +250,14 @@
     "@type": "Answer",
     "text": "Umuntu yasanze ryarenze ku itegeko. Tukubwira iryo ari ryo n’impamvu."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver ikora ite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uko ugira gahunda nyinshi wishyura, ni ko buri imwe ihenduka. Itangira ubwayo kuri gahunda ya kabiri."
+   }
   }
  ]
 }

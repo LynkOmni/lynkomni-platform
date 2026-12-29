@@ -52,6 +52,7 @@
   "survey:surveys.read": {"id": "text", "kind": "text", "state": "text"},
   "voting:votes.read": {"id": "text", "kind": "text", "state": "text"},
   "check:checks.read": {"id": "text", "service": "text", "kind": "text", "result": "text", "reasons": "list"},
+  "developer:plans.read": {"id": "text", "tier": "text", "every": "text", "normal_minor": "money", "pay_minor": "money", "currency": "text"},
   "developer:apps.read": {"id": "text", "name": "text", "on": "yesno", "permissions": "list", "made_at": "time"}
  },
  "takes": {
