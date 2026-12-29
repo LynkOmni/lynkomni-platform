@@ -110,3 +110,4 @@
 .bc-sums > .bc-total:only-child { border-block-start: 0; padding-block-start: 0; }
 .fv-pass { display: grid; gap: 10px; padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); } .fv-pass h3, .fv-pass p { margin: 0; } .fv-pass .bc-sub { color: var(--text-primary); } .fv-has { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .fv-p.fv-in { border: 0; padding: 0; display: grid; gap: 10px; }
+.wd { display: grid; gap: 14px; } .wd > .bc-card { display: grid; gap: 12px; align-content: start; } .wd-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .wd-l li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .wd-has { display: grid; gap: 10px; } .wd-has dd { overflow-wrap: anywhere; }

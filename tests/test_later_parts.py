@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 APPS = ("merchant-phone", "owner-web")
 # Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
-OTHERS = {"booking-page": ("bwOpen, pqOpen, cqOpen, kqOpen, yqOpen, zqOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
+OTHERS = {"booking-page": ("bwOpen, pqOpen, cqOpen, kqOpen, yqOpen, zqOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen, wdOpenPart", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart", "class WhoPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
