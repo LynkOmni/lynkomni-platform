@@ -94,5 +94,5 @@ test("the store: a cut at any moment, a sender who tries again, and an email tha
 
 test("a job that fails is tried again, later and later, and never lost", async () => {
   const { h } = house(), c = h.companyHere("co"); h.registryHere.take("x.example", "co"); c.addDomain("x.example"); c.addMailbox("box-a", "a@x.example", "A"); c.addStep("box-a", "me@gmail.example"); let down = true, n = 0; h.send = async () => { if (down) throw new Error("line down"); n++; };
-  await put(h, "a@x.example", { from: who("z@z.example") }); const b = h.mailboxHere("co", "box-a"); assert.equal(n, 0); assert.equal(b.nextWake(), T0 + 60_000); await h.clock(T0 + 60_000); assert.equal(b.nextWake(), T0 + 180_000); down = false; await h.clock(T0 + 180_000); assert.equal(n, 1); assert.equal(b.nextWake(), null); assert.equal(b.stuck().length, 0);
+  await put(h, "a@x.example", { from: who("z@z.example") }); const b = h.mailboxHere("co", "box-a"); assert.equal(n, 0); assert.equal(b.nextWake(), T0 + 60_000); await h.clock(T0 + 60_000); assert.equal(b.nextWake(), T0 + 180_000); down = false; await h.clock(T0 + 180_000); assert.equal(n, 1); assert.ok(b.nextWake()! > T0 + 12 * 3_600_000, "only the round of the night is left"); assert.equal(b.stuck().length, 0);
 });

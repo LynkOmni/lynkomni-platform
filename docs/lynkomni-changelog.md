@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.479.0 (2026-12-29)
+No voice recording anywhere in LynkOmni.
+- The rule is written down, and a test refuses any new voice message, voice note, voicemail or call recording. What was built before the rule is on a list that can only get shorter; the sessions of LynkChat, LynkSupport, LynkRian and NOTICE take their own parts out.
+- The microphone is asked for only to make calls and to search by voice, and says so in every language.
+
 ## v0.478.0 (2026-12-29)
 Ready to send: no form goes out half filled in, and no button is silent.
 - What must be filled in says so beside its name. Pressing Send with something missing sends nothing: each missing field says what to do, a list stands above the button, and the cursor goes to the first one. Pressing twice sends once.

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "አሁን ጠይቅ",
   "pm_card_next": "ከዚያ ስልክዎ ወይም አሳሽዎ ይጠይቃል። በማንኛውም ጊዜ በፈቃዶች ውስጥ መቀየር ይችላሉ።",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "እውቂያ ከመጻፍ ይልቅ ለመምረጥ።",
   "pm_why_files": "የመረጧቸውን ሰነዶችና ምስሎች ለማያያዝ።",
   "pm_why_location": "በአቅራቢያዎ ያለውን ለማሳየት፣ ማድረሻን ለመከታተልና ሲጠይቁ ጉዞዎን ለማጋራት።",
-  "pm_why_microphone": "የድምፅ መልእክት ለመቅዳት፣ ለመደወልና በድምፅ ለመፈለግ።",
+  "pm_why_microphone": "ለመደወልና በድምፅ ለመፈለግ።",
   "pm_why_motion": "ስልክዎን እንዴት እንደሚያዞሩ ለመከታተል።",
   "pm_why_nfc": "ለመክፈል ወይም ለመግባት ካርድ ወይም ስልክ ለማስነካት።",
   "pm_why_not_allowed": "ይህን የሚቀይረው ባለቤቱ ወይም ሥራ አስኪያጅ ብቻ ነው።",

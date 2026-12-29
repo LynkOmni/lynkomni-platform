@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Ask now",
   "pm_card_next": "Your phone or browser asks you next. You can change it at any time in Permissions.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "To pick a contact instead of typing it.",
   "pm_why_files": "To attach documents and pictures you choose.",
   "pm_why_location": "To show what is near you, follow a delivery and share your trip when you ask.",
-  "pm_why_microphone": "To record voice messages, make calls and search by voice.",
+  "pm_why_microphone": "To make calls and search by voice.",
   "pm_why_motion": "To follow how you turn your phone.",
   "pm_why_nfc": "To tap a card or a phone to pay or check in.",
   "pm_why_not_allowed": "Only the owner or a manager changes this.",

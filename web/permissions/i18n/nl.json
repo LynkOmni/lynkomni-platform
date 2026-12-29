@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Nu vragen",
   "pm_card_next": "Daarna vraagt uw telefoon of browser het. U kunt het altijd wijzigen bij Toestemmingen.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Om een contact te kiezen in plaats van het te typen.",
   "pm_why_files": "Om documenten en afbeeldingen naar keuze toe te voegen.",
   "pm_why_location": "Om te tonen wat er bij u in de buurt is, een levering te volgen en uw rit te delen als u dat vraagt.",
-  "pm_why_microphone": "Om spraakberichten op te nemen, te bellen en met uw stem te zoeken.",
+  "pm_why_microphone": "Om te bellen en met uw stem te zoeken.",
   "pm_why_motion": "Om te volgen hoe uw telefoon gedraaid wordt.",
   "pm_why_nfc": "Om met een kaart of telefoon te tikken om te betalen of in te checken.",
   "pm_why_not_allowed": "Alleen de eigenaar of een manager wijzigt dit.",
