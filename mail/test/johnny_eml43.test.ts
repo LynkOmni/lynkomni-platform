@@ -1,0 +1,39 @@
+/** EML-43, forget me. 10,000 people ask for all their data and then for deletion; 40 of them are part of a court case. In waves, as people do: each gets a full copy, asks, and is gone after the week; the 40 stay until their case is over.
+ * Worked out by hand: 10,000 people get 3 emails each and a welcome of our own, so their copies hold 30,000 emails of theirs; 9,960 are gone 7 days after they asked; 40 stay whole, with 120 emails, until 7 days after the case; then 10,000 are gone and one neighbour is left with everything.
+ * PEOPLE=10000 runs it at full size; without it 200 of them, 4 with a case, for the machines that check every change. */
+import { test } from "node:test"; import assert from "node:assert/strict"; import { SITE, v } from "./home.js"; import { prove, start } from "./customers.js"; import { mail, PASS, who } from "./help.js"; import type { Where } from "../src/signin.js"; import { shardOf } from "../src/api.js";
+declare const process: { env: Record<string, string | undefined> };
+const DAY = 86_400_000, PEOPLE = Number(process.env["PEOPLE"] ?? 200), CASES = PEOPLE >= 10_000 ? 40 : 4, WAVE = Math.min(250, PEOPLE), GAP = Math.floor(PEOPLE / CASES);
+const NAMES = ["Ama", "Kofi", "Esi", "Yaw", "Lena", "Jonas", "Mai", "Tariq", "Ines", "Bo"], LAST = ["Mensah", "Boateng", "Weber", "Costa", "Nguyen", "Okafor", "Silva", "Haddad", "Berg", "Moreau"];
+test("EML-43: everybody gets a full copy, 9,960 of 10,000 are gone from every place after a week, and the 40 of the court case stay until it is over", async () => {
+  const s = await start(), { x, p, plans, make } = s, keep = await make("l-keep", "Nora Neighbour", "nora.neighbour"), end = (n: number): string => `person${n}x`, addr = (n: number): string => `${end(n)}@free.example`; plans.line = ((c: string) => ({ plan: async () => ({ plan: plans.of(c), prices: null }), change: async () => ({ state: "later", from: 1, plan: plans.set(c, {}) }) })) as never;
+  const drop = async (n: number, i: number): Promise<void> => { const to = n < 0 ? "nora.neighbour@free.example" : addr(n); assert.ok((await x.h.post.receive({ from: "shop@out.example", to: [to], raw: mail({ from: who("shop@out.example", "Shop"), to: [who(to)], subject: `Secret ${n} ${i}`, text: `Only for person${n}x: word${n}y${i}`, mid: `s${n}.${i}@out.example` }), proof: PASS, at: x.clock.now })).ok); }; for (let i = 0; i < 3; i++) await drop(-1, i);
+  const held: { n: number; company: string; box: string }[] = [], gone: string[] = []; let copied = 0, late = 0, files = 0; const has = (zip: Uint8Array, w: string): boolean => { const t = new TextDecoder("latin1").decode(zip); return t.includes(w); };
+  for (let from = 0; from < PEOPLE; from += WAVE) {
+    const wave: { n: number; company: string }[] = [], began = x.clock.now;
+    for (let n = from; n < Math.min(PEOPLE, from + WAVE); n++) {
+      const name = `${NAMES[n % 10]} ${LAST[Math.floor(n / 10) % 10]} ${n}`, w0: Where = { device: "Phone", known: "", net: `10.${n >> 16 & 255}.${n >> 8 & 255}.${n & 255}` }, a = await make(`l-${n}`, name, end(n), w0), me = { token: a.token, w: a.w }; for (let i = 0; i < 3; i++) await drop(n, i);
+      if (n % GAP === 7) { plans.set(a.company, { tier: 3, boxes: 6, domains: 9, until: x.clock.now + 900 * DAY }); v(await x.ask("plan", a.token)); v(await x.ask("run.cases.save", a.token, { id: "court", name: "The case", number: "", note: "", boxes: [], first: null, last: null })); held.push({ n, company: a.company, box: a.box }); }
+      // the copy: everything of theirs, and nothing of anybody else
+      await prove(s, me, `l-${n}`, name, "export"); const c = v<{ ticket: string; parts: { part: number }[] }>(await x.ask("copy", a.token, { box: a.box })), t0 = x.clock.now; let mine = 0; for (const { part } of c.parts) { const r = await x.api.handle(new Request(`${SITE}/api/copy?box=${a.box}&part=${part}&ticket=${c.ticket}`, { headers: { cookie: `__Host-mail=${a.token}` } }), { site: SITE, ip: w0.net, device: "Phone" }); assert.equal(r.status, 200); const z = new Uint8Array(await r.arrayBuffer()); for (let i = 0; i < 3; i++) if (has(z, `word${n}y${i}`)) mine++; assert.ok(!has(z, "word-1y0") && !has(z, `word${n - 1}y0`)); }
+      assert.equal(mine, 3, `the copy of ${n}`); copied += mine; late = Math.max(late, x.clock.now - t0);
+      await prove(s, me, `l-${n}`, name, "bye"); assert.equal(v<{ phase: string }>(await x.ask("bye.ask", a.token, { address: addr(n) }, a.w)).phase, "wait"); wave.push({ n, company: a.company }); x.clock.now += 20;
+    }
+    assert.ok(late < DAY); files = Math.max(files, (await x.blobs.list("co/")).length); x.clock.now = began + 6 * DAY + 120_000; await x.byes(); for (const w of wave) assert.equal(x.h.registryHere.companyOf(addr(w.n)), w.company, "the day before everybody is still there");
+    x.clock.now = began + 7 * DAY + 120_000; await x.byes(); x.clock.now += 80_000; assert.equal(await x.byes(), held.length); assert.ok(x.clock.now - began < 30 * DAY); for (const w of wave) if (!held.some((h) => h.n === w.n)) { gone.push(w.company); assert.deepEqual(await x.blobs.list(`co/${w.company}/`, 1), []); }
+    p.asked.length = 0;
+  }
+  assert.equal(copied, PEOPLE * 3); assert.equal(gone.length, PEOPLE - CASES); assert.equal(held.length, CASES);
+  // every place that everybody shares is read through, row by row: not one name, address, account or company of those who left
+  const left = async (stay: Set<number>): Promise<void> => {
+    const tokens = /person(\d+)x|\bl-(\d+)\b|word(\d+)y/g, companies = new Set(gone); let rows = 0;
+    for (const b of x.books) for (const { name } of b.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table'")) for (const r of b.all<Record<string, unknown>>(`SELECT * FROM "${name}"`)) { rows++; const t = JSON.stringify(r, (_k, y: unknown) => y instanceof Uint8Array ? [...y] : y); for (const m of t.matchAll(tokens)) { const n = Number(m[1] ?? m[2] ?? m[3]); assert.ok(stay.has(n), `${name}: ${t.slice(0, 200)}`); } for (const m of t.matchAll(/c[0-9a-f]{20}/g)) assert.ok(!companies.has(m[0]), `${name}: ${t.slice(0, 200)}`); }
+    assert.ok(rows > 0); const kept = new Set((await x.blobs.list("co/")).map((k) => k.split("/")[1]!)); assert.equal(kept.size, stay.size + 1); for (const c of kept) assert.ok(!companies.has(c));
+  };
+  await left(new Set(held.map((h) => h.n))); assert.equal(x.h.registryHere.byeCount(), PEOPLE - CASES);
+  // the 40 of the case: whole, for two years if need be, and then gone as well
+  x.clock.now += 700 * DAY; assert.equal(await x.byes(), CASES); for (const h of held) { assert.equal(x.h.registryHere.byeOf(h.company)?.phase, "held"); assert.equal(x.h.mailboxHere(h.company, h.box).list("inbox", { limit: 50 }).rows.filter((r) => r.subject.startsWith(`Secret ${h.n} `)).length, 3); }
+  for (const h of held) x.h.companyHere(h.company).caseEnd("court", h.box, "Settled", x.clock.now); x.clock.now += 6 * DAY; assert.equal(await x.byes(), CASES, "a week after the case"); x.clock.now += 2 * DAY; await x.byes(); x.clock.now += 80_000; assert.equal(await x.byes(), 0); gone.push(...held.map((h) => h.company)); await left(new Set()); assert.equal(x.h.registryHere.byeCount(), PEOPLE);
+  // their names stay closed, the neighbour has everything, and nothing broke
+  for (const n of [0, 7, PEOPLE - 1]) assert.equal(x.h.registryHere.addressFree(addr(n)), "taken"); assert.equal(x.h.mailboxHere(keep.company, keep.box).list("inbox", { limit: 50 }).rows.filter((r) => r.subject.startsWith("Secret -1 ")).length, 3); await x.w.signin(await shardOf("nora.neighbour@free.example")).who(`${await shardOf("nora.neighbour@free.example")}-${keep.company}-${keep.box}`); assert.deepEqual(x.broke, []); console.log(`# ${PEOPLE} people, ${copied} emails in their copies, ${gone.length} gone, at most ${files} files at once`);
+});

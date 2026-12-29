@@ -15,7 +15,7 @@ export abstract class Twofold extends Secrets {
   private twoRead(quiet = false): void { if (!quiet) { void this.gets<TwoPage>("run.two", {}, (x) => this.twoTake(x, true)); return; } void this.ask("run.two").then((a) => { if (a.error || this.view !== "two") return; this.twoTake(a.v as TwoPage, false); this.draw(); }); }
   protected override lawOpens(v: View): void { super.lawOpens(v); if (v === "two") { this.two = this.pair = this.got = null; this.saying = ""; this.twoRead(); } }
   private twoAgain(s: string): void { this.note = null; this.draw(); this.root.querySelector<HTMLElement>(s)?.focus({ preventScroll: true }); }
-  private twoWhat(call: string): string { const w = `w2_c_${call.slice(4).replace(/\./g, "_")}`; return w in EN ? this.t(w as Word) : this.t("w2_c_else"); }
+  private twoWhat(call: string): string { const w = `w2_c_${call.replace(/^run\./, "").replace(/\./g, "_")}`; return w in EN ? this.t(w as Word) : this.t("w2_c_else"); }
   protected override lawAct(a: string, v: string): boolean {
     if (this.view !== "two" || !this.two || !this.pair) return super.lawAct(a, v); const r = this.pair; switch (a) {
       case "two_on": r.on = !r.on; this.twoAgain("[data-act=two_on]"); return true; case "two_kind": r.kinds = r.kinds.includes(v as TwoKind) ? r.kinds.filter((k) => k !== v) : [...r.kinds, v as TwoKind]; this.twoAgain(`[data-act=two_kind][data-v=${v}]`); return true;

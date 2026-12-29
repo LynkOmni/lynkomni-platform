@@ -38,5 +38,7 @@ export class RingBook {
   list(): Ring[] { return this.s.all<{ id: string; at: number; shares: string; state: Ring["state"]; by: string; decided: number }>("SELECT * FROM rings ORDER BY state = 'held' DESC, at DESC LIMIT 200").map((r) => ({ ...r, shares: r.shares.split(" ") as SignKind[], ...one<{ accounts: number; people: number }>(this.s, "SELECT count(*) accounts, coalesce(sum(w.people), 0) people FROM ring_of o LEFT JOIN ring_wrote w ON w.company = o.company WHERE o.ring = ?", r.id)! })); }
   /** A person has looked. `free`: every one of them sends again and is never linked again. `shut`: they stay closed for sending. Gives the companies, so that each hears of it. */
   decide(id: string, state: "free" | "shut", by: string, now: number): string[] { return this.s.tx(() => { if (!this.s.run("UPDATE rings SET state = ?, by = ?, decided = ? WHERE id = ?", state, by, now, id)) return []; return this.s.all<{ company: string }>("SELECT company FROM ring_of WHERE ring = ?", id).map((r) => r.company); }); }
+  /** A closed account leaves no sign behind, unless a ring was found it belongs to: closing one of three hundred must not help the others. */
+  leave(company: string): void { if (this.state(company)) return; this.s.run("DELETE FROM ring_signs WHERE company = ?", company); this.s.run("DELETE FROM ring_wrote WHERE company = ?", company); }
   private tidy(now: number): void { this.s.run("DELETE FROM ring_signs WHERE at < ?", now - KEEP); this.s.run("DELETE FROM ring_wrote WHERE at < ? AND company NOT IN (SELECT company FROM ring_of)", now - KEEP); }
 }

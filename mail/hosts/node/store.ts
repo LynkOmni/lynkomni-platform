@@ -8,12 +8,15 @@ import type { Blobs, Sql, Value } from "../../src/store.js";
 
 export class FileSql implements Sql {
   private db: DatabaseSync; private ready = new Map<string, StatementSync>(); private depth = 0;
-  constructor(path: string) {
+  constructor(path: string, small = path === ":memory:") {
     if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
     this.db = new DatabaseSync(path);
+    if (small) this.db.exec("PRAGMA page_size = 512");                          // thousands of them side by side in the tests
     this.db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = OFF; PRAGMA busy_timeout = 5000;");      // FULL: accepted means it is on the disk
   }
-  private st(sql: string): StatementSync { let s = this.ready.get(sql); if (!s) { if (this.ready.size > 400) this.ready.clear(); s = this.db.prepare(sql); this.ready.set(sql, s); } return s; }
+  private st(sql: string): StatementSync { let s = this.ready.get(sql); if (!s) { if (this.ready.size > 400) this.forget(); s = this.db.prepare(sql); this.ready.set(sql, s); FileSql.kept++; FileSql.busy.delete(this); FileSql.busy.add(this); if (FileSql.kept > 30_000) for (const o of FileSql.busy) { if (o === this) continue; o.forget(); if (FileSql.kept <= 25_000) break; } } return s; }
+  /** Questions made ready are kept for all databases together, so that thousands of them side by side don't fill the memory: whoever asked nothing new for the longest gives theirs back. */
+  private static busy = new Set<FileSql>(); private static kept = 0; private forget(): void { FileSql.kept -= this.ready.size; this.ready.clear(); FileSql.busy.delete(this); }
   run(sql: string, ...p: Value[]): number { return Number(this.st(sql).run(...p).changes); }
   all<T>(sql: string, ...p: Value[]): T[] { return this.st(sql).all(...p) as T[]; }
   tx<T>(f: () => T): T {
@@ -21,7 +24,7 @@ export class FileSql implements Sql {
     try { const r = f(); this.depth--; this.db.exec(inner ? `RELEASE ${name}` : "COMMIT"); return r; }
     catch (e) { this.depth--; this.db.exec(inner ? `ROLLBACK TO ${name}; RELEASE ${name}` : "ROLLBACK"); throw e; }
   }
-  close(): void { this.ready.clear(); this.db.close(); }
+  close(): void { this.forget(); this.db.close(); }
 }
 /** Each email is written beside its place, made safe on the disk and only then given its name, so half an email never exists. */
 export class FolderBlobs implements Blobs {
