@@ -1,6 +1,6 @@
 /** The Storefront's public page, for its owner (section 7; blueprint 97.6 and 110.9): the address buyers see, who else may read the page
  *  (search engines, shopping sites, AI assistants), which items could say more, and deleting the Storefront. In the Business app at
- *  /external/business/public-page. The cloud (services/market_pages.py) alone decides; this part asks, and draws what came back. Every
+ *  /e/business/public-page. The cloud (services/market_pages.py) alone decides; this part asks, and draws what came back. Every
  *  choice starts off. Words: web/market (prefix mkd_pb_). Acts pb:…; inputs pb:… */
 import { caDomain } from "./cart.js";
 import { cdRecordHtml } from "./cartdesk.js";

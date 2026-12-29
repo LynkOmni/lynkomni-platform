@@ -105,6 +105,13 @@ LynkCheck on its own devices, and the price of one more device (owner, 25 Decemb
 - The price is pinned by the price test, which now checks LynkCheck like every other product. The revenue model was run again: extra LynkCheck devices are not in its assumed figures, so no figure moved.
 - LynkCheck has its staff phone (Scan and check, and Inspections), and works on LynkKiosk, LynkDScreen and the basic phone (lane M3).
 - Lane M3 also: how people find you in LynkGrow, saved addresses, receipts in the customer's own account, Back that names where it goes, a business's own look on its pages, and links that leave only through the notice.
+## v0.448.3 (2026-12-29)
+Every service on its own opens under /e.
+- Inside LynkOmni a service keeps its short address, such as app.lynkomni.com/chat. On its own it opens at the same address with /e in front, such as app.lynkomni.com/e/chat. This holds for every service, menu, link, trail and screen.
+- The old prefixes /external and /ext are retired. An old link opens the same page under /e in one step, with everything after it kept, also when the page's own word has changed since.
+- What each side may open has not changed. An old link always counts as the external side, never as the inside of a business.
+- Tests refuse an address or a link that is written the old way, in the code and in every built page. The word ext is reserved, so no business can take it as its username.
+
 ## v0.448.2 (2026-12-25)
 Small faults GitHub's screen checks found.
 - LynkExchange on a phone: the box for a new receiver shows Name, not the word's code, and a money changer's name no longer touches the line under it.
