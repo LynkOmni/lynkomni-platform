@@ -59,7 +59,6 @@ import { LiveSwitches } from "../../../ts/src/switches.js";
 import { SWITCH_JOINED } from "../../../ts/src/switches.generated.js";
 import { SwitchView } from "../../../ts/src/switchview.js";
 import type { SxLook } from "../../../ts/src/switchview.js";
-import { sendMarks, wireSends } from "../../../ts/src/sendcheck.js";
 import { STATUS_SERVICES } from "../../../ts/src/status.generated.js";
 
 declare const DATA: Build & { adPhoto: string };
@@ -307,7 +306,7 @@ function draw(): void {
   el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}<span>staff.lynkomni.com${place()}</span></span></div>${screen()}`;
   const m = el.querySelector<HTMLElement>(".hub-main"); if (m) m.scrollTop = keep;
   const ad = document.getElementById("address"); if (ad) ad.textContent = `https://staff.lynkomni.com${place()}`;
-  sendMarks(el, t); wireNotices(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
+  wireNotices(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
   TRAIL?.seen(); BAR?.();
 }
 function panel(): void {
@@ -339,7 +338,7 @@ function startTrail(): void {
   BAR();
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail(); wireSends(document, () => t);
+  S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k?.startsWith("sx:")) { SWV.input(k, i.value, i.checked); return; } if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
