@@ -39,6 +39,13 @@ def _line(x):
     return x
 
 
+def _said(x):
+    """The words of a link as they are kept: never somebody's contact (None: not kept). The same as qyLinkText in ts/src/queryown.ts."""
+    if not isinstance(x, str): return None
+    x = " ".join(unicodedata.normalize("NFC", re.sub(r"[\x00-\x1f\ufffd]", " ", x)).split())[:L["words_max"]].strip()
+    return None if re.search(r"[^\s@]+@[^\s@]+|\+?\d(?:[\s().-]?\d){8,}", x) else x
+
+
 class QueryDesk:
     TABLES = ("qy_fact", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
 
@@ -53,7 +60,7 @@ class QueryDesk:
         create table if not exists qy_meaning(owner text, site text, word text, lines text, primary key(owner, site, word));
         create index if not exists qy_outline_at on qy_outline(owner, address, state);
         create table if not exists qy_linklist(owner text, site text, of text, day text, at integer, primary key(owner, site, of));
-        create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, primary key(owner, site, of, address, target));
+        create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, words text, primary key(owner, site, of, address, target));
         create table if not exists qy_shown(owner text, site text, page text, word text, day text, shows integer, clicks integer, primary key(owner, site, page, word, day));
         create table if not exists qy_changed(owner text, site text, page text, day text, primary key(owner, site, page));""")
         cloud.desk = s
@@ -105,13 +112,14 @@ class QueryDesk:
         if not _day(day) or day > _today(now) or not isinstance(rows, list) or not 0 < len(rows) <= L["list_max"]: raise Refused("fields")
         if of and not s.db.execute("select 1 from qy_linklist where owner=? and site=? and of=?", (owner, site, of)).fetchone() and s.db.execute("select count(*) from qy_linklist where owner=? and site=? and of<>''", (owner, site)).fetchone()[0] >= L["rivals_max"]: raise Refused("plan_limit")
         s._newest("select at from qy_linklist where owner=? and site=? and of=?", (owner, site, of), at)
-        for a, to in rows:
+        if not all(isinstance(r, list) and 2 <= len(r) <= 3 for r in rows): raise Refused("fields")
+        for a, to, *_ in rows:
             if not s.q.host_of(a) or len(a) > Q.ROBOT["address_max"] or (to is not None and (of or s.q.host_of(to) != site or len(to) > Q.ROBOT["address_max"])): raise Refused("fields")
         old = s.db.execute("select day from qy_linklist where owner=? and site=? and of=?", (owner, site, of)).fetchone()
         s.db.execute("delete from qy_link where owner=? and site=? and of=? and last_day<?", (owner, site, of, old[0] if old and old[0] != day else ""))
         s.db.execute("insert or replace into qy_linklist values(?,?,?,?,?)", (owner, site, of, day, at))
-        s.db.executemany("insert or replace into qy_link values(?,?,?,?,?,?)", [(owner, site, of, a, to or "", day) for a, to in rows])
-        if not of: s.q.harm.arrived(owner, site, [a for a, _ in rows], day)
+        s.db.executemany("insert or replace into qy_link values(?,?,?,?,?,?,?)", [(owner, site, of, a, to or "", day, _said(*w) if w else None) for a, to, *w in rows])
+        if not of: s.q.harm.arrived(owner, site, [r[0] for r in rows], day)
         return site
 
     def _links_out(s, owner, d, at, now):
@@ -122,10 +130,10 @@ class QueryDesk:
 
     def links(s, owner, site):
         """Each list with its links and those of the list before, in the shape the screens use."""
-        out = {}
+        out, one = {}, lambda a, t, x, w: {"from": a, "to": t or None, **({} if w is None else {"words": w})}
         for of, day in s.db.execute("select of, day from qy_linklist where owner=? and site=? order by of", (owner, site)).fetchall():
-            l = s.db.execute("select address, target, last_day from qy_link where owner=? and site=? and of=? order by address, target", (owner, site, of)).fetchall()
-            out[of] = {"day": day, "links": [{"from": a, "to": t or None} for a, t, x in l if x == day], "gone": [{"from": a, "to": t or None} for a, t, x in l if x != day]}
+            l = s.db.execute("select address, target, last_day, words from qy_link where owner=? and site=? and of=? order by address, target", (owner, site, of)).fetchall()
+            out[of] = {"day": day, "links": [one(*x) for x in l if x[2] == day], "gone": [one(*x) for x in l if x[2] != day]}
         return out
 
     # ---- answers of AI assistants

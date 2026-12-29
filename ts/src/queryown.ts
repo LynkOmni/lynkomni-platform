@@ -9,7 +9,8 @@ import { qyAddress, qyHost, qySite } from "./queryweb.js";
 import { qyNorm } from "./querywords.js";
 import { splitCsv } from "./statements.js";
 
-export interface QyLink { from: string; to: string | null }
+/** words: what the link says on the other website, when the list has a column for it ("" is a picture, or nothing). */
+export interface QyLink { from: string; to: string | null; words?: string }
 export interface QyLinkList { day: string; links: QyLink[]; before: QyLink[] | null }
 const qoAddress = (s: string): string | null => { const x = s.trim(); if (!x || /\s|@/.test(x) || !/^(https?:\/\/)?[^/.]+\.[^/]+/i.test(x)) return null; const a = qyAddress(/^https?:/i.test(x) ? x : ["https", x].join("://")); return a && /\.[^.\d][^.]*$/.test(qyHost(a)) ? a : null; };
 
@@ -17,13 +18,27 @@ const qoAddress = (s: string): string | null => { const x = s.trim(); if (!x || 
 export function qyReadLinks(from: string | string[][], own: string | null): { links: QyLink[]; out: number; rows: number } {
   let rows: string[][];
   if (typeof from === "string") { const l = from.replace(/\r\n?/g, "\n").split("\n").filter((x) => x.trim()), sep = ["\t", ";", ","].find((c) => l.some((x) => x.includes(c))); rows = !sep ? l.map((x) => [x]) : sep === "," ? splitCsv(l.join("\n")) : l.map((x) => x.split(sep).map((c) => c.replace(/^"|"$/g, ""))); } else rows = from;
-  const seen = new Set<string>(), links: QyLink[] = []; let out = 0, n = 0, begun = false;
+  const seen = new Set<string>(), links: QyLink[] = []; let out = 0, n = 0, begun = false, at = -1;
   for (const r of rows) {
     const a = r.map(qoAddress).filter((x): x is string => x !== null), src = own === null ? a[0] : a.find((x) => qySite(x) !== own), to = own === null ? null : a.find((x) => qySite(x) === own) ?? null;
-    if (!a.length && !begun) continue;   // titles above the table
-    begun = true; n++; const k = `${src}\n${to}`; if (!src || seen.has(k) || links.length >= QUERY_REG.links.list_max) { out++; continue; } seen.add(k); links.push({ from: src, to });
+    if (!a.length && !begun) { const i = r.findIndex((x) => (QUERY_REG.links.words_heads as readonly string[]).includes(qyNorm(x))); if (i >= 0) at = i; continue; }   // titles above the table
+    begun = true; n++; const k = `${src}\n${to}`; if (!src || seen.has(k) || links.length >= QUERY_REG.links.list_max) { out++; continue; } seen.add(k); const words = at < 0 ? null : qyLinkText(r[at] ?? ""); links.push({ from: src, to, ...(words === null ? {} : { words }) });
   }
   return { links, out, rows: n };
+}
+/** The words of a link as they are kept: never somebody's contact (null: not kept). The same as _said in services/query_desk.py. */
+export function qyLinkText(raw: string): string | null { const x = [...raw.normalize("NFC").replace(/[\u0000-\u001f\ufffd\p{Z}]+/gu, " ").trim()].slice(0, QUERY_REG.links.words_max).join("").trim(); return /[^\s@]+@[^\s@]+|\+?\d(?:[\s().-]?\d){8,}/.test(x) ? null : x; }
+export type QySaidKind = "name" | "address" | "word" | "other" | "none";
+/** What other websites say in their links here: each text once with how many websites use it, by kind. Every website counts once in a text
+ *  and once in a kind. null: the list has no column for the words. */
+export function qySaidLinks(l: readonly QyLink[], own: string, names: readonly string[], follow: readonly string[]): { sites: number; kinds: Record<QySaidKind, number>; rows: { text: string; kind: QySaidKind; sites: number }[]; all: number } | null {
+  const said = l.filter((x) => x.words !== undefined); if (!said.length) return null;
+  const spaced = (s: string): string => ` ${qyNorm(s).replace(/['’]/g, "").replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `, bare = own.replace(/^www\./, ""), has = (t: string, w: string): boolean => { const x = spaced(w); return x.trim() !== "" && (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(x) ? t.includes(x.trim()) : t.includes(x)); };
+  const kind = (w: string): QySaidKind => { const t = spaced(w); return !t.trim() ? "none" : w.toLowerCase().includes(bare) || /^(https?:|www\.)/i.test(w) ? "address" : names.some((n) => has(t, n)) ? "name" : follow.some((n) => has(t, n)) ? "word" : "other"; };
+  const by = new Map<string, { text: string; kind: QySaidKind; on: Set<string> }>(), kinds = { name: new Set<string>(), address: new Set<string>(), word: new Set<string>(), other: new Set<string>(), none: new Set<string>() };
+  for (const x of said) { const w = x.words!, k = spaced(w).trim(), site = qySite(x.from), g = by.get(k) ?? by.set(k, { text: w, kind: kind(w), on: new Set() }).get(k)!; g.on.add(site); kinds[g.kind].add(site); }
+  const rows = [...by.values()].filter((x) => x.kind !== "none").map((x) => ({ text: x.text, kind: x.kind, sites: x.on.size })).sort((a, b) => b.sites - a.sites || (a.text < b.text ? -1 : 1));
+  return { sites: new Set(said.map((x) => qySite(x.from))).size, kinds: Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, v.size])) as Record<QySaidKind, number>, rows: rows.slice(0, QUERY_REG.links.words_shown), all: rows.length };
 }
 /** One website once, with how many of its pages link. */
 export function qyLinkingSites(l: readonly QyLink[]): { site: string; links: number }[] { const by = new Map<string, number>(); for (const x of l) by.set(qySite(x.from), (by.get(qySite(x.from)) ?? 0) + 1); return [...by].map(([site, links]) => ({ site, links })).sort((a, b) => b.links - a.links || (a.site < b.site ? -1 : 1)); }

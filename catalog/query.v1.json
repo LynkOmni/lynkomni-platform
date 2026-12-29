@@ -205,7 +205,10 @@
   "gap_rivals": 3,
   "bad_signs": 2,
   "list_max": 20000,
-  "rivals_max": 10
+  "rivals_max": 10,
+  "words_heads": ["anchor", "anchor text", "anchortext", "anchor and target url", "link text", "linking text"],
+  "words_max": 120,
+  "words_shown": 15
  },
  "proof": {
   "min_pages": 10,
@@ -3317,7 +3320,8 @@
    "lands",
    "speed",
    "writing",
-   "steps"
+   "steps",
+   "said"
   ],
   "first": [
    "health",

@@ -72,6 +72,11 @@ class Desk(unittest.TestCase):
         self.q.end_google("m", SITE, "owner"); self.assertEqual(self.q.db.execute("select count(*) from qy_shown").fetchone()[0], 0); self.q.forget("m"); self.assertFalse([t for t in D.QueryDesk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
 
 
+    def test_what_a_link_says_is_kept_without_a_contact(self):
+        rows = [["https://a.example/1", AT + "/", "  Ama\u2019s\u00a0 bread "], ["https://b.example/1", AT + "/", ""], ["https://c.example/1", AT + "/", "ama@mail.example"], ["https://d.example/1", AT + "/"], ["https://e.example/1", AT + "/", "call +250 788 000 000"], ["https://f.example/1", AT + "/", "x" * 300]]
+        self.assertEqual(self.go("links", {"of": "", "day": "2026-12-20", "rows": rows}), "accepted"); l = self.d.links("m", SITE)[""]["links"]
+        self.assertEqual([x.get("words", "-") for x in l], ["Ama\u2019s bread", "", "-", "-", "-", "x" * 120]); self.assertEqual(self.go("links", {"of": "", "day": "2026-12-20", "rows": [["https://a.example/1", None, "x", "y"]]}), "fields")
+
     def test_link_lists_keep_what_was_lost(self):
         self.q.check.start("m", "staff", SITE, self.t); self.run_all(); f = lambda of, day, rows, **k: self.go("links", {"of": of, "day": day, "rows": rows}, **k)
         self.assertEqual(f("", "2026-11-01", [["https://a.example/1", AT + "/rye"], ["https://b.example/1", AT + "/"]]), "accepted"); self.assertEqual(f("", "2026-12-01", [["https://a.example/1", AT + "/rye"], ["https://a.example/2", AT + "/rye"]]), "accepted"); x = self.d.links("m", SITE)[""]

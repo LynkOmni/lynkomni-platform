@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { QUERY_REG } from "../src/query.generated.js";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
-import { qyLostSites, qyReadLinks, qyWouldWin } from "../src/queryown.js";
+import { qyLinkText, qyLostSites, qyReadLinks, qySaidLinks, qyWouldWin } from "../src/queryown.js";
 import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
 import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
@@ -431,4 +431,12 @@ test("where the followed words stand: the cloud's own figures by hand, on the pa
   const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); w.steps = qySteps(l); v.page = "ranks"; const h = plain(v.draw()); for (const x of ["Places 1 to 3", "Places 4 to 10", "Place 51 and lower", "Not seen in search", "A month ago: 12", W["qy_wd_in"]!, W["qy_wd_out"]!, W["qy_wd_near"]!]) assert.ok(h.includes(x), x);
   w.steps!.near = { all: 40, rows: w.steps!.near.rows }; assert.ok(plain(v.draw()).includes("Shown: 1 of 40.")); w.steps!.before = null; w.steps!.came.rows = []; assert.ok(!v.draw().includes(W["qy_wd_in"]!));
   v.page = "home"; v.f["ask"] = W["qy_ask_steps"]!; v.act("ask"); assert.ok(plain(v.draw()).includes("Places 1 to 3: 1")); v.f["rpadd"] = "steps"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_wd"]!)); w.steps = null; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_wd"]!));
+});
+test("what others say in their links: read from the list's own column, each website once, never a contact", () => {
+  const S = "amas-bread.example", got = qyReadLinks([["Referring page URL", "Anchor", "Target URL"], ...([["a.example/1", "Ama’s bread"], ["a.example/2", "AMA'S  Bread!"], ["b.example/1", "amas bread"], ["b.example/2", "https://amas-bread.example/rye"], ["c.example/1", "fresh rye bread here"], ["d.example/1", ""], ["e.example/1", "click here"], ["f.example/1", "write to ama@mail.example"], ["g.example/1", "+250 788 000 000"]] as const).map(([a, w], i) => [`https://${a}`, w, `https://${S}/${i}`])], S).links;
+  assert.deepEqual(got.slice(-2).map((x) => x.words), [undefined, undefined]); assert.equal(qyLinkText("  two\u0000 \u00a0words "), "two words"); assert.equal(qyLinkText("open 2024"), "open 2024"); assert.equal([...qyLinkText("x".repeat(300))!].length, 120);
+  // by hand: a and b say the name, b also the address, c a followed word, d nothing, e something else; f and g hold a contact
+  assert.deepEqual(qySaidLinks(got, S, ["Ama's Bread"], ["rye bread", "bread"]), { sites: 5, kinds: { name: 2, address: 1, word: 1, other: 1, none: 1 }, rows: [{ text: "Ama’s bread", kind: "name", sites: 2 }, { text: "click here", kind: "other", sites: 1 }, { text: "fresh rye bread here", kind: "word", sites: 1 }, { text: "https://amas-bread.example/rye", kind: "address", sites: 1 }], all: 4 });
+  assert.equal(qySaidLinks(qyReadLinks("a.example", null).links, S, [], []), null); const { v, w } = make(); v.page = "links"; const h = v.draw(); assert.ok(h.includes(W["qy_aw"]!) && h.includes(W["qy_aw_top"]!)); v.page = "home"; v.f["rpadd"] = "said"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_aw"]!));
+  w.live.setLinks("Ama", w.site, "", [{ from: "https://a.example/", to: null }]); v.page = "links"; assert.ok(v.draw().includes(W["qy_aw_need"]!)); w.live.setLinks("Ama", w.site, "", got); assert.deepEqual((w.live.changes.at(-1)!.data as { rows: unknown[][] }).rows.map((x) => x.length), [3, 3, 3, 3, 3, 3, 3, 2, 2]);
 });
