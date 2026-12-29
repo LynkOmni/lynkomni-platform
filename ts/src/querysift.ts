@@ -5,7 +5,7 @@ import { qyJoin, qyNorm, qyShows, type QyFigure } from "./querywords.js";
 
 export interface QySiftRow { word: string; /** Searches a month; null where there is no figure. */ low: number | null; high: number | null; hard: { score: number; level: string } | null; want: string | null; /** Price of a click in cents; 0 where unknown. */ price: number; tags: string[] }
 export interface QySiftAsk { find?: string; tag?: string; low?: number | null; high?: number | null; level?: string; want?: string; from?: number | null; to?: number | null; has?: string[]; not?: string[]; size?: number }
-export const QY_ORDERS = ["most", "least", "easy", "tough", "dear", "cheap", "az"] as const;
+export const QY_ORDERS = ["most", "worth", "least", "easy", "tough", "dear", "cheap", "az"] as const;
 
 /** Words typed with a comma or a new line between them, in any script. */
 export const qyCommas = (s: string): string[] => [...new Set(s.split(/[,،、，;؛\n]/).map(qyNorm).filter(Boolean))];
@@ -20,8 +20,12 @@ export function qySift<T extends QySiftRow>(rows: T[], a: QySiftAsk): T[] {
     && (!a.has?.length || a.has.some((x) => qyShows(w, x))) && !(a.not ?? []).some((x) => qyShows(w, x)) && (!a.size || w.split(" ").length >= a.size); });
 }
 /** What is not known stands last, whichever way the list is turned. */
+/** How much a word is worth the work, from 1 to 100: many searches (each ten times more counts the same step) and easy to reach. Null when either is not known. */
+export function qyWordWorth(r: { low: number | null; high: number | null; hard: { score: number } | null }): number | null {
+  if (r.low === null || r.high === null || !r.hard) return null; const size = Math.min(1, Math.log10(1 + (r.low + r.high) / 2) / 5); return Math.max(1, Math.round(size * (100 - r.hard.score)));
+}
 export function qyOrder<T extends QySiftRow>(rows: T[], by: string): T[] {
-  const of = (r: T): number | null => (by === "easy" || by === "tough" ? r.hard?.score ?? null : by === "dear" || by === "cheap" ? r.price || null : by === "az" ? null : r.high), up = by === "easy" || by === "cheap" || by === "least";
+  const of = (r: T): number | null => (by === "easy" || by === "tough" ? r.hard?.score ?? null : by === "dear" || by === "cheap" ? r.price || null : by === "az" ? null : by === "worth" ? qyWordWorth(r) : r.high), up = by === "easy" || by === "cheap" || by === "least";
   return [...rows].sort((a, b) => { const x = of(a), y = of(b); return (x === null || y === null ? Number(x === null) - Number(y === null) : up ? x - y : y - x) || a.word.localeCompare(b.word); });
 }
 /** The whole list in figures: words, their searches together as a range, and how hard they are on average. */

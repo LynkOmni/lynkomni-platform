@@ -283,6 +283,8 @@ class QueryCloud:
         s.guests = QueryGuests(s)
         from services.query_show import QueryShow
         s.show = QueryShow(s)
+        from services.query_share import QueryShare
+        s.share = QueryShare(s)
         from services.query_harm import QueryHarm
         s.harm = QueryHarm(s)
         from services.query_door import QueryDoor
@@ -621,7 +623,7 @@ class QueryCloud:
         """Everything that is only kept for a time goes when that time is over; the weekly check calls it."""
         t = _now(now); today = time.strftime("%Y-%m-%d", time.gmtime(t))
         if not s.once("", "", "tidy", today, t): return                                    # once a day, whichever business comes first
-        for x in (s, s.site, s.logs, s.door, s.rest, s.show): x.tidy(now)
+        for x in (s, s.site, s.logs, s.door, s.rest, s.show, s.share): x.tidy(now)
         old, K = t - COUNTER["keep_months"] * 31 * DAY, REG["keeping"]; day = time.strftime("%Y-%m-%d", time.gmtime(old))
         for x in ("qy_place", "qy_shown", "qy_gday", "qy_answer", "qy_moved", "qy_own"): s.db.execute(f"delete from {x} where day<?", (day,))
         for x, at in (("qy_log", "at"), ("qy_text", "at"), ("qy_run", "ended"), ("qy_once", "at"), ("qy_robots", "read_at")): s.db.execute(f"delete from {x} where {at}<?", (old,))

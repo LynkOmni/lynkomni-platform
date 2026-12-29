@@ -79,6 +79,12 @@ class QueryJoin:
         """The page of a link that shows the newest report (services/query_show.py); None once it has ended."""
         return s.q.show.page(code, now)
 
+    def passed(s, code, now=None):
+        """The page of a text that waits for comments (services/query_share.py); None once the link has ended."""
+        return s.q.share.page(code, now)
+
+    def remark(s, code, part, text, now=None): return s.q.share.remark(code, part, text, now)
+
     def public(s, method, path, headers, body=b"", now=None):
         """The one public route for customers' websites and servers (services/query_public.py): status, headers, body."""
         from services import query_public

@@ -29,7 +29,7 @@ class QuerySee:
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
         create table if not exists qy_apart(owner text, site text, term text, primary key(owner, site, term));
-        create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, done text, primary key(owner, site, word));
+        create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, done text, note text not null default '', primary key(owner, site, word));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
         create table if not exists qy_ad_result(id integer primary key, owner text, site text, day text, clicks integer, cost integer, orders integer, expected integer);
         create table if not exists qy_way(owner text, site text, day text, came text, page text, n integer, primary key(owner, site, day, came, page));
@@ -56,16 +56,16 @@ class QuerySee:
         """A page to write for a word, in a month; page: its path once it is written, else empty."""
         W, site, word, month, page = Q.REG["to_write"], s.q.keep._own(owner, d["site"]), norm(d["word"]) if isinstance(d["word"], str) and not fault(d["word"]) else "", d["month"], d["page"]; old = s.db.execute("select month from qy_writing where owner=? and site=? and word=?", (owner, site, word)).fetchone()
         n = lambda m: int(m[:4]) * 12 + int(m[5:7]); today = _today(now)
-        if not word or not isinstance(month, str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month) or (not (old and old[0] == month) and not 0 <= n(month) - n(today) <= W["months"]) or not isinstance(page, str) or (page and not page.startswith("/")) or len(page) > Q.COUNTER["page_max"]: raise Refused("not_complete")
+        if not word or not isinstance(month, str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month) or (not (old and old[0] == month) and not 0 <= n(month) - n(today) <= W["months"]) or not isinstance(page, str) or (page and not page.startswith("/")) or len(page) > Q.COUNTER["page_max"] or not isinstance(note := d.get("note", ""), str) or len(note) > W["note_max"]: raise Refused("not_complete")
         if not old and s.db.execute("select count(*) from qy_writing where owner=? and site=?", (owner, site)).fetchone()[0] >= W["most"]: raise Refused("plan_limit")
-        s.db.execute("insert into qy_writing values(?,?,?,?,?,?,?) on conflict do update set month=excluded.month, done=case when excluded.page='' then null when page=excluded.page then done else excluded.done end, page=excluded.page", (owner, site, word, month, page, s.q.keep.by, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(at)) if page else None)); return site
+        s.db.execute("insert into qy_writing values(?,?,?,?,?,?,?,?) on conflict do update set month=excluded.month, note=excluded.note, done=case when excluded.page='' then null when page=excluded.page then done else excluded.done end, page=excluded.page", (owner, site, word, month, page, s.q.keep.by, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(at)) if page else None, " ".join(note.split()))); return site
 
     def _writing_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_writing where owner=? and site=? and word=?", (owner, site, d["word"])).rowcount: raise Refused("not_found")
         return site
 
-    def writing(s, owner, site): return [dict(zip(("word", "month", "page", "who"), r)) for r in s.db.execute("select word, month, page, who from qy_writing where owner=? and site=? order by month, word", (owner, site))]
+    def writing(s, owner, site): return [dict(zip(("word", "month", "page", "who", "note"), r)) for r in s.db.execute("select word, month, page, who, note from qy_writing where owner=? and site=? order by month, word", (owner, site))]
 
     # ---- a business's own groups of pages (catalog "page_groups")
     def _bunch(s, owner, d, at, now):

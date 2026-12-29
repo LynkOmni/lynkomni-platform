@@ -145,6 +145,10 @@
 .qv-row > .qv-tick + .qv-main:has(+ strong) > b { flex-basis: 30%; }
 /* a report in the business's own look */
 .qv-paper { border-block-start: 4px solid var(--qv-l, var(--border-subtle)); }
+.qv-para { display: grid; gap: 10px; justify-items: start; padding-block: 14px; border-block-end: 1px solid var(--border-subtle); }
+.qv-para > * { margin: 0; }
+.qv-para > .qv-list, .qv-para > .qv-form { inline-size: 100%; }
+.qv-para:last-child { border-block-end: 0; }
 .dark .qv-paper { border-block-start-color: var(--qv-d, var(--border-subtle)); }
 .qv-logo { inline-size: 64px; }
 .qv-logo .ph-pic { background: transparent; }
