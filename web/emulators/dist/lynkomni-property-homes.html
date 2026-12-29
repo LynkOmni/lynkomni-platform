@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-grcNhRWYftEprRJhNVNXyUUtm3CbESUl2cjH9gxhz/c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1sz40NCZPyGD9VuUtWYcmeUfA6Wv6ttBXqGJ5SRbv74='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homes to Let on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the homes a business has to let, as anyone sees them on a phone: the whole cost each month, the neighbourhood, free viewing times, applying and reporting.">
@@ -18017,7 +18017,7 @@ function job() {
     if (!j)
         return `<p role="status">${esc(t("hmw_gone"))}</p>`;
     const f = (id, word, eg, mode = "text") => `<label class="mfield" for="w_${id}"><span>${esc(t(word))}</span><input id="w_${id}" autocomplete="off" inputmode="${mode}" value="${esc(F.w[id] ?? "")}" placeholder="${esc(t("of_grid_eg", { x: eg }))}"></label>`, on = !S.online, m = (n) => C.money(n, j.currency);
-    const head = card("job", j.what, `<p><strong dir="auto">${esc([j.place, j.home].filter(Boolean).join(" · "))}</strong></p><p>${esc(t(HM_REPAIR[j.kind]))}</p>${j.urgent ? tag(t("of_prio_urgent")) : ""}${j.again ? `<p dir="auto">${esc(j.again)}</p>` : ""}${j.photos.map((x, i) => pictureHtml(x, t("prp_photo_n", { n: i + 1 }), "4 / 3")).join("")}${note("hmw_rule")}`);
+    const head = card("job", t(HM_REPAIR[j.kind]), `<p><strong dir="auto">${esc([j.place, j.home].filter(Boolean).join(" · "))}</strong></p>${j.urgent ? tag(t("of_prio_urgent")) : ""}${j.again ? `<p dir="auto">${esc(j.again)}</p>` : ""}${j.photos.map((x, i) => pictureHtml(x, t("prp_photo_n", { n: i + 1 }), "4 / 3")).join("")}${note("hmw_rule")}`);
     if (j.done)
         return `${head}${card("sent", t("of_done"), `<p role="status">${esc(t("hmw_sent"))}</p><p dir="auto">${esc(j.done.note)}</p>${j.done.cost ? ul([row(t("bi_f_number"), "", tag(j.done.bill)), row(t("of_col_amount"), "", tag(m(j.done.cost)))]) : ""}`)}`;
     return `${head}${card("time", t("prp_time_come_in"), `${j.visit ? `<p><strong>${esc(when(j.visit.from))} – ${esc(C.clock(j.visit.to * 1000))}</strong></p>` : ""}<p role="status">${esc(t(j.may_enter ? "hmw_may" : "hmw_no"))}</p>${j.visit?.yes ? "" : `${f("day", "sc_f_day", letAdd(TODAY(), 1), "numeric")}<div class="hm-two">${f("from", "acl_f_from", "9", "numeric")}${f("to", "acl_f_to", "11", "numeric")}</div>${btn("jtime", t("prp_offer_time"), j.visit ? "secondary" : "primary", on)}`}`)}
@@ -18045,8 +18045,8 @@ function draw() {
     el.classList.toggle("dark", S.dark);
     el.classList.toggle("light", !S.dark);
     applyRoot(el, W);
-    const body = S.view === "job" ? job() : S.view === "one" ? one() : S.view === "mine" ? mine() : list(), seen = S.view === "one" ? P.home(S.ad) : null, title = S.view === "job" ? t("hmw_title") : S.view === "mine" ? t("hms_mine") : seen ? name(seen) : t("hms_all");
-    el.innerHTML = `<header class="rtop"><strong>${esc(t("hms_title"))}</strong><span class="net${S.online ? "" : " off"}">${esc(t(S.online ? "online" : "offline"))}</span></header><div class="rbody" data-wait-area data-shape="list"><h2>${esc(title)}</h2>${says()}${body}<p class="note">${esc(t("hms_sample"))}</p></div>
+    const body = S.view === "job" ? job() : S.view === "one" ? one() : S.view === "mine" ? mine() : list(), seen = S.view === "one" ? P.home(S.ad) : null, title = S.view === "job" ? WORK.see(CODE)?.what ?? t("hmw_title") : S.view === "mine" ? t("hms_mine") : seen ? name(seen) : t("hms_all");
+    el.innerHTML = `<header class="rtop"><strong>${esc(t(S.view === "job" ? "hmw_title" : "hms_title"))}</strong><span class="net${S.online ? "" : " off"}">${esc(t(S.online ? "online" : "offline"))}</span></header><div class="rbody" data-wait-area data-shape="list"><h2>${esc(title)}</h2>${says()}${body}<p class="note">${esc(t("hms_sample"))}</p></div>
     ${S.view === "job" ? "" : `<nav class="mtabs" style="grid-template-columns:repeat(${HMS_TABS.length},1fr)" aria-label="${esc(t("hms_title"))}" data-order="fixed" data-why="most_used">${HMS_TABS.map(([v, k, i]) => `<button data-act="view:${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(i)}<span>${esc(t(k))}</span></button>`).join("")}</nav>`}`;
     const b = el.querySelector(".rbody");
     if (b)
