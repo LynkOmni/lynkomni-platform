@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Navn i AI-svar",
   "qy_ab_row": "I {a} av {b} svar",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Ga besøk fra søk",
   "qy_fn_never": "Tillatt i søk, men aldri vist",
   "qy_fn_open": "Tillatt i søk",
+  "qy_fn_read": "Lest av søkeroboter",
   "qy_fn_shown": "Vist i søk",
   "qy_fn_sub": "De to siste trinnene teller de siste 28 dagene.",
+  "qy_fn_unread": "Ikke lest av søkeroboter",
   "qy_follow": "Ord du følger",
   "qy_follow_do": "Følg disse ordene",
   "qy_follow_sub": "For disse ordene ser du plassen din i søkeresultatene.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Følg ordene kundene dine skriver. Tallene kommer fra filene dine og fra søkefeltet på nettstedet ditt.",
   "qy_health": "Helsen til nettstedet",
   "qy_health_sub": "Å rette: {n}, fra {all} ulike sjekker.",
+  "qy_hl": "Hva som trekker helsen mest ned",
+  "qy_hl_sub": "Etter type feil, med samme vekt som i helsen.",
   "qy_hm": "Mange skadelige lenker har kommet",
   "qy_hm_back": "Ta med igjen",
   "qy_hm_got": "Nye lenker mellom {c} og {d}: {b}. Ser skadelige ut: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 til 6 sider i rekkefølge, én på hver linje",
   "qy_yw_on": "Gikk rett videre: {a} av {b}",
   "qy_yw_sub": "Hvor mange som går rett fra én side til den neste.",
-  "qy_yw_why": "Skriv 2 til 6 ulike sider på nettstedet ditt. Hver begynner med en skråstrek (/)."
+  "qy_yw_why": "Skriv 2 til 6 ulike sider på nettstedet ditt. Hver begynner med en skråstrek (/).",
+  "qy_zz": "La dette nettstedet hvile",
+  "qy_zz_back": "Vekk dette nettstedet",
+  "qy_zz_short": "Hviler",
+  "qy_zz_sub": "Mens et nettsted hviler, sjekkes ingenting på det. Tallene blir værende, og det teller fortsatt i abonnementet ditt."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "AI kutichiykunapi sutikuna",
   "qy_ab_row": "{b} kutichiymanta {a} nisqapi",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Maskaymanta watukuykunata apamurqan",
   "qy_fn_never": "Maskaypi saqisqa, ichaqa mana hayk'aqpas rikuchisqa",
   "qy_fn_open": "Maskaypi saqisqa",
+  "qy_fn_read": "Maskaq robotkunap ñawinchasqan",
   "qy_fn_shown": "Maskaypi rikuchisqa",
   "qy_fn_sub": "Qhipa iskay thaskiqa qhipa 28 p'unchawta yupan.",
+  "qy_fn_unread": "Maskaq robotkunap mana ñawinchasqan",
   "qy_follow": "Qatisqayki simikuna",
   "qy_follow_do": "Kay simikunata qatiy",
   "qy_follow_sub": "Kay simikunapaq maskaypa tarisqankunapi maypi kasqaykita rikunki.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Rantiqniykikuna qillqasqan simikunata qatiy. Yupaykunaqa willañiqiykikunamanta, web p'anqaykipa maskana cajanmantapas hamun.",
   "qy_health": "Web p'anqap qhali kaynin",
   "qy_health_sub": "Allichanapaq: {n}, {all} hukniraq qhawaymanta.",
+  "qy_hl": "Imataq qhali kayninta aswanta pisiyachin",
+  "qy_hl_sub": "Pantay laya kaqman hina, qhali kaynin hinalla llasaynin.",
   "qy_hm": "Achka mana allin t'inkikuna chayamun",
   "qy_hm_back": "Kutichiy",
   "qy_hm_got": "{c} {d} p'unchawkuna chawpipi musuq t'inkikuna: {b}. Mana allin hina rikukuqkuna: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2-manta 6-kama p'anqa ñiqinpi, sapa siq'ipi hukllata",
   "qy_yw_on": "Chiqalla riqkuna: {b}-manta {a}",
   "qy_yw_sub": "Hayk'a runam huk p'anqamanta qatiqninman chiqalla rin.",
-  "qy_yw_why": "Webniykimanta 2-manta 6-kama hukniray p'anqakunata qillqay. Sapanka (/) nisqawan qallarin."
+  "qy_yw_why": "Webniykimanta 2-manta 6-kama hukniray p'anqakunata qillqay. Sapanka (/) nisqawan qallarin.",
+  "qy_zz": "Kay web p'anqa samachun",
+  "qy_zz_back": "Kay web p'anqata rikch'achiy",
+  "qy_zz_short": "Samachkan",
+  "qy_zz_sub": "Web p'anqa samachkaptin manam imapas paypi qhawasqachu. Yupayninkunaqa qhipanmi, planniykipipas yupasqallam."
  }
 }

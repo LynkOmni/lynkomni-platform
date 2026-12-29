@@ -326,9 +326,14 @@ class QueryCloud:
         except ValueError: return None
         return (u.hostname or "").lower().removeprefix("www.") if u.scheme in ("http", "https") else None
 
+    def must_reach(s, owner, site):
+        """Refuses with the true reason: the owner lets the website rest, or the plan does not reach it."""
+        if site in s.leave.resting(owner): raise ValueError("rests")
+        if site not in s.within(owner): raise ValueError("plan_limit")
+
     def within(s, owner):
-        """The websites the plan reaches: the ones added first. The others wait, and nothing of them is deleted."""
-        return sorted(r[0] for r in s.db.execute("select site from qy_site where owner=? order by rowid limit ?", (owner, REG["plans"][s.tier(owner)]["sites"])))
+        """The websites the plan reaches, the ones added first, without those that rest. The others wait, and nothing of them is deleted."""
+        return sorted(r[0] for r in s.db.execute("select site from qy_site where owner=? order by rowid limit ?", (owner, REG["plans"][s.tier(owner)]["sites"])) if r[0] not in s.leave.resting(owner))
 
     def sites(s, owner): return [r[0] for r in s.db.execute("select site from qy_site where owner=? order by site", (owner,))]
 

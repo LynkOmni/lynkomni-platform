@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Mga pangalan sa mga sagot ng AI",
   "qy_ab_row": "Sa {a} sa {b} sagot",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Nagdala ng mga pagbisita mula sa paghahanap",
   "qy_fn_never": "Pinapayagan sa paghahanap, pero hindi kailanman ipinakita",
   "qy_fn_open": "Pinapayagan sa paghahanap",
+  "qy_fn_read": "Nabasa ng mga robot ng paghahanap",
   "qy_fn_shown": "Ipinakita sa paghahanap",
   "qy_fn_sub": "Binibilang ng huling dalawang hakbang ang huling 28 araw.",
+  "qy_fn_unread": "Hindi nabasa ng mga robot ng paghahanap",
   "qy_follow": "Mga salitang sinusubaybayan mo",
   "qy_follow_do": "Subaybayan ang mga salitang ito",
   "qy_follow_sub": "Makikita mo ang puwesto mo sa mga resulta ng paghahanap para sa mga salitang ito.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Subaybayan ang mga salitang tina-type ng mga customer mo. Galing ang mga bilang sa mga file mo at sa search box ng website mo.",
   "qy_health": "Kalusugan ng website",
   "qy_health_sub": "Aayusin: {n}, mula sa {all} hiwalay na pagsusuri.",
+  "qy_hl": "Ano ang pinakanagpapababa sa kalusugan",
+  "qy_hl_sub": "Ayon sa uri ng mali, sa parehong timbang ng kalusugan.",
   "qy_hm": "Maraming mapaminsalang link ang dumating",
   "qy_hm_back": "Ibalik",
   "qy_hm_got": "Mga bagong link sa pagitan ng {c} at {d}: {b}. Mukhang mapaminsala: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 hanggang 6 na pahina ayon sa ayos, isa sa bawat linya",
   "qy_yw_on": "Dumiretso: {a} sa {b}",
   "qy_yw_sub": "Ilan ang dumidiretso mula sa isang pahina papunta sa susunod.",
-  "qy_yw_why": "Mag-type ng 2 hanggang 6 na magkaibang pahina ng website mo. Nagsisimula ang bawat isa sa slash (/)."
+  "qy_yw_why": "Mag-type ng 2 hanggang 6 na magkaibang pahina ng website mo. Nagsisimula ang bawat isa sa slash (/).",
+  "qy_zz": "Pagpahingahin ang website na ito",
+  "qy_zz_back": "Gisingin ang website na ito",
+  "qy_zz_short": "Nagpapahinga",
+  "qy_zz_sub": "Habang nagpapahinga ang website, walang sinusuri rito. Nananatili ang mga bilang nito, at kasama pa rin ito sa iyong plano."
  }
 }

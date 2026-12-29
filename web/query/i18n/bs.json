@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Imena u odgovorima AI",
   "qy_ab_row": "U {a} od {b} odgovora",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Donijele posjete iz pretrage",
   "qy_fn_never": "Dozvoljene u pretrazi, ali nikad prikazane",
   "qy_fn_open": "Dozvoljene u pretrazi",
+  "qy_fn_read": "Pročitali roboti za pretragu",
   "qy_fn_shown": "Prikazane u pretrazi",
   "qy_fn_sub": "Posljednja dva koraka broje posljednjih 28 dana.",
+  "qy_fn_unread": "Roboti za pretragu ih nisu pročitali",
   "qy_follow": "Riječi koje pratite",
   "qy_follow_do": "Prati ove riječi",
   "qy_follow_sub": "Za ove riječi vidite svoje mjesto u rezultatima pretrage.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Pratite riječi koje vaši kupci upisuju. Brojevi dolaze iz vaših fajlova i iz pretrage na vašem sajtu.",
   "qy_health": "Zdravlje sajta",
   "qy_health_sub": "Za ispravak: {n}, od {all} zasebnih provjera.",
+  "qy_hl": "Šta najviše smanjuje zdravlje",
+  "qy_hl_sub": "Po vrsti greške, s istom težinom kao u zdravlju.",
   "qy_hm": "Stiglo je mnogo štetnih linkova",
   "qy_hm_back": "Vrati",
   "qy_hm_got": "Novih linkova između {c} i {d}: {b}. Izgleda štetno: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Od 2 do 6 stranica po redu, po jedna u svakom redu",
   "qy_yw_on": "Nastavilo pravo: {a} od {b}",
   "qy_yw_sub": "Koliko ih ide pravo s jedne stranice na sljedeću.",
-  "qy_yw_why": "Upišite od 2 do 6 različitih stranica svog sajta. Svaka počinje kosom crtom (/)."
+  "qy_yw_why": "Upišite od 2 do 6 različitih stranica svog sajta. Svaka počinje kosom crtom (/).",
+  "qy_zz": "Neka ovaj sajt miruje",
+  "qy_zz_back": "Probudi ovaj sajt",
+  "qy_zz_short": "Miruje",
+  "qy_zz_sub": "Dok sajt miruje, na njemu se ništa ne provjerava. Njegove brojke ostaju i on se i dalje računa u vašem planu."
  }
 }

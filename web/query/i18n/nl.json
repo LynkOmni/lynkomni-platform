@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Namen in AI-antwoorden",
   "qy_ab_row": "In {a} van {b} antwoorden",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Brachten bezoeken via zoeken",
   "qy_fn_never": "Toegestaan in de zoekresultaten, maar nooit getoond",
   "qy_fn_open": "Toegestaan in de zoekresultaten",
+  "qy_fn_read": "Gelezen door zoekrobots",
   "qy_fn_shown": "Getoond in de zoekresultaten",
   "qy_fn_sub": "De laatste twee stappen tellen de laatste 28 dagen.",
+  "qy_fn_unread": "Niet gelezen door zoekrobots",
   "qy_follow": "Woorden die u volgt",
   "qy_follow_do": "Volg deze woorden",
   "qy_follow_sub": "Voor deze woorden ziet u uw plaats in de zoekresultaten.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Volg de woorden die uw klanten intypen. De cijfers komen uit uw bestanden en uit het zoekvak van uw website.",
   "qy_health": "Gezondheid van de website",
   "qy_health_sub": "Te verbeteren: {n}, uit {all} aparte controles.",
+  "qy_hl": "Wat de gezondheid het meest verlaagt",
+  "qy_hl_sub": "Per soort fout, met hetzelfde gewicht als in de gezondheid.",
   "qy_hm": "Er zijn veel schadelijke links binnengekomen",
   "qy_hm_back": "Terugzetten",
   "qy_hm_got": "Nieuwe links tussen {c} en {d}: {b}. Lijken schadelijk: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 tot 6 pagina’s op volgorde, één per regel",
   "qy_yw_on": "Direct verder gegaan: {a} van {b}",
   "qy_yw_sub": "Hoeveel mensen direct van de ene pagina naar de volgende gaan.",
-  "qy_yw_why": "Typ 2 tot 6 verschillende pagina’s van uw website. Elke begint met een schuine streep (/)."
+  "qy_yw_why": "Typ 2 tot 6 verschillende pagina’s van uw website. Elke begint met een schuine streep (/).",
+  "qy_zz": "Deze website laten rusten",
+  "qy_zz_back": "Deze website wekken",
+  "qy_zz_short": "Rust",
+  "qy_zz_sub": "Zolang een website rust, wordt er niets op gecontroleerd. De cijfers blijven en hij telt nog steeds mee in uw abonnement."
  }
 }

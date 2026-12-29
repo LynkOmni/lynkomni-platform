@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Nama dalam jawaban AI",
   "qy_ab_row": "Dalam {a} dari {b} jawaban",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Membawa kunjungan dari pencarian",
   "qy_fn_never": "Diizinkan di pencarian, tetapi tidak pernah ditampilkan",
   "qy_fn_open": "Diizinkan di pencarian",
+  "qy_fn_read": "Dibaca robot pencarian",
   "qy_fn_shown": "Ditampilkan di pencarian",
   "qy_fn_sub": "Dua langkah terakhir menghitung 28 hari terakhir.",
+  "qy_fn_unread": "Tidak dibaca robot pencarian",
   "qy_follow": "Kata yang Anda pantau",
   "qy_follow_do": "Pantau semua kata ini",
   "qy_follow_sub": "Untuk setiap kata ini terlihat posisi Anda di hasil pencarian.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Pantau kata yang diketik pelanggan Anda. Angkanya berasal dari berkas Anda dan kotak pencarian di situs Anda.",
   "qy_health": "Kesehatan situs",
   "qy_health_sub": "Perlu diperbaiki: {n}, dari {all} pemeriksaan terpisah.",
+  "qy_hl": "Apa yang paling menurunkan kesehatan",
+  "qy_hl_sub": "Menurut jenis kesalahan, dengan bobot yang sama seperti kesehatan.",
   "qy_hm": "Banyak tautan berbahaya masuk",
   "qy_hm_back": "Kembalikan",
   "qy_hm_got": "Tautan baru antara {c} dan {d}: {b}. Tampak berbahaya: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 sampai 6 halaman sesuai urutan, satu di setiap baris",
   "qy_yw_on": "Langsung lanjut: {a} dari {b}",
   "qy_yw_sub": "Berapa banyak yang langsung lanjut dari satu halaman ke halaman berikutnya.",
-  "qy_yw_why": "Ketik 2 sampai 6 halaman berbeda dari situs Anda. Setiap halaman diawali garis miring (/)."
+  "qy_yw_why": "Ketik 2 sampai 6 halaman berbeda dari situs Anda. Setiap halaman diawali garis miring (/).",
+  "qy_zz": "Istirahatkan situs ini",
+  "qy_zz_back": "Bangunkan situs ini",
+  "qy_zz_short": "Beristirahat",
+  "qy_zz_sub": "Selama situs beristirahat, tidak ada yang diperiksa di sana. Angkanya tetap ada, dan situs itu tetap dihitung dalam paket Anda."
  }
 }

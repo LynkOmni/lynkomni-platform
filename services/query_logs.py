@@ -112,13 +112,14 @@ def _open(body, how, most):
 
 
 class QueryLogs:
-    TABLES = ("qy_log_key", "qy_robot_day", "qy_log_seen")
+    TABLES = ("qy_log_key", "qy_robot_page", "qy_robot_day", "qy_log_seen")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
         s.db.executescript("""
         create table if not exists qy_log_key(owner text, site text, digest text unique, made integer, by_who text, primary key(owner, site));
         create table if not exists qy_robot_day(owner text, site text, day text, robot text, part text, kind text, wasted integer, n integer, primary key(owner, site, day, robot, part, kind, wasted));
+        create table if not exists qy_robot_page(owner text, site text, path text, week text, n integer, primary key(owner, site, path, week)) without rowid;
         create table if not exists qy_log_seen(owner text, site text, print text, at integer, primary key(owner, site, print));""")
         cloud.logs = s
 
@@ -148,7 +149,7 @@ class QueryLogs:
         mark = hashlib.sha256(text).hexdigest()
         if s.db.execute("select 1 from qy_log_seen where owner=? and site=? and print=?", (*r, mark)).fetchone(): return {"lines": 0, "robots": 0}
         nets = {n: [ipaddress.ip_network(x) for x in l] for n, l in s.q.see.robots(t).items()}
-        today, known, sums, lines = dt.date.fromisoformat(_today(t)), {}, {}, 0
+        today, known, sums, lines, read = dt.date.fromisoformat(_today(t)), {}, {}, 0, {}
         form = LogForm()
         for raw in text.decode("utf-8", "replace").split("\n"):
             x = form.read(raw[:L["line_letters"]]) if raw.strip() else False
@@ -162,12 +163,21 @@ class QueryLogs:
             if not today - dt.timedelta(days=L["days_back"]) <= day <= today + dt.timedelta(days=1): continue           # an old log is a file for the screen, not a live line
             k = (min(day, today).isoformat(), robot, "/" + "/".join(path.split("/")[1:2])[:100], known[robot, ip], int(x["status"] in L["waste_status"] or x["extra"]))
             sums[k] = sums.get(k, 0) + 1
+            if robot in L["search"] and known[robot, ip] != "fake" and int(x["status"]) in (200, 304) and not x["extra"]: w = (path, _week(min(day, today))); read[w] = read.get(w, 0) + 1
         for (day, robot, part, kind, waste), n in sums.items():
             have = {p for p, in s.db.execute("select distinct part from qy_robot_day where owner=? and site=? and day=? and robot=?", (*r, day, robot))}
             if part not in have and len(have) >= L["parts_most"]: part = "/*"
             s.db.execute("insert into qy_robot_day values(?,?,?,?,?,?,?,?) on conflict do update set n=n+excluded.n", (*r, day, robot, part, kind, waste, n))
+        for (path, week), n in read.items():                    # only pages the website check knows, so strange addresses never fill the table
+            s.db.execute("insert into qy_robot_page select ?,?,?,?,? where exists(select 1 from qy_web where owner=? and site=? and path=?) on conflict do update set n=n+excluded.n", (*r, path, week, n, *r, path))
         s.db.execute("insert into qy_log_seen values(?,?,?,?)", (*r, mark, t)); s.db.execute("delete from qy_log_seen where at<?", (t - (L["days_back"] + 1) * Q.DAY,)); s.db.commit()
         return {"lines": lines, "robots": sum(sums.values())}
+
+    def pages(s, owner, site, since):
+        """Paths of own pages search robots read in the four weeks from `since` on; None when the log does not reach back that far."""
+        week = _week(dt.date.fromisoformat(since)); first = s.db.execute("select min(day) from qy_robot_day where owner=? and site=?", (owner, site)).fetchone()[0]
+        if not first or first > since: return None
+        end = (dt.date.fromisoformat(since) + dt.timedelta(days=28)).isoformat(); return {p for p, in s.db.execute("select distinct path from qy_robot_page where owner=? and site=? and week>=? and week<=?", (owner, site, week, end))}
 
     def result(s, owner, site, now=None, days=28):
         """Robots of the last days. When not one visit is real, a server in between hides the addresses, and nothing is called false."""
@@ -182,10 +192,13 @@ class QueryLogs:
         return sorted(out.values(), key=lambda x: (-x["real"] - x["unchecked"], x["name"]))
 
     def tidy(s, now=None):
-        day = _today(Q._now(now) - Q.REG["counter"]["keep_months"] * 31 * Q.DAY); n = s.db.execute("delete from qy_robot_day where day<?", (day,)).rowcount; s.db.commit(); return n
+        day = _today(Q._now(now) - Q.REG["counter"]["keep_months"] * 31 * Q.DAY); n = s.db.execute("delete from qy_robot_day where day<?", (day,)).rowcount; s.db.execute("delete from qy_robot_page where week<?", (_today(Q._now(now) - L["page_weeks"] * 7 * Q.DAY),)); s.db.commit(); return n
 
     def forget(s, owner):
         for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))
+
+
+def _week(d): return (d - dt.timedelta(days=d.weekday())).isoformat()
 
 
 def _kind(ip, nets):

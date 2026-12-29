@@ -302,7 +302,7 @@
    "ip": ["clientip", "c-ip", "remote_addr", "remoteip", "client_ip", "clienthost", "remote_ip", "ip"],
    "time": ["edgestarttimestamp", "date", "timestamp", "startutc", "time_iso8601", "@timestamp", "datetime", "time", "msec", "ts"]
   },
-  "batch_bytes": 5000000,
+  "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
   "batch_open_bytes": 50000000,
   "line_letters": 20000,
   "days_back": 7,
@@ -3334,7 +3334,7 @@
   "words_most": 3000,
   "letters_most": 40000
  },
- "reports": {"ready": {"site": ["health", "made", "work", "web", "share", "speed"], "ranks": ["places", "steps", "labels", "seldom", "arrivals", "page_search"], "links": ["links", "said", "rivals", "named"], "answers": ["named", "tone", "facts"], "visitors": ["visits", "pages", "parts", "ways", "acts", "camps", "lands"]}, "aim_rule": "The page a business wants a followed word to lead to, chosen by a person. It is told when search showed another own page most in the last 28 days whose figures are read.",
+ "reports": {"ready": {"site": ["health", "made", "work", "web", "share", "speed"], "ranks": ["places", "steps", "labels", "seldom", "arrivals", "page_search"], "links": ["links", "said", "rivals", "named"], "answers": ["named", "tone", "facts"], "visitors": ["visits", "pages", "parts", "ways", "acts", "camps", "lands"]}, "rest_rule": "The owner lets a website rest: no page is read, no automation and no app works on it, and it keeps its place in the plan. Its figures stay and its visitor counter goes on.", "aim_rule": "The page a business wants a followed word to lead to, chosen by a person. It is told when search showed another own page most in the last 28 days whose figures are read.",
   "parts": [
    "health",
    "visits",

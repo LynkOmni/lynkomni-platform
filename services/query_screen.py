@@ -66,12 +66,13 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     if site not in {x["id"] for x in sites}: raise PermissionError("not_shared")
     names = {x["id"] for x in sites}
     reach = set(c.within(owner)); going = {} if me else c.leave.waits(owner)
+    still = set() if me else c.leave.resting(owner)
     for x in sites:
         key = db.execute("select site_key from qy_key where owner=? and site=?", (owner, x["id"])).fetchone()
-        x.update(over=not me and x["id"] not in reach, gstate=c.google.state(owner, x["id"]) if not me else "soon", gate=None if me else c.gate.state(owner, x["id"]), goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, logs=not me and db.execute("select 1 from qy_log_key where owner=? and site=?", (owner, x["id"])).fetchone() is not None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
+        x.update(rest=x["id"] in still, over=not me and x["id"] not in reach and x["id"] not in still, gstate=c.google.state(owner, x["id"]) if not me else "soon", gate=None if me else c.gate.state(owner, x["id"]), goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, logs=not me and db.execute("select 1 from qy_log_key where owner=? and site=?", (owner, x["id"])).fetchone() is not None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
     month = today[:7]; used = db.execute("select pages from qy_used where owner=? and month=?", (owner, month)).fetchone()
     words = {}
-    for w, x in c.keep.followed(owner):
+    for w, x in c.keep.followed(owner, True):
         if w == site: words.setdefault(w, []).append(x)
     elsewhere = db.execute("select count(*) from qy_word where owner=? and site<>?", (owner, site)).fetchone()[0]
     rv, desk, see, st = c.rivals.report(owner, site, t), c.desk, c.see, c.site

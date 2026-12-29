@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Nevek az MI válaszaiban",
   "qy_ab_row": "{b} válaszból {a} esetben",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Látogatást hozott a keresésből",
   "qy_fn_never": "A keresésben engedélyezve, de sosem jelent meg",
   "qy_fn_open": "A keresésben engedélyezve",
+  "qy_fn_read": "Keresőrobot olvasta",
   "qy_fn_shown": "Megjelent a keresésben",
   "qy_fn_sub": "Az utolsó két lépés az elmúlt 28 napot számolja.",
+  "qy_fn_unread": "Keresőrobot nem olvasta",
   "qy_follow": "Követett szavak",
   "qy_follow_do": "Kövesse ezeket a szavakat",
   "qy_follow_sub": "Ezeknél a szavaknál látja a helyét a keresési találatok között.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Kövesse azokat a szavakat, amelyeket az ügyfelei beírnak. A számok az Ön fájljaiból és webhelyének keresőmezőjéből származnak.",
   "qy_health": "A webhely állapota",
   "qy_health_sub": "{n} javítandó dolog, {all} külön ellenőrzésből.",
+  "qy_hl": "Mi rontja leginkább az állapotot",
+  "qy_hl_sub": "A hibák fajtája szerint, ugyanazzal a súllyal, mint az állapotnál.",
   "qy_hm": "Sok káros hivatkozás érkezett",
   "qy_hm_back": "Visszatétel",
   "qy_hm_got": "Új hivatkozás {c} és {d} között: {b}. Károsnak tűnik: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2–6 oldal a sorrendjükben, soronként egy",
   "qy_yw_on": "Egyenesen továbbment: {b} közül {a}",
   "qy_yw_sub": "Hányan mennek egyenesen egyik oldalról a következőre.",
-  "qy_yw_why": "Írjon be 2–6 különböző oldalt a webhelyéről. Mindegyik perjellel (/) kezdődik."
+  "qy_yw_why": "Írjon be 2–6 különböző oldalt a webhelyéről. Mindegyik perjellel (/) kezdődik.",
+  "qy_zz": "Webhely pihentetése",
+  "qy_zz_back": "Webhely felébresztése",
+  "qy_zz_short": "Pihen",
+  "qy_zz_sub": "Amíg egy webhely pihen, semmit sem ellenőrzünk rajta. A számai megmaradnak, és továbbra is beleszámít a csomagjába."
  }
 }

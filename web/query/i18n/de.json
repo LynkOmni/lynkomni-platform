@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Namen in KI-Antworten",
   "qy_ab_row": "In {a} von {b} Antworten",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Brachten Besuche aus der Suche",
   "qy_fn_never": "In der Suche erlaubt, aber nie gezeigt",
   "qy_fn_open": "In der Suche erlaubt",
+  "qy_fn_read": "Von Suchrobotern gelesen",
   "qy_fn_shown": "In der Suche gezeigt",
   "qy_fn_sub": "Die letzten beiden Schritte zählen die letzten 28 Tage.",
+  "qy_fn_unread": "Von keinem Suchroboter gelesen",
   "qy_follow": "Wörter, die Sie verfolgen",
   "qy_follow_do": "Diese Wörter verfolgen",
   "qy_follow_sub": "Für diese Wörter sehen Sie Ihren Platz in den Suchergebnissen.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Verfolgen Sie die Wörter, die Ihre Kunden eintippen. Die Zahlen kommen aus Ihren Dateien und aus dem Suchfeld Ihrer Website.",
   "qy_health": "Zustand der Website",
   "qy_health_sub": "Zu beheben: {n}, aus {all} einzelnen Prüfungen.",
+  "qy_hl": "Was den Zustand am meisten drückt",
+  "qy_hl_sub": "Nach Art der Fehler, mit derselben Gewichtung wie beim Zustand.",
   "qy_hm": "Viele schädliche Links sind angekommen",
   "qy_hm_back": "Wieder aufnehmen",
   "qy_hm_got": "Neue Links zwischen {c} und {d}: {b}. Sehen schädlich aus: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 bis 6 Seiten in ihrer Reihenfolge, eine pro Zeile",
   "qy_yw_on": "Direkt weitergegangen: {a} von {b}",
   "qy_yw_sub": "Wie viele von einer Seite direkt zur nächsten gehen.",
-  "qy_yw_why": "Geben Sie 2 bis 6 verschiedene Seiten Ihrer Website ein. Jede beginnt mit einem Schrägstrich (/)."
+  "qy_yw_why": "Geben Sie 2 bis 6 verschiedene Seiten Ihrer Website ein. Jede beginnt mit einem Schrägstrich (/).",
+  "qy_zz": "Diese Website ruhen lassen",
+  "qy_zz_back": "Diese Website wecken",
+  "qy_zz_short": "Ruht",
+  "qy_zz_sub": "Solange eine Website ruht, wird auf ihr nichts geprüft. Ihre Zahlen bleiben, und sie zählt weiter in Ihrem Tarif."
  }
 }

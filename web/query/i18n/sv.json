@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Namn i AI-svar",
   "qy_ab_row": "I {a} av {b} svar",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Gav besök från sökning",
   "qy_fn_never": "Tillåtna i sökningar men aldrig visade",
   "qy_fn_open": "Tillåtna i sökningar",
+  "qy_fn_read": "Lästa av sökrobotar",
   "qy_fn_shown": "Visade i sökningar",
   "qy_fn_sub": "De två sista stegen räknar de senaste 28 dagarna.",
+  "qy_fn_unread": "Inte lästa av sökrobotar",
   "qy_follow": "Ord du följer",
   "qy_follow_do": "Följ de här orden",
   "qy_follow_sub": "För de här orden ser du din plats i sökresultaten.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Följ orden som dina kunder skriver. Siffrorna kommer från dina filer och från sökrutan på din webbplats.",
   "qy_health": "Webbplatsens hälsa",
   "qy_health_sub": "Att rätta: {n}, av {all} olika kontroller.",
+  "qy_hl": "Vad som sänker hälsan mest",
+  "qy_hl_sub": "Efter typ av fel, med samma vikt som i hälsan.",
   "qy_hm": "Många skadliga länkar har kommit",
   "qy_hm_back": "Ta med igen",
   "qy_hm_got": "Nya länkar mellan {c} och {d}: {b}. Ser skadliga ut: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 till 6 sidor i ordning, en på varje rad",
   "qy_yw_on": "Gick direkt vidare: {a} av {b}",
   "qy_yw_sub": "Hur många som går direkt från en sida till nästa.",
-  "qy_yw_why": "Skriv 2 till 6 olika sidor på din webbplats. Var och en börjar med ett snedstreck (/)."
+  "qy_yw_why": "Skriv 2 till 6 olika sidor på din webbplats. Var och en börjar med ett snedstreck (/).",
+  "qy_zz": "Låt den här webbplatsen vila",
+  "qy_zz_back": "Väck den här webbplatsen",
+  "qy_zz_short": "Vilar",
+  "qy_zz_sub": "Medan en webbplats vilar kontrolleras ingenting på den. Siffrorna finns kvar och den räknas fortfarande i ditt abonnemang."
  }
 }

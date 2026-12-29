@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Àwọn orúkọ nínú ìdáhùn AI",
   "qy_ab_row": "Nínú ìdáhùn {a} lára {b}",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Wọ́n mú ìbẹ̀wò wá láti inú ìwádìí",
   "qy_fn_never": "A gbà wọ́n láyè nínú ìwádìí, ṣùgbọ́n a kò fi wọ́n hàn rí",
   "qy_fn_open": "A gbà wọ́n láyè nínú ìwádìí",
+  "qy_fn_read": "Àwọn róbọ́ọ̀tì ìwádìí ti kà wọ́n",
   "qy_fn_shown": "A fi wọ́n hàn nínú ìwádìí",
   "qy_fn_sub": "Ìgbésẹ̀ méjì tó kẹ́yìn ń ka ọjọ́ 28 tó kọjá.",
+  "qy_fn_unread": "Àwọn róbọ́ọ̀tì ìwádìí kò tíì kà wọ́n",
   "qy_follow": "Àwọn ọ̀rọ̀ tí ẹ ń tẹ̀lé",
   "qy_follow_do": "Ẹ tẹ̀lé àwọn ọ̀rọ̀ yìí",
   "qy_follow_sub": "Fún àwọn ọ̀rọ̀ yìí ẹ ó rí ipò yín nínú àbájáde ìwádìí.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Ẹ máa tẹ̀lé àwọn ọ̀rọ̀ tí àwọn oníbàárà yín ń tẹ̀. Àwọn nọ́ńbà wá láti inú fáìlì yín àti àpótí ìwádìí ojúlé yín.",
   "qy_health": "Ìlera ojúlé",
   "qy_health_sub": "Láti tún ṣe: {n}, nínú àyẹ̀wò ọ̀tọ̀ọ̀tọ̀ {all}.",
+  "qy_hl": "Ohun tó ń dín ìlera kù jù",
+  "qy_hl_sub": "Gẹ́gẹ́ bí irú àṣìṣe, pẹ̀lú ìwọ̀n kan náà bíi ti ìlera.",
   "qy_hm": "Ọ̀pọ̀ ìjápọ̀ aléwu ti dé",
   "qy_hm_back": "Ẹ dá a padà",
   "qy_hm_got": "Ìjápọ̀ tuntun láàárín {c} àti {d}: {b}. Àwọn tó dà bí aléwu: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Ojú ìwé 2 sí 6 ní títẹ̀léra, ọ̀kan lórí ìlà kọ̀ọ̀kan",
   "qy_yw_on": "Tó tẹ̀síwájú tààrà: {a} nínú {b}",
   "qy_yw_sub": "Iye àwọn tó ń lọ tààrà láti ojú ìwé kan sí èkejì.",
-  "qy_yw_why": "Ẹ tẹ ojú ìwé 2 sí 6 tó yàtọ̀ síra láti ojúlé wẹ́ẹ̀bù yín. Ọ̀kọ̀ọ̀kan bẹ̀rẹ̀ pẹ̀lú ilà dídagun (/)."
+  "qy_yw_why": "Ẹ tẹ ojú ìwé 2 sí 6 tó yàtọ̀ síra láti ojúlé wẹ́ẹ̀bù yín. Ọ̀kọ̀ọ̀kan bẹ̀rẹ̀ pẹ̀lú ilà dídagun (/).",
+  "qy_zz": "Jẹ́ kí ojúlé yìí sinmi",
+  "qy_zz_back": "Ẹ jí ojúlé yìí",
+  "qy_zz_short": "Ó ń sinmi",
+  "qy_zz_sub": "Nígbà tí ojúlé bá ń sinmi, a kì í yẹ ohunkóhun wò lórí rẹ̀. Àwọn nọ́ńbà rẹ̀ wà síbẹ̀, a sì ṣì ń kà á nínú ètò yín."
  }
 }

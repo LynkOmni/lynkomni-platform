@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Yapay zekâ yanıtlarındaki adlar",
   "qy_ab_row": "{b} yanıtın {a} tanesinde",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Aramadan ziyaret getiren",
   "qy_fn_never": "Aramada izin verilen ama hiç gösterilmeyen",
   "qy_fn_open": "Aramada izin verilen",
+  "qy_fn_read": "Arama robotlarının okudukları",
   "qy_fn_shown": "Aramada gösterilen",
   "qy_fn_sub": "Son iki adım son 28 günü sayar.",
+  "qy_fn_unread": "Arama robotlarının okumadıkları",
   "qy_follow": "Takip ettiğiniz sözcükler",
   "qy_follow_do": "Bu sözcükleri takip et",
   "qy_follow_sub": "Bu sözcükler için arama sonuçlarındaki yerinizi görürsünüz.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Müşterilerinizin yazdığı sözcükleri takip edin. Sayılar dosyalarınızdan ve sitenizdeki arama kutusundan gelir.",
   "qy_health": "Site sağlığı",
   "qy_health_sub": "Düzeltilecek: {n}, {all} ayrı denetimden.",
+  "qy_hl": "Sağlığı en çok düşüren ne",
+  "qy_hl_sub": "Hata türüne göre, sağlıktaki aynı ağırlıkla.",
   "qy_hm": "Çok sayıda zararlı bağlantı geldi",
   "qy_hm_back": "Geri koy",
   "qy_hm_got": "{c} ile {d} arasındaki yeni bağlantı: {b}. Zararlı görünen: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Sırasıyla 2 ila 6 sayfa, her satıra bir tane",
   "qy_yw_on": "Doğrudan devam eden: {b} içinden {a}",
   "qy_yw_sub": "Bir sayfadan doğrudan sonrakine kaç kişinin geçtiği.",
-  "qy_yw_why": "Sitenizin 2 ila 6 farklı sayfasını yazın. Her biri eğik çizgi (/) ile başlar."
+  "qy_yw_why": "Sitenizin 2 ila 6 farklı sayfasını yazın. Her biri eğik çizgi (/) ile başlar.",
+  "qy_zz": "Bu siteyi dinlendir",
+  "qy_zz_back": "Bu siteyi uyandır",
+  "qy_zz_short": "Dinleniyor",
+  "qy_zz_sub": "Site dinlenirken üzerinde hiçbir şey denetlenmez. Rakamları kalır ve planınızda sayılmaya devam eder."
  }
 }

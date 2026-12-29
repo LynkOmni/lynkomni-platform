@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Names in AI answers",
   "qy_ab_row": "In {a} of {b} answers",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Brought visits from search",
   "qy_fn_never": "Allowed in search, but never shown",
   "qy_fn_open": "Allowed in search",
+  "qy_fn_read": "Read by search robots",
   "qy_fn_shown": "Shown in search",
   "qy_fn_sub": "The last two steps count the last 28 days.",
+  "qy_fn_unread": "Not read by search robots",
   "qy_follow": "Words you follow",
   "qy_follow_do": "Follow these words",
   "qy_follow_sub": "You see your place in search results for these words.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Follow the words your customers type. The numbers come from your files and from the search box on your website.",
   "qy_health": "Website health",
   "qy_health_sub": "Things to fix: {n}, from {all} separate checks.",
+  "qy_hl": "What takes most from the health",
+  "qy_hl_sub": "By kind of fault, with the same weights as the health.",
   "qy_hm": "Many harmful links arrived",
   "qy_hm_back": "Put it back",
   "qy_hm_got": "New links between {c} and {d}: {b}. Look harmful: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 to 6 pages in their order, one on each line",
   "qy_yw_on": "Went straight on: {a} of {b}",
   "qy_yw_sub": "How many go straight on from one page to the next.",
-  "qy_yw_why": "Type 2 to 6 different pages of your website. Each begins with a slash (/)."
+  "qy_yw_why": "Type 2 to 6 different pages of your website. Each begins with a slash (/).",
+  "qy_zz": "Let this website rest",
+  "qy_zz_back": "Wake this website",
+  "qy_zz_short": "Resting",
+  "qy_zz_sub": "While a website rests, nothing is checked on it. Its figures stay, and it still counts in your plan."
  }
 }

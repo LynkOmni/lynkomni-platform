@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Nombres en las respuestas de IA",
   "qy_ab_row": "En {a} de {b} respuestas",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Trajeron visitas desde la búsqueda",
   "qy_fn_never": "Permitidas en la búsqueda, pero nunca mostradas",
   "qy_fn_open": "Permitidas en la búsqueda",
+  "qy_fn_read": "Leídas por robots de búsqueda",
   "qy_fn_shown": "Mostradas en la búsqueda",
   "qy_fn_sub": "Los dos últimos pasos cuentan los últimos 28 días.",
+  "qy_fn_unread": "No leídas por robots de búsqueda",
   "qy_follow": "Palabras que sigue",
   "qy_follow_do": "Seguir estas palabras",
   "qy_follow_sub": "Para estas palabras ve su puesto en los resultados de búsqueda.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Siga las palabras que escriben sus clientes. Los números vienen de sus archivos y del cuadro de búsqueda de su sitio web.",
   "qy_health": "Salud del sitio web",
   "qy_health_sub": "Por arreglar: {n}, de {all} comprobaciones distintas.",
+  "qy_hl": "Qué resta más a la salud",
+  "qy_hl_sub": "Por tipo de fallo, con el mismo peso que en la salud.",
   "qy_hm": "Han llegado muchos enlaces dañinos",
   "qy_hm_back": "Volver a ponerlo",
   "qy_hm_got": "Enlaces nuevos entre el {c} y el {d}: {b}. Parecen dañinos: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "De 2 a 6 páginas en su orden, una en cada línea",
   "qy_yw_on": "Siguieron directamente: {a} de {b}",
   "qy_yw_sub": "Cuántos pasan directamente de una página a la siguiente.",
-  "qy_yw_why": "Escriba de 2 a 6 páginas distintas de su sitio. Cada una empieza por una barra (/)."
+  "qy_yw_why": "Escriba de 2 a 6 páginas distintas de su sitio. Cada una empieza por una barra (/).",
+  "qy_zz": "Dejar descansar este sitio web",
+  "qy_zz_back": "Despertar este sitio web",
+  "qy_zz_short": "En descanso",
+  "qy_zz_sub": "Mientras un sitio web descansa, no se revisa nada en él. Sus cifras se conservan y sigue contando en su plan."
  }
 }

@@ -49,6 +49,16 @@ class Leave(unittest.TestCase):
         self.assertEqual(self.db.execute("select pages from qy_used where owner='m'").fetchall(), used, "removing and adding again gives no new pages"); self.assertEqual(self.left("n"), n, "the same website at another business is untouched"); self.assertEqual(self.db.execute("select count(*) from qy_minute").fetchone()[0], 0)
         self.assertTrue(all(S not in d for d, in self.db.execute("select about from qy_draft where owner='m'"))); self.assertEqual(self.db.execute("select what, about from qy_log order by id desc limit 1").fetchone(), ("site_gone", S))
 
+    def test_a_website_rests_and_wakes_with_its_figures(self):
+        rest = lambda on, who="Ama", role="owner": self.q.keep.apply("m", who, role, "tab", [{"seq": 700 + len(self.did), "at": T, "kind": "site_rest", "data": {"site": S, "on": on}}], T)[0]; self.did = []
+        def go(*a): r = rest(*a); self.did.append(r); return r["why"] or r["state"]
+        before, reach = self.left("m", S), self.q.within("m"); self.assertIn(S, reach); self.assertEqual(go(True, "Joel", "manager"), "not_allowed"); self.assertEqual(self.l.resting("m"), set()); self.assertEqual(go(True), "accepted")
+        self.assertEqual(self.q.within("m"), [x for x in reach if x != S]); self.assertFalse([w for w, _ in self.q.keep.followed("m") if w == S]); self.assertTrue([w for w, _ in self.q.keep.followed("m", True) if w == S], "its words stay to be seen"); self.assertEqual({k: v for k, v in self.left("m", S).items() if k not in ("qy_resting", "qy_log", "qy_last")}, {k: v for k, v in before.items() if k not in ("qy_log", "qy_last")}, "not one figure goes")
+        self.db.execute("delete from qy_run where owner='m'")
+        with self.assertRaisesRegex(ValueError, "^rests$"): self.q.check.start("m", "owner", S, T)
+        n = self.db.execute("select count(*) from qy_run").fetchone()[0]; a = Q.QueryAutomations(types.SimpleNamespace(c=self.q.p.c), self.q); a.weekly_check("m", {}, T); self.assertEqual(self.db.execute("select count(*) from qy_run where owner='m' and site=?", (S,)).fetchone()[0], 0, "nothing starts by itself"); self.assertGreaterEqual(self.db.execute("select count(*) from qy_run").fetchone()[0], n)
+        self.assertEqual(self.q.add_site("m", "https://" + S), S); self.assertEqual(len(self.q.sites("m")), len(set(self.q.sites("m")))); self.assertEqual(go(False), "accepted"); self.assertEqual(self.q.within("m"), reach); self.assertTrue(self.q.check.start("m", "owner", S, T))
+
     def test_a_business_that_leaves_leaves_nothing(self):
         self.q.add_site("n", "https://" + S); n = self.left("n"); self.assertGreater(len(self.left("m")), 35); self.q.forget("m"); self.assertEqual(self.left("m"), {}); self.assertEqual(self.left("n"), n)
 

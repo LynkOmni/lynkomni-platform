@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Amazina mu bisubizo bya AI",
   "qy_ab_row": "Mu bisubizo {a} kuri {b}",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Zazanye gusurwa kuvuye mu ishakisha",
   "qy_fn_never": "Zemerewe mu gushakisha ariko ntizigeze zerekanwa",
   "qy_fn_open": "Zemerewe mu gushakisha",
+  "qy_fn_read": "Zasomwe na robo zishakisha",
   "qy_fn_shown": "Zerekanywe mu gushakisha",
   "qy_fn_sub": "Intambwe ebyiri za nyuma zibara iminsi 28 ishize.",
+  "qy_fn_unread": "Zitasomwe na robo zishakisha",
   "qy_follow": "Amagambo ukurikirana",
   "qy_follow_do": "Kurikirana aya magambo",
   "qy_follow_sub": "Kuri aya magambo ubona umwanya wawe mu bisubizo by'ishakisha.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Kurikirana amagambo abakiriya bawe bandika. Imibare iva muri dosiye zawe no mu gasanduku k'ishakisha ku rubuga rwawe.",
   "qy_health": "Ubuzima bw'urubuga",
   "qy_health_sub": "Ibyo gukosora: {n}, mu igenzura {all} ritandukanye.",
+  "qy_hl": "Ikigabanya cyane ubuzima",
+  "qy_hl_sub": "Hakurikijwe ubwoko bw'ikosa, n'uburemere bumwe n'ubw'ubuzima.",
   "qy_hm": "Haje amahuza menshi yangiza",
   "qy_hm_back": "Subizemo",
   "qy_hm_got": "Amahuza mashya hagati ya {c} na {d}: {b}. Asa n'ayangiza: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Impapuro 2 kugeza kuri 6 uko zikurikirana, rumwe kuri buri murongo",
   "qy_yw_on": "Bakomeje ako kanya: {a} kuri {b}",
   "qy_yw_sub": "Umubare w’abava ku rupapuro rumwe bajya ku rukurikira ako kanya.",
-  "qy_yw_why": "Andika impapuro 2 kugeza kuri 6 zitandukanye z’urubuga rwawe. Buri rwose rutangizwa n’akarongo gaberamye (/)."
+  "qy_yw_why": "Andika impapuro 2 kugeza kuri 6 zitandukanye z’urubuga rwawe. Buri rwose rutangizwa n’akarongo gaberamye (/).",
+  "qy_zz": "Ruhutsa uru rubuga",
+  "qy_zz_back": "Kangura uru rubuga",
+  "qy_zz_short": "Ruruhutse",
+  "qy_zz_sub": "Iyo urubuga ruruhutse, nta kintu kirugenzurwaho. Imibare yarwo irahaguma, kandi rukomeza kubarwa mu gahunda yawe."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Nomi nelle risposte dell’IA",
   "qy_ab_row": "In {a} risposte su {b}",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Hanno portato visite dalla ricerca",
   "qy_fn_never": "Ammesse nella ricerca, ma mai mostrate",
   "qy_fn_open": "Ammesse nella ricerca",
+  "qy_fn_read": "Lette dai robot di ricerca",
   "qy_fn_shown": "Mostrate nella ricerca",
   "qy_fn_sub": "Gli ultimi due passi contano gli ultimi 28 giorni.",
+  "qy_fn_unread": "Non lette dai robot di ricerca",
   "qy_follow": "Parole che segue",
   "qy_follow_do": "Segui queste parole",
   "qy_follow_sub": "Per queste parole vede il Suo posto nei risultati di ricerca.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Segua le parole che scrivono i Suoi clienti. I numeri vengono dai Suoi file e dalla casella di ricerca del Suo sito.",
   "qy_health": "Salute del sito",
   "qy_health_sub": "Da correggere: {n}, su {all} controlli distinti.",
+  "qy_hl": "Che cosa abbassa di più la salute",
+  "qy_hl_sub": "Per tipo di errore, con lo stesso peso usato nella salute.",
   "qy_hm": "Sono arrivati molti link dannosi",
   "qy_hm_back": "Rimetti",
   "qy_hm_got": "Nuovi link tra il {c} e il {d}: {b}. Sembrano dannosi: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Da 2 a 6 pagine nel loro ordine, una per riga",
   "qy_yw_on": "Hanno proseguito direttamente: {a} su {b}",
   "qy_yw_sub": "Quanti passano direttamente da una pagina alla successiva.",
-  "qy_yw_why": "Scriva da 2 a 6 pagine diverse del Suo sito. Ognuna inizia con una barra (/)."
+  "qy_yw_why": "Scriva da 2 a 6 pagine diverse del Suo sito. Ognuna inizia con una barra (/).",
+  "qy_zz": "Metti a riposo questo sito",
+  "qy_zz_back": "Risveglia questo sito",
+  "qy_zz_short": "A riposo",
+  "qy_zz_sub": "Mentre un sito è a riposo, non vi si controlla nulla. I suoi dati restano e continua a contare nel Suo piano."
  }
 }

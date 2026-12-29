@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Tên trong câu trả lời của AI",
   "qy_ab_row": "Trong {a} trên {b} câu trả lời",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Đã mang lại lượt truy cập từ tìm kiếm",
   "qy_fn_never": "Được phép trong tìm kiếm nhưng chưa bao giờ hiện",
   "qy_fn_open": "Được phép trong tìm kiếm",
+  "qy_fn_read": "Robot tìm kiếm đã đọc",
   "qy_fn_shown": "Đã hiện trong tìm kiếm",
   "qy_fn_sub": "Hai bước cuối tính 28 ngày qua.",
+  "qy_fn_unread": "Robot tìm kiếm chưa đọc",
   "qy_follow": "Từ bạn theo dõi",
   "qy_follow_do": "Theo dõi các từ này",
   "qy_follow_sub": "Với những từ này, bạn thấy vị trí của mình trong kết quả tìm kiếm.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Theo dõi những từ mà khách hàng của bạn gõ. Số liệu đến từ các tệp của bạn và ô tìm kiếm trên trang web của bạn.",
   "qy_health": "Sức khỏe trang web",
   "qy_health_sub": "Cần sửa: {n}, trong {all} lượt kiểm tra riêng.",
+  "qy_hl": "Điều gì làm giảm sức khỏe nhiều nhất",
+  "qy_hl_sub": "Theo loại lỗi, với cùng trọng số như sức khỏe.",
   "qy_hm": "Nhiều liên kết có hại đã đến",
   "qy_hm_back": "Đưa lại vào",
   "qy_hm_got": "Liên kết mới từ {c} đến {d}: {b}. Có vẻ có hại: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 đến 6 trang theo thứ tự, mỗi dòng một trang",
   "qy_yw_on": "Đi thẳng tiếp: {a} trên {b}",
   "qy_yw_sub": "Bao nhiêu người đi thẳng từ trang này sang trang kế tiếp.",
-  "qy_yw_why": "Nhập 2 đến 6 trang khác nhau của trang web của bạn. Mỗi trang bắt đầu bằng dấu gạch chéo (/)."
+  "qy_yw_why": "Nhập 2 đến 6 trang khác nhau của trang web của bạn. Mỗi trang bắt đầu bằng dấu gạch chéo (/).",
+  "qy_zz": "Cho trang web này nghỉ",
+  "qy_zz_back": "Đánh thức trang web này",
+  "qy_zz_short": "Đang nghỉ",
+  "qy_zz_sub": "Khi trang web nghỉ, không có gì được kiểm tra trên đó. Số liệu vẫn còn, và nó vẫn được tính trong gói của bạn."
  }
 }

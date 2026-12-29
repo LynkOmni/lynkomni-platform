@@ -73,7 +73,8 @@ class QueryShare:
         if not isinstance(path, str) or not path.startswith("/") or path.startswith("//") or len(path) > Q.COUNTER["page_max"]: raise ValueError("fields")
         address = x["front"].rstrip("/") + path
         if s.q.host_of(address) != site: raise ValueError("fields")
-        if not s.q.left(owner, t) or site not in s.q.within(owner): raise ValueError("plan_limit")
+        s.q.must_reach(owner, site)
+        if not s.q.left(owner, t): raise ValueError("plan_limit")
         pace = s.db.execute("select next_at, pace_ms from qy_pace where site=?", (site,)).fetchone(); rules = s.q._robots(address, t) or s.q._robots(address, t)
         if rules == "closed" or not Q.allowed(rules, address): raise ValueError("closed")
         if pace and pace[0] > t: raise ValueError("wait")

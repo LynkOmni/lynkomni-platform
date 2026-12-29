@@ -114,7 +114,8 @@ class QueryCheck:
         t, front, r = Q._now(now), s.q._site(owner, site)["front"], s.running(owner, site)
         if r: return r[0]
         left = s.q.left(owner, t)
-        if not left or site not in s.q.within(owner): raise ValueError("plan_limit")
+        s.q.must_reach(owner, site)
+        if not left: raise ValueError("plan_limit")
         i = s.db.execute("insert into qy_run(owner, site, began, most, facts) values(?,?,?,?,?)", (owner, site, t, left, json.dumps({"known": True} if s.db.execute("select 1 from qy_print where owner=? and site=?", (owner, site)).fetchone() else {}))).lastrowid
         most = s.scope(owner, site)["most"]
         if most and most < left: s.db.execute("update qy_run set most=? where id=?", (most, i)); left = most
@@ -388,7 +389,10 @@ class QueryCheck:
         n, *no = one("select count(*), sum(picture=''), sum(own_title=''), sum(own_about='') from qy_web where owner=? and site=?", owner, site)[0]
         # how far the own pages get in search: open, allowed in search (the list for the search box holds only those), shown, and with a visit; the last two only when every day was read
         own = "from qy_web w where w.owner=? and w.site=?"; free = " and exists(select 1 from qy_list l where l.owner=w.owner and l.address=w.address)"; S = s.q.keep._spans(owner, site, (dt.date.fromisoformat(since) + dt.timedelta(days=28)).isoformat()).get("now")
-        way = {"all": one("select count(*) " + own, owner, site)[0][0], "open": one("select count(*) " + own + free, owner, site)[0][0], "shown": None, "came": None, "never": None}
+        way = {"all": one("select count(*) " + own, owner, site)[0][0], "open": one("select count(*) " + own + free, owner, site)[0][0], "read": None, "unread": None, "shown": None, "came": None, "never": None}
+        robots = s.q.logs.pages(owner, site, since)
+        if robots is not None:
+            left = [r for r in one("select w.path, w.links " + own + free + " order by w.links desc, w.path", owner, site) if r[0] not in robots]; way.update(read=way["open"] - len(left), unread={"all": len(left), "rows": [list(r) for r in left[:W["shown"]]]})
         if S:
             seen = " and {}exists(select 1 from qy_shown h where h.owner=w.owner and h.site=w.site and h.page=w.address and h.day between ? and ? and h.shows>0{})"; hid = one("select w.path, w.links " + own + free + seen.format("not ", "") + " order by w.links desc, w.path", owner, site, *S)
             way.update(shown=way["open"] - len(hid), came=one("select count(*) " + own + free + seen.format("", " and h.clicks>0"), owner, site, *S)[0][0], never={"all": len(hid), "rows": [list(r) for r in hid[:W["shown"]]]})

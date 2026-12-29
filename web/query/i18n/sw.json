@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Majina katika majibu ya AI",
   "qy_ab_row": "Katika majibu {a} kati ya {b}",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Zilileta ziara kutoka kwenye utafutaji",
   "qy_fn_never": "Zinaruhusiwa kwenye utafutaji, lakini hazijawahi kuonyeshwa",
   "qy_fn_open": "Zinaruhusiwa kwenye utafutaji",
+  "qy_fn_read": "Zilizosomwa na roboti za utafutaji",
   "qy_fn_shown": "Zilionyeshwa kwenye utafutaji",
   "qy_fn_sub": "Hatua mbili za mwisho huhesabu siku 28 zilizopita.",
+  "qy_fn_unread": "Hazijasomwa na roboti za utafutaji",
   "qy_follow": "Maneno unayofuatilia",
   "qy_follow_do": "Fuatilia maneno haya",
   "qy_follow_sub": "Kwa maneno haya unaona nafasi yako kwenye matokeo ya utafutaji.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Fuatilia maneno ambayo wateja wako huandika. Takwimu zinatoka kwenye faili zako na kisanduku cha utafutaji cha tovuti yako.",
   "qy_health": "Afya ya tovuti",
   "qy_health_sub": "Ya kurekebisha: {n}, kati ya ukaguzi {all} tofauti.",
+  "qy_hl": "Kinachopunguza afya zaidi",
+  "qy_hl_sub": "Kwa aina ya kosa, kwa uzito uleule wa afya.",
   "qy_hm": "Viungo vingi vyenye madhara vimefika",
   "qy_hm_back": "Irudishe",
   "qy_hm_got": "Viungo vipya kati ya {c} na {d}: {b}. Vinavyoonekana vyenye madhara: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Kurasa 2 hadi 6 kwa mpangilio wake, mmoja kwenye kila mstari",
   "qy_yw_on": "Walioendelea moja kwa moja: {a} kati ya {b}",
   "qy_yw_sub": "Wangapi huenda moja kwa moja kutoka ukurasa mmoja hadi unaofuata.",
-  "qy_yw_why": "Andika kurasa 2 hadi 6 tofauti za tovuti yako. Kila mmoja huanza na mkwaju (/)."
+  "qy_yw_why": "Andika kurasa 2 hadi 6 tofauti za tovuti yako. Kila mmoja huanza na mkwaju (/).",
+  "qy_zz": "Pumzisha tovuti hii",
+  "qy_zz_back": "Amsha tovuti hii",
+  "qy_zz_short": "Inapumzika",
+  "qy_zz_sub": "Tovuti inapopumzika, hakuna kinachokaguliwa juu yake. Takwimu zake zinabaki, na bado inahesabiwa katika mpango wako."
  }
 }

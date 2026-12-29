@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Sunaye a amsoshin AI",
   "qy_ab_row": "A cikin amsoshi {a} daga {b}",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Sun kawo ziyara daga bincike",
   "qy_fn_never": "An yarda da su a bincike, amma ba a taɓa nunawa ba",
   "qy_fn_open": "An yarda da su a bincike",
+  "qy_fn_read": "Robot na bincike sun karanta",
   "qy_fn_shown": "An nuna su a bincike",
   "qy_fn_sub": "Matakai biyu na ƙarshe suna ƙirga kwanaki 28 na ƙarshe.",
+  "qy_fn_unread": "Robot na bincike ba su karanta ba",
   "qy_follow": "Kalmomin da kake bi",
   "qy_follow_do": "Bi waɗannan kalmomi",
   "qy_follow_sub": "Za ka ga matsayinka a sakamakon bincike na waɗannan kalmomi.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Bi kalmomin da abokan cinikinka suke rubutawa. Lambobin suna zuwa ne daga fayilolinka da akwatin bincike na shafinka.",
   "qy_health": "Lafiyar gidan yanar gizo",
   "qy_health_sub": "Don gyara: {n}, daga dubawa {all} daban.",
+  "qy_hl": "Abin da ya fi rage lafiyar",
+  "qy_hl_sub": "Bisa nau'in kuskure, da nauyi ɗaya da na lafiyar.",
   "qy_hm": "Mahaɗai masu cutarwa da yawa sun iso",
   "qy_hm_back": "Mayar da shi",
   "qy_hm_got": "Sabbin mahaɗai tsakanin {c} da {d}: {b}. Masu kama da masu cutarwa: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Shafuka 2 zuwa 6 bisa tsari, ɗaya a kowane layi",
   "qy_yw_on": "Sun ci gaba kai tsaye: {a} daga {b}",
   "qy_yw_sub": "Mutane nawa ne ke tafiya kai tsaye daga shafi ɗaya zuwa na gaba.",
-  "qy_yw_why": "Rubuta shafuka 2 zuwa 6 masu bambanci na gidan yanar gizonka. Kowane na farawa da alamar yanka (/)."
+  "qy_yw_why": "Rubuta shafuka 2 zuwa 6 masu bambanci na gidan yanar gizonka. Kowane na farawa da alamar yanka (/).",
+  "qy_zz": "Bari wannan shafin ya huta",
+  "qy_zz_back": "Tayar da wannan shafin",
+  "qy_zz_short": "Yana hutu",
+  "qy_zz_sub": "Yayin da shafi yake hutu, ba a duba komai a kansa. Lambobinsa suna nan, kuma har yanzu ana ƙidaya shi a tsarinka."
  }
 }

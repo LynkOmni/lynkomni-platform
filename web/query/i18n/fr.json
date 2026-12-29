@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Noms dans les réponses d’IA",
   "qy_ab_row": "Dans {a} réponses sur {b}",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Ont amené des visites depuis la recherche",
   "qy_fn_never": "Autorisées dans la recherche, mais jamais montrées",
   "qy_fn_open": "Autorisées dans la recherche",
+  "qy_fn_read": "Lues par les robots de recherche",
   "qy_fn_shown": "Montrées dans la recherche",
   "qy_fn_sub": "Les deux dernières étapes comptent les 28 derniers jours.",
+  "qy_fn_unread": "Non lues par les robots de recherche",
   "qy_follow": "Mots que vous suivez",
   "qy_follow_do": "Suivre ces mots",
   "qy_follow_sub": "Pour ces mots, vous voyez votre place dans les résultats de recherche.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Suivez les mots que vos clients tapent. Les nombres viennent de vos fichiers et du champ de recherche de votre site.",
   "qy_health": "Santé du site",
   "qy_health_sub": "À corriger : {n}, sur {all} contrôles différents.",
+  "qy_hl": "Ce qui pèse le plus sur la santé",
+  "qy_hl_sub": "Par type d’erreur, avec le même poids que dans la santé.",
   "qy_hm": "Beaucoup de liens nuisibles sont arrivés",
   "qy_hm_back": "Remettre",
   "qy_hm_got": "Nouveaux liens entre le {c} et le {d} : {b}. Semblent nuisibles : {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 à 6 pages dans leur ordre, une par ligne",
   "qy_yw_on": "Ont continué directement : {a} sur {b}",
   "qy_yw_sub": "Combien passent directement d’une page à la suivante.",
-  "qy_yw_why": "Saisissez 2 à 6 pages différentes de votre site. Chacune commence par une barre oblique (/)."
+  "qy_yw_why": "Saisissez 2 à 6 pages différentes de votre site. Chacune commence par une barre oblique (/).",
+  "qy_zz": "Mettre ce site au repos",
+  "qy_zz_back": "Réveiller ce site",
+  "qy_zz_short": "Au repos",
+  "qy_zz_sub": "Quand un site est au repos, rien n’y est vérifié. Ses chiffres restent, et il compte toujours dans votre formule."
  }
 }

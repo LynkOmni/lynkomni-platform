@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Imena u odgovorima AI-ja",
   "qy_ab_row": "U {a} od {b} odgovora",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Donijele posjete iz pretrage",
   "qy_fn_never": "Dopuštene u pretrazi, ali nikad prikazane",
   "qy_fn_open": "Dopuštene u pretrazi",
+  "qy_fn_read": "Pročitali roboti za pretraživanje",
   "qy_fn_shown": "Prikazane u pretrazi",
   "qy_fn_sub": "Posljednja dva koraka broje posljednjih 28 dana.",
+  "qy_fn_unread": "Roboti za pretraživanje nisu ih pročitali",
   "qy_follow": "Riječi koje pratite",
   "qy_follow_do": "Prati ove riječi",
   "qy_follow_sub": "Za ove riječi vidite svoje mjesto u rezultatima pretraživanja.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Pratite riječi koje vaši kupci upisuju. Brojevi dolaze iz vaših datoteka i iz polja za pretraživanje na vašem web-mjestu.",
   "qy_health": "Zdravlje web-mjesta",
   "qy_health_sub": "Za ispravak: {n}, od {all} zasebnih provjera.",
+  "qy_hl": "Što najviše smanjuje zdravlje",
+  "qy_hl_sub": "Po vrsti pogreške, s istom težinom kao u zdravlju.",
   "qy_hm": "Stiglo je mnogo štetnih poveznica",
   "qy_hm_back": "Vrati",
   "qy_hm_got": "Novih poveznica između {c} i {d}: {b}. Izgleda štetno: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Od 2 do 6 stranica po redu, po jedna u svakom retku",
   "qy_yw_on": "Nastavilo ravno: {a} od {b}",
   "qy_yw_sub": "Koliko ih ide ravno s jedne stranice na sljedeću.",
-  "qy_yw_why": "Upišite od 2 do 6 različitih stranica svojeg web-mjesta. Svaka počinje kosom crtom (/)."
+  "qy_yw_why": "Upišite od 2 do 6 različitih stranica svojeg web-mjesta. Svaka počinje kosom crtom (/).",
+  "qy_zz": "Neka ovo web-mjesto miruje",
+  "qy_zz_back": "Probudi ovo web-mjesto",
+  "qy_zz_short": "Miruje",
+  "qy_zz_sub": "Dok web-mjesto miruje, na njemu se ništa ne provjerava. Njegove brojke ostaju i ono se i dalje računa u vašem planu."
  }
 }

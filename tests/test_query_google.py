@@ -98,7 +98,8 @@ class Google(unittest.TestCase):
         for i in range(1, 57): self.db("insert or ignore into qy_gday values('m',?,?)", (S, day(i)))
         for p, w, n, c in (("/a", "rye", 600, 3), ("/b", "rye", 200, 0), ("/b", "bun", 900, 0)): self.db("insert into qy_shown values('m',?,?,?,?,?,?)", (S, at(p), w, day(5), n, c))
         self.db("insert or ignore into qy_place values('m',?,'bread','phone',?,10,1,1)", (S, day(56)))
-        self.db("insert into qy_shown values('m',?,?,'rye',?,5,1)", (S, at("/c"), day(50))); self.db("update qy_google set last=?", (day(1),)); K.anew("m", S); see = lambda: self.q.check.web("m", S, first)["way"]
+        self.db("insert into qy_shown values('m',?,?,'rye',?,5,1)", (S, at("/c"), day(50))); self.db("update qy_google set last=?", (day(1),)); K.anew("m", S); full = lambda: self.q.check.web("m", S, first)["way"]; see = lambda: {k: v for k, v in full().items() if k not in ("read", "unread")}; self.assertEqual((full()["read"], full()["unread"]), (None, None), "no server log, so nothing is said")
+        self.db("insert into qy_robot_day values('m',?,?,'Googlebot','/','real',0,1)", (S, "2026-01-01")); [self.db("insert into qy_robot_page values('m',?,?,?,2)", (S, p, first)) for p in ("/a", "/c", "/hid")]; self.q.logs.pages = lambda *x: {"/a", "/c", "/hid"}; K.anew("m", S); self.assertEqual((full()["read"], full()["unread"]), (2, {"all": 3, "rows": [["/d", 7], ["/b", 2], ["/", 1]]}))
         self.assertEqual(see(), {"all": 6, "open": 5, "shown": 2, "came": 1, "never": {"all": 3, "rows": [["/d", 7], ["/c", 3], ["/", 1]]}})
         self.db("delete from qy_gday where day=?", (day(9),)); K.anew("m", S); x = see(); self.assertEqual((x["open"], x["shown"], x["came"], x["never"]), (5, None, None, None)); self.db("insert into qy_gday values('m',?,?)", (S, day(9)))
         n = [900]

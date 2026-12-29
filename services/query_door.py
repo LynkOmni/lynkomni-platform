@@ -13,7 +13,7 @@ from services.query_screen import nothing_yet, screen
 D = Q.REG["door"]
 VISIT = re.compile(r"[a-z0-9]{16,40}\Z")
 LOOKS = {"page_list", "reviews", "table", "pair"}                   # these only look: when their answer was lost, it is given again
-SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many", "fields", "no_consent", "closed", "wait", "again"}
+SAID = {"plan_limit", "rests", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many", "fields", "no_consent", "closed", "wait", "again"}
 
 
 class QueryDoor:

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Nomes nas respostas de IA",
   "qy_ab_row": "Em {a} de {b} respostas",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Trouxeram visitas da pesquisa",
   "qy_fn_never": "Permitidas na pesquisa, mas nunca mostradas",
   "qy_fn_open": "Permitidas na pesquisa",
+  "qy_fn_read": "Lidas por robôs de pesquisa",
   "qy_fn_shown": "Mostradas na pesquisa",
   "qy_fn_sub": "Os dois últimos passos contam os últimos 28 dias.",
+  "qy_fn_unread": "Não lidas por robôs de pesquisa",
   "qy_follow": "Palavras que segue",
   "qy_follow_do": "Seguir estas palavras",
   "qy_follow_sub": "Para estas palavras vê o seu lugar nos resultados de pesquisa.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Siga as palavras que os seus clientes escrevem. Os números vêm dos seus ficheiros e da caixa de pesquisa do seu site.",
   "qy_health": "Saúde do site",
   "qy_health_sub": "A corrigir: {n}, em {all} verificações diferentes.",
+  "qy_hl": "O que mais baixa a saúde",
+  "qy_hl_sub": "Por tipo de erro, com o mesmo peso usado na saúde.",
   "qy_hm": "Chegaram muitos links prejudiciais",
   "qy_hm_back": "Voltar a pôr",
   "qy_hm_got": "Links novos entre {c} e {d}: {b}. Parecem prejudiciais: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "De 2 a 6 páginas na ordem, uma em cada linha",
   "qy_yw_on": "Seguiram direto: {a} de {b}",
   "qy_yw_sub": "Quantos vão direto de uma página para a seguinte.",
-  "qy_yw_why": "Digite de 2 a 6 páginas diferentes do seu site. Cada uma começa com uma barra (/)."
+  "qy_yw_why": "Digite de 2 a 6 páginas diferentes do seu site. Cada uma começa com uma barra (/).",
+  "qy_zz": "Pôr este site em repouso",
+  "qy_zz_back": "Acordar este site",
+  "qy_zz_short": "Em repouso",
+  "qy_zz_sub": "Enquanto um site está em repouso, nada é verificado nele. Os seus números ficam e continua a contar no seu plano."
  }
 }

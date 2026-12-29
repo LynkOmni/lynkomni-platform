@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Igoa i tali a le AI",
   "qy_ab_row": "I tali e {a} mai le {b}",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Na aumaia asiasiga mai suʻesuʻega",
   "qy_fn_never": "Faʻatagaina i le suʻesuʻega, ae leʻi faʻaalia lava",
   "qy_fn_open": "Faʻatagaina i le suʻesuʻega",
+  "qy_fn_read": "Faitauina e robots suʻesuʻe",
   "qy_fn_shown": "Na faʻaalia i le suʻesuʻega",
   "qy_fn_sub": "O laasaga mulimuli e lua e faitau ai aso e 28 ua tuanaʻi.",
+  "qy_fn_unread": "Leʻi faitauina e robots suʻesuʻe",
   "qy_follow": "Upu o loʻo e mulimuli ai",
   "qy_follow_do": "Mulimuli i nei upu",
   "qy_follow_sub": "Mo nei upu e te vaʻaia lou tulaga i iʻuga o suʻesuʻega.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Mulimuli i upu o loʻo lolomi e au tagata faʻatau. E sau numera mai au faila ma le pusa suʻesuʻe i lau upega tafailagi.",
   "qy_health": "Soifua maloloina o le upega tafailagi",
   "qy_health_sub": "Mea e faʻaleleia: {n}, mai siaki eseese e {all}.",
+  "qy_hl": "O le ā e sili ona faʻaitiitia ai le soifua maloloina",
+  "qy_hl_sub": "E tusa ma le ituaiga o mea sese, i le mamafa lava e tasi ma le soifua maloloina.",
   "qy_hm": "Ua oʻo mai ni fesoʻotaʻiga leaga e tele",
   "qy_hm_back": "Toe faʻafoʻi",
   "qy_hm_got": "Fesoʻotaʻiga fou i le va o le {c} ma le {d}: {b}. E foliga leaga: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "Itulau e 2 i le 6 i lo latou faʻasologa, e tasi i le laina",
   "qy_yw_on": "Na alu saʻo: {a} mai le {b}",
   "qy_yw_sub": "E toʻafia e alu saʻo mai le itulau e tasi i le isi.",
-  "qy_yw_why": "Tusi itulau eseese e 2 i le 6 o lau upega tafailagi. E amata taʻitasi i le vase (/)."
+  "qy_yw_why": "Tusi itulau eseese e 2 i le 6 o lau upega tafailagi. E amata taʻitasi i le vase (/).",
+  "qy_zz": "Tuʻu lenei upega tafailagi e mālōlō",
+  "qy_zz_back": "Fafagu lenei upega tafailagi",
+  "qy_zz_short": "O loʻo mālōlō",
+  "qy_zz_sub": "A o mālōlō se upega tafailagi, e leai se mea e siakiina ai. E tumau ona fuainumera, ma o loʻo faitaulia pea i lau fuafuaga."
  }
 }

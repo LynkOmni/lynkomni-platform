@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b5d717c5cf08740d937ad40f72bae9e508d8570c5836464d12155a4205726a02",
+ "source_sha256": "c92c63a566d645ab83204fb879191d6927467839b225b257e1fb92d9e050b0fc",
  "texts": {
   "qy_ab": "Nama dalam jawapan AI",
   "qy_ab_row": "Dalam {a} daripada {b} jawapan",
@@ -344,8 +344,10 @@
   "qy_fn_came": "Membawa lawatan daripada carian",
   "qy_fn_never": "Dibenarkan dalam carian, tetapi tidak pernah dipaparkan",
   "qy_fn_open": "Dibenarkan dalam carian",
+  "qy_fn_read": "Dibaca robot carian",
   "qy_fn_shown": "Dipaparkan dalam carian",
   "qy_fn_sub": "Dua langkah terakhir mengira 28 hari lepas.",
+  "qy_fn_unread": "Tidak dibaca robot carian",
   "qy_follow": "Perkataan yang anda ikuti",
   "qy_follow_do": "Ikuti perkataan ini",
   "qy_follow_sub": "Untuk perkataan ini anda melihat kedudukan anda dalam hasil carian.",
@@ -439,6 +441,8 @@
   "qy_he_words": "Ikuti perkataan yang ditaip pelanggan anda. Nombornya datang daripada fail anda dan kotak carian laman web anda.",
   "qy_health": "Kesihatan laman web",
   "qy_health_sub": "Perlu dibetulkan: {n}, daripada {all} semakan berasingan.",
+  "qy_hl": "Apa yang paling menurunkan kesihatan",
+  "qy_hl_sub": "Mengikut jenis kesilapan, dengan pemberat yang sama seperti kesihatan.",
   "qy_hm": "Banyak pautan berbahaya telah tiba",
   "qy_hm_back": "Letak semula",
   "qy_hm_got": "Pautan baharu antara {c} dan {d}: {b}. Kelihatan berbahaya: {a}.",
@@ -1425,6 +1429,10 @@
   "qy_yw_in": "2 hingga 6 halaman mengikut susunan, satu pada setiap baris",
   "qy_yw_on": "Terus pergi: {a} daripada {b}",
   "qy_yw_sub": "Berapa ramai terus pergi dari satu halaman ke halaman seterusnya.",
-  "qy_yw_why": "Taip 2 hingga 6 halaman berlainan daripada laman web anda. Setiap satu bermula dengan garis miring (/)."
+  "qy_yw_why": "Taip 2 hingga 6 halaman berlainan daripada laman web anda. Setiap satu bermula dengan garis miring (/).",
+  "qy_zz": "Rehatkan laman web ini",
+  "qy_zz_back": "Bangunkan laman web ini",
+  "qy_zz_short": "Berehat",
+  "qy_zz_sub": "Semasa laman web berehat, tiada apa yang diperiksa padanya. Angkanya kekal, dan ia masih dikira dalam pelan anda."
  }
 }
