@@ -79,7 +79,7 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
   Object.assign(f, { h1_n: h1.length, h1_len: [...page.h1].length, h_empty: hs.filter((t) => !t.text).length, h_skip: skip, no_sections: qyYes(W > 600 && hs.filter((t) => t.name !== "h1").length === 0), words: W, filler: qyYes(/lorem\s+ipsum|dolor\s+sit\s+amet/i.test(p.text)), text_pct: p.bytes ? Math.floor((new TextEncoder().encode(p.text).length * 100) / p.bytes) : 0,
     stuffing: qyYes(W >= 100 && top * 100 > W * 8), hidden_text: p.tags.filter((t) => /text-indent:\s*-\d{4,}|font-size:\s*0(px)?\s*(;|$)/i.test(t.attrs["style"] ?? "")).length, plugins: all("object").length + all("embed").length + all("applet").length,
     soft_404: qyYes(W < 200 && /\b(404|not found|page (does not|doesn't) exist)\b/i.test(`${title} ${page.h1}`)) });
-  page.mark = W >= 30 ? qyMark(p.words) : "";
+  const core = p.core.flatMap((w) => (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(w) ? w.match(/.{1,2}/gu)! : [w])); page.mark = core.length >= 30 ? qyMark(core) : "";      // languages that write without spaces are held by two letters
   // main address
   const canon = rel("canonical"), ch = (canon[0]?.attrs["href"] ?? "").trim(), main = ch ? full(ch) : null; page.main = main;
   Object.assign(f, { canon_n: canon.length, canon_rel: qyYes(!!ch && !/^https?:\/\//i.test(ch)), canon_other_site: qyYes(!!main && qySite(main) !== qySite(r.address)), canon_fragment: qyYes(ch.includes("#")), canon_http: qyYes(!!main && secure && main.startsWith("http:")), canon_in_body: canon.filter((t) => !t.head).length,

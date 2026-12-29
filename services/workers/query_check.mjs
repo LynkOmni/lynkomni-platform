@@ -170,16 +170,24 @@ function qyPageList(xml) {
 const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
 const QY_KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "label", "th", "video", "form", "select", "textarea", "option", "table", "iframe", "marquee", "blink"]);
+const QY_ROLES = new Set(["navigation", "contentinfo", "banner", "complementary", "search"]);
+/** What stands around a page and is the same on every page of a website. The head of an article or of the main part belongs to the page. */
+const qyAround = (t, inside) => t.name === "nav" || t.name === "aside" || t.name === "footer" || (t.name === "header" && !inside) || QY_ROLES.has((t.attrs["role"] ?? "").toLowerCase());
+const qySplit = (s) => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 const qySpace = (c) => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 function qyParts(html) {
-    const out = { tags: [], words: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
-    const open = new Map(), stack = [], kept = [], seen = [], n = html.length;
-    let i = 0, head = false, headDone = false, hidden = 0;
+    const out = { tags: [], words: [], core: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
+    const open = new Map(), stack = [], kept = [], seen = [], core = [], n = html.length;
+    let i = 0, head = false, headDone = false, hidden = 0, around = 0;
+    const outer = new Set();
     const say = (s) => { const t = qyText(s).replace(/\s+/g, " "); if (!t.trim())
         return; for (const k of kept)
-        k.words.push(t); if (!hidden && !head && !kept.some((k) => k.tag.name === "title"))
-        seen.push(t); };
+        k.words.push(t); if (!hidden && !head && !kept.some((k) => k.tag.name === "title")) {
+        seen.push(t);
+        if (!around)
+            core.push(t);
+    } };
     while (i < n) {
         const lt = html.indexOf("<", i);
         if (lt < 0) {
@@ -270,6 +278,8 @@ function qyParts(html) {
                 open.set(x.name, open.get(x.name) - 1);
                 if ("hidden" in x.attrs)
                     hidden--;
+                if (outer.delete(x))
+                    around--;
                 const k = kept.findIndex((y) => y.tag === x);
                 if (k >= 0) {
                     x.text = kept[k].words.join(" ").replace(/\s+/g, " ").trim();
@@ -331,6 +341,10 @@ function qyParts(html) {
             open.set(name, (open.get(name) ?? 0) + 1);
             if ("hidden" in attrs)
                 hidden++;
+            if (qyAround(tag, !!open.get("main") || !!open.get("article"))) {
+                outer.add(tag);
+                around++;
+            }
             if (QY_KEEP.has(name) && kept.length < 50)
                 kept.push({ tag, words: [] });
         }
@@ -341,7 +355,8 @@ function qyParts(html) {
     for (const k of kept)
         k.tag.text = k.words.join(" ").replace(/\s+/g, " ").trim();
     out.text = seen.join(" ").replace(/\s+/g, " ").trim();
-    out.words = out.text.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
+    out.words = qySplit(out.text);
+    out.core = qySplit(core.join(" "));
     return out;
 }
 // ---- pages already seen: two whole numbers for each address, so five million pages fit in a small memory
@@ -588,7 +603,8 @@ function qyFacts(r, robots = null) {
     Object.assign(f, { h1_n: h1.length, h1_len: [...page.h1].length, h_empty: hs.filter((t) => !t.text).length, h_skip: skip, no_sections: qyYes(W > 600 && hs.filter((t) => t.name !== "h1").length === 0), words: W, filler: qyYes(/lorem\s+ipsum|dolor\s+sit\s+amet/i.test(p.text)), text_pct: p.bytes ? Math.floor((new TextEncoder().encode(p.text).length * 100) / p.bytes) : 0,
         stuffing: qyYes(W >= 100 && top * 100 > W * 8), hidden_text: p.tags.filter((t) => /text-indent:\s*-\d{4,}|font-size:\s*0(px)?\s*(;|$)/i.test(t.attrs["style"] ?? "")).length, plugins: all("object").length + all("embed").length + all("applet").length,
         soft_404: qyYes(W < 200 && /\b(404|not found|page (does not|doesn't) exist)\b/i.test(`${title} ${page.h1}`)) });
-    page.mark = W >= 30 ? qyMark(p.words) : "";
+    const core = p.core.flatMap((w) => (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(w) ? w.match(/.{1,2}/gu) : [w]));
+    page.mark = core.length >= 30 ? qyMark(core) : ""; // languages that write without spaces are held by two letters
     // main address
     const canon = rel("canonical"), ch = (canon[0]?.attrs["href"] ?? "").trim(), main = ch ? full(ch) : null;
     page.main = main;

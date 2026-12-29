@@ -96,17 +96,21 @@ export function qyPageList(xml: string): QyPageList {
 
 // ---- one page's parts
 export interface QyTag { name: string; attrs: Record<string, string>; text: string; at: number; head: boolean; deep: number; label?: string; /** Stands inside a drawing, or inside a label. */ svg?: boolean; labelled?: boolean; /** What a table or a video holds: a heading cell, a text track. */ holds?: Set<string> }
-export interface QyParts { tags: QyTag[]; words: string[]; text: string; css: number; js: number; data: string[]; deep: number; doctype: boolean; headBroken: boolean; bytes: number }
+export interface QyParts { tags: QyTag[]; words: string[]; /** The words of the page itself: without its menus, its head, its foot and what stands beside. */ core: string[]; text: string; css: number; js: number; data: string[]; deep: number; doctype: boolean; headBroken: boolean; bytes: number }
 const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
 const QY_KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "label", "th", "video", "form", "select", "textarea", "option", "table", "iframe", "marquee", "blink"]);
+const QY_ROLES = new Set(["navigation", "contentinfo", "banner", "complementary", "search"]);
+/** What stands around a page and is the same on every page of a website. The head of an article or of the main part belongs to the page. */
+const qyAround = (t: QyTag, inside: boolean): boolean => t.name === "nav" || t.name === "aside" || t.name === "footer" || (t.name === "header" && !inside) || QY_ROLES.has((t.attrs["role"] ?? "").toLowerCase());
+const qySplit = (s: string): string[] => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 const qySpace = (c: number): boolean => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 export function qyParts(html: string): QyParts {
-  const out: QyParts = { tags: [], words: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
-  const open = new Map<string, number>(), stack: QyTag[] = [], kept: { tag: QyTag; words: string[] }[] = [], seen: string[] = [], n = html.length;
-  let i = 0, head = false, headDone = false, hidden = 0;
-  const say = (s: string): void => { const t = qyText(s).replace(/\s+/g, " "); if (!t.trim()) return; for (const k of kept) k.words.push(t); if (!hidden && !head && !kept.some((k) => k.tag.name === "title")) seen.push(t); };
+  const out: QyParts = { tags: [], words: [], core: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
+  const open = new Map<string, number>(), stack: QyTag[] = [], kept: { tag: QyTag; words: string[] }[] = [], seen: string[] = [], core: string[] = [], n = html.length;
+  let i = 0, head = false, headDone = false, hidden = 0, around = 0; const outer = new Set<QyTag>();
+  const say = (s: string): void => { const t = qyText(s).replace(/\s+/g, " "); if (!t.trim()) return; for (const k of kept) k.words.push(t); if (!hidden && !head && !kept.some((k) => k.tag.name === "title")) { seen.push(t); if (!around) core.push(t); } };
   while (i < n) {
     const lt = html.indexOf("<", i);
     if (lt < 0) { say(html.slice(i)); break; }
@@ -138,7 +142,7 @@ export function qyParts(html: string): QyParts {
       if (name === "head") { head = false; headDone = true; }
       // only a tag that is open is looked for, so a page of closing tags that close nothing costs nothing
       if (!open.get(name)) continue; let at = stack.length - 1; while (stack[at]!.name !== name) at--;
-      for (const x of stack.splice(at)) { open.set(x.name, open.get(x.name)! - 1); if ("hidden" in x.attrs) hidden--; const k = kept.findIndex((y) => y.tag === x); if (k >= 0) { x.text = kept[k]!.words.join(" ").replace(/\s+/g, " ").trim(); kept.splice(k, 1); } }
+      for (const x of stack.splice(at)) { open.set(x.name, open.get(x.name)! - 1); if ("hidden" in x.attrs) hidden--; if (outer.delete(x)) around--; const k = kept.findIndex((y) => y.tag === x); if (k >= 0) { x.text = kept[k]!.words.join(" ").replace(/\s+/g, " ").trim(); kept.splice(k, 1); } }
       continue;
     }
     if (name === "head") head = true;
@@ -155,12 +159,12 @@ export function qyParts(html: string): QyParts {
       i = end <= 0 ? n : end; continue;
     }
     if (name === "br" || name === "p" || name === "li" || name === "td" || name === "div") say(" ");
-    if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); open.set(name, (open.get(name) ?? 0) + 1); if ("hidden" in attrs) hidden++; if (QY_KEEP.has(name) && kept.length < 50) kept.push({ tag, words: [] }); }
+    if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); open.set(name, (open.get(name) ?? 0) + 1); if ("hidden" in attrs) hidden++; if (qyAround(tag, !!open.get("main") || !!open.get("article"))) { outer.add(tag); around++; } if (QY_KEEP.has(name) && kept.length < 50) kept.push({ tag, words: [] }); }
     if (name === "img" && attrs["alt"]) for (const k of kept) k.words.push(attrs["alt"]);
   }
   for (const k of kept) k.tag.text = k.words.join(" ").replace(/\s+/g, " ").trim();
   out.text = seen.join(" ").replace(/\s+/g, " ").trim();
-  out.words = out.text.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
+  out.words = qySplit(out.text); out.core = qySplit(core.join(" "));
   return out;
 }
 
