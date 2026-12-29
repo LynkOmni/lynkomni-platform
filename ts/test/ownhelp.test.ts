@@ -80,8 +80,8 @@ test("rules: one sends, one warns the lead once, a try writes nothing, and what 
 });
 test("one problem behind many: each customer is told once in their language, after a person says yes", () => {
   const D = desk(), ids = Array.from({ length: 5 }, (_, i) => ask(D, `c${i}`, "The app is down", MON + i, { lang: i % 2 ? "fr" : "en" })); D.assign(MON + 9); D.tie("ama", ids[0]!, ids.slice(1), MON + 10);
-  assert.equal(why(D.answerAll("ama", ids[0]!, { en: "Fixed" }, false, MON + 11)), "not_approved"); assert.equal(D.answerAll("ama", ids[0]!, { en: "Fixed", fr: "Réparé" }, true, MON + 12).told, 5); assert.equal(D.answerAll("ama", ids[0]!, { en: "Fixed" }, true, MON + 13).told, 0);
-  assert.deepEqual(ids.map((x) => D.find(x)!.messages.at(-1)!.text), ["Fixed", "Réparé", "Fixed", "Réparé", "Fixed"]); assert.equal(why(desk("free").tie("ama", "x", [], MON)), "plan");
+  assert.equal(why(D.answerAll("ama", ids[0]!, { en: "Fixed" }, false, MON + 11)), "not_approved"); assert.equal(why(D.answerAll("ama", ids[0]!, { en: "Fixed", fr: "Réparé" }, true, MON + 11)), D.tier === "max" ? "" : "plan"); D.tier = "max"; D.find(ids[3]!)!.country = "CM"; assert.equal(D.answerAll("ama", ids[0]!, { en: "Fixed", fr: "Réparé", "fr@CM": "Réparé à Douala" }, true, MON + 12).told, 5); assert.equal(D.answerAll("ama", ids[0]!, { en: "Fixed" }, true, MON + 13).told, 0);
+  assert.deepEqual(ids.map((x) => D.find(x)!.messages.at(-1)!.text), ["Fixed", "Réparé", "Fixed", "Réparé à Douala", "Fixed"]); assert.equal(why(desk("free").tie("ama", "x", [], MON)), "plan");
 });
 test("opened again within fourteen days with the same helper, later a new ticket tied to the old one", () => {
   const D = desk(), id = ask(D, "jean", "Broken lamp", MON); D.assign(MON); D.say("ama", id, "We send another", MON + 5, 1); D.solve("ama", id, MON + 6);

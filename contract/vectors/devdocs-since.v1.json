@@ -60,6 +60,7 @@
   "error:day_used_up": "2026-12-24",
   "error:key_ended": "2026-12-24",
   "error:key_stopped": "2026-12-24",
+  "error:maintenance": "2026-12-29",
   "error:never_changes": "2026-12-24",
   "error:never_here": "2026-12-24",
   "error:no_consent": "2026-12-24",

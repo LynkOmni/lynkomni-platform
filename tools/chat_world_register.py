@@ -164,6 +164,25 @@ def job_vectors():
     """The jobs inside a chat (core/chat_jobs.py): long random scripts, each step with its answer, and what everyone sees at the end."""
     from core import chat_jobs as J
     r = random.Random(6420); at0 = 30_000_000; out = {}
+    good = {"title": "Tyre size (sample)", "parts": [{"kind": "text", "text": "Find your tyre."}, {"kind": "choice", "id": "car", "label": "Your car", "options": ["Small", "Large"]}, {"kind": "number", "id": "year", "label": "Year"}]}
+    with_ = lambda *p, title="Tyre size (sample)": {"title": title, "parts": list(p)}
+    one = lambda text: with_({"kind": "text", "text": text}); part = lambda **p: with_({"id": "a", "label": "Give it", **p})
+    screens = [good, None, {}, [], with_(), with_(title=""), {"title": "x", "parts": [1]}, with_(*[{"kind": "text", "text": f"Line {i}"} for i in range(13)]), one(" "), one("x" * 501), with_({"kind": "html", "text": "<b>x</b>"}), part(kind="number", id="A"), part(kind="choice", options=["a"]), part(kind="choice", options=["a", "a"]),
+               part(kind="choice", options=[f"o{i}" for i in range(9)]), part(kind="share", what="phone"), part(kind="share", what="card"), part(kind="pay", price=1200, currency="USD"), part(kind="pay", price=1.5, currency="USD"), part(kind="pay", price=True, currency="USD"), part(kind="pay", price=5, currency="usd"),
+               with_({"kind": "date", "id": "a", "label": "One"}, {"kind": "date", "id": "a", "label": "Two"}), one("See https://x.example"), one("Go to pay-here.shop now"), one("End of a line.Then more"), one("Type your PIN"), one("Your pinned items"), one("Gib dein Passwort ein"), one("请输入密码"), one("የይለፍ ቃል ያስገቡ"), one("4111 1111 1111 1111"),
+               with_({"kind": "text", "text": "Hi"}, title="LynkOmni support"), with_({"kind": "text", "text": "Hi"}, title="Lynk0mni"), with_({"kind": "done", "text": "Size 185"})]
+    out["small"] = [{"in": x, "lang": l, "out": J.small_screen(x, l)} for x in screens for l in ("en", "de", "zh-Hans", "am", "ro")] + [{"in": one("Fried cod"), "lang": l, "out": J.small_screen(one("Fried cod"), l)} for l in ("en", "ro")]
+    q = random.Random(61); out["advice"] = []
+    for i in range(160):
+        o = {"adviser": "ama", "what": "Help (sample)", "by": "time" if i % 3 else "question", "price": q.choice([1, 999, 3000]), "currency": "USD", "minutes": q.choice([10, 30, 45]), "hours": q.choice([1, 24]), "licensed": None}
+        x, _ = J.Advice.buy(o, "ben", True, at0, at0 + 60, "Why? (sample)"); at, steps = at0, []
+        if q.random() < .9: steps.append(["partner", ["pay", True, o["price"]], at, x.partner("pay", True, o["price"], at)])
+        at += q.choice([1, 50, 58])
+        for n in range(q.randrange(3, 16)):
+            at += q.choice([0, 1, 1, 4, 7, 12, 40]); who = q.choice(["ama", "ama", "ben", "ben", "eve"]); k = q.choice(["arrive", "arrive", "arrive", "arrive", "away", "finish", "tick", "answer", "clear_up", "cancel", "partner", "returned"])
+            a = {"partner": lambda: [f"p{q.randrange(3)}", q.random() < .5, q.choice([o["price"], 5])], "returned": lambda: [f"r{q.randrange(3)}", q.choice([1, o["price"], 100])], "answer": lambda: [who, "So (sample)"], "clear_up": lambda: [who, "And? (sample)"]}.get(k, lambda: [who])()
+            steps.append([k, a, at, x.tick(at) if k == "tick" else x.returned(*a) if k == "returned" else x.partner(*a, at) if k == "partner" else getattr(x, k)(*a, at)])
+        d = x.d; out["advice"].append({"offer": o, "steps": steps, "end": [d[f] for f in ("state", "used", "owed", "back", "why", "answer", "cleared")]})
     out["shared"] = []
     for i in range(42):
         at = at0; x, _ = J.Shared.open("order", "Lunch (sample)", "p0", "Ana", i % 5 == 0, "USD", at); steps = [["invite", "p0", [], at, x.invite("p0", "c1", at)]]; code = 1; votes = 0

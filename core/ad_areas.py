@@ -31,20 +31,29 @@ def listed(places=None, platforms=None, never=()):
 
 def feeds(a):
     """The formats that can show in this area of an outside platform."""
-    part = a["id"].partition(":")[2]
-    return [f for f, x in FORMAT.items() if x["platform"] == a["platform"] and (not part or A["only"].get(f, "" if part not in A["apart"] else "-") in ("", part))]
+    part = a["id"].partition(":")[2]; own = (_part(a) or {}).get("formats")
+    none = "-" if part in A["apart"] else ""
+    return [f for f, x in FORMAT.items() if x["platform"] == a["platform"] and (f in own if own else not (part or _part(a)) or A["only"].get(f, none) in ("", part))]
+
+
+def _part(a): return next((q for x in R["platforms"] if x["id"] == a["platform"] for q in x.get("parts", ()) if q["id"] == a["id"].partition(":")[2]), None)
 
 
 def why(a, brief, c):
     """Why an area cannot be used now, "" when it can. c: {plan, live, mine, refused, on (adverts are open in this country), locked}. What has to be
-    done first comes first: locked, own (it has its own kind of advert), country, coming, join, plan, law, booking, then what the advert misses."""
+    done first comes first: locked, own (it has its own kind of advert), country, coming, join, plan, law, booking, choice (it cannot keep to who the
+    business chose: cannot, the platforms of core/ad_choices.py), then what the advert misses."""
     if a["id"] in c["locked"] or f"group:{a['group']}" in c["locked"]: return "locked"
     if a["side"] == "in":
         if a["stream"] not in A["sold"]: return "own"
         if not c["on"]: return "country"
+        if a["platform"] in c.get("cannot", ()): return "choice"
         w = brief["words"].get("text") or []; return "" if any(0 < len(x.strip()) <= SALES["words"]["max"] for x in w) else "words"
-    fs = feeds(a); st = {f: status(f, c["plan"], c["live"], c["mine"], c["refused"], c.get("booked", ()), c.get("ask", ())) for f in fs}; ok = [f for f in fs if st[f] == "open"]
+    lands = (_part(a) or {}).get("lands")
+    if lands and c.get("lands") and not set(lands) & set(c["lands"]): return "country"
+    fs = feeds(a); st = {f: status(f, c["plan"], c["live"], c["mine"], c["refused"], c.get("booked", ()), c.get("ask", ())) for f in fs}; ok = [f for f in fs if st[f] == "open" and (brief.get("post") or not FORMAT[f].get("post"))]
     if not ok: return next((k for k in ("coming", "join", "plan", "law", "booking") if k in st.values()), "own")
+    if a["platform"] in c.get("cannot", ()): return "choice"
     left = [(f, misses(f, brief)) for f in ok]
     if not all(m for _, m in left): return ""
     few = min(len(m) for _, m in left); need = {_need(FORMAT[f]["family"], p) for f, m in left if len(m) == few for p, *_ in m}
@@ -121,10 +130,10 @@ def best(areas, ids, ready, own, goal):
     """The best ready format for each ticked area outside, and how well the goal fits each platform (small is good); LynkOmni is judged the same
     way, by its own formats (own). A format where the platform chooses its places alone comes only when nothing else fits."""
     fam, out, fit = R["goals"][goal], [], {}
-    def rank(f): x = FORMAT[f]["family"]; return fam.index(x) if x in fam else len(fam)
+    def rank(f): x = FORMAT[f]["family"]; return -1 if "goals" in FORMAT[f] else fam.index(x) if x in fam else len(fam)
     for a in areas:
         if a["id"] not in ids: continue
-        fs = [f for f in ready if f in own] if a["side"] == "in" else (mine := [f for f in ready if f in feeds(a)]) and ([f for f in mine if f not in A["itself"]] or mine)
+        fs = [f for f in ready if f in own] if a["side"] == "in" else (mine := [f for f in ready if f in feeds(a) and goal in FORMAT[f].get("goals", [goal])]) and ([f for f in mine if f not in A["itself"]] or mine)
         if not fs: continue
         f = min(fs, key=lambda f: (rank(f), ready.index(f))); fit[a["platform"]] = min(fit.get(a["platform"], 99), rank(f))
         if a["side"] == "out" and f not in out: out.append(f)

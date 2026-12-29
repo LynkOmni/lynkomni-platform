@@ -3,9 +3,11 @@ run by LynkFlow. They read what the other services say (stock, the queue, the sh
 their records. None raises a total budget, publishes an advert or pays a bill: making is a draft for a person, resting can be undone with
 one press (AdOutside.run_anyway), and the rest only tells. A campaign follows only what its owner chose in AdOutside.watch."""
 import time
+from datetime import date as _date
 from urllib.parse import urlsplit
 
-from core import ad_campaign as K, ad_formats as F, ad_plan as P, ad_prepaid as AP
+from core import ad_campaign as K, ad_formats as F, ad_plan as P, ad_prepaid as AP, ad_ready as READY
+from core.regions import country
 from services.billing import PRICE_CURRENCY
 
 DAY = 86400
@@ -68,6 +70,14 @@ class AdAutomations:
             for l in p.market.listings.values():
                 if l["merchant"] == shop and l["live"] and int(now) - l["listed"] < DAY and self._once("new", l["id"]): out.append({"listing": l["id"], "name": l["name"], "goal": "sales"})
             return {"drafts": out, "why": "something new is on sale: an ad for it is ready to look at, and nothing is sent before you press Send"} if out and self.orgs(shop) else None
+
+        def season(f, shop, pl, now):
+            out = []
+            for o in self.orgs(shop):
+                days = [((_date.fromisoformat(d) - _date(1970, 1, 1)).days, "estimated" in n.lower()) for y in (country(x._row(o)["country"]).get("holidays") or {}).get("years", {}).values() for d, n in y.items()]
+                for s in READY.seasons(days, _day(now), ahead=30):
+                    if self._once("season", o, s["day"]): out.append({"business": o, **s})
+            return {"drafts": out, "why": "a public holiday of your country is less than 30 days away: an ad for it is ready to plan, and nothing is sent before you press Send"} if out else None
 
         def missing(f, shop, pl, now):
             out = []
@@ -296,8 +306,10 @@ class AdAutomations:
         def ends_soon(f, shop, pl, now):
             out = [{"platform": k, "in_days": a["until"] - _day(now)} for o in self.orgs(shop) for k, a in x._row(o)["accounts"].items() if a.get("until") is not None and a["until"] - _day(now) <= ENDS_IN and self._once("ends", o, k, a["until"])]
             kinds = [e for o in self.orgs(shop) for e in x.ending(o) if e["day"] - _day(now) <= ENDS_IN and self._once("format", e["campaign"], e["platform"], e["format"], e["day"])]
+            wide = [e for o in self.orgs(shop) for e in x.changed.touched(o) if self._once("choice", e["campaign"], e["platform"], e["choice"], e["day"])]
+            if not out and not kinds and wide: return {"choices": wide, "why": "the platform takes this choice away: say what your ad does without it, or it stops there on that day; it is never shown to more people by itself"}
             if not out and not kinds: return None
-            return {"connections": out, "formats": kinds, "why": "this connection ends soon: renew it so that no ad stops" if out else "the platform ends this kind of ad soon: choose what takes its place, or the nearest kind does on that day"}
+            return {"connections": out, "formats": kinds, **({"choices": wide} if wide else {}), "why": "this connection ends soon: renew it so that no ad stops" if out else "the platform ends this kind of ad soon: choose what takes its place, or the nearest kind does on that day"}
 
         def down(f, shop, pl, now):
             out = [{"campaign": i, "platform": k} for i, c in self.running(shop) for k, v in c["seen"].items() if v.get("late") and self._once("down", i, k, _day(now))]
@@ -307,15 +319,34 @@ class AdAutomations:
             rows = [{"campaign": i, "spent": sum(r["spent"] for r in c["reach"].p.values()), "orders": x.truth_of(i)["orders"], "why": list(c["why"])} for i, c in self.running(shop)]
             return {"campaigns": rows, "why": "the summary you asked for each morning"} if rows else None
 
+        def together(f, shop, pl, now):
+            did = x.steady.run([i for i, c in x.camps.items() if x._row(c["org"])["shop"] == shop])
+            return {"campaigns": did, "why": "changes that make a platform learn again are sent together, at most once a day; yours have waited long enough"} if did else None
+
+        def profit(f, shop, pl, now):
+            out = []
+            for i, c in self.running(shop):
+                was = "no_profit" in c["why"]; m = x.detail.follow(i); off = "no_profit" in c["why"]
+                if m and not c["over"]: x.turn(i)
+                if m or was != off: out.append({"campaign": i, "targets": {k: v[1] for k, v in m.items()}, "rests": off})
+            return {"campaigns": out, "why": "what a sale leaves has changed, so what one sale may cost here has changed with it; your budget is the same"} if out else None
+
+        def looked(f, shop, pl, now):
+            new = x.changed.look(_day(now)); return {"drafts": new, "why": "a platform's own list is not the same as ours any more: a person at LynkOmni looks at it"} if new else None
+
+        def cancel_days(f, shop, pl, now):
+            out = [r for o in self.orgs(shop) for r in x.booked.follow(o, _day(now)) + x.booked.tell(o, _day(now))]
+            return {"places": out, "why": "the last day to cancel a booked place comes near, or the event it was booked for has moved"} if out else None
+
         def report(f, shop, pl, now):
             out = [{"client": k, "campaigns": sum(c["org"] == k for c in x.camps.values())} for o in self.orgs(shop) for k in x._row(o)["clients"] if any(c["org"] == k for c in x.camps.values())]
             return {"drafts": out, "why": "each client's month as a report, ready to look at; nothing is sent before your yes"} if out else None
 
-        return {"ads-new-product": new_product, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
+        return {"ads-new-product": new_product, "ads-season-plan": season, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
                 "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-next-countries": waves, "ads-areas-changed": areas, "ads-shared-costs": shared, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
-                "ads-morning-summary": morning, "ads-client-report": report}
+                "ads-morning-summary": morning, "ads-client-report": report, "ads-changes-together": together, "ads-profit-target": profit, "ads-platform-watch": looked, "ads-cancel-days": cancel_days}
 
 
 def register(flow, platform):

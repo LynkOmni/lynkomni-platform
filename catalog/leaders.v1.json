@@ -3380,7 +3380,7 @@
     {
      "id": "street_data",
      "leader": "Own street maps of nearly every country, updated daily",
-     "lynkomni": "Not yet: LynkOmni's own street map from open data, updated every day",
+     "lynkomni": "Not yet: LynkOmni's own street map and open place data for every country, updated every day",
      "built": false,
      "build_in": "7B"
     },
@@ -3394,16 +3394,16 @@
     {
      "id": "live_traffic",
      "leader": "Live traffic from very many devices",
-     "lynkomni": "Not yet: speeds from LynkOmni's own vehicles from five up, a traffic partner per country",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Speeds now by road and direction from five vehicles up that chose to share them, on every map, in the route's time and round a jam; a partner per country joins once signed; proven on samples only",
+     "built": true,
+     "where": "ts/src/maptraffic.ts; services/map_cloud.py traffic"
     },
     {
      "id": "places",
      "leader": "Hundreds of millions of places with hours, photos and reviews",
-     "lynkomni": "Not yet: open place data joined with LynkMarket, Storefront and LynkPOS businesses, and reviews only from real customers",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Businesses put themselves on the map with their words, hours and gate photo; found by what they offer, open and nearest first, stars only from five reviews of real buyers; open place data for every country comes with LynkOmni's own street map",
+     "built": true,
+     "where": "ts/src/mapshops.ts; services/map_cloud.py businesses"
     },
     {
      "id": "map_api",
@@ -9755,21 +9755,21 @@
     {
      "id": "walk_3d",
      "leader": "Photo-realistic 3D and a walk through the hall",
-     "lynkomni": "Not yet: a walk through the hall and the view from any seat (H15)",
-     "built": false,
-     "build_in": "8"
+     "lynkomni": "A walk through the hall step by step and the view from any seat, drawn on the device from the layout itself, with no internet; shapes, not photographs",
+     "built": true,
+     "where": "ts/src/planwalk.ts"
     },
     {
      "id": "from_a_file",
      "leader": "Details read out of an uploaded event order",
-     "lynkomni": "Not yet: a draft from a photo, a drawing or a PDF, corrected by a person (22)",
-     "built": false,
+     "lynkomni": "A first draft of tables, chairs, rows and stage out of a drawing seen from above, read on the device alone and corrected by a person (ts/src/planread.ts), also from the first page of a PDF (ts/src/planpdf.ts) and from a photo taken at an angle (ts/src/planstraight.ts). What a customer wrote, or a whole event order, is pasted and read for the kind, guests, tables, wheelchair places and things to stand there (ts/src/planorder.ts), in every language",
+     "built": true,
      "build_in": "8"
     },
     {
      "id": "objects",
      "leader": "More than 700 objects to place",
-     "lynkomni": "Not yet: far fewer kinds of object; more of them for each country's customs",
+     "lynkomni": "Partly: the kinds of table and place plus 59 kinds of thing with real sizes, and anything else the person names; more of them for each country's customs still to add",
      "built": false,
      "build_in": "8"
     }

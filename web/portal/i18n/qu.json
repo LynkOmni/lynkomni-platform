@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3ddfb6e6c482df5bf9975a342c79cacaf21f5aef104ea0bcbf1537badadcbbbb",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "Kutichiy",
   "fr_ask": "Tapukuy",
@@ -474,7 +474,7 @@
   "su_why_row_price": "Ch'usaqmanta aswan hatun chaninta qillqay.",
   "su_why_row_twice": "Kay ima iskay kuti listapi kachkan.",
   "su_why_row_unit": "Tupu mana rimanakuypi kaqchu.",
-  "su_why_rows": "Huk siq'illapas yapay, ama 20,000 yalliychu.",
+  "su_why_rows": "Huk siq'illapas yapay, ama 20000 yalliychu.",
   "su_why_ship_more": "Mañakusqamanta aswan askha.",
   "su_why_staff": "Dueño utaq kamachiqllam rantikuqkunaq apachisqanta chaskin.",
   "su_why_state": "Kunanqa manam kayta ruwayta atikunchu.",

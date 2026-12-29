@@ -1,4 +1,6 @@
-"""LynkQuery for people who use only keys, listen to the screen, or spread the letters out: every page of the emulator in a real browser."""
+"""LynkQuery for people who use only keys, listen to the screen, or spread the letters out: every page of the emulator in a real browser.
+It runs with tests/test_storage_browser.py, in the CI job that has a browser."""
+import importlib.util
 import os
 import unittest
 
@@ -15,6 +17,7 @@ SPREAD = "#screen .qv *{line-height:1.5!important;letter-spacing:.12em!important
 CUT = r"""()=>{const o=[];for(const e of document.querySelectorAll('#screen .qv *')){const c=getComputedStyle(e);if((c.overflowX==='hidden'||c.overflowY==='hidden')&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)&&e.textContent.trim()&&e.clientWidth>2)o.push(e.textContent.trim().slice(0,30))}const q=document.querySelector('#screen .qscroll');if(q.scrollWidth>q.clientWidth+2)o.push('sideways');return o}"""
 
 
+@unittest.skipIf(importlib.util.find_spec("playwright") is None, "needs the browser (CI layout job)")
 class Listen(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

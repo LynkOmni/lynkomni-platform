@@ -69,7 +69,7 @@ class Layouts:
             if r["clashes"]: raise Refused("both", r["clashes"])
             book = r["book"]; s._checked(book)
         if was and was["set_by"] and not why.strip(): raise Refused("reason")
-        lost = LY.gone(book, sold, t)
+        book = LY.keep_names(was["book"] if was else None, book); lost = LY.gone(book, sold, t)
         if lost: raise Refused("sold", lost)
         built = book["kind"] in LY.LAYOUTS["in_use"]["built"]
         return s._put(m, service, ref, book, by, why.strip()[:200], t, set_by=(was["set_by"] if was else None) or (by if built else None), was=was)
@@ -79,18 +79,21 @@ class Layouts:
         each person who bought one (holders: place -> account) is told once and chooses another free place or the money back."""
         t = time.time() if now is None else now; bad = LY.problems(book)
         if bad: raise Refused(bad[0])
-        was, book = s.t.get(s._key(m, service, ref)), {**book, "ok": True}
+        was, book = s.t.get(s._key(m, service, ref)), {**book, "ok": True}; book = LY.keep_names(was["book"] if was else None, book)
         if was and was["provider"] and LY.public(was["book"]) == LY.public(book): return []
-        s._put(m, service, ref, book, provider, "", t, provider=provider, was=was); lost = LY.gone(book, sold, t)
+        chairs = s._chairs(was["book"], t) if was else set(); s._put(m, service, ref, book, provider, "", t, provider=provider, was=was); lost = LY.gone(book, sold, t)
         if lost and service in s.on_gone: s.on_gone[service](m, ref, lost, t)
         people = {}
         for name in lost:
             if (holders or {}).get(name): people.setdefault(holders[name], []).append(name)
         for person, names in people.items():
             i = f"{s._key(m, service, ref)}|{s.t.get(s._key(m, service, ref))['n']}|{person}"
-            s.lost.put(i, {"id": i, "m": m, "service": service, "ref": ref, "person": person, "places": names, "state": "waits", "to": [], "at": t})
+            s.lost.put(i, {"id": i, "m": m, "service": service, "ref": ref, "person": person, "places": names, "chairs": sum(x in chairs for x in names), "state": "waits", "to": [], "at": t})
             s.p.notifier.notify("booking_place_gone", person, f"place:{i}", t, record=i, facts={"places": len(names)})
         return lost
+
+    @staticmethod
+    def _chairs(book, t): called = LY.names(book, t); return {called[x["id"]] for x in LY.places(book, t) if x["mark"] == "wheelchair"}
 
     def waiting(s, m, service, ref):
         """The people whose places are gone and who have not chosen yet, for the business's own page."""
@@ -106,6 +109,7 @@ class Layouts:
             use = s.t.get(s._key(r["m"], r["service"], r["ref"])); out = set(LY.gone(use["book"], places, r["at"]) if use else places)
             taken = [x for x in places if x in out or x in sold or any(x in o["to"] for _, o in s.lost.items() if (o["m"], o["service"], o["ref"]) == (r["m"], r["service"], r["ref"]))]
             if taken or len(set(places)) != len(r["places"]): raise Refused("taken" if taken else "how_many", taken)
+            if use and sum(x in s._chairs(use["book"], r["at"]) for x in places) != r.get("chairs", 0): raise Refused("chair")          # a wheelchair place for who had one, and only then
             r.update(state="moved", to=list(places))
         else: r["state"] = "refund_due"
         s.lost.put(i, r); return r

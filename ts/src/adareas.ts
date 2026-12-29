@@ -12,10 +12,11 @@ import { AD_SALES } from "./adsales.generated.js";
 export type AdSide = "in" | "out" | "all";
 export interface AdArea { id: string; side: "in" | "out"; group: string; name: string; platform: string; stream: string }
 export interface AdAreaRow { id: string; side: "in" | "out"; group: string; why: string; on: boolean }
-export interface AdAreaCtx { plan: string; live: readonly string[]; mine: readonly string[]; refused: readonly string[]; on: boolean; locked: readonly string[]; /** platforms whose price was agreed, and those whose price must be agreed first */ booked?: readonly string[]; ask?: readonly string[] }
+export interface AdAreaCtx { plan: string; live: readonly string[]; mine: readonly string[]; refused: readonly string[]; on: boolean; locked: readonly string[]; /** platforms whose price was agreed, and those whose price must be agreed first */ booked?: readonly string[]; ask?: readonly string[]; /** the countries of the ad: some places are open in a few only */ lands?: readonly string[]; /** platforms that cannot keep to who the business chose (ts/src/adchoices.ts) */ cannot?: readonly string[] }
 export interface AdSent { formats: string[]; places: string[]; without: string[] }
 export interface AdSays { seen: [number, number] | null; clicks: [number, number] | null }
-type AdPart = { id: string; name: string; group?: string };
+type AdPart = { id: string; name: string; group?: string; formats?: readonly string[]; lands?: readonly string[] };
+const aaPart = (a: AdArea): AdPart | undefined => (AD_FORMATS.platforms as unknown as readonly AdOutside[]).find((x) => x.id === a.platform)?.parts?.find((q) => q.id === (a.id.split(":")[1] ?? ""));
 type AdOutside = { id: string; name: string; group: string; parts?: readonly AdPart[] };
 
 export const AD_AREAS = AD_FORMATS.areas as unknown as { groups: { in: string[]; out: string[] }; streams: Record<string, string>; sold: string[]; only: Record<string, string>; apart: string[]; itself: string[]; much: Record<string, number>; start_pct: number; dear_pct: number; each: number; sets: number; lent: { minutes: number } };
@@ -36,19 +37,21 @@ export function adAreas(places: readonly string[] = ADS.places, platforms: reado
 const aaFed = new Map<string, string[]>();
 export function adFeeds(a: AdArea): string[] {
   const was = aaFed.get(a.id); if (was) return was;
-  const part = a.id.split(":")[1] ?? "", none = AD_AREAS.apart.includes(part) ? "-" : "";
-  const out = adFormatRows().filter((x) => x.platform === a.platform && (!part || ["", part].includes(AD_AREAS.only[x.id] ?? none))).map((x) => x.id); aaFed.set(a.id, out); return out;
+  const part = a.id.split(":")[1] ?? "", none = AD_AREAS.apart.includes(part) ? "-" : "", me = aaPart(a);
+  const out = adFormatRows().filter((x) => x.platform === a.platform && (me?.formats ? me.formats.includes(x.id) : !me || ["", part].includes(AD_AREAS.only[x.id] ?? none))).map((x) => x.id); aaFed.set(a.id, out); return out;
 }
 const aaNeed = (family: string, part: string): string => part === "products" ? "products" : !part.startsWith("file") ? "words" : ["video", "short", "sound"].includes(family) ? "video" : family === "cards" ? "cards" : "photo";
 /** Why an area cannot be used now, "" when it can; what has to be done first comes first. */
 export function adAreaWhy(a: AdArea, brief: AdBrief, c: AdAreaCtx): string {
   if (c.locked.includes(a.id) || c.locked.includes(`group:${a.group}`)) return "locked";
   if (a.side === "in") {
-    if (!AD_AREAS.sold.includes(a.stream)) return "own"; if (!c.on) return "country";
+    if (!AD_AREAS.sold.includes(a.stream)) return "own"; if (!c.on) return "country"; if (c.cannot?.includes(a.platform)) return "choice";
     return (brief.words["text"] ?? []).some((x) => { const n = [...x.trim()].length; return n > 0 && n <= AD_SALES.words.max; }) ? "" : "words";
   }
-  const st = adFeeds(a).map((f) => [f, adFormatStatus(f, c.plan, c.live, c.mine, c.refused, c.booked, c.ask)] as const), ok = st.filter(([, s]) => s === "open");
+  const lands = aaPart(a)?.lands; if (lands && c.lands?.length && !lands.some((k) => c.lands!.includes(k))) return "country";
+  const st = adFeeds(a).map((f) => [f, adFormatStatus(f, c.plan, c.live, c.mine, c.refused, c.booked, c.ask)] as const), ok = st.filter(([f, s]) => s === "open" && (brief.post || !adFormatRow(f).post));
   if (!ok.length) return ["coming", "join", "plan", "law", "booking"].find((k) => st.some(([, s]) => s === k)) ?? "own";
+  if (c.cannot?.includes(a.platform)) return "choice";
   const left = ok.map(([f]) => [f, adFormatMisses(f, brief)] as const); if (left.some(([, m]) => !m.length)) return "";
   const few = Math.min(...left.map(([, m]) => m.length)), need = new Set(left.filter(([, m]) => m.length === few).flatMap(([f, m]) => m.map(([p]) => aaNeed(adFormatRow(f).family, p))));
   return ["words", "photo", "cards", "video", "products"].find((k) => need.has(k))!;
@@ -89,10 +92,10 @@ export function adBestFirst(platforms: readonly string[], known: AdKnownCost, fi
 export function adBegin(total: number, order: readonly string[]): [string[], string[]] { const n = Math.max(1, Math.floor(total / AD_AREAS.each)); return [order.slice(0, n), order.slice(n)]; }
 /** The best ready format for each ticked area outside, and how well the goal fits each platform; LynkOmni is judged the same way. */
 export function adBest(areas: readonly AdArea[], ids: readonly string[], ready: readonly string[], own: readonly string[], goal: string): [string[], Record<string, number>] {
-  const fam = (AD_FORMATS.goals as unknown as Record<string, string[]>)[goal]!, out: string[] = [], fit: Record<string, number> = {}, rank = (f: string): number => { const n = fam.indexOf(adFormatRow(f).family); return n < 0 ? fam.length : n; };
+  const fam = (AD_FORMATS.goals as unknown as Record<string, string[]>)[goal]!, out: string[] = [], fit: Record<string, number> = {}, rank = (f: string): number => { if (adFormatRow(f).goals) return -1; const n = fam.indexOf(adFormatRow(f).family); return n < 0 ? fam.length : n; };
   for (const a of areas) {
     if (!ids.includes(a.id)) continue;
-    const fed = a.side === "in" ? own : adFeeds(a), mine = ready.filter((f) => fed.includes(f)), alone = a.side === "in" ? [] : mine.filter((f) => !AD_AREAS.itself.includes(f)), fs = alone.length ? alone : mine; if (!fs.length) continue;
+    const fed = a.side === "in" ? own : adFeeds(a), mine = ready.filter((f) => fed.includes(f) && (a.side === "in" || (adFormatRow(f).goals ?? [goal]).includes(goal))), alone = a.side === "in" ? [] : mine.filter((f) => !AD_AREAS.itself.includes(f)), fs = alone.length ? alone : mine; if (!fs.length) continue;
     const f = fs.reduce((b, x) => (rank(x) < rank(b) ? x : b)); fit[a.platform] = Math.min(fit[a.platform] ?? 99, rank(f)); if (a.side === "out" && !out.includes(f)) out.push(f);
   }
   return [out, fit];

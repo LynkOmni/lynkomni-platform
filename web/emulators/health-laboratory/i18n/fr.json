@@ -22,7 +22,7 @@
   "lb_critical": "Résultat dangereux : {name}, {test} {n}",
   "lb_danger": "Dangereux",
   "lb_done": "Terminé",
-  "lb_failed": "Non réussie",
+  "lb_failed": "Non réussi",
   "lb_fix_hint": "Le mauvais tube a été lu",
   "lb_look": "C’est dangereux, ou très différent de la dernière fois.",
   "lb_look_how": "Relisez l’étiquette et la valeur.",

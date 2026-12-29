@@ -1,6 +1,7 @@
 /* LynkOmni Account (account.lynkomni.com) in a browser window and on a phone (build section 2). Every part of the frame comes
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
+import { copyIconHtml } from "../../../ts/src/copyfield.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { PAGE_RETRY, PageWait, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
@@ -236,6 +237,17 @@ function placeFooter(root: HTMLElement): void {
     FOOT.el = box.firstElementChild as HTMLElement | null; FOOT.key = footKey();
   }
   if (FOOT.el) slot.replaceWith(FOOT.el); else slot.remove();
+}
+/** The box a person is typing in keeps its caret when the page is drawn again by itself (a message arrives, a friend answers, a notice
+ *  ends): otherwise the next letters would go nowhere. Returns the step that puts the caret back into the box with the same id. */
+function typedIn(d: HTMLElement): () => void {
+  const el = document.activeElement as HTMLInputElement | null;
+  if (!el?.id || !d.contains(el) || !["INPUT", "TEXTAREA"].includes(el.tagName) || ["checkbox", "radio", "file", "button"].includes(el.type)) return () => undefined;
+  let a: number | null = null, z: number | null = null, way: "forward" | "backward" | "none" = "none"; try { a = el.selectionStart; z = el.selectionEnd; way = el.selectionDirection ?? "none"; } catch { /* a date or email box keeps no caret */ }
+  return () => {
+    const now = document.getElementById(el.id) as HTMLInputElement | null; if (!now || now === document.activeElement || !d.contains(now) || now.disabled) return;
+    now.focus({ preventScroll: true }); if (a !== null) try { now.setSelectionRange(a, z, way); } catch { /* no caret in this kind of box */ }
+  };
 }
 /** A redraw with the same frame (size, language, country, signed in or not) keeps the footer where it is and swaps everything else
  *  around it, so the browser never lays the footer out again for a tap; anything else draws the whole screen. */
@@ -522,7 +534,7 @@ const wlGo = (to: "shopping" | "pay" | boolean): void => { if (to === "shopping"
 let WL_CAM: ScanCam | null = null;
 const MW: MyWallet = madeLater((): MyWallet => new (late<typeof MyWallet>("MyWallet"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "wl:", online: () => S.link !== "offline", money: mrMoney }, {
   me: () => ({ name: MNS.display(), username: "grace.k", checked: MNS.d.mark && MNS.d.checked }), code: wlDigits, gift: () => Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[wlDraw(31)]).join(""), look: () => wlDraw(WALLET.scan_pay.check_one_in_default) === 0,
-  later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "shopping") draw(); }, 1500); }, copy: (text) => { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the link stays on screen to be copied by hand */ } },
+  later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "shopping") draw(); }, 1500); },
   camera: () => (WL_CAM ??= new ScanCam(PM_GATE, (text) => { MW.read(text); draw(); }, () => draw(), "wlVideo", readBar)).view(), pay: (total, shop) => { S.pay = { step: "review", way: "", ref: `trip-${Date.now()}`, at: 0, trip: shop, amount: total }; } }, late<typeof wlSample>("wlSample")(mrDec() ? 10 ** mrDec() : 100)));
 // My expenses for the business they work for (OFFICE UPDATE 66.10): a sample employer on LynkAcc's own expense engine
 const XP: MyExpenses = madeLater((): MyExpenses => new (late<typeof MyExpenses>("MyExpenses"))({ ...OWN_LOOK, today: lvDay, prefix: "xp:", money: mrMoney, decimals: mrDec }, late<typeof xpSample>("xpSample")(lvDay(), 10 ** mrDec(), pack().currency, t), "me"));
@@ -551,7 +563,7 @@ function esView(): EssentialView {
   const k = new (late<typeof LiveEssential>("LiveEssential"))(late<typeof esSample>("esSample")(S.country, cur, unit, Math.floor(T_NOW() / DAY), () => "delivered", DATA.packOrder.filter((c) => c !== S.country && !(DATA.packs[c] as CountryPack).sample)), "me", T_NOW, (from, to, at) => { const num = sampleQuote(from, to, 1_000_000); return num ? { num, den: 1_000_000, source: "sample", at } : null; }, { ready: () => !S.realUser });
   k.save("Home", { service: "power_token", provider: "sp", country: S.country, detail: "79927398713" }); k.save("Home bill", { service: "power_bill", provider: "sp", country: S.country, detail: "20260101" }, true);
   const view = new (late<typeof EssentialView>("EssentialView"))(k, { ...OWN_LOOK, prefix: "es:", country: () => S.country, now: T_NOW, money: (n, c) => new Intl.NumberFormat(locale(), { style: "currency", currency: c }).format(n / 10 ** places(c)), decimals: places,
-    phone: (id, label, country) => phoneFieldHtml(wyFieldCtx(), { id, label, country, digits: WY_FIELDS[id] ?? "" }), number: (id) => WY_FULL[id] || null, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`, copy: (x) => { void navigator.clipboard?.writeText(x).catch(() => { /* the code stays on screen */ }); },
+    phone: (id, label, country) => phoneFieldHtml(wyFieldCtx(), { id, label, country, digits: WY_FIELDS[id] ?? "" }), number: (id) => WY_FULL[id] || null, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
     receipt: (b, rows) => deliverOutput({ title: t(`es_s_${b.quote.ask.service}`), about: [new Intl.DateTimeFormat(locale(), { dateStyle: "long", timeStyle: "short" }).format(b.delivered_at! * 1000), t("es_not_tax")], sections: [{ heading: t("es_receipt"), lines: rows.map((r) => `${r[0]}: ${r[1]}`) }], lang: isTest() ? "en" : S.lang, dir: document.documentElement.dir === "rtl" ? "rtl" : "ltr", file: `${t("es_receipt")} ${b.id}` }, "pdf"),
     pay: (_b, answer) => { setTimeout(() => answer(!S.payRefused), 1200); }, stepUp: (then) => then(), abroad: { countries: () => DATA.packOrder.map((c) => [c, wyFieldCtx().countryName(c)] as const).sort((a, b) => a[1].localeCompare(b[1], locale())), mine: () => pack().currency } });
   ES_MADE = { country: S.country, view }; return view;
@@ -876,7 +888,7 @@ function page(): string {
     case "overview": {
       const todo = S.passkeys.length < 2;
       return `${pageTitle("overview")}<div class="cards">${renameNotices(t, ACCOUNT_SINCE, { act: "nmr" })}
-        <div class="card"><h2>${esc(t("overview_welcome", { name: t("person_name") }))}</h2><div class="muted">${esc(t("your_lynkid"))}</div><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span><button class="copy" data-act="copy:lynkid" aria-label="${esc(t("copy"))}">${icon("ui-copy")}</button></div></div>
+        <div class="card"><h2>${esc(t("overview_welcome", { name: t("person_name") }))}</h2><div class="muted">${esc(t("your_lynkid"))}</div><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span>${copyIconHtml(t, { name: "LynkID", value: LYNKID })}</div></div>
         <div class="card"><h2>${esc(t("page_security"))}</h2>${todo ? wait(t("overview_security_todo")) : ok(t("overview_security_ok", { n: S.passkeys.length }))}<div class="actions"><button class="secondary" data-act="go:security">${esc(t("page_security"))}</button></div></div>
         <div class="card wide"><h2>${esc(t("shortcuts"))}</h2><div class="actions">${(["businesses", "wallet", "billing", "privacy", "payments", "start"] as Page[]).map((p) => `<button class="secondary" data-act="go:${p}">${icon(PAGE_ICON[p])}<span>${esc(t(`page_${p}`))}</span></button>`).join("")}</div></div>
         ${spHomeHtml(SHELF.onHome(SP_OFFERED, S.link !== "offline"), spLook())}
@@ -1090,7 +1102,9 @@ function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "
   const row = signedIn() && !column && personPlaceOf(S.screen) !== "me" ? placeMenu("row") : "";   // Me lists its many pages on its own page, one tap away; a short place shows them all, wrapped
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
+  const typing = typedIn(d);
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
+  typing();
   const drawnNow = `${screenPath()}|${S.pcThread}|${S.ppThread}`;
   if (drawnAt !== drawnNow) { if (scrolled) { const m = document.getElementById("main"); if (m) m.scrollTop = 0; scrolled = false; } drawnAt = drawnNow; }   // another page or chat starts at its top; Back puts the kept scroll back after this
   const dc = `device ${S.size}${turned() ? " side" : ""}`; if ($("#device").className !== dc) $("#device").className = dc;

@@ -10,7 +10,7 @@ import urllib.parse
 
 from services import query as Q
 from services.query_see import OPEN
-from services.query_keep import Refused, _day, _today, _whole, norm
+from services.query_keep import Refused, _day, _today, _whole, fault, norm
 
 R, L = Q.REG["answers"], Q.REG["links"]
 
@@ -174,7 +174,8 @@ class QueryDesk:
         if any(not isinstance(a, str) or len(a) > Q.ROBOT["address_max"] or "." not in (s.q.host_of(a) or "") or Q.search_engine(a) for a in l): raise ValueError("bad_address")
         if not re.fullmatch(r"([A-Z]{2})?", country): raise ValueError("not_complete")
         if country and s.db.execute("select count(*) from (select 1 from qy_outline where owner=? and site=? and country<>'' and not (word=? and country=?) group by word, country)", (owner, site, w, country)).fetchone()[0] >= R["lands_most"]: raise ValueError("plan_limit")
-        if s.q.left(owner, t) < len(l): raise ValueError("plan_limit")
+        if s.q.left(owner, t) < len(l) or site not in s.q.within(owner): raise ValueError("plan_limit")
+        s.q.room_for_report(owner, t); s.q._report(owner, t)
         s.db.execute("delete from qy_outline where owner=? and site=? and word=? and country=?", (owner, site, w, country))
         for i, a in enumerate(l):
             s.db.execute("insert into qy_outline values(?,?,?,?,?,?,'waiting',null,null,null,null,?)", (owner, site, w, i, a, t, country))
@@ -221,7 +222,10 @@ class QueryDesk:
     def shown(s, owner, site, rows):
         """How often each page was shown and opened in search, from the business's own connected account; a second reading of a day replaces the first."""
         if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
-        s.db.executemany("insert or replace into qy_shown values(?,?,?,?,?,?,?)", [(owner, site, p, norm(w), day, a, b) for p, w, day, a, b in rows if s.q.host_of(p) == site and _day(day) and _whole(a) and _whole(b)]); s.db.commit()
+        s._shown(owner, site, rows); s.db.commit()
+
+    def _shown(s, owner, site, rows):
+        s.db.executemany("insert or replace into qy_shown values(?,?,?,?,?,?,?)", [(owner, site, p, norm(w), day, a, b) for p, w, day, a, b in rows if s.q.host_of(p) == site and _day(day) and _whole(a) and _whole(b) and fault(w) is None])
 
     def old_pages(s, owner, site, now=None, most=None):
         """Every page that answers, in the shape of QyOldPage. Sales are not known here, and links only from the business's own list; what is not known is null.
@@ -242,7 +246,7 @@ class QueryDesk:
     def changed(s, owner, site, rows):
         s.db.executemany("insert or replace into qy_changed values(?,?,?,?)", [(owner, site, a, d[:10]) for a, d in rows if d and _day(d[:10])])
 
-    def end_google(s, owner, site): s.db.execute("delete from qy_shown where owner=? and site=?", (owner, site)); s.db.commit()
+    def end_google(s, owner, site): s.db.execute("delete from qy_shown where owner=? and site=?", (owner, site))
 
     def forget(s, owner):
         for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

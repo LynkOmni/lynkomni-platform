@@ -85,7 +85,7 @@ const FC_SAME: Record<string, string> = {
   fc_overlays: "cm_overlays",
   fc_refuse: "wh_n_refuse",
   fc_s_deal_4: "pl_hint_deal",
-  fc_s_pipeline: "of_fig_sales",
+  fc_s_pipeline: "cs_role_sales",
   fc_save_plan: "cm_save_plan",
   fc_save_rates: "acl_save_rates",
   fc_show: "sc_show",
@@ -287,7 +287,7 @@ export class FcView {
   /** What stands on the map: every placed customer with its territory's number. */
   private mapWhat(): PmShow {
     const m = this.openModel(), no = this.numbers((m?.territories ?? []).filter((t) => t.kind !== "overlay"));
-    const dots = this.tm.dots(m); return { offer: { near: true, heat: dots.map((d) => ({ at: d.at })) }, label: this.t("fcm_title"), act: "of:fc:cust", items: dots.map((d) => ({ id: d.account, at: d.at, text: d.territory ? String(no.get(d.territory) ?? "–") : "–", name: `${this.accName(d.account)}${d.territory ? ` · ${d.territory}` : ""}`, on: this.picked.includes(d.account) })) };
+    const dots = this.tm.dots(m); return { several: true, offer: { near: true, heat: dots.map((d) => ({ at: d.at })) }, label: this.t("fcm_title"), act: "of:fc:cust", items: dots.map((d) => ({ id: d.account, at: d.at, text: d.territory ? String(no.get(d.territory) ?? "–") : "–", name: `${this.accName(d.account)}${d.territory ? ` · ${d.territory}` : ""}`, on: this.picked.includes(d.account) })) };
   }
   /** The territories that can take chosen customers: those with countries or a list of their own (terrmap.ts give). */
   /** Where LynkCRM's own customer with this name is, for the other pages of the office. */

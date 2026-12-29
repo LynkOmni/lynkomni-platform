@@ -44,7 +44,7 @@ class See(unittest.TestCase):
         ins("2026-12-24", 30); ins("2026-11-27", 7); ins("2026-11-26", 9); ins("2026-12-25", 99)
         self.go("follow", words=["rye", "cake", "tea"]); self.q.db.execute("update qy_site set google_ref='secret://x' where site=?", (S,))
         self.q.keep.places("m", S, [("rye", "phone", "2026-11-20", 90, 10, 1), ("rye", "phone", "2026-12-20", 30, 10, 1), ("cake", "phone", "2026-11-20", 20, 10, 1), ("cake", "phone", "2026-12-20", 49, 10, 1), ("tea", "phone", "2026-12-20", 49, 10, 1)])
-        self.assertEqual(self.s.overview("m", T), [{"site": S, "health": None, "visits": 37, "before": 9, "up": 1, "down": 0}, {"site": "empty.example", "health": None, "visits": None, "before": None, "up": 0, "down": 0}], "today is not over, and 2.9 places are not three")
+        self.assertEqual(self.s.overview("m", T), [{"site": S, "health": None, "visits": 129, "before": 16, "up": 1, "down": 0}, {"site": "empty.example", "health": None, "visits": None, "before": None, "up": 0, "down": 0}], "28 days with today, as on every other card, and 2.9 places are not three")
 
     def test_tone_in_sentences_that_name_the_business(self):
         m, g, b = ["Ama's Bread"], ["friendly", "fresh"], ["slow"]

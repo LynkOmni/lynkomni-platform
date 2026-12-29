@@ -1,6 +1,7 @@
 /** One-tap tasks in LynkAssist's chat (owner, 25 December 2026; improvement 12): each card is worked out from the business's own records by
  *  ts/src/riantasks.ts, with no model and no wait. A card only shows and drafts: nothing is sent, ordered or changed. No DOM; the chat
  *  (ts/src/rianview.ts) passes on the taps (rn:tk:...) and the typing (rn:tk...). Words: web/rian (rn_tk_). */
+import { copyFieldHtml } from "./copyfield.js";
 import { rtChaseLate, rtPriceChange, rtRentDue, rtTomorrowBookings, rtTomorrowStock, rtWeekSummary } from "./riantasks.js";
 import type { RtAmount, RtBooking, RtInvoice, RtItem, RtPrice, RtRent } from "./riantasks.js";
 import { esc } from "./shell.js";
@@ -11,7 +12,7 @@ export interface RkRecords {
   invoices?: readonly RtInvoice[]; items?: readonly (RtItem & { name: string })[]; sold?: readonly { item: string; day: string; quantity: number }[];
   sales?: readonly RtAmount[]; costs?: readonly RtAmount[]; bookings?: readonly RtBooking[]; rents?: readonly RtRent[]; prices?: readonly { id: string; name: string; currency: string; price: number; cost: number | null }[];
 }
-export interface RkHost { t: T; icon: Icon; day: () => string; dayText: (day: string) => string; number: (plain: string) => string; copy: (text: string) => void; tasks: { records: () => RkRecords; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null } }
+export interface RkHost { t: T; icon: Icon; day: () => string; dayText: (day: string) => string; number: (plain: string) => string; tasks: { records: () => RkRecords; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null } }
 
 const RK_NEEDS: Readonly<Record<string, readonly (keyof RkRecords)[]>> = { chase_late: ["invoices"], tomorrow_stock: ["items", "sold"], week_summary: ["sales", "costs"], tomorrow_bookings: ["bookings"], rent_due: ["rents"], price_change: ["prices"] };
 /** True when the records a task needs are there. */
@@ -19,12 +20,11 @@ export const rkCan = (kind: string, h: Pick<RkHost, "tasks">): boolean => { cons
 const RK_SHOWN = 5;
 
 export class RkTask {
-  private remind: number | null = null; private find = ""; private item: string | null = null; private typed = ""; private done = false; private copied = false; private readonly r: RkRecords; private readonly today: string;
+  private remind: number | null = null; private find = ""; private item: string | null = null; private typed = ""; private done = false; private readonly r: RkRecords; private readonly today: string;
   constructor(private readonly h: RkHost, readonly kind: string) { this.r = h.tasks.records(); this.today = h.day(); }
   act(a: string): void {
-    const [, k, x = ""] = /^(\w+)(?::(.*))?$/s.exec(a) ?? []; this.copied = false;
+    const [, k, x = ""] = /^(\w+)(?::(.*))?$/s.exec(a) ?? [];
     if (k === "tellthem") this.remind = this.remind === Number(x) ? null : Number(x);
-    else if (k === "copy") { this.h.copy(this.reminder()); this.copied = true; }
     else if (k === "item") { this.item = x; this.typed = ""; this.done = false; }
     else if (k === "confirm") this.done = this.price()?.ok === true;
   }
@@ -50,7 +50,7 @@ export class RkTask {
     const t = this.h.t, n = (v: number): string => this.h.number(String(v)); let body = "";
     if (this.kind === "chase_late") {
       const r = this.drafts();
-      body = this.list(r.drafts.map((d, i) => this.row(d.customer, this.m(d.total, d.currency), `${t("rn_tk_late", { n: n(d.days) })} · ${d.invoices.map((x) => x.id).join(", ")}`, `${this.remind === i ? `<p class="rn-draft-text" dir="auto">${esc(this.reminder())}</p>` : ""}<div class="rn-row">${this.remind === i ? this.b("copy", "rn_copy", { icon: "ui-copy" }) : ""}${this.b(`tellthem:${i}`, this.remind === i ? "rn_back" : "rn_tk_remind", { cls: "rn-plain" })}</div>`))) + (this.copied ? this.say(t("rn_copied"), "good", "ui-check") : "") + this.left(Object.values(r.left_out).reduce((a, b) => a + b, 0));
+      body = this.list(r.drafts.map((d, i) => this.row(d.customer, this.m(d.total, d.currency), `${t("rn_tk_late", { n: n(d.days) })} · ${d.invoices.map((x) => x.id).join(", ")}`, `${this.remind === i ? copyFieldHtml(t, { name: t("rn_tk_remind"), value: this.reminder(), long: true, ltr: false, cls: "rn-draft-text" }) : ""}<div class="rn-row">${this.b(`tellthem:${i}`, this.remind === i ? "rn_back" : "rn_tk_remind", { cls: "rn-plain" })}</div>`))) + this.left(Object.values(r.left_out).reduce((a, b) => a + b, 0));
     } else if (this.kind === "tomorrow_stock") {
       const r = rtTomorrowStock(this.r.items!, this.r.sold!, this.today), name = (id: string): string => this.r.items!.find((i) => i.id === id)?.name ?? id;
       body = this.list(r.order.map((o) => this.row(name(o.item), t("rn_tk_order", { n: this.q(o.order) }), t("rn_tk_need", { need: this.q(o.need), there: this.q(o.there) })))) + (r.too_new.length ? this.say(t("rn_tk_new", { what: r.too_new.map(name).join(", ") })) : "");

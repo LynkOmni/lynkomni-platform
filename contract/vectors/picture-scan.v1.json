@@ -883,6 +883,40 @@
     "webp"
    ]
   },
+  "gate_photo": {
+   "any_shape_up_to": 3,
+   "best": [
+    1600,
+    1200
+   ],
+   "checks": [
+    "blank",
+    "too_dark",
+    "too_bright",
+    "blurry",
+    "text",
+    "watermark",
+    "code"
+   ],
+   "max": [
+    6000,
+    6000
+   ],
+   "max_bytes": 8388608,
+   "min": [
+    480,
+    480
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "types": [
+    "png",
+    "jpeg",
+    "webp"
+   ]
+  },
   "logo": {
    "any_shape_up_to": 4,
    "best": [

@@ -11,7 +11,7 @@ import type { AdBrand } from "./adworld.js";
 export interface AdcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; locale: string; btn: { primary: string; secondary: string }; money: (cents: number) => string; day: (day: number) => string }
 export interface AdcHost { me: string; now: () => number; campaign: (id: string) => string; goal: (id: string) => number; caps: (day: number | null, month: number | null) => void; resize: (id: string, total: number) => string; paused: (id: string) => boolean; pause: (id: string, on: boolean) => void; cents: (v: string) => number; least: number; log: (type: string, payload: Record<string, unknown>) => void }
 export interface AdcPerson { id: string; name: string; role: string; away?: boolean }
-interface AdcPast { n: number; who: string; at: number; what: "budget" | "pause" | "areas"; campaign: string; was: number; now: number; undone: boolean }
+interface AdcPast { n: number; who: string; at: number; what: "budget" | "pause" | "areas" | "bid" | "count"; campaign: string; was: number; now: number; undone: boolean }
 interface AdcAsk { n: number; who: string; what: "budget" | "start" | "line"; campaign: string; name: string; was: number; now: number; run?: () => void; /** who said yes already, step by step */ yes?: { who: string }[] }
 const ADC_ROLE: Readonly<Record<string, string>> = { owner: "adp_c_owner", manager: "adp_c_manager", maker: "adp_c_maker", reader: "adp_c_reader" };
 const ADC_IF: Readonly<Record<string, string>> = { cost: "adp_c_cost", day: "adp_c_day", none: "adp_c_none" };
@@ -55,7 +55,7 @@ export class AdControlPage {
   campaignHtml(L: AdcLook, id: string, open: boolean): string {
     const { t, esc } = L, rows = this.past.filter((h) => h.campaign === id);
     return `${open ? `<div class="ad-budget">${this.field(L, "adcBudget", "adp_all", "budget", this.budget, (this.h.goal(id) / 100).toFixed(2), true)}<p class="sv-btns">${this.btn(L, `o_c_set:${id}`, "adp_save")}</p></div>` : ""}
-      ${rows.length ? `<h3>${esc(t("adp_c_history"))}</h3><ul class="sv-rows">${rows.map((h) => `<li><span class="sv-main"><span class="sv-nm">${esc(h.what === "areas" ? t("adp_where") : h.what === "budget" ? `${t("adp_all")}: ${L.money(h.now)}` : t(h.now ? "adp_s_paused" : "adp_s_approved"))}</span><span class="sv-sub">${h.what === "budget" ? `${esc(t("adp_c_was", { n: L.money(h.was) }))} · ` : ""}<bdi data-names="off">${esc(this.who(h.who))}</bdi> · ${esc(L.day(Math.floor(h.at / 1440)))}</span></span>${open && !h.undone && h.what !== "areas" && (h.what === "budget" ? this.h.goal(id) : Number(this.h.paused(id))) === h.now ? this.btn(L, `o_c_undo:${h.n}`, "adp_c_undo") : ""}</li>`).join("")}</ul>` : ""}`;
+      ${rows.length ? `<h3>${esc(t("adp_c_history"))}</h3><ul class="sv-rows">${rows.map((h) => `<li><span class="sv-main"><span class="sv-nm">${esc(h.what === "areas" ? t("adp_where") : h.what === "bid" ? t("adp_bd_title") : h.what === "count" ? t("adp_dt_counts") : h.what === "budget" ? `${t("adp_all")}: ${L.money(h.now)}` : t(h.now ? "adp_s_paused" : "adp_s_approved"))}</span><span class="sv-sub">${h.what === "budget" ? `${esc(t("adp_c_was", { n: L.money(h.was) }))} · ` : ""}<bdi data-names="off">${esc(this.who(h.who))}</bdi> · ${esc(L.day(Math.floor(h.at / 1440)))}</span></span>${open && !h.undone && h.what !== "areas" && h.what !== "bid" && h.what !== "count" && (h.what === "budget" ? this.h.goal(id) : Number(this.h.paused(id))) === h.now ? this.btn(L, `o_c_undo:${h.n}`, "adp_c_undo") : ""}</li>`).join("")}</ul>` : ""}`;
   }
   html(L: AdcLook): string {
     const { t, esc } = L, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), pick = (id: string, k: string, words: Readonly<Record<string, string>>, v: string, name = ""): string => `<select id="${id}" data-in="adp:o_c_${k}"${name ? ` aria-label="${esc(name)}"` : ""}>${Object.entries(words).map(([x, w]) => `<option value="${x}"${x === v ? " selected" : ""}>${esc(t(w))}</option>`).join("")}</select>`;
@@ -76,7 +76,7 @@ export class AdControlPage {
   act(w: string, v: string, money: (n: number) => string): "" | string | [string, string, Record<string, string>] | null {
     const n = Number(v);
     if (w === "o_c_set") {
-      const total = this.h.cents(this.budget), was = this.h.goal(v); if (total < this.h.least) return ["adcBudget", "adp_e_least", { n: money(this.h.least) }]; if (total === was) return "";
+      const total = this.h.cents(this.budget), was = this.h.goal(v); if (total < this.h.least) return ["adcBudget", "adp_e_least", { n: money(this.h.least) }]; if (total === was) { this.h.resize(v, total); return ""; }
       if (adNeeds(this.role(this.h.me), total - was, this.line) && this.others()) { this.ask(this.h.me, "budget", v, this.h.campaign(v), was, total); this.budget = ""; return "adp_c_asked"; }
       if (this.h.resize(v, total)) return ["adcBudget", "adp_c_spent", {}]; this.keep(this.h.me, "budget", v, was, total); this.budget = ""; return "adp_ok_kept";
     }

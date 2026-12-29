@@ -24,7 +24,7 @@ class AdPlatform:
         raise NotImplementedError
 
     def put(self, account_ref, key, adverts, limit):
-        """Create the campaign with its adverts [{format, words, files, link}] and its limit for the whole time, in the account's own smallest
+        """Create the campaign with its adverts [{format, words, files, link, avoid: {subjects, sites} it never stands beside}] and its limit for the whole time, in the account's own smallest
         units. {"ref"} when taken; {"refused": code} when not."""
         raise NotImplementedError
 
@@ -42,7 +42,7 @@ class AdPlatform:
         raise NotImplementedError
 
     def price(self, account_ref, formats, countries, limit):
-        """What booked places (TV, radio, street screens, cinema) cost before anybody says yes: {"id", "cents": for 1,000 times shown, "least": the smallest order, "until": seconds}. None
+        """What booked places (TV, radio, street screens, cinema) cost before anybody says yes: {"id", "cents": for 1,000 times shown, "least": the smallest order, "until": seconds}, and for a place on fixed days {"first", "last", "book_by", "cancel_by"}: days, the last ones to book and to cancel. None
         where the platform sells by its own auction."""
         return None
 
@@ -59,9 +59,71 @@ class AdPlatform:
         """The platform's own estimate for this money: {"seen": [low, high], "clicks": [low, high]}, or None where its connection gives none."""
         return None
 
+    def has(self, account_ref, kind, subjects):
+        """Which of these subjects (LynkOmni's own names) the platform has a choice of its own for."""
+        raise NotImplementedError
+
+    def result_costs(self, account_ref, who, goal):
+        """What the platform itself says one result costs with this audience, [low, high] in cents, or None: never worked out here."""
+        return None
+
+    def size(self, account_ref, who, goal):
+        """How many people the platform itself says this audience holds, [low, high], or None where its connection gives none: never worked out here."""
+        return None
+
     def look(self, ref):
         """What the platform says now: {"limit", "spent", "results", "claimed", "seen" and "clicks" where the platform says them, "state": "checking"|"running"|"refused"|"stopped"|"blocked", "why", "adverts": {format: reason code}};
         "without", "limited" (true when it spends a little in left-out places) and "areas": {area: {"seen", "clicks", "results", "spent"}} where the platform says them."""
+        raise NotImplementedError
+
+    def detail(self, ref):
+        """What the platform says about this campaign beyond look(), each part only where it gives it: {"age"|"gender"|"device"|"hour": {key: [spent,
+        results or None]}, "video": [started, a quarter, half, three quarters, the end], "judged": {"fit"|"pull"|"page": 1, 2 or 3}}, or None."""
+        return None
+
+    def counts(self, ref, key, click, view):
+        """For how many days after a click or a view a sale still counts there, from now on. {"ok", "was": [results, claimed], "now": [results, claimed]}: the
+        same moment counted the old and the new way, so that older reports keep their figures; or {"refused": code}."""
+        raise NotImplementedError
+
+    def shop(self, ref):
+        """The platform's own shop for this campaign, in the account's smallest units: {"shop": all customers paid there, "ads": what the ad says it brought in,
+        "orders": [{"id", "paid", "tax", "help", "back", "coupon", "creator", "fees", "own"}]} (core/ad_shopsum.py), or None where it has no shop."""
+        return None
+
+    def crowd_like(self, account_ref, who):
+        """What the platform says about the people of an audience, each in per cent: {"age"|"gender"|"interests": {name: per cent}}, or None. Totals only."""
+        return None
+
+    def both(self, account_ref, a, b):
+        """How many of a hundred people in audience a are also in audience b, as the platform says, or None."""
+        return None
+
+    def advice(self, ref):
+        """What the platform itself suggests for this campaign: [{"id", "kind": "budget"|"bid"|"people"|"picture"|"words", "n": the new amount in the account's
+        smallest units where it has one}]. It is shown as the platform's word; nothing is done by it."""
+        return []
+
+    def printed(self, account_ref, key, link):
+        """The platform's own code to print for this link (a Snapcode): {"picture": the address of its picture}, or None where it makes none."""
+        return None
+
+    gives = ()                                                                        # kinds of ad its connection offers beyond what every business has (Grok's answers at X)
+
+    def events(self, account_ref, countries, first, last):
+        """The events the platform itself lists there between these days: [{"id", "name", "start", "end"}], days counted since 1970."""
+        return []
+
+    def offers_now(self):
+        """What the platform's connection lists today: {"choices": [LynkOmni's own names], "formats": [ids]}, each only where it lists them, or None. Asked once a week."""
+        return None
+
+    def unbook(self, ref, key):
+        """Cancel a booked place there: {"ok": True}, or {"refused": "late" or another code}."""
+        raise NotImplementedError
+
+    def permit(self, account_ref, key):
+        """Its own yes to ads about homes and loans, where it wants to give one: {"state": "yes"|"no"|"asked"}."""
         raise NotImplementedError
 
     # ---- what people write under the adverts; a platform without this simply has nothing to say
@@ -261,12 +323,61 @@ class SandboxAdPlatform(AdPlatform):
         if self.down: raise AdPlatformDown(self.name)
         return [{"ref": ref, "name": c.get("name", ref), "limit": c["limit"], "spent": c["spent"], "results": c["results"]} for ref, c in self.camps.items() if c["state"] == "running"]
 
+    lacks = ()                                                                        # a test may say which subjects it does not have
+    def has(self, account_ref, kind, subjects): return [s for s in subjects if s not in self.lacks]
+
+    says_so, prints = None, None
+    def advice(self, ref): return self.says_so(ref) if self.says_so else []
+    def printed(self, account_ref, key, link): return self._once(key, lambda: {"picture": f"https://{self.name}.example/{len(self.done)}.png"}) if self.prints else None
+
+    sums, alike, over = None, None, None                                                 # a test may give it a shop, what people are like and how two audiences overlap
+    def shop(self, ref):
+        if self.down: raise AdPlatformDown(self.name)
+        return self.sums(ref) if self.sums else None
+    def crowd_like(self, account_ref, who): return self.alike(who) if self.alike else None
+    def both(self, account_ref, a, b): return self.over(a, b) if self.over else None
+
+    lists_events, says_yes, lists_now, can_unbook = (), "asked", None, True
+    def offers_now(self):
+        if self.down: raise AdPlatformDown(self.name)
+        return self.lists_now
+    def unbook(self, ref, key): return self._once(key, lambda: {"ok": True} if self.can_unbook else {"refused": "late"})
+    def events(self, account_ref, countries, first, last): return [dict(e) for e in self.lists_events if e["end"] >= first and e["start"] <= last]
+    def permit(self, account_ref, key): self.permit_asked = key; return {"state": self.says_yes}
+
+    each = None
+    def result_costs(self, account_ref, who, goal): return self.each(who) if self.each else None
+
+    heads = None                                                                      # a test may say how many people an audience holds: a function of who sees it
+    def size(self, account_ref, who, goal): return self.heads(who) if self.heads else None
+
     says = None                                                                       # a test may give it an estimate: (low, high) seen and clicks for each dollar
     def guess(self, account_ref, adverts, limit): return {k: [n * limit // 100 for n in v] for k, v in self.says.items()} if self.says else None
 
     def look(self, ref):
         if self.down: raise AdPlatformDown(self.name)
         return {k: v for k, v in self.camps[ref].items() if k not in ("sent", "talk")}
+
+    more = None                                                                       # a test may give it the parts of its answer: a function of the campaign's own name there
+    def detail(self, ref):
+        if self.down: raise AdPlatformDown(self.name)
+        return self.more(ref) if self.more else None
+
+    def sells(self, ref, sales):
+        """People buy some days after they clicked or saw the ad; only those inside the days this campaign counts are in its figures."""
+        c = self.camps[ref]; c.setdefault("sales", []).extend(sales); c["results"] = c["claimed"] = self._inside(c, *c.get("counts", (7, 1)))
+
+    @staticmethod
+    def _inside(c, click, view): return sum((a is not None and a <= click) or (b is not None and view > 0 and b <= view) for a, b in c.get("sales", []))
+
+    def counts(self, ref, key, click, view):
+        def do():
+            c = self.camps[ref]; was = self._inside(c, *c.get("counts", (7, 1))); now = self._inside(c, click, view)
+            if c["state"] == "blocked": return {"refused": "blocked"}
+            c["counts"] = (click, view)
+            if "sales" in c: c["results"] = c["claimed"] = now
+            return {"ok": True, "was": [was, was], "now": [now, now]}
+        return self._once(key, do)
 
     def comments(self, ref):
         if self.down: raise AdPlatformDown(self.name)

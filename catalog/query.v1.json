@@ -36,29 +36,25 @@
    "keywords": 100,
    "reports": 10,
    "pages": 500,
-   "sites": 1,
-   "people": 1
+   "sites": 1
   },
   "plus": {
    "keywords": 1000,
    "reports": 500,
    "pages": 50000,
-   "sites": 3,
-   "people": null
+   "sites": 3
   },
   "pro": {
    "keywords": 10000,
    "reports": 2500,
    "pages": 250000,
-   "sites": 15,
-   "people": null
+   "sites": 15
   },
   "max": {
    "keywords": 50000,
    "reports": 10000,
    "pages": 1000000,
-   "sites": 40,
-   "people": null
+   "sites": 40
   }
  },
  "roles": {
@@ -214,7 +210,12 @@
  "grid": {
   "points": 49,
   "good": 3,
-  "weak": 10
+  "weak": 10,
+  "shown": 10,
+  "step_m": 500,
+  "words": 5,
+  "branches": 1000,
+  "rows": 50
  },
  "answers": {
   "repeat_min": 3,
@@ -2472,7 +2473,7 @@
    "build_section": "12",
    "family": "lynkquery",
    "min_tier": "free",
-   "trigger": "schedule:minute",
+   "trigger": "schedule:minutely",
    "action": "Look at each followed website's front page and tell the owner once when it is down or hidden from search",
    "level": "inform",
    "assist": null,
@@ -2489,7 +2490,7 @@
    "build_section": "12",
    "family": "lynkquery",
    "min_tier": "free",
-   "trigger": "schedule:minute",
+   "trigger": "schedule:minutely",
    "action": "Carry on the website checks that are waiting, one visit at a time and never faster than the website allows",
    "level": "auto",
    "assist": null,
@@ -2728,7 +2729,7 @@
    "build_section": "12",
    "family": "lynkquery",
    "min_tier": "pro",
-   "trigger": "schedule:minute",
+   "trigger": "schedule:minutely",
    "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number",
    "level": "auto",
    "assist": null,
@@ -2796,7 +2797,7 @@
    "build_section": "12",
    "family": "lynkquery",
    "min_tier": "free",
-   "trigger": "schedule:minute",
+   "trigger": "schedule:minutely",
    "action": "Read the newest free public copy of the web, file by file, for links to websites followed here",
    "level": "auto",
    "assist": null,
@@ -2926,6 +2927,57 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py draft_fixes"
+  },
+  {
+   "id": "query-branches",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Look again at how high each branch stands in LynkMap's own search, for the words a person chose",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py branches"
+  },
+  {
+   "id": "query-own-searches",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Take the words people searched for when they found the business's own shop in LynkMarket, as totals from five people up",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py own_searches"
+  },
+  {
+   "id": "query-google",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Read the days that became final in the business's own Google search figures, each once, newest first",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py google"
   }
  ],
  "connections": [
@@ -2994,10 +3046,20 @@
    "build_section": "12"
   },
   {
+   "id": "query-market",
+   "from": "lynkquery",
+   "to": "lynkmarket",
+   "what": "Words people searched for when they found the business's own shop, as totals of 5 or more, and the reviews everybody can read there",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
    "id": "query-stock",
    "from": "lynkquery",
    "to": "lynkstock",
-   "what": "Products out of stock are not pushed in page plans, and their pages keep the right availability",
+   "what": "Items out of stock in the business's own shop are named beside the page plan and the ad forecast, so nobody advertises them",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
@@ -3019,7 +3081,7 @@
    "id": "query-map",
    "from": "lynkquery",
    "to": "lynkmap",
-   "what": "Each branch's rankings drawn on LynkMap, 49 points around it, with the weak areas named",
+   "what": "How high each branch stands in LynkMap's own search, from 49 spots around it, with the weak sides named; only places their owners chose to show",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
@@ -3154,6 +3216,7 @@
   "a_minute": 3000,
   "keep_months": 25,
   "script_max_bytes": 14000,
+  "finds_a_day": 2000,
   "ways_a_day": 5000
  },
  "search_box": {
@@ -3299,6 +3362,9 @@
   "look_days": 7
  },
  "front_door": {
+  "a_minute": 10,
+  "month_pct": 20,
+  "letters": 300,
   "a_day": 200,
   "shown": 5,
   "ticket_s": 3600
@@ -3327,6 +3393,7 @@
   "words": 1000,
   "words_more": 500,
   "drafts": 5,
+  "cards": 20,
   "pages_shown": 2000,
   "findings": 1000,
   "old": 1000,
@@ -3335,5 +3402,37 @@
   "gone": 1000,
   "history_words": 500,
   "history_rows": 50000
+ },
+ "shop": {
+  "reviews": 500,
+  "review_letters": 1000,
+  "out": 100
+ },
+ "keeping": {
+  "gone_page_days": 180,
+  "changes_a_device": 10000,
+  "rule": "Figures, notes of who changed what, drafts already decided, texts, answers and finished checks are kept for counter.keep_months and then deleted, once a day for everybody. A page that is gone stays gone_page_days, so that its visitors can be sent on. What a person set up is never deleted by time."
+ },
+ "counting": {
+  "report": [
+   "page_plan",
+   "meaning_in_a_country",
+   "first_draft"
+  ],
+  "rule": "One research report is one word read for a page plan, one word read for what it means in a country, or one first draft. A page is one page of any website read for the business; proving a website, and the small files that say what may be read, cost none. When the month's pages are used a running check ends with what it has read. After a change to a smaller plan nothing is deleted: the websites and words added first stay in use as far as the plan reaches, and the others wait."
+ },
+ "google": {
+  "history_days": 480,
+  "days_a_run": 10,
+  "rows_a_day": 5000,
+  "page_rows": 25000,
+  "quiet_days": 10,
+  "rule": "A business's own figures from Google's search console come in only after the owner agreed on Google's own page, only for a proven website that this Google account may read, and serve that business alone: never pooled, not even as totals. Each day is read once, when Google says it is final, the newest first and then back to history_days; of each day the rows_a_day most shown rows. A search that could name a person is not kept. A fall is never worked out over days that were not read. When the key is refused the old figures stay with their days, and the owner is told once."
+ },
+ "guests": {
+  "days": 7,
+  "most": 20,
+  "address": "app.lynkomni.com/search-research/invited#",
+  "rule": "A client's own person comes in only with a code an owner or a manager makes: shown once, sent by that person, used once, ended after days. It is kept only as a digest and stands after the # of the address. The person signs in to LynkOmni, sees who invites and whose websites these are, and accepts. Nobody who has a role in the business comes in as a client's person. The business ends it at any time."
  }
 }

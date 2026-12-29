@@ -24,6 +24,7 @@ import type { CpData, CpLook } from "../../../ts/src/controlview.js";
 import { earnAct, earnHtml, newEvView } from "../../../ts/src/earnview.js";
 import type { EvData } from "../../../ts/src/earnview.js";
 import { lmDayOf, lmEarn, lmEntry, lmLeft, lmReceive, lmRefund, lmRows, lmShare } from "../../../ts/src/layoutmoney.js";
+import { LAYOUT_MONEY } from "../../../ts/src/layoutmoney.generated.js";
 import { cwTotals } from "../../../ts/src/controlwatch.js";
 import type { CwPart, CwRow } from "../../../ts/src/controlwatch.js";
 import { LiveQuality } from "../../../ts/src/assistquality.js";
@@ -54,8 +55,14 @@ import type { AsvData, AsvLook } from "../../../ts/src/adsalesview.js";
 import { tokens } from "../../../ts/src/tokens.js";
 import { SignInDesk, newSiView, signInDeskAct, signInDeskHtml, signInDeskInput, siSample } from "../../../ts/src/signindesk.js";
 
+import { LiveSwitches } from "../../../ts/src/switches.js";
+import { SWITCH_JOINED } from "../../../ts/src/switches.generated.js";
+import { SwitchView } from "../../../ts/src/switchview.js";
+import type { SxLook } from "../../../ts/src/switchview.js";
+import { STATUS_SERVICES } from "../../../ts/src/status.generated.js";
+
 declare const DATA: Build & { adPhoto: string };
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "layouts_earned", "layouts_differ", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "sender_held", "sender_again", "legal_new", "legal_second", "legal_answer", "legal_name", "advert_waiting", "advert_new_words", "advert_photo", "advert_video", "odd_clicks", "link_changed", "adverts_board"] as const;
+const STAGES = ["signed_in", "switches", "switch_asked", "switch_emergency", "switch_unconfirmed", "switch_opening", "switch_all_off", "switch_log", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "layouts_earned", "layouts_differ", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "sender_held", "sender_again", "legal_new", "legal_second", "legal_answer", "legal_name", "advert_waiting", "advert_new_words", "advert_photo", "advert_video", "odd_clicks", "link_changed", "adverts_board"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -80,6 +87,8 @@ const STAFF = new StaffLock([
   { person: "femi", name: "Femi", role: "fairness_reviewer", pin: "7206" },
   { person: "max", name: "Max", role: "signin_staff", pin: "3479" },
   { person: "ivy", name: "Ivy", role: "signin_lead", pin: "8150" },
+  { person: "rui", name: "Rui", role: "status_lead", pin: "2795" },
+  { person: "yan", name: "Yan", role: "engineer_on_call", pin: "6413" },
   { person: "tia", name: "Tia", role: "ads_reviewer", pin: "3816" },
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "control-center", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => { LGV.shown = ""; TRAIL?.clear("staff_lock"); } });
@@ -105,8 +114,8 @@ function totals(k: Stage): CpData {
 /** What layouts brought LynkOmni (samples; services/layout_money.py and services/layout_books.py in real use). */
 const TODAY = lmDayOf(Math.floor(NOW / 1000)); let EV = newEvView(TODAY);
 function earned(k: Stage): EvData {
-  const sorts = [["E2", 90_000, "online"], ["E1h", 52_000, "cash"], ["E1g", 14_000, "online"], ["E3s", 41_000, "online"], ["E3r", 8_500, "online"], ["E14", 7_000, "online"], ["E15", 24_000, "cash"]] as const, lands = [["RW", DATA.packs["RW"]!.currency, 14], ["KE", "USD", 1], ["GH", "USD", 1]] as const, l = [];
-  for (let i = 0; i < 260; i++) { const [e, base, how] = sorts[i % 7]!, [land, cur, big] = lands[i % 3]!, n = Math.round((base * big * (60 + ((i * 37) % 80))) / 100), at = Math.floor(NOW / 1000) - ((i * 53) % 300) * 86_400; let x = lmEntry(`s${i}`, e, how, cur, n, lmShare(e, n, { cur }), at, land); if (i % 11 === 5) x = lmRefund(x, n, at + 3 * 86_400); const day = at + (8 + (i % 20)) * 86_400; if (day * 1000 < NOW) { x = lmEarn(x, day); if (lmLeft(x) && (day + 5 * 86_400) * 1000 < NOW && i % 5) x = lmReceive(x, lmLeft(x), day + 5 * 86_400); } l.push(x); }
+  const sorts = [["E2", 90_000, "online"], ["E1h", 52_000, "cash"], ["E1g", 14_000, "online"], ["E3s", 41_000, "online"], ["E3r", 8_500, "online"], ["E14", 7_000, "online"], ["E15", 24_000, "cash"]] as const, home = DATA.packOrder.filter((c) => DATA.packs[c]).slice(0, 3), lands = home.map((c, i): [string, string, number] => [c, i ? LAYOUT_MONEY.rates.currency : DATA.packs[c]!.currency, i ? 1 : 14]), l = [];
+  for (let i = 0; i < 260; i++) { const [e, base, how] = sorts[i % 7]!, [land, cur, big] = lands[i % lands.length]!, n = Math.round((base * big * (60 + ((i * 37) % 80))) / 100), at = Math.floor(NOW / 1000) - ((i * 53) % 300) * 86_400; let x = lmEntry(`s${i}`, e, how, cur, n, lmShare(e, n, { cur }), at, land); if (i % 11 === 5) x = lmRefund(x, n, at + 3 * 86_400); const day = at + (8 + (i % 20)) * 86_400; if (day * 1000 < NOW) { x = lmEarn(x, day); if (lmLeft(x) && (day + 5 * 86_400) * 1000 < NOW && i % 5) x = lmReceive(x, lmLeft(x), day + 5 * 86_400); } l.push(x); }
   return { rows: lmRows(l), today: TODAY, wrong: k === "layouts_differ" ? [{ what: "payout", ref: "LOTRP-4820-5137-3967", by: 100, cur: "USD" }] : [] };
 }
 /** LynkAssist's quality desk (samples; services/assist_quality.py in real use). TOLD: the wrong answers handed on to the people who correct them. */
@@ -221,11 +230,26 @@ function adverts(k: Stage): AsvData {
   if (k === "link_changed") return { desk: d, odd: [], links: [{ campaign: "out1", advertiser: "ad-money", text: t("asv_x_beds"), was: "beds.example/offers", now: "prizes.example/win-now" }, { campaign: "out2", advertiser: "ad-bakery", text: t("asv_x_bread"), was: "bakery.example/bread", now: "bakery.example/fresh-bread" }] };
   return { desk: d, odd: k === "odd_clicks" ? [{ ad: "ad1", sign: "burst", shop: "s1", device: "d1", clicks: ["c1", "c2", "c3", "c4", "c5", "c6"] }, { ad: "ad1", sign: "rate", shop: "s2", device: "", clicks: Array.from({ length: 24 }, (_, n) => `e${n}`) }] : [] };
 }
+/** The service switches (samples; core/switches.py in real use). Nothing here reaches a real service. */
+const SWITCH_STAGE: Partial<Record<Stage, string>> = { switches: "rui", switch_asked: "yan", switch_emergency: "rui", switch_unconfirmed: "yan", switch_opening: "rui", switch_all_off: "rui", switch_log: "rui" };
+const SW_LANDS = (): [string, string][] => DATA.packOrder.filter((c) => !DATA.packs[c]?.sample).map((c): [string, string] => [c, look().country(c)]).sort((a, b) => a[1].localeCompare(b[1], S.lang === "xx-rtl" ? "ar" : S.lang === "xx" ? "en" : S.lang));
+const swLook = (): SxLook => ({ t, esc, icon: (id) => icon(id), lang: C.locale(), now: () => AT, me: () => GATE.me()?.person ?? "", who: qlook().person, time: (m) => clook().when(m), minutes: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: n % 60 ? "minute" : "hour", unitDisplay: "long" }).format(n % 60 ? n : n / 60),
+  countries: SW_LANDS(), joined: (id) => SWITCH_JOINED[id] ?? [], mark: (id) => icon(`product-${id}` in DATA.icons ? `product-${id}` : "ui-grid") });
+const swMade = (): SwitchView => new SwitchView(new LiveSwitches({ rui: "status_lead", yan: "engineer_on_call", ola: "owner" }, STATUS_SERVICES.map((x) => x.id)), swLook);
+let SWV = swMade();
+function switches(k: Stage): SwitchView {
+  const x = swMade(), X = x.X, why = t("sw_why_hint"), off = (what: string, at: number, to = "off"): void => { X.switch({ by: "rui", what, to, why, minutes: 60 }, at); X.answer(what, "yan", true, at + 2); };
+  if (k === "switch_asked") { X.switch({ by: "rui", what: "chat", to: "look", why, minutes: 60 }, AT - 4); x.open = "chat"; }
+  if (k === "switch_emergency" || k === "switch_unconfirmed") { X.switch({ by: "rui", what: "files", to: "off", why, minutes: 30, emergency: true }, AT - (k === "switch_emergency" ? 5 : 20)); x.open = "files"; }
+  if (k === "switch_opening" || k === "switch_log") { off("booking", AT - 40, "look"); X.open("booking", "rui", "staff", AT - 6, true); if (k === "switch_log") x.tab = "log"; else x.open = "booking"; }
+  if (k === "switch_all_off") { off("everything", AT - 12); x.open = "everything"; }
+  return x;
+}
 const ASSIST_STAGE: Partial<Record<Stage, true>> = { answers_to_read: true, answer_could_harm: true, scores_got_worse: true, switched_off: true };
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
-  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); SI = new SignInDesk(siSample(t("si_x_why"), t("si_x_stop"))); SIV = newSiView(); SIV.open = k === "app_open" ? "wait/night-bus" : k === "app_reported" ? "rep/prize-club" : k === "app_stopped" ? "off/fast-gifts" : "";
-  PART = k === "layouts_earned" || k === "layouts_differ" ? "layouts" : k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in AD_STAGE ? "adverts" : k in LOOK_STAGE ? "looks" : k in SENDER_STAGE ? "senders" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); ADV = adverts(k); ADVV = newAsvView(); LK = looks(k); LKV = newLrvView(); SD = senders(k); SDV = newSdeView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
+  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); SWV = switches(k); SI = new SignInDesk(siSample(t("si_x_why"), t("si_x_stop"))); SIV = newSiView(); SIV.open = k === "app_open" ? "wait/night-bus" : k === "app_reported" ? "rep/prize-club" : k === "app_stopped" ? "off/fast-gifts" : "";
+  PART = k in SWITCH_STAGE ? "switches" : k === "layouts_earned" || k === "layouts_differ" ? "layouts" : k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in AD_STAGE ? "adverts" : k in LOOK_STAGE ? "looks" : k in SENDER_STAGE ? "senders" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); ADV = adverts(k); ADVV = newAsvView(); LK = looks(k); LKV = newLrvView(); SD = senders(k); SDV = newSdeView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
   CASES = { n: 38, average100: 442 };
   const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
     const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
@@ -249,6 +273,7 @@ function stage(k: Stage): void {
 }
 function signedIn(): void { const p = GATE.me()?.person ?? "noor"; if (p !== V.me) { V.me = p; stage(S.stage); } }
 
+let SW_SEEN = 0;
 function act(a: string): void {
   if (GATE.act(a)) return;
   const p = cpAct(role(), a); if (p) { PART = p; V.msg = null; draw(); return; }
@@ -260,6 +285,7 @@ function act(a: string): void {
   if (PART === "senders" && !GATE.limited && senderDeskAct(SD, SDV, t, GATE.me()?.person ?? "", S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   if (PART === "trust" && !GATE.limited && checkTrustAct(TR, TRV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   if (PART === "apps" && !GATE.limited && signInDeskAct(SI, SIV, t, GATE.me()?.person ?? "", S.online, a, (type, app) => LOG.emit(type, { app_id: app }, "server"))) { draw(); return; }
+  if (PART === "switches" && !GATE.limited && SWV.act(a)) { const l = SWV.X.log.at(-1); if (l && SWV.X.log.length !== SW_SEEN) LOG.emit(`switch.${l.act}`, { what: l.what, to: l.to, countries: l.countries }, "server"); SW_SEEN = SWV.X.log.length; draw(); if (/^sx:(open|tab|shut)/.test(a)) document.querySelector("#screen .hub-main")?.scrollTo(0, 0); return; }
   if (PART === "layouts" && !GATE.limited && earnAct(EV, TODAY, a)) { draw(); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
@@ -272,7 +298,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "layouts" ? earnHtml({ t, esc, lang: C.locale(), country: look().country }, earned(S.stage), EV) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "senders" ? senderDeskHtml(SD, { t, esc, lang: C.locale() }, SDV, GATE.me()?.person ?? "", AT) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "adverts" ? adSalesHtml(ADV, advlook(), ADVV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role(), RIAN) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "switches" ? SWV.html() : PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "layouts" ? earnHtml({ t, esc, lang: C.locale(), country: look().country }, earned(S.stage), EV) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "senders" ? senderDeskHtml(SD, { t, esc, lang: C.locale() }, SDV, GATE.me()?.person ?? "", AT) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "adverts" ? adSalesHtml(ADV, advlook(), ADVV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role(), RIAN) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -289,7 +315,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // a part that belongs to one role asks for that person's PIN; any other page asks for Noor's again
-    const whose = (x: string): string => (x === "all_is_fine" || x.startsWith("layouts_") || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? SENDER_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? AD_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
+    const whose = (x: string): string => (x === "all_is_fine" || x.startsWith("layouts_") || x === "something_fell" ? "ola" : x in SWITCH_STAGE ? SWITCH_STAGE[x as Stage]! : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? SENDER_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? AD_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = whose(k); }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
@@ -315,7 +341,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k?.startsWith("sx:")) { SWV.input(k, i.value, i.checked); return; } if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
   document.addEventListener("keydown", (e) => { GATE.key(e); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && !legalDeskInput(LGV, k, i.value) && (adSalesInput(ADVV, k, i.value) || lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });

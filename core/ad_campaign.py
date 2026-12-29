@@ -1,7 +1,8 @@
 """Campaign, group, advert (LynkAds; build section 12), on the campaign block of catalog/ad-formats.v1.json: one goal and one budget at the
 top, groups of places with their own hours and their own idea of who sees it, and LynkAds Spot, the whole thing from one screen. Who sees it
-is never about a person: only countries, a distance around a place the business names, languages and adults only. Python reference;
+is about places everywhere; a choice about people goes only to an outside platform that takes it (core/ad_choices.py), never to LynkOmni's own places. Python reference;
 ts/src/adcampaign.ts must agree on contract/vectors/ad-campaign.v1.json. Money is whole US cents."""
+from core.ad_choices import money_wrong, people_wrong
 from core.ad_formats import FORMAT, R, find
 from core.ad_reach import split
 
@@ -30,10 +31,11 @@ def who_wrong(who):
     """What is wrong with who sees it; a part LynkAds does not know (an age group, an interest, a list of people) is refused, never ignored."""
     out = [["who", "personal"]] if set(who) - set(C["who"]) else []
     if not who.get("countries"): out.append(["who", "countries"])
-    n = who.get("near")
-    if n and (not n.get("place", "").strip() or not C["km"][0] <= n.get("km", 0) <= C["km"][1]): out.append(["who", "near"])
-    if n and len(who.get("countries", [])) != 1: out.append(["who", "near_one"])
-    return out
+    n = who.get("near"); lands = who.get("countries", []); some = n if isinstance(n, list) else [n] if n else []; out_ = who.get("places_out") or []
+    if any(not x.get("place", "").strip() or not C["km"][0] <= (x.get("km") or 0) <= C["km"][1] for x in some + [x for x in out_ if x.get("kind") == "pin"]): out.append(["who", "near"])
+    if any(not x.get("cc") and len(lands) != 1 for x in some): out.append(["who", "near_one"])
+    if any(x.get("cc") and x["cc"] not in lands for f in ("regions", "cities", "postcodes") for x in who.get(f) or []) or any(x.get("cc") not in lands for x in out_) or any(x.get("cc") and x["cc"] not in lands for x in some): out.append(["who", "elsewhere"])
+    return out + [["who", c] for c in people_wrong(who)]
 
 
 def shares(total, groups):
@@ -55,6 +57,7 @@ def problems(c, today):
     if not c["name"].strip(): out.append([-1, "name", "name"])
     if c["goal"] not in R["goals"]: out.append([-1, "goal", "goal"])
     if c["total"] < C["least"]: out.append([-1, "total", "least"])
+    out += [[-1, x, x] for x in money_wrong(c, c["total"])]
     if c["start"] < today: out.append([-1, "start", "past"])
     if c["end"] < c["start"]: out.append([-1, "end", "order"])
     elif c["end"] - c["start"] >= C["longest"]: out.append([-1, "end", "longest"])

@@ -27,7 +27,9 @@ def _side(shows, clicks, counted): return {"shows": shows, "clicks": clicks, "po
 
 def drops(c, owner, site, t, most):
     """Own pages in the last 28 days beside the 28 before, those that lost most first, and how many lost anything."""
-    db = c.db; d = dt.date.fromisoformat(_today(t)); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
+    db = c.db; until = c.google.until(owner, site, _today(t))
+    if until is None: return [], 0
+    d = dt.date.fromisoformat(until); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
     seen = lambda a, b: {p: (x, y) for p, x, y in db.execute("select page, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (owner, site, a, b))}
     counted = lambda a, b: dict(db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and source='search' group by page", (owner, site, a, b)))
     was, new, cold, cnew = seen(day(56), day(29)), seen(day(28), day(1)), counted(day(56), day(29)), counted(day(28), day(1)); drop = []
@@ -58,16 +60,16 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     if role not in Q.REG["roles"]["read"]: raise PermissionError("not_a_member")
     t, db, me = Q._now(now), c.db, role == "client"; today = _today(t); d = dt.date.fromisoformat(today)
     day = lambda n: (d - dt.timedelta(days=n)).isoformat()
-    sites = [{"id": a, "address": f, "proven": bool(p), "client": k, "google": bool(g)} for a, f, k, p, g in db.execute("select site, front, client, proven, google_ref from qy_site where owner=? order by site", (owner,)) if not me or (client is not None and k == client)]
+    sites = [{"id": a, "address": f, "proven": bool(p), "client": k, "google": bool(g), "ill": {"query_site_down": "down", "query_site_hidden": "hidden"}.get(i)} for a, f, k, p, g, i in db.execute("select site, front, client, proven, google_ref, ill from qy_site where owner=? order by site", (owner,)) if not me or (client is not None and k == client)]
     if site not in {x["id"] for x in sites}: raise PermissionError("not_shared")
     names = {x["id"] for x in sites}
-    going = {} if me else c.leave.waits(owner)
+    reach = set(c.within(owner)); going = {} if me else c.leave.waits(owner)
     for x in sites:
         key = db.execute("select site_key from qy_key where owner=? and site=?", (owner, x["id"])).fetchone()
-        x.update(goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
-    month = today[:7]; used = db.execute("select pages from qy_used where owner=? and month=?", (owner, month)).fetchone(); drafted = sum(_today(a)[:7] == month for a, in db.execute("select at from qy_text where owner=? and at>=?", (owner, t - 32 * Q.DAY)))
+        x.update(over=not me and x["id"] not in reach, gstate=c.google.state(owner, x["id"]) if not me else "soon", goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, logs=not me and db.execute("select 1 from qy_log_key where owner=? and site=?", (owner, x["id"])).fetchone() is not None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
+    month = today[:7]; used = db.execute("select pages from qy_used where owner=? and month=?", (owner, month)).fetchone()
     words = {}
-    for w, x in db.execute("select site, word from qy_word where owner=? order by site, at, rowid", (owner,)):
+    for w, x in c.keep.followed(owner):
         if w == site: words.setdefault(w, []).append(x)
     elsewhere = db.execute("select count(*) from qy_word where owner=? and site<>?", (owner, site)).fetchone()[0]
     rv, desk, see, st = c.rivals.report(owner, site, t), c.desk, c.see, c.site
@@ -76,9 +78,9 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     top = [p for p, in db.execute("select page from qy_visit where owner=? and site=? and day>=? group by page order by sum(visits) desc, page limit ?", (owner, site, since, S["pages"]))]
     many = "page" if len(top) < S["pages"] else "case when page in (%s) then page else '/*' end" % ",".join("?" * len(top))
     kept = {
-        "who": who, "role": role, "plan": c.tier(owner), "used": {"pages": used[0] if used else 0, "reports": drafted},
+        "who": who, "role": role, "plan": c.tier(owner), "used": {"pages": used[0] if used else 0, "reports": c.reported(owner, t)},
         "team": [] if me else [{"who": a, "role": b} for a, b in team],
-        "clients": [{"id": x["id"], "name": x["name"], "send": x["send"]} for x in c.keep.clients(owner) if not me or x["id"] == client],
+        "clients": [{"id": x["id"], "name": x["name"], "send": x["send"], **({} if me else {"people": c.guests.people(owner, x["id"])})} for x in c.keep.clients(owner) if not me or x["id"] == client],
         "sites": sites, "words": words, "elsewhere": 0 if me else elsewhere,
         "goals": [{"site": g["website"], "kind": g["kind"], "word": g["word"], "target": g["target"], "by_day": g["by_day"]} for g in c.keep.goals(owner, t) if g["website"] in names],
         "facts": desk.facts(owner, site), "meanings": desk.meanings(owner, site), "noted": desk.noted(owner, site), "law": [p for p, in db.execute("select page from qy_law where owner=? and site=? order by page", (owner, site))], "links": lists,
@@ -88,7 +90,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "announcing": bool((db.execute("select on_now from qy_tell where owner=? and site=?", (owner, site)).fetchone() or [0])[0]), "history": [], "tags": c.keep.tags(owner, site),
         "listings": [x["address"] for x in st.listings(owner, site)], "fixes": [{"site": site, **f} for f in st.fixes(owner, site)], "log": [x for x in reversed(c.keep.history(owner, S["log"]))],
         "visits": [list(r) for r in db.execute(f"select day, {many} p, source, device, sum(visits) from qy_visit where owner=? and site=? and day>=? group by day, p, source, device having sum(visits)>0 order by day, p, source, device", (*([] if many == "page" else top), owner, site, since))],
-        "finds": [[w, bool(f), n] for f in (1, 0) for w, n in c.searches(owner, site, day(28), today, f)], "ways": see.ways(owner, site, day(28), today)}
+        "finds": [[w, bool(f), n] for f in (1, 0) for w, n in c.searches(owner, site, day(27), today, f)], "ways": see.ways(owner, site, day(27), today)}
     found = c.check.report(owner, site, S["findings"]); shut = {p for p, in db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state='open'", (owner, site))}
     findings = found["findings"]; whole = lambda sql, *a: db.execute(f"select count(*) from qy_page where owner=? and site=? and {sql}", (owner, site, *a)).fetchone()[0]
     many = {"pages": whole(PAGE), "findings": found["all"], "words": len(words.get(site, [])), "list": 0, "parts": None}
@@ -103,14 +105,14 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         r = db.execute("select title, descr, h1, lang from qy_face where owner=? and site=? and page=?", (owner, site, p["address"])).fetchone()
         if r: p["title"], p["desc"], p["h1"], p["lang"] = r
     many["list"] = max(0, min(whole(OPEN), Q.REG["see"]["list_most"] + len(shut)) - len(shut))
-    if many["pages"] > len(pages) or many["findings"] > len(findings): many["parts"] = _parts(db, owner, site, since)
+    if many["pages"] > len(pages) or many["findings"] > len(findings): many["parts"] = _parts(db, owner, site, day(27))
     gone = [a for a, in db.execute("select address from qy_page where owner=? and site=? and (coalesce(json_extract(answer,'$.status'),0)=0 or json_extract(answer,'$.status')>=400) and " + PAGE + " order by address limit ?", (owner, site, S["gone"]))]
     old = desk.old_pages(owner, site, t, S["old"]); many["old"] = whole(OPEN)
     outlines = desk.outlines(owner, site)
     mine = words.get(site, []); had = {w: (a or 0, b or 0) for w, a, b in c.keep.known(owner, site, "month", today, lambda: db.execute("select word, sum(shows), sum(clicks) from qy_place where owner=? and site=? and day>? group by word", (owner, site, day(28))).fetchall())}
     most = dict(db.execute("select word, max(value) from (select word, value, max(day) from qy_fig where owner=? group by word, source, country) group by word", (owner,)))
     use = lambda w: (-had.get(w, (0, 0))[0], -most.get(w, 0)); ranked = sorted(mine, key=use); top_words = set(ranked[:S["words"]]); own = set(mine)
-    more = [] if me else sorted((w for w in most if w not in own), key=lambda w: (-most[w], w))[:S["words_more"]]          # brought in from a file, not followed yet
+    more = [] if me else sorted((w for w in {*most, *had} if w not in own), key=lambda w: (*use(w), w))[:S["words_more"]]          # people already find the website for them, or they came from a file; not followed yet
     asked, rows = {o["word"]: [x["address"] for x in o["results"]] for o in outlines}, []
     for w in [w for w in mine if w in top_words] + more:
         a, b = had.get(w, (0, 0)); rows.append({"word": w, "figs": c.keep.figures(owner, w), "click_bp": (2 * b * 10_000 + a) // (2 * a) if a else 0, "price": 0, "now": c.keep._place(owner, site, w) or 0, "before": c.keep._place(owner, site, w, day(28)) or 0, "results": asked.get(w, [])})
@@ -133,7 +135,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "ai": {"assistants": [] if me or not c.asks.source else c.asks.source.assistants(), "accounts": [] if me else c.asks.accounts(owner, t), "result": c.asks.result(owner, site, t)},
         "all": [r for r in see.overview(owner, t) if r["site"] in names], "robots": see.robots(t), "tell": {k: v for k, v in see.tell_state(owner, site).items() if k in ("key", "state")} if not me else {"key": "", "state": ""},
         "server_log": c.logs.result(owner, site, t), "drafted": [{"word": w, "text": x, "out": json.loads(o)} for w, x, o in db.execute("select word, text, out from qy_text where owner=? and site=? order by id desc limit ?", (owner, site, S["drafts"]))],
-        "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "lands": desk.lands(owner, site), "proofs": [] if me else c.proofs(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
+        "drafts": [] if me else c.draft_cards(owner, S["cards"]), "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "lands": desk.lands(owner, site), "proofs": [] if me else c.proofs(owner, site), "shop": None if me else c.shop.report(owner, site, t), "near": None if me else c.near.report(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
     if me:
         for k in STAFF_ONLY:
             if k in kept: kept[k] = []

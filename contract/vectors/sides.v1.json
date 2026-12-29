@@ -1559,6 +1559,10 @@
    "side": "internal"
   },
   {
+   "address": "/health/for-you",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -3194,6 +3198,10 @@
   },
   {
    "path": "/cards/office",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/for-you",
    "kind": "workspace_only"
   }
  ],

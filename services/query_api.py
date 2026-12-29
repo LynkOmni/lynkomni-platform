@@ -9,6 +9,7 @@ import time
 from core import developers as D
 from services.api_routes import PAGE, _ask, _fit, _show
 from services.query_keep import norm
+from services.query_near import good
 
 MINE = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "query-api.v1.json"), encoding="utf-8"))
 MOST = MINE["limits"]
@@ -127,8 +128,9 @@ def register(p, now=time.time):
     moves = each(lambda m, w: [(r["old"], {"old": r["old"], "new": r["new"], "state": r["state"], "looked_on": r["day"], "until": r["until"]}) for r in c.site.moves(m, w)])
     listings = each(lambda m, w: [(r["address"], {"address": r["address"], "state": r["state"], "missing": r["missing"], "looked_on": r["day"]}) for r in c.site.listings(m, w)])
     rivals = each(lambda m, w: [(r["rival"], {"rival": r["rival"], "among_most_visited": r["band"] and r["band"]["band"], "visits_low": r["visits"] and r["visits"]["low"], "visits_high": r["visits"] and r["visits"]["high"]}) for r in c.rivals.report(m, w, now())["rivals"]])
+    branches = each(lambda m, w: [(f"{x['word']} {b['id']}", {"branch": b["name"], "word": x["word"], "first_three": good(b["spots"]), "spots": b["spots"], "looked_on": x["day"]}) for x in (c.near.report(m, w, None) or {"words": []})["words"] for b in x["branches"]])
     reports = each(lambda m, w: [(r["name"], {k: r[k] for k in ("name", "note", "parts", "monthly")}) for r in c.write.sheets(m, w)])
-    ways = {"speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "reports.read": reports, "findings.read": walk(c.check.rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
+    ways = {"speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "branches.read": branches, "reports.read": reports, "findings.read": walk(c.check.rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
     for scope, fn in ways.items():
         d.route(f"query:{scope}", fn)

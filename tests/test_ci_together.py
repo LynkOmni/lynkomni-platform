@@ -48,13 +48,19 @@ class Libraries(unittest.TestCase):
     """v0.433.0: two tests needed a library the reference job never installs, so they only ran on machines that happened to have it."""
     NAMES = {"pillow": "PIL", "argon2-cffi": "argon2", "fonttools": "fontTools"}
 
+    def test_the_four_python_parts_run_every_test_file_once(self):
+        sys.path.insert(0, str(TOOL.parent)); import reference
+        parts = [reference.part(k, 4) for k in range(1, 5)]; every = sorted(f"tests.{p.stem}" for p in (TOOL.parents[2] / "tests").glob("test_*.py"))
+        self.assertEqual(sorted(sum(parts, [])), every)
+        self.assertIn("matrix: {part: [1, 2, 3, 4]}", (TOOL.parents[2] / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+
     def test_the_reference_job_installs_what_the_tests_import(self):
         root = TOOL.parents[2]
         jobs = (root / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-        line = next(x for x in jobs.splitlines() if "unittest discover -s tests" in x)
+        line = next(x for x in jobs.splitlines() if "tools/ci/reference.py" in x)
         have = {self.NAMES.get(p.split("==")[0], p.split("==")[0]) for p in re.search(r"pip install ([^}]+)}", line).group(1).split()}
         ours = {p.stem if p.is_file() else p.name for p in root.iterdir()} | {p.stem for p in (root / "tests").glob("*.py")}
-        ours |= {p.stem for d in ("web/emulators", "tools", "contract/tools", "visuals", "design/fonts", "brand", "providers", "tools/translation", "tools/assist", "tools/security") for p in (root / d).glob("*.py")}
+        ours |= {p.stem for d in ("web/emulators", "tools", "contract/tools", "visuals", "design/fonts", "brand", "providers", "tools/translation", "tools/assist", "tools/security", "tools/ci") for p in (root / d).glob("*.py")}
         missing = {}
         for f in sorted((root / "tests").glob("test_*.py")):
             tree = ast.parse(f.read_text(encoding="utf-8"))

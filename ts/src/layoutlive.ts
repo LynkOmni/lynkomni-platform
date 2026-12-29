@@ -26,15 +26,17 @@ export class LiveLayouts {
   private key(service: string, ref: string): string { return `${service}:${ref}`; }
   private may(by: string): boolean { return (LAYOUTS.in_use.may_change as readonly string[]).includes(this.people.find((p) => p.id === by)?.role ?? ""); }
   of(service: string, ref: string): LlUse | null { return this.uses.get(this.key(service, ref)) ?? null; }
+  /** The version that comes after the one in use, with the names of its places kept. */
+  next(service: string, ref: string, sent: PlacePlan): PlacePlan { const P = sent.again(); P.keep_names(this.of(service, ref)?.plan ?? null); return P; }
   private put(service: string, ref: string, name: string, P: PlacePlan, set_by: LlUse["set_by"], by: string, why: string): LlUse {
     const was = this.of(service, ref), plan = P.again(), u: LlUse = { service, ref, name, plan, set_by, may: was?.may ?? new Set(), hours: was?.hours ?? [], log: was?.log ?? [] }; plan.b.ok = true; if (set_by) plan.fixed = { by: set_by.by, who: set_by.who }; u.log.push({ t: this.now(), by, why, book: plan.book }); this.uses.set(this.key(service, ref), u); return u;
   }
   /** Used from now on. Only a confirmed layout is used; what is built with its seats is locked at once. */
-  use(service: string, ref: string, name: string, P: PlacePlan, by: string): LlRes {
-    const was = this.of(service, ref); if (!P.ok) return llNo("not_confirmed"); if (was?.set_by?.by === "provider") return llNo("fixed"); if (was?.set_by) return llNo("locked"); return { ok: true, plan: this.put(service, ref, name, P, llBuilt(P) ? { by: "user", who: by } : null, by, "").plan };
+  use(service: string, ref: string, name: string, sent: PlacePlan, by: string): LlRes {
+    const was = this.of(service, ref), P = this.next(service, ref, sent); if (!P.ok) return llNo("not_confirmed"); if (was?.set_by?.by === "provider") return llNo("fixed"); if (was?.set_by) return llNo("locked"); return { ok: true, plan: this.put(service, ref, name, P, llBuilt(P) ? { by: "user", who: by } : null, by, "").plan };
   }
   /** The provider sent its layout: shown as it arrives and never changed here. Back come the sold places that are gone, so that their people are told. */
-  arrive(service: string, ref: string, name: string, who: string, P: PlacePlan, sold: Iterable<string> = []): string[] { const gone = llGone(P, sold); this.put(service, ref, name, P, { by: "provider", who }, who, ""); return gone; }
+  arrive(service: string, ref: string, name: string, who: string, sent: PlacePlan, sold: Iterable<string> = []): string[] { const P = this.next(service, ref, sent), gone = llGone(P, sold); this.put(service, ref, name, P, { by: "provider", who }, who, ""); return gone; }
   /** The provider sends none any more: then there is none, and none is made up. */
   withdraw(service: string, ref: string): boolean { const u = this.of(service, ref); return u?.set_by?.by === "provider" && this.uses.delete(this.key(service, ref)); }
   /** It stays as it is. */
@@ -42,8 +44,8 @@ export class LiveLayouts {
   /** Somebody else may change it too, as the one who fixed it says. */
   allow(service: string, ref: string, who: string, by: string): LlRes { const u = this.of(service, ref); if (!u) return llNo("none"); if (u.set_by?.by === "provider") return llNo("fixed"); if (u.set_by ? u.set_by.who !== by : !this.may(by)) return llNo("not_allowed"); u.may.add(who); u.plan.may.add(who); return { ok: true }; }
   /** The thing itself was changed (other seats in a bus, a wall gone from a hall). It needs a reason, and nobody loses a place unnoticed. */
-  change(service: string, ref: string, P: PlacePlan, why: string, by: string, sold: Iterable<string> = []): LlRes {
-    const u = this.of(service, ref); if (!u) return llNo("none"); if (u.set_by?.by === "provider") return llNo("fixed"); if (!this.may(by) && !u.may.has(by)) return llNo("not_allowed"); if (!P.ok) return llNo("not_confirmed"); if (u.set_by && !why.trim()) return llNo("reason"); const gone = llGone(P, sold); if (gone.length) return llNo("sold", gone); return { ok: true, plan: this.put(service, ref, u.name, P, u.set_by, by, why.trim()).plan };
+  change(service: string, ref: string, sent: PlacePlan, why: string, by: string, sold: Iterable<string> = []): LlRes {
+    const u = this.of(service, ref), P = this.next(service, ref, sent); if (!u) return llNo("none"); if (u.set_by?.by === "provider") return llNo("fixed"); if (!this.may(by) && !u.may.has(by)) return llNo("not_allowed"); if (!P.ok) return llNo("not_confirmed"); if (u.set_by && !why.trim()) return llNo("reason"); const gone = llGone(P, sold); if (gone.length) return llNo("sold", gone); return { ok: true, plan: this.put(service, ref, u.name, P, u.set_by, by, why.trim()).plan };
   }
 
   // ---- one hall, many layouts

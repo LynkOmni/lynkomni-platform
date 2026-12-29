@@ -1,0 +1,26 @@
+/** A domain before its mail works: what has to stand in its records, what stands there now, and what is still wrong, piece by piece.
+ * Nobody can use a domain until its owner has put our word into it, so no company can write as another. This only looks; the owner changes the records. */
+import { NotNow, type Dns } from "./dns.js";
+
+/** Where a domain's mail arrives and how it is sealed. Given by the server that runs; an empty part is not asked for. */
+export interface Home { mx: { host: string; order: number }[]; spf: string; keys: { selector: string; record: string }[]; reports: string }
+export type What = "own" | "mx" | "spf" | "dkim" | "dmarc";
+/** `right`: nothing to do. `missing`: put it in. `other`: something else stands there, `value` says what it should be. `several`: there may be only one. `unknown`: no answer just now. */
+export interface Line { what: What; type: "TXT" | "MX"; name: string; value: string; order?: number; state: "right" | "missing" | "other" | "several" | "unknown"; seen: string[] }
+export const NO_HOME: Home = { mx: [], spf: "", keys: [], reports: "" };
+const low = (s: string): string => s.trim().toLowerCase().replace(/\.$/, ""), tight = (s: string): string => s.replace(/\s+/g, "");
+export const proofLine = (proof: string): string => `mail-check=${proof}`;
+
+export async function lookAt(dns: Dns, domain: string, proof: string, home: Home): Promise<Line[]> {
+  const line = async (l: Omit<Line, "state" | "seen">, f: () => Promise<{ state: Line["state"]; seen: string[]; value?: string }>): Promise<Line> => { try { return { ...l, ...await f() }; } catch (e) { if (e instanceof NotNow) return { ...l, state: "unknown", seen: [] }; throw e; } }, own = proofLine(proof), out: Promise<Line>[] = [];
+  out.push(line({ what: "own", type: "TXT", name: `_mail.${domain}`, value: own }, async () => { const t = await dns.txt(`_mail.${domain}`); return { state: t.some((x) => x.trim() === own) ? "right" : t.length ? "other" : "missing", seen: t }; }));
+  for (const m of home.mx) out.push(line({ what: "mx", type: "MX", name: domain, value: m.host, order: m.order }, async () => { const t = await dns.mx(domain), strange = t.filter((x) => !home.mx.some((y) => low(y.host) === low(x.host))); return { state: strange.length ? "other" : t.some((x) => low(x.host) === low(m.host)) ? "right" : "missing", seen: t.map((x) => `${x.order} ${low(x.host)}`) }; }));
+  if (home.spf) out.push(line({ what: "spf", type: "TXT", name: domain, value: `v=spf1 ${home.spf} ~all` }, async () => {
+    const t = (await dns.txt(domain)).filter((x) => /^v=spf1(\s|$)/i.test(x.trim())); if (!t.length) return { state: "missing", seen: [] };
+    const parts = [...new Set(t.flatMap((x) => x.trim().split(/\s+/).slice(1)))], end = parts.filter((x) => /^[-~?+]?all$/i.test(x)), rest = parts.filter((x) => !end.includes(x)), has = rest.some((x) => low(x) === low(home.spf)); if (t.length === 1 && has) return { state: "right", seen: t };
+    return { state: t.length > 1 ? "several" : "other", seen: t, value: ["v=spf1", ...rest, ...(has ? [] : [home.spf]), end.at(-1) && !/^\+?all$/i.test(end.at(-1)!) ? end.at(-1)! : "~all"].join(" ") };      // what they already allow stays allowed
+  }));
+  for (const k of home.keys) out.push(line({ what: "dkim", type: "TXT", name: `${k.selector}._domainkey.${domain}`, value: k.record }, async () => { const t = await dns.txt(`${k.selector}._domainkey.${domain}`); return { state: t.some((x) => tight(x) === tight(k.record)) ? "right" : t.length ? "other" : "missing", seen: t }; }));
+  out.push(line({ what: "dmarc", type: "TXT", name: `_dmarc.${domain}`, value: `v=DMARC1; p=none${home.reports ? `; rua=mailto:${home.reports}` : ""}` }, async () => { const t = (await dns.txt(`_dmarc.${domain}`)).filter((x) => /^v=DMARC1\s*;/i.test(x.trim())); return { state: t.length === 1 ? "right" : t.length ? "several" : "missing", seen: t }; }));
+  return Promise.all(out);
+}

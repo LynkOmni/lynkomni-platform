@@ -1,0 +1,27 @@
+{
+ "version": 1, "agreed": "Owner, 26 December 2026 (ADS, piece 12; improvements 218 to 220 and 224 to 232)",
+ "rule": "What LynkAds does beyond any single platform. areas: the places where the shop's own orders come from, as totals of least or more, never a person. tired: a group of people has seen an ad enough when one result costs pct per cent of what it cost in the days before, with at least least results in both. worked: what brought the cheapest results is offered again, never chosen by itself. cancel: how many days before the last day to cancel a booked place its owner is told, and again on every change of the event it was booked for. watch: each week a platform's own list is compared with the register; what is new or gone waits as a draft for a person at LynkOmni, and an ad that uses something that ends is never shown to more people because of it. look: what a platform itself advises for a video; advice only, nothing is stopped by it. starts: a first set of choices for a kind of business, all changeable. Working values where no source is named.",
+ "areas": {"least": 5, "most": 5}, "tired": {"days": 7, "pct": 150, "least": 5}, "worked": {"least": 5, "most": 3}, "cancel": {"tell": [7, 3, 1, 0]}, "watch": {"days": 7},
+ "sources": {
+  "tiktok_length": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-in-feed-ads-reach-frequency",
+  "meta_reels": "https://developers.facebook.com/blog/post/2024/11/07/unlock-the-power-of-reel-ads/",
+  "google_shorts": "https://support.google.com/google-ads/answer/16041697",
+  "x_specs": "https://help.x.com/fa/business-and-advertising/creative-ad-specifications"
+ },
+ "look": {
+  "tiktok": {"shape": "v", "good": [9, 15], "sound": true, "captions": true, "first": 3, "source": "tiktok_length", "day": "2026-12-26"},
+  "meta": {"shape": "v", "sound": true, "captions": true, "first": 3, "source": "meta_reels", "day": "2026-12-26", "unsure": true},
+  "google": {"shape": "v", "good": [6, 60], "sound": true, "first": 3, "source": "google_shorts", "day": "2026-12-26", "unsure": true},
+  "x": {"shape": "v", "good": [1, 15], "source": "x_specs", "day": "2026-12-26"}
+ },
+ "starts": [
+  {"id": "food", "goal": "place", "km": 5, "interests": ["food"], "hours": [[0, 1, 2, 3, 4, 5, 6], 360, 1200], "families": ["photo", "short"]},
+  {"id": "fashion", "goal": "sales", "km": 20, "interests": ["fashion", "beauty"], "hours": [], "families": ["photo", "short", "cards"]},
+  {"id": "electronics", "goal": "sales", "km": 40, "interests": ["electronics"], "hours": [], "families": ["photo", "search", "cards"]},
+  {"id": "beauty", "goal": "bookings", "km": 10, "interests": ["beauty"], "hours": [], "families": ["photo", "short"]},
+  {"id": "travel", "goal": "bookings", "km": 0, "interests": ["travel"], "hours": [], "families": ["photo", "short", "search"]},
+  {"id": "home", "goal": "messages", "km": 20, "interests": ["home"], "hours": [[0, 1, 2, 3, 4, 5], 420, 1140], "families": ["photo", "search"]},
+  {"id": "cars", "goal": "contacts", "km": 40, "interests": ["cars"], "hours": [], "families": ["photo", "search"]},
+  {"id": "business", "goal": "contacts", "km": 0, "interests": ["business"], "hours": [[0, 1, 2, 3, 4], 480, 1080], "families": ["search", "photo"]}
+ ]
+}

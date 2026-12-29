@@ -54,13 +54,13 @@ export class LiveCheckIn {
   private needs(n: readonly string[] = []): MedNeed[] { return CI.needs.filter((x) => n.includes(x)); }
 
   // ---- the line
-  /** Whoever came in by this screen today and has not been seen yet. */
+  /** Whoever came in by this screen today, or late last evening, and has not been seen yet. */
   arrivals(line: readonly string[] = []): MedArrival[] {
     const wait = new Set(this.M.line().map((l) => l.p)), said = new Map<string, AlertStep[]>(), out = new Map<string, MedArrival>();
     for (const o of this.M.kinds("check_in_answered")) said.set(String(o.d.number), [...(said.get(String(o.d.number)) ?? []), { t: o.at, by: o.by, what: o.d.what as AlertDo, ...(o.d.to ? { to: String(o.d.to) } : {}), ...(o.d.text ? { text: String(o.d.text) } : {}) }]);
     const rule = { step: CI.help_again_minutes, each: 1, round: true, quiet: CI.help_quiet_minutes };
     const st = (o: { at: number; d: Record<string, unknown> }): AlertState | null => (o.d.ask ? alertState(rule, [{ t: o.at, by: this.kiosk, what: "raised" }, ...(said.get(String(o.d.number)) ?? [])], line, this.M.clock(), o.d.ask === "help") : null);
-    for (const o of this.M.kinds("check_in")) { const p = this.M.id(o.p); if (!wait.has(p) || !this.still(o.at)) continue; out.set(p, { number: String(o.d.number), p, at: o.at, way: String(o.d.way), ask: o.d.ask as MedArrival["ask"], st: st(o), needs: o.d.needs as MedNeed[], lang: String(o.d.lang), known: o.d.known === true, visit_at: (o.d.visit_at as number | null) ?? null }); }
+    for (const o of this.M.kinds("check_in")) { const p = this.M.id(o.p); if (!wait.has(p) || (!this.still(o.at) && this.M.clock() - o.at >= CI.past_midnight_minutes)) continue;   /* whoever came before midnight still waits after it, and a call for help goes on */ out.set(p, { number: String(o.d.number), p, at: o.at, way: String(o.d.way), ask: o.d.ask as MedArrival["ask"], st: st(o), needs: o.d.needs as MedNeed[], lang: String(o.d.lang), known: o.d.known === true, visit_at: (o.d.visit_at as number | null) ?? null }); }
     return [...out.values()];
   }
   /** Asked for help first, then a sign of danger, then the clinic's own order. Whoever is being helped keeps the clinic's place; when the

@@ -14,7 +14,7 @@ def _read(*path):
 def code_words():
     """The words a code or password may hide behind, per language, from LynkChat's own word packs (ch_code_words)."""
     packs = {"en": _read("web", "chat", "strings.en.json"), **{os.path.basename(p)[:-5]: _read("web", "chat", "i18n", os.path.basename(p)) for p in sorted(glob.glob(os.path.join(ROOT, "web", "chat", "i18n", "*.json")))}}
-    return {k: [w.strip() for w in re.split("[,،、]", d.get("texts", d)["ch_code_words"]) if w.strip()] for k, d in packs.items()}
+    return {k: [w.strip() for w in re.split("[,،、፣]", d.get("texts", d)["ch_code_words"]) if w.strip()] for k, d in packs.items()}
 
 
 SERVICE = _read("catalog", "service.v1.json")

@@ -44,7 +44,9 @@ class PlBuild {
   grid(l: PpPart[], across: number, dx: number, dy: number, y: number): PpPart[] { l.forEach((p, i) => { const r = Math.floor(i / across), here = Math.min(across, l.length - r * across); p.x = Math.round(((i % across) - (here - 1) / 2) * dx); p.y = Math.round(y + r * dy); }); return l; }
 }
 /** How large a thing is when it is new. */
-export const PL_SIZE: Record<PpThing, readonly [number, number]> = { stage: [300, 70], screen: [340, 26], dance: [220, 150], field: [420, 250], bar: [170, 46], food: [170, 46], cake: [64, 64], music: [90, 52], door: [80, 24], exit: [130, 24], toilet: [100, 46], walkway: [60, 240], front: [60, 44], wall: [260, 10], stairs: [70, 90], lift: [64, 64] };
+export const PL_SIZE: Record<PpThing, readonly [number, number]> = { stage: [300, 70], screen: [340, 26], dance: [220, 150], field: [420, 250], bar: [170, 46], food: [170, 46], cake: [64, 64], music: [90, 52], door: [80, 24], exit: [130, 24], toilet: [100, 46], walkway: [60, 240], front: [60, 44], wall: [260, 10], stairs: [70, 90], lift: [64, 64], object: [56, 56] };
+/** The usual size of one of the further objects, in the units of a layout. */
+export const plObject = (id: string): readonly [number, number] => { const o = LAYOUTS.objects.list.find((x) => x.id === id); return o ? [Math.max(20, Math.round(o.cm[0]! / LAYOUTS.unit_cm)), Math.max(8, Math.round(o.cm[1]! / LAYOUTS.unit_cm))] : PL_SIZE.object; };
 const plWalk = (c: number): number[] => (c > 12 ? [Math.round(c / 4), c - Math.round(c / 4)] : c > 5 ? [Math.floor(c / 2)] : []), plSplit = (n: number, per: number): number[] => { const l: number[] = []; for (let k = n; k > 0; k -= per) l.push(Math.min(per, k)); return l; }, plRound = (per: number): number => 2 * (Math.max(28, per * 4.775 - 10) + 34) + 34;
 
 type PlMake = (b: PlBuild, n: number, a: PpAnswers) => void;

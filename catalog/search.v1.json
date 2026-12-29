@@ -16,6 +16,7 @@
   "staff.lynkomni.com",
   "partners.lynkomni.com",
   "mail.lynkomni.com",
+  "notify.lynkomni.com",
   "news.lynkomni.com",
   "job.lynkomni.com"
  ],
@@ -2394,6 +2395,33 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/help",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-help",
+   "description_key": "seo_desc_shop-username-help",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/help"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/help/{brand}",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-help-brand",
+   "description_key": "seo_desc_shop-username-help-brand",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/help",
+    "/{username}/help/{brand}"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/map",
    "kind": "site",
    "title_key": "seo_title_shop-username-map",
@@ -2440,33 +2468,6 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/school"
-   ],
-   "langs": "all",
-   "build_section": 7,
-   "status": "planned"
-  },
-  {
-   "url": "https://shop.lynkomni.com/{username}/help",
-   "kind": "site",
-   "title_key": "seo_title_shop-username-help",
-   "description_key": "seo_desc_shop-username-help",
-   "breadcrumb": [
-    "/{username}",
-    "/{username}/help"
-   ],
-   "langs": "all",
-   "build_section": 7,
-   "status": "planned"
-  },
-  {
-   "url": "https://shop.lynkomni.com/{username}/help/{brand}",
-   "kind": "site",
-   "title_key": "seo_title_shop-username-help-brand",
-   "description_key": "seo_desc_shop-username-help-brand",
-   "breadcrumb": [
-    "/{username}",
-    "/{username}/help",
-    "/{username}/help/{brand}"
    ],
    "langs": "all",
    "build_section": 7,

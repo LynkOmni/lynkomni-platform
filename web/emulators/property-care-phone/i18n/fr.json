@@ -8,7 +8,7 @@
  "texts": {
   "cph_add_line": "Ajouter cette ligne",
   "cph_ask_first": "Proposez un jour et une heure ci-dessous.",
-  "cph_asked": "Le locataire a été prévenu.",
+  "cph_asked": "La demande est envoyée au locataire.",
   "cph_asked_for": "Vous avez demandé pour :",
   "cph_damaged": "Abîmé",
   "cph_finish": "Terminer le travail",
@@ -26,7 +26,7 @@
   "cph_keys": "Clés",
   "cph_kitchen": "Cuisine",
   "cph_line_needs": "Écrivez la pièce et ce que vous avez regardé, et ce qui ne va pas si l’état n’est pas bon.",
-  "cph_look": "Visiter un logement",
+  "cph_look": "État des lieux d’un logement",
   "cph_look_done": "Envoyer au locataire pour signature",
   "cph_look_waits": "{home} : en attente de la signature du locataire.",
   "cph_mark_step": "Noter comme fait : {step}",
@@ -53,6 +53,6 @@
   "cph_words": "Avec vos mots",
   "cph_worn": "Usé",
   "role_staff": "Personnel",
-  "title": "LynkProperty gardien"
+  "title": "Gardien LynkProperty"
  }
 }

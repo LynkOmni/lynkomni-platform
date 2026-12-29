@@ -192,6 +192,8 @@ class Platform(_Base):
         from services.own_look import OwnLooks, register as register_own_look
         s.own_look = OwnLooks(s)                              # Your look: the page of a business's own help desk (core/own_look.py)
         register_own_look(s.flow, s)
+        from services.leaders_watch import register as register_leaders
+        register_leaders(s.flow, s)                           # the quarterly comparison with the leader, for staff (CHAT 75)
         from services.studio import OwnApps
         from services.outside_goods import OutsideGoods
         s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)
@@ -229,6 +231,11 @@ class Platform(_Base):
         from services.layout_sellers import LayoutSellers
         s.layout_sellers = LayoutSellers(s)                    # stalls, free places, templates, planners, workers, a hall's own page (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_sellers.tick(now), [])[1])
+        from services.seat_orders import SeatOrders
+        s.seat_orders = SeatOrders(s)                          # food and drinks brought to somebody's own place (LynkLayout 47)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.seat_orders.tick(now), [])[1])
+        from services.layout_door import LayoutDoor
+        s.layout_door = LayoutDoor(s)                          # the one door between LynkLayout's pages and the cloud (section 8)
         from services.layout_automations import LayoutAutomations
         s.layout_auto = LayoutAutomations(s)                   # what is told or asked around a layout, once each (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_auto.tick(now), [])[1])
@@ -240,6 +247,11 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])
         from services.booking_automations import register as register_booking_8
         register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
+        from services.booking_automations import FIND as BOOKING_FIND
+        from services.bookings import LiveBookings
+        s.booking_auto_most = BOOKING_FIND["trip"]["options"]
+        s.bookings = LiveBookings(s)                           # every business's own bookings, kept in the cloud: one place decides (BOOKING UPDATE, section 8)
+        s.flow.on_tick.insert(0, lambda kind, subjects, now: s.bookings.tick(now) and [])   # first, so that the automations see what is free now
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
         from services.travel import Travel
         s.travel = Travel(s)                                  # LynkBooking's flights in the cloud (blueprint 64.12, section 8); no supplier is signed
@@ -346,6 +358,8 @@ class Platform(_Base):
         register_check_5(s.flow, s)
         from services.developers import Developers, register as register_dev_11
         from services.docs import Docs, register as register_docs
+        from services.switches import ServiceSwitches
+        s.switches = ServiceSwitches(s)                        # each service on, read only or off, and the masters (SWITCHES, owner 2026-12-29)
         s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
         s.translator = None                                   # the translation engine of texts people type; set where its server runs (ledger later item translation_server)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
@@ -359,4 +373,4 @@ class Platform(_Base):
     def mesh_cloud(s, deliver=None, **kw):
         """LynkMesh's cloud side: passes, keys and what other devices carry here (section 14)."""
         from services.mesh import MeshCloud
-        return MeshCloud(s, deliver, **kw)
+        return MeshCloud(s, deliver or s.chat_world.from_mesh, **kw)          # a chat answer another device carried goes to LynkChat (#505)
