@@ -3657,6 +3657,719 @@
      "bytes": 6395
     }
    ]
+  },
+  "tour-walk": {
+   "kind": "place",
+   "alt": "A street lamp, a bench and a sign in an old town",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/tour-walk.light.svg",
+     "sha256": "e72f2dbce5e781fdda880e491c3b436f649ce0405795fd1907addb6f80059253",
+     "bytes": 7191
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/tour-walk.dark.svg",
+     "sha256": "b9d4ea130862c15e1639ffc04a98c90248d53e0543ffe635f71e23c901f51514",
+     "bytes": 8561
+    }
+   ]
+  },
+  "tour-food": {
+   "kind": "place",
+   "alt": "A market stall with fruit under a striped roof",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/tour-food.light.svg",
+     "sha256": "e79833c62afd02f709bc47e7dd45b00e87bbad9498ad1413a896e5821bccde0e",
+     "bytes": 7797
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/tour-food.dark.svg",
+     "sha256": "8beb311ddf9417c40ec907f51f69b21cde099080326400fbce570225cd558c8a",
+     "bytes": 9167
+    }
+   ]
+  },
+  "tour-water": {
+   "kind": "place",
+   "alt": "A sailing boat on a lake",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/tour-water.light.svg",
+     "sha256": "8ae0a3e4b8e534fd151cdf5d4d842b890c0e377371cfc958b31aa84318373ac3",
+     "bytes": 3173
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/tour-water.dark.svg",
+     "sha256": "b4062daaf7da37eef44fd867b0c8ea6c951d9ed081d41a411274007f61a243de",
+     "bytes": 4543
+    }
+   ]
+  },
+  "tour-nature": {
+   "kind": "place",
+   "alt": "A car on grassland between trees and mountains",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/tour-nature.light.svg",
+     "sha256": "c362a4e4268bd93ec99710a70a3864f6e70cdc58162e6391abed2000d74bea59",
+     "bytes": 3811
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/tour-nature.dark.svg",
+     "sha256": "c10c696431fe66222a3edc1b1d6b48413c36e8b8dcb0ffd3a31c78403385bf59",
+     "bytes": 5181
+    }
+   ]
+  },
+  "tour-museum": {
+   "kind": "place",
+   "alt": "Two pictures and a vase in a museum room",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/tour-museum.light.svg",
+     "sha256": "f299e1d0a1aca2bdd713e21e12bb2ca071953dab8506c9d7f91d69d804946254",
+     "bytes": 3108
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/tour-museum.dark.svg",
+     "sha256": "26155d28b3228756876a6bf0534d9a7b7cc60d2f77464fd65888bd73e7988165",
+     "bytes": 4478
+    }
+   ]
+  },
+  "tour-adventure": {
+   "kind": "place",
+   "alt": "A bicycle on a mountain path",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/tour-adventure.light.svg",
+     "sha256": "4157cb9e7c1f3a1368565a0b3654a34bf14698b42be3a6c0ffe32876378e3739",
+     "bytes": 2800
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/tour-adventure.dark.svg",
+     "sha256": "c3ec02a7398fd2687af8de5a1a3827f0d16e817e5fc2fe94097fd5878345c8f4",
+     "bytes": 4170
+    }
+   ]
+  },
+  "table-grill": {
+   "kind": "place",
+   "alt": "Grilled food on a plate beside a window",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/table-grill.light.svg",
+     "sha256": "453ec7442e6f8e43a893db1b02c35952dd2171170975c9e5349327815ca4249a",
+     "bytes": 3607
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/table-grill.dark.svg",
+     "sha256": "3e218e22125bf3012139f8abb46f3e8eb435a95be9249faf8c49d652df5d89f0",
+     "bytes": 4977
+    }
+   ]
+  },
+  "table-fish": {
+   "kind": "place",
+   "alt": "A fish on a plate beside a window onto the sea",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/table-fish.light.svg",
+     "sha256": "037cf44182c0706810e8903351bb779f54badf4f9184e052c84535bab9df55cc",
+     "bytes": 3441
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/table-fish.dark.svg",
+     "sha256": "899ffefb5ce1446e9ce5c610dd57b3fab0d5f34974215b2e0e289c32b0cf10a6",
+     "bytes": 4811
+    }
+   ]
+  },
+  "table-african": {
+   "kind": "place",
+   "alt": "A clay pot of stew on a table",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/table-african.light.svg",
+     "sha256": "794aefc0a016c71d30b250d4cf628ae4542c1ad350ea289e8bb060d91d3c5875",
+     "bytes": 3767
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/table-african.dark.svg",
+     "sha256": "4903e67903d4fa742538b7dd7075b131af85a942c2c3a2dfdd4a3c86ed674610",
+     "bytes": 5137
+    }
+   ]
+  },
+  "table-italian": {
+   "kind": "place",
+   "alt": "A pizza on a table beside a window",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/table-italian.light.svg",
+     "sha256": "ac5ba054984ac91db6b5ae4dcefe33d245b55e30809bb8ec160a7a1f7a3a31f2",
+     "bytes": 3713
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/table-italian.dark.svg",
+     "sha256": "a3c3aade99e00a14a3951a7ac2990689c07db2ddc669304883b19ed3690acb56",
+     "bytes": 5083
+    }
+   ]
+  },
+  "table-asian": {
+   "kind": "place",
+   "alt": "A bowl of noodles with chopsticks",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/table-asian.light.svg",
+     "sha256": "b185a93eeb65a30df6f9a75c69c8c92dc936c184ec29ac8ac688cdeef715539c",
+     "bytes": 3792
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/table-asian.dark.svg",
+     "sha256": "0ffa09b0b9f87e44c6e5aaa981cd8797402f4926870a9ad7d6c91600e8157d52",
+     "bytes": 5162
+    }
+   ]
+  },
+  "table-vegetarian": {
+   "kind": "place",
+   "alt": "A bowl of vegetables on a table",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/table-vegetarian.light.svg",
+     "sha256": "fb1c3bbfe41529a1de4dff29bc737078dc0d6aa6c6fa3a1a8350572a3e6bb8a8",
+     "bytes": 3692
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/table-vegetarian.dark.svg",
+     "sha256": "4465541ed43054d1b7a8b754b359260aa4fb669d536051d53cbe48f59d92af15",
+     "bytes": 5062
+    }
+   ]
+  },
+  "table-cafe": {
+   "kind": "place",
+   "alt": "A cup of coffee and a pastry",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/table-cafe.light.svg",
+     "sha256": "ca0928100e9f992cce12f5c7fbd199154461b9cb6be9aa43ec80adaa913f5e4c",
+     "bytes": 3850
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/table-cafe.dark.svg",
+     "sha256": "ffe162c2d6f197b3bc02b9b1f62d8f37064f05590d414e03006cb43f7a4fb0f0",
+     "bytes": 5220
+    }
+   ]
+  },
+  "appointment-hair": {
+   "kind": "place",
+   "alt": "A chair in front of a mirror in a hair salon",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/appointment-hair.light.svg",
+     "sha256": "1fa6f06755313d4ecd24443bfc2d70ad532730fa1bfdcc8a6eccd86da2b99546",
+     "bytes": 3486
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/appointment-hair.dark.svg",
+     "sha256": "cd2f70f0b40dd4359a425a30138f71f03e95e96a0c1bb1cfa02f5f393181817c",
+     "bytes": 4856
+    }
+   ]
+  },
+  "appointment-nails": {
+   "kind": "place",
+   "alt": "Bottles of nail colour on a table",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/appointment-nails.light.svg",
+     "sha256": "270bd1c8517c865cc9e04d735597034bb54f157fdcc9cffe67cfcb656b7e9854",
+     "bytes": 3986
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/appointment-nails.dark.svg",
+     "sha256": "c5558d27cd8f8c640e3f36f7f0df368bef5f586a4c05723f7ca7aa8f24b85248",
+     "bytes": 5356
+    }
+   ]
+  },
+  "appointment-massage": {
+   "kind": "place",
+   "alt": "A massage table with candles and stones",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/appointment-massage.light.svg",
+     "sha256": "a53c1e2afbcb9eee417454b51c7265a4fed2cfed58e87872953881025547cbb1",
+     "bytes": 3099
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/appointment-massage.dark.svg",
+     "sha256": "0efa82ffbe70ae6c522878affddcd7cd3de212aa187c3b8711f20f880e25f6a8",
+     "bytes": 4469
+    }
+   ]
+  },
+  "appointment-dentist": {
+   "kind": "place",
+   "alt": "A dentist's chair under a lamp",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/appointment-dentist.light.svg",
+     "sha256": "7968c595195a7a0f696d51eeab5f7a7d8ddc9b2669c8e9db5f8ebe502fb88c37",
+     "bytes": 3276
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/appointment-dentist.dark.svg",
+     "sha256": "e17971fb3adc8cce19bfec99e461c9acfed14b097f524ada421e6acd203ffeee",
+     "bytes": 4646
+    }
+   ]
+  },
+  "appointment-doctor": {
+   "kind": "place",
+   "alt": "A doctor's room with a desk and a chair",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/appointment-doctor.light.svg",
+     "sha256": "864b6c8cd002369d5a521e7b9c6aa8e38a9c7da1d77aa062334d8e8b80a810a6",
+     "bytes": 3617
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/appointment-doctor.dark.svg",
+     "sha256": "4d911ed4c5a0a9eb8e36a8fe4771432ed26c5955da290928518f68bbf54d774f",
+     "bytes": 4987
+    }
+   ]
+  },
+  "appointment-photo": {
+   "kind": "place",
+   "alt": "A camera in front of a white background",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/appointment-photo.light.svg",
+     "sha256": "eef69602d87feb0df5a5b96efff7e44d55455804e796a3329376aa0a4b1f29c8",
+     "bytes": 2967
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/appointment-photo.dark.svg",
+     "sha256": "6a150308ae74fd8a84f001fa1a2ea6c4d61494548923d104e924b14e616ca028",
+     "bytes": 4337
+    }
+   ]
+  },
+  "appointment-car-care": {
+   "kind": "place",
+   "alt": "A car covered in soap on a street",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/appointment-car-care.light.svg",
+     "sha256": "1cb404154484e3bae48fa50a1038ab6cc51d1a3f13e42ade614657c1befb5cc5",
+     "bytes": 8737
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/appointment-car-care.dark.svg",
+     "sha256": "9fc1bd6c16d89c77684805c50c7ff0caae40bbebdbe67b952f53e9df3f261049",
+     "bytes": 10107
+    }
+   ]
+  },
+  "class-yoga": {
+   "kind": "place",
+   "alt": "Three mats on a beach at sunrise",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/class-yoga.light.svg",
+     "sha256": "34410a66fe67942a3d8104162c470e09372ce4f31f86082fb2c120910f800a5a",
+     "bytes": 3707
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/class-yoga.dark.svg",
+     "sha256": "1b9df1581e64d6f13e900be20df9d249b3f612d0aa889e6478df8380d922e290",
+     "bytes": 5077
+    }
+   ]
+  },
+  "class-gym": {
+   "kind": "place",
+   "alt": "A bench and weights in a gym",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/class-gym.light.svg",
+     "sha256": "c14144faa19ea2995048430efef72be8a8542cfa3eee2e24da1f000236c965d4",
+     "bytes": 3588
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/class-gym.dark.svg",
+     "sha256": "ef5fd55bd70ea857b68a3227ad07e60cc0423a8e6ea7e63f46aa6ffad054c607",
+     "bytes": 4958
+    }
+   ]
+  },
+  "class-dance": {
+   "kind": "place",
+   "alt": "Dancing shoes and a loudspeaker in a dance room",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/class-dance.light.svg",
+     "sha256": "4cce17ee87400ea167bf370d970f74fdf3b37fc2bc0dea7838d7588abaa0a0dc",
+     "bytes": 3280
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/class-dance.dark.svg",
+     "sha256": "ca783d84ae7871e879d562e62740a87522d6af94163a25d33a9bad10af857cb7",
+     "bytes": 4650
+    }
+   ]
+  },
+  "class-language": {
+   "kind": "place",
+   "alt": "A classroom board, books and a speech bubble",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/class-language.light.svg",
+     "sha256": "2be705150569cbc6eeb228cf09359f33b850d1c8a4887bfb8098d64a26503038",
+     "bytes": 3390
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/class-language.dark.svg",
+     "sha256": "444fafaec66f316ba9945e13a5b6ea4c5f38bbfe6f5f4bfafc004bbb5aa05bec",
+     "bytes": 4760
+    }
+   ]
+  },
+  "class-cooking": {
+   "kind": "place",
+   "alt": "A pot and vegetables in a kitchen",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/class-cooking.light.svg",
+     "sha256": "46de837dbca03199e759d719d8ec559245eea6fe90fd97b671a635a4604b008c",
+     "bytes": 4149
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/class-cooking.dark.svg",
+     "sha256": "79c8be374ebe5a146ca43cff57387170ea69e18f6607252c46856b7198383230",
+     "bytes": 5519
+    }
+   ]
+  },
+  "class-art": {
+   "kind": "place",
+   "alt": "An easel and a vase on a potter's wheel",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/class-art.light.svg",
+     "sha256": "7fe27528f84657f9637b42761d869eeb961d98adc841f6a22cfcdf9036dddec6",
+     "bytes": 3242
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/class-art.dark.svg",
+     "sha256": "ca93b7356c75f534425b877fddfedee137ef887dda964b376143f86420bf135f",
+     "bytes": 4612
+    }
+   ]
+  },
+  "space-meeting": {
+   "kind": "place",
+   "alt": "A long table and a screen in a meeting room",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/space-meeting.light.svg",
+     "sha256": "8666fabc97068596916f4d26e320ba1bbfcf066c233f1fcafe69a5675972b27c",
+     "bytes": 3513
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/space-meeting.dark.svg",
+     "sha256": "69f97f0879e50eb24592bc0874f792c6d089a9066fdb6c54d447f59e0bdda613",
+     "bytes": 4883
+    }
+   ]
+  },
+  "space-party": {
+   "kind": "place",
+   "alt": "Round tables under small lights",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/space-party.light.svg",
+     "sha256": "6bbbef361e04498c0cf34cb36ff1f2fa0a5b128b34a26f584ce789598ad023fb",
+     "bytes": 4079
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/space-party.dark.svg",
+     "sha256": "5df4f99aa56dce3fcad97234b9750e13be25e3584cb338fa942326c81b883bca",
+     "bytes": 5449
+    }
+   ]
+  },
+  "space-studio": {
+   "kind": "place",
+   "alt": "Lamps and a white background in a studio",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/space-studio.light.svg",
+     "sha256": "e524e8edfd9b9a2a15d799f7b1c7027a4d608a1860c0f36a4078ce56cc979b7d",
+     "bytes": 2877
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/space-studio.dark.svg",
+     "sha256": "7d0ec059df3b0614ef1999175fc6ee55ec6319d37baf82059ab99a53c2a2bc46",
+     "bytes": 4247
+    }
+   ]
+  },
+  "space-sport": {
+   "kind": "place",
+   "alt": "A goal and a ball on a lit sports ground",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/space-sport.light.svg",
+     "sha256": "c72c8567d44d70acef3dcd16a10f1d22a78ed875125d367c55f8527068cd179c",
+     "bytes": 7676
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/space-sport.dark.svg",
+     "sha256": "8c98d9717e451da7a94a0ccd7ff80c2c1eca168e1435e7c5992e37b5f4e30817",
+     "bytes": 9046
+    }
+   ]
+  },
+  "space-work": {
+   "kind": "place",
+   "alt": "A desk with a laptop at a window",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/space-work.light.svg",
+     "sha256": "c9d4bf922b78e3c60c3eae916eb238abccf189be8fb84a429615ae9f2b59353c",
+     "bytes": 3719
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/space-work.dark.svg",
+     "sha256": "d711935ad0786468dfacc80a8bfae025b0e1ff16e872ee3e4dd1fc69da3b1c83",
+     "bytes": 5089
+    }
+   ]
   }
  }
 }

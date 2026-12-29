@@ -2325,6 +2325,502 @@
     "booking-card"
    ],
    "budget_kb": 20
+  },
+  {
+   "id": "tour-walk",
+   "kind": "place",
+   "scene": "tour-walk",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A street lamp, a bench and a sign in an old town",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "tour-food",
+   "kind": "place",
+   "scene": "tour-food",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A market stall with fruit under a striped roof",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "tour-water",
+   "kind": "place",
+   "scene": "tour-water",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A sailing boat on a lake",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "tour-nature",
+   "kind": "place",
+   "scene": "tour-nature",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A car on grassland between trees and mountains",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "tour-museum",
+   "kind": "place",
+   "scene": "tour-museum",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Two pictures and a vase in a museum room",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "tour-adventure",
+   "kind": "place",
+   "scene": "tour-adventure",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A bicycle on a mountain path",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "table-grill",
+   "kind": "place",
+   "scene": "table-grill",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Grilled food on a plate beside a window",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "table-fish",
+   "kind": "place",
+   "scene": "table-fish",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A fish on a plate beside a window onto the sea",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "table-african",
+   "kind": "place",
+   "scene": "table-african",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A clay pot of stew on a table",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "table-italian",
+   "kind": "place",
+   "scene": "table-italian",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A pizza on a table beside a window",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "table-asian",
+   "kind": "place",
+   "scene": "table-asian",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A bowl of noodles with chopsticks",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "table-vegetarian",
+   "kind": "place",
+   "scene": "table-vegetarian",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A bowl of vegetables on a table",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "table-cafe",
+   "kind": "place",
+   "scene": "table-cafe",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A cup of coffee and a pastry",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "appointment-hair",
+   "kind": "place",
+   "scene": "appointment-hair",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A chair in front of a mirror in a hair salon",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "appointment-nails",
+   "kind": "place",
+   "scene": "appointment-nails",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Bottles of nail colour on a table",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "appointment-massage",
+   "kind": "place",
+   "scene": "appointment-massage",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A massage table with candles and stones",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "appointment-dentist",
+   "kind": "place",
+   "scene": "appointment-dentist",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A dentist's chair under a lamp",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "appointment-doctor",
+   "kind": "place",
+   "scene": "appointment-doctor",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A doctor's room with a desk and a chair",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "appointment-photo",
+   "kind": "place",
+   "scene": "appointment-photo",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A camera in front of a white background",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "appointment-car-care",
+   "kind": "place",
+   "scene": "appointment-car-care",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A car covered in soap on a street",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "class-yoga",
+   "kind": "place",
+   "scene": "class-yoga",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Three mats on a beach at sunrise",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "class-gym",
+   "kind": "place",
+   "scene": "class-gym",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A bench and weights in a gym",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "class-dance",
+   "kind": "place",
+   "scene": "class-dance",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Dancing shoes and a loudspeaker in a dance room",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "class-language",
+   "kind": "place",
+   "scene": "class-language",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A classroom board, books and a speech bubble",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "class-cooking",
+   "kind": "place",
+   "scene": "class-cooking",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A pot and vegetables in a kitchen",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "class-art",
+   "kind": "place",
+   "scene": "class-art",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "An easel and a vase on a potter's wheel",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "space-meeting",
+   "kind": "place",
+   "scene": "space-meeting",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A long table and a screen in a meeting room",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "space-party",
+   "kind": "place",
+   "scene": "space-party",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Round tables under small lights",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "space-studio",
+   "kind": "place",
+   "scene": "space-studio",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Lamps and a white background in a studio",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "space-sport",
+   "kind": "place",
+   "scene": "space-sport",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A goal and a ball on a lit sports ground",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "space-work",
+   "kind": "place",
+   "scene": "space-work",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A desk with a laptop at a window",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
   }
  ]
 }
