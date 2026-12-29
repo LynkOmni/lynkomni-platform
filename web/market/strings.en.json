@@ -610,5 +610,7 @@
  "mko_q_ask": "Ask a question",
  "mko_q_answer": "Answer",
  "mko_q_report": "Report",
- "mko_q_all": "Show all"
+ "mko_q_all": "Show all",
+ "mko_pic": "Picture {n}",
+ "mko_q_publish": "Publish"
 }
