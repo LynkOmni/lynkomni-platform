@@ -10,11 +10,7 @@ from tools.assist import knowledge_pack as K  # noqa: E402
 
 TEXTS = ["LynkStat多少钱？", "3個ください", "ราคาLynkPOSเท่าไร", "กี่", "é́a 5kg", "How much is LynkPOS?", "  ", "ΟΔΟΣ Straße İzmir", "ร้านเปิดกี่โมง", "今日は何時に開きますか", "店", "किताब कितने की है?", "كم سعر LynkPOS؟", "don't stop 12.5 kg", "e\u0301te\u0301", "LYNK LynkOmni 😀 ok"]
 LANGS = ("en", "ar", "th", "sw", "ta", "zh-Hans", "fr", "tr", "am", "ko")
-<<<<<<< HEAD
-ASKED = {"en": ["how much does LynkPOS cost", "LynkPOS price", "does lynkomni keep my money", "what is the weather in Paris tomorrow", "how much is LynkFoo", "", "?!", "who gets my legal name"],
-=======
 ASKED = {"ko": ["내일 날씨 알려줘", "내 돈은 누가 가지고 있나요"], "am": ["ገንዘቤን የት ታስቀምጣላችሁ", "ዓሣ እንዴት ይጠበሳል"], "zh-Hans": ["明天天气怎么样", "我的钱放在哪里"], "en": ["how much does LynkPOS cost", "LynkPOS price", "does lynkomni keep my money", "what is the weather in Paris tomorrow", "how much is LynkFoo", "", "?!", "who gets my legal name"],
->>>>>>> wk-pct
          "fr": ["combien coûte LynkPOS", "où est mon argent", "quel temps fait-il à Paris"], "sw": ["LynkPOS ni bei gani", "hali ya hewa ikoje kesho"]}
 
 

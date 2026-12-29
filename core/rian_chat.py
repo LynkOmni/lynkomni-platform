@@ -386,12 +386,6 @@ def unnamed(asked, texts):
 _MONEY = re.compile(r"[0-9][0-9.,]*\s?[A-Z]{3}(?![^\W_])|(?<![^\W_])[A-Z]{3}\s?[0-9][0-9.,]*")
 
 
-<<<<<<< HEAD
-def standing(asked, texts):
-    """The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid"."""
-    lines = [line.strip() for t in texts for line in re.split(_PART, t) if line.strip()]
-    money, names, out = rian.numbers_in(" ".join(_MONEY.findall(asked))), _names(asked), []
-=======
 def codes(asked, texts):
     """The numbers of papers a question names: (those of the records, however they were typed: "O-312", "o 312", "o312"; those nobody wrote down;
     the question without them, because no figure of a paper's number is an amount)."""
@@ -410,7 +404,6 @@ def standing(asked, texts):
     known, _, asked = codes(asked, texts)
     money, names = rian.numbers_in(" ".join(_MONEY.findall(asked))), _names(asked)
     out = [x for c in known for x in lines if c in _CODE.findall(x) and _about(_CODE.sub(" ", x))]
->>>>>>> wk-pct
     for v in dict.fromkeys(rian.numbers_in(asked)):
         if v >= CHAT["new_figures"]["least"] or v in money:                  # a small figure counts when a currency stands beside it
             out += [x for x in [next((line for line in lines if v in rian.numbers_in(line)), "")] if _about(x)]
@@ -419,15 +412,6 @@ def standing(asked, texts):
     return list(dict.fromkeys(x[:CHAT["where_chars"]] for x in out))[:CHAT["standing"]["lines_max"]]
 
 
-<<<<<<< HEAD
-def notes(asked, texts):
-    """What the model is told beside the question: figures of it that stand nowhere, what stands beside those that do, or that nothing of it is there."""
-    there, least = [v for t in texts for v in rian.numbers_in(t)], CHAT["new_figures"]["least"]
-    new = list(dict.fromkeys(rian.shown(v)[0] for v in rian.numbers_in(asked) if v >= least and v not in there))   # a wrong figure in a question is easily repeated
-    says = standing(asked, texts)
-    note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
-    note += "\n\n" + CHAT["standing"]["note"].replace("{lines}", "\n".join(f'"{x}"' for x in says)) if says else ""
-=======
 def percent_notes(asked):
     """How a change by a percent of the question is written as a sum: 10% less is FIGURE * 0.9. The model only chooses which one is meant."""
     P, out = CHAT["percent"], []
@@ -446,7 +430,6 @@ def notes(asked, texts):
     note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
     note += "\n\n" + CHAT["standing"]["note"].replace("{lines}", "\n".join(f'"{x}"' for x in says)) if says else ""
     note += "".join("\n\n" + x for x in percent_notes(asked))
->>>>>>> wk-pct
     return note + ("\n\n" + CHAT["unnamed"]["note"] if unnamed(asked, texts) else "")
 
 
