@@ -650,5 +650,13 @@
  "ad_no_code": "Nothing is left without your code.",
  "auth_line": "One app to run your business, money and daily life, with or without internet.",
  "page_essential": "Pay a provider",
- "page_bets": "My bets"
+ "page_bets": "My bets",
+ "pk_title": "Check in with your phone",
+ "pk_note": "When you press, your phone looks once whether you are at work. Where you are is never kept.",
+ "pk_in_since": "Checked in since {time}",
+ "pk_outside": "You are not at work yet. Come closer, or use the door.",
+ "pk_not_sure": "Your phone is not sure where you are. Go near the door and press again.",
+ "pk_made_up": "An app on this phone makes up its place. Turn it off, or use the door.",
+ "pk_stop": "Stop using my phone for this",
+ "pk_out": "Checked out at {time}"
 }

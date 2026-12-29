@@ -105,6 +105,7 @@ import { ScanCam } from "../../../ts/src/scancam.js";
 import { readBar } from "../../../ts/src/barread.js";
 import type { MyDocuments, dsSample } from "../../../ts/src/mydocuments.js";
 import type { MyWork, mwAhead } from "../../../ts/src/mywork.js";
+import type { MyClock, pkFind } from "../../../ts/src/myclock.js";
 import type { MW_SAMPLE } from "../../../ts/src/worksample.generated.js";
 import type { MwView } from "../../../ts/src/workdoor.js";
 import type { MyDevice } from "../../../ts/src/mydevice.js";
@@ -533,6 +534,15 @@ const XP: MyExpenses = madeLater((): MyExpenses => new (late<typeof MyExpenses>(
 // Documents to sign or read (LynkFiles, 69.7): a sample; in use the cloud sends them and writes every signature
 const MDS: MyDocuments = madeLater((): MyDocuments => { const s = late<typeof dsSample>("dsSample")(lvDay(), t); return new (late<typeof MyDocuments>("MyDocuments"))({ ...OWN_LOOK, prefix: "ds:", code: () => BigInt(`${wlDigits()}${wlDigits()}`.slice(0, 12)), download: (d) => deliverOutput({ title: d.title, about: [d.from], file: d.title, lang: isTest() ? "en" : S.lang, dir: document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr", sections: [{ heading: "", lines: d.pages }] }, "pdf") }, s.docs, s.sign, "me"); });
 // My work (SIX SERVICES UPDATE 69.14): the frozen view the business's LynkHR and LynkAttend give (ts/src/workdoor.ts); a sample until a business adds the person
+/** Check in with the person's own phone (LynkAttend, 7): the page is a sample, so the panel says where the person stands; "This phone" asks the real one. */
+let PK_AT = "here"; const PK_AREA = { lat: 4_051_000, lon: 9_768_000, radius_m: 100 };
+const PKC: MyClock = madeLater((): MyClock => new (late<typeof MyClock>("MyClock"))({ t: (k, x) => t(k, x), online: () => S.link !== "offline", now: () => Math.floor(T_NOW() / 1000), time: (s) => new Intl.DateTimeFormat(locale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(s * 1000)), draw: () => draw(), prefix: "pk:", chip: (s) => OWN_LOOK.chip(s),
+  find: async () => {
+    const at = Math.floor(T_NOW() / 1000); if (PK_AT !== "phone") return { fixes: [8, 4, 0].slice(PK_AT === "not_sure" ? 2 : 0).map((s) => ({ t: at - s, lat: PK_AREA.lat + (PK_AT === "outside" ? 9000 : 0), lon: PK_AREA.lon, acc_m: 9, ...(PK_AT === "made_up" ? { mock: true } : {}) })) };
+    const no = async (): Promise<{ why: string }> => ({ why: `${t("pm_k_location")}: ${t(`pm_st_${await accessState("location")}`)}.` });
+    if ((await PM_GATE.need("location")) !== "use") return no();
+    const got = await late<typeof pkFind>("pkFind")(watchPlace, (ms) => new Promise((r) => setTimeout(r, ms))); return "bad" in got ? no() : { fixes: got };
+  } }, PK_AREA));
 const MWK: MyWork = madeLater((): MyWork => { const s = late<typeof MW_SAMPLE>("MW_SAMPLE"); return new (late<typeof MyWork>("MyWork"))({ ...OWN_LOOK, today: lvDay, prefix: "mw:" }, late<typeof mwAhead>("mwAhead")({ today: s.today, view: s.view as unknown as MwView }, lvDay())); });
 // This device (LITE UPDATE 96): what the page keeps here is read from the browser; the services and this month's data are a sample
 const MDV: MyDevice = madeLater((): MyDevice => new (late<typeof MyDevice>("MyDevice"))({ ...OWN_LOOK, today: lvDay, prefix: "dv:", light: () => (S.mode === "lite" ? "on" : S.fullMode ? "off" : "auto"), setLight: (v) => { S.mode = v === "on" ? "lite" : S.mode === "lite" ? "" : S.mode; S.fullMode = v === "off"; },
@@ -863,7 +873,7 @@ function page(): string {
     case "votes": return `${pageTitle("votes")}${mvPage()}`;
     case "learning": S.learn = LV.place(); return `${pageTitle("learning")}<p class="note">${esc(t("ac_mine"))}</p>${LV.html()}`;
     case "documents": return `${pageTitle("documents")}<p class="muted xp-sample">${esc(t("ds_sample"))}</p>${MDS.html()}`;
-    case "work": return `${pageTitle("work")}<p class="muted xp-sample">${esc(t("mw_sample"))}</p>${MWK.html()}<div class="actions"><button class="secondary" data-act="go:payslips">${esc(t("page_payslips"))}</button><button class="secondary" data-act="go:expenses">${esc(t("page_expenses"))}</button><button class="secondary" data-act="go:learning">${esc(t("page_learning"))}</button></div>`;
+    case "work": return `${pageTitle("work")}<p class="muted xp-sample">${esc(t("mw_sample"))}</p>${PKC.html()}${MWK.html()}<div class="actions"><button class="secondary" data-act="go:payslips">${esc(t("page_payslips"))}</button><button class="secondary" data-act="go:expenses">${esc(t("page_expenses"))}</button><button class="secondary" data-act="go:learning">${esc(t("page_learning"))}</button></div>`;
     case "essential": return `${pageTitle("essential")}<p class="muted xp-sample">${esc(t("es_sample"))}</p>${esView().html()}`;
     case "bets": return `${pageTitle("bets")}${bfView().html()}`;
     case "device": return `${pageTitle("device")}<p class="muted xp-sample">${esc(t("dv_sample"))}</p>${MDV.html()}`;
@@ -1246,6 +1256,7 @@ function act(a: string): void {
     case "kd": MCD.act(`kd:${v}`); if (S.overlay !== "stepup") draw(); return;   // my cards
     case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
     case "ds": MDS.act(`ds:${v}`); draw(); return;   // Documents: signing needs the internet and the version they opened
+    case "pk": PKC.act(`pk:${v}`); draw(); return;   // check in or out with one's own phone
     case "mw": MWK.act(`mw:${v}`); draw(); return;   // My work: each ask is a request the manager answers
     case "bf": bfView().doAct(`bf:${v}`); draw(); return;   // My bets
     case "sg": MSG.act(`sg:${v}`); draw(); return;   // a suggestion card's choice
@@ -1493,6 +1504,7 @@ function init(): void {
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
   $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("");
+  $("#stateButtons").insertAdjacentHTML("afterend", `<label class="ctl"><span>${esc(t("pk_title"))}</span><select id="cClock"><option value="here">${esc(t("mw_sample").split(".")[0] ?? "")}</option><option value="outside">${esc(t("pk_outside"))}</option><option value="not_sure">${esc(t("pk_not_sure"))}</option><option value="made_up">${esc(t("pk_made_up"))}</option><option value="phone">${esc(t("pm_k_location"))}</option></select></label>`); $("#cClock").addEventListener("change", (e) => { PK_AT = (e.target as HTMLSelectElement).value; });
   $("#stateButtons").insertAdjacentHTML("afterend", `<label class="ctl"><input type="checkbox" id="cAds"> <span>LynkEssential Free: ${esc(t("ad_sponsored"))}</span></label><label class="ctl"><input type="checkbox" id="cSuggest"> <span>LynkEssential: ${esc(t("cx_title"))}</span></label>`); $("#cSuggest").addEventListener("change", (e) => { SG_SAMPLE = (e.target as HTMLInputElement).checked ? 4 : 0; draw(); }); $("#cAds").addEventListener("change", (e) => { ESSENTIAL_AD = (e.target as HTMLInputElement).checked; S.screen = "essential"; S.overlay = null; draw(); });
   $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
      if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0, trip: "", amount: 1850 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });

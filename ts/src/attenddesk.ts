@@ -11,6 +11,7 @@ import type { Icon, T } from "./shell.js";
 import { newId, randomBelow, randomBytes } from "./emulator.js";
 import { ATTEND_SETS, IDCN_LENGTH, IDCN_TRIES, PIN_GROUP_SIZE, PIN_LENGTH, PIN_PAUSE_SECONDS, PIN_TRIES_BEFORE_PAUSE, checkerFlags, door, idcn, isEasyPin, meansOf, newPin, LONGEST_SHIFT_MINUTES, noCheckOutDue, pinGroupWarning, setsAllowed } from "./attendance.js";
 import type { AttendSet, DoorOut, Means } from "./attendance.js";
+import { PHONE_CLOCK } from "./phoneclock.generated.js";
 import { idcnEntry } from "./peopleparts.js";
 import { screenName, screenNames } from "./screenname.js";
 import type { NameHow } from "./screenname.js";
@@ -66,6 +67,8 @@ export class AttendDesk {
   /** What shared screens show of a name; an owner or a manager may choose initials (ts/src/screenname.ts). */
   names: NameHow = "display";
   clockWrong = false;
+  /** Checking in with one's own phone (catalog/phone-clock.v1.json): the middle of the place once a manager stood there, the distance, the switch. */
+  phoneIn: { middle: boolean; radius: number; on: boolean } = { middle: false, radius: PHONE_CLOCK.radius_default_m, on: false };
   shown = new Set<string>();
   open: string | null = null;
   draft: Draft | null = null;
@@ -330,6 +333,9 @@ export class AttendDesk {
       case "notme": this.notMe(v); break;
       case "shift": this.shiftEnd = v === "none" ? null : Number(v); break;
       case "late": this.markNoCheckOut(1439); break;
+      case "pkr": if ((PHONE_CLOCK.radius_m as readonly number[]).includes(Number(v))) { this.phoneIn.radius = Number(v); if (this.phoneIn.middle) this.log("phone_area_set", null); } break;
+      case "pkset": this.phoneIn.middle = true; this.note = "ppl_at_pk_set"; this.log("phone_area_set", null); break;   // the host asked for the place through the one gate first
+      case "pkon": if (!this.phoneIn.middle) this.note = "ppl_at_pk_first"; else { this.phoneIn.on = !this.phoneIn.on; this.note = ""; this.log(this.phoneIn.on ? "phone_on" : "phone_off", null); } break;
       case "vdoc": if (v === "official" || v === "work" || v === "none") this.vdraft.doc = v; break;
       case "vguard": this.vdraft.guardian = !this.vdraft.guardian; break;
       case "vin": this.visitorIn(); break;
@@ -364,7 +370,7 @@ export class AttendDesk {
 }
 
 // ---- drawing ------------------------------------------------------------------------------------------------------------
-export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean }
+export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean; /** a distance in the reader's own way */ metres?: (m: number) => string }
 const atOn = (on: boolean): string => `aria-pressed="${on}"`;
 const atChip = (s: St, L: AtLook): string => `<span class="chip st-${s}">${L.icon(`status-${s}`)}<span>${esc(L.t(`st_${s}`))}</span></span>`;
 const atTag = (text: string, kind = ""): string => `<span class="tag ${kind}">${esc(text)}</span>`;
@@ -402,6 +408,8 @@ const AT_FIELD: Record<string, [string, string]> = { ppl_at_name_needed: ["atNam
 function atNotice(L: AtLook, key: string, text: string): string {
   const f = AT_FIELD[key];
   const n: Notice = f ? { level: "error", text, field: f[0], fix: { label: L.t("fd_go_to", { field: L.t(f[1]) }), focus: f[0] } }
+    : key === "ppl_at_pk_set" ? { level: "success", text }
+    : key === "ppl_at_pk_first" ? { level: "error", text, fix: { label: L.t("ppl_at_pk_here"), act: "at:pkhere" } }
     : key === "ppl_at_limit" ? { level: "error", text, how: L.t("fd_owner_plan") }
     : key === "ppl_at_not_allowed" ? { level: "error", text, how: L.t("fd_choose_other") }
     : key === "ppl_door_pin_wrong" ? { level: "error", text, how: L.t("fd_type_again") }
@@ -495,6 +503,9 @@ export function devicesView(d: AttendDesk, L: AtLook): string {
     + atCard("door_devices", L.t("ppl_at_door_devices"), `<ul class="list">${d.devices.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span><span class="sub">${esc(L.t(x.locked ? "ppl_at_locked" : "ppl_at_added"))}</span></span></div></li>`).join("")}</ul>
       <p class="sub">${esc(L.t("ppl_at_only_added"))}${p.door_devices !== null ? ` ${esc(L.t("ppl_at_device_limit", { n: p.door_devices }))}` : ""}</p>`)
     + atCard("device_lock", L.t("ppl_at_lost_device"), `<ul class="list">${d.devices.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span></span><button type="button" class="ghost small" data-act="at:lockdev:${x.id}" ${atOff(x.locked || !L.mayManage)}>${esc(L.t(x.locked ? "ppl_at_locked" : "ppl_at_lock"))}</button></div></li>`).join("")}</ul><p class="sub">${esc(L.t("ppl_at_lock_note"))}</p>`)
+    + atCard("own_phone", L.t("ppl_at_pk_title"), `<p class="sub">${esc(L.t("ppl_at_pk_note"))}</p>${d.note === "ppl_at_pk_first" || d.note === "ppl_at_pk_set" ? atNotice(L, d.note, L.t(d.note)) : ""}${d.note === "ppl_at_pk_first" ? "" : `<button type="button" class="ghost inline" data-act="at:pkhere" ${atOff(!L.mayManage)}>${esc(L.t("ppl_at_pk_here"))}</button>`}
+      <p class="sub" id="pkR">${esc(L.t("ppl_at_pk_radius"))}</p><div class="ph-choices small" role="group" aria-labelledby="pkR" data-order="fixed" data-why="time_size">${PHONE_CLOCK.radius_m.map((m) => `<button type="button" class="ph-choice" data-act="at:pkr:${m}" ${atOn(d.phoneIn.radius === m)} ${atOff(!L.mayManage)}><strong>${esc(L.metres?.(m) ?? `${m} m`)}</strong></button>`).join("")}</div>
+      <button type="button" class="ph-toggle" data-act="at:pkon" ${atOn(d.phoneIn.on)} ${atOff(!L.mayManage)}><span>${esc(L.t("ppl_at_pk_title"))}</span><strong>${esc(L.t(d.phoneIn.on ? "ppl_on" : "ppl_off"))}</strong></button>`)
     + atCard("clock_guard", L.t("ppl_at_clock_guard"), `<button type="button" class="ph-toggle" data-act="at:clock" ${atOn(d.clockWrong)}><span>${esc(L.t("ppl_at_sandbox_clock"))}</span><strong>${esc(L.t(d.clockWrong ? "ppl_on" : "ppl_off"))}</strong></button><p class="sub">${esc(L.t("ppl_at_clock_note"))}</p>
       ${(["face", "finger"] as const).map((m) => `<button type="button" class="ph-toggle" data-act="at:reader:${m}" ${atOn(d.readers[m])}><span>${esc(L.t(`ppl_at_reader_${m}`))}</span><strong>${esc(L.t(d.readers[m] ? "ppl_on" : "ppl_off"))}</strong></button>`).join("")}
       <button type="button" class="ph-toggle" data-act="at:allow" ${atOn(d.allow.face && d.allow.finger)}><span>${esc(L.t("ppl_at_country_allows"))}</span><strong>${esc(L.t(d.allow.face && d.allow.finger ? "ppl_on" : "ppl_off"))}</strong></button>`);

@@ -1660,6 +1660,17 @@
     "until_day"
    ],
    "note": "An inspector got a view that only reads and ends by itself."
+  },
+  "PhoneClocked": {
+   "written_by": "cloud",
+   "payload": [
+    "record_id",
+    "member_id",
+    "place_id",
+    "direction",
+    "please_check"
+   ],
+   "note": "A person checked in or out with their own phone, inside the area of their place of work (catalog/phone-clock.v1.json). Never a position, a distance or a name."
   }
  }
 }

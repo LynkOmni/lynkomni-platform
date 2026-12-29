@@ -1,0 +1,16 @@
+{
+ "$id": "catalog/phone-clock.v1.json",
+ "description": "LynkAttend: checking in and out with a person's own phone, only inside the area around their place of work (leader gap mobile_geofence, build section 7).",
+ "rule": "An owner or a manager switches it on for one place and sets the area by standing there. The person presses; their place is asked once, through the one permission gate, and is used only to answer yes or no: it is never kept, never shown to anybody and never in an event. Three agreeing positions of the last two minutes inside the area are needed; a phone that is not sure, or a place made up by an app, is never a check-in, and the door or a manager is always the other way. The time, the place and the means are kept like any other check-in. Two people on one phone in a day is please check, never an accusation. Nobody is followed between checking in and out.",
+ "radius_m": [50, 100, 200, 500],
+ "radius_default_m": 100,
+ "fixes_needed": 3,
+ "fix_age_s": 120,
+ "fix_apart_s": 3,
+ "accuracy_max_m": 100,
+ "clock_ahead_s": 60,
+ "late_days": 3,
+ "says": ["here", "outside", "not_sure", "made_up"],
+ "refuse": ["off", "not_agreed", "not_registered", "outside", "not_sure", "made_up", "too_old"],
+ "flag": "same_phone"
+}

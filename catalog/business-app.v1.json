@@ -652,6 +652,7 @@
    "items": [
     "door_devices",
     "device_lock",
+    "own_phone",
     "clock_guard",
     "att_add_device"
    ],

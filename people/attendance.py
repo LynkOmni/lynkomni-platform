@@ -484,7 +484,7 @@ class Attendance:
         for (in_at, minutes) in s.db.execute("select in_at, minutes from at_records where member=? and minutes is not null", (member,)).fetchall():
             if years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, m["place"], s._local(pl["tz"], in_at)[0], minutes, n + years * 365 * DAY))
         s.db.execute("delete from at_records where member=?", (member,)); s.db.execute("delete from at_checkers where member=?", (member,)); s.db.execute("delete from at_leave where member=?", (member,))
-        s.db.execute("delete from at_names where member=?", (member,))
+        s.db.execute("delete from at_names where member=?", (member,)); s.p.phone_clock.forget(member)
         s.vault.delete_subject(member)
         s.db.execute("update at_members set deleted=?, id_ref=null, idcn_ref=null, contact_ref=null, pin_ref=null, id_check=null, pin_state='none' where member_id=?", (n, member))
         eid = s.cloud.event(merchant, "AttendanceDetailsDeleted", {"member_id": member, "by": by}, n)

@@ -1589,5 +1589,13 @@
  "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online.",
  "sn_title": "Names on shared screens",
  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
- "sn_initials": "Initials only"
+ "sn_initials": "Initials only",
+ "ppl_means_own_phone": "Own phone",
+ "ppl_flag_same_phone": "Same phone for two people",
+ "ppl_at_pk_title": "Check in with their own phone",
+ "ppl_at_pk_note": "Only inside the area around this place. Where a person is, is never kept.",
+ "ppl_at_pk_here": "Use where I am standing as the middle",
+ "ppl_at_pk_radius": "Distance around the middle",
+ "ppl_at_pk_first": "Set the middle of the place first.",
+ "ppl_at_pk_set": "The middle is set."
 }

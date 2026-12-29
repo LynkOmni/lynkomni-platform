@@ -376,7 +376,7 @@ function emulatorPage(id: string): string {
   return `${topBar(t("emp_bar"), pg.back)}<div class="body">${webNote()}${panelView(EMP, empLook(), !pg.family, path)}${flash()}</div>`;
 }
 /** LynkAttend in full (ts/src/attenddesk.ts): each sub-page of app.lynkomni.com/attendance, its title and what draws it. */
-const atLook = (): AtLook => ({ t, icon, clock, money: (c) => formatMoney(c, "USD", locale()), online: online(), partner: !S.realUser, mayManage: S.role === "owner" || S.role === "manager" });
+const atLook = (): AtLook => ({ t, icon, clock, money: (c) => formatMoney(c, "USD", locale()), online: online(), partner: !S.realUser, mayManage: S.role === "owner" || S.role === "manager", metres: (m) => new Intl.NumberFormat(locale(), { style: "unit", unit: "meter" }).format(m) });
 const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | number> = {}): string => (isTest() ? t(k, vars) : (PACKS[lang]?.texts[k] ?? PACKS["en"]?.texts[k] ?? k).replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m))),
   dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang), own: (): string => S.lang, native: (lang: string): string => PACKS[lang]?.native ?? lang };
 const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
@@ -2409,6 +2409,9 @@ function act(a: string): void {
     draw(); return;
   }
   if (k === "qc") { openQuickCreate(v); return; }
+  if (a === "at:pkhere") {   // the middle of the place is where the manager stands: asked once, through the one gate
+    void PM_GATE.need("location").then(async (d) => { PM_STATES["location"] = d === "use" ? "allowed" : await accessState("location"); if (d === "use") PH.att.act("at:pkset", { online: online(), partner: !S.realUser }); draw(); }); return;
+  }
   if (a.startsWith("at:")) {
     PH.att.act(a, { online: online(), partner: !S.realUser, typed: (document.getElementById("atFull") as HTMLInputElement | null)?.value ?? "" });
     if (a === "at:new") S.hub = "attendance_new"; else if (a === "at:donenew") S.hub = "attendance_people";

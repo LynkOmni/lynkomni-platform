@@ -4750,9 +4750,9 @@
     {
      "id": "mobile_geofence",
      "leader": "Mobile clocking inside a geofence",
-     "lynkomni": "Not yet: clocking happens at the door device",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Check in and out with one's own phone, only surely inside the area a manager set, with the person's yes; no position is kept, a made-up place never counts, two people on one phone is please check, and it works offline",
+     "built": true,
+     "where": "people/phone_clock.py, core/phone_clock.py, ts/src/phoneclock.ts, ts/src/myclock.ts (account.lynkomni.com/work) and ts/src/attenddesk.ts (Door devices); tests/test_phone_clock.py"
     },
     {
      "id": "shift_swaps",
