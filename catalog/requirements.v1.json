@@ -5283,6 +5283,19 @@
    "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "MOT-29",
+   "title": "A night driver's week into a timesheet",
+   "does": "Trips over midnight, two vans at once, a long rest, a private trip and one nobody explained become a week of working hours",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every day's minutes hold as worked by hand, the unexplained trip is shown apart and not counted, a colleague never sees them, and nothing is sent by itself",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "SEA-01",
    "title": "A voyage from the check before leaving to the voyage report",
    "does": "A voyage is checked before it leaves, and a warning needs a reason; The planned line, the arrival time and the off-line alarm; A silent vessel is told ashore from its deadline, each step once; Anchor watch sounds on board, climbs, and never goes quiet while the boat is still outside; Man overboard is never refused, shows the way back, and only who commands ends it; The logbook is sealed and corrected only by a new line; Rest against the organisation's own rule, and certificates; Fuel, the noon report and the voyage report; The weather is over the limits, within them or unknown, never safe; Areas and catches ask for a look, never accuse",

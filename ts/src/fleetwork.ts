@@ -17,6 +17,8 @@ export interface FwRound { id: string; unit: string; driver: string; ended: numb
 export interface FwLevel { unit: string; t: number; ml: number; check: "fell_standing" | "fell_fast" | "rose" | null }
 export interface FwLimit { unit: string; kind: FwGauge; low: number | null; high: number | null }
 export interface FwPayIn { id: string; unit: string; driver: string; amount: number; currency: string; from: string; weekdays: readonly number[]; total: number | null; ended: string | null; off: { day: string; reason: string; by: string }[]; paid: { id: string; day: string; amount: number; way: "cash" | "electronic"; state: "queued" | "confirmed" | "failed"; by: string }[] }
+/** One day of a driver, in whole minutes: `work` is driving and the short pauses between trips. Times are UTC seconds. */
+export interface FwDayWork { day: string; from: number; to: number; work: number; drive: number; pause: number }
 /** The word that says what a tank did. */
 export const FW_KINDS = { fell_standing: "dv_w_fell", fell_fast: "dv_w_fast", rose: "dv_w_rose" } as const;
 const fwNo = (why: string): MoRes => ({ ok: false, why }), fwInt = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n);
@@ -136,6 +138,24 @@ const first = this.M.trips.reduce((m, t) => (t.unit === u.id ? Math.min(m, t.sta
       const share_bp = days ? fwShare(used.size, 10_000, days) : 0;
       return { unit: u.id, days, used: used.size, share_bp, metres: this.distance(u.id, start, end), moving_s: trips.reduce((s, t) => s + t.duration_s - t.stopped_s, 0), idle_s: trips.reduce((s, t) => s + t.idle_s, 0), hint: days >= FW.use.min_days && share_bp < FW.use.hardly_bp && !this.pulls.some((p) => p.trailer === u.id) ? "hardly_used" as const : null };
     }).sort((x, y) => x.share_bp - y.share_bp || (x.unit < y.unit ? -1 : 1));
+  }
+
+  // ---- a driver's working hours, from the trips ----
+  /** The days of a week from `from` (UTC seconds of its first midnight there), worked from business trips. `unsaid` trips have no purpose
+   *  yet and are not counted. Two vehicles at one time count once, and a trip over midnight is shared between its days. */
+  workDays(driver: string, from: number, offset_s: number, who: string): { days: FwDayWork[]; unsaid: number } | null {
+    if (who !== driver && !this.may(who, MOTION.roles.manage)) return null;
+    const to = from + 7 * FW_DAY, mine = this.M.trips.filter((t) => t.driver === driver && t.end > from && t.start < to), J = FW.day.join_s;
+    const spans = mine.filter((t) => t.purpose === "business").map((t) => [t.start, t.end] as [number, number]).sort((a, b) => a[0] - b[0]);
+    const union = (join: number): [number, number][] => { const r: [number, number][] = []; for (const [a, b] of spans) { const l = r.at(-1); if (l && a - l[1] <= join) l[1] = Math.max(l[1], b); else r.push([a, b]); } return r; };
+    const drives = union(0), blocks = union(J), days: FwDayWork[] = [];
+    const inside = (list: [number, number][], a: number, b: number): [number, number][] => list.map(([x, y]) => [Math.max(a, x), Math.min(b, y)] as [number, number]).filter(([x, y]) => y > x), sum = (list: [number, number][]): number => list.reduce((s, [x, y]) => s + y - x, 0);
+    for (let a = from; a < to; a += FW_DAY) {
+      const w = inside(blocks, a, a + FW_DAY); if (!w.length) continue;
+      const work = sum(w), first = w[0]![0], last = w.at(-1)![1];
+      days.push({ day: fwDay(a + offset_s), from: first, to: last, work: fwShare(work, 1, 60), drive: fwShare(sum(inside(drives, a, a + FW_DAY)), 1, 60), pause: fwShare(last - first - work, 1, 60) });
+    }
+    return { days, unsaid: mine.filter((t) => t.purpose === null).length };
   }
 
   // ---- the walk to the back of the bus ----

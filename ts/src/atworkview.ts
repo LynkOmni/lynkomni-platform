@@ -8,7 +8,7 @@ import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 export interface AwHost {
   t: (k: string, v?: Record<string, string | number>) => string; motion: () => LiveMotion; who: () => string; boss: () => boolean; now: () => number; offset: () => number;
-  top: (page: string) => string; said: (r: MoRes, word?: string) => boolean; empty: () => string; drivers: () => string[]; currency: () => string; money: (n: number, cur: string) => string; minor: (text: string, cur: string) => number | null;
+  top: (page: string) => string; said: (r: MoRes, word?: string) => boolean; empty: () => string; drivers: () => string[]; currency: () => string; money: (n: number, cur: string) => string; minor: (text: string, cur: string) => number | null; /** The first moment of this week or the last one there, in UTC seconds. */ week: (which: "now" | "last") => number;
 }
 const awEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const AW_WHY: Record<string, string> = { coupled: "dv_w_coupled", circle: "dv_w_coupled", code: "dv_w_short", other_code: "dv_w_other", agreed_already: "dv_w_has", no_driver: "gd_why_driver", still_open: "dv_w_open", no_code: "dv_w_short" };
@@ -33,9 +33,18 @@ export class AtWorkView {
   draw(page: string): string {
     const top = this.h.top(page); if (!this.h.motion().units.length) return top + this.h.empty();
     this.W.tick(); const boss = this.h.boss();
-    return `${top}${this.buses()}${boss ? this.use() : ""}${this.trailers()}${this.tanks()}${this.payIns()}`;
+    return `${top}${this.buses()}${boss ? this.use() : ""}${this.hours()}${this.trailers()}${this.tanks()}${this.payIns()}`;
   }
 
+  /** The hours of one driver in a week, from the trips: a driver sees their own. */
+  private hours(): string {
+    const boss = this.h.boss(), D = this.h.drivers().map((d) => [d, d] as [string, string]), who = boss ? this.pick("hdriver", D) : this.h.who(); if (!who) return "";
+    const w = this.W.workDays(who, this.h.week(this.f["hweek"] === "now" ? "now" : "last"), this.h.offset(), this.h.who()); if (!w) return "";
+    const at = (s: number): string => new Date((s + this.h.offset()) * 1000).toISOString().slice(11, 16), hm = (m: number): string => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+    const rows = w.days.map((d) => this.row(d.day, `<bdi dir="ltr">${at(d.from)} → ${at(d.to)}</bdi> · ${awEsc(this.t("dv_driving"))}: <bdi>${hm(d.drive)}</bdi>`, `<strong><bdi>${hm(d.work)}</bdi></strong>`)), all = w.days.reduce((s, d) => s + d.work, 0);
+    const pick = `<div class="acl-form">${boss ? this.select("hdriver", "gd_driver", D) : ""}${this.select("hweek", "bu_col_week", [["last", this.t("dv_last_week")], ["now", this.t("dv_this_week")]])}</div>`;
+    return this.section("dv_w_hours", `${pick}${this.list(rows)}${rows.length ? `<p><strong>${awEsc(this.t("acl_col_total"))}: <bdi>${hm(all)}</bdi></strong></p>` : ""}${w.unsaid ? `<p class="note">${awEsc(this.t("dv_w_unsaid", { n: w.unsaid }))}</p>` : ""}`, "dv_w_hours_rule");
+  }
   private buses(): string {
     const W = this.W, open = W.rounds.filter((r) => r.closed === null), boss = this.h.boss(), opts = this.units();
     const late = open.filter((r) => r.told).map((r) => noticeHtml(this.t, { level: "error", text: `\u2068${this.name(r.unit)}\u2069: ${this.t("dv_w_open")}`, how: this.t("dv_w_call") })).join("");
@@ -87,7 +96,7 @@ export class AtWorkView {
     else return false;
     return true;
   }
-  input(k: string, value: string): boolean { if (!k.startsWith("f:")) return false; this.f[k.slice(2)] = value; return k === "f:trailer"; }
+  input(k: string, value: string): boolean { if (!k.startsWith("f:")) return false; this.f[k.slice(2)] = value; return k === "f:trailer" || k === "f:hdriver" || k === "f:hweek"; }
 
   /** A coupled trailer, a tank that fell in the night, a bus whose seats wait, and a taxi that is paid in. */
   sample(day0: number, set: (t: number) => void, trailer: string): void {

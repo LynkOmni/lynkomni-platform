@@ -496,6 +496,18 @@
    "build_section": "9B"
   },
   {
+   "id": "motion-hr",
+   "from": "lynkmotion_land",
+   "to": "lynkhr",
+   "what": "A driver's hours from business trips fill in a timesheet draft, which the driver checks and sends",
+   "events": [
+    "TripEnded"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": "7B"
+  },
+  {
    "id": "motion-acc",
    "from": "lynkmotion_land",
    "to": "lynkacc",

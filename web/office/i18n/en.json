@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "058504a179263fff935faae64bec095106c452564ea5ebd7bf730a87db3cc356",
+ "source_sha256": "765cc4282656d3bcc9bef05ba6d1f4dcb1efcfd4ca3838280754cdd4012f821f",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14396,6 +14396,9 @@
   "dv_w_uncouple": "Uncouple",
   "dv_w_use": "Use in the last 28 days",
   "dv_w_used": "{n} of {all} days",
-  "of_page_dv_work": "Vehicles at work"
+  "of_page_dv_work": "Vehicles at work",
+  "dv_w_hours": "Working hours from the trips",
+  "dv_w_hours_rule": "A pause of up to an hour between two trips counts as work. Private trips are left out. The driver looks at the hours before they go into a timesheet.",
+  "dv_w_unsaid": "Trips without a purpose, not counted: {n}"
  }
 }

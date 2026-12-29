@@ -1686,5 +1686,7 @@ test("LynkMotion: the Vehicles at work page, a tank that fell, a trailer, the wa
   type(`back${r}`, "K7P-24M"); act(`aw:read:${r}`); assert.ok(!clean().includes(`aw:read:${r}`));
   const t = /of:dv:aw:off:(\w+)/.exec(clean())![1]!; act(`aw:off:${t}`); assert.ok(!/of:dv:aw:off:/.test(clean())); act("aw:couple"); assert.match(clean(), /of:dv:aw:off:/);
   type("litres", "x"); act("aw:level"); assert.match(clean(), /Type the litres/);
+  // Rose drove four days last week, 8:00 to 11:00 and 12:00 to 14:00: the hour between counts as work, so 6:00 a day and 24:00 in all.
+  type("hdriver", "Rose"); h = clean(); assert.match(h, /Working hours from the trips/); assert.match(h, /24:00/); assert.match(h, /08:00 → 14:00/);
   const p = /of:dv:aw:cash:(\w+)/.exec(clean())![1]!; type(`cash${p}`, "20"); act(`aw:cash:${p}`); h = clean(); assert.match(h, /Left to pay/); assert.match(h, /Kept|kept|Saved|saved/);
 });

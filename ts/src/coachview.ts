@@ -11,6 +11,7 @@ import type { CoEvent, CoSeen, CoTip, HoLimits, HoLimit } from "./coachlive.js";
 import { DW_WHY, DashView } from "./dashview.js";
 import { AW_WHY, AtWorkView } from "./atworkview.js";
 import { FleetView } from "./fleetview.js";
+import { TRIP_HOURS } from "./triphours.js";
 import { flBooksDoor } from "./fleetlive.js";
 import type { LiveBooks } from "./acclive.js";
 import { DataGrid } from "./datagrid.js";
@@ -37,7 +38,13 @@ export class DriveView {
     this.fleet = new FleetView({ t: this.t, motion: () => this.M, who: () => this.who, boss: () => this.boss(), now: () => this.now, offset: () => this.off(), books: flBooksDoor(c.books), money: c.money, minor: c.minor, top: (p) => this.top(p), said: (x, w) => this.said(x, w), tell: (ok, text) => { this.note = { ok, text }; },
       addDriver: (name) => { const had = this.people.find((p) => p.id.toLowerCase() === name.toLowerCase()); if (had) return had.id; this.people.push({ id: name, role: "driver" }); return name; } });
     this.dash = new DashView({ t: this.t, motion: () => this.M, coach: () => this.C, who: () => this.who, boss: () => this.boss(), now: () => this.now, offset: () => this.off(), top: (p) => this.top(p), said: (r, w) => this.said(r, w), empty: () => this.none(), name: (id) => { const p = MV_STAFF.find((x) => x.id === id); return p ? this.t(p.word) : id; } });
-    this.work = new AtWorkView({ t: this.t, motion: () => this.M, who: () => this.who, boss: () => this.boss(), now: () => this.now, offset: () => this.off(), top: (p) => this.top(p), said: (r, w) => this.said(r, w), empty: () => this.none(), drivers: () => this.drivers(), currency: () => flBooksDoor(c.books).currency(), money: c.money, minor: c.minor });
+    this.work = new AtWorkView({ t: this.t, motion: () => this.M, who: () => this.who, boss: () => this.boss(), now: () => this.now, offset: () => this.off(), top: (p) => this.top(p), said: (r, w) => this.said(r, w), empty: () => this.none(), drivers: () => this.drivers(), currency: () => flBooksDoor(c.books).currency(), money: c.money, minor: c.minor, week: (x) => this.C.weekOf(this.now) - (x === "now" ? 0 : MV_WEEK) });
+    TRIP_HOURS.ask = (name, monday) => this.hours(name, monday);
+  }
+  /** Link motion-hr: LynkHR's timesheet asks for the working days of the one driver with this name. */
+  private hours(name: string, monday: string): { day: string; minutes: number }[] | null {
+    const who = this.drivers().filter((d) => d.toLowerCase() === name.trim().toLowerCase()), at = Date.parse(`${monday}T00:00:00Z`) / 1000; if (who.length !== 1 || !Number.isInteger(at)) return null;
+    return this.work.W.workDays(who[0]!, at - this.off(), this.off(), who[0]!)?.days.map((d) => ({ day: d.day, minutes: d.work })) ?? null;
   }
   private none(): string { return `<div class="of-empty"><p>${mvEsc(this.t("sd_none"))}</p><p class="note">${mvEsc(this.t("dv_first"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`; }
   private make(): LiveCoach { return new LiveCoach(this.M, 25_000, () => this.c.law?.() ?? null, () => this.off()); }

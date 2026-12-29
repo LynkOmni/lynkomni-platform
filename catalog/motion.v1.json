@@ -331,6 +331,9 @@
    "again_s": 1800,
    "stale_s": 3600
   },
+  "day": {
+   "join_s": 3600
+  },
   "pay_in": {
    "record": [
     "owner",
@@ -339,6 +342,6 @@
    ],
    "days_max": 3660
   },
-  "rule": "A trailer is behind one unit at a time, and its distance is the distance of whatever pulled it while it was coupled. A unit is called hardly used only after 28 days on the books and when it moved on fewer than one day in five; it is a hint, and a person decides. How often and how long units were at a place comes out as totals of units, never of a driver. The part of a field that was worked, worked twice or left out is worked from where the machine was and how wide it works, and is always an estimate. A bus round closes only when somebody has walked to the back and read the code there; without it the operator is told after ten minutes. It looks at the bus, never at a child. A tank that falls faster than the unit can use, or while it stands, shows Please check: a leak and a loose sensor look the same as a theft, so it is never an accusation. A reading from on board that leaves its safe range is told once in half an hour, and a silent sensor is said to be silent, never fine. A driver who pays the owner in for each day sees the same figures as the owner; a day off is written by the owner with its reason, cash is written by whoever took it and never by the driver alone, any other way counts only when the provider confirms it, and late money never locks, slows or stops a vehicle."
+  "rule": "A trailer is behind one unit at a time, and its distance is the distance of whatever pulled it while it was coupled. A unit is called hardly used only after 28 days on the books and when it moved on fewer than one day in five; it is a hint, and a person decides. How often and how long units were at a place comes out as totals of units, never of a driver. The part of a field that was worked, worked twice or left out is worked from where the machine was and how wide it works, and is always an estimate. A bus round closes only when somebody has walked to the back and read the code there; without it the operator is told after ten minutes. It looks at the bus, never at a child. A tank that falls faster than the unit can use, or while it stands, shows Please check: a leak and a loose sensor look the same as a theft, so it is never an accusation. A reading from on board that leaves its safe range is told once in half an hour, and a silent sensor is said to be silent, never fine. A driver who pays the owner in for each day sees the same figures as the owner; a day off is written by the owner with its reason, cash is written by whoever took it and never by the driver alone, any other way counts only when the provider confirms it, late money never locks, slows or stops a vehicle. Working hours come from business trips only: a pause of up to an hour between two of them counts as work, a longer one is a break, a private trip is left out and a trip nobody has explained is shown apart. They are a draft: the driver looks at them and changes them before they reach a timesheet."
  }
 }

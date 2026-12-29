@@ -6,6 +6,7 @@
  *  working records (ts/src/workforcelive.ts, shared with ts/src/workforceview.ts, whose Working as and sample they use). Pay is
  *  shown only to the person, HR and the owner. Words live in web/work (prefix py_). The host binds data-act (wk:py:...) and data-in
  *  (wk:py:...). */
+import { TRIP_HOURS } from "./triphours.js";
 import { LivePay } from "./paylive.js";
 import type { PayRun, Payslip, TimeLine, Suggested, WorkTime, WorkTimeField } from "./paylive.js";
 import type { WorkforceView } from "./workforceview.js";
@@ -142,7 +143,7 @@ export class PayView {
     return `${this.top("hr_time", "py_rule_hr_time")}
       ${this.section("py_timesheets", sheets.length ? this.table(["wf_f_name", "py_f_week", "py_col_hours", "py_col_on_projects", "wf_col_state", "of_col_action"], sheets, [2, 3]) : this.none(), "py_ts_rule")}
       ${this.open.startsWith("tsno:") ? this.section("py_return", `${this.field("pyTsWhy", "tswhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`dotsno:${this.open.slice(5)}`, "py_return", "primary")}${this.btn("close", "crl_cancel")}</div>`) : ""}
-      ${this.section("py_send_timesheet", `<div class="acl-form">${this.select("pyTsP", "tsp", "wf_f_name", this.people())}${this.field("pyTsW", "tsw", "py_f_week", "py_hint_week")}</div>${this.grid().html(this.c.t, pyEsc, "wk:py:grid")}<div class="acl-acts">${this.btn("sheet", "wf_send_request", "primary")}</div>`, "py_week_rule")}
+      ${this.section("py_send_timesheet", `<div class="acl-form">${this.select("pyTsP", "tsp", "wf_f_name", this.people())}${this.field("pyTsW", "tsw", "py_f_week", "py_hint_week")}</div>${this.grid().html(this.c.t, pyEsc, "wk:py:grid")}<div class="acl-acts">${this.btn("sheet", "wf_send_request", "primary")}${TRIP_HOURS.ask ? this.btn("trips", "py_from_trips") : ""}</div>`, "py_week_rule")}
       ${this.section("py_shifts", shifts.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_rest"], shifts) : this.none(), "py_shift_rule")}
       ${this.section("py_plan_shift", `<div class="acl-form">${this.select("pyShP", "shp", "wf_f_name", this.people())}${this.field("pyShD", "shd", "wf_f_day", "of_hint_date")}${this.field("pyShS", "shs", "py_f_start", "py_hint_start")}${this.field("pyShE", "she", "py_f_end", "py_hint_end")}${this.field("pyShB", "shb", "py_f_break", "py_hint_break", "numeric")}${this.select("pyShA", "sha", "py_f_agreed", yes)}</div><div class="acl-acts">${this.btn("shift", "acl_save", "primary")}</div>`)}
       ${this.openShiftsHtml()}${this.swapsHtml()}${this.suggestHtml()}${this.timeRulesHtml()}
@@ -305,6 +306,11 @@ export class PayView {
       const vals = PY_WT.map((x) => { const raw = (f[`wt_${x}`] ?? "").trim(); return raw === "" ? null : pyWhole(raw) ?? -1; });
       const w = Object.fromEntries(PY_WT.map((x, i) => [x, vals[i]!])) as unknown as WorkTime;
       this.said(P.setTimeRules((f["wtc"] ?? "").trim().toUpperCase(), w, who), "wf_ok_saved");
+    }
+    else if (k === "trips") {      // link motion-hr: a draft from LynkMotion, which the person looks at before sending
+      const who2 = f["tsp"] ?? this.people()[0]?.[0] ?? "", wk = (f["tsw"] ?? "").trim(), days = TRIP_HOURS.ask?.(this.name(who2), wk) ?? [];
+      if (days.length) { this.tg.rows = days.map((d) => ({ day: d.day, hours: `${Math.floor(d.minutes / 60)}:${String(d.minutes % 60).padStart(2, "0")}`, project: "" })); this.note = { ok: true, text: this.t("py_ok_trips") }; }
+      else this.note = { ok: false, text: this.t(/^\d{4}-\d{2}-\d{2}$/.test(wk) ? "py_no_trips" : "pay_why_week") };
     }
     else if (k === "sheet") {
       const rows = this.grid().filled(), lines = rows.map((r) => ({ day: (r["day"] ?? "").trim(), minutes: pyMinutes(r["hours"]) ?? -1, project: r["project"] ?? "" }));

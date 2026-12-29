@@ -108,3 +108,19 @@ test("MOT-28 a motorbike taxi pays its owner in for each day until it is the dri
   assert.ok(w.provider(p, e, true).ok); w.provider(p, e, false); assert.equal(w.payState(p, "owe")!.ahead, 3000);  // the provider's first answer stands
   w.payIn(p, 9000, "cash", "owe"); const s = w.payState(p, "dan", "2026-12-31")!; assert.deepEqual([s.due, s.paid, s.late, s.left, s.own], [30_000, 30_000, 0, 0, true]);
 });
+
+test("MOT-29 a night driver's week: over midnight, two vans at once, a long rest, a private trip and one nobody explained", () => {
+  const { m, w, a, b } = make(), O = 3600;                                                  // the clock there is one hour ahead of UTC
+  const put = (u: string, start: number, min: number, purpose: "business" | "private" | null, driver = "dan"): void => { m.trips.push({ id: `n${m.trips.length}`, unit: u, driver, purpose, claimed: null, differs_m: 0, start, end: start + min * 60, distance_m: 1000, duration_s: min * 60, stopped_s: 0, idle_s: 0 } as never); };
+  const mon = T - O, h = (d: number, x: number): number => mon + d * D + x * 3600;           // hours on the wall clock there
+  put(a, h(0, 22), 90, "business"); put(a, h(0, 23) + 45 * 60, 60, "business");              // 22:00-23:30, a pause of 15 minutes, 23:45-00:45
+  put(b, h(1, 9), 60, "business"); put(a, h(1, 9) + 30 * 60, 60, "business");                // two vans at one time: 9:00-10:30
+  put(a, h(1, 13), 120, "business");                                                        // two and a half hours later: a break
+  put(a, h(2, 8), 300, "private"); put(a, h(3, 8), 45, null); put(b, h(1, 9), 600, "business", "eve");
+  const r = w.workDays("dan", mon, O, "dan")!;
+  assert.equal(r.unsaid, 1); assert.deepEqual(r.days.map((d) => d.day), ["2026-11-02", "2026-11-03"]);
+  assert.deepEqual([r.days[0]!.work, r.days[0]!.drive, r.days[0]!.pause], [120, 105, 0]);   // 22:00-24:00, of which 90 + 15 minutes driving
+  // Tuesday: 00:00-00:45, 9:00-10:30, 13:00-15:00 = 45 + 90 + 120 = 255; from 00:00 to 15:00 is 900, so 645 minutes of breaks
+  assert.deepEqual([r.days[1]!.work, r.days[1]!.drive, r.days[1]!.pause], [255, 255, 645]);
+  assert.equal(w.workDays("dan", mon, O, "eve"), null); assert.equal(w.workDays("dan", mon, O, "mia")!.days.length, 2);
+});
