@@ -14,10 +14,10 @@
 .bk-nav:hover { background: var(--bg-subtle); } .bk-nav[aria-current="page"] { color: var(--brand-ink); box-shadow: inset 0 -3px 0 var(--brand-primary); border-radius: 0; }
 .bk-burger { display: none; }
 /* the picture, the words on it and the search that stands on its foot */
-.bk-hero { position: relative; overflow: hidden; block-size: 560px; isolation: isolate; }
+.bk-hero { position: relative; overflow: hidden; block-size: clamp(460px, 36cqi, 700px); isolation: isolate; }
 .bk-scene, .bk-scene svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; } .bk-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-base) 78%, transparent), transparent 52%); pointer-events: none; }
-.bk-words { position: relative; z-index: 2; max-inline-size: 1200px; margin-inline: auto; padding: 44px 20px 0; } .bk-words h1 { margin: 0; max-inline-size: 12em; font: 800 clamp(30px, 5cqi, 56px)/1.08 var(--font-heading); overflow-wrap: anywhere; text-wrap: balance; } .bk-words p { margin: 12px 0 0; max-inline-size: 34em; font-size: 18px; font-weight: 500; }
-.bk-panel { position: relative; z-index: 3; max-inline-size: 1200px; margin: -190px auto 0; inline-size: calc(100% - 32px); padding: 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--device-glass) 55%, transparent); }
+.bk-words { position: relative; z-index: 2; max-inline-size: 1200px; margin-inline: auto; padding: clamp(22px, 3cqi, 52px) 20px 0; } .bk-words h1 { margin: 0; max-inline-size: 12em; font: 800 clamp(30px, 5cqi, 56px)/1.08 var(--font-heading); overflow-wrap: anywhere; text-wrap: balance; } .bk-words p { margin: 12px 0 0; max-inline-size: 34em; font-size: 18px; font-weight: 500; }
+.bk-panel { position: relative; z-index: 3; max-inline-size: 1200px; margin: -64px auto 0; inline-size: calc(100% - 32px); padding: 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--device-glass) 55%, transparent); }
 .bk-panel .pwait > .bc > .bc-head:first-child { display: none; } .bk-panel .pwait > .bc > .bc-form, .bk-panel .pwait > .bc > .bc-ask0 > .bc-form { border: 0; padding: 0; background: none; }
 .bk-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 16px; } .bk-tab { min-block-size: 44px; padding: 0 16px; border: 1px solid var(--border-input); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; font-size: 14px; cursor: pointer; } .bk-tab[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
 .bk-main { max-inline-size: 1000px; margin-inline: auto; padding: 24px 20px 40px; }
@@ -35,7 +35,7 @@
 @container (max-width: 760px) {
   .bk-bar { padding: 6px 12px; } .bk-logo .bk-mark { inline-size: 104px; } .bk-name { display: none; } .bk-tools { gap: 6px; } .bk-lang { inline-size: 92px; } .bk-tool:not(.bk-only) span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } .bk-tool:not(.bk-only) { padding: 0; } .bk-burger { display: inline-flex; }
   .bk-links { display: none; } .bk-links.open { display: block; padding: 4px 12px 12px; } .bk-links ul { flex-direction: column; } .bk-nav { inline-size: 100%; }
-  .bk-hero { block-size: 430px; } .bk-words { padding: 24px 16px 0; } .bk-words p { font-size: 16px; } .bk-panel { margin-block-start: -110px; padding: 14px; inline-size: calc(100% - 24px); } .bk-main { padding: 16px 14px 28px; } .bk-sec { margin-block-start: 34px; padding-inline: 14px; } .bk-sec h2 { font-size: 22px; } .bk-foot { padding-inline: 14px; }
+  .bk-hero { block-size: 400px; } .bk-words { padding: 24px 16px 0; } .bk-words p { font-size: 16px; } .bk-panel { margin-block-start: -40px; padding: 14px; inline-size: calc(100% - 24px); } .bk-main { padding: 16px 14px 28px; } .bk-sec { margin-block-start: 34px; padding-inline: 14px; } .bk-sec h2 { font-size: 22px; } .bk-foot { padding-inline: 14px; }
 }
 /* what moves; it stands still for a person who switched movement off and in light mode */
 @media (prefers-reduced-motion: no-preference) {
