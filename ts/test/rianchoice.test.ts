@@ -10,3 +10,4 @@ test("controls and the meter agree", () => {
 });
 test("figures and quotes are checked the same way", () => { for (const [v, t, d, want] of V.written) assert.equal(R.rcWritten(riParse2(v), (t as string[]).map((text) => ({ text })), d), want); for (const [t, s, want] of V.checks) assert.deepEqual(R.rcCheck(t, V.sources, s, { F1: riParse("22.5") }), want, t); });
 function riParse2(v: string): { n: bigint; d: bigint } { const [n, d] = v.split("/"); return { n: BigInt(n!), d: BigInt(d!) }; }
+test("a right sum without its braces is found and shown with its sum; a wrong or uncertain one is held back", () => { for (const [t, want] of V.own_sums) assert.deepEqual(R.rcCheck(t, V.told, "records"), want, t); });
