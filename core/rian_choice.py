@@ -195,20 +195,6 @@ def found_sum(value, amounts, asked):
     return " ".join((rian._plain(out[0][0]), out[0][1], rian._plain(out[0][2]))) if len(out) == 1 else None
 
 
-def found_sum(value, amounts, asked):
-    """The one simple sum of two figures that gives a figure the model worked out by itself: "186500 - 142000". None when there is none, when
-    several do, or when chance alone could. amounts: every figure the answer stands on; asked: the figures of the person's own words."""
-    F = CHOICE["check"]["found"]
-    every = sorted(set(amounts))
-    if value <= 0 or len(every) > F["figures_max"] or len(rian._plain(value).replace(".", "").strip("0")) < F["digits_min"]:
-        return None
-    big = [a for a in every if a > 0]
-    out = [(a, "+", b) for i, a in enumerate(big) for b in big[i + 1:] if a + b == value] + [(a, "-", b) for a in big for b in big if a - b == value]
-    for n in sorted({n for n in asked if n.denominator == 1 and 1 < n <= F["counts_max"]}):
-        out += [(n, "*", a) for a in big if a != n and a * n == value] + [(a, "/", n) for a in big if a != n and a / n == value]
-    return " ".join((rian._plain(out[0][0]), out[0][1], rian._plain(out[0][2]))) if len(out) == 1 else None
-
-
 def check(text, sources, subject, known=None, decimal="."):
     """Works out the sums a model wrote between double braces and looks up every other figure and quote. sources: [{"name", "text"}] the answer
     stands on; known: {"F1": Fraction} checked figures its sums may name. {"show": the text or None, "state": "checked" | "not_checked" |
