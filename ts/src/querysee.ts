@@ -32,7 +32,7 @@ export function qyLabelTrail(label: string, words: readonly string[], h: QyHist 
 }
 
 /** One line of many looked at together (services/query_see.py table). `other` is an address of another website, `no` is no word. */
-export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string; kind: "page"; path: string; /** null: not read yet. */ status: number | null; hops: number; hidden: boolean; title: string; visits: number | null; before: number | null; fix: number | null; shows: number | null; clicks: number | null; /** Only when this page is asked for alone. */ more?: QyPageAll }
+export type QyTableRow = { line: string; kind: "site"; site: string; band: number | null; /** From the own list of links; null while there is none. */ links: number | null } | { line: string; kind: "other" | "no" } | { line: string; kind: "page"; path: string; /** null: not read yet. */ status: number | null; hops: number; hidden: boolean; title: string; visits: number | null; before: number | null; fix: number | null; shows: number | null; clicks: number | null; /** Only when this page is asked for alone. */ more?: QyPageAll }
   | { line: string; kind: "word"; word: string; figs: QyFigure[]; now: number | null; before: number | null; shows: number | null; clicks: number | null; /** Only when this word is asked for alone. */ more?: QyWordAll }
   | { line: string; kind: "group"; name: string; begins: string[]; more: QyGroupAll | null };
 /** Everything known about one own group of pages (services/query_see.py _group). null: nothing was counted or read yet. */

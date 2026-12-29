@@ -79,6 +79,20 @@ class Rivals(unittest.TestCase):
         for bad in (["a", 1, 0], ["a", 1, 2, "https://other.example/x"], ["a", 1, 2, "/x", 5], ["a", 1, 2, "/a b"], ["a", 1, "2"], ["a", 1, 2, 9]): self.assertNotEqual(self.go("rival_words", rival="oven.example", rows=[bad]), "accepted", bad)
         self.assertEqual(self.go("club", "staff", on=True), "not_allowed"); self.go("club", on=True); self.assertTrue(self.r.report("m", S, T)["club"]); self.q.forget("m"); self.assertFalse([t for t in R.QueryRivals.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
 
+    def test_what_moved_between_two_lists_of_a_rival(self):
+        self.go("rival", address="https://oven.example"); m = lambda: self.r.report("m", S, self.t)["rivals"][0]["moves"]; put = lambda *l: self.go("rival_words", rival="oven.example", rows=[list(x) for x in l])
+        put(("rye", 900, 4), ("cake", 100, 2), ("tart", 40, 8)); self.assertIsNone(m()); put(("rye", 900, 4), ("cake", 100, 2), ("tart", 40, 8), ("bun", 5, 1)); self.assertIsNone(m(), "the same day only mends the list"); one = self.t; self.t += 30 * Q.DAY
+        put(("rye", 900, 1), ("cake", 100, 2), ("roll", 70)); x = m(); self.assertEqual((x["new"], x["gone"], x["moved"]), ([["roll", 70, None]], [["tart", 40, 8], ["bun", 5, 1]], [["rye", 1, 4]])); self.assertLess(x["from"], x["to"]); self.t += Q.DAY; put(("other", 1, 1)); self.assertIsNone(m(), "nothing in common says nothing")
+        self.go("rival_out", rival="oven.example"); self.assertIsNone(self.q.db.execute("select 1 from qy_rivalwas").fetchone())
+
+    def test_any_website_is_looked_up_once_a_month(self):
+        self.assertEqual(self.r.known(["a.example"]), {} if not self.r.bands else self.r.known(["a.example"]))
+        class B:
+            n = 0
+            def month(s): return "2026-12"
+            def bands(s, l): s.n += 1; return {"a.example": 5000}
+        self.r.bands = b = B(); self.assertEqual((self.r.known(["a.example", "b.example"]), self.r.known(["b.example", "a.example"]), b.n), ({"a.example": 5000, "b.example": None}, {"a.example": 5000, "b.example": None}, 1))
+
     def test_ads_from_the_public_record(self):
         from services.query_partners import GoogleAdRecords, SandboxAdRecords
         row = lambda i, first, last, **k: {"id": i, "link": f"https://record.example/{i}", "kind": "text", "first": first, "last": last, "lands": ["DE", "TR"], "low": 10, "high": 20, **k}

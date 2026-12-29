@@ -40,7 +40,7 @@ test("QRY-09 rivals' words the business does not have, each once and the most se
   // 1,000 words; each of five rivals holds a fifth and every third word more. The business has the first 100: 900 are missing
   for (const k of range(5)) { v.f["rival"] = `rival${k}.example`; v.act("rival"); } await sync(); const all = range(1000).map((i): [string, number] => [`gap ${i}`, (i * 7919) % 100_003]); v.f["follow"] = all.slice(0, 100).map(([x]) => x).join("\n"); v.act("follow");
   for (const k of range(5)) { v.f["wordsof"] = `rival${k}.example`; v.f["rows"] = ["Keyword;Searches", ...all.filter((_, i) => i % 5 === k || i % 3 === 0).map(([w, n]) => `${w};${n}`)].join("\n"); v.act("rows"); v.act("bring"); assert.equal(v.note!.ok, true); } await sync();
-  const top = all.slice(100).sort((a, b) => b[1] - a[1])[0]!; const h = card(at("links") + at("words"), "qy_gp"); assert.ok(h.includes(top[0])); assert.ok(!h.includes(">gap 5<"));
+  const top = all.slice(100).sort((a, b) => b[1] - a[1])[0]!; const h = card(at("links") + at("words"), "qy_sd"); assert.ok(h.includes(top[0])); assert.ok(!h.includes(">gap 5<"));
 });
 test("QRY-13 three websites become one, and QRY-23 a move in one step each", () => {
   // three websites with ten pages; two titles stand on all three: 30 pages, 26 homes

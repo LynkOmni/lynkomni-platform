@@ -1753,7 +1753,8 @@
        }
       ],
       "changes": [],
-      "ads": null
+      "ads": null,
+      "moves": null
      }
     ],
     "band": null,
@@ -1962,6 +1963,30 @@
     "look": {
      "logo": null,
      "colour": null
+    },
+    "flow": {
+     "views": 36,
+     "visits": 21,
+     "pages": [
+      [
+       "/",
+       18,
+       18,
+       15
+      ],
+      [
+       "/rye",
+       15,
+       0,
+       0
+      ],
+      [
+       "/cakes",
+       3,
+       3,
+       0
+      ]
+     ]
     },
     "shows": [],
     "click_devices": {
@@ -3556,7 +3581,8 @@
        }
       ],
       "changes": [],
-      "ads": null
+      "ads": null,
+      "moves": null
      }
     ],
     "band": null,
@@ -3765,6 +3791,30 @@
     "look": {
      "logo": null,
      "colour": null
+    },
+    "flow": {
+     "views": 36,
+     "visits": 21,
+     "pages": [
+      [
+       "/",
+       18,
+       18,
+       15
+      ],
+      [
+       "/rye",
+       15,
+       0,
+       0
+      ],
+      [
+       "/cakes",
+       3,
+       3,
+       0
+      ]
+     ]
     },
     "shows": [],
     "click_devices": {
@@ -4174,6 +4224,7 @@
      "logo": null,
      "colour": null
     },
+    "flow": null,
     "shows": [],
     "click_devices": {},
     "path": null,

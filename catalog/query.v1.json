@@ -3719,6 +3719,7 @@
   "rule": "How the business's own pages hang together, from the last website check: how many taps each is from the start page, which pages are linked most, which are far away, and which no page links to. The most visited come first, because they lose most."
  },
  "table": {
+  "flow_pages": 200,
   "words": 10,
   "group_pages": 20,
   "found": 50,

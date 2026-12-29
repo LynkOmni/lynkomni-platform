@@ -5,6 +5,7 @@ import datetime as dt
 import html
 import hashlib
 import ipaddress
+import collections
 import json
 import re
 import secrets
@@ -185,6 +186,15 @@ class QuerySee:
         """Steps from page to page, from the smallest group up; nobody's own walk is ever put together."""
         return [{"from": a, "to": b, "n": n} for a, b, n in s.db.execute("select came, page, sum(n) from qy_way where owner=? and site=? and day between ? and ? group by came, page having sum(n)>=? order by sum(n) desc, came, page", (owner, site, since, until, Q.REG["privacy"]["min_group"]))]
 
+    def flow(s, owner, site, since, until):
+        """Pages opened, visits that began on each, and steps from it to another own page, as totals; None where nothing was counted."""
+        pages = {p: [p, v, b, 0] for p, v, b in s.db.execute("select page, sum(views), sum(visits) from qy_visit where owner=? and site=? and day between ? and ? group by page", (owner, site, since, until))}
+        if not pages: return None
+        for p, n in s.db.execute("select came, sum(n) from qy_way where owner=? and site=? and day between ? and ? group by came", (owner, site, since, until)):
+            if p in pages: pages[p][3] = n
+        l = sorted((x for x in pages.values() if x[0] != "/*"), key=lambda x: (-x[1], x[0]))
+        return {"views": sum(x[1] for x in pages.values()), "visits": sum(x[2] for x in pages.values()), "pages": l[:Q.REG["table"]["flow_pages"]]}
+
     def overview(s, owner, now=None):
         """Every website in one row: health of the last check, visits of the last 28 days beside the 28 before, and followed words that moved by the business's limit."""
         today = dt.date.fromisoformat(_today(Q._now(now))); day = lambda n: (today - dt.timedelta(days=n)).isoformat()
@@ -244,7 +254,9 @@ class QuerySee:
             if x.startswith("group:") and (g := one("select begins from qy_bunch where owner=? and site=? and name=?", owner, site, x[6:])): out.append({"line": x, "kind": "group", "name": x[6:], "begins": json.loads(g[0]), "more": s._group(owner, site, front, json.loads(g[0]), day, counted, shown) if len(l) == 1 else None}); continue
             if " " not in x and ("/" in x or "." in x):
                 full = front + x if x.startswith("/") else x if "://" in x else "https://" + x
-                if s.q.host_of(full) != site: out.append({"line": x, "kind": "other"}); continue
+                if (h := s.q.host_of(full)) != site:
+                    if x.rstrip("/").split("://")[-1].lower().removeprefix("www.") != h: out.append({"line": x, "kind": "other"}); continue            # one page of another website is not looked up
+                    out.append({"line": x, "kind": "site", "site": h}); continue
                 u = urllib.parse.urlsplit(full); path = u.path or "/"; address = front + path + ("?" + u.query if u.query else ""); r = one("select address, answer from qy_page where owner=? and site=? and address in (?,?) limit 1", owner, site, address, full); a = json.loads(r[1]) if r else {}; at = r[0] if r else address
                 sums = lambda table, what, f, e, p: s.db.execute(f"select {what} from {table} where owner=? and site=? and page=? and day between ? and ?", (owner, site, p, f, e)).fetchone()
                 seen = lambda f, e: sums("qy_visit", "coalesce(sum(visits),0)", f, e, path)[0] if counted else None; g = sums("qy_shown", "coalesce(sum(shows),0), coalesce(sum(clicks),0)", day(27), day(0), at) if shown else None
@@ -254,6 +266,10 @@ class QuerySee:
             else:
                 w = norm(x); g = one("select sum(shows), sum(clicks) from qy_place where owner=? and site=? and word=? and day>?", owner, site, w, day(28))
                 out.append({"line": x, "kind": "word", "word": w, "figs": s.q.keep.figures(owner, w), "now": s.q.keep._place(owner, site, w), "before": s.q.keep._place(owner, site, w, day(28)), "shows": g[0], "clicks": g[1]})
+        if (others := [r for r in out if r["kind"] == "site"]):          # other websites: how popular, and how many links they give, from what is known; none of their pages is read
+            bands = s.q.rivals.known([r["site"] for r in others], t); mine = one("select 1 from qy_linklist where owner=? and site=? and of=''", owner, site)
+            count = collections.Counter(s.q.host_of(a) for a, in s.db.execute("select address from qy_link where owner=? and site=? and of=''", (owner, site))) if mine else {}
+            for r in others: r.update(band=bands.get(r["site"]), links=count.get(r["site"], 0) if mine else None)
         if len(out) == 1 and out[0]["kind"] == "page" and out[0]["status"] is not None: out[0]["more"] = s._page(owner, site, at, path, day, shown)
         if len(out) == 1 and out[0]["kind"] == "word": out[0]["more"] = s._word(owner, site, out[0]["word"], day)
         return out
