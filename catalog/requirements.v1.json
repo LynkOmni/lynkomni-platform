@@ -5309,6 +5309,19 @@
    "report": "ts/test/fleetmovein.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "MOT-31",
+   "title": "A bus on a stop's board",
+   "does": "A bus with bad positions, one that stands at the start, one at the stop and one that has gone by",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "The time comes from its own pace and its way, never from a guess; here and gone are said once, and yesterday's run is not today's",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/boardfeed.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "SEA-01",
    "title": "A voyage from the check before leaving to the voyage report",
    "does": "A voyage is checked before it leaves, and a warning needs a reason; The planned line, the arrival time and the off-line alarm; A silent vessel is told ashore from its deadline, each step once; Anchor watch sounds on board, climbs, and never goes quiet while the boat is still outside; Man overboard is never refused, shows the way back, and only who commands ends it; The logbook is sealed and corrected only by a new line; Rest against the organisation's own rule, and certificates; Fuel, the noon report and the voyage report; The weather is over the limits, within them or unknown, never safe; Areas and catches ask for a look, never accuse",
@@ -5567,6 +5580,19 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-21",
+   "title": "A port's board on a bad day",
+   "does": "A ferry that makes a third of its way in an hour, a cancelled one, and a boat that cannot leave before it came in",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected time as worked by hand, nothing counted twice, no position and no person on the board",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/boardfeed.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
    "id": "AIR-01",

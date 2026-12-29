@@ -27,6 +27,10 @@ import { xbBoardView, xbPages, xbRows } from "../../../ts/src/xcboard.js";
 import type { XbLook } from "../../../ts/src/xcboard.js";
 import { ScreenShow, ssBandHtml, ssBoardHtml, ssToday } from "../../../ts/src/screenshow.js";
 import { LiveArrivals, abAct, abBoardHtml, abStaffHtml, abVoice } from "../../../ts/src/arriveboard.js";
+import { bfSea, bfTrips } from "../../../ts/src/boardfeed.js";
+import type { BfSail } from "../../../ts/src/boardfeed.js";
+import { LiveSea } from "../../../ts/src/sealive.js";
+import type { LocKept } from "../../../ts/src/location.js";
 import type { AbFact, AbWay } from "../../../ts/src/arriveboard.js";
 import { SignAds } from "../../../ts/src/signads.js";
 import { spMinuteAt, spNew, spNow, spRestHtml, spTurn } from "../../../ts/src/screenplan.js";
@@ -114,6 +118,21 @@ function arrivalsSample(kind: string): void {
   const ids = list.map(([line, place, bay, m, ramp]) => { const id = newId(); AR.plan({ id, way: w, line, place, bay, planned: Math.round(now / MIN + m) * MIN, ramp: ramp === true }); return id; });
   const say = (i: number, x: Partial<AbFact> & Pick<AbFact, "what">): void => { AR.take({ id: newId(), trip: ids[i]!, at: now, by: "motion", ...x }, SILENT ? now - 10 * MIN : now); };
   say(0, { what: "here" }); say(1, { what: "expected", time: now + 6 * MIN }); if (ids.length < 4) return; say(2, { what: "expected", time: now + 18 * MIN }); say(2, { what: "room", room: "few" }); say(3, { what: "cancelled", by: "staff" });
+}
+/** A sample port: three boats from LynkMotion Sea's own engine, heard through ts/src/boardfeed.ts. One comes in late, one is here, one was cancelled. */
+function portSample(): void {
+  AR = new LiveArrivals(); SILENT = false; const now = Math.floor(Date.now() / 60_000) * 60, M = 60, PORT = "Lakeside"; let at = now;
+  const sea = new LiveSea([{ id: "sky", role: "skipper" }, { id: "own", role: "owner" }], () => at), kept = new Map<string, LocKept[]>(), sails: BfSail[] = [], way: LocPlace[] = [[0, 0], [0, 200_000]];
+  const sail = (line: string, place: string, bay: string, leaves: number, arrives: number, more: { share?: number; came?: boolean; off?: boolean; ramp?: boolean } = {}): BfSail => {
+    const vessel = sea.addVessel({ name: line, usual_mms: 5_000, capacity: 200, by: "own" }).id!, voyage = sea.plan({ vessel, ref: line, skipper: "sky", line: way, width_m: 2_000, leave: leaves, deadline: leaves + 6 * 3_600, by: "sky" }).id!;
+    if (more.off) sea.cancel(voyage, "sky"); else if (leaves < now) { at = leaves; sea.depart(voyage, leaves, "sky"); at = now; kept.set(vessel, Array.from({ length: 21 }, (_, i): LocKept => ({ device: vessel, seq: i + 1, t: now - (20 - i) * 30, lat: 0, lon: Math.round(200_000 * (more.share ?? 1)) - (20 - i) * 1_350, acc_m: 5, state: "ok" }))); if (more.came) sea.arrive(voyage, PORT, now - 30, "sky", true); }
+    const x: BfSail = { id: newId(), voyage, line, from: { port: place, bay: "" }, to: { port: PORT, bay }, leaves, arrives, ramp: more.ramp === true }; sails.push(x); return x;
+  };
+  const dove = sail("Dove", "Porto", "2", now - 70 * M, now + 4 * M, { share: 0.78, ramp: true }); sail("Heron", "Accra", "1", now - 80 * M, now - 3 * M, { came: true }); sail("Swift", "Lima", "3", now + 20 * M, now + 70 * M, { off: true });
+  // The Dove goes out again after a quarter of an hour in port, so its next crossing is late too.
+  const back = sea.plan({ vessel: sea.voyage(dove.voyage)!.vessel, ref: "Dove 2", skipper: "sky", line: [...way].reverse(), width_m: 2_000, leave: now + 20 * M, deadline: now + 400 * M, by: "sky" }).id!;
+  sails.push({ id: newId(), voyage: back, line: "Dove", from: { port: PORT, bay: "2" }, to: { port: "Porto", bay: "" }, leaves: now + 20 * M, arrives: now + 95 * M, ramp: true, after: { id: dove.id, turn_s: 15 * M } });
+  for (const x of bfTrips(sails, PORT)) AR.plan(x); for (const f of bfSea(sea, sails, PORT, (v) => kept.get(v) ?? [])) AR.take(f, now * 1000);
 }
 function arrivals(way: AbWay): void {
   const el = $("#screen"), now = Date.now(); if (!SILENT) AR.heard(now); const v = AR.view(now, way, spTurn(PLAN, S.turn, true) === "sideways" ? "sideways" : "upright"), key = v.call?.key ?? "", L = arLook();
@@ -221,12 +240,13 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "port-arrivals", "port-departures", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
     PLAN = spNew(); delete S.rates; if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
     if (k === "check") { ADV.on = false; S.poll = false; S.board = "check"; draw(); return; }
     if (k === "map" || k.startsWith("vehicles")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "map" ? "map" : "vehicles"; wallSample(k); draw(); return; }
     ADV.on = k.endsWith("advert"); SIGN.stop(); STOP.stop(); if (ADV.on) { S.tier = "free"; SIGN.show(); STOP.show(); panel(); }
     if (k === "advert") k = "waiting"; if (k === "arrivals-advert") { S.poll = false; S.board = "in"; arrivalsSample("arrivals-few"); draw(); return; }
+    if (k.startsWith("port-")) { S.poll = false; S.board = k === "port-departures" ? "out" : "in"; portSample(); draw(); return; }
     if (k.startsWith("notices")) { S.poll = false; S.board = "notices"; S.many = k === "notices-many"; noticesSample(S.many); if (k === "notices-none") { NOTES.items = []; NOTES.add({ kind: "news", title: "-", text: "", from: today(), until: "" }, OWNER, Date.now(), today()); NOTES.items[0]!.off = true; } draw(); return; }
     S.poll = false; S.board = k === "departures" ? "out" : k.startsWith("arrivals") ? "in" : ""; if (S.board) { arrivalsSample(k); draw(); return; }
     S.poll = k === "live-poll"; S.bet = k === "bet-board"; S.check = k === "check-board" ? "" : k === "check-answer" ? "real" : undefined; S.page = 0; if (k === "rate-board") S.rates = "rates"; else if (k === "rates-old") S.rates = "old"; else delete S.rates;

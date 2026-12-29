@@ -496,6 +496,33 @@
    "build_section": "9B"
   },
   {
+   "id": "motion-pos",
+   "from": "lynkmotion_land",
+   "to": "lynkpos",
+   "what": "A stop's board on LynkDScreen shows when each bus is due, from where it is now",
+   "events": [
+    "TripStarted",
+    "TripEnded"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 13
+  },
+  {
+   "id": "motion-sea-pos",
+   "from": "lynkmotion_sea",
+   "to": "lynkpos",
+   "what": "A port's board on LynkDScreen shows when each ferry or boat is due, here, late or cancelled",
+   "events": [
+    "VoyageStarted",
+    "PortCallRecorded",
+    "VoyageEnded"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 13
+  },
+  {
    "id": "motion-hr",
    "from": "lynkmotion_land",
    "to": "lynkhr",
