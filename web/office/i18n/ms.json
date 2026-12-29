@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Selesaikan konflik",
   "pt_shown": "Hantaran yang dipaparkan",
   "pt_st_suspended": "Digantung",
-  "pt_statement": "Butiran penyata",
+  "prt_statement": "Butiran penyata",
   "pt_statements": "Penyata",
   "pt_step_agreement": "Perjanjian perkongsian ditandatangani",
   "pt_step_details_checked": "Butiran syarikat disemak",

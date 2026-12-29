@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -10719,7 +10719,7 @@
   "pt_settle": "解決衝突",
   "pt_shown": "已展示的貼文",
   "pt_st_suspended": "已暫停",
-  "pt_statement": "對帳單詳情",
+  "prt_statement": "對帳單詳情",
   "pt_statements": "對帳單",
   "pt_step_agreement": "合作夥伴協議已簽署",
   "pt_step_details_checked": "公司資訊已核實",

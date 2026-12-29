@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Xazulula ingxabano",
   "pt_shown": "Okuthunyelwe okubonisiwe",
   "pt_st_suspended": "Kumisiwe okwesikhashana",
-  "pt_statement": "Imininingwane yesitatimende",
+  "prt_statement": "Imininingwane yesitatimende",
   "pt_statements": "Izitatimende",
   "pt_step_agreement": "Isivumelwano sobudlelwano sisayiniwe",
   "pt_step_details_checked": "Imininingwane yenkampani ihloliwe",

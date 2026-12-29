@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Risolvi il conflitto",
   "pt_shown": "Post pubblicati",
   "pt_st_suspended": "Sospeso",
-  "pt_statement": "Il rendiconto",
+  "prt_statement": "Il rendiconto",
   "pt_statements": "Rendiconti",
   "pt_step_agreement": "Accordo di partnership firmato",
   "pt_step_details_checked": "Dati aziendali verificati",

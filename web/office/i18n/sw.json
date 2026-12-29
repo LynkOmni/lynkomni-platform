@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Tatua mgongano",
   "pt_shown": "Machapisho yanayoonyeshwa",
   "pt_st_suspended": "Imesimamishwa",
-  "pt_statement": "Maelezo ya taarifa",
+  "prt_statement": "Maelezo ya taarifa",
   "pt_statements": "Taarifa",
   "pt_step_agreement": "Makubaliano ya ushirika yamesainiwa",
   "pt_step_details_checked": "Taarifa za kampuni zimekaguliwa",

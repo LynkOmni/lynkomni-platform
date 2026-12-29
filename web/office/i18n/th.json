@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "เพิ่ม {n} บัญชีแล้ว",
   "acl_accounts_how": "เพิ่มบัญชีได้มากเท่าที่ต้องการ: พิมพ์บรรทัดละหนึ่งบัญชี เพิ่มแถว หรือวางจากสเปรดชีต",
@@ -10719,7 +10719,7 @@
   "pt_settle": "แก้ไขความขัดแย้ง",
   "pt_shown": "โพสต์ที่แสดง",
   "pt_st_suspended": "ระงับ",
-  "pt_statement": "รายละเอียดใบแจ้ง",
+  "prt_statement": "รายละเอียดใบแจ้ง",
   "pt_statements": "ใบแจ้ง",
   "pt_step_agreement": "ลงนามข้อตกลงพาร์ทเนอร์แล้ว",
   "pt_step_details_checked": "ตรวจข้อมูลบริษัทแล้ว",

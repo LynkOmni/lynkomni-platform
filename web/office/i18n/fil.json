@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Lutasin ang tunggalian",
   "pt_shown": "Mga ipinakitang post",
   "pt_st_suspended": "Nakabinbin",
-  "pt_statement": "Mga detalye ng pahayag",
+  "prt_statement": "Mga detalye ng pahayag",
   "pt_statements": "Mga pahayag",
   "pt_step_agreement": "Nilagdaan ang kasunduan ng partner",
   "pt_step_details_checked": "Nasuri ang detalye ng kumpanya",

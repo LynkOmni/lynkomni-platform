@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Het conflict regelen",
   "pt_shown": "Geplaatste berichten",
   "pt_st_suspended": "Opgeschort",
-  "pt_statement": "Het overzicht",
+  "prt_statement": "Het overzicht",
   "pt_statements": "Overzichten",
   "pt_step_agreement": "Partnerovereenkomst getekend",
   "pt_step_details_checked": "Bedrijfsgegevens gecontroleerd",

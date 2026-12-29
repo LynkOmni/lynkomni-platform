@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Öppna igen",
   "sw_agree": "Godkänn",
@@ -42,6 +42,8 @@
   "sw_p_on": "På",
   "sw_parts": "Anslutna tjänster som förlorar en del: {n}. De är kvar på.",
   "sw_prepared": "Förberett. En andra person måste godkänna.",
+  "sw_r_pay": "Väntande betalningar: {n}",
+  "sw_r_way": "Leveranser på väg: {n}",
   "sw_ready": "Nu är det igång igen",
   "sw_role": "Din roll tillåter inte detta. Fråga ägaren.",
   "sw_say_why": "Säg först varför.",

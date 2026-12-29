@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Åpne igjen",
   "sw_agree": "Godta",
@@ -42,6 +42,8 @@
   "sw_p_on": "På",
   "sw_parts": "Tilkoblede tjenester som mister en del: {n}. De forblir på.",
   "sw_prepared": "Klargjort. En annen person må godkjenne.",
+  "sw_r_pay": "Betalinger som venter: {n}",
+  "sw_r_way": "Leveringer på vei: {n}",
   "sw_ready": "Det er tilbake",
   "sw_role": "Rollen din tillater ikke dette. Spør eieren.",
   "sw_say_why": "Si først hvorfor.",

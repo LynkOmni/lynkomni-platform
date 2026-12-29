@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -10719,7 +10719,7 @@
   "pt_settle": "解决冲突",
   "pt_shown": "已展示的帖子",
   "pt_st_suspended": "已暂停",
-  "pt_statement": "对账单详情",
+  "prt_statement": "对账单详情",
   "pt_statements": "对账单",
   "pt_step_agreement": "合作伙伴协议已签署",
   "pt_step_details_checked": "公司信息已核实",

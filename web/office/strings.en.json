@@ -6694,7 +6694,7 @@
  "pt_prepare": "Prepare the statement",
  "pt_no_statements": "No statements yet.",
  "pt_pay": "Pay through the partner",
- "pt_statement": "The statement",
+ "prt_statement": "The statement",
  "pt_apart": "Listed apart",
  "pt_apart_rule": "These deals were won in another currency. They are never converted by guess.",
  "pt_prepared_by": "Prepared by {a}, approved by {b}.",

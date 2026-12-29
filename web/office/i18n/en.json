@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Settle the conflict",
   "pt_shown": "Shown posts",
   "pt_st_suspended": "Suspended",
-  "pt_statement": "The statement",
+  "prt_statement": "The statement",
   "pt_statements": "Statements",
   "pt_step_agreement": "Partner agreement signed",
   "pt_step_details_checked": "Company details checked",

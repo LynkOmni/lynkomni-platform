@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "توقۇنۇشنى ھەل قىلىش",
   "pt_shown": "كۆرسىتىلگەن يازمىلار",
   "pt_st_suspended": "توختىتىلغان",
-  "pt_statement": "تالون تەپسىلاتى",
+  "prt_statement": "تالون تەپسىلاتى",
   "pt_statements": "تالونلار",
   "pt_step_agreement": "ھەمكارلىق كېلىشىمى ئىمزالاندى",
   "pt_step_details_checked": "شىركەت ئۇچۇرى تەكشۈرۈلدى",

@@ -16,10 +16,11 @@ const { maintenanceHtml } = await import("../ts/dist/src/maintview.js"), { SWITC
 const scripts = JSON.parse(read("design", "fonts", "scripts.v1.json")).languages;
 const words = {}; for (const f of readdirSync(join(ROOT, "web", "switches", "i18n")).sort()) { const p = JSON.parse(read("web", "switches", "i18n", f)); words[p.lang] = p.texts; }
 const en = JSON.parse(read("web", "switches", "strings.en.json")); words.en ??= en;
+const place = JSON.parse(read("brand", "surfaces.v1.json")).surfaces.find((x) => x.id === "web-header"), mark = JSON.parse(read("brand", "vendor", "brand.json")).assets[place.choose[0].asset], logo = (v) => read("brand", "vendor", mark.variants[v].svg);
 const OF = "LynkOmni", used = new Set(["sw_ready", "sw_look", "sw_late", "sw_better", "sw_back"]);
 const drawn = maintenanceHtml({ what: "everything", position: "off", why: "\u0001why", late: false, back_at: 0 }, false, true, { t: (k) => `\u0001${k}`, esc: (s) => s, icon: () => "", logo: "\u0001logo", time: () => "\u0001time", name: () => OF });
 let body = drawn.replace(/<button[^>]*data-act="mt:tell"[^>]*>[^<]*<\/button>/, "").replace(/<button[^>]*data-act="mt:status"[^>]*>([^<]*)<\/button>/, '<a class="mt-see" href="https://status.lynkomni.com">$1</a>')
-  .replace("\u0001logo", `<span class="lg">${read("brand", "vendor", "svg", "lynkomni-logo-light.svg")}</span><span class="dk">${read("brand", "vendor", "svg", "lynkomni-logo-dark.svg")}</span>`)
+  .replace("\u0001logo", `<span class="lg">${logo("light")}</span><span class="dk">${logo("dark")}</span>`)
   .replace('<p class="mt-why" dir="auto">\u0001why</p>', '<p class="mt-why" id="why" dir="auto" hidden></p>').replace('<p class="mt-back"', '<p class="mt-back" id="back" hidden').replace("<strong>\u0001time</strong>", '<strong id="time"></strong>')
   .replace(/>\u0001(sw_\w+)</g, (_, k) => { used.add(k); return ` data-w="${k}">${en[k].replace("{name}", OF)}<`; });
 if (body.includes("\u0001") || body.includes("data-act")) throw new Error("the drawing of ts/src/maintview.ts has a part this page does not know");

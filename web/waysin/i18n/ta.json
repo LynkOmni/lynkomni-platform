@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "பாதுகாப்பு செயல்பாடு",
   "wy_add_contact": "ஒருவரைச் சேர்",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "உங்கள் மீட்புத் தொடர்புகளை மாற்ற",
   "wy_su_act_remove_passkey": "ஒரு கடவுவிசையை நீக்க",
   "wy_su_act_remove_security_key": "ஒரு பாதுகாப்பு விசையை நீக்க",
+  "wy_su_act_service_switch": "ஒரு சேவையை இயக்குதல் அல்லது அணைத்தல்",
   "wy_su_act_sign_out_everywhere": "அனைத்தையும் பூட்டி எல்லா இடங்களிலும் வெளியேற",
   "wy_su_act_staff_role_change": "குழு உறுப்பினரின் பொறுப்பை மாற்றுதல்",
   "wy_su_act_storefront_delete": "உங்கள் கடைமுகப்பை நீக்க",

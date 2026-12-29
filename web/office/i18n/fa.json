@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "حل تعارض",
   "pt_shown": "پست‌های نمایش‌داده‌شده",
   "pt_st_suspended": "معلق",
-  "pt_statement": "جزئیات صورت‌حساب",
+  "prt_statement": "جزئیات صورت‌حساب",
   "pt_statements": "صورت‌حساب‌ها",
   "pt_step_agreement": "قرارداد همکاری امضا شد",
   "pt_step_details_checked": "اطلاعات شرکت بررسی شد",

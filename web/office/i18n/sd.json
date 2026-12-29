@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "ٽڪراءُ حل ڪريو",
   "pt_shown": "ڏيکاريل پوسٽون",
   "pt_st_suspended": "معطل",
-  "pt_statement": "گوشواري جا تفصيل",
+  "prt_statement": "گوشواري جا تفصيل",
   "pt_statements": "گوشوارا",
   "pt_step_agreement": "ڀائيواري جو معاهدو صحيح ٿيو",
   "pt_step_details_checked": "ڪمپني جا تفصيل جانچيا ويا",

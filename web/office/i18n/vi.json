@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Giải quyết xung đột",
   "pt_shown": "Bài đã hiển thị",
   "pt_st_suspended": "Tạm dừng",
-  "pt_statement": "Chi tiết bảng kê",
+  "prt_statement": "Chi tiết bảng kê",
   "pt_statements": "Bảng kê",
   "pt_step_agreement": "Đã ký thỏa thuận đối tác",
   "pt_step_details_checked": "Đã kiểm tra thông tin công ty",

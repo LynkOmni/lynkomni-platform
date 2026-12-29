@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} هەژمار زیادکران.",
   "acl_accounts_how": "هەر ئەوەندە هەژمار کە پێویستتە زیاد بکە: هەر یەکێک لە ڕیزێکدا بنووسە، ڕیز زیاد بکە، یان لە خشتەیەکەوە بیلکێنە.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "چارەسەرکردنی ناکۆکی",
   "pt_shown": "پۆستە پیشاندراوەکان",
   "pt_st_suspended": "ڕاگیراو",
-  "pt_statement": "وردەکاری ڕاپۆرت",
+  "prt_statement": "وردەکاری ڕاپۆرت",
   "pt_statements": "ڕاپۆرتەکان",
   "pt_step_agreement": "ڕێککەوتنی هاوبەشی واژۆ کرا",
   "pt_step_details_checked": "زانیارییەکانی کۆمپانیا پشکنران",

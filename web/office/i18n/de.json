@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "96b797e77cbb01a083598438a1bfc7f26ddf958c644c2876ea255775ac1af4d0",
+ "source_sha256": "801365752c90ae023ca5160ad1df36a3eb39563b66c5c866987b04e568ab4e15",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -10719,7 +10719,7 @@
   "pt_settle": "Konflikt beilegen",
   "pt_shown": "Freigegebene Beiträge",
   "pt_st_suspended": "Ausgesetzt",
-  "pt_statement": "Die Abrechnung",
+  "prt_statement": "Die Abrechnung",
   "pt_statements": "Abrechnungen",
   "pt_step_agreement": "Partnervertrag unterzeichnet",
   "pt_step_details_checked": "Firmendaten geprüft",

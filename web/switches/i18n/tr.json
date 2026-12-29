@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Yeniden aç",
   "sw_agree": "Kabul et",
@@ -42,6 +42,8 @@
   "sw_p_on": "Açık",
   "sw_parts": "Bir bölümünü kaybeden bağlı hizmetler: {n}. Açık kalırlar.",
   "sw_prepared": "Hazırlandı. İkinci bir kişinin onaylaması gerekir.",
+  "sw_r_pay": "Bekleyen ödemeler: {n}",
+  "sw_r_way": "Yoldaki teslimatlar: {n}",
   "sw_ready": "Yeniden çalışıyor",
   "sw_role": "Rolünüz buna izin vermiyor. İşletme sahibine sorun.",
   "sw_say_why": "Önce nedenini söyleyin.",
