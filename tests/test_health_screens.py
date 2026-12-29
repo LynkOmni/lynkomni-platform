@@ -291,6 +291,18 @@ class HealthScreens(unittest.TestCase):
             pg.clock.run_for(61_000)
             self.assertEqual(pg.locator('#screen [data-old]').count(), 0, "the page was drawn again")
             self.assertEqual(pg.evaluate("document.activeElement.dataset.act"), act, emu)
+            # a press under way, and the outline that shows where a button is, both hold the redraw back; afterwards it comes by itself
+            for hold, let_go in (("document.dispatchEvent(new PointerEvent('pointerdown'))", "document.dispatchEvent(new PointerEvent('pointerup'))"),
+                                 ("document.querySelector('#screen h2, #screen h3, #screen strong').classList.add('mo-found')", "document.querySelector('#screen .mo-found').classList.remove('mo-found')")):
+                b = pg.locator('#screen [data-act^="al:going:"]').first
+                pg.keyboard.press("Shift")                                 # still in use, so the tablet does not lock itself
+                b.evaluate("(x) => { x.dataset.old = '1'; }")
+                pg.evaluate(hold)
+                pg.clock.run_for(61_000)
+                self.assertEqual(pg.locator('#screen [data-old]').count(), 1, emu + ": nothing is drawn anew under a finger or an outline")
+                pg.evaluate(let_go)
+                pg.clock.run_for(1500)
+                self.assertEqual(pg.locator('#screen [data-old]').count(), 0, emu + ": the minute is shown right after")
 
     def test_the_cloud_lists_fit_in_every_language(self):
         """The clinical lead's list is not walked by the fit guard, which signs in as the doctor."""

@@ -15,7 +15,7 @@
  "facts": {
   "BookingMade": ["who", "at", "ticket", "important"], "BookingCancelled": ["at"], "WaitingForPlace": ["who", "since"], "VisitMissed": ["who", "important"], "DateDue": ["who", "at"],
   "BedWanted": ["since"], "DiseaseCount": ["code", "day", "n"], "Expires": ["what", "ends", "stops"], "Contribution": ["who", "due", "grace_days"], "CoverLimit": ["who", "used", "limit"], "CoverRenewal": ["who", "ends", "cents", "currency"],
-  "NetworkLicence": ["ends", "insurer"], "StaffNew": ["licence_ok", "training_ok", "role"], "StaffFree": ["role", "day"], "StaffAbsent": ["role", "day", "bookings"], "PaymentNotice": ["cents"], "DeliveryArrived": ["supplier", "lines"],
+  "NetworkLicence": ["ends", "insurer"], "StaffNew": ["licence_ok", "training_ok", "role"], "StaffFree": ["role", "day"], "StaffAbsent": ["role", "day", "last", "bookings"], "PaymentNotice": ["cents"], "DeliveryArrived": ["supplier", "lines", "unclear"],
   "FridgeAlarm": ["batches"], "EquipmentDue": ["at", "spare"], "SafetyIncident": ["owner"], "SiteOffline": ["keeper", "works"], "InspectionDue": ["at"], "ClinicLate": ["minutes", "day"], "HomeVisitOnWay": ["who", "early", "late"], "HomeVisitStarted": [],
   "OrderReady": ["who", "way"], "ReferralAccepted": ["who", "at"], "FamilyYes": ["who"], "EmployerChange": ["insurer", "change"], "SchoolDay": ["at", "children"], "SchoolAnswer": ["yes"], "SchoolDone": ["given"], "Sponsored": ["sponsor", "visits"], "Died": []
  }

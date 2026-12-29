@@ -131,7 +131,7 @@ let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || !(!hidden())) return;
   const s = BELL.due(medAlertCards(M, host())); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
-  if (now() !== MINUTE) { MINUTE = now(); if (M.dangerous([]).length) medMinuteDraw($("#screen"), draw); }
+  if (now() !== MINUTE) { if (!M.dangerous([]).length || medMinuteDraw($("#screen"), draw)) MINUTE = now(); }
 }
 function todo(): string {
   const lab = role() === "laboratory", all = hidden() ? [] : L.waiting().filter((x) => lab || x.state === "to_take" || x.state === "taken"), tubes = lab ? L.waiting().filter((x) => x.state === "taken" || x.state === "here").map((x) => x.no!).slice(0, 2) : [];

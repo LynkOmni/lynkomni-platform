@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yaiid20oY7DsV5vE9s45Dp9KZLkurJq0SW2/e1j6ZWk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nVBP8SZCHNVrh0J0pgBAbXCyq4JcbG0M8lmtbiFh1xo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -2361,7 +2361,19 @@ function medAlertAct(m, me, act, typed) {
     const r = a.what === "to" ? m.answer(me, a.id, "pass", { to: a.to }) : a.what === "save" ? m.answer(me, a.id, "done", { text: typed }) : m.answer(me, a.id, a.what);
     return r.ok ? { box: null, wrote: true } : { box: r.why === "note_missing" ? { id: a.id, what: "done", missing: true } : null, wrote: false };
 }
+let PRESSED = false, HEARS = false;
+function hearPresses() {
+    if (HEARS)
+        return;
+    HEARS = true;
+    document.addEventListener("pointerdown", () => { PRESSED = true; }, true);
+    for (const e of ["pointerup", "pointercancel"])
+        document.addEventListener(e, () => window.setTimeout(() => { PRESSED = false; }), true);
+}
 function medMinuteDraw(screen, draw) {
+    hearPresses();
+    if (PRESSED || screen.querySelector(".mo-found"))
+        return false;
     const f = document.activeElement, inside = !!f && f !== screen && screen.contains(f);
     if ((inside && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) || screen.querySelector('[aria-expanded="true"]'))
         return false;
@@ -13763,7 +13775,7 @@ function cloudSeed(omar, alma) {
 const cloudRound = () => { if (S.online && SYNC.due() && SYNC.queue().length) {
     const n = M.log.size;
     void SYNC.round().then(() => { if (M.log.size !== n && GATE.open && !typing())
-        draw(); });
+        medMinuteDraw($("#screen"), draw); });
 } };
 let TASKS = new MedSandTasks(() => null);
 function taskSeed(omar, alma, lina) {
@@ -13882,9 +13894,8 @@ function ringNow() {
     if (s)
         alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
     if (now() !== MINUTE) {
-        MINUTE = now();
-        if (all.length)
-            medMinuteDraw($("#screen"), draw);
+        if (!all.length || medMinuteDraw($("#screen"), draw))
+            MINUTE = now();
     }
 }
 const kioskNeed = (n) => t(n === "wheelchair" ? "hc_n_chair" : n === "sign_language" ? "hc_n_sign" : n === "reading" ? "hc_n_read" : "hc_n_quiet");

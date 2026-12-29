@@ -154,7 +154,7 @@ let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || hidden()) return;
   const all = cards(), s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
-  if (now() !== MINUTE) { MINUTE = now(); if (all.length) medMinuteDraw($("#screen"), draw); }
+  if (now() !== MINUTE) { if (!all.length || medMinuteDraw($("#screen"), draw)) MINUTE = now(); }
 }
 function beds(): string {
   const all = D.beds(), free = all.filter((b) => b.state === "free").map((b) => b.bed), nurse = M.can(me(), "bed");

@@ -6,7 +6,8 @@
   "storefront",
   "ads",
   "track",
-  "messages"
+  "messages",
+  "health"
  ],
  "links": [
   {
@@ -1181,7 +1182,9 @@
    "from": "lynkgate",
    "to": "lynkcctv",
    "what": "A lane reads plates with LynkCCTV's reader at no extra charge; no plate in any event",
-   "events": ["GatePassageRecorded"],
+   "events": [
+    "GatePassageRecorded"
+   ],
    "planned_events": [],
    "consent": "none",
    "build_section": "9"
@@ -2017,6 +2020,47 @@
    "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
+  },
+  {
+   "id": "booking-health",
+   "from": "lynkbooking",
+   "to": "health",
+   "what": "An appointment made, called off, kept or missed reaches the health place it belongs to: its number and its time, never why the person comes",
+   "events": [
+    "BookingConfirmed",
+    "BookingCancelled",
+    "BookingCheckedIn",
+    "BookingNoShow"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "hr-health",
+   "from": "lynkhr",
+   "to": "health",
+   "what": "An approved absence of somebody who works at a health place: who and which days, never the reason",
+   "events": [
+    "LeaveRequested",
+    "LeaveAnswered",
+    "LeaveCancelled"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "stock-health",
+   "from": "lynkstock",
+   "to": "health",
+   "what": "Goods that arrived and are medicines of a health place wait there to be counted onto its shelf",
+   "events": [
+    "StockReceived"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
   }
  ],
  "journeys": [

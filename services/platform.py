@@ -185,7 +185,9 @@ class Platform(_Base):
         s.plan_calls = PlanCalls(s.health)                    # a clinic's medicine plan by phone call, for a person with a button phone (MED-31)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.plan_calls.tick(now), [])[1] if kind == "minutely" else [])
         from services.health_automations import register as register_health_9c
+        from services.health_links import HealthLinks
         register_health_9c(s.flow, s)                         # the fifty automations of the health service (MED, section 9C)
+        s.health_links = HealthLinks(s)                       # what LynkBooking, LynkHR and LynkStock tell a health place that switched it on
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
         from services.public_check import FakeReports, register as register_check_5

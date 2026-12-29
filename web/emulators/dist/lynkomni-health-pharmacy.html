@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vNtH4T/BVnvG/YiNByz1J4N0y89X/OY/raI8mwg5pEI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+V/fphdhgQBrExgigScMC97sa0eQ37cXQntW4CaHlzc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pharmacy on LynkTab</title>
 <meta name="description" content="Interactive emulator of a pharmacy's tablet: packing with every pack scanned, two people for controlled medicines, the shelf, orders and recalls.">
@@ -2361,7 +2361,19 @@ function medAlertAct(m, me, act, typed) {
     const r = a.what === "to" ? m.answer(me, a.id, "pass", { to: a.to }) : a.what === "save" ? m.answer(me, a.id, "done", { text: typed }) : m.answer(me, a.id, a.what);
     return r.ok ? { box: null, wrote: true } : { box: r.why === "note_missing" ? { id: a.id, what: "done", missing: true } : null, wrote: false };
 }
+let PRESSED = false, HEARS = false;
+function hearPresses() {
+    if (HEARS)
+        return;
+    HEARS = true;
+    document.addEventListener("pointerdown", () => { PRESSED = true; }, true);
+    for (const e of ["pointerup", "pointercancel"])
+        document.addEventListener(e, () => window.setTimeout(() => { PRESSED = false; }), true);
+}
 function medMinuteDraw(screen, draw) {
+    hearPresses();
+    if (PRESSED || screen.querySelector(".mo-found"))
+        return false;
     const f = document.activeElement, inside = !!f && f !== screen && screen.contains(f);
     if ((inside && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) || screen.querySelector('[aria-expanded="true"]'))
         return false;

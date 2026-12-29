@@ -197,6 +197,8 @@ class HealthAutomations:
             raise KeyError("no place with that id")
         s.db.execute("insert or replace into ha_facts values(?,?,?,?,?)", (place, kind, ref, now, s._box(place, d)))
         s.db.commit()
+        if kind == "BookingCancelled":                         # nobody is reminded of a visit that was called off
+            s._drop(place, "BookingMade", ref)
         if kind == "HomeVisitStarted":
             s._drop(place, "HomeVisitOnWay", ref)
         return s._event(place, f"Health{kind}", f"{kind}:{ref}:{now}", now, ref=ref)
@@ -504,7 +506,7 @@ class HealthAutomations:
 
     def delivery(s, m, p, now):
         f = s._fact(p["place"], "DeliveryArrived", p["ref"])
-        return {"task": s.task(p["place"], "receive_stock", "pharmacist", p["ref"], "health-delivery-arrives", now, supplier=f["supplier"], lines=f["lines"]), "lines": len(f["lines"]), "why": "a delivery is here: count it, and its batches and days are already written; the supplier's bill waits for a person"}
+        return {"task": s.task(p["place"], "receive_stock", "pharmacist", p["ref"], "health-delivery-arrives", now, supplier=f["supplier"], lines=f["lines"], **({"unclear": f["unclear"]} if f.get("unclear") else {})), "lines": len(f["lines"]), "why": "a delivery is here: count it, and its batches and days are already written; the supplier's bill waits for a person"}
 
     def fridge(s, m, p, now):
         f = s._fact(p["place"], "FridgeAlarm", p["ref"])
@@ -542,7 +544,7 @@ class HealthAutomations:
     def absent(s, m, p, now):
         f = s._fact(p["place"], "StaffAbsent", p["ref"])
         free = [x["ref"] for x in s._facts(p["place"], "StaffFree") if x["role"] == f["role"] and x["day"] == f["day"]]
-        return {"task": s.task(p["place"], "find_cover", "owner", p["ref"], "health-staff-absent", now, free=free, bookings=f.get("bookings") or 0), "free": len(free), "why": "somebody is absent; who has the same role and is free that day is suggested, and a person decides"}
+        return {"task": s.task(p["place"], "find_cover", "owner", p["ref"], "health-staff-absent", now, free=free, **({"bookings": f["bookings"]} if f.get("bookings") else {})), "free": len(free), "why": "somebody is absent; who has the same role and is free that day is suggested, and a person decides"}
 
     def _ending(s, place, kind, now, aid, name, role):
         n = 0

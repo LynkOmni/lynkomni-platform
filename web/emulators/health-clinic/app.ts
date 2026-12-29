@@ -112,7 +112,7 @@ function cloudSeed(omar: string, alma: string): void {
   CLOUD.shared.set(alma, [{ place: t("hc_refer_hint"), entries: [e(3, "x", "q", "allergy", { to: "ibuprofen" }), e(4, "x", "q", "allergy", { to: "penicillin" }), e(5, "x", "q", "rx", { item: "Paracetamol", qty: 20 }), e(6, "x", "q", "note", { text: t("hc_note_hint") })] }]);
   CLOUD.cards.set(CARD_SAMPLE, { allergies: ["penicillin"], medicines: ["Warfarin"], blood_group: ["O+"] });
 }
-const cloudRound = (): void => { if (S.online && SYNC.due() && SYNC.queue().length) { const n = M.log.size; void SYNC.round().then(() => { if (M.log.size !== n && GATE.open && !typing()) draw(); }); } };
+const cloudRound = (): void => { if (S.online && SYNC.due() && SYNC.queue().length) { const n = M.log.size; void SYNC.round().then(() => { if (M.log.size !== n && GATE.open && !typing()) medMinuteDraw($("#screen"), draw); }); } };
 /** Sample tasks, as the automations of the cloud would write them. */
 let TASKS = new MedSandTasks(() => null);
 function taskSeed(omar: string, alma: string, lina: string): void {
@@ -221,7 +221,7 @@ let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || hidden()) return; const doc = M.can(me(), "confirm"), all = [...(doc ? medAlertCards(M, host()) : []), ...callCards(), ...arrived()];
   const s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
-  if (now() !== MINUTE) { MINUTE = now(); if (all.length) medMinuteDraw($("#screen"), draw); }
+  if (now() !== MINUTE) { if (!all.length || medMinuteDraw($("#screen"), draw)) MINUTE = now(); }
 }
 
 const kioskNeed = (n: MedNeed): string => t(n === "wheelchair" ? "hc_n_chair" : n === "sign_language" ? "hc_n_sign" : n === "reading" ? "hc_n_read" : "hc_n_quiet");
