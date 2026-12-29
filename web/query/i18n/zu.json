@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Yenza uhlaka lwesikhangiso",
   "qy_ad_need": "Akukabi khona idatha. Ekhasini elithi “Ukusetha”, letha uhlu lwamagama olunezintengo zokuchofoza, bese uthayipha ukuthi kungaki ekusesheni okungu-100 okuletha ukuchofoza.",
@@ -308,6 +308,8 @@
   "qy_kb": "Kubonwa kaningi, kuchofozwa kancane",
   "qy_kb_row": "Indawo {a}. Kuboniswe: {b}. Ukuchofoza kwayi-100: {c}. Okujwayelekile kuwe: {d}.",
   "qy_kb_sub": "Uma kuqhathaniswa namanye amagama akho acishe abe sendaweni efanayo. Isihloko noma incazelo engcono ingasiza.",
+  "qy_kd": "Indawo yakho kumafoni nakumakhompyutha",
+  "qy_kd_sub": "Amagama andawo yawo ehluke kakhulu phakathi kwalokhu okubili.",
   "qy_keep_it": "Londoloza",
   "qy_kept_on": "Izinombolo zangomhla ka-{d}. Ezintsha zizofika uma usuxhumekile futhi.",
   "qy_l_high": "Lungisa kuqala",

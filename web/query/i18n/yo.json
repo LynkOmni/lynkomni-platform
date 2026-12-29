@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Ẹ ṣe àkọsílẹ̀ àkọ́kọ́ ìpolówó",
   "qy_ad_need": "Kò tíì sí détà. Lórí ojú ìwé “Ìṣètò”, ẹ mú àkójọ ọ̀rọ̀ tó ní iye owó títẹ wọlé, kí ẹ sì kọ iye ìwádìí nínú 100 tó ń mú títẹ wá.",
@@ -308,6 +308,8 @@
   "qy_kb": "Ó máa ń hàn, a kì í sábà tẹ̀ ẹ́",
   "qy_kb_row": "Ipò {a}. Ó hàn: {b}. Títẹ nínú 100: {c}. Ohun tó wọ́pọ̀ fún yín: {d}.",
   "qy_kb_sub": "Ní ìfiwéra pẹ̀lú àwọn ọ̀rọ̀ yín mìíràn ní ipò tó súnmọ́ ọn. Àkọlé tàbí àpèjúwe tó dára jù lè ṣèrànwọ́.",
+  "qy_kd": "Ipò yín lórí fóònù àti lórí kọ̀ǹpútà",
+  "qy_kd_sub": "Àwọn ọ̀rọ̀ tí ipò wọn yàtọ̀ jùlọ láàárín méjèèjì.",
   "qy_keep_it": "Ẹ fi pamọ́",
   "qy_kept_on": "Àwọn nọ́ńbà ọjọ́ {d}. Tuntun yóò dé nígbà tí ẹ bá padà sórí ìsopọ̀.",
   "qy_l_high": "Ẹ kọ́kọ́ tún ṣe",

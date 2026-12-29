@@ -346,10 +346,10 @@ test("a business's own checks: added, refused, taken away, told with their figur
   assert.equal(ask("<p>FREE <b>delivery</b></p>", R("say", "free delivery")), "10"); assert.equal(ask("<p>x</p><script>free</script>", R("say", "free")), "11"); assert.equal(ask("<p>x</p><script>free</script>", R("not_code", "FREE")), "11"); assert.equal(ask("<p>x</p>", R("say", "x", "/b")), "00"); assert.equal(ask("<p></p>", R("say", "late"), "<p>late</p>"), "10");
 });
 test("competing pages and words seldom clicked stand on Rankings with their figures, and in the file to take away", () => {
-  const { v, w } = make(); v.page = "ranks"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); for (const x of ["gluten free bread", W["qy_ka"]!, W["qy_kb"]!]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.match(h, /Place 4.2. Shown: 900. Clicks out of 100: 1.1. Usual for you: 4.8./); assert.match(h.replace(/[\u2066\u2069]/g, ""), /\/order: shown 780, clicked 21/);
+  const { v, w } = make(); v.page = "ranks"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); for (const x of ["gluten free bread", W["qy_ka"]!, W["qy_kb"]!, "Phone: 21 · Computer: 6.4"]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.match(h, /Place 4.2. Shown: 900. Clicks out of 100: 1.1. Usual for you: 4.8./); assert.match(h.replace(/[\u2066\u2069]/g, ""), /\/order: shown 780, clicked 21/);
   assert.match(h, /data-qy="asktitle:0"/); v.act("asktitle:0"); assert.ok(w.live.openFix("https://amas-bread.example/rye", "title") || v.note?.ok === false); assert.doesNotMatch(v.draw(), v.note?.ok ? /data-qy="asktitle:0"/ : /undefined/);
   if (w.live.hasTasks) { v.act("clashtask:0"); assert.ok(w.live.tasked("clash|bread kigali")); assert.ok(!v.draw().includes('data-qy="clashtask:0"')); } v.who = "Lina"; assert.doesNotMatch(v.draw(), /data-qy="(asktitle|clashtask)/); v.who = "Ama";
-  w.chances = { clash: [], seldom: [] }; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_kb"]!));
+  w.chances = { clash: [], seldom: [], devices: [] }; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_kb"]!));
 });
 test("everything about one page: from the page Website, in one place, with its words, faults, changes and look; also in the file", () => {
   const { v } = make(); v.page = "site"; assert.ok(v.draw().includes(W["qy_pg"]!)); v.f["onepage"] = "/order"; v.act("onepage"); assert.equal(v.page, "tools"); const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr"));

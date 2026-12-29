@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Fă o ciornă de reclamă",
   "qy_ad_need": "Încă nu există date. Pe pagina „Configurare” aduceți o listă de cuvinte cu prețurile clicurilor și scrieți câte din 100 de căutări aduc un clic.",
@@ -308,6 +308,8 @@
   "qy_kb": "Văzute des, accesate rar",
   "qy_kb_row": "Locul {a}. Afișat: {b}. Clicuri din 100: {c}. De obicei la dumneavoastră: {d}.",
   "qy_kb_sub": "Față de celelalte cuvinte ale dumneavoastră aflate cam pe același loc. Un titlu sau o descriere mai bună poate ajuta.",
+  "qy_kd": "Locul dvs. pe telefoane și pe calculatoare",
+  "qy_kd_sub": "Cuvintele al căror loc diferă cel mai mult între cele două.",
   "qy_keep_it": "Salvează",
   "qy_kept_on": "Cifre din {d}. Cele mai noi vin când sunteți din nou online.",
   "qy_l_high": "De corectat întâi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Kora inyandiko y'agateganyo y'itangazo",
   "qy_ad_need": "Nta makuru arahari. Ku rupapuro “Gutunganya”, zana urutonde rw'amagambo rufite ibiciro byo gukanda, wandike uko amashakisha 100 azana gukanda kangahe.",
@@ -308,6 +308,8 @@
   "qy_kb": "Bigaragara kenshi, bigakandwaho gake",
   "qy_kb_row": "Umwanya {a}. Yagaragajwe: {b}. Gukanda ku 100: {c}. Ibisanzwe kuri wowe: {d}.",
   "qy_kb_sub": "Ugereranyije n'andi magambo yawe ari ku mwanya wegereye uwo. Umutwe cyangwa ibisobanuro byiza kurushaho byafasha.",
+  "qy_kd": "Umwanya wawe kuri telefone no kuri mudasobwa",
+  "qy_kd_sub": "Amagambo afite umwanya utandukanye cyane hagati yabyo.",
   "qy_keep_it": "Bika",
   "qy_kept_on": "Imibare yo ku wa {d}. Imishya izaza igihe uzaba wongeye kuba kuri murandasi.",
   "qy_l_high": "Banza ukosore",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Lag et annonseutkast",
   "qy_ad_need": "Ingen data ennå. Hent inn en ordliste med klikkpriser på siden «Oppsett», og skriv hvor mange av 100 søk som gir et klikk.",
@@ -308,6 +308,8 @@
   "qy_kb": "Sett ofte, klikket sjelden",
   "qy_kb_row": "Plass {a}. Vist: {b}. Klikk av 100: {c}. Vanlig for deg: {d}.",
   "qy_kb_sub": "Sammenlignet med de andre ordene dine på omtrent samme plass. En bedre tittel eller beskrivelse kan hjelpe.",
+  "qy_kd": "Plassen din på telefon og på datamaskin",
+  "qy_kd_sub": "Ord der plassen er mest forskjellig mellom de to.",
   "qy_keep_it": "Lagre",
   "qy_kept_on": "Tall fra {d}. Nyere kommer når du er på nett igjen.",
   "qy_l_high": "Rett først",

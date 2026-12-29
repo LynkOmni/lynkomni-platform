@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Anunciopa qallariy qillqanta ruway",
   "qy_ad_need": "Manaraq dato kanchu. «Allichay» p'anqapi simikunata ñit'iypa chaninniyuqta apamuy, hinaspa qillqay hayk'a maskay 100-manta ñit'iyta apamun.",
@@ -308,6 +308,8 @@
   "qy_kb": "Achka kuti rikusqa, pisilla ñit'isqa",
   "qy_kb_row": "Pata {a}. Rikuchisqa: {b}. 100manta ñit'iykuna: {c}. Qampaq sapa kuti: {d}.",
   "qy_kb_sub": "Yaqa chay patallapi huk simiykikunawan tupachisqa. Aswan allin suti utaq willakuy yanapanman.",
+  "qy_kd": "Patayki telefonokunapi, computadorakunapipas",
+  "qy_kd_sub": "Iskayninpa chawpinpi patan aswan hukniray simikuna.",
   "qy_keep_it": "Waqaychay",
   "qy_kept_on": "{d} p'unchawpa yupaykunan. Musuqkunaqa watiqmanta internetpi kaptiyki hamunqa.",
   "qy_l_high": "Ñawpaqta allichay",

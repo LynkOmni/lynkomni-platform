@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Buat draf iklan",
   "qy_ad_need": "Belum ada data. Di halaman “Persediaan”, masukkan senarai perkataan dengan harga klik, dan taip berapa daripada 100 carian membawa klik.",
@@ -308,6 +308,8 @@
   "qy_kb": "Kerap dilihat, jarang diklik",
   "qy_kb_row": "Kedudukan {a}. Ditunjukkan: {b}. Klik daripada 100: {c}. Biasa bagi anda: {d}.",
   "qy_kb_sub": "Berbanding perkataan anda yang lain pada kedudukan yang hampir sama. Tajuk atau penerangan yang lebih baik boleh membantu.",
+  "qy_kd": "Kedudukan anda di telefon dan di komputer",
+  "qy_kd_sub": "Perkataan yang kedudukannya paling berbeza antara kedua-duanya.",
   "qy_keep_it": "Simpan",
   "qy_kept_on": "Angka pada {d}. Yang lebih baharu tiba apabila anda kembali dalam talian.",
   "qy_l_high": "Betulkan dahulu",

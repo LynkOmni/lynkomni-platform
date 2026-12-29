@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Crea una bozza di annuncio",
   "qy_ad_need": "Ancora nessun dato. Nella pagina di configurazione porti un elenco di parole con i prezzi dei clic e scriva quante ricerche su 100 portano un clic.",
@@ -308,6 +308,8 @@
   "qy_kb": "Viste spesso, cliccate di rado",
   "qy_kb_row": "Posto {a}. Mostrata: {b}. Clic su 100: {c}. Di solito per lei: {d}.",
   "qy_kb_sub": "Rispetto alle altre sue parole più o meno nello stesso posto. Un titolo o una descrizione migliore può aiutare.",
+  "qy_kd": "Il suo posto sui telefoni e sui computer",
+  "qy_kd_sub": "Le parole il cui posto cambia di più tra i due.",
   "qy_keep_it": "Salva",
   "qy_kept_on": "Numeri del {d}. I più recenti arrivano quando torna online.",
   "qy_l_high": "Da correggere per primo",

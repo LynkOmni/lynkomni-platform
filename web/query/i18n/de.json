@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Anzeigenentwurf erstellen",
   "qy_ad_need": "Noch keine Daten. Laden Sie auf der Seite Einrichten eine Wortliste mit Klickpreisen und geben Sie ein, wie viele von 100 Suchen einen Klick bringen.",
@@ -308,6 +308,8 @@
   "qy_kb": "Oft gesehen, selten angeklickt",
   "qy_kb_row": "Platz {a}. Gezeigt: {b}. Klicks von 100: {c}. Bei Ihnen üblich: {d}.",
   "qy_kb_sub": "Verglichen mit Ihren anderen Wörtern an etwa derselben Stelle. Ein besserer Titel oder eine bessere Beschreibung kann helfen.",
+  "qy_kd": "Ihr Platz auf Handys und auf Computern",
+  "qy_kd_sub": "Wörter, deren Platz sich zwischen beiden am meisten unterscheidet.",
   "qy_keep_it": "Speichern",
   "qy_kept_on": "Zahlen vom {d}. Neuere kommen, sobald Sie wieder online sind.",
   "qy_l_high": "Zuerst beheben",

@@ -3464,9 +3464,11 @@
   "part_bp": 2000,
   "steps_x10": [15, 25, 35, 55, 105],
   "others_least": 5,
+  "device_shows": 20,
+  "device_apart_x10": 30,
   "less_than_bp": 5000,
   "shown": 10,
-  "rule": "Two ways to more visits without a new page, from the business's own search figures alone. Pages that compete: search shows two or more own pages for one word, each at least a fifth of the times. Seldom clicked: a word on the first page that is shown often and clicked less than half as often as the middle of the business's own other words at about the same place; with fewer than five such words nothing is said. The business's own names are left out, because several pages are right there."
+  "rule": "Two ways to more visits without a new page, from the business's own search figures alone. Pages that compete: search shows two or more own pages for one word, each at least a fifth of the times. Seldom clicked: a word on the first page that is shown often and clicked less than half as often as the middle of the business's own other words at about the same place; with fewer than five such words nothing is said. Phone and computer: words whose place differs by three or more between the two, each shown at least 20 times. The business's own names are left out, because several pages are right there."
  },
  "scope": {
   "every": ["week", "month", "ask"],

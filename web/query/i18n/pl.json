@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Utwórz szkic reklamy",
   "qy_ad_need": "Nie ma jeszcze danych. Na stronie „Ustawienia” dodaj listę słów z cenami kliknięć i wpisz, ile ze 100 wyszukiwań daje kliknięcie.",
@@ -308,6 +308,8 @@
   "qy_kb": "Często widziane, rzadko klikane",
   "qy_kb_row": "Miejsce {a}. Pokazano: {b}. Kliknięcia na 100: {c}. Zwykle u Ciebie: {d}.",
   "qy_kb_sub": "W porównaniu z innymi Twoimi słowami na podobnym miejscu. Lepszy tytuł lub opis może pomóc.",
+  "qy_kd": "Twoje miejsce na telefonach i na komputerach",
+  "qy_kd_sub": "Słowa, których miejsce różni się najbardziej.",
   "qy_keep_it": "Zapisz",
   "qy_kept_on": "Liczby z {d}. Nowsze pojawią się, gdy znów będziesz online.",
   "qy_l_high": "Popraw najpierw",

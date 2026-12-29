@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Een advertentieconcept maken",
   "qy_ad_need": "Nog geen gegevens. Breng op de pagina ‘Instellen’ een woordenlijst met klikprijzen in en typ hoeveel van de 100 zoekopdrachten een klik opleveren.",
@@ -308,6 +308,8 @@
   "qy_kb": "Vaak gezien, zelden aangeklikt",
   "qy_kb_row": "Plaats {a}. Getoond: {b}. Klikken van de 100: {c}. Gebruikelijk bij u: {d}.",
   "qy_kb_sub": "Vergeleken met uw andere woorden op ongeveer dezelfde plaats. Een betere titel of beschrijving kan helpen.",
+  "qy_kd": "Uw plaats op telefoons en op computers",
+  "qy_kd_sub": "Woorden waarvan de plaats het meest verschilt tussen beide.",
   "qy_keep_it": "Opslaan",
   "qy_kept_on": "Cijfers van {d}. Nieuwere komen zodra u weer online bent.",
   "qy_l_high": "Eerst verbeteren",

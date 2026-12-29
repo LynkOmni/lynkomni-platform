@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Napravi nacrt oglasa",
   "qy_ad_need": "Još nema podataka. Na stranici „Postavljanje” unesite listu riječi s cijenama klikova i upišite koliko od 100 pretraga donosi klik.",
@@ -308,6 +308,8 @@
   "qy_kb": "Često viđeno, rijetko kliknuto",
   "qy_kb_row": "Mjesto {a}. Prikazano: {b}. Klikova od 100: {c}. Uobičajeno za vas: {d}.",
   "qy_kb_sub": "U poređenju s vašim drugim riječima na otprilike istom mjestu. Bolji naslov ili opis može pomoći.",
+  "qy_kd": "Vaše mjesto na telefonima i na računarima",
+  "qy_kd_sub": "Riječi čije se mjesto najviše razlikuje.",
   "qy_keep_it": "Sačuvaj",
   "qy_kept_on": "Brojke od {d}. Novije stižu kad ponovo budete na mreži.",
   "qy_l_high": "Ispraviti prvo",

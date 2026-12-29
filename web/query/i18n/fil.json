@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Gumawa ng draft ng ad",
   "qy_ad_need": "Wala pang data. Sa pahinang “Pag-set up”, magpasok ng listahan ng salita na may presyo ng click, at i-type kung ilan sa 100 paghahanap ang may click.",
@@ -308,6 +308,8 @@
   "qy_kb": "Madalas makita, bihirang i-click",
   "qy_kb_row": "Puwesto {a}. Ipinakita: {b}. Click sa bawat 100: {c}. Karaniwan sa iyo: {d}.",
   "qy_kb_sub": "Kumpara sa iba mong salita sa halos parehong puwesto. Makakatulong ang mas mahusay na pamagat o paglalarawan.",
+  "qy_kd": "Puwesto mo sa mga phone at sa mga computer",
+  "qy_kd_sub": "Mga salitang pinakamalaki ang agwat ng puwesto sa dalawa.",
   "qy_keep_it": "I-save",
   "qy_kept_on": "Mga numero noong {d}. Darating ang mas bago kapag online ka na ulit.",
   "qy_l_high": "Ayusin muna",

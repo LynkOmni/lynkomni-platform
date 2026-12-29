@@ -255,7 +255,7 @@ class QueryDesk:
 
     def _chances(s, owner, site, today):
         from services.query_ask import names_in
-        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": []}
+        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": [], "devices": []}
         if end is None: return out
         back = lambda n: (dt.date.fromisoformat(end) - dt.timedelta(days=n)).isoformat(); span = (owner, site, back(R["days"]), back(1)); own = [n["name"] for n in s.q.asks.names(owner, site) if n["mine"]]; path = lambda a: urllib.parse.urlsplit(a).path or "/"
         most = {}                                            # one pass over the figures: {word: [(page, shows, clicks)]}, only for words shown often enough
@@ -275,6 +275,11 @@ class QueryDesk:
             for w, n, rate, x in l:
                 k = bisect.bisect_left(all_of, rate); at = lambda i: all_of[i if i < k else i + 1]; mid = (at((m - 1) // 2) + at(m // 2)) // 2          # the middle of the others, without this word
                 if rate * 10_000 < mid * R["less_than_bp"]: out["seldom"].append({"word": w, "place_x10": x, "shows": n, "rate_bp": rate, "usual_bp": mid, "missed": n * (mid - rate) // 10_000})
+        for w, p, a, c, b in s.db.execute("""select word, cast(round(sum(case when device='phone' then 1.0*place_x10*shows end)/sum(case when device='phone' then shows end)) as integer), sum(case when device='phone' then shows end) a,
+                cast(round(sum(case when device='computer' then 1.0*place_x10*shows end)/sum(case when device='computer' then shows end)) as integer), sum(case when device='computer' then shows end) b
+                from qy_place where owner=? and site=? and day between ? and ? and shows>0 and place_x10 is not null group by word having a>=? and b>=?""", (*span, R["device_shows"], R["device_shows"])).fetchall():
+            if abs(p - c) >= R["device_apart_x10"]: out["devices"].append({"word": w, "phone_x10": p, "computer_x10": c, "shows": a + b})
+        out["devices"] = sorted(out["devices"], key=lambda r: (-abs(r["phone_x10"] - r["computer_x10"]) * r["shows"], r["word"]))[:R["shown"]]
         out["seldom"] = sorted(out["seldom"], key=lambda r: (-r["missed"], r["word"]))[:R["shown"]]
         for r in out["seldom"]: r["path"] = path(most[r["word"]][0][0][0]) if r["word"] in most else None
         return out

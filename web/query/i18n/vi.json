@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Tạo bản nháp quảng cáo",
   "qy_ad_need": "Chưa có dữ liệu. Ở trang thiết lập, hãy đưa vào danh sách từ có giá mỗi lượt nhấp, và nhập bao nhiêu trong 100 lượt tìm mang lại lượt nhấp.",
@@ -308,6 +308,8 @@
   "qy_kb": "Thường thấy, ít được nhấp",
   "qy_kb_row": "Vị trí {a}. Hiển thị: {b}. Lượt nhấp trên 100: {c}. Thường thấy ở bạn: {d}.",
   "qy_kb_sub": "So với các từ khác của bạn ở vị trí gần như nhau. Tiêu đề hoặc mô tả tốt hơn có thể giúp ích.",
+  "qy_kd": "Vị trí của bạn trên điện thoại và trên máy tính",
+  "qy_kd_sub": "Những từ có vị trí khác nhau nhiều nhất giữa hai loại.",
   "qy_keep_it": "Lưu",
   "qy_kept_on": "Số liệu ngày {d}. Số mới hơn sẽ đến khi bạn trực tuyến trở lại.",
   "qy_l_high": "Sửa trước",

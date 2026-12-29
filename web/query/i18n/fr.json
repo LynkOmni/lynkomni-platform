@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Créer un brouillon d’annonce",
   "qy_ad_need": "Pas encore de données. Sur la page Configuration, importez une liste de mots avec les prix des clics, et indiquez combien de recherches sur 100 donnent un clic.",
@@ -308,6 +308,8 @@
   "qy_kb": "Souvent vus, rarement cliqués",
   "qy_kb_row": "Place {a}. Montré : {b}. Clics sur 100 : {c}. Habituel chez vous : {d}.",
   "qy_kb_sub": "Par rapport à vos autres mots à peu près à la même place. Un meilleur titre ou une meilleure description peut aider.",
+  "qy_kd": "Votre place sur téléphone et sur ordinateur",
+  "qy_kd_sub": "Les mots dont la place diffère le plus entre les deux.",
   "qy_keep_it": "Enregistrer",
   "qy_kept_on": "Chiffres du {d}. Les plus récents arrivent dès que vous êtes de nouveau en ligne.",
   "qy_l_high": "À corriger d’abord",

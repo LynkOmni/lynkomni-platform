@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Tengeneza rasimu ya tangazo",
   "qy_ad_need": "Bado hakuna data. Kwenye ukurasa wa “Usanidi”, leta orodha ya maneno yenye bei za mibofyo, na uandike ni mara ngapi kati ya utafutaji 100 mtu hubofya.",
@@ -308,6 +308,8 @@
   "qy_kb": "Yanaonekana mara nyingi, hubofywa mara chache",
   "qy_kb_row": "Nafasi {a}. Yalionyeshwa: {b}. Mibofyo kati ya 100: {c}. Kawaida kwako: {d}.",
   "qy_kb_sub": "Ikilinganishwa na maneno yako mengine yaliyo karibu na nafasi hiyo. Kichwa au maelezo bora yanaweza kusaidia.",
+  "qy_kd": "Nafasi yako kwenye simu na kwenye kompyuta",
+  "qy_kd_sub": "Maneno ambayo nafasi yake inatofautiana zaidi kati ya hizo mbili.",
   "qy_keep_it": "Hifadhi",
   "qy_kept_on": "Takwimu za {d}. Mpya zitakuja ukirudi mtandaoni.",
   "qy_l_high": "Rekebisha kwanza",

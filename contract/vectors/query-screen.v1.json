@@ -1778,7 +1778,8 @@
     },
     "chances": {
      "clash": [],
-     "seldom": []
+     "seldom": [],
+     "devices": []
     },
     "label_visits": {
      "Breakfast": {
@@ -3254,7 +3255,8 @@
     },
     "chances": {
      "clash": [],
-     "seldom": []
+     "seldom": [],
+     "devices": []
     },
     "label_visits": {
      "Breakfast": {
@@ -3483,7 +3485,8 @@
     "web": null,
     "chances": {
      "clash": [],
-     "seldom": []
+     "seldom": [],
+     "devices": []
     },
     "label_visits": {},
     "open": null,

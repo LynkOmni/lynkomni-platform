@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Fai se tusitusiga muamua o le faʻasalalauga",
   "qy_ad_need": "E leʻi i ai ni faʻamaumauga. I le itulau “Seti”, aumai se lisi o upu ma tau o kiliki, ma taina pe fia mai suʻesuʻega e 100 e maua ai se kiliki.",
@@ -308,6 +308,8 @@
   "qy_kb": "E masani ona vaaia, e seasea kilikiina",
   "qy_kb_row": "Tulaga {a}. Faaalia: {b}. Kiliki mai le 100: {c}. Masani mo oe: {d}.",
   "qy_kb_sub": "Faatusatusa i isi au upu i le toetoe lava o le tulaga lava e tasi. E mafai ona fesoasoani se ulutala po o se faamatalaga e sili atu.",
+  "qy_kd": "Lou tulaga i telefoni ma komepiuta",
+  "qy_kd_sub": "Upu e sili ona eseese le tulaga i le va o nei mea e lua.",
   "qy_keep_it": "Teu",
   "qy_kept_on": "Numera o le {d}. E o mai numera fou pe a e toe i luga o le initaneti.",
   "qy_l_high": "Faʻaleleia muamua",

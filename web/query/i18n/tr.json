@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "1f9ed4889f5286cc65358a3123263f5cc5d8aeb278d46696c6e6b3b635f8df80",
+ "source_sha256": "c211eae1364ca26da5b3a14a02322f998ec23bb45d21bffb2188bf49b8691303",
  "texts": {
   "qy_ad_do": "Reklam taslağı hazırla",
   "qy_ad_need": "Henüz veri yok. Kurulum sayfasında tıklama fiyatları olan bir sözcük listesi getirin ve 100 aramadan kaçının tıklama getirdiğini yazın.",
@@ -308,6 +308,8 @@
   "qy_kb": "Sık görülen, az tıklanan",
   "qy_kb_row": "Sıra {a}. Gösterildi: {b}. 100’de tıklama: {c}. Sizde olağan: {d}.",
   "qy_kb_sub": "Yaklaşık aynı sıradaki diğer kelimelerinizle karşılaştırıldı. Daha iyi bir başlık veya açıklama yardımcı olabilir.",
+  "qy_kd": "Telefonlarda ve bilgisayarlarda sıranız",
+  "qy_kd_sub": "Sırası ikisi arasında en çok değişen kelimeler.",
   "qy_keep_it": "Kaydet",
   "qy_kept_on": "{d} tarihli sayılar. Yeniden çevrimiçi olduğunuzda yenileri gelir.",
   "qy_l_high": "Önce düzeltin",
