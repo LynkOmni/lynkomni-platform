@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Tambah fail",
   "rn_agreed": "{n} percubaan berasingan bersetuju, satu daripadanya percubaan teliti.",
@@ -209,6 +209,7 @@
   "rn_reading": "Lebih mudah dibaca",
   "rn_renews_day": "Bermula semula esok",
   "rn_renews_month": "Bermula semula bulan depan",
+  "rn_repeats": "Jawapan mula berulang, jadi ia berhenti di sini.",
   "rn_role_accountant": "Akauntan",
   "rn_role_cashier": "Juruwang",
   "rn_role_manager": "Pengurus",

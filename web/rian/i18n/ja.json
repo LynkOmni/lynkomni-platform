@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "ファイルを追加",
   "rn_agreed": "{n} 回の独立した計算が一致しました。うち 1 回は念入りな計算です。",
@@ -209,6 +209,7 @@
   "rn_reading": "読みやすくする",
   "rn_renews_day": "明日また始まります",
   "rn_renews_month": "来月また始まります",
+  "rn_repeats": "回答が同じ内容の繰り返しになったため、ここで止めました。",
   "rn_role_accountant": "会計士",
   "rn_role_cashier": "レジ担当",
   "rn_role_manager": "マネージャー",

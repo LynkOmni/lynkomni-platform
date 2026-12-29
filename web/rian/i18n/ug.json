@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "ھۆججەت قوشۇش",
   "rn_agreed": "{n} ئايرىم سىناق بىردەك چىقتى، بىرى ئىنچىكە سىناق.",
@@ -209,6 +209,7 @@
   "rn_reading": "ئوقۇشقا ئاسان",
   "rn_renews_day": "ئەتە قايتا باشلىنىدۇ",
   "rn_renews_month": "كېلەر ئاي قايتا باشلىنىدۇ",
+  "rn_repeats": "جاۋاب ئۆزىنى تەكرارلاشقا باشلىدى، شۇڭا مۇشۇ يەردە توختايدۇ.",
   "rn_role_accountant": "بوغالتىر",
   "rn_role_cashier": "كاسسىر",
   "rn_role_manager": "باشقۇرغۇچى",

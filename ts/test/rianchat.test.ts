@@ -25,6 +25,11 @@ test("a figure of the question is never passed over, and no profit is worked out
   assert.equal(V.ends.profit.turns[1].state, "held"); assert.match(V.ends.profit.turns[3].text, /130,000 RWF/); assert.equal(V.ends.percent.turns[1].text, "It is 207,000 RWF, or 207,000 RWF.");
   assert.deepEqual(R.rhPrompt(V.doubt_prompt[0], "English", V.records), V.doubt_prompt[1]);
 });
+test("an answer that goes round in circles stops, and someone else's figure is no answer about Alice", () => {
+  for (const [t, want] of V.circles) assert.equal(R.rhCircling(t), want, t.slice(0, 40)); assert.ok(V.circles[0][1] < 80); assert.equal(V.circles[3][1], null);
+  assert.equal(V.ends.circles.turns[1].repeats, undefined); const stopped = V.runs.circles.find((x: [string[], unknown, { turns: { repeats?: boolean; text?: string }[] }]) => x[2].turns[1]?.repeats)[2].turns[1]; assert.equal(stopped.text, "Dear Alice."); assert.equal(stopped.state, "held");
+  for (const [c, recs, want] of V.other_name) assert.deepEqual(R.rhOtherName(c, 1, recs), want, c.turns[0].text); assert.match(V.other_name[0][2].line, /Alice Uwase 84,000/); assert.equal(V.other_name[1][2], null);
+});
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
   for (const [room, want] of V.contexts) assert.deepEqual(R.rhContext(V.long, room), want, String(room));

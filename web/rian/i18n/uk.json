@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Додати файл",
   "rn_agreed": "Окремих спроб з однаковою відповіддю: {n}, одна з них ретельна.",
@@ -209,6 +209,7 @@
   "rn_reading": "Легше читати",
   "rn_renews_day": "Оновиться завтра",
   "rn_renews_month": "Оновиться наступного місяця",
+  "rn_repeats": "Відповідь почала повторюватися, тому вона зупиняється тут.",
   "rn_role_accountant": "Бухгалтер",
   "rn_role_cashier": "Касир",
   "rn_role_manager": "Менеджер",

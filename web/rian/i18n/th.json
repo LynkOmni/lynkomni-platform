@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "เพิ่มไฟล์",
   "rn_agreed": "การคำนวณแยกกัน {n} ครั้งได้ผลตรงกัน หนึ่งในนั้นเป็นการคำนวณอย่างละเอียด",
@@ -209,6 +209,7 @@
   "rn_reading": "อ่านง่ายขึ้น",
   "rn_renews_day": "เริ่มใหม่พรุ่งนี้",
   "rn_renews_month": "เริ่มใหม่เดือนหน้า",
+  "rn_repeats": "คำตอบเริ่มวนซ้ำ จึงหยุดไว้ตรงนี้",
   "rn_role_accountant": "นักบัญชี",
   "rn_role_cashier": "แคชเชียร์",
   "rn_role_manager": "ผู้จัดการ",

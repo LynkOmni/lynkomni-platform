@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Προσθήκη αρχείου",
   "rn_agreed": "{n} χωριστές προσπάθειες συμφώνησαν, η μία από αυτές προσεκτική.",
@@ -209,6 +209,7 @@
   "rn_reading": "Πιο εύκολη ανάγνωση",
   "rn_renews_day": "Ξεκινά πάλι αύριο",
   "rn_renews_month": "Ξεκινά πάλι τον επόμενο μήνα",
+  "rn_repeats": "Η απάντηση άρχισε να επαναλαμβάνεται, γι' αυτό σταματά εδώ.",
   "rn_role_accountant": "Λογιστής",
   "rn_role_cashier": "Ταμίας",
   "rn_role_manager": "Υπεύθυνος",

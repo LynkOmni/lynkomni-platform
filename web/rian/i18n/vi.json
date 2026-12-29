@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -209,6 +209,7 @@
   "rn_reading": "Dễ đọc hơn",
   "rn_renews_day": "Bắt đầu lại vào ngày mai",
   "rn_renews_month": "Bắt đầu lại vào tháng sau",
+  "rn_repeats": "Câu trả lời bắt đầu lặp lại, nên dừng ở đây.",
   "rn_role_accountant": "Kế toán",
   "rn_role_cashier": "Thu ngân",
   "rn_role_manager": "Quản lý",

@@ -10,6 +10,7 @@ from core import rian_chat as C  # noqa: E402
 
 REC = [{"name": "Kivu Paper", "text": "Owes 230,000 RWF since 12 May."}]
 CHATS = {
+    "circles": [["say", "Write to Alice."], ["write", "Dear Alice. Please pay "], *[["write", "for the money that was paid "]] * 7, ["finish"], ["again"], ["write", "Dear Alice. Pay today."], ["finish"]],
     "money": [["say", "Kivu Paper owes me money. How much is half of it?"], ["write", "Kivu Paper owes 230,0"], ["write", "00 RWF. Half is {{230000 "], ["write", "/ 2}} RWF. They also owe 5,000 RWF. More."], ["finish"], ["again"], ["write", "Half is {{230000 / 2}} RWF."], ["finish"], ["say", "And a tenth of that half?"], ["write", "Of 115,000 RWF it is {{115000 / 10}}."], ["finish"]],
     "yours": [["say", "We sold 500,000 RWF yesterday, and I pay 70,000 RWF, right?"], ["write", "They owe 230,000 RWF. You sold 500,000 RWF. Again 500,000 RWF."], ["finish"], ["say", "Half of it?"], ["write", "It is {{500000 / 2}} RWF, so 250,000 RWF."], ["finish"], ["say", "And their half?"], ["write", "It is {{230000 / 2}} RWF."], ["finish"]],
     "percent": [["say", "If their 230,000 falls by 10%, what is left?"], ["write", "It is {{230000 - (230000 * 0.10)}} RWF, or {{230000 * 0.9}} RWF. "], ["write", "With tax {{230000 * 0.2}} RWF."], ["finish"]],
@@ -69,7 +70,17 @@ def files():
         C.write(c, a, "records", r)
         C.finish(c, "records", "volt", "device", r)
         other.append([c, r, C.other_day(c, 1, "yesterday, hier", r), C.asked_figures(c, 1, r)])
-    cases = {"other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
+    CIRCLES = ["Dear Alice, please pay the money that " + "was paid for the money that " * 6 + "was", "Pay today. " * 9, "Yes. " * 6, "| --- | " * 40, "-" * 300, "One line. " + "a b c d e f g h i j. " * 5, "ab" * 60, "你好，请付款。" * 20, "No circle here at all, only a long line of quite different words that go on until the eighty are full."]
+    circles = [[x, C.circling(x)] for x in CIRCLES]
+    NAMED = "Records of today: sales yesterday 186,500 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; Eric is off."
+    names = []
+    for q, a in (("Write a message to Alice Uwase to pay.", "Alice, sales today were 186,500 RWF, please pay."), ("Write a message to Alice Uwase to pay.", "Alice, please pay 84,000 RWF."), ("አሊስን Alice Uwase", "Grace owes 26,000 RWF."), ("What does Alice owe?", "Alice is 12 days late."), ("How much did we sell?", "186,500 RWF."), ("Is Eric in?", "186,500 RWF."), ("What do ALICE and Grace owe?", "Sales were 186,500 RWF.")):
+        c, r = C.new_chat("n", "ama", "2026-12-25"), [{"name": "Records", "text": NAMED}]
+        C.say(c, q, "2026-12-25", True)
+        C.write(c, a, "records", r)
+        C.finish(c, "records", "volt", "device", r)
+        names.append([c, r, C.other_name(c, 1, r)])
+    cases = {"circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],
              "stores": stores, "deletes": deletes, "gone": gone, "expired": [[p, C.expired(stores, {"ama": p, "joe": "free"}, "2026-12-25")] for p in ("free", "max")],

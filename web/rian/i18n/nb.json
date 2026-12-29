@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Legg til en fil",
   "rn_agreed": "{n} separate forsøk ga samme svar, ett av dem grundig.",
@@ -209,6 +209,7 @@
   "rn_reading": "Lettere å lese",
   "rn_renews_day": "Starter på nytt i morgen",
   "rn_renews_month": "Starter på nytt neste måned",
+  "rn_repeats": "Svaret begynte å gjenta seg selv, så det stopper her.",
   "rn_role_accountant": "Regnskapsfører",
   "rn_role_cashier": "Kasserer",
   "rn_role_manager": "Leder",

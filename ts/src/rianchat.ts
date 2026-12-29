@@ -16,7 +16,7 @@ import type { RzFormKind } from "./rianzap.js";
 
 export type RhState = "writing" | "done" | "stopped" | "held" | "help";
 export interface RhPerson { who: "person"; text: string }
-export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][]; /** What these files and records cannot answer ("no_costs"): then no sum counts as the answer. */ doubt?: "no_costs" }
+export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][]; /** What these files and records cannot answer ("no_costs"): then no sum counts as the answer. */ doubt?: "no_costs"; /** It went round in circles and was stopped. */ repeats?: true }
 export type RhTurn = RhPerson | RhAnswer;
 export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[] }
 export interface RhSource { name: string; text: string }
@@ -57,14 +57,25 @@ export function rhSentences(text: string, whole: boolean): [string[], string] {
   }
   const rest = text.slice(start); return whole && rest ? [[...out, rest], ""] : [out, rest];
 }
+/** Where a text began to go round in circles: the length to keep (one copy of the piece it repeats), or null. */
+export function rhCircling(text: string): number | null {
+  const r = RIAN_CHAT.repeats, n = text.length;
+  for (let p = 1; p <= Math.min(r.piece_max, Math.floor(n / r.times)); p++) {
+    if (text[n - 1] !== text[n - 1 - p] || text.slice(n - p) !== text.slice(n - 2 * p, n - p) || !/\p{L}/u.test(text.slice(n - p))) continue;
+    let i = n - p - 1; while (i >= 0 && text[i] === text[i + p]) i--;
+    if (n - 1 - i >= Math.max(r.chars, p * r.times)) return i + 1 + p;
+  }
+  return null;
+}
 /** What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question. */
 export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSource[] {
   return [{ name: "you", text: [...chat.turns.filter((t) => t.who === "person"), ...chat.turns.filter((t) => t.who === "assistant" && t.check === "yours")].map((t) => t.text).join("\n") }, ...chat.turns.filter((t) => t.who === "assistant" && t.check === "checked" && t.text).map((t) => ({ name: "earlier", text: t.text })), ...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
 }
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
   const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked"; const sums: [string, string][] = [];
-  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
-  t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held";
+  const cut = rhCircling(t.raw);
+  for (const s of rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
+  t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held"; else if (cut !== null) { t.state = "held"; t.repeats = true; }
 }
 /** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */
 export function rhWrite(chat: RhChat, piece: string, subject: string, records: readonly RhSource[] = [], known: Readonly<Record<string, RiFrac>> = {}): boolean { if (!rhWriting(chat)) return false; rhLast(chat)!.raw += piece; rhShow(chat, false, subject, records, known); return rhWriting(chat); }
@@ -117,6 +128,17 @@ export function rhOtherDay(chat: RhChat, i: number, yesterday: string, records: 
     const near = right[points.indexOf(most)]!; return { value: riShown(near.has[0]!).text, name: near.name, line: Array.from(near.line).slice(0, RIAN_CHAT.where_chars).join("") };
   }
   return null;
+}
+/** The names in a text: its words that begin with a capital and are no codes. */
+const rhNames = (s: string): Set<string> => new Set((s.normalize("NFC").match(/\p{L}+/gu) ?? []).filter((x) => Array.from(x).length > 1 && /^\p{Lu}/u.test(x) && x !== x.toUpperCase()).flatMap((x) => rzWords(x)));
+/** A question that names someone of the records, answered only with figures that stand beside others: the line about the one asked for, or null. The person decides. */
+export function rhOtherName(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
+  const t = chat.turns[i] as RhAnswer, asked = rhNames([...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? ""), big = (v: RiFrac): boolean => v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d;
+  const lines = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records].flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l), big: riNumbersIn(l.replace(/[A-Z]+-[A-Z0-9-]*[0-9]+/g, " ")).filter(big) })));   // INV-104 is no amount
+  const said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" ")).filter(big), holds = (l: { has: RiFrac[] }): boolean => said.some((v) => l.has.some((x) => riSame(x, v)));
+  const points = lines.map((l) => (l.big.length ? [...rhNames(l.line)].filter((w) => asked.has(w)).length : 0)), most = Math.max(0, ...points), right = lines.filter((_, k) => most > 0 && points[k] === most);
+  if (!right.length || right.some(holds) || !lines.some(holds)) return null;
+  return { value: riShown(right[0]!.big[0]!).text, name: right[0]!.name, line: Array.from(right[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
 }
 /** What the person asks to remember ("Remember that our supplier comes on Tuesday"), or null. leads: rn_mem_lead and rn_mem_short in their language; a question is never kept. */
 export function rhToRemember(text: string, leads: readonly string[]): string | null {

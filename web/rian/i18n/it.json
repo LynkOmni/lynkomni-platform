@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Aggiungi un file",
   "rn_agreed": "{n} tentativi separati concordano, uno dei quali accurato.",
@@ -209,6 +209,7 @@
   "rn_reading": "Più facile da leggere",
   "rn_renews_day": "Riparte domani",
   "rn_renews_month": "Riparte il mese prossimo",
+  "rn_repeats": "La risposta ha iniziato a ripetersi, quindi si ferma qui.",
   "rn_role_accountant": "Commercialista",
   "rn_role_cashier": "Cassiere",
   "rn_role_manager": "Responsabile",

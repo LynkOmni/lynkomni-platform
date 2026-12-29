@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Add a file",
   "rn_agreed": "{n} separate tries agreed, one of them a careful one.",
@@ -209,6 +209,7 @@
   "rn_reading": "Easier to read",
   "rn_renews_day": "Starts again tomorrow",
   "rn_renews_month": "Starts again next month",
+  "rn_repeats": "The answer began to repeat itself, so it stops here.",
   "rn_role_accountant": "Accountant",
   "rn_role_cashier": "Cashier",
   "rn_role_manager": "Manager",

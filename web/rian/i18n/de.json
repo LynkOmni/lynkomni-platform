@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Datei hinzufügen",
   "rn_agreed": "{n} getrennte Versuche stimmen überein, einer davon ein gründlicher.",
@@ -209,6 +209,7 @@
   "rn_reading": "Leichter zu lesen",
   "rn_renews_day": "Beginnt morgen neu",
   "rn_renews_month": "Beginnt nächsten Monat neu",
+  "rn_repeats": "Die Antwort begann sich zu wiederholen, deshalb endet sie hier.",
   "rn_role_accountant": "Buchhalter",
   "rn_role_cashier": "Kasse",
   "rn_role_manager": "Leitung",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Додај датотеку",
   "rn_agreed": "Број одвојених покушаја који се слажу: {n}, један од њих је темељан.",
@@ -209,6 +209,7 @@
   "rn_reading": "Лакше за читање",
   "rn_renews_day": "Почиње изнова сутра",
   "rn_renews_month": "Почиње изнова следећег месеца",
+  "rn_repeats": "Одговор је почео да се понавља, па се овде зауставља.",
   "rn_role_accountant": "Рачуновођа",
   "rn_role_cashier": "Касир",
   "rn_role_manager": "Менаџер",

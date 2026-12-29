@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -209,6 +209,7 @@
   "rn_reading": "Más fácil de leer",
   "rn_renews_day": "Empieza de nuevo mañana",
   "rn_renews_month": "Empieza de nuevo el próximo mes",
+  "rn_repeats": "La respuesta empezó a repetirse, así que termina aquí.",
   "rn_role_accountant": "Contador",
   "rn_role_cashier": "Cajero",
   "rn_role_manager": "Encargado",

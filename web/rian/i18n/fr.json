@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Ajouter un fichier",
   "rn_agreed": "{n} essais séparés sont d'accord, dont un essai approfondi.",
@@ -209,6 +209,7 @@
   "rn_reading": "Lecture plus facile",
   "rn_renews_day": "Reprend demain",
   "rn_renews_month": "Reprend le mois prochain",
+  "rn_repeats": "La réponse commençait à se répéter, elle s'arrête donc ici.",
   "rn_role_accountant": "Comptable",
   "rn_role_cashier": "Caissier",
   "rn_role_manager": "Responsable",

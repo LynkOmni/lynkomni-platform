@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "הוספת קובץ",
   "rn_agreed": "{n} ניסיונות נפרדים הסכימו, אחד מהם קפדני.",
@@ -209,6 +209,7 @@
   "rn_reading": "קל יותר לקריאה",
   "rn_renews_day": "מתחיל מחדש מחר",
   "rn_renews_month": "מתחיל מחדש בחודש הבא",
+  "rn_repeats": "התשובה התחילה לחזור על עצמה, ולכן היא נעצרת כאן.",
   "rn_role_accountant": "רואה חשבון",
   "rn_role_cashier": "קופאי",
   "rn_role_manager": "מנהל",

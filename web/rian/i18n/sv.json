@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Lägg till en fil",
   "rn_agreed": "{n} separata försök gav samma svar, varav ett noggrant.",
@@ -209,6 +209,7 @@
   "rn_reading": "Lättare att läsa",
   "rn_renews_day": "Börjar om i morgon",
   "rn_renews_month": "Börjar om nästa månad",
+  "rn_repeats": "Svaret började upprepa sig, så det slutar här.",
   "rn_role_accountant": "Redovisningsekonom",
   "rn_role_cashier": "Kassör",
   "rn_role_manager": "Chef",

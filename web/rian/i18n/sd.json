@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "فائل شامل ڪريو",
   "rn_agreed": "{n} الڳ ڪوششون متفق ٿيون، جن مان هڪ محتاط هئي.",
@@ -209,6 +209,7 @@
   "rn_reading": "پڙهڻ ۾ آسان",
   "rn_renews_day": "سڀاڻي ٻيهر شروع ٿئي ٿو",
   "rn_renews_month": "ايندڙ مهيني ٻيهر شروع ٿئي ٿو",
+  "rn_repeats": "جواب پاڻ کي ورجائڻ لڳو، تنهنڪري هتي بيهي ٿو.",
   "rn_role_accountant": "اڪائونٽنٽ",
   "rn_role_cashier": "ڪيشيئر",
   "rn_role_manager": "مئنيجر",

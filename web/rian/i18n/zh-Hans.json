@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "添加文件",
   "rn_agreed": "{n} 次独立计算结果一致，其中一次为仔细计算。",
@@ -209,6 +209,7 @@
   "rn_reading": "更易阅读",
   "rn_renews_day": "明天重新开始",
   "rn_renews_month": "下个月重新开始",
+  "rn_repeats": "回答开始重复同样的内容，因此到此为止。",
   "rn_role_accountant": "会计",
   "rn_role_cashier": "收银员",
   "rn_role_manager": "经理",

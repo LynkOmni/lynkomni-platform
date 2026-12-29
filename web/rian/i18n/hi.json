@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "फ़ाइल जोड़ें",
   "rn_agreed": "{n} अलग कोशिशें सहमत हुईं, जिनमें एक सावधानी वाली थी।",
@@ -209,6 +209,7 @@
   "rn_reading": "पढ़ने में आसान",
   "rn_renews_day": "कल फिर शुरू",
   "rn_renews_month": "अगले महीने फिर शुरू",
+  "rn_repeats": "जवाब खुद को दोहराने लगा था, इसलिए यह यहीं रुकता है।",
   "rn_role_accountant": "अकाउंटेंट",
   "rn_role_cashier": "कैशियर",
   "rn_role_manager": "मैनेजर",

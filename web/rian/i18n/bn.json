@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "ফাইল যোগ করুন",
   "rn_agreed": "{n}টি আলাদা চেষ্টা একমত হয়েছে, তার একটি যত্নশীল চেষ্টা।",
@@ -209,6 +209,7 @@
   "rn_reading": "পড়তে সহজ",
   "rn_renews_day": "আগামীকাল আবার শুরু",
   "rn_renews_month": "আগামী মাসে আবার শুরু",
+  "rn_repeats": "উত্তরটি একই কথা আবার বলতে শুরু করেছিল, তাই এটি এখানেই থামল।",
   "rn_role_accountant": "হিসাবরক্ষক",
   "rn_role_cashier": "ক্যাশিয়ার",
   "rn_role_manager": "ম্যানেজার",

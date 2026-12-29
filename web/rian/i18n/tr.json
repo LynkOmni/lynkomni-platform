@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -209,6 +209,7 @@
   "rn_reading": "Okuması daha kolay",
   "rn_renews_day": "Yarın yeniden başlar",
   "rn_renews_month": "Gelecek ay yeniden başlar",
+  "rn_repeats": "Yanıt kendini tekrarlamaya başladı, bu yüzden burada duruyor.",
   "rn_role_accountant": "Muhasebeci",
   "rn_role_cashier": "Kasiyer",
   "rn_role_manager": "Müdür",

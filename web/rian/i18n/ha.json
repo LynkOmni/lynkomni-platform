@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Ƙara fayil",
   "rn_agreed": "Gwaji {n} da aka yi a ware sun yarda, ɗaya daga cikinsu na tsanaki.",
@@ -209,6 +209,7 @@
   "rn_reading": "Mafi sauƙin karatu",
   "rn_renews_day": "Zai sake farawa gobe",
   "rn_renews_month": "Zai sake farawa wata mai zuwa",
+  "rn_repeats": "Amsar ta fara maimaita kanta, don haka ta tsaya a nan.",
   "rn_role_accountant": "Akanta",
   "rn_role_cashier": "Mai karɓar kuɗi",
   "rn_role_manager": "Manaja",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "إضافة ملف",
   "rn_agreed": "اتفقت {n} محاولات منفصلة، إحداها محاولة دقيقة.",
@@ -209,6 +209,7 @@
   "rn_reading": "أسهل للقراءة",
   "rn_renews_day": "يبدأ من جديد غدا",
   "rn_renews_month": "يبدأ من جديد الشهر القادم",
+  "rn_repeats": "بدأت الإجابة تكرر نفسها، لذلك تتوقف هنا.",
   "rn_role_accountant": "محاسب",
   "rn_role_cashier": "أمين الصندوق",
   "rn_role_manager": "المدير",

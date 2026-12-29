@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "فائل شامل کریں",
   "rn_agreed": "{n} الگ کوششیں متفق ہوئیں، جن میں ایک محتاط تھی۔",
@@ -209,6 +209,7 @@
   "rn_reading": "پڑھنے میں آسان",
   "rn_renews_day": "کل دوبارہ شروع",
   "rn_renews_month": "اگلے مہینے دوبارہ شروع",
+  "rn_repeats": "جواب خود کو دہرانے لگا تھا، اس لیے یہ یہیں رکتا ہے۔",
   "rn_role_accountant": "اکاؤنٹنٹ",
   "rn_role_cashier": "کیشیئر",
   "rn_role_manager": "منیجر",

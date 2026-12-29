@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Дадаць файл",
   "rn_agreed": "Асобных спроб з аднолькавым адказам: {n}, адна з іх старанная.",
@@ -209,6 +209,7 @@
   "rn_reading": "Лягчэй чытаць",
   "rn_renews_day": "Абновіцца заўтра",
   "rn_renews_month": "Абновіцца ў наступным месяцы",
+  "rn_repeats": "Адказ пачаў паўтарацца, таму ён спыняецца тут.",
   "rn_role_accountant": "Бухгалтар",
   "rn_role_cashier": "Касір",
   "rn_role_manager": "Менеджар",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Fájl hozzáadása",
   "rn_agreed": "{n} külön próbálkozás egyezett, az egyik alapos volt.",
@@ -209,6 +209,7 @@
   "rn_reading": "Könnyebben olvasható",
   "rn_renews_day": "Holnap újraindul",
   "rn_renews_month": "Jövő hónapban újraindul",
+  "rn_repeats": "A válasz ismételni kezdte önmagát, ezért itt megáll.",
   "rn_role_accountant": "Könyvelő",
   "rn_role_cashier": "Pénztáros",
   "rn_role_manager": "Vezető",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Dodaj plik",
   "rn_agreed": "Liczba zgodnych osobnych prób: {n}, w tym jedna dokładna.",
@@ -209,6 +209,7 @@
   "rn_reading": "Łatwiejsze do czytania",
   "rn_renews_day": "Odnowi się jutro",
   "rn_renews_month": "Odnowi się w przyszłym miesiącu",
+  "rn_repeats": "Odpowiedź zaczęła się powtarzać, dlatego kończy się tutaj.",
   "rn_role_accountant": "Księgowy",
   "rn_role_cashier": "Kasjer",
   "rn_role_manager": "Kierownik",

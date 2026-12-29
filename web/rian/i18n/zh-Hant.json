@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "新增檔案",
   "rn_agreed": "{n} 次獨立計算結果一致，其中一次為仔細計算。",
@@ -209,6 +209,7 @@
   "rn_reading": "更易閱讀",
   "rn_renews_day": "明天重新開始",
   "rn_renews_month": "下個月重新開始",
+  "rn_repeats": "回答開始重複同樣的內容，因此到此為止。",
   "rn_role_accountant": "會計",
   "rn_role_cashier": "收銀員",
   "rn_role_manager": "經理",

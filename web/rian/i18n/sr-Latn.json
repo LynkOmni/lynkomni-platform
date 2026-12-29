@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "5848d211e66d15f534ddfa50bf742d16bba019d2759a1db3220212b1c0bf0a52",
+ "source_sha256": "e01011b900795515dd6d36fbfe5db90df9561e4ac2cfff80dfdfd90582598ace",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljan.",
@@ -209,6 +209,7 @@
   "rn_reading": "Lakše za čitanje",
   "rn_renews_day": "Počinje iznova sutra",
   "rn_renews_month": "Počinje iznova sledećeg meseca",
+  "rn_repeats": "Odgovor je počeo da se ponavlja, pa se ovde zaustavlja.",
   "rn_role_accountant": "Računovođa",
   "rn_role_cashier": "Kasir",
   "rn_role_manager": "Menadžer",
