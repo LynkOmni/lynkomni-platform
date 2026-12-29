@@ -192,5 +192,19 @@
  "sud_note": "Notes",
  "sud_t_general": "Something else",
  "ohe_form_pick": "What is it about?",
- "ohf_why": "What went wrong?"
+ "ohf_why": "What went wrong?",
+ "sup_mates": "People on this ticket",
+ "sup_mate_rule": "They can read this ticket and write in it. You can remove them at any time.",
+ "sup_mate_name": "Their username",
+ "sup_mate_add": "Invite someone",
+ "sup_mate_sent": "If this username exists, they get your invitation.",
+ "sup_mate_asked": "Invited",
+ "sup_mate_in": "Can read and write",
+ "sup_mate_out": "Remove",
+ "sup_mate_full": "Five people at most can be on a ticket.",
+ "sup_mate_from": "{name} asks you to help with a support ticket",
+ "sup_mate_see": "You can read the ticket and write in it, until one of you ends it.",
+ "sup_mate_of": "{name} added you to this ticket.",
+ "sup_mate_leave": "Leave this ticket",
+ "sul_stay": "Cancel"
 }

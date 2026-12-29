@@ -27,7 +27,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -56,7 +56,7 @@ function sample(): OwpState {
   D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohv_article_hint") }, live: true }, T0); D.setOnline("ama", true, T0);
   const ask = (customer: string, name: string, key: string, h: number, m: number): string => { const id = D.open({ customer, name, way: "help_page", text: t(key), lang, at: at(h, m), brand: "main" }).id!; D.assign(at(h, m)); return id; };
   const old = ask("jean", "Jean", "sup_is_order_wrong", 9, 0); D.say("ama", old, t("ohv_article_hint"), at(9, 5), 1); D.solve("ama", old, at(9, 20)); ask("jean", "Jean", "sup_is_delivery_late", 9, 30);
-  const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "", team: "Fresh Care" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.logos = new Map([["main", sampleLogo()]]); p.me = { id: "jean", name: "Jean" }; return p;
+  const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "", team: "Fresh Care" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.account = (u) => (["mia.k", "grace.n", "kofi.a"].includes(u) ? u : ""); p.logos = new Map([["main", sampleLogo()]]); p.me = { id: "jean", name: "Jean" }; return p;
 }
 let P: OwpState;
 const pageAddress = (): string => `shop.lynkomni.com/kivufreshmarket/help${P.article ? `/articles/${P.article}` : P.brand === "main" ? "" : `/${P.brand}`}`;
@@ -91,6 +91,11 @@ function stage(k: Stage): void {
   else if (k === "help_page_ticket") { P.D.say("ama", jean, t("ohv_ready_hint", { name: "Jean", number: "2101" }), at(9, 40), 1); ownPageAct(L, P, `owp:open:${jean}`); }
   else if (k === "help_page_rating") ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`);
   else if (k === "help_page_low_rating") { P.D.setWhy("ama", "", t("sup_is_delivery_late"), at(8)); P.D.setWhy("ama", "", t("sup_is_order_wrong"), at(8)); ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`); ownPageAct(L, P, "owp:rate:2"); }
+  else if (k === "letting_somebody_in" || k === "with_somebody" || k === "asked_to_look") {
+    ownPageAct(L, P, `owp:open:${jean}`); ownPageAct(L, P, "owp:mate"); ownPageInput(P, "owp:mate", "mia.k"); ownPageAct(L, P, "owp:letin");
+    if (k === "asked_to_look") { P.open = ""; P.me = { id: "mia.k", name: "Mia" }; }
+    else { P.D.comeIn("mia.k", jean, true, "Mia", at(9, 45)); P.D.write("mia.k", jean, t("sup_is_order_wrong"), at(9, 46)); P.now = at(10); if (k === "letting_somebody_in") { ownPageAct(L, P, "owp:mate"); ownPageInput(P, "owp:mate", "grace.n"); } }
+  }
   else if (k === "own_tickets") { for (const m of [40, 45, 50]) { const id = P.D.open({ customer: "jean", name: "Jean", way: "help_page", text: t("sud_t_orders"), lang, at: at(9, m), brand: "main" }).id!; if (m !== 50) P.D.customerSolved("jean", id, at(9, m + 2)); } P.which = "solved"; }
   else if (k === "help_while_writing") P.text = t("sup_is_order_wrong");
   else if (k === "help_page_closed") { P.now = at(22); w.more.welcomes = { closed: { [lang]: t("olv_eg_closed") } }; w.more.footer = { ...w.more.footer, preset: 5, contact: "help@example.com" }; }

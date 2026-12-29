@@ -5097,6 +5097,25 @@
    "note": "LynkSupport as a business's own help desk: a colleague is named in a note on a ticket; never what it says or whose it is"
   },
   {
+   "id": "own_help_let_in",
+   "area": "support",
+   "trigger": "OwnTicketMoved",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: a customer asks somebody by username to look at their ticket with them; never what it says or whose it is"
+  },
+  {
    "id": "friend_points_given",
    "area": "selling",
    "trigger": "FriendPointsGiven",

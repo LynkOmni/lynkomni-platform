@@ -171,6 +171,7 @@ function chTools(reg: ChatRegister, look: ChatLook, m: ChatMsg, act: string): st
  *  'Ama · Kivu Fresh Market' for a business's staff, a business's own assistant with the LynkAssist badge and 'Not a person'. */
 function chWho(reg: ChatRegister, look: ChatLook, m: ChatMsg): string {
   if (m.out) return "";
+  if (m.author === "customer" && m.from?.name) return `<span class="ch-who" data-who="customer" data-names="off"><span dir="auto">${chEsc(m.from.name)}</span></span>`;   // two people on the customer's side
   const lab = identityLabel(reg, m.author, { name: m.from?.name, supervisor: m.from?.supervisor, business: m.from?.business, ownAssistant: m.from?.ownAssistant });
   if (!lab) return "";
   const mark = lab.picture === "support" ? chatPictureHtml(reg, "support", "label") : lab.badge === "assistant" ? chatPictureHtml(reg, "assistant", "label")

@@ -86,7 +86,7 @@ const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) 
 /** The help page as its customers use it, on the very desk above; a sample customer or somebody without an account. */
 let P: OwpState | null = null;
 const plook = (): OwpLook => ({ ...sview(), ...olook(), dayAt: (x) => fmt(x, { weekday: "long", day: "numeric", month: "short" }) });
-function helpPage(): OwpState { if (!P || P.D !== O.D || P.looks !== V.looks) { P = newOwpState(O.D, V.looks, O.now); P.me = { id: "jean", name: "Jean" }; } if (!V.looks.now.has(P.brand)) P.brand = "main"; Object.assign(P, { now: O.now, mode: V.mode, online: S.online, hours: V.hours, ask: V.ask, pics: new Map([...O.pics].filter(([k]) => !UNSEEN.has(k))), logos: new Map([...V.logos].filter(([, x]) => !x.wait).map(([k, x]) => [k, x.src])) }); return P; }
+function helpPage(): OwpState { if (!P || P.D !== O.D || P.looks !== V.looks) { P = newOwpState(O.D, V.looks, O.now); P.me = { id: "jean", name: "Jean" }; P.account = (u) => (["mia.k", "grace.n"].includes(u) ? u : ""); } if (!V.looks.now.has(P.brand)) P.brand = "main"; Object.assign(P, { now: O.now, mode: V.mode, online: S.online, hours: V.hours, ask: V.ask, pics: new Map([...O.pics].filter(([k]) => !UNSEEN.has(k))), logos: new Map([...V.logos].filter(([, x]) => !x.wait).map(([k, x]) => [k, x.src])) }); return P; }
 const pagePath = (brand = P?.brand ?? "main"): string => `/kivufreshmarket/help${brand === "main" ? "" : `/${brand}`}`;
 const pageAddress = (): string => { const own = V.sites.get(P?.brand ?? "main"), more = P?.article ? `/articles/${P.article}` : ""; return own?.on ? `${own.host}${more}` : `shop.lynkomni.com${more ? `/kivufreshmarket/help${more}` : pagePath()}`; };
 function pageTab(): string {

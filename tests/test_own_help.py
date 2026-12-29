@@ -136,7 +136,7 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys"])); json.dumps(x)
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9
@@ -270,6 +270,19 @@ class PlanLines(unittest.TestCase):
         self.assertTrue(self.k.give_back_time("kivu", "jean", t, MON + 60)["ok"]); self.assertFalse(self.k.give_back_time("kivu", "jean", t, MON + 60)["ok"]); self.assertIn(free[0], self.k.free_times("kivu", "jean", t, MON))
         e = self.p.bookings.engine("kivu"); e.s["units"]["u1"] = {"id": "u1", "person": "ama"}; e.s["busy"].append({"unit": "u1", "from": free[0] * 60, "to": free[0] * 60 + 3600, "why": "visit", "outside": None})
         now = self.k.free_times("kivu", "jean", t, MON); self.assertNotIn(free[0], now); self.assertNotIn(free[1], now); self.assertIn(free[2], now); self.assertEqual(self.k.choose_time("kivu", "jean", t, free[0], MON)["why"], "time")
+
+    def test_somebody_the_customer_lets_in(self):
+        db = self.p.account.db
+        for who in ("mia", "zoe"): db.execute("insert into acct_people(person,username,status) values(?,?,'active')", (f"p-{who}", f"{who}.k")); db.execute("insert into acct_display_names(person,name,latin,at,first) values(?,?,null,?,1)", (f"p-{who}", who.title(), MON * 60))
+        told = []; self.p.notifier.notify = lambda kind, who, *a, **k: told.append((kind, who)) or {}; k, now = self.k, MON * 60; t = k.ask("kivu", "jean", "Jean", "My chair broke", "en", now=now)["id"]
+        self.assertTrue(k.ask_in("kivu", "jean", t, "@Mia.K", now)["ok"]); self.assertTrue(k.ask_in("kivu", "jean", t, "nobody.has.this", now)["ok"])            # the answer is the same whether the username exists or not
+        self.assertEqual([x for x in told if x[0] == "own_help_let_in"], [("own_help_let_in", "p-mia")]); self.assertEqual(k.asked_in("kivu", "p-mia"), [{"id": t, "name": "Jean"}]); self.assertEqual(k.seen_by_customer("kivu", "p-mia", now), [])
+        self.assertFalse(k.write("kivu", "p-mia", t, "Too early", now=now)["ok"]); self.assertFalse(k.come_in("kivu", "p-zoe", t, True, now)["ok"]); self.assertTrue(k.come_in("kivu", "p-mia", t, True, now)["ok"])
+        self.assertTrue(k.write("kivu", "p-mia", t, "It fell from the van", now=now)["ok"]); self.assertEqual([w["name"] for w in k.seen_by_customer("kivu", "p-mia", now)[0]["with"]], ["Mia"])
+        self.assertFalse(k.rate("kivu", "p-mia", t, 5)["ok"]); self.assertFalse(k.customer_solved("kivu", "p-mia", t, now)["ok"]); self.assertFalse(k.ask_in("kivu", "p-mia", t, "zoe.k", now)["ok"])          # only the customer rates, ends it and lets somebody in
+        self.assertFalse(k.leave("kivu", "p-zoe", t, "mia.k", now)["ok"]); self.assertTrue(k.leave("kivu", "jean", t, "mia.k", now)["ok"]); self.assertEqual(k.seen_by_customer("kivu", "p-mia", now), []); self.assertFalse(k.write("kivu", "p-mia", t, "Too late", now=now)["ok"])
+        self.assertNotIn("Mia", json.dumps([e["payload"] for e in self.p.c.store.since("kivu") + self.p.c.store.since("_own_help")], default=str))
+        k.forget("p-mia", now); left = json.dumps(k.of("kivu").find(t)); self.assertNotIn("Mia", left); self.assertNotIn("p-mia\", \"text", left); self.assertNotIn("van", left)
 
 
 class OpenApi(unittest.TestCase):

@@ -280,7 +280,7 @@ class OwnHelpDesks:
         if t.get("mail") and who != t["customer"] and size > R["mail"]["out_mb"] * 1048576: return no("too_big")                                           # larger than an email carries
         r = d.attach(who, ticket, {"id": file, "name": str(name), "size": size}, at)
         if not r["ok"]: return r
-        s._keep(business, "file_sent", t["ref"], now); return {**r, **s.p.attachments.start(t["ref"], {"id": who, "side": "person" if t["customer"] == who else "staff"}, file, name, size, sha256)}
+        s._keep(business, "file_sent", t["ref"], now); return {**r, **s.p.attachments.start(t["ref"], {"id": who, "side": "person" if d._with_them(t, who) else "staff"}, file, name, size, sha256)}
     def file_checked(s, ref, file, state, now=None):
         """Said only by the check, or by a lead's decision on a held file. A question to the sender leaves it waiting."""
         t = s.of_ticket(ref)
@@ -335,6 +335,26 @@ class OwnHelpDesks:
         """Each chosen time that is near, told to its customer once."""
         d, at = s.of(business), minute(now); near = [t for t in d.tickets if d._later(t, at) and t["time"]["at"] - at <= REMIND] if d else []
         return [t["ref"] for t in near if s._tell(business, t, "time", now, t["time"]["at"])]
+    # ---- somebody the customer lets in on their ticket: asked by username, seen by name once they said yes, gone at one press of either
+    def ask_in(s, business, customer, ticket, username, now=None):
+        """The answer never says whether the username exists; somebody who has it is told once, without a word of the ticket."""
+        at = time.time() if now is None else now; as_ = str(username).strip().lstrip("@").lower(); r = s.p.account.db.execute("select person from acct_people where username=?", (as_,)).fetchone() if as_ else None; who = r[0] if r else ""
+        d = s._desk(business); r = d.ask_in(customer, ticket, as_, who, minute(at))
+        if r["ok"]:
+            s._keep(business, "asked_in", ref := s._number(d, ticket), at)
+            if ticket in d.asked_in(who): s.about[(who, "own_help_let_in")] = (business, ticket); s.p.notifier.notify("own_help_let_in", who, f"own_help_let_in:{ref}:{who}", at, record=ref, business=business)
+        return r
+    def come_in(s, business, person, ticket, yes, now=None):
+        d = s._desk(business); r = d.come_in(person, ticket, yes is True, (s.p.account.shown_as(person, now) or {}).get("name", ""), minute(time.time() if now is None else now))
+        if r["ok"]: s._keep(business, "came_in" if yes is True else "stayed_out", s._number(d, ticket), now)
+        return r
+    def leave(s, business, by, ticket, username, now=None):
+        d = s._desk(business); r = d.leave(by, ticket, str(username), minute(time.time() if now is None else now))
+        if r["ok"]: s._keep(business, "left", s._number(d, ticket), now)
+        return r
+    def asked_in(s, business, person):
+        """What somebody sees before they say yes: who asks, and nothing of the ticket."""
+        d = s._desk(business); return [{"id": id_, "name": d.find(id_)["name"]} for id_ in d.asked_in(person)]
     def rate(s, business, customer, ticket, stars, said="", now=None, why=""):
         d = s._desk(business); r = d.rate(customer, ticket, stars, said, why)
         if r["ok"]: s._keep(business, "rated", s._number(d, ticket), now)
@@ -343,7 +363,7 @@ class OwnHelpDesks:
         d = s._desk(business); r = d.customer_solved(customer, ticket, minute(time.time() if now is None else now))
         if r["ok"]: s._keep(business, "customer_solved", s._number(d, ticket), now)
         return r
-    def seen_by_customer(s, business, customer, now=None): d, at = s._desk(business), minute(time.time() if now is None else now); return [{"id": t["id"], **d.for_customer(customer, t["id"]), "finding": d.finding(t["id"], at)} for t in d.tickets if t["customer"] == customer]
+    def seen_by_customer(s, business, customer, now=None): d, at = s._desk(business), minute(time.time() if now is None else now); return [{"id": t["id"], **d.for_customer(customer, t["id"]), "finding": d.finding(t["id"], at)} for t in d.tickets if d._with_them(t, customer)]
     def search(s, business, text, lang): return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in s._desk(business).search(text, lang)]
 
     # ---- the business's own apps (LynkSupport API): by a ticket's public number, never with a name, a note or a contact
@@ -413,7 +433,8 @@ class OwnHelpDesks:
                 for f in d.blank(t, f"forgotten:{t['id']}"): s.p.attachments.drop(f)
             times = [y for y in d.times if y["what"] == "customer" and y["who"] == customer]
             for y in times: d.times.remove(y)
-            if had or times: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
+            along = d.forget_with(customer)
+            if had or times or along: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
             s.mail.tidy(business)
         return n
 
