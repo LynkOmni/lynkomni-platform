@@ -2,14 +2,14 @@
  *  daily check, and a tanker compartment by compartment: the fuel is checked before the first drop, the tank is read before and after, and
  *  what came is set against the supplier's note. The rules are ts/src/stationstock.ts alone; the words web/station (prefix fu_), the styles
  *  web/shell/station.css. A difference is Please check, never an accusation. */
-import { readUnits } from "./freetools.js";
+import { fuRead } from "./station.js";
 import { FV_GRADE, FV_WHY, fvQty } from "./stationview.js";
 import type { FvCtx } from "./stationview.js";
 import type { FuComp, FuTankClose, FuTanks, FuTruck } from "./stationstock.js";
 import type { FuRes } from "./stationlive.js";
 
 const fkEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-export interface FkCtx extends FvCtx { notice: (level: "error" | "warning" | "success" | "info", text: string, how?: string, field?: string) => string; day: (s: number) => string; me: () => string; may: () => boolean }
+export interface FkCtx extends FvCtx { notice: (level: "error" | "warning" | "success" | "info", text: string, how?: string, field?: string) => string; day: (s: number) => string; locale: () => string; me: () => string; may: () => boolean }
 const FK_Q = { water: "fu_q_water", density: "fu_q_density", colour: "fu_q_colour" } as const;
 export type FkView = "tanks" | "tank" | "truck" | "truck_new";
 /** Every page of the tanks: the host keeps view and at (so Back works) and passes its presses and typing on. */
@@ -64,7 +64,7 @@ export class FkDesk {
   }
 
   /** What was typed, in thousandths of the unit; nothing typed is never a nought. */
-  private num(id: string, places: number): number | null { const v = (this.form[id] ?? "").trim(); if (!v) return null; if (places === 1 && /^[-−]/.test(v)) { const n = readUnits(v.slice(1), 1); return n === null ? null : -n; } return readUnits(v, places); }
+  private num(id: string, places: number): number | null { const v = (this.form[id] ?? "").trim(); if (!v) return null; if (places === 1 && /^[-−]/.test(v)) { const n = fuRead(v.slice(1), 1, this.c.locale()); return n === null ? null : -n; } return fuRead(v, places, this.c.locale()); }
   private fail(why: string, field = ""): void { this.msg = this.c.t(FV_WHY[why] ?? "fu_w_reading"); this.how = this.c.t(why === "fu_why_role" ? "fd_ask_manager" : why === "fu_why_quality" ? "fu_quality" : "fd_type_again"); this.field = field; }
   private tell(r: FuRes, field = ""): boolean { if (r.ok) return true; this.fail(r.why ?? "", field); return false; }
   input(id: string, value: string): void { this.form[id] = value; }

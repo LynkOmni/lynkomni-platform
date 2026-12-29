@@ -22,6 +22,7 @@ import { plainDigits, readUnits } from "../../../ts/src/freetools.js";
 import { gvNotes, gvTyped } from "../../../ts/src/gateview.js";
 import { LiveStation } from "../../../ts/src/stationlive.js";
 import type { FuRes, FuSetup } from "../../../ts/src/stationlive.js";
+import { fuRead, fuTyped } from "../../../ts/src/station.js";
 import { FuOrders } from "../../../ts/src/stationorders.js";
 import type { FuOrder } from "../../../ts/src/stationorders.js";
 import { FV_GRADE, FV_ORDER, FV_WHY, fvQty, fvState } from "../../../ts/src/stationview.js";
@@ -132,7 +133,7 @@ function body(): string { if (GATE.limited) { S.view = "home"; S.at = ""; } retu
 function go(v: View, at = ""): void { clear(); S.view = v; S.at = at; }
 const tell = (r: FuRes): boolean => { if (r.ok) return true; F.msg = t(FV_WHY[r.why ?? ""] ?? "fu_w_reading"); F.how = t(r.why === "fu_why_code_locked" || r.why === "fu_why_role" ? "fd_ask_manager" : r.why === "fu_why_van" ? "fu_v_load" : "fd_type_again"); return false; };
 const wrong = (word: string): void => { F.msg = t(word); F.how = t("fd_type_again"); };
-const amount = (id: string): number | null => readUnits(F.typed[id] ?? "", decimals()), qty = (id: string, places = 3): number | null => readUnits(F.typed[id] ?? "", places);
+const amount = (id: string): number | null => readUnits(F.typed[id] ?? "", decimals()), qty = (id: string, places = 3): number | null => fuRead(F.typed[id] ?? "", places, S.lang);
 function act(a: string): void {
   const [k = "", v = ""] = a.split(":");
   if (GATE.act(a)) { if (!GATE.open) go("home"); return; }
@@ -154,7 +155,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), ["lock_screen", "duress", "deliveries", "load_van", "start_delivery", "not_enough", "fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "gas_there", "gas_to_pay", "paying_by_phone", "paid", "none_left"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); go("home"); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); go("home"); const fuel = ["fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "paying_by_phone", "paid"].includes(k), gas = k.startsWith("gas_"), read = (): void => { Object.assign(F.typed, { from: gvTyped(120_000, 3), to: gvTyped(618_500, 3), full: "2", empty: "1", code: CODES[S.at]! }); };
+    GATE.goAfterPin(() => { seed(); go("home"); const fuel = ["fuel_there", "wrong_code", "code_locked", "fuel_to_pay", "too_little", "paying_by_phone", "paid"].includes(k), gas = k.startsWith("gas_"), read = (): void => { Object.assign(F.typed, { from: fuTyped(120_000, 3, S.lang), to: fuTyped(618_500, 3, S.lang), full: "2", empty: "1", code: CODES[S.at]! }); };
       if (k === "load_van") act("view:load"); if (k === "start_delivery") act("order:O1"); if (k === "not_enough") { act("order:O1"); act("leave"); act("order:O3"); act("leave"); } if (fuel || gas) { act(gas ? "order:O2" : "order:O1"); act("leave"); }
       if (k === "wrong_code" || k === "code_locked") for (let i = 0; i < (k === "code_locked" ? 6 : 1); i++) { read(); F.typed["code"] = "000000"; act("hand"); }
       if (["fuel_to_pay", "too_little", "gas_to_pay", "paying_by_phone", "paid"].includes(k)) { read(); act("hand"); } if (k === "too_little") { F.typed["given"] = "1"; act("cash"); } if (k === "paying_by_phone") act("phone"); if (k === "paid") act("cash");

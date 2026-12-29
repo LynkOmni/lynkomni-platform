@@ -504,6 +504,7 @@ DEVICES = {
     "station-attendant": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "station-delivery": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "station-tanks": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "station-network": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "exchange-phone": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-pass": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "station-driver": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

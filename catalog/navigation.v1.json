@@ -891,6 +891,7 @@
     "station-tanks",
     "station-attendant",
     "station-delivery",
+    "station-network",
     "gate-guard",
     "health-ward",
     "health-cover",

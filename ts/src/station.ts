@@ -2,6 +2,7 @@
  *  catalog/station.v1.json. Shared cases in contract/vectors/station.v1.json (python3 tools/station_vectors.py after a change). Whole
  *  numbers only: money in minor units, a price per unit in thousandths of a minor unit, a quantity in thousandths of the unit. */
 import { STATION_RULES } from "./station.generated.js";
+import { plainDigits } from "./freetools.js";
 
 const FU_DAY = 86_400;
 export type FuUnit = keyof typeof STATION_RULES.units;
@@ -108,3 +109,22 @@ export interface FuCountry { unit: FuUnit | null; regulated_prices: boolean | nu
 export function fuCountryRules(c: FuCountry | null, own: { unit: FuUnit; regulated: boolean }): { unit: FuUnit; regulated: boolean; no_discount: boolean; base: boolean; card_at_charger: boolean; plate_days: number } {
   const k = c?.confirmed ? c : null, regulated = k?.regulated_prices ?? own.regulated; return { unit: k?.unit ?? own.unit, regulated, no_discount: regulated && k?.discount_below_legal !== true, base: k?.base_temperature === true, card_at_charger: k?.card_at_charger !== false, plate_days: k?.plate_days_max ?? 0 };
 }
+
+// ---- what people type --------------------------------------------------------------------------------------------------------
+/** A quantity, a meter or a price as it is typed, in whole units of 10 to the minus `places`. One mark with three digits after it is read
+ *  the reader's own way: "1.849" is one and a bit in English and one thousand and more in German. Null when it cannot be read. */
+export function fuRead(text: string, places: number, locale: string): number | null {
+  const s = plainDigits(text).replace(/[\s\u00a0\u202f'\u2019]/g, "").replace(/\u066b/g, ".").replace(/[\u066c\u060c]/g, ","); if (!/^\d[\d.,]*$/.test(s) || /[.,]$/.test(s)) return null;
+  const at = Math.max(s.lastIndexOf("."), s.lastIndexOf(",")), after = at < 0 ? 0 : s.length - at - 1, once = at >= 0 && s.split(s[at]!).length === 2, both = s.includes(".") && s.includes(","), group = new Intl.NumberFormat(`${locale}-u-nu-latn`).formatToParts(1_234_567).find((p) => p.type === "group")?.value;
+  return fuParts(s, at >= 0 && once && (both || after !== 3 || s[at] !== group) ? at : -1, places);
+}
+function fuParts(s: string, at: number, places: number): number | null { const whole = (at < 0 ? s : s.slice(0, at)).replace(/[.,]/g, ""), frac = at < 0 ? "" : s.slice(at + 1); if (!whole || whole.length + places > 15 || /[1-9]/.test(frac.slice(places))) return null; return Number(whole + frac.slice(0, places).padEnd(places, "0")); }
+/** A new price, read beside the price now: of the two ways to read one mark, the one that is nearer to it. */
+export function fuReadPrice(text: string, places: number, locale: string, live: number): number | null {
+  const a = fuRead(text, places, locale), s = plainDigits(text).replace(/[\s\u00a0\u202f'\u2019]/g, "").replace(/\u066b/g, ".").replace(/[\u066c\u060c]/g, ","); if (a === null || !live || !/^\d+[.,]\d{3}$/.test(s)) return a;
+  const far = (n: number): number => (n ? Math.max(n / live, live / n) : Infinity), ways = [fuParts(s, s.search(/[.,]/), places), fuParts(s, -1, places)].filter((n): n is number => n !== null); return ways.sort((x, y) => far(x) - far(y))[0] ?? null;
+}
+/** How a number is put into a box for the reader to change: their own mark, no groups. */
+export const fuTyped = (n: number, places: number, locale: string): string => new Intl.NumberFormat(`${locale}-u-nu-latn`, { useGrouping: false, minimumFractionDigits: places, maximumFractionDigits: places }).format(n / 10 ** places);
+/** A price so far from the one now that a person must say it twice (a wrong mark once sold fuel for nothing in real life). */
+export const fuFarPrice = (n: number, live: number): boolean => live > 0 && Math.abs(n - live) * 10_000 > live * STATION_RULES.prices.ask_again_bp;

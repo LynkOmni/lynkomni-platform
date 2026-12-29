@@ -1571,6 +1571,7 @@
  "emk_em_gate_lane_booth": "Lane booth app",
  "emk_em_station_attendant": "Station attendant app",
  "emk_em_station_delivery": "Station delivery app",
+ "emk_em_station_network": "Station network app",
  "emk_em_station_price_sign": "Price sign app",
  "emk_em_station_tanks": "Station tanks app",
  "emk_em_station_till": "Station till app",

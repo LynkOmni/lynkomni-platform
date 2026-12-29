@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fuAmount, fuAtBase, fuCash, fuChargeBill, fuConvert, fuCountryRules, fuDelivery, fuDiscounted, fuFleetLeft, fuFleetWhy, fuFromDip, fuLeak, fuMeter, fuShare, fuStopAt, fuTankDay } from "../src/station.js";
+import { fuAmount, fuAtBase, fuCash, fuChargeBill, fuConvert, fuCountryRules, fuDelivery, fuDiscounted, fuFleetLeft, fuFleetWhy, fuFromDip, fuLeak, fuFarPrice, fuMeter, fuRead, fuReadPrice, fuTyped, fuShare, fuStopAt, fuTankDay } from "../src/station.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/station.v1.json", import.meta.url).pathname, "utf8"));
 test("fills, prepaid stops, units, cash, meters and discounts", () => {
@@ -29,4 +29,10 @@ test("a country's rule holds once it is confirmed; until then the careful answer
   const own = { unit: "litre" as const, regulated: true }, c = { unit: "us_gallon" as const, regulated_prices: false, discount_below_legal: true, base_temperature: true, card_at_charger: false, plate_days_max: 14, confirmed: false };
   for (const x of [null, c]) assert.deepEqual(fuCountryRules(x, own), { unit: "litre", regulated: true, no_discount: true, base: false, card_at_charger: true, plate_days: 0 });
   assert.deepEqual(fuCountryRules({ ...c, confirmed: true }, own), { unit: "us_gallon", regulated: false, no_discount: false, base: true, card_at_charger: false, plate_days: 14 });
+});
+
+test("a price or a meter is read the reader's own way, and a price beside the one now", () => {
+  assert.equal(fuRead("1.849", 5, "en"), 184_900); assert.equal(fuRead("1.849", 3, "de"), 1_849_000); assert.equal(fuRead("1,849", 3, "de"), 1_849); assert.equal(fuRead("1,849", 3, "en"), 1_849_000); assert.equal(fuRead("20,481.20", 3, "en"), 20_481_200); assert.equal(fuRead("20.481,20", 3, "de"), 20_481_200); assert.equal(fuRead("1.234.567", 3, "de"), 1_234_567_000); assert.equal(fuRead("\u0661\u0662\u066b\u0665", 3, "ar"), 12_500);
+  for (const x of ["", "a", "1.", "-3", "1.2345"]) assert.equal(fuRead(x, 3, "en"), null, x); assert.equal(fuReadPrice("1.849", 5, "de", 182_900), 184_900, "never 1,849 euros a litre"); assert.equal(fuReadPrice("1,849", 3, "en", 1_790_000), 1_849_000, "and 1,849 francs stay francs");
+  assert.equal(fuTyped(618_500, 3, "de"), "618,500"); assert.equal(fuRead(fuTyped(618_500, 3, "de"), 3, "de"), 618_500); assert.equal(fuFarPrice(220_000, 184_900), false); assert.equal(fuFarPrice(18_490, 184_900), true);
 });

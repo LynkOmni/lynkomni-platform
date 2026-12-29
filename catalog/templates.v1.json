@@ -599,6 +599,7 @@
   "station-tanks": "device",
   "station-attendant": "device",
   "station-delivery": "device",
+  "station-network": "device",
   "gate-guard": "device",
   "health-ward": "device",
   "support-own": "page",

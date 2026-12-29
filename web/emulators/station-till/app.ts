@@ -22,6 +22,7 @@ import { plainDigits, readUnits } from "../../../ts/src/freetools.js";
 import { gvNotes, gvTyped } from "../../../ts/src/gateview.js";
 import { LiveStation } from "../../../ts/src/stationlive.js";
 import type { FuFill, FuRes, FuSetup } from "../../../ts/src/stationlive.js";
+import { fuFarPrice, fuReadPrice, fuTyped } from "../../../ts/src/station.js";
 import type { FuGrade } from "../../../ts/src/station.js";
 import { FuChargers } from "../../../ts/src/stationcharge.js";
 import { FuBasket } from "../../../ts/src/stationbasket.js";
@@ -34,7 +35,7 @@ declare const DATA: Build & { brand: { body: string } };
 type View = "yard" | "pump" | "charger" | "basket" | "prices";
 const S: PanelState & { view: View; at: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "yard", at: "", ticks: 0 };
 /** What the cashier typed, and what the till says back. */
-const F = { money: "", grade: "petrol" as FuGrade, price: "", given: "", msg: "", how: "", done: "", first: false };
+const F = { money: "", grade: "petrol" as FuGrade, price: "", given: "", msg: "", how: "", done: "", first: false, sure: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -66,7 +67,7 @@ const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals
 const PUMPS = ["P1", "P2", "P3", "P4"], POINTS = ["E1", "E2"], GOODS = [["coffee", 250], ["wash", 1200], ["water", 120], ["beer", 230]] as const;
 let P = null as unknown as LiveStation, EV = null as unknown as FuChargers, TILL = null as unknown as LiveTill, B = null as unknown as FuBasket, SALE = "", CARDS: { sale: string; pay: string; at: number }[] = [], FILLING = new Map<string, { nozzle: string; want: number; no: number }>(), METER: Record<string, number> = {}, NO = 0;
 const shop = (): TlShop => ({ labels: [], id: "S1", currency: C.pack().currency, cash_step: 1, taxes: { included: true, bp: {} }, offers: [], offset_min: 0, people: PEOPLE, items: [{ sku: "fuel_petrol", name: "" }, { sku: "fuel_diesel", name: "" }, { sku: "charge", name: "" }, ...GOODS.map(([sku]) => ({ sku, name: "", ...(sku === "beer" ? { age: 18 } : {}) }))], prices: GOODS.map(([sku, n]) => ({ sku, price: Math.round((n * unitMinor()) / 100), from: 0 })) });
-function clear(): void { Object.assign(F, { money: "", price: "", given: "", msg: "", how: "", first: false }); }
+function clear(): void { Object.assign(F, { money: "", price: "", given: "", msg: "", how: "", first: false, sure: 0 }); }
 function seed(): void {
   const u = unitMinor(), setup: FuSetup = { id: "S1", unit: "litre", currency: C.pack().currency, cash_step: 1, digits: 9, offset: 0, regulated: false, no_discount: false, pumps: PUMPS.map((id) => ({ id, mode: "attendant", nozzles: [{ id: `${id}-1`, grade: "petrol", tank: "T1", meter: 41_250_000 }, { id: `${id}-2`, grade: "diesel", tank: "T2", meter: 18_400_000 }] })), prices: { petrol: 1849 * u, diesel: 1729 * u }, people: PEOPLE };
   P = new LiveStation(setup, "till", now); EV = new FuChargers(P, POINTS.map((id) => ({ id, most: 50_000 })), 60_000, { bands: [{ from_min: 0, to_min: 0, kwh: 420 * u }], minute: 0, start: 0, idle_minute: 100 * u, idle_free_s: 900 });
@@ -144,7 +145,7 @@ function basketView(): string {
 function pricesView(): string {
   const boss = GATE.role() !== "cashier", d = decimals(), planned = P.prices.filter((x) => x.state === "planned");
   return `${backLink()}<h2>${esc(t("fu_prices"))}</h2>${done()}<section class="card">${(["petrol", "diesel"] as const).map((g) => `<div class="row"><div><strong>${esc(t(FV_GRADE[g]!))}</strong><span class="sub"><bdi>${esc(fvPer(V, P.live[g]!, P.s.unit))}</bdi></span></div>${boss ? `<button class="secondary" data-act="grade:${g}" aria-pressed="${F.grade === g}">${esc(t("change"))}</button>` : ""}</div>`).join("")}${planned.map((x) => `<p>${icon("ui-clock")} ${esc(t("fu_price_planned", { fuel: t(FV_GRADE[x.grade]!), price: price(x.price), time: clock(x.at) }))}</p>`).join("")}</section>
-    ${boss ? `<section class="card">${error("sPrice")}<label class="field" for="sPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]!) }))}</span><input id="sPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(gvTyped(P.live[F.grade]!, d + 3).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="set:now">${esc(t("fu_change_now"))}</button><button class="secondary" data-act="set:night">${esc(t("fu_at_midnight"))}</button></div></section>` : `<p>${esc(t("fd_ask_manager"))}</p>`}<p class="sub">${esc(t("fu_price_rule"))}</p>`;
+    ${boss ? `<section class="card">${error("sPrice")}<label class="field" for="sPrice"><span>${esc(t("fu_new_price", { fuel: t(FV_GRADE[F.grade]!) }))}</span><input id="sPrice" data-field="price" value="${esc(F.price)}" placeholder="${esc(fuTyped(P.live[F.grade]!, d + 3, S.lang).replace(/0{1,2}$/, ""))}" inputmode="decimal" autocomplete="off"></label><div class="acts"><button class="primary" data-act="set:now">${esc(t("fu_change_now"))}</button><button class="secondary" data-act="set:night">${esc(t("fu_at_midnight"))}</button></div></section>` : `<p>${esc(t("fd_ask_manager"))}</p>`}<p class="sub">${esc(t("fu_price_rule"))}</p>`;
 }
 function toYard(): void { clear(); S.view = "yard"; S.at = ""; }
 
@@ -212,7 +213,7 @@ function cash(): void {
 }
 function paid(amount: number, back: number): void { B.settle(SALE); clear(); F.done = [t("fu_paid", { amount: money(amount) }), back ? t("ga_give_back", { amount: money(back) }) : ""].filter(Boolean).join(" "); S.view = "yard"; S.at = ""; }
 function setPrice(night: boolean): void {
-  const n = readUnits(F.price, decimals() + 3); if (!n) { wrong("ga_bad_amount"); return; } const at = night ? (Math.floor(now() / 86_400) + 1) * 86_400 : now();
+  const n = fuReadPrice(F.price, decimals() + 3, S.lang, P.live[F.grade]!); if (!n) { wrong("ga_bad_amount"); return; } if (fuFarPrice(n, P.live[F.grade]!) && F.sure !== n) { F.sure = n; F.msg = t("fu_far_price", { price: fvPer(V, P.live[F.grade]!, P.s.unit) }); F.how = t("fu_far_how"); return; } const at = night ? (Math.floor(now() / 86_400) + 1) * 86_400 : now();
   if (tell(P.plan(F.grade, n, at, me()))) { F.done = night ? t("fu_price_planned", { fuel: t(FV_GRADE[F.grade]!), price: price(n), time: clock(at) }) : `${t(FV_GRADE[F.grade]!)}: ${fvPer(V, n, P.s.unit)}`; F.price = ""; }
 }
 /** The card partner answers a moment later (a sample answer here); only that answer pays. */
@@ -223,7 +224,7 @@ function cards(): boolean {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "yard", "pump_free", "pump_filling", "pump_to_pay", "pay_first", "money_back", "charger", "charge_ended", "basket_empty", "basket_full", "age_check", "too_little", "card_waiting", "paid", "prices", "price_planned", "all_stopped", "locked_stopped"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "yard", "pump_free", "pump_filling", "pump_to_pay", "pay_first", "money_back", "charger", "charge_ended", "basket_empty", "basket_full", "age_check", "too_little", "card_waiting", "paid", "prices", "far_price", "price_planned", "all_stopped", "locked_stopped"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); toYard(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "locked_stopped") { GATE.lockNow(); toYard(); act("stopall"); return; }
     GATE.goAfterPin(() => { seed(); toYard(); const full = ["basket_full", "too_little", "card_waiting", "paid"].includes(k);
@@ -232,7 +233,7 @@ function panel(): void {
       if (k === "charger" || k === "charge_ended") act("charger:E1"); if (k === "charge_ended") { act("endc"); act("leftc"); }
       if (k === "basket_empty") act("view:basket"); if (full || k === "age_check") { act(`add:${P.unpaid()[0]!.id}`); act("item:coffee"); if (k === "age_check") act("item:beer"); }
       if (k === "too_little") { F.given = gvTyped(100, decimals()); act("cash"); } if (k === "card_waiting") act("card"); if (k === "paid") act("cash");
-      if (k === "prices" || k === "price_planned") act("view:prices"); if (k === "price_planned") { P.plan("petrol", 1899 * unitMinor(), (Math.floor(now() / 86_400) + 1) * 86_400, "m1"); draw(); }
+      if (k === "prices" || k === "price_planned" || k === "far_price") act("view:prices"); if (k === "far_price") { F.price = fuTyped(18_490 * unitMinor(), decimals() + 3, S.lang); act("set:now"); } if (k === "price_planned") { P.plan("petrol", 1899 * unitMinor(), (Math.floor(now() / 86_400) + 1) * 86_400, "m1"); draw(); }
       if (k === "all_stopped") act("stopall");
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }

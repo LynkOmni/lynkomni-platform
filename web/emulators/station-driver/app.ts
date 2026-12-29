@@ -15,9 +15,9 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { readUnits } from "../../../ts/src/freetools.js";
 import { LiveStation } from "../../../ts/src/stationlive.js";
 import type { FuFill, FuRes, FuSetup, FuWay } from "../../../ts/src/stationlive.js";
+import { fuRead } from "../../../ts/src/station.js";
 import type { FuGrade } from "../../../ts/src/station.js";
 import { FuChargers } from "../../../ts/src/stationcharge.js";
 import type { FuCharge } from "../../../ts/src/stationcharge.js";
@@ -76,7 +76,7 @@ function chargeCard(): string {
 }
 const hereView = (): string => `<section class="fy-card"><h2>Horizon</h2><dl class="fy-prices">${FUELS.map((g) => `<div><dt>${esc(t(FV_GRADE[g]!))}</dt><dd><bdi>${esc(fvPer(V, P.live[g]!, "litre"))}</bdi></dd></div>`).join("")}<div><dt>${esc(t("fu_charge"))}</dt><dd><bdi>${esc(fvPer(V, EV.plan.bands[0]!.kwh, "kwh"))}</bdi></dd></div></dl><p>${esc(t("fu_board_pumps", { n: PUMPS.filter((id) => P.now_[id]!.state === "free").length }))} · ${esc(t("fu_board_points", { n: POINTS.filter((id) => !EV.at(id)).length }))}</p></section>${pumpCard()}${chargeCard()}`;
 /** What is asked for, read from the choices and the box; a quantity that cannot be read is never guessed. */
-const want = (): FuWant | null => { const day = today() + F.day; if (F.kind === "gas") return { kind: "gas", gas: F.gas, count: F.count, empties: Math.min(F.empties, F.count), day }; const q = readUnits(F.qty, 3); return q === null ? null : { kind: "fuel", grade: F.grade, qty: q, day }; };
+const want = (): FuWant | null => { const day = today() + F.day; if (F.kind === "gas") return { kind: "gas", gas: F.gas, count: F.count, empties: Math.min(F.empties, F.count), day }; const q = fuRead(F.qty, 3, S.lang); return q === null ? null : { kind: "fuel", grade: F.grade, qty: q, day }; };
 function quoteHtml(): string {
   const w = want(), q = w && ORD.quote(w); if (!q) return ""; const rows: [string, string][] = [[F.kind === "gas" ? t("fu_gas") : t(FV_GRADE[F.grade]!), money(q.goods)], ...(q.deposit ? [[t("fu_y_deposit"), money(q.deposit)] as [string, string]] : []), [t("fu_y_fee"), q.fee ? money(q.fee) : t("fu_y_free")], [t("fu_y_total"), money(q.total)]];
   return `<dl class="fy-prices">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd><bdi>${esc(b)}</bdi></dd></div>`).join("")}</dl><p class="sub">${esc(t("fu_y_most"))}</p>`;

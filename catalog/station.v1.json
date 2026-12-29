@@ -115,7 +115,8 @@
    "live",
    "replaced"
   ],
-  "regulated_people": 2
+  "regulated_people": 2,
+  "ask_again_bp": 2000
  },
  "rounding": {
   "rule": "A total is worked exactly and rounded once, half up, to the smallest coin of the money. Only cash is then rounded to the country's smallest cash step."
