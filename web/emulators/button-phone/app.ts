@@ -30,6 +30,8 @@ import { xqPage, xqStart, xqStep } from "../../../ts/src/exchangephone.js";
 import type { XqCtx, XqState } from "../../../ts/src/exchangephone.js";
 import { afPage, afStart, afStep } from "../../../ts/src/adphone.js";
 import type { AfCtx, AfState } from "../../../ts/src/adphone.js";
+import { SPC_TOPICS, spcPage, spcStart, spcStep } from "../../../ts/src/supportphone.js";
+import type { SpcCtx, SpcState } from "../../../ts/src/supportphone.js";
 import { LiveRates } from "../../../ts/src/xcratelive.js";
 import { xcTyped, xcUnit } from "../../../ts/src/exchange.js";
 import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
@@ -66,7 +68,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider" | "support", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -146,8 +148,19 @@ const spCtx = (): SpCtx => { const p = PRODUCTS[0]!.price * 3; return { name: t(
 const AFH = { st: afStart() as AfState, tries: 0, ads: [] as { id: string; name: string; most: number; spent: number; on: boolean }[] };
 const afCtx = (): AfCtx => ({ names: { new: t("adp_new"), mine: t("adp_title"), stop: t("adp_o_stop") }, items: PRODUCTS.map((x): [string, string] => [x.name, t(x.name)]), ads: AFH.ads.map((x): [string, string] => [x.id, x.name]), money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(cents / 100),
   one: (id) => { const x = AFH.ads.find((y) => y.id === id)!; return { spent: x.spent, most: x.most, state: x.on ? "on" : "off" }; }, left: Math.max(0, 5 - AFH.tries), pin: (typed) => { if (typed === ACCT_PIN) { AFH.tries = 0; return "ok"; } return ++AFH.tries >= 5 ? "locked" : "wrong"; } });
+/** LynkSupport by basic phone (SUPPORT; core/support_phone.py, services/support_phone.py): a sample ticket waits for an answer. "*" types sample words, "#" lets a sample helper answer. */
+const SPC = { st: spcStart() as SpcState, n: 0, sent: { number: "", by: "" }, wrong: 0, mine: [{ id: "a", topic: "technical", step: "waiting_for_you", said: "spc_eg_answer" }] as { id: string; topic: string; step: "received" | "with" | "waiting_for_you" | "resolved"; said: string }[] };
+const spcNo = (id: string): string => `LOCASE-0000-0000-000${id === "a" ? 1 : Number(id) + 1}`, spcBy = (): string => C.clock(Date.now() + 4 * 3_600_000);
+const spcCtx = (): SpcCtx => ({ name: "LynkSupport", topics: SPC_TOPICS.map((x): [string, string] => [x, t(SPC_T[x])]), stops: SPC_ST.map(([x, w]): [string, string] => [x, t(w)]), fast: ["safety", "access", "security", "fraud"], sent: SPC.sent, left: Math.max(0, 5 - SPC.wrong),
+  tickets: () => SPC.mine.map((x) => ({ id: x.id, number: spcNo(x.id), about: t(SPC_T[x.topic as keyof typeof SPC_T]), step: t(SPC_S[x.step]), by: x.said || x.step === "resolved" ? "" : spcBy(), who: "LynkSupport", said: x.said ? t(x.said, { who: "Ana" }) : "", may: x.step === "resolved" ? "again" as const : "answer" as const })),
+  pin: (p) => { if (p === ACCT_PIN) { SPC.wrong = 0; return "ok"; } if (p === DURESS_PIN) return "duress"; return ++SPC.wrong >= 5 ? "locked" : "wrong"; } });
+const SPC_T: Record<(typeof SPC_TOPICS)[number], string> = { technical: "sup_t_technical", payments: "sup_t_payments", orders: "sup_t_orders", general: "sup_t_general", access: "sup_t_access", security: "sup_t_security", fraud: "sup_t_fraud", safety: "sup_t_safety", billing: "sup_t_billing", account: "sup_t_account", privacy: "sup_t_privacy", complaint: "sup_t_complaint", ads: "sup_t_ads" };
+const SPC_ST = [["all", "sup_st_all"], ["part", "sup_st_part"], ["trouble", "sup_st_trouble"], ["question", "sup_st_question"]] as const, SPC_S = { received: "sup_s_received", with: "sup_s_with", waiting_for_you: "sup_s_waiting_for_you", resolved: "sup_s_resolved" } as const;
+const spcSecret = (): boolean => SPC.st.screen === "pin" || SPC.st.screen === "wrong", spcTypes = (): boolean => ["write", "short", "answer", "answer_short"].includes(SPC.st.screen);
+/** A ticket still without an answer, on a page where the person looks at tickets. */
+const spcAsks = (): boolean => ["list", "one", "sent", "saved"].includes(SPC.st.screen) && SPC.mine.some((x) => !x.said && x.step !== "resolved");
 /** What this phone can do, in one list: eight on a page, and 9 is More (the same key as on every menu of a basic phone). */
-const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"]] as const;
+const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"], ["support", "spc_dial"]] as const;
 const MODE_PAGE = 8, modePage = (): number => Math.floor(S.sel / MODE_PAGE), modeMore = (): void => { const next = (modePage() + 1) * MODE_PAGE; S.sel = next < MODES.length ? next : 0; };
 /** Pay a provider by basic phone (blueprint 85; core/channels.py provider menu, services/essential_phone.py): sample providers whose names
  *  say so; "*" types the sample number. The payment partner's request comes to the phone, and the code is read under My purchases. */
@@ -230,6 +243,7 @@ function channelBody(): string {
   if (PH.mode === "hire") return `${head}<pre class="bussd" role="status">${esc(chRender(hpPage(HP.st, hpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(HP.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "seats") return `${head}<pre class="bussd" role="status">${esc(chRender(spPage(SP.st, spCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "ads") return `${head}<pre class="bussd" role="status">${esc(chRender(afPage(AFH.st, afCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(AFH.st.screen === "sure" || AFH.st.screen === "wrong" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "support") return `${head}<pre class="bussd" role="status">${esc(chRender(spcPage(SPC.st, spcCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(spcSecret() ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${spcTypes() ? `<p class="bnote">${esc(t("spc_star"))}</p>` : spcAsks() ? `<p class="bnote">${esc(t("spc_hash"))}</p>` : ""}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "provider") { const hint = VP.st.screen === "detail" ? VP_TRY[VP.st.service ?? ""] : undefined; return `${head}<pre class="bussd" role="status">${esc(chRender(pvPage(VP.st, vpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${hint ? `<p class="bnote">${esc(t("bp_star_hint", { name: hint }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`; }
   if (PH.mode === "plan") return `${head}<pre class="bussd" role="status">${esc(chRender(chPPage(PLN.st, plCtx()), (k) => t(k)))}</pre><p class="bnote">${icon("ui-mic")} ${esc(t("ch_spoken"))}</p>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${PLN.st.screen === "year" ? `<p class="bnote">${esc(t("bp_star_hint", { name: PLN_YEAR }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "sms") return `${head}<p class="bt">${esc(t("ch_message_to"))}</p><p class="bsms">${esc(PH.sms)}_</p>${PH.reply ? `<p class="bsms in" role="status">${esc(PH.reply)}</p>` : ""}${soft(t("ch_send"), t("back"))}`;
@@ -254,7 +268,7 @@ function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); SPC.st = spcStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
     if (n && n[1] === "9") modeMore(); else if (n && /^[1-8]$/.test(n[1]!)) pickMode(modePage() * MODE_PAGE + Number(n[1]) - 1);
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
     else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(MODES.length - 1, S.sel + 1);
@@ -329,6 +343,17 @@ function channelAct(a: string): void {
       if (action?.mode) CB.mode = action.mode;
       if (action?.go || action?.nothing) CB.alarms = CB.alarms.filter((x) => x[0] !== (action.go ?? action.nothing));
       if (action?.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "account", path: "text", at: Date.now() }, "server");
+    }
+    draw(); return;
+  }
+  if (PH.mode === "support") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, spcSecret() ? 8 : 2);
+    else if (a === "star" && spcTypes()) PH.input = t(SPC.st.screen === "write" || SPC.st.screen === "short" ? "spc_eg" : "spc_eg_reply");
+    else if (a === "hash") { const x = SPC.mine.find((y) => y.step !== "resolved" && !y.said) ?? SPC.mine.find((y) => y.step === "with"); if (x) { x.said = "spc_eg_answer"; x.step = "waiting_for_you"; } }
+    else if (a === "call" || a === "soft:left") {
+      const [st, ends, action] = spcStep(SPC.st, PH.input, spcCtx()); PH.input = ""; SPC.st = st; PH.ended = ends;
+      if (action?.ask) { SPC.n += 1; const id = String(SPC.n); SPC.mine.unshift({ id, topic: action.ask.topic, step: "received", said: "" }); SPC.sent = { number: spcNo(id), by: spcBy() }; }
+      const x = SPC.mine.find((y) => y.id === (action?.say ?? action?.again)); if (x) { x.step = "with"; x.said = ""; }
     }
     draw(); return;
   }
