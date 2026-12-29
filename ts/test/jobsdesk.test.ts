@@ -42,7 +42,7 @@ test("a draft comes back into the form as it was, and saves the same", () => {
   const { X, st } = make("recruiter"), was = JSON.stringify(X.H.job(X.draft)); jobsDeskAct(look(), X, st, `jd:edit:${X.draft}`); jobsDeskAct(look(), X, st, "jd:save"); assert.equal(st.note!.key, "jd_saved"); assert.equal(JSON.stringify(X.H.job(X.draft)), was);
 });
 test("a job with people waiting does not close, and says how many", () => {
-  const { X, st } = make("owner"); st.open = X.baker; jobsDeskAct(look(), X, st, `jd:close:${X.baker}`); assert.ok(jobsDeskHtml(look(), X, st).includes("11 people still wait for an answer. Answer them first."));   // twelve applied, one was answered
+  const { X, st } = make("owner"); st.open = X.baker; jobsDeskAct(look(), X, st, `jd:close:${X.baker}`); assert.ok(jobsDeskHtml(look(), X, st).includes("Still waiting for an answer: 11. Answer them first."));   // twelve applied, one was answered
 });
 test("many are answered in one step; the one the reason is not true for stays ticked", () => {
   const { X, st } = make("recruiter"); st.open = X.baker; for (const n of ["Tomas R.", "Sana Y.", "Ivo P."]) jobsDeskInput(st, `jd:tick:${id(X, n)}`, "", true, true); type(st, { reason: "must_have_missing" }); jobsDeskAct(look(), X, st, "jd:many");

@@ -1,0 +1,11 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "ug",
+ "native": "ئۇيغۇرچە",
+ "source_sha256": "f81c6cab3084589f9d4f484b17c2dbdad17b52bf1080aaefe203956920c68e93",
+ "texts": {
+  "title": "LynkJobs"
+ }
+}
