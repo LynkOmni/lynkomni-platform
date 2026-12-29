@@ -40,6 +40,17 @@ curl "https://api.lynkomni.com/v1/school/classes" \
 | learners | whole | No |
 | changed_at | time | No |
 
+## school:timetable.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| room | text | No |
+| weekday | whole | No |
+| period | whole | No |
+
 ## school:attendance.read
 
 | Field | Type | Optional |
@@ -52,6 +63,19 @@ curl "https://api.lynkomni.com/v1/school/classes" \
 | absent | whole | No |
 | excused | whole | No |
 | everyone | text | Yes |
+
+## school:marks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| term | text | No |
+| most_points | whole | No |
+| marked | whole | No |
+| waiting | whole | No |
+| average_bp | whole | Yes |
 
 ## school:fees.read
 
