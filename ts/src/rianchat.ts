@@ -197,6 +197,12 @@ export function rhContext(chat: RhChat, room: number = RIAN_CHAT.context.chars):
 const rhNaming = (s: string): string[] => [...rhAbout(s)].filter((w) => rhLen(w) >= RIAN_CHAT.unnamed.letters_least || Array.from(w).some(rzUnspaced));
 /** Whether no telling word of the question stands in any passage: sugar is asked for and only rice is there, or the languages differ. */
 export function rhUnnamed(asked: string, texts: readonly string[]): boolean { const want = rhNaming(asked), there = [...new Set(texts.flatMap(rhNaming))]; return want.length > 0 && there.length > 0 && !want.some((w) => there.some((x) => rzSame(w, x))); }
+/** The lines a figure of the question stands in, when they say more than the figure: "Jean still owes us 31,000?" beside "31,000 RWF, paid". */
+export function rhStanding(asked: string, texts: readonly string[]): string[] {
+  const lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = [];
+  for (const v of riNumbersIn(asked)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d) { const l = lines.find((x) => riNumbersIn(x).some((n) => riSame(n, v))); if (l && rhAbout(l).size) out.push(Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")); }
+  return [...new Set(out)].slice(0, RIAN_CHAT.standing.lines_max);
+}
 /** What goes to the model; files and records come as numbered passages nearest to the question. */
 export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
   const fill: Record<string, string> = { lang: langName, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
@@ -206,7 +212,8 @@ export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSou
   if (near.length && last) {
     const there = ps.flatMap((p) => riNumbersIn(p.text)), asked = [...chat.turns].reverse().find((t) => t.who === "person")?.text ?? "", N = RIAN_CHAT.new_figures;   // a wrong figure in a question is easily repeated
     const fresh = [...new Set(riNumbersIn(asked).filter((v) => v.n >= BigInt(N.least) * v.d && !there.some((x) => riSame(x, v))).map((v) => riShown(v).text))];
-    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
+    const says = rhStanding(asked, ps.sort((a, b) => a.i - b.i).map((p) => p.text));
+    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
   }
   return { system, messages };
 }
