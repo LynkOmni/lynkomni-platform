@@ -1,6 +1,7 @@
 /** LynkMotion's Lines and timetables page (section 13): stops, lines and departures, what is wrong with them, publishing by a second person,
  *  what is next at a stop, and the open feed for map apps in and out, drawn from ts/src/linefeed.ts only. The host is ts/src/coachview.ts.
  *  Words: dv_l_ in web/office. */
+import { copyFieldHtml } from "./copyfield.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
@@ -12,7 +13,7 @@ import { saveFile, zip } from "./outputs.js";
 import { stUnzip } from "./statements.js";
 
 export interface TvHost {
-  t: (k: string, v?: Record<string, string | number>) => string; who: () => string; boss: () => boolean; people: () => { id: string; role: string }[]; now: () => number; zone: () => string; company: () => string; lang: () => string;
+  t: (k: string, v?: Record<string, string | number>) => string; who: () => string; boss: () => boolean; people: () => { id: string; role: string }[]; now: () => number; zone: () => string; company: () => string; /** The business's username, or nothing yet. */ handle: () => string; lang: () => string;
   top: (page: string) => string; said: (r: MoRes, word?: string) => boolean; tell: (ok: boolean, text: string, how?: string) => void;
 }
 const tmvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -50,7 +51,7 @@ export class TimetableView {
     const agency = this.section("dv_l_agency", `<div class="acl-form">${this.field("aname", "crl_f_name", "Sample City Lines")}${this.field("aurl", "gw_slug", "https://lines.example.com")}${this.field("atz", "crl_f_tz", "Africa/Douala")}</div>`);
     const stops = this.section("dv_l_stops", `${this.rows(b.stops.map((s) => this.row(s.name, s.step_free === null ? "" : tmvEsc(`${this.t("dv_l_ramp")}: ${this.t(s.step_free ? "acl_yes" : "acl_no")}`))))}${this.grid("ls").html(this.t, tmvEsc, "of:dv:lv:grid", this.badS)}<div class="acl-acts">${this.btn("stops", "acl_save")}</div>`);
     const lines = this.section("dv_l_lines", `${this.rows(b.lines.map((l) => this.row(l.short, `<bdi>${tmvEsc(l.name)}</bdi> · ${tmvEsc(this.t(TMV_KIND[l.kind] ?? "dv_l_w_kind"))}`)))}${this.grid("ll").html(this.t, tmvEsc, "of:dv:lv:grid", this.badL)}<div class="acl-acts">${this.btn("lines", "acl_save")}</div>`);
-    return `${top}${this.boardPart()}${stops}${lines}${this.runs()}${agency}${this.publish()}${this.feed()}`;
+    return `${top}${this.boardPart()}${stops}${lines}${this.runs()}${agency}${this.publish()}${this.addresses()}${this.feed()}`;
   }
   private runs(): string {
     const b = this.book, all = [...new Map(b.runs.map((r) => [`${r.line}|${r.service}|${r.calls.map((c) => c.stop).join()}`, r])).entries()].map(([k, r]) => { const same = b.runs.filter((x) => `${x.line}|${x.service}|${x.calls.map((c) => c.stop).join()}` === k); return this.row(`${b.lines.find((l) => l.id === r.line)?.short ?? "?"} → ${r.head}`, tmvEsc(this.t("dv_l_n_runs", { n: same.length })), this.btn(`drop:${b.runs.indexOf(r)}`, "dv_l_take_out")); });
@@ -64,6 +65,11 @@ export class TimetableView {
     const all = [...this.L.versions].reverse().map((v) => this.row(v.from, tmvEsc(`${this.count(v.book)} · ${this.t(v.published ? "fw_state_published" : "gl_reopen_waiting")}`), v.published ? this.btn(`feed:${v.n}`, "dv_l_feed") : v.by !== who ? this.btn(`publish:${v.n}`, "fw_publish", "primary") : ""));
     const bad = w.length ? `${noticeHtml(this.t, { level: "warning", text: this.t("dv_l_fix"), how: this.t("wf_fix") })}${this.wrongHtml(w)}` : "";
     return this.section("fw_publish", `${this.rows(all)}${bad}${this.book.runs.length ? `<div class="acl-form">${this.field("pfrom", "ts_col_start", this.day())}</div><div class="acl-acts">${this.btn("send", "dv_l_send", "primary")}</div>` : ""}`, "dv_l_rule");
+  }
+  /** Where map apps fetch the published timetable and the live times (services/line_feed.py). */
+  private addresses(): string {
+    if (!this.L.versions.some((v) => v.published)) return ""; const who = this.h.handle(), at = (k: string, end: string): string => { const url = `https://shop.lynkomni.com/${who}/timetable/${end}`; return `<p><strong>${tmvEsc(this.t(k))}</strong></p>${copyFieldHtml(this.t, { name: this.t(k), value: url, shown: url.slice(8) })}`; };
+    return this.section("dv_l_at", who ? `${at("dv_l_at_times", "feed")}${at("dv_l_at_live", "live")}` : `<p class="note">${tmvEsc(this.t("dv_l_at_none"))}</p>`, "dv_l_at_rule");
   }
   private feed(): string { return this.section("dv_l_read", `<div class="acl-form"><label class="of-field" for="tmFile"><span>${tmvEsc(this.t("gl_f_file"))}</span><input id="tmFile" type="file" data-file="of:lv:feed" accept=".zip"></label></div>`, "dv_l_read_rule"); }
   private boardPart(): string {

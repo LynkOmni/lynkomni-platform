@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9044311aee3562d9f21e30ff3314a4c2bfa14acb289f324ee60103f8f3874e26",
+ "source_sha256": "f4eb2e47aab8d895b977c3b6afdffa2f4c77337d31a1a4f0f3385a5939fa70b9",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14442,6 +14442,11 @@
   "dv_l_w_words": "The name is too long, or has an address in it.",
   "dv_l_where": "Stops and minutes after the start",
   "dv_rule_lines": "Plan your lines, stops and times once. Boards and map apps show the same timetable, never a driver or a passenger.",
-  "of_page_dv_lines": "Lines and timetables"
+  "of_page_dv_lines": "Lines and timetables",
+  "dv_l_at": "Web addresses for map apps",
+  "dv_l_at_live": "Live times",
+  "dv_l_at_none": "Choose a username for your business first.",
+  "dv_l_at_rule": "Give these to a map app once. It then fetches the newest timetable by itself.",
+  "dv_l_at_times": "Timetable"
  }
 }

@@ -14435,5 +14435,10 @@
  "dv_l_w_place": "The place on the map is not right.",
  "dv_l_w_words": "The name is too long, or has an address in it.",
  "dv_l_w_fast": "No vehicle can go that fast.",
- "dv_l_w_kind": "This kind of line is not known."
+ "dv_l_w_kind": "This kind of line is not known.",
+ "dv_l_at": "Web addresses for map apps",
+ "dv_l_at_rule": "Give these to a map app once. It then fetches the newest timetable by itself.",
+ "dv_l_at_times": "Timetable",
+ "dv_l_at_live": "Live times",
+ "dv_l_at_none": "Choose a username for your business first."
 }
