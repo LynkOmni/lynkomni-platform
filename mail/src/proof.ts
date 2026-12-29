@@ -83,3 +83,8 @@ export async function prove(raw: Uint8Array, c: { ip: string; helo: string; from
   const m = from ? await ask(() => dmarc(dns, from, s.says === "pass" ? s.domain : "", k.seals.filter((x) => x.ok).map((x) => x.domain)), { says: "error" as Verdict, policy: "none" as const }) : { says: "none" as Verdict, policy: "none" as const };
   got.dmarc = m.says === "fail" && (quiet || k.again) ? "error" : m.says; got.policy = m.policy; return got;
 }
+/** How many other places a mail service has to ask for this record. The standard allows ten; one more, and every email of the domain counts as unproven. Stops counting at 30. */
+export async function asksOf(dns: Pick<Dns, "txt">, record: string, had = new Set<string>()): Promise<number> {
+  let n = 0; for (const w of record.trim().split(/\s+/).slice(1)) { const m = /^[+?~-]?(include|a|mx|ptr|exists)(?=[:/]|$)(?::([^/]+))?/i.exec(w) ?? /^(redirect)=(.+)$/i.exec(w); if (!m) continue; n++; const to = /^(include|redirect)$/i.test(m[1]!) ? asciiDomain(m[2] ?? "") : ""; if (!to || had.has(to) || n > 30 || had.size > 30) continue; const r = (await dns.txt(to)).find((t) => /^v=spf1(\s|$)/i.test(t)); if (r) n += await asksOf(dns, r, new Set([...had, to])); }
+  return n;
+}
