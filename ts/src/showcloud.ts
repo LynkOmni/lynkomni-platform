@@ -7,7 +7,7 @@ import type { BdAnswer } from "./bookcloud.js";
 import { dkDigest } from "./deskcloud.js";
 import type { DkCall } from "./deskcloud.js";
 import type { EvSection } from "./eventlive.js";
-import { LiveShows, shNo } from "./showlive.js";
+import { LiveShows, swNo } from "./showlive.js";
 import type { ShDoors, ShEvent, ShGive, ShHouse, ShNew, ShOrder, ShRes, ShTicket, ShWant } from "./showlive.js";
 
 /** The money of one order as the cloud knows it. */
@@ -37,7 +37,7 @@ export class ShowDesk extends ActDesk<never> {
   constructor(business: string, people: { id: string; role: string }[], code: () => string, call: DkCall, h: AdHost) { super(call, h); this.D = new DeskShows(people, h.now, { code, digest: dkDigest(business) }, this.once); this.S = this.D; this.begin(this.D); }
   who(by: string): void { this.D.by = by; }
   /** Cash that is owed is given back at the desk. */
-  cashBack(id: string): ShRes { const x = this.money.get(id); if (!x || x.way !== "cash" || x.owed <= 0) return shNo("state"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, adKey()], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
+  cashBack(id: string): ShRes { const x = this.money.get(id); if (!x || x.way !== "cash" || x.owed <= 0) return swNo("state"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, adKey()], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
   protected take(x: Record<string, unknown>): void { this.money.clear(); this.currency = x["currency"] as string; const orders = (x["orders"] as (ShOrder & { acct: ScMoney })[]).map(({ acct, ...o }) => { this.money.set(o.id, acct); return o; }); this.S.load({ events: x["events"] as ShEvent[], orders, tickets: x["tickets"] as ShTicket[], gives: x["gives"] as ShGive[], house: x["house"] as ShHouse }); }
 }
 

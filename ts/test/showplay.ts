@@ -5,7 +5,7 @@ import type { BdAnswer } from "../src/bookcloud.js";
 import type { BcLook } from "../src/bookcust.js";
 import type { EvSection } from "../src/eventlive.js";
 import { ShowDesk, ShowRide } from "../src/showcloud.js";
-import { spOpen } from "../src/showpage.js";
+import { spHouse } from "../src/showpage.js";
 
 export interface SyScene { business: string; t: number; people: { id: string; role: string }[] }
 export type SyAsk = (who: string, m: string, op: string, a: Record<string, unknown>, t: number) => Promise<BdAnswer>;
@@ -16,8 +16,8 @@ export async function showPlay(s: SyScene, ask: SyAsk): Promise<void> {
   const desk = (dev: string, by: string, run = 1) => { net.set(dev, true); const X = new ShowDesk(s.business, s.people.map((p) => ({ ...p })), () => `D${1000 + ++c}`, async (op, a) => { if (!net.get(dev)) throw new Error("no net"); return ask(by, s.business, op, copy(a), now); }, { now: () => now, after: () => undefined, refused: (op, why) => no.push(`${dev}:${op}:${why}`), key: () => `${dev}${run}k${++k}`, device: () => `device-${dev}`, keep: (x) => void box.set(dev, x), kept: () => box.get(dev) ?? null }); X.who(by); return { X, S: X.S, sync: async (): Promise<void> => { while (!(await X.flush())) await quiet(); }, net: async (on: boolean): Promise<void> => { net.set(dev, on); await quiet(); } }; };
   const w = (x: string, v: Record<string, string | number> = {}): string => `${x}(${Object.values(v).join("|")})`, look = { t: w, esc: (x: string) => x, icon: () => "", lang: "en", locale: "en", money: (n: number, y: string) => `${y}${n}`, num: (n: number) => String(n) } as unknown as BcLook;
   const phone = (me: string) => {
-    const paid: { order: string; amount: number; code: string }[] = []; let P: ReturnType<typeof spOpen>; const R = new ShowRide(async (m, op, a) => { if (net.get(me) === false) throw new Error("no net"); return ask(me, m, op, copy(a), now); }, { now: () => now, after: () => undefined, refused: (x) => P.refused(x), key: () => `${me}-${++k}` });
-    P = spOpen({ look: () => look, me, by: "", online: () => net.get(me) ?? true, now: () => now, zone: () => "UTC", currency: () => "USD", unit: () => 100, code: () => "", live: { C: R, paying: (order, amount, code) => void paid.push({ order, amount, code }), draw: () => undefined } }); const html = (): string => { const x = P.html(); assert.ok(!/undefined|NaN/.test(x), x.match(/.{40}(undefined|NaN)/)?.[0]); return x; };
+    const paid: { order: string; amount: number; code: string }[] = []; let P: ReturnType<typeof spHouse>; const R = new ShowRide(async (m, op, a) => { if (net.get(me) === false) throw new Error("no net"); return ask(me, m, op, copy(a), now); }, { now: () => now, after: () => undefined, refused: (x) => P.refused(x), key: () => `${me}-${++k}` });
+    P = spHouse({ look: () => look, me, by: "", online: () => net.get(me) ?? true, now: () => now, zone: () => "UTC", currency: () => "USD", unit: () => 100, code: () => "", live: { C: R, paying: (order, amount, code) => void paid.push({ order, amount, code }), draw: () => undefined } }); const html = (): string => { const x = P.html(); assert.ok(!/undefined|NaN/.test(x), x.match(/.{40}(undefined|NaN)/)?.[0]); return x; };
     return { P, R, paid, html, seen: async (): Promise<string> => { html(); await quiet(); return html(); }, again: async (): Promise<void> => { await R.open(s.business); }, go: async (a: string): Promise<void> => { P.act(a); await quiet(); }, pays: async (): Promise<void> => { const x = paid.at(-1)!; assert.ok((await ask("", s.business, "paid", { order: x.order, amount: x.amount, ref: `pay_${++k}` }, now)).ok); await R.open(s.business); } };
   };
   const A = desk("A", "dee"), B = desk("B", "max"); await B.sync();

@@ -15,10 +15,10 @@ import type { ShEvent } from "./showlive.js";
 export interface SpHost extends MpHost { live: { C: ShowRide; paying: (order: string, amount: number, code: string) => void; draw: () => void } }
 interface SpState { at: "list" | "one" | "order" | "link"; id: string; why: string; did: string; open: "" | "pass" | "cancel"; svc: "event" | "cinema"; shop: string; sec: string; n: number; adult: boolean; seats: string[]; price: "all" | "half" | "free"; give: number }
 const SP_WHY: Record<string, string> = { limit: "bc_e_w_limit", full: "bo_why_full", apart: "bc_e_w_apart", adult: "bc_e_w_adult", taken: "pp_k_taken", not_open: "bc_e_w_not_open", no_event: "bo_why_past", hold_over: "bc_e_w_over", time_over: "bc_e_w_over", too_late: "bo_why_past", offline: "bc_offline", state: "bo_why_already", none: "bo_why_already" };
-const spStart = (svc: SpState["svc"]): SpState => ({ at: "list", id: "", why: "", did: "", open: "", svc, shop: "", sec: "", n: 2, adult: false, seats: [], price: "all", give: 1 });
+const spBegin = (svc: SpState["svc"]): SpState => ({ at: "list", id: "", why: "", did: "", open: "", svc, shop: "", sec: "", n: 2, adult: false, seats: [], price: "all", give: 1 });
 
 export class HousePart extends MpPart<SpState> {
-  S: SpState = spStart("event"); private seating: PlanPick | null = null; /** Orders whose codes this phone has asked for since it was opened. */ private shown = new Set<string>(); /** A link somebody opened: the organiser's handle and the code after the #. */ got: { shop: string; code: string; x: ScLink } | null = null;
+  S: SpState = spBegin("event"); private seating: PlanPick | null = null; /** Orders whose codes this phone has asked for since it was opened. */ private shown = new Set<string>(); /** A link somebody opened: the organiser's handle and the code after the #. */ got: { shop: string; code: string; x: ScLink } | null = null;
   constructor(private host: SpHost) { super(host, ["event", "cinema"]); }
   private get C(): ShowRide { return this.host.live.C; }
   private shop(id = this.S.shop): ScShop | undefined { return this.C.shops.get(id); }
@@ -26,7 +26,7 @@ export class HousePart extends MpPart<SpState> {
   private zone(): string { return this.S.at === "link" && this.got ? this.got.x.zone : this.shop()?.zone ?? this.h.zone(); }
   protected override clock(s: number): string { return new Intl.DateTimeFormat(this.k.locale, { hour: "2-digit", minute: "2-digit", timeZone: this.zone() }).format(s * 1000); }
   protected override when(s: number): string { return `${this.date(bkDate(s, this.zone()))}, ${this.clock(s)}`; }
-  start(svc: string): void { this.S = spStart(svc as SpState["svc"]); if (this.h.online()) void this.C.seek(); }
+  start(svc: string): void { this.S = spBegin(svc as SpState["svc"]); if (this.h.online()) void this.C.seek(); }
   /** Why the cloud did not do it, in this page's words. */
   refused(why: string): void { this.S.why = SP_WHY[why] ?? "bo_why_full"; }
   private ev(): ShEvent | undefined { return this.shop()?.E.events.get(this.S.id); }
@@ -71,7 +71,7 @@ export class HousePart extends MpPart<SpState> {
   input(f: string, v: string, on: boolean): void { const S = this.S; S.why = ""; if (f === "n") { S.n = Number(v) || 1; S.seats = S.seats.slice(0, S.n); } else if (f === "adult") S.adult = on; else if (f === "price") S.price = v as SpState["price"]; else if (f === "give") S.give = Number(v) || 1; }
   act(a: string): MpAsked {
     const S = this.S, [k = "", ...r] = a.split(":"), v = r.join(":"), was = S.did; S.why = ""; S.did = ""; if (k === "back") { S.open = ""; if (S.at === "order") return { do: "mine" }; if (S.at === "list") return { do: "home" }; S.at = "list"; S.seats = []; return null; }
-    if (k === "one") { const [m = "", id = ""] = v.split(":"); Object.assign(S, spStart(S.svc), { at: "one", shop: m, id }); this.seating = null; return null; } if (k === "sec") { S.sec = v; S.seats = []; return null; } if (k === "open") { S.open = v as SpState["open"]; S.price = "all"; S.did = v ? "" : was; return null; } if (k === "order") { this.show(v); return null; }
+    if (k === "one") { const [m = "", id = ""] = v.split(":"); Object.assign(S, spBegin(S.svc), { at: "one", shop: m, id }); this.seating = null; return null; } if (k === "sec") { S.sec = v; S.seats = []; return null; } if (k === "open") { S.open = v as SpState["open"]; S.price = "all"; S.did = v ? "" : was; return null; } if (k === "order") { this.show(v); return null; }
     if (k === "pk") { const p = this.seating, e = this.ev(); if (!p || !e) return null; p.act(v); S.seats = p.seats; const of = (q: string): string => e.sections.find((c) => c.rows.some((y) => { const n = q.slice(y.id.length); return q.startsWith(y.id) && /^\d+$/.test(n) && Number(n) >= 1 && Number(n) <= y.seats && !y.not?.includes(Number(n)); }))?.id ?? ""; if (p.areas.size) { const to = p.P.title(p.P.part([...p.areas.keys()][0]!)!); p.areas.clear(); S.seats = []; if (e.sections.some((c) => c.id === to)) S.sec = to; } else if (S.seats.length) { S.sec = of(S.seats.at(-1)!); S.seats = S.seats.filter((q) => of(q) === S.sec); } return null; }
     if (this.h.online()) void this.ask(k, v); return null;
   }
@@ -79,7 +79,7 @@ export class HousePart extends MpPart<SpState> {
   show(id: string): void { const S = this.S; S.at = "order"; S.id = id; S.open = ""; const o = this.C.orders.get(id); if (o) S.shop = o.shop; this.shown.delete(id); }
   private fresh(id: string): void { this.shown.add(id); void this.C.show(id); }
   /** A link that was opened: handle and code after the #. */
-  async opened(hash: string): Promise<boolean> { const [handle = "", code = ""] = hash.replace(/^#/, "").split("~"); if (!this.C.shops.size) await this.C.seek(); const x = [...this.C.shops.values()].find((y) => y.handle === handle || y.business === handle), l = x && code ? await this.C.link(x.business, code) : null; if (!x || !l) { this.S.at = "list"; if (!this.S.why) this.refused("none"); this.host.live.draw(); return false; } this.got = { shop: x.business, code, x: l }; this.S = { ...spStart(l.event.kind), at: "link", shop: x.business }; this.host.live.draw(); return true; }
+  async opened(hash: string): Promise<boolean> { const [handle = "", code = ""] = hash.replace(/^#/, "").split("~"); if (!this.C.shops.size) await this.C.seek(); const x = [...this.C.shops.values()].find((y) => y.handle === handle || y.business === handle), l = x && code ? await this.C.link(x.business, code) : null; if (!x || !l) { this.S.at = "list"; if (!this.S.why) this.refused("none"); this.host.live.draw(); return false; } this.got = { shop: x.business, code, x: l }; this.S = { ...spBegin(l.event.kind), at: "link", shop: x.business }; this.host.live.draw(); return true; }
   private async ask(k: string, v: string): Promise<void> {
     const S = this.S, L = this.host.live, C = L.C; if (k === "seek") { await C.seek(); return; } if (C.busy) return; const pay = async (id: string): Promise<void> => { const r = await C.pay(id); if (r?.code) L.paying(id, r.amount, r.code); }, got = async (x: { order: string; amount: number } | null): Promise<void> => { if (!x) return; if (x.amount > 0) { S.at = "order"; S.id = x.order; S.open = ""; await pay(x.order); } else this.show(x.order); };
     if (k === "pay" && S.at === "one") { const e = this.ev(); if (e) await got(await C.hold(S.shop, { event: e.id, section: S.sec, ...(S.seats.length === S.n ? { seats: S.seats } : { n: S.n }), adult: S.adult, needs_chair: this.sec(e).kind === "chair" })); }
@@ -91,4 +91,4 @@ export class HousePart extends MpPart<SpState> {
   sample(): MpAsked { return null; }
 }
 /** Opened once the later part has arrived. */
-export const spOpen = (h: SpHost): HousePart => new HousePart(h);
+export const spHouse = (h: SpHost): HousePart => new HousePart(h);
