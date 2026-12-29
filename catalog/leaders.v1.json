@@ -6680,14 +6680,16 @@
      "id": "team_publishing",
      "leader": "Team Publishing: work in progress, ready for review, approved, published, with assignment",
      "lynkomni": "Draft, in review, approved and published; the writer never approves their own article; every move dated and named",
-     "built": false,
+     "built": true,
+     "where": "ts/src/helpdesk.ts (moves, sendBack, give, missing), ts/src/helpdeskview.ts, web/emulators/control-center (lane M2, build section 12)",
      "build_in": "12"
     },
     {
      "id": "verification",
      "leader": "Article verification rules and reminders to review",
      "lynkomni": "Each article carries its review-by day by kind (money and safety sooner); an overdue article is flagged on the page for staff and listed for its owner",
-     "built": false,
+     "built": true,
+     "where": "ts/src/helpdesk.ts (due, overdue, stillRight), catalog/help.v1.json desk (lane M2, build section 12)",
      "build_in": "12"
     },
     {
@@ -6722,7 +6724,8 @@
      "id": "content_gaps",
      "leader": "Content cues: searches with no results and trending topics",
      "lynkomni": "Searches that found nothing and articles that did not help, as totals by words and language, shown to staff from 5 up",
-     "built": false,
+     "built": true,
+     "where": "ts/src/helpdesk.ts (gaps, take, notHelping), web/emulators/control-center (lane M2, build section 12)",
      "build_in": "12"
     },
     {

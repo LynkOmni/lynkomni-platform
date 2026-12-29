@@ -5,6 +5,7 @@
  "parts": {
   "apps": ["owner", "signin_lead", "signin_staff"],
   "adverts": ["owner", "ads_reviewer"],
+  "articles": ["owner", "help_writer", "help_editor", "claims_reviewer"],
   "assist": ["owner", "assist_lead", "assist_staff"],
   "checks": ["owner", "check_lead", "check_reviewer"],
   "feedback": ["owner", "feedback_lead", "feedback_staff"],

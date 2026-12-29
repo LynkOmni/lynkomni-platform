@@ -22,6 +22,7 @@
  "topics": ["about", "account", "money", "safety", "selling", "hardware", "support"],
  "topics_rule": "The hardware pages are made from catalog/drivers.v1.json (ts/src/hardwarehelp.ts), one for each kind, and are not listed here. Every article has one topic, and a service when it is about one (its id in catalog/names.v1.json, empty when it is about all of LynkOmni). The help page groups by topic and narrows by service; both lists are A to Z in the reader's language.",
  "hand_over": {"address": "/support", "rule": "Still stuck opens LynkSupport with the question and the article already attached, so nobody repeats themselves; the article is not suggested again."},
+ "desk": {"staff": {"help_writer": "writer", "help_editor": "editor", "claims_reviewer": "claims_reviewer"}, "soon_days": 14, "not_helping_bp": 4000, "rule": "The staff desk of LynkFAQ (Control Center, part articles). Every move is written down with who, when and which version. An article sent back carries its reason. Every article has one person who looks after it, the writer until an editor names another; an overdue article is listed for that person. An article that at least 40 in 100 answers call not helpful is listed, only from 5 answers up. A search that found nothing is taken on by one person and leaves the list by itself once an article answers it."},
  "articles_from": "web/emulators/help-center",
  "articles": [
   {"id": "what_is", "kind": "about", "audience": "everyone", "body": 2, "topic": "about", "service": ""},
