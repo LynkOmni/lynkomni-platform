@@ -141,7 +141,7 @@ function run(books: LiveBooks | null) {
   // 5 April: both 30 days late (6 March to 5 April). INV-1007 is disputed (no reminder); INV-1008's promise has passed: final.
   // Ageing: 270,000 + 100,000 = 370,000 in 1 to 30 days. Queue: 30 days each, the larger first.
   clock.day = "2027-04-05"; out["tick_0405"] = L.tick();
-  out["ageing_0405"] = L.ageing("EUR"); out["queue_0405"] = L.queue().map((q) => [q.no, q.owner, q.open, q.days, q.disputed]);
+  out["ageing_0405"] = L.ageing("EUR"); out["rian_0405"] = L.openAndPaid().map((q) => ({ ...q, owes: L.owed(q.customer, q.currency) })); out["queue_0405"] = L.queue().map((q) => [q.no, q.owner, q.open, q.days, q.disputed]);
   // Write-off of INV-1007's 270,000: Johnny prepares, cannot approve his own; Ana approves.
   const wo = L.prepareWriteOff("INV-1007", "johnny").id!;
   out["wo_own"] = L.approveWriteOff(wo, "johnny").why;
@@ -186,6 +186,10 @@ test("INV-01: every kind of invoice, receipts, credit, refunds, reminders, write
   assert.deepEqual(L.inv("INV-1007")!.reminders, ["before", "friendly", "firm"]);
   assert.deepEqual(L.inv("INV-1008")!.reminders, ["before", "friendly", "final", "friendly@2027-04-10", "before@2027-05-10"]);
   assert.deepEqual(out["ageing_0405"], { current: 0, d1_30: 370_000, d31_60: 0, d61_90: 0, over_90: 0 });
+  // LynkAssist reads every open invoice, due or not, and the paid ones with their day: the open ones add up to what each customer owes.
+  const read = out["rian_0405"] as { no: string; customer: string; currency: string; open: number; paid: string | null; due: string; owes: number }[], sums = new Map<string, number>(); for (const x of read) sums.set(`${x.customer} ${x.currency}`, (sums.get(`${x.customer} ${x.currency}`) ?? 0) + x.open);
+  for (const x of read) { assert.equal(sums.get(`${x.customer} ${x.currency}`), x.owes, x.no); assert.equal(x.open === 0, x.paid !== null, x.no); }
+  assert.deepEqual(read.map((x) => [x.no, x.open, x.paid]), [["INV-1001", 0, "2027-02-10"], ...[2, 3, 4, 5, 6].map((n) => [`INV-100${n}`, 0, "2027-02-12"]), ["INV-1007", 270_000, null], ["INV-1008", 100_000, null], ["INV-1009", 0, ""]]);   // INV-1009 was paid from the credit
   assert.deepEqual(out["queue_0405"], [["INV-1007", "ana", 270_000, 30, true], ["INV-1008", "ana", 100_000, 30, false]]);
   assert.equal(out["wo_own"], "iv_why_own"); assert.equal(out["wo"], true); assert.equal(L.inv("INV-1007")!.state, "written_off");
   assert.deepEqual(L.inv("INV-1008")!.plan, [{ date: "2027-04-10", amount: 33_334 }, { date: "2027-05-10", amount: 33_333 }, { date: "2027-06-10", amount: 33_333 }]);

@@ -26,6 +26,10 @@ test("the answer is the figure in the records: no cost, no currencies added toge
   assert.deepEqual(rqTell("rice in stock", all, ctx), { q: "How much Rice is in stock?", a: "9.5" });
   const owes = rqTell("What does Contoso owe?", all, ctx)!; assert.match(owes.a, /^RWF 500\nUSD 70\n• INV-1: RWF 500 · Days late: 25\n• INV-2: USD 70 · 2027-01-05\nLeft out .*: 1$/);
   assert.equal(rqTell("Is INV-1 overdue?", all, ctx)!.a, "RWF 500 · Days late: 25"); assert.equal(rqTell("Is INV-2 late?", all, ctx)!.a, "USD 70 · 2027-01-05"); assert.equal(rqTell("Is Contoso late?", all, ctx)!.a, owes.a);
+  const more = { ...all, invoices: [...all.invoices, { id: "INV-4", customer: "Contoso", due: "2026-10-01", left: 0, currency: "RWF", paid: "2026-09-28" }, { id: "INV-5", customer: "Fabrikam", due: "2026-10-01", left: 0, currency: "RWF", paid: "2026-10-03" }] };
+  assert.deepEqual(rqTell("Is INV-4 paid?", more, ctx), { q: "INV-4 · Contoso", a: "Paid · 2026-09-28" }); assert.equal(rqTell("Is INV-1 paid?", more, ctx)!.a, "RWF 500 · Days late: 25"); assert.equal(rqTell("When is INV-2 due?", more, ctx)!.a, "USD 70 · 2027-01-05");
+  assert.equal(rqTell("What does Contoso owe?", more, ctx)!.a, owes.a); assert.equal(rqTell("What does Fabrikam owe?", more, ctx)!.a, "RWF 0\nINV-5 · Paid · 2026-10-03"); assert.equal(rqTell("Is INV-4 paid?", more, { ...ctx, role: "cashier" }), null);
+  assert.match(rqTell("How much does everyone owe us together?", more, ctx)!.a, /^Owed to you: RWF 500 · USD 70 \(2\)\nLate: RWF 500 \(1\)/);   // what is not due yet belongs to the total
   const both = rqTell("rice", all, ctx)!; assert.equal(both.q, "From your records"); assert.doesNotMatch(both.a, /900/);
 });
 test("what the person may not read is never told", () => {

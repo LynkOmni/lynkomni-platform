@@ -356,7 +356,7 @@
  "rn_rq_stock": "stock, left, available, remaining",
  "rn_rq_owes": "owe, owes, unpaid, balance, debt",
  "rn_rq_not": "I owe, we owe",
- "rn_rq_small": "how, much, many, what, is, are, the, of, for, to, me, my, us, do, does, have, we, now, still, it, tell, show, in, any, there, got, from, will, be, has",
+ "rn_rq_small": "how, much, many, what, is, are, the, of, for, to, me, my, us, do, does, have, we, now, still, it, tell, show, in, any, there, got, from, will, be, has, already",
  "rn_rx_price": "What does {name} cost?",
  "rn_rx_stock": "How much {name} is in stock?",
  "rn_rx_owes": "What does {name} still owe?",
@@ -398,5 +398,8 @@
  "rn_rq_late": "late, overdue, past due",
  "rn_rq_all": "everyone, everybody, all, customer, customers, clients, total, together, invoice, invoices, money, which, who",
  "rn_ow_total": "Owed to you",
+ "rn_ow_paid": "Paid",
+ "rn_rq_paid": "paid, pay, pays, settled",
+ "rn_rq_due": "due, deadline",
  "rn_ow_late": "Late"
 }

@@ -38,10 +38,10 @@ export function rqFind(question: string, t: T, records: readonly RqRecord[]): [R
   const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text);
   if (!said.length || t("rn_rq_not").split(", ").some((x) => { const p = rzWords(x), one = [...p].sort().join(" "); return p.length > 0 && said.some((_, i) => said.slice(i, i + p.length).sort().join(" ") === one); })) return null;
   const small = new Set(rzWords(t("rn_rq_small"))), tell = (x: string): string[] => rzWords(x).filter((a) => !small.has(a)), asks = { price: tell(t("rn_rq_price")), stock: tell(t("rn_rq_stock")), owes: tell(t("rn_rq_owes")), where: tell(t("rn_rq_where")) }, name = " ";
-  const late = tell(t("rn_rq_late").normalize("NFC")), bills = tell(t("rn_rq_all").normalize("NFC")); asks.owes.push(...late);   // "Is INV-1007 overdue?" is answered with what is open and the day it is due; "invoice" asks nothing by itself
+  const of = (...ks: string[]): string[] => ks.flatMap((k) => tell(t(`rn_rq_${k}`).normalize("NFC"))), state = of("late", "paid", "due").filter((x) => !asks.price.includes(x) && !asks.stock.includes(x)), bills = of("all"); asks.owes.push(...state);   // "Is INV-1007 overdue?", "Is it paid?" and "When is it due?" are answered with what is open and the day it is due; "invoice" asks nothing by itself
   const known = [...new Set([...small, ...asks.price, ...asks.stock, ...asks.owes, ...asks.where, ...[t("rn_rx_price", { name }), t("rn_rx_stock", { name }), t("rn_rx_owes", { name })].flatMap(rzWords)])];
   const rest = (x: string): [string[], RqWhat[]] => {
-    const ws = rzWords(x), here = ws.some((a) => !small.has(a) && late.some((b) => rpLike(a, b))) ? [...known, ...bills] : known, ok = new Set(ws.filter((a) => here.some((b) => rpLike(a, b)))), beside = rpBeside(ws, ok);
+    const ws = rzWords(x), here = ws.some((a) => !small.has(a) && state.some((b) => rpLike(a, b))) ? [...known, ...bills] : known, ok = new Set(ws.filter((a) => here.some((b) => rpLike(a, b)))), beside = rpBeside(ws, ok);
     return [ws.filter((a) => !ok.has(a) && !beside.has(a) && (rqSize(a) > 1 || RZ_NUMBER.test(a))), RQ_KINDS.filter((k) => ws.some((a) => !small.has(a) && asks[k].some((b) => rpLike(a, b))))];
   };
   const whole = records.flatMap((r) => { const n = rqPlain(r[2]), cut = n && rzWords(n).length ? rqCut(text, n) : null; return cut === null ? [] : [{ size: rqSize(n), r, cut }]; });
@@ -159,19 +159,22 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
     if (sold.every((r) => r.day > of.to)) return null; const many = (id: string): string => c.count(sold.reduce((n, r) => n + (r.item === id && r.day >= of.from && r.day <= of.to ? r.quantity : 0), 0) / 1000), name = (id: string): string => all.items!.find((i) => i.id === id)!.name;
     return of.items.length === 1 ? { q: `${name(of.items[0]!)} · ${t("rn_tk_sales")} · ${span(of)}`, a: many(of.items[0]!) } : { q: `${t("rn_tk_sales")} · ${span(of)}`, a: of.items.map((id) => `${name(id)}: ${many(id)}`).join("\n") };
   }
-  const prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [];
-  if (open.length && rqOwed(question, t)) {   // everything that is still open, and what of it is late; the longest late first
+  const prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [], paid = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left === 0 && i.paid !== undefined).sort((a, b) => (a.paid! > b.paid! ? -1 : a.paid! < b.paid! ? 1 : 0)) : [];
+  if (open.length + paid.length && rqOwed(question, t)) {   // everything that is still open, and what of it is late; the longest late first
     const due = open.filter((i) => !i.held), late = due.filter((i) => i.due < c.today).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), held = open.length - due.length, sum = (xs: readonly { currency: string; left: number }[]): string => { const m = new Map<string, number>(); for (const i of xs) m.set(i.currency, (m.get(i.currency) ?? 0) + i.left); return [...m].map(([cur, n]) => c.money(n, cur)).join(" · "); };
     const days = (d: string): string => t("rn_tk_late", { n: c.count(Math.round((Date.parse(c.today) - Date.parse(d)) / 864e5)) });
     return { q: t("rn_from_records"), a: [`${t("rn_ow_total")}: ${sum(due) || c.count(0)} (${c.count(due.length)})`, `${t("rn_ow_late")}: ${sum(late) || c.count(0)} (${c.count(late.length)})`, ...late.slice(0, RQ_LINES).map((i) => `• ${i.id} · ${i.customer}: ${c.money(i.left, i.currency)} · ${days(i.due)}`), ...(held ? [t("rn_tk_left_out", { n: c.count(held) })] : [])].join("\n") };
   }
-  const names = new Map([...prices, ...items].map((x) => [x.id, x.name])), f = rqFind(question, t, [...[...names].map(([id, n]): RqRecord => ["item", id, n]), ...[...new Set(open.map((i) => i.customer))].filter((x) => x).map((n): RqRecord => ["customer", n, n]), ...open.map((i): RqRecord => ["invoice", i.id, i.id])]);
+  const names = new Map([...prices, ...items].map((x) => [x.id, x.name])), f = rqFind(question, t, [...[...names].map(([id, n]): RqRecord => ["item", id, n]), ...[...new Set([...open, ...paid].map((i) => i.customer))].filter((x) => x).map((n): RqRecord => ["customer", n, n]), ...[...open, ...paid].map((i): RqRecord => ["invoice", i.id, i.id])]);
   if (!f) return null;
+  const settled = (day: string): string => t("rn_ow_paid") + (day ? ` · ${c.day(day)}` : "");
   const late = (due: string): string => { const n = Math.round((Date.parse(c.today) - Date.parse(due)) / 864e5); return n > 0 ? t("rn_tk_late", { n: c.count(n) }) : c.day(due); };
   const rows = f.flatMap(([k, id]): { q: string; a: string[] }[] => {
     if (k === "price") { const p = prices.find((x) => x.id === id); return p ? [{ q: t("rn_rx_price", { name: p.name }), a: [c.money(p.price, p.currency)] }] : []; }
     if (k === "stock") { const i = items.find((x) => x.id === id); return i ? [{ q: t("rn_rx_stock", { name: i.name }), a: [c.count(i.on_hand / 1000)] }] : []; }
     const one = open.find((i) => i.id === id); if (one) return [{ q: `${one.id} · ${one.customer}`, a: [`${c.money(one.left, one.currency)} · ${one.held ? t("rn_tk_left_out", { n: c.count(1) }) : late(one.due)}`] }];
+    const done = paid.find((i) => i.id === id); if (done) return [{ q: `${done.id} · ${done.customer}`, a: [settled(done.paid!)] }];
+    const gone = open.some((i) => i.customer === id) ? [] : paid.filter((i) => i.customer === id); if (gone.length) return [{ q: t("rn_rx_owes", { name: id }), a: [[...new Set(gone.map((i) => i.currency))].map((cur) => c.money(0, cur)).join(" · "), ...gone.slice(0, 3).map((i) => `${i.id} · ${settled(i.paid!)}`)] }];   // nothing is open any more: the last three that were paid
     const his = open.filter((i) => i.customer === id), held = his.filter((i) => i.held).length, due = his.filter((i) => !i.held).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), sums = new Map<string, number>(); for (const i of due) sums.set(i.currency, (sums.get(i.currency) ?? 0) + i.left);   // two currencies are never added together
     return [{ q: t("rn_rx_owes", { name: id }), a: [...[...sums].map(([cur, n]) => c.money(n, cur)), ...(due.length > 1 ? due.slice(0, RQ_LINES).map((i) => `• ${i.id}: ${c.money(i.left, i.currency)} · ${late(i.due)}`) : due.map((i) => `${i.id} · ${late(i.due)}`)), ...(held ? [t("rn_tk_left_out", { n: c.count(held) })] : [])] }];
   });

@@ -51,15 +51,16 @@ def find(question, w, records):
         return None
     small = set(Z.words(w["rn_rq_small"]))
     asks = {k: set(Z.words(w[f"rn_rq_{k}"])) - small for k in KINDS}
-    late = set(Z.words(unicodedata.normalize("NFC", w["rn_rq_late"]))) - small                              # "Is INV-1007 overdue?" is answered with what is open and the day it is due
-    asks["owes"] |= late
-    bills = set(Z.words(unicodedata.normalize("NFC", w["rn_rq_all"]))) - small                              # "invoice": it asks nothing by itself
+    of = lambda *ks: {x for k in ks for x in Z.words(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]))} - small  # noqa: E731
+    state = of("late", "paid", "due") - asks["price"] - asks["stock"]           # "Is INV-1007 overdue?", "Is it paid?", "When is it due?": answered with what is open and the day it is due
+    asks["owes"] |= state
+    bills = of("all")                                                         # "invoice": it asks nothing by itself
     known = small.union(*asks.values(), Z.words(" ".join(w[f"rn_rx_{k}"].replace("{name}", " ") for k in KINDS if k != "where")))
 
     def rest(t):
         """The words that neither name nor ask, and what is asked for."""
         ws = Z.words(t)
-        here = known | bills if any(P._like(x, y) for x in ws if x not in small for y in late) else known
+        here = known | bills if any(P._like(x, y) for x in ws if x not in small for y in state) else known
         ok = {x for x in ws if any(P._like(x, y) for y in here)}
         beside = P._beside(ws, ok)
         left = [x for x in ws if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]

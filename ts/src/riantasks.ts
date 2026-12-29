@@ -14,7 +14,7 @@ const rtText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 /** n / d to the nearest whole number, a half away from zero. */
 function rtHalfAway(n: number, d: number): number { const [a, b] = [BigInt(Math.abs(n)), BigInt(d)], q = Number((2n * a + b) / (2n * b)); return n < 0 && q ? -q : q; }
 
-export interface RtInvoice { id: string; customer: string; due: string; left: number; currency: string; held?: "dispute" | "plan" | null }
+export interface RtInvoice { id: string; customer: string; due: string; left: number; currency: string; held?: "dispute" | "plan" | null; /** The day it was paid in full ("" when no day is known); nothing is left of it then. */ paid?: string }
 export interface RtDraft { customer: string; currency: string; total: number; days: number; invoices: { id: string; due: string; days: number; left: number }[] }
 /** One draft for each customer and currency, the longest overdue first. */
 export function rtChaseLate(invoices: readonly RtInvoice[], today: string): { drafts: RtDraft[]; left_out: Record<string, number> } {
