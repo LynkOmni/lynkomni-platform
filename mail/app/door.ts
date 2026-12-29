@@ -1,6 +1,7 @@
 /** What a mail screen needs from the engine, and nothing more. The real app reaches it over the network; the sample keeps it in the page. */
 import type { Invited } from "../src/diary.js";
 import type { FactCard } from "../src/card.js"; import type { Question } from "../src/letter.js"; import type { Money } from "../src/money.js"; import type { Reader } from "../src/merge.js";
+export interface MyPlan { tier: number; waiting: string[]; own: boolean }
 export interface Who { name: string; email: string }
 /** Where a sent email is for one person, and why it did not arrive. */
 export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; why: "" | "nobody" | "full" | "large" | "blocked" | "late" | "other" | "proof" | "spam" | "fast" | "rule" | "lock"; /** Over an encrypted line, or an open one. */ locked?: boolean; at?: number; /** When they said they read it, and when it was taken back from them. */ seen?: number; back?: number; hidden?: boolean; words?: string }
@@ -40,7 +41,7 @@ export interface Door {
   /** One file into the store, before anything is made of it. */ up?(box: string, b: Blob): Promise<Answer>;
   /** The bytes of a sound, to be played here. */ sound?(href: string): Promise<Uint8Array | null>; /** What is said in a sound of this device, as words. */ hear?(d: Draft, f: File, lang: string): Promise<Answer>;
   /** Somebody they trust asked to read this mailbox, or reads it by now. */ knock?(): Knock | null; /** Ends such a request. */ calm?(): Promise<Answer>;
-  /** Every email that leaves has a sealed record of its sending. */ proves?(): boolean; /** Approved answers are suggested when the same question comes again. */ learns?(): boolean;
+  /** The plan of the company, in the app that is sold: which mailboxes are over it, and whether this person may change it. */ plan?(): MyPlan | null; /** The page of plans knows it better now. */ planIs?(p: MyPlan): void; /** Every email that leaves has a sealed record of its sending. */ proves?(): boolean; /** Approved answers are suggested when the same question comes again. */ learns?(): boolean;
   /** An email can become an order, a bill, a booking, a ticket or a task here. */ works?(): boolean;
   /** Lets an email go that this person was asked to look at, or sends it back with a few words. */ looked?(msg: string, yes: boolean, words: string): Promise<Answer>; /** Where a file of that email can be fetched. */ checkFile?(msg: string, n: number): string; /** Answers the question in an email. */ vote?(msg: string, choices: number[]): Promise<Answer>; /** Ends one's own question now. */ pollEnd?(msg: string): Promise<Answer>; /** Asks the ones who haven't answered once more. */ pollAgain?(msg: string): Promise<Answer>;
   /** The full lock: opens a fully locked email or draft here, turns it on or off for a draft, and says who can read it. */ full?: { open(msg: string): Promise<void>; draft(d: Draft): Promise<Answer>; turn(d: Draft, on: boolean): Promise<Answer>; way(d: Draft, fresh?: boolean): Promise<{ kind: "pgp" | "smime" | null; lack: string[]; keys: Record<string, import("../src/keys.js").KnownKey[]> }> };

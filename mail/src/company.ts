@@ -663,6 +663,8 @@ export class Registry {
   dropMark(id: string): void { this.s.run("DELETE FROM marks WHERE id = ?", id); }
   linkAt(id: string): string | null { return one<{ place: string }>(this.s, "SELECT place FROM links WHERE id = ?", id)?.place ?? null; }
   share(domain: string): void { this.s.run("INSERT INTO domains (name, shared) VALUES (?, 1)", asciiDomain(domain)); }
+  /** Is this the ending that belongs to everybody? Nobody can ask for it as their own. */
+  shared(domain: string): boolean { let d = ""; try { d = asciiDomain(domain.trim()); } catch { return false; } return !!one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", d); }
   takeAddress(address: string, company: string): void { const a = plain(address); need(one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a)), "domain_unknown", domainOf(a)); need(this.s.run("INSERT OR IGNORE INTO shared_addresses (address, company) VALUES (?, ?)", a, company) === 1, "address_taken", a); }
   /** The brands no address may carry. A new one counts at once. */
   brands(): string[] { return this.names.all(); }

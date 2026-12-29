@@ -1,5 +1,5 @@
 /** Every icon of the mail screens, on LynkOmni's grid (24, stroke 2, round). The first list is taken from the brand release when the page is built; the second is new and joins lynkomni-icons next. */
-export const FROM_BRAND = ["arrow-left", "bell", "check", "chevron-down", "chevron-right", "clock", "close", "doc", "edit", "info", "lock", "menu", "offline", "plus", "search", "settings", "sync", "theme", "trash", "user", "user-plus", "warning", "undo", "layers", "phone", "copy", "cart", "receipt", "route", "compass", "home"] as const;
+export const FROM_BRAND = ["arrow-left", "bell", "check", "chevron-down", "chevron-right", "clock", "close", "doc", "edit", "info", "lock", "menu", "minus", "offline", "plus", "search", "settings", "sync", "theme", "trash", "user", "user-plus", "warning", "undo", "layers", "phone", "copy", "cart", "receipt", "route", "compass", "home"] as const;
 /** Drawings that point along the line of reading: they are turned round where people read from right to left. */
 export const SIDEWAYS = new Set(["arrow-left", "chevron-left", "chevron-right", "reply", "reply-all", "forward", "send", "undo", "list", "talk"]);
 export const NEW: Record<string, string> = {
