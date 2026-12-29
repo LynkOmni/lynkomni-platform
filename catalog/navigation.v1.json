@@ -924,6 +924,7 @@
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
     "gate-sign": "A display screen over a lane; nobody taps it.",
+    "station-price-sign": "A display board with the prices; nobody taps it.",
     "cctv-wall": "A wall screen of cameras; nobody taps it.",
     "guard-monitoring-wall": "A display screen showing open alarms; nobody taps it.",
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",

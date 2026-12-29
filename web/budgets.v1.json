@@ -419,6 +419,12 @@
    "file_kb": 2110,
    "file_kb_reason": "Raised from 2085 to 2110 KB on 26 December 2026 (merge train 16): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1900 to 2085 KB on 25 December 2026 (NOTICE): the device's top bar and locked screen, Choose your sounds with its editor, and notification health, with their words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate lane sign carries the shared device parts and words in all 51 language packs with LynkGate's engine, as its lane booth does; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "station-price-sign": {
+   "first_tap": "#till [data-act=\"fill\"]",
+   "root": "#screen",
+   "file_kb": 2110,
+   "file_kb_reason": "Set on 29 December 2026 (build section 9, lane M5): the LynkStation price sign carries the shared parts and words of a display screen in every language pack, plus LynkStation's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "exchange-phone": {
    "first_tap": "#screen [data-act=\"xc:tab:rates\"]",
    "root": "#screen",

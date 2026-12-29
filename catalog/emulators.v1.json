@@ -1642,6 +1642,37 @@
    "contract_since": 29
   },
   {
+   "id": "station.price_sign",
+   "service": "lynkpos",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": "station-price-sign",
+   "build_section": 9,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 540,
+    "outputs": []
+   },
+   "contract_since": 29
+  },
+  {
    "id": "station.tanks",
    "service": "lynkpos",
    "devices": [

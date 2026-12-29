@@ -21,6 +21,7 @@
   "guard-monitoring-wall": { "visit": false, "why": "It hangs in the guards' own room; nobody types on it." },
   "gate-kiosk": { "visit": true, "note": "A driver pays or asks for help and drives on; the next one starts from the welcome." },
   "gate-sign": { "visit": false, "why": "It shows one word and its shape over a lane; nobody types on it." },
+  "station-price-sign": { "visit": false, "why": "It shows the prices and what is free; nobody types on it." },
   "cctv-wall": { "visit": false, "why": "It shows the cameras in the business's own room; nobody types on it." },
   "qr-stand": {"visit": true, "note": "A customer types an amount or chooses a language and walks away; a code on the screen has its own time, and a payment that waits for its answer is never cut off."}
  },

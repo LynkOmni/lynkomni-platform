@@ -166,5 +166,16 @@
  "fu_w_expired": "This cylinder is too old.",
  "fu_w_back": "This cylinder is not with a customer.",
  "fu_cyl_empty": "Empty",
- "fu_mobile_failed": "The mobile money payment did not go through. Nothing was paid."
+ "fu_mobile_failed": "The mobile money payment did not go through. Nothing was paid.",
+ "fu_board": "Prices now",
+ "fu_board_pumps": "Free pumps: {n}",
+ "fu_board_no_pump": "All pumps are in use",
+ "fu_board_points": "Free chargers: {n}",
+ "fu_board_no_point": "All chargers are in use",
+ "fu_board_stop": "Please wait. The pumps are stopped.",
+ "fu_play": "Play the station",
+ "fu_play_fill": "A car starts to fill",
+ "fu_play_leave": "A car leaves",
+ "fu_play_plug": "A car starts to charge",
+ "fu_play_price": "The price of petrol goes up"
 }
