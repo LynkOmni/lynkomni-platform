@@ -185,6 +185,20 @@ def percents(text, decimal="."):
     return [x for v in vs for x in (v / 100, 1 + v / 100, 1 - v / 100)]
 
 
+def found_sum(value, amounts, asked):
+    """The one simple sum of two figures that gives a figure the model worked out by itself: "186500 - 142000". None when there is none, when
+    several do, or when chance alone could. amounts: every figure the answer stands on; asked: the figures of the person's own words."""
+    F = CHOICE["check"]["found"]
+    every = sorted(set(amounts))
+    if value <= 0 or len(every) > F["figures_max"] or len(rian._plain(value).replace(".", "").strip("0")) < F["digits_min"]:
+        return None
+    big = [a for a in every if a > 0]
+    out = [(a, "+", b) for i, a in enumerate(big) for b in big[i + 1:] if a + b == value] + [(a, "-", b) for a in big for b in big if a - b == value]
+    for n in sorted({n for n in asked if n.denominator == 1 and 1 < n <= F["counts_max"]}):
+        out += [(n, "*", a) for a in big if a != n and a * n == value] + [(a, "/", n) for a in big if a != n and a / n == value]
+    return " ".join((rian._plain(out[0][0]), out[0][1], rian._plain(out[0][2]))) if len(out) == 1 else None
+
+
 def check(text, sources, subject, known=None, decimal="."):
     """Works out the sums a model wrote between double braces and looks up every other figure and quote. sources: [{"name", "text"}] the answer
     stands on; known: {"F1": Fraction} checked figures its sums may name. {"show": the text or None, "state": "checked" | "not_checked" |
@@ -209,18 +223,31 @@ def check(text, sources, subject, known=None, decimal="."):
                 v = v if v == worked[-1] else None                           # good only when it comes to what was just worked out
             if v == worked[-1]:
                 return "\0"
+        how = " ".join(m.group(1).split("=")[0].split())
+        alone = rian.numbers_in(how, decimal) if v is None and mine and not re.search(r"[^0-9.,'\u2019\u00a0\u202f ]", how) else []
+        if len(alone) == 1:                                                  # only the result stands between the braces
+            how = found_sum(alone[0], allowed, mine)
+            v = alone[0] if how else None
         if v is None:
             bad[0] = True
             return ""
-        given[0] = given[0] or yours(rian.numbers_in(m.group(1), decimal))
+        given[0] = given[0] or yours(rian.numbers_in(how, "." if alone else decimal))
         worked.append(v)
         said = written(v, sources, decimal) + (" " + unit if unit else "")
-        sums.append([" ".join(m.group(1).split("=")[0].split()), rian.shown(v)[0]])
+        sums.append([how, rian.shown(v)[0]])
         return said
     left = _SUM.sub(" ", text)
     show = re.sub(r"\s*=\s*\0", "", _SUM.sub(work, text))
     left = re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", left)                     # the numbers of a list are not figures
     figures = [{"value": rian.shown(v)[0], "from": [n for n, vs in stands if v in vs] + (["sum"] if v in worked else [])} for v in rian.numbers_in(left, decimal)]
+    if mine and not bad[0]:                                                  # a right sum without its braces is looked for before the answer is held back
+        for v, f in zip(rian.numbers_in(left, decimal), figures):
+            how = None if f["from"] else found_sum(v, allowed, mine)
+            if how:
+                f["from"] = ["sum"]
+                given[0] = given[0] or yours(rian.numbers_in(how, "."))
+                worked.append(v)
+                sums.append([how, f["value"]])
     flat = [(s["name"], rian._plain_marks(rian._SPACES.sub(" ", s["text"]))) for s in sources]
     quotes = []
     for m in _QUOTE.finditer(left):

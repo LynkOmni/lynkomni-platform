@@ -34,7 +34,7 @@ jobs:
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
       - name: harder questions of a shop in six African languages
-        run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report.json chat_africa_hard.v1.json
+        run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report.json chat_africa_hard.v1.json && python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report-2.json chat_africa.v1.json
       - if: always()
         run: tail -n 5 /tmp/llama.log || true; free -g
       - name: upload the report

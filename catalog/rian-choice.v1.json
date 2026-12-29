@@ -19,6 +19,7 @@
  "back": {"rule": "One short question back, once, before a counted question is used on something unclear."},
  "check": {
   "rule": "A model never works out a figure: it writes the sum between double braces and LynkOmni works it out. Every other figure and every quote is looked up in the sources the answer stands on. On a strict subject an answer with one that stands nowhere is held back; on any other it is shown as not checked.",
+  "found": {"note": "A figure the model worked out by itself, without the braces, is good only when exactly one simple sum of two figures gives it: two amounts added or taken apart, or an amount times or shared by a number of the person's own question. The sum is shown with it. With more figures than figures_max, or a result with fewer telling digits than digits_min, chance could do it, so nothing is found.", "figures_max": 20, "digits_min": 3, "counts_max": 1000},
   "strict": ["money", "stock", "dates", "law", "health", "records"]
  }
 }
