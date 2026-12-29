@@ -69,6 +69,8 @@ export class LiveInbox {
   private hide(c: Conversation, text: string): { text: string; found: string[] } {
     const w = IN_CODE_WORDS; return mask(CHAT, text, [...(w[c.lang] ?? w[inBase(c.lang)] ?? []), ...w["en"]!]);
   }
+  /** Words kept for later, with card numbers and codes hidden as in any message. */
+  clean(conv: string, text: string): string { const c = this.conv(conv); return c ? this.hide(c, text).text : ""; }
   private keep(m: InMessage): void { this.messages.push(m); this.byMsg.set(m.id, m); (this.byConv.get(m.conv) ?? this.byConv.set(m.conv, []).get(m.conv)!).push(m); }
   /** The messages of one conversation, in the order they reached LynkChat. */
   of(conv: string): readonly InMessage[] { return this.byConv.get(conv) ?? []; }

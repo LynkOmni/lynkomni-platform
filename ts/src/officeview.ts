@@ -77,7 +77,7 @@ import { RianDemo } from "./riandemo.js";
 import type { RoCtx } from "./riandemo.js";
 import type { RkRecords } from "./riantaskview.js";
 import { RIAN_TASKS } from "./riantasks.generated.js";
-import { ivAddDays } from "./invlive.js";
+import { INV_DECIMALS, ivAddDays } from "./invlive.js";
 import { RD_PAGES, RdView } from "./readview.js";
 import type { LivePay } from "./paylive.js";
 import { FW_PAGES, FwView } from "./flowview.js";
@@ -338,7 +338,12 @@ export class OfficeView {
     this.gv = new GvView({ t: c.t, icon: c.icon, today: c.today, own: () => ({ books: this.acc.books, crm: this.crm.crm, leads: this.pipe.leads, deals: this.pipe.deals, stock: this.sales.stock, service: this.sd.X }), ...(c.country ? { country: c.country } : {}) });
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
     if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => ofLocale(c.lang?.()), redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
-    this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.business ? { business: c.business } : {}) });
+    this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.business ? { business: c.business } : {}),
+      bill: (name, what, amount, by) => {                                    // a draft only: LynkInv's own rules, numbers and approval follow
+        const L = this.inv.L, cur = this.acc.books.gl.entity.currency, minor = flMinor(amount, INV_DECIMALS[cur] ?? 2); if (!what) return { ok: false, why: "sd_why_empty" }; if (!minor) return { ok: false, why: "cw_why_number" };
+        const had = L.customers.find((x) => x.name === name)?.id, made = had ? null : L.addCustomer({ name, currency: cur }); if (made && !made.ok) return { ok: false, why: made.why! };
+        const d = L.draft({ customer: had ?? made!.id!, currency: cur, lines: [{ text: what, qty: 1000, unit: minor, tax_bp: 0 }] }, by); return d.ok ? { ok: true } : { ok: false, why: d.why! };
+      } });
     this.cw = new CwFigures({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
     this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });

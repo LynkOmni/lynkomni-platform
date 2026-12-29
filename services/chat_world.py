@@ -15,6 +15,7 @@ import time
 from core import chat_jobs as J
 from core import chat_figures as F
 from core import chat_find as Q
+from core import chat_later as T
 from core import chat_lines as L
 from core import chat_world as W
 from core import emails as E
@@ -78,6 +79,9 @@ class ChatWorld:
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
         create table if not exists cw_app_stop(business text, app text, why text, at int, primary key(business, app));
         create table if not exists cw_pin(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, at int, unique(business, ref));
+        create table if not exists cw_later(id text primary key, business text, conv text, by_whom text, words text, due int, customer int, answers int, state text default 'waiting', why text);
+        create table if not exists cw_aside(business text, conv text, by_whom text, until int, customer int, primary key(business, conv));
+        create table if not exists cw_task(n integer primary key autoincrement, business text, conv text, ref text, who text, by_whom text, words text, day int, done_by text);
         create table if not exists cw_time(sale text primary key, business text, adviser text, start int, until int);
         create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
@@ -267,7 +271,7 @@ class ChatWorld:
         """A person asked for the chat to be deleted: the words go for good, the counts stay. voices are the LynkFiles recordings to delete."""
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
         n, voices = s.p.vault.delete_subject(conv), [f for f, in s.db.execute("select file from cw_voice where business=? and conv=?", (business, conv))]
-        with s.db: s.db.execute("delete from cw_voice where business=? and conv=?", (business, conv)); s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        with s.db: s.db.execute("delete from cw_voice where business=? and conv=?", (business, conv)); s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin")]; s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
         return {"ok": True, "words": n, "voices": voices}
 
     # ---- the phone lines (37) --------------------------------------------------------------------------------------------------------
@@ -327,6 +331,86 @@ class ChatWorld:
             if c["back"] or c["state"] in ("waiting", "ringing") or not frm <= c["at"] // 60 < to: continue           # who asked to be called back did not wait on the line
             rows.append({"person": c["who"], "at": c["at"] // 60 + offset, "channel": "phone", "lang": "", "waited": -(-((c["began"] or c["ended"]) - c["at"]) // 60), "promised": L.RULE["in_time_s"] // 60, "answered": bool(c["began"])})
         return F.figures(rows, since + offset, to + offset)
+
+    # ---- an answer that goes out later, a chat put aside, a task from a message (core/chat_later.py) ----------------------------------
+    def _fact(s, business, conv, person):
+        """closed and the person a chat is given to are on the team's devices; what the cloud knows is who wrote and who works here."""
+        c, a = s._one("select coalesce(sum(customer), 0), coalesce(sum(1 - customer), 0) from cw_msg where business=? and conv=?", business, conv)
+        return {"open": bool(c + a) and not s._one("select 1 from cw_closed where business=?", business), "customer": c, "answers": a, "assignee": None, "works": s.is_staff(business, person), "due": None}
+
+    def answer_later(s, business, conv, ref, person, text, due, at, offset=0):
+        """ref is the answer's own number, as in answer(): asked twice, planned once, sent once. Returns when it goes out, moved out of the night."""
+        if s._one("select 1 from cw_later where id=?", f"{business}:{ref}"): return {"ok": True, "again": True}
+        fact = s._fact(business, conv, person); why = T.plan_why(text, due, at, s._one("select count(*) from cw_later where business=? and conv=? and state='waiting'", business, conv)[0], person, fact)
+        if why: return {"ok": False, "why": why}
+        when, words = T.by_day(due, offset), s.p.vault.put(conv, "chat_words", text)
+        with s.db: s.db.execute("insert into cw_later(id, business, conv, by_whom, words, due, customer, answers) values(?,?,?,?,?,?,?,?)", (f"{business}:{ref}", business, conv, person, words, when, fact["customer"], fact["answers"]))
+        return {"ok": True, "at": when}
+
+    def not_later(s, business, ref, person):
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        return {"ok": s._stop_later(f"{business}:{ref}", "taken_back")}
+
+    def _stop_later(s, i, why):
+        """Once only; the words of an answer that is not sent do not stay."""
+        with s.db:
+            if s.db.execute("update cw_later set state='stopped', why=? where id=? and state='waiting'", (why, i)).rowcount != 1: return False
+            s.db.execute("delete from pii_vault where ref=(select words from cw_later where id=?)", (i,))
+        return True
+
+    def later_tick(s, at):
+        """From the clock: every waiting answer goes out, waits on, or stops with its reason. A clock that runs twice sends once."""
+        sent = 0
+        for i, business, conv, person, words, due, customer, answers in s.db.execute("select id, business, conv, by_whom, words, due, customer, answers from cw_later where state='waiting' order by due, id").fetchall():
+            got = T.outcome({"by": person, "due": due, "customer": customer, "answers": answers}, s._fact(business, conv, person), at)
+            if got == "wait": continue
+            text = s.p.vault.get(words)
+            if got != "send" or not text: s._stop_later(i, got if got != "send" else "closed"); continue
+            with s.db: mine = s.db.execute("update cw_later set state='sent' where id=? and state='waiting'", (i,)).rowcount == 1
+            if mine: s.answer(business, conv, i.split(":", 1)[1], person, text, at, anyway=True); sent += 1; s.db.execute("delete from pii_vault where ref=?", (words,)); s.db.commit()
+        return sent
+
+    def later(s, business, person):
+        """For the team: what goes out and when, and what was stopped and why."""
+        if not s.is_staff(business, person): return []
+        return [{"ref": i.split(":", 1)[1], "conv": c, "by": b, "text": s.p.vault.get(w) or "", "at": d, "state": st, "why": y} for i, c, b, w, d, st, y in s.db.execute("select id, conv, by_whom, words, due, state, why from cw_later where business=? order by due, id", (business,))]
+
+    def put_aside(s, business, conv, person, until, at):
+        fact = s._fact(business, conv, person); why = T.aside_why(until, at, fact)
+        if why: return {"ok": False, "why": why}
+        with s.db: s.db.execute("insert or replace into cw_aside values(?,?,?,?,?)", (business, conv, person, until, fact["customer"]))
+        return {"ok": True}
+
+    def bring_back(s, business, conv, person):
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        with s.db: return {"ok": s.db.execute("delete from cw_aside where business=? and conv=?", (business, conv)).rowcount == 1}
+
+    def aside(s, business, person, at):
+        """The chats that are still put aside; one that is back leaves the list by itself."""
+        if not s.is_staff(business, person): return []
+        rows = s.db.execute("select conv, by_whom, until, customer from cw_aside where business=? order by until, conv", (business,)).fetchall()
+        gone = [c for c, _, u, n in rows if T.is_back({"until": u, "customer": n}, s._fact(business, c, person), at)]
+        with s.db: s.db.executemany("delete from cw_aside where business=? and conv=?", [(business, c) for c in gone])
+        return [{"conv": c, "by": b, "until": u} for c, b, u, _ in rows if c not in gone]
+
+    def task(s, business, conv, ref, person, who, text, day, today):
+        """A task from a message, for one person who works here. day and today are whole days since 1970 on the business's clock."""
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        if not s._one("select 1 from cw_msg where business=? and conv=? and ref=?", business, conv, ref): return {"ok": False, "why": "conversation"}
+        why = T.task_why(text, s.is_staff(business, who), day, today)
+        if why: return {"ok": False, "why": why}
+        words = s.p.vault.put(conv, "chat_words", text.strip())
+        with s.db: n = s.db.execute("insert into cw_task(business, conv, ref, who, by_whom, words, day) values(?,?,?,?,?,?,?)", (business, conv, ref, who, person, words, day)).lastrowid
+        return {"ok": True, "id": n}
+
+    def task_done(s, business, n, person):
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        with s.db: return {"ok": s.db.execute("update cw_task set done_by=? where business=? and n=? and done_by is null", (person, business, n)).rowcount == 1}
+
+    def tasks(s, business, person):
+        """Open tasks, the earliest day first."""
+        if not s.is_staff(business, person): return []
+        return [{"id": n, "conv": c, "ref": r, "who": w, "by": b, "text": s.p.vault.get(t) or "", "day": d} for n, c, r, w, b, t, d in s.db.execute("select n, conv, ref, who, by_whom, words, day from cw_task where business=? and done_by is null order by day, n", (business,))]
 
     # ---- finding a chat, and the lines the team pinned -------------------------------------------------------------------------------
     def find(s, business, person, ask, offset=0, before=None):

@@ -286,6 +286,7 @@ export function chatToEnd(root: ParentNode): void {
     const here = m.querySelector<HTMLElement>("[data-ch-here]")?.firstElementChild as HTMLElement | null | undefined; if (!here) { m.scrollTop = m.scrollHeight; return; }
     here.scrollIntoView({ block: "center" });                                 // a search opened the chat at this message
   });
+  const show = root.querySelector<HTMLElement>("[data-ch-show]"); if (show) { show.removeAttribute("data-ch-show"); show.scrollIntoView({ block: "center" }); }   // what a button in a message opened
 }
 
 /** 'Chat about this' on a record: opens the conversation with the record attached as its card. */

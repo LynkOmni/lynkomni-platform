@@ -566,6 +566,12 @@
   "call_break_minutes": 30,
   "voicemail_seconds": 180,
   "pins_max": 3,
+  "later": {
+   "days_max": 90,
+   "back_before": 15,
+   "task_max": 200,
+   "rule": "An answer written now may go out later, one for each chat. It stops by itself when the customer writes first, when someone else answers or takes the chat, when the chat closes or when its writer leaves, and it never arrives at night. A chat put aside comes back at its time, when the customer writes, or a little before a promised answer is due; its clock never stops. A task made from a message belongs to one person who works there."
+  },
   "find": {
    "max": 50,
    "begin": 2,

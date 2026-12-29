@@ -256,6 +256,16 @@ def job_vectors():
         rows = [{"person": f"c{r.randrange(crowd)}", "at": (since + r.randrange(-span - 900, span + 900)) // 1440 * 1440 + r.choice([540, 545, 720, 1020, 1439]), "channel": r.choice(["chat", "chat", "chat", "phone", "email"]), "lang": r.choice(["en", "en", "fr", "rw", "sw"]), "waited": r.choice([0, 1, 4, 30, 61, 300]), "promised": r.choice([1, 60, 240]),
                  "answered": r.random() < .8} for _ in range(r.randrange(0, r.choice([12, 160])))]
         out["figures"].append({"rows": [list(x.values()) for x in rows], "since": since, "to": since + span, "out": F.figures(rows, since, since + span)})
+    from core import chat_later as T
+    r = random.Random(14); out["later_plan"], out["later_outcome"], out["later_back"], out["later_night"], out["later_task"] = [], [], [], [], []
+    now = 29_970_000
+    for g in range(90):
+        fact = {"open": r.random() < .9, "customer": r.randrange(3), "answers": r.randrange(3), "assignee": r.choice([None, "ama", "ama", "ben"]), "works": r.random() < .9, "due": r.choice([None, None, now + r.randrange(-30, 300)])}
+        a = [r.choice(["Your parcel is here", " ", "Hello {name}"]) if g % 3 == 0 else "Your parcel is here", now + r.choice([-5, 0, 1, 60, 1440, 90 * 1440, 90 * 1440 + 1]), now, r.choice([0, 0, 0, 1]), "ama", fact]; out["later_plan"].append({"in": a, "out": T.plan_why(*a)})
+        x = {"by": "ama", "due": now + r.choice([-9, 0, 5]), "customer": r.choice([fact["customer"], fact["customer"], 0]), "answers": r.choice([fact["answers"], fact["answers"], 0])}; out["later_outcome"].append({"in": [x, fact, now], "out": T.outcome(*[x, fact, now])})
+        z = {"until": now + r.choice([-9, 0, 5, 900]), "customer": r.choice([fact["customer"], fact["customer"], 0])}; out["later_back"].append({"in": [z, fact, now], "out": T.is_back(z, fact, now), "at": T.back_at(z["until"], fact)})
+        n = [now + r.randrange(3000), r.choice([0, 60, 120, 330, -300])]; out["later_night"].append({"in": n, "out": T.by_day(*n)})
+        t = [r.choice(["Call back", "", "x" * 200, "x" * 201]), r.random() < .8, r.choice([20812, 20811, 20813]), 20812]; out["later_task"].append({"in": t, "out": T.task_why(*t)})
     from core import chat_find as Q
     r = random.Random(75); out["find"] = []; say = ["rice", "Rice bags", "shoes", "shoe size 42", "price of 25 kg", "thank you", "delivery on Friday", "米の値段は", "お米を二袋", "٤٢ مقاس", "prix du riz"]
     for g in range(80):
