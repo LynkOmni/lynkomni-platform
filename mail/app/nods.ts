@@ -11,7 +11,7 @@ export type Back = { address: string; how: "back" | "read" | "outside" | "none" 
 export class Nods {
   constructor(private h: NodsHost) {}
   /** A reaction goes to a person, never to a machine, a newsletter or somebody nobody could prove. */
-  can(m: Msg): boolean { const c = this.h.now(); return !!this.h.door.nod && !!c && !["spam", "trash", "door", "drafts", "scheduled", "sent"].includes(c.place) && !this.mine(m) && !m.auto && !m.stops && m.proven !== "no" && m.warn === ""; }
+  can(m: Msg): boolean { const c = this.h.now(); return !!this.h.door.nod && !!c && !["spam", "held", "trash", "door", "drafts", "scheduled", "sent"].includes(c.place) && !this.mine(m) && !m.auto && !m.stops && m.proven !== "no" && m.warn === ""; }
   private mine(m: Msg): boolean { return m.from.email === this.h.door.me.email || this.h.door.boxes().some((b) => b.email === m.from.email); }
   private me(): string { const c = this.h.now(); return this.h.door.boxes().find((b) => b.id === c?.box)?.email ?? this.h.door.me.email; }
   private find(id: string): Msg | undefined { return this.h.now()?.msgs.find((m) => m.id === id); }

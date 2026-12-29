@@ -2,7 +2,7 @@
 import { esc } from "./app.js";
 import type { Notice } from "../../ts/src/errorbox.js";
 import type { Answer } from "./door.js";
-import { Page, type Proof } from "./gate.js";
+import { Page, wayOf, type Proof } from "./gate.js";
 import { EN, type Word } from "./words.js";
 
 export abstract class Sheet extends Page {
@@ -11,7 +11,7 @@ export abstract class Sheet extends Page {
   protected abstract mark: string; protected abstract head(): string; protected abstract before(): string | null; protected abstract top(): string; protected abstract body(): string;
   protected override wrong(a: Answer, field: string): Notice { const w = `x_${a.error}`; return w in EN && !["x_offline", "x_our_side", "x_please_wait"].includes(w) ? { level: "error", ...(field ? { field } : {}), text: this.t(w as Word, { x: esc(a.detail ?? "") }), how: this.t("tl_how") } : super.wrong(a, field); }
   /** A step that can't be taken back in a moment asks once more who it is, then goes on by itself. */ private proof: Proof | null = null;
-  protected proves(action: string, run: () => void): void { if (this.busy) return; this.busy = "proves"; this.note = null; this.draw(); void this.ask("me.ways").then((r) => { this.busy = ""; if (r.error) { this.note = this.wrong(r, ""); this.draw(); return; } const ways = r.v as Proof["ways"]; this.proof = { action, run, ways, by: ways.password ? "password" : "totp" }; this.draw(); const el = this.root.querySelector(".in"); if (el) el.scrollTop = 0; this.root.querySelector<HTMLElement>(".in input")?.focus(); }); }
+  protected proves(action: string, run: () => void): void { if (this.busy) return; this.busy = "proves"; this.note = null; this.draw(); void this.ask("me.ways").then((r) => { this.busy = ""; if (r.error) { this.note = this.wrong(r, ""); this.draw(); return; } const ways = r.v as Proof["ways"]; this.proof = { action, run, ways, by: wayOf(ways) }; this.draw(); const el = this.root.querySelector(".in"); if (el) el.scrollTop = 0; this.root.querySelector<HTMLElement>(".in input")?.focus(); }); }
   protected override answers(a: string, v: string): boolean {
     const p = this.proof; if (!p) return false; if (a === "by") { p.by = v as Proof["by"]; this.note = null; this.draw(); return true; } if (a === "to" || a === "cancel") { this.proof = null; this.note = null; for (const k of ["pass", "code"]) delete this.v[k]; this.draw(); return true; } if (a === "shut") { this.proof = null; return false; } if (a !== "prove") return true;
     this.prove(p, () => { this.proof = null; p.run(); }); return true;

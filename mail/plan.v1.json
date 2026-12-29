@@ -104,7 +104,7 @@
   {"id": "pull_back_bad_mail", "group": "Protection from attacks", "name": "Pull back bad mail", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "two_step_sign_in", "group": "Protection from attacks", "name": "Two-step sign-in", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "getting_back_in", "group": "Protection from attacks", "name": "Getting back in", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
-  {"id": "attack_mode", "group": "Protection from attacks", "name": "Attack mode", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"},
+  {"id": "attack_mode", "group": "Protection from attacks", "name": "Attack mode", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "admin_page", "group": "Running a whole company", "name": "Admin page", "for": "both", "step": 1, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "several_domains", "group": "Running a whole company", "name": "Several domains", "for": "both", "step": 1, "tiers": [false, "1 to 3", "3, then paid", "10, then paid"], "state": "engine"},
   {"id": "catch_every_address", "group": "Running a whole company", "name": "Catch every address", "for": "both", "step": 1, "tiers": [false, true, true, true], "state": "engine"},

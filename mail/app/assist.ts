@@ -20,7 +20,7 @@ const TONES = ["friendly", "formal", "plain", "firm"] as const;
 const paragraphs = (t: string): string => t.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
 const halves = (html: string): [string, string] => { const i = html.search(/<blockquote[\s>]/i); return i < 0 ? [html, ""] : [html.slice(0, i), html.slice(i)]; };
 const SHAPED = /<(?:img|table|ul|ol|a|b|i|u|strong|em|font|span)\b/i;
-const NEVER = new Set(["spam", "trash", "door", "drafts", "scheduled"]);
+const NEVER = new Set(["spam", "held", "trash", "door", "drafts", "scheduled"]);
 
 export class Assist {
   private st: State | null = null; private asked: Promise<void> | null = null;
@@ -61,7 +61,7 @@ export class Assist {
   private lang(m: Msg): string { let l = this.spoken.get(m.id); if (l === undefined) { const t = plainOf(m.html); l = t.length < 40 ? "" : languageOf(t, ""); this.spoken.set(m.id, l); } return l; }
   /** The line over an email that is written in another language than the reader's, and the words in their place once they are there. */
   over(m: Msg, c: Conv | null): { line: string; html: string } | null {
-    if (!this.on || !c || c.place === "drafts" || c.place === "scheduled" || c.place === "door" || m.full) return null; const t = this.h.t, x = this.words.get(m.id), own = this.ui(), l = this.lang(m), v = esc(m.id);
+    if (!this.on || !c || c.place === "drafts" || c.place === "scheduled" || c.place === "door" || c.place === "held" || m.full) return null; const t = this.h.t, x = this.words.get(m.id), own = this.ui(), l = this.lang(m), v = esc(m.id);
     if (x && x.w === "busy") return { line: `<div class="aid" aria-busy="true">${skeletonHtml("text", t("ht_reading"), 3)}</div>`, html: "" };
     if (x && typeof x.w === "object") { const from = x.w.from || l; return { line: `<div class="aidline said"><span>${this.h.i("tongues")}${t(from ? "ht_from" : "ht_from_some", { x: esc(this.name(from)), y: esc(this.name(x.to)) })}</span><button class="linkish" data-act="ht_flip" data-v="${v}">${t(x.shown ? "ht_original" : "ht_again")}</button>${this.talks && !c.tongue && from ? `<button class="linkish" data-act="ht_talk" data-v="${esc(c.id)}">${t("tw_always")}</button>` : ""}</div>${x.shown ? this.check(x.w.check) : ""}`, html: x.shown ? `<div lang="${x.to}" dir="auto">${x.w.subject && x.w.subject !== c.subject ? `<p><b>${esc(x.w.subject)}</b></p>` : ""}${paragraphs(x.w.text)}</div>` : "" }; }
     if (!l || l === own.split("-")[0] || this.h.reads().includes(l)) return null;
