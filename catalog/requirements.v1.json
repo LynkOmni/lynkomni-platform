@@ -10272,6 +10272,58 @@
    "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
   },
   {
+   "id": "CRT-21",
+   "title": "Five hundred boxes and not one more",
+   "does": "A link limited to 500 payments; each buyer takes 2 boxes at 18.00 and 1 candle at 4.25; every eighth payment is declined.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-22",
+   "title": "Seven people share ten thousand",
+   "does": "10,000.00 between 7 people who all tap at once; two are declined and try again.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-23",
+   "title": "What a buyer tells is sealed, logged and gone",
+   "does": "A card number typed in Arabic digits into a question, an address read by a cashier, and all of it gone after 90 days.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-24",
+   "title": "The last one and new terms in the same minute",
+   "does": "One chair left, two buyers, and the shop changes its terms while the second is reading.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
    "id": "DEV-01",
    "title": "Roll one app out to 120 businesses that allow different things",
    "does": "360 calls across 120 businesses; 40 allow one thing, 40 two and 40 three",

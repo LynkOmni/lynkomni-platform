@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PZPZh6yyglnguB3hiiVjHU9+gbvHxNbcWH7ifLMgB9o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PgHsD9mrTcNUJX9KGgaS+kChgetYh+gURt4lAqAI3tY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Pay Page</title>
 <meta name="description" content="Interactive emulator of the page a person opens from a pay link, with no account (pay.lynkomni.com/link): a payment request paid in parts, a basket, a group collection, a donation page and digital goods, then the Fix my payment page and the download page. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -1566,7 +1566,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ck-asks, .ck-terms { display: grid; gap: 14px; min-inline-size: 0; } .ck-asks h2 { margin: 0; font: 600 16px var(--font-heading); } .ck-asks .lf-field { margin: 0; } .ck-terms { gap: 4px; }
 .ck-opt { font-weight: 400; color: var(--text-secondary); } .ck-field textarea { min-block-size: 84px; padding: 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); inline-size: 100%; box-sizing: border-box; resize: vertical; }
 .ck-read summary { min-block-size: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; font-weight: 600; color: var(--brand-ink); cursor: pointer; overflow-wrap: anywhere; } .ck-read summary::-webkit-details-marker { display: none; } .ck-read summary .ic { flex: none; } .ck-read[open] summary .ic svg { transform: rotate(180deg); } .ck-read p { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
-.ck-afterwards p { margin: 0; overflow-wrap: anywhere; } .ck-out { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; min-block-size: 48px; box-sizing: border-box; }
+.ck-afterwards p { margin: 0; overflow-wrap: anywhere; } .ck-out { padding-block: 8px; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; min-block-size: 48px; box-sizing: border-box; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
@@ -11084,7 +11084,7 @@ function clAsksHtml(v, o, shop) {
     const box = (k, id, word, must, body, why = "") => `<div class="ck-field"><label for="${id}">${label(word, must)}</label>${why ? `<p class="ck-note" id="${id}-why">${esc(why)}</p>` : ""}${body(`${bad.has(k) ? ' aria-invalid="true"' : ""} aria-describedby="${[why ? `${id}-why` : "", bad.has(k) ? `${id}-msg` : ""].filter(Boolean).join(" ")}"`)}${say(k, id)}</div>`;
     const input = (k, id, word, auto, must, why = "", hint = "", mode = "") => box(k, id, word, must, (x) => `<input id="${id}" data-in="ck:l:${k}" autocomplete="${auto}"${mode ? ` inputmode="${mode}"` : ""}${hint ? ` placeholder="${esc(hint)}"` : ""} value="${esc(String((k.startsWith("q:") ? a.answers?.[Number(k.slice(2))] : a[k]) ?? ""))}"${x}>`, why);
     const opt = (k) => (asks[k] === "must" ? "" : ` ${t("ck_l_optional")}`);
-    const own = (k, html) => `<div class="ck-field">${html}<p class="ck-note">${esc(t(`ck_l_why_${k}`, { shop }))}</p>${bad.get(k) === "missing" ? noticeHtml(t, { level: "error", text: t("fd_must_type"), how: t("ck_l_needed"), field: k === "email" ? "ckEmail" : "ckPhone" }) : ""}</div>`;
+    const own = (k, html) => `<div class="ck-field">${html}<p class="ck-note">${esc(t(`ck_l_why_${k}`, { shop }))}</p>${bad.get(k) === "missing" ? noticeHtml(t, { level: "error", text: t("fd_must_type"), how: t("ck_l_needed") }) : ""}</div>`;
     const parts = [
         on("name") ? input("name", "ckName", t("ck_l_name"), "name", asks["name"] === "must", t("ck_l_why_name", { shop }), t("ck_l_name_hint")) : "",
         on("email") ? own("email", emailFieldHtml(v.fields, { id: "ckEmail", label: t("ck_l_email") + opt("email"), text: a.email ?? "", submitted: v.tried, dataIn: "ck:l:email" })) : "",
@@ -11128,7 +11128,7 @@ function ckProblem(v) {
 }
 function ckLinkHtml(v, o) {
     const { t, esc } = o, K = CHECKOUT.kinds[v.kind];
-    const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t(`ck_k_${v.kind}`))}</h1><p class="ck-what" data-names="off">${esc(v.what)}</p>${v.kind === "sale" && v.state === "open" ? "" : o.chip(ckShown(v.state))}</header>`;
+    const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t(`ck_k_${v.kind}`))}</h1><p class="ck-what" data-names="off">${esc(v.what)}</p>${v.kind === "sale" ? "" : o.chip(ckShown(v.state))}</header>`;
     const sums = [v.total !== null ? row(o, t("ck_total"), esc(o.money(v.total)), "ck-total") : "",
         v.paid > 0 && K.payers !== "many" ? row(o, t("ck_paid"), esc(o.money(v.paid))) : "",
         v.due !== null && v.paid > 0 && v.due > 0 && K.payers !== "many" ? row(o, t("ck_due"), esc(o.money(v.due)), "ck-due") : ""].join("");

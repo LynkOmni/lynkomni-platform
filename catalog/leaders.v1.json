@@ -7125,6 +7125,26 @@
      "where": "services/cart.py figures, test_result; core/cart.py funnel, compare; ts/src/cartdesk.ts"
     },
     {
+     "id": "link_setup",
+     "leader": "A payment link asks for a name, a company, a phone, an address and up to three questions, limits how often it is paid, and shows terms, own words and an own page afterwards",
+     "lynkomni": "Goods from the shop with a least and a most for each, a shared sum without names, up to five questions, each detail with its reason, a card number refused in any script, the yes to the terms kept with the version the buyer saw, and what a buyer told sealed, logged when opened and deleted after 90 days",
+     "built": true
+    },
+    {
+     "id": "link_running",
+     "leader": "A link is changed, switched on again, given its ways to pay, a prefilled code, a campaign name, several kinds of delivery and a bill made by itself; an unfinished order is followed by a message",
+     "lynkomni": "Not yet: piece 2 of claude/lynkomni-options-lynkcart.md",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "link_subscriptions",
+     "leader": "Free days without a way to pay, one subscription for each customer, a longer subscription offered, goods and a subscription in one basket, a card charge, and a price set by hand in several currencies",
+     "lynkomni": "Not yet: piece 3 of claude/lynkomni-options-lynkcart.md",
+     "built": false,
+     "build_in": "11"
+    },
+    {
      "id": "tax_handled",
      "leader": "Tax worked out and collected in more than 100 countries, and handled in full by the maker in more than 80",
      "lynkomni": "Not yet: Needs a licensed tax partner for each country; matched when one is signed",
@@ -7160,7 +7180,11 @@
     "CRT-17",
     "CRT-18",
     "CRT-19",
-    "CRT-20"
+    "CRT-20",
+    "CRT-21",
+    "CRT-22",
+    "CRT-23",
+    "CRT-24"
    ],
    "status": "building",
    "compared": "2026-12-22"

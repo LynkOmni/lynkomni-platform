@@ -1,4 +1,4 @@
-"""Johnny's CRT-01 to CRT-20 (section 7, beat the leader for LynkCart): twenty difficult days at a checkout, on LynkCart's real engine used
+"""Johnny's CRT-01 to CRT-24 (section 7, beat the leader for LynkCart): twenty-four difficult days at a checkout, on LynkCart's real engine used
 on its own. Johnny works at Microsoft; the shops, buyers and figures are invented samples in US cents. Every expected figure is worked by
 hand beside it (TST-001)."""
 import json, os, unittest, uuid
@@ -195,6 +195,49 @@ class Crt(unittest.TestCase):
         got = self.of("CartPaid"); self.assertEqual(len(got), 900)                               # 100 declined
         # goods 900 x 1,250 = 1,125,000; delivery on the 500 odd orders, none declined: 150,000; tips on n = 5, 15, ... (100 orders not declined): 10,000
         self.assertEqual(sum(x["total"] for x in got), 1125000 + 150000 + 10000)
+
+    # ---- LynkCart options, piece 1: what a seller sets on a link, and what a buyer tells the shop
+    def link(self, kind, setup=None, **k):
+        r = self.p.checkout_links.make(self.m, "own", "owner", kind, "Contoso launch", setup or {}, now=T0, **k); self.assertIn("code", r, r); return r
+
+    def test_crt_21_five_hundred_boxes_and_not_one_more(self):
+        """A link limited to 500 payments. Each buyer takes 2 boxes at 18.00 and 1 candle at 4.25; every eighth payment is declined."""
+        L = self.p.checkout_links; code = self.link("sale", {"times": 500, "closed": "All gone.", "goods": [{"ref": "box", "name": "Box", "price": 1800, "least": 0, "most": 4}, {"ref": "candle", "name": "Candle", "price": 425, "least": 1, "most": 9}]})["code"]; n = 0
+        while True:
+            r = L.order(code, picked={"box": 2, "candle": 1}, seen=4025, now=T0 + n)                      # 2 x 1,800 + 425 = 4,025
+            if "refused" in r: break
+            n += 1; self.co.provider_answer(r["payment"], n % 8 != 0, reason="declined", now=T0 + n)
+        # after 571 tries 71 were declined (571 / 8 = 71.4) and 500 paid; the 572nd is told it is over
+        self.assertEqual((n, r["refused"], L.page(code, T0 + n)["closed"]), (571, [["link", "full"]], "All gone.")); self.assertEqual(sum(p["amount"] for p in self.co.pays.values() if p["state"] == "confirmed"), 2012500)      # 500 x 4,025
+
+    def test_crt_22_seven_people_share_ten_thousand(self):
+        """10,000.00 between 7: 1,000,000 / 7 = 142,857 and 1 left over. All seven tap at once, two are declined and try again."""
+        L = self.p.checkout_links; made = self.link("collect", amount=1000000, members=7); code = made["code"]; asked = [L.order(code, now=T0 + i) for i in range(7)]
+        self.assertEqual([a["amount"] for a in asked], [142858] + [142857] * 6); self.assertEqual(L.order(code, now=T0 + 8)["refused"], [["link", "all_waiting"]])      # an eighth person pays nothing twice
+        for i, a in enumerate(asked): self.co.provider_answer(a["payment"], i not in (0, 4), reason="limit", now=T0 + 20)
+        again = [L.order(code, now=T0 + 30 + i) for i in range(2)]; self.assertEqual([a["amount"] for a in again], [142858, 142857])
+        for a in again: self.co.provider_answer(a["payment"], True, now=T0 + 40)
+        self.assertEqual((L.page(code, T0 + 41)["state"], self.co.links[made["link"]]["paid"]), ("paid", 1000000))
+
+    def test_crt_23_what_a_buyer_tells_is_sealed_logged_and_gone(self):
+        """A buyer types a card number in Arabic digits into a question, puts it right, and asks later who saw the address."""
+        L = self.p.checkout_links; code = self.link("pay_link", {"asks": {"name": "must", "address": "must"}, "questions": [{"text": "Anything else?", "kind": "text"}]}, amount=9900)["code"]
+        me = {"name": "Maria Gonzalez", "address": "One Microsoft Way", "country": "XX"}; bad = L.order(code, {**me, "answers": ["٤١١١ ١١١١ ١١١١ ١١١١"]}, amount=9900, now=T0); self.assertEqual(bad["refused"], [["q:0", "private"]])
+        pid = L.order(code, {**me, "answers": ["Ring twice"], "birthday": "1 May"}, amount=9900, now=T0)["payment"]; self.co.provider_answer(pid, True, now=T0 + 1)
+        self.assertEqual(L.told(self.m, "c", "cashier", pid, T0 + 2), {"name": "Maria Gonzalez", "address": "One Microsoft Way", "country": "XX", "answers": [["Anything else?", "Ring twice"]]})      # the birthday nobody asked for was never kept
+        with self.assertRaises(PermissionError): L.told(self.m, "r", "rider", pid)
+        self.assertEqual(len(self.of("CheckoutAnswersOpened")), 1); log = json.dumps(self.p.c.store.since(self.m), ensure_ascii=False)
+        for secret in ("Maria", "Microsoft Way", "Ring twice", code): self.assertNotIn(secret, log)
+        L.tick(T0 + 1 + 90 * D); self.assertEqual(L.told(self.m, "c", "owner", pid), {})
+
+    def test_crt_24_the_last_one_and_new_terms_in_the_same_minute(self):
+        """One chair left, two buyers, and the shop changes its terms while the second is reading."""
+        L = self.p.checkout_links; L.set_policies(self.m, "own", "owner", terms="Delivery in 5 days.", now=T0); self.c.set_stock(self.m, "chair", 1000)
+        code = self.link("sale", {"agree": True, "goods": [{"ref": "chair", "name": "Chair", "price": 24900, "least": 1, "most": 2}]})["code"]; v1 = L.page(code, T0)["version"]
+        a = L.order(code, {"agreed": True, "version": v1}, {"chair": 1}, now=T0 + 5)["payment"]; self.assertEqual(L.order(code, {"agreed": True, "version": v1}, {"chair": 1}, now=T0 + 6), {"refused": [["goods", "not_enough"]], "ref": "chair"})
+        L.set_policies(self.m, "own", "owner", terms="Delivery in 9 days.", now=T0 + 10); self.co.provider_answer(a, False, reason="declined", now=T0 + 20)                      # the chair is free again
+        self.assertEqual(L.order(code, {"agreed": True, "version": v1}, {"chair": 1}, now=T0 + 21)["refused"], [["agree", "changed"]]); v2 = L.page(code, T0 + 22)["version"]
+        b = L.order(code, {"agreed": True, "version": v2}, {"chair": 1}, now=T0 + 23)["payment"]; self.co.provider_answer(b, True, now=T0 + 30); self.assertEqual((self.c.on_hand[(self.m, "chair")], L.orders[b]["agreed"], v1 != v2), (0, v2, True))
 
 
 if __name__ == "__main__": unittest.main()
