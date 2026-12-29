@@ -1,0 +1,323 @@
+"""Local rides and airport transfers for the cloud (section 8; blueprint 64.12.12; catalog/rides.v1.json): one price before the yes, the driver who is really there first, changes only with a new
+yes, hours at the wheel, change that a driver could not give, and transfers that follow the flight. The twin of ts/src/cablive.ts and of the trips of ts/src/xferlive.ts; both must agree on
+every case of contract/vectors/cabs.v1.json (python3 tools/cabs_vectors.py after a change). Ways come from the business's own table of places, joined where two known ways meet. Everything is
+plain dicts, a person is only a reference and money is whole minor units."""
+import json
+import os
+
+from core.bookings import SAFE, date_of, no, share
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = json.load(open(os.path.join(ROOT, "catalog", "rides.v1.json"), encoding="utf-8"))
+XF, KINDS, SMALL = R["transfer"], ("drivers", "rides", "xcars", "trips"), ("ways", "credits", "drops", "help")
+INF = float("inf")
+RULES = {"currency": "", "fares": [], "law_most_bp": None, "own_most_bp": 0, "detour_most_bp": 0, "free_cancel_s": 120, "cancel_fee": 0, "kind_bp": {}, "share_bp": 0, "airports": [], "xfer": None}
+
+
+def whole(n, least=0): return isinstance(n, int) and not isinstance(n, bool) and least <= n <= SAFE
+def up(a, b): return -(-a // b)
+def half(a, b): return (2 * a + b) // (2 * b)                                     # a / b, rounded once, half up
+
+
+class Cabs:
+    """touched names every record an act changed, as (kind, id)."""
+
+    def __init__(s, people, now, code, state=None):
+        s.people, s.now, s.code = people, now, code; s.s = state or {"n": 0, "rules": dict(RULES), **{k: {} for k in KINDS}, "ways": {}, "credits": {}, "drops": [], "help": []}
+        s.made, s.touched, s.keys, s.far = [], set(), {}, {}
+        for k in ("rides", "trips"):
+            for r in s.s[k].values(): s.keys[r["key"]] = r["id"]
+
+    # ---- small things
+    def id(s, p):
+        """A new name. A desk that worked without internet brings its own numbers, so one that is taken is passed over."""
+        while True:
+            s.s["n"] += 1; i = f"{p}{s.s['n']}"
+            if all(i not in s.s[k] for k in KINDS): s.made.append(i); return i
+    def may(s, who, what): return s.people.get(who) in R["roles"][what]
+    def _t(s, kind, i): s.touched.add((kind, i))
+    def ride(s, i): return s.s["rides"].get(i)
+    def trip(s, i): return s.s["trips"].get(i)
+    def _step(s, r, what, by): r["steps"].append({"t": s.now(), "what": what, "by": by}); s._t("rides", r["id"])
+
+    # ---- places and the ways between them
+    def set_way(s, a, b, m, sec, by):
+        if not s.may(by, "set_up"): return no("not_allowed")
+        a, b = str(a).strip()[:60], str(b).strip()[:60]
+        if not a or not b or a == b or "|" in a + b or not whole(m, 1) or not whole(sec, 1) or m > 5_000_000: return no("no_way")
+        s.s["ways"]["|".join(sorted((a, b)))] = {"m": m, "s": sec}; s.far = {}; return {"ok": True}
+    def places(s): return sorted({p for k in s.s["ways"] for p in k.split("|")})
+    def way(s, a, b):
+        """The quickest way over the known ones, or None when no way is known."""
+        if a == b: return {"m": 0, "s": 0}
+        if (a, b) in s.far: return s.far[(a, b)]
+        left, done, out = {a: (0, 0)}, set(), None
+        while True:
+            at = min((p for p in left if p not in done), key=lambda p: left[p][0], default=None)
+            if at is None: break
+            sec, m = left[at]
+            if at == b: out = {"m": m, "s": sec}; break
+            done.add(at)
+            for k, w in s.s["ways"].items():
+                p, _, q = k.partition("|"); to = q if p == at else p if q == at else None
+                if to is not None and left.get(to, (INF,))[0] > sec + w["s"]: left[to] = (sec + w["s"], m + w["m"])
+        s.far[(a, b)] = out; return out
+
+    # ---- what the operator sets up
+    def set_rules(s, x, by):
+        """Rides that were asked for keep the price they were shown."""
+        if not s.may(by, "set_up"): return no("not_allowed")
+        f, xf = x["fares"], x.get("xfer")
+        if not f or any(not whole(y[k]) for y in f for k in ("from", "base", "km", "minute", "least")) or any(not whole(x[k]) for k in ("own_most_bp", "detour_most_bp", "free_cancel_s", "cancel_fee")) or (x["law_most_bp"] is not None and not whole(x["law_most_bp"])) or x["detour_most_bp"] > 10000: return no("not_whole")
+        if any(k not in R["kinds"] or not whole(n, 1) for k, n in (x.get("kind_bp") or {}).items()) or not whole(x.get("share_bp") or 0) or (x.get("share_bp") or 0) > 10000 or (xf and any(not whole(xf[k]) for k in ("base", "big", "km", "step"))): return no("not_whole")
+        s.s["rules"] = json.loads(json.dumps(x)); return {"ok": True}
+    def add_driver(s, x, by):
+        if not s.may(by, "set_up"): return no("not_allowed")
+        i = s.id("d"); s.s["drivers"][i] = {"kind": "taxi", "seats": 4, "helmets": 0, "needs": [], "free_at": s.now(), "idle_since": s.now(), "papers": {}, "seen_by": None, "face": None, "work": [], "stopped": "", **x, "id": i}; s._t("drivers", i); return {"ok": True, "id": i}
+    def paper(s, i, what, register):
+        d = s.s["drivers"].get(i)
+        if not d: return no("no_driver")
+        d["papers"][what] = register; s._t("drivers", i); return {"ok": True}
+    def looked(s, i, by, good):
+        """A person of the business has the papers in the hand. Where no register answers yet, that is what counts; a paper the register called not real stays so."""
+        d = s.s["drivers"].get(i)
+        if not d or not s.may(by, "desk"): return no("not_allowed")
+        d["seen_by"] = by if good else None; s._t("drivers", i)
+        if not good: d["stopped"] = "papers"; return {"ok": True}
+        for p in R["papers"]: d["papers"].setdefault(p, "seen")
+        return {"ok": True}
+    def face(s, i, same, zone):
+        d = s.s["drivers"].get(i)
+        if not d: return no("no_driver")
+        d["face"] = {"day": date_of(s.now(), zone), "same": same}; s._t("drivers", i)
+        if not same: d["stopped"] = "face"; return no("other_person")
+        return {"ok": True}
+    def back_on(s, i, by):
+        """Somebody of the business looked again: the driver may go on."""
+        d = s.s["drivers"].get(i)
+        if not d or not s.may(by, "desk"): return no("not_allowed")
+        d["stopped"] = ""; s._t("drivers", i); return {"ok": True}
+    def move(s, i, at, by):
+        """Where a driver waits now."""
+        d = s.s["drivers"].get(i)
+        if not d or not s.may(by, "see"): return no("not_allowed")
+        if at not in s.places(): return no("no_way")
+        d["at"] = at; s._t("drivers", i); return {"ok": True}
+    def worked(s, i): now = s.now(); a = now - 86400; return sum(max(0, min(w["to"], now) - max(w["from"], a)) for w in s.s["drivers"][i]["work"]) // 60
+    def can(s, i, minutes=0):
+        d = s.s["drivers"].get(i)
+        if not d: return no("no_driver")
+        if d["stopped"]: return no(d["stopped"])
+        if any(d["papers"].get(p) not in ("ok", "seen") for p in R["papers"]) or not d["seen_by"]: return no("papers")
+        if not (d["face"] or {}).get("same"): return no("face")
+        w = s.worked(i) + minutes
+        return no("rest") if w > R["hours"]["most_min"] else {"ok": True, "rest_soon": w >= R["hours"]["ask_from_min"]}
+
+    # ---- the price
+    def fare_at(s, t): l = [f for f in s.s["rules"]["fares"] if f["from"] <= t]; return max(l, key=lambda f: f["from"]) if l else s.s["rules"]["fares"][0]
+    def price(s, a, surge_bp=0, fare=None):
+        """The whole way over every stop. The language, the phone and the country of the rider are not in it."""
+        fare, X, l, m, sec = fare or s.fare_at(s.now()), s.s["rules"], [a["from"], *(a.get("stops") or []), a["to"]], 0, 0
+        for p, q in zip(l, l[1:]):
+            w = s.way(p, q)
+            if not w: return None
+            m += w["m"]; sec += w["s"]
+        top = min(surge_bp, X["own_most_bp"], INF if X["law_most_bp"] is None else X["law_most_bp"]); raw = share(fare["base"] + half(fare["km"] * m, 1000) + half(fare["minute"] * sec, 60), (X.get("kind_bp") or {}).get(a.get("kind") or "taxi", 10000)); alone = max(fare["least"], raw); plain = share(alone, 10000 - (X.get("share_bp") or 0)) if a.get("shared") else alone
+        return {"total": plain + share(plain, top), "m": m, "s": sec, "surge_bp": top, "fare": fare}
+
+    # ---- who comes, and when
+    def _fits(s, d, a): n, k = a.get("people") or 1, R["kinds"][d["kind"]]; return d["kind"] == (a.get("kind") or "taxi") and n <= min(d["seats"], k["seats_most"]) and (not k["helmet"] or d["helmets"] >= n) and all(x in d["needs"] for x in a.get("needs") or [])
+    def best(s, a, but=()):
+        """The first who can really be there: when they are free, and the way from there."""
+        out = None
+        for d in s.s["drivers"].values():
+            if d["id"] in but or not s._fits(d, a) or not s.can(d["id"])["ok"]: continue
+            w = s.way(d["at"], a["from"])
+            if not w: continue
+            at = max(s.now(), d["free_at"]) + w["s"]
+            if out is None or (at, d["idle_since"]) < out[:2]: out = (at, d["idle_since"], d["id"])
+        return out and {"driver": out[2], "arrives": out[0]}
+    def offer(s, a, surge_bp=0):
+        if (a.get("people") or 1) > R["kinds"][a.get("kind") or "taxi"]["seats_most"]: return no("too_many")
+        p = s.price(a, surge_bp)
+        if not p: return no("no_way")
+        b = s.best(a); return {"ok": True, "price": p, "wait_min": up(b["arrives"] - s.now(), 60)} if b else no("nobody")
+    def ask(s, a, x):
+        """pay_by: until when the place is kept for somebody who pays first; no driver is sent before."""
+        if x["key"] in s.keys: return {"ok": True, "id": s.keys[x["key"]]}
+        o = s.offer(a, x.get("surge_bp") or 0)
+        if not o["ok"]: return o
+        i = s.id("r"); s.s["rides"][i] = {"id": i, "key": x["key"], "customer": x["customer"], "ask": a, "price": o["price"], "asked": s.now(), "driver": None, "arrives": None, "state": "asked", "started": None, "ended": None, "next": None, "steps": [], "credit": 0, "watch": [], "source": x.get("source") or "lynkbooking", "hold": x.get("pay_by")}
+        s.keys[x["key"]] = i; s._t("rides", i); return {"ok": True, "id": i, "wait_min": o["wait_min"]}
+    def sweep(s):
+        out = []
+        for r in s.s["rides"].values():
+            if r["state"] == "asked" and r["hold"] is not None and r["hold"] <= s.now(): r["state"] = "cancelled"; r["hold"] = None; s._give_credit(r); s._step(r, "not_paid", "cloud"); out.append(r["id"])
+        return out
+    def match(s):
+        """Everybody who waits, in the order they asked: each gets the driver who is there first. Among equals the driver who waited longest goes."""
+        s.sweep(); out = []
+        for r in sorted((r for r in s.s["rides"].values() if r["state"] == "asked" and r["hold"] is None), key=lambda r: (r["asked"], len(r["id"]), r["id"])):
+            b = s.best(r["ask"], {x["by"] for x in r["steps"] if x["what"] == "dropped"})
+            if b: s._give(r, b); out.append({"ride": r["id"], "driver": b["driver"], "wait_s": b["arrives"] - r["asked"]})
+        return out
+    def _give(s, r, b): d = s.s["drivers"][b["driver"]]; r["driver"], r["arrives"], r["state"] = d["id"], b["arrives"], "accepted"; d["free_at"] = d["idle_since"] = b["arrives"] + r["price"]["s"]; d["at"] = r["ask"]["to"]; s._t("drivers", d["id"]); s._step(r, "accepted", d["id"])
+    def drop(s, i, driver):
+        """A driver gives a ride back. The rider gets the next one at once, and the pattern is written down."""
+        r = s.ride(i)
+        if not r or r["driver"] != driver or r["state"] != "accepted": return no("state")
+        s.s["drops"] = [*s.s["drops"][-500:], {"driver": driver, "t": s.now(), "area": r["ask"].get("area") or "", "saw": True}]; s.s["drivers"][driver]["free_at"] = s.now(); s._t("drivers", driver); r["driver"] = r["arrives"] = None; r["state"] = "asked"; s._step(r, "dropped", driver); b = s.best(r["ask"], {x["by"] for x in r["steps"] if x["what"] == "dropped"})
+        if not b: return {"ok": True}
+        s._give(r, b); return {"ok": True, "again": {"driver": b["driver"], "wait_min": up(b["arrives"] - s.now(), 60)}}
+
+    def cancel_fee(s, i):
+        """Free before a driver said yes, for a short time after it, and whenever the driver is later than told. Then the fee that was shown."""
+        r = s.ride(i); yes = next((x["t"] for x in reversed(r["steps"]) if x["what"] == "accepted"), None); return 0 if r["state"] != "accepted" or yes is None or s.now() - yes <= s.s["rules"]["free_cancel_s"] or s.now() > r["arrives"] + R["late_s"] else min(s.s["rules"]["cancel_fee"], r["price"]["total"])
+    def cancel(s, i, who):
+        r = s.ride(i)
+        if not r or who != r["customer"] or r["state"] not in ("asked", "accepted"): return no("state")
+        fee = s.cancel_fee(i)
+        if r["driver"]: d = s.s["drivers"][r["driver"]]; d["free_at"] = d["idle_since"] = s.now(); s._t("drivers", d["id"])
+        r["state"], r["next"], r["hold"] = "cancelled", None, None; s._give_credit(r); s._step(r, "cancelled", who); return {"ok": True, "fee": fee}
+    def _give_credit(s, r):
+        if r["credit"]: s.s["credits"][r["customer"]] = s.s["credits"].get(r["customer"], 0) + r["credit"]; r["credit"] = 0
+
+    # ---- the ride itself
+    def at_door(s, i, driver):
+        r = s.ride(i)
+        if not r or r["driver"] != driver or r["state"] != "accepted" or any(x["what"] == "at_door" for x in r["steps"]): return no("state")
+        s._step(r, "at_door", driver); return {"ok": True}
+    def start(s, i, driver):
+        r = s.ride(i)
+        if not r or r["driver"] != driver or r["state"] != "accepted": return no("state")
+        c = s.can(driver, up(r["price"]["s"], 60))
+        if not c["ok"]: return c
+        r["state"], r["started"] = "on_way", s.now(); s._step(r, "started", driver); return {"ok": True}
+    def end(s, i, driver):
+        r = s.ride(i)
+        if not r or r["driver"] != driver or r["state"] != "on_way": return no("state")
+        r["state"], r["ended"], r["next"] = "done", s.now(), None; d = s.s["drivers"][driver]; d["work"] = [w for w in d["work"] if w["to"] > s.now() - 86400] + [{"from": r["started"], "to": r["ended"], "app": "lynkbooking"}]; s._t("drivers", driver); s._step(r, "ended", driver); return {"ok": True, "total": r["price"]["total"]}
+    def closed_road(s, i, more_m, more_s):
+        """A longer way because the road is closed. Only the rule that was shown may move the price."""
+        r = s.ride(i)
+        if not r or r["state"] != "on_way" or not whole(more_m) or not whole(more_s): return no("state")
+        p = r["price"]; f = p["fare"]; more = min(half(f["km"] * more_m, 1000) + half(f["minute"] * more_s, 60), share(p["total"], s.s["rules"]["detour_most_bp"])); r["price"] = {**p, "total": p["total"] + more, "m": p["m"] + more_m, "s": p["s"] + more_s}; s._step(r, "closed_road", "cloud"); return {"ok": True, "more": more, "total": r["price"]["total"]}
+    def change(s, i, x):
+        """Elsewhere, or a stop on the way. The new price waits for the rider's yes; without it nothing changes."""
+        r = s.ride(i)
+        if not r or r["state"] not in ("asked", "accepted", "on_way"): return no("state")
+        ask = {**r["ask"], **x}; p = s.price(ask, r["price"]["surge_bp"], r["price"]["fare"])
+        if not p: return no("no_way")
+        r["next"] = {"ask": ask, "price": p, "pays": p["total"] - r["price"]["total"]}; s._t("rides", i); return {"ok": True, "total": p["total"], "more": r["next"]["pays"]}
+    def agree(s, i, who, yes):
+        r = s.ride(i)
+        if not r or not r["next"] or who != r["customer"]: return no("state")
+        if yes:
+            r["ask"], r["price"] = r["next"]["ask"], r["next"]["price"]
+            if r["driver"] and r["state"] == "accepted": d = s.s["drivers"][r["driver"]]; d["free_at"], d["at"] = r["arrives"] + r["price"]["s"], r["ask"]["to"]; s._t("drivers", d["id"])
+            s._step(r, "changed", who)
+        r["next"] = None; s._t("rides", i); return {"ok": True}
+    def quiet(s, i, who):
+        """A quiet call for help. The safety desk hears it now; the driver's screen stays as it is."""
+        r = s.ride(i)
+        if not r or who != r["customer"] or r["state"] != "on_way": return no("state")
+        s.s["help"] = [*s.s["help"][-200:], {"ride": i, "t": s.now()}]; return {"ok": True}
+    def cash(s, i, given, back):
+        """The note was too big. What was not given back is the rider's, and comes off the next ride."""
+        r = s.ride(i)
+        if not r or r["state"] != "done" or any(x["what"] == "cash" for x in r["steps"]): return no("state")
+        if not whole(given) or not whole(back): return no("not_whole")
+        due = r["price"]["total"] - r["credit"]; kept = given - due - back
+        if given < due or kept < 0: return no("not_whole")
+        if kept: s.s["credits"][r["customer"]] = s.s["credits"].get(r["customer"], 0) + kept
+        s._step(r, "cash", r["driver"]); return {"ok": True, "kept": kept}
+    def use_credit(s, i): r = s.ride(i); have = s.s["credits"].get(r["customer"], 0); r["credit"] = min(have, r["price"]["total"]); s.s["credits"][r["customer"]] = have - r["credit"]; s._t("rides", i); return r["price"]["total"] - r["credit"]
+
+    # ---- airport transfers: a vehicle, people and bags in it, and the flight it follows
+    def add_xcar(s, x, by):
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if x["at"] not in s.places(): return no("no_way")
+        if x["id"] in s.s["xcars"]: return no("twice")
+        s.s["n"] += 1; s.s["xcars"][x["id"]] = {"seats": 4, "bags": 4, "free_at": 0, "has": [], "papers": {"driver": [], "car": []}, "own": False, **x, "seq": s.s["n"]}; s._t("xcars", x["id"]); return {"ok": True, "id": x["id"]}
+    def misfit(s, c, t): return "seats" if t["people"] > c["seats"] else "bags" if t["bags"] > c["bags"] else next((n for n in t["needs"] if n not in c["has"]), None)
+    def _span(s, t): return t["at"], t["at"] + (s.way(t["from"], t["to"]) or {"s": 0})["s"]
+    def _busy(s, car, t):
+        a, b = s._span(t); far = lambda p, q: (s.way(p, q) or {"s": INF})["s"]
+        for o in s.s["trips"].values():
+            if o["car"] != car or o["id"] == t["id"] or o["state"] in ("off", "done") or (not o["paid"] and o["until"] < s.now()): continue
+            c, d = s._span(o)
+            if not (d + far(o["to"], t["from"]) <= a or b + far(t["to"], o["from"]) <= c): return True
+        return False
+    def _other(s, t): return next((c["id"] for c in s.s["xcars"].values() if not c["own"] and not s.misfit(c, t) and not s._busy(c["id"], t)), None)
+    def x_price(s, frm, to, seats): x, w = s.s["rules"].get("xfer"), s.way(frm, to); return (x["big"] if seats > 4 else x["base"]) + half(x["km"] * w["m"], 1000) if x and w else None
+    def x_offer(s, a):
+        """What a guest reads before the yes: the least car that fits and is free, its price, when it comes, and why it leaves then."""
+        X = s.s["rules"].get("xfer"); air, out = str(a["airport"]), a["way"] == "out"
+        if not X or air not in s.s["rules"]["airports"]: return no("no_way")
+        frm, to = (air, str(a["place"])) if out else (str(a["place"]), air); w = s.way(frm, to)
+        if not w or frm == to: return no("no_way")
+        leave = None if out else s.leave(frm, to, a["at"], a["bags"] > 0); at = a["at"] if out else leave["at"]
+        if at < s.now(): return no("past")
+        t = {"id": "?", "people": a["people"], "bags": a["bags"], "needs": a["needs"], "from": frm, "to": to, "at": at}; fit = [c for c in s.s["xcars"].values() if not c["own"] and not s.misfit(c, t)]
+        if not fit: return no(min((s.misfit(c, t) for c in s.s["xcars"].values() if not c["own"]), key=lambda x: {"seats": 2, "bags": 1}.get(x, 0), default="full"))
+        c = next((c for c in sorted(fit, key=lambda c: c["seats"]) if not s._busy(c["id"], t)), None)
+        return {"ok": True, "from": frm, "to": to, "at": at, "price": s.x_price(frm, to, c["seats"]), "car": c["id"], "seats": c["seats"], "bags": c["bags"], "parts": leave["parts"] if leave else []} if c else no("full")
+    def leave(s, frm, airport, closes, bags):
+        w = s.way(frm, airport); drive = up(w["s"], 60); parts = [{"what": "drive", "min": drive}, {"what": "traffic", "min": up(drive * XF["traffic_bp"], 10000)}, {"what": "margin", "min": XF["margin_min"]}, *([{"what": "bags", "min": XF["bag_drop_min"]}] if bags else [])]; return {"at": closes - sum(p["min"] for p in parts) * 60, "parts": parts}
+    def x_book(s, x):
+        """Seats, bags, and every need in one car, or no at once with the reason."""
+        if x["key"] in s.keys: return {"ok": True, "id": s.keys[x["key"]]}
+        t = {"people": 1, "bags": 1, "needs": [], "flight": None, "car": None, "state": "planned", "free_min": XF["free_wait_min"], "step_price": 0, "asks": None, "paid": True, "until": s.now() + XF["hold_min"] * 60, **x, "id": "?"}; why, seen = [], [c for c in s.s["xcars"].values() if (c["id"] == x["car"] if x.get("car") else not c["own"])]; got = None
+        for c in seen:
+            w = s.misfit(c, t)
+            if w: why.append(w); continue
+            if c["own"] or not s._busy(c["id"], t): got = c["id"]; break
+        if got is None: return no("no_car_fits" if len(why) == (1 if x.get("car") else len(seen)) else "full", **({"missing": why[0]} if why else {}))
+        t["id"], t["car"], t["code"] = s.id("x"), got, s.code(); s.s["trips"][t["id"]] = t; s.keys[x["key"]] = t["id"]; s._t("trips", t["id"]); return {"ok": True, "id": t["id"]}
+    def x_paid(s, i):
+        t = s.trip(i)
+        if not t or t["paid"] or t["state"] == "off": return no("state")
+        s._t("trips", i)
+        if t["until"] < s.now() and s._busy(t["car"], t):
+            o = s._other(t)
+            if not o: t["state"] = "off"; return no("full")
+            t["car"] = o
+        t["paid"] = True; return {"ok": True}
+    def x_fee(s, i): t = s.trip(i); return 0 if not t["paid"] or s.now() <= t["at"] - XF["cancel_free_h"] * 3600 else share(t["price"], XF["late_fee_bp"])
+    def x_cancel(s, i, who):
+        t = s.trip(i)
+        if not t or who != t["guest"] or t["state"] != "planned": return no("state")
+        fee = s.x_fee(i); t["state"], t["asks"] = "off", None; s._t("trips", i); return {"ok": True, "fee": fee}
+    def x_flight(s, i, lands, airport):
+        """Later is free. Another airport costs what the longer way costs, and only after the guest's yes."""
+        t = s.trip(i)
+        if not t or t["state"] != "planned" or not whole(lands): return no("state")
+        s._t("trips", i)
+        if airport == t["from"]:
+            t["at"] = lands
+            if s._busy(t["car"], t): t["car"] = s._other(t)
+            return {"ok": True, "more": 0} if t["car"] else no("full")
+        w = s.way(airport, t["to"]); more = max(0, (half(t["price"] * w["m"], max(1, s.way(t["from"], t["to"])["m"])) if w else 0) - t["price"]); t["asks"] = {"to": airport, "at": lands, "more": more}; return {"ok": True, "more": more}
+    def x_agree(s, i, who, yes):
+        t = s.trip(i)
+        if not t or not t["asks"] or who != t["guest"]: return no("state")
+        s._t("trips", i); a, t["asks"] = t["asks"], None
+        if not yes: t["state"] = "off"; return {"ok": True}
+        t["from"], t["at"] = a["to"], a["at"]; t["price"] += a["more"]
+        if s._busy(t["car"], t): t["car"] = s._other(t)
+        return {"ok": True} if t["car"] else no("full")
+    def x_go(s, i, what, by):
+        """The driver: here, on the way, there."""
+        t, step = s.trip(i), {"waiting": "planned", "on_way": "waiting", "done": "on_way"}
+        if not s.may(by, "see"): return no("not_allowed")
+        if not t or step.get(what) != t["state"] or not t["paid"]: return no("state")
+        t["state"] = what; s._t("trips", i); return {"ok": True}
+    def snow(s, opens, wait_most):
+        """An airport is closed: three rules and no others."""
+        out = []
+        for t in s.s["trips"].values():
+            if t["state"] not in ("waiting", "on_way", "planned") or t["at"] >= opens: continue
+            s._t("trips", t["id"]); w = t["state"]
+            if w == "planned": t["at"] += opens - s.now(); out.append({"id": t["id"], "rule": w, "at": t["at"], "driver_gets": 0, "guest_back": 0}); continue
+            gets = wait_most if w == "waiting" else share(t["price"], 5000); t["state"] = "off"; out.append({"id": t["id"], "rule": w, "at": None, "driver_gets": gets, "guest_back": t["price"] - gets})
+        return out

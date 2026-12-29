@@ -1,0 +1,103 @@
+"""Taxis and airport transfers in the cloud (services/rides.py on core/cabs.py). Every expected figure is worked by hand beside it."""
+import json, os, subprocess, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from contract.tools.validate_contract import uuid4  # noqa: E402
+from services.platform import Platform  # noqa: E402
+
+T0, H = 1796720400, 3600                                                       # 8 December 2026, 09:00 UTC; Kigali is 2 hours ahead
+RULES = {"currency": "RWF", "fares": [{"from": 0, "base": 1000, "km": 600, "minute": 100, "least": 1500}], "law_most_bp": None, "own_most_bp": 0, "detour_most_bp": 2000, "free_cancel_s": 120, "cancel_fee": 800, "kind_bp": {"moto": 6000}, "share_bp": 0, "airports": ["Airport"], "xfer": {"base": 4000, "big": 6000, "km": 1000, "step": 2000}}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        self.p = Platform(); self.m = uuid4(); self.p.business.create(self.m, "Neighbour Taxi", "shop", "RW", "RWF", now=T0); self.s = self.p.rides; self.t = T0; self.k = 0; self.sent = []
+        real = self.p.notifier.notify; self.p.notifier.notify = lambda kid, person, *a, **k: (self.sent.append((kid, person)), real(kid, person, *a, **k))[1]
+        self.p.account.identity_confirmed = lambda who: who == self.m
+        for who, role in (("max", "manager"), ("dee", "staff"), ("cleo", "auditor")): self.p.shared.set_role(self.m, who, role, self.m)
+        self.act("max", "set_rules", [RULES]); self.act("max", "set_way", ["Market", "Hotel", 5000, 600]); self.act("max", "set_way", ["Hotel", "Airport", 10000, 1200]); self.ama, self.jean = self.driver("Ama Kone", "Hotel"), self.driver("Jean Bako", "Airport")
+
+    def driver(self, name, at, kind="taxi"):
+        self.act("max", "add_driver", [{"name": name, "plate": f"RAC {name[0]}", "kind": kind, "seats": 4, "at": at}]); i = list(self.e().s["drivers"])[-1]; self.act("max", "looked", [i, True]); self.act("max", "face", [i, True]); return i
+    def e(self): return self.s.engine(self.m)
+    def do(self, who, op, **a): return self.s.call(who, self.m, op, a, self.t)
+    def ok(self, who, op, **a): r = self.do(who, op, **a); self.assertTrue(r["ok"], (op, r)); return r
+    def raw(self, by, op, a, t=None, who=None, **x): self.k += 1; return self.do(who or by, "acts", list=[{"key": f"k{self.k}", "t": t or self.t, "by": by, "op": op, "a": a, **x}])["done"][0]
+    def act(self, *a, **k): r = self.raw(*a, **k); self.assertTrue(r["ok"], (a, r)); return r
+    def ask(self, who="cu1", a="Market", b="Hotel", way="online", **x): self.k += 1; return self.do(who, "ask", **{"from": a, "to": b, "way": way, "key": f"h{self.k}", **x})
+    def paid(self, o, n): self.k += 1; return self.s.paid(o, n, f"pay_{self.k}", self.t)
+    def ride(self, who="cu1", **x): r = self.ask(who, **x); self.assertTrue(r["ok"], r); self.paid(r["order"], r["amount"]) if r["amount"] else None; return r["order"]
+    def id(self, o): return self.s.pub[o]["id"]
+    def r(self, o): return self.s.rec(self.e(), self.id(o))
+    def log(self): return [(e["type"], e["payload"]) for e in self.p.c.store.since(self.m, 0) if e["type"].startswith("Booking")]
+    def books(self):
+        tb = {}
+        for e in self.p.c.store.of(self.m, "journal.posted"):
+            for acct, dr, cr in e["payload"]["lines"]: tb[acct] = tb.get(acct, 0) + dr - cr
+        return {k: v for k, v in tb.items() if v}
+    def mine(self, who="cu1", what="rides"): return self.ok(who, "mine")[what]
+    def go(self, o, *steps): i = self.id(o); [self.act("dee", x, [i, self.r(o)["driver"]]) for x in steps or ("at_door", "start", "end")]
+
+
+class Taxi(Base):
+    def test_the_price_before_the_yes_and_no_driver_before_the_money(self):
+        # 5 km at 600 and 10 minutes at 100 on top of 1 000; Ama comes from the hotel in 10 minutes
+        self.assertEqual([(x["kind"], x["price"]["total"], x["wait_min"]) for x in self.ok("cu1", "offers", **{"from": "Market", "to": "Hotel"})["offers"]], [("taxi", 5000, 10)]); a = self.ask(); self.assertEqual(a["amount"], 5000); self.assertEqual(self.mine()[0]["driver"], None); self.assertEqual(self.log(), []); self.paid(a["order"], 5000); x = self.mine()[0]
+        self.assertEqual((x["state"], x["driver"], x["arrives"]), ("accepted", {"name": "Ama Kone", "plate": "RAC A"}, T0 + 600)); self.assertEqual([t for t, _ in self.log()], ["BookingConfirmed", "BookingPaid"]); p = self.log()[0][1]; self.assertEqual((p["kind"], p["minutes"], p["total"]), ("transfer", 10, 5000)); text = json.dumps(self.log())
+        for w in ("cu1", "Ama", "RAC", "Market", "Hotel"): self.assertNotIn(w, text)
+        self.assertIn(("booking_confirmed", "cu1"), self.sent); self.go(a["order"]); self.assertEqual(self.books(), {"1010": 5000, "4000": -5000})
+    def test_who_does_not_pay_in_time_gets_no_driver_and_late_money_goes_back(self):
+        a = self.ask(); self.t += 601; self.assertEqual(self.s.tick(self.t), [{"business": self.m, "released": [a["order"]]}]); self.assertEqual(self.do("cu1", "pay", order=a["order"])["why"], "hold_over"); self.assertEqual(self.paid(a["order"], 5000)["why"], "time_over"); self.assertEqual(self.s.owed(self.m), [{"booking": a["order"], "amount": 5000, "currency": "RWF"}]); self.assertEqual(self.log(), [])
+    def test_cash_change_and_the_next_ride(self):
+        o = self.ride(way="cash"); self.go(o); i = self.id(o); self.act("dee", "cash", [i, 10000, 4000]); self.assertEqual(self.ok("cu1", "mine")["credit"], 1000); self.assertEqual(self.books(), {"1000": 6000, "4000": -5000, "2500": -1000}); self.assertEqual(self.raw("dee", "cash", [i, 10000, 4000])["why"], "state")
+        a = self.ask(); self.assertEqual(a["amount"], 4000, "1 000 were left over"); self.paid(a["order"], 4000); self.go(a["order"]); self.assertEqual(self.books(), {"1000": 6000, "1010": 4000, "4000": -10000}); self.assertEqual(self.ok("cu1", "mine")["credit"], 0)
+    def test_cancelling_is_free_at_first_and_then_costs_what_was_shown(self):
+        a, b = self.ride("cu1"), self.ride("cu2"); self.assertEqual(self.ok("cu1", "cancel", order=a)["owed_back"], 5000); self.t += 121; self.assertEqual(self.mine("cu2")[0]["fee_now"], 800); r = self.ok("cu2", "cancel", order=b); self.assertEqual((r["fee"], r["owed_back"]), (800, 4200)); self.assertEqual(self.s.refunded(b, 4201, "back_1", self.t)["why"], "not_whole"); self.s.refunded(b, 4200, "back_1", self.t); self.s.refunded(a, 5000, "back_2", self.t); self.assertEqual(self.books(), {"1010": 800, "4000": -800})
+    def test_a_driver_gives_it_back_and_the_next_one_comes(self):
+        o = self.ride(); self.act("dee", "drop", [self.id(o), self.ama]); x = self.mine()[0]; self.assertEqual((x["driver"]["name"], x["arrives"]), ("Jean Bako", T0 + 1800)); self.act("dee", "drop", [self.id(o), self.jean]); self.assertEqual(self.mine()[0]["state"], "asked"); self.assertIn(("booking_trip_changed", "cu1"), self.sent); self.assertEqual(self.ok("cu1", "cancel", order=o)["owed_back"], 5000)
+    def test_elsewhere_costs_more_only_after_a_yes(self):
+        o = self.ride(); r = self.ok("cu1", "change", order=o, to="Airport"); self.assertEqual((r["total"], r["more"]), (13000, 8000), "15 km and 30 minutes"); self.assertEqual(self.mine()[0]["price"]["total"], 5000); self.ok("cu1", "agree", order=o, yes=True); self.assertEqual(self.ok("cu1", "pay", order=o)["amount"], 8000); self.paid(o, 8000); self.go(o); self.assertEqual(self.books(), {"1010": 13000, "4000": -13000})
+        p = self.ride("cu2", a="Airport", b="Market"); self.ok("cu2", "change", order=p, to="Hotel"); self.ok("cu2", "agree", order=p, yes=True); self.go(p); self.assertEqual(self.mine("cu2")[0]["owed"], 4000, "13 000 paid, 1 000 + 6 000 + 2 000 driven")
+    def test_other_peoples_rides_are_nobodys_business(self):
+        o = self.ride()
+        for op, x in (("cancel", {}), ("pay", {}), ("change", {"to": "Airport"}), ("agree", {"yes": True}), ("quiet", {}), ("flight", {"lands": T0})): self.assertEqual(self.do("cu2", op, order=o, **x)["why"], "none", op)
+        self.assertEqual(self.do("cu2", "desk")["why"], "not_allowed"); self.assertNotIn("cu1", json.dumps(self.ok("cu2", "look"))); self.assertNotIn("Ama", json.dumps(self.ok("cu2", "look"))); self.assertEqual(self.raw("cleo", "ask", [{"from": "Market", "to": "Hotel"}, {"customer": "X", "key": "1"}])["why"], "not_allowed")
+        for t in (json.dumps([r[0] for r in self.p.c.store.db.execute("select v from imp_cb_rows")]),): self.assertNotIn("Ama Kone", t)
+    def test_a_quiet_call_for_help(self):
+        o = self.ride(); self.assertEqual(self.do("cu1", "quiet", order=o)["why"], "state"); self.go(o, "at_door", "start"); self.ok("cu1", "quiet", order=o); self.assertEqual({p for k, p in self.sent if k == "duress_alert"}, {self.m, "max"}); self.assertEqual(len(self.ok("dee", "desk")["help"]), 1); self.go(o, "end"); self.assertEqual(self.ok("dee", "desk")["help"], [])
+    def test_papers_face_and_rest(self):
+        self.act("max", "add_driver", [{"name": "Eve", "plate": "E", "kind": "moto", "seats": 1, "helmets": 1, "at": "Market"}]); i = list(self.e().s["drivers"])[-1]; self.assertEqual(next(x for x in self.ok("cu1", "offers", **{"from": "Market", "to": "Hotel"})["offers"] if x["kind"] == "moto"), {"kind": "moto", "why": "nobody"}); self.act("max", "looked", [i, True]); self.act("max", "face", [i, True]); self.assertEqual(next(x for x in self.ok("cu1", "offers", **{"from": "Market", "to": "Hotel"})["offers"] if x["kind"] == "moto")["price"]["total"], 3000); self.assertEqual(self.raw("max", "face", [i, False])["why"], "other_person")
+    def test_the_same_press_sends_one_driver_and_lynkassist_and_work(self):
+        a = self.do("cu1", "ask", **{"from": "Market", "to": "Hotel", "way": "cash", "key": "x"}); self.assertEqual(self.do("cu1", "ask", **{"from": "Market", "to": "Hotel", "way": "cash", "key": "x"})["order"], a["order"]); self.assertEqual(len(self.e().s["rides"]), 1); ask = {"date": "2026-12-08", "guests": 1, "nights": 1, "needs": [], "now": self.t}
+        self.assertEqual([(x["name"], x["what"], x["total"]) for x in self.p.bookings.between("local", "hotel", "AIRPORT", ask)], [("Neighbour Taxi", "taxi", 9000)]); self.assertEqual(self.p.bookings.stops("local"), ["Airport", "Hotel", "Market"]); self.assertEqual(self.p.booking_work._booking(a["order"])["state"], "confirmed"); self.assertEqual(self.p.bookings.cancel(self.m, a["order"], "cu1")["back_minor"], 0)
+
+
+class Transfers(Base):
+    def setUp(self): super().setUp(); [self.act("max", "add_xcar", [{"id": n, "driver": d, "at": "Airport", "seats": k, "bags": b, "has": []}]) for n, d, k, b in (("RAC 301", "Grace Ito", 4, 4), ("RAC 302", "Paul Obi", 7, 8))]
+    def book(self, who="cu1", at=T0 + 30 * H, **x): self.k += 1; return self.do(who, "x_book", **{"way": "out", "airport": "Airport", "place": "Market", "at": at, "people": 2, "bags": 2, "flight": "lk 412", "key": f"h{self.k}", **x})
+    def test_the_least_car_that_fits_and_its_price(self):
+        o = self.ok("cu1", "x_offer", way="out", airport="Airport", place="Market", at=T0 + 30 * H, people=2, bags=2); self.assertEqual((o["price"], o["seats"]), (19000, 4), "4 000 and 15 km at 1 000"); self.assertEqual(self.ok("cu1", "x_offer", way="out", airport="Airport", place="Market", at=T0 + 30 * H, people=6, bags=2)["price"], 21000); self.assertEqual(self.do("cu1", "x_offer", way="out", airport="Airport", place="Market", at=T0 + 30 * H, people=9, bags=2)["why"], "seats")
+        o = self.ok("cu1", "x_offer", way="in", airport="Airport", place="Market", at=T0 + 30 * H, people=2, bags=2); self.assertEqual((T0 + 30 * H - o["at"]) // 60, 30 + 8 + 30 + 20, "the way, a quarter for traffic, half an hour to spare and the bags")
+    def test_paid_kept_followed_and_given_back(self):
+        b = self.book(); self.assertEqual(b["amount"], 19000); self.assertEqual(self.log(), []); self.paid(b["order"], 19000); x = self.mine(what="trips")[0]; self.assertEqual((x["car"]["id"], x["car"]["driver"], x["flight"], x["booked"]), ("RAC 301", "Grace Ito", "LK 412", True)); self.assertEqual([t for t, _ in self.log()], ["BookingConfirmed", "BookingPaid"])
+        c = self.book("cu2"); self.paid(c["order"], c["amount"]); self.assertEqual(self.mine("cu2", "trips")[0]["car"]["id"], "RAC 302"); self.assertEqual(self.book("cu3")["why"], "full"); self.ok("cu1", "flight", order=b["order"], lands=T0 + 32 * H); self.assertEqual(self.mine(what="trips")[0]["at"], T0 + 32 * H); self.t = T0 + 9 * H; r = self.ok("cu1", "cancel", order=b["order"]); self.assertEqual((r["fee"], r["owed_back"]), (9500, 9500), "23 hours before: half")
+    def test_an_airport_closed_by_snow(self):
+        b = self.book(at=T0 + H); self.paid(b["order"], 19000); i = self.id(b["order"]); self.t = T0 + H; self.act("dee", "x_go", [i, "waiting"]); self.act("max", "snow", [T0 + 5 * H, 3000]); x = self.mine(what="trips")[0]; self.assertEqual((x["state"], x["fee"], x["owed"]), ("off", 3000, 16000))
+    def test_who_never_paid_keeps_no_car(self): b = self.book(); self.t += 601; self.assertTrue(self.book("cu2")["ok"]); self.assertTrue(self.book("cu3")["ok"]); self.assertEqual(self.mine(what="trips")[0]["booked"], False); self.assertEqual(self.paid(b["order"], 19000)["ok"], False); self.assertEqual(self.s.owed(self.m)[0]["amount"], 19000)
+
+
+class Desks(Base):
+    def test_a_ride_called_in_without_internet_and_its_cash(self):
+        n = self.ok("dee", "number", device="a")["desk"] * 1_000_000; self.act("dee", "ask", [{"from": "Market", "to": "Hotel", "kind": "taxi", "people": 1}, {"customer": "Lea Ndi", "key": "q1"}], n=n, made=[f"r{n + 1}"]); self.act("dee", "match", []); d = self.ok("dee", "desk"); r = d["rides"][0]; self.assertEqual((r["id"], r["customer"], r["state"], r["acct"]["way"]), (f"r{n + 1}", "Lea Ndi", "accepted", "cash")); [self.act("dee", x, [r["id"], r["driver"]]) for x in ("at_door", "start", "end")]; self.act("dee", "cash", [r["id"], 6000, 0])
+        self.act("dee", "ask", [{"from": "Market", "to": "Hotel"}, {"customer": "lea ndi", "key": "q2"}]); self.assertEqual(self.ok("dee", "desk")["rides"][1]["credit"], 1000); self.assertNotIn("Lea", json.dumps([x[0] for x in self.p.c.store.db.execute("select v from imp_cb_rows")])); self.assertEqual(self.ok("cleo", "desk")["trips"], [])
+    def test_a_transfer_at_the_desk(self):
+        self.act("max", "add_xcar", [{"id": "RAC 301", "driver": "Grace", "at": "Airport", "seats": 4, "bags": 4, "has": []}]); self.act("dee", "x_book", [{"guest": "Noor Ali", "from": "Airport", "to": "Hotel", "at": T0 + H, "price": 9000, "people": 1, "bags": 1, "key": "z"}]); i = self.ok("dee", "desk")["trips"][0]["id"]; self.assertEqual(self.ok("dee", "desk")["trips"][0]["acct"]["due"], 9000); self.act("dee", "x_cash", [i]); self.assertEqual(self.raw("dee", "x_cash", [i])["why"], "state"); self.assertEqual(self.books(), {"1000": 9000, "2500": -9000})
+    def test_a_restart_changes_nothing(self):
+        self.ride(); before = json.dumps(self.ok("max", "desk"), sort_keys=True); self.s.live.clear(); self.assertEqual(json.dumps(self.ok("max", "desk"), sort_keys=True), before)
+    def test_the_page_and_the_cloud_answer_alike(self):
+        for f in ("cabs_vectors", "cabs_play_vectors"): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", f + ".py"), "--check"], capture_output=True, text=True).returncode, 0, f)
+
+
+if __name__ == "__main__": unittest.main()

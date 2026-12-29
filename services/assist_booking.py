@@ -15,7 +15,7 @@ SERVICES = {x["id"] for x in FIND["services"]}
 
 
 STOPS_SHOWN = 40
-LINES = {"bus", "train", "ferry"}                                             # between two stops: LynkAssist asks where from and where to
+LINES = {"bus", "train", "ferry", "local"}                                             # between two stops: LynkAssist asks where from and where to
 
 
 class BookingAssist(AccountAssist):

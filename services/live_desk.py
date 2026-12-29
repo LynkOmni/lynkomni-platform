@@ -1,6 +1,6 @@
 """What every live desk of LynkBooking shares (section 8; blueprint 64.12.12): one engine for each business kept in the cloud, acts that a desk did without internet counted once with the names
 they already have, the provider's own answers, and names of people in the vault. services/rentals.py stands on it; services/lines.py came first and does the same for buses, trains and boats.
-A service gives: PREFIX (its tables), KINDS and META (what its engine keeps), RECORD (the kind a customer pays for), make(m, state) and tell(m, e, r, told)."""
+A service gives: PREFIX (its tables), KINDS and META (what its engine keeps), RECORD (the kind, or the kinds, a customer pays for), make(m, state) and tell(m, e, r, told)."""
 import time
 
 from contract.tools.validate_contract import uuid7
@@ -36,16 +36,18 @@ class LiveDesk:
             for key, r in s.rows.items():
                 own, kind, i = key.split("|", 2)
                 if own == m: st[kind][i] = dict(r)
-            for k in s.KINDS: st[k] = dict(sorted(st[k].items(), key=lambda y: int("".join(c for c in y[0] if c.isdigit()) or 0)))
+            for k in s.KINDS: st[k] = dict(sorted(st[k].items(), key=lambda y: y[1].get("seq") or int("".join(c for c in y[0] if c.isdigit()) or 0)))
             e = s.live[m] = s.make(m, st)
         return e
     def fresh(s): return {}
+    def records(s): return s.RECORD if isinstance(s.RECORD, tuple) else (s.RECORD,)
+    def rec(s, e, i): return next((e.s[k][i] for k in s.records() if i in e.s[k]), None)
 
     def _done(s, m, e):
-        for i in sorted({i for k, i in e.touched if k == s.RECORD}, key=lambda i: int(i.strip("abcdefghijklmnopqrstuvwxyz"))):
-            r = e.s[s.RECORD][i]; told = r.setdefault("told", {"id": uuid7(), "state": "", "paid": 0, "back": 0, "in": False})
+        for i, kind in sorted({(i, k) for k, i in e.touched if k in s.records()}, key=lambda x: int(x[0].strip("abcdefghijklmnopqrstuvwxyz"))):
+            r = e.s[kind][i]; told = r.setdefault("told", {"id": uuid7(), "state": "", "paid": 0, "back": 0, "in": False})
             if not s.pub.get(told["id"]): s.pub.put(told["id"], {"m": m, "id": i})
-            s.tell(m, e, r, told); e.touched.add((s.RECORD, i))
+            s.tell(m, e, r, told); e.touched.add((kind, i))
         for k, i in e.touched:
             r = e.s[k].get(i)
             if r is None: s.rows.pop(f"{m}|{k}|{i}")
@@ -80,9 +82,11 @@ class LiveDesk:
         """The clock: what nobody paid for in time is free again."""
         out = []
         for m, _ in list(s.meta.items()):
-            s.t = int(time.time() if now is None else now); e = s.engine(m); l = e.sweep(); s._done(m, e)
-            if l: out.append({"business": m, "released": [e.s[s.RECORD][i]["told"]["id"] for i in l]})
+            s.t = int(time.time() if now is None else now); e = s.engine(m); l = s.clock(m, e); s._done(m, e)
+            if l: out.append({"business": m, "released": [s.rec(e, i)["told"]["id"] for i in l]})
         return out
+
+    def clock(s, m, e): return e.sweep()
 
     # ---- money of one record in the log, each thing once
     def money(s, m, r, told, total):
@@ -114,8 +118,8 @@ class LiveDesk:
         if who.startswith("pii_"): return s.p.vault.get(who) or ""
         person, _, n = who.partition("#"); return f"{s.p.bookings.name(person)}{f' ({n})' if n else ''}"
     def _own(s, e, m, who, a):
-        r = s.pub.get(str(a["order"])); r = e.s[s.RECORD].get(r["id"]) if r and r["m"] == m else None
-        if r is None or r["customer"] != who: raise KeyError("not theirs")
+        r = s.pub.get(str(a["order"])); r = s.rec(e, r["id"]) if r and r["m"] == m else None
+        if r is None or (r.get("customer") or r.get("guest")) != who: raise KeyError("not theirs")
         return r
     def open_to_all(s, m):
         """The business's name and handle when customers may see it: its owner's identity check is done and it is no practice copy."""
