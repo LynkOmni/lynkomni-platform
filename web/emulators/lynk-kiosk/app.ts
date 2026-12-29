@@ -60,7 +60,6 @@ import { TC_LABEL, TillCart, tcShop, type TcItem } from "../../../ts/src/tillcar
 import { LiveSelf } from "../../../ts/src/selflive.js";
 import { LiveGoodEye, geDrawn, geGrab } from "../../../ts/src/goodeye.js";
 import { SelfPage } from "../../../ts/src/selfview.js";
-import { newId, randomBelow } from "../../../ts/src/emulator.js";
 
 import { betAdultAge } from "../../../ts/src/betting.js";
 import { BetSelfView, bfSample } from "../../../ts/src/betself.js";

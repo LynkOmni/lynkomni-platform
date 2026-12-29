@@ -100,7 +100,7 @@ import { XD_PAGES, XdView } from "./xcdesk.js";
 import { CO_PAGES, CoView } from "./coview.js";
 import { FC_PAGES, FcView } from "./forecastview.js";
 import { BD_PAGES, BdView } from "./boardview.js";
-import { SalesAreaView, SL_PAGES } from "./salesareaview.js";
+import { SalesAreaView, SLA_PAGES } from "./salesareaview.js";
 import { InvPlacesView, IPL_PAGES } from "./invplaces.js";
 import { AskMapView, AAM_PAGES } from "./askmapview.js";
 import { CF_PAGES, CfView } from "./cashview.js";
@@ -457,7 +457,7 @@ export class OfficeView {
     if ((FC_PAGES as readonly string[]).includes(page)) return this.fc.draw(page);
     if ((IPL_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.ipl.draw());
     if ((AAM_PAGES as readonly string[]).includes(page)) return this.aam.draw();
-    if ((SL_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.sla.draw());
+    if ((SLA_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.sla.draw());
     if ((BD_PAGES as readonly string[]).includes(page)) return this.bd.draw(page);
     if ((CF_PAGES as readonly string[]).includes(page)) return this.cf.draw(page);
     if ((TS_PAGES as readonly string[]).includes(page)) return this.ts.draw(page);

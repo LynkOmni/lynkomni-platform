@@ -17,7 +17,7 @@ import { STATS } from "./stats.generated.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface SlCtx { t: Tf; money: (n: number) => string; icon: (id: string) => string; places: PlaceBook; currency: () => string; inv: () => LiveInvoices | null }
-export const SL_PAGES = ["stat_areas"] as const;
+export const SLA_PAGES = ["stat_areas"] as const;
 /** The farthest a customer may be from a larger town and still count as near it (a working value). */
 const SL_NEAR_M = 100_000, SL_LEAST = STATS.public.min_group;
 const slEsc = (s: unknown): string => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
