@@ -80,5 +80,17 @@ class Listen(unittest.TestCase):
                 self.pg.keyboard.press("Tab")
             self.assertEqual((len(seen), plain), (want, []), s)
 
+    def test_the_website_script_sends_only_kinds_and_a_clean_name(self):
+        """web/query/lynk.js on a made-up shop: a call, a file, another website and a form, each once; never the number, the file or the text."""
+        with open(os.path.join(ROOT, "web", "query", "lynk.js"), encoding="utf-8") as f: script = f.read()
+        shop = """<a id=t href="tel:+250788000000">call</a><a href="/menu.pdf"><b id=f>menu</b></a><a id=o href="https://other.example/x">o</a><a id=i href="/rye">i</a><form role=search><input type=search><button id=q>s</button></form><form method=post><input name=n value="Ama"><button id=c>send</button></form><script defer src="https://l.example/lynk.js" data-to="https://l.example/KEYKEYKEYKEY" data-count></script>"""
+        ctx = self.b.new_context(); self.addCleanup(ctx.close); pg = ctx.new_page(); faults = []; pg.on("pageerror", lambda e: faults.append(str(e)))
+        pg.add_init_script("Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false});window.sent=[];Navigator.prototype.sendBeacon=(u,x)=>{window.sent.push([u.split('/').pop(),JSON.parse(x)]);return true};for(const k of ['click','submit'])document.addEventListener(k,e=>{if(k==='submit'||e.target.closest('a'))e.preventDefault()})")
+        ctx.route("**/*", lambda r: r.fulfill(body=script, content_type="text/javascript") if r.request.url.endswith("lynk.js") else r.fulfill(body=shop, content_type="text/html"))
+        pg.goto("https://shop.example/order?utm_campaign=Spring_Market&x=1"); pg.wait_for_function("window.sent.length>0")
+        for x in "ttfoiqcc": pg.click("#" + x)
+        got = pg.evaluate("window.sent"); self.assertEqual(faults, []); self.assertEqual(ctx.cookies(), []); self.assertEqual((got[0][0], got[0][1]["page"], got[0][1]["name"]), ("count", "/order", "spring market"))
+        self.assertEqual([x for x in got[1:] if x[0] != "speed"], [["done", {"page": "/order", "kind": k}] for k in ("call", "file", "away", "form")])
+
 
 if __name__ == "__main__": unittest.main()
