@@ -13,7 +13,7 @@ export type CaSeen = (typeof CCTV_RULES.seen_kinds)[number];
 export type CaLevel = keyof typeof CCTV_RULES.levels;
 /** An area or a line drawn on one camera. min_s: how long before it counts. most: how many people are too many. */
 export interface CaZone { id: string; camera: string; kind: CaZoneKind; points: CvPoint[]; looks_for: CaSeen[]; modes: CmMode[]; min_s: number; most: number; way: "in" | "out" | null; on: boolean; /** Only between these minutes of the day; over midnight when the first is later. */ between?: readonly [number, number] | null }
-export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number; by?: string; trial?: boolean; lies?: number; lies_trial?: boolean }
+export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number; by?: string; trial?: boolean; lies?: number; lies_trial?: boolean; /** Going over a wall or a fence, as the recognition thinks; on trial until it is measured. */ climbs?: boolean }
 /** Why an alarm called: what was seen, how sure, which model or camera said so, and the zone whose rule called. For inspectors, beside what the person decided. */
 export interface CaWhy { kind: CaSeen; sure: number; by: string; zone: string; at?: CvPoint }
 /** What wrong alarms taught about one spot of one camera: how sure LynkCCTV must be there for this kind of thing. */
@@ -64,12 +64,16 @@ export class LiveCameraAlarms {
       if (!z.on || z.camera !== s.camera || !z.looks_for.includes(s.kind)) continue; const armed = z.modes.includes(mode) && this.inTime(z, s.t), k = `${z.id}|${s.track}`;
       if (z.kind === "line") { const way = before && s.t - before.t <= 10 ? cvCrossed(z.points[0]!, z.points[1]!, before.at, s.at) : null; if (way) { this.counted.push({ camera: s.camera, zone: z.id, t: s.t, way, kind: s.kind }); if (z.way === way && armed && s.sure >= this.needs(s)) out.push(this.raise("line", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); } continue; }
       if (!cvInside(z.points, s.at)) { this.since.delete(k); continue; } if (!this.since.has(k)) this.since.set(k, s.t); if (!armed || s.sure < this.needs(s)) continue;
-      if (z.kind === "crowd") { const n = [...this.last.values()].filter((l) => l.camera === s.camera && l.kind === "person" && s.t - l.t <= 5 && cvInside(z.points, l.at)).length; if (n > z.most) out.push(this.raise("crowd", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); }
+      if (z.kind === "crowd") { const n = [...this.last.values()].filter((l) => l.camera === s.camera && l.kind === "person" && s.t - l.t <= 5 && cvInside(z.points, l.at)).length; if (n <= z.most) this.since.delete(`${z.id}|over`); else if (!this.since.has(`${z.id}|over`)) this.since.set(`${z.id}|over`, s.t); if (n > z.most && s.t - this.since.get(`${z.id}|over`)! >= z.min_s) out.push(this.raise("crowd", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); }
       else if (s.t - this.since.get(k)! >= z.min_s) out.push(this.raise(z.kind, cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at }));
     }
+    if (s.climbs && s.kind === "person" && this.climbing[s.camera]) this.tried.push(s);
     if (s.lies && s.kind === "person" && this.lying[s.camera]) { if (s.lies_trial) this.tried.push(s); else out.push(this.raise("fall", cam.site, s.camera, null, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: "", at: s.at })); }
     return [...new Set(out)];
   }
+  /** Cameras that look for somebody going over a wall or a fence. On trial: seen and shown to the owner, it calls nobody yet. */
+  climbing: Record<string, boolean> = {};
+  setClimbing(camera: string, on: boolean, by: string): CmRes { if (!this.c.camera(camera)) return cmNo("no_camera"); if (!this.c.may(by, "set_up")) return cmNo("not_allowed"); this.climbing[camera] = on; this.c.note("camera_changed", by, camera); return { ok: true }; }
   /** Cameras that tell when somebody lies still for a while (core/eyes.py Lying), open or closed; the owner or a manager switches it. */
   lying: Record<string, boolean> = {};
   setLying(camera: string, on: boolean, by: string): CmRes { if (!this.c.camera(camera)) return cmNo("no_camera"); if (!this.c.may(by, "set_up")) return cmNo("not_allowed"); this.lying[camera] = on; this.c.note("camera_changed", by, camera); return { ok: true }; }

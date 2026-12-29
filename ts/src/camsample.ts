@@ -43,3 +43,10 @@ export function camSample(plateNote: string, wore = "", sign: { why: string; con
   const POWER = new LivePower(CAMS.now); for (const x of CAMS.sites) POWER.says(x.id, { t: CAMS.now(), source: "mains", percent: 100, minutes: 90, low: false, worn: false });
   return { power: POWER, cams: CAMS, alarms: A, watch: Q, answers: N, scene: SCENE, cam: CAM, site: first, cases: CASES, own: OWN, visit: VISIT, door: new CameraDoor([{ id: "app1", name: "Sample Desk AI", ai: true, cameras: [CAM["door"]!], last: base - 40 * 60 }, { id: "app2", name: "Sample Reports", ai: false, cameras: [], last: null }], () => CAMS.cameras.map((c) => c.id)) };
 }
+/** A sample shop's day for the counts: a line at the door, people coming in and out, the till's sales, and where people stood. Made up. */
+export function camFiguresSample(w: CamSample): void {
+  const C = w.cams, now = C.now(), H = 3600, door = w.cam["door"]!, till = w.cam["till"]!, floor = w.cam["floor"]!, zone = w.alarms.addZone({ camera: door, kind: "line", points: [[1500, 6800], [8500, 6800]] }, "o1").id!;
+  const cross = (t: number, way: "in" | "out"): void => { if (t <= now) w.alarms.counted.push({ camera: door, zone, t, way, kind: "person" }); }; for (let d = 0; d < 7; d++) for (let i = 0; i < 40 + ((d * 7) % 23); i++) { const t = now - d * 24 * H - Math.floor((i * 9 * H) / 40) - 60; cross(t, "in"); if (i > 5) cross(t + 35 * 60, "out"); }
+  w.watch.tills[till] = [[2000, 1000], [9000, 1000], [9000, 9500], [2000, 9500]]; ([["sale", 1, "SALE-1051"], ["refund", 2, "BACK-0017"], ["sale", 3, "SALE-1049"], ["drawer", 5, "DRAWER"]] as const).forEach(([kind, h, ref], i) => { w.watch.sale({ id: `fs${i}`, camera: till, t: now - h * H, kind, ref }); });
+  for (let i = 0; i < 9; i++) w.watch.seen.push({ id: `fh${i}`, camera: floor, from: now - 8 * H + i * 1700, to: now - 8 * H + i * 1700 + 30 + ((i * 37) % 120), kind: "person", colour: null, at: [1800 + ((i * 7) % 4) * 1900, 7600 + (i % 3) * 700], end: [2200 + ((i * 5) % 4) * 1800, 8200], plate: null });
+}

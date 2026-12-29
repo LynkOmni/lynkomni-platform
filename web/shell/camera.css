@@ -38,3 +38,8 @@
 .card .cv-them p.sub.sub { color: var(--text-primary); }
 .cv-pic .cv-area { fill: color-mix(in srgb, var(--brand-primary) 18%, transparent); stroke: var(--brand-ink); stroke-width: 7; stroke-dasharray: 26 14; }
 .row .acts.cv-order button { flex: none; }
+/* Counts (ts/src/camfigview.ts): numbers and bars, never who. */
+.cv-big-n strong { font: 700 40px/1.1 var(--font-heading); font-feature-settings: var(--font-feature-tabular); }
+.cv-bars { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; } .cv-bars li { display: grid; grid-template-columns: minmax(72px, auto) 1fr minmax(104px, auto); align-items: center; gap: 8px; font-feature-settings: var(--font-feature-tabular); }
+.cv-two { display: grid; gap: 3px; min-inline-size: 0; } .cv-two i { display: block; block-size: 9px; border-radius: var(--radius-small); background: var(--brand-ink); min-inline-size: 2px; } .cv-two i.out { background: transparent; border: 2px solid var(--brand-ink); box-sizing: border-box; }
+.cv-big { position: relative; } .cv-heat { position: absolute; inset: 0 0 auto; aspect-ratio: 16 / 9; display: grid; grid-template-columns: repeat(var(--cols), 1fr); pointer-events: none; } .cv-heat i { background: var(--brand-primary); opacity: 0; }

@@ -4264,6 +4264,14 @@
      "where": "ts/src/camset.ts through ts/src/camdesk.ts in the control room and on the phone; ts/src/camlive.ts, ts/src/camalarmlive.ts, ts/src/camownlive.ts; In place of an old camera on the recorder; ts/test/camset.test.ts"
     },
     {
+     "id": "shop_figures",
+     "leader": "People counted at the door by hour and day, how many are inside and a limit, where people stand most, the till's sales beside the video, a whole day in one minute, kept views and a round of a moving camera, a queue that is too long, somebody climbing",
+     "lynkomni": "Counts only, never who; nothing under a covered part is counted; where people stood shows only from five people up; a return with nobody there is Please check, never an accusation; a round stops for an alarm or a person and goes on by itself; climbing stays on trial and calls nobody until it is measured",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/camfigures.ts and ts/src/camfigview.ts through ts/src/camdesk.ts in the control room and on the phone; ts/src/camalarmlive.ts; ts/test/camfigures.test.ts"
+    },
+    {
      "id": "failover",
      "leader": "Recording moves to a spare server when one fails",
      "lynkomni": "A silent recorder's cameras move to the spare after 30 seconds as far as it has room, and go home only after five steady minutes",

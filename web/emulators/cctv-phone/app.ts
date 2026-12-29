@@ -27,7 +27,7 @@ import { CAM_CASE_STATES } from "../../../ts/src/camcasedesk.js";
 import { insSample } from "../../../ts/src/installers.js";
 import { snHost } from "../../../ts/src/sitesign.js";
 import { formatMoney } from "../../../ts/src/pos.js";
-import { camSample } from "../../../ts/src/camsample.js";
+import { camFiguresSample, camSample } from "../../../ts/src/camsample.js";
 import { cnWord } from "../../../ts/src/camanswer.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -62,7 +62,7 @@ const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#s
 let LINE: number | null = null;
 const FITTERS = insSample(new Date().toISOString().slice(0, 10));
 const D = camDesk({ zone: () => C.pack().tz, locale: () => C.locale(), fitters: { all: () => FITTERS, look: { t: (k, v) => t(k, v), esc, icon: (id) => icon(id), km: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer" }).format(n), day: (iso) => C.date(Date.parse(iso)) } }, signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, here: () => GATE.role() === "guard", panic: true, line: () => LINE, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
-function seed(): void { W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg"), { why: t("cv_v_why_eg"), contact: t("cv_v_contact_eg") }); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
+function seed(): void { W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg"), { why: t("cv_v_why_eg"), contact: t("cv_v_contact_eg") }); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); camFiguresSample(W0); D.load(W0); }
 const BELL = new AlertBell();
 function ring(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
@@ -144,6 +144,9 @@ function panel(): void {
       if (k === "panic") A.panic(F.site, "c1", CAM["till"]!); if (k === "silent") A.duress(F.site, "c1");
       if (["one_camera", "moving", "in_use", "earlier", "gap", "keep_reason", "kept"].includes(k)) act(`camera:${yard}`); if (k === "no_picture") act(`camera:${CAM["cars"]!}`); if (k === "covered") { A.camera(CAM["door"]!, "covered"); act(`camera:${CAM["door"]!}`); }
       if (["settings", "area_hours", "draw_area", "cover_part", "take_down"].includes(k)) { act(`camera:${yard}`); act("st:open"); if (k === "area_hours") act(`st:edit:${A.zones[0]!.id}`); if (k === "draw_area") { act("st:draw"); act("st:tap:9"); } if (k === "cover_part") act("st:ask:cover:0"); if (k === "take_down") act("st:ask:down"); }
+      if (k === "counted_none") { A.zones = A.zones.filter((z) => z.kind !== "line"); act("view:figures"); } if (k === "counted_week") { act("view:figures"); act("fg:week"); }
+      if (k === "day_minute") { act(`camera:${CAM["floor"]!}`); act("fg:film"); } if (k === "stood") { act(`camera:${CAM["floor"]!}`); act("fg:heat"); } if (k === "till_sales") act(`camera:${CAM["till"]!}`);
+      if (k === "views") { act(`camera:${yard}`); for (const n of ["cv_s_gate", "cv_s_yard"]) { D.figuresKeep(yard, t(n)); act("move:left"); } }
       if (k === "old_alarms") { N.step(al, "going", me()); N.step(al, "done", me(), { text: t("cv_j_title_hint"), outcome: "false" }); act("st:old"); } if (k === "resting") act("st:rest");
       if (k === "arrange") { act("view:cameras"); act("pl:arrange"); act("pl:turn"); }
       if (["zoomed", "full_screen", "playing", "same_moment", "one_part", "saved_picture", "wrong_time"].includes(k)) { act(`camera:${yard}`); if (k === "zoomed" || k === "full_screen") act("pl:in"); if (k === "full_screen") act("pl:full"); if (k === "playing") { F.at = base - 3 * H; act("pl:play"); } if (k === "same_moment") { F.at = base - 3 * H; act("pl:strip"); act("pl:beside"); } if (k === "one_part") { act("pl:parts"); act("pl:part:9"); act("pl:part:8"); act("pl:search"); } if (k === "saved_picture") { act("pl:still"); act("view:proof"); } if (k === "wrong_time") { F.pl_time = "99"; act("pl:time"); } }
