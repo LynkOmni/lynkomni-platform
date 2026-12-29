@@ -11,9 +11,11 @@ The words of the email and the contact stay in the PII vault; the record keeps t
 line, and nothing is answered."""
 import base64, datetime, hmac, json, threading, time
 from core import files as F
+from core.crm import normalise
 from core.money import CURRENCIES
 from core.regions import business_currency
 from core.shared import SHARED
+from services.crm import SENSITIVE_KINDS
 from services.improvements import Table
 from services.mail_stops import KEY_LEAST, LATE_S, seal
 
@@ -24,7 +26,7 @@ INVOICE_STATE = {"paid": "paid", "overdue": "late", "void": "cancelled", "voided
 CASE_STATE = {"open": "open", "solved": "done", "closed": "done"}
 DAYS_LINK = {"lynkinv": "inv-mail-days", "lynkacc": "acc-mail-days", "lynkhr": "hr-mail-days", "lynkproject": "proj-mail-days", "lynkbooking": "booking-mail-days"}    # the business's own yes for each (catalog/connections.v1.json)
 DAYS_AT = {"lynkinv": "/invoicing", "lynkacc": "/accounting", "lynkhr": "/hr", "lynkproject": "/project", "lynkbooking": "/booking"}
-DAYS_MOST, DAYS_SPAN, PEOPLE_MOST = 2000, 800, 20_000
+DAYS_MOST, DAYS_SPAN, PEOPLE_MOST, KNOWN_MOST = 2000, 800, 20_000, 8
 HOST, PROJECT, BY = "app.lynkomni.com", "Email", "mail"
 
 
@@ -62,6 +64,8 @@ class MailWork:
             return s._days(business, q.get("from"), q.get("to"))
         if q.get("ask") == "people":
             return s._staff(business)
+        if q.get("ask") == "known":
+            return {"people": s._known(business, q.get("words"))}
         if q.get("ask") == "file":
             with s.lock:
                 return s._file(business, q)
@@ -242,6 +246,31 @@ class MailWork:
             if r["merchant"] == business:
                 rows.append({"number": sid, "name": s.p.vault.get(r["name_ref"]) if r.get("typed") else "", "start": r["start"], "left": r.get("left"), "off": sorted(off.get(sid, []), key=lambda x: x["first"])[:20]})
         return {"on": True, "rows": sorted(rows, key=lambda x: (x["start"], x["number"]))[-PEOPLE_MOST:]}
+
+    def _known(s, business, words):
+        """Customers and contacts for the To line of an email: every typed word begins a word of their name, or it is their whole address.
+        Only after the business's yes, at most eight, never a record of a kind the law protects, and the mail keeps none of them."""
+        if not isinstance(words, str) or not 0 < len(words) <= 100:
+            raise ValueError("this question can't be read")
+        if not s.p.shared.link_on(business, "crm-mail-known"):
+            return []
+        want, out, whole = normalise(words).split(), {}, set(s.p.mail_stops._people(business, words))
+        if sum(map(len, want)) < 2 and not whole:
+            return []
+        for rid, r in s.p.crm.recs.items():
+            if r["merchant"] == business and r.get("email_ref") and not r.get("merged_into") and r["kind"] not in SENSITIVE_KINDS:
+                parts = (r.get("name_key") or "").split()
+                if rid in whole or want and all(any(p.startswith(w) for p in parts) for w in want):
+                    out[rid] = (r.get("name_key") or "", rid, r)
+        rows, had = [], set()
+        for _, _, r in sorted(out.values(), key=lambda x: x[:2]):
+            address = s.p.vault.get(r["email_ref"])
+            if address and address.lower() not in had:
+                had.add(address.lower())
+                rows.append({"name": (s.p.vault.get(r["name_ref"]) if r.get("name_ref") else "") or "", "address": address})
+            if len(rows) == KNOWN_MOST:
+                break
+        return rows
 
     # ---- the drafts that wait for a person ------------------------------------------------------------------------------------------
     def waiting(s, business, kind):

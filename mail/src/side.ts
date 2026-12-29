@@ -1,5 +1,5 @@
 /** A sealed line to another service of the same business. Each question carries its time and a seal made with a key only the two know. */
-import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { MARK_STATES, type MarkAnswer, type MarkHouse } from "./checked.js"; import { PLAN_NO, readPlan, readPrices, type PlanChange, type PlanHouse, type PlanPrices, type PlanSaid, type PlanWish } from "./plans.js"; import { MailError } from "./wrong.js"; import { REFUSED } from "./filed.js"; import type { FileAsk, FileSaid } from "./work.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
+import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { MARK_STATES, type MarkAnswer, type MarkHouse } from "./checked.js"; import { PLAN_NO, readPlan, readPrices, type PlanChange, type PlanHouse, type PlanPrices, type PlanSaid, type PlanWish } from "./plans.js"; import { MailError } from "./wrong.js"; import { REFUSED } from "./filed.js"; import { knownLooked, type Known, type LinkedDays, type StaffSaid } from "./linked.js"; import type { FileAsk, FileSaid } from "./work.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
 export interface SideOptions { url: string; key: string; post: Poster; now: () => number }
 class Side {
   constructor(private o: SideOptions, private name: string) { if (!/^https:/.test(o.url) || !mayAsk(o.url) || o.key.length < 32) throw new Error(`${name}_wrong`); }
@@ -38,6 +38,10 @@ export class MarkLine extends Side implements MarkHouse {
 export class WorkLine extends Side implements WorkHouse {
   constructor(o: SideOptions, private opens: string) { super(o, "work"); }
   async kinds(company: string): Promise<{ kinds: Work[]; currency: string }> { const a = await this.ask({ ask: "kinds", company }), l = a["kinds"]; if (!Array.isArray(l)) throw this.away(); return { kinds: WORKS.filter((w) => l.includes(w)), currency: typeof a["currency"] === "string" && /^[A-Z]{3}$/.test(a["currency"]) ? a["currency"] : "" }; }
+  /** The days of the other services: looked through where they are shown (linked.ts), here only the door behind each. */
+  async days(company: string, from: string, to: string): Promise<LinkedDays> { const a = await this.ask({ ask: "days", company, from, to }); if (!Array.isArray(a["on"]) || !Array.isArray(a["days"])) throw this.away(); return { on: a["on"] as LinkedDays["on"], days: (a["days"] as LinkedDays["days"]).filter((d) => d && typeof d === "object").map((d) => ({ ...d, link: this.safe(d.link) })) }; }
+  async people(company: string): Promise<StaffSaid> { const a = await this.ask({ ask: "people", company }); if (typeof a["on"] !== "boolean" || !Array.isArray(a["rows"])) throw this.away(); return { on: a["on"], rows: a["rows"] as StaffSaid["rows"] }; }
+  async known(company: string, words: string): Promise<Known[]> { return knownLooked(await this.ask({ ask: "known", company, words })); }
   /** Only a door to the one host named for it. */
   private safe(link: unknown): string { try { const u = new URL(String(link)); if (u.protocol === "https:" && u.hostname === this.opens && !u.username) return u.href; } catch { /* no way to open it is no fault */ } return ""; }
   async about(company: string, addresses: string[]): Promise<WorkRecord[]> {

@@ -209,9 +209,10 @@
    "points",
    "chats",
    "cases",
+   "emails",
    "notes"
   ],
-  "rule": "The one full picture shows each source only when its link in catalog/connections.v1.json is switched on, newest first; nothing appears that the viewer's role may not see."
+  "rule": "The one full picture shows each source only when its link in catalog/connections.v1.json is switched on, newest first; nothing appears that the viewer's role may not see. Emails are asked for in the business's own mail each time and never kept here: the subject and the time, only from mailboxes that said yes (services/mail_seen.py)."
  },
  "duplicates": {
   "rule": "Two records are likely the same person or organisation when their email (lowercased) or phone (digits only, compared as vault fingerprints) match, or their name and organisation match after spaces, case and accents are set aside. Merging keeps the oldest record, joins tags, keeps the newest value of each field and every activity, and can be undone for 30 days.",

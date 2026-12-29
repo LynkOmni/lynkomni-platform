@@ -2158,6 +2158,28 @@
    "planned_events": [],
    "consent": "merchant",
    "build_section": "4B"
+  },
+  {
+   "id": "mail-crm-page",
+   "from": "mail",
+   "to": "lynkcrm",
+   "what": "Emails with a customer stand on that customer's page: the subject and the time, never the words, and only from mailboxes that said yes themselves",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
+  },
+  {
+   "id": "crm-mail-known",
+   "from": "lynkcrm",
+   "to": "mail",
+   "what": "Customers and contacts are offered in the To line of an email while a name is typed, and never copied",
+   "events": [
+    "CustomerRecordCreated"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
   }
  ],
  "journeys": [

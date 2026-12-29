@@ -7,7 +7,7 @@ import { empty, flat, joined, line, MOST, phoneKey, tidy, writeBook, type Card, 
 import { randomName } from "./bytes.js";
 
 /** Someone to send to while a name is typed: a person, or a group with everybody in it. */
-export interface Hint { name: string; address: string; all?: string[] }
+export interface Hint { name: string; address: string; all?: string[]; /** Somebody another service of the business knows. */ there?: boolean }
 export const UNDO_DAYS = 30 * 86_400_000;
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 const SHAPE = [[

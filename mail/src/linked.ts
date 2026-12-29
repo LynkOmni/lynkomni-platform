@@ -1,5 +1,5 @@
 /** The other services of the business beside the mail: their days in the calendar. Asked each time and never copied; which of them are shared at all, the business says over there. */
-import { one, shape, type Sql } from "./store.js"; import { MailError } from "./wrong.js";
+import { one, shape, type Sql } from "./store.js"; import { MailError } from "./wrong.js"; import { isAddress, plain } from "./address.js";
 
 /** The kinds of days, the same as in the one shared calendar of the other services (catalog/shared.v1.json). */
 export const DAY_KINDS = ["bill_due", "booking", "fee_due", "invoice_due", "leave", "lock_date", "promise_to_pay", "rent_due", "shift", "task"] as const;
@@ -18,9 +18,12 @@ export type MoneyFor = "run" | "all";
 const DAY = 86_400_000, MOST = 2000, SPAN = 800, need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 
 export class Linked {
-  constructor(private s: Sql) { shape(s, "linked", [["CREATE TABLE linked (k TEXT PRIMARY KEY, v TEXT NOT NULL)"], ["CREATE TABLE staffed (number TEXT PRIMARY KEY, person TEXT NOT NULL)", "CREATE TABLE offs (person TEXT NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL)"]]); }
+  constructor(private s: Sql) { shape(s, "linked", [["CREATE TABLE linked (k TEXT PRIMARY KEY, v TEXT NOT NULL)"], ["CREATE TABLE staffed (number TEXT PRIMARY KEY, person TEXT NOT NULL)", "CREATE TABLE offs (person TEXT NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL)"], ["CREATE TABLE pages (mailbox TEXT PRIMARY KEY, since INTEGER NOT NULL)"]]); }
   get money(): MoneyFor { return one<{ v: string }>(this.s, "SELECT v FROM linked WHERE k = 'money'")?.v === "all" ? "all" : "run"; }
   setMoney(v: MoneyFor): void { this.s.run("INSERT INTO linked (k, v) VALUES ('money', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", v); }
+  /** The mailboxes whose emails may stand on a customer's page in LynkCRM, and from when: nothing from before the yes ever does. */
+  pages(): { mailbox: string; since: number }[] { return this.s.all<{ mailbox: string; since: number }>("SELECT mailbox, since FROM pages ORDER BY mailbox").map((r) => ({ mailbox: r.mailbox, since: r.since })); }
+  setPage(mailbox: string, on: boolean, now: number): void { if (on) this.s.run("INSERT OR IGNORE INTO pages (mailbox, since) VALUES (?, ?)", mailbox, now); else this.s.run("DELETE FROM pages WHERE mailbox = ?", mailbox); }
   /** Which staff record belongs to which person here. */
   staff(): Map<string, string> { return new Map(this.s.all<{ number: string; person: string }>("SELECT number, person FROM staffed ORDER BY number").map((r) => [r.number, r.person])); }
   /** One record belongs to one person and one person to one record; an empty person takes the tie away. */
@@ -38,6 +41,14 @@ export function staffLooked(x: StaffSaid): StaffSaid {
   const text = (s: unknown, most: number): string => typeof s === "string" ? s.replace(/[\x00-\x1f\x7f]+/g, " ").trim().slice(0, most) : "", ok = (d: unknown): d is string => typeof d === "string" && Number.isFinite(dayAt(d));
   return { on: x.on === true, rows: x.on === true && Array.isArray(x.rows) ? x.rows.filter((r) => r && text(r.number, 80)).slice(0, 20_000).map((r) => ({ number: text(r.number, 80), name: text(r.name, 200), start: ok(r.start) ? r.start : "", left: ok(r.left) ? r.left : null, off: (Array.isArray(r.off) ? r.off : []).filter((o) => o && ok(o.first) && ok(o.last) && o.last >= o.first).slice(0, 50).map((o) => ({ first: o.first, last: o.last })) })) : [] };
 }
+
+/** Somebody the business knows, offered while a name is typed. */
+export interface Known { name: string; address: string }
+export function knownLooked(x: unknown): Known[] {
+  const l = (x as { people?: unknown } | null)?.people; return (Array.isArray(l) ? l : []).slice(0, 8).flatMap((p: Partial<Known>) => typeof p?.address === "string" && isAddress(p.address) ? [{ name: typeof p.name === "string" ? p.name.replace(/[\x00-\x1f\x7f<>]+/g, " ").trim().slice(0, 200) : "", address: plain(p.address) }] : []);
+}
+/** One email on a customer's page: which mailbox it stands in, when, which way and its subject. Never a word of it. */
+export interface PageMail { key: string; box: string; at: number; mine: boolean; subject: string }
 
 /** The days between two moments, for the question to the other services. */
 export function spanOf(from: number, to: number): { from: string; to: string } {

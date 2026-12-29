@@ -152,9 +152,9 @@ export class CrmView {
     if (!this.c.facets) return "";
     const f = this.c.facets({ name, emails });
     if (!f.length) return `<h2>${crlEsc(this.t("c3_title"))}</h2><p class="note">${crlEsc(this.t("c3_how"))}</p><p class="note">${crlEsc(this.t("c3_none"))}</p>`;
-    const card = (x: C360Facet): string => `<section class="of-card c3-card"><h3>${crlEsc(this.t(`c3_area_${x.area}`))}</h3>
-      <table class="of-table"><tbody>${x.lines.map((l) => `<tr><th scope="row">${crlEsc(this.t(l.label))}</th><td>${crlEsc(l.words ? (l.words.map((w) => this.t(w)).join(", ") || this.t("c3_none")) : l.value === "" ? this.t("c3_none") : String(l.value))}</td></tr>`).join("")}</tbody></table>
-      <p class="note">${crlEsc(this.t("c3_from", { from: this.t(`c3_src_${x.from}`), at: x.at }))}</p></section>`;
+    const card = (x: C360Facet): string => `<section class="of-card c3-card"><h3>${crlEsc(this.t(x.area === "emails" ? "gr_ch_email" : `c3_area_${x.area}`))}</h3>
+      <table class="of-table"><tbody>${x.lines.map((l) => `<tr><th scope="row">${l.own ? `<bdi>${crlEsc(l.label)}</bdi>` : crlEsc(this.t(l.label))}</th><td>${crlEsc(l.words ? ([...l.words.map((w) => this.t(w)), ...(l.own ? [String(l.value)] : [])].join(", ") || this.t("c3_none")) : l.value === "" ? this.t("c3_none") : String(l.value))}</td></tr>`).join("")}</tbody></table>
+      <p class="note">${crlEsc(this.t("c3_from", { from: this.t(x.from === "mail" ? "gr_ch_email" : `c3_src_${x.from}`), at: x.at }))}</p></section>`;
     return `<h2>${crlEsc(this.t("c3_title"))}</h2><p class="note">${crlEsc(this.t("c3_how"))}</p><div class="c3-grid">${f.map(card).join("")}</div>`;
   }
   /** Quotes, orders and invoices from LynkInv, read as copies with the day they were read; changing them happens in LynkInv. */

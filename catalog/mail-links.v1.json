@@ -77,11 +77,15 @@
   },
   "timeline": {
    "what": "Emails with a customer stand on that customer's page, with permission: the subject and the time, never the words",
-   "state": "due"
+   "state": "built",
+   "code": "services/mail_seen.py",
+   "test": "tests/test_mail_seen.py"
   },
   "book": {
    "what": "Its people are offered in the To line, with permission, and never copied",
-   "state": "due"
+   "state": "built",
+   "code": "mail/src/side.ts",
+   "test": "mail/test/page.test.ts"
   },
   "inbox": {
    "what": "The emails of a shared mailbox stand in the same inbox as its chats, and one answer counts in both",

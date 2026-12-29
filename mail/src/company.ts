@@ -94,6 +94,9 @@ export class Company {
   /** Who sees the days about money that come from the other services. */
   linkedMoney(): MoneyFor { return this.linked.money; }
   setLinkedMoney(v: MoneyFor): void { this.linked.setMoney(v); }
+  /** The mailboxes whose emails may stand on a customer's page: only those that are open, each since its own yes. */
+  crmPages(): { mailbox: string; address: string; since: number }[] { return this.linked.pages().flatMap((p) => { const r = one(this.s, "SELECT * FROM mailboxes WHERE id = ?", p.mailbox), b = r ? this.info(r) : null; return b?.state === "on" ? [{ ...p, address: b.address }] : []; }); }
+  crmPage(mailbox: string, on: boolean, now: number): void { this.mailbox(mailbox); this.linked.setPage(mailbox, on, now); }
   staffTies(): [string, string][] { return [...this.linked.staff()]; }
   staffTie(number: string, person: string): void { if (person) need(this.person(person)?.state === "on", "person_unknown", person); this.linked.tie(number, person); }
   staffOffs(rows: StaffRow[]): Off[] { return this.linked.offsAre(rows); }
@@ -275,8 +278,10 @@ export class Company {
   setAdmin(person: string, kind: "" | "admin" | "owner"): void { need(this.person(person)?.state === "on", "person_unknown", person); need(kind === "owner" || this.admin(person) !== "owner" || this.admins().filter((a) => a.kind === "owner").length > 1, "last_owner", person); if (kind) this.s.run("INSERT INTO admins (person, kind) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET kind = excluded.kind", person, kind); else this.s.run("DELETE FROM admins WHERE person = ?", person); }
   give(person: string, mailbox: string, may: Right): void { need(this.person(person)?.state === "on", "person_unknown", person); this.mailbox(mailbox); need(RIGHTS.includes(may), "right_unknown", may); this.s.run("INSERT INTO access (person, mailbox, may) VALUES (?, ?, ?) ON CONFLICT (person, mailbox) DO UPDATE SET may = excluded.may, until = NULL, by_person = ''", person, mailbox, may); if (may === "manage" && this.mailbox(mailbox).kind === "person") this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO NOTHING", mailbox, person); }
   /** Whose own mailbox this is: the first person who was given a personal mailbox. Others may help in it, but what is about the person themself goes only to the owner. */
+  /** Every mailbox that is somebody's own. */
+  ownedBoxes(): string[] { return this.s.all<{ mailbox: string }>("SELECT mailbox FROM owners ORDER BY mailbox").map((r) => r.mailbox); }
   ownBoxes(person: string): string[] { return this.s.all<{ mailbox: string }>("SELECT o.mailbox FROM owners o JOIN access a ON a.mailbox = o.mailbox AND a.person = o.person WHERE o.person = ? ORDER BY o.mailbox", person).map((r) => r.mailbox); }
-  handOver(mailbox: string, person: string): void { this.give(person, mailbox, "manage"); this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person", mailbox, person); }
+  handOver(mailbox: string, person: string): void { /* the next person says yes for themselves */ this.linked.setPage(mailbox, false, 0); this.give(person, mailbox, "manage"); this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person", mailbox, person); }
   take(person: string, mailbox: string): void { this.s.run("DELETE FROM access WHERE person = ? AND mailbox = ?", person, mailbox); }
   /** Everybody who may open a mailbox, by name. */
   whoOpens(mailbox: string): { id: string; name: string; may: Right }[] { return this.s.all<{ id: string; name: string }>("SELECT p.id, p.name FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.mailbox = ? ORDER BY p.name", mailbox).map((r) => ({ id: r.id, name: r.name, may: this.may(r.id, mailbox, "manage") ? "manage" : this.may(r.id, mailbox, "answer") ? "answer" : "read" })); }

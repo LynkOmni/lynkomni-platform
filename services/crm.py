@@ -230,7 +230,10 @@ class Customers:
         return n
 
     def timeline(s, m, rid, links_on, role_sources=None):
-        return C.timeline(s.recs[rid].get("timeline") or [], links_on, role_sources)
+        items = s.recs[rid].get("timeline") or []
+        if "emails" in links_on and (role_sources is None or "emails" in role_sources):      # asked for each time, never kept (services/mail_seen.py)
+            items = items + [{"source": "emails", "at": e["at"], "id": e["id"]} for e in s.p.mail_seen.emails(m, rid)["rows"]]
+        return C.timeline(items, links_on, role_sources)
 
     def visit(s, m, rid, state):
         if state not in C.CRM["field"]["visit_states"]:

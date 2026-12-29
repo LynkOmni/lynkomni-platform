@@ -163,6 +163,8 @@ class Platform(_Base):
         s.mail_stops = MailStops(s)                           # one stop list with the business's own mail (mail/src/stops.ts)
         from services.mail_name import MailNames
         s.mail_names = MailNames()                            # a business's automatic emails, from its own address (mail/src/named.ts)
+        from services.mail_seen import MailSeen
+        s.mail_seen = MailSeen(s)                             # the emails with a customer, on their page in LynkCRM (mail/src/linked.ts)
         from services.mail_facts import MailFacts
         s.mail_facts = MailFacts(s)                           # what an automatic email is about, as a neat card (mail/src/card.ts)
         from services.mail_checked import MailChecked
