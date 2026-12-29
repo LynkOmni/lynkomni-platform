@@ -28,6 +28,7 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { locDistanceM, locJoin, locMaySee, locMayStore, locSilence, locTrips, locZoneMoves } from "../../../ts/src/location.js";
+import { fwArea, fwVisits } from "../../../ts/src/fleetwork.js";
 import { LOCATION } from "../../../ts/src/location.generated.js";
 import type { LocFix, LocKept, LocPlace, LocTrip, LocZone } from "../../../ts/src/location.js";
 
@@ -51,11 +52,12 @@ const STAFF = new StaffLock([
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "motion-map", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
 
 // ---- sample units and positions, read only through the real rules. Micro-degrees, whole seconds, millimetres a second.
-interface Unit { id: string; n: number; what: "van" | "truck" | "phone"; name: string; of: string; consent: boolean; on_shift: boolean; every: number }
+interface Unit { id: string; n: number; what: "van" | "truck" | "tractor" | "phone"; name: string; of: string; consent: boolean; on_shift: boolean; every: number }
 const UNITS: Unit[] = [
   { id: "u1", n: 1, what: "van", name: "", of: "d1", consent: true, on_shift: true, every: 30 },
   { id: "u2", n: 2, what: "truck", name: "", of: "d3", consent: true, on_shift: true, every: 30 },
   { id: "u3", n: 3, what: "van", name: "", of: "", consent: true, on_shift: true, every: 30 },
+  { id: "u6", n: 6, what: "tractor", name: "", of: "", consent: true, on_shift: true, every: 30 },
   { id: "p2", n: 4, what: "phone", name: "Aline", of: "d2", consent: true, on_shift: true, every: 30 },
   { id: "p3", n: 5, what: "phone", name: "Paul", of: "d3", consent: true, on_shift: false, every: 30 },
 ];
@@ -63,9 +65,12 @@ const KEEP_S = 30 * 86_400;
 /** Sample streets of a city centre (ts/src/motionstreets.generated.ts), opened once. Every sample trip is driven along them. */
 const AREA = mrStreets(MOTION_STREETS, "2026-12-24"), ROADS = new MotionRoads(AREA.net, "car");
 const DEPOT: LocPlace = [-1_293_000, 36_812_000];
-const ZONES: { id: "depot" | "area"; sign: string; zone: FmZone; stay: number | null }[] = [
+/** A sample field of 300 by 60 metres and the width of the tool that works it. */
+const TOOL_CM = 600, FIELD: LocPlace[] = [[-1_300_000, 36_818_000], [-1_300_000, 36_820_698], [-1_300_540, 36_820_698], [-1_300_540, 36_818_000]];
+const ZONES: { id: "depot" | "area" | "field"; sign: string; zone: FmZone; stay: number | null }[] = [
   { id: "depot", sign: "A", zone: { shape: "circle", lat: DEPOT[0], lon: DEPOT[1], radius_m: 280 }, stay: null },
   { id: "area", sign: "B", zone: { shape: "polygon", points: [[-1_284_000, 36_822_000], [-1_273_000, 36_823_000], [-1_272_000, 36_836_000], [-1_283_000, 36_835_000]] }, stay: 900 },
+  { id: "field", sign: "C", zone: { shape: "polygon", points: FIELD }, stay: null },
 ];
 const now = (): number => Math.floor(Date.now() / 1000);
 let KEPT: Record<string, LocKept[]> = {};
@@ -86,6 +91,11 @@ function along(device: string, from: LocPlace, legs: readonly Leg[], ago = 0, ro
   }
   const start = now() - ago - t; return out.map((x) => ({ ...x, t: x.t + start }));
 }
+/** The tractor goes up and down the field, 75 metres in each thirty seconds: eight lanes of ten, and the first one again. */
+function lanes(): LocFix[] {
+  const out: LocFix[] = [], at: LocPlace[] = [0, 1, 2, 3, 4, 5, 6, 7, 0].flatMap((lane, i) => { const lat = FIELD[0]![0] - 27 - lane * 54, row = [0, 1, 2, 3, 4].map((k): LocPlace => [lat, FIELD[0]![1] + Math.round((k * 2698) / 4)]); return i % 2 ? row.reverse() : row; });
+  const start = now() - (at.length - 1) * 30; at.forEach((x, i) => out.push({ device: "u6", seq: i + 1, t: start + i * 30, lat: x[0], lon: x[1], acc_m: 5, speed_mms: 2500 })); return out;
+}
 function seed(): void {
   const join = (f: LocFix[]): LocKept[] => locJoin(f, "vehicle", now(), KEEP_S).kept;
   const E: LocPlace = [-1_281_000, 36_825_000], F: LocPlace = [-1_276_000, 36_831_000], G: LocPlace = [-1_296_000, 36_829_000];
@@ -96,6 +106,7 @@ function seed(): void {
     u2: join(along("u2", DEPOT, [{ to: [-1_299_000, 36_822_000] }, { to: [-1_291_000, 36_834_000], s: 780, quiet: true }, { to: [-1_277_000, 36_812_000] }, { s: 4800 }])),
     u3: join(along("u3", DEPOT, [{ to: [-1_272_000, 36_808_000] }, { s: 1980 }], 2820)),
     p2: join(along("p2", [-1_298_000, 36_836_000], [{ to: [-1_286_000, 36_838_000] }])),
+    u6: join(lanes()),
     p3: [],                                             // off shift: nothing is kept, so there is nothing to show
   };
 }
@@ -124,7 +135,7 @@ const unitOf = (n: number, what: "kilometer" | "kilometer-per-hour", digits = 0)
 const km = (metres: number): string => unitOf(Math.round(metres / 100) / 10, "kilometer", 1);
 const pace = (mms: number): string => unitOf(Math.round((mms * 36) / 10_000), "kilometer-per-hour");
 const clock = (s: number): string => C.clock(s * 1000);
-const nameOf = (u: Unit): string => (u.what === "van" ? t("mmp_van", { n: num(u.n) }) : u.what === "truck" ? t("mmp_truck", { n: num(u.n) }) : t("mmp_phone", { name: u.name }));
+const nameOf = (u: Unit): string => (u.what === "van" ? t("mmp_van", { n: num(u.n) }) : u.what === "truck" ? t("mmp_truck", { n: num(u.n) }) : u.what === "tractor" ? t("mmp_tractor", { n: num(u.n) }) : t("mmp_phone", { name: u.name }));
 type Doing = "moving" | "still" | "silent" | "off_shift";
 function doing(u: Unit): { is: Doing; says: string } {
   const all = good(u), last = all[all.length - 1];
@@ -145,7 +156,7 @@ function onMap(): FmShow {
   const ok = path.filter((p) => p.state === "ok"), pt = (x: LocKept): LocPlace => [x.lat, x.lon], paths: { pts: LocPlace[]; gap?: boolean }[] = [];
   ok.forEach((p, i) => { const b = ok[i - 1]; if (b && !isGap(b, p)) paths[paths.length - 1]!.pts.push(pt(p)); else { if (b) paths.push({ pts: [pt(b), pt(p)], gap: true }); paths.push({ pts: [pt(p)] }); } });
   const p = path[Math.min(S.at, path.length - 1)], list: Mark[] = u && p ? [{ u, at: p, is: (p.speed_mms ?? 0) > 0 ? "moving" : "still" }] : marksOf(u ? [u] : shown());
-  const label = u && p ? `${nameOf(u)}. ${clock(p.t)} · ${pace(p.speed_mms ?? 0)}` : S.view === "zones" ? `${t("mmp_z_depot")}. ${t("mmp_z_area")}` : list.map((m) => `${nameOf(m.u)}: ${doing(m.u).says}`).join(". ") || t("mmp_none");
+  const label = u && p ? `${nameOf(u)}. ${clock(p.t)} · ${pace(p.speed_mms ?? 0)}` : S.view === "zones" ? `${t("mmp_z_depot")}. ${t("mmp_z_area")}. ${t("mmp_z_field")}` : list.map((m) => `${nameOf(m.u)}: ${doing(m.u).says}`).join(". ") || t("mmp_none");
   const letter = (z: FmZone): LocPlace => (z.shape === "circle" ? [z.lat, z.lon] : z.points[1]!);
   return { key: `${S.view}/${S.open}/${S.trip}/${GATE.limited}`, label, paths, zones: ZONES.map((z) => z.zone), zone_layers: ZONES.map(() => "zones"), offer: { layers: [{ id: "zones", name: t("mmp_zones") }], news: roadNews() },
     marks: [...ZONES.map((z): FmMark => ({ id: `z${z.id}`, at: letter(z.zone), text: z.sign, look: "word", layer: "zones" })), ...path.filter((x) => x.state !== "ok").map((x): FmMark => ({ id: `r${x.seq}`, at: pt(x), text: "", look: "rough" })),
@@ -203,10 +214,22 @@ function detail(u: Unit): string {
   const who = `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("mmp_looked"))}</h3><p class="sub">${esc(t("mmp_looked_rule"))}</p>${looks.map((l) => `<div class="row"><div><strong>${esc(l.who)}</strong><span class="sub">${esc(clock(l.t))}</span></div></div>`).join("")}</section>`;
   return `${title}${offline()}${top}${streets()}<div class="cards">${list}${who}</div>`;
 }
+const span = (s: number): string => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "minute" }).format(Math.round(s / 60));
+const ha = (m2: number): string => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "hectare", maximumFractionDigits: 2 }).format(m2 / 10_000);
+/** How often and how long vehicles were there: totals only, and never a person's phone (ts/src/fleetwork.ts fwVisits). */
+function visits(z: LocZone): string {
+  const own = shown().filter((u) => subject(u) === "asset"); if (!own.length) return "";
+  const v = fwVisits(own.map(fixes), [{ place: "z", zone: z }])[0]!; return v.visits ? `<p><strong>${esc(t("mmp_visits", { n: num(v.visits) }))}</strong> <span class="sub">${esc(t("mmp_visits_time", { all: span(v.total_s), long: span(v.longest_s) }))}</span></p>` : "";
+}
+/** What was worked of the field, from where the tractor was and how wide its tool works (fwArea): an estimate. */
+function field(): string {
+  const u = shown().find((x) => x.what === "tractor"), a = u ? fwArea(fixes(u), FIELD, TOOL_CM) : null; if (!a || "why" in a) return "";
+  return `<p><strong>${esc(t("mmp_f_worked", { a: ha(a.worked_m2), b: ha(a.field_m2) }))}</strong></p><div class="row"><span>${esc(t("mmp_f_left", { a: ha(a.left_m2) }))}</span></div><div class="row"><span>${esc(t("mmp_f_twice", { a: ha(a.twice_m2) }))}</span></div><p class="sub">${esc(t("mmp_f_rule", { w: num(TOOL_CM / 100) }))}</p>`;
+}
 function zones(): string {
   const cards = ZONES.map((z) => {
     const moves = shown().flatMap((u) => locZoneMoves(fixes(u), z.zone, z.stay).map((m) => ({ u, m }))).sort((a, b) => b.m.t - a.m.t).slice(0, 6);
-    return `<section class="card" aria-labelledby="c_${z.id}"><h3 id="c_${z.id}">${z.sign} · ${esc(t(z.id === "depot" ? "mmp_z_depot" : "mmp_z_area"))}</h3>${moves.length ? moves.map(({ u, m }) => `<div class="row"><span>${esc(t(m.what === "entered" ? "mmp_entered" : m.what === "left" ? "mmp_left" : "mmp_stayed", { name: nameOf(u), time: clock(m.t) }))}</span></div>`).join("") : `<p class="sub">${esc(t("mmp_none"))}</p>`}</section>`;
+    return `<section class="card" aria-labelledby="c_${z.id}"><h3 id="c_${z.id}">${z.sign} · ${esc(t(z.id === "depot" ? "mmp_z_depot" : z.id === "area" ? "mmp_z_area" : "mmp_z_field"))}</h3>${z.id === "field" ? field() : visits(z.zone)}${z.id === "field" && shown().some((u) => u.what === "tractor") ? "" : moves.length ? moves.map(({ u, m }) => `<div class="row"><span>${esc(t(m.what === "entered" ? "mmp_entered" : m.what === "left" ? "mmp_left" : "mmp_stayed", { name: nameOf(u), time: clock(m.t) }))}</span></div>`).join("") : `<p class="sub">${esc(t("mmp_none"))}</p>`}</section>`;
   }).join("");
   return `${backLink()}<h2>${esc(t("mmp_zones"))}</h2>${offline()}${SLOT}<div class="cards">${cards}</div>`;
 }
