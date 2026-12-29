@@ -46,7 +46,7 @@ export function vtBallotHtml(v: VtBallotView, o: VtLook): string {
     const n = v.given[i], most = v.ballot === "points" ? v.points : v.top;
     return `<li><div class="vt-row${n ? " on" : ""}" role="group" aria-label="${esc(v.choices[i]!.name)}"><span class="vt-who">${name(i)}</span><span class="vt-step"><button type="button" class="secondary" data-act="vt:less:${i}" aria-label="${esc(v.choices[i]!.name)} −"${!n ? " disabled" : ""}>−</button><output aria-live="polite">${n === undefined ? "–" : esc(o.num(n))}</output><button type="button" class="secondary" data-act="vt:more:${i}" aria-label="${esc(v.choices[i]!.name)} +"${(n ?? 0) >= most ? " disabled" : ""}>+</button></span></div></li>`;
   };
-  return vtCard(`${vtHead(o, v.from, v.title)}<div class="vt-tools">${vtBtn(o, "read", t("vt_read"))}<label class="vt-large"><input type="checkbox" data-act="vt:large"${v.large ? " checked" : ""}><span>${esc(t("vt_large"))}</span></label></div><p class="vt-lead" id="vtLead" role="status">${esc(vtLead(v, o))}</p>
+  return vtCard(`${vtHead(o, v.from, v.title)}<div class="vt-tools">${vtBtn(o, "read", t("vt_aloud"))}<label class="vt-large"><input type="checkbox" data-act="vt:large"${v.large ? " checked" : ""}><span>${esc(t("vt_large"))}</span></label></div><p class="vt-lead" id="vtLead" role="status">${esc(vtLead(v, o))}</p>
     <ul class="vt-list" role="list" aria-labelledby="vtLead" data-order="fixed" data-why="law">${v.order.map(row).join("")}</ul><p class="vt-note"><span>${esc(t("vt_order"))}</span></p>
     ${v.tried && v.look.stop ? noticeHtml(t, { level: "error", text: vtStop(v, o), how: vtLead(v, o) }) : ""}<div class="vt-acts">${vtBtn(o, "go:review", t("vt_next"), true)}</div>`, v.large ? "vt-big" : "");
 }
