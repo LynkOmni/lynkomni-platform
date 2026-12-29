@@ -16,6 +16,7 @@
    ]
   },
   "volt": {
+   "model": "qwen3.5-9b",
    "runs_on": [
     "business_computer",
     "organisation_server",

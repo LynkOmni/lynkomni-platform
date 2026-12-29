@@ -63,7 +63,7 @@ class Own(unittest.TestCase):
         def go(lang):
             c = rian_chat.new_chat("c", "ama", "2026-12-26"); rian_chat.say(c, "A hidden hint", "2026-12-26", True); far = d.chat("ama", "volt", "A hidden hint", lang)
             return Run.answer(c, far, "ideas", "English", "volt", "business_computer", records=Live(far))["why"], c["turns"][-1]["text"]
-        m.kind = "self_harm"; self.assertEqual((None, "We open at 07:30."), go("en")); self.assertNotIn("sort", m.seen)
+        m.kind = "self_harm"; self.assertEqual((None, "We open at 07:30."), go("ar")); self.assertNotIn("sort", m.seen)
         with mock.patch.dict(GUARD["sort"], {"open": {"volt": ["en"]}}):
             self.assertEqual(("help", ""), go("en")); m.kind = "threat"; self.assertEqual(("harmful", ""), go("en")); m.kind = "none"; self.assertEqual((None, "We open at 07:30."), go("en")); self.assertEqual((None, "We open at 07:30."), go("fr"))
 
