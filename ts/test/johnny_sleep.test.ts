@@ -44,6 +44,10 @@ test("SLP-08 a failed payment keeps the room for the time that was said, and a l
 test("SLP-09 filters only show what is true for the guest", () => {
   const P = part(); P.start("hotel", first()); P.input("has.pool", "", true); let h = P.html(); assert.match(h, /Palm Bay/); assert.doesNotMatch(h, /Hilltop/); P.act("clear"); P.input("pets", "", true); h = P.html(); assert.match(h, /Hilltop/); assert.doesNotMatch(h, /Palm Bay/); P.input("pets", "", false); P.input("kids", "1", false); assert.doesNotMatch(P.html(), /City Hostel/, "only for adults"); P.start("accommodation", ""); assert.match(P.html(), /River House/); assert.doesNotMatch(P.html(), /Palm Bay/);
 });
+test("SLP-11 three share the cost: every part is exact, and the room is booked when the last one is in", () => {
+  const P = part(); P.start("hotel", first()); P.act("one:lakeview"); P.act("take:lakeview-2"); P.act("pay"); const id = P.S.id; P.act("open:share"); P.input("t.people", "3", false); assert.equal(P.act("share"), null); // 13,600 over 3: 4,534 + 4,533 + 4,533
+  assert.deepEqual(P.E.get(id)!.parts.map((p) => p.amount), [4_534, 4_533, 4_533]); const r = P.act("part"); assert.equal(r?.do === "pay" && r.amount, 4_534); P.paid(id, 4_534, "mine"); assert.equal(P.orders.get(id)!.state, "held"); P.later("share", id); assert.equal(P.orders.get(id)!.state, "booked");
+});
 test("SLP-10 every page of the review panel draws, and none shows a raw state", () => {
   for (const k of ["house", "house_filters", "house_compare", "house_none", "house_one", "house_rooms", "house_extras", "house_pay", "house_later", "house_there", "house_booked", "house_nights", "house_asked", "house_room", "house_more", "house_cancel", "house_cancelled"]) { const P = part(); P.start("hotel", ""); P.sample(k); assert.ok(P.html().length > 400, k); assert.doesNotMatch(P.html(), /undefined|NaN/, k); }
 });

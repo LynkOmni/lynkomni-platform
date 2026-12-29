@@ -26,10 +26,10 @@ export const bfService = (id: string): (typeof BF.services)[number] | undefined 
 export const bfDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0)!; let z = c; while (c - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String((c - z) % 10); });
 
 export class LiveFind {
-  listings: BfListing[] = []; alerts: BfAlert[] = []; private n = 0;
+  listings: BfListing[] = []; /** Bought on a page of their own (ts/src/stayshopview.ts): never in this search, but their bookings are known by name here. */ others: BfListing[] = []; alerts: BfAlert[] = []; private n = 0;
   /** `money` turns a listing's rate into the same currency only where a real rate is known; without one a price is never compared across currencies. */
   constructor(public book: LiveBooking) {}
-  listing(id: string): BfListing | undefined { return this.listings.find((l) => l.id === id); }
+  listing(id: string): BfListing | undefined { return this.listings.find((l) => l.id === id) ?? this.others.find((l) => l.id === id); }
   private today(s: BkService): string { return bkDate(this.book.now(), this.book.zone(s)); }
 
   /** The first way this can really be booked on one day, or null. */
