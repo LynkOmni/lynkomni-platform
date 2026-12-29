@@ -198,7 +198,7 @@ export class DeviceKeyboard {
     // buttons only: the keys are reached with the arrows and OK, like a real kiosk or TV keyboard
     const s = this.screen(), keysOnly = !!(s && (s.dataset["touch"] === "no" || s.closest('[data-touch="no"]')));
     const pad = k === "number" || k === "phone";
-    const rows = this.rows().map((r) => `<div class="lkb-row">${r.map((c) => (c === "⌫" ? `<button type="button" class="lkb-k lkb-wide" data-kbx="del" aria-label="${kbEsc(t("kb_delete"))}" tabindex="-1">⌫</button>` : keyBtn(c))).join("")}</div>`).join("");
+    const rows = this.rows().map((r) => `<div class="lkb-row${r.length > 10 ? " lkb-many" : ""}${r.length > 11 ? " lkb-most" : ""}">${r.map((c) => (c === "⌫" ? `<button type="button" class="lkb-k lkb-wide" data-kbx="del" aria-label="${kbEsc(t("kb_delete"))}" tabindex="-1">⌫</button>` : keyBtn(c))).join("")}</div>`).join("");
     const orders = !pad && !this.symbols && !this.english && lang === "am" ? `<div class="lkb-row">${K.ethiopic_orders.map((o, i) => `<button type="button" class="lkb-k" data-kbo="${i + 1}" tabindex="-1">${kbEsc(o)}</button>`).join("")}</div>` : "";
     const note = !pad && !this.english && (lang === "ja" || lang.startsWith("zh")) ? `<p class="lkb-note">${kbEsc(t("kb_word_list"))}</p>` : "";
     const bottom = pad

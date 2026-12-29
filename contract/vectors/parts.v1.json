@@ -48773,20 +48773,20 @@
      "gardez-vous mes euros",
      "le change de devises est-il sûr"
     ],
-    "a": "Non. Un partenaire agréé déplace l'argent, et seule sa propre réponse termine un change. Le premier prix affiché est le prix complet. Un change demande internet et n'est jamais gardé pour être envoyé plus tard.",
+    "a": "Non. Un partenaire agréé déplace l'argent, et seule sa propre réponse termine un change. Le premier prix affiché est le prix complet. Un change demande Internet et n'est jamais gardé pour être envoyé plus tard.",
     "source": "catalog/help.v1.json"
    },
    {
     "id": "help-map_offline",
     "topic": "how_to",
-    "q": "La carte fonctionne-t-elle sans internet ?",
+    "q": "La carte fonctionne-t-elle sans Internet ?",
     "also": [
      "utiliser la carte hors ligne",
      "télécharger une carte",
      "navigation sans réseau",
      "carte sans connexion"
     ],
-    "a": "Oui. Téléchargez la zone sur votre téléphone tant que vous avez internet. La dernière zone regardée reste aussi sur le téléphone. Une carte plus ancienne marche toujours et indique son âge.",
+    "a": "Oui. Téléchargez la zone sur votre téléphone tant que vous avez Internet. La dernière zone regardée reste aussi sur le téléphone. Une carte plus ancienne marche toujours et indique son âge.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -48991,7 +48991,7 @@
      "toucher mes gains",
      "payer mon ticket"
     ],
-    "a": "Quand la société de paris confirme le ticket. La boutique vous paie alors une seule fois. Gardez le ticket original, car une copie n’est jamais payée. La boutique a besoin d’internet pour payer.",
+    "a": "Quand la société de paris confirme le ticket. La boutique vous paie alors une seule fois. Gardez le ticket original, car une copie n’est jamais payée. La boutique a besoin d’Internet pour payer.",
     "source": "catalog/help.v1.json"
    },
    {

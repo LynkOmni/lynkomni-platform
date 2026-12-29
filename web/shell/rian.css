@@ -82,7 +82,7 @@
 .rn-line > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
 [dir="rtl"] .rn-line > svg { transform: scaleX(-1); }
 .rn-line polyline { fill: none; stroke: var(--brand-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.rn-line > i { position: absolute; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--brand-ink); border: 2px solid var(--bg-surface); box-sizing: content-box; margin: 0 0 -7px; margin-inline-start: -7px; }
+.rn-line path { fill: none; stroke: var(--brand-ink); stroke-width: 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .rn-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--text-secondary); }
 .rn-shares { display: flex; gap: 2px; block-size: 32px; }
 .rn-shares > i { min-inline-size: 4px; flex-basis: 0; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 14px; background: var(--brand-ink); color: var(--bg-surface); border-radius: var(--radius-small); }
@@ -142,6 +142,7 @@
 .rn-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .rn-list button { inline-size: 100%; justify-content: space-between; border-color: transparent; background: transparent; font-weight: 500; }
 .rn-list button[aria-current="true"] { background: var(--brand-subtle); }
+.rn-list button[aria-current="true"] time { color: var(--text-primary); }
 .rn-list button > span:first-child { overflow-wrap: anywhere; }
 .rn-mem { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .rn-mem li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

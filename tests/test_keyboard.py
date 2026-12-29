@@ -12,6 +12,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 sys.path.insert(0, ROOT)
+from tests.waits import until  # noqa: E402
 from core import keyboards as KB  # noqa: E402
 try:
     from playwright.sync_api import sync_playwright
@@ -138,11 +139,24 @@ class Keyboard(unittest.TestCase):
                     pg.close()
             b.close()
 
+    def test_every_key_stands_inside_a_phone_in_languages_with_many_letters(self):
+        out = "() => { const k = document.querySelector('.lkb').getBoundingClientRect(); return [...document.querySelectorAll('.lkb button')].filter((b) => { const r = b.getBoundingClientRect(); return r.left < k.left - 1 || r.right > k.right + 1 || r.width < 18; }).map((b) => b.textContent); }"
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for lang in ("ta", "hi", "bn", "vi", "ar", "th", "el", "pl", "am"):
+                with self.subTest(lang=lang):
+                    pg, errors = page(b, "merchant-phone")
+                    until(pg, "document.documentElement.dataset.ready !== undefined"); pg.select_option("#cLang", lang); pg.wait_for_timeout(500)
+                    pg.evaluate("__go('assistant_chat')"); pg.wait_for_timeout(700); pg.locator("#rn-text").click(); pg.wait_for_timeout(300)
+                    self.assertEqual(pg.evaluate(out), [], "a key outside the phone, or too narrow to press"); self.assertEqual(errors, [])
+                    pg.close()
+            b.close()
+
     def test_a_long_question_to_lynkassist_never_pushes_send_under_the_keys(self):
         with sync_playwright() as p:
             b = p.chromium.launch()
             pg, errors = page(b, "merchant-phone")
-            pg.wait_for_function("document.documentElement.dataset.ready"); pg.wait_for_timeout(1200)
+            until(pg, "document.documentElement.dataset.ready !== undefined"); pg.wait_for_timeout(1200)
             pg.evaluate("__go('assistant_chat')"); pg.wait_for_timeout(1200)
             pg.locator("#rn-text").click(); pg.keyboard.type("Tell me a story about a green cat that lives beside a long river"); pg.wait_for_timeout(400)
             send, keys = pg.locator('[data-act="rn:send"]').bounding_box(), pg.locator(".lkb").bounding_box()
