@@ -279,6 +279,13 @@
    "shown_on": "LynkJobs (built in 8B)",
    "lands_in": "a job application in LynkJobs",
    "reply": "none; the owner is told in the app"
+  },
+  {
+   "id": "email_in_print",
+   "address": "{username}+print@in.lynkomni.com",
+   "shown_on": "app.lynkomni.com/business/devices (Printing, Print by email)",
+   "lands_in": "a paper that waits at the printer for who sent it, or for who invited the guest",
+   "reply": "none; the paper is shown under Papers that wait"
   }
  ]
 }

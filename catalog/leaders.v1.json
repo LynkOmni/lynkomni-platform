@@ -9654,51 +9654,51 @@
     {
      "id": "file_from_browser",
      "leader": "Web printing of a file",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "A PDF or a picture, judged by its bytes, with copies, colour, both sides and the printer; it can wait until the person is there, and nothing is kept",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
     },
     {
      "id": "print_by_email",
      "leader": "Printing by email, also for guests",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "The paper always waits for its owner; a guest prints for 1, 7 or 30 days and the permission ends by itself; an unknown sender is only counted",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts, services/print_mail.py, tests/test_print_mail.py"
     },
     {
      "id": "print_elsewhere",
      "leader": "Off-network printing to another site",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "Any site is chosen while printing, and the paper waits there for its owner",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
     },
     {
      "id": "code_on_printer",
      "leader": "A code on the printer",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "The code holds a random mark, never a name or an address, and opens the printer on any phone",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
     },
     {
      "id": "floor_plan",
      "leader": "Floor maps with the printers",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "LynkLayout's own drawing with a picture of the floor under it; pressing a printer prints there or adds it",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
     },
     {
      "id": "reports_by_themselves",
      "leader": "Scheduled print reports",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "A link every week or month, never the figures, only to people who may see them, and nothing for a time without printing",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
     },
     {
      "id": "scans",
      "leader": "Copy and scan tracking, scanning to email and storage",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "Scans go only to the person, by email or into LynkFiles; copies count against the limits; only the number of pages is kept",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
     },
     {
      "id": "installed_app",

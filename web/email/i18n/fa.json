@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "fbca68917db4243233a793678943e9edfade6f5c783d2c39841b6fddd1b3c001",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -98,6 +98,7 @@
   "em_passkey_removed": "یک کلید عبور از حساب شما برداشته شد",
   "em_payout_change_requested": "تغییر حسابی که پولتان به آن واریز می‌شود در انتظار است",
   "em_please_sign": "سندی در انتظار امضای شماست",
+  "em_print_report_ready": "گزارش چاپ آماده است",
   "em_receipt": "رسید شما",
   "em_recovery_attempts_blocked": "جلوی تلاش‌ها برای ورود به حساب شما را گرفتیم",
   "em_recovery_cancelled": "بازیابی حساب متوقف شد",

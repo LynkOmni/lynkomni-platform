@@ -22,7 +22,7 @@ import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { practiceShop } from "../../../ts/src/hwlive.js";
-import { practicePrinting, printingAct, printingHtml, printingInput } from "../../../ts/src/printview.js";
+import { practicePrinting, printingAct, printingFile, printingHtml, printingInput, printingOpened } from "../../../ts/src/printview.js";
 import { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
 import { panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import { buildPack } from "../../../ts/src/assist.js";
@@ -140,11 +140,12 @@ function sales(): string {
 /** All hardware of the business (DRIVER UPDATE D26), on practice hardware here. */
 const dqDecimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const HWL = practiceShop(() => Math.floor(Date.now() / 1000)), HWS = dvState(), PRT = practicePrinting(() => Math.floor(Date.now() / 1000), "owner");
+printingOpened(PRT, location.search);
 function devices(): string {
   const list = [["device_kind_handheld", true, 1], ["device_kind_tablet", true, 3], ["device_kind_phone", false, 50]] as const;
   return `<h1>${esc(t("devices"))}</h1><p class="note">${esc(t("needs_registered_device"))}</p><ul class="rows">${list.map(([k, active, h]) => `<li><span>${icon("ui-lock")}${esc(t(k))}</span><span>${esc(t("last_seen", { when: C.clock(now - h * H) }))}</span><span>${active ? chip("confirmed") : chip("failed")}</span>${active ? `<button class="secondary" data-act="revoke">${esc(t("revoke"))}</button>` : ""}</li>`).join("")}</ul>
     <p class="note">${esc(t("sell"))}: ${esc(webRule("sell", false) === "registered_device" ? t("needs_registered_device") : "")}</p>
-    <h2 class="dv-top">${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x) })}${printingHtml(PRT, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x), me: "owner", money: (x) => C.money(x), decimals: dqDecimals(), team: (x) => t(`dv_p_${x}`) })}`;
+    <h2 class="dv-top">${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x) })}${printingHtml(PRT, { t, icon, when: (x) => C.clock(x * 1000), role: "owner", primary: "primary", secondary: "secondary", n: (x) => String(x), me: "owner", day: (x) => C.date(x * 1000), money: (x) => C.money(x), decimals: dqDecimals(), team: (x) => t(`dv_p_${x}`) })}`;
 }
 // ---- PERMISSIONS UPDATE (section 109): this computer's access and the team's roles ------------------------------------------
 /** The owner's own computer: what this browser lets LynkOmni use, with Ask now through LynkOmni's card first. The team's roles use
@@ -446,7 +447,7 @@ const WAIT = new PageWait();
 /** The footer's newsletter email (section 4C point 1): drawn by the shared email part, its text kept across redraws. */
 const NEWS = { text: "" };
 const newsBox = (label: string): string => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text });
-const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
+const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (id, v) => { if (id === FOOTER_EMAIL_ID) NEWS.text = v.text; } });
 /** A press on a page redraws it: it stays where it was, with the same button in focus, unless it went to another page or has something
  *  new to say, which stands at the top. */
 let shownAt = "";
@@ -611,6 +612,7 @@ function main(): void {
     if (el.dataset["in"]?.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(el.dataset["in"], c.type === "checkbox" ? String(c.checked) : el.value); return; }
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("or:")) { OR.input(el.dataset["in"] ?? "", el.value, (el as unknown as HTMLInputElement).checked); if (el.dataset["in"] !== "or:name") draw(); return; }
+    if ((el.dataset["file"] ?? "").startsWith("dq:")) { const x = (el as unknown as HTMLInputElement).files?.[0]; if (x) printingFile(PRT, el.dataset["file"] ?? "", x, draw); return; }
     if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as unknown as HTMLInputElement, adp().desk, () => draw()); return; }
     if (el.dataset["act"]?.startsWith("ps:")) { psAct(el.dataset["act"].slice(3)); return; }
     if (el.dataset["in"]?.startsWith("ps:")) { if (PD.input(el.dataset["in"].slice(3), el.value)) draw(); return; }

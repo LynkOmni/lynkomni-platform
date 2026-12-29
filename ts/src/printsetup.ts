@@ -8,7 +8,7 @@ import { noticeHtml } from "./errorbox.js";
 import { dvEsc, type DvLook } from "./hwview.js";
 
 const DQ_REG = DRIVER_FLEET;
-export interface DqLook extends DvLook { me: string; money: (minor: number) => string; team: (id: string) => string; decimals: number }
+export interface DqLook extends DvLook { me: string; /** The day of a moment, in the reader's own way of writing it. */ day: (at: number) => string; money: (minor: number) => string; team: (id: string) => string; decimals: number }
 /** What a person typed and opened on this page. */
 export interface DqForm { f: Record<string, string>; tick: Set<string>; tab: string; open: string; said: { ok: boolean; text: string } | null; rows: { row: number; what: string }[] }
 export const dqForm = (): DqForm => ({ f: {}, tick: new Set(), tab: "", open: "", said: null, rows: [] });
@@ -44,9 +44,9 @@ export function mineHtml(F: LiveDriverFleet, W: DqForm, w: FltWho, L: DqLook): s
 }
 
 /** What only the owner or a manager sees: five parts, one open at a time. */
-export function setupHtml(F: LiveDriverFleet, W: DqForm, w: FltWho, L: DqLook, teams: readonly string[]): string {
+export function setupHtml(F: LiveDriverFleet, W: DqForm, w: FltWho, L: DqLook, teams: readonly string[], /** The code that hangs on a printer. */ code: (id: string) => string = () => ""): string {
   if (!fltMay(L.role)) return ""; const t = L.t, D = new DqFields(L, W);
-  const body = W.tab === "printers" ? dqPrinters(F, W, w, L, teams, D) : W.tab === "limits" ? dqLimits(F, W, L, teams, D) : W.tab === "apps" ? dqApps(F, L) : W.tab === "moving" ? dqMoving(F, W, L, D) : W.tab === "changes" ? dqChanges(F, L, teams) : "";
+  const body = W.tab === "printers" ? dqPrinters(F, W, L, teams, D, code) : W.tab === "limits" ? dqLimits(F, W, L, teams, D) : W.tab === "apps" ? dqApps(F, L) : W.tab === "moving" ? dqMoving(F, W, L, D) : W.tab === "changes" ? dqChanges(F, L, teams) : "";
   return `<section class="dv-place dq-set"><div class="dv-row dq-tabs" role="group" aria-label="${dvEsc(t("dq_title"))}">${DQ_TABS.map((x) => dqBtn(L, `tab:${x}`, x === "changes" ? "dv_history" : `dq_${x}`, false, W.tab === x)).join("")}</div>${body}</section>`;
 }
 const dqSites = (F: LiveDriverFleet): string[] => [...new Set(F.printers.map((p) => p.site))].sort();
@@ -57,13 +57,13 @@ function dqAbout(W: DqForm, L: DqLook, D: DqFields, fresh: boolean): string {
     <div class="dq-ticks">${D.tick("color", t("dq_p2"))}${D.tick("both", t("dq_sides"))}${D.tick("hide", t("dq_hide"))}</div><h4>${dvEsc(t("dq_price"))}</h4><div class="dq-form">${DQ_PRICES.filter(([k]) => W.tick.has("color") || !k.startsWith("color")).map(([k, word]) => D.text(`pr_${k}`, word, L.decimals ? "1.25" : "125", ' inputmode="decimal"', k.endsWith("2") ? "dq_sides" : "")).join("")}</div>`;
 }
 const dqTo = (L: DqLook, g: { kind: FltFor; to: string }): string => (g.kind === "all" ? L.t("dq_all") : g.kind === "person" ? dqAt(g.to) : g.kind === "team" ? `${L.t("dq_team")}: ${L.team(g.to)}` : L.t(`dv_p_${g.to}`));
-function dqPrinters(F: LiveDriverFleet, W: DqForm, w: FltWho, L: DqLook, teams: readonly string[], D: DqFields): string {
+function dqPrinters(F: LiveDriverFleet, W: DqForm, L: DqLook, teams: readonly string[], D: DqFields, code: (id: string) => string): string {
   const t = L.t, sites = dqSites(F), who = (W.f["gkind"] ?? "all") as FltFor;
   const change = (p: FltPrinter): string => `${dqAbout(W, L, D, false)}<div class="dv-row">${dqBtn(L, `save:${p.id}`, "ppl_sv_save", true)}${dqBtn(L, `gone:${p.id}`, "dv_remove")}${dqBtn(L, "close", "ppl_sv_close")}</div>
     <h4>${dvEsc(t("dq_who"))}</h4>${F.gives.some((g) => g.printer === p.id) ? `<ul class="dq-teams" data-order="alpha">${F.gives.filter((g) => g.printer === p.id).map((g) => `<li data-label="${dvEsc(dqTo(L, g))}"><strong>${dvEsc(dqTo(L, g))}${g.first ? ` · ${dvEsc(t("dq_first"))}` : ""}</strong>${dqBtn(L, `back:${g.kind}:${g.to}:${p.id}`, "dv_remove")}</li>`).join("")}</ul>` : ""}
-    <div class="dq-form">${D.pick("gkind", "dq_who", [["all", t("dq_all")], ["place", t("ppl_qu_place")], ["team", t("dq_team")], ["person", t("dq_person")]])}${who === "place" ? D.pick("gplace", "dv_where", DQ_PLACES.map((x) => [x, t(`dv_p_${x}`)] as const)) : who === "team" ? D.pick("gteam", "dq_team", teams.map((x) => [x, L.team(x)] as const)) : who === "person" ? D.text("gperson", "username", "username", ' dir="ltr"') : ""}</div><div class="dq-ticks">${D.tick("gfirst", t("dq_first"))}</div><div class="dv-row">${dqBtn(L, `give:${p.id}`, "dv_add")}</div>`;
+    <div class="dq-form">${D.pick("gkind", "dq_who", [["all", t("dq_all")], ["place", t("ppl_qu_place")], ["team", t("dq_team")], ["person", t("dq_person")]])}${who === "place" ? D.pick("gplace", "dv_where", DQ_PLACES.map((x) => [x, t(`dv_p_${x}`)] as const)) : who === "team" ? D.pick("gteam", "dq_team", teams.map((x) => [x, L.team(x)] as const)) : who === "person" ? D.text("gperson", "username", "username", ' dir="ltr"') : ""}</div><div class="dq-ticks">${D.tick("gfirst", t("dq_first"))}</div><div class="dv-row">${dqBtn(L, `give:${p.id}`, "dv_add")}</div>${code(p.id)}`;
   const card = (p: FltPrinter): string => `<li class="dv-card${W.open === p.id ? " dq-open" : ""}"><div class="dv-head"><strong data-names="off">${dvEsc(p.name)}</strong><span>${dvEsc(t(p.works ? "emk_hwc_connected" : "emk_hwc_broken"))}</span></div><p class="dv-sub">${dvEsc(dqKind(L, p.role))} · ${dvEsc(t(`dv_p_${p.place}`))}${sites.length > 1 ? ` · <span data-names="off">${dvEsc(p.site)}</span>` : ""}</p>${p.address ? `<p class="dv-sub"><code dir="ltr" data-names="off">${dvEsc(p.address)}</code></p>` : ""}${W.open === p.id ? change(p) : `<div class="dv-row">${dqBtn(L, `edit:${p.id}`, "change")}</div>`}</li>`;
-  void w; return `<ul class="dv-list" data-order="alpha">${[...F.printers].sort((a, b) => (a.name < b.name ? -1 : 1)).map(card).join("")}</ul>${W.open ? `<div class="dv-row">${dqBtn(L, "close", "dq_new")}</div>` : `<h3>${dvEsc(t("dq_new"))}</h3>${dqAbout(W, L, D, true)}<div class="dv-row">${dqBtn(L, "put", "dv_add", true)}</div>`}`;
+  return `<ul class="dv-list" data-order="alpha">${[...F.printers].sort((a, b) => (a.name < b.name ? -1 : 1)).map(card).join("")}</ul>${W.open ? `<div class="dv-row">${dqBtn(L, "close", "dq_new")}</div>` : `<h3>${dvEsc(t("dq_new"))}</h3>${dqAbout(W, L, D, true)}<div class="dv-row">${dqBtn(L, "put", "dv_add", true)}</div>`}`;
 }
 function dqLimits(F: LiveDriverFleet, W: DqForm, L: DqLook, teams: readonly string[], D: DqFields): string {
   const t = L.t, person = W.f["lkind"] === "person", by = (W.f["lby"] ?? "pages") as FltBy;
@@ -86,7 +86,7 @@ function dqChanges(F: LiveDriverFleet, L: DqLook, teams: readonly string[]): str
 export const saidHtml = (W: DqForm, L: DvLook): string => (W.said ? noticeHtml(L.t, W.said.ok ? { level: "success", text: L.t(W.said.text) } : { level: "error", text: L.t(W.said.text), how: L.t("dq_fix") }) : "");
 
 /** A whole number a person typed, in the digits of the scripts we know. */
-const dqWhole = (s: string): number => ckParseAmount(s, 0) ?? -1;
+export const dqWhole = (s: string): number => ckParseAmount(s, 0) ?? -1;
 export function setupAct(F: LiveDriverFleet, W: DqForm, w: FltWho, k: string, v: string, role: string, decimals: number, kindOf: (word: string) => string): boolean {
   const f = W.f, me = w.id, say = (r: FltDone): boolean => { const why = r.ok ? "" : r.why; W.said = { ok: r.ok, text: r.ok ? "dq_changed" : ["person", "address", "already", "self_only", "nothing"].includes(why) ? `dq_x_${why}` : why === "too_many" ? "dq_x_number" : "dq_x_other" }; return r.ok; };
   /** The prices of 100 pages, in thousandths for one page: exact, never a fraction of a coin. */

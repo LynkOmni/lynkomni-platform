@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "fbca68917db4243233a793678943e9edfade6f5c783d2c39841b6fddd1b3c001",
  "texts": {
   "em_account_close_requested": "I-akhawunti yakho izovalwa",
   "em_account_created": "I-akhawunti yakho ye-LynkOmni isilungile",
@@ -98,6 +98,7 @@
   "em_passkey_removed": "Ukhiye wokungena ususiwe ku-akhawunti yakho",
   "em_payout_change_requested": "Ushintsho lwe-akhawunti engena kuyo imali yakho lulindile",
   "em_please_sign": "Idokhumenti ilinde isiginesha yakho",
+  "em_print_report_ready": "Umbiko wokuphrinta usulungile",
   "em_receipt": "Irisidi yakho",
   "em_recovery_attempts_blocked": "Sivimbe imizamo yokungena ku-akhawunti yakho",
   "em_recovery_cancelled": "Ukubuyiswa kwe-akhawunti kumisiwe",

@@ -11,8 +11,8 @@ export const fltDocs = (): FltDoc[] => Object.keys(FLT.documents) as FltDoc[];
 export type FltState = "queued" | "sent" | "accepted" | "confirmed" | "failed";
 export type FltWait = "" | "owner" | "printer" | "yes" | "look";
 /** What a page costs is the business's own figure, in whole minor units for 1,000 pages; without one no cost is shown. */
-export interface FltPrinter { id: string; name: string; site: string; place: string; role: string; model: string; color: boolean; works: boolean; address?: string; cost?: { mono: number; color: number; both?: { mono: number; color: number } }; note?: string; both?: boolean; hidden?: boolean }
-export interface FltAsk { key: string; by: string; team: string; site: string; place?: string; role: string; doc: FltDoc; pages: number; copies: number; color: boolean; both?: boolean; data: Uint8Array; source: string }
+export interface FltPrinter { id: string; name: string; site: string; place: string; role: string; model: string; color: boolean; works: boolean; address?: string; cost?: { mono: number; color: number; both?: { mono: number; color: number } }; note?: string; both?: boolean; hidden?: boolean; /** The random mark in the code on it, made when the code is first asked for. */ code?: string }
+export interface FltAsk { key: string; by: string; team: string; site: string; place?: string; role: string; doc: FltDoc; pages: number; copies: number; color: boolean; both?: boolean; data: Uint8Array; source: string; /** The printer the person chose; another takes over only when it does not work. */ want?: string; /** The guest whose paper it is, and only then. */ guest?: string }
 export type FltBy = (typeof FLT.caps.by)[number];
 export type FltEvery = (typeof FLT.caps.every)[number];
 export interface FltCap { kind: "team" | "person"; id: string; by: FltBy; most: number; every: FltEvery }
@@ -20,9 +20,9 @@ export type FltFor = (typeof FLT.gives)[number];
 /** A printer somebody has without asking: everybody, a place, a team or one person; `first` makes it their first choice. */
 export interface FltGive { printer: string; kind: FltFor; to: string; first: boolean }
 export interface FltWho { id: string; team: string; place: string; site: string }
-export interface FltJob { n: number; key: string; by: string; team: string; site: string; place: string; role: string; doc: FltDoc; pages: number; copies: number; color: boolean; sha: string; source: string; at: number; state: FltState; waits: FltWait; printer: string; tried: string[]; cost: number | null; both: boolean | null; helper: string; ended: number | null; why: string; yes_by: string }
+export interface FltJob { n: number; key: string; by: string; team: string; site: string; place: string; role: string; doc: FltDoc; pages: number; copies: number; color: boolean; sha: string; source: string; at: number; state: FltState; waits: FltWait; printer: string; tried: string[]; cost: number | null; both: boolean | null; helper: string; want: string; guest: string; ended: number | null; why: string; yes_by: string }
 export interface FltLine { at: number; what: string; by: string; about: string }
-export type FltWhy = "not_allowed" | "not_found" | "source" | "too_many" | "nothing" | "pin" | "locked" | "same_person" | "not_yours" | "wrong_state" | "changed" | "already" | "no_reason" | "self_only" | "person" | "busy" | "address";
+export type FltWhy = "not_allowed" | "not_found" | "source" | "too_many" | "nothing" | "pin" | "locked" | "same_person" | "not_yours" | "wrong_state" | "changed" | "already" | "no_reason" | "self_only" | "file" | "off" | "person" | "busy" | "address";
 export type FltDone<T = object> = ({ ok: true } & T) | { ok: false; why: FltWhy };
 const fltNo = (why: FltWhy): { ok: false; why: FltWhy } => ({ ok: false, why });
 export const fltMay = (role: string): boolean => (FLT.may_change as readonly string[]).includes(role);
@@ -107,7 +107,7 @@ export class LiveDriverFleet {
     if (!this.sources.has(a.source)) { this.note("source_refused", a.by, a.source); return fltNo("source"); }
     const sha = shaHex(sha256(a.data)), was = this.jobs.find((j) => j.key === a.key && j.source === a.source); if (was) return was.sha === sha && was.by === a.by ? { ok: true, job: was } : fltNo("changed");
     if (!(a.doc in FLT.documents) || !a.data.length) return fltNo("nothing"); if (!fltWhole(a.pages, 1, FLT.pages_max) || !fltWhole(a.copies, 1, FLT.copies_max)) return fltNo("too_many");
-    const j: FltJob = { n: ++this.n, key: a.key, by: a.by, team: a.team, site: a.site, place: a.place ?? "", role: a.role, doc: a.doc, pages: a.pages, copies: a.copies, color: a.color, sha, source: a.source, at: this.now(), state: "queued", waits: FLT.documents[a.doc].private ? "owner" : "", printer: "", tried: [], cost: null, both: a.both ?? null, helper: "", ended: null, why: "", yes_by: "" };
+    const j: FltJob = { n: ++this.n, key: a.key, by: a.by, team: a.team, site: a.site, place: a.place ?? "", role: a.role, doc: a.doc, pages: a.pages, copies: a.copies, color: a.color, sha, source: a.source, at: this.now(), state: "queued", waits: FLT.documents[a.doc].private ? "owner" : "", printer: "", tried: [], cost: null, both: a.both ?? null, helper: "", want: a.want ?? "", guest: a.guest ?? "", ended: null, why: "", yes_by: "" };
     this.jobs.push(j); this.data.set(j.n, a.data); this.go(j); return { ok: true, job: j };
   }
   /** On to the printer when nothing holds it back; a limit is asked before a printer is looked for. */
@@ -116,7 +116,7 @@ export class LiveDriverFleet {
     if (!p || !p.works) { j.waits = "printer"; return; } j.waits = ""; j.printer = p.id; j.state = "sent"; j.both ??= p.both ?? false; j.cost = fltCost(p, j);
   }
   /** The person's own first choice, when it works and can do this paper. */
-  private liked(j: FltJob): FltPrinter | null { const f = this.mine({ id: j.by, team: j.team, place: j.place, site: j.site }).find((x) => x.first)?.p; return f && f.works && f.role === j.role && (!j.color || f.color) && !j.tried.includes(f.id) ? f : null; }
+  private liked(j: FltJob): FltPrinter | null { const c = this.get(j.want); if (c && c.works && !j.tried.includes(c.id)) return c; const f = this.mine({ id: j.by, team: j.team, place: j.place, site: j.site }).find((x) => x.first)?.p; return f && f.works && f.role === j.role && (!j.color || f.color) && !j.tried.includes(f.id) ? f : null; }
   private settle(): void { for (const j of this.jobs) if (j.state === "queued" && (j.waits === "printer" || j.waits === "")) this.go(j); }
   /** Its owner stands at a printer and types their own PIN: everything of theirs that waits comes out there, at any site. */
   release(who: string, pinOk: boolean, printer: string, only?: readonly number[]): FltDone<{ jobs: FltJob[] }> {
@@ -134,8 +134,8 @@ export class LiveDriverFleet {
   private end(j: FltJob, state: "confirmed" | "failed", why = ""): void { j.state = state; j.waits = ""; j.why = why; j.ended = this.now(); if (state === "failed") j.cost = null; this.data.delete(j.n); }
 
   // ---- what the printer says; a repeat changes nothing
-  answer(n: number, what: "accepted" | "confirmed" | "refused"): void {
-    const j = this.job(n); if (!j || (j.state !== "sent" && j.state !== "accepted") || j.waits === "look") return;
+  answer(n: number, what: "accepted" | "confirmed" | "refused", pages?: number): void {
+    const j = this.job(n); if (!j || (j.state !== "sent" && j.state !== "accepted") || j.waits === "look") return; if (what === "confirmed" && pages && fltWhole(pages, 1, FLT.pages_max)) { j.pages = pages; const p = this.get(j.printer); if (p) j.cost = fltCost(p, j); }                // the printer counted the pages itself
     if (what === "accepted") j.state = "accepted"; else if (what === "confirmed") this.end(j, "confirmed"); else { j.tried.push(j.printer); this.back(j); } this.settle();
   }
   private back(j: FltJob): void { j.printer = ""; j.cost = null; j.state = "queued"; j.waits = ""; this.go(j); }
