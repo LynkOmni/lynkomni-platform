@@ -58,6 +58,12 @@ class Contract(unittest.TestCase):
         only = next(u for u in asked if "Look for one thing only" in u and '"term":"renewal"' in u); self.assertIn("[1] It goes on for 12 months", only); self.assertNotIn("14 days", only)   # only the sentence that speaks of it
         self.assertNotIn("near", self.go(P(*GOOD), P(*GOOD)))
 
+    def test_two_days_nobody_read_are_still_shown_to_the_person(self):
+        text = "Contrato assinado em 2 de março de 2027.\nO contrato vale de 1 de abril de 2027 a 31 de março de 2028. As faturas são pagas em 30 dias."
+        r = K.read(text, "t", "Contoso", lambda s, u: "{}"); both = "O contrato vale de 1 de abril de 2027 a 31 de março de 2028."
+        self.assertEqual({}, r["fields"]); self.assertEqual({"start": both, "end": both}, r["near"])
+        self.assertNotIn("near", K.read("Contrato assinado em 2 de março de 2027.", "t", "Contoso", lambda s, u: "{}"))   # one day alone may be the day of signing
+
     def test_a_last_day_before_the_checked_first_day_is_none(self):
         text = "Signed on 12 February 2027. It begins on 1 March 2027."; both = P(("start", "2027-03-01", 1, "It begins on 1 March 2027"), ("end", "2027-02-12", 1, "Signed on 12 February 2027"))
 

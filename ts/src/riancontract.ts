@@ -16,10 +16,11 @@ export interface RtmRead { text: string; title: string; party: string; fields: P
 
 /** The words people use for a term, in every finished language. */
 const RTM_NEAR = Object.entries(RTM.seek.words).map(([t, ws]) => [t, new RegExp((ws as readonly string[]).map((w) => riWordAt(riMarks(w.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("|"), "u")] as const);
+const rtmSentences = (text: string): string[] => text.split(/(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n/).map((s) => s.trim()).filter((s) => s);
 /** The sentences of a text that hold a word people use for this term. */
 export function rtmNear(term: string, text: string): string[] {
   const re = RTM_NEAR.find(([t]) => t === term)?.[1]; if (!re) return [];
-  return text.split(/(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n/).map((s) => s.trim()).filter((s) => s && re.test(riMarks(s.toLowerCase())));
+  return rtmSentences(text).filter((s) => re.test(riMarks(s.toLowerCase())));
 }
 const rtmDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
 /** Every calendar day written in a text. 03/04/2027 can be two days, so it is none. */
@@ -112,7 +113,8 @@ export function rtmResult(job: RtmJob): RtmRead {
     if (Array.isArray(one.value)) { fields.value = { value: one.value[0], sure: bp, quote: one.quote }; fields.currency = { value: one.value[1], sure: bp, quote: one.quote }; } else fields[term] = { value: one.value, sure: bp, quote: one.quote };
   }
   if (fields.start && fields.end && fields.end.value < fields.start.value) { if (fields.start.sure >= RTM.sure_bp && fields.end.sure < RTM.sure_bp) delete fields.end; else fields.start.sure = fields.end.sure = RTM.unsure_bp; }   // the first day is checked: a day before it is the day of signing; else one of the two is another day
-  const near = Object.fromEntries(RTM_NEAR.flatMap(([t]) => { const x = fields[t as keyof typeof fields] ? undefined : job.passages.flatMap((p) => rtmNear(t, p.text))[0]; return x ? [[t, Array.from(x).slice(0, RTM.quote_chars_max).join("")]] : []; }));   // nobody read it, but a sentence speaks of it: the person sees it
+  const two = !fields.start && !fields.end ? job.passages.flatMap((p) => rtmSentences(p.text)).find((s) => rtmDays(s).length === 2) : undefined, cut = (s: string): string => Array.from(s).slice(0, RTM.quote_chars_max).join("");   // neither day was read: a sentence with two days in it probably names both
+  const near = Object.fromEntries(RTM_NEAR.flatMap(([t]) => { const x = fields[t as keyof typeof fields] ? undefined : job.passages.flatMap((p) => rtmNear(t, p.text))[0]; return x ? [[t, cut(x)]] : []; }).concat(two ? [["start", cut(two)], ["end", cut(two)]] : []));   // nobody read it, but a sentence speaks of it: the person sees it
   return { text: job.text, title: job.title, party: rtmMost(job.party), fields, ...(Object.keys(near).length ? { near } : {}) };
 }
 /** LynkFiles' reader on LynkRian: a document's words are read first (on the business's own computer or LynkOmni's server), then handed over once. */

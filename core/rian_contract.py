@@ -19,11 +19,15 @@ _UNIT = {u: re.compile("|".join(rian._start(w) + ("" if rian._UNSPACED.search(w)
 _NEAR = {t: re.compile("|".join(rian._start(rian._plain_marks(w.lower())) for w in ws)) for t, ws in RULES["seek"]["words"].items()}
 
 
+def _sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n", text) if s.strip()]
+
+
 def near(term, text):
     """The sentences of a text that hold a word people use for this term, in any finished language."""
     if term not in _NEAR:
         return []
-    return [s.strip() for s in re.split(r"(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n", text) if s.strip() and _NEAR[term].search(rian._plain_marks(s.lower()))]
+    return [s for s in _sentences(text) if _NEAR[term].search(rian._plain_marks(s.lower()))]
 
 
 def _day(y, m, d):
@@ -222,6 +226,9 @@ def result(job):
             fields["start"]["sure"] = fields["end"]["sure"] = RULES["unsure_bp"]   # one of the two is another day of the contract
     out = {"text": job["text"], "title": job["title"], "party": max(dict.fromkeys(names), key=names.count) if names else "", "fields": fields}
     left = {t: s for t in _NEAR if t not in fields for s in [next((s for p in job["passages"] for s in near(t, p["text"])), "")] if s}
+    if "start" not in fields and "end" not in fields:                         # neither day was read: a sentence with two days in it probably names both
+        two = next((s for p in job["passages"] for s in _sentences(p["text"]) if len(days_in(s)) == 2), "")
+        left = {"start": two, "end": two, **left} if two else left
     return {**out, "near": {t: s[:RULES["quote_chars_max"]] for t, s in left.items()}} if left else out   # nobody read it, but a sentence speaks of it: the person sees it
 
 
