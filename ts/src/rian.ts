@@ -66,7 +66,7 @@ export function riPassages(docs: readonly { name: string; text: string }[]): RiP
   return out.map(([doc, text], i) => ({ n: i + 1, doc, text }));
 }
 export const riOrdersIn = (text: string): boolean => { const t = text.toLowerCase().replace(/\s+/g, " "); return RIR.hidden_order_signs.some((s) => t.includes(s)); };
-const RI_MILLS = ((): string => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.]/g, "\\.")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
+const RI_MILLS = ((): string => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
 /** An amount like KWD 90.000 stands in the text: ninety with three decimals to most, ninety thousand to some. */
 export const riInMills = (text: string): boolean => new RegExp(RI_MILLS, "u").test(riDigits(text));
 /** The decimal sign a text uses itself: 1.250.000, 90.000 and 12,5 show a comma; 1,250,000 and 12.5 a full stop. The default when it shows neither or both. */
