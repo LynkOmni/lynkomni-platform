@@ -375,6 +375,26 @@ def unnamed(asked, texts):
     return bool(want and there) and not any(rian_zap._same(w, x) for w in want for x in there)
 
 
+def standing(asked, texts):
+    """The lines a figure of the question stands in, when they say more than the figure: "Jean still owes us 31,000?" beside "31,000 RWF, paid"."""
+    lines = [line.strip() for t in texts for line in re.split(_PART, t) if line.strip()]
+    out = []
+    for v in dict.fromkeys(rian.numbers_in(asked)):
+        if v >= CHAT["new_figures"]["least"]:
+            out += [x[:CHAT["where_chars"]] for x in [next((line for line in lines if v in rian.numbers_in(line)), "")] if _about(x)]
+    return list(dict.fromkeys(out))[:CHAT["standing"]["lines_max"]]
+
+
+def notes(asked, texts):
+    """What the model is told beside the question: figures of it that stand nowhere, what stands beside those that do, or that nothing of it is there."""
+    there, least = [v for t in texts for v in rian.numbers_in(t)], CHAT["new_figures"]["least"]
+    new = list(dict.fromkeys(rian.shown(v)[0] for v in rian.numbers_in(asked) if v >= least and v not in there))   # a wrong figure in a question is easily repeated
+    says = standing(asked, texts)
+    note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
+    note += "\n\n" + CHAT["standing"]["note"].replace("{lines}", "\n".join(f'"{x}"' for x in says)) if says else ""
+    return note + ("\n\n" + CHAT["unnamed"]["note"] if unnamed(asked, texts) else "")
+
+
 def prompt(chat, lang_name, records=(), room=None, trade=""):
     """What goes to the model: {"system", "messages": [{"role", "content"}]}. Files come as numbered passages nearest to the question. trade: the words
     of the business's trade (core/rian_trades.py tell)."""
@@ -389,10 +409,7 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
     if near and messages:
         held = "\n".join(f"[{k + 1}] ({ps[i][0]}) {ps[i][1]}" for k, i in enumerate(near))
         last = next(m for m in reversed(messages) if m["role"] == "user")
-        there = [v for _, t in ps for v in rian.numbers_in(t)]
-        new = list(dict.fromkeys(rian.shown(v)[0] for v in rian.numbers_in(asked) if v >= CHAT["new_figures"]["least"] and v not in there))   # a wrong figure in a question is easily repeated
-        note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
-        note += "\n\n" + CHAT["unnamed"]["note"] if unnamed(asked, [t for _, t in ps]) else ""
+        note = notes(asked, [t for _, t in ps])
         note += "\n\n" + CHAT["doubts"][chat["turns"][-1]["doubt"]] if chat["turns"][-1].get("doubt") else ""
         last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}{note}"
     return {"system": system, "messages": messages}
