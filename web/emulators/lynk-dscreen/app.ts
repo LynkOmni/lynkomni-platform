@@ -17,6 +17,11 @@ import type { SvPlan } from "../../../ts/src/surveydesk.js";
 import type { AtTier } from "../../../ts/src/attenddesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { LiveRoom } from "../../../ts/src/classroom.js";
+import type { RmCourse } from "../../../ts/src/classroom.js";
+import type { AcQuestion } from "../../../ts/src/academy.js";
+import { rmAct, rmDriveHtml, rmInput, rmNote, rmScreenHtml } from "../../../ts/src/classroomview.js";
+import type { RmLook } from "../../../ts/src/classroomview.js";
 import { ScreenShow, ssBandHtml, ssBoardHtml, ssToday } from "../../../ts/src/screenshow.js";
 import { LiveArrivals, abAct, abBoardHtml, abStaffHtml, abVoice } from "../../../ts/src/arriveboard.js";
 import type { AbFact, AbWay } from "../../../ts/src/arriveboard.js";
@@ -38,7 +43,7 @@ import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
 const TIERS = ["free", "plus", "pro", "max"] as const;
-const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "check" | "rates" | "old"; calls: string; page?: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
+const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; room?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "check" | "rates" | "old"; calls: string; page?: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -71,6 +76,17 @@ function boardRates(): LiveRates {
 }
 const boardLines = (): number => (S.turn === "sideways" ? 7 : 6);
 const boardCount = (): number => xbPages(xbRows(boardRates(), "s1", boardHome(), decimals).length, boardLines());
+/** A class on this screen (ts/src/classroom.ts): the teacher leads it from the phone beside it. A sample course whose words are in the reader's language. */
+const ROOM = new LiveRoom(Date.now), TEACHER = "tom", SCREEN = "wall"; let RNOTE = "";
+const rmq = (id: string, kind: "one" | "yes_no", text: string, right: number, explain: string, options?: string[]): AcQuestion => ({ id, bank: "main", kind, level: "easy", points: 1, text, right: [right], explain, ...(options ? { options } : {}) });
+const COURSES: RmCourse[] = [{ id: "fire", title: "ac_s_fire", version: 1, teachers: [TEACHER], exam: [], lessons: [{ id: "l1", title: "ac_s_f1t", text: { x: "ac_s_f1" } }, { id: "l2", title: "ac_s_f2t", text: { x: "ac_s_f2" } }], questions: [rmq("q1", "one", "ac_s_q1", 1, "ac_s_q1e", ["ac_s_q1a", "ac_s_q1b", "ac_s_q1c"]), rmq("q2", "yes_no", "ac_s_q2", 1, "ac_s_q2e")] }];
+const rmSay = (s: string): string => (/^ac_s_\w+$/.test(s) ? t(s) : s);
+const rmLook = (): RmLook => ({ t, icon: (id) => icon(id), num: (n) => new Intl.NumberFormat(C.locale()).format(n), pct: (n) => new Intl.NumberFormat(C.locale(), { style: "percent" }).format(n / 100), say: rmSay, btn: "primary", ghost: "ghost" });
+function classroom(): boolean {
+  const v = ROOM.view(SCREEN, S.lang, rmSay), L = rmLook(), tl = $("#till"); if (!v && !S.room) return false;
+  if (v) $("#screen").innerHTML = rmScreenHtml(v, { ...L, place: t("ds_place"), clock: clock(Date.now()), footer: look().powered });
+  applyRoot(tl, W); tl.innerHTML = rmDriveHtml(ROOM, TEACHER, SCREEN, COURSES, S.lang, L, RNOTE); return v !== null;
+}
 const DM = new DeviceMode(DEVICES, "queue-display");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 
@@ -170,6 +186,7 @@ function drawScreen(): void {
   Q.tier = S.tier as AtTier; Q.voice = S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang];
   const top = Q.tickets.filter((x) => x.state === "called").sort((a, b) => (b.calledAt ?? 0) - (a.calledAt ?? 0))[0];
   SV.tier = S.tier as AtTier;
+  if (classroom()) return;                                      // a class its teacher started comes before the plan and the calls
   if (planLeads()) { el.innerHTML = spRestHtml(clock(Date.now()), minuteNow()); return; }
   if (S.board === "notices") { notices(); return; }
   if (S.board === "check") { checkWall(); return; }
@@ -185,10 +202,11 @@ function drawScreen(): void {
   const key = top ? `${top.id}:${top.calls}` : "";
   if (top && key !== S.said) chime(quVoice(Q, top, t), W.htmlLang());
   S.said = key;
-  const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = quDriver(Q, look());
+  const tl = $("#till"); if (S.room) return; applyRoot(tl, W); tl.innerHTML = quDriver(Q, look());
 }
 function act(a: string): void {
   if (a.startsWith("ad:")) { (S.board ? STOP : SIGN).act(a); draw(); return; }
+  const rm = rmAct(a, ROOM, TEACHER, SCREEN, COURSES, S.lang, rmSay); if (rm !== null) { RNOTE = rmNote(t, rm); draw(); return; }
   if (a.startsWith("qu:")) Q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw });
   else if (a === "ds:sound") S.sound = !S.sound;
   else if (a.startsWith("ab:")) abAct(a, AR, Date.now(), newId);
@@ -205,8 +223,10 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "rate-board", "rates-old", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "rate-board", "rates-old", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check", "class", "class-lesson", "class-clock", "class-question", "class-answer", "class-pause"], (k) => {
     PLAN = spNew(); if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
+    { const c = ROOM.on(SCREEN); if (c) ROOM.close(TEACHER, c.id); RNOTE = ""; S.room = k.startsWith("class"); }
+    if (S.room) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = ""; const go = (...a: string[]): void => { for (const x of a) rmAct(x, ROOM, TEACHER, SCREEN, COURSES, S.lang, rmSay); }; if (k !== "class") go("rm:open:fire"); if (k === "class-clock") go("rm:next", "rm:clock:5"); if (k === "class-question" || k === "class-answer") go("rm:ask:0"); if (k === "class-answer") { for (const [i, n] of [7, 21, 2].entries()) rmInput(`rm:hand:${i}`, String(n), ROOM, TEACHER, SCREEN); go("rm:reveal"); } if (k === "class-pause") go("rm:pause"); draw(); return; }
     S.page = 0; if (k === "rate-board" || k === "rates-old") { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "rates-old" ? "old" : "rates"; draw(); return; }
     if (k === "check") { ADV.on = false; S.poll = false; S.board = "check"; draw(); return; }
     if (k === "map" || k.startsWith("vehicles")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "map" ? "map" : "vehicles"; wallSample(k); draw(); return; }
@@ -236,9 +256,10 @@ function main(): void {
     if (DEV.change(el)) return;
     if (panelChange(el, S, DATA, { tiers: TIERS })) panel(); NOTES.items = []; draw();
   });
-  $("#till").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] !== "mw:private") return; if (el.checked) wallSample("vehicles"); else WALL.setPrivate(false, "owner"); draw(); });
+  $("#till").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, r = rmInput(el.dataset["in"] ?? "", el.value, ROOM, TEACHER, SCREEN); if (r !== null) RNOTE = rmNote(t, r); });
+  $("#till").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"]?.startsWith("rm:")) { draw(); return; } if (el.dataset["in"] !== "mw:private") return; if (el.checked) wallSample("vehicles"); else WALL.setPrivate(false, "owner"); draw(); });
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash") || S.ticks % (S.board ? 10 : 30) === 0 && !S.poll && !document.activeElement?.closest("#screen, #till")) draw(); if (S.board === "rates" && S.ticks % 25 === 0 && boardCount() > 1) { S.page = (S.page ?? 0) + 1; draw(); } }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash") || S.ticks % (S.board || ROOM.on(SCREEN)?.ends ? S.board ? 10 : 2 : 30) === 0 && !S.poll && !document.activeElement?.closest("#screen, #till")) draw(); if (S.board === "rates" && S.ticks % 25 === 0 && boardCount() > 1) { S.page = (S.page ?? 0) + 1; draw(); } }, 400);
   REFIT = fitRig($("#rig"), 724); turnNow();
 }
 main();

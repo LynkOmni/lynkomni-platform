@@ -46,6 +46,14 @@
  "code": {"language": "Python basics", "most_steps": 200000, "most_letters": 20000, "most_items": 20000, "most_depth": 200, "rule": "Runs inside the page in LynkOmni's own small runner, with no files, no network and no way out, and stops by itself."},
  "phone": {"plain_letters": 160, "other_letters": 70, "most_pages": 9, "rule": "A lesson by text on a basic phone: its words only, in pages, 9 for more, 0 to go back."},
  "live": {"attend_bp": 8000, "most_seats": 1000, "door_early_minutes": 15, "rule": "Present means there for most of the class. Somebody under age joins only a class the organisation approved for children, never alone with one adult. Questions go to the teacher only."},
+ "room": {
+  "rule": "A class on a big screen (LynkDScreen) belongs to one teacher of the course, who leads it from their own device: the page, the question, the clock and a pause. The screen never shows a learner's name, a mark or who answered. A question used in an exam of the course never shows. Learners answer by raising a hand and the teacher types how many; the right answer shows only when the teacher says so, and fewer than 5 hands in all show no count. The lesson is on the screen's own store, so the class goes on without internet. A class nobody leads any more ends by itself.",
+  "page_letters": 260, "most_hands": 500, "clocks": [1, 2, 5, 10], "idle_minutes": 90, "kinds": ["one", "yes_no"]
+ },
+ "station": {
+  "rule": "A learning station (LynkKiosk) is opened by a teacher for a class and closes by itself. A learner gives the short number their teacher gave them; it opens only their own courses, only at a station of their class. After five wrong numbers the station waits. When the learner leaves, nothing of theirs stays on the device; what they finished is kept in their course. An exam never starts at a station by itself: it has its own place and its own watcher.",
+  "digits": 6, "tries": 5, "wait_seconds": 300, "most_minutes": 480, "reading_extra_seconds": 240
+ },
  "figures": {"question_least": 20, "too_hard_bp": 2000, "top_share_bp": 2700, "ahead_days": 90},
  "certificate": {"states": ["valid", "expiring", "expired", "withdrawn"], "shows": ["state", "course", "organisation", "day", "until"], "rule": "The check page shows the course, who issued it and whether it still counts, never the person's mark or contact. Withdrawing needs two people and a reason."},
  "groups": {"kinds": ["staff", "customers", "partners", "members"], "rule": "A group outside the organisation sees only its own courses, and its own contact sees only that group."},

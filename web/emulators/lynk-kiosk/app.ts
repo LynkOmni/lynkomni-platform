@@ -36,6 +36,13 @@ import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import type { ChatRegister } from "../../../ts/src/chat.js";
 import { AskHere, ahSample } from "../../../ts/src/askhere.js";
+import { ACADEMY_RULES } from "../../../ts/src/academy.generated.js";
+import type { LiveAcademy } from "../../../ts/src/academylive.js";
+import type { acSample, LearnView } from "../../../ts/src/academylearn.js";
+import { LiveStations } from "../../../ts/src/classroom.js";
+import { stAct, stEnterHtml, stNew, stTeachHtml } from "../../../ts/src/classroomview.js";
+import type { RmLook } from "../../../ts/src/classroomview.js";
+import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import { menuOrder } from "../../../ts/src/navigation.js";
 import { ReadAloud, readAloudHtml, readAloudNote } from "../../../ts/src/readaloud.js";
 import { VisitEnd } from "../../../ts/src/visitend.js";
@@ -44,7 +51,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask" | "track" | "chat" | "real";
+type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask" | "track" | "chat" | "real" | "learn";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -102,6 +109,19 @@ const PL = new PlaceChat({ now: Date.now, id: newId, online: () => S.online, reg
   phone: () => (S.online ? `https://shop.lynkomni.com/sample.shop/chat#${Array.from({ length: 10 }, () => "23456789ABCDEFGHJKMNPQRSTVWXYZ"[randomBelow(30)]).join("")}` : null) });
 /** The demo's phone sends one paper a moment after its code shows. */
 function phoneSends(): void { const id = PL.id; window.setTimeout(() => { if (PL.fileCame(id)) draw(); }, 2400); }
+/** Learning stations (ts/src/classroom.ts): a learner types their own number and goes on with their own courses (ts/src/academylearn.ts). */
+const STATION = "kiosk-1", T_BY = "tom"; let SF = stNew(), FRESH: { id: string; code: string } | null = null, LEARNER = "";
+const stDay = (): string => new Date(Date.now()).toISOString().slice(0, 10);
+const ACA: LiveAcademy = madeLater((): LiveAcademy => late<typeof acSample>("acSample")(stDay()));
+const CLASS = (): { id: string; name: string }[] => (lateReady() ? ["amina", "ben", "chloe", "femi"].map((id) => ({ id, name: ACA.people.get(id)?.name ?? id })) : []);
+const STN = new LiveStations({ teaches: (b) => ACA.may(b, "marks"), may: (b, p) => b === T_BY && CLASS().some((x) => x.id === p) }, Date.now, randomBelow, newId());
+const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("LearnView"))({ t, icon: (id) => icon(id), today: stDay, lang: () => (W.isTest() ? "en" : S.lang), prefix: "al:", online: () => S.online, now: () => Date.now() }, ACA, LEARNER));
+const rmLook = (): RmLook => ({ t, icon: (id) => icon(id), num: (n) => new Intl.NumberFormat(C.locale()).format(n), pct: (n) => new Intl.NumberFormat(C.locale(), { style: "percent" }).format(n / 100), say: (s) => s, btn: "primary", ghost: "ghost" });
+function stationIn(who: string): void { LEARNER = who; LV.who = who; LV.reset(); }
+const stationHtml = (): string => (!LEARNER ? stEnterHtml(STN, STATION, SF, rmLook()) : `<div class="st-visit"><div class="st-top"><strong dir="auto">${esc(ACA.people.get(LEARNER)?.name ?? "")}</strong><button type="button" class="secondary" data-act="go:home">${esc(t("rm_st_leave"))}</button></div>${LV.html()}</div>`);
+/** The teacher's own screen beside the station. */
+const stationTeach = (): string => (lateReady() ? stTeachHtml(STN, STATION, CLASS(), FRESH, clock, rmLook()) : "");
+function stationOpen(): void { STN.open(T_BY, STATION, CLASS().map((x) => x.id), 60); const r = STN.give(T_BY, "amina"); FRESH = r.code ? { id: "amina", code: r.code } : null; }
 let ANSWERS = 0;
 /** The demo's cloud and counter: the message arrives, someone writes, and the answer comes back. */
 function staffDemo(): void {
@@ -112,14 +132,14 @@ function staffDemo(): void {
 const chatHtml = (): string => PL.html({ t, icon, chip, clock, reducedMotion: reducedMotion(), place: t("k_place") });
 /** The helper (ts/src/askhere.ts): only approved answers, always an assistant. The demo's answers are samples. */
 const HELP_PACK = ahSample(Object.fromEntries(Object.keys(DATA.i18n).map((l) => [l, (k: string): string => DATA.i18n[l]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k])));
-const KPLACES: readonly [string, string, string][] = [["go:door", "product-attend", "k_attend"], ["go:visitor", "ui-user", "vp_k_visitor"], ["go:tickets", "product-queue", "k_ticket"], ["go:answer", "product-survey", "k_answer"], ["go:track", "ui-qr", "kth_title"], ["go:real", "ui-check", "rh_title"], ["go:chat", "product-chat", "pl_title"], ["go:near", "product-map", "mp_h_near"]];
+const KPLACES: readonly [string, string, string][] = [["go:door", "product-attend", "k_attend"], ["go:visitor", "ui-user", "vp_k_visitor"], ["go:tickets", "product-queue", "k_ticket"], ["go:answer", "product-survey", "k_answer"], ["go:track", "ui-qr", "kth_title"], ["go:real", "ui-check", "rh_title"], ["go:chat", "product-chat", "pl_title"], ["go:learn", "product-academy", "rm_st_title"], ["go:near", "product-map", "mp_h_near"]];
 const ASK = new AskHere({ pack: () => HELP_PACK, lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), places: () => KPLACES.map(([a, i, w]) => ({ act: a, icon: i, label: t(w) })), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
 const ALOUD: ReadAloud = new ReadAloud(() => draw());
 const askHtml = (): string => ASK.html({ t, icon: (id) => icon(id), sample: true, tickets: true, aloud: (id) => readAloudHtml(t, esc, ALOUD, id) + readAloudNote(t, ALOUD, id), sort: (r) => menuOrder(r, W.htmlLang()) });
 /** One visit at a time (ts/src/visitend.ts): asks "Are you still there?", ends a forgotten visit, and shows the welcome when nobody is here. */
 let ownLang = "en";
 const finished = (): boolean => (S.mode === "tickets" && PH.q.kioskDone !== null) || (S.mode === "answer" && PH.s.kiosk.done) || (S.mode === "visitor" && VISIT.kiosk.step === "done") || (S.mode === "door" && PH.att.door.step === "done");
-const VE = new VisitEnd({ now: Date.now, place: () => (S.mode === "home" ? "start" : finished() ? "finished" : "visit"), busy: () => false, draw: () => draw(), end: () => { S.lang = ownLang; act("go:home"); panel(); } });
+const VE = new VisitEnd({ now: Date.now, place: () => (S.mode === "home" ? "start" : finished() ? "finished" : "visit"), busy: () => false, patience: () => (S.mode === "learn" && LEARNER ? ACADEMY_RULES.station.reading_extra_seconds : 0), draw: () => draw(), end: () => { S.lang = ownLang; act("go:home"); panel(); } });
 const veLook = (): VeLook => ({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: reducedMotion(),
   cards: [["product-attend", "k_attend", "k_attend_sub"], ["ui-user", "vp_k_visitor", "vp_k_type"], ["product-queue", "k_ticket", "k_ticket_sub"], ["product-survey", "k_answer", "k_answer_sub"], ["ui-qr", "kth_title", "kt_sub"], ["ui-check", "rh_title", "rh_sub"], ["product-assist", "ah_title", "ah_sub"], ["product-chat", "pl_title", "pl_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
 /** The person's own language, for this visit only. */
@@ -134,6 +154,7 @@ function home(): string {
     <button type="button" class="kchoice" data-act="go:real">${icon("ui-check")}<span><strong>${esc(t("rh_title"))}</strong><span>${esc(t("rh_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:ask">${icon("product-assist")}<span><strong>${esc(t("ah_title"))}</strong><span>${esc(t("ah_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:chat">${icon("product-chat")}<span><strong>${esc(t("pl_title"))}</strong><span>${esc(t("pl_sub"))}</span></span></button>
+    <button type="button" class="kchoice" data-act="go:learn">${icon("product-academy")}<span><strong>${esc(t("rm_st_title"))}</strong><span>${esc(t("rm_st_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:near">${icon("product-map")}<span><strong>${esc(t("mp_h_near"))}</strong><span>${esc(MF_NEEDS.map((k) => needWord(k)).join(" · "))}</span></span></button>${ideasQrHtml(t)}</div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
@@ -151,6 +172,7 @@ function screen(): string {
   if (S.mode === "ask") return bar(t("ah_title")) + askHtml();
   if (S.mode === "chat") return bar(t("pl_title")) + chatHtml();
   if (S.mode === "near") return bar(t("mp_h_near")) + nearHtml();
+  if (S.mode === "learn") return bar(t("rm_st_title")) + stationHtml();
   return home();
 }
 /** Touch or buttons only (DEVICE 48.17.14): a kiosk with physical buttons works with arrows, OK and Back alone. */
@@ -173,7 +195,7 @@ function startTrail(): void {
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"), typing = document.activeElement?.id === "chIn"; DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true }); if (S.mode === "chat") { chatToEnd(el); if (typing) { const box = el.querySelector<HTMLInputElement>("#chIn"); box?.focus({ preventScroll: true }); box?.setSelectionRange(box.value.length, box.value.length); } }
-  $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "visitor" ? VISIT.visits.map((v) => esc(`${v.name}: ${v.code}`)).join("<br>")  : S.mode === "track" ? `${esc(t("ah_sample"))}: <bdi dir="ltr">${esc(SAMPLE.order)}</bdi>` : "";
+  $("#hint").innerHTML = S.mode === "learn" ? stationTeach() : S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "visitor" ? VISIT.visits.map((v) => esc(`${v.name}: ${v.code}`)).join("<br>")  : S.mode === "track" ? `${esc(t("ah_sample"))}: <bdi dir="ltr">${esc(SAMPLE.order)}</bdi>` : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
   paper.hidden = !tk; paper.innerHTML = tk ? quPaper(PH.q, tk, { ...quLook(), paper: true }) : "";
@@ -196,7 +218,10 @@ function act(a: string): void {
   else if (a === "go:ask") { S.mode = "ask"; ASK.clear(); }
   else if (a === "go:chat") S.mode = "chat";
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
-  else if (a === "go:home") { S.mode = "home"; S.lang = ownLang; ASK.clear(); TH.clear(); RH.clear(); PL.clear(); ANSWERS = 0; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); }
+  else if (a === "go:learn") { S.mode = "learn"; SF = stNew(); LEARNER = ""; }
+  else if (a.startsWith("st:")) { if (a === "st:open") stationOpen(); else if (a === "st:close") STN.close(T_BY, STATION); else if (a.startsWith("st:give:")) { const id = a.slice(8), r = STN.give(T_BY, id); FRESH = r.code ? { id, code: r.code } : null; } else { const who = stAct(a, STN, STATION, SF); if (who) { FRESH = null; stationIn(who); } } }
+  else if (a.startsWith("al:")) { if (LEARNER) LV.act(a); }
+  else if (a === "go:home") { S.mode = "home"; SF = stNew(); if (LEARNER) { LV.reset(); LEARNER = ""; } S.lang = ownLang; ASK.clear(); TH.clear(); RH.clear(); PL.clear(); ANSWERS = 0; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); }
   draw();
 }
 function panel(): void {
@@ -205,7 +230,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "near", "learn", "learn-wrong", "learn-wait", "learn-closed", "learn-in", "learn-lesson", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
@@ -215,6 +240,7 @@ function panel(): void {
     }
     if (k === "home") S.mode = "home";
     else if (k === "near") S.mode = "near";
+    else if (k.startsWith("learn")) { S.mode = "learn"; SF = stNew(); LEARNER = ""; whenLate(() => { STN.close(T_BY, STATION); FRESH = null; if (k !== "learn-closed") stationOpen(); if (k === "learn-wrong") for (let i = 0; i < 6; i++) stAct("st:d:1", STN, STATION, SF); if (k === "learn-wait") for (let i = 0; i < 30; i++) stAct("st:d:1", STN, STATION, SF); if (k.startsWith("learn-in") || k === "learn-lesson") { FRESH = null; stationIn("amina"); if (k === "learn-lesson") { LV.act("al:open:" + (ACA.courses[0]?.id ?? "")); LV.act("al:lesson:" + (ACA.courses[0]?.id ?? "") + ".l2"); } } draw(); }); return; }
     else if (k.startsWith("real")) { S.mode = "real"; RH.clear(); if (k === "real-passed") RH.look("https://lynkomni.com/pricing"); else if (k === "real-fake") RH.look("lynkomn1.com/pay"); else if (k === "real-none") RH.look(t("k_welcome")); }
     else if (k.startsWith("track")) { S.mode = "track"; TH.clear(); if (k === "track-found") TH.look(SAMPLE.order); else if (k === "track-none") TH.look(publicId("ORD")); else if (k === "track-phone") TH.look(SAMPLE.pay); }
     else if (k.startsWith("ask")) { S.mode = "ask"; ASK.clear(); if (k === "ask-answer") ASK.act("ah:card:s2"); else if (k === "ask-place") ASK.ask(t("k_ticket")); else if (k === "ask-person") ASK.act("ah:no"); else if (k === "ask-which") ASK.state = { on: "which", cards: ["s1", "s4"] }; }
@@ -239,8 +265,8 @@ function main(): void {
   for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
   document.addEventListener("click", (e) => { if (e.isTrusted && Date.now() - WOKE < 700 && (e.target as HTMLElement).closest("#screen")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if (S.mode === "chat") PL.input(el.dataset["in"] ?? "", el.value); else if (!ASK.input(el.dataset["in"] ?? "", el.value) && !TH.input(el.dataset["in"] ?? "", el.value) && !RH.input(el.dataset["in"] ?? "", el.value)) vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
-  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["klang"] !== undefined) { S.lang = el.value; draw(); return; } if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("al:")) { if (LEARNER && !LV.redraws(el.dataset["in"]!)) LV.input(el.dataset["in"]!, el.value); } else if (S.mode === "chat") PL.input(el.dataset["in"] ?? "", el.value); else if (!ASK.input(el.dataset["in"] ?? "", el.value) && !TH.input(el.dataset["in"] ?? "", el.value) && !RH.input(el.dataset["in"] ?? "", el.value)) vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (LEARNER && el.dataset["in"]?.startsWith("al:") && LV.redraws(el.dataset["in"])) { LV.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["klang"] !== undefined) { S.lang = el.value; draw(); return; } if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (S.mode === "real") { RH.look("lynkomn1.com/pay"); draw(); return; } if (S.mode === "track") { TH.look("https://shop.lynkomni.com/track/" + SAMPLE.order); draw(); return; } if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });
   $("#panel").addEventListener("change", (e) => {

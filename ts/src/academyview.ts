@@ -11,6 +11,9 @@ import { acSample, acaEsc, alList, alSay, alWhy, LearnView } from "./academylear
 import { LiveAcademy } from "./academylive.js";
 import type { AcCourse, AcDuty, AcLesson, AcRes } from "./academylive.js";
 import { LiveCourseShop } from "./academyshop.js";
+import { LiveRoom, LiveStations, rmCourses } from "./classroom.js";
+import { rmAct, rmDriveHtml, rmInput, rmNote, stTeachHtml } from "./classroomview.js";
+import type { RmLook } from "./classroomview.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
@@ -27,6 +30,9 @@ export function acDraftQuestions(text: string): { text: string; right: string }[
 export class AcView {
   who = "marie"; course = ""; sampleOn = false; note: { ok: boolean; text: string } | null = null; private f: Record<string, string> = {}; private E: LiveAcademy | null = null; private shopE: LiveCourseShop | null = null; private L: LearnView | null = null;
   private lessons = new DataGrid("les", [], 0); private lessonWhy: (string | null)[] = []; private qs = new DataGrid("qs", [], 0); private qsWhy: (string | null)[] = []; private ppl = new DataGrid("ppl", [], 0); private pplWhy: (string | null)[] = []; private when: Record<string, string> = {};
+  /** The class on the organisation's big screen and its learning station (build section 13); in use the screens are the ones connected in the Emulator Panel. */
+  readonly room = new LiveRoom(Date.now); private roomNote = ""; private fresh: { id: string; code: string } | null = null;
+  readonly stations = new LiveStations({ teaches: (b) => this.X.may(b, "marks"), may: (b, p) => this.X.may(b, "marks") && !!this.X.people.get(p) && !this.X.people.get(p)!.left }, Date.now, (n) => { const x = new Uint32Array(1), top = 2 ** 32 - (2 ** 32 % n); do crypto.getRandomValues(x); while (x[0]! >= top); return x[0]! % n; }, crypto.randomUUID());
   constructor(private readonly c: AcCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private say = (s: string | undefined): string => alSay(this.c.t, s);
@@ -120,7 +126,14 @@ export class AcView {
   private livePage(): string {
     const X = this.X, rows = X.lives.map((l) => [acaEsc(this.say(X.course(l.course)!.title)), `<bdi>${acaEsc(this.name(l.teacher))}</bdi>`, acaEsc(this.at(l.start)), `${l.going.length} / ${l.seats}`, acaEsc(this.t(l.over ? "ac_live_over" : l.approved ? "ac_live_ok" : "ac_live_wait")), l.approved ? "—" : this.btn(`liveok:${l.id}`, "ac_approve", "link")]);
     return `${this.top("ac_live")}${rows.length ? this.table(["ac_col_course", "ac_role_teacher", "of_col_date", "ac_col_places", "of_col_state", "of_col_action"], rows) : this.none()}<p class="note">${acaEsc(this.t("ac_live_partner"))}</p>
-      ${this.part("ac_live_plan", `<div class="acl-form">${this.select("acLc", "lcourse", "ac_col_course", this.courseOpts(true))}${this.select("acLt", "lteacher", "ac_role_teacher", [...X.people.values()].filter((p) => ACV.roles[p.role].marks && !p.left).sort((a, b) => Number(b.role === "teacher") - Number(a.role === "teacher")).map((p) => [p.id, p.name]))}${this.field("acLd", "lday", "ac_f_when", "ac_eg_when")}${this.field("acLm", "lmin", "ac_f_minutes", "60")}${this.field("acLs", "lseats", "ac_col_places", "20")}</div><div class="acl-acts">${this.btn("live", "ac_live_plan", "primary")}</div>`)}`;
+      ${this.part("ac_live_plan", `<div class="acl-form">${this.select("acLc", "lcourse", "ac_col_course", this.courseOpts(true))}${this.select("acLt", "lteacher", "ac_role_teacher", [...X.people.values()].filter((p) => ACV.roles[p.role].marks && !p.left).sort((a, b) => Number(b.role === "teacher") - Number(a.role === "teacher")).map((p) => [p.id, p.name]))}${this.field("acLd", "lday", "ac_f_when", "ac_eg_when")}${this.field("acLm", "lmin", "ac_f_minutes", "60")}${this.field("acLs", "lseats", "ac_col_places", "20")}</div><div class="acl-acts">${this.btn("live", "ac_live_plan", "primary")}</div>`)}${this.roomPart()}`;
+  }
+  private get rm(): RmLook { const l = this.c.lang(), loc = /^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en"; return { t: this.t, icon: this.c.icon, num: (n) => new Intl.NumberFormat(loc).format(n), pct: (n) => new Intl.NumberFormat(loc, { style: "percent" }).format(n / 100), say: (s) => this.say(s), btn: "primary", ghost: "secondary", pre: "of:ac:" }; }
+  /** Who a class at the station may hold: the learners of the organisation. */
+  private learners(): { id: string; name: string }[] { return [...this.X.people.values()].filter((p) => !p.left && p.role === "learner").map((p) => ({ id: p.id, name: p.name })); }
+  private roomPart(): string {
+    const teaches = this.X.may(this.who, "marks"), courses = rmCourses(this.X); if (!teaches || !(this.room.on("wall") || courses.some((c) => c.teachers.includes(this.who)))) return "";
+    return `<section class="of-form">${rmDriveHtml(this.room, this.who, "wall", courses, this.c.lang(), this.rm, this.roomNote)}</section><section class="of-form">${stTeachHtml(this.stations, "station", this.learners(), this.fresh, (ms) => this.at(ms), this.rm)}</section>`;
   }
   private at(ms: number): string { const l = this.c.lang(); return new Intl.DateTimeFormat(/^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(ms)); }
   private peoplePage(): string {
@@ -156,6 +169,8 @@ export class AcView {
     if (!a.startsWith("of:ac:")) return false; if (a.startsWith("of:ac:l:")) { this.note = null; return this.learn.act(a); }
     const [k = "", ...rest] = a.slice(6).split(":"), v = rest.join(":"), X = this.X, d = this.day; this.note = null; this.lessonWhy = []; this.qsWhy = []; this.pplWhy = [];
     if (k === "grid") { this.lessonGrid().act(v); this.qGrid().act(v); this.pGrid().act(v); return true; }
+    if (k === "rm") { this.roomNote = rmNote(this.t, rmAct(a.slice(6), this.room, this.who, "wall", rmCourses(X), this.c.lang(), (s) => this.say(s)) ?? ""); return true; }
+    if (k === "st") { if (v === "open") this.stations.open(this.who, "station", this.learners().map((p) => p.id), 60); else if (v === "close") this.stations.close(this.who, "station"); else if (v.startsWith("give:")) { const id = v.slice(5), r = this.stations.give(this.who, id); this.fresh = r.code ? { id, code: r.code } : null; } return true; }
     switch (k) {
       case "sample": this.loadSample(); break;
       case "new": { const m = (this.f["months"] ?? "").trim() ? this.whole("months") : null; if (!(this.f["title"] ?? "").trim()) { this.said({ ok: false, why: "empty" }, ""); break; } if (m !== null && !(m > 0)) { this.said({ ok: false, why: "due" }, ""); break; } const r = X.build(this.who, { title: this.f["title"]!.trim(), langs: ["x"], day: d, months: m, open: this.f["open"] === "yes" }); if (this.said(r, "ac_made")) { this.f["course"] = r.id!; delete this.f["title"]; delete this.f["months"]; } break; }
@@ -194,6 +209,7 @@ export class AcView {
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:ac:")) return false; if (key.startsWith("of:ac:l:")) return this.learn.input(key, value); const k = key.slice(6);
+    if (k.startsWith("rm:")) { this.roomNote = rmNote(this.t, rmInput(k, value, this.room, this.who, "wall") ?? ""); return true; }
     if (k === "who") { if (this.X.people.has(value)) { this.who = value; this.note = null; this.L?.reset(); } } else if (k.startsWith("f:")) this.f[k.slice(2)] = value; else if (k.startsWith("grid:")) { const r = k.slice(5); void (this.lessonGrid().input(r, value) || this.qGrid().input(r, value) || this.pGrid().input(r, value)); }
     return true;
   }
