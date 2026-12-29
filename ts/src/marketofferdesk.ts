@@ -75,7 +75,7 @@ export class OfferDesk {
   private goes(l: OdLook, off: string): string {
     const { t, esc } = l, can = this.d.items.filter(moTakesPart), most = MARKET.helps.goes_most, full = this.mate.length >= most;
     return `<section class="card" data-form><h2>${esc(t("mko_x_goes"))}</h2><p>${esc(t("mkd_x_how", { n: l.num(most) }))}</p><label class="ms-field" for="odItem"><span>${esc(t("mk_which"))}</span><select class="text" id="odItem" data-in="ms:f:item" data-order="alpha">${can.map((x) => `<option value="${esc(x.id)}"${x.id === this.item ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
-      <fieldset class="ms-choose ms-many" data-order="alpha" data-label="span"><legend>${esc(t("mko_x_goes"))}</legend>${can.filter((x) => !mxGoesProblem(this.d.items, this.item, [x.id])).map((x) => `<label><input type="checkbox" data-act="toggle:ms:f:mate:${esc(x.id)}"${this.mate.includes(x.id) ? " checked" : full ? " disabled" : ""}><span data-names="off">${esc(x.name)}</span></label>`).join("")}</fieldset>
+      <fieldset class="ms-choose ms-many" data-order="alpha" data-label="span"><legend>${esc(t("mko_x_goes"))}</legend>${can.filter((x) => !mxGoesProblem(this.d.items, this.item, [x.id])).map((x) => `<label><input type="checkbox" data-act="toggle:ms:f:mate:${esc(x.id)}"${this.mate.includes(x.id) ? " checked" : full ? ' disabled data-why="shown"' : ""}><span data-names="off">${esc(x.name)}</span></label>`).join("")}</fieldset>
       <div class="ms-acts"><button type="button" class="primary inline" data-send data-act="ms:f:savegoes"${off}><span>${esc(t("mkd_o_save"))}</span></button></div></section>`;
   }
   private pickGoes(id: string): void { this.item = id; this.mate = [...(this.d.items.find((x) => x.id === id)?.goes ?? [])]; }
