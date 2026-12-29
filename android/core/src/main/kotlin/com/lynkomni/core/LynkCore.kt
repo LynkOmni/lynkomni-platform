@@ -46,3 +46,60 @@ class Tracker private constructor(private val core: Core, private val id: Long) 
     fun save() = core.ask("track.save", "id" to id) as String
     fun close() { core.ask("track.close", "id" to id) }
 }
+
+/** "Are you OK?" after a hard knock. The app hands in each reading of the motion sensor, rings while it asks and sends what `tick` names. */
+class Knock private constructor(private val core: Core, private val id: Long) {
+    companion object {
+        fun new(core: Core) = Knock(core, (core.ask("knock.new") as Number).toLong())
+        fun open(core: Core, saved: String) = Knock(core, (core.ask("knock.open", "saved" to saved) as Number).toLong())
+    }
+    fun turn(on: Boolean) { core.ask("knock.turn", "id" to id, "on" to on) }
+    /** True when it starts to ask. `pull` is in thousandths of the earth's pull, `t` in milliseconds. */
+    fun read(t: Long, pull: Long, speedMms: Long?) = core.ask("knock.read", "id" to id, "reading" to JSONObject().put("t", t).put("pull", pull).put("speed_mms", speedMms ?: JSONObject.NULL)) as Boolean
+    fun answer(now: Long, fine: Boolean) = core.ask("knock.answer", "id" to id, "now" to now, "fine" to fine) as Boolean
+    fun fineAfterAll(now: Long) = core.ask("knock.fine_after_all", "id" to id, "now" to now) as Boolean
+    /** Every second while it asks: what still has to leave the phone, each as [number, "help" or "fine"]. */
+    fun tick(now: Long) = core.ask("knock.tick", "id" to id, "now" to now) as JSONArray
+    fun sent(ask: String, what: String) = core.ask("knock.sent", "id" to id, "ask" to ask, "what" to what) as JSONArray
+    fun save() = core.ask("knock.save", "id" to id) as String
+    fun close() { core.ask("knock.close", "id" to id) }
+}
+
+/** This phone in LynkMesh. The radios carry `hello`, `offer` and what was taken between two phones; the core decides everything.
+ *  Keep `keys()` behind the Android Keystore and `save()` in the encrypted database. */
+class MeshPhone private constructor(private val core: Core, private val id: Long) {
+    companion object {
+        fun new(core: Core, device: String) = MeshPhone(core, (core.ask("device.new", "device" to device) as Number).toLong())
+        fun open(core: Core, keys: String, saved: String) = MeshPhone(core, (core.ask("device.open", "keys" to keys, "saved" to saved) as Number).toLong())
+    }
+    private fun ask(what: String, vararg with: Pair<String, Any?>) = core.ask("device.$what", "id" to id, *with)
+    /** What the cloud is told when the owner adds this phone: box_pub and sign_pub. */
+    fun publicKeys() = ask("public") as JSONObject
+    fun called(now: Long) = ask("called", "now" to now) as String
+    fun hello(way: String, now: Long) = ask("hello", "way" to way, "now" to now) as JSONObject
+    fun offer(hello: JSONObject, budget: Long, now: Long) = ask("offer", "hello" to hello, "budget" to budget, "now" to now) as JSONObject
+    fun take(hello: JSONObject, gift: JSONObject, now: Long) = ask("take", "hello" to hello, "gift" to gift, "now" to now) as JSONObject
+    fun gave(took: JSONArray, now: Long) { ask("gave", "took" to took, "now" to now) }
+    /** "queued", "sent", "accepted" or "failed"; null for a batch this phone did not make. */
+    fun state(batch: String, now: Long) = ask("state", "batch" to batch, "now" to now) as? String
+    fun keys() = ask("keys") as String
+    fun save() = ask("save") as String
+    fun close() { ask("close") }
+}
+
+/** Lost things and strange tags. `save()` holds the person's own places: keep it only in the encrypted database. */
+class TagEar private constructor(private val core: Core, private val id: Long) {
+    companion object {
+        fun new(core: Core) = TagEar(core, (core.ask("find.new") as Number).toLong())
+        fun open(core: Core, saved: String) = TagEar(core, (core.ask("find.open", "saved" to saved) as Number).toLong())
+    }
+    fun turn(on: Boolean) { core.ask("find.turn", "id" to id, "on" to on) }
+    /** The answer's `warned` names the tag its person must be warned of, or is null. */
+    fun heard(number: String, key: String, apart: Boolean, fix: JSONObject?, battery: Int?, now: Long) =
+        core.ask("find.heard", "id" to id, "number" to number, "key" to key, "apart" to apart, "fix" to fix, "battery" to battery, "now" to now) as JSONObject
+    fun lookedInto() { core.ask("find.looked_into", "id" to id) }
+    fun toSend(now: Long) = core.ask("find.to_send", "id" to id, "now" to now) as JSONArray
+    fun sent(ids: JSONArray) = (core.ask("find.sent", "id" to id, "ids" to ids) as Number).toInt()
+    fun save() = core.ask("find.save", "id" to id) as String
+    fun close() { core.ask("find.close", "id" to id) }
+}

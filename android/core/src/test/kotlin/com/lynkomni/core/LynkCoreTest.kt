@@ -20,4 +20,23 @@ class LynkCoreTest {
     @Test fun aChildIsNeverTracked() {
         assertEquals("never", assertFailsWith<NotPossible> { Tracker.new(core("""{"ok":false,"why":"never"}"""), "p", "child", "person", "max") }.why)
     }
+
+    @Test fun aKnockAsksAndTheAnswerGoesToTheCore() {
+        val k = Knock.new(core("""{"ok":true,"is":1}""", """{"ok":true,"is":true}""", """{"ok":true,"is":[["k1","help"]]}"""))
+        assertEquals(true, k.read(5, 9000, null))
+        assertEquals("help", k.tick(70).getJSONArray(0).getString(1))
+        assertEquals(true, asked[1].getJSONObject("reading").isNull("speed_mms"))
+    }
+
+    @Test fun aPhoneInTheMeshSaysOnlyWhatTheCoreSays() {
+        val m = MeshPhone.new(core("""{"ok":true,"is":2}""", """{"ok":false,"why":"not_joined"}""", """{"ok":true,"is":null}"""), "p")
+        assertEquals("not_joined", assertFailsWith<NotPossible> { m.called(1) }.why)
+        assertEquals(null, m.state("b1", 1))
+    }
+
+    @Test fun aStrangeTagIsToldToItsPerson() {
+        val e = TagEar.new(core("""{"ok":true,"is":3}""", """{"ok":true,"is":{"why":"travels_with_me","warned":"ab"}}"""))
+        assertEquals("ab", e.heard("ab", "09", true, null, null, 1).getString("warned"))
+        assertEquals(true, asked[1].isNull("fix"))
+    }
 }
