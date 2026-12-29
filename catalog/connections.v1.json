@@ -2297,6 +2297,46 @@
    "build_section": 7
   },
   {
+   "id": "assist-professionals",
+   "from": "lynkassist",
+   "to": "lynkcheck",
+   "what": "Ask a professional: a profession that needs a licence shows only where LynkCheck's register partner confirmed it",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 7
+  },
+  {
+   "id": "assist-acc-files",
+   "from": "lynkassist",
+   "to": "lynkacc",
+   "what": "Ask a professional: the business picks its trial balance, unpaid invoices or contracts for one professional, for chosen days, after the price is agreed",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 7
+  },
+  {
+   "id": "linked-orders",
+   "from": "lynkstock",
+   "to": "lynkinv",
+   "what": "Linked businesses: one business's purchase order arrives as an order to check at the other, and its delivery comes back as goods to check in",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 7
+  },
+  {
+   "id": "linked-invoices",
+   "from": "lynkinv",
+   "to": "lynkacc",
+   "what": "Linked businesses: an issued invoice arrives at the other business as a supplier bill to check, never posted by itself",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 7
+  },
+  {
    "id": "ads-survey",
    "from": "lynksurvey",
    "to": "ads",
