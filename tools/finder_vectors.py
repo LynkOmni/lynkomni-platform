@@ -36,7 +36,16 @@ def cases():
     for n in (0, 1, 6, 25):
         f = [{"t": T - r.randrange(-100, 90_000), "lat": -1_283_200 + r.randrange(4) * 1500, "lon": 36_821_900 + r.randrange(3) * 900, "acc_m": r.randrange(0, 130)} for _ in range(n)]
         places.append({"in": f, "now": T, "out": F.places(f, T)})
-    return {"note": "Written by tools/finder_vectors.py from core/finder.py. Never edit by hand.", "period": per, "periods": many, "helps": helps, "queue": queues, "places": places}
+    walks = []
+    for step in (0, 900, 4500, 5400, 9000):                       # about 0, 100, 501, 601 and 1,002 metres a time
+        for gap in (60, 600, 900, 90_000):
+            had, seen = None, []
+            for k in range(6):
+                f = {"t": T + k * gap, "lat": -1_283_200 + k * step, "lon": 36_821_900}
+                had, how = F.goes_along(had, f)
+                seen.append({"fix": f, "keep": had, "how": how})
+            walks.append(seen)
+    return {"note": "Written by tools/finder_vectors.py from core/finder.py. Never edit by hand.", "period": per, "periods": many, "helps": helps, "queue": queues, "places": places, "along": walks}
 
 
 def main(argv):

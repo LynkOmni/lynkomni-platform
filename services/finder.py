@@ -52,7 +52,24 @@ class Helper:
     """On the phone of someone who chose to help. Off until they switch it on."""
 
     def __init__(s, send):
-        s.on, s.private, s.send, s.waiting, s._last = False, [], send, [], {}
+        s.on, s.private, s.send, s.waiting, s._last, s._along, s.warned = False, [], send, [], {}, {}, None
+
+    def notice(s, number, apart, fix):
+        """For the person whose phone it is, also when they do not help: whether a tag that is not theirs goes along with them. Only this
+        phone knows; the warning itself is services/move_automations.py tag_seen."""
+        if not apart or fix is None or fix["acc_m"] > R.RULES["acc_max_m"]:
+            return "still"
+        s._along = {k: v for k, v in s._along.items() if fix["t"] - v["t"] <= R.RULES["old_s"]}
+        s._along[number], how = R.goes_along(s._along.get(number), fix)
+        if how != "still":
+            s.waiting = [w for w in s.waiting if w["number"] != number]          # nobody learns where this person is
+        if how == "travels":
+            s.warned, s.waiting = number, []
+        return how
+
+    def looked_into(s):
+        """The person found the tag, knows whose it is or reported it: the phone may help again."""
+        s.warned, s._along = None, {}
 
     def own_place(s, lat, lon, m):
         if not R.private_ok(m):
@@ -60,6 +77,8 @@ class Helper:
         s.private.append({"lat": lat, "lon": lon, "m": m})
 
     def heard(s, number, pub, apart, fix, now, follows=False, battery=None, online=True):
+        """Kept on the phone for ten minutes first, then handed in by the next `heard` or `hand_in`."""
+        follows = s.notice(number, apart, fix) != "still" or follows or s.warned is not None
         why = R.helps(s.on, apart, follows, fix, battery, s.private, now)
         if why != "yes":
             return why
@@ -69,12 +88,12 @@ class Helper:
         plain = json.dumps({"t": fix["t"], "lat": fix["lat"], "lon": fix["lon"], "acc_m": fix["acc_m"]}, separators=(",", ":")).encode()
         s.waiting.append({"id": secrets.token_hex(8), "t": now, "number": number, "box": sealing.seal(plain.ljust(128), pub)})   # one length, so a length says nothing
         if online:
-            s.hand_in(now)
+            s.hand_in(now)                                                       # what has waited long enough
         return "yes"
 
     def hand_in(s, now):
         s.waiting = R.queue(s.waiting, now)
-        while s.waiting:
+        while s.waiting and now - s.waiting[0]["t"] >= R.RULES["hold_s"]:
             s.send(s.waiting[0]["number"], s.waiting[0]["box"], now)
             s.waiting.pop(0)
 

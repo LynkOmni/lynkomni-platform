@@ -81,3 +81,17 @@ fn two_phones_meet_through_the_door() {
     assert_eq!(ask(json!({"do": "device.open", "keys": keys, "saved": "{}"}))["why"], "saved");
     assert_eq!(is(json!({"do": "device.close", "id": a})), true);
 }
+
+#[test]
+fn a_strange_tag_through_the_door() {
+    let id = is(json!({"do": "find.new"}));
+    let key = "0900000000000000000000000000000000000000000000000000000000000000";
+    let heard = |k: i64| is(json!({"do": "find.heard", "id": id, "number": "ab".repeat(16), "key": key, "apart": true, "fix": {"t": T + k * 1000, "lat": k * 5000, "lon": 0, "acc_m": 9}, "battery": null, "now": T + k * 1000}));
+    assert_eq!(heard(0), json!({"why": "off", "warned": null}));
+    is(json!({"do": "find.turn", "id": id, "on": true}));
+    assert_eq!(heard(1)["why"], "travels_with_me");
+    assert_eq!(heard(2)["warned"], "ab".repeat(16));
+    assert_eq!(is(json!({"do": "find.to_send", "id": id, "now": T + 9000})), json!([]));
+    let again = is(json!({"do": "find.open", "saved": is(json!({"do": "find.save", "id": id}))}));
+    is(json!({"do": "find.looked_into", "id": again}));
+}

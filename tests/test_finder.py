@@ -27,7 +27,10 @@ class Search(unittest.TestCase):
 
     def hear(s, now=T, **k):
         n, pub = s.tag.call(now, True)
-        return s.h.heard(n, pub, True, {**FIX, "t": now - 5}, now, **k)
+        said = s.h.heard(n, pub, True, {**FIX, "t": now - 5}, now, **k)
+        if k.get("online", True):
+            s.h.hand_in(now + R.RULES["hold_s"])
+        return said
 
     def test_from_the_tag_to_the_owner(s):
         s.assertEqual(s.hear(), "yes")
@@ -72,13 +75,27 @@ class Search(unittest.TestCase):
         s.assertEqual([s.hear(), s.hear(T + 60), s.hear(T + 900)], ["yes", "just_sent", "yes"])
         s.assertEqual(s.hear(T + 1800, online=False), "yes")
         s.assertEqual((len(s.h.waiting), s.c.db.execute("select count(*) from fnd_boxes").fetchone()[0]), (1, 2))
-        s.h.hand_in(T + 1900)
+        s.h.hand_in(T + 2400)
         s.assertEqual((s.h.waiting, s.c.db.execute("select count(*) from fnd_boxes").fetchone()[0]), ([], 3))
         s.hear(T + 2700, online=False)
         s.h.stop()
         s.assertEqual((s.h.waiting, s.hear(T + 9000)), ([], "off"))
         with s.assertRaises(ValueError):
             s.h.own_place(0, 0, 50)
+
+    def test_nobody_learns_where_a_followed_person_is(s):
+        """A tag was hidden in somebody's bag and marked as lost to follow them: about 560 metres on every ten minutes."""
+        def at(k):
+            n, pub = s.tag.call(T, True)
+            return s.h.heard(n, pub, True, {**FIX, "t": T + k * 600, "lat": FIX["lat"] + k * 5000}, T + k * 600)
+        s.assertEqual([at(k) for k in range(5)], ["yes", "travels_with_me", "travels_with_me", "travels_with_me", "travels_with_me"])
+        s.assertEqual(s.c.db.execute("select count(*) from fnd_boxes").fetchone()[0], 0)          # not even the first place
+        s.assertEqual(s.h.warned, s.tag.call(T, True)[0])
+        s.assertEqual(s.h.heard(*F.Tag().call(T, True), True, {**FIX, "t": T + 3600}, T + 3600), "travels_with_me")   # it helps nobody until this is looked into
+        s.h.looked_into()
+        s.assertEqual(s.h.heard(*F.Tag().call(T, True), True, {**FIX, "t": T + 3700}, T + 3700), "yes")
+        s.h.on = False                                                                            # the warning is for everybody, helper or not
+        s.assertEqual([s.h.notice("ab", True, {**FIX, "t": T + k * 1000, "lat": k * 5000}) for k in range(3)], ["still", "moves", "travels"])
 
     def test_after_seven_days_nothing_is_left_and_a_flood_is_left_out(s):
         s.hear()

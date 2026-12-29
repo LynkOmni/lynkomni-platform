@@ -14,6 +14,8 @@ use std::collections::BTreeMap;
 use x25519_dalek::{PublicKey, StaticSecret};
 
 fn random<const N: usize>() -> [u8; N] { let mut b = [0; N]; getrandom::fill(&mut b).expect("the phone gives random numbers"); b }
+/// A name nobody can guess and that says nothing.
+pub(crate) fn name() -> String { hex::encode(random::<8>()) }
 fn b64(x: impl AsRef<[u8]>) -> String { STANDARD.encode(x) }
 fn raw(x: &str) -> Option<Vec<u8>> { STANDARD.decode(x).ok() }
 fn raw32(x: &str) -> Option<[u8; 32]> { raw(x)?.try_into().ok() }

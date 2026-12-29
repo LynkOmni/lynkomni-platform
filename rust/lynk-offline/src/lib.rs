@@ -4,6 +4,7 @@ pub mod chain;
 pub mod crash;
 pub mod device;
 pub mod door;
+pub mod find;
 pub mod ids;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod keys;

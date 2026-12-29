@@ -5,6 +5,7 @@ import json
 import os
 
 from core import location as L
+from core.move_automations import RULES as MOVE
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "protection.v1.json"), encoding="utf-8") as _f:
     RULES = json.load(_f)["finder"]
@@ -37,6 +38,18 @@ def helps(on, apart, follows, fix, battery, private, now):
     if any(L.distance_m((fix["lat"], fix["lon"]), (p["lat"], p["lon"])) <= p["m"] + fix["acc_m"] for p in private):
         return "own_place"
     return "yes"
+
+
+def goes_along(had, fix):
+    """What a phone remembers of one tag that is away from its owner, for itself only: since when, the last place that counted and how many
+    places. `had` is what it remembered, or None. Gives (what to remember now, "still", "moves" or "travels")."""
+    r = MOVE["tag"]
+    now = {"since": fix["t"], "t": fix["t"], "lat": fix["lat"], "lon": fix["lon"], "places": 1}
+    if had is not None and 0 <= fix["t"] - had["t"] <= RULES["old_s"]:
+        far = L.distance_m((had["lat"], had["lon"]), (fix["lat"], fix["lon"])) >= r["min_apart_m"]
+        now = {**now, "since": had["since"], "places": had["places"] + 1} if far else {**had, "t": fix["t"]}
+    long_ = now["t"] - now["since"] >= r["min_s"]
+    return now, "travels" if now["places"] >= r["min_places"] and long_ else "moves" if now["places"] > 1 else "still"
 
 
 def private_ok(m):

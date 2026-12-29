@@ -1,6 +1,7 @@
 //! The one door the phone apps use: text in, text out, the same for Android (JNI) and iOS (C). `{"do": "track.read", "id": 1, ...}` answers
 //! `{"ok": true, "is": ...}` or `{"ok": false, "why": "..."}`. A wrong question is answered, never a crash of the app.
 use crate::crash::{Knock, Read};
+use crate::find::Helper;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::{device::{Device, Gift, Hello, Phone, Signed}, keys::PhoneKeys};
 use crate::track::{Allowed, Recorder};
@@ -12,6 +13,7 @@ use std::sync::{LazyLock, Mutex};
 enum Thing {
     Track(Box<Recorder>),
     Knock(Knock),
+    Find(Helper),
     #[cfg(not(target_arch = "wasm32"))]
     Mesh(Box<(PhoneKeys, Option<Device>)>),
 }
@@ -34,6 +36,7 @@ fn answer(q: &Value) -> Out {
     if let Some(w) = what.strip_prefix("track.") { return track(w, q); }
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(w) = what.strip_prefix("device.") { return device(w, q); }
+    if let Some(w) = what.strip_prefix("find.") { return find(w, q); }
     if let Some(w) = what.strip_prefix("knock.") { return knock(w, q); }
     Ok(match what.as_str() {
         "mesh.called" => json!(hex::encode(mesh::called(&key(q, "key")?, &get::<String>(q, "device")?, get(q, "now")?))),
@@ -111,6 +114,35 @@ fn knock(what: &str, q: &Value) -> Out {
             "tick" => { k.tick(get(q, "now")?); json!(k.to_send()) }
             "sent" => { k.sent(&get::<String>(q, "ask")?, &get::<String>(q, "what")?); json!(k.to_send()) }
             "save" => json!(json!(k).to_string()),
+            _ => return Err(no("not_known")),
+        })
+    })
+}
+
+/// Lost things and strange tags. `save` holds the person's own places: only in the encrypted database.
+fn find(what: &str, q: &Value) -> Out {
+    match what {
+        "new" => return Ok(opened(Thing::Find(Helper::default()))),
+        "open" => return serde_json::from_str(&get::<String>(q, "saved")?).map(|h| opened(Thing::Find(h))).map_err(|_| no("saved")),
+        "close" => return shut(q),
+        _ => {}
+    }
+    with(q, |t| {
+        let Thing::Find(h) = t else { return Err(no("not_open")) };
+        Ok(match what {
+            "turn" => { h.turn(get(q, "on")?); Value::Null }
+            "own_place" => json!(h.own_place(get(q, "place")?)),
+            "forget_places" => { h.forget_places(); Value::Null }
+            #[cfg(not(target_arch = "wasm32"))]
+            "heard" => {
+                let k: [u8; 32] = key(q, "key")?.try_into().map_err(|_| no("missing_or_wrong:key"))?;
+                let why = h.heard(&get::<String>(q, "number")?, &k, get(q, "apart")?, get::<Option<crate::find::Fix>>(q, "fix")?.as_ref(), get(q, "battery")?, get(q, "now")?);
+                json!({"why": why, "warned": h.warned})
+            }
+            "looked_into" => { h.looked_into(); Value::Null }
+            "to_send" => json!(h.to_send(get(q, "now")?)),
+            "sent" => { h.sent(&get::<Vec<String>>(q, "ids")?); json!(h.waiting()) }
+            "save" => json!(json!(h).to_string()),
             _ => return Err(no("not_known")),
         })
     })
