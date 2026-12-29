@@ -214,3 +214,7 @@
 .op-path { display: block; inline-size: min(100%, 260px); block-size: auto; margin: 0 auto; color: var(--text-primary); } .op-path path { fill: none; stroke: currentColor; stroke-width: 2; } .op-path marker path { fill: currentColor; stroke: none; } .op-path .op-yes { stroke: var(--brand-ink); } .op-path .op-no { stroke: var(--text-secondary); stroke-dasharray: 5 5; }
 .op-path .op-dot { fill: var(--bg-surface); stroke: currentColor; stroke-width: 2; } .op-path .op-end { fill: var(--brand-subtle); stroke: var(--brand-ink); stroke-width: 2; } .op-path .op-sign { fill: none; stroke: currentColor; stroke-width: 2; } .op-path text { fill: currentColor; font: 600 15px var(--font-body); }
 .op-ways { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; } .op-ways li { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; }
+/* what stands inside an opened article beside a ticket, and an article to read again, keeps its distance */
+.owp-may > [data-form], .owp-may > .sup-btns { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); margin-block: var(--space-2, 8px); }
+.owp-may > [data-form] { display: grid; }
+.sup-card > div.sup-row { display: grid; gap: var(--space-2, 8px); }
