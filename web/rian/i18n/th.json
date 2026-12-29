@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "เพิ่ม",
   "rn_add_file": "เพิ่มไฟล์",
@@ -26,6 +26,9 @@
   "rn_back_q": "ช่วยบอกเพิ่มอีกนิดได้ไหม ยังไม่มีการใช้สิทธิ์ใด ๆ",
   "rn_branch": "แชตใหม่ต่อจากตรงนี้",
   "rn_can_be_wrong": "LynkAssist อาจผิดพลาดได้ โปรดตรวจคำตอบที่สำคัญ",
+  "rn_ch_bars": "แท่ง",
+  "rn_ch_line": "เส้น",
+  "rn_ch_shares": "สัดส่วนของยอดรวม",
   "rn_change": "เปลี่ยน",
   "rn_change_note": "ทุกอย่างหลังคำถามนี้จะหายไป",
   "rn_chart": "แสดงเป็นแผนภูมิ",

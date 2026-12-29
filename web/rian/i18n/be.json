@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Дадаць",
   "rn_add_file": "Дадаць файл",
@@ -26,6 +26,9 @@
   "rn_back_q": "Раскажыце крыху больш? Пакуль нічога не выдаткавана.",
   "rn_branch": "Новы чат адсюль",
   "rn_can_be_wrong": "LynkAssist можа памыляцца. Правярайце важныя адказы.",
+  "rn_ch_bars": "Палосы",
+  "rn_ch_line": "Лінія",
+  "rn_ch_shares": "Долі ад агульнага",
   "rn_change": "Рэшта",
   "rn_change_note": "Усё пасля гэтага пытання знікне.",
   "rn_chart": "Паказаць графікам",

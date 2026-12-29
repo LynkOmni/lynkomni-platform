@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "新增",
   "rn_add_file": "新增檔案",
@@ -26,6 +26,9 @@
   "rn_back_q": "可以再多說一點嗎？目前沒有消耗任何次數。",
   "rn_branch": "從這裡開始新聊天",
   "rn_can_be_wrong": "LynkAssist 可能會出錯。請核對重要的回答。",
+  "rn_ch_bars": "長條",
+  "rn_ch_line": "折線",
+  "rn_ch_shares": "占總數的比例",
   "rn_change": "變更",
   "rn_change_note": "此問題之後的所有內容都會消失。",
   "rn_chart": "顯示為圖表",

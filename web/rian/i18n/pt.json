@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Adicionar",
   "rn_add_file": "Adicionar um ficheiro",
@@ -26,6 +26,9 @@
   "rn_back_q": "Pode dizer um pouco mais? Ainda não foi usado nada.",
   "rn_branch": "Nova conversa a partir daqui",
   "rn_can_be_wrong": "O LynkAssist pode errar. Confirme as respostas importantes.",
+  "rn_ch_bars": "Barras",
+  "rn_ch_line": "Linha",
+  "rn_ch_shares": "Partes do total",
   "rn_change": "Alterar",
   "rn_change_note": "Tudo o que vem depois desta pergunta vai desaparecer.",
   "rn_chart": "Mostrar como gráfico",

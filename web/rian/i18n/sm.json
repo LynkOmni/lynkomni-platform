@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Faʻaopoopo",
   "rn_add_file": "Faʻaopoopo se faila",
@@ -26,6 +26,9 @@
   "rn_back_q": "E mafai ona e faaopoopo mai sina faamatalaga? E leʻi faaaogāina se mea.",
   "rn_branch": "Talanoaga fou mai iinei",
   "rn_can_be_wrong": "E mafai ona sesē LynkAssist. Siaki tali tāua.",
+  "rn_ch_bars": "Pa",
+  "rn_ch_line": "Laina",
+  "rn_ch_shares": "Vaega o le aofaʻi",
   "rn_change": "Suiga",
   "rn_change_note": "O le a alu mea uma i tua atu o lenei fesili.",
   "rn_chart": "Faʻaali o se siata",

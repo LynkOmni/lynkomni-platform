@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Tambah",
   "rn_add_file": "Tambah fail",
@@ -26,6 +26,9 @@
   "rn_back_q": "Bolehkah anda beritahu sedikit lagi? Belum ada soalan yang digunakan.",
   "rn_branch": "Sembang baharu dari sini",
   "rn_can_be_wrong": "LynkAssist boleh tersilap. Semak jawapan yang penting.",
+  "rn_ch_bars": "Bar",
+  "rn_ch_line": "Garis",
+  "rn_ch_shares": "Bahagian daripada jumlah",
   "rn_change": "Tukar",
   "rn_change_note": "Semua selepas soalan ini akan hilang.",
   "rn_chart": "Tunjuk sebagai carta",

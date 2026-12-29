@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Добавить",
   "rn_add_file": "Добавить файл",
@@ -26,6 +26,9 @@
   "rn_back_q": "Расскажите чуть подробнее? Пока ничего не израсходовано.",
   "rn_branch": "Новый чат с этого места",
   "rn_can_be_wrong": "LynkAssist может ошибаться. Проверяйте важные ответы.",
+  "rn_ch_bars": "Полосы",
+  "rn_ch_line": "Линия",
+  "rn_ch_shares": "Доли от общего",
   "rn_change": "Изменить",
   "rn_change_note": "Всё после этого вопроса исчезнет.",
   "rn_chart": "Показать графиком",

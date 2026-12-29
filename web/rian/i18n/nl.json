@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Toevoegen",
   "rn_add_file": "Bestand toevoegen",
@@ -26,6 +26,9 @@
   "rn_back_q": "Kunt u iets meer vertellen? Er is nog niets verbruikt.",
   "rn_branch": "Nieuwe chat vanaf hier",
   "rn_can_be_wrong": "LynkAssist kan zich vergissen. Controleer belangrijke antwoorden.",
+  "rn_ch_bars": "Staven",
+  "rn_ch_line": "Lijn",
+  "rn_ch_shares": "Delen van het totaal",
   "rn_change": "Wijzigen",
   "rn_change_note": "Alles na deze vraag verdwijnt.",
   "rn_chart": "Als grafiek tonen",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "जोड़ें",
   "rn_add_file": "फ़ाइल जोड़ें",
@@ -26,6 +26,9 @@
   "rn_back_q": "क्या आप थोड़ा और बता सकते हैं? अभी कुछ भी इस्तेमाल नहीं हुआ है।",
   "rn_branch": "यहाँ से नई चैट",
   "rn_can_be_wrong": "LynkAssist गलत हो सकता है। ज़रूरी जवाब जाँच लें।",
+  "rn_ch_bars": "पट्टियाँ",
+  "rn_ch_line": "रेखा",
+  "rn_ch_shares": "कुल में हिस्से",
   "rn_change": "बदलें",
   "rn_change_note": "इस सवाल के बाद का सब कुछ हट जाएगा।",
   "rn_chart": "चार्ट के रूप में दिखाएँ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "추가",
   "rn_add_file": "파일 추가",
@@ -26,6 +26,9 @@
   "rn_back_q": "조금 더 말씀해 주시겠어요? 아직 사용된 것은 없습니다.",
   "rn_branch": "여기서부터 새 채팅",
   "rn_can_be_wrong": "LynkAssist는 틀릴 수 있습니다. 중요한 답변은 확인하세요.",
+  "rn_ch_bars": "막대",
+  "rn_ch_line": "선",
+  "rn_ch_shares": "전체에서 차지하는 비율",
   "rn_change": "변경",
   "rn_change_note": "이 질문 이후의 모든 내용이 사라집니다.",
   "rn_chart": "차트로 보기",

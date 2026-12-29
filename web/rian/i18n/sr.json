@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Додај",
   "rn_add_file": "Додај датотеку",
@@ -26,6 +26,9 @@
   "rn_back_q": "Можете ли рећи мало више? Још ништа није потрошено.",
   "rn_branch": "Нови разговор одавде",
   "rn_can_be_wrong": "LynkAssist може да погреши. Проверите важне одговоре.",
+  "rn_ch_bars": "Траке",
+  "rn_ch_line": "Линија",
+  "rn_ch_shares": "Удели у укупном",
   "rn_change": "Кусур",
   "rn_change_note": "Све после овог питања ће нестати.",
   "rn_chart": "Прикажи као графикон",

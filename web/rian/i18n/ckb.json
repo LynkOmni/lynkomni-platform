@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "زیاد بکە",
   "rn_add_file": "زیادکردنی پەڕگە",
@@ -26,6 +26,9 @@
   "rn_back_q": "دەتوانیت کەمێک زیاتر بڵێیت؟ هێشتا هیچ بەکار نەهاتووە.",
   "rn_branch": "گفتوگۆی نوێ لێرەوە",
   "rn_can_be_wrong": "لەوانەیە LynkAssist هەڵە بکات. وەڵامە گرنگەکان بپشکنە.",
+  "rn_ch_bars": "شریتەکان",
+  "rn_ch_line": "هێڵ",
+  "rn_ch_shares": "بەشەکانی کۆی گشتی",
   "rn_change": "گۆڕین",
   "rn_change_note": "هەموو شتێک دوای ئەم پرسیارە نامێنێت.",
   "rn_chart": "وەک هێڵکاری پیشانی بدە",

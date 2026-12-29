@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "הוספה",
   "rn_add_file": "הוספת קובץ",
@@ -26,6 +26,9 @@
   "rn_back_q": "אפשר לספר עוד קצת? עדיין לא נוצל דבר.",
   "rn_branch": "צ'אט חדש מכאן",
   "rn_can_be_wrong": "LynkAssist עלול לטעות. בדקו תשובות חשובות.",
+  "rn_ch_bars": "עמודות",
+  "rn_ch_line": "קו",
+  "rn_ch_shares": "חלקים מהסך הכול",
   "rn_change": "שינוי",
   "rn_change_note": "כל מה שאחרי השאלה הזאת יימחק.",
   "rn_chart": "להציג כתרשים",

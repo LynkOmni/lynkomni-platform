@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "যোগ করুন",
   "rn_add_file": "ফাইল যোগ করুন",
@@ -26,6 +26,9 @@
   "rn_back_q": "আর একটু বলবেন? এখনো কিছুই খরচ হয়নি।",
   "rn_branch": "এখান থেকে নতুন চ্যাট",
   "rn_can_be_wrong": "LynkAssist ভুল করতে পারে। গুরুত্বপূর্ণ উত্তর যাচাই করুন।",
+  "rn_ch_bars": "দণ্ড",
+  "rn_ch_line": "রেখা",
+  "rn_ch_shares": "মোটের ভাগ",
   "rn_change": "পরিবর্তন করুন",
   "rn_change_note": "এই প্রশ্নের পরের সবকিছু চলে যাবে।",
   "rn_chart": "চার্ট হিসেবে দেখান",

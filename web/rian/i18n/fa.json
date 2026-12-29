@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "افزودن",
   "rn_add_file": "افزودن پرونده",
@@ -26,6 +26,9 @@
   "rn_back_q": "کمی بیشتر توضیح می‌دهید؟ هنوز چیزی مصرف نشده است.",
   "rn_branch": "گفتگوی تازه از اینجا",
   "rn_can_be_wrong": "ممکن است LynkAssist اشتباه کند. پاسخ‌های مهم را بررسی کنید.",
+  "rn_ch_bars": "میله‌ها",
+  "rn_ch_line": "خط",
+  "rn_ch_shares": "سهم از کل",
   "rn_change": "تغییر",
   "rn_change_note": "همه چیز پس از این پرسش حذف می‌شود.",
   "rn_chart": "نمایش به شکل نمودار",

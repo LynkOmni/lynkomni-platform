@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Dodaj",
   "rn_add_file": "Dodaj plik",
@@ -26,6 +26,9 @@
   "rn_back_q": "Czy możesz powiedzieć trochę więcej? Nic jeszcze nie zużyto.",
   "rn_branch": "Nowy czat od tego miejsca",
   "rn_can_be_wrong": "LynkAssist może się mylić. Sprawdzaj ważne odpowiedzi.",
+  "rn_ch_bars": "Paski",
+  "rn_ch_line": "Linia",
+  "rn_ch_shares": "Udziały w całości",
   "rn_change": "Zmień",
   "rn_change_note": "Wszystko po tym pytaniu zniknie.",
   "rn_chart": "Pokaż jako wykres",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Hinzufügen",
   "rn_add_file": "Datei hinzufügen",
@@ -26,6 +26,9 @@
   "rn_back_q": "Können Sie etwas mehr sagen? Es wurde noch nichts verbraucht.",
   "rn_branch": "Neuer Chat ab hier",
   "rn_can_be_wrong": "LynkAssist kann sich irren. Prüfen Sie wichtige Antworten.",
+  "rn_ch_bars": "Balken",
+  "rn_ch_line": "Linie",
+  "rn_ch_shares": "Anteile am Ganzen",
   "rn_change": "Ändern",
   "rn_change_note": "Alles nach dieser Frage wird entfernt.",
   "rn_chart": "Als Diagramm zeigen",

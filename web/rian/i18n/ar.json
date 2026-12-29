@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "إضافة",
   "rn_add_file": "إضافة ملف",
@@ -26,6 +26,9 @@
   "rn_back_q": "هل يمكنك أن تقول المزيد؟ لم يستخدم شيء بعد.",
   "rn_branch": "محادثة جديدة من هنا",
   "rn_can_be_wrong": "قد يخطئ LynkAssist. تحقق من الإجابات المهمة.",
+  "rn_ch_bars": "أشرطة",
+  "rn_ch_line": "خط",
+  "rn_ch_shares": "حصص من المجموع",
   "rn_change": "تغيير",
   "rn_change_note": "سيحذف كل ما بعد هذا السؤال.",
   "rn_chart": "اعرض كرسم بياني",

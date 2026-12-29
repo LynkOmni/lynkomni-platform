@@ -20,7 +20,7 @@ import type { RzAnswer, RzFormKind, RzNear, RzOwn, RzTask } from "./rianzap.js";
 import { ReadAloud, easyAct, easyHtml, easyReading, readAloudNote } from "./readaloud.js";
 import type { RaVoice } from "./readaloud.js";
 import { OUTPUT_KINDS, outputsHtml } from "./outputs.js"; import type { OutDoc, OutputKind } from "./outputs.js";
-import { rwChart, rwCode, rwDoc, rwHtml, rwPlain } from "./rianrich.js";
+import { rwChart, rwCode, rwDoc, rwHtml, rwPlain, type RwChartKind } from "./rianrich.js";
 import { RgView } from "./riandigestview.js";
 import { RvCompare } from "./riancompareview.js";
 import { RkTask, rkCan } from "./riantaskview.js";
@@ -91,7 +91,7 @@ export class RianView {
   /** What the person marked on the screen, and the part the next question is about. */
   picked = ""; part = ""; private about: string | null = null; private pj: { id: string; name: string; how: string; starts: string; shared: boolean } | null = null;
   /** The answer that is shown as a chart, the text being changed with what it was before, a question for a set time, and what was asked while the person did something else. */
-  private charted = -1; /** How long only the next answer is. */ private brief: RhWay["length"] | null = null; private edit: { text: string; past: string[] } | null = null; private at = { ask: "", every: "day" as RhPlan["every"], weekday: 0, time: "08:00" }; news: { ask: string; chat?: string; task?: string }[] = []; private readonly fresher = new Set<string>();
+  private charted = -1; private chartKind: RwChartKind = "bars"; private chartCol = 0; /** How long only the next answer is. */ private brief: RhWay["length"] | null = null; private edit: { text: string; past: string[] } | null = null; private at = { ask: "", every: "day" as RhPlan["every"], weekday: 0, time: "08:00" }; news: { ask: string; chat?: string; task?: string }[] = []; private readonly fresher = new Set<string>();
   private beside = new Map<string, RnBeside>(); private pack: RzIndex; private n = 0; private halt = false; private cruxPack: RiPack = riNewPack("crux_30");
   constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack, true); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
 
@@ -313,7 +313,8 @@ export class RianView {
     else if (k === "pjdelete") { if (this.pj && (this.screen === "helper" ? rhHelperDelete(this.helpers, h.stores.chats, h.me.id, h.me.role, this.pj.id) : rhProjectDelete(this.projects, h.stores.chats, h.me.id, this.pj.id))) { this.pj = null; this.screen = "chat"; this.ask = ""; } }
     else if (k === "up" || k === "dn") { const v = rhVote(h.stores, this.chat, Number(x), k === "up"); this.note = v ? t("rn_vote_kept") : ""; this.ask = v && k === "dn" ? "vote" : ""; }
     else if (k === "why") { const i = this.chat.turns.length - 1; rhVote(h.stores, this.chat, i, false, x); this.note = t("rn_vote_kept"); this.ask = ""; if (x === "long") { this.brief = "short"; return this.act("rn:again"); } if (x === "wrong" && !this.alone) { this.ask = "wrong"; this.typed = ""; } else return this.act(this.last().model === "flex" ? "rn:bigger" : "rn:again"); }   // each reason mends something at once
-    else if (k === "chart") this.charted = this.charted === Number(x) ? -1 : Number(x);
+    else if (k === "chart") { this.charted = this.charted === Number(x) ? -1 : Number(x); this.chartKind = "bars"; this.chartCol = 0; }
+    else if (k === "chartas") this.chartKind = x === "line" || x === "shares" ? x : "bars"; else if (k === "chartcol") this.chartCol = Number(x);
     else if (k === "edit") { const l = this.chat.turns[Number(x)]; if (l?.who === "assistant" && l.text) { this.edit = { text: rwPlain(l.text), past: [] }; this.ask = ""; this.typed = ""; } }
     else if (k === "edask") void this.editAsk(); else if (k === "edundo") { const e = this.edit; if (e?.past.length) e.text = e.past.pop()!; } else if (k === "edno") this.edit = null;
     else if (k === "edcopy") { if (this.edit) { h.copy(this.edit.text); this.note = t("rn_copied"); } } else if (k === "edsave") { if (this.edit) h.save?.(`LynkAssist ${h.day()}.txt`, this.edit.text); }
@@ -419,10 +420,17 @@ export class RianView {
   private editHtml(): string {
     const t = this.h.t, e = this.edit!, busy = rhWriting(this.chat); return `<section class="rn-card" aria-label="${esc(t("rn_edit"))}">${this.field("edtext", t("rn_edit"), t("rn_title_hint"), e.text, { area: 10, off: busy })}<p class="rn-dim">${esc(t("rn_edit_mark"))}</p>${this.field("typed", t("rn_edit_what"), t("rn_edit_hint"), this.typed, { off: busy })}<div class="rn-row">${busy ? "" : this.b("edask", "rn_send", { cls: "rn-go" }) + (e.past.length ? this.b("edundo", "rn_undo", { icon: "ui-undo" }) : "") + this.b("edcopy", "rn_copy", { icon: "ui-copy" }) + (this.h.save ? this.b("edsave", "rn_download", { icon: "ui-doc" }) : "") + this.b("edno", "rn_back", { cls: "rn-plain" })}</div></section>`;
   }
-  /** The first table of an answer as bars, each with the figure as the answer writes it. */
+  /** The first table of an answer as bars, a line or shares of the total, each with the figure as the answer writes it. */
   private chartOf(text: string): string {
-    const dec = riOwnDecimal([text], riHomeDecimal(this.h.lang, this.h.country)), c = rwChart(text, (cell) => { const v = riNumbersIn(cell, dec); return v.length === 1 && (cell.match(/\p{L}/gu)?.length ?? 0) <= 4 ? Number(v[0]!.n) / Number(v[0]!.d) : null; }); if (!c) return "";
-    return `<figure class="rn-chart"><figcaption>${esc(c.title)}</figcaption>${c.bars.map((b) => `<div><span dir="auto">${esc(b.label)}</span><span class="rn-bar" aria-hidden="true"><i style="inline-size:${b.size}%"></i></span><strong dir="auto">${esc(b.says)}</strong></div>`).join("")}</figure>`;
+    const t = this.h.t, dec = riOwnDecimal([text], riHomeDecimal(this.h.lang, this.h.country)), c = rwChart(text, (cell) => { const v = riNumbersIn(cell, dec); return v.length === 1 && (cell.match(/\p{L}/gu)?.length ?? 0) <= 4 ? Number(v[0]!.n) / Number(v[0]!.d) : null; }, this.chartCol); if (!c) return "";
+    const kind = c.kinds.includes(this.chartKind) ? this.chartKind : "bars", drawn = c.bars.filter((_, n) => n !== c.total), hundredths = new Intl.NumberFormat(this.h.lang, { style: "percent" }), count = new Intl.NumberFormat(this.h.lang);
+    const word: Record<RwChartKind, string> = { bars: t("rn_ch_bars"), line: t("rn_ch_line"), shares: t("rn_ch_shares") }, pick = (act: string, on: boolean, says: string): string => `<button type="button" class="rn-chip" data-act="rn:${act}" aria-pressed="${on}"><span dir="auto">${esc(says)}</span></button>`;
+    const picks = (c.kinds.length > 1 ? `<div class="rn-chips">${c.kinds.map((k) => pick(`chartas:${k}`, k === kind, word[k])).join("")}</div>` : "") + (c.cols.length > 1 ? `<div class="rn-chips">${c.cols.map((x, n) => pick(`chartcol:${n}`, n === c.col, x)).join("")}</div>` : "");
+    const across = (n: number): number => Math.round(1000 * n / (drawn.length - 1)) / 10;
+    const top = kind === "line" ? `<div class="rn-line" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${drawn.map((b, n) => `${across(n)},${100 - b.size}`).join(" ")}"/></svg>${drawn.map((b, n) => `<i style="inset-inline-start:${across(n)}%;inset-block-end:${b.size}%"></i>`).join("")}</div><div class="rn-ends" aria-hidden="true"><span dir="auto">${esc(drawn[0]!.label)}</span><span dir="auto">${esc(drawn[drawn.length - 1]!.label)}</span></div>`
+      : kind === "shares" ? `<div class="rn-shares" aria-hidden="true">${drawn.map((_, n) => (c.shares[n] ? `<i style="flex-grow:${c.shares[n]}">${c.shares[n]! > 7 ? count.format(n + 1) : ""}</i>` : "")).join("")}</div>` : "";
+    const rows = c.bars.map((b, n) => `<div><span dir="auto">${kind === "shares" && n !== c.total ? `${count.format(n + 1)}. ` : ""}${esc(b.label)}</span>${kind !== "bars" ? "" : n === c.total ? "<span></span>" : `<span class="rn-bar" aria-hidden="true"><i style="inline-size:${b.size}%"></i></span>`}<strong dir="auto">${esc(b.says)}</strong>${kind === "shares" ? `<span>${n === c.total ? "" : esc(hundredths.format(c.shares[n]! / 100))}</span>` : ""}</div>`).join("");
+    return `<figure class="rn-chart"><figcaption>${esc(c.title)}</figcaption>${picks}${top}<div class="rn-ch-${kind}">${rows}</div></figure>`;
   }
   private talkHtml(): string {
     const t = this.h.t, c = this.chat, empty = !c.turns.length, busy = rhWriting(c), tasks = rzTasksFor(this.h.trade, this.h.me.role, this.h.canRead).slice(0, 6);

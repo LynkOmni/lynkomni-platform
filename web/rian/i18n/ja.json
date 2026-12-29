@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "追加",
   "rn_add_file": "ファイルを追加",
@@ -26,6 +26,9 @@
   "rn_back_q": "もう少し詳しく教えてください。まだ何も消費していません。",
   "rn_branch": "ここから新しいチャット",
   "rn_can_be_wrong": "LynkAssist は間違えることがあります。大切な回答は確認してください。",
+  "rn_ch_bars": "棒",
+  "rn_ch_line": "線",
+  "rn_ch_shares": "全体に占める割合",
   "rn_change": "変更",
   "rn_change_note": "この質問より後の内容はすべて消えます。",
   "rn_chart": "グラフで表示",

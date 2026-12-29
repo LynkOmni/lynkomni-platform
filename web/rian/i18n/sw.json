@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Ongeza",
   "rn_add_file": "Ongeza faili",
@@ -26,6 +26,9 @@
   "rn_back_q": "Unaweza kueleza zaidi kidogo? Bado hakuna kilichotumika.",
   "rn_branch": "Gumzo jipya kuanzia hapa",
   "rn_can_be_wrong": "LynkAssist inaweza kukosea. Hakikisha majibu muhimu.",
+  "rn_ch_bars": "Miraba",
+  "rn_ch_line": "Mstari",
+  "rn_ch_shares": "Sehemu za jumla",
   "rn_change": "Badilisha",
   "rn_change_note": "Kila kitu baada ya swali hili kitaondoka.",
   "rn_chart": "Onyesha kama chati",

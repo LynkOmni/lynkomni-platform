@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Lägg till",
   "rn_add_file": "Lägg till en fil",
@@ -26,6 +26,9 @@
   "rn_back_q": "Kan du berätta lite mer? Inget har använts än.",
   "rn_branch": "Ny chatt härifrån",
   "rn_can_be_wrong": "LynkAssist kan ha fel. Kontrollera viktiga svar.",
+  "rn_ch_bars": "Staplar",
+  "rn_ch_line": "Linje",
+  "rn_ch_shares": "Andelar av helheten",
   "rn_change": "Växel",
   "rn_change_note": "Allt efter den här frågan försvinner.",
   "rn_chart": "Visa som diagram",

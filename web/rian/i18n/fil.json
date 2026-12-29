@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Idagdag",
   "rn_add_file": "Magdagdag ng file",
@@ -26,6 +26,9 @@
   "rn_back_q": "Maaari mo bang dagdagan nang kaunti? Wala pang nagagamit.",
   "rn_branch": "Bagong chat mula rito",
   "rn_can_be_wrong": "Maaaring magkamali ang LynkAssist. Suriin ang mahahalagang sagot.",
+  "rn_ch_bars": "Mga bar",
+  "rn_ch_line": "Linya",
+  "rn_ch_shares": "Mga bahagi ng kabuuan",
   "rn_change": "Baguhin",
   "rn_change_note": "Mawawala ang lahat ng kasunod ng tanong na ito.",
   "rn_chart": "Ipakita bilang chart",

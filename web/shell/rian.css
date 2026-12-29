@@ -69,7 +69,19 @@
 .rn .out-label { font-size: 14px; color: var(--text-secondary); }
 .rn-chart { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .rn-chart > figcaption { font-weight: 600; }
-.rn-chart > div { display: grid; grid-template-columns: minmax(72px, 28%) minmax(0, 1fr) minmax(56px, max-content); gap: 4px 12px; align-items: center; overflow-wrap: anywhere; }
+.rn-chart > [class^="rn-ch-"] { display: grid; grid-template-columns: minmax(72px, 28%) minmax(0, 1fr) minmax(56px, max-content); gap: 10px 12px; align-items: center; overflow-wrap: anywhere; }
+.rn-chart > [class^="rn-ch-"] > div { display: contents; }
+.rn-chart > .rn-ch-line { grid-template-columns: minmax(0, 1fr) minmax(56px, max-content); }
+.rn-chart > .rn-ch-shares { grid-template-columns: minmax(0, 1fr) minmax(56px, max-content) minmax(44px, max-content); }
+.rn-ch-shares strong + span { text-align: end; color: var(--text-secondary); font-feature-settings: var(--font-feature-tabular); }
+.rn-line { position: relative; block-size: 140px; margin: 8px 6px 0; border-block-end: 1px solid var(--border-strong); }
+.rn-line > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+[dir="rtl"] .rn-line > svg { transform: scaleX(-1); }
+.rn-line polyline { fill: none; stroke: var(--brand-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rn-line > i { position: absolute; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--brand-ink); border: 2px solid var(--bg-surface); box-sizing: content-box; margin: 0 0 -7px; margin-inline-start: -7px; }
+.rn-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--text-secondary); }
+.rn-shares { display: flex; gap: 2px; block-size: 32px; }
+.rn-shares > i { min-inline-size: 4px; flex-basis: 0; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 14px; background: var(--brand-ink); color: var(--bg-surface); border-radius: var(--radius-small); }
 .rn-chart strong { font-feature-settings: var(--font-feature-tabular); text-align: end; }
 .rn-chart .rn-bar { block-size: 14px; }
 .rn-keys { display: none; }

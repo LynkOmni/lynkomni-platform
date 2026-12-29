@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Adăugați",
   "rn_add_file": "Adaugă un fișier",
@@ -26,6 +26,9 @@
   "rn_back_q": "Puteți spune puțin mai mult? Nu s-a folosit nimic încă.",
   "rn_branch": "Conversație nouă de aici",
   "rn_can_be_wrong": "LynkAssist poate greși. Verificați răspunsurile importante.",
+  "rn_ch_bars": "Bare",
+  "rn_ch_line": "Linie",
+  "rn_ch_shares": "Părți din total",
   "rn_change": "Rest",
   "rn_change_note": "Tot ce urmează după această întrebare va dispărea.",
   "rn_chart": "Arată ca grafic",

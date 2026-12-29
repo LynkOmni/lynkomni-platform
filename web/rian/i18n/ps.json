@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "زيات کړئ",
   "rn_add_file": "فایل ورزیات کړئ",
@@ -26,6 +26,9 @@
   "rn_back_q": "لږ نور معلومات راکولی شئ؟ لا هېڅ نه دي کارول شوي.",
   "rn_branch": "له دې ځایه نوې خبرې",
   "rn_can_be_wrong": "LynkAssist تېروتلی شي. مهم ځوابونه وګورئ.",
+  "rn_ch_bars": "پټې",
+  "rn_ch_line": "کرښه",
+  "rn_ch_shares": "د ټول برخې",
   "rn_change": "بدلول",
   "rn_change_note": "له دې پوښتنې وروسته هر څه به لاړ شي.",
   "rn_chart": "د چارټ په بڼه یې وښایاست",

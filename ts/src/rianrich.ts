@@ -39,14 +39,21 @@ export function rwHtml(text: string, safe: RwEsc, copy: (n: number) => string = 
 export const rwCode = (text: string, n: number): string => { const c = rwParts(text).filter((p) => p.kind === "code")[n]; return c?.kind === "code" ? c.text : ""; };
 /** The same words without the marks, for reading aloud and easier reading. */
 export const rwPlain = (text: string): string => rwParts(text).map((p) => (p.kind === "ul" || p.kind === "ol" ? p.items.map((x, i) => (p.kind === "ol" ? `${p.start + i}. ${x}` : x)).join("\n") : p.kind === "table" ? [p.head, ...p.rows].map((r) => r.join(" \u00b7 ")).join("\n") : p.text)).map((x) => rwAddress(x).replace(/\*\*(?=\S)([^*\n]*?\S)\*\*/g, "$1").replace(/`([^`\n]+)`/g, "$1").replace(/(?<![\p{L}\p{N}*])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![\p{L}\p{N}*])/gu, "$1")).join("\n");
-export interface RwChart { title: string; bars: { label: string; says: string; size: number }[] }
-/** The first table of an answer as bars: the names from its first column that holds no figure, the sizes from the first column that is all figures. Every bar keeps the figure exactly as
- *  the table writes it; nothing is worked out, so a chart can never show a figure the answer does not hold. null where there is nothing to draw. */
-export function rwChart(text: string, value: (cell: string) => number | null): RwChart | null {
+export type RwChartKind = "bars" | "line" | "shares";
+export interface RwChart { title: string; bars: { label: string; says: string; size: number }[]; /** The columns that can be drawn, and which one is. */ cols: string[]; col: number; /** How it can be drawn. */ kinds: RwChartKind[]; /** Whole hundredths of the total, for "shares": they always add up to 100. */ shares: number[]; /** The row that only adds the others up, or -1: it is never drawn, only written. */ total: number }
+/** What stands beside the figure in a cell: "1,200 RWF" is "RWF". Two different ones in a column (francs and dollars) are never drawn on one scale. */
+const rwUnit = (cell: string): string => cell.replace(/[\p{N}\p{M}\s.,'\u2019\u066b\u066c()+-]/gu, "").toLowerCase();
+/** The first table of an answer as a drawing: the names from its first column that holds no figure, the sizes from the chosen column that is all figures in one unit. Every bar keeps the figure
+ *  exactly as the table writes it, so a chart can never show a figure the answer does not hold; only the share of the total is worked out, here and not by the AI. null where there is nothing to draw. */
+export function rwChart(text: string, value: (cell: string) => number | null, col = 0): RwChart | null {
   for (const p of rwParts(text)) {
     if (p.kind !== "table" || p.rows.length < 2 || p.rows.length > 24) continue; const plain = (x: string): string => x.replace(/\*\*|\x60/g, "").trim(), cols = p.head.map((_, k) => p.rows.map((r) => value(plain(r[k]!))));
-    const is = cols.findIndex((c, k) => k > 0 && c.every((v) => v !== null && v >= 0) && c.some((v) => v! > 0)); if (is < 0) continue; const most = Math.max(...cols[is]!.map((v) => v!)), named = cols.findIndex((c, k) => k !== is && c.every((v) => v === null)), by = named < 0 ? 0 : named;
-    return { title: plain(p.head[is]!), bars: p.rows.map((r, n) => ({ label: plain(r[by]!), says: plain(r[is]!), size: Math.round(1000 * cols[is]![n]! / most) / 10 })) };
+    const fit = cols.map((c, k) => (k > 0 && c.every((v) => v !== null && v >= 0) && c.some((v) => v! > 0) && new Set(p.rows.map((r) => rwUnit(plain(r[k]!))).filter((u) => u)).size < 2 ? k : -1)).filter((k) => k >= 0); if (!fit.length) continue;
+    const at = Math.min(Math.max(col, 0), fit.length - 1), is = fit[at]!, sizes = cols[is]!.map((v) => v!), named = cols.findIndex((c, k) => k !== is && c.every((v) => v === null)), by = named < 0 ? 0 : named;
+    const end = sizes.length - 1, before = sizes.slice(0, end).reduce((x, v) => x + v, 0), total = sizes.length > 2 && Math.abs(before - sizes[end]!) <= before * 1e-9 ? end : -1, parts = total < 0 ? sizes : sizes.slice(0, end), sum = parts.reduce((x, v) => x + v, 0), most = Math.max(...parts);
+    const down = parts.map((v) => Math.floor(100 * v / sum)), left = 100 - down.reduce((x, v) => x + v, 0); parts.map((v, n) => ({ n, rest: 100 * v / sum - down[n]! })).sort((x, y) => y.rest - x.rest || x.n - y.n).slice(0, left).forEach((x) => { down[x.n]!++; });
+    const percent = p.rows.some((r) => /[%\u066a]/.test(r[is]!)), kinds: RwChartKind[] = ["bars", ...(parts.length > 2 ? ["line" as const] : []), ...(parts.length <= 8 && !percent ? ["shares" as const] : [])];
+    return { title: plain(p.head[is]!), bars: p.rows.map((r, n) => ({ label: plain(r[by]!), says: plain(r[is]!), size: n === total ? 0 : Math.round(1000 * sizes[n]! / most) / 10 })), cols: fit.map((k) => plain(p.head[k]!)), col: at, kinds, shares: down, total };
   }
   return null;
 }

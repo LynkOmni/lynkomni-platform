@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Dodaj",
   "rn_add_file": "Dodaj datoteku",
@@ -26,6 +26,9 @@
   "rn_back_q": "Možete li reći malo više? Još ništa nije potrošeno.",
   "rn_branch": "Novi razgovor odavde",
   "rn_can_be_wrong": "LynkAssist može pogriješiti. Provjerite važne odgovore.",
+  "rn_ch_bars": "Trake",
+  "rn_ch_line": "Linija",
+  "rn_ch_shares": "Udjeli u ukupnom",
   "rn_change": "Ostatak",
   "rn_change_note": "Sve nakon ovog pitanja nestat će.",
   "rn_chart": "Prikaži kao grafikon",

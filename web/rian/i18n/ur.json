@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "شامل کریں",
   "rn_add_file": "فائل شامل کریں",
@@ -26,6 +26,9 @@
   "rn_back_q": "کیا آپ تھوڑا اور بتا سکتے ہیں؟ ابھی کچھ استعمال نہیں ہوا۔",
   "rn_branch": "یہاں سے نئی چیٹ",
   "rn_can_be_wrong": "LynkAssist غلط ہو سکتا ہے۔ اہم جواب جانچ لیں۔",
+  "rn_ch_bars": "پٹیاں",
+  "rn_ch_line": "لکیر",
+  "rn_ch_shares": "کل میں حصے",
   "rn_change": "تبدیل کریں",
   "rn_change_note": "اس سوال کے بعد کی ہر چیز ہٹ جائے گی۔",
   "rn_chart": "چارٹ کی شکل میں دکھائیں",

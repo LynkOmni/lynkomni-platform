@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "ያክሉ",
   "rn_add_file": "ፋይል ጨምር",
@@ -26,6 +26,9 @@
   "rn_back_q": "ትንሽ ተጨማሪ ሊነግሩን ይችላሉ? እስካሁን ምንም አልተጠቀሙም።",
   "rn_branch": "ከዚህ ጀምሮ አዲስ ውይይት",
   "rn_can_be_wrong": "LynkAssist ሊሳሳት ይችላል። አስፈላጊ መልሶችን ያረጋግጡ።",
+  "rn_ch_bars": "አሞሌዎች",
+  "rn_ch_line": "መስመር",
+  "rn_ch_shares": "ከጠቅላላው ድርሻዎች",
   "rn_change": "ቀይር",
   "rn_change_note": "ከዚህ ጥያቄ በኋላ ያለው ሁሉ ይጠፋል።",
   "rn_chart": "እንደ ገበታ አሳይ",

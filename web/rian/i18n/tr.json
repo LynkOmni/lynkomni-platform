@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Ekle",
   "rn_add_file": "Dosya ekle",
@@ -26,6 +26,9 @@
   "rn_back_q": "Biraz daha anlatır mısınız? Henüz hiçbir şey kullanılmadı.",
   "rn_branch": "Buradan yeni sohbet",
   "rn_can_be_wrong": "LynkAssist yanılabilir. Önemli yanıtları kontrol edin.",
+  "rn_ch_bars": "Çubuklar",
+  "rn_ch_line": "Çizgi",
+  "rn_ch_shares": "Toplamdaki paylar",
   "rn_change": "Değiştir",
   "rn_change_note": "Bu sorudan sonraki her şey silinecek.",
   "rn_chart": "Grafik olarak göster",

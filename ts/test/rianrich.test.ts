@@ -14,6 +14,14 @@ test("sums, names and money are never taken for marks, and nothing an answer hol
 });
 test("a table is drawn as bars that carry the very figures of the table, and only where there are figures", () => {
   const value = (c: string): number | null => (/^[0-9][0-9,.]*( RWF)?$/.test(c) ? Number(c.replace(/[^0-9.]/g, "")) : null), T = "| Name | Owed |\n|---|---|\n| Ama | 1,200 RWF |\n| **Jean** | 300 RWF |";
-  assert.deepEqual(rwChart(T, value), { title: "Owed", bars: [{ label: "Ama", says: "1,200 RWF", size: 100 }, { label: "Jean", says: "300 RWF", size: 25 }] });
+  const c = rwChart(T, value)!; assert.equal(c.title, "Owed"); assert.deepEqual(c.bars, [{ label: "Ama", says: "1,200 RWF", size: 100 }, { label: "Jean", says: "300 RWF", size: 25 }]); assert.deepEqual([c.kinds, c.shares, c.total], [["bars", "shares"], [80, 20], -1]);
   assert.equal(rwChart("| A | B |\n|---|---|\n| x | y |\n| z | - |", value), null); assert.equal(rwChart("No table", value), null);
+});
+test("a chart as a line or as shares: one unit only, the total row is no share, the shares add up to 100", () => {
+  const value = (x: string): number | null => (/^\D*[\d,]+\D*$/.test(x) ? Number(x.replace(/[^\d]/g, "")) : null);
+  const M = "| Month | Sales | Costs |\n|---|---|---|\n| May | 100 RWF | 40 |\n| June | 100 RWF | 50 |\n| July | 100 RWF | 60 |\n| All | 300 RWF | 150 |", c = rwChart(M, value)!;
+  assert.deepEqual(c.cols, ["Sales", "Costs"]); assert.equal(c.total, 3); assert.deepEqual(c.bars.map((b) => b.size), [100, 100, 100, 0]); assert.deepEqual(c.shares, [34, 33, 33]); assert.deepEqual(c.kinds, ["bars", "line", "shares"]);
+  const d = rwChart(M, value, 1)!; assert.equal(d.title, "Costs"); assert.deepEqual(d.shares, [27, 33, 40]); assert.equal(rwChart(M, value, 9)!.title, "Costs");
+  assert.equal(rwChart("| A | Owed |\n|---|---|\n| Ama | 500 RWF |\n| Jean | 300 USD |", value), null);
+  assert.deepEqual(rwChart("| A | Part |\n|---|---|\n| Ama | 50% |\n| Jean | 30% |", value)!.kinds, ["bars"]);
 });

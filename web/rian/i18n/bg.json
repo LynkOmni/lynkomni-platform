@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Добави",
   "rn_add_file": "Добавяне на файл",
@@ -26,6 +26,9 @@
   "rn_back_q": "Може ли да кажете малко повече? Още нищо не е изразходвано.",
   "rn_branch": "Нов чат оттук нататък",
   "rn_can_be_wrong": "LynkAssist може да греши. Проверявайте важните отговори.",
+  "rn_ch_bars": "Ленти",
+  "rn_ch_line": "Линия",
+  "rn_ch_shares": "Дялове от общото",
   "rn_change": "Ресто",
   "rn_change_note": "Всичко след този въпрос ще изчезне.",
   "rn_chart": "Покажи като графика",

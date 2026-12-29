@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "d5c6320a90569cebba5b0c58d39a78913f0ab1862ae7e51a26b6faa6aac1e1f5",
+ "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
  "texts": {
   "rn_add": "Ajouter",
   "rn_add_file": "Ajouter un fichier",
@@ -26,6 +26,9 @@
   "rn_back_q": "Pouvez-vous en dire un peu plus ? Rien n'a encore été utilisé.",
   "rn_branch": "Nouveau chat à partir d’ici",
   "rn_can_be_wrong": "LynkAssist peut se tromper. Vérifiez les réponses importantes.",
+  "rn_ch_bars": "Barres",
+  "rn_ch_line": "Courbe",
+  "rn_ch_shares": "Parts du total",
   "rn_change": "Modifier",
   "rn_change_note": "Tout ce qui suit cette question disparaîtra.",
   "rn_chart": "Afficher en graphique",
