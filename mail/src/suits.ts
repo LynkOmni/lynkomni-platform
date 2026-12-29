@@ -30,3 +30,19 @@ export function slots(x: { from: number; to: number; minutes: number; zone: stri
   pick(all.filter((s) => s.good).sort((a, b) => a.cost - b.cost || a.start - b.start), most, 3); const good = taken.length; if (good < 3) pick(all.filter((s) => !s.good && s.cost < 200 + 40 * x.sides.length).sort((a, b) => a.cost - b.cost || a.start - b.start), good + 4, 2);
   return [...taken.slice(0, good).sort((a, b) => a.start - b.start), ...taken.slice(good)];
 }
+
+// ---- a page where somebody outside chooses a time ------------------------------------------------------------------------------------------
+/** When a booking page is open, by the clock of its owner. `week` starts on Sunday; each day has the minutes from and to, or nothing. */
+export interface Open { week: [number, number][][]; zone: string; minutes: number; /** Free minutes before and after. */ gap: number; /** Minutes ahead at least, days ahead at most. */ notice: number; ahead: number; /** Bookings a day; 0 is no limit. */ most: number }
+/** Every start that is still free between two moments. A time that may still change counts as taken: a stranger never gets half a promise. `days` counts the bookings there are, by the day on the owner's wall. */
+export function openTimes(p: Open, x: { from: number; to: number; now: number; taken: Taken[]; sides: Omit<Side, "address" | "may">[]; days: Map<number, number> }): number[] {
+  const long = p.minutes * MINUTE, gap = p.gap * MINUTE, step = Math.min(30, p.minutes), first = Math.max(x.from, x.now + p.notice * MINUTE), last = Math.min(x.to, x.now + p.ahead * DAY), out: number[] = [], all = [...x.taken, ...x.sides.flatMap((s) => s.taken)].sort((a, b) => a[0] - b[0]);
+  for (let day = Math.floor(wallOf(first, p.zone) / DAY) * DAY, n = 0; n < 400 && momentOf(day, p.zone) < last; day += DAY, n++) {
+    if (p.most && (x.days.get(day) ?? 0) >= p.most) continue; const a = momentOf(day, p.zone) - DAY, near = all.filter((t) => t[0] < a + 3 * DAY && t[1] > a);
+    for (const [from, to] of p.week[new Date(day).getUTCDay()] ?? []) for (let m = from; m + p.minutes <= to; m += step) {
+      const w = day + m * MINUTE, start = momentOf(w, p.zone), end = start + long; if (start < first || start >= last || wallOf(start, p.zone) !== w || near.some((t) => t[0] < end + gap && t[1] > start - gap)) continue;
+      if (x.sides.every((s) => { const b = wallOf(start, s.zone), d = Math.floor(b / DAY) * DAY; return s.hours.days.includes(new Date(d).getUTCDay()) && b - d >= s.hours.from * MINUTE && wallOf(end, s.zone) - d <= s.hours.to * MINUTE; })) out.push(start);
+    }
+  }
+  return [...new Set(out)].sort((a, b) => a - b);
+}

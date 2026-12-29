@@ -13,7 +13,7 @@ export interface Cal { id: string; name: string; colour: string; main: boolean }
 export interface Plan { title: string; place: string; notes: string; link: string; day: boolean; start: number; end: number; zone: string; repeat: string; free: boolean; secret: boolean; remind: number[]; guests: { address: string; name: string; may?: boolean }[]; /** The rooms of the company it takes. */ rooms?: RoomName[] }
 /** One time of an event, ready to be shown. For whole days start and end are the days themselves; else they are moments. */
 export interface Show { id: string; cal: string; uid: string; /** Which time of a series this is, or null. */ at: number | null; title: string; place: string; link: string; day: boolean; start: number; end: number; wall: number; zone: string; repeats: boolean; odd: boolean; by: Person | null; guests: number; mine: Says | ""; state: Happening["state"]; free: boolean; secret: boolean; remind: number[]; family: string; rooms?: RoomName[] }
-export interface Whole extends Show { notes: string; repeat: string; people: Guest[]; /** We are the ones who invited, or it is ours alone. */ ours: boolean; wallEnd: number }
+export interface Whole extends Show { notes: string; repeat: string; people: Guest[]; /** We are the ones who invited, or it is ours alone. */ ours: boolean; wallEnd: number; /** Somebody took this time on a booking page, and what they answered. */ booked?: { name: string; address: string; phone: string; asks: string[]; said: string[] } }
 export type Scope = "one" | "on" | "all";
 /** A letter that has to go: to whom, what it says to their calendar. */
 export interface Word { method: Method; to: Person[]; events: Happening[] }

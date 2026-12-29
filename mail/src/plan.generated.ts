@@ -191,4 +191,5 @@ export const TIER_LIMITS = {
   hidden_addresses: [3,30,null,null],
   record_of_actions_days: [30,90,365,3650],
   time_machine_days: [0,0,30,365],
+  booking_pages: [0,1,10,null],
 } as const satisfies Record<string, readonly (number | null)[]>;

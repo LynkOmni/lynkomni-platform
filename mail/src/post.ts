@@ -8,7 +8,7 @@ import { turned } from "./turn.js";
 import { linkTo } from "./place.js"; import { POLL, pollAgain, pollPart, type PollAsked } from "./poll.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
 import { readIcs, type IcsFile } from "./ics.js";
-import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
+import { bookedLetter, bookLetter, type BookNews } from "./booking.js"; import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
 import type { Gone } from "./office.js"; import { moanIn } from "./doctor.js"; import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
 import { addressesIn, type Letter, type Trip } from "./letter.js";
@@ -132,8 +132,8 @@ export class PostRoom {
     await this.w.send(c, { key, mailbox: me.id, from: "", to: [to], raw });
   }
   /** A few words from the mail itself into somebody's own mailbox. The same key twice arrives once. */
-  private async tell(c: string, id: string, key: string, subject: string, text: string, now: number): Promise<void> {
-    const me = await this.w.company(c).mailbox(id), host = domainOf(me.address), raw = buildMail({ from: { name: "", address: `postmaster@${host}` }, to: [{ name: me.name, address: me.address }], subject, text, html: `<p>${escapeText(text)}</p>`, date: now, mid: `${key.replace(/[^a-z0-9.-]+/gi, ".")}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }), { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), k = this.w.keeper(c, me.branch), at = k.key(parcel.family);
+  private async tell(c: string, id: string, key: string, subject: string, text: string, now: number, reply?: Person): Promise<void> {
+    const me = await this.w.company(c).mailbox(id), host = domainOf(me.address), raw = buildMail({ from: { name: "", address: `postmaster@${host}` }, to: [{ name: me.name, address: me.address }], ...(reply ? { replyTo: [reply] } : {}), subject, text, html: `<p>${escapeText(text).replace(/\n/g, "<br>")}</p>`, date: now, mid: `${key.replace(/[^a-z0-9.-]+/gi, ".")}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }), { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), k = this.w.keeper(c, me.branch), at = k.key(parcel.family);
     await k.hold(at, id, now); await k.save(at, raw); const got = await this.w.mailbox(c, id).deliver({ ...parcel, raw: at }, { place: "inbox", wroteTo: me.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [me.address], now }); if (got.jobs) await this.w.wake(c, id);
   }
   private async vows(company: string): Promise<boolean> { return this.w.has ? this.w.has(company, "promises_kept") : true; }
@@ -202,6 +202,10 @@ export class PostRoom {
       }
       case "stops": await this.sameStops(c); return [];
       case "past": await box.pastRound(now); return [];
+      case "booked": {                                                  // somebody chose a time on a booking page: word to the owner, or the reminder to the one who booked
+        const what = String(d["what"]) as BookNews, r = await box.bookMine(String(d["booked"])); if (!r) return []; const { booked: b, page: p } = r; if (what !== "soon") { if (what !== "off" && (b.off || b.start !== Number(d["start"]))) return []; const w = bookedLetter(what, p, b); await this.tell(c, me.id, j.key, w.subject, w.text, now, { name: b.name, address: b.address }); return []; }
+        if (b.off || b.start !== Number(d["start"]) || b.start < now || me.state !== "on") return []; const site = await this.home(c), w = bookLetter("soon", p, b, me.name || me.address, (k) => linkTo(site, `${k}=${k === "booked" ? b.link : r.open}`)); await this.outOrHere(c, me, b.address, buildMail({ from: { name: me.name, address: me.address }, to: [{ name: b.name, address: b.address }], subject: w.subject, text: w.text, date: now, mid: `${(await sha256Hex(utf8(j.key))).slice(0, 32)}@${domainOf(me.address)}`, more: [["Auto-Submitted", "auto-generated"]] }), j.key, now); return [];
+      }
       case "with": {                                                    // a colleague is asked to write along; by now it may have left already
         const id = String(d["letter"]), l = await box.letter(id); if (!l || l.state !== "draft") return []; const by = String(d["by"]) || me.name, raw = withMail({ from: { name: by, address: me.address }, to: { name: String(d["name"]), address: String(d["to"]) }, subject: l.letter.subject, link: linkTo(await this.home(c), `with=${me.id}.${id}`) }, `with.${randomName(8)}@${domainOf(me.address)}`, now);
         await this.outOrHere(c, me, String(d["to"]), raw, j.key, now); return [];

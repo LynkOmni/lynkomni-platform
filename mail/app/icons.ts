@@ -1,8 +1,9 @@
 /** Every icon of the mail screens, on LynkOmni's grid (24, stroke 2, round). The first list is taken from the brand release when the page is built; the second is new and joins lynkomni-icons next. */
 export const FROM_BRAND = ["arrow-left", "bell", "check", "chevron-down", "chevron-right", "clock", "close", "doc", "edit", "info", "lock", "menu", "offline", "plus", "search", "settings", "sync", "theme", "trash", "user", "user-plus", "warning", "undo", "layers", "phone", "copy", "cart", "receipt", "route", "compass", "home"] as const;
 /** Drawings that point along the line of reading: they are turned round where people read from right to left. */
-export const SIDEWAYS = new Set(["arrow-left", "chevron-right", "reply", "reply-all", "forward", "send", "undo", "list", "talk"]);
+export const SIDEWAYS = new Set(["arrow-left", "chevron-left", "chevron-right", "reply", "reply-all", "forward", "send", "undo", "list", "talk"]);
 export const NEW: Record<string, string> = {
+  "chevron-left": "M15 6l-6 6 6 6",
   day: "M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4M8.500 15l2.500 2.500 4.500-4.500", calendar: "M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4M8 14h.010M12 14h.010M16 14h.010M8 17h.010M12 17h.010", task: "M12 21a9 9 0 1 1 5.500-16.100M8.500 11.500l3 3L21 5", note: "M5 4h14v10l-6 6H5zM13 20v-6h6M8.500 8.500h7M8.500 12h3", locate: "M12 21c4.500-4.800 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16.200 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z",
   poll: "M5 20v-7M12 20V4M19 20v-11M3 20h18", rewind: "M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 8.800M4.500 4.500v4.300h4.300M12 8v4.300l3 1.700", camera: "M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z", turn: "M19 12a7 7 0 1 1-2.500-5.400M17 3v4h-4", paper: "M6 3.500h9l4 4v13H6zM15 3.500v4h4M9 11h7M9 14.500h7M9 18h4",
   voice: "M4 10.500v3M8 7v10M12 4v16M16 8v8M20 10.500v3", play: "M8 5l11 7-11 7z", pause: "M8.500 5v14M15.500 5v14",
