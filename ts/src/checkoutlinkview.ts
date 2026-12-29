@@ -2,8 +2,9 @@
  *  most, the details and questions with the reason beside each, the shop's own terms, and its words after paying. Drawn only here from
  *  ts/src/checkoutlink.ts; the host keeps what is typed and the cloud works everything out again. Words: web/checkout (prefix ck_l_). Acts
  *  ck:l:…; inputs data-in="ck:l:…". */
-import { clAnswerProblems, clRange, clSaleTotal } from "./checkoutlink.js";
-import type { ClAnswers, ClButton, ClGood, ClPolicies, ClProblem, ClSetup } from "./checkoutlink.js";
+import type { CaPromo } from "./cart.js";
+import { clAnswerProblems, clOrderTotal, clRange } from "./checkoutlink.js";
+import type { ClAnswers, ClButton, ClGood, ClOrder, ClPolicies, ClProblem, ClSetup } from "./checkoutlink.js";
 import type { CkLook } from "./checkoutview.js";
 import { emailFieldHtml } from "./emailfield.js";
 import { noticeHtml } from "./errorbox.js";
@@ -14,19 +15,32 @@ import { outLinkHtml } from "./outlink.js";
 export interface ClView {
   setup: ClSetup; button: ClButton; policies: ClPolicies; closed: string; countries: readonly { code: string; name: string }[]; picked: Record<string, number>; answers: ClAnswers & { phoneCountry?: string; phoneDigits?: string };
   tried: boolean; num: (n: number) => string; fields: FieldCtx; newTerms?: boolean; short?: string;
+  /** the name of the way chosen, the day it comes, the code in use, and whether this buyer asked to be reminded */
+  receive?: string; day?: (daysFromNow: number) => string; code?: { typed: string; on: string; promo: CaPromo | null; refused: string }; reminded?: boolean;
 }
+/** The whole sum as the page shows it; the cloud works it out again. */
+export const clSum = (v: ClView): ClOrder | null => clOrderTotal(v.setup.goods ?? [], v.picked, v.code?.promo ?? null, (v.setup.receive ?? []).find((r) => r.name === v.receive) ?? null);
 export const CL_BUTTON: Record<ClButton, string> = { pay: "ck_continue", book: "ck_l_book", order: "ck_l_order", donate: "ck_l_donate" };
 export const clHasTerms = (v: ClView): boolean => !!v.policies.terms && !!v.setup.agree;
 /** What the buyer still has to fill in or put right before going on. */
-export const clOpen = (v: ClView): ClProblem[] => [...(v.setup.goods && !clSaleTotal(v.setup.goods, v.picked) ? [["goods", "number"] as ClProblem] : []), ...clAnswerProblems(v.setup, v.answers, clHasTerms(v), (v.setup.asks?.["address"] ?? "off") === "off" ? null : v.countries.map((c) => c.code))];
+export const clOpen = (v: ClView): ClProblem[] => [...(v.setup.goods && !clSum(v) ? [["goods", "number"] as ClProblem] : []), ...(v.setup.receive?.length && !v.setup.receive.some((r) => r.name === v.receive) ? [["receive", "missing"] as ClProblem] : []), ...clAnswerProblems(v.setup, v.answers, clHasTerms(v), (v.setup.asks?.["address"] ?? "off") === "off" ? null : v.countries.map((c) => c.code))];
 
 /** The goods of a link: one less and one more of each, never past what the seller set. */
 export function clGoodsHtml(v: ClView, o: CkLook, online: boolean): string {
-  const { t, esc } = o, goods = v.setup.goods ?? []; if (!goods.length) return ""; const sum = clSaleTotal(goods, v.picked);
+  const { t, esc } = o, goods = v.setup.goods ?? []; if (!goods.length) return ""; const sum = clSum(v), R = v.setup.receive ?? [], C = v.code, row = (k: string, n: number): string => `<div><dt>${esc(t(k))}</dt><dd>${esc(o.money(n))}</dd></div>`;
   const step = (g: ClGood, by: 1 | -1, n: number): string => { const stop = by === 1 ? n >= g.most : n <= g.least; return `<button type="button" class="ck-step" data-act="ck:l:n:${esc(g.ref)}:${by}" aria-label="${esc(`${t(by === 1 ? "ck_l_one_more" : "ck_l_one_less")}: ${g.name}`)}"${stop || !online ? ` disabled data-why="${esc(!online ? t("fd_go_online") : t(by === 1 ? "ck_e_most" : "ck_l_least", { amount: v.num(by === 1 ? g.most : g.least) }))}"` : ""}>${by === 1 ? "+" : "−"}</button>`; };
   const rows = goods.map((g) => { const n = v.picked[g.ref] ?? 0; return `<li><span class="ck-gn"><span class="ck-item" data-names="off">${esc(g.name)}</span><span class="ck-note">${esc(o.money(g.price))}</span></span><span class="ck-num" role="group" aria-label="${esc(g.name)}">${step(g, -1, n)}<output aria-live="polite">${esc(v.num(n))}</output>${step(g, 1, n)}</span></li>`; }).join("");
   const bad = v.short ? noticeHtml(t, { level: "error", text: t("ck_l_short", { item: v.short }), how: t("ck_l_short_how") }) : v.tried && !sum ? noticeHtml(t, { level: "error", text: t("ck_l_none"), how: t("ck_l_needed") }) : "";
-  return `<ul class="ck-goods" role="list" data-order="fixed" data-why="numbered">${rows}</ul>${bad}<dl class="ck-sums"><div class="ck-total"><dt>${esc(t("ck_total"))}</dt><dd aria-live="polite">${esc(o.money(sum?.total ?? 0))}</dd></div></dl>`;
+  const come = (r: (typeof R)[number]): string => (!v.day ? "" : r.first === r.last ? t(r.kind === "pickup" ? "ck_l_ready" : "ck_l_arrives_on", { date: v.day(r.first) }) : t("ck_l_arrives", { from: v.day(r.first), to: v.day(r.last) }));
+  const ways = R.length ? `<fieldset class="ck-ways" data-order="fixed" data-why="most_used"><legend>${esc(t("ck_c_way"))}</legend>${R.map((r, i) => `<label class="ck-check"><input type="radio" name="ckReceive" data-act="toggle:ck:receive:${i}"${r.name === v.receive ? " checked" : ""}><span><span data-names="off">${esc(r.name)}</span>${r.fee ? `: <strong>${esc(o.money(r.fee))}</strong>` : ""}<span class="ck-come">${esc(come(r))}</span></span></label>`).join("")}</fieldset>${v.tried && !R.some((r) => r.name === v.receive) ? noticeHtml(t, { level: "error", text: t("fd_must_choose"), how: t("ck_l_needed") }) : ""}` : "";
+  const code = !C ? "" : C.on ? `<div class="ck-used"><span>${esc(t("ck_c_code"))}: <strong dir="ltr" data-names="off">${esc(C.on)}</strong></span><button type="button" class="ck-text" data-act="ck:l:nocode">${esc(t("ck_c_remove"))}</button></div>` : `<div class="ck-field"><label for="ckLCode">${esc(t("ck_c_code"))}</label><div class="ck-inline"><input id="ckLCode" data-in="ck:l:code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SAVE10" value="${esc(C.typed)}"${C.refused ? ' aria-invalid="true" aria-describedby="ckLCode-msg"' : ""}><button type="button" class="${o.btn.secondary}" data-act="ck:l:usecode" data-wait${online ? "" : " disabled"}>${esc(t("ck_c_use"))}</button></div>${C.refused ? noticeHtml(t, { level: "error", text: t(C.refused === "who" ? "ck_l_code_who" : `ck_c_r_${C.refused}`), how: t("ck_c_code_how"), field: "ckLCode" }) : ""}</div>`;
+  const parts = sum && (sum.discount || sum.delivery) ? `${row("ck_c_goods", sum.goods)}${sum.discount ? row("ck_c_discount", -sum.discount) : ""}${sum.delivery ? row("ck_c_delivery", sum.delivery) : ""}` : "";
+  return `<ul class="ck-goods" role="list" data-order="fixed" data-why="numbered">${rows}</ul>${bad}${ways}${code}<dl class="ck-sums">${parts}<div class="ck-total"><dt>${esc(t("ck_total"))}</dt><dd aria-live="polite">${esc(o.money(sum?.total ?? 0))}</dd></div></dl>`;
+}
+/** For a buyer who cannot finish now: one message, at their own wish, and the address goes with it. */
+export function clRemindHtml(v: ClView, o: CkLook, online: boolean): string {
+  const { t, esc } = o; if ((v.setup.asks?.["email"] ?? "off") === "off") return ""; if (v.reminded) return noticeHtml(t, { level: "success", text: t("ck_l_reminded") });
+  return `<div class="ck-remind"><button type="button" class="ck-text" data-act="ck:l:remind" data-wait${online ? "" : " disabled"}>${esc(t("ck_l_remind"))}</button><p class="ck-note">${esc(t("ck_l_remind_note"))}</p></div>`;
 }
 /** Said before typing: the least and the most of an open amount. */
 export const clRangeHtml = (s: ClSetup, o: CkLook): string => { const { t, money } = o, a = s.least ?? null, b = s.most ?? null, text = a !== null && b !== null ? t("ck_l_between", { least: money(a), most: money(b) }) : a !== null ? t("ck_l_least", { amount: money(a) }) : b !== null ? t("ck_e_most", { amount: money(b) }) : ""; return text ? `<p class="ck-note">${o.esc(text)}</p>` : ""; };

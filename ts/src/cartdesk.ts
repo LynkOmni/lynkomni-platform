@@ -6,20 +6,22 @@ import { copyFieldHtml } from "./copyfield.js";
 import { CHECKOUT } from "./checkout.generated.js";
 import { caCode, caCompare, caDomain, caFunnel, caPlanOk } from "./cart.js";
 import type { CaRow } from "./cart.js";
-import { CD_KIND, clfAdd, clfAsk, clfDrop, clfHtml, clfOpenHtml, clfRulesAsk, clfRulesHtml } from "./cartlinkdesk.js";
+import { CD_KIND, clfAdd, clfAddR, clfAsk, clfCopyAsk, clfDoc, clfDrop, clfDropR, clfFill, clfHtml, clfOpenHtml, clfRulesAsk, clfRulesHtml } from "./cartlinkdesk.js";
 import type { CdKind, CdPay, CdTold } from "./cartlinkdesk.js";
 import type { ClPolicies, ClSetup } from "./checkoutlink.js";
 import { noticeHtml } from "./errorbox.js";
+import { deliverOutput } from "./outputs.js";
+import type { OutputKind } from "./outputs.js";
 import { planPreviewHtml } from "./placeholder.js";
 import { qrSvg } from "./qr.js";
 
-export interface CdLink { id: string; kind: CdKind; what: string; total: number | null; paid: number; state: "open" | "part_paid" | "paid" | "full" | "ended" | "stopped"; url: string; ends?: string; times?: { n: number; most: number } | null }
+export interface CdLink { id: string; kind: CdKind; what: string; total: number | null; paid: number; state: "open" | "part_paid" | "paid" | "full" | "ended" | "stopped"; url: string; ends?: string; times?: { n: number; most: number } | null; setup?: ClSetup; copies?: { name: string }[]; history?: { day: string; what: string[] }[] }
 export interface CdCode { text: string; off_bp: number | null; off: number | null; least: number; lastDay: string; most_uses: number | null; each_once: boolean; uses: number; ended: boolean }
 export interface CdPlan { id: string; what: string; amount: number; every: "week" | "two_weeks" | "month"; trial: number; most: number; buyers: number; next: string; over: number; open: boolean; url: string }
-export interface CdData { links: CdLink[]; codes: CdCode[]; plans: CdPlan[]; page: CaRow; ways: CaRow[]; test: { a: { n: number; paid: number }; b: { n: number; paid: number } } | null; domain: { host: string; token: string; on: boolean; asked: boolean } | null; goods: { ref: string; name: string; price: number }[]; rules: ClPolicies; pays: Record<string, CdPay[]>; has: { codes: boolean; plans: boolean; domain: boolean } }
+export interface CdData { links: CdLink[]; codes: CdCode[]; plans: CdPlan[]; page: CaRow; ways: CaRow[]; test: { a: { n: number; paid: number }; b: { n: number; paid: number } } | null; domain: { host: string; token: string; on: boolean; asked: boolean } | null; goods: { ref: string; name: string; price: number }[]; rules: ClPolicies; pays: Record<string, CdPay[]>; payWays: readonly string[]; has: { codes: boolean; plans: boolean; domain: boolean } }
 /** What the seller asked for; the host sends it and gives the cloud's answer back. */
-export type CdAsk = { what: "link"; kind: CdKind; about: string; amount: number | null; members: number | null; setup: ClSetup } | { what: "again"; id: string } | { what: "told"; id: string } | { what: "rules"; rules: ClPolicies } | { what: "stop"; id: string } | { what: "code"; rule: Omit<CdCode, "uses" | "ended"> } | { what: "end_code"; text: string } | { what: "plan"; about: string; amount: number; every: CdPlan["every"]; trial: number; most: number } | { what: "close_plan"; id: string } | { what: "test" } | { what: "domain"; host: string } | { what: "check" };
-export interface CdLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (minor: number) => string; num: (n: number, digits?: number) => string; parse: (text: string) => number | null; day: (iso: string) => string; hints: { amount: string; about: string; number: string }; wayName: (id: string) => string; online: boolean }
+export type CdAsk = { what: "link"; kind: CdKind; about: string; amount: number | null; members: number | null; setup: ClSetup } | { what: "change"; id: string; about: string; amount: number | null; setup: ClSetup } | { what: "copy"; id: string; name: string } | { what: "restart"; id: string } | { what: "again"; id: string } | { what: "told"; id: string } | { what: "rules"; rules: ClPolicies } | { what: "stop"; id: string } | { what: "code"; rule: Omit<CdCode, "uses" | "ended"> } | { what: "end_code"; text: string } | { what: "plan"; about: string; amount: number; every: CdPlan["every"]; trial: number; most: number } | { what: "close_plan"; id: string } | { what: "test" } | { what: "domain"; host: string } | { what: "check" };
+export interface CdLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (minor: number) => string; num: (n: number, digits?: number) => string; parse: (text: string) => number | null; day: (iso: string) => string; hints: { amount: string; about: string; number: string }; wayName: (id: string) => string; online: boolean; typed: (minor: number) => string; decimals: number; lang: string; dir: "ltr" | "rtl" }
 
 const CD_TABS = ["links", "codes", "plans", "figures", "rules", "address"] as const; export type CdTab = (typeof CD_TABS)[number];
 const CD_TAB: Record<CdTab, string> = { links: "it_pay_links", codes: "ckd_codes", plans: "iv_subs", figures: "mkd_figures", rules: "ckd_l_rules", address: "gw_slug" };
@@ -34,10 +36,10 @@ export function cdRecordHtml(o: { t: CdLook["t"]; esc: CdLook["esc"] }, record: 
 }
 
 export class CartDesk {
-  tab: CdTab = "links"; told: { level: "success" | "error" | "info"; text: string; how?: string; field?: string } | null = null; made = ""; open = ""; answers: { id: string; told: CdTold } | null = null;
+  tab: CdTab = "links"; told: { level: "success" | "error" | "info"; text: string; how?: string; field?: string } | null = null; made = ""; open = ""; editing = ""; answers: { id: string; told: CdTold } | null = null;
   private adding = false; f: Record<string, string> = {}; private asking = "";
   constructor(readonly d: CdData) {}
-  show(tab: CdTab, adding = false): void { this.tab = tab; this.told = null; this.made = ""; this.open = ""; this.answers = null; this.adding = adding; this.asking = ""; this.f = {}; }
+  show(tab: CdTab, adding = false): void { this.tab = tab; this.told = null; this.made = ""; this.open = ""; this.editing = ""; this.answers = null; this.adding = adding; this.asking = ""; this.f = {}; }
 
   html(o: CdLook): string {
     const { t, esc } = o, tabs = `<div class="ms-tabs acl-scroll" role="group" aria-label="${esc(t("it_pay_links"))}" data-order="fixed" data-why="most_used" data-item="cart_tabs">${CD_TABS.map((x) => `<button type="button" class="pk-chip" data-item="cart_${x}" data-act="cd:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(CD_TAB[x]))}</button>`).join("")}</div>`;
@@ -62,7 +64,7 @@ export class CartDesk {
   private end(o: CdLook, act: string, word: string, name: string, offline = false): string { return `<button type="button" class="ghost inline" data-act="cd:${act}" aria-label="${o.esc(`${o.t(word)}: ${name}`)}"${offline || o.online ? "" : " disabled"}><span>${o.esc(o.t(word))}</span></button>`; }
 
   private links(o: CdLook): string {
-    const seen = this.open ? this.d.links.find((x) => x.id === this.open) : null; if (seen) return clfOpenHtml(this, o, seen);
+    if (this.editing) return this.form(o, clfHtml(this, o), "make", "save"); const seen = this.open ? this.d.links.find((x) => x.id === this.open) : null; if (seen) return clfOpenHtml(this, o, seen);
     const top = this.made ? this.link(o, this.made) : this.adding ? this.form(o, clfHtml(this, o), "make", "ckd_make") : `<div class="ms-acts">${this.btn(o, "new", "ckd_new_link", true)}</div>`;
     const list = this.d.links.map((x) => { const live = x.state === "open" || x.state === "part_paid"; return this.row(o, x.what, [`${o.t(CD_KIND[x.kind])}${x.total === null ? "" : ` · ${o.money(x.total)}`}`, x.paid ? `${o.t("ck_paid")}: ${o.money(x.paid)}` : "", x.times ? `${o.t("ckd_l_used")}: ${o.num(x.times.n)} / ${o.num(x.times.most)}` : "", live && x.ends ? o.t("ckd_l_open_to", { date: o.day(x.ends) }) : ""], CD_STATE[x.state], `<span class="ck-ends">${this.end(o, `open:${x.id}`, "ck_open", x.what, true)}${live ? this.end(o, `stop:${x.id}`, "ag_stop", x.what) : ""}</span>`); }).join("");
     return `${top}${list ? `<ul class="list card" data-order="fixed" data-why="time_size">${list}</ul>` : this.empty(o)}`;
@@ -102,10 +104,10 @@ export class CartDesk {
   /** Handles one act; what the cloud must do comes back as an ask. */
   act(a: string, o: CdLook): CdAsk | null {
     const [k = "", v = "", x = ""] = a.split(":"); this.told = null;
-    if (k === "tab") { this.show(v as CdTab); return null; } if (k === "new") { this.show(this.tab, true); return null; } if (k === "never") { this.show(this.tab); return null; }
-    if (k === "open") { this.made = ""; this.answers = null; this.open = v; return null; } if (k === "shut") { this.show("links"); return null; } if (k === "more") { this.f["more"] = this.f["more"] ? "" : "1"; return null; } if (k === "addq") { clfAdd(this); return null; } if (k === "dropq") { clfDrop(this, Number(v)); return null; }
-    if (k === "kind" || k === "by" || k === "every" || k === "once" || k === "agree" || /^g_\d+$/.test(k) || /^q\d_(kind|must)$/.test(k)) { this.f[k] = v; return null; } void x; if (!o.online) return null;
-    if (k === "again") return { what: "again", id: v }; if (k === "told") return { what: "told", id: v }; if (k === "rules") return clfRulesAsk(this, o); if (k === "make") return clfAsk(this, o);
+    if (k === "tab") { this.show(v as CdTab); return null; } if (k === "new") { this.show(this.tab, true); return null; } if (k === "never") { const at = this.editing; this.show(this.tab); this.open = at; return null; }
+    if (k === "open") { this.made = ""; this.answers = null; this.open = v; return null; } if (k === "shut") { this.show("links"); return null; } if (k === "more") { this.f["more"] = this.f["more"] ? "" : "1"; return null; } if (k === "change") { const x = this.d.links.find((y) => y.id === v); if (x) { this.editing = v; this.made = ""; clfFill(this, o, x); } return null; } if (k === "out") { const x = this.d.links.find((y) => y.id === this.open); if (x) void deliverOutput(clfDoc(this, o, x), v as OutputKind); return null; } if (k === "addr") { clfAddR(this); return null; } if (k === "dropr") { clfDropR(this, Number(v)); return null; } if (k === "addq") { clfAdd(this); return null; } if (k === "dropq") { clfDrop(this, Number(v)); return null; }
+    if (k === "kind" || k === "by" || k === "every" || k === "once" || k === "agree" || k === "bill" || /^w_/.test(k) || /^r\d_kind$/.test(k) || /^g_\d+$/.test(k) || /^q\d_(kind|must)$/.test(k)) { this.f[k] = v; return null; } void x; if (!o.online) return null;
+    if (k === "restart") return { what: "restart", id: v }; if (k === "copy") return clfCopyAsk(this, o, v); if (k === "again") return { what: "again", id: v }; if (k === "told") return { what: "told", id: v }; if (k === "rules") return clfRulesAsk(this, o); if (k === "make") return clfAsk(this, o);
     if (k === "stop") return { what: "stop", id: v }; if (k === "endcode") return { what: "end_code", text: v }; if (k === "close") return { what: "close_plan", id: v }; if (k === "test") return { what: "test" }; if (k === "check") return { what: "check" };
     const about = (this.f["about"] ?? "").trim();
     if (k === "code") {

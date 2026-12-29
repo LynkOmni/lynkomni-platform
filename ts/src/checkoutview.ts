@@ -4,9 +4,8 @@
  *  reaches them. Words: web/checkout (prefix ck_). */
 import { CHECKOUT } from "./checkout.generated.js";
 import { ckFixAdvice, ckMayAsk, ckShown, type CkKind, type CkState } from "./checkout.js";
-import { CL_BUTTON, clAsksHtml, clGoodsHtml, clOpen, clRangeHtml, clRangeWhy, clTermsHtml } from "./checkoutlinkview.js";
+import { CL_BUTTON, clAsksHtml, clGoodsHtml, clOpen, clRangeHtml, clRangeWhy, clRemindHtml, clSum, clTermsHtml } from "./checkoutlinkview.js";
 import type { ClView } from "./checkoutlinkview.js";
-import { clSaleTotal } from "./checkoutlink.js";
 import { noticeHtml } from "./errorbox.js";
 
 type T = (k: string, v?: Record<string, string | number>) => string;
@@ -26,7 +25,7 @@ export interface CkLinkView {
 }
 const row = (o: CkLook, label: string, value: string, cls = ""): string => `<div${cls ? ` class="${cls}"` : ""}><dt>${o.esc(label)}</dt><dd>${value}</dd></div>`;
 /** The amount this page would ask for: the picked or typed amount, else all that is due. */
-export const ckAmountOf = (v: CkLinkView): number | null => (v.kind === "sale" ? (clSaleTotal(v.link?.setup.goods ?? [], v.link?.picked ?? {})?.total ?? null) : v.kind === "collect" ? (v.share?.mine ?? null) : v.amount ?? (v.kind === "donation" ? null : v.due));
+export const ckAmountOf = (v: CkLinkView): number | null => (v.kind === "sale" ? (v.link ? clSum(v.link)?.total ?? null : null) : v.kind === "collect" ? (v.share?.mine ?? null) : v.amount ?? (v.kind === "donation" ? null : v.due));
 /** Why Continue is refused (a word name for the field's message), or null. */
 export function ckProblem(v: CkLinkView): string | null {
   const why = ckMayAsk(v.kind, v.state, ckAmountOf(v), v.kind === "collect" ? (v.share && !v.share.minePaid ? v.share.mine : 0) : v.due);
@@ -58,7 +57,7 @@ export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
   const receipt = v.kind === "donation" ? `<label class="ck-check"><input type="checkbox" data-act="toggle:ck:receipt"${v.receipt ? " checked" : ""}><span>${esc(t("ck_receipt"))}</span></label>${v.receiptKind === "payment_receipt" ? `<p class="ck-note">${esc(t("ck_receipt_note"))}</p>` : ""}` : "";
   const digital = v.kind === "digital" ? `<p class="ck-note">${o.icon("ui-doc")}<span>${esc(t("ck_files_after"))}</span></p>` : "";
   const offline = v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
-  return `<section class="ck-card" data-form>${body}${digital}${v.link ? clGoodsHtml(v.link, o, v.online) : ""}${picks}${field}${receipt}${v.link ? clAsksHtml(v.link, o, v.shop) + clTermsHtml(v.link, o, v.shop) : ""}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-send data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t(v.link ? CL_BUTTON[v.link.button] : "ck_continue"))}</button></div>
+  return `<section class="ck-card" data-form>${body}${digital}${v.link ? clGoodsHtml(v.link, o, v.online) : ""}${picks}${field}${receipt}${v.link ? clAsksHtml(v.link, o, v.shop) + clTermsHtml(v.link, o, v.shop) : ""}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-send data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t(v.link ? CL_BUTTON[v.link.button] : "ck_continue"))}</button></div>${v.link ? clRemindHtml(v.link, o, v.online) : ""}
     <p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 

@@ -1464,7 +1464,7 @@ function cdDesk(): CartDemo {
   if (CARTD?.key !== key) CARTD = { key, desk: new (late<typeof CartDemo>("CartDemo"))(CATALOG.map((p) => ({ name: p.name, price: p.price })), paymentOptions(pack(), true).map((w) => w.id), { codes: i > 0, plans: i > 1, domain: i > 2 }) };
   return CARTD.desk;
 }
-const cdLook = (): CpLook => ({ t, esc, icon: (id) => icon(id, "ic fwd"), money: (n) => money(n), num: mdLook().num, decimals: mdDecimals(), online: online(), day: (iso) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T00:00:00Z`)),
+const cdLook = (): CpLook => ({ t, esc, lang: mdLook().lang, dir: mdLook().dir, icon: (id) => icon(id, "ic fwd"), money: (n) => money(n), num: mdLook().num, decimals: mdDecimals(), online: online(), day: (iso) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T00:00:00Z`)),
   hints: { amount: hintFor("amount", t, locale()), about: t("ckd_hint"), number: new Intl.NumberFormat(locale()).format(10) }, wayName: (id) => paymentOptions(pack(), true).find((w) => w.id === id)?.label ?? id });
 function storefrontCart(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
