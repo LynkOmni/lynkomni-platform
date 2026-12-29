@@ -828,5 +828,7 @@
  "mkp_x_contents": "White rice, nothing else",
  "mkp_x_keep": "In a dry place, well closed",
  "mkp_x_head": "How to cook it",
- "mkp_x_text": "Rinse the rice, add two parts of water, and cook it slowly until the water is gone."
+ "mkp_x_text": "Rinse the rice, add two parts of water, and cook it slowly until the water is gone.",
+ "mkp_draft": "Write it for me",
+ "mkp_use_words": "Use these words"
 }

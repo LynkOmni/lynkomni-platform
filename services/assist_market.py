@@ -66,4 +66,4 @@ class SellerAssist(BusinessAssist):
 
     def _run(self, action_id, args):
         if action_id not in SELLER_ACTIONS: return super()._run(action_id, args)
-        w = market_words(args.get("lang", "en")); return self.p.market_page.draft(self.m, args["listing"], {k: w[f"mkp_{k}"] for k in MG.R["details"]}), None
+        w = market_words(args.get("lang", "en")); return self.p.market_page.draft(self.m, args["listing"], {k: w["mko_size" if k == "size" else f"mkp_{k}"] for k in MG.R["details"]}), None

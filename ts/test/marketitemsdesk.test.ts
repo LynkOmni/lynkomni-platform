@@ -20,3 +20,11 @@ test("changes to many are shown first, and only then made", () => {
   const D = desk(); D.act("all", L); D.act("change", L); D.input("by", "10"); assert.equal(D.act("do", L), null); D.act("show", L); assert.match(D.html(L), /1100/); assert.deepEqual(D.act("do", L), { what: "items_change", ids: ["a", "b"], change: { what: "percent", by: 10 } });
   D.input("by", "91"); D.act("show", L); assert.match(D.html(L), /mkd_i_e_by/); assert.equal(D.act("do", L), null); D.act("what:off", L); D.act("show", L); assert.match(D.html(L), /mkd_i_same\(1\)/); D.changed(L, 1); assert.match(D.html(L), /ms:i:undo/); assert.deepEqual(D.act("undo", L), { what: "items_undo" });
 });
+test("an item's own page: drafted words, problems beside their box, and two versions the shop decides about", () => {
+  const D = desk(); D.act("open:a", L); D.act("page", L); assert.match(D.html(L), /mkp_asked/); D.act("p:draft", L); assert.match(D.html(L), /mkp_draft_need/); D.input("p:d:contents", "Black tea"); D.act("p:draft", L);
+  assert.deepEqual(D.act("p:words", L), { what: "page_words", id: "a", text: "Tea\nmkp_contents: Black tea" }); D.act("p:add", L); assert.equal(D.act("p:save", L), null); assert.match(D.html(L), /mkp_e_empty/); D.input("p:h:0", "Brew it"); D.input("p:t:0", "Three minutes");
+  assert.deepEqual(D.act("p:save", L), { what: "page", id: "a", details: { contents: "Black tea" }, parts: [{ head: "Brew it", text: "Three minutes", picture: null }] }); assert.equal(D.act("p:save", { ...L, online: false }), null);
+  assert.equal(D.act("p:try", L), null); D.input("p:name", "Black tea"); assert.deepEqual(D.act("p:try", L), { what: "page_try", id: "a", v: { what: "name", name: "Black tea" } });
+  D.d.items[0]!.page!.test = { v: { what: "name", name: "Black tea" }, a: { seen: 400, orders: 20 }, b: { seen: 400, orders: 44 } }; assert.match(D.html(L), /mkp_two_better/); assert.deepEqual(D.act("p:keep:b", L), { what: "page_keep", id: "a", use: "b" });
+});
+test("what is left of one sale is said beside the price", () => { const D = desk(); D.act("open:new", L); D.input("price", "10"); assert.match(D.left({ ...L, shareBps: 800 }), /920/); assert.equal(D.left(L), ""); });
