@@ -4,7 +4,7 @@ the repeat; here nothing is decided again and nothing is copied. An answer never
 whole minor units with its currency; lists come 50 at a time. A permission without a function here says "coming soon", never a made-up answer."""
 import base64, calendar, datetime as dt, itertools, json, time
 from urllib.parse import parse_qs, unquote, urlsplit
-from services import translation as TR
+from services import api_more, translation as TR
 from services.assist_connect import ConnectAssist
 from uuid import uuid4
 from core import api_fields as F, developers as D, market as MK, stock_view, surveys as SV
@@ -451,5 +451,5 @@ def register(p):
         one, _ = _ask(path)
         if method != "GET" or one is None: raise D.ApiError("wrong_method")
         s = p.account.username_status(one); return {"id": one, "free": s in ("free", "available") if isinstance(s, str) else bool(s)}
-    d.route("usernames:usernames.check", username)
+    d.route("usernames:usernames.check", username); api_more.register(p, reads, writes)
     return d.routes

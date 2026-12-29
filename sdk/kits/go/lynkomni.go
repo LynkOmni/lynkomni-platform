@@ -916,6 +916,108 @@ type DeveloperApps struct {
 	Permissions []any  `json:"permissions"`
 	MadeAt      int64  `json:"made_at"`
 }
+type RewardsPoints struct {
+	Id       string `json:"id"`
+	Points   int64  `json:"points"`
+	Level    *int64 `json:"level,omitempty"`
+	Since    string `json:"since"`
+	Vouchers int64  `json:"vouchers"`
+}
+type EssentialsPurchases struct {
+	Id             string `json:"id"`
+	Service        string `json:"service"`
+	Country        string `json:"country"`
+	State          string `json:"state"`
+	AmountMinor    int64  `json:"amount_minor"`
+	AmountCurrency string `json:"amount_currency"`
+	TotalMinor     int64  `json:"total_minor"`
+	Currency       string `json:"currency"`
+	MadeAt         int64  `json:"made_at"`
+	DeliveredAt    *int64 `json:"delivered_at,omitempty"`
+}
+type BetShops struct {
+	Id        string `json:"id"`
+	State     string `json:"state"`
+	MostMinor int64  `json:"most_minor"`
+	Currency  string `json:"currency"`
+}
+type BetBets struct {
+	Id               string  `json:"id"`
+	Operator         string  `json:"operator"`
+	Kind             string  `json:"kind"`
+	Selections       int64   `json:"selections"`
+	StakeMinor       int64   `json:"stake_minor"`
+	Currency         string  `json:"currency"`
+	State            string  `json:"state"`
+	Reason           *string `json:"reason,omitempty"`
+	TicketEnd        *string `json:"ticket_end,omitempty"`
+	PossibleWinMinor *int64  `json:"possible_win_minor,omitempty"`
+	PaidMinor        *int64  `json:"paid_minor,omitempty"`
+	Offline          bool    `json:"offline"`
+	MadeAt           int64   `json:"made_at"`
+}
+type BetTickets struct {
+	Id        string `json:"id"`
+	TicketEnd string `json:"ticket_end"`
+	Answer    string `json:"answer"`
+	Day       string `json:"day"`
+}
+type BetPayouts struct {
+	Id        string `json:"id"`
+	TicketEnd string `json:"ticket_end"`
+	PaidMinor int64  `json:"paid_minor"`
+	Currency  string `json:"currency"`
+	PaidFrom  string `json:"paid_from"`
+	Day       string `json:"day"`
+}
+type BetReferrals struct {
+	Id           string `json:"id"`
+	Operator     string `json:"operator"`
+	TicketEnd    string `json:"ticket_end"`
+	Way          string `json:"way"`
+	State        string `json:"state"`
+	PayableMinor int64  `json:"payable_minor"`
+	Currency     string `json:"currency"`
+}
+type BetSettlements struct {
+	Id              string `json:"id"`
+	Operator        string `json:"operator"`
+	LastDay         string `json:"last_day"`
+	StakesMinor     int64  `json:"stakes_minor"`
+	PayoutsMinor    int64  `json:"payouts_minor"`
+	CommissionMinor int64  `json:"commission_minor"`
+	NetMinor        int64  `json:"net_minor"`
+	Currency        string `json:"currency"`
+	Agrees          bool   `json:"agrees"`
+}
+type RecoveryRetries struct {
+	Id          string `json:"id"`
+	Ref         string `json:"ref"`
+	Kind        string `json:"kind"`
+	AmountMinor int64  `json:"amount_minor"`
+	Currency    string `json:"currency"`
+	State       string `json:"state"`
+	Reason      string `json:"reason"`
+	Tries       int64  `json:"tries"`
+	NextAt      *int64 `json:"next_at,omitempty"`
+	OpenedAt    int64  `json:"opened_at"`
+}
+type PropertyRepairs struct {
+	Id    string `json:"id"`
+	Place string `json:"place"`
+	State string `json:"state"`
+}
+type BookingsAvailability struct {
+	Id         string `json:"id"`
+	Name       string `json:"name"`
+	Kind       string `json:"kind"`
+	Way        string `json:"way"`
+	Minutes    *int64 `json:"minutes,omitempty"`
+	PriceMinor int64  `json:"price_minor"`
+	Currency   string `json:"currency"`
+	Place      string `json:"place"`
+	Times      []any  `json:"times,omitempty"`
+}
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
 	Lines    []InvoicingInvoicesLinesNew `json:"lines"`
@@ -1110,6 +1212,11 @@ type VotingVotesNew struct {
 	Method  string `json:"method"`
 	Choices []any  `json:"choices"`
 }
+type RewardsPointsNew struct {
+	Member     string `json:"member"`
+	Sale       string `json:"sale"`
+	TotalMinor int64  `json:"total_minor"`
+}
 type DevicesConnectionsChange struct {
 	State string `json:"state"`
 }
@@ -1201,6 +1308,11 @@ type StockHoldsChange struct {
 }
 type DocumentsDocumentsChange struct {
 	State string `json:"state"`
+}
+type RewardsPointsChange struct {
+	Sale          string  `json:"sale"`
+	Voucher       *string `json:"voucher,omitempty"`
+	ReturnedMinor *int64  `json:"returned_minor,omitempty"`
 }
 
 // </register>

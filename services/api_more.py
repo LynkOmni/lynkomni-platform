@@ -1,0 +1,77 @@
+"""LynkAPI, the answers of the services of sections 7 to 14 (build section 11; registered from services/api_routes.py, same rules): LynkRewards,
+LynkEssential, LynkBet, LynkRecover, LynkProperty's repairs and LynkBooking's free times. Never a person, a contact, a number that was topped up or a
+ticket's whole code: whoever holds a betting ticket's code could ask for its money, so an answer shows only its last four characters."""
+import datetime as dt
+from urllib.parse import parse_qs, urlsplit
+from core import developers as D
+
+REWARD_SAYS = {"unknown": "this voucher is not one of this shop's", "already_used": "this voucher was used for another sale", "over": "this voucher has ended"}
+
+
+def register(p, reads, writes):
+    d = p.developers
+
+    # ---- LynkRewards: a member by the programme's own number, never who it is; a sale gives points once, a voucher is used once
+    w = p.rewards
+    def members(m): return [x for x in w.members.values() if x["m"] == w.home(m)]
+    def member(m, x): return {"id": x["id"], "points": w.balance(x["person"], m), "level": x["level"] + 1 if x["level"] >= 0 else None, "since": x["since"], "vouchers": sum(1 for v in w.vouchers.values() if v["member"] == x["id"] and not v["used"])}
+    def the(m, i):
+        x = next((x for x in members(m) if x["id"] == i), None)
+        if x is None: raise KeyError("there is no such member")
+        return x
+    def earn(m, b):
+        x = the(m, b["member"]); r = w.sale(m, b["sale"], x["person"], b["total_minor"]); return {"id": x["id"], "points": w.balance(x["person"], m), "added": r["points"], "voucher": None}
+    def spend(m, i, b):
+        x = the(m, i)
+        if b.get("voucher") is None and b.get("returned_minor") is None: raise D.ApiError("wrong_fields", detail=["voucher or returned_minor is needed"])
+        off = 0
+        if b.get("voucher") is not None:
+            if (w.vouchers.get(b["voucher"]) or {}).get("member") != x["id"]: raise ValueError(REWARD_SAYS["unknown"])
+            got = w.use(m, b["voucher"], b["sale"])
+            if got != "used": raise ValueError(REWARD_SAYS[got])
+        if b.get("returned_minor") is not None:
+            if (w.sales.get((m, b["sale"])) or {}).get("member") != x["id"]: raise KeyError("there is no such sale of this member")
+            off = w.refund(m, b["sale"], b["returned_minor"])
+        return {"id": x["id"], "points": w.balance(x["person"], m), "added": -off, "voucher": b.get("voucher")}
+    reads("rewards:points.read", lambda m, q: [member(m, x) for x in members(m)]); writes("rewards:points.write", earn, spend)
+
+    # ---- LynkEssential: what the business bought from a provider, never the number or account it was for
+    reads("essentials:purchases.read", lambda m, q: [{"id": b["id"], "service": b["service"], "country": b["country"], "state": b["state"], "amount_minor": b["amount"], "amount_currency": b["amount_currency"], "total_minor": b["total"], "currency": b["currency"], "made_at": b["at"],
+                                                       "delivered_at": int(b["delivered_at"]) if b["delivered_at"] else None} for b in p.essential.buys.values() if b["merchant"] == m and q.get("state") in (None, b["state"])])
+
+    # ---- LynkBet: the shop's own records of what the operators answered
+    k = p.betting; end = lambda code: code[-4:] if code else None; cur = lambda m: p.c.profile(m)["currency"]
+    mine = lambda table, m: [x for x in table.values() if x["m"] == m]
+    reads("bet:shops.read", lambda m, q: [{"id": o, "state": v["status"], "most_minor": v["shop_max"], "currency": cur(m)} for o, v in (k.shops.get(m) or {"operators": {}})["operators"].items()])
+    reads("bet:bets.read", lambda m, q: [{"id": b["id"], "operator": b["operator"], "kind": b["kind"], "selections": len(b["picks"]), "stake_minor": b["stake"], "currency": b["currency"], "state": b["state"], "reason": b["reason"], "ticket_end": end(b["ticket"]), "possible_win_minor": b["possible_win"],
+                                          "paid_minor": b["paid"], "offline": b["slip"], "made_at": b["at"]} for b in mine(k.bets, m) if q.get("state") in (None, b["state"])])
+    def log(m, *types): return p.c.store.of(m, *types)
+    def seen(e): return {"id": e["id"], "ticket_end": end(e["payload"]["ticket_ref"])}
+    reads("bet:tickets.read", lambda m, q: [{**seen(e), "answer": e["payload"]["answer"], "day": e["ts"][:10]} for e in log(m, "BetTicketChecked")])
+    reads("bet:payouts.read", lambda m, q: [{**seen(e), "paid_minor": e["payload"]["paid"], "currency": e["payload"]["currency"], "paid_from": e["payload"]["from"], "day": e["ts"][:10]} for e in log(m, "BetPaidOut")])
+    reads("bet:referrals.read", lambda m, q: [{"id": r["id"], "operator": r["operator"], "ticket_end": end(r["ticket"]), "way": r["way"], "state": r["step"], "payable_minor": r["payable"], "currency": cur(m)} for r in mine(k.referrals, m)])
+    reads("bet:settlements.read", lambda m, q: [{"id": x["id"], "operator": x["operator"], "last_day": x["end"], "stakes_minor": x["stakes"], "payouts_minor": x["payouts"], "commission_minor": x["commission"], "net_minor": x["net"], "currency": cur(m), "agrees": not x["differences"]} for x in k.statements if x["m"] == m])
+
+    # ---- LynkRecover: a payment that did not go through and what happens next; the customer decides about it, never an app
+    reads("recovery:retries.read", lambda m, q: [{"id": c["id"], "ref": c["ref"], "kind": c["kind"], "amount_minor": c["amount"], "currency": c["currency"], "state": c["state"], "reason": c["reason"], "tries": sum(c["tries"].values()), "next_at": None if c["next_at"] is None else int(c["next_at"]), "opened_at": int(c["opened"])}
+                                                 for c in p.recovery.cases.values() if c["m"] == m and q.get("state") in (None, c["state"])])
+
+    # ---- LynkProperty: where each repair stands, never what a tenant wrote
+    reads("property:repairs.read", lambda m, q: [{"id": i.split("|", 1)[1], "place": r["place"], "state": r["state"]} for i, r in p.property.jobs.items() if r["m"] == m and q.get("place") in (None, r["place"])])
+
+    # ---- LynkBooking: what can be booked, and the free times of one day; never who booked or how many
+    def service(v): return {"id": v["id"], "name": v["name"], "kind": v["kind"], "way": v["way"], "minutes": v["minutes"] or None, "price_minor": v["price"], "currency": v["currency"], "place": v["place"], "times": None}
+    def free(m, method, path, body):
+        if method != "GET": raise D.ApiError("wrong_method")
+        u = urlsplit(path); parts = [x for x in u.path.split("/") if x]; q = {a: b[0] for a, b in parse_qs(u.query).items()}; l = [service(v) for v in p.bookings.call("api", m, "find", {})["services"]]
+        if len(parts) <= 3: return {"records": l[:50], "next": None}
+        r = next((x for x in l if x["id"] == parts[3]), None)
+        if r is None: raise KeyError("there is no such record")
+        if "day" not in q: return r
+        try: dt.date.fromisoformat(q["day"])
+        except ValueError: raise ValueError("day is a day such as 2027-01-31") from None
+        try: n = int(q.get("guests") or 1); got = p.bookings.call("api", m, "times", {"service": r["id"], "date": q["day"], "guests": n})
+        except ValueError: raise ValueError("guests is a whole number") from None
+        if not got.get("ok"): raise ValueError("there are no times to show for this service on that day")
+        return {**r, "times": [x if isinstance(x, int) else x["from"] for x in got["times"]]}
+    d.route("bookings:availability.read", free)

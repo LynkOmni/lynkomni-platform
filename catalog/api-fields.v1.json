@@ -56,7 +56,18 @@
   "voting:votes.read": {"id": "text", "kind": "text", "state": "text"},
   "check:checks.read": {"id": "text", "service": "text", "kind": "text", "result": "text", "reasons": "list"},
   "developer:plans.read": {"id": "text", "tier": "text", "every": "text", "normal_minor": "money", "pay_minor": "money", "currency": "text"},
-  "developer:apps.read": {"id": "text", "name": "text", "on": "yesno", "permissions": "list", "made_at": "time"}
+  "developer:apps.read": {"id": "text", "name": "text", "on": "yesno", "permissions": "list", "made_at": "time"},
+  "rewards:points.read": {"id": "text", "points": "whole", "level": "whole?", "since": "day", "vouchers": "whole"},
+  "essentials:purchases.read": {"id": "text", "service": "text", "country": "text", "state": "text", "amount_minor": "money", "amount_currency": "text", "total_minor": "money", "currency": "text", "made_at": "time", "delivered_at": "time?"},
+  "bet:shops.read": {"id": "text", "state": "text", "most_minor": "money", "currency": "text"},
+  "bet:bets.read": {"id": "text", "operator": "text", "kind": "text", "selections": "whole", "stake_minor": "money", "currency": "text", "state": "text", "reason": "text?", "ticket_end": "text?", "possible_win_minor": "money?", "paid_minor": "money?", "offline": "yesno", "made_at": "time"},
+  "bet:tickets.read": {"id": "text", "ticket_end": "text", "answer": "text", "day": "day"},
+  "bet:payouts.read": {"id": "text", "ticket_end": "text", "paid_minor": "money", "currency": "text", "paid_from": "text", "day": "day"},
+  "bet:referrals.read": {"id": "text", "operator": "text", "ticket_end": "text", "way": "text", "state": "text", "payable_minor": "money", "currency": "text"},
+  "bet:settlements.read": {"id": "text", "operator": "text", "last_day": "day", "stakes_minor": "money", "payouts_minor": "money", "commission_minor": "money", "net_minor": "money", "currency": "text", "agrees": "yesno"},
+  "recovery:retries.read": {"id": "text", "ref": "text", "kind": "text", "amount_minor": "money", "currency": "text", "state": "text", "reason": "text", "tries": "whole", "next_at": "time?", "opened_at": "time"},
+  "property:repairs.read": {"id": "text", "place": "text", "state": "text"},
+  "bookings:availability.read": {"id": "text", "name": "text", "kind": "text", "way": "text", "minutes": "whole?", "price_minor": "money", "currency": "text", "place": "text", "times": "list?"}
  },
  "takes": {
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
@@ -91,7 +102,8 @@
   "stock:holds.write": {"product": "text", "quantity_thousandths": "whole", "order": "text"},
   "queue:tickets.write": {"place": "text", "section": "text", "contact": "text", "language": "text?"},
   "devices:connections.write": {"device": "text", "screen": "text"},
-  "voting:votes.write": {"kind": "text", "method": "text", "choices": "list"}
+  "voting:votes.write": {"kind": "text", "method": "text", "choices": "list"},
+  "rewards:points.write": {"member": "text", "sale": "text", "total_minor": "money"}
  },
  "changes": {
   "devices:connections.write": {"state": "text"},
@@ -111,7 +123,8 @@
   "pos:catalog.write": {"name": "text?", "price_minor": "money?", "unit": "text?", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno?"},
   "pos:orders.write": {"state": "text"},
   "stock:holds.write": {"state": "text"},
-  "documents:documents.write": {"state": "text"}
+  "documents:documents.write": {"state": "text"},
+  "rewards:points.write": {"sale": "text", "voucher": "text?", "returned_minor": "money?"}
  },
  "answers": {
   "translation:texts.write": {"source": "text", "to": "text", "texts": "list", "characters": "whole"},
@@ -124,7 +137,8 @@
   "check:codes.write": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time", "code": "text?"},
   "projects:projects.write": {"id": "text", "name": "text", "method": "text", "added": "whole?", "already": "whole?", "unused": "whole?"},
   "chat:messages.write": {"id": "text", "conversation": "text", "answered": "whole", "hidden": "list"},
-  "chat:notices.write": {"id": "text", "person": "text", "state": "text"}
+  "chat:notices.write": {"id": "text", "person": "text", "state": "text"},
+  "rewards:points.write": {"id": "text", "points": "whole", "added": "whole", "voucher": "text?"}
  },
  "choices": {
   "devices:connections.write screen": "emulators.v1.json emulators",
@@ -215,7 +229,9 @@
   "stock:holds.write": {"product": "sample-1", "quantity_thousandths": 2000, "order": "web-1001"},
   "stock:holds.write change": {"state": "released"},
   "queue:tickets.write": {"place": "sample-12", "section": "GEN", "contact": "person@example.com"},
-  "voting:votes.write": {"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]}
+  "voting:votes.write": {"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]},
+  "rewards:points.write": {"member": "practice-member", "sale": "order-1001", "total_minor": 2500},
+  "rewards:points.write change": {"sale": "order-1001", "returned_minor": 500}
  },
  "inside": {
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},

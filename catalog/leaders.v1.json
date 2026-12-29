@@ -1029,8 +1029,8 @@
     {
      "id": "connectors",
      "leader": "Ready links to outside tills and online shops",
-     "lynkomni": "Not yet: LynkRewards' published API and its connectors",
-     "built": false,
+     "lynkomni": "Outside tills and online shops read a member's points, give points for a sale once, use a voucher once and take points back after a return, in seven ready kits; the member is only the programme's own number",
+     "built": true,
      "build_in": "11"
     }
    ],

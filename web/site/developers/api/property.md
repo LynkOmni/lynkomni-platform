@@ -33,4 +33,12 @@ curl "https://api.lynkomni.com/v1/property/properties" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## property:repairs.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| state | text | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

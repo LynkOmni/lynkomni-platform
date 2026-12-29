@@ -4317,7 +4317,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "points": {
+              "type": "integer"
+             },
+             "level": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "since": {
+              "type": "string",
+              "format": "date"
+             },
+             "vouchers": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "points",
+             "level",
+             "since",
+             "vouchers"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -4373,17 +4419,23 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "member": {
+          "type": "string"
+         },
+         "sale": {
+          "type": "string"
+         },
+         "total_minor": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "member",
+         "sale",
+         "total_minor"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4465,7 +4517,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "points": {
+           "type": "integer"
+          },
+          "level": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "since": {
+           "type": "string",
+           "format": "date"
+          },
+          "vouchers": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "points",
+          "level",
+          "since",
+          "vouchers"
+         ]
         }
        }
       }
@@ -4520,17 +4600,21 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "sale": {
+          "type": "string"
+         },
+         "voucher": {
+          "type": "string"
+         },
+         "returned_minor": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "sale"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -7810,7 +7894,72 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "ref": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "amount_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             },
+             "tries": {
+              "type": "integer"
+             },
+             "next_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "opened_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "ref",
+             "kind",
+             "amount_minor",
+             "currency",
+             "state",
+             "reason",
+             "tries",
+             "next_at",
+             "opened_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -7958,7 +8107,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "ref": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "amount_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "reason": {
+           "type": "string"
+          },
+          "tries": {
+           "type": "integer"
+          },
+          "next_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "opened_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "ref",
+          "kind",
+          "amount_minor",
+          "currency",
+          "state",
+          "reason",
+          "tries",
+          "next_at",
+          "opened_at"
+         ]
         }
        }
       }
@@ -9717,7 +9913,71 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "way": {
+              "type": "string"
+             },
+             "minutes": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "place": {
+              "type": "string"
+             },
+             "times": {
+              "type": [
+               "array",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "way",
+             "minutes",
+             "price_minor",
+             "currency",
+             "place",
+             "times"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -9788,7 +10048,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "way": {
+           "type": "string"
+          },
+          "minutes": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "price_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "place": {
+           "type": "string"
+          },
+          "times": {
+           "type": [
+            "array",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "kind",
+          "way",
+          "minutes",
+          "price_minor",
+          "currency",
+          "place",
+          "times"
+         ]
         }
        }
       }
@@ -10323,7 +10629,72 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "service": {
+              "type": "string"
+             },
+             "country": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "amount_minor": {
+              "type": "integer"
+             },
+             "amount_currency": {
+              "type": "string"
+             },
+             "total_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "delivered_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "service",
+             "country",
+             "state",
+             "amount_minor",
+             "amount_currency",
+             "total_minor",
+             "currency",
+             "made_at",
+             "delivered_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -10470,7 +10841,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "service": {
+           "type": "string"
+          },
+          "country": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "amount_minor": {
+           "type": "integer"
+          },
+          "amount_currency": {
+           "type": "string"
+          },
+          "total_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "delivered_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "service",
+          "country",
+          "state",
+          "amount_minor",
+          "amount_currency",
+          "total_minor",
+          "currency",
+          "made_at",
+          "delivered_at"
+         ]
         }
        }
       }
@@ -23777,7 +24195,45 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "most_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "most_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -23848,7 +24304,27 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "most_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "most_minor",
+          "currency"
+         ]
         }
        }
       }
@@ -23919,7 +24395,93 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "operator": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "selections": {
+              "type": "integer"
+             },
+             "stake_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "reason": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "ticket_end": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "possible_win_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "paid_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "offline": {
+              "type": "boolean"
+             },
+             "made_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "operator",
+             "kind",
+             "selections",
+             "stake_minor",
+             "currency",
+             "state",
+             "reason",
+             "ticket_end",
+             "possible_win_minor",
+             "paid_minor",
+             "offline",
+             "made_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -23990,7 +24552,75 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "operator": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "selections": {
+           "type": "integer"
+          },
+          "stake_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ticket_end": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "possible_win_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "paid_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "offline": {
+           "type": "boolean"
+          },
+          "made_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "operator",
+          "kind",
+          "selections",
+          "stake_minor",
+          "currency",
+          "state",
+          "reason",
+          "ticket_end",
+          "possible_win_minor",
+          "paid_minor",
+          "offline",
+          "made_at"
+         ]
         }
        }
       }
@@ -24061,7 +24691,46 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "ticket_end": {
+              "type": "string"
+             },
+             "answer": {
+              "type": "string"
+             },
+             "day": {
+              "type": "string",
+              "format": "date"
+             }
+            },
+            "required": [
+             "id",
+             "ticket_end",
+             "answer",
+             "day"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -24132,7 +24801,28 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "ticket_end": {
+           "type": "string"
+          },
+          "answer": {
+           "type": "string"
+          },
+          "day": {
+           "type": "string",
+           "format": "date"
+          }
+         },
+         "required": [
+          "id",
+          "ticket_end",
+          "answer",
+          "day"
+         ]
         }
        }
       }
@@ -24203,7 +24893,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "ticket_end": {
+              "type": "string"
+             },
+             "paid_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "paid_from": {
+              "type": "string"
+             },
+             "day": {
+              "type": "string",
+              "format": "date"
+             }
+            },
+            "required": [
+             "id",
+             "ticket_end",
+             "paid_minor",
+             "currency",
+             "paid_from",
+             "day"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -24274,7 +25011,36 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "ticket_end": {
+           "type": "string"
+          },
+          "paid_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "paid_from": {
+           "type": "string"
+          },
+          "day": {
+           "type": "string",
+           "format": "date"
+          }
+         },
+         "required": [
+          "id",
+          "ticket_end",
+          "paid_minor",
+          "currency",
+          "paid_from",
+          "day"
+         ]
         }
        }
       }
@@ -24345,7 +25111,57 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "operator": {
+              "type": "string"
+             },
+             "ticket_end": {
+              "type": "string"
+             },
+             "way": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "payable_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "operator",
+             "ticket_end",
+             "way",
+             "state",
+             "payable_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -24416,7 +25232,39 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "operator": {
+           "type": "string"
+          },
+          "ticket_end": {
+           "type": "string"
+          },
+          "way": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "payable_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "operator",
+          "ticket_end",
+          "way",
+          "state",
+          "payable_minor",
+          "currency"
+         ]
         }
        }
       }
@@ -24487,7 +25335,66 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "operator": {
+              "type": "string"
+             },
+             "last_day": {
+              "type": "string",
+              "format": "date"
+             },
+             "stakes_minor": {
+              "type": "integer"
+             },
+             "payouts_minor": {
+              "type": "integer"
+             },
+             "commission_minor": {
+              "type": "integer"
+             },
+             "net_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "agrees": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "operator",
+             "last_day",
+             "stakes_minor",
+             "payouts_minor",
+             "commission_minor",
+             "net_minor",
+             "currency",
+             "agrees"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -24558,7 +25465,48 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "operator": {
+           "type": "string"
+          },
+          "last_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "stakes_minor": {
+           "type": "integer"
+          },
+          "payouts_minor": {
+           "type": "integer"
+          },
+          "commission_minor": {
+           "type": "integer"
+          },
+          "net_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "agrees": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "operator",
+          "last_day",
+          "stakes_minor",
+          "payouts_minor",
+          "commission_minor",
+          "net_minor",
+          "currency",
+          "agrees"
+         ]
         }
        }
       }
@@ -29497,7 +30445,41 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "place": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "place",
+             "state"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29645,7 +30627,23 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "place": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "place",
+          "state"
+         ]
         }
        }
       }

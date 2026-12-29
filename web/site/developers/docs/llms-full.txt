@@ -504,12 +504,95 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | New |
 |---|
 | maintenance |
+| bet:bets.read:currency |
+| bet:bets.read:id |
+| bet:bets.read:kind |
+| bet:bets.read:made_at |
+| bet:bets.read:offline |
+| bet:bets.read:operator |
+| bet:bets.read:paid_minor |
+| bet:bets.read:possible_win_minor |
+| bet:bets.read:reason |
+| bet:bets.read:selections |
+| bet:bets.read:stake_minor |
+| bet:bets.read:state |
+| bet:bets.read:ticket_end |
+| bet:payouts.read:currency |
+| bet:payouts.read:day |
+| bet:payouts.read:id |
+| bet:payouts.read:paid_from |
+| bet:payouts.read:paid_minor |
+| bet:payouts.read:ticket_end |
+| bet:referrals.read:currency |
+| bet:referrals.read:id |
+| bet:referrals.read:operator |
+| bet:referrals.read:payable_minor |
+| bet:referrals.read:state |
+| bet:referrals.read:ticket_end |
+| bet:referrals.read:way |
+| bet:settlements.read:agrees |
+| bet:settlements.read:commission_minor |
+| bet:settlements.read:currency |
+| bet:settlements.read:id |
+| bet:settlements.read:last_day |
+| bet:settlements.read:net_minor |
+| bet:settlements.read:operator |
+| bet:settlements.read:payouts_minor |
+| bet:settlements.read:stakes_minor |
+| bet:shops.read:currency |
+| bet:shops.read:id |
+| bet:shops.read:most_minor |
+| bet:shops.read:state |
+| bet:tickets.read:answer |
+| bet:tickets.read:day |
+| bet:tickets.read:id |
+| bet:tickets.read:ticket_end |
+| bookings:availability.read:currency |
+| bookings:availability.read:id |
+| bookings:availability.read:kind |
+| bookings:availability.read:minutes |
+| bookings:availability.read:name |
+| bookings:availability.read:place |
+| bookings:availability.read:price_minor |
+| bookings:availability.read:times |
+| bookings:availability.read:way |
 | developer:plans.read:currency |
 | developer:plans.read:every |
 | developer:plans.read:id |
 | developer:plans.read:normal_minor |
 | developer:plans.read:pay_minor |
 | developer:plans.read:tier |
+| essentials:purchases.read:amount_currency |
+| essentials:purchases.read:amount_minor |
+| essentials:purchases.read:country |
+| essentials:purchases.read:currency |
+| essentials:purchases.read:delivered_at |
+| essentials:purchases.read:id |
+| essentials:purchases.read:made_at |
+| essentials:purchases.read:service |
+| essentials:purchases.read:state |
+| essentials:purchases.read:total_minor |
+| property:repairs.read:id |
+| property:repairs.read:place |
+| property:repairs.read:state |
+| recovery:retries.read:amount_minor |
+| recovery:retries.read:currency |
+| recovery:retries.read:id |
+| recovery:retries.read:kind |
+| recovery:retries.read:next_at |
+| recovery:retries.read:opened_at |
+| recovery:retries.read:reason |
+| recovery:retries.read:ref |
+| recovery:retries.read:state |
+| recovery:retries.read:tries |
+| rewards:points.read:id |
+| rewards:points.read:level |
+| rewards:points.read:points |
+| rewards:points.read:since |
+| rewards:points.read:vouchers |
+| rewards:points.write:member |
+| rewards:points.write:sale |
+| rewards:points.write:total_minor |
 | developer:plans.read |
 
 ## 2026-12-26
@@ -1453,6 +1536,32 @@ curl "https://api.lynkomni.com/v1/rewards/points" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+```
+curl -X POST "https://api.lynkomni.com/v1/rewards/points" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"member":"practice-member","sale":"order-1001","total_minor":2500}'
+```
+
+## rewards:points.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| points | whole | No |
+| level | whole | Yes |
+| since | day | No |
+| vouchers | whole | No |
+
+## rewards:points.write
+
+| Field | Type | Optional |
+|---|---|---|
+| member | text | No |
+| sale | text | No |
+| total_minor | money | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -1846,6 +1955,21 @@ curl "https://api.lynkomni.com/v1/recovery/retries" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## recovery:retries.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ref | text | No |
+| kind | text | No |
+| amount_minor | money | No |
+| currency | text | No |
+| state | text | No |
+| reason | text | No |
+| tries | whole | No |
+| next_at | time | Yes |
+| opened_at | time | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -2061,6 +2185,20 @@ curl "https://api.lynkomni.com/v1/bookings/availability" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## bookings:availability.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| way | text | No |
+| minutes | whole | Yes |
+| price_minor | money | No |
+| currency | text | No |
+| place | text | No |
+| times | list | Yes |
+
 ## bookings:layouts.read
 
 | Field | Type | Optional |
@@ -2101,6 +2239,21 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/essentials/purchases" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## essentials:purchases.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| service | text | No |
+| country | text | No |
+| state | text | No |
+| amount_minor | money | No |
+| amount_currency | text | No |
+| total_minor | money | No |
+| currency | text | No |
+| made_at | time | No |
+| delivered_at | time | Yes |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -3393,6 +3546,79 @@ curl "https://api.lynkomni.com/v1/bet/shops" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## bet:shops.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| most_minor | money | No |
+| currency | text | No |
+
+## bet:bets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| operator | text | No |
+| kind | text | No |
+| selections | whole | No |
+| stake_minor | money | No |
+| currency | text | No |
+| state | text | No |
+| reason | text | Yes |
+| ticket_end | text | Yes |
+| possible_win_minor | money | Yes |
+| paid_minor | money | Yes |
+| offline | yesno | No |
+| made_at | time | No |
+
+## bet:tickets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ticket_end | text | No |
+| answer | text | No |
+| day | day | No |
+
+## bet:payouts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ticket_end | text | No |
+| paid_minor | money | No |
+| currency | text | No |
+| paid_from | text | No |
+| day | day | No |
+
+## bet:referrals.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| operator | text | No |
+| ticket_end | text | No |
+| way | text | No |
+| state | text | No |
+| payable_minor | money | No |
+| currency | text | No |
+
+## bet:settlements.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| operator | text | No |
+| last_day | day | No |
+| stakes_minor | money | No |
+| payouts_minor | money | No |
+| commission_minor | money | No |
+| net_minor | money | No |
+| currency | text | No |
+| agrees | yesno | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -3865,6 +4091,14 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/property/properties" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## property:repairs.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| state | text | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 

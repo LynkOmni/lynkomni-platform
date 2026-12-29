@@ -186,7 +186,7 @@ class Shape(Base):
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.billing.set_plan(t.biz, "lynksupport", "max"); t.p.shared.set_role(t.biz, "ama", "owner", "boss"); t.p.own_help.start(t.biz, "ama", "Ama", ["en"], "Help", "Shop", 0, 1_800_000_000); t.ok("support:tickets.write", "POST", body=F["samples"]["support:tickets.write"]); t.ok("support:articles.write", "POST", body=F["samples"]["support:articles.write"])
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
-        t.everything()
+        t.everything(); __import__("tests.test_api_more", fromlist=["x"]).fill(t)
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
         today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date(); t.p.plans.role = lambda account, person: "owner"; q = t.p.plans.quote(t.biz, "buy", "lynkqueue", "plus", day=today); t.p.plans.accept(t.biz, "boss", q["id"]); t.p.plans.provider_answer(t.biz, q["id"], True, today)
         t.p.shared.set_role(t.biz, "own", "owner", "x"); t.p.layouts.use(t.biz, "event", "e1", LAYOUTS[0], "own", now=1_800_000_000)

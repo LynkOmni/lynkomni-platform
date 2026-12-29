@@ -1,0 +1,64 @@
+"""LynkAPI's answers from LynkRewards, LynkEssential, LynkBet, LynkRecover, LynkProperty and LynkBooking (services/api_more.py). Figures worked by hand."""
+import datetime, os, unittest, uuid
+from unittest import mock
+
+from tests.test_api_routes import Base, T, NAMES
+from tests.test_johnny_bet import TERMS, pick
+from services.betting_partners import SandboxBettingOperator
+from services.essential_partners import SandboxEssential
+from services.essential import Essential
+
+PROG = {"points": {"every": 100, "give": 2, "months": 12}, "levels": [{"name": "Silver", "from": 100, "bonus_bp": 1000}], "stamps": [{"id": "tea", "need": 3, "least": 300, "reward": "Free tea"}]}
+
+
+def fill(t):
+    """One record of each kind for the business t.biz; also used by the test that every answer has exactly its fields."""
+    p, m, w = t.p, t.biz, {}
+    with mock.patch.dict(os.environ, LYNK_MODE="sandbox"):
+        for f in ("lynkrewards", "lynkbet", "lynkessential", "lynkbooking", "lynkproperty"): p.billing.set_plan(m, f, "max")
+        p.rewards.set_programme(m, "owner", PROG); w["member"] = p.rewards.join(NAMES[1], m, True, now=T)
+        p.essential.ready = lambda slot, country: True; p.essential.add("p1", "Sample Power", ("power_token",), ("RW",), SandboxEssential({}, {"power_token": {"digits": True, "lengths": [6], "least": 100, "most": 100000, "fee": 25}}, {"100000": NAMES[0]}, commission_bps=200), "USD")
+        q = p.essential.quote("ama", "p1", "power_token", "RW", "100000", amount=5000, now=T); r = p.essential.buy("ama", q["id"], "k1", confirmed=q["must_confirm"], merchant=m, now=T); w["buy"] = r["purchase"]
+        k = p.betting; k.ready = lambda country: True; w["op"], w["operator"] = SandboxBettingOperator(), str(uuid.uuid4()); k.add_operator(w["operator"], "Sample Operator", "LIC", w["op"], ("RW",), TERMS); k.open_shop(m, "RW"); k.shop_status(m, w["operator"], "approved", 2500, T); k.open_till(m, "c1", "ann", 100_000, T)
+        w["bets"] = [k.bet(m, "c1", "ann", w["operator"], "sports", "multiple", [pick(2000, 1), pick(1500, 2)], 1000, "cash", f"b{n}", True, now=T) for n in range(2)]
+        for b, n in zip(w["bets"], (2000, 9000)): w["op"].settle(b["ticket"], "won", n)
+        w["paid"] = k.pay(m, "c1", "ann", w["bets"][0]["ticket"], now=T + 60); w["sent_on"] = k.refer(m, "c1", "ann", w["bets"][1]["ticket"], "bank", "e1", now=T + 90)
+        k.statement(m, w["operator"], T - 1, T + 86400, 2000, 2000, 100, "s1", now=T + 86400)
+        p.recovery.failed(m, NAMES[1], "inv-1", 4900, "RWF", "insufficient_funds", now=T); p.property.report(m, "job-1", "place-1", "plumbing", now=T)
+        call = lambda op, **a: p.bookings.call(m, m, op, a, T); at = call("place", name="Shop", zone="Africa/Kigali")["id"]; ann = call("unit", place=at, name="Ann", kind="person", hours=[[[480, 720]]] * 7)
+        w["service"] = call("service", place=at, name="Cut", way="time", kind="appointment", price=5000, currency="RWF", more={"minutes": 60, "needs": [[ann.get("id")]]})
+    return w
+
+
+class More(Base):
+    biz = "0197a000-0000-7000-8000-000000000001"
+    def setUp(self): super().setUp(); self.w = fill(self)
+    def test_points_from_an_outside_till(self):
+        """25.00 gives 2 points for each whole 1.00: 50, and no level yet; 60.00 more gives 120, so 170 and the first level (100); 3.00 more is 6 with 10% on top, 6 whole ones. The same sale again gives nothing."""
+        i = self.w["member"]; self.assertEqual(self.ok("rewards:points.read")["records"], [{"id": i, "points": 0, "level": None, "since": datetime.datetime.fromtimestamp(T, datetime.timezone.utc).date().isoformat(), "vouchers": 0}])
+        send = lambda sale, n: self.ok("rewards:points.write", "POST", body={"member": i, "sale": sale, "total_minor": n}); self.assertEqual(send("s1", 2500), {"id": i, "points": 50, "added": 50, "voucher": None}); self.assertEqual(send("s1", 2500)["points"], 50); self.assertEqual(send("s2", 6000)["points"], 170); self.assertEqual(send("s3", 300)["points"], 176)            # 6 more
+        r = self.ok("rewards:points.read")["records"][0]; self.assertEqual((r["level"], r["vouchers"]), (1, 1))                                      # three stamps fill the tea card
+        v = next(iter(self.p.rewards.vouchers)); use = lambda sale: self.ask("rewards:points.write", "PATCH", f"/{i}", {"sale": sale, "voucher": v}); self.assertEqual((use("s4")[0], use("s4")[0], use("s5")[0]), (200, 200, 422))       # once, for one sale
+        self.assertEqual(self.ok("rewards:points.write", "PATCH", f"/{i}", {"sale": "s2", "returned_minor": 3000}), {"id": i, "points": 116, "added": -60, "voucher": None})     # half of s2 came back: half of its 120
+        self.assertEqual(self.ask("rewards:points.write", "POST", body={"member": "x", "sale": "s9", "total_minor": 100})[0], 404); self.assertEqual(self.ask("rewards:points.write", "PATCH", f"/{i}", {"sale": "s2"})[0], 422)
+    def test_a_betting_shop_and_never_a_whole_ticket(self):
+        """Two bets of 10.00 at 2.00 × 1.50 can win 30.00 each. One is paid 20.00; the other, 90.00, is above the shop's 25.00 and goes to the head office."""
+        b = self.ok("bet:bets.read")["records"]; self.assertEqual([(x["stake_minor"], x["possible_win_minor"], x["paid_minor"], x["selections"]) for x in b], [(1000, 3000, 2000, 2), (1000, 3000, None, 2)])
+        self.assertEqual([x["paid_minor"] for x in self.ok("bet:payouts.read")["records"]], [2000]); r = self.ok("bet:referrals.read")["records"][0]; self.assertEqual((r["payable_minor"], r["state"], r["way"]), (9000, "referred", "bank"))
+        x = self.ok("bet:settlements.read")["records"][0]; self.assertEqual((x["stakes_minor"], x["payouts_minor"], x["agrees"]), (2000, 2000, True))
+        told = str([self.ok(f"bet:{s}.read") for s in ("shops", "bets", "tickets", "payouts", "referrals", "settlements")]); [self.assertNotIn(t["ticket"], told) for t in self.w["bets"]]; self.assertNotIn("ann", told)
+    def test_the_others_say_figures_and_states_never_who(self):
+        e = self.ok("essentials:purchases.read")["records"][0]; self.assertEqual((e["amount_minor"], e["total_minor"], e["state"]), (5000, 5025, "waiting_payment")); c = self.ok("recovery:retries.read")["records"][0]; self.assertEqual((c["amount_minor"], c["ref"]), (4900, "inv-1"))
+        self.assertEqual(self.ok("property:repairs.read")["records"], [{"id": "job-1", "place": "place-1", "state": "received"}]); told = str([self.ok(s) for s in ("essentials:purchases.read", "recovery:retries.read", "rewards:points.read", "bookings:availability.read")])
+        for x in (*NAMES, "100000"): self.assertNotIn(x, told)
+    def test_free_times_of_one_day(self):
+        """Ann works 8:00 to 12:00 and a cut takes an hour: the first at 8:00, the last at 11:00."""
+        s = self.ok("bookings:availability.read")["records"][0]; self.assertEqual((s["name"], s["price_minor"], s["times"]), ("Cut", 5000, None)); day = datetime.datetime.fromtimestamp(T + 3 * 86400, datetime.timezone.utc).date().isoformat()
+        t = self.ok("bookings:availability.read", tail=f"/{s['id']}?day={day}")["times"]; self.assertEqual([datetime.datetime.fromtimestamp(x, datetime.timezone.utc).hour + 2 for x in (t[0], t[-1])], [8, 11]); self.assertEqual(self.ask("bookings:availability.read", tail=f"/{s['id']}?day=soon")[0], 422)
+    def test_another_business_sees_nothing(self):
+        self.d.allow("m2", self.app, self.scopes, "m2", now=T)
+        for s in ("rewards:points.read", "essentials:purchases.read", "bet:shops.read", "bet:bets.read", "bet:payouts.read", "bet:referrals.read", "bet:settlements.read", "recovery:retries.read", "property:repairs.read", "bookings:availability.read"): self.assertEqual(self.ok(s, m="m2")["records"], [], s)
+
+
+if __name__ == "__main__":
+    unittest.main()

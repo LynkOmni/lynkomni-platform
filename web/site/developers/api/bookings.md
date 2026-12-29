@@ -24,6 +24,20 @@ curl "https://api.lynkomni.com/v1/bookings/availability" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## bookings:availability.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| kind | text | No |
+| way | text | No |
+| minutes | whole | Yes |
+| price_minor | money | No |
+| currency | text | No |
+| place | text | No |
+| times | list | Yes |
+
 ## bookings:layouts.read
 
 | Field | Type | Optional |

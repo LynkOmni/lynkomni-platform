@@ -35,6 +35,8 @@ export function devWrong(scope: string, body: unknown, changing = false): string
 
 const rfxRound = (a: number, b: number, d: number): number => { const n = BigInt(a) * BigInt(b), m = BigInt(d), q = (2n * (n < 0n ? -n : n) + m) / (2n * m); return Number(n < 0n ? -q : q); };
 const rfxInt = (v: unknown): number => (rfxWhole(v) ? v : 0), rfxNo = (id: string): number => Number(id.split("-")[1]);
+/** A practice programme gives 1 point for each 100. */
+const rfxPoints = (f: DevFields): number => Math.max(0, Math.floor(rfxInt(f["total_minor"]) / 100) - Math.floor(rfxInt(f["returned_minor"]) / 100));
 function rfxInvoice(p: DevPlace, r: DevRecord, now: number): DevFields {
   const f = r.fields, lines = (f["lines"] ?? []) as Record<string, number>[], taxes = (f["taxes"] ?? []) as { kind: string; rate_bp: number }[], nets = lines.map((l) => rfxRound(l["quantity_thousandths"]!, l["unit_minor"]!, 1000) - (l["discount_minor"] || 0)), net = nets.length ? nets.reduce((a, b) => a + b, 0) : rfxInt(f["total_minor"]);
   const each = (kinds: readonly string[]): number => (nets.length ? nets : [net]).reduce((a, n) => a + taxes.filter((x) => kinds.includes(x.kind)).reduce((b, x) => b + rfxRound(n, x.rate_bp, 10000), 0), 0), tax = each(RFX.added_taxes), held = each(["withholding"]);
@@ -77,6 +79,7 @@ const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevF
   },
   "stock.holds": (_, r, now) => rfxHold(r, now), "queue.tickets": () => ({ number: "", state: "asked" }), "storefront.listings": (_, r) => ({ live: r.fields["live"] !== false, ways: rfxWaysOf(r.fields) }), "voting.votes": () => ({ state: "set_up" }), "documents.documents": (_, r) => ({ what: "document_request", state: r.fields["state"] || "asked" }),
   "chat.conversations": rfxTalk, "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
+  "rewards.points": (_, r) => ({ points: rfxPoints(r.fields), vouchers: 0 }),
   "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
   "invoicing.invoices": rfxInvoice, "documents.files": () => ({ version: 1 }), "stock.stock": (_, r) => ({ below_nothing: rfxInt(r.fields["quantity_thousandths"]) < 0 }), "projects.projects": (_, r) => ({ method: r.fields["method"] || "list" }), "pos.catalog": (_, r) => ({ unit: r.fields["unit"] || "each", tracks_stock: r.fields["tracks_stock"] ?? true }),
   "checkout.paylinks": (_, r, now) => { const ends = r.at + (rfxInt(r.fields["days"]) || 30) * RFX_DAY; return { total_minor: r.fields["amount_minor"] ?? null, made_at: r.at, ends_at: ends, state: r.fields["state"] || (now >= ends ? "ended" : "open") }; },
@@ -183,6 +186,7 @@ export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number):
   if (scope === "check:codes.write") return { ...x, code: r.history.length === 1 ? `PRACTICE-${r.id}` : null }; if (scope === "checkout:paylinks.write") return r.history.length === 1 ? { ...x, url: `https://pay.lynkomni.com/link#practice-${r.id}` } : x;
   if (scope === "chat:notices.write") return { id: r.fields["about"], person: r.fields["person"], state: p.records.some((x) => x.kind === "chat.notices" && x.id !== r.id && (["person", "kind", "about"] as const).every((k) => x.fields[k] === r.fields[k])) ? "told_before" : "taken" };
   if (scope === "chat:messages.write") return { id: r.id, conversation: r.fields["conversation"], answered: rfxTold(p, r.fields["conversation"])[0]?.id === r.id ? 1 : 0, hidden: [] };
+  if (scope === "rewards:points.write") return { id: r.id, points: rfxPoints(r.fields), added: r.history.length === 1 ? Math.floor(rfxInt(r.fields["total_minor"]) / 100) : 0 - Math.floor(rfxInt(r.fields["returned_minor"]) / 100), voucher: r.fields["voucher"] ?? null };
   const have: DevFields = { ...r.fields, id: r.id, state: "awaiting_approval" }; if (scope === "invoicing:credit_notes.write") have["owed_minor"] = devLike(p, p.records.find((y) => y.id === r.fields["invoice"])!, r.at)!["owed_minor"];
   return Object.fromEntries(Object.keys(want).map((k) => [k, have[k]]));
 }
