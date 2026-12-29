@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Za invalidska kolica",
   "ln_for_woman": "Čuva se za žene",
   "ln_free_n": "Slobodno {n} od {all} mesta na ovom delu linije",
+  "ln_from_tickets": "Ovaj spisak dolazi iz karata. Prodajte i menjajte na stranici putovanja.",
   "ln_gate": "Ispravi dužinu na kapiji",
   "ln_help": "Pomoć pri ulasku i izlasku",
   "ln_help_rule": "Pomoć se rezerviše samo kada oba stajališta imaju rampu i osobu.",

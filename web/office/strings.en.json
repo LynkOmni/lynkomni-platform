@@ -11846,5 +11846,6 @@
  "ln_join_rule": "People can book this line and another company's line as one journey. If the other company is late, they get a free seat on your next trip.",
  "ln_join_on": "Sold together with others",
  "ln_train_no": "Train number",
- "ln_train_rule": "Two trips with the same number and time are two parts of one train."
+ "ln_train_rule": "Two trips with the same number and time are two parts of one train.",
+ "ln_from_tickets": "This list comes from the tickets. Sell and change on the trips page."
 }

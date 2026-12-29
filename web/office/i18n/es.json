@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Para una silla de ruedas",
   "ln_for_woman": "Reservado para mujeres",
   "ln_free_n": "{n} de {all} asientos libres en esta parte de la línea",
+  "ln_from_tickets": "Esta lista viene de los billetes. Venda y cambie en la página de viajes.",
   "ln_gate": "Corregir la longitud en la entrada",
   "ln_help": "Ayuda para subir y bajar",
   "ln_help_rule": "La ayuda solo se reserva si ambas paradas tienen una rampa y una persona.",

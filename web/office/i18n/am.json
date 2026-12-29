@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "ለተሽከርካሪ ወንበር",
   "ln_for_woman": "ለሴቶች የተያዘ",
   "ln_free_n": "በዚህ የመስመሩ ክፍል ከ{all} መቀመጫዎች {n} ነጻ ናቸው",
+  "ln_from_tickets": "ይህ ዝርዝር ከቲኬቶቹ የመጣ ነው። በጉዞዎች ገጽ ላይ ሽጡና ቀይሩ።",
   "ln_gate": "ርዝመቱን በበሩ ላይ ያርሙ",
   "ln_help": "ለመሳፈር እና ለመውረድ እርዳታ",
   "ln_help_rule": "እርዳታ የሚያዘው ሁለቱም ማቆሚያዎች መወጣጫ እና ሰው ሲኖራቸው ብቻ ነው።",

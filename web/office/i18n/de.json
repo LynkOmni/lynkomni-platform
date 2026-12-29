@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Für einen Rollstuhl",
   "ln_for_woman": "Für Frauen reserviert",
   "ln_free_n": "{n} von {all} Plätzen frei auf diesem Teil der Linie",
+  "ln_from_tickets": "Diese Liste kommt von den Tickets. Verkaufen und ändern Sie auf der Seite der Fahrten.",
   "ln_gate": "Länge an der Einfahrt korrigieren",
   "ln_help": "Hilfe beim Ein- und Aussteigen",
   "ln_help_rule": "Hilfe wird nur gebucht, wenn beide Halte eine Rampe und eine Person haben.",

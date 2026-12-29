@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Cho xe lăn",
   "ln_for_woman": "Dành cho phụ nữ",
   "ln_free_n": "Còn trống {n} trên {all} ghế ở đoạn tuyến này",
+  "ln_from_tickets": "Danh sách này lấy từ vé. Hãy bán và thay đổi ở trang chuyến đi.",
   "ln_gate": "Sửa chiều dài tại cổng",
   "ln_help": "Hỗ trợ lên và xuống",
   "ln_help_rule": "Hỗ trợ chỉ được đặt khi cả hai điểm dừng đều có đường dốc và người giúp.",

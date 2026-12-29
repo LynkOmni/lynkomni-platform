@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Na wózek inwalidzki",
   "ln_for_woman": "Zarezerwowane dla kobiet",
   "ln_free_n": "Wolne miejsca na tym odcinku linii: {n} z {all}",
+  "ln_from_tickets": "Ta lista pochodzi z biletów. Sprzedawaj i zmieniaj na stronie przejazdów.",
   "ln_gate": "Popraw długość przy bramie",
   "ln_help": "Pomoc przy wsiadaniu i wysiadaniu",
   "ln_help_rule": "Pomoc jest rezerwowana tylko wtedy, gdy oba przystanki mają rampę i osobę.",

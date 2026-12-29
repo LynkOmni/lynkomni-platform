@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "車いす用",
   "ln_for_woman": "女性用",
   "ln_free_n": "この区間は {all} 席中 {n} 席が空いています",
+  "ln_from_tickets": "この一覧は乗車券から作られます。販売と変更は便のページで行います。",
   "ln_gate": "入口で長さを直す",
   "ln_help": "乗り降りの介助",
   "ln_help_rule": "両方の駅にスロープと人がいる場合だけ、介助を予約できます。",

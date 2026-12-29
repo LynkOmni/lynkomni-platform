@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Mo se nofoa faʻataʻavale",
   "ln_for_woman": "Ua taofia mo tamaʻitaʻi",
   "ln_free_n": "E {n} o nofoa e {all} o loʻo avanoa i lenei vaega o le laina",
+  "ln_from_tickets": "O lenei lisi e sau mai pepa malaga. Faʻatau atu ma sui i le itulau o malaga.",
   "ln_gate": "Faʻasaʻo le umi i le faitotoʻa",
   "ln_help": "Fesoasoani i le alu i luga ma le alu ifo",
   "ln_help_rule": "E faʻapolopolo le fesoasoani pe a iai i nofoaga uma e lua se ala faʻasifo ma se tagata.",

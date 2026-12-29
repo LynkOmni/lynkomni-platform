@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Pentru scaun rulant",
   "ln_for_woman": "Păstrat pentru femei",
   "ln_free_n": "{n} din {all} locuri libere pe această parte a liniei",
+  "ln_from_tickets": "Această listă vine din bilete. Vindeți și modificați pe pagina călătoriilor.",
   "ln_gate": "Corectează lungimea la poartă",
   "ln_help": "Ajutor la urcare și coborâre",
   "ln_help_rule": "Ajutorul se rezervă doar dacă ambele stații au o rampă și o persoană.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "Para sa wheelchair",
   "ln_for_woman": "Nakalaan sa kababaihan",
   "ln_free_n": "{n} sa {all} upuan ang libre sa bahaging ito ng linya",
+  "ln_from_tickets": "Galing sa mga tiket ang listahang ito. Magbenta at magbago sa pahina ng mga biyahe.",
   "ln_gate": "Itama ang haba sa tarangkahan",
   "ln_help": "Tulong sa pagsakay at pagbaba",
   "ln_help_rule": "Naka-book lang ang tulong kapag parehong hintuan ay may rampa at tao.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "輪椅使用",
   "ln_for_woman": "留給女性",
   "ln_free_n": "這段路線 {all} 個座位中有 {n} 個空位",
+  "ln_from_tickets": "這份名單來自車票。請在行程頁面出售和更改。",
   "ln_gate": "在入口更正長度",
   "ln_help": "上下車協助",
   "ln_help_rule": "只有兩端車站都有坡道和人員時，才能預約協助。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7bcc9f5ea934b5c486540cee59c4570b4cd202d838a3537bbc6f3f5432ae5978",
+ "source_sha256": "9f0ee3d92f22cbead77dc5d8c3d3313a48507d24f7e428918fd7386ad4d936ae",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7120,6 +7120,7 @@
   "ln_for_chair": "For rullestol",
   "ln_for_woman": "Holdt av til kvinner",
   "ln_free_n": "{n} av {all} plasser ledige på denne delen av linjen",
+  "ln_from_tickets": "Denne listen kommer fra billettene. Selg og endre på siden for turer.",
   "ln_gate": "Rett lengden ved porten",
   "ln_help": "Hjelp til å gå av og på",
   "ln_help_rule": "Hjelp bestilles bare når begge stopp har en rampe og en person.",
